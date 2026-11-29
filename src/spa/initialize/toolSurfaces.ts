@@ -1,4 +1,17 @@
+import { isDesktop } from '@/const/version';
+
 let registrationPromise: Promise<void> | undefined;
+
+const shouldUseCoreBuiltinToolSurfaces = (): boolean => {
+  if (typeof window === 'undefined' || isDesktop) return false;
+  const flags = window.__SERVER_CONFIG__?.featureFlags;
+  return (
+    flags?.ai_image === false &&
+    flags?.artboard === false &&
+    flags?.dashboard === false &&
+    flags?.channel === false
+  );
+};
 
 /**
  * Loads the builtin render/inspector registry only when a conversation surface is needed.
@@ -6,14 +19,20 @@ let registrationPromise: Promise<void> | undefined;
  */
 export const ensureBuiltinToolSurfaces = (): Promise<void> => {
   if (!registrationPromise) {
-    registrationPromise = import('@lobechat/builtin-tools/register')
-      .then(({ registerBuiltinToolSurfaces }) => {
-        registerBuiltinToolSurfaces();
-      })
-      .catch((error) => {
-        registrationPromise = undefined;
-        throw error;
-      });
+    const loadRegistry = shouldUseCoreBuiltinToolSurfaces()
+      ? import('@lobechat/builtin-tools/registerCore').then(
+          ({ registerCoreBuiltinToolSurfaces }) => {
+            registerCoreBuiltinToolSurfaces();
+          },
+        )
+      : import('@lobechat/builtin-tools/register').then(({ registerBuiltinToolSurfaces }) => {
+          registerBuiltinToolSurfaces();
+        });
+
+    registrationPromise = loadRegistry.catch((error) => {
+      registrationPromise = undefined;
+      throw error;
+    });
   }
 
   return registrationPromise;
