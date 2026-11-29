@@ -94,6 +94,12 @@ export { LobeXiaomiMiMoAI } from './providers/xiaomimimo';
 export { LobeZenMuxAI } from './providers/zenmux';
 export { LobeZeroOneAI } from './providers/zeroone';
 export { LobeZhipuAI } from './providers/zhipu';
+export {
+  loadProviderRuntime,
+  type ProviderRuntimeConstructor,
+  type ProviderRuntimeLoader,
+  providerRuntimeLoaders,
+} from './runtimeLoaders';
 export * from './types';
 export * from './types/error';
 export { awaitFirstResponseChunk } from './utils/awaitFirstResponseChunk';
