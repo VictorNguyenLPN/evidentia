@@ -16,7 +16,6 @@ import {
 import { createReplicaSlice, type ReplicaLens, revalidateReplica } from '@/libs/replica';
 import { userService } from '@/services/user';
 import { workspaceUserSettingsService } from '@/services/workspaceUserSettings';
-import { refreshAgentDeviceBindings } from '@/store/device/agentDeviceBinding';
 import { type StoreSetter } from '@/store/types';
 import { setNamespace } from '@/utils/storeDebug';
 
@@ -271,7 +270,10 @@ export class WorkspaceUserSettingsActionImpl {
     // The caller's per-agent device override changes where an agent routes for
     // them, which the sidebar presence dots cache per agent. (Personal mode
     // has no overrides, so the early return above needs no refresh.)
-    if (patch.agentDeviceOverrides) void refreshAgentDeviceBindings();
+    if (patch.agentDeviceOverrides) {
+      const { refreshAgentDeviceBindings } = await import('@/store/device/agentDeviceBinding');
+      void refreshAgentDeviceBindings();
+    }
   };
 
   /**
