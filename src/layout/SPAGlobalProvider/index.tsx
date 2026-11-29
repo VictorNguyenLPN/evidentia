@@ -14,11 +14,9 @@ import AppTheme from '@/layout/GlobalProvider/AppTheme';
 import { FaviconProvider } from '@/layout/GlobalProvider/FaviconProvider';
 import { GroupWizardProvider } from '@/layout/GlobalProvider/GroupWizardProvider';
 import QueryProvider from '@/layout/GlobalProvider/Query';
-import ServerVersionOutdatedAlert from '@/layout/GlobalProvider/ServerVersionOutdatedAlert';
 import StoreInitialization, {
   BuiltinAgentInitialization,
 } from '@/layout/GlobalProvider/StoreInitialization';
-import { registerNativeContextMenuInterceptor } from '@/libs/contextMenu';
 import PrePaintSignal from '@/libs/replica/PrePaintSignal';
 import { usePostRenderReady } from '@/spa/atoms/app';
 import { ServerConfigStoreProvider } from '@/store/serverConfig/Provider';
@@ -26,7 +24,14 @@ import type { SPAServerConfig } from '@/types/spaServerConfig';
 
 import Locale from './Locale';
 
-registerNativeContextMenuInterceptor();
+if (isDesktop) {
+  void import('@/libs/contextMenu').then(({ registerNativeContextMenuInterceptor }) => {
+    registerNativeContextMenuInterceptor();
+  });
+}
+const ServerVersionOutdatedAlert = lazy(
+  () => import('@/layout/GlobalProvider/ServerVersionOutdatedAlert'),
+);
 const DevDock = lazy(() => import('@/features/DevDock'));
 const ImperativeMountHost = lazy(() => import('@/components/ImperativeMount'));
 const DynamicFavicon = lazy(() => import('@/layout/GlobalProvider/DynamicFavicon'));
@@ -86,7 +91,11 @@ const SPAGlobalProvider = memo<PropsWithChildren>(({ children }) => {
       <MarketAuthProvider isDesktop={isDesktop}>
         <StoreInitialization />
 
-        {isDesktop && <ServerVersionOutdatedAlert />}
+        {isDesktop && (
+          <Suspense>
+            <ServerVersionOutdatedAlert />
+          </Suspense>
+        )}
         <FaviconProvider>
           {postRenderReady && (
             <Suspense>

@@ -8,7 +8,6 @@ import { useTranslation } from 'react-i18next';
 import { useSingleton } from '@/hooks/useSingleton';
 import { lambdaClient } from '@/libs/trpc/client';
 import { MARKET_OIDC_ENDPOINTS } from '@/services/_url';
-import { useDiscoverStore } from '@/store/discover';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { useUserStore } from '@/store/user';
@@ -602,7 +601,9 @@ export const MarketAuthProvider = ({ children, isDesktop }: MarketAuthProviderPr
     }
 
     // Also refresh the community profiles on screen as fallback
-    void useDiscoverStore.getState().refreshUserProfiles();
+    void import('@/store/discover').then(({ useDiscoverStore }) =>
+      useDiscoverStore.getState().refreshUserProfiles(),
+    );
   }, [pendingClaimSuccessCallback]);
 
   /**
@@ -798,12 +799,14 @@ export const MarketAuthProvider = ({ children, isDesktop }: MarketAuthProviderPr
   const handleProfileSuccess = useCallback(
     (profile: MarketUserProfile) => {
       handleProfileUpdateSuccess();
-      const discover = useDiscoverStore.getState();
-      // The edit returned the saved profile: write it to the replica (memory
-      // and persisted row) instead of waiting for a refetch.
-      if (username) discover.setMarketUserProfile(username, profile);
-      // The community profile pages read their own replica; refetch them too.
-      if (profile.userName) void discover.refreshUserProfiles();
+      void import('@/store/discover').then(({ useDiscoverStore }) => {
+        const discover = useDiscoverStore.getState();
+        // The edit returned the saved profile: write it to the replica (memory
+        // and persisted row) instead of waiting for a refetch.
+        if (username) discover.setMarketUserProfile(username, profile);
+        // The community profile pages read their own replica; refetch them too.
+        if (profile.userName) void discover.refreshUserProfiles();
+      });
 
       // Call the external success callback if provided
       if (pendingProfileSuccessCallback) {

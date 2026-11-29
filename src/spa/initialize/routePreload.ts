@@ -70,12 +70,16 @@ const createWebRoutePreloadTasks = (): RoutePreloadTask[] => [
     matches: matchesRoute('group'),
     priority: 'medium',
   }),
-  createTask({
-    id: 'community',
-    idleDelay: 6000,
-    matches: matchesRoute('marketplace'),
-    priority: 'medium',
-  }),
+  ...(typeof window !== 'undefined' && window.__SERVER_CONFIG__?.featureFlags?.market === false
+    ? []
+    : [
+        createTask({
+          id: 'community',
+          idleDelay: 6000,
+          matches: matchesRoute('marketplace'),
+          priority: 'medium',
+        }),
+      ]),
   createTask({
     id: 'settings',
     idleDelay: 8000,
