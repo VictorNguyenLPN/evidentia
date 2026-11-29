@@ -8,6 +8,7 @@
     "./agentShare": "./src/agentShare.ts",
     "./renders": "./src/renders.ts",
     "./register": "./src/register.ts",
+    "./registerCore": "./src/registerCore.ts",
     "./displayControls": "./src/displayControls.ts",
     "./inspectors": "./src/inspectors.ts",
     "./interventions": "./src/interventions.ts",
