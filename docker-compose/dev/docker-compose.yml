@@ -20,7 +20,7 @@ services:
     ports:
       - '5432:5432'
     volumes:
-      - './data:/var/lib/postgresql/data'
+      - '${EVIDENTIA_DATA_DIR:-${HOME}/docker-data/evidentia}/postgresql:/var/lib/postgresql/data'
     # Keep the image's default preload list: its first-start bootstrap creates the pg_cron
     # extension and aborts initialization when pg_cron is missing from this list.
     command: ['postgres', '-c', 'shared_preload_libraries=pg_search,pg_cron,pg_stat_statements']
@@ -119,8 +119,6 @@ services:
       - lobe-network
 
 volumes:
-  data:
-    driver: local
   redis_data:
     driver: local
   rustfs-data:
