@@ -504,9 +504,21 @@ interface SharedRendererOptions {
   tsconfigPaths?: boolean;
 }
 
+const disabledCanvasRuntime = (): Plugin => ({
+  load(id) {
+    if (id === '\0virtual:canvas-runtime') return 'export default "";';
+  },
+  name: 'lobe-canvas-runtime-disabled',
+  resolveId(id) {
+    if (id === 'virtual:canvas-runtime') return '\0virtual:canvas-runtime';
+  },
+});
+
 export function sharedRendererPlugins(options: SharedRendererOptions) {
+  const disableCanvas = process.env.DISABLE_CANVAS === '1';
+
   return [
-    canvasRuntime(),
+    disableCanvas ? disabledCanvasRuntime() : canvasRuntime(),
     viteCompletionSounds(),
     viteMarkdownImport(),
     viteNodeModuleStub(),

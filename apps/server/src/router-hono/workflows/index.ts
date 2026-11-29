@@ -17,22 +17,26 @@ import verifyApp from './verify';
 import widgetApp from './widget';
 
 const app = new Hono().basePath('/api/workflows');
+const disableExcludedWorkflows = process.env.DISABLE_EXCLUDED_WORKFLOWS === '1';
 
 app.use('*', workflowAuth());
 
 app.route('/agent-eval-run', agentEvalRunApp);
-app.route('/agent-signal', agentSignalApp);
-app.route('/expertise-history', expertiseHistoryApp);
-app.route('/expertise-rejection', expertiseRejectionApp);
-app.route('/goal', goalApp);
-app.route('/inbound-webhook', inboundWebhookWorkflowApp);
 app.route('/memory-user-memory', memoryUserMemoryApp);
-app.route('/onboarding/understanding', onboardingUnderstandingApp);
-app.route('/onboarding/task-recommendations', onboardingTaskRecommendationApp);
 app.route('/task', taskApp);
 app.route('/topic-auto-summary', topicAutoSummaryApp);
 app.route('/trash', trashApp);
 app.route('/verify', verifyApp);
-app.route('/widget', widgetApp);
+
+if (!disableExcludedWorkflows) {
+  app.route('/agent-signal', agentSignalApp);
+  app.route('/expertise-history', expertiseHistoryApp);
+  app.route('/expertise-rejection', expertiseRejectionApp);
+  app.route('/goal', goalApp);
+  app.route('/inbound-webhook', inboundWebhookWorkflowApp);
+  app.route('/onboarding/understanding', onboardingUnderstandingApp);
+  app.route('/onboarding/task-recommendations', onboardingTaskRecommendationApp);
+  app.route('/widget', widgetApp);
+}
 
 export default app;

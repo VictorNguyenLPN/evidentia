@@ -5,6 +5,7 @@ import acceptanceReview from './acceptance-review';
 import device from './device';
 
 const app = new Hono();
+const disableExcludedDeviceRoutes = process.env.DISABLE_EXCLUDED_DEVICE_ROUTES === '1';
 
 const fetchWith = async (
   c: Context,
@@ -22,8 +23,10 @@ app.get('/health', (c) =>
 
 app.all('/api/agent', (c) => fetchWith(c, () => import('./agent')));
 app.all('/api/agent/*', (c) => fetchWith(c, () => import('./agent')));
-app.all('/api/acceptance-review/*', (c) => acceptanceReview.fetch(c.req.raw));
-app.all('/api/device/managed/*', (c) => device.fetch(c.req.raw));
+if (!disableExcludedDeviceRoutes) {
+  app.all('/api/acceptance-review/*', (c) => acceptanceReview.fetch(c.req.raw));
+  app.all('/api/device/managed/*', (c) => device.fetch(c.req.raw));
+}
 app.all('/api/workflows', (c) => fetchWith(c, () => import('./workflows')));
 app.all('/api/workflows/*', (c) => fetchWith(c, () => import('./workflows')));
 

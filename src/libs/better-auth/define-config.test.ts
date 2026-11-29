@@ -329,4 +329,24 @@ describe('defineConfig', () => {
       '__Secure-better-auth.session_token=token; Path=/; Secure',
     ]);
   });
+
+  it('should omit the expo plugin when DISABLE_MOBILE_AUTH=1', async () => {
+    const prev = process.env.DISABLE_MOBILE_AUTH;
+    process.env.DISABLE_MOBILE_AUTH = '1';
+
+    try {
+      const { defineConfig } = await import('./define-config');
+      defineConfig({ plugins: [] });
+      const [options] = mocks.betterAuth.mock.lastCall!;
+      const pluginIds = options.plugins.map((plugin: { id?: string }) => plugin.id);
+
+      expect(pluginIds).not.toContain('expo');
+    } finally {
+      if (prev === undefined) {
+        delete process.env.DISABLE_MOBILE_AUTH;
+      } else {
+        process.env.DISABLE_MOBILE_AUTH = prev;
+      }
+    }
+  });
 });

@@ -18,11 +18,14 @@ import { videoWebhook } from './handlers/video';
 import { memoryWebhookAuth } from './middlewares/memoryWebhookAuth';
 
 const app = new Hono().basePath('/api/webhooks');
+const disableExcludedWebhooks = process.env.DISABLE_EXCLUDED_WEBHOOKS === '1';
 
 // Identity provider webhooks — each verifies its own provider signature.
 app.post('/casdoor', casdoorWebhook);
 app.post('/logto', logtoWebhook);
-app.post('/inbound/:id', inboundWebhookBodyLimit, inboundWebhook);
+if (!disableExcludedWebhooks) {
+  app.post('/inbound/:id', inboundWebhookBodyLimit, inboundWebhook);
+}
 
 // Memory pipeline webhooks — share the configured static-header guard.
 app.post('/memory-extraction', memoryWebhookAuth(), memoryExtractionWebhook);
@@ -43,22 +46,24 @@ app.post(
   memoryUserMemoryChatTopicCancel,
 );
 
-// Async video generation callback; the token is verified per asyncTask.
-app.post('/video/:provider', videoWebhook);
+if (!disableExcludedWebhooks) {
+  // Async video generation callback; the token is verified per asyncTask.
+  app.post('/video/:provider', videoWebhook);
 
-// Music gateway callback; acknowledged only, completion is polled by the async music router.
-app.post('/music/:provider', musicWebhook);
+  // Music gateway callback; acknowledged only, completion is polled by the async music router.
+  app.post('/music/:provider', musicWebhook);
 
-// GitHub App: signed event ingress plus the install / setup redirects GitHub
-// sends the user through. The GET routes share the prefix because the App's
-// Callback URL and Setup URL are registered on GitHub next to the webhook URL.
-app.post('/github', githubWebhook);
-app.get('/github/install', githubInstall);
-app.get('/github/setup', githubSetup);
-app.get('/github/oauth/callback', githubSetup);
+  // GitHub App: signed event ingress plus the install / setup redirects GitHub
+  // sends the user through. The GET routes share the prefix because the App's
+  // Callback URL and Setup URL are registered on GitHub next to the webhook URL.
+  app.post('/github', githubWebhook);
+  app.get('/github/install', githubInstall);
+  app.get('/github/setup', githubSetup);
+  app.get('/github/oauth/callback', githubSetup);
 
-// Linear OAuth application: the connect redirect and its OAuth callback.
-app.get('/linear/install', linearInstall);
-app.get('/linear/oauth/callback', linearCallback);
+  // Linear OAuth application: the connect redirect and its OAuth callback.
+  app.get('/linear/install', linearInstall);
+  app.get('/linear/oauth/callback', linearCallback);
+}
 
 export default app;
