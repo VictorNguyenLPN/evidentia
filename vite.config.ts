@@ -27,6 +27,7 @@ import { createViteWatchOptions } from './plugins/vite/watchOptions';
 
 const isMobile = process.env.MOBILE === 'true';
 const isAuth = process.env.AUTH === 'true';
+const disableCanvas = process.env.DISABLE_CANVAS === '1';
 const mode = process.env.NODE_ENV === 'production' ? 'production' : 'development';
 
 Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
@@ -128,7 +129,7 @@ export default defineConfig({
             isAuth ? 'index.auth.html' : isMobile ? 'index.mobile.html' : 'index.html',
           ),
           // Mobile/auth have no Canvas consumer, so the plugin emits no runtime entries.
-          ...(!isAuth && !isMobile && canvasRuntimeEntries),
+          ...(!isAuth && !isMobile && !disableCanvas && canvasRuntimeEntries),
         },
         strictExecutionOrder: true,
       }),

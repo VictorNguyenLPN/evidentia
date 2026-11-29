@@ -8,6 +8,10 @@ import { createResponseMeta } from '@/libs/trpc/utils/responseMeta';
 import { mobileRouter } from '@/server/routers/mobile';
 
 const handler = (req: NextRequest) => {
+  if (process.env.DISABLE_MOBILE_TRPC === '1') {
+    return new Response('Not Found', { status: 404 });
+  }
+
   // Clone the request to avoid "Response body object should not be disturbed or locked" error
   // in Next.js 16 when the body stream has been consumed by Next.js internal mechanisms
   const preparedReq = prepareRequestForTRPC(req);

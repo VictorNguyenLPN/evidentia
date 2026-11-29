@@ -310,7 +310,7 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
       deferredSessionRefresh(),
       changeEmailUniqueness(),
       emailWhitelist(),
-      expo(),
+      ...(process.env.DISABLE_MOBILE_AUTH === '1' ? [] : [expo()]),
       admin(),
       // Email OTP plugin for mobile verification
       emailOTP({
