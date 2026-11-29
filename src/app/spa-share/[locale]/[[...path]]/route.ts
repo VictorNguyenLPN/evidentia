@@ -14,19 +14,12 @@ import { type Locales, normalizeLocale } from '@/locales/resources';
 import { getServerGlobalConfig } from '@/server/globalConfig';
 import { type SPAClientEnv, type SPAServerConfig } from '@/types/spaServerConfig';
 
+import { loadShareHtmlTemplate } from '../../loadShareHtmlTemplate';
+
 export function generateStaticParams() {
   const staticLocales: Locales[] = ['en-US', 'zh-CN'];
 
   return staticLocales.map((locale) => ({ locale }));
-}
-
-// No dev branch here: share is developed against its own Vite server
-// (`dev:spa:share`), and asking the main one for a shell it doesn't own gets the
-// main SPA back through the HTML fallback — silently, since that responds 200.
-async function getTemplate(): Promise<string> {
-  const { shareHtmlTemplate } = await import('../../shareHtmlTemplate');
-
-  return shareHtmlTemplate;
 }
 
 function buildClientEnv(): SPAClientEnv {
@@ -70,6 +63,10 @@ export async function GET(
   _request: Request,
   { params }: { params: Promise<{ locale: string; path?: string[] }> },
 ) {
+  if (process.env.DISABLE_SHARE_SPA === '1') {
+    return new Response('Not Found', { status: 404 });
+  }
+
   const { locale: rawLocale } = await params;
   const locale = normalizeLocale(rawLocale);
 
@@ -81,7 +78,7 @@ export async function GET(
     isMobile: false,
   };
 
-  const template = await getTemplate();
+  const template = await loadShareHtmlTemplate();
 
   return withShareNoIndexHeader(
     renderSpaHtml(template, { seoMeta: await buildSeoMeta(locale), serverConfig: spaConfig }),

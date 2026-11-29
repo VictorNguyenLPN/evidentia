@@ -174,4 +174,37 @@ describe('defineConfig', () => {
       expect(defineConfig({}).assetPrefix).toBe('https://assets.example.com');
     });
   });
+
+  describe('optional SPA build guards', () => {
+    it('leaves config.env undefined when DISABLE_SHARE_SPA and DISABLE_WORKBENCH_SPA are unset', () => {
+      vi.stubEnv('DISABLE_SHARE_SPA', undefined);
+      vi.stubEnv('DISABLE_WORKBENCH_SPA', undefined);
+
+      expect(defineConfig({}).env).toBeUndefined();
+    });
+
+    it('inlines DISABLE_SHARE_SPA=1 when DISABLE_SHARE_SPA=1', () => {
+      vi.stubEnv('DISABLE_SHARE_SPA', '1');
+      vi.stubEnv('DISABLE_WORKBENCH_SPA', undefined);
+
+      expect(defineConfig({}).env).toEqual({ DISABLE_SHARE_SPA: '1' });
+    });
+
+    it('inlines DISABLE_WORKBENCH_SPA=1 when DISABLE_WORKBENCH_SPA=1', () => {
+      vi.stubEnv('DISABLE_SHARE_SPA', undefined);
+      vi.stubEnv('DISABLE_WORKBENCH_SPA', '1');
+
+      expect(defineConfig({}).env).toEqual({ DISABLE_WORKBENCH_SPA: '1' });
+    });
+
+    it('inlines both optional SPA flags when both are set to 1', () => {
+      vi.stubEnv('DISABLE_SHARE_SPA', '1');
+      vi.stubEnv('DISABLE_WORKBENCH_SPA', '1');
+
+      expect(defineConfig({}).env).toEqual({
+        DISABLE_SHARE_SPA: '1',
+        DISABLE_WORKBENCH_SPA: '1',
+      });
+    });
+  });
 });

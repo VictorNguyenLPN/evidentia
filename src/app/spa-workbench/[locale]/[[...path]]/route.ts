@@ -4,25 +4,17 @@ import { getServerFeatureFlagsValue } from '@/config/featureFlags';
 import { appEnv } from '@/envs/app';
 import { fileEnv } from '@/envs/file';
 import { pythonEnv } from '@/envs/python';
-import { buildAnalyticsConfig, fetchViteDevTemplate, renderSpaHtml } from '@/libs/spaHtml';
+import { buildAnalyticsConfig, renderSpaHtml } from '@/libs/spaHtml';
 import { type Locales, normalizeLocale } from '@/locales/resources';
 import { getServerGlobalConfig } from '@/server/globalConfig';
 import { type SPAClientEnv, type SPAServerConfig } from '@/types/spaServerConfig';
+
+import { loadWorkbenchHtmlTemplate } from '../../loadWorkbenchHtmlTemplate';
 
 export function generateStaticParams() {
   const staticLocales: Locales[] = ['en-US', 'zh-CN'];
 
   return staticLocales.map((locale) => ({ locale }));
-}
-
-const isDev = process.env.NODE_ENV === 'development';
-
-async function getTemplate(): Promise<string> {
-  if (isDev) return fetchViteDevTemplate('/index.workbench.html');
-
-  const { workbenchHtmlTemplate } = await import('../../workbenchHtmlTemplate');
-
-  return workbenchHtmlTemplate;
 }
 
 function buildClientEnv(): SPAClientEnv {
@@ -46,6 +38,10 @@ export async function GET(
   _request: Request,
   { params }: { params: Promise<{ locale: string; path?: string[] }> },
 ) {
+  if (process.env.DISABLE_WORKBENCH_SPA === '1') {
+    return new Response('Not Found', { status: 404 });
+  }
+
   const { locale: rawLocale } = await params;
   const locale = normalizeLocale(rawLocale);
 
@@ -57,7 +53,7 @@ export async function GET(
     isMobile: true,
   };
 
-  const template = await getTemplate();
+  const template = await loadWorkbenchHtmlTemplate();
 
   return renderSpaHtml(template, { seoMeta: buildSeoMeta(locale), serverConfig: spaConfig });
 }
