@@ -4,6 +4,7 @@ import type { ClientOptions } from 'openai';
 import type { LobeBedrockAIParams } from '../providers/bedrock';
 import type { LobeCloudflareParams } from '../providers/cloudflare';
 import { LobeOpenAI } from '../providers/openai';
+import { loadProviderRuntime } from '../runtimeLoaders';
 import { providerRuntimeMap } from '../runtimeMap';
 import type {
   ASROptions,
@@ -935,5 +936,28 @@ export class ModelRuntime {
     const providerAI = runtimeMap[provider] ?? LobeOpenAI;
 
     return new providerAI(params);
+  }
+
+  /**
+   * Async provider initialization backed by dynamic per-provider loaders.
+   */
+  static async initializeWithProviderAsync(
+    provider: string,
+    params: Parameters<typeof ModelRuntime.initializeWithProvider>[1],
+    hooks?: ModelRuntimeHooks,
+  ) {
+    return new ModelRuntime(await ModelRuntime.createProviderRuntimeAsync(provider, params), hooks);
+  }
+
+  /**
+   * Construct a provider runtime asynchronously without eagerly importing all provider modules.
+   */
+  static async createProviderRuntimeAsync(
+    provider: string,
+    params: Parameters<typeof ModelRuntime.initializeWithProvider>[1],
+  ): Promise<LobeRuntimeAI> {
+    const ProviderAI = await loadProviderRuntime(provider);
+
+    return new ProviderAI(params);
   }
 }

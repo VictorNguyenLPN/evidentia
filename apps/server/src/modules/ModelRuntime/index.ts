@@ -475,6 +475,23 @@ const buildVertexOptions = (
   return options;
 };
 
+const validateAndBuildGuardEndpoints = (provider: string, payload: ClientSecretPayload) => {
+  const runtimeProvider = payload.runtimeProvider ?? provider;
+
+  if (payload.baseURL && !AiProviderBaseURLSchema.safeParse(payload.baseURL).success) {
+    throw AgentRuntimeError.createError(ChatErrorType.BadRequest, {
+      message: 'Invalid provider baseURL',
+    });
+  }
+
+  const userEndpoints =
+    runtimeProvider === ModelProvider.LobeHub
+      ? []
+      : [payload.baseURL, payload.cloudflareBaseURLOrAccountID];
+
+  return { runtimeProvider, userEndpoints };
+};
+
 /**
  * Initializes the agent runtime with the user payload in backend
  * @param provider - The provider name.
@@ -488,29 +505,7 @@ export const initModelRuntimeWithUserPayload = (
   params: any = {},
   hooks?: ModelRuntimeHooks,
 ) => {
-  const runtimeProvider = payload.runtimeProvider ?? provider;
-
-  /**
-   * User-configured endpoints can come from older clients or persisted rows that predate
-   * input validation. Reject them before an SDK appends a request path and throws an
-   * unclassified ERR_INVALID_URL, which would otherwise surface as a server-side 500.
-   */
-  if (payload.baseURL && !AiProviderBaseURLSchema.safeParse(payload.baseURL).success) {
-    throw AgentRuntimeError.createError(ChatErrorType.BadRequest, {
-      message: 'Invalid provider baseURL',
-    });
-  }
-
-  /**
-   * Endpoints in the payload are user-supplied (keyVaults or the client), so
-   * requests to them are SSRF-guarded. Env-configured `*_PROXY_URL` endpoints
-   * are operator-trusted and stay unguarded. The LobeHub provider is
-   * platform-owned and routes through server config only.
-   */
-  const userEndpoints =
-    runtimeProvider === ModelProvider.LobeHub
-      ? []
-      : [payload.baseURL, payload.cloudflareBaseURLOrAccountID];
+  const { runtimeProvider, userEndpoints } = validateAndBuildGuardEndpoints(provider, payload);
 
   const runtime = createUserEndpointGuardedRuntime({
     create: () =>
@@ -522,6 +517,48 @@ export const initModelRuntimeWithUserPayload = (
             ...getParamsFromPayload(provider, payload),
             ...params,
           }),
+    endpoints: userEndpoints,
+    provider,
+  });
+
+  return new ModelRuntime(runtime, hooks);
+};
+
+/**
+ * Async variant that resolves the provider runtime module dynamically before constructing the guarded instance.
+ */
+export const initModelRuntimeWithUserPayloadAsync = async (
+  provider: string,
+  payload: ClientSecretPayload,
+  params: any = {},
+  hooks?: ModelRuntimeHooks,
+) => {
+  const { runtimeProvider, userEndpoints } = validateAndBuildGuardEndpoints(provider, payload);
+
+  if (runtimeProvider === ModelProvider.VertexAI) {
+    const vertexOptions = buildVertexOptions(
+      payload,
+      params,
+      canUseServerProviderConfig(provider, payload),
+    );
+    const { LobeVertexAI: VertexAI } = await import('@lobechat/model-runtime/vertexai');
+    const runtime = createUserEndpointGuardedRuntime({
+      create: () => VertexAI.initFromVertexAI(vertexOptions),
+      endpoints: userEndpoints,
+      provider,
+    });
+
+    return new ModelRuntime(runtime, hooks);
+  }
+
+  const runtimeParams = {
+    ...getParamsFromPayload(provider, payload),
+    ...params,
+  };
+  const { loadProviderRuntime } = await import('@lobechat/model-runtime');
+  const ProviderAI = await loadProviderRuntime(runtimeProvider);
+  const runtime = createUserEndpointGuardedRuntime({
+    create: () => new ProviderAI(runtimeParams),
     endpoints: userEndpoints,
     provider,
   });
@@ -600,8 +637,8 @@ export const initModelRuntimeFromDB = async (
   const tracingHooks = createLLMGenerationTracingHook(userId, provider, workspaceId);
   const hooks = mergeModelRuntimeHooks(businessHooks, tracingHooks);
 
-  // 6. Initialize ModelRuntime with the payload and hooks
-  return initModelRuntimeWithUserPayload(provider, payload, { userId, workspaceId }, hooks);
+  // 6. Initialize ModelRuntime with the payload and hooks using the lazy provider loader
+  return initModelRuntimeWithUserPayloadAsync(provider, payload, { userId, workspaceId }, hooks);
 };
 
 /**
