@@ -1,6 +1,5 @@
 import { ENABLE_TOOL_CHANNEL_SETTINGS } from '@lobechat/business-const';
 import { isDesktop } from '@lobechat/const';
-import { Avatar } from '@lobehub/ui';
 import {
   AppWindowIcon,
   BellIcon,
@@ -28,6 +27,7 @@ import {
   TagIcon,
   TerminalSquare,
   Trash2,
+  UserCircle,
   WebhookIcon,
   Wrench,
   ZapIcon,
@@ -36,9 +36,6 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useCodingPlansTab } from '@/business/client/hooks/useCodingPlansTab';
-import { type SettingsScope } from '@/features/SettingsSwitch/settingsScope';
-import { useElectronStore } from '@/store/electron';
-import { electronSyncSelectors } from '@/store/electron/selectors';
 import { SettingsTabs } from '@/store/global/initialState';
 import {
   featureFlagsSelectors,
@@ -47,7 +44,6 @@ import {
 } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { labPreferSelectors } from '@/store/user/selectors';
-import { userProfileSelectors } from '@/store/user/slices/auth/selectors';
 
 export enum SettingsGroupKey {
   Account = 'account',
@@ -70,8 +66,6 @@ export interface CategoryItem {
 export interface CategoryGroup {
   items: CategoryItem[];
   key: SettingsGroupKey;
-  /** Account settings follow the user; space settings belong to the personal space. */
-  scope: SettingsScope;
   title: string;
 }
 
@@ -82,37 +76,23 @@ export const useCategory = () => {
   const { t: tSubscription } = useTranslation('subscription');
   const mobile = useServerConfigStore((s) => s.isMobile);
   const { hideDocs, showApiKeyManage, showProvider } = useServerConfigStore(featureFlagsSelectors);
-  const [avatar, username] = useUserStore((s) => [
-    userProfileSelectors.userAvatar(s),
-    userProfileSelectors.nickName(s),
-  ]);
-  const remoteServerUrl = useElectronStore(electronSyncSelectors.remoteServerUrl);
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
   const enableWebhook = useServerConfigStore(serverConfigSelectors.enableWebhook);
   // Advanced holds gateway mode and desktop diagnostics; on the web without
   // gateway mode it would be an empty page.
   const enableGatewayMode = useServerConfigStore(serverConfigSelectors.enableGatewayMode);
   const showAdvanced = isDesktop || enableGatewayMode;
-
-  const avatarUrl = useMemo(() => {
-    if (!avatar) return undefined;
-    if (isDesktop && avatar.startsWith('/') && remoteServerUrl) {
-      return remoteServerUrl + avatar;
-    }
-    return avatar;
-  }, [avatar, remoteServerUrl]);
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
   const codingPlansTab = useCodingPlansTab();
   const categoryGroups: CategoryGroup[] = useMemo(() => {
     const groups: CategoryGroup[] = [];
 
-    // ── Account settings: who the user is and how the app behaves for them,
-    // the same in every space.
+    // General settings: who the user is and how the app behaves for them.
     const accountItems: CategoryItem[] = [
       {
-        icon: avatarUrl ? <Avatar avatar={avatarUrl} shape={'square'} size={26} /> : undefined,
+        icon: UserCircle,
         key: SettingsTabs.Profile,
-        label: username || tAuth('tab.profile'),
+        label: t('group.profile'),
       },
       {
         icon: PaletteIcon,
@@ -149,54 +129,9 @@ export const useCategory = () => {
     groups.push({
       items: accountItems,
       key: SettingsGroupKey.Account,
-      scope: 'account',
-      title: t('group.profile'),
+      title: t('group.common'),
     });
 
-    // Machine and app preferences — low-frequency, so the sidebar starts it
-    // collapsed.
-    const systemItems: CategoryItem[] = [
-      isDesktop && {
-        icon: EthernetPort,
-        key: SettingsTabs.Proxy,
-        label: t('tab.proxy'),
-      },
-      isDesktop && {
-        icon: TerminalSquare,
-        key: SettingsTabs.SystemTools,
-        label: t('tab.systemTools'),
-      },
-      showAdvanced && {
-        icon: EllipsisIcon,
-        key: SettingsTabs.Advanced,
-        label: t('tab.advanced'),
-      },
-      enableOAuthApps && {
-        icon: AppWindowIcon,
-        key: SettingsTabs.OAuthApps,
-        label: tAuth('tab.oauthApps'),
-      },
-      {
-        icon: FlaskConical,
-        key: SettingsTabs.Labs,
-        label: tLabs('title'),
-      },
-      !hideDocs && {
-        icon: Info,
-        key: SettingsTabs.About,
-        label: t('tab.about'),
-      },
-    ].filter(Boolean) as CategoryItem[];
-
-    groups.push({
-      items: systemItems,
-      key: SettingsGroupKey.System,
-      scope: 'account',
-      title: t('group.systemDeveloper'),
-    });
-
-    // ── Personal space settings: what the personal space owns and spends.
-    // Workspaces keep their own copy under `/:workspaceSlug/settings/*`.
     if (enableBusinessFeatures) {
       const subscriptionItems: CategoryItem[] = [
         { icon: Map, key: SettingsTabs.Plans, label: tSubscription('tab.plans') },
@@ -212,7 +147,6 @@ export const useCategory = () => {
       groups.push({
         items: subscriptionItems,
         key: SettingsGroupKey.Subscription,
-        scope: 'space',
         title: t('group.subscription'),
       });
     }
@@ -246,7 +180,6 @@ export const useCategory = () => {
     groups.push({
       items: agentItems,
       key: SettingsGroupKey.Agent,
-      scope: 'space',
       title: t('group.aiConfig'),
     });
 
@@ -283,7 +216,6 @@ export const useCategory = () => {
     groups.push({
       items: resourceItems,
       key: SettingsGroupKey.Resource,
-      scope: 'space',
       title: t('group.resource'),
     });
 
@@ -309,7 +241,6 @@ export const useCategory = () => {
       groups.push({
         items: connectionItems,
         key: SettingsGroupKey.Connection,
-        scope: 'space',
         title: t('group.connection'),
       });
 
@@ -341,8 +272,48 @@ export const useCategory = () => {
     groups.push({
       items: dataItems,
       key: SettingsGroupKey.Data,
-      scope: 'space',
       title: t('group.data'),
+    });
+
+    // Machine and app preferences — low-frequency, so the sidebar starts it
+    // collapsed at the bottom.
+    const systemItems: CategoryItem[] = [
+      isDesktop && {
+        icon: EthernetPort,
+        key: SettingsTabs.Proxy,
+        label: t('tab.proxy'),
+      },
+      isDesktop && {
+        icon: TerminalSquare,
+        key: SettingsTabs.SystemTools,
+        label: t('tab.systemTools'),
+      },
+      showAdvanced && {
+        icon: EllipsisIcon,
+        key: SettingsTabs.Advanced,
+        label: t('tab.advanced'),
+      },
+      enableOAuthApps && {
+        icon: AppWindowIcon,
+        key: SettingsTabs.OAuthApps,
+        label: tAuth('tab.oauthApps'),
+      },
+      {
+        icon: FlaskConical,
+        key: SettingsTabs.Labs,
+        label: tLabs('title'),
+      },
+      !hideDocs && {
+        icon: Info,
+        key: SettingsTabs.About,
+        label: t('tab.about'),
+      },
+    ].filter(Boolean) as CategoryItem[];
+
+    groups.push({
+      items: systemItems,
+      key: SettingsGroupKey.System,
+      title: t('group.systemDeveloper'),
     });
 
     return groups;
@@ -360,8 +331,6 @@ export const useCategory = () => {
     enableOAuthApps,
     enableWebhook,
     showAdvanced,
-    avatarUrl,
-    username,
   ]);
 
   return categoryGroups;

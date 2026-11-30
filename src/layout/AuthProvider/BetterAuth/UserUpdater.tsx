@@ -36,7 +36,7 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
     if (showRecovery) {
       setRecoveryVisible(true);
       /** Reveal recovery without claiming the application underneath has painted. */
-      removeStaticLoadingScreen();
+      removeStaticLoadingScreen({ force: true });
     } else {
       setRecoveryVisible(false);
     }

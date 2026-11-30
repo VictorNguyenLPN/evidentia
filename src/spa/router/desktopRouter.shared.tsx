@@ -1,7 +1,7 @@
 'use client';
 
 import { Download, HomeIcon, Image, Music, Settings, Video } from 'lucide-react';
-import { createElement, type ReactElement } from 'react';
+import { createElement, type ReactElement, type ReactNode } from 'react';
 import type { RouteObject } from 'react-router';
 
 import {
@@ -586,6 +586,8 @@ export interface SharedDesktopRouteOptions {
   mainAreaChildren: RouteObject[];
   /** Runtime-only routes, such as Web `/verify-im` or Electron `/desktop-onboarding`. */
   platformRoutes?: RouteObject[];
+  /** Optional Suspense fallback for the `/` root layout (Web holds `#loading-screen`). */
+  rootFallback?: ReactNode;
 }
 
 /**
@@ -595,6 +597,7 @@ export interface SharedDesktopRouteOptions {
 export const createSharedDesktopRoutes = ({
   mainAreaChildren,
   platformRoutes = [],
+  rootFallback,
 }: SharedDesktopRouteOptions): RouteObject[] => [
   {
     children: withSegmentFallback(mainAreaChildren),
@@ -602,7 +605,7 @@ export const createSharedDesktopRoutes = ({
     // before this chunk resolves. Falling back to the same skeleton keeps the
     // handoff invisible instead of flashing the brand logo a second time.
     element: dynamicLayout(() => import('@/routes/(main)/_layout'), 'Desktop > Main > Layout', {
-      fallback: <AppShellSkeleton id={APP_SHELL_FALLBACK_ID} />,
+      fallback: rootFallback ?? <AppShellSkeleton id={APP_SHELL_FALLBACK_ID} />,
     }),
     errorElement: <ErrorBoundary />,
     path: '/',

@@ -35,6 +35,7 @@ import AppShellSkeleton from '@/spa/BootShell/AppShellSkeleton';
 import { LegacyCommunityRedirect, LegacyPathRedirect } from '@/spa/router/legacyPathRedirect';
 import { createTabRouter } from '@/spa/router/tabRouter';
 import { resolveRouteSkeleton } from '@/spa/router/useRouteSkeleton';
+import StaticLoadingHold from '@/spa/StaticLoadingHold';
 
 import {
   createMainAreaChildren as createWebMainAreaChildren,
@@ -451,14 +452,18 @@ describe('desktop router shared definition', () => {
     expect(electronPaths).toContain('/desktop-onboarding');
   });
 
-  it.each([
-    ['Web', webDesktopRoutes],
-    ['Electron', electronDesktopRoutes],
-  ])('%s hands the boot shell over to the same skeleton, not the brand logo', (_, routes) => {
-    const root = routes.find((route) => route.path === '/');
+  it('Electron hands the boot shell over to the same skeleton, not the brand logo', () => {
+    const root = electronDesktopRoutes.find((route) => route.path === '/');
     const { fallback } = (root?.element as ReactElement<{ fallback: ReactElement }>).props;
 
     expect(fallback.type).toBe(AppShellSkeleton);
+  });
+
+  it('Web holds the static loading screen instead of swapping to a second boot shell', () => {
+    const root = webDesktopRoutes.find((route) => route.path === '/');
+    const { fallback } = (root?.element as ReactElement<{ fallback: ReactElement }>).props;
+
+    expect(fallback.type).toBe(StaticLoadingHold);
   });
 
   // `dynamicElement` / `dynamicLayout` wrap each route element in their own

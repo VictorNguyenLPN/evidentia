@@ -435,7 +435,7 @@ export default {
   'layoutInitializing': 'Loading layout...',
   'legal': 'Legal Disclaimer',
   'loading': 'Loading...',
-  'bootLoadingHint': 'Setting the stage…',
+  'bootLoadingHint': 'Setting the stage...',
   'mail.business': 'Business Cooperation',
   'mail.support': 'Email Support',
   'deleteHistoryMigrating':

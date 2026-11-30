@@ -1,4 +1,5 @@
 import { cleanup, renderHook } from '@testing-library/react';
+import { UserCircle } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -65,7 +66,7 @@ afterEach(() => {
 });
 
 describe('settings useCategory', () => {
-  it('splits business groups into the account set and the personal space set', () => {
+  it('orders unified settings groups with System at the bottom', () => {
     const { result } = renderHook(() => useCategory(), {
       wrapper: createWrapper(true, true),
     });
@@ -73,14 +74,22 @@ describe('settings useCategory', () => {
     const groupKeys = (key: SettingsGroupKey) =>
       result.current.find((group) => group.key === key)?.items.map((item) => item.key);
 
-    expect(result.current.map((group) => [group.key, group.scope])).toEqual([
-      [SettingsGroupKey.Account, 'account'],
-      [SettingsGroupKey.System, 'account'],
-      [SettingsGroupKey.Subscription, 'space'],
-      [SettingsGroupKey.Agent, 'space'],
-      [SettingsGroupKey.Resource, 'space'],
-      [SettingsGroupKey.Data, 'space'],
+    expect(result.current.map((group) => group.key)).toEqual([
+      SettingsGroupKey.Account,
+      SettingsGroupKey.Subscription,
+      SettingsGroupKey.Agent,
+      SettingsGroupKey.Resource,
+      SettingsGroupKey.Data,
+      SettingsGroupKey.System,
     ]);
+
+    const accountGroup = result.current.find((group) => group.key === SettingsGroupKey.Account);
+    expect(accountGroup?.title).toBe('group.common');
+    expect(accountGroup?.items.find((item) => item.key === SettingsTabs.Profile)).toEqual({
+      icon: UserCircle,
+      key: SettingsTabs.Profile,
+      label: 'group.profile',
+    });
 
     // Account settings follow the user across spaces.
     expect(groupKeys(SettingsGroupKey.Account)).toEqual([
