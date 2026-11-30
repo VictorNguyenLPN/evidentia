@@ -1,6 +1,6 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_DESCRIPTION, BRANDING_NAME } from '@lobechat/business-const';
 import { TITLE_BAR_HEIGHT } from '@lobechat/desktop-bridge';
 import {
   // oxlint-disable-next-line stylex-migration/no-emotion-styles -- StyleX cannot target the shell from a body :has() condition without a universal selector
@@ -55,6 +55,12 @@ const fadeIn = stylex.keyframes({
   to: { opacity: 1 },
 });
 
+const loadingPulse = stylex.keyframes({
+  '0%': { opacity: 0.55 },
+  '50%': { opacity: 1 },
+  '100%': { opacity: 0.55 },
+});
+
 const styles = stylex.create({
   contentBrand: {
     pointerEvents: 'none',
@@ -63,16 +69,19 @@ const styles = stylex.create({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    color: cssVar.colorTextQuaternary,
+    color: cssVar.colorText,
   },
   // Floated rather than stacked in flow: a caption that joins the column would
   // push the brand mark off the center it shares with the app that replaces it.
   hint: {
     position: 'absolute',
-    insetBlockStart: 'calc(100% + 8px)',
+    insetBlockStart: 'calc(100% + 12px)',
     insetInlineStart: '50%',
     transform: 'translateX(-50%)',
-    fontSize: '13px',
+    color: cssVar.colorTextDescription,
+    fontSize: '12px',
+    fontWeight: 400,
+    lineHeight: 1.4,
     whiteSpace: 'nowrap',
   },
   hintEnter: {
@@ -90,7 +99,25 @@ const styles = stylex.create({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: '4px',
+    gap: '6px',
+    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    textAlign: 'center',
+    animationName: { 'default': loadingPulse, '@media (prefers-reduced-motion: reduce)': 'none' },
+    animationDuration: { 'default': '1.8s', '@media (prefers-reduced-motion: reduce)': '0s' },
+    animationTimingFunction: 'ease-in-out',
+    animationIterationCount: {
+      'default': 'infinite',
+      '@media (prefers-reduced-motion: reduce)': 1,
+    },
+  },
+  brandDesc: {
+    color: cssVar.colorTextSecondary,
+    fontSize: '13px',
+    fontWeight: 500,
+    letterSpacing: '0.02em',
+    lineHeight: 1.4,
+    textAlign: 'center',
+    userSelect: 'none',
   },
   brandName: {
     fontSize: '28px',
@@ -146,6 +173,7 @@ const AppShellSkeleton = memo<AppShellSkeletonProps>(({ id }) => {
     <div {...stylex.props(styles.contentBrand)}>
       <div {...stylex.props(styles.brand)}>
         <span {...stylex.props(styles.brandName)}>{BRANDING_NAME}</span>
+        <span {...stylex.props(styles.brandDesc)}>{BRANDING_DESCRIPTION}</span>
         {hint && <LoadingHint enter={hint === 'enter'} />}
       </div>
     </div>

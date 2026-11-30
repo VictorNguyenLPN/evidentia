@@ -44,11 +44,20 @@
         letter-spacing: 0.2em;
         line-height: 1.2;
       }
+      #loading-brand-desc {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        color: #595959;
+        line-height: 1.4;
+        text-align: center;
+      }
       #loading-powered-by {
         font-size: 12px;
         font-weight: 400;
         color: #8c8c8c;
         line-height: 1.4;
+        margin-top: 6px;
       }
       @media (prefers-reduced-motion: reduce) {
         #loading-brand {
@@ -57,6 +66,9 @@
       }
       html[data-theme='dark'] #loading-brand {
         color: #f0f0f0;
+      }
+      html[data-theme='dark'] #loading-brand-desc {
+        color: #a6a6a6;
       }
     </style>
     <script>
@@ -138,6 +150,7 @@
     <div id="loading-screen">
       <div id="loading-brand" aria-label="Loading" role="status">
         <span id="loading-brand-name">Evidentia</span>
+        <span id="loading-brand-desc">Agentic AI for the Legal Domain · CS Capstone Project</span>
         <span id="loading-powered-by">Powered by LobeHub</span>
       </div>
     </div>
