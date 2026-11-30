@@ -20,7 +20,20 @@ afterEach(() => {
 
 describe('email support helpers', () => {
   it('omits support and Discord links when branding contact fields are empty', async () => {
-    const { EMAIL_SUPPORT_ADDRESS, getEmailSupportHtml, getEmailSupportText } = await loadSupport();
+    const { EMAIL_SUPPORT_ADDRESS, getEmailSupportHtml, getEmailSupportText } = await loadSupport({
+      BRANDING_EMAIL: {
+        business: '',
+        replyTo: undefined,
+        support: '',
+      },
+      SOCIAL_URL: {
+        discord: '',
+        github: '',
+        medium: '',
+        x: '',
+        youtube: '',
+      },
+    });
 
     expect(EMAIL_SUPPORT_ADDRESS).toBe('');
     expect(getEmailSupportHtml()).toBe('');
