@@ -33,11 +33,11 @@ describe('isOfficialCloudServer', () => {
 });
 
 describe('GitHub links', () => {
-  it('point to the lobehub repository', () => {
-    expect(GITHUB).toBe('https://github.com/lobehub/lobehub');
-    expect(GITHUB_ISSUES).toBe('https://github.com/lobehub/lobehub/issues/new/choose');
-    expect(FEEDBACK).toBe('https://github.com/lobehub/lobehub/issues/new/choose');
-    expect(RELEASES_URL).toBe('https://github.com/lobehub/lobehub/releases');
+  it('leaves external repository links empty when unconfigured', () => {
+    expect(GITHUB).toBe('');
+    expect(GITHUB_ISSUES).toBe('');
+    expect(FEEDBACK).toBe('');
+    expect(RELEASES_URL).toBe('');
   });
 });
 

@@ -1,3 +1,4 @@
+import type * as BusinessConst from '@lobechat/business-const';
 import type * as LobechatConst from '@lobechat/const';
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -28,7 +29,10 @@ interface RenderFooterOptions {
   bugReportItem?: unknown;
   bugReportLab?: boolean;
   desktop?: boolean;
+  discordUrl?: string;
+  docsUrl?: string;
   enableBusinessFeatures?: boolean;
+  githubUrl?: string;
   hideGitHub?: boolean;
   homeSidebar?: boolean;
 }
@@ -41,7 +45,10 @@ const renderFooter = async ({
   bugReportItem = null,
   bugReportLab = false,
   desktop = false,
+  discordUrl = 'https://discord.gg/example',
+  docsUrl = 'https://example.com/docs',
   enableBusinessFeatures = false,
+  githubUrl = 'https://github.com/example/repo',
   homeSidebar = false,
   hideGitHub = true,
 }: RenderFooterOptions = {}) => {
@@ -62,6 +69,26 @@ const renderFooter = async ({
     settings: { general: {} },
   };
 
+  vi.doMock('@lobechat/business-const', async (importOriginal) => {
+    const actual = (await importOriginal()) as typeof BusinessConst;
+
+    return {
+      ...actual,
+      SOCIAL_URL: {
+        ...actual.SOCIAL_URL,
+        discord: discordUrl,
+      },
+    };
+  });
+  vi.doMock('@/const/url', async (importOriginal) => {
+    const actual = await importOriginal<Record<string, unknown>>();
+
+    return {
+      ...actual,
+      DOCUMENTS_REFER_URL: docsUrl,
+      GITHUB: githubUrl,
+    };
+  });
   vi.doMock('@lobechat/const', async (importOriginal) => {
     const actual = (await importOriginal()) as typeof LobechatConst;
 
@@ -159,6 +186,8 @@ const renderFooter = async ({
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.doUnmock('@lobechat/business-const');
+  vi.doUnmock('@/const/url');
   vi.doUnmock('@lobechat/const');
   vi.doUnmock('@/libs/analytics/client');
   vi.doUnmock('@/components/ChangelogModal');
@@ -322,5 +351,17 @@ describe('Footer help menu tracking', () => {
       'Discord',
       'GitHub',
     ]);
+  }, 20000);
+
+  it('omits Docs, Discord, and GitHub entries when external URLs are empty', async () => {
+    const user = userEvent.setup();
+    await renderFooter({ discordUrl: '', docsUrl: '', githubUrl: '', hideGitHub: false });
+
+    await user.click(screen.getByRole('button', { name: 'Help' }));
+    await screen.findByText('Feedback');
+
+    expect(screen.queryByText('Docs')).not.toBeInTheDocument();
+    expect(screen.queryByText('Discord')).not.toBeInTheDocument();
+    expect(screen.queryByText('GitHub')).not.toBeInTheDocument();
   }, 20000);
 });

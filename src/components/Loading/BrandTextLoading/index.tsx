@@ -3,9 +3,9 @@ import { createStaticStyles } from '@lobehub/ui';
 import { BrandLoading, LobeHubText } from '@lobehub/ui/brand';
 import * as stylex from '@stylexjs/stylex';
 
+import { ProductLogo } from '@/components/Branding';
+import BrandWatermark from '@/components/BrandWatermark';
 import { isCustomBranding } from '@/const/version';
-
-import CircleLoading from '../CircleLoading';
 
 const fallback = createStaticStyles(({ css }) => ({
   brand: css`
@@ -94,7 +94,14 @@ const BrandTextLoading = ({ debugId }: BrandTextLoadingProps) => {
   if (isCustomBranding)
     return (
       <div className={fallback.container}>
-        <CircleLoading />
+        <div
+          aria-label="Loading"
+          role="status"
+          style={{ alignItems: 'center', display: 'flex', flexDirection: 'column', gap: 6 }}
+        >
+          <ProductLogo size={40} type={'text'} />
+          <BrandWatermark />
+        </div>
       </div>
     );
 

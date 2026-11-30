@@ -80,22 +80,27 @@ const TraceIdError = memo<TraceIdErrorProps>(
         }
         desc={
           <span>
-            {t(showRetry ? 'unknownError.desc' : 'unknownError.sharedDesc')}{' '}
-            <a
-              href={SOCIAL_URL.discord}
-              rel="noopener noreferrer"
-              target="_blank"
-              style={{
-                alignItems: 'center',
-                color: '#5865F2',
-                display: 'inline-flex',
-                gap: 2,
-                verticalAlign: 'middle',
-              }}
-            >
-              <Icon icon={DiscordIcon} size={14} />
-              Discord
-            </a>
+            {t(showRetry ? 'unknownError.desc' : 'unknownError.sharedDesc')}
+            {SOCIAL_URL.discord && (
+              <>
+                {' '}
+                <a
+                  href={SOCIAL_URL.discord}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  style={{
+                    alignItems: 'center',
+                    color: '#5865F2',
+                    display: 'inline-flex',
+                    gap: 2,
+                    verticalAlign: 'middle',
+                  }}
+                >
+                  <Icon icon={DiscordIcon} size={14} />
+                  Discord
+                </a>
+              </>
+            )}
             {traceId && (
               <>
                 {' · '}

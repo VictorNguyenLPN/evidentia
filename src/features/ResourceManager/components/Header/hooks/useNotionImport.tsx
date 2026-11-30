@@ -32,7 +32,9 @@ const useNotionImport = ({
   const handleOpenNotionGuide = useCallback(() => {
     createGuideModal({
       cancelText: t('header.actions.notionGuide.cancel'),
-      cover: <GuideVideo height={269} src={FILE_URL.importFromNotionGuide} width={358} />,
+      cover: FILE_URL.importFromNotionGuide ? (
+        <GuideVideo height={269} src={FILE_URL.importFromNotionGuide} width={358} />
+      ) : null,
       desc: t('header.actions.notionGuide.desc'),
       okText: t('header.actions.notionGuide.ok'),
       onOk: () => {
