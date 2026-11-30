@@ -3,7 +3,7 @@
 import { ConfigProvider, ThemeScope } from '@lobehub/ui';
 import * as m from 'motion/react-m';
 import { type ComponentType, type ReactElement, type ReactNode } from 'react';
-import { lazy, memo, Suspense } from 'react';
+import { lazy, memo, Suspense, useLayoutEffect } from 'react';
 import type { RouteObject } from 'react-router';
 import { Navigate, Outlet, useRouteError } from 'react-router';
 
@@ -13,6 +13,7 @@ import Loading from '@/components/Loading/BrandTextLoading';
 import { useIsDark } from '@/hooks/useIsDark';
 import SPAGlobalProvider from '@/layout/SPAGlobalProvider';
 import AppLayer from '@/spa/AppLayer';
+import { removeStaticLoadingScreen } from '@/spa/loadingScreen';
 import { registerRoutePreloadLoader } from '@/spa/router/routePreloadRegistry';
 import { createSPABrowserRouter } from '@/spa/runtime';
 import { isChunkLoadError, notifyChunkError } from '@/utils/chunkError';
@@ -146,6 +147,10 @@ export const ErrorBoundary = ({ resetPath }: ErrorBoundaryProps) => {
   const error = useRouteError() as Error;
   const isDark = useIsDark();
   const appearance = isDark ? 'dark' : 'light';
+
+  useLayoutEffect(() => {
+    removeStaticLoadingScreen({ force: true });
+  }, []);
 
   if (typeof window !== 'undefined' && isChunkLoadError(error)) {
     notifyChunkError(error);

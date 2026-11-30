@@ -3,6 +3,7 @@
 import type { RouteObject } from 'react-router';
 
 import { acceptanceRouteMeta } from '@/features/Acceptance/routeMeta';
+import StaticLoadingHold from '@/spa/StaticLoadingHold';
 import { dynamicElement, dynamicLayout, ErrorBoundary } from '@/utils/router';
 
 import { createMainAreaRouteFactory, createSharedDesktopRoutes } from './desktopRouter.shared';
@@ -82,4 +83,5 @@ const webOnlyRoutes: RouteObject[] = [
 export const desktopRoutes: RouteObject[] = createSharedDesktopRoutes({
   mainAreaChildren: createMainAreaChildren(),
   platformRoutes: webOnlyRoutes,
+  rootFallback: <StaticLoadingHold />,
 });

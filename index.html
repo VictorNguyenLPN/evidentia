@@ -25,6 +25,9 @@
         background: inherit;
         gap: 12px;
       }
+      body:has([role='dialog'][data-open]) #loading-screen {
+        visibility: hidden;
+      }
       @keyframes loading-pulse {
         0%, 100% { opacity: 0.55; }
         50% { opacity: 1; }
