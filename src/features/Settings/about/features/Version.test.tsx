@@ -94,4 +94,23 @@ describe('About › Version update action (desktop)', () => {
     expect(autoUpdateService.installNow).toHaveBeenCalledTimes(1);
     expect(rendererOtaService.applyNow).not.toHaveBeenCalled();
   });
+
+  it('renders v1.0.0 inline and the inherited upstream LobeHub note', async () => {
+    setup({ stage: 'latest' }, coreStatus());
+
+    await screen.findByRole('button', { name: 'alreadyUpToDate' });
+
+    expect(screen.getByText('v1.0.0')).toBeInTheDocument();
+    expect(screen.queryByText('v2.3.6')).toBeNull();
+    expect(
+      screen.getByText(
+        /AI Agentic System for Legal Domain · CS Capstone Project · Based on LobeHub v2\.3\.6/,
+      ),
+    ).toBeInTheDocument();
+    const commitLink = screen.getByRole('link', { name: '1a91862756' });
+    expect(commitLink).toHaveAttribute(
+      'href',
+      'https://github.com/lobehub/lobehub/commit/1a918627564baeb4a349228acc877e36059fbc4d',
+    );
+  });
 });

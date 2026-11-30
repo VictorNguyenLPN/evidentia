@@ -27,7 +27,6 @@ import {
   toggleDevDockUnlocked,
 } from '@/utils/devDockUnlock';
 
-import { APP_VERSION } from './appVersion';
 import { formatOtaVersionLabel, getDisplayedOtaVersion } from './otaVersion';
 
 const OtaVersionTag = memo(() => {
@@ -52,7 +51,26 @@ const OtaVersionTag = memo(() => {
 
 OtaVersionTag.displayName = 'OtaVersionTag';
 
-const styles = stylex.create({ logo: { borderRadius: `calc(${cssVar.borderRadiusLG} * 2)` } });
+const EVIDENTIA_VERSION = '1.0.0';
+const UPSTREAM_VERSION = '2.3.6';
+const UPSTREAM_COMMIT = '1a918627564baeb4a349228acc877e36059fbc4d';
+const UPSTREAM_COMMIT_SHORT = UPSTREAM_COMMIT.slice(0, 10);
+const UPSTREAM_COMMIT_URL = `https://github.com/lobehub/lobehub/commit/${UPSTREAM_COMMIT}`;
+
+const styles = stylex.create({
+  legacyCommitLink: {
+    color: 'inherit',
+    fontFamily: cssVar.fontFamilyCode,
+    textDecoration: 'underline',
+    textUnderlineOffset: '2px',
+  },
+  legacyNote: {
+    color: cssVar.colorTextDescription,
+    fontSize: 12,
+    lineHeight: 1.4,
+  },
+  logo: { borderRadius: `calc(${cssVar.borderRadiusLG} * 2)` },
+});
 
 const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
   const hasNewVersion = useNewVersion();
@@ -235,7 +253,7 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
       justify={'space-between'}
       width={'100%'}
     >
-      <Flexbox horizontal align={'center'} flex={'none'} gap={16}>
+      <Flexbox horizontal align={'center'} flex={1} gap={16}>
         {ABOUT ? (
           <a href={ABOUT} rel="noreferrer" target="_blank">
             <Block
@@ -262,13 +280,13 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
           </Block>
         )}
         <Flexbox align={'flex-start'} gap={6}>
-          <div style={{ fontSize: 18, fontWeight: 'bolder' }}>{BRANDING_NAME}</div>
-          <Flexbox gap={6} horizontal={!mobile}>
+          <Flexbox horizontal align={'center'} gap={8} wrap={'wrap'}>
+            <div style={{ fontSize: 18, fontWeight: 'bolder' }}>{BRANDING_NAME}</div>
             <Tag
               style={{ cursor: devDockGestureEnabled ? 'pointer' : 'default' }}
               onClick={handleVersionClick}
             >
-              v{APP_VERSION}
+              v{EVIDENTIA_VERSION}
             </Tag>
 
             {isDesktop && <OtaVersionTag />}
@@ -296,6 +314,19 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
               </Tag>
             )}
           </Flexbox>
+          <div {...stylex.props(styles.legacyNote)}>
+            AI Agentic System for Legal Domain · CS Capstone Project · Based on LobeHub v
+            {UPSTREAM_VERSION} (commit{' '}
+            <a
+              {...stylex.props(styles.legacyCommitLink)}
+              href={UPSTREAM_COMMIT_URL}
+              rel="noreferrer"
+              target="_blank"
+            >
+              {UPSTREAM_COMMIT_SHORT}
+            </a>
+            )
+          </div>
         </Flexbox>
       </Flexbox>
       <Flexbox horizontal flex={mobile ? 1 : undefined} gap={8}>

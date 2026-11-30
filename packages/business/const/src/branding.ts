@@ -31,7 +31,7 @@ export const BRANDING_URL = {
 
 export const SOCIAL_URL = {
   discord: '',
-  github: '',
+  github: 'https://github.com/VictorNguyenLPN/evidentia',
   medium: '',
   x: '',
   youtube: '',
@@ -44,7 +44,7 @@ export const FILE_URL = {
 export const BRANDING_EMAIL = {
   business: '',
   replyTo: undefined,
-  support: '',
+  support: 'nqhuy.aie@gmail.com',
 };
 
 export const BRANDING_PROVIDER = 'lobehub';
