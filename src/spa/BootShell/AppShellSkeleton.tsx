@@ -1,5 +1,6 @@
 'use client';
 
+import { BRANDING_NAME } from '@lobechat/business-const';
 import { TITLE_BAR_HEIGHT } from '@lobechat/desktop-bridge';
 import {
   // oxlint-disable-next-line stylex-migration/no-emotion-styles -- StyleX cannot target the shell from a body :has() condition without a universal selector
@@ -11,8 +12,6 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useLayoutEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ProductLogo } from '@/components/Branding';
-import BrandWatermark from '@/components/BrandWatermark';
 import { retainSkeleton } from '@/components/Skeleton/skeletonHandover';
 import { isDesktop } from '@/const/version';
 import {
@@ -93,6 +92,13 @@ const styles = stylex.create({
     justifyContent: 'center',
     gap: '4px',
   },
+  brandName: {
+    fontSize: '28px',
+    fontWeight: 900,
+    letterSpacing: '0.2em',
+    lineHeight: 1.2,
+    userSelect: 'none',
+  },
   dragRegion: {
     pointerEvents: 'auto',
     flexShrink: 0,
@@ -139,8 +145,7 @@ const AppShellSkeleton = memo<AppShellSkeletonProps>(({ id }) => {
   const brand = (
     <div {...stylex.props(styles.contentBrand)}>
       <div {...stylex.props(styles.brand)}>
-        <ProductLogo size={40} type={'text'} />
-        <BrandWatermark />
+        <span {...stylex.props(styles.brandName)}>{BRANDING_NAME}</span>
         {hint && <LoadingHint enter={hint === 'enter'} />}
       </div>
     </div>

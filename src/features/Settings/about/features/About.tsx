@@ -14,7 +14,6 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BrandWatermark from '@/components/BrandWatermark';
 import { ABOUT, BLOG, mailTo, PRIVACY_URL, TERMS_URL } from '@/const/url';
 import { densityTokens } from '@/styles/density.stylex';
 
@@ -130,7 +129,9 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
           </>
         )}
         <Divider style={{ marginBlock: 0 }} />
-        <BrandWatermark />
+        <Flexbox flex={'none'} style={{ color: cssVar.colorTextDescription, fontSize: 12 }}>
+          {BRANDING_NAME}
+        </Flexbox>
       </Flexbox>
     </Form.Group>
   );

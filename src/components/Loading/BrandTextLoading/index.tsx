@@ -1,9 +1,9 @@
+import { BRANDING_NAME } from '@lobechat/business-const';
 // oxlint-disable-next-line stylex-migration/no-emotion-styles -- BrandLoading renders its svg without a slot
 import { createStaticStyles } from '@lobehub/ui';
 import { BrandLoading, LobeHubText } from '@lobehub/ui/brand';
 import * as stylex from '@stylexjs/stylex';
 
-import { ProductLogo } from '@/components/Branding';
 import BrandWatermark from '@/components/BrandWatermark';
 import { isCustomBranding } from '@/const/version';
 
@@ -76,6 +76,20 @@ const fallback = createStaticStyles(({ css }) => ({
 }));
 
 const stylesAtomic = stylex.create({
+  brandName: {
+    color: 'var(--brand-text-color)',
+    fontSize: '28px',
+    fontWeight: 900,
+    letterSpacing: '0.2em',
+    lineHeight: 1.2,
+    userSelect: 'none',
+  },
+  brandStack: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: '6px',
+  },
   debug: {
     display: 'flex',
     flexDirection: 'column',
@@ -94,12 +108,8 @@ const BrandTextLoading = ({ debugId }: BrandTextLoadingProps) => {
   if (isCustomBranding)
     return (
       <div className={fallback.container}>
-        <div
-          aria-label="Loading"
-          role="status"
-          style={{ alignItems: 'center', display: 'flex', flexDirection: 'column', gap: 6 }}
-        >
-          <ProductLogo size={40} type={'text'} />
+        <div aria-label="Loading" role="status" {...stylex.props(stylesAtomic.brandStack)}>
+          <span {...stylex.props(stylesAtomic.brandName)}>{BRANDING_NAME}</span>
           <BrandWatermark />
         </div>
       </div>
