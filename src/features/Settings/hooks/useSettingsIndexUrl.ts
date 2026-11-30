@@ -5,7 +5,7 @@ import { useCategory } from './useCategory';
 
 /**
  * Where `/settings` should land, or `undefined` until the server config has
- * loaded. The space set's first tab depends on server flags (billing, provider
+ * loaded. The first visible tab can depend on server flags (billing, provider
  * visibility); deciding before they arrive — e.g. a cold Electron load, where
  * the config is fetched rather than injected — would commit to a later tab.
  */

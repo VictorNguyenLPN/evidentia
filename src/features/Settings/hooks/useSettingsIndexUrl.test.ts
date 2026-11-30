@@ -20,12 +20,9 @@ describe('useSettingsIndexUrl', () => {
   // Cold Electron load: flags arrive after the first render, and Plans only
   // appears once they do. Redirecting on that first render would pick the
   // wrong tab for the whole load.
-  it('waits for the server config, then picks the first space tab it reveals', () => {
+  it('waits for the server config, then picks the first tab it reveals', () => {
     mocks.serverConfigInit = false;
-    mocks.groups = [
-      { items: [{ key: SettingsTabs.Profile }], scope: 'account' },
-      { items: [{ key: SettingsTabs.ServiceModel }], scope: 'space' },
-    ];
+    mocks.groups = [{ items: [{ key: SettingsTabs.ServiceModel }] }];
 
     const { rerender, result } = renderHook(() => useSettingsIndexUrl());
 
@@ -33,9 +30,8 @@ describe('useSettingsIndexUrl', () => {
 
     mocks.serverConfigInit = true;
     mocks.groups = [
-      { items: [{ key: SettingsTabs.Profile }], scope: 'account' },
-      { items: [{ key: SettingsTabs.Plans }], scope: 'space' },
-      { items: [{ key: SettingsTabs.ServiceModel }], scope: 'space' },
+      { items: [{ key: SettingsTabs.Plans }] },
+      { items: [{ key: SettingsTabs.ServiceModel }] },
     ];
     rerender();
 

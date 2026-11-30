@@ -1,51 +1,49 @@
 'use client';
 
 import { Accordion, Flexbox } from '@lobehub/ui';
-import { Fragment, memo, useMemo } from 'react';
+import { Fragment, memo, useCallback, useMemo } from 'react';
 import { Link } from 'react-router';
 
 import NavItem from '@/features/NavPanel/components/NavItem';
 import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
-import { SearchSection } from '@/features/SettingsSearch';
-import { useSettingsScopeTitle } from '@/features/SettingsSwitch/useSettingsScopeTitle';
+import { getTabUrl, SearchSection } from '@/features/SettingsSearch';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { SettingsTabs } from '@/store/global/initialState';
 import { isModifierClick } from '@/utils/navigation';
 
-import { SettingsGroupKey } from '../../hooks/useCategory';
+import { SettingsGroupKey, useCategory } from '../../hooks/useCategory';
 import { useExpandedSettingsGroups } from '../../hooks/useExpandedSettingsGroups';
-import { usePersonalSettingsScope } from '../../hooks/usePersonalSettingsScope';
 import { usePersonalSettingsSearchScope } from '../../hooks/useSettingsSearchScope';
 import MemorySubNav from '../../memory/MemorySubNav';
 
-const PERSONAL_SPACE = { kind: 'personal' } as const;
-
 const Body = memo(() => {
   const sectionTriggerStyle = useSectionTriggerStyle();
-  const { activeTab, categoryGroups, scopeGroups, tabUrl } = usePersonalSettingsScope();
-  const accountTitle = useSettingsScopeTitle('account', PERSONAL_SPACE);
-  const spaceTitle = useSettingsScopeTitle('space', PERSONAL_SPACE);
-  // Search covers both sets; each result names the set it lives in, and
-  // opening it switches the sidebar to that set.
-  const searchGroups = useMemo(
-    () =>
-      categoryGroups.map((group) => ({
-        ...group,
-        title: `${group.scope === 'account' ? accountTitle : spaceTitle} › ${group.title}`,
-      })),
-    [categoryGroups, accountTitle, spaceTitle],
-  );
-  const searchScope = usePersonalSettingsSearchScope(searchGroups);
+  const categoryGroups = useCategory();
+  const searchScope = usePersonalSettingsSearchScope(categoryGroups);
   const navigate = useWorkspaceAwareNavigate();
   const location = useActiveLocation();
+
+  // pathname is like /settings/profile or /settings/provider/xxx
+  const activeTab = useMemo(() => {
+    const pathParts = location.pathname.split('/');
+    if (pathParts.length >= 3 && pathParts[2]) return pathParts[2] as SettingsTabs;
+    return SettingsTabs.Profile;
+  }, [location.pathname]);
+
+  const tabUrl = useCallback(
+    (tab: SettingsTabs) =>
+      categoryGroups.flatMap((group) => group.items).find((item) => item.key === tab)?.href ??
+      getTabUrl(tab),
+    [categoryGroups],
+  );
 
   // Only Memory lists its sub-pages here; other tabs keep their row active on `:sub`.
   const activeSubSection =
     activeTab === SettingsTabs.Memory ? location.pathname.split('/')[3] : undefined;
 
   const { expandedGroups, onExpandedGroupsChange } = useExpandedSettingsGroups(
-    scopeGroups,
+    categoryGroups,
     activeTab,
     SettingsGroupKey.System,
   );
@@ -58,7 +56,7 @@ const Body = memo(() => {
           indicatorPlacement="inline"
           styles={{ trigger: sectionTriggerStyle }}
           value={expandedGroups}
-          items={scopeGroups.map((group) => ({
+          items={categoryGroups.map((group) => ({
             key: group.key,
             title: <SectionTitle>{group.title}</SectionTitle>,
             children: (

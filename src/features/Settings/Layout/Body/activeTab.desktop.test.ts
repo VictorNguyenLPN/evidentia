@@ -15,7 +15,7 @@ import { useElectronStore } from '@/store/electron';
 vi.mock('@/hooks/useActiveLocation', async () => await import('@/hooks/useActiveLocation.desktop'));
 
 vi.mock('../../hooks/useCategory', () => ({
-  SettingsGroupKey: { Account: 'account', General: 'general' },
+  SettingsGroupKey: { Account: 'account', Agent: 'agent', General: 'general', System: 'system' },
   useCategory: () => [
     {
       items: [
@@ -23,14 +23,18 @@ vi.mock('../../hooks/useCategory', () => ({
         { icon: () => null, key: 'appearance', label: 'Appearance' },
       ],
       key: 'account',
-      scope: 'account',
       title: 'Account',
+    },
+    {
+      items: [{ icon: () => null, key: 'provider', label: 'AI Provider' }],
+      key: 'agent',
+      title: 'Agent',
     },
   ],
 }));
 
 vi.mock('@/features/SettingsSearch', () => ({
-  getTabUrl: (tab: string) => `/settings/${tab}`,
+  getTabUrl: (tab: string) => (tab === 'provider' ? '/settings/provider/all' : `/settings/${tab}`),
   SearchSection: ({ children }: { children?: ReactNode }) => h('div', null, children),
 }));
 
@@ -57,21 +61,33 @@ afterEach(() => {
 });
 
 describe('settings sidebar active tab (desktop)', () => {
-  it('follows the active tab url via the electron store mirror', async () => {
+  it('renders both account and space groups together and follows active tab switches', async () => {
     useElectronStore.setState({
       activeTabId: 't1',
-      tabs: [tab('t1', '/settings/profile'), tab('t2', '/settings/appearance')],
+      tabs: [
+        tab('t1', '/settings/profile'),
+        tab('t2', '/settings/provider/all'),
+        tab('t3', '/settings/appearance'),
+      ],
     });
 
     const { default: Body } = await import('./index');
     render(h(Body));
 
     expect(activeStateOf('Profile')).toBe('true');
+    expect(activeStateOf('AI Provider')).toBe('false');
     expect(activeStateOf('Appearance')).toBe('false');
 
     act(() => useElectronStore.setState({ activeTabId: 't2' }));
 
     expect(activeStateOf('Profile')).toBe('false');
+    expect(activeStateOf('AI Provider')).toBe('true');
+    expect(activeStateOf('Appearance')).toBe('false');
+
+    act(() => useElectronStore.setState({ activeTabId: 't3' }));
+
+    expect(activeStateOf('Profile')).toBe('false');
+    expect(activeStateOf('AI Provider')).toBe('false');
     expect(activeStateOf('Appearance')).toBe('true');
   });
 });
