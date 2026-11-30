@@ -1,3 +1,5 @@
+import { BRANDING_NAME } from '@lobechat/business-const';
+
 /**
  * Social sharing for a public topic link.
  *
@@ -16,8 +18,8 @@ export type SocialPlatform = 'x' | 'weibo' | 'instagram' | 'wechat';
 
 export const SOCIAL_PLATFORMS: SocialPlatform[] = ['x', 'weibo', 'instagram', 'wechat'];
 
-/** Identifies LobeHub as the source on every channel. */
-export const SHARE_SIGNATURE = 'via LobeHub';
+/** Identifies the brand as the source on every channel. */
+export const SHARE_SIGNATURE = `via ${BRANDING_NAME}`;
 
 /**
  * X's own compose intent. The legacy `twitter.com/intent/tweet` adds a

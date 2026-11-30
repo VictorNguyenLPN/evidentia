@@ -11,7 +11,7 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ProductLogo } from '@/components/Branding';
-import { CHANGELOG_URL, DOWNLOAD_URL, MANUAL_UPGRADE_URL, OFFICIAL_SITE } from '@/const/url';
+import { ABOUT, CHANGELOG_URL, DOWNLOAD_URL, MANUAL_UPGRADE_URL } from '@/const/url';
 import { CURRENT_VERSION } from '@/const/version';
 import { applyCoreUpdate } from '@/features/Electron/updater/applyCoreUpdate';
 import { formatCoreVersion } from '@/features/Electron/updater/coreVersion';
@@ -124,7 +124,7 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
 
   const renderUpdateButton = () => {
     if (!isDesktop) {
-      if (hasNewVersion) {
+      if (hasNewVersion && MANUAL_UPGRADE_URL) {
         return (
           <a href={MANUAL_UPGRADE_URL} rel="noreferrer" style={{ flex: 1 }} target="_blank">
             <Button block={mobile} type={'primary'}>
@@ -203,11 +203,17 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
       // snap / tar.gz / a runtime-less AppImage cannot replace themselves, so the
       // only honest action is sending the user to a fresh build.
       case 'unsupported': {
-        return (
+        return DOWNLOAD_URL.default ? (
           <Tooltip title={t('updateUnsupported.desc')}>
             <a href={DOWNLOAD_URL.default} rel="noreferrer" style={{ flex: 1 }} target="_blank">
               <Button block={mobile}>{t('updateUnsupported.action')}</Button>
             </a>
+          </Tooltip>
+        ) : (
+          <Tooltip title={t('updateUnsupported.desc')}>
+            <Button disabled block={mobile}>
+              {t('updateUnsupported.action')}
+            </Button>
           </Tooltip>
         );
       }
@@ -230,18 +236,31 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
       width={'100%'}
     >
       <Flexbox horizontal align={'center'} flex={'none'} gap={16}>
-        <a href={OFFICIAL_SITE} rel="noreferrer" target="_blank">
+        {ABOUT ? (
+          <a href={ABOUT} rel="noreferrer" target="_blank">
+            <Block
+              clickable
+              align={'center'}
+              className={stylex.props(styles.logo).className}
+              height={64}
+              justify={'center'}
+              width={64}
+            >
+              <ProductLogo size={52} />
+            </Block>
+          </a>
+        ) : (
           <Block
-            clickable
             align={'center'}
             className={stylex.props(styles.logo).className}
+            clickable={false}
             height={64}
             justify={'center'}
             width={64}
           >
             <ProductLogo size={52} />
           </Block>
-        </a>
+        )}
         <Flexbox align={'flex-start'} gap={6}>
           <div style={{ fontSize: 18, fontWeight: 'bolder' }}>{BRANDING_NAME}</div>
           <Flexbox gap={6} horizontal={!mobile}>
@@ -280,9 +299,11 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
         </Flexbox>
       </Flexbox>
       <Flexbox horizontal flex={mobile ? 1 : undefined} gap={8}>
-        <a href={CHANGELOG_URL} rel="noreferrer" style={{ flex: 1 }} target="_blank">
-          <Button block={mobile}>{t('changelog')}</Button>
-        </a>
+        {CHANGELOG_URL && (
+          <a href={CHANGELOG_URL} rel="noreferrer" style={{ flex: 1 }} target="_blank">
+            <Button block={mobile}>{t('changelog')}</Button>
+          </a>
+        )}
         {renderUpdateButton()}
       </Flexbox>
     </Flexbox>

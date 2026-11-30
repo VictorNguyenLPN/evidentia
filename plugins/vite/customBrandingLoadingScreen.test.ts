@@ -43,6 +43,14 @@ describe('customBrandingLoadingScreen', () => {
     expect(result).toContain('<div id="root" style="height: 100%"></div>');
   });
 
+  it('preserves a loading screen that already replaced the upstream LobeHub wordmark', async () => {
+    vi.doMock('@lobechat/business-const/branding', () => ({ BRANDING_NAME: 'Evidentia' }));
+    const handler = await loadHandler();
+    const customHtml = SAMPLE_HTML.replace('<title>LobeHub</title>', '<title>Evidentia</title>');
+
+    expect(handler(customHtml)).toBe(customHtml);
+  });
+
   it('escapes HTML-sensitive characters in the brand name', async () => {
     vi.doMock('@lobechat/business-const/branding', () => ({ BRANDING_NAME: 'A<B>&"C' }));
     const handler = await loadHandler();

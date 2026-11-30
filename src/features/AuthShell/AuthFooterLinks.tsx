@@ -19,15 +19,45 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
 
 const AuthFooterLinks = memo(() => {
   const { t } = useTranslation('auth');
-  return (
-    <Text align={'center'} fontSize={13} type={'secondary'}>
-      <a className={styles.link} href={TERMS_URL} rel="noopener noreferrer" target="_blank">
+  const links = [
+    TERMS_URL && (
+      <a
+        className={styles.link}
+        href={TERMS_URL}
+        key="terms"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
         {t('footer.terms')}
       </a>
-      <span style={{ marginInline: 8 }}>·</span>
-      <a className={styles.link} href={PRIVACY_URL} rel="noopener noreferrer" target="_blank">
+    ),
+    PRIVACY_URL && (
+      <a
+        className={styles.link}
+        href={PRIVACY_URL}
+        key="privacy"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
         {t('footer.privacy')}
       </a>
+    ),
+  ].filter(Boolean);
+
+  if (links.length === 0) return null;
+
+  return (
+    <Text align={'center'} fontSize={13} type={'secondary'}>
+      {links.reduce<React.ReactNode[]>((acc, link, index) => {
+        if (index > 0)
+          acc.push(
+            <span key={`sep-${index}`} style={{ marginInline: 8 }}>
+              ·
+            </span>,
+          );
+        acc.push(link);
+        return acc;
+      }, [])}
     </Text>
   );
 });

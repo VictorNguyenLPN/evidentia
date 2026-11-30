@@ -69,7 +69,7 @@ const Footer = memo<PropsWithChildren>(() => {
       title: t('footer.feedback.title'),
     });
 
-  return hideGitHubEngagementFooter ? null : (
+  return hideGitHubEngagementFooter || (!GITHUB && !GITHUB_ISSUES) ? null : (
     <Flexbox className={LayoutSettingsFooterClassName} justify={'flex-end'}>
       <Center
         horizontal
