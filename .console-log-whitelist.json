@@ -8,7 +8,6 @@
     "**/*.spec.tsx",
     "**/examples/**",
     "e2e/**",
-    ".github/scripts/**",
     "apps/desktop/**"
   ]
 }
