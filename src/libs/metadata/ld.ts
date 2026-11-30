@@ -1,10 +1,15 @@
-import { BRANDING_EMAIL, BRANDING_NAME, SOCIAL_URL } from '@lobechat/business-const';
+import {
+  BRANDING_EMAIL,
+  BRANDING_LOGO_URL,
+  BRANDING_NAME,
+  ORG_NAME,
+  SOCIAL_URL,
+} from '@lobechat/business-const';
 import { isString } from 'es-toolkit/compat';
 import qs from 'query-string';
-import urlJoin from 'url-join';
 
 import { DEFAULT_LANG } from '@/const/locale';
-import { OFFICIAL_SITE, OFFICIAL_URL } from '@/const/url';
+import { ABOUT, OFFICIAL_URL } from '@/const/url';
 import { type Locales } from '@/locales/resources';
 import { getCanonicalUrl } from '@/server/utils/url';
 
@@ -84,30 +89,37 @@ export class Ld {
   }
 
   genOrganization() {
+    const logoUrl = BRANDING_LOGO_URL || '/app-icons/icon-512x512.png';
+    const sameAs = [SOCIAL_URL.x, SOCIAL_URL.github, SOCIAL_URL.medium, SOCIAL_URL.youtube].filter(
+      Boolean,
+    );
+
     return {
       '@id': this.getId(OFFICIAL_URL, '#organization'),
       '@type': 'Organization',
-      'alternateName': 'LobeHub',
-      'contactPoint': {
-        '@type': 'ContactPoint',
-        'contactType': 'customer support',
-        'email': BRANDING_EMAIL.support,
-      },
-      'description':
-        'Agent teammates that grow with you\n' +
-        'LobeHub is a work-and-lifestyle space to find, build, and collaborate with agent teams that grow with you.',
-      'email': BRANDING_EMAIL.business,
-      'founders': [this.getAuthors(['arvinxx']), this.getAuthors(['canisminor'])],
-      'image': urlJoin(OFFICIAL_SITE, '/icon-512x512.png'),
+      'alternateName': BRANDING_NAME,
+      ...(BRANDING_EMAIL.support && {
+        contactPoint: {
+          '@type': 'ContactPoint',
+          'contactType': 'customer support',
+          'email': BRANDING_EMAIL.support,
+        },
+      }),
+      'description': `${BRANDING_NAME} - Connected Legal Intelligence AI Workspace`,
+      ...(BRANDING_EMAIL.business && { email: BRANDING_EMAIL.business }),
+      ...(ORG_NAME === 'LobeHub' && {
+        founders: [this.getAuthors(['arvinxx']), this.getAuthors(['canisminor'])],
+      }),
+      'image': logoUrl,
       'logo': {
         '@type': 'ImageObject',
         'height': 512,
-        'url': urlJoin(OFFICIAL_SITE, '/icon-512x512.png'),
+        'url': logoUrl,
         'width': 512,
       },
-      'name': 'LobeHub',
-      'sameAs': [SOCIAL_URL.x, SOCIAL_URL.github, SOCIAL_URL.medium, SOCIAL_URL.youtube],
-      'url': OFFICIAL_SITE,
+      'name': ORG_NAME,
+      ...(sameAs.length > 0 && { sameAs }),
+      'url': ABOUT,
     };
   }
 
@@ -256,7 +268,7 @@ export class Ld {
         '@id': this.getId(fixedUrl, '#primaryimage'),
       },
       'inLanguage': locale,
-      'keywords': tags?.join(' ') || 'LobeHub',
+      'keywords': tags?.join(' ') || BRANDING_NAME,
       'mainEntityOfPage': fixedUrl,
       'name': title,
       'publisher': {

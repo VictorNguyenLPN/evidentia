@@ -145,7 +145,7 @@ const Preview = memo<PreviewProps>(
             {withFooter ? (
               <Flexbox align={'center'} className={styles.footer} gap={4}>
                 <ProductLogo type={'combine'} />
-                <div className={styles.url}>{pkg.homepage}</div>
+                {pkg.homepage && <div className={styles.url}>{pkg.homepage}</div>}
               </Flexbox>
             ) : (
               <div />

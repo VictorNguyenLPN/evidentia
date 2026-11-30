@@ -138,15 +138,19 @@ const Footer = memo(() => {
       : [];
     // Getting help: read the docs, report what broke, or reach a person.
     const helpGroup: FooterMenuItems = [
-      {
-        icon: <Icon icon={Book} />,
-        key: 'docs',
-        label: (
-          <a href={DOCUMENTS_REFER_URL} rel="noopener noreferrer" target="_blank">
-            {t('userPanel.docs')}
-          </a>
-        ),
-      },
+      ...(DOCUMENTS_REFER_URL
+        ? [
+            {
+              icon: <Icon icon={Book} />,
+              key: 'docs',
+              label: (
+                <a href={DOCUMENTS_REFER_URL} rel="noopener noreferrer" target="_blank">
+                  {t('userPanel.docs')}
+                </a>
+              ),
+            },
+          ]
+        : []),
       ...(enableBugReport && bugReportItem ? [bugReportItem] : []),
       {
         icon: <Icon icon={Feather} />,
@@ -186,16 +190,20 @@ const Footer = memo(() => {
         : []),
     ];
     const communityGroup: FooterMenuItems = [
-      {
-        icon: <Icon icon={DiscordIcon} />,
-        key: 'discord',
-        label: (
-          <a href={SOCIAL_URL.discord} rel="noopener noreferrer" target="_blank">
-            {t('userPanel.discord')}
-          </a>
-        ),
-      },
-      ...(footer.layout === 'compact' && !footer.hideGitHub
+      ...(SOCIAL_URL.discord
+        ? [
+            {
+              icon: <Icon icon={DiscordIcon} />,
+              key: 'discord',
+              label: (
+                <a href={SOCIAL_URL.discord} rel="noopener noreferrer" target="_blank">
+                  {t('userPanel.discord')}
+                </a>
+              ),
+            },
+          ]
+        : []),
+      ...(footer.layout === 'compact' && !footer.hideGitHub && GITHUB
         ? [
             {
               icon: <Icon icon={GithubIcon} />,
@@ -277,7 +285,7 @@ const Footer = memo(() => {
                 size={FOOTER_ICON_SIZE}
               />
             </DropdownMenu>
-            {!footer.hideGitHub && (
+            {!footer.hideGitHub && GITHUB && (
               <a aria-label={'GitHub'} href={GITHUB} rel="noopener noreferrer" target={'_blank'}>
                 <ActionIcon icon={GithubIcon} size={FOOTER_ICON_SIZE} title={'GitHub'} />
               </a>

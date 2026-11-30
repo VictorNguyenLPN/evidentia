@@ -14,7 +14,8 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { BLOG, mailTo, OFFICIAL_SITE, PRIVACY_URL, TERMS_URL } from '@/const/url';
+import BrandWatermark from '@/components/BrandWatermark';
+import { ABOUT, BLOG, mailTo, PRIVACY_URL, TERMS_URL } from '@/const/url';
 import { densityTokens } from '@/styles/density.stylex';
 
 import AboutList from './AboutList';
@@ -34,6 +35,70 @@ const styles = stylex.create({
 const About = memo<{ mobile?: boolean }>(({ mobile }) => {
   const { t } = useTranslation('common');
 
+  const socialItems = [
+    {
+      href: BLOG,
+      icon: SiRss,
+      label: t('blog'),
+      value: 'blog',
+    },
+    {
+      href: SOCIAL_URL.github,
+      icon: SiGithub,
+      label: 'GitHub',
+      value: 'feedback',
+    },
+    {
+      href: SOCIAL_URL.discord,
+      icon: SiDiscord,
+      label: 'Discord',
+      value: 'discord',
+    },
+    {
+      href: SOCIAL_URL.x,
+      icon: SiX as any,
+      label: 'X / Twitter',
+      value: 'x',
+    },
+    {
+      href: SOCIAL_URL.youtube,
+      icon: SiYoutube,
+      label: 'YouTube',
+      value: 'youtube',
+    },
+  ].filter((item) => Boolean(item.href));
+
+  const contactItems = [
+    {
+      href: ABOUT,
+      label: t('officialSite'),
+      value: 'officialSite',
+    },
+    {
+      href: mailTo(BRANDING_EMAIL.support),
+      label: t('mail.support'),
+      value: 'support',
+    },
+    {
+      href: mailTo(BRANDING_EMAIL.business),
+      label: t('mail.business'),
+      value: 'business',
+    },
+  ].filter((item) => Boolean(item.href));
+
+  const legalItems = [
+    {
+      href: TERMS_URL,
+      label: t('terms'),
+      value: 'terms',
+    },
+    {
+      href: PRIVACY_URL,
+      label: t('privacy'),
+      value: 'privacy',
+    },
+  ].filter((item) => Boolean(item.href));
+
   return (
     <Form.Group
       collapsible={false}
@@ -44,83 +109,28 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
       <Flexbox gap={20} paddingBlock={20} width={'100%'}>
         <Version mobile={mobile} />
         {isDesktop && <UpdateChannel mobile={mobile} />}
+        {socialItems.length > 0 && (
+          <>
+            <Divider style={{ marginBlock: 0 }} />
+            <AboutList grid ItemRender={ItemCard} items={socialItems} />
+          </>
+        )}
+        {contactItems.length > 0 && (
+          <>
+            <Divider style={{ marginBlock: 0 }} />
+            <div {...stylex.props(styles.title)}>{t('contact')}</div>
+            <AboutList ItemRender={ItemLink} items={contactItems} />
+          </>
+        )}
+        {legalItems.length > 0 && (
+          <>
+            <Divider style={{ marginBlock: 0 }} />
+            <div {...stylex.props(styles.title)}>{t('legal')}</div>
+            <AboutList ItemRender={ItemLink} items={legalItems} />
+          </>
+        )}
         <Divider style={{ marginBlock: 0 }} />
-        <AboutList
-          grid
-          ItemRender={ItemCard}
-          items={[
-            {
-              href: BLOG,
-              icon: SiRss,
-              label: t('blog'),
-              value: 'blog',
-            },
-            {
-              href: SOCIAL_URL.github,
-              icon: SiGithub,
-              label: 'GitHub',
-              value: 'feedback',
-            },
-            {
-              href: SOCIAL_URL.discord,
-              icon: SiDiscord,
-              label: 'Discord',
-              value: 'discord',
-            },
-            {
-              href: SOCIAL_URL.x,
-              icon: SiX as any,
-              label: 'X / Twitter',
-              value: 'x',
-            },
-
-            {
-              href: SOCIAL_URL.youtube,
-              icon: SiYoutube,
-              label: 'YouTube',
-              value: 'youtube',
-            },
-          ]}
-        />
-        <Divider style={{ marginBlock: 0 }} />
-        <div {...stylex.props(styles.title)}>{t('contact')}</div>
-        <AboutList
-          ItemRender={ItemLink}
-          items={[
-            {
-              href: OFFICIAL_SITE,
-              label: t('officialSite'),
-              value: 'officialSite',
-            },
-            {
-              href: mailTo(BRANDING_EMAIL.support),
-              label: t('mail.support'),
-              value: 'support',
-            },
-            {
-              href: mailTo(BRANDING_EMAIL.business),
-              label: t('mail.business'),
-              value: 'business',
-            },
-          ]}
-        />
-        <Divider style={{ marginBlock: 0 }} />
-        <div {...stylex.props(styles.title)}>{t('legal')}</div>
-        <AboutList
-          ItemRender={ItemLink}
-          items={[
-            {
-              href: TERMS_URL,
-              label: t('terms'),
-              value: 'terms',
-            },
-            {
-              href: PRIVACY_URL,
-              label: t('privacy'),
-              value: 'privacy',
-            },
-          ]}
-        />
+        <BrandWatermark />
       </Flexbox>
     </Form.Group>
   );

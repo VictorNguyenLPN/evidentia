@@ -26,6 +26,8 @@ vi.mock('react-i18next', async (importOriginal) => ({
 }));
 
 afterEach(() => {
+  vi.doUnmock('@/const/url');
+  vi.resetModules();
   vi.restoreAllMocks();
   localStorage.clear();
 });
@@ -40,17 +42,47 @@ const expectLinksToOpenInNewTabs = () => {
   }
 };
 
+const loadAgreementWithUrls = async (urls: { PRIVACY_URL: string; TERMS_URL: string }) => {
+  vi.resetModules();
+  vi.doMock('@/const/url', async (importOriginal) => ({
+    ...(await importOriginal<Record<string, unknown>>()),
+    ...urls,
+  }));
+  await import('@/const/url');
+  const [{ default: BrandedAgreement }, { default: BrandedFooterLinks }] = await Promise.all([
+    import('./AuthAgreement'),
+    import('./AuthFooterLinks'),
+  ]);
+  return { BrandedAgreement, BrandedFooterLinks };
+};
+
 describe('AuthAgreement', () => {
-  it('should keep the passive agreement visible and open its links in new tabs', () => {
+  it('omits anchor links when terms and privacy URLs are empty', () => {
     render(<AuthAgreement />);
+
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(screen.getByText('footer.agreement')).toBeTruthy();
+    expect(screen.queryAllByRole('link')).toHaveLength(0);
+  });
+
+  it('should keep the passive agreement visible and open its links in new tabs when configured', async () => {
+    const { BrandedAgreement } = await loadAgreementWithUrls({
+      PRIVACY_URL: 'https://example.com/privacy',
+      TERMS_URL: 'https://example.com/terms',
+    });
+    render(<BrandedAgreement />);
 
     expect(screen.queryByRole('checkbox')).toBeNull();
     expect(screen.getByText('footer.agreement')).toBeTruthy();
     expectLinksToOpenInNewTabs();
   });
 
-  it('should use the active agreement copy with the checkbox', () => {
-    render(<AuthAgreement checked={false} onChange={vi.fn()} />);
+  it('should use the active agreement copy with the checkbox', async () => {
+    const { BrandedAgreement } = await loadAgreementWithUrls({
+      PRIVACY_URL: 'https://example.com/privacy',
+      TERMS_URL: 'https://example.com/terms',
+    });
+    render(<BrandedAgreement checked={false} onChange={vi.fn()} />);
 
     expect(screen.getByRole('checkbox')).toBeTruthy();
     expect(screen.getByText('agreement.checkbox')).toBeTruthy();
@@ -156,8 +188,18 @@ describe('SignInEmailStep', () => {
 });
 
 describe('AuthFooterLinks', () => {
-  it('should open its links in new tabs', () => {
-    render(<AuthFooterLinks />);
+  it('renders nothing when terms and privacy URLs are empty', () => {
+    const { container } = render(<AuthFooterLinks />);
+
+    expect(container.firstChild).toBeNull();
+  });
+
+  it('should open its links in new tabs when configured', async () => {
+    const { BrandedFooterLinks } = await loadAgreementWithUrls({
+      PRIVACY_URL: 'https://example.com/privacy',
+      TERMS_URL: 'https://example.com/terms',
+    });
+    render(<BrandedFooterLinks />);
 
     expectLinksToOpenInNewTabs();
   });

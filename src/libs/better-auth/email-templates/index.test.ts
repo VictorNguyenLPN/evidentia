@@ -39,15 +39,47 @@ const templates = [
 ];
 
 describe('email templates', () => {
-  it.each(templates)(
-    'includes support email and Discord links in HTML and plain text',
-    (template) => {
-      expect(template.html).toContain('href="mailto:support@lobehub.com"');
-      expect(template.html).toContain('https://discord.gg/');
-      expect(template.text).toContain('support@lobehub.com');
-      expect(template.text).toContain('https://discord.gg/');
-    },
-  );
+  afterEach(() => {
+    vi.doUnmock('@lobechat/business-const');
+    vi.resetModules();
+  });
+
+  it.each(templates)('omits empty support email and Discord links by default', (template) => {
+    expect(template.html).not.toContain('href="mailto:"');
+    expect(template.html).not.toContain('https://discord.gg/');
+    expect(template.text).not.toContain('https://discord.gg/');
+  });
+
+  it('includes support email and Discord links in HTML and plain text when configured', async () => {
+    vi.resetModules();
+    vi.doMock('@lobechat/business-const', async (importOriginal) => ({
+      ...(await importOriginal<typeof BusinessConst>()),
+      BRANDING_EMAIL: {
+        business: 'hello@example.com',
+        replyTo: undefined,
+        support: 'support@example.com',
+      },
+      SOCIAL_URL: {
+        discord: 'https://discord.gg/example',
+        github: '',
+        medium: '',
+        x: '',
+        youtube: '',
+      },
+    }));
+    await import('@lobechat/business-const');
+    const T = await import('./index');
+
+    const rendered = T.getVerificationEmailTemplate({
+      expiresInSeconds: 3600,
+      url: 'https://example.com/verify-email',
+    });
+
+    expect(rendered.html).toContain('href="mailto:support@example.com"');
+    expect(rendered.html).toContain('https://discord.gg/example');
+    expect(rendered.text).toContain('support@example.com');
+    expect(rendered.text).toContain('https://discord.gg/example');
+  });
 });
 
 describe('email templates under custom branding', () => {

@@ -1,3 +1,4 @@
+import { BRANDING_NAME } from '@lobechat/business-const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { buildHostContext, connectMcpAppBridge, type McpAppBridgeHost } from './bridge';
@@ -71,7 +72,7 @@ describe('connectMcpAppBridge', () => {
         protocolVersion: '2026-01-26',
       },
     });
-    expect(response(1)?.result.hostInfo.name).toBe('LobeHub');
+    expect(response(1)?.result.hostInfo.name).toBe(BRANDING_NAME);
     expect(response(1)?.result.hostContext.theme).toBe('light');
 
     await fromView({ method: 'ui/notifications/initialized' });

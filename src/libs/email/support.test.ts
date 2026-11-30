@@ -1,28 +1,65 @@
-import { describe, expect, it } from 'vitest';
+import type * as BusinessConst from '@lobechat/business-const';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { EMAIL_SUPPORT_ADDRESS, getEmailSupportHtml, getEmailSupportText } from './support';
+const loadSupport = async (branding?: Partial<typeof BusinessConst>) => {
+  vi.resetModules();
+  if (branding) {
+    vi.doMock('@lobechat/business-const', async (importOriginal) => ({
+      ...(await importOriginal<typeof BusinessConst>()),
+      ...branding,
+    }));
+    await import('@lobechat/business-const');
+  }
+  return import('./support');
+};
+
+afterEach(() => {
+  vi.doUnmock('@lobechat/business-const');
+  vi.resetModules();
+});
 
 describe('email support helpers', () => {
-  it('renders actionable support links for HTML and plain-text emails', () => {
+  it('omits support and Discord links when branding contact fields are empty', async () => {
+    const { EMAIL_SUPPORT_ADDRESS, getEmailSupportHtml, getEmailSupportText } = await loadSupport();
+
+    expect(EMAIL_SUPPORT_ADDRESS).toBe('');
+    expect(getEmailSupportHtml()).toBe('');
+    expect(getEmailSupportText()).toBe('');
+  });
+
+  it('renders actionable support links when configured and escapes localized labels', async () => {
+    const { EMAIL_SUPPORT_ADDRESS, getEmailSupportHtml, getEmailSupportText } = await loadSupport({
+      BRANDING_EMAIL: {
+        business: 'hello@example.com',
+        replyTo: undefined,
+        support: 'support@example.com',
+      },
+      SOCIAL_URL: {
+        discord: 'https://discord.gg/example',
+        github: '',
+        medium: '',
+        x: '',
+        youtube: '',
+      },
+    });
+
     const html = getEmailSupportHtml();
     const text = getEmailSupportText();
 
-    expect(EMAIL_SUPPORT_ADDRESS).toBe('support@lobehub.com');
-    expect(html).toContain('href="mailto:support@lobehub.com"');
-    expect(html).toContain('https://discord.gg/');
-    expect(text).toContain('support@lobehub.com');
-    expect(text).toContain('https://discord.gg/');
-  });
+    expect(EMAIL_SUPPORT_ADDRESS).toBe('support@example.com');
+    expect(html).toContain('href="mailto:support@example.com"');
+    expect(html).toContain('https://discord.gg/example');
+    expect(text).toContain('support@example.com');
+    expect(text).toContain('https://discord.gg/example');
 
-  it('escapes localized labels before rendering HTML', () => {
-    const html = getEmailSupportHtml({
+    const escapedHtml = getEmailSupportHtml({
       contactSupport: '<script>alert("support")</script>',
       joinDiscord: '<strong>Discord</strong>',
     });
 
-    expect(html).not.toContain('<script>');
-    expect(html).not.toContain('<strong>');
-    expect(html).toContain('&lt;script&gt;');
-    expect(html).toContain('&lt;strong&gt;');
+    expect(escapedHtml).not.toContain('<script>');
+    expect(escapedHtml).not.toContain('<strong>');
+    expect(escapedHtml).toContain('&lt;script&gt;');
+    expect(escapedHtml).toContain('&lt;strong&gt;');
   });
 });

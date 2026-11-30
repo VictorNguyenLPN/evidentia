@@ -38,23 +38,25 @@ const DiagnosticsField = memo(() => {
             </Flexbox>
           )}
         </Flexbox>
-        <Text fontSize={12} type={'secondary'}>
-          <Trans
-            i18nKey="feedback.fields.diagnostics.hint"
-            ns="common"
-            values={{ email: BRANDING_EMAIL.business }}
-            components={{
-              email: (
-                <a
-                  href={`mailto:${BRANDING_EMAIL.business}`}
-                  rel="noopener noreferrer"
-                  style={{ color: 'inherit', textDecoration: 'underline' }}
-                  target="_blank"
-                />
-              ),
-            }}
-          />
-        </Text>
+        {BRANDING_EMAIL.business && (
+          <Text fontSize={12} type={'secondary'}>
+            <Trans
+              i18nKey="feedback.fields.diagnostics.hint"
+              ns="common"
+              values={{ email: BRANDING_EMAIL.business }}
+              components={{
+                email: (
+                  <a
+                    href={`mailto:${BRANDING_EMAIL.business}`}
+                    rel="noopener noreferrer"
+                    style={{ color: 'inherit', textDecoration: 'underline' }}
+                    target="_blank"
+                  />
+                ),
+              }}
+            />
+          </Text>
+        )}
       </Flexbox>
     </Form.Field>
   );

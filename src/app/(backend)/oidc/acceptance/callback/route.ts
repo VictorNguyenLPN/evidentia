@@ -1,3 +1,4 @@
+import { BRANDING_NAME } from '@lobechat/business-const';
 import { acceptanceReviewFromResource, siteReviewFromResource } from '@lobechat/const';
 import debug from 'debug';
 import { type NextRequest } from 'next/server';
@@ -12,7 +13,7 @@ const scriptJson = (value: unknown) =>
 
 const page = (script: string) =>
   new NextResponse(
-    `<!doctype html><meta charset="utf-8"><title>LobeHub Acceptance</title><body><script>${script};window.close();</script></body>`,
+    `<!doctype html><meta charset="utf-8"><title>${BRANDING_NAME} Acceptance</title><body><script>${script};window.close();</script></body>`,
     { headers: { 'cache-control': 'no-store', 'content-type': 'text/html; charset=utf-8' } },
   );
 
