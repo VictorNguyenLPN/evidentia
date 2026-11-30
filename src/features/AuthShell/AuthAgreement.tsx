@@ -76,15 +76,19 @@ const AgreementText = memo<AgreementTextProps>(({ i18nKey }) => {
       i18nKey={i18nKey}
       ns={'auth'}
       components={{
-        privacy: (
+        privacy: PRIVACY_URL ? (
           <a className={styles.link} href={PRIVACY_URL} rel="noopener noreferrer" target="_blank">
             {translate('footer.privacy')}
           </a>
+        ) : (
+          <span>{translate('footer.privacy')}</span>
         ),
-        terms: (
+        terms: TERMS_URL ? (
           <a className={styles.link} href={TERMS_URL} rel="noopener noreferrer" target="_blank">
             {translate('footer.terms')}
           </a>
+        ) : (
+          <span>{translate('footer.terms')}</span>
         ),
       }}
     />

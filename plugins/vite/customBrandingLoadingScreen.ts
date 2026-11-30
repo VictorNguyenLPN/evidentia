@@ -26,6 +26,9 @@ export const customBrandingLoadingScreen = (): Plugin => ({
     handler(html) {
       if (BRANDING_NAME === 'LobeHub') return html;
 
+      const matched = html.match(LOADING_BRAND_BLOCK);
+      if (!matched || !matched[0].includes('<title>LobeHub</title>')) return html;
+
       return html.replace(
         LOADING_BRAND_BLOCK,
         `<div id="loading-brand" aria-label="Loading" role="status" style="font-size: 26px; font-weight: 700; letter-spacing: 0.02em;">${escapeHtml(

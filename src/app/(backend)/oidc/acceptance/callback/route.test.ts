@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { BRANDING_NAME } from '@lobechat/business-const';
 import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -40,7 +41,7 @@ describe('GET /oidc/acceptance/callback', () => {
 
     expect(response.headers.get('content-type')).toContain('text/html');
     expect(response.headers.get('cache-control')).toBe('no-store');
-    expect(html).toContain('<title>LobeHub Acceptance</title>');
+    expect(html).toContain(`<title>${BRANDING_NAME} Acceptance</title>`);
     expect(findAuthorizationCodeResource).toHaveBeenCalledWith('abc123');
     expect(runPage(html, query)).toEqual([
       [

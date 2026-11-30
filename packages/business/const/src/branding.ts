@@ -2,10 +2,10 @@
 // if you want to use it in the commercial usage
 // please contact us for more information: hello@lobehub.com
 
-export const LOBE_CHAT_CLOUD = 'LobeHub Cloud';
+export const LOBE_CHAT_CLOUD: string = 'Evidentia Cloud';
 
-export const BRANDING_NAME = 'LobeHub';
-export const BRANDING_LOGO_URL = '';
+export const BRANDING_NAME: string = 'Evidentia';
+export const BRANDING_LOGO_URL: string = '/logo.svg';
 
 /**
  * Display name of the built-in default assistant (the inbox agent).
@@ -16,34 +16,34 @@ export const BRANDING_LOGO_URL = '';
  * `DEFAULT_INBOX_TITLE` and the i18n brand post-processor, so overriding this
  * one constant renames the assistant everywhere.
  */
-export const BRANDING_INBOX_TITLE = 'Lobe AI';
+export const BRANDING_INBOX_TITLE: string = 'Evi AI';
 
-export const ORG_NAME = 'LobeHub';
+export const ORG_NAME: string = 'Evidentia';
 
 export const BRANDING_URL = {
   help: undefined,
   privacy: undefined,
-  subscription: 'https://app.lobehub.com/settings/plans',
+  subscription: undefined,
   support: undefined,
   terms: undefined,
 };
 
 export const SOCIAL_URL = {
-  discord: 'https://discord.gg/AYFPHvv2jT',
-  github: 'https://github.com/lobehub',
-  medium: 'https://medium.com/@lobehub',
-  x: 'https://x.com/lobehub',
-  youtube: 'https://www.youtube.com/@lobehub',
+  discord: '',
+  github: '',
+  medium: '',
+  x: '',
+  youtube: '',
 };
 
 export const FILE_URL = {
-  importFromNotionGuide: 'https://hub-apac-1.lobeobjects.space/assets/notion.mp4',
+  importFromNotionGuide: '',
 };
 
 export const BRANDING_EMAIL = {
-  business: 'hello@lobehub.com',
+  business: '',
   replyTo: undefined,
-  support: 'support@lobehub.com',
+  support: '',
 };
 
 export const BRANDING_PROVIDER = 'lobehub';

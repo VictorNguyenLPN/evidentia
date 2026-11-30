@@ -8,7 +8,7 @@ import urlJoin from 'url-join';
 import { CustomMDX } from '@/components/mdx';
 import CollapsibleSection from '@/components/mdx/CollapsibleSection';
 import remarkCollapsibleSections from '@/components/mdx/remarkCollapsibleSections';
-import { OFFICIAL_SITE } from '@/const/url';
+import { CHANGELOG_URL } from '@/const/url';
 import { type Locales } from '@/locales/resources';
 import { type ChangelogIndexItem } from '@/types/changelog';
 
@@ -33,14 +33,18 @@ const PostItem = ({ id, versionRange, locale, showDivider = true }: PostItemProp
     <>
       {showDivider && <Divider style={{ marginBlock: 24 }} />}
       <Typography headerMultiple={0.2}>
-        <a
-          href={urlJoin(OFFICIAL_SITE, '/changelog', id)}
-          rel="noopener noreferrer"
-          style={{ color: 'inherit' }}
-          target="_blank"
-        >
+        {CHANGELOG_URL ? (
+          <a
+            href={urlJoin(CHANGELOG_URL, id)}
+            rel="noopener noreferrer"
+            style={{ color: 'inherit' }}
+            target="_blank"
+          >
+            <h2 id={id}>{data.rawTitle || data.title}</h2>
+          </a>
+        ) : (
           <h2 id={id}>{data.rawTitle || data.title}</h2>
-        </a>
+        )}
         {data.image && (
           <Image
             alt={data.title}
