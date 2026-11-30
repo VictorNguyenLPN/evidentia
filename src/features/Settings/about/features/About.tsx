@@ -5,7 +5,12 @@ import SiGithub from '@icons-pack/react-simple-icons/icons/SiGithub';
 import SiRss from '@icons-pack/react-simple-icons/icons/SiRss';
 import SiX from '@icons-pack/react-simple-icons/icons/SiX';
 import SiYoutube from '@icons-pack/react-simple-icons/icons/SiYoutube';
-import { BRANDING_EMAIL, BRANDING_NAME, SOCIAL_URL } from '@lobechat/business-const';
+import {
+  BRANDING_DESCRIPTION,
+  BRANDING_EMAIL,
+  BRANDING_NAME,
+  SOCIAL_URL,
+} from '@lobechat/business-const';
 import { isDesktop } from '@lobechat/const';
 import { Divider, Flexbox } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
@@ -129,8 +134,39 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
           </>
         )}
         <Divider style={{ marginBlock: 0 }} />
-        <Flexbox flex={'none'} style={{ color: cssVar.colorTextDescription, fontSize: 12 }}>
-          {BRANDING_NAME}
+        <Flexbox
+          align={'center'}
+          flex={'none'}
+          gap={6}
+          style={{
+            fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+            textAlign: 'center',
+          }}
+        >
+          <span
+            style={{
+              color: cssVar.colorText,
+              fontSize: 28,
+              fontWeight: 900,
+              letterSpacing: '0.2em',
+              lineHeight: 1.2,
+              userSelect: 'none',
+            }}
+          >
+            {BRANDING_NAME}
+          </span>
+          <span
+            style={{
+              color: cssVar.colorTextSecondary,
+              fontSize: 13,
+              fontWeight: 500,
+              letterSpacing: '0.02em',
+              lineHeight: 1.4,
+              userSelect: 'none',
+            }}
+          >
+            {BRANDING_DESCRIPTION}
+          </span>
         </Flexbox>
       </Flexbox>
     </Form.Group>

@@ -5,6 +5,7 @@
 export const LOBE_CHAT_CLOUD: string = 'Evidentia Cloud';
 
 export const BRANDING_NAME: string = 'Evidentia';
+export const BRANDING_DESCRIPTION: string = 'Agentic AI for the Legal Domain · CS Capstone Project';
 export const BRANDING_LOGO_URL: string = '/logo.svg';
 
 /**
