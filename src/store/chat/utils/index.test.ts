@@ -7,7 +7,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import * as tokenizerObj from '@/utils/tokenizer';
 
-import { chatHelpers } from './utils';
+import { chatHelpers } from './index';
 
 // Mock encodeAsync function
 vi.mock('@/utils/tokenizer', () => ({
