@@ -5,7 +5,7 @@ import { useUserStore } from '@/store/user';
 import { labPreferSelectors } from '@/store/user/selectors';
 import { BOT_RUNTIME_STATUSES, type BotRuntimeStatus } from '@/types/botRuntimeStatus';
 
-import { type ChannelPlatformDefinition, COMING_SOON_PLATFORMS } from './const';
+import { type ChannelPlatformDefinition, COMING_SOON_PLATFORMS } from './constants';
 
 /**
  * The channel catalog an agent sees: server platforms (minus ids a coming-soon placeholder

@@ -3,7 +3,7 @@ import { toast } from '@lobehub/ui';
 
 import { lambdaQuery } from '@/libs/trpc/client';
 
-import { refreshDeviceList } from './const';
+import { refreshDeviceList } from './constants';
 import { getDeviceActionErrorMessage } from './deviceActionError';
 
 /**

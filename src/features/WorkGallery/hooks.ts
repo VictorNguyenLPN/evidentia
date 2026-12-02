@@ -6,7 +6,7 @@ import type { ResourceListVisibilityFilter } from '@/features/ResourceManager/st
 import { getResourceQueryVisibility } from '@/features/ResourceManager/store/selectors';
 import { useWorkStore, workActions, workSelectors, type WorkspaceWorksParams } from '@/store/work';
 
-import { workFilterFromKey, type WorkGalleryKey } from './const';
+import { workFilterFromKey, type WorkGalleryKey } from './constants';
 
 const EMPTY_ITEMS: never[] = [];
 

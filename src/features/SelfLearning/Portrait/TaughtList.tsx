@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { ExpertiseHabit } from '@/services/expertise';
 
-import { habitTier } from '../helpers';
+import { habitTier } from '../utils';
 import { portraitStyles as styles } from './styles';
 
 /** The card is a glance, not a ledger: only the latest few teachings stay open by default. */

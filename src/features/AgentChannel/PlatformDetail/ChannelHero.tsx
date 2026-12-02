@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import type { SerializedPlatformDefinition } from '@/server/services/bot/platforms/types';
 import type { BotRuntimeStatus } from '@/types/botRuntimeStatus';
 
-import { getPlatformIcon } from '../const';
+import { getPlatformIcon } from '../constants';
 import { getSetupGuide } from '../quickSetup/guides';
 import { ChannelStatusDot } from './ChannelStatusDot';
 import { findInviteLink, maskId } from './heroModel';

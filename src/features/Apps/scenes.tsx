@@ -1,6 +1,6 @@
 'use client';
 
-import { APP_SHOTS } from './const';
+import { APP_SHOTS } from './constants';
 import { styles } from './style';
 
 export const DesktopScene = () => (

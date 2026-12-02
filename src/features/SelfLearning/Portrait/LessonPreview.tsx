@@ -8,8 +8,8 @@ import { Link } from 'react-router';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { densityVars } from '@/styles/densityVars';
 
-import { previewSections } from '../helpers';
 import { useExpertiseLesson } from '../hooks';
+import { previewSections } from '../utils';
 
 const styles = createStaticStyles(({ css }) => ({
   root: css`

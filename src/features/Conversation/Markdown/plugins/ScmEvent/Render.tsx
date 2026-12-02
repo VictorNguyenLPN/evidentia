@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 
 import { sx } from '@/styles/sx';
 
-import { type MarkdownElementProps } from '../type';
+import { type MarkdownElementProps } from '../types';
 import {
   type ParsedScmEvent,
   parseScmEvent,

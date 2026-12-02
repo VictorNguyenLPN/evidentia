@@ -45,7 +45,7 @@ import { densityVars } from '@/styles/densityVars';
 import { formatSize } from '@/utils/format';
 
 import Connections from './Connections';
-import { refreshDeviceList } from './const';
+import { refreshDeviceList } from './constants';
 import { BoundAgentList, RunningTopicList } from './DeviceActivity';
 import DeviceHealth, { HealthLegend } from './DeviceHealth';
 import {

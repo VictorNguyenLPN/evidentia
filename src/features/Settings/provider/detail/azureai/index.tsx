@@ -8,8 +8,8 @@ import { FormInput, FormPassword } from '@/components/FormInput';
 import { SkeletonInput } from '@/components/Skeleton';
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
 
-import { KeyVaultsConfigKey, LLMProviderApiTokenKey, LLMProviderBaseUrlKey } from '../../const';
-import { type ProviderItem } from '../../type';
+import { KeyVaultsConfigKey, LLMProviderApiTokenKey, LLMProviderBaseUrlKey } from '../../constants';
+import { type ProviderItem } from '../../types';
 import ProviderDetail from '../default';
 
 const providerKey = ModelProvider.AzureAI;

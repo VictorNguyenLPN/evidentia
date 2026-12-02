@@ -1,6 +1,6 @@
 import type { ChatContextContent } from '@lobechat/types';
 
-import { DEFAULT_BROWSER_URL } from './const';
+import { DEFAULT_BROWSER_URL } from './constants';
 
 const HTTP_URL_PATTERN = /^https?:\/\//i;
 const LOCAL_URL_PATTERN = /^(?:localhost|127(?:\.\d{1,3}){3}|\[?::1\]?)(?::\d+)?(?:[/?#].*)?$/i;

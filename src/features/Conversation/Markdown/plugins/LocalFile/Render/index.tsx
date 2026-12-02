@@ -6,7 +6,7 @@ import { LocalFile } from '@/features/LocalFile';
 import { useStartTopicConversation } from '../../../../hooks/useStartTopicConversation';
 import { useOpenEditedFile } from '../../../../Messages/EditedFilesCard/useOpenEditedFile';
 import { useConversationStore } from '../../../../store';
-import { type MarkdownElementProps } from '../../type';
+import { type MarkdownElementProps } from '../../types';
 
 interface LocalFileProps {
   isDirectory: boolean;

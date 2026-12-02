@@ -166,7 +166,7 @@ vi.mock('@/components/InfoTooltip', () => ({
   ),
 }));
 
-vi.mock('@/features/AgentChannel/const', () => ({
+vi.mock('@/features/AgentChannel/constants', () => ({
   getPlatformIcon: () => null,
 }));
 

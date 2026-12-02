@@ -1,4 +1,4 @@
-import { type PortalImpl } from '../type';
+import { type PortalImpl } from '../types';
 import { ChapterBody, ReportBody } from './Body';
 import { ChapterTitle, ReportTitle } from './Title';
 

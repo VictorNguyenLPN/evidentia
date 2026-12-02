@@ -23,7 +23,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
   toast: ui.toast,
 }));
 
-const { IDENTITY_CHANNELS } = await import('./const');
+const { IDENTITY_CHANNELS } = await import('./constants');
 const { useAccountActions, useInboxActions } = await import('./useIdentityActions');
 
 const mailChannel = IDENTITY_CHANNELS.find((channel) => channel.kind === 'mail')!;

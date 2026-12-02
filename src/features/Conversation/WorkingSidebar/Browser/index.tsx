@@ -28,7 +28,7 @@ import { useHeaderActionSize } from '@/styles/density';
 import { densityTokens, sidebarRow } from '@/styles/density.stylex';
 
 import type { ComposerTarget } from '../../types';
-import { BROWSER_IMPORT_BANNER_DISMISSED_STORAGE_KEY } from './const';
+import { BROWSER_IMPORT_BANNER_DISMISSED_STORAGE_KEY } from './constants';
 import { useBrowserSidebarState } from './useBrowserSidebarState';
 import {
   buildScreenshotFileName,

@@ -2,7 +2,7 @@
 
 import { useSearchParams } from 'react-router';
 
-import { type PageTab, TAB_PARAM } from './const';
+import { type PageTab, TAB_PARAM } from './constants';
 
 /**
  * The open tab of the Environments & Vault page, kept in the URL so a reload,

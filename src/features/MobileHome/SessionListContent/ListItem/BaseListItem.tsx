@@ -6,7 +6,7 @@ import { Loader2, MessageSquare } from 'lucide-react';
 import { memo } from 'react';
 
 import { styles } from './style';
-import type { ListItemProps } from './type';
+import type { ListItemProps } from './types';
 
 const getChatItemTime = (updateAt: number) => {
   const time = dayjs(updateAt);

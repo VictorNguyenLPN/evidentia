@@ -1,4 +1,4 @@
-import type { DockTask } from '@/features/TaskDock/type';
+import type { DockTask } from '@/features/TaskDock/types';
 
 export function useBusinessDockTasks(): DockTask[] {
   return [];

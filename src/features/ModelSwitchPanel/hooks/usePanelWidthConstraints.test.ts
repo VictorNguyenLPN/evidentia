@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { MAX_WIDTH, MIN_WIDTH } from '../const';
+import { MAX_WIDTH, MIN_WIDTH } from '../constants';
 import { usePanelWidthConstraints } from './usePanelWidthConstraints';
 
 let resizeCallback: ResizeObserverCallback;

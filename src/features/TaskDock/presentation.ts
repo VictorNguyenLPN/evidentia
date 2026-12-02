@@ -1,4 +1,4 @@
-import type { DockTask, DockTaskStatus } from './type';
+import type { DockTask, DockTaskStatus } from './types';
 
 const ACTIVE: ReadonlySet<DockTaskStatus> = new Set(['pending', 'running']);
 

@@ -1,6 +1,6 @@
 import { USER_FEEDBACK_TAG } from '@/const/plugin';
 
-import { type MarkdownElement } from '../type';
+import { type MarkdownElement } from '../types';
 import { remarkUserFeedbackBlock } from './remarkUserFeedbackBlock';
 import Component from './Render';
 

@@ -1,6 +1,6 @@
 import { SCM_EVENT_TAG } from '@/const/plugin';
 
-import { type MarkdownElement } from '../type';
+import { type MarkdownElement } from '../types';
 import { remarkScmEventBlock } from './remarkScmEventBlock';
 import Component from './Render';
 

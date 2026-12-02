@@ -136,7 +136,7 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
 vi.mock('@/features/ChatInput/draftStorage', () => ({
   useHasDraft: () => hasDraftMock.value,
 }));
-vi.mock('@/features/AgentChannel/const', () => ({
+vi.mock('@/features/AgentChannel/constants', () => ({
   getPlatformIcon: () => null,
 }));
 vi.mock('@/store/agent', () => ({

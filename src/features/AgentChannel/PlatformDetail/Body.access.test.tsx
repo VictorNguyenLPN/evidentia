@@ -49,7 +49,7 @@ vi.mock('@/components/InfoTooltip', () => ({
   default: ({ title }: { title?: string }) => <span aria-hidden="true" title={title} />,
 }));
 
-vi.mock('@/features/AgentChannel/const', () => ({ getPlatformIcon: () => null }));
+vi.mock('@/features/AgentChannel/constants', () => ({ getPlatformIcon: () => null }));
 
 vi.mock('@/services/agentBotProvider', () => ({
   agentBotProviderService: { wechatGetQrCode: vi.fn(), wechatPollQrStatus: vi.fn() },

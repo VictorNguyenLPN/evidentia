@@ -13,7 +13,7 @@ import { useTopicRemoteDeviceId } from '@/features/LocalFile/useTopicRemoteDevic
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 
-import type { MarkdownElementProps } from '../type';
+import type { MarkdownElementProps } from '../types';
 import type { ParsedLocalFileHref } from './parse';
 import { parseLocalFileHref } from './parse';
 

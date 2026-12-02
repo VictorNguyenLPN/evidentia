@@ -10,7 +10,7 @@ import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { useTaskStore } from '@/store/task';
 import { taskDetailSelectors } from '@/store/task/selectors';
 
-import { nextHeartbeatFiring, nextScheduleFiring } from './scheduler/helpers';
+import { nextHeartbeatFiring, nextScheduleFiring } from './scheduler/utils';
 
 const padTime = (n: number) => String(n).padStart(2, '0');
 

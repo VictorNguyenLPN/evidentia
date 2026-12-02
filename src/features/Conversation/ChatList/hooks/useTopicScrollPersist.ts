@@ -2,7 +2,7 @@ import type { RefObject } from 'react';
 import { useCallback, useEffect, useRef } from 'react';
 import type { VListHandle } from 'virtua';
 
-import { AT_BOTTOM_THRESHOLD } from '../components/AutoScroll/const';
+import { AT_BOTTOM_THRESHOLD } from '../components/AutoScroll/constants';
 import type { ResolvedMessageDeepLink } from '../utils/messageDeepLink';
 import {
   isDraftPromotionKey,

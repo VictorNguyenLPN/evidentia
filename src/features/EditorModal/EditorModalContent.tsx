@@ -2,7 +2,7 @@ import { useEditor } from '@lobehub/editor/react';
 import { memo, useEffect } from 'react';
 
 import EditorCanvas from './EditorCanvas';
-import type { EditorBridge } from './type';
+import type { EditorBridge } from './types';
 
 interface EditorModalContentProps {
   editorBridge: EditorBridge;

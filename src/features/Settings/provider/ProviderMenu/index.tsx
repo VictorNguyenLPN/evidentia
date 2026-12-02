@@ -12,7 +12,7 @@ import { NavPanelDensityContext } from '@/features/NavPanel/density';
 import { useAiInfraStore } from '@/store/aiInfra/store';
 import { useInterfaceDensity } from '@/styles/density';
 
-import { PROVIDER_MENU_WIDTH } from '../const';
+import { PROVIDER_MENU_WIDTH } from '../constants';
 import AddNew from './AddNew';
 import ProviderList from './List';
 import SearchResult from './SearchResult';

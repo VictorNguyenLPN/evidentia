@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { IDENTITY_CHANNELS, isChannelAccount, isUnchanneledAccount } from './const';
+import { IDENTITY_CHANNELS, isChannelAccount, isUnchanneledAccount } from './constants';
 
 const mailChannel = IDENTITY_CHANNELS.find((channel) => channel.provider === 'agent-mail')!;
 

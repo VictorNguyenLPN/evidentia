@@ -9,7 +9,7 @@ import { memo } from 'react';
 import Image from '@/libs/next/Image';
 
 import { dataSelectors, useConversationStore } from '../../../store';
-import { type MarkdownElementProps } from '../type';
+import { type MarkdownElementProps } from '../types';
 
 const styles = stylex.create({
   imageCardLink: {

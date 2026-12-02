@@ -38,7 +38,7 @@ import {
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { getPlatformIcon } from '@/features/AgentChannel/const';
+import { getPlatformIcon } from '@/features/AgentChannel/constants';
 import { useChannelsEnabled } from '@/features/Channels/useChannelsEnabled';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';

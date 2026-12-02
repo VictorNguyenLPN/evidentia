@@ -9,7 +9,7 @@ import {
   profileWord,
   recentPassRate,
   zeroViolationStreak,
-} from './helpers';
+} from './utils';
 
 const p = { pass: true };
 const v = { pass: false };

@@ -18,7 +18,7 @@ import ProviderSettingsSkeleton, {
   ProviderDetailSkeleton,
 } from '@/components/Skeleton/Settings/Provider';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
-import { VAULT_TAB_SEARCH } from '@/features/EnvironmentsAndCreds/const';
+import { VAULT_TAB_SEARCH } from '@/features/EnvironmentsAndCreds/constants';
 import { pageRouteMeta } from '@/features/Pages/routeMeta';
 import ResourceCategorySkeleton from '@/features/ResourceHome/Skeleton';
 import {

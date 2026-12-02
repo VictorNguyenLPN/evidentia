@@ -1,4 +1,4 @@
-import { WidthMode } from '@/features/ShareModal/ShareImage/type';
+import { WidthMode } from '@/features/ShareModal/ShareImage/types';
 import { type ImageType } from '@/hooks/useScreenshot';
 
 export { WidthMode };

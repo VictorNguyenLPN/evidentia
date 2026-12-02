@@ -4,7 +4,7 @@ import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors/systemStatus';
 import { useDensityTokens } from '@/styles/density';
 
-import { FOOTER_HEIGHT, MAX_PANEL_HEIGHT } from '../const';
+import { FOOTER_HEIGHT, MAX_PANEL_HEIGHT } from '../constants';
 
 export const usePanelSize = (enabledListLength: number) => {
   const panelWidth = useGlobalStore(systemStatusSelectors.modelSwitchPanelWidth);

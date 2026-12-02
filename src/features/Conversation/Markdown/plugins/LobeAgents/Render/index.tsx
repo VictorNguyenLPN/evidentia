@@ -11,7 +11,7 @@ import AgentAvatar from '@/components/AgentAvatar';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { densityTokens } from '@/styles/density.stylex';
 
-import { type MarkdownElementProps } from '../../type';
+import { type MarkdownElementProps } from '../../types';
 
 const styles = stylex.create({
   arrowIcon: { flexShrink: 0, color: cssVar.colorTextTertiary },

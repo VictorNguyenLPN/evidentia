@@ -21,8 +21,8 @@ import { containerStyles } from '../style';
 import ChatList from './ChatList';
 import { resolveHeaderAvatar } from './resolveHeaderAvatar';
 import { styles } from './style';
-import { type FieldType } from './type';
-import { WidthMode } from './type';
+import { type FieldType } from './types';
+import { WidthMode } from './types';
 
 interface PreviewProps extends FieldType {
   context: ConversationContext;

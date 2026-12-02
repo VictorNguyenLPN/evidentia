@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { densityTokens } from '@/styles/density.stylex';
 
-import { type MarkdownElementProps } from '../type';
+import { type MarkdownElementProps } from '../types';
 import { useTaskCardScope } from './context';
 import { type ParsedTaskContent, parseTaskContent } from './parseTaskContent';
 

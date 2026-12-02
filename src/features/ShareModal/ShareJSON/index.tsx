@@ -13,7 +13,7 @@ import { useExportMessages } from '../useExportMessages';
 import { generateFullExport } from './generateFullExport';
 import { generateMessages } from './generateMessages';
 import Preview from './Preview';
-import { type FieldType } from './type';
+import { type FieldType } from './types';
 
 const DEFAULT_FIELD_VALUE: FieldType = {
   exportMode: 'full',

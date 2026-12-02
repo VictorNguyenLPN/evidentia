@@ -4,7 +4,7 @@ import { Button, Empty, Flexbox, Input, Text } from '@lobehub/ui';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { IdentityChannel } from './const';
+import type { IdentityChannel } from './constants';
 import { useAccountActions } from './useIdentityActions';
 
 interface MailboxEmptyStateProps {

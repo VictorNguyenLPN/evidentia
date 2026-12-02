@@ -13,8 +13,8 @@ import type { ChatInputEditor } from '@/features/ChatInput/hooks/useChatInputEdi
 import { useChatStore } from '@/store/chat';
 
 import { useConversationStore } from '../../../store';
-import { getRangeFirstLineRect, getSelectionToolbarPosition } from './helpers';
 import { quoteIntoEditor } from './quote';
+import { getRangeFirstLineRect, getSelectionToolbarPosition } from './utils';
 
 interface ActiveSelection {
   position: {

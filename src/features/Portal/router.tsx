@@ -33,7 +33,7 @@ import { TaskResult } from './TaskResult';
 import { Thread } from './Thread';
 import { Topic } from './Topic';
 import { TopicComments, TopicCommentThread } from './TopicComments';
-import { type PortalImpl } from './type';
+import { type PortalImpl } from './types';
 import { VerifyReport } from './VerifyReport';
 import { VerifyResult } from './VerifyResult';
 

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { ExpertiseDomainItem } from '@/services/expertise';
 
-import { countTiers } from '../helpers';
+import { countTiers } from '../utils';
 import { portraitStyles as styles } from './styles';
 import TierBar from './TierBar';
 

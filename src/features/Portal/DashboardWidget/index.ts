@@ -2,7 +2,7 @@ import { createElement, memo } from 'react';
 
 import { DashboardFeatureGate } from '@/features/Dashboard/FeatureGate';
 
-import { type PortalImpl } from '../type';
+import { type PortalImpl } from '../types';
 import BodyContent from './Body';
 import TitleContent from './Title';
 import { useDashboardWidgetMoreMenu } from './useMoreMenu';

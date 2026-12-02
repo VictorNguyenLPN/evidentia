@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import type { EditorBridge } from './type';
+import type { EditorBridge } from './types';
 import { useEditorBridgeReady } from './useEditorBridgeReady';
 
 describe('useEditorBridgeReady', () => {

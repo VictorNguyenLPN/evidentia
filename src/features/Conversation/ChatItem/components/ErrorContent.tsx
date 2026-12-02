@@ -10,7 +10,7 @@ import {
   useConversationStore,
 } from '@/features/Conversation/store';
 
-import { type ChatItemProps } from '../type';
+import { type ChatItemProps } from '../types';
 
 const NARROW = '@media (width <= 480px)';
 

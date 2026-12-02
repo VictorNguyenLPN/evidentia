@@ -13,7 +13,7 @@ import { useDensity } from '@/styles/density';
 import { densityTokens } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
 
-import { type ChatItemProps } from '../../type';
+import { type ChatItemProps } from '../../types';
 import { useEditConfirmation } from './useEditConfirmation';
 
 export const MSG_CONTENT_CLASSNAME = 'msg_content_flag';

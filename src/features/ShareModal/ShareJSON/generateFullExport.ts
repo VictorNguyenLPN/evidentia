@@ -3,7 +3,7 @@ import { cleanObject } from '@lobechat/utils';
 
 import { LOADING_FLAT } from '@/const/message';
 
-import { type BaseExportOptions } from './type';
+import { type BaseExportOptions } from './types';
 
 interface FullExportParams extends BaseExportOptions {
   messages: UIChatMessage[];

@@ -9,7 +9,7 @@ import { useEnabledChatModels } from '@/hooks/useEnabledChatModels';
 import type { EnabledProviderWithModels } from '@/types/aiProvider';
 import { filterHiddenModels } from '@/utils/filterHiddenModels';
 
-import { ENABLE_RESIZING, MAX_WIDTH } from '../const';
+import { ENABLE_RESIZING, MAX_WIDTH } from '../constants';
 import { usePanelSize } from '../hooks/usePanelSize';
 import { usePanelState } from '../hooks/usePanelState';
 import { usePanelWidthConstraints } from '../hooks/usePanelWidthConstraints';

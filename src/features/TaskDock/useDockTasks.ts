@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useBusinessDockTasks } from '@/business/client/features/DockTasks';
 
 import { useFileUploadDockTasks } from './providers/useFileUploadDockTasks';
-import type { DockTask } from './type';
+import type { DockTask } from './types';
 
 export const useDockTasks = (): DockTask[] => {
   const business = useBusinessDockTasks();

@@ -1,6 +1,6 @@
 import { WEBHOOK_EVENT_TAG } from '@/const/plugin';
 
-import { type MarkdownElement } from '../type';
+import { type MarkdownElement } from '../types';
 import { remarkWebhookEventBlock } from './remarkWebhookEventBlock';
 import Component from './Render';
 

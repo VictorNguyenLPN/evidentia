@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { AT_BOTTOM_THRESHOLD } from '../components/AutoScroll/const';
+import { AT_BOTTOM_THRESHOLD } from '../components/AutoScroll/constants';
 import { AUTO_SCROLL_REATTACH_THRESHOLD, resolveAutoScrollDetached } from './autoScrollFollow';
 
 describe('resolveAutoScrollDetached', () => {

@@ -12,7 +12,7 @@ import { createLocalFileTabId } from '@/store/chat/slices/portal/utils';
 import { useDeviceStore } from '@/store/device';
 import { DEVICE_LIST_KEY } from '@/store/device/projection';
 
-import type { MarkdownElementProps } from '../type';
+import type { MarkdownElementProps } from '../types';
 import Render from './Render';
 
 interface LocalFileLinkProperties {

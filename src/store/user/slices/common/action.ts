@@ -7,7 +7,7 @@ import { type SWRResponse } from 'swr';
 import { type PartialDeep } from 'type-fest';
 
 import { DEFAULT_PREFERENCE } from '@/const/user';
-import { TASK_TEMPLATE_DAILY_RECOMMEND_REPLICA } from '@/features/RecommendTaskTemplates/const';
+import { TASK_TEMPLATE_DAILY_RECOMMEND_REPLICA } from '@/features/RecommendTaskTemplates/constants';
 import { analyticsClient } from '@/libs/analytics/client';
 import {
   cacheScope,

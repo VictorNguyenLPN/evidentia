@@ -15,8 +15,8 @@ import WideScreenContainer from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';
 import { densityVars } from '@/styles/densityVars';
 
-import { lessonSectionLabel } from '../helpers';
 import { useExpertiseDomain, useExpertiseLesson } from '../hooks';
+import { lessonSectionLabel } from '../utils';
 
 const styles = createStaticStyles(({ css }) => ({
   body: css`

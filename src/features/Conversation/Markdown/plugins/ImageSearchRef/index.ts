@@ -1,6 +1,6 @@
 import { type FC } from 'react';
 
-import { type MarkdownElement, type MarkdownElementProps } from '../type';
+import { type MarkdownElement, type MarkdownElementProps } from '../types';
 import { IMAGE_SEARCH_REF_TAG, rehypeImageSearchRef } from './rehypePlugin';
 import Render from './Render';
 

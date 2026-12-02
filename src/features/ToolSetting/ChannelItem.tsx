@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { densityTokens } from '@/styles/density.stylex';
 
-import { getChannelDisplayName, getChannelIcon } from './const';
+import { getChannelDisplayName, getChannelIcon } from './constants';
 
 const ICON_SIZE = 24;
 

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
 
-import type { DockTask } from './type';
+import type { DockTask } from './types';
 
 const styles = createStaticStyles(({ css }) => ({
   action: css`

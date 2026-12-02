@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import type { EditorBridge } from './type';
+import type { EditorBridge } from './types';
 
 /**
  * The footer must not act before the lazily-loaded content half has produced an

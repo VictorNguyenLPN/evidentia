@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getRangeFirstLineRect, getSelectionToolbarPosition } from './helpers';
+import { getRangeFirstLineRect, getSelectionToolbarPosition } from './utils';
 
 describe('TextSelectionActionLayer helpers', () => {
   it('keeps toolbar position inside viewport margins', () => {

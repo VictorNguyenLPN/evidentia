@@ -11,7 +11,7 @@ import { discoverService } from '@/services/discover';
 import { useDiscoverStore } from '@/store/discover';
 import { skillSelectors } from '@/store/discover/selectors';
 
-import { FIRST_COMMENTS_PAGE_QUERY } from '../../const';
+import { FIRST_COMMENTS_PAGE_QUERY } from '../../constants';
 import { useDetailContext } from '../../DetailProvider';
 
 const Reviews = memo(() => {

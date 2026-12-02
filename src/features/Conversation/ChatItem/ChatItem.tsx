@@ -19,7 +19,7 @@ import MessageContent from './components/MessageContent';
 import Title from './components/Title';
 import { chatItemMarker } from './markers.stylex';
 import { shouldInlineTimeInActions } from './timePlacement';
-import type { ChatItemProps } from './type';
+import type { ChatItemProps } from './types';
 
 const LOCATE_HIGHLIGHT = ':is([data-message-locate-highlight])';
 const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';

@@ -1,4 +1,4 @@
-import { type PortalImpl } from '../type';
+import { type PortalImpl } from '../types';
 import Body from './Body';
 import Title from './Title';
 import { useGoalMetricMoreMenu } from './useMoreMenu';

@@ -3,7 +3,7 @@
 import { createStaticStyles, cssVar, cx, Popover } from '@lobehub/ui';
 import { memo, useState } from 'react';
 
-import { DOCK_Z_INDEX } from '../const';
+import { DOCK_Z_INDEX } from '../constants';
 import { barButtonStyles } from './BarButton';
 import { formatCompactSize } from './memoryFormat';
 import MemoryPopover from './MemoryPopover';

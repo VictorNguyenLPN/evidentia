@@ -32,7 +32,6 @@ import { useAgentStore } from '@/store/agent';
 import { expertiseActions, useExpertiseStore } from '@/store/expertise';
 import { useHeaderActionSize } from '@/styles/density';
 
-import { countTiers, habitTier } from './helpers';
 import { useExpertiseOverview, useHistoryCount } from './hooks';
 import AnchorCard from './Portrait/AnchorCard';
 import DomainList from './Portrait/DomainList';
@@ -44,6 +43,7 @@ import TaughtList from './Portrait/TaughtList';
 import TeachBox from './Portrait/TeachBox';
 import { useHistoryWarmup } from './Portrait/useHistoryWarmup';
 import WarmupCard from './Portrait/WarmupCard';
+import { countTiers, habitTier } from './utils';
 
 const styles = createStaticStyles(({ css }) => ({
   body: css`

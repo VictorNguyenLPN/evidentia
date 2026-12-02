@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { getPlatformIcon } from './const';
+import { getPlatformIcon } from './constants';
 
 describe('getPlatformIcon', () => {
   it('resolves WeCom from @lobehub/ui/icons by id and by display name', () => {

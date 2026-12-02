@@ -5,7 +5,7 @@ import { memo } from 'react';
 
 import { ActionMention } from '@/features/ChatInput/InputEditor/ActionTag/ActionMention';
 
-import { type MarkdownElementProps } from '../type';
+import { type MarkdownElementProps } from '../types';
 
 interface ToolNodeProps {
   label?: string;

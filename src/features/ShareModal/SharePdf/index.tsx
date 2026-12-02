@@ -10,7 +10,7 @@ import { densityVars } from '@/styles/densityVars';
 
 import ExportLayout from '../components/ExportLayout';
 import TextOptions from '../ShareText/TextOptions';
-import { type FieldType } from '../ShareText/type';
+import { type FieldType } from '../ShareText/types';
 import PdfPreview from './PdfPreview';
 import { useSharePdfExport } from './useSharePdfExport';
 

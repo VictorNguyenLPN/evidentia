@@ -40,7 +40,7 @@ import { type InitialScrollPosition, useTopicScrollPersist } from '../hooks/useT
 import { resolveAutoScrollDetached } from '../utils/autoScrollFollow';
 import type { ResolvedMessageDeepLink } from '../utils/messageDeepLink';
 import AutoScroll from './AutoScroll';
-import { AT_BOTTOM_THRESHOLD } from './AutoScroll/const';
+import { AT_BOTTOM_THRESHOLD } from './AutoScroll/constants';
 import { useAutoScrollEnabled } from './AutoScroll/useAutoScrollEnabled';
 import BackBottom from './BackBottom';
 import HistoryPageError from './HistoryPageError';

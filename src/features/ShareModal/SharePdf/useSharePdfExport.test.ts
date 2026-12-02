@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { type FieldType } from '../ShareText/type';
+import { type FieldType } from '../ShareText/types';
 import { useSharePdfExport } from './useSharePdfExport';
 
 const generatePdf = vi.fn();

@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 import ShareTopicPreview from '@/features/ShareModal/ShareImage/Preview';
 
-import { type FieldType } from './type';
+import { type FieldType } from './types';
 
 interface PreviewProps extends FieldType {
   context: ConversationContext;

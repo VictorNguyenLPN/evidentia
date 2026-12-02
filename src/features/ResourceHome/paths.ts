@@ -1,4 +1,4 @@
-import { parseWorkGalleryKey, type WorkGalleryKey } from '@/features/WorkGallery/const';
+import { parseWorkGalleryKey, type WorkGalleryKey } from '@/features/WorkGallery/constants';
 import { FilesTabs } from '@/types/files';
 import { getIdFromIdentifier, standardizeIdentifier } from '@/utils/identifier';
 
