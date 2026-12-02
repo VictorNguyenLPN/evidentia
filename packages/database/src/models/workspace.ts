@@ -12,7 +12,7 @@ import {
   workspaceTeamMembers,
   workspaceTeams,
 } from '../schemas/workspace';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { AGENT_TRANSFER_PENDING_OWNER_DELETE, AgentTransferJobModel } from './agentTransferJob';
 import { countOf } from './utils/rows';
 import { DEFAULT_TEAM_IDENTIFIER, deriveTeamIdentifier } from './workspaceTeam';

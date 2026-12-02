@@ -2,7 +2,7 @@ import { eq } from 'drizzle-orm';
 
 import type { NewSystemBotProvider, SystemBotProviderItem } from '../schemas';
 import { systemBotProviders } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 interface GateKeeper {
   decrypt: (ciphertext: string) => Promise<{ plaintext: string }>;

@@ -2,7 +2,7 @@ import { and, desc, eq, gte } from 'drizzle-orm';
 
 import type { ChannelReplyErrorFacts } from '@/database/repositories/channel';
 import { messagePlugins, messages } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 const toolName = (tool: unknown) => {
   if (!tool || typeof tool !== 'object') return;

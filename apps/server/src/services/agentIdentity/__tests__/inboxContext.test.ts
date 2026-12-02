@@ -7,7 +7,7 @@ import type { AgentMailAttachment } from '@lobechat/types';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { agentAccounts, agentInboxMessages, agents, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { RuntimeExecutorContext } from '@/server/modules/AgentRuntime/context';
 import { serverMessagesEngine } from '@/server/modules/Mecha/ContextEngineering';
 import { createServerContextFactProviders } from '@/server/modules/Mecha/ContextEngineering/providers';

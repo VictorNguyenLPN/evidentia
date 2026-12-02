@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getTestDB } from '../../core/getTestDB';
 import { ProjectRepository } from '../../repositories/project';
 import { agents, environments, projectEnvironments, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { ProjectModel } from '../project';
 import { isProjectIdentifierConflict, ProjectIdentifierTakenError } from '../projectIdentifier';
 

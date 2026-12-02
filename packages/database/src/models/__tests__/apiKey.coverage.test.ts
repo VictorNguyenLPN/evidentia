@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { ApiKeyModel } from '../apiKey';
 
 const serverDB: LobeChatDatabase = await getTestDB();

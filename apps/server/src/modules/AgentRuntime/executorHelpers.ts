@@ -19,7 +19,7 @@ import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { WorkModel } from '@/database/models/work';
-import { type LobeChatDatabase } from '@/database/type';
+import { type LobeChatDatabase } from '@/database/types';
 import {
   controlDeferredToolResult,
   loadDurableToolResultHooks,

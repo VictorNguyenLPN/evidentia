@@ -1,7 +1,7 @@
 import { and, eq, inArray, isNull, notExists } from 'drizzle-orm';
 
 import { agentDocuments, documents } from '../../../schemas';
-import type { Transaction } from '../../../type';
+import type { Transaction } from '../../../types';
 import { PolicyLoad } from '../types';
 import { agentDocOwnership, type AgentDocumentContext, documentOwnership } from './context';
 import { findByIdWithOptions } from './queries';

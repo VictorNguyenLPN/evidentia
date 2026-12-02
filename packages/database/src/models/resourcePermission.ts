@@ -6,7 +6,7 @@ import type {
   ResourcePermissionItem,
 } from '../schemas';
 import { getDefaultResourceAccessLevel, resourcePermissions } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 /**
  * Access policy for public resources, scoped to one workspace. The table is

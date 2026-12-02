@@ -6,7 +6,7 @@ import {
   workspaceTeamMembers,
   workspaceTeams,
 } from '../schemas/workspace';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 
 export interface WorkspaceTeamWithMemberCount extends WorkspaceTeamItem {
   memberCount: number;

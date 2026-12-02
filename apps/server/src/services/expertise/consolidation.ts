@@ -24,7 +24,7 @@ import { z } from 'zod';
 
 import { FileModel } from '@/database/models/file';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 import { FileService } from '@/server/services/file';
 import { resolveModelReadableFrameUrl } from '@/server/services/verify/modelFrames';

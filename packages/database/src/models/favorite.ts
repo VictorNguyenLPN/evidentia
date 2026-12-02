@@ -8,7 +8,7 @@ import {
 import { and, asc, eq, inArray, isNull, or, type SQL, sql } from 'drizzle-orm';
 
 import { tasks, userFavorites } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { notTrashed } from '../utils/softDelete';
 import { normalizeWorkspaceId } from '../utils/workspace';
 

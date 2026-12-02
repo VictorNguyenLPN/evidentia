@@ -2,7 +2,7 @@ import type { VerifyReport } from '@lobechat/types';
 import { and, eq, inArray } from 'drizzle-orm';
 
 import { verifyReports, verifyRuns } from '../schemas/verify';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 /** Caller-supplied fields when writing a report (ownership + timestamps are injected). */

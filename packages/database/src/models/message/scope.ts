@@ -11,7 +11,7 @@ import {
   messageTTS,
   topics,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { idGenerator } from '../../utils/idGenerator';
 import { notShareVisitorMessage } from '../../utils/shareVisitor';
 import { buildWorkspaceWhere } from '../../utils/workspace';

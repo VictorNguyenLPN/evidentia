@@ -2,7 +2,7 @@ import { buildAgentDocumentUrl } from '@lobechat/builtin-tool-agent-documents';
 
 import { WorkModel } from '@/database/models/work';
 import { WorkspaceModel } from '@/database/models/workspace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { appEnv } from '@/envs/app';
 
 const getAgentDocumentAppUrl = (): string | undefined => {

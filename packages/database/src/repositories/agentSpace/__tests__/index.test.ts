@@ -16,7 +16,7 @@ import {
   users,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { AgentSpaceRepository } from '../index';
 
 const db: LobeChatDatabase = await getTestDB();

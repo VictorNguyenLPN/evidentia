@@ -2,7 +2,7 @@ import { and, eq, isNull, or, sql } from 'drizzle-orm';
 
 import type { ChannelItem } from '../../schemas';
 import { channelMembers, channels, workspaceMembers } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import type { ChannelContacts } from './contacts';
 import { ChannelError } from './error';
 import type { ChannelAccess } from './types';

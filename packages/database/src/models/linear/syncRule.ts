@@ -3,7 +3,7 @@ import { and, desc, eq, isNull } from 'drizzle-orm';
 
 import type { LinearSyncRuleItem, NewLinearSyncRule } from '../../schemas';
 import { linearSyncRules } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import type { LinearConnectionScope } from './connection';
 
 /**

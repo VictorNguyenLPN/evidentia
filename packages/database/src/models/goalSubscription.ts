@@ -1,7 +1,7 @@
 import { and, eq, sql } from 'drizzle-orm';
 
 import { goalSubscriptions } from '../schemas/goalSubscription';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 /** Subscription binding lifecycle; callers authorize and lock the owning Goal. */
 export class GoalSubscriptionModel {

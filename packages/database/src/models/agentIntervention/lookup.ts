@@ -5,7 +5,7 @@ import {
   agentInterventionResolutions,
   agentInterventions,
 } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { HASH_PATTERN, UUID_PATTERN } from './constants';
 import {
   type AgentInterventionContext,

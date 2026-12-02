@@ -5,7 +5,7 @@ import debug from 'debug';
 import { AgentShareModel } from '@/database/models/agentShare';
 import { sanitizeVisitorError } from '@/database/models/message';
 import type { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 const log = debug('lobe-server:router:shareChat');
 

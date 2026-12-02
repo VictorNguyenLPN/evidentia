@@ -2,7 +2,7 @@ import type { AgentOperationStatus, ChatTopicMetadata } from '@lobechat/types';
 import { and, eq } from 'drizzle-orm';
 
 import { agentOperations, type TopicItem, topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import type { TopicModelContext } from './context';
 import type {
   RunningOperation,

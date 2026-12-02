@@ -6,7 +6,7 @@ import { getTestDB } from '../../../core/getTestDB';
 import { FileModel } from '../../../models/file';
 import { files, users } from '../../../schemas';
 import { workspaces } from '../../../schemas/workspace';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { KnowledgeRepo } from '../index';
 
 const serverDB: LobeChatDatabase = await getTestDB();

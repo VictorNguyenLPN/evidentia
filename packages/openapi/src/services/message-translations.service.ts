@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 
 import { messages, messageTranslates } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { BaseService } from '../common/base.service';
 import { removeSystemContext } from '../helpers/translate';

@@ -17,7 +17,7 @@ import {
   widgets,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { TrashModel } from '../trash';
 
 const serverDB: LobeChatDatabase = await getTestDB();

@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { agentOperations, workspaceMembers } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 import { signHeteroOperationJWT } from '@/libs/trpc/utils/internalJwt';
 import {

@@ -3,7 +3,7 @@ import { and, eq, sql } from 'drizzle-orm';
 
 import type { ConnectorMetadata } from '../schemas';
 import { userConnectors } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { withoutEvalConnectorMarker } from './connectorEval';
 
 /** The {@link ConnectorModel}'s row filter: its user, workspace and access scope. */

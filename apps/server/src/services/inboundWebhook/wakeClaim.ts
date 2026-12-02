@@ -8,7 +8,7 @@ import type { InboundWebhookView } from '@/database/models/inboundWebhook';
 import { InboundWebhookModel } from '@/database/models/inboundWebhook';
 import { SignalDecisionModel } from '@/database/models/signalDecision';
 import { inboundWebhooks, signals } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { getInboundWebhookKind } from './kinds';
 

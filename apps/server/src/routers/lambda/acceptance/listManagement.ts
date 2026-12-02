@@ -8,7 +8,7 @@ import { ProjectModel } from '@/database/models/project';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { AcceptanceItem } from '@/database/schemas/verify';
 import { acceptances } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { isUuid } from '@/database/utils/uuid';
 import { router } from '@/libs/trpc/lambda';
 import { FileService } from '@/server/services/file';

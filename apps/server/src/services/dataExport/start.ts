@@ -1,7 +1,7 @@
 import type { DataExportView } from '@lobechat/types';
 import { sql } from 'drizzle-orm';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { createAsyncCaller } from '@/server/routers/async';
 import { after } from '@/server/utils/scheduleAfterResponse';
 

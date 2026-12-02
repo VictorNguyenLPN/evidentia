@@ -11,7 +11,7 @@ import {
   channelThreads,
   topics,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import type { ChannelSendInput } from '..';
 import { ChannelExecutionRepository } from '..';
 import { claimJob } from '../claim';

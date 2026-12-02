@@ -11,7 +11,7 @@ import {
   MessengerAccountLinkModel,
   MessengerAccountLinkRelinkRequiredError,
 } from '@/database/models/messengerAccountLink';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';

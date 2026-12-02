@@ -3,7 +3,7 @@ import { codexCollaborationModeOf } from '@lobechat/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 const log = debug('lobe-server:hetero-dispatch:codex-collaboration');
 

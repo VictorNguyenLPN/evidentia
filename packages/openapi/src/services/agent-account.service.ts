@@ -1,5 +1,5 @@
 import type { AgentAccountPatch, AgentAccountView } from '@/database/models/agentAccount';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { assertAgentUsableBy } from '@/database/utils/agent-access';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { AgentAccountService, isAgentAccountError } from '@/server/services/agentIdentity';

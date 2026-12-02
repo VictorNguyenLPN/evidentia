@@ -1,6 +1,6 @@
 import type { NotificationModel } from '@/database/models/notification';
 import { ResourceTransferRequestModel } from '@/database/models/resourceTransferRequest';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 export type NotificationNavigationCount = Awaited<
   ReturnType<NotificationModel['getNavigationCounts']>

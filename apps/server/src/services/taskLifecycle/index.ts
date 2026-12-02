@@ -45,7 +45,7 @@ import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TopicModel } from '@/database/models/topic';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { resolveFailedRunStatus } from '@/server/services/goal/recoveryPolicy';
 import { getLLMGenerationTracingService } from '@/server/services/llmGenerationTracing';

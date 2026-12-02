@@ -1,7 +1,7 @@
 import { and, eq, exists, inArray, isNull, notInArray, or } from 'drizzle-orm';
 
 import { agents, agentsToSessions, messages, threads, topics } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { AGENT_COPY_IN_PROGRESS, AgentCopyJobModel } from '../agentCopyJob';
 import { AGENT_TRANSFER_IN_PROGRESS, AgentTransferJobModel } from '../agentTransferJob';
 import { type AgentModelContext } from './context';

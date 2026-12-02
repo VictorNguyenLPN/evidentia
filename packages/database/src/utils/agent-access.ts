@@ -3,7 +3,7 @@ import { and, eq, inArray, type SQL } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 
 import { agents } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { buildWorkspaceWhere } from './workspace';
 
 interface AgentAccessCtx {

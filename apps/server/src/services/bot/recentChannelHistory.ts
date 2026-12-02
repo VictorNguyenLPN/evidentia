@@ -2,7 +2,7 @@ import type { RecentChannelHistory, RecentChannelTopic } from '@lobechat/prompts
 
 import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /** Max characters kept per pre-injected text field, to bound the prompt size. */
 const TEXT_MAX_CHARS = 300;

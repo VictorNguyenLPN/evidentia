@@ -1,5 +1,5 @@
 import { TaskTopicModel, TERMINAL_TOPIC_STATUSES } from '../../models/taskTopic';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /**
  * The orphaned-run reconciliation's claim on a Task run, as one unit of work.

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '@/database/core/getTestDB';
 import { workspaceMembers, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { oauthAppRouter } from '../../oauthApp';
 import { cleanupTestUser, createTestContext, createTestUser } from './setup';

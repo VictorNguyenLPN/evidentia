@@ -1,7 +1,7 @@
 import { and, desc, eq, sql } from 'drizzle-orm';
 
 import { verifyRuns } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 export const latestPreviewUrl = async (db: LobeChatDatabase, acceptanceId: string) => {
   const [run] = await db

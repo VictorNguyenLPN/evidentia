@@ -2,7 +2,7 @@ import { and, asc, count, desc, eq, ilike, inArray, isNull } from 'drizzle-orm';
 
 import type { FileItem, SessionItem, TopicItem } from '@/database/schemas';
 import { messages, messagesFiles } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { idGenerator } from '@/database/utils/idGenerator';
 import { FileService as CoreFileService } from '@/server/services/file';
 

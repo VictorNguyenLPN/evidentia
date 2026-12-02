@@ -20,7 +20,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 
 import { ChannelError, ChannelHistoryRepository } from '@/database/repositories/channel';
 import { channelJobs, channelMembers, channelMessages, channelThreads } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { appEnv } from '@/envs/app';
 import type { QueuedFollowUp } from '@/server/services/aiAgent/steerQueue';
 import { readFollowUpMode } from '@/server/services/aiAgent/steerQueue/followUpMode';

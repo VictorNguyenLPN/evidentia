@@ -3,7 +3,7 @@ import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 
 import { agents } from '../schemas/agent';
 import { projects } from '../schemas/project';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspaceWhere } from './workspace';
 
 // Ownership levels for entities that can live directly on a user, a workspace,

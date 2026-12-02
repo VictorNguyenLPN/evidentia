@@ -18,7 +18,7 @@ import {
   agentInterventions,
   agentOperations,
 } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { rollbackArgumentEffect, rollbackRememberEffect } from './effects';
 
 /**

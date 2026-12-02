@@ -13,7 +13,7 @@ import {
   verifyRuns,
   workspaces,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { resolveReviewAccess } from '@/server/services/acceptanceReview/access';
 import { projectReview } from '@/server/services/acceptanceReview/projection';
 

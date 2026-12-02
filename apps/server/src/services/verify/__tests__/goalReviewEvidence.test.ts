@@ -3,7 +3,7 @@ import { REVIEW_PREDICT_PROMPT_VERSION } from '@lobechat/prompts';
 import sharp from 'sharp';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { GATE_REVIEW_MAX_VISUALS, VerifyReviewPredictorService } from '../reviewPredictor';
 

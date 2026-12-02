@@ -1,7 +1,7 @@
 import { canUseWorkspaceApiKeys } from '@/business/server/workspaceApiKey';
 import { ApiKeyModel } from '@/database/models/apiKey';
 import type { ApiKeyItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { BaseService } from '../common/base.service';
 import type {

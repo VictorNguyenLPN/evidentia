@@ -5,7 +5,7 @@ import type { BriefArtifactDocument, BriefMetadata } from '@lobechat/types';
 
 import { BriefModel } from '@/database/models/brief';
 import type { BriefItem, NewBrief } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type { EvidenceRef, RunResult } from '../types';
 import { ActionStatus } from '../types';

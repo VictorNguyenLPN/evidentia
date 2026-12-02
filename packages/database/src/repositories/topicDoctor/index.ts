@@ -4,7 +4,7 @@ import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 
 import { MessageModel } from '../../models/message';
 import { messages } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 interface TopicScope {

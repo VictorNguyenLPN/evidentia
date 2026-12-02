@@ -6,7 +6,7 @@ import { NotificationModel } from '../../models/notification';
 import { notificationDeliveries, notifications } from '../../schemas/notification';
 import { users } from '../../schemas/user';
 import { workspaces } from '../../schemas/workspace';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 describe('NotificationModel', () => {
   const returning = vi.fn();

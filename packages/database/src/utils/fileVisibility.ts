@@ -4,7 +4,7 @@ import { and, eq, exists, isNull, notExists, notInArray, or, sql } from 'drizzle
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 
 import { files } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 /** Agent-share provenance is an access boundary, not a file origin. */
 export const notAgentShareFile = (metadata: AnyPgColumn) =>

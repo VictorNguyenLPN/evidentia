@@ -5,7 +5,7 @@ import { eq, inArray, sql } from 'drizzle-orm';
 
 import type { MessageGroupItem } from '../../schemas';
 import { messagePlugins, messages } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /**
  * Most members a `compressedGroup` node hydrates into `compressedMessages`.

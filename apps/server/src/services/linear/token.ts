@@ -1,5 +1,5 @@
 import { LinearConnectionModel } from '@/database/models/linear';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { refreshLinearToken } from './client';

@@ -19,7 +19,7 @@ import {
   ChannelError,
   ChannelHistoryRepository,
 } from '@/database/repositories/channel';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { appEnv } from '@/envs/app';
 import { FileService } from '@/server/services/file';
 

@@ -8,7 +8,7 @@ import { FileModel } from '@/database/models/file';
 import { PushLiveActivityModel, PushTokenModel } from '@/database/models/pushToken';
 import { TopicModel } from '@/database/models/topic';
 import { agentOperations, messages, messagesFiles, pushTokens, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { assertCanUseWorkspaceAgent } from '@/server/routers/lambda/_helpers/workspaceAgentGuard';
 import { AiAgentService } from '@/server/services/aiAgent';
 import { ForeignLiveRunError } from '@/server/services/aiAgent/topicStartReservation';

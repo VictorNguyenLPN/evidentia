@@ -6,7 +6,7 @@ import type {
   NewLlmGenerationTracing,
 } from '../schemas/llmGenerationTracing';
 import { llmGenerationTracing } from '../schemas/llmGenerationTracing';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 export interface RecordLlmGenerationParams {

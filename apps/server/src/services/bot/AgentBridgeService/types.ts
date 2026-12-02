@@ -2,7 +2,7 @@ import type { BotPlatformContext } from '@lobechat/context-engine';
 import type { BotNoReplyResult, BotWakeKind, ChatTopicBotContext } from '@lobechat/types';
 import type { Message, SentMessage, Thread } from 'chat';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type { BotReactionMode, BotReplyLocale, PlatformClient } from '../platforms';
 

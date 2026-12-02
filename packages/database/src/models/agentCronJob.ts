@@ -7,7 +7,7 @@ import type {
   UpdateAgentCronJobData,
 } from '../schemas/agentCronJob';
 import { agentCronJobs } from '../schemas/agentCronJob';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 export class AgentCronJobModel {

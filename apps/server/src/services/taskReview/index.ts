@@ -4,7 +4,7 @@ import type { EvalBenchmarkRubric, UserSystemAgentConfig } from '@lobechat/types
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 
 import { resolveSystemAgentModelConfig } from '../systemAgent/modelConfig';

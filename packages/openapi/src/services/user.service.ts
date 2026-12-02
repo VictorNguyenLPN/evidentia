@@ -5,7 +5,7 @@ import { AGENT_TRANSFER_PENDING_OWNER_DELETE } from '@/database/models/agentTran
 import { RbacModel } from '@/database/models/rbac';
 import { UserModel } from '@/database/models/user';
 import { messages, roles, userRoles, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { idGenerator } from '@/database/utils/idGenerator';
 
 import { BaseService } from '../common/base.service';

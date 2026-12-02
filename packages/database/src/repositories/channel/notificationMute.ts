@@ -1,7 +1,7 @@
 import { and, eq, sql } from 'drizzle-orm';
 
 import { channelMembers } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 
 /**
  * Whether a person member turned off their own push notifications for the Channel, as SQL over

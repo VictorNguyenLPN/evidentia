@@ -2,7 +2,7 @@ import { isWorkspaceReadableVisibility } from '@lobechat/const/verify';
 
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * Workspace roles that may decide on a teammate's acceptance: everyone with

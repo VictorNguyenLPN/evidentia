@@ -1,7 +1,7 @@
 import type { UserPreference } from '@lobechat/types';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * Reads the Labs → Self-evolving switch out of a loaded user preference.

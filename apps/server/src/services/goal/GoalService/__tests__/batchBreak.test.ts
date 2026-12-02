@@ -8,7 +8,7 @@ import { GoalModel } from '@/database/models/goal';
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { TaskModel } from '@/database/models/task';
 import { briefs, goals } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { TaskRunnerService } from '../../../taskRunner';
 import { GoalCriteriaGeneratorService } from '../../criteriaGenerator';

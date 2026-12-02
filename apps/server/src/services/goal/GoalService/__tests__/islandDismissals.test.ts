@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { getTestDB } from '@/database/core/getTestDB';
 import { UserModel } from '@/database/models/user';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { GoalCriteriaGeneratorService } from '../../criteriaGenerator';
 import type { GoalBriefService } from '../../goalBriefs';

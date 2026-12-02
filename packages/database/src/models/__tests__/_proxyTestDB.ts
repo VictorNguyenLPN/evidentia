@@ -2,7 +2,7 @@ import { drizzle as drizzleProxy } from 'drizzle-orm/pg-proxy';
 import { Client, Pool } from 'pg';
 
 import * as schema from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /** One raw result in array row mode, as both node-postgres and PGlite return it. */
 export interface ArrayQueryResult {

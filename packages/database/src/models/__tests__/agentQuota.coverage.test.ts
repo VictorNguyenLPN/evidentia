@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AgentQuotaUsageLedgerModel } from '../agentQuota';
 import { createProxyTestDB } from './_proxyTestDB';
 

@@ -2,7 +2,7 @@ import type { ChatTopicMetadata } from '@lobechat/types';
 import { and, asc, eq, type SQL, sql } from 'drizzle-orm';
 
 import { messages, topics } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 /** Resolve the initiator, never the latest participant or the bot owner. */
 export const topicMetadataWithCreator = (db: LobeChatDatabase, ownership?: SQL) => {

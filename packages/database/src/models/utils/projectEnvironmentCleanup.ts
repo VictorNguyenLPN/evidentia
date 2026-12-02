@@ -1,7 +1,7 @@
 import { count, eq, sql } from 'drizzle-orm';
 
 import { environmentInstances, environments, projectEnvironments } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /**
  * Clears the way for an account or workspace deletion through the environments

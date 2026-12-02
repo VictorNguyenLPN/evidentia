@@ -11,7 +11,7 @@ import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyReportModel } from '@/database/models/verifyReport';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { AcceptanceService } from '../verify/acceptanceService';
 import { carriedUnitBrief } from './rolloutBatch';

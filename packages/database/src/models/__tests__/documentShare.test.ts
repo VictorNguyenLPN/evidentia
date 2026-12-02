@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { documents, documentShares, users, workspaceMembers, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { DocumentShareModel } from '../documentShare';
 
 const serverDB: LobeChatDatabase = await getTestDB();

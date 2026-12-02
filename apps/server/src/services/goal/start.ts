@@ -5,7 +5,7 @@ import { TRPCError } from '@trpc/server';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { assertGoalNotArchived } from './archiveGuard';
 import { GoalManagerService } from './manager';

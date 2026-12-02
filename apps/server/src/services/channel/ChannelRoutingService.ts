@@ -11,7 +11,7 @@ import {
   ChannelExecutionRepository,
   ChannelRoutingRepository,
 } from '@/database/repositories/channel';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { resolveProviderRelay } from '@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { createWakeClassify } from '@/server/services/conversationWake/classify';

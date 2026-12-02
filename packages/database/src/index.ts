@@ -4,7 +4,7 @@ export * from './models/agentHistoryJob';
 export * from './models/agentTransferJob';
 export * from './repositories/compression';
 export * from './repositories/onboardingUnderstanding';
-export * from './type';
+export * from './types';
 export * from './utils/copiedTranscript';
 export * from './utils/copyMessagesInDatabase';
 export * from './utils/idGenerator';

@@ -15,7 +15,7 @@ import {
   users,
   workspaceMembers,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { agentTitleSql } from '../../utils/inboxAgent';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { fileIdsByMessage } from './attachments';

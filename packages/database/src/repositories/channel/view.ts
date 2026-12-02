@@ -49,7 +49,7 @@ import {
   users,
   workspaceUserSettings,
 } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { agentAvatarSql, agentTitleSql } from '../../utils/inboxAgent';
 import { notTrashed } from '../../utils/softDelete';
 import { agentAccessCards } from './agentAccess';

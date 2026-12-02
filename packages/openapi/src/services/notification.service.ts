@@ -3,7 +3,7 @@ import type { NotificationSettings } from '@lobechat/types';
 import { NotificationModel } from '@/database/models/notification';
 import { UserModel } from '@/database/models/user';
 import { WorkspaceUserSettingsModel } from '@/database/models/workspaceUserSettings';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import {
   type InboxCountContext,
   type NotificationNavigationCount,

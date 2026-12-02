@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { documentLikes, documents, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import {
   DOCUMENT_LIKE_DOCUMENT_NOT_FOUND,
   DOCUMENT_LIKE_WORKSPACE_REQUIRED,

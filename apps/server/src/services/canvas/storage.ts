@@ -20,7 +20,7 @@ import type { CanvasStorageQuotaResult } from '@/business/server/canvasStorage';
 import { CanvasFileModel } from '@/database/models/canvasFile';
 import { WorkModel } from '@/database/models/work';
 import { CanvasFileRepository } from '@/database/repositories/canvasFile';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 export interface CanvasBlobStore {
   delete: (keys: string[]) => Promise<void>;

@@ -3,7 +3,7 @@ import { and, eq, sql } from 'drizzle-orm';
 
 import { MetricModel } from '@/database/models/metric';
 import { metrics, widgetRuns, widgetVersions } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 export interface WidgetMetricScope {
   id: string;

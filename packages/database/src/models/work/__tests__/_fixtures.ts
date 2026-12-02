@@ -10,7 +10,7 @@ import { expect } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, threads, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 
 /**
  * Shared harness for the per-type WorkModel test files (task / document /

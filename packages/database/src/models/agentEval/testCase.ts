@@ -2,7 +2,7 @@ import type { EvalTestCaseContent } from '@lobechat/types';
 import { and, count, eq, isNotNull, isNull, or, sql } from 'drizzle-orm';
 
 import { agentEvalTestCases, type NewAgentEvalTestCase } from '../../schemas';
-import { type LobeChatDatabase } from '../../type';
+import { type LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../../utils/workspace';
 import {
   assertEvalDatasetCasesMutable,

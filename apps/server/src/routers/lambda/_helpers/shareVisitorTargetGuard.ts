@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 
 import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 interface ShareVisitorGuardCtx {
   db: LobeChatDatabase;

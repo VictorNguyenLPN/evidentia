@@ -10,7 +10,7 @@ import type {
 import type { InboundWebhookView } from '@/database/models/inboundWebhook';
 import { InboundWebhookLimitError, InboundWebhookModel } from '@/database/models/inboundWebhook';
 import { WorkspaceAuditLogModel } from '@/database/models/workspaceAuditLog';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { assertAgentUsableBy } from '@/database/utils/agent-access';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { redisService } from '@/server/services/redis';

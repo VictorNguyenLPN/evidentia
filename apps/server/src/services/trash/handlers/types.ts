@@ -2,7 +2,7 @@ import type { TrashResourceType, TrashRestoreErrorCode } from '@lobechat/types';
 
 import type { TrashRegisterEntry } from '@/database/models/trash';
 import type { TrashItemRow } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { FileService } from '@/server/services/file';
 
 /**

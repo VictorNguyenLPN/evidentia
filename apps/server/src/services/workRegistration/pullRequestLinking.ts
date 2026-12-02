@@ -1,6 +1,6 @@
 import { ScmChangeRequestModel } from '@/database/models/scm';
 import type { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /** A pull request a `git push` updated, as the GitHub App last reported it. */
 export interface PushedPullRequest {

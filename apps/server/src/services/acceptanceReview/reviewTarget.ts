@@ -1,6 +1,6 @@
 import { acceptanceReviewFromResource, siteReviewFromResource } from '@lobechat/const';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { findSiteForOrigin } from '@/server/services/projectReview/sites';
 
 import { resolveReviewAccess } from './access';

@@ -2,7 +2,7 @@
 import type { OnboardingTaskRecommendationSession } from '@lobechat/types';
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { TaskRecommendationMaterializer } from './materializer';
 

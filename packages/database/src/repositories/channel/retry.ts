@@ -3,7 +3,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 
 import type { ChannelJobItem } from '../../schemas';
 import { channelJobs, channelMessages } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { assertThreadOpen, findThread } from './delivery';
 import { ChannelError } from './error';
 import { audit } from './transaction';

@@ -19,7 +19,7 @@ import type { TwitterConnectorClient } from '@lobechat/connector-data/twitter';
 import { createTwitterMarketConnectorClient } from '@lobechat/connector-data/twitter';
 
 import { ConnectorModel } from '@/database/models/connector';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { getComposioClient, isComposioConnectedAccountLookupNotFoundError } from '@/libs/composio';
 import { MarketService } from '@/server/services/market';
 

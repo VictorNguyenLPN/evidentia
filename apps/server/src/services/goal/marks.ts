@@ -4,7 +4,7 @@ import { isMarkKind } from '@lobechat/utils/goalGraph';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { GoalMarkModel, type GoalMarkRunNode } from '@/database/models/goalMark';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /** A mark as its readers see it: the node plus the runs that judged it. */
 export interface GoalMarkView {

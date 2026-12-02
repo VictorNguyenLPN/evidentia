@@ -13,7 +13,7 @@ import { serverDBEnv } from '@/config/db';
 import { AgentShareModel } from '@/database/models/agentShare';
 import { FileModel } from '@/database/models/file';
 import { FileUploadModel } from '@/database/models/fileUpload';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 import { FileS3 } from '@/server/modules/S3';
 import {

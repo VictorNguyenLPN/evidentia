@@ -4,7 +4,7 @@ import { HTTPException } from 'hono/http-exception';
 import { RBAC_PERMISSIONS } from '@/const/rbac';
 import { getServerDB } from '@/database/core/db-adaptor';
 import { RbacModel } from '@/database/models/rbac';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { parseFormData } from '../helpers/file';
 import type { PaginationRequest } from '../helpers/pagination';

@@ -10,7 +10,7 @@ import urlJoin from 'url-join';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { agentOperations } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AgentRuntimeCoordinator } from '@/server/modules/AgentRuntime/AgentRuntimeCoordinator';
 import { QueueService } from '@/server/services/queue';
 

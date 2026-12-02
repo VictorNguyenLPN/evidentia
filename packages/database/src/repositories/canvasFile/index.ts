@@ -3,7 +3,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 
 import { type CanvasBlobRecord, CanvasFileModel } from '../../models/canvasFile';
 import { globalFiles, works } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 export class CanvasFileRepository {

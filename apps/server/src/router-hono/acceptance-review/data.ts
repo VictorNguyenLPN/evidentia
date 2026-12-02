@@ -6,7 +6,7 @@ import { desc, eq } from 'drizzle-orm';
 import { businessFileUploadCheck } from '@/business/server/lambda-routers/file';
 import { AcceptanceCommentModel } from '@/database/models/acceptanceComment';
 import { users, verifyRuns } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { FileService } from '@/server/services/file';
 
 export const latestRound = async (db: LobeChatDatabase, acceptanceId: string) => {

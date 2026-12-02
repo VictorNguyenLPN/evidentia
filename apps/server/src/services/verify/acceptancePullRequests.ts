@@ -8,7 +8,7 @@ import { eq, sql } from 'drizzle-orm';
 
 import type { ScmChangeRequestItem } from '@/database/schemas';
 import { acceptances } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type { ParsedChangeRequestUrl } from '../scm/changeRequestUrl';
 

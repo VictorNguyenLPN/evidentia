@@ -11,7 +11,7 @@ import {
   projects,
   projectWorkingDirectories,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /** The project columns its environment is derived from. */
 export interface ProjectEnvironmentOwner {

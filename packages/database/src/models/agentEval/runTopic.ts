@@ -8,7 +8,7 @@ import {
   type NewAgentEvalRunTopic,
   topics,
 } from '../../schemas';
-import { type LobeChatDatabase } from '../../type';
+import { type LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 export class AgentEvalRunTopicModel {

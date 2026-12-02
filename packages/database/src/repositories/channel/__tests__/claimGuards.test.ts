@@ -11,7 +11,7 @@ import {
   channelMessages,
   devices,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { ChannelExecutionRepository, ChannelRepository } from '..';
 import { createChannelFixture, deviceConfig, jobsOf, lease } from './testUtils';
 

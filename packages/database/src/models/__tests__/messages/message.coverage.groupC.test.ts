@@ -19,7 +19,7 @@ import {
   topics,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { MessageModel } from '../../message';
 import { MessageByIdsQueries } from '../../message/queryByIds';
 import { MessageRelationQueries } from '../../message/relations';

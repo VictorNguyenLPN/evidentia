@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type { SelfFeedbackIntentSourceGuardInput } from '../handler';
 import { createServerSelfFeedbackIntentPolicyOptions } from '../server';

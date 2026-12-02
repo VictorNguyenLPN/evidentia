@@ -18,7 +18,7 @@ import { agentsToSessions } from '../../schemas/relations';
 import { tasks } from '../../schemas/task';
 import { topics } from '../../schemas/topic';
 import { works } from '../../schemas/work';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { isUserKnowledgeBase } from '../../utils/knowledgeBaseType';
 import { topicRunStartedAtColumn } from '../../utils/topicRunStartedAt';
 import { notChannelTopic } from '../../utils/topicVisibility';

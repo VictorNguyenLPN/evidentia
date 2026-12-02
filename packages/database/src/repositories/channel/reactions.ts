@@ -3,7 +3,7 @@ import { channelMessageDeletedAt } from '@lobechat/types';
 import { and, count, desc, eq, gte, inArray, max, sql } from 'drizzle-orm';
 
 import { channelMembers, channelMessageReactions, channelMessages } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { ChannelError } from './error';
 
 /** Distinct emoji one member may leave on one message. */

@@ -26,7 +26,7 @@ import {
   upsertUserPersonaInTransaction,
 } from '../../models/userMemory/persona';
 import { messages, threads, topics } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 import { getUnderstandingSourceFingerprint } from './fingerprint';
 

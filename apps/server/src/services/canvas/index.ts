@@ -1,5 +1,5 @@
 import { checkCanvasStorageQuota } from '@/business/server/canvasStorage';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { FileService } from '@/server/services/file';
 
 import { type CanvasBlobStore, CanvasStorageService } from './storage';

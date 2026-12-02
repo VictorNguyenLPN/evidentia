@@ -2,7 +2,7 @@ import type { SQL } from 'drizzle-orm';
 import { and, asc, desc, gt, gte, isNull, lt, or, sql } from 'drizzle-orm';
 
 import { messages } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import type { MessageGroupNodeWindow, MessageRoundCursor } from './types';
 
 export interface RowBound {

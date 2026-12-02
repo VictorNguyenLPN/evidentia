@@ -5,7 +5,7 @@ import {
 } from '@lobechat/utils/verify/terminalEvidence';
 
 import { FileModel } from '@/database/models/file';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { FileService } from '@/server/services/file';
 
 export interface EvidenceFileMeta {

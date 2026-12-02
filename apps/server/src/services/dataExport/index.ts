@@ -17,7 +17,7 @@ import { AsyncTaskModel } from '@/database/models/asyncTask';
 import { DrizzleMigrationModel } from '@/database/models/drizzleMigration';
 import { DataExporterRepos } from '@/database/repositories/dataExporter';
 import type { AsyncTaskSelectItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { FileService } from '@/server/services/file';
 
 /**

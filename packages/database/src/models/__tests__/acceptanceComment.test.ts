@@ -14,7 +14,7 @@ import {
   verifyRuns,
 } from '../../schemas';
 import type { AcceptanceCommentRow } from '../../schemas/acceptanceComment';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import {
   ACCEPTANCE_COMMENT_PARENT_NOT_FOUND,
   AcceptanceCommentModel,

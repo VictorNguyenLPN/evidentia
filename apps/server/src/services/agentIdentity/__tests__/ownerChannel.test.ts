@@ -16,7 +16,7 @@ import {
   topics,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { reportRunToOwnerChannel } from '../ownerChannel';
 

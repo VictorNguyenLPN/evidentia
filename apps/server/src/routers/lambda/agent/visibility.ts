@@ -9,7 +9,7 @@ import { ResourcePermissionModel } from '@/database/models/resourcePermission';
 import { TaskModel } from '@/database/models/task';
 import type { ResourceAccessLevel } from '@/database/schemas';
 import { DEFAULT_RESOURCE_ACCESS_LEVELS, RESOURCE_ACCESS_LEVELS_BY_TYPE } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 import {
   assertCanPerformResourceAction,

@@ -7,7 +7,7 @@ import { GoalGraphModel } from '@/database/models/goalGraph';
 import { GoalRepository } from '@/database/repositories/goal';
 import { goals } from '@/database/schemas/goal';
 import { goalSubscriptions } from '@/database/schemas/goalSubscription';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { scheduleGoalAdvance } from './scheduler';
 import { planningInterval } from './subscriptionPolicy';

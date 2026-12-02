@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 
 import { agentEvalRuns } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * System-level workspace resolver for agent-eval-run workflow handlers.

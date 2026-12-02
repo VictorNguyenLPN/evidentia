@@ -17,7 +17,7 @@ import {
   topics,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { MessageModel } from '../../message';
 
 const ownedMessages = () => ({

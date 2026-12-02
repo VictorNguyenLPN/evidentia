@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { users, verifyCriteria, verifyRubricCriteria, verifyRubrics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { VerifyRubricModel } from '../verifyRubric';
 
 const serverDB: LobeChatDatabase = await getTestDB();

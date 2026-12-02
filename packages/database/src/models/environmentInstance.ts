@@ -3,7 +3,7 @@ import { and, asc, eq, getTableColumns, inArray, isNull, or, sql } from 'drizzle
 
 import type { EnvironmentInstanceItem, NewEnvironmentInstance } from '../schemas';
 import { environmentInstances, environments } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { environmentOwnership, environmentVisibility } from './environment';
 
 /** The binding that says which machine, account or volume an instance lives in. */

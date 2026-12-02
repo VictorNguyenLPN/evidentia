@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notifyAcceptance } from '@/server/services/acceptanceReview/events';
 import { GoalBriefService } from '@/server/services/goal/goalBriefs';
 import type { AcceptanceService } from '@/server/services/verify/acceptanceService';

@@ -4,7 +4,7 @@ import { TRPCError } from '@trpc/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as Y from 'yjs';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { DocumentService } from '@/server/services/document';
 
 import { updateDocumentThroughRoom, writePageBodyThroughRoom } from '../bodyWriter';

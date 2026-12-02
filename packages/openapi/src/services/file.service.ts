@@ -20,7 +20,7 @@ import {
   knowledgeBases,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase, Transaction } from '@/database/type';
+import type { LobeChatDatabase, Transaction } from '@/database/types';
 import type { S3 } from '@/server/modules/S3';
 import { FileS3 } from '@/server/modules/S3';
 import { DocumentService } from '@/server/services/document';

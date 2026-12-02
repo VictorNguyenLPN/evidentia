@@ -2,7 +2,7 @@ import { isBuiltinToolIdentifier } from '@lobechat/builtin-tools';
 
 import { ConnectorModel } from '@/database/models/connector';
 import { PluginModel } from '@/database/models/plugin';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * The creator's connected extensions an Agent's model could activate on

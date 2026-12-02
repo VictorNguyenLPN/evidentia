@@ -21,7 +21,7 @@ import {
   type TaskExternalLinkWithTask,
 } from '@/database/models/taskExternalLink';
 import { TaskLabelModel } from '@/database/models/taskLabel';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { TaskService } from '../task';
 import { findTasksInOpenGoals } from '../task/archiveGuard';

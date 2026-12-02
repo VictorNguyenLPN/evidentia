@@ -12,7 +12,7 @@ import {
   channelThreads,
   workspaceMembers,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { ChannelExecutionRepository, ChannelRoutingRepository } from '..';
 import { createChannelFixture, jobsOf } from './testUtils';
 

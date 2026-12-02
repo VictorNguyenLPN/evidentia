@@ -4,7 +4,7 @@ import { TRPCError } from '@trpc/server';
 import type { SQL } from 'drizzle-orm';
 import { sql } from 'drizzle-orm';
 
-import type { Transaction } from '@/database/type';
+import type { Transaction } from '@/database/types';
 
 /** Another person's Agent the caller reached through its share and may talk to directly. */
 export interface AddressBookAgentAccess {

@@ -6,7 +6,7 @@ import {
   type NewAgentDocument,
   type NewDocument,
 } from '../../../schemas';
-import type { Transaction } from '../../../type';
+import type { Transaction } from '../../../types';
 import { buildDocumentFilename } from '../filename';
 import { composeToolPolicyUpdate, normalizePolicy } from '../policy';
 import {

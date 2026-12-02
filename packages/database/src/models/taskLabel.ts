@@ -3,7 +3,7 @@ import { and, asc, count, eq, inArray, isNull, ne, notInArray, sql } from 'drizz
 
 import type { TaskLabelItem } from '../schemas';
 import { taskLabelLinks, taskLabels, tasks } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 import { type TaskModelContext, taskOwnership } from './task/context';
 

@@ -10,7 +10,7 @@ import {
 import type { BotWakeKind, SignalDecisionVerdict } from '@lobechat/types';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { recordSignalDecision } from '@/server/services/agentSignal/persistence/recordDecision';
 import { aggregateWakeVerdictsAsync } from '@/server/services/conversationWake/aggregator';
 import { parseBotWakeSettings } from '@/server/services/conversationWake/config';

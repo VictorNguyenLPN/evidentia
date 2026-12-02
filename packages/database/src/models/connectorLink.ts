@@ -10,7 +10,7 @@ import { and, eq, inArray, sql } from 'drizzle-orm';
 import pMap from 'p-map';
 
 import { ConnectorStatus, userConnectors, users } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { idGenerator } from '../utils/idGenerator';
 import { connectorAccessScope } from './connectorScope';
 

@@ -10,7 +10,7 @@ import type {
 import { inArray } from 'drizzle-orm';
 
 import { users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { createEvidenceFileResolver } from '@/server/services/verify/evidenceFiles';
 
 export interface ReviewProjection {

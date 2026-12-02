@@ -4,7 +4,7 @@ import debug from 'debug';
 import { and, asc, eq, gte, isNull } from 'drizzle-orm';
 
 import { MessageModel } from '@/database/models/message';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
 
 import type { RuntimeProcessorContext } from '../../runtime/context';

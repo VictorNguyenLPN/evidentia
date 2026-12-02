@@ -2,7 +2,7 @@ import type { SQL } from 'drizzle-orm';
 import { and } from 'drizzle-orm';
 
 import { messages, topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { notShareVisitorTopic } from '../../utils/shareVisitor';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 

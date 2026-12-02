@@ -4,7 +4,7 @@ import isEqual from 'fast-deep-equal';
 
 import type { ChannelItem, ChannelJobItem, ChannelMemberItem } from '../../schemas';
 import { agentOperations, channelJobs, topics } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { CHANNEL_TOPIC_TRIGGER } from '../../utils/topicVisibility';
 
 // Matches Bot AgentBridgeService: check on the next request, never expire guild Threads.

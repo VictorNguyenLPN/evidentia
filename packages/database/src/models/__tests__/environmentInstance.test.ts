@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { devices, environmentInstances, environments, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { EnvironmentInstanceModel, InstanceDirectoryOverlapError } from '../environmentInstance';
 
 const db: LobeChatDatabase = await getTestDB();

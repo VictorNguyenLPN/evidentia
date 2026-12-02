@@ -5,7 +5,7 @@ import { agents } from '../schemas/agent';
 import { dashboardItems, dashboards } from '../schemas/dashboard';
 import { projects } from '../schemas/project';
 import { widgets, widgetVersions } from '../schemas/widget';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import {
   assertScopeParents,
   buildDirectLevelWhere,

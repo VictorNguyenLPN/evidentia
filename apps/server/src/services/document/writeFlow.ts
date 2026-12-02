@@ -6,7 +6,7 @@ import type { DocumentModel } from '@/database/models/document';
 import { RbacModel } from '@/database/models/rbac';
 import { ResourcePermissionModel } from '@/database/models/resourcePermission';
 import { DEFAULT_RESOURCE_ACCESS_LEVELS } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { canViewDocumentContent } from '@/server/services/documentAccess';
 import { assertContentsNotInRestrictedKnowledgeBase } from '@/server/services/knowledgeBaseAccess';
 import { updateDocumentThroughRoom } from '@/server/services/pageCollab/bodyWriter';

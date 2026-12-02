@@ -34,7 +34,7 @@ import {
   users,
   workspaceMembers,
 } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 import { isUuid } from '../../utils/uuid';
 import { normalizeWorkspaceId } from '../../utils/workspace';

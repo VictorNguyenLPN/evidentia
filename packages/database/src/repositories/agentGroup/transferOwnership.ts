@@ -18,7 +18,7 @@ import {
   projects,
   tasks,
 } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { sanitizeAgencyConfigsForWorkspace } from '../../utils/agencyConfigDevices';
 import { rehomeAgentConnectorsForRecipient } from '../../utils/agentConnectors';
 import { rehomeAgentDocumentsForRecipient } from '../../utils/agentDocumentsOwnership';

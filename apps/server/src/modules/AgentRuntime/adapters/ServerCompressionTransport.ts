@@ -11,7 +11,7 @@ import type {
 } from '@lobechat/agent-runtime';
 import { chainCompressContext } from '@lobechat/prompts';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { MessageService } from '@/server/services/message';
 
 /**

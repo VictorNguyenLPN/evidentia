@@ -20,7 +20,7 @@ import {
 import { WorkspaceAuditLogModel } from '@/database/models/workspaceAuditLog';
 import { users, workspaceMembers } from '@/database/schemas';
 import type { TopicCommentItem } from '@/database/schemas/topicComment';
-import type { Transaction } from '@/database/type';
+import type { Transaction } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { publishResourceEvent } from '@/server/services/resourceEvents';

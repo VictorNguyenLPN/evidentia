@@ -40,7 +40,7 @@ import {
   userPersonaDocumentHistories,
   userPersonaDocuments,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notShareVisitorTopic, notShareVisitorTopicRef } from '@/database/utils/shareVisitor';
 import { notTrashed } from '@/database/utils/softDelete';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';

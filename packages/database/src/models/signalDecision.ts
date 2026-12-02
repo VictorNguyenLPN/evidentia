@@ -10,7 +10,7 @@ import { and, asc, desc, eq, gte, inArray, isNull, ne, sql } from 'drizzle-orm';
 
 import type { NewSignalDecision, SignalDecisionItem, SignalDecisionLabelItem } from '../schemas';
 import { signalDecisionLabels, signalDecisions, signals } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 export type RecordSignalDecisionInput = Omit<
   NewSignalDecision,

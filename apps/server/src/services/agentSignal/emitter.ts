@@ -11,7 +11,7 @@ import {
   type SourceRuntimeBeforeStep,
 } from '@lobechat/agent-signal/source';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { BotWakeConfig } from '@/server/services/conversationWake/types';
 
 import {

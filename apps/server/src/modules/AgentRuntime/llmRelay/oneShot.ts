@@ -10,7 +10,7 @@ import type {
 } from '@lobechat/model-runtime';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 
 import { createStreamEventManager } from '../factory';

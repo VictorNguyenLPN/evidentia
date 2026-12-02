@@ -8,7 +8,7 @@ import type { SQL } from 'drizzle-orm';
 import { and, asc, inArray, notInArray } from 'drizzle-orm';
 
 import { userConnectors } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 /** The fields of a connector row a run ranks it by and names its tool set from. */
 interface RankedRow {

@@ -16,7 +16,7 @@ import { TopicAnalysisModel } from '@/database/models/topicAnalysis';
 import { topicSummaryEligibleMessage, TopicSummaryModel } from '@/database/models/topicSummary';
 import { UserModel } from '@/database/models/user';
 import { messages, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notTrashed } from '@/database/utils/softDelete';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 import { resolveSystemAgentModelConfig } from '@/server/services/systemAgent/modelConfig';

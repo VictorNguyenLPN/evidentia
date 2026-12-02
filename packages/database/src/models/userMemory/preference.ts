@@ -2,7 +2,7 @@ import type { UserMemoryPreference, UserMemoryPreferenceInsert } from '@lobechat
 import { and, desc, eq } from 'drizzle-orm';
 
 import { userMemories, userMemoriesPreferences } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { buildUserMemoryWhere } from './where';
 
 export class UserMemoryPreferenceModel {

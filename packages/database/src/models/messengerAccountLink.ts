@@ -2,7 +2,7 @@ import { and, eq, getTableColumns, inArray, isNull, type SQL } from 'drizzle-orm
 
 import type { MessengerAccountLinkItem, NewMessengerAccountLink } from '../schemas';
 import { messengerAccountLinks } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { uniqueViolationConstraint } from '../utils/uniqueViolation';
 
 interface GateKeeper {

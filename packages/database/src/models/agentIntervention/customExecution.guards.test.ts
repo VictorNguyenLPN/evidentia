@@ -12,7 +12,7 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { type ArrayQueryResult, columnIndex, createProxyTestDB } from '../__tests__/_proxyTestDB';
 import { AgentInterventionModel } from './index';
 

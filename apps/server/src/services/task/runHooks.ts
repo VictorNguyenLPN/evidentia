@@ -1,6 +1,6 @@
 import type { TaskRunTrigger } from '@lobechat/types';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { AgentHook } from '@/server/services/agentRuntime/hooks/types';
 import { TaskLifecycleService } from '@/server/services/taskLifecycle';
 

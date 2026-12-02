@@ -2,7 +2,7 @@ import type { SQL } from 'drizzle-orm';
 import { and, asc, eq, isNull, ne, notExists, or, sql } from 'drizzle-orm';
 
 import { channelMembers, users, workspaceMembers } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { ilikeContains } from '../../utils/like';
 import { memberNicknameSql } from '../../utils/workspaceMemberNickname';
 import type { ChannelContacts } from './contacts';

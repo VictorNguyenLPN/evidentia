@@ -4,7 +4,7 @@ import debug from 'debug';
 
 import { WidgetModel } from '@/database/models/widget';
 import type { WidgetRow, WidgetRunRow, WidgetVersionRow } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { GoalSubscriptionService } from '../goal/subscriptions';
 import {

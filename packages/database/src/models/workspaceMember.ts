@@ -23,7 +23,7 @@ import { projectMembers } from '../schemas/projectReview';
 import { tasks } from '../schemas/task';
 import { users } from '../schemas/user';
 import { workspaceInvitations, workspaceMembers, workspaceTeamMembers } from '../schemas/workspace';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { ilikeContains as containsIgnoreCase } from '../utils/like';
 import { memberNicknameSql } from '../utils/workspaceMemberNickname';
 import { ResourcePermissionModel } from './resourcePermission';

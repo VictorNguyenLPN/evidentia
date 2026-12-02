@@ -11,7 +11,7 @@ import type { FollowUpChip, FollowUpExtractInput, FollowUpExtractResult } from '
 import { RequestTrigger } from '@lobechat/types';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notShareVisitorMessage } from '@/database/utils/shareVisitor';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 import { getLLMGenerationTracingService } from '@/server/services/llmGenerationTracing';

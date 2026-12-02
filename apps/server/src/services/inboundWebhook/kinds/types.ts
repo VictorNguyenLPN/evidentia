@@ -12,7 +12,7 @@ import type {
   InboundWebhookView,
   InboundWebhookViewOf,
 } from '@/database/models/inboundWebhook';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { resolveForegroundInterventionConfig } from '@/server/services/aiAgent/foregroundIntervention';
 
 export interface InboundWebhookContext<K extends InboundWebhookKind = InboundWebhookKind> {

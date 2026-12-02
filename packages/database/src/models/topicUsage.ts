@@ -1,7 +1,7 @@
 import { and, eq, type SQL, sql } from 'drizzle-orm';
 
 import { topics } from '../schemas';
-import type { Transaction } from '../type';
+import type { Transaction } from '../types';
 import { NOT_COPIED_TRANSCRIPT_SQL } from '../utils/copiedTranscript';
 import { buildWorkspaceWhere } from '../utils/workspace';
 

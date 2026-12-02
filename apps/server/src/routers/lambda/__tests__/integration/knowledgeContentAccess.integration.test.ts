@@ -7,7 +7,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { GET } from '@/app/(backend)/f/[id]/route';
 import { createPGlite, readPGliteSnapshot } from '@/database/core/pgliteSnapshot';
 import * as schema from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { resolveEnterpriseContentScopes } from '@/server/services/enterpriseKnowledge/contentAccess';
 import { KnowledgeBaseSearchService } from '@/server/services/knowledgeBase';
 import { attachmentsRuntime } from '@/server/services/toolExecution/serverRuntimes/attachments';

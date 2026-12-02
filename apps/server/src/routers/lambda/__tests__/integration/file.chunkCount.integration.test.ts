@@ -9,7 +9,7 @@ import { ChunkModel } from '@/database/models/chunk';
 import { FileModel } from '@/database/models/file';
 import { KnowledgeRepo } from '@/database/repositories/knowledge';
 import * as schema from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { getKnowledgeItemStatusMap } from '../../file/procedures';
 import { queriesRouter } from '../../file/queries';

@@ -10,7 +10,7 @@ import {
 } from '@lobechat/utils/goalGraph';
 
 import { GoalExplorationModel, goalExplorationSnapshot } from '@/database/models/goalExploration';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { GoalExplorationPlanner } from './explorationPlanner';
 

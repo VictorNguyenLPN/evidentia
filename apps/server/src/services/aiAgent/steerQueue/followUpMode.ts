@@ -3,7 +3,7 @@ import { DEFAULT_FOLLOW_UP_BEHAVIOR } from '@lobechat/types';
 import debug from 'debug';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 const log = debug('lobe-server:steer-queue:mode');
 

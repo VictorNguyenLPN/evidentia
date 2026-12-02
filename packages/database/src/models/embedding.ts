@@ -2,7 +2,7 @@ import { and, count, eq } from 'drizzle-orm';
 
 import type { NewEmbeddingsItem } from '../schemas';
 import { embeddings } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 export class EmbeddingModel {

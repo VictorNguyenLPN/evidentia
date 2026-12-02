@@ -3,7 +3,7 @@ import pMap from 'p-map';
 
 import { FileUploadModel } from '@/database/models/fileUpload';
 import type { FileUploadItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { FileS3 } from '@/server/modules/S3';
 
 export const FILE_UPLOAD_SESSION_TTL = 2 * 60 * 60 * 1000;

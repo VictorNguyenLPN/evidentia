@@ -11,7 +11,7 @@ import debug from 'debug';
 import { sql } from 'drizzle-orm';
 
 import { GoalTraceModel } from '@/database/models/goalTrace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { buildGoalTraceKey, buildGoalTracePartialKey } from '@/server/modules/GoalTracing';
 
 import type { GoalTickObservation } from './traceObservation';

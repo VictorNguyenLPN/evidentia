@@ -28,7 +28,7 @@ import {
   works,
   workVersions,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { TaskService } from '../task';
 import { TaskRunnerService } from '../taskRunner';

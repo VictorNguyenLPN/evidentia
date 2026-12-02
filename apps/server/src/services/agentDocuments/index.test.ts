@@ -11,7 +11,7 @@ import { AgentDocumentModel, buildDocumentFilename } from '@/database/models/age
 import { AgentSkillModel } from '@/database/models/agentSkill';
 import { FileModel } from '@/database/models/file';
 import { TopicDocumentModel } from '@/database/models/topicDocument';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { DocumentService } from '../document';
 import { FileService } from '../file';

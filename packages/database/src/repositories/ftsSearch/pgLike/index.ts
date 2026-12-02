@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { PostgresFtsSearchBackend } from '../postgres/backend';
 import type {
   FtsSearchBackendRequest,

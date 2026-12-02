@@ -10,7 +10,7 @@ import {
   tasks,
 } from '../../schemas/task';
 import { taskLabelLinks } from '../../schemas/taskLabel';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { type CheckpointTaskRelocation, remapCheckpointConfig } from './checkpoint';
 import type { TaskModelContext } from './context';
 import { collectTaskSubtree } from './tree';

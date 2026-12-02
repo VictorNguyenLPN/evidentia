@@ -1,7 +1,7 @@
 import debug from 'debug';
 
 import type { VerifyRunItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { AcceptanceService } from './acceptanceService';
 

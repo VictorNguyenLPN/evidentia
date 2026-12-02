@@ -7,7 +7,7 @@ import type { HeadlessEditor, HeadlessLiteXMLOperation } from '@lobehub/editor/h
 import { TRPCError } from '@trpc/server';
 import * as Y from 'yjs';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { isValidEditorData } from '@/libs/editor/isValidEditorData';
 import {
   createDocumentHeadlessEditor,

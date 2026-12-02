@@ -13,7 +13,7 @@ import { and, desc, eq, inArray, isNull, lt, or, type SQL, sql } from 'drizzle-o
 
 import type { ScmChangeRequestItem } from '../../schemas';
 import { acceptances, scmChangeRequests, scmInstallations } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 const ownedByScope = (scope: { userId: string; workspaceId?: string | null }) =>
   scope.workspaceId

@@ -7,7 +7,7 @@ import { AcceptanceModel } from '@/database/models/acceptance';
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { TaskModel } from '@/database/models/task';
 import { goalNodes, goals } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { VerifyPlanGeneratorService } from '../../../verify/planGenerator';
 import { GoalExplorationPlanner } from '../../explorationPlanner';

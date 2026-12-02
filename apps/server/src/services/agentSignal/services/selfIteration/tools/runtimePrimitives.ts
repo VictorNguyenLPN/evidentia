@@ -1,6 +1,6 @@
 import type { AgentSignalRuntimeService } from '@lobechat/builtin-tool-agent-signal';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { runMemoryActionAgent } from '@/server/services/agentSignal/policies/analyzeIntent/actions/userMemory';
 import type { SkillManagementDocumentService } from '@/server/services/skillManagement';
 

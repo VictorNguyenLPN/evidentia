@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 
 import { projectAgents } from '../../schemas/project';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 export interface ProjectAgentInput {
   agentId: string;

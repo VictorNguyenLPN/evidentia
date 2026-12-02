@@ -6,7 +6,7 @@ import { getTestDB } from '@/database/core/getTestDB';
 import { GoalModel } from '@/database/models/goal';
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { goals } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { GoalCriteriaGeneratorService } from '../../criteriaGenerator';
 import { registerGoalServiceTestCleanup } from '../../testUtils';

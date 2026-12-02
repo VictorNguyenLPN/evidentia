@@ -3,7 +3,7 @@ import type { SlashCommandEvent } from 'chat';
 
 import type { MessengerPlatform } from '@/config/messenger';
 import { WorkspaceModel } from '@/database/models/workspace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type { CommandMatch } from './types';
 

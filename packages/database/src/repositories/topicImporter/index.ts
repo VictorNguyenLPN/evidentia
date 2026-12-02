@@ -3,7 +3,7 @@ import type { ExportedTopic, ImportedMessage } from '@lobechat/types';
 import { clampToolIdentifier } from '@/utils/clampToolIdentifier';
 
 import { messagePlugins, messages, topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { idGenerator } from '../../utils/idGenerator';
 
 export interface ImportTopicParams {

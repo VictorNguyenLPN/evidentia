@@ -3,7 +3,7 @@ import pMap from 'p-map';
 
 import * as EXPORT_TABLES from '../../schemas';
 import { messages } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import {
   notShareVisitorMessage,
   notShareVisitorTopic,

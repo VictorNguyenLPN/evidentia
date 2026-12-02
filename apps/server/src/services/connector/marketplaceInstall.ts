@@ -19,7 +19,7 @@ import {
   ConnectorSourceType,
   ConnectorStatus,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { buildCloudMcpManifest, cloudManifestTools } from '@/libs/mcp/cloudManifest';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { toClientToolSyncInputs } from '@/server/routers/lambda/_helpers/clientToolSyncInputs';

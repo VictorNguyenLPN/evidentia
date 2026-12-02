@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { InboundWebhookModel } from '@/database/models/inboundWebhook';
 import { ChannelRepository } from '@/database/repositories/channel';
 import { agents, signals, topics, users, workspaceAuditLogs, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type * as AppEnvModule from '@/envs/app';
 import { receiveInboundWebhook } from '@/server/services/inboundWebhook/receiver';
 

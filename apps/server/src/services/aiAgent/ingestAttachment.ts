@@ -3,7 +3,7 @@ import mime from 'mime';
 import sharp from 'sharp';
 
 import { businessFileUploadCheck } from '@/business/server/lambda-routers/file';
-import type { Transaction } from '@/database/type';
+import type { Transaction } from '@/database/types';
 import type { FileService } from '@/server/services/file';
 
 const log = debug('lobe-server:file-ingestion');

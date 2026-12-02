@@ -2,7 +2,7 @@
 import { describe } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { describeFtsSearchTimeRangeBehavior } from '../__tests__/timeRangeBehavior';
 import { FtsSearchRepo } from '../index';
 import { PgSearchFtsSearchBackend } from './index';

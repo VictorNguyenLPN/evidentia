@@ -6,7 +6,7 @@ import type {
 } from '@lobechat/agent-signal';
 import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { AgentSignalOperationMarker } from '@/server/services/agentSignal/operationMarker';
 
 import type { RuntimeProcessorContext } from '../../../runtime/context';

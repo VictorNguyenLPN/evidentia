@@ -5,7 +5,7 @@ import { getTestDB } from '../../../core/getTestDB';
 import { FtsSearchRepo } from '../../../repositories/ftsSearch';
 import { PgLikeFtsSearchBackend } from '../../../repositories/ftsSearch/pgLike';
 import { agents, messages, topics, users, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { MessageModel } from '../../message';
 import { TopicModel } from '../../topic';
 

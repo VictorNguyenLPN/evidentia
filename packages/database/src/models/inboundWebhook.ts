@@ -34,7 +34,7 @@ import {
 import { z } from 'zod';
 
 import { inboundWebhooks, topics, users, workspaceMembers, workspaces } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 export interface InboundWebhookGateKeeper {

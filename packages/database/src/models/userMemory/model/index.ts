@@ -10,7 +10,7 @@ import type {
 import { MemorySourceType } from '@lobechat/types';
 
 import type { FtsSearchCandidateSource } from '../../../repositories/ftsSearch';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { TopicModel } from '../../topic';
 import type { UserMemoryHybridSearchAggregatedResult } from '../query';
 import { UserMemoryQueryModel } from '../query';

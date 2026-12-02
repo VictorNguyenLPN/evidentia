@@ -2,7 +2,7 @@ import type { ConnectorVisibility, WorkspaceConnectorMemberManage } from '@lobec
 import { TRPCError } from '@trpc/server';
 
 import { WorkspaceModel } from '@/database/models/workspace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { assertWorkspaceRowManageable } from './assertWorkspaceRowManageable';
 

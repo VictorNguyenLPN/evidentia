@@ -44,7 +44,7 @@ import {
   topicDocuments,
   topics,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { rehomeAgentConnectorsForScopeTransfer } from '../../utils/agentConnectors';
 import { moveAgentDocumentsForScopeTransfer } from '../../utils/agentDocumentsOwnership';
 import { buildWorkspaceWhere } from '../../utils/workspace';

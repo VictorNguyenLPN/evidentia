@@ -2,7 +2,7 @@ import type { TopicAnalysisResult } from '@lobechat/types';
 import { and, count, eq, exists, gt, isNull, notExists, or, sql } from 'drizzle-orm';
 
 import { messages, topicAnalyses, type TopicAnalysisItem, topics } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { notTrashed } from '../utils/softDelete';
 import { topicSummaryEligibleMessage } from './topicSummary';
 

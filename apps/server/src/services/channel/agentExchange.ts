@@ -3,7 +3,7 @@ import { and, eq } from 'drizzle-orm';
 
 import { ChannelRepository } from '@/database/repositories/channel';
 import { channelJobs, channelMembers, channelMessages, channels } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { notifyChannel } from './notify';
 

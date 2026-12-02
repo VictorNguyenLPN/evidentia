@@ -2,7 +2,7 @@ import type { GoalStatus } from '@lobechat/const/goal';
 import { and, asc, desc, inArray, lte, or, sql } from 'drizzle-orm';
 
 import { goals } from '../../schemas/goal';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { escapeLike, ilikeContains } from '../../utils/like';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import type { FtsSearchGoalResult } from '../ftsSearch/types';

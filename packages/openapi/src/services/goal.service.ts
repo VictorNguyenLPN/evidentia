@@ -1,5 +1,5 @@
 import { GoalModel } from '@/database/models/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { CreateGoalGraphInput } from '@/server/services/goal';
 import { GoalService } from '@/server/services/goal';
 import { advanceGoal } from '@/server/services/goal/advanceGoal';

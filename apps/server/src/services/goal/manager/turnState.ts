@@ -7,7 +7,7 @@ import { eq, sql } from 'drizzle-orm';
 import type { AgentOperationModel } from '@/database/models/agentOperation';
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { goals } from '@/database/schemas/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { withoutGoalReport } from '../report';
 

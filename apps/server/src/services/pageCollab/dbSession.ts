@@ -1,6 +1,6 @@
 import isEqual from 'fast-deep-equal';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { createDocumentHeadlessEditor } from '@/server/services/agentDocuments/headlessEditor';
 import { DocumentService } from '@/server/services/document';
 

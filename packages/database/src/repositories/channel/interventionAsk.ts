@@ -3,7 +3,7 @@ import { channelAskFallbackText, channelMessageAsk } from '@lobechat/types';
 import { and, eq } from 'drizzle-orm';
 
 import { channelJobs, channelMembers, channelMessages } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { postAgentMessage } from './post';
 import { audit, withChannelLock } from './transaction';
 

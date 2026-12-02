@@ -4,7 +4,7 @@ import debug from 'debug';
 
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { BatchPlanSkillService } from './batchPlanSkill';
 import { GoalManagerService } from './manager';

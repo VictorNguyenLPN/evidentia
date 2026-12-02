@@ -2,7 +2,7 @@ import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import type { ChannelJobItem } from '../../schemas';
 import { channelJobs, channelMessages } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { findThread } from './delivery';
 import { audit } from './transaction';
 import { OPEN_JOB_STATUSES } from './writer';

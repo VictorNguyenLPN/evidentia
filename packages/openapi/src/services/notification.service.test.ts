@@ -2,7 +2,7 @@
 import { mergeNotificationSettings } from '@lobechat/utils/mergeNotificationSettings';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { NotificationRestService } from './notification.service';
 

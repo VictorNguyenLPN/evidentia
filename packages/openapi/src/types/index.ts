@@ -1,5 +1,5 @@
 // Import zod for common schemas
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * Standard API response format

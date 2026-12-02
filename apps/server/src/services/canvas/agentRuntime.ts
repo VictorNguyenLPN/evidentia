@@ -5,7 +5,7 @@ import { createMediaFileItemsFromMessage } from '@lobechat/builtin-tool-lobe-age
 import { FileModel } from '@/database/models/file';
 import { MessageModel } from '@/database/models/message';
 import { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { FileService } from '@/server/services/file';
 
 import { type CanvasFileRefResolver, createCanvasFileRefResolver } from './fileRefs';

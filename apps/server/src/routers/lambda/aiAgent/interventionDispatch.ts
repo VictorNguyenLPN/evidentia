@@ -20,7 +20,7 @@ import { executeAgentMarketplaceIntervention } from '@/business/server/agent-run
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { MessageModel } from '@/database/models/message';
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { createStreamEventManager } from '@/server/modules/AgentRuntime/factory';
 import type { AiAgentService } from '@/server/services/aiAgent';
 import type { AgentShareGate } from '@/server/services/aiAgent/shareGate';

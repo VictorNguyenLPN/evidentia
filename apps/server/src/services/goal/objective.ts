@@ -5,7 +5,7 @@ import { isBetterScore } from '@lobechat/utils/goalObjective';
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { MetricModel } from '@/database/models/metric';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 export const DEFAULT_OBJECTIVE_KEY = 'objective';
 export const DEFAULT_EVALUATION_TIMEOUT_SECONDS = 1800;

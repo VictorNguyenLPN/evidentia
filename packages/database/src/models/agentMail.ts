@@ -3,7 +3,7 @@ import { and, eq, gte, or, sql } from 'drizzle-orm';
 
 import type { AgentMailItem, NewAgentMail } from '../schemas';
 import { agentMails } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { agentUsableBy } from '../utils/agent-access';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 

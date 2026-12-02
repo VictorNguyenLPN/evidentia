@@ -6,7 +6,7 @@ import type {
 import { and, count, desc, eq, inArray, isNull, or } from 'drizzle-orm';
 
 import { agentEvalEnvironments, agentEvalTestCases } from '../../schemas';
-import { type LobeChatDatabase } from '../../type';
+import { type LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 export class AgentEvalEnvironmentBindingError extends Error {

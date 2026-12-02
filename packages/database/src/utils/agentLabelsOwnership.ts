@@ -1,7 +1,7 @@
 import { and, count, eq, inArray, notInArray } from 'drizzle-orm';
 
 import { agentLabelAssignments, agentLabels } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 
 interface AgentLabelsHandoverParams {
   agentIds: string[];

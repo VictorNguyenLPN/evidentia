@@ -7,7 +7,7 @@ import { detachFromSurvivingTopics } from '../../models/agent/delete';
 import { AGENT_COPY_IN_PROGRESS, AgentCopyJobModel } from '../../models/agentCopyJob';
 import { AGENT_TRANSFER_IN_PROGRESS, AgentTransferJobModel } from '../../models/agentTransferJob';
 import { agents, agentsToSessions, sessions } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /**
  * Delete an agent and its associated session.

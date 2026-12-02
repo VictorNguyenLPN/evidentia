@@ -1,7 +1,7 @@
 import { and, asc, desc, eq, or, type SQL, sql } from 'drizzle-orm';
 
 import { tasks } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { escapeLike, ilikeContains } from '../../utils/like';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import type { FtsSearchTaskResult } from '../ftsSearch/types';

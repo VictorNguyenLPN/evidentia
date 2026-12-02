@@ -2,7 +2,7 @@ import type { ChannelThreadMention } from '@lobechat/types';
 import { and, desc, eq, gt, inArray, sql } from 'drizzle-orm';
 
 import { channelMembers, channelMessages, channelThreads } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 
 /**

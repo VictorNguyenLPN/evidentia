@@ -21,7 +21,7 @@ import {
 } from '../../schemas';
 import { taskTopics } from '../../schemas/task';
 import { works } from '../../schemas/work';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { taskActivityActor, TaskModel } from '../task';
 import { WorkModel } from '../work';
 

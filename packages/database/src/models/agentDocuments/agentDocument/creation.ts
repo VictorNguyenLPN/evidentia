@@ -8,7 +8,7 @@ import {
   type NewAgentDocument,
   type NewDocument,
 } from '../../../schemas';
-import type { Transaction } from '../../../type';
+import type { Transaction } from '../../../types';
 import { normalizePolicy } from '../policy';
 import {
   AgentAccess,

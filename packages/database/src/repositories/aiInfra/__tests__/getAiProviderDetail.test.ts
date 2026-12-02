@@ -2,7 +2,7 @@ import type { AiProviderDetailItem } from '@lobechat/types';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { AiInfraRepos } from '../index';
 
 const userId = 'test-user-id';

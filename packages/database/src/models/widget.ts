@@ -37,7 +37,7 @@ import {
   widgets,
   widgetVersions,
 } from '../schemas/widget';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import {
   assertScopeParents,
   buildDirectLevelWhere,

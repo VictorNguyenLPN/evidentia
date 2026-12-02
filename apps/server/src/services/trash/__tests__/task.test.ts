@@ -9,7 +9,7 @@ import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TopicModel } from '@/database/models/topic';
 import { tasks, topics, trashItems, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { TaskService } from '@/server/services/task';
 import { TaskBatchService } from '@/server/services/task/batch';
 

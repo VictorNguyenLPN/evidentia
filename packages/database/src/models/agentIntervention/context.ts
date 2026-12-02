@@ -5,7 +5,7 @@ import {
   agentInterventionResolutions,
   agentInterventions,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /**
  * The scope every `AgentInterventionModel` helper runs in, passed as the first

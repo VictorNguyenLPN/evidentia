@@ -19,7 +19,7 @@ import {
   findChannelRunRequester,
 } from '@/database/repositories/channel/runRequester';
 import { channelMembers } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { ChannelService } from './ChannelService';
 import { channelUrl } from './channelUrl';

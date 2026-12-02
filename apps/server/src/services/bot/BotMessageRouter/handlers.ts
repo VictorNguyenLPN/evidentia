@@ -2,7 +2,7 @@ import type { Chat, Message, MessageContext } from 'chat';
 import debug from 'debug';
 
 import { getBotFeatureAccessState } from '@/business/server/bot/featureAccess';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { emitAgentSignalSourceEvent } from '@/server/services/agentSignal';
 import { resolveChannelKeys } from '@/server/services/bot/wake/platformFacts';
 import { createWakeClassify } from '@/server/services/conversationWake/classify';

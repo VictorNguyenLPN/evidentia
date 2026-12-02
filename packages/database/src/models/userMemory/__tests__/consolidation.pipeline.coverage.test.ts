@@ -11,7 +11,7 @@ import {
   userMemoriesOperations,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { listConsolidatedUserIds, UserMemoryConsolidationModel } from '../consolidation';
 
 const userId = 'consolidation-pipeline-user';

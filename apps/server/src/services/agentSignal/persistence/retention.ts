@@ -3,7 +3,7 @@ import {
   DEFAULT_SIGNAL_RETENTION_PER_SOURCE,
   SignalRetentionModel,
 } from '@/database/models/signalRetention';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 export interface SignalRetentionConfig {
   /** Newest unpromoted rows kept per `(user, channel, source)`. Defaults to 10 000. */

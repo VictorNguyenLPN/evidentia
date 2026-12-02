@@ -3,7 +3,7 @@ import type { AcceptanceConfig, TaskVerifyConfig } from '@lobechat/types';
 import { AcceptanceModel } from '@/database/models/acceptance';
 import { TaskModel } from '@/database/models/task';
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 // Leaf module: it must not import AcceptanceService (or anything that reaches
 // TaskService), because TaskService resolves task acceptances through here and

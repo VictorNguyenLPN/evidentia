@@ -9,7 +9,7 @@ import { FileModel } from '@/database/models/file';
 import { AgentWorkError, WorkModel } from '@/database/models/work';
 import { hasActiveWorkspaceMembership } from '@/database/models/workspace';
 import { agentOperations, generations, messagePlugins, messages } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { HeteroOperationJwtClaims } from '@/libs/trpc/utils/internalJwt';
 import { FileService } from '@/server/services/file';
 import {

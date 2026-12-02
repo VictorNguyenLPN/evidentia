@@ -14,7 +14,7 @@ import { EXPERTISE_RULE_DIRECTIONS, RequestTrigger } from '@lobechat/types';
 import { z } from 'zod';
 
 import { ExpertiseModel } from '@/database/models/expertise';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 
 import { resolveExpertiseModelConfig } from './modelConfig';

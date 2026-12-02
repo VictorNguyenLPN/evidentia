@@ -12,7 +12,7 @@ import {
   topics,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { createProxyTestDB } from '../../__tests__/_proxyTestDB';
 import { AgentBotRetroModel } from '../botRetro';
 

@@ -2,7 +2,7 @@ import type { ContactCard, ContactCardInput } from '@lobechat/types';
 import type { SQL } from 'drizzle-orm';
 import { sql } from 'drizzle-orm';
 
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { ChannelError } from './error';
 
 /**

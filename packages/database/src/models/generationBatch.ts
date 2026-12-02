@@ -16,7 +16,7 @@ import type {
   NewGenerationBatch,
 } from '../schemas/generation';
 import { generationBatches, generationTopics } from '../schemas/generation';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 import { GenerationModel } from './generation';
 

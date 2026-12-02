@@ -11,7 +11,7 @@ import {
 } from '../../models/project';
 import { createProjectMainAgent } from '../../models/projectMainAgent';
 import { projectAgents, projectCompletionReviews } from '../../schemas/project';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { nameChannelsAfterDeletedProject } from '../channel/displayTitle';
 import { ProjectEnvironmentRepository } from '../projectEnvironment';
 

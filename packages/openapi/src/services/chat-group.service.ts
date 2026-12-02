@@ -8,7 +8,7 @@ import { ResourceTransferRequestModel } from '@/database/models/resourceTransfer
 import { AgentGroupRepository } from '@/database/repositories/agentGroup';
 import type { ChatGroupAgentItem, ChatGroupItem } from '@/database/schemas';
 import { DEFAULT_RESOURCE_ACCESS_LEVELS } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { isWorkspaceNonOwner } from '@/server/routers/lambda/_helpers/assertWorkspaceRowManageable';
 import { getResourceConfigAccess } from '@/server/routers/lambda/_helpers/resourceConfigGuard';
 import { EditLockService } from '@/server/services/editLock';

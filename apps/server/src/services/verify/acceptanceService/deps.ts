@@ -2,7 +2,7 @@ import type { AcceptanceModel } from '@/database/models/acceptance';
 import type { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import type { VerifyRunModel } from '@/database/models/verifyRun';
 import type { VerifyCheckResultItem, VerifyRunItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * What the `AcceptanceService` sub-domain modules read from the service.

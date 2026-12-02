@@ -14,7 +14,7 @@ import { and, eq } from 'drizzle-orm';
 
 import { goals } from '../schemas/goal';
 import { goalEvents } from '../schemas/goalGraph';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspaceWhere } from '../utils/workspace';
 import { GoalGraphModel } from './goalGraph';
 

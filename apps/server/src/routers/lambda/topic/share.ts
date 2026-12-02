@@ -9,7 +9,7 @@ import type { ChatGroupModel } from '@/database/models/chatGroup';
 import { RbacModel } from '@/database/models/rbac';
 import type { TopicModel } from '@/database/models/topic';
 import { WorkspaceAuditLogModel } from '@/database/models/workspaceAuditLog';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 
 import { assertCanUseTopicTargets } from '../_helpers/conversationResourceGuard';

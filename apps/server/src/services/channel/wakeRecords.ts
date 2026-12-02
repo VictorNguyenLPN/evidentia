@@ -6,7 +6,7 @@ import type {
   AppliedChannelRouting,
   ChannelRoutingDecision,
 } from '@/database/repositories/channel';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { recordSignalDecision } from '@/server/services/agentSignal/persistence/recordDecision';
 import { ROUTING_JUDGE_POLICY_ID } from '@/server/services/conversationWake/judgeScore';
 

@@ -1,7 +1,7 @@
 import { siteOriginMatches } from '@lobechat/utils/siteOrigin';
 
 import { ProjectSiteModel } from '@/database/models/projectReview';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 export async function findSiteForOrigin(
   db: LobeChatDatabase,

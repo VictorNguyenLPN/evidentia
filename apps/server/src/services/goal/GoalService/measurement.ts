@@ -10,7 +10,7 @@ import { TRPCError } from '@trpc/server';
 
 import { MetricModel } from '@/database/models/metric';
 import { GoalRepository } from '@/database/repositories/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import {
   compareMetric,

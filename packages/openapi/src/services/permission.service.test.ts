@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { DeletedResourceSchema } from '../types/common.type';
 import { PermissionListSchema, PermissionSchema } from '../types/permission.type';

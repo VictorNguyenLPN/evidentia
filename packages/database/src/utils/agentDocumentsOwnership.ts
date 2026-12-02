@@ -11,7 +11,7 @@ import {
   taskDocuments,
   topicDocuments,
 } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { buildWorkspaceWhere } from './workspace';
 
 /**

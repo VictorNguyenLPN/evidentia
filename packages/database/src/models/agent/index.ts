@@ -4,7 +4,7 @@ import { AgentDeletionRepository } from '../../repositories/agentDeletion';
 import { AgentTransferRepository } from '../../repositories/agentTransfer';
 import type { AgentItem } from '../../schemas';
 import { agents, agentsToSessions, documents } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { notFileBackedPlaceholder } from '../../utils/fileBackedPlaceholder';
 import { normalizeInboxAgentMeta } from '../../utils/inboxAgent';
 import { readOriginalCharCount } from '../../utils/parsedDocument';

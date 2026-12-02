@@ -5,7 +5,7 @@ import { and, eq, inArray, isNotNull, isNull, notInArray, sql } from 'drizzle-or
 import type { AgentOperationError } from '../../schemas/agentOperations';
 import { agentOperations } from '../../schemas/agentOperations';
 import { tasks, taskTopics } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 
 /**

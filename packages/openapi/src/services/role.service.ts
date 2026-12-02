@@ -2,7 +2,7 @@ import type { SQL } from 'drizzle-orm';
 import { and, count, eq, ilike, inArray, isNull, or } from 'drizzle-orm';
 
 import { permissions, rolePermissions, roles, userRoles } from '@/database/schemas/rbac';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { BaseService } from '../common/base.service';
 import { processPaginationConditions } from '../helpers/pagination';

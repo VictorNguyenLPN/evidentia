@@ -2,7 +2,7 @@ import { CUSTOM_FOLDER_FILE_TYPE, HTML_DOCUMENT_FILE_TYPE } from '@lobechat/cons
 import { TRPCError } from '@trpc/server';
 
 import { DocumentModel } from '@/database/models/document';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { isValidEditorData } from '@/libs/editor/isValidEditorData';
 import { DOCUMENT_EDITOR_DATA_MAX_LENGTH } from '@/server/routers/lambda/_schema/documentHistory';
 import { exportEditorDataSnapshot } from '@/server/services/agentDocuments/headlessEditor';

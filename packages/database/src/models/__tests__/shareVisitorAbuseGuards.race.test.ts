@@ -9,7 +9,7 @@ import {
 
 import { getTestDB } from '../../core/getTestDB';
 import { agents, agentShares, messages, topics, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AgentShareModel } from '../agentShare';
 
 // Real-Postgres reproduction of the agent-share visitor message-cap race.

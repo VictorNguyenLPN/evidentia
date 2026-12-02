@@ -2,7 +2,7 @@ import { type DocumentAccessScope, stripAgentShareDocumentProvenance } from '@lo
 import { and, eq, exists } from 'drizzle-orm';
 
 import { agentDocuments, documents } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { documentMatchesAccessScope } from '../../../utils/documentVisibility';
 import { buildWorkspaceWhere } from '../../../utils/workspace';
 

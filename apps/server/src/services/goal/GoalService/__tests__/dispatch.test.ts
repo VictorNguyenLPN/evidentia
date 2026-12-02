@@ -7,7 +7,7 @@ import { AcceptanceModel } from '@/database/models/acceptance';
 import { TaskModel } from '@/database/models/task';
 import { WorkModel } from '@/database/models/work';
 import { documents, goals, tasks, taskTopics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { TaskService } from '../../../task';
 import { TaskRunnerService } from '../../../taskRunner';

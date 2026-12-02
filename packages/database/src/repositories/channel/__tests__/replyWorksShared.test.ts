@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, agentShares, userContacts, works, workVersions } from '../../../schemas';
-import type { Transaction } from '../../../type';
+import type { Transaction } from '../../../types';
 import { ChannelExecutionRepository, ChannelRepository } from '..';
 import { readChannelView } from '../view';
 import { tableContacts } from './tableContacts';

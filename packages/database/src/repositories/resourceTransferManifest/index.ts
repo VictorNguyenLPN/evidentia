@@ -11,7 +11,7 @@ import {
   projects,
   tasks,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import {
   collectBoundDeviceIds,
   sanitizeAgencyConfigsForWorkspace,

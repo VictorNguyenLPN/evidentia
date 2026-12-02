@@ -2,7 +2,7 @@
 import { getTestDB } from '@lobechat/database/test-utils';
 import { describe, expect, it } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { agentId, useAgentAccountRuntime } from './agentAccountTestUtils';
 

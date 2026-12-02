@@ -6,7 +6,7 @@ import { agentDocuments } from '../../schemas/agentDocuments';
 import { documents } from '../../schemas/file';
 import { tasks } from '../../schemas/task';
 import { works } from '../../schemas/work';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { workMatchesAccessScope } from '../../utils/workVisibility';
 

@@ -10,7 +10,7 @@ import {
 } from '@/business/server/bot/featureAccess';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { authedProcedure, router } from '@/libs/trpc/lambda';
 import {
   assertBotAccessSettings,

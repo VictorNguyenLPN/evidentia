@@ -13,7 +13,7 @@ import {
   agentEvalRuns,
   agentEvalTestCases,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../../utils/workspace';
 import { bindDatasetPackage } from './bindings';
 import { type EvalPackageCredentialEncryptor, preparePackageConnections } from './connections';

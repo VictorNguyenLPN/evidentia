@@ -3,7 +3,7 @@ import { and, desc, eq, gt, inArray, isNotNull, lte, or, sql } from 'drizzle-orm
 
 import type { ResourceTransferRequestItem } from '../schemas';
 import { notifications, resourceTransferRequests } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { isUniqueViolation } from '../utils/uniqueViolation';
 
 /** Create rejected: the resource already carries a live transfer request. */

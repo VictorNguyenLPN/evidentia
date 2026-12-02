@@ -1,7 +1,7 @@
 import { TRPCError } from '@trpc/server';
 
 import type { DocumentItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { assertContentsNotInRestrictedKnowledgeBase } from '@/server/services/knowledgeBaseAccess';
 import { canPerformResourceAction, getResourceMeta } from '@/server/services/resourcePermission';
 

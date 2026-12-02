@@ -5,7 +5,7 @@ import { HumanApprovalAlreadyResolvedError, MessagePluginStore } from '../../mod
 import type { MessageScopeArgs } from '../../models/message/scope';
 import type { HumanApprovalResolution, MessageModelOptions } from '../../models/message/types';
 import { MessageWriteMutations } from '../../models/message/write';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /**
  * Human-approval claim and rollback for a batch of parked tool messages, as one

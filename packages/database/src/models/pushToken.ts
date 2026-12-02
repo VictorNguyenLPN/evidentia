@@ -8,7 +8,7 @@ import type {
   PushTokenItem,
 } from '../schemas/pushToken';
 import { pushLiveActivities, pushTokens } from '../schemas/pushToken';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 export class PushTokenModel {
   private readonly userId: string;

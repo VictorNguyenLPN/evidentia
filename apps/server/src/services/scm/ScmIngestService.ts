@@ -4,7 +4,7 @@ import debug from 'debug';
 import { onChangeRequestSettled } from '@/business/server/scm/onChangeRequestSettled';
 import { isFailingCheck, ScmChangeRequestModel, ScmInstallationModel } from '@/database/models/scm';
 import type { ScmChangeRequestItem, ScmInstallationItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { resolveChangeRequestLinks, resolveChangeRequestOwner } from './links';
 import type { ScmInboundEvent, ScmIngestOutcome } from './types';

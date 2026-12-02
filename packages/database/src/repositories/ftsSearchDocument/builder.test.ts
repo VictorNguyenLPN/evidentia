@@ -20,7 +20,7 @@ import {
   userPersonaDocuments,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { FTS_SEARCH_DOCUMENT_FIXTURES } from './__tests__/fixtures';
 import { FTS_SEARCH_DOCUMENT_CONTENT_MAX_CHARS, FtsSearchDocumentBuilder } from './builder';
 import { FTS_SEARCH_DOCUMENT_ENTITIES } from './zodSchema';

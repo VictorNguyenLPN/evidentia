@@ -1,5 +1,5 @@
 import { chatGroups, chatGroupsAgents } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import type { ChatGroupModel } from './index';
 

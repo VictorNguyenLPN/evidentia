@@ -4,7 +4,7 @@ import { TRPCError } from '@trpc/server';
 import { AcceptanceReviewModel } from '@/database/models/acceptanceReview';
 import { ProjectModel } from '@/database/models/project';
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { assertCanUseWorkspaceAgent } from '@/server/routers/lambda/_helpers/workspaceAgentGuard';
 import { taskRouter } from '@/server/routers/lambda/task';
 import { createTaskExecutionRouter } from '@/server/routers/lambda/task/execution';

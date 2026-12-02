@@ -3,7 +3,7 @@ import { and, asc, desc, eq, gt, inArray, isNull, lt, or } from 'drizzle-orm';
 
 import type { ChannelJobItem, ChannelMessageItem } from '../../schemas';
 import { channelJobs, channelMessages } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { isAgentAuthored } from './author';
 import { audit } from './transaction';
 

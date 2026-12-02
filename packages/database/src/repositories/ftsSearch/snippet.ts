@@ -1,7 +1,7 @@
 import { inArray, sql } from 'drizzle-orm';
 
 import { documents } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 const SNIPPET_MAX_LEAD_CHARS = 40;
 const SNIPPET_MAX_TERMS = 16;

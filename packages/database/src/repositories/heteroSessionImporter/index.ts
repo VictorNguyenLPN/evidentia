@@ -9,7 +9,7 @@ import { and, count, eq, inArray, isNotNull, like, or, sql } from 'drizzle-orm';
 import { clampToolIdentifier } from '@/utils/clampToolIdentifier';
 
 import { agents, messagePlugins, messages, threads, topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { idGenerator } from '../../utils/idGenerator';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 

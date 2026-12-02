@@ -16,7 +16,7 @@ import type { AssistantContentBlock, UIChatMessage, WorkSummaryItem } from '@lob
 import { z } from 'zod';
 
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 
 import { readMessagesByCursor } from './messagesByCursor';

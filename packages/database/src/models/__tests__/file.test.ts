@@ -22,7 +22,7 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { FileModel } from '../file';
 
 const queryFiles = (): (typeof files.$inferInsert)[] => [

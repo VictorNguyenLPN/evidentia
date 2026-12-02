@@ -13,7 +13,7 @@ import {
   tasks,
   workspaceMembers,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import {
   assertCanPerformResourceAction,
   type ResourceMeta,

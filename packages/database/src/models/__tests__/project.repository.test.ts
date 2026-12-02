@@ -5,7 +5,7 @@ import { getTestDB } from '../../core/getTestDB';
 import { ProjectRepository } from '../../repositories/project';
 import { ProjectEnvironmentRepository } from '../../repositories/projectEnvironment';
 import { environments, projectEnvironments, projects, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { EnvironmentModel } from '../environment';
 import type { CreateProjectInput } from '../project';
 import { ProjectModel } from '../project';

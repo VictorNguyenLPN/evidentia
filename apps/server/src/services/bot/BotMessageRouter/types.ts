@@ -1,6 +1,6 @@
 import type { Chat, Message, MessageContext } from 'chat';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { WakeInitiation } from '@/server/services/conversationWake/initiation';
 
 import type { AgentBridgeService } from '../AgentBridgeService';

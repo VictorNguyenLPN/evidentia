@@ -1,7 +1,7 @@
 import { and, count, countDistinct, eq, inArray, isNull, not, notInArray, or } from 'drizzle-orm';
 
 import { expertiseBindings, expertiseDomains } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { buildWorkspaceWhere } from './workspace';
 
 interface AgentExpertiseHandoverParams {

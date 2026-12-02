@@ -8,7 +8,7 @@ import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
 import { AgentGroupRepository } from '@/database/repositories/agentGroup';
 import type { ResourceTransferRequestItem } from '@/database/schemas';
 import { workspaceMembers } from '@/database/schemas';
-import type { LobeChatDatabase, Transaction } from '@/database/type';
+import type { LobeChatDatabase, Transaction } from '@/database/types';
 import { assertCanPerformResourceAction } from '@/server/services/resourcePermission';
 import { TransferErrorCode } from '@/types/transferError';
 

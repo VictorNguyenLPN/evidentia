@@ -1,7 +1,7 @@
 import type { GoalItem } from '@lobechat/types';
 
 import { GoalModel } from '@/database/models/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { GoalAssignmentService } from './assignment';
 

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { resolveContentWorkspaceId, resolveTaskWorkspaceId } from '../resolveWorkspaceScope';
 

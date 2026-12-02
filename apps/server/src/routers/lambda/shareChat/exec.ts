@@ -16,7 +16,7 @@ import { z } from 'zod';
 import { checkAgentShareSpendAllowance } from '@/business/server/agent-share/spendGate';
 import { FileModel } from '@/database/models/file';
 import { HumanApprovalAlreadyResolvedError } from '@/database/models/message';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 
 import { execAgentClientIdsSchema } from '../_helpers/execAgentClientIds';

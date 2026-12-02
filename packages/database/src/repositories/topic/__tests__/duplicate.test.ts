@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../../core/getTestDB';
 import { TopicModel } from '../../../models/topic';
 import { messagePlugins, messages, sessions, topics, users, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { TopicRepository } from '../index';
 
 const userId = 'topic-duplicate-user';

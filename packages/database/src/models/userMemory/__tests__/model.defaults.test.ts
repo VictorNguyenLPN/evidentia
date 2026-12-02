@@ -10,7 +10,7 @@ import {
   userMemoriesIdentities,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { UserMemoryActivityModel } from '../activity';
 import { UserMemoryContextModel } from '../context';
 import { UserMemoryExperienceModel } from '../experience';

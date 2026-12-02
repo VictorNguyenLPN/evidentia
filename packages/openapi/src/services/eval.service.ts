@@ -8,7 +8,7 @@ import {
 } from '@/database/models/agentEval';
 import type { AgentEvalRunItem } from '@/database/schemas';
 import { agentEvalExperiments, agents } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AgentEvalRunService, RUN_CREATE_ID_CONFLICT } from '@/server/services/agentEvalRun';
 import { AgentEvalRunWorkflow } from '@/server/workflows/agentEvalRun';
 

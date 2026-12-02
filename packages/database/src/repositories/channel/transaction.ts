@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 
 import type { ChannelItem } from '../../schemas';
 import { channelAudit, channels } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { ChannelError } from './error';
 
 /**

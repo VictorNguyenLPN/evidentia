@@ -1,7 +1,7 @@
 import { LayersEnum } from '@lobechat/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { SkillManagementDocumentService } from '@/server/services/skillManagement';
 
 import { createResourceRuntimePrimitives } from '../runtimePrimitives';

@@ -4,7 +4,7 @@ import { chunk } from 'es-toolkit/compat';
 
 import type { NewChunkItem, NewUnstructuredChunkItem } from '../schemas';
 import { chunks, embeddings, fileChunks, files, unstructuredChunks } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { insertInBatches } from '../utils/batchInsert';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 

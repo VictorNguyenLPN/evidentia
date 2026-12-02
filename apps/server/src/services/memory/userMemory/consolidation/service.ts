@@ -12,7 +12,7 @@ import {
   UserMemoryConsolidationModel,
 } from '@/database/models/userMemory/consolidation';
 import { AiInfraRepos } from '@/database/repositories/aiInfra';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { getServerDefaultFilesConfig } from '@/server/globalConfig';
 import {
   type MemoryAgentConfig,

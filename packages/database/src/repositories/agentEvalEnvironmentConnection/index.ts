@@ -7,7 +7,7 @@ import { environmentConnectionId, parseEnvironmentConnectionId } from '@lobechat
 import { and, eq, inArray, isNull, ne, or } from 'drizzle-orm';
 
 import { agentEvalEnvironments, agentEvalTestCases } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../../utils/workspace';
 
 export class AgentEvalEnvironmentConnectionError extends Error {}

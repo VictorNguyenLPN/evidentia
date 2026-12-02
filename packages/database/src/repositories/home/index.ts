@@ -19,7 +19,7 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import { type LobeChatDatabase } from '../../type';
+import { type LobeChatDatabase } from '../../types';
 import { sanitizeBm25Query } from '../../utils/bm25';
 import {
   isInboxAgentIdentity,

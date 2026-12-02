@@ -14,7 +14,7 @@ import {
   widgetVersions,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { ScopeLevelError } from '../../utils/scopeLevel';
 import type { CreateWidgetVersionInput } from '../widget';
 import { computeWidgetContentHash, WidgetModel } from '../widget';

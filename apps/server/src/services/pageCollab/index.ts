@@ -1,6 +1,6 @@
 import { HTML_DOCUMENT_FILE_TYPE } from '@lobechat/const';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { DocumentService } from '@/server/services/document';
 import { canPerformResourceAction, getResourceMeta } from '@/server/services/resourcePermission';
 import { isSkillMarkdownDocument } from '@/utils/skillMarkdown';

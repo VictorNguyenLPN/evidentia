@@ -1,6 +1,6 @@
 import { GoalModel } from '../../models/goal';
 import { GoalSubscriptionModel } from '../../models/goalSubscription';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /** Goal operations with atomic lifecycle fencing of the separate subscription aggregate. */
 export class GoalRepository extends GoalModel {

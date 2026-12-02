@@ -15,7 +15,7 @@ import { messages } from '../../../schemas/message';
 import type { NewTopic } from '../../../schemas/topic';
 import { topics } from '../../../schemas/topic';
 import { users } from '../../../schemas/user';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import type { FtsSearchRepo, FtsSearchResult } from '../index';
 
 export const userId = 'search-test-user';

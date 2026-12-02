@@ -4,7 +4,7 @@ import { AcceptanceReviewModel } from '@/database/models/acceptanceReview';
 import { GoalModel } from '@/database/models/goal';
 import { TaskModel } from '@/database/models/task';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { buildReviewPlanItems } from '@/server/services/acceptanceReview/reviewPlan';
 import { reviewIdOfTask } from '@/server/services/acceptanceReview/roundContext';
 

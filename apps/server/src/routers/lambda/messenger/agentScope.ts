@@ -5,7 +5,7 @@ import { and, eq } from 'drizzle-orm';
 import { RbacModel } from '@/database/models/rbac';
 import { WorkspaceModel } from '@/database/models/workspace';
 import { agents } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notTrashed } from '@/database/utils/softDelete';
 
 const WORKSPACE_FEATURE_DISABLED_MESSAGE = 'Workspace feature is not enabled on this deployment';

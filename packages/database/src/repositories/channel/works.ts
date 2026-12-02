@@ -12,7 +12,7 @@ import pMap from 'p-map';
 import { sanitizeVisitorWorks } from '../../models/message/visitor';
 import { WorkModel } from '../../models/work';
 import { channelJobs, channelMembers, channels, workspaceMembers } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 
 const isLinkedExternalWork = (item: WorkSummaryItem): item is ExternalWorkSummaryItem =>
   item.type === 'external' && !!item.url;

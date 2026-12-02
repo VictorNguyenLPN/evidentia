@@ -16,7 +16,7 @@ import {
 } from '@/database/repositories/channel';
 import { findChannelRunRequester } from '@/database/repositories/channel/runRequester';
 import { channels as channelsTable, channelThreads } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notTrashed } from '@/database/utils/softDelete';
 
 import { channelUrl } from './channelUrl';

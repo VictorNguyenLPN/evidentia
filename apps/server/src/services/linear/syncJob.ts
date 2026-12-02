@@ -10,7 +10,7 @@ import debug from 'debug';
 import type { LinearSyncJobRow } from '@/database/models/linear';
 import { LinearSyncJobModel, LinearSyncRuleModel } from '@/database/models/linear';
 import { ProjectModel } from '@/database/models/project';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { LinearApiError } from './client';
 import type { LinearFilterSyncResult } from './issueSync';

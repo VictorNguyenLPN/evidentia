@@ -1,7 +1,7 @@
 import type { UserSystemAgentConfig } from '@lobechat/types';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { resolveSystemAgentModelConfig } from '@/server/services/systemAgent/modelConfig';
 
 export const resolveExpertiseModelConfig = async (db: LobeChatDatabase, userId: string) => {

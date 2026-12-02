@@ -16,7 +16,7 @@ import {
   workspaceMembers,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { ArtboardModel } from '../index';
 import { ArtboardStructureError, ArtboardStructureModel } from '../structure';
 

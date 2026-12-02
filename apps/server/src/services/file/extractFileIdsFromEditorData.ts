@@ -1,7 +1,7 @@
 import { files } from '@lobechat/database/schemas';
 import { and, inArray } from 'drizzle-orm';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
 
 /**

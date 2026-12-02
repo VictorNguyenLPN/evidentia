@@ -2,7 +2,7 @@ import { and, asc, desc, eq } from 'drizzle-orm';
 
 import { SessionGroupModel } from '@/database/models/sessionGroup';
 import { sessionGroups } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { BaseService } from '../common/base.service';
 import { projectPublicAgentGroup } from '../helpers/public-fields';

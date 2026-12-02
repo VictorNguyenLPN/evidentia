@@ -1,6 +1,6 @@
 import { sql } from 'drizzle-orm';
 
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import type { FtsSearchDocumentEntity } from '../ftsSearchDocument';
 import { FTS_SEARCH_DOCUMENT_ENTITIES } from '../ftsSearchDocument';
 import captureHistory from './captureHistory.json';

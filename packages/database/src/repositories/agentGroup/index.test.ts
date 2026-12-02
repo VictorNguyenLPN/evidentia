@@ -21,7 +21,7 @@ import { threads, topics } from '../../schemas/topic';
 import { topicCommentMentions, topicComments } from '../../schemas/topicComment';
 import { users } from '../../schemas/user';
 import { workspaces } from '../../schemas/workspace';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AgentGroupRepository, GROUP_HAS_INACCESSIBLE_MEMBER } from './index';
 
 const userId = 'agent-group-test-user';

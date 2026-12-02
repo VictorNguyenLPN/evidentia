@@ -2,7 +2,7 @@ import type { ChannelAvatarMember } from '@lobechat/types';
 import { and, asc, eq, inArray, isNull, lte, ne, or, sql } from 'drizzle-orm';
 
 import { agents, channelMembers, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { agentAvatarSql, agentTitleSql } from '../../utils/inboxAgent';
 import { channelMemberNicknameSql } from './nickname';
 

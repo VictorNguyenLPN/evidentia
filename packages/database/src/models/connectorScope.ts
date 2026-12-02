@@ -2,7 +2,7 @@ import { RequestTrigger } from '@lobechat/types';
 import { and, eq, exists, isNull, ne, notExists, notInArray, or, sql } from 'drizzle-orm';
 
 import { agentEvalDatasets, agents, topics, topicShares, userConnectors } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { CHANNEL_TOPIC_TRIGGER } from '../utils/topicVisibility';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../utils/workspace';
 

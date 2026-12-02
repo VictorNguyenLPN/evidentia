@@ -1,7 +1,7 @@
 import { isRetiredTopicStatus } from '@lobechat/types';
 
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { scheduleWorktreeCleanup } from '@/server/services/worktreeCleanup';
 
 /**

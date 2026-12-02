@@ -3,7 +3,7 @@ import { TRPCError } from '@trpc/server';
 import { and, eq, inArray } from 'drizzle-orm';
 
 import { agents, agentsToSessions, sessions } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
 
 export interface AgentReference {

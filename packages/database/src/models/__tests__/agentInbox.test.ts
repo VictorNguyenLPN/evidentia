@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentAccounts, agentInboxMessages, agents, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AgentAccountModel } from '../agentAccount';
 import { AgentInboxModel, WAKE_CLAIM_LEASE_SECONDS } from '../agentInbox';
 import { AgentMailModel } from '../agentMail';
@@ -116,7 +116,7 @@ describe('AgentInboxModel workspace isolation by agent visibility', () => {
 });
 
 describe('AgentInboxModel read state per mailbox', () => {
-  it('counts and clears one mailbox without touching the agent\'s other mailbox', async () => {
+  it("counts and clears one mailbox without touching the agent's other mailbox", async () => {
     const first = await deliver(publicAgentId, 'first@lobe.id', 'msg_first');
     const second = await deliver(publicAgentId, 'second@lobe.id', 'msg_second');
     const owner = new AgentInboxModel(serverDB, ownerId, workspaceId);

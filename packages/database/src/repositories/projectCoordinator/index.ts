@@ -23,7 +23,7 @@ import {
   works,
   workVersions,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /**
  * Hands a project to another main agent. Retiring a dedicated coordinator moves

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, topics, userMemories, userMemoriesContexts, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { UserMemoryConsolidationModel } from '../consolidation';
 import { UserMemoryContextStoryModel } from '../contextStory';
 

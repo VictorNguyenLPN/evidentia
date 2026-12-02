@@ -1,7 +1,7 @@
 import { and, eq, sql } from 'drizzle-orm';
 
 import { agentInterventionResolutions, agentInterventions } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { HASH_PATTERN, UUID_PATTERN } from './constants';
 import { familyFilter } from './context';
 import type {

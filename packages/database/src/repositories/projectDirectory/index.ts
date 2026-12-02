@@ -19,7 +19,7 @@ import {
   projectWorkingDirectories,
   topics,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { joinTopicAgentsToProjects } from '../../utils/projectTopicAgents';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { mergeRepositories, ProjectEnvironmentRepository } from '../projectEnvironment';

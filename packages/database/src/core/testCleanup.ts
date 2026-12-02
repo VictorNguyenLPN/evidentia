@@ -2,7 +2,7 @@ import { inArray } from 'drizzle-orm';
 
 import { releaseProjectEnvironments } from '../models/utils/projectEnvironmentCleanup';
 import { environmentInstances, environments, projectEnvironments, users } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 /**
  * Deletes test users the way account deletion does: every project has its own

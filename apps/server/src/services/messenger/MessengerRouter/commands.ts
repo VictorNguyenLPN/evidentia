@@ -2,7 +2,7 @@ import type { Chat, SlashCommandEvent } from 'chat';
 import debug from 'debug';
 
 import { MessengerAccountLinkModel } from '@/database/models/messengerAccountLink';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AiAgentService } from '@/server/services/aiAgent';
 import { AgentBridgeService } from '@/server/services/bot/AgentBridgeService';
 import { submitBotFeedback } from '@/server/services/bot/feedbackSubmit';

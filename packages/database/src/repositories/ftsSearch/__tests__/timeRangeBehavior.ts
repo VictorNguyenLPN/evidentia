@@ -4,7 +4,7 @@ import { documents } from '../../../schemas';
 import { messages } from '../../../schemas/message';
 import { topics } from '../../../schemas/topic';
 import { users } from '../../../schemas/user';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import type { FtsSearchRepo } from '../index';
 import type { FtsSearchTimeRange } from '../types';
 

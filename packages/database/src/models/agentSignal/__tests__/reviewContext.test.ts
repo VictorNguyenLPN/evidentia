@@ -13,7 +13,7 @@ import {
   userMemories,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { AgentSignalReviewContextModel } from '../reviewContext';
 
 const createReviewAgents = (agentId: string, userId: string) => [

@@ -3,7 +3,7 @@ import debug from 'debug';
 import { AgentModel } from '@/database/models/agent';
 import type { SafeMessengerAccountLink } from '@/database/models/messengerAccountLink';
 import { WorkspaceUserSettingsModel } from '@/database/models/workspaceUserSettings';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { resolveToolMode } from '@/helpers/executionTarget';
 import { isResourceAuthorOrAdmin } from '@/server/services/resourcePermission';
 

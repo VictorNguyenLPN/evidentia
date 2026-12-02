@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { getTestDB } from '@/database/core/getTestDB';
 import { GoalGraphModel } from '@/database/models/goalGraph';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { GoalService } from './GoalService';
 import { buildLeaderboard, GoalObjectiveService, MANUAL_LANE } from './objective';

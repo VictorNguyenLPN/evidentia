@@ -5,7 +5,7 @@ import { AcceptanceModel } from '@/database/models/acceptance';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { VerifyCheckResultItem, VerifyRunItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /** Consecutive attempts that may fail the same way before a person is asked. */
 export const REPEATED_FAILURE_LIMIT = 2;

@@ -7,7 +7,7 @@ import { createAgentSignalSelfIterationPrompt } from '@lobechat/prompts';
 import { isNonEmptyString } from '@lobechat/utils';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { AGENT_SIGNAL_DEFAULTS } from '../../../constants';
 import { defineSourceHandler } from '../../../runtime/middleware';

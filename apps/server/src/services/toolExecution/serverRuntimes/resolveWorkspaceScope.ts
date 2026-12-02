@@ -2,7 +2,7 @@ import debug from 'debug';
 import { and, eq } from 'drizzle-orm';
 
 import { agents, tasks } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notTrashed } from '@/database/utils/softDelete';
 
 import { type ToolExecutionContext } from '../types';

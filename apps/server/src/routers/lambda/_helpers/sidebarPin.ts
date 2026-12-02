@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 
 import { WorkspaceUserSettingsModel } from '@/database/models/workspaceUserSettings';
 import { MAX_PINNED_ORDER_ITEMS } from '@/database/repositories/home/pinnedOrder';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { getWorkspaceScopedPermissionMatches } from '@/server/services/workspacePermission';
 
 /**

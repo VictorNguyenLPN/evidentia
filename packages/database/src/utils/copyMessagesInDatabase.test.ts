@@ -19,7 +19,7 @@ import {
 import { chunks } from '../schemas/rag';
 import { topics } from '../schemas/topic';
 import { users } from '../schemas/user';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { copyMessagesInDatabase, type IdPair } from './copyMessagesInDatabase';
 
 const userId = 'copy-msg-test-user';

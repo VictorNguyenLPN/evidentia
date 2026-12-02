@@ -27,7 +27,7 @@ import pg from 'pg';
 
 import { ProjectEnvironmentRepository } from '../../packages/database/src/repositories/projectEnvironment';
 import * as schema from '../../packages/database/src/schemas';
-import type { LobeChatDatabase } from '../../packages/database/src/type';
+import type { LobeChatDatabase } from '../../packages/database/src/types';
 
 /**
  * Projects not yet settled: no environment of their own, a link to it that is

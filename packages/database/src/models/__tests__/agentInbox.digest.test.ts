@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentAccounts, agentInboxMessages, agents, topics, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AgentAccountModel } from '../agentAccount';
 import { AgentInboxModel, WAKE_CLAIM_LEASE_SECONDS } from '../agentInbox';
 import { AgentMailModel } from '../agentMail';

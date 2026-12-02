@@ -4,7 +4,7 @@ import { alias } from 'drizzle-orm/pg-core';
 
 import type { ChannelItem, ChannelMemberItem } from '../../schemas';
 import { channelMemberGrants, channelMembers, channels, devices, users } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 import { ChannelError } from './error';
 import { audit, lockChannel } from './transaction';

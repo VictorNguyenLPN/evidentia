@@ -37,7 +37,7 @@ import {
   type NewGenerationBatch,
 } from '@/database/schemas';
 import { getServerDB } from '@/database/server';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { appEnv } from '@/envs/app';
 import { authedProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';

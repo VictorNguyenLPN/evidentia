@@ -1,6 +1,6 @@
 import { DeviceModel } from '@/database/models/device';
 import { hasActiveWorkspaceMembership } from '@/database/models/workspace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { validateMcpDeviceGrant } from '@/libs/trpc/utils/internalJwt';
 
 import type { McpCallIdentity } from './McpElicitationService';

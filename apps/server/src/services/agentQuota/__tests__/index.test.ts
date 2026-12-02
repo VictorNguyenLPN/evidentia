@@ -11,7 +11,7 @@ import {
   AgentQuotaWindowModel,
 } from '@/database/models/agentQuota';
 import { agentOperations, agents, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { QuotaBindingRole } from '@/database/types/agentQuota';
 
 import { AgentQuotaService } from '../index';

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { HeteroOperationJwtClaims } from '@/libs/trpc/utils/internalJwt';
 
 import { authorizeHeteroCallerToken, HeteroCallerTokenError } from './callerToken';

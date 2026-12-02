@@ -14,7 +14,7 @@ import {
   agentEvalRuns,
   type NewAgentEvalExperiment,
 } from '../../schemas';
-import { type LobeChatDatabase } from '../../type';
+import { type LobeChatDatabase } from '../../types';
 import { isUniqueViolation } from '../../utils/uniqueViolation';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { AgentEvalDatasetModel } from './dataset';

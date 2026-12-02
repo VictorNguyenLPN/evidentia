@@ -2,7 +2,7 @@ import debug from 'debug';
 
 import { notifyTaskRunFailed } from '@/business/server/task/notifyTaskRunFailed';
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 const log = debug('lobe-server:task:fail-stuck-tasks');
 
