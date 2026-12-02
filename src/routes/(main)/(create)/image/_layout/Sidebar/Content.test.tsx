@@ -68,13 +68,13 @@ vi.mock('@/store/image/slices/generationTopic/selectors', () => ({
   },
 }));
 
-vi.mock('@/routes/(main)/(create)/features/GenerationLayout/Body/List', () => ({
+vi.mock('@/features/Generation/GenerationLayout/Body/List', () => ({
   default: ({ visibility }: { visibility?: 'private' | 'public' }) => (
     <div data-testid={`topic-list-${visibility ?? 'all'}`} />
   ),
 }));
 
-vi.mock('@/routes/(main)/(create)/features/GenerationLayout/Header', () => ({
+vi.mock('@/features/Generation/GenerationLayout/Header', () => ({
   default: () => <div>image header</div>,
 }));
 
