@@ -2,10 +2,6 @@ import type { RouteObject } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
 import { desktopRoutes as webRoutes } from '@/spa/router/desktopRouter.config';
-import {
-  desktopRoutes as electronRoutes,
-  mainAreaMetaRoutes as electronMainAreaRoutes,
-} from '@/spa/router/desktopRouter.config.desktop';
 import { mobileRoutes } from '@/spa/router/mobileRouter.config';
 
 import {
@@ -40,7 +36,7 @@ const findWorkspaceRoutes = (routes: RouteObject[] = []): RouteObject[] =>
     return path ? [] : findWorkspaceRoutes(route.children);
   });
 
-const routeTables = [webRoutes, electronRoutes, electronMainAreaRoutes, mobileRoutes];
+const routeTables = [webRoutes, mobileRoutes];
 
 const rootSegments = new Set(routeTables.flatMap((routes) => [...collectRootSegments(routes)]));
 const mirroredSegments = new Set(

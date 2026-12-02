@@ -18,7 +18,7 @@ import {
   sharedRendererPlugins,
 } from './sharedRendererConfig';
 
-const getPluginNames = (platform: 'desktop' | 'web') =>
+const getPluginNames = (platform: 'web' | 'mobile' | 'auth') =>
   sharedRendererPlugins({ platform })
     .flat(Number.POSITIVE_INFINITY)
     .filter((plugin): plugin is { name: string } => Boolean(plugin) && typeof plugin === 'object')
@@ -38,8 +38,7 @@ describe('sharedRendererPlugins', () => {
     expect(plugin?.config).toBeUndefined();
   });
 
-  it('keeps the icon barrel transform out of the Electron renderer', () => {
-    expect(getPluginNames('desktop')).not.toContain('lobe-icon-named-export-proxy');
+  it('keeps the icon barrel transform enabled on web builds', () => {
     expect(getPluginNames('web')).toContain('lobe-icon-named-export-proxy');
   });
 });

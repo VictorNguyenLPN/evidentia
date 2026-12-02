@@ -494,7 +494,7 @@ export const createSharedRolldownOutput = (options: SharedRolldownOutputOptions 
   };
 };
 
-type Platform = 'web' | 'mobile' | 'desktop' | 'auth';
+type Platform = 'web' | 'mobile' | 'auth';
 
 const isDev = process.env.NODE_ENV !== 'production';
 
@@ -554,7 +554,8 @@ export function sharedRendererPlugins(options: SharedRendererOptions) {
       }),
     stylexPlugin({ overlaySrcDirs: options.stylexOverlaySrcDirs }),
     react(),
-    ...(options.platform === 'desktop' ? [] : [...lobeIconImports(), ...lobeUiImports()]),
+    ...lobeIconImports(),
+    ...lobeUiImports(),
   ];
 }
 

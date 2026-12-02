@@ -83,23 +83,9 @@ describe('getOnboardingRedirectUrl', () => {
   const unfinished = { onboarding: { currentStep: 2, version: 1 } };
   const finished = { onboarding: { currentStep: 5, finishedAt: '2026-10-01', version: 1 } };
 
-  it('sends a Desktop user whose account onboarding is unfinished to /onboarding', () => {
-    // Started onboarding on Web, closed the tab, then signed in through Desktop:
-    // the main window must not open until account onboarding finishes.
+  it('keeps the page the user was opening as the post-onboarding target', () => {
     expect(
       getOnboardingRedirectUrl({
-        isDesktopRuntime: true,
-        pathname: '/',
-        search: '',
-        state: unfinished,
-      }),
-    ).toBe('/onboarding');
-  });
-
-  it('keeps the Desktop page the user was opening as the post-onboarding target', () => {
-    expect(
-      getOnboardingRedirectUrl({
-        isDesktopRuntime: true,
         pathname: '/agent/inbox',
         search: '?topic=1',
         state: unfinished,
@@ -107,21 +93,9 @@ describe('getOnboardingRedirectUrl', () => {
     ).toBe(`/onboarding?callbackUrl=${encodeURIComponent('/agent/inbox?topic=1')}`);
   });
 
-  it('lets Desktop local first-run setup finish before account onboarding', () => {
+  it('lets the user stay once account onboarding is finished', () => {
     expect(
       getOnboardingRedirectUrl({
-        isDesktopRuntime: true,
-        pathname: '/desktop-onboarding',
-        search: '?screen=login',
-        state: unfinished,
-      }),
-    ).toBeUndefined();
-  });
-
-  it('opens the Desktop main window once account onboarding is finished', () => {
-    expect(
-      getOnboardingRedirectUrl({
-        isDesktopRuntime: true,
         pathname: '/',
         search: '',
         state: finished,
@@ -130,12 +104,9 @@ describe('getOnboardingRedirectUrl', () => {
   });
 
   it('keeps the existing Web redirect', () => {
-    expect(
-      getOnboardingRedirectUrl({ isDesktopRuntime: false, pathname: '/', search: '', state: {} }),
-    ).toBe('/onboarding');
+    expect(getOnboardingRedirectUrl({ pathname: '/', search: '', state: {} })).toBe('/onboarding');
     expect(
       getOnboardingRedirectUrl({
-        isDesktopRuntime: false,
         pathname: '/onboarding',
         search: '',
         state: unfinished,

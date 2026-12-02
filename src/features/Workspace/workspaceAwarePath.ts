@@ -17,8 +17,7 @@ export interface WorkspaceAwareNavigateOptions extends NavigateOptions {
  * sub-paths in the allowlist get auto-prefixed; everything else (llm,
  * referral, system-tools, etc.) stays personal.
  */
-const PERSONAL_PATH_REGEX =
-  /^\/(?:apps|invite|onboarding|me|share|devtools|desktop-onboarding)(?:[/?#]|$)/;
+const PERSONAL_PATH_REGEX = /^\/(?:apps|invite|onboarding|me|share|devtools)(?:[/?#]|$)/;
 
 const isPersonalPath = (to: string): boolean => PERSONAL_PATH_REGEX.test(to);
 

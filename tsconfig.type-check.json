@@ -29,7 +29,6 @@
     "packages/sdk/**",
     "src/routes/(mobile)/**",
     "src/spa/entry.mobile.tsx",
-    "src/spa/entry.desktop.tsx",
     "src/spa/router/mobile*.tsx"
   ],
   "extends": "./tsconfig.json"

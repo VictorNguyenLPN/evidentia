@@ -6,8 +6,6 @@ import { describe, expect, it } from 'vitest';
 import { matchRouteMeta } from '@/features/Electron/titlebar/TabBar/resolveRouteMeta';
 
 import { mainAreaMetaRoutes } from './desktopRouter.config';
-// vitest skips the platformResolve plugin, so the Electron adapter is imported by path.
-import { mainAreaMetaRoutes as electronMainAreaMetaRoutes } from './desktopRouter.config.desktop';
 import { mobileRoutes } from './mobileRouter.config';
 import { getRouteMetaFromHandle, type RouteMeta } from './routeMeta';
 
@@ -63,10 +61,6 @@ const unexpectedUntitled = (routes: RouteObject[]) =>
 describe('route document titles', () => {
   it('gives every desktop page a title', () => {
     expect(unexpectedUntitled(mainAreaMetaRoutes)).toEqual([]);
-  });
-
-  it('gives every Electron tab page a title', () => {
-    expect(unexpectedUntitled(electronMainAreaMetaRoutes)).toEqual([]);
   });
 
   it('gives every mobile page a title', () => {

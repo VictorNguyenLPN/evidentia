@@ -90,9 +90,8 @@ RUN set -e && \
 
 COPY . .
 
-# Prebuild: env checks (checkDeprecatedAuth, checkRequiredEnvVars, printEnvInfo) then remove desktop-only code
+# Prebuild: env checks (checkDeprecatedAuth, checkRequiredEnvVars, printEnvInfo)
 RUN pnpm exec tsx scripts/dockerPrebuild.mts
-RUN rm -rf src/app/desktop "src/app/(backend)/trpc/desktop"
 
 # run build standalone for docker version
 RUN npm run build:docker

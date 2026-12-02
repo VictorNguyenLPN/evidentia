@@ -28,9 +28,7 @@
     "./src/initialize.ts",
     "./src/libs/providerIcon.ts",
     "./src/spa/entry.auth.tsx",
-    "./src/spa/entry.desktop.tsx",
     "./src/spa/entry.mobile.tsx",
-    "./src/spa/entry.popup.tsx",
     "./src/spa/entry.web.tsx"
   ],
   "workspaces": [

@@ -8,7 +8,7 @@ import { expect, it } from 'vitest';
 
 import { vitePlatformResolve } from './platformResolve';
 
-it.each(['desktop', 'mobile', 'vite'] as const)(
+it.each(['web', 'mobile', 'vite'] as const)(
   'lets a %s override reuse base exports without resolving back to itself',
   async (suffix) => {
     const directory = await mkdtemp(path.join(tmpdir(), 'vite-platform-resolve-'));

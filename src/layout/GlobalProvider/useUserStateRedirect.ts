@@ -2,7 +2,6 @@
 
 import { useCallback } from 'react';
 
-import { isDesktop } from '@/const/version';
 import { onboardingSelectors } from '@/store/user/selectors';
 import { type UserInitializationState } from '@/types/user';
 import { buildOnboardingRedirectUrl } from '@/utils/onboardingRedirect';
@@ -19,7 +18,6 @@ const RESERVED_FIRST_SEGMENTS = new Set([
   'agent',
   'apps',
   'community',
-  'desktop-onboarding',
   'devtools',
   'eval',
   'goal',
@@ -70,15 +68,7 @@ export const shouldDeferOnboardingRedirect = (pathname: string): boolean => {
   return !!first && !RESERVED_FIRST_SEGMENTS.has(first);
 };
 
-/**
- * Desktop's local first-run setup (welcome, login, permissions, data mode).
- * It runs before the account-level onboarding below and must not be
- * interrupted once its login step fetches the user state.
- */
-const DESKTOP_LOCAL_SETUP_PATH = '/desktop-onboarding';
-
 interface OnboardingRedirectInput {
-  isDesktopRuntime: boolean;
   pathname: string;
   search: string;
   state: Pick<UserInitializationState, 'onboarding'>;
@@ -87,21 +77,14 @@ interface OnboardingRedirectInput {
 /**
  * Resolve where a user who has not finished account onboarding
  * (`users.onboarding.finishedAt`) must go, or `undefined` to stay.
- *
- * Desktop applies the same account check as Web: its local setup
- * (`desktopOnboardingCompleted` in the main process) only covers the device,
- * so an account that signed in through the Desktop OIDC flow still has to
- * finish `/onboarding` before using the main window.
  */
 export const getOnboardingRedirectUrl = ({
-  isDesktopRuntime,
   pathname,
   search,
   state,
 }: OnboardingRedirectInput): string | undefined => {
   if (!onboardingSelectors.needsOnboarding(state)) return;
   if (pathname.startsWith('/onboarding')) return;
-  if (isDesktopRuntime && isPathUnder(pathname, DESKTOP_LOCAL_SETUP_PATH)) return;
   if (shouldDeferOnboardingRedirect(pathname)) return;
 
   // Thread the page the user was on so onboarding finish points return there
@@ -112,7 +95,6 @@ export const useUserStateRedirect = () =>
   useCallback((state: UserInitializationState) => {
     const { pathname, search } = window.location;
     const redirectUrl = getOnboardingRedirectUrl({
-      isDesktopRuntime: isDesktop,
       pathname,
       search,
       state,
