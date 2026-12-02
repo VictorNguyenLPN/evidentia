@@ -11,8 +11,8 @@ import { useParams } from 'react-router';
 
 import EmojiPicker from '@/components/EmojiPicker';
 import BackgroundSwatches from '@/features/AgentSetting/AgentMeta/BackgroundSwatches';
+import GroupAvatar from '@/features/GroupChat/GroupAvatar';
 import { usePermission } from '@/hooks/usePermission';
-import GroupAvatar from '@/routes/(main)/group/features/GroupAvatar';
 import { useAgentGroupStore } from '@/store/agentGroup';
 import { agentGroupSelectors } from '@/store/agentGroup/selectors';
 import { useFileStore } from '@/store/file';

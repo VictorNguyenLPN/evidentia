@@ -6,10 +6,10 @@ import React, { memo } from 'react';
 import { type PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import SupervisorAvatar from '@/features/GroupChat/GroupAvatar';
 import { SkeletonItem } from '@/features/NavPanel/components/SkeletonList';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
-import SupervisorAvatar from '@/routes/(main)/group/features/GroupAvatar';
 import { useAgentGroupStore } from '@/store/agentGroup';
 import { agentGroupSelectors } from '@/store/agentGroup/selectors';
 

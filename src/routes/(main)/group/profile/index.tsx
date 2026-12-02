@@ -7,16 +7,16 @@ import { useParams } from 'react-router';
 
 import { delayed } from '@/components/Skeleton/Delayed';
 import ProfileSkeleton from '@/components/Skeleton/Profile';
+import AgentBuilder from '@/features/GroupProfile/AgentBuilder';
+import GroupProfileSettings from '@/features/GroupProfile/GroupProfile';
+import Header from '@/features/GroupProfile/Header';
+import MemberProfile from '@/features/GroupProfile/MemberProfile';
 import ResourceConfigAccessGate from '@/features/ResourcePermission/ResourceConfigAccessGate';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useAgentGroupStore } from '@/store/agentGroup';
 import { agentGroupSelectors } from '@/store/agentGroup/selectors';
 import { useGroupProfileStore } from '@/store/groupProfile';
 
-import AgentBuilder from './features/AgentBuilder';
-import GroupProfileSettings from './features/GroupProfile';
-import Header from './features/Header';
-import MemberProfile from './features/MemberProfile';
 import StoreSync from './StoreSync';
 
 const ProfileArea = memo(() => {
