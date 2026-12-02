@@ -31,9 +31,7 @@ import TopicsSkeleton from '@/components/Skeleton/Topics';
 import TaskDetailSkeleton from '@/features/AgentTasks/AgentTaskDetail/TaskDetailSkeleton';
 import DevicesPageSkeleton from '@/features/DeviceManager/Skeleton';
 import { WORKSPACE_SETTINGS_TABS } from '@/features/Workspace/workspaceAwarePath';
-import AppShellSkeleton from '@/spa/BootShell/AppShellSkeleton';
 import { LegacyCommunityRedirect, LegacyPathRedirect } from '@/spa/router/legacyPathRedirect';
-import { createTabRouter } from '@/spa/router/tabRouter';
 import { resolveRouteSkeleton } from '@/spa/router/useRouteSkeleton';
 import StaticLoadingHold from '@/spa/StaticLoadingHold';
 
@@ -41,18 +39,11 @@ import {
   createMainAreaChildren as createWebMainAreaChildren,
   desktopRoutes as webDesktopRoutes,
 } from './desktopRouter.config';
-import {
-  createMainAreaChildren as createElectronMainAreaChildren,
-  desktopRoutes as electronDesktopRoutes,
-} from './desktopRouter.config.desktop';
 import { createMainAreaRouteFactory, ResourceCategorySkeleton } from './desktopRouter.shared';
 
 type MainAreaFactory = () => RouteObject[];
 
-const mainAreaVariants: Array<[string, MainAreaFactory]> = [
-  ['Web', createWebMainAreaChildren],
-  ['Electron', createElectronMainAreaChildren],
-];
+const mainAreaVariants: Array<[string, MainAreaFactory]> = [['Web', createWebMainAreaChildren]];
 
 const createMainAreaRoutes = (factory: MainAreaFactory): RouteObject[] => [
   { children: factory(), path: '/' },
@@ -70,19 +61,11 @@ const collectPaths = (routes: RouteObject[]): string[] =>
       : collectPaths(route.children ?? []),
   );
 
-const routeShape = (routes: RouteObject[]): unknown =>
-  routes.map((route) => ({
-    children: route.children ? routeShape(route.children) : undefined,
-    index: route.index === true || undefined,
-    path: route.path,
-  }));
-
 async function readRouterSources() {
   return Promise.all(
     [
       'desktopRouter.shared.tsx',
       'desktopRouter.config.tsx',
-      'desktopRouter.config.desktop.tsx',
       'projectWorkspaceRoutes.tsx',
       'taskWorkspaceRoutes.tsx',
       'workspaceSettingsRoutes.tsx',
@@ -367,12 +350,6 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it('generates identical main-area path and nesting behavior for Web and Electron', () => {
-    expect(routeShape(createElectronMainAreaChildren())).toEqual(
-      routeShape(createWebMainAreaChildren()),
-    );
-  });
-
   it('keeps all route modules behind lazy import boundaries', async () => {
     const sources = await readRouterSources();
     const combinedSource = sources.join('\n');
@@ -393,33 +370,17 @@ describe('desktop router shared definition', () => {
   });
 
   it('owns prioritized preload registration only in the shared route definition', async () => {
-    const [sharedSource, webSource, electronSource] = await readRouterSources();
+    const [sharedSource, webSource] = await readRouterSources();
 
     expect([...sharedSource.matchAll(/preloadId:\s*'[^']+'/g)].length).toBeGreaterThan(0);
     expect(webSource).not.toContain('preloadId:');
-    expect(electronSource).not.toContain('preloadId:');
-  });
-
-  it('does not opt Electron out of the post-render route preload scheduler', async () => {
-    const source = await readFile(
-      path.join(process.cwd(), 'src/spa/initialize/routePreload.ts'),
-      'utf8',
-    );
-
-    expect(source).not.toContain("typeof window === 'undefined' || __ELECTRON__");
   });
 
   it('keeps platform differences limited to root composition and runtime-only routes', () => {
     const webRoot = webDesktopRoutes.find((route) => route.path === '/');
-    const electronRoot = electronDesktopRoutes.find((route) => route.path === '/');
     const webPaths = webDesktopRoutes.map((route) => route.path);
-    const electronPaths = electronDesktopRoutes.map((route) => route.path);
 
     expect(webRoot?.children).toHaveLength(createWebMainAreaChildren().length);
-    expect(electronRoot?.children).toMatchObject([
-      { element: null, index: true },
-      { element: null, path: '*' },
-    ]);
     expect(webPaths).toContain('/verify-im');
     // `/share/*` moved to the standalone Share app (apps/share).
     expect(webPaths).not.toContain('/share/t');
@@ -429,7 +390,6 @@ describe('desktop router shared definition', () => {
     // deployment that does that accounting and registers itself through
     // `BusinessDesktopRoutesWithoutMainLayout`.
     expect(webPaths).not.toContain('/a/:slugOrId/:topicId?');
-    expect(electronPaths).not.toContain('/a/:slugOrId/:topicId?');
     expect(webPaths).not.toContain('/verify');
     // Acceptance sits under a pathless layout that owns its workspace context,
     // personal at `/acceptance` and mirrored at `/:workspaceSlug/acceptance`.
@@ -442,21 +402,6 @@ describe('desktop router shared definition', () => {
     ).toMatchObject([{ path: 'acceptance' }]);
     expect(webPaths).toContain('/onboarding');
     expect(webPaths).not.toContain('/desktop-onboarding');
-    expect(electronPaths).not.toContain('/verify-im');
-    expect(electronPaths).not.toContain('/share/t');
-    expect(electronPaths).not.toContain('/share/page');
-    expect(electronPaths).not.toContain('/verify');
-    expect(electronPaths).not.toContain('/acceptance');
-    // Electron runs account onboarding after its local first-run setup.
-    expect(electronPaths).toContain('/onboarding');
-    expect(electronPaths).toContain('/desktop-onboarding');
-  });
-
-  it('Electron hands the boot shell over to the same skeleton, not the brand logo', () => {
-    const root = electronDesktopRoutes.find((route) => route.path === '/');
-    const { fallback } = (root?.element as ReactElement<{ fallback: ReactElement }>).props;
-
-    expect(fallback.type).toBe(AppShellSkeleton);
   });
 
   it('Web holds the static loading screen instead of swapping to a second boot shell', () => {
@@ -492,12 +437,7 @@ describe('desktop router shared definition', () => {
     return fallbacks;
   };
 
-  it.each([
-    // Electron's root tree holds only TabHost stubs — its real content routes
-    // live in the per-tab memory routers, which build their own tree.
-    ['Web', () => webDesktopRoutes.find((route) => route.path === '/')?.children ?? []],
-    ['Electron', () => createTabRouter('/').routes[0]?.children ?? []],
-  ])(
+  it.each([['Web', () => webDesktopRoutes.find((route) => route.path === '/')?.children ?? []]])(
     '%s main-area routes load behind content or segment feedback, not branding',
     (_, getRoutes) => {
       const fallbacks = collectFallbacks(getRoutes());
@@ -516,10 +456,7 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each([
-    ['Web', (_pathname: string) => webDesktopRoutes],
-    ['Electron', (pathname: string) => createTabRouter(pathname).routes],
-  ])(
+  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
     '%s selects the closest conversation segment feedback for each pending boundary',
     (_, createRuntimeRoutes) => {
       for (const [pathname, expectedFallbacks] of [
@@ -546,66 +483,63 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each([
-    ['Web', () => webDesktopRoutes.find((route) => route.path === '/')?.children ?? []],
-    ['Electron', () => createTabRouter('/').routes[0]?.children ?? []],
-  ])('%s declares a skeleton on every lazy main-area page', (_, getRoutes) => {
-    const undeclared: string[] = [];
-    const walk = (routes: RouteObject[], base: string, chain: RouteObject[]) => {
-      for (const route of routes) {
-        const pathname = route.index ? `${base}/(index)` : `${base}/${route.path ?? ''}`;
-        const nextChain = [...chain, route];
-        if (route.children?.length) {
-          walk(route.children, route.index ? base : pathname, nextChain);
-          continue;
+  it.each([['Web', () => webDesktopRoutes.find((route) => route.path === '/')?.children ?? []]])(
+    '%s declares a skeleton on every lazy main-area page',
+    (_, getRoutes) => {
+      const undeclared: string[] = [];
+      const walk = (routes: RouteObject[], base: string, chain: RouteObject[]) => {
+        for (const route of routes) {
+          const pathname = route.index ? `${base}/(index)` : `${base}/${route.path ?? ''}`;
+          const nextChain = [...chain, route];
+          if (route.children?.length) {
+            walk(route.children, route.index ? base : pathname, nextChain);
+            continue;
+          }
+          const isLazyPage = isValidElement(route.element) && route.element.type === Suspense;
+          if (isLazyPage && !resolveRouteSkeleton(nextChain)) undeclared.push(pathname);
         }
-        const isLazyPage = isValidElement(route.element) && route.element.type === Suspense;
-        if (isLazyPage && !resolveRouteSkeleton(nextChain)) undeclared.push(pathname);
+      };
+      walk(getRoutes(), '', []);
+
+      expect(undeclared).toEqual([]);
+    },
+  );
+
+  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
+    '%s resolves specialized skeletons from the deepest route meta',
+    (_, getRoutes) => {
+      for (const [pathname, expectedSkeleton] of [
+        ['/agent/agent-1/topics', TopicsSkeleton],
+        ['/agent/agent-1/tasks', TasksSkeleton],
+        ['/agent/agent-1/task/task-1', TaskDetailSkeleton],
+        ['/agent/agent-1/goals', GoalSkeleton],
+        ['/agent/agent-1/goal/goal-1', GoalDetailSkeleton],
+        ['/agent/agent-1/profile', ProfileSkeleton],
+        ['/agent/agent-1/topic-1', AgentConversationLayoutSkeleton],
+        ['/group/group-1/profile', GroupProfileRouteSkeleton],
+        ['/group/group-1/topic-1', ConversationLayoutSkeleton],
+        ['/settings/profile', SettingsPageSkeleton],
+        ['/settings/provider/all', ProviderSettingsSkeleton],
+        ['/settings/provider/openai', ProviderSettingsSkeleton],
+        ['/apps', AppsSkeleton],
+        ['/memory', MemorySkeleton],
+        ['/resource', ResourceHomeSkeleton],
+        ['/resource/drive', ResourceCategorySkeleton],
+        ['/resource/drive/files', ResourceCategorySkeleton],
+        ['/resource/drive/images', ResourceCategorySkeleton],
+        ['/resource/works', ResourceCategorySkeleton],
+        ['/resource/library', ResourceCategorySkeleton],
+      ] as const) {
+        const matches = matchRoutes(getRoutes(pathname), pathname);
+        expect(
+          resolveRouteSkeleton(matches?.map(({ route }) => ({ handle: route.handle })) ?? []),
+          pathname,
+        ).toBe(expectedSkeleton);
       }
-    };
-    walk(getRoutes(), '', []);
+    },
+  );
 
-    expect(undeclared).toEqual([]);
-  });
-
-  it.each([
-    ['Web', (_pathname: string) => webDesktopRoutes],
-    ['Electron', (pathname: string) => createTabRouter(pathname).routes],
-  ])('%s resolves specialized skeletons from the deepest route meta', (_, getRoutes) => {
-    for (const [pathname, expectedSkeleton] of [
-      ['/agent/agent-1/topics', TopicsSkeleton],
-      ['/agent/agent-1/tasks', TasksSkeleton],
-      ['/agent/agent-1/task/task-1', TaskDetailSkeleton],
-      ['/agent/agent-1/goals', GoalSkeleton],
-      ['/agent/agent-1/goal/goal-1', GoalDetailSkeleton],
-      ['/agent/agent-1/profile', ProfileSkeleton],
-      ['/agent/agent-1/topic-1', AgentConversationLayoutSkeleton],
-      ['/group/group-1/profile', GroupProfileRouteSkeleton],
-      ['/group/group-1/topic-1', ConversationLayoutSkeleton],
-      ['/settings/profile', SettingsPageSkeleton],
-      ['/settings/provider/all', ProviderSettingsSkeleton],
-      ['/settings/provider/openai', ProviderSettingsSkeleton],
-      ['/apps', AppsSkeleton],
-      ['/memory', MemorySkeleton],
-      ['/resource', ResourceHomeSkeleton],
-      ['/resource/drive', ResourceCategorySkeleton],
-      ['/resource/drive/files', ResourceCategorySkeleton],
-      ['/resource/drive/images', ResourceCategorySkeleton],
-      ['/resource/works', ResourceCategorySkeleton],
-      ['/resource/library', ResourceCategorySkeleton],
-    ] as const) {
-      const matches = matchRoutes(getRoutes(pathname), pathname);
-      expect(
-        resolveRouteSkeleton(matches?.map(({ route }) => ({ handle: route.handle })) ?? []),
-        pathname,
-      ).toBe(expectedSkeleton);
-    }
-  });
-
-  it.each([
-    ['Web', (_pathname: string) => webDesktopRoutes],
-    ['Electron', (pathname: string) => createTabRouter(pathname).routes],
-  ])(
+  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
     '%s gives section-stacked workspace settings tabs a sections skeleton without a second frame',
     (_, getRoutes) => {
       // Regression: these tabs used the generic avatar/detail surface, which
@@ -639,10 +573,7 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each([
-    ['Web', (_pathname: string) => webDesktopRoutes],
-    ['Electron', (pathname: string) => createTabRouter(pathname).routes],
-  ])(
+  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
     '%s paints the resource skeleton on its first render, without a chunk wait',
     (_, getRoutes) => {
       const matches = matchRoutes(getRoutes('/resource/drive/files'), '/resource/drive/files');
@@ -660,25 +591,22 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each([
-    ['Web', (_pathname: string) => webDesktopRoutes],
-    ['Electron', (pathname: string) => createTabRouter(pathname).routes],
-  ])('%s keeps the provider detail chunk inside the provider layout skeleton', (_, getRoutes) => {
-    const matches = matchRoutes(
-      getRoutes('/settings/provider/openai'),
-      '/settings/provider/openai',
-    );
-    const detail = matches?.at(-1)?.route.element as
-      ReactElement<{ fallback?: ReactElement<{ children?: ReactElement }> }> | undefined;
+  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
+    '%s keeps the provider detail chunk inside the provider layout skeleton',
+    (_, getRoutes) => {
+      const matches = matchRoutes(
+        getRoutes('/settings/provider/openai'),
+        '/settings/provider/openai',
+      );
+      const detail = matches?.at(-1)?.route.element as
+        ReactElement<{ fallback?: ReactElement<{ children?: ReactElement }> }> | undefined;
 
-    expect(detail?.props.fallback?.type).toBe(DelayedFallback);
-    expect(detail?.props.fallback?.props.children?.type).toBe(ProviderDetailSkeleton);
-  });
+      expect(detail?.props.fallback?.type).toBe(DelayedFallback);
+      expect(detail?.props.fallback?.props.children?.type).toBe(ProviderDetailSkeleton);
+    },
+  );
 
-  it.each([
-    ['Web', (_pathname: string) => webDesktopRoutes],
-    ['Electron', (pathname: string) => createTabRouter(pathname).routes],
-  ])(
+  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
     '%s keeps the settings layout and tab chunks on the settings page skeleton',
     (_, getRoutes) => {
       const matches = matchRoutes(getRoutes('/settings/profile'), '/settings/profile');
@@ -694,32 +622,28 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each([
-    ['Web', (_pathname: string) => webDesktopRoutes],
-    ['Electron', (pathname: string) => createTabRouter(pathname).routes],
-  ])('%s keeps /apps on the route-segment fallback', (_, getRoutes) => {
-    const matches = matchRoutes(getRoutes('/apps'), '/apps');
-    const fallbackTypes = matches
-      ?.map(
-        ({ route }) =>
-          (route.element as ReactElement<{ fallback?: ReactElement }> | undefined)?.props.fallback
-            ?.type,
-      )
-      .filter(Boolean);
+  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
+    '%s keeps /apps on the route-segment fallback',
+    (_, getRoutes) => {
+      const matches = matchRoutes(getRoutes('/apps'), '/apps');
+      const fallbackTypes = matches
+        ?.map(
+          ({ route }) =>
+            (route.element as ReactElement<{ fallback?: ReactElement }> | undefined)?.props.fallback
+              ?.type,
+        )
+        .filter(Boolean);
 
-    expect(fallbackTypes?.at(-1)).toBe(RouteSegmentSkeleton);
-  });
+      expect(fallbackTypes?.at(-1)).toBe(RouteSegmentSkeleton);
+    },
+  );
 
-  it('injects Home only into Electron per-tab content routes', () => {
+  it('omits Home index route from Web main-area routes', () => {
     const webChildren = createWebMainAreaChildren();
-    const electronChildren = createElectronMainAreaChildren();
     const webWorkspace = webChildren.find((route) => route.path === ':workspaceSlug');
-    const electronWorkspace = electronChildren.find((route) => route.path === ':workspaceSlug');
 
     expect(webChildren.find((route) => route.index)?.element).toBeUndefined();
     expect(webWorkspace?.children?.find((route) => route.index)?.element).toBeUndefined();
-    expect(electronChildren.find((route) => route.index)?.element).toBeDefined();
-    expect(electronWorkspace?.children?.find((route) => route.index)?.element).toBeDefined();
   });
 
   it.each(mainAreaVariants)(
@@ -934,18 +858,18 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each([
-    ['Web', webDesktopRoutes],
-    ['Electron', electronDesktopRoutes],
-  ])('%s leaves the agent-share visitor surface to the business routes', (_, routes) => {
-    // The open-source tree no longer defines `/a/*`; a deployment that offers
-    // agent sharing contributes it through the business slot, so the path
-    // falls through to not-found here.
-    expect(matchRoutes(routes, '/a/my-bot')?.at(-1)?.route.path).toBe('*');
-  });
+  it.each([['Web', webDesktopRoutes]])(
+    '%s leaves the agent-share visitor surface to the business routes',
+    (_, routes) => {
+      // The open-source tree no longer defines `/a/*`; a deployment that offers
+      // agent sharing contributes it through the business slot, so the path
+      // falls through to not-found here.
+      expect(matchRoutes(routes, '/a/my-bot')?.at(-1)?.route.path).toBe('*');
+    },
+  );
 
   it('keeps business resource and task routes in the shared definition', async () => {
-    const [sharedSource, , , , , , resourceSource, agentPageSource] = await readRouterSources();
+    const [sharedSource, , , , , resourceSource, agentPageSource] = await readRouterSources();
 
     expect(sharedSource).toContain('resourceRoute,');
     expect(resourceSource).toContain('...BusinessResourceRoutes');

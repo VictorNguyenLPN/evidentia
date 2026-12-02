@@ -16,11 +16,7 @@ const repoRoot = path.resolve(__dirname, '..');
  * so a wrong extension passes lint, type-check and the OSS `dev` script, yet bare `node` fails with
  * ERR_MODULE_NOT_FOUND (see #23220). Add a script here when a launcher starts it with bare `node`.
  */
-const NODE_ENTRY_SCRIPTS = [
-  'apps/desktop/scripts/desktopLogs.mts',
-  'scripts/checkConsoleLog.mts',
-  'scripts/devStartupSequence.mts',
-];
+const NODE_ENTRY_SCRIPTS = ['scripts/checkConsoleLog.mts', 'scripts/devStartupSequence.mts'];
 
 const LOCAL_MODULE_EXTENSIONS = new Set(['.cjs', '.cts', '.js', '.mjs', '.mts', '.ts']);
 

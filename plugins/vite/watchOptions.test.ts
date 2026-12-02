@@ -21,7 +21,6 @@ describe('viteWatchOptions', () => {
     '/repo/devtools/inspector.ts',
     '/repo/lobehub/scripts/build.mts',
     '/repo/lobehub/apps/cli/src/index.ts',
-    '/repo/lobehub/apps/desktop/src/main.ts',
     '/repo/src/app/layout.tsx',
     '/repo/lobehub/src/server/service.ts',
     '/repo/packages/database/src/index.ts',

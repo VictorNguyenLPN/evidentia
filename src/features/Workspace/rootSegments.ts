@@ -1,7 +1,7 @@
 /**
  * First path segments that share the URL namespace with `/:workspaceSlug`.
  *
- * `rootSegments.test.ts` derives both sets from the Web, Electron and mobile
+ * `rootSegments.test.ts` derives both sets from the Web and mobile
  * route tables and fails when a root route is added without updating them.
  * A root missing here is read as a workspace slug: in-app navigation to it
  * keeps the previous workspace scope and its requests 404 (`/goal/:id` did).
@@ -59,7 +59,6 @@ export const RESERVED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   ...OFF_TABLE_ROOT_SEGMENTS,
   // Personal-only roots in the SPA route table.
   'apps',
-  'desktop-onboarding',
   'me',
   'onboarding',
   'verify-im',

@@ -39,7 +39,6 @@
   },
   "exclude": [
     "node_modules",
-    "apps/desktop/**",
     "apps/mobile/**",
     "apps/share/**",
     "apps/workbench/**",
@@ -73,10 +72,5 @@
     ".next/types/**/*.ts",
     "next-env.d.ts",
     ".next/dev/types/**/*.ts"
-  ],
-  "references": [
-    {
-      "path": "./apps/desktop"
-    }
   ]
 }

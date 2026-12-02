@@ -2,7 +2,6 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   "exclude": [
     "node_modules",
-    "apps/desktop/**",
     "apps/mobile/**",
     "apps/share/**",
     "apps/workbench/**",
@@ -23,8 +22,6 @@
     "packages/style-equivalence/**",
     "packages/i18n-extractor/**",
     "packages/artboard-viewer/**",
-    "packages/electron-mac-*/**",
-    "packages/electron-server-ipc/**",
     "packages/device-identity/**",
     "packages/device-mcp/**",
     "packages/device-sandbox/**",
@@ -32,13 +29,7 @@
     "packages/sdk/**",
     "src/routes/(mobile)/**",
     "src/spa/entry.mobile.tsx",
-    "src/spa/entry.desktop.tsx",
     "src/spa/router/mobile*.tsx"
   ],
-  "extends": "./tsconfig.json",
-  "references": [
-    {
-      "path": "./apps/desktop"
-    }
-  ]
+  "extends": "./tsconfig.json"
 }

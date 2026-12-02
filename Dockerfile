@@ -66,7 +66,6 @@ COPY .npmrc ./
 COPY packages ./packages
 COPY patches ./patches
 # workspace manifests must exist before pnpm i so --filter can resolve them
-COPY apps/desktop/src/main/package.json ./apps/desktop/src/main/package.json
 COPY apps/share/package.json ./apps/share/package.json
 COPY apps/workbench/package.json ./apps/workbench/package.json
 
@@ -91,9 +90,8 @@ RUN set -e && \
 
 COPY . .
 
-# Prebuild: env checks (checkDeprecatedAuth, checkRequiredEnvVars, printEnvInfo) then remove desktop-only code
+# Prebuild: env checks (checkDeprecatedAuth, checkRequiredEnvVars, printEnvInfo)
 RUN pnpm exec tsx scripts/dockerPrebuild.mts
-RUN rm -rf src/app/desktop "src/app/(backend)/trpc/desktop"
 
 # run build standalone for docker version
 RUN npm run build:docker

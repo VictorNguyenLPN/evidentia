@@ -1,4 +1,5 @@
 import type {
+  ConnectorOAuthIpc,
   DesktopBootstrapIdentity,
   RendererMemoryInfo,
   ScreenCaptureSession,
@@ -18,7 +19,10 @@ interface StreamerCallbacks {
   }) => void;
 }
 
-export interface DesktopIpcServicesMap {}
+export interface DesktopIpcServicesMap {
+  [group: string]: any;
+  connectorOAuth: ConnectorOAuthIpc;
+}
 export type DesktopIpcServices = DesktopIpcServicesMap;
 export type ElectronDesktopIpc = DesktopIpcServices | null;
 
