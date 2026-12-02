@@ -1,64 +1,49 @@
-import type {
-  ChannelAvatarMember,
-  ChannelLastMessage,
-  ChannelMemberConfig,
-  ChannelMemberRole,
-  ChannelReplyJob,
-  ChannelThreadMention,
-  ChannelVisibility,
-} from '@lobechat/types';
-import { agentDisplayName } from '@lobechat/types';
-import { and, desc, eq, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
+import type { ChannelMemberConfig, ChannelVisibility } from '@lobechat/types';
+import { and, eq } from 'drizzle-orm';
 
-import { TrashModel } from '../../models/trash';
-import type { ChannelItem, ChannelJobItem, ChannelMessageItem } from '../../schemas';
-import {
-  agents,
-  agentShares,
-  channelJobs,
-  channelMembers,
-  channelMessages,
-  channels,
-  channelThreads,
-  workspaceMembers,
-} from '../../schemas';
+import type { ChannelJobItem, ChannelMessageItem } from '../../schemas';
+import { channelJobs, channelMembers, channelMessages, channels } from '../../schemas';
 import type { LobeChatDatabase, Transaction } from '../../types';
-import { agentTitleSql } from '../../utils/inboxAgent';
-import { notTrashed, trashStamp } from '../../utils/softDelete';
 import { normalizeWorkspaceId } from '../../utils/workspace';
-import type { ChannelAddAgentInput } from './agent';
 import {
-  addAgentMember,
-  memberEnvironment,
-  requireAgentMember,
-  requireChannelAgent,
-  sharedAgentFields,
-  sharedAgentView,
-} from './agent';
+  type ChannelScope,
+  findDirectChannel,
+  hasRole,
+  membershipWhere,
+  readMemberAccess,
+} from './access';
+import type { ChannelAddAgentInput } from './agent';
+import { addAgentMember, memberEnvironment, requireAgentMember, sharedAgentView } from './agent';
 import { openAgentPair } from './agentPair';
-import { channelAvatarMembers } from './avatars';
 import type { ChannelContacts } from './contacts';
 import { noChannelContacts } from './contacts';
+import {
+  createChannel,
+  type CreateChannelParams,
+  createGroupFromDirectChannel,
+  type CreateGroupFromDirectParams,
+} from './create';
 import { deleteMessage } from './delete';
-import { findThread } from './delivery';
-import { withDisplayTitles } from './displayTitle';
 import { editMessage } from './edit';
 import { ChannelError } from './error';
 import { syncMemberGrant } from './grants';
-import { channelLastMessages } from './lastMessage';
+import {
+  archiveChannel,
+  archiveChannelThread,
+  trashChannel,
+  trashChannelThread,
+  unarchiveChannel,
+  unarchiveChannelThread,
+} from './lifecycle';
+import { listChannelDirectory, listChannels } from './list';
 import { leaveChannel, removeChannelMember, setChannelMemberRole } from './membership';
 import { setMemberMuted } from './mute';
-import { notificationsMutedSql, setNotificationsMuted } from './notificationMute';
-import { openPeerConversation, peerOf } from './peer';
+import { setNotificationsMuted } from './notificationMute';
+import { openPeerConversation } from './peer';
 import { addChannelUser, channelUserCandidates, newChannelUserCandidates } from './people';
 import type { ChannelAgentPostInput } from './post';
 import { postAgentMessage } from './post';
-import {
-  findOpenChannel,
-  joinOpenChannel,
-  listUnjoinedOpenChannels,
-  readOpenChannel,
-} from './projectAccess';
+import { findOpenChannel, joinOpenChannel, readOpenChannel } from './projectAccess';
 import { joinPublicChannel, listJoinableChannels } from './publicAccess';
 import { type ChannelRetryMode, retryJob } from './retry';
 import { retryRouting } from './routing';
@@ -68,7 +53,6 @@ import type { ChannelSendInput } from './send';
 import { sendMessage } from './send';
 import type { ChannelStopScope } from './stop';
 import { stopScope } from './stop';
-import { channelReadCounts, channelThreadMentions } from './threadMentions';
 import { audit, lockChannel } from './transaction';
 import type { ChannelAccess, ChannelAgentPairAccess, ChannelWriteOptions } from './types';
 import { createChannelThread, readChannelView, viewerJobs } from './view';
@@ -118,17 +102,6 @@ export type { ChannelAccess, ChannelAgentPairAccess, ChannelWriteOptions } from 
 export { channelAgentPairKey } from './types';
 export type { ChannelWorktreeCandidate } from './worktree';
 
-/** Recycle-bin row title: the start of the thread's root message. */
-const CHANNEL_THREAD_TITLE_LENGTH = 120;
-
-const ROLE_RANK: Record<ChannelMemberRole, number> = { admin: 1, member: 0, owner: 2 };
-
-const hasRole = (role: ChannelMemberRole | null, minRole: ChannelMemberRole) =>
-  ROLE_RANK[role ?? 'member'] >= ROLE_RANK[minRole];
-
-/** Workspace roles that manage every group Channel they belong to in that workspace. */
-const WORKSPACE_MANAGER_ROLES = ['owner', 'admin'];
-
 /**
  * Membership-scoped access to channels.
  *
@@ -137,6 +110,7 @@ const WORKSPACE_MANAGER_ROLES = ['owner', 'admin'];
  * `channels` row lock so mutations of one channel serialize in a transaction.
  */
 export class ChannelRepository {
+  private readonly scope: ChannelScope;
   private readonly workspaceId: string | null;
   /** The caller's own sidebar sections in this scope. */
   readonly sections: ChannelSectionRepository;
@@ -149,123 +123,24 @@ export class ChannelRepository {
     private readonly contacts: ChannelContacts = noChannelContacts,
   ) {
     this.workspaceId = normalizeWorkspaceId(workspaceId);
+    this.scope = { userId, workspaceId: this.workspaceId };
     this.sections = new ChannelSectionRepository(db, userId, this.workspaceId);
   }
 
   /** Opens the unique direct conversation, or creates a group with its initial members. */
-  create = async (params: {
-    agentId?: string;
-    /** The direct conversation's Agent environment; the caller resolved and checked it. */
-    agentConfig?: ChannelMemberConfig;
-    agents?: ChannelAddAgentInput[];
-    metadata?: ChannelItem['metadata'];
-    /** Callers check that the project is readable in this scope. */
-    projectId?: string;
-    title: string;
-    /** People a group starts with, checked the same way as adding them later. */
-    userIds?: string[];
-    /** The direct conversation binds another person's Agent through its live link share. */
-    sharedAgent?: boolean;
-    visibility?: ChannelVisibility;
-  }) =>
-    this.db.transaction(async (tx) => {
-      const { agentId } = params;
-      if (
-        agentId !== undefined &&
-        (!agentId.trim() ||
-          params.visibility === 'public' ||
-          !!params.agents?.length ||
-          !!params.userIds?.length)
-      )
-        throw new ChannelError(
-          'BAD_REQUEST',
-          'A direct conversation requires an Agent and private visibility',
-        );
-      if (agentId) {
-        // Only the service opens one with another person's shared Agent, after resolving the
-        // share the person reached; a plain Agent id never does.
-        await requireChannelAgent(tx, this.workspaceId, this.userId, agentId, {
-          allowShared: !!params.sharedAgent,
-        });
-        const existing = await this.findDirect(tx, agentId);
-        if (existing) return existing;
-      }
-      const insert = tx.insert(channels).values({
-        agentId,
-        metadata: params.metadata,
-        projectId: params.projectId,
-        userId: this.userId,
-        title: params.title,
-        visibility: params.visibility,
-        workspaceId: this.workspaceId,
-      });
-      // A concurrent open of the same direct conversation wins the unique index; reuse its row.
-      const [channel] = agentId
-        ? await insert.onConflictDoNothing().returning()
-        : await insert.returning();
-      if (!channel) {
-        const existing = agentId ? await this.findDirect(tx, agentId) : undefined;
-        if (existing) return existing;
-        throw new ChannelError('CONFLICT', 'The direct conversation is unavailable');
-      }
-      const member = await this.addOwner(tx, channel.id);
-
-      if (agentId)
-        await addAgentMember(tx, channel, member, { agentId, config: params.agentConfig });
-      for (const agent of params.agents ?? []) await addAgentMember(tx, channel, member, agent);
-      const access = { channel, member } satisfies ChannelAccess;
-      for (const userId of new Set(params.userIds))
-        await addChannelUser(tx, this.contacts, access, userId);
-
-      return access;
-    });
+  create = (params: CreateChannelParams) =>
+    createChannel(this.db, this.scope, this.contacts, params);
 
   /**
    * Inviting into a direct conversation starts a group instead, and the direct conversation stays
    * as it is. The group holds its person and Agent, the Agent keeping its channel-local
    * environment, joined by the invited Agents and people.
    */
-  createGroupFromDirect = async (
-    channelId: string,
-    params: { agents?: ChannelAddAgentInput[]; title: string; userIds?: string[] },
-  ) =>
+  createGroupFromDirect = (channelId: string, params: CreateGroupFromDirectParams) =>
     this.write(
       channelId,
-      async (tx, { channel: direct }) => {
-        if (!direct.agentId)
-          throw new ChannelError('BAD_REQUEST', 'Only a direct conversation starts a group');
-        if (!params.agents?.length && !params.userIds?.length)
-          throw new ChannelError('BAD_REQUEST', 'Invite at least one person or Agent');
-        const [bound] = await tx
-          .select()
-          .from(channelMembers)
-          .where(
-            and(
-              eq(channelMembers.channelId, direct.id),
-              eq(channelMembers.agentId, direct.agentId),
-              eq(channelMembers.status, 'active'),
-            ),
-          )
-          .limit(1);
-        if (!bound) throw new ChannelError('NOT_FOUND', 'Agent member not found');
-
-        const [channel] = await tx
-          .insert(channels)
-          .values({ title: params.title, userId: this.userId, workspaceId: this.workspaceId })
-          .returning();
-        const member = await this.addOwner(tx, channel.id);
-        const access = { channel, member } satisfies ChannelAccess;
-        await addAgentMember(tx, channel, member, {
-          agentId: direct.agentId,
-          config: bound.config ?? undefined,
-          description: bound.description,
-          name: bound.name ?? undefined,
-        });
-        for (const agent of params.agents ?? []) await addAgentMember(tx, channel, member, agent);
-        for (const userId of new Set(params.userIds))
-          await addChannelUser(tx, this.contacts, access, userId);
-        return access;
-      },
+      (tx, { channel: direct }) =>
+        createGroupFromDirectChannel(tx, this.scope, this.contacts, direct, params),
       { minRole: 'admin' },
     );
 
@@ -476,20 +351,20 @@ export class ChannelRepository {
   /** Takes no channel lock, so a busy Channel's sends and job updates never queue a read. */
   detail = async (channelId: string, options?: Parameters<typeof readChannelView>[2]) => {
     const view = await this.db.transaction(async (tx) => {
-      const access = await this.memberAccess(tx, channelId);
+      const access = await readMemberAccess(tx, this.scope, channelId);
       if (!access) return;
       if (access.channel.isDeleted) throw new ChannelError('NOT_FOUND', 'Channel not found');
       const admin = hasRole(access.member.role, 'admin');
       const notificationsMuted = access.member.metadata?.notificationsMuted === true;
-      const view = await readChannelView(tx, channelId, options, this.userId);
+      const channelView = await readChannelView(tx, channelId, options, this.userId);
       const shared = await sharedAgentView(tx, access.channel, this.userId);
       return {
         channel: { ...access.channel, canDelete: admin, notificationsMuted, ...shared.channel },
         joined: true,
         sharedAgentOwner: shared.owner,
-        ...view,
+        ...channelView,
         // Mirrors `stop`: the requester or an admin.
-        jobs: viewerJobs(view.jobs, this.userId, (id) => admin || id === access.member.id),
+        jobs: viewerJobs(channelView.jobs, this.userId, (id) => admin || id === access.member.id),
       };
     });
     return view ?? readOpenChannel(this.db, this.userId, this.workspaceId, channelId, options);
@@ -571,196 +446,7 @@ export class ChannelRepository {
    * project Channels the caller has not joined follow with `joined: false`. A conversation
    * between two Agents is left out: it opens from the report where the asking began.
    */
-  list = async (): Promise<
-    Array<
-      ChannelItem & {
-        agentIds: string[];
-        canDelete: boolean;
-        /** False for an open project Channel the caller can read but has not joined. */
-        joined: boolean;
-        lastMessage: ChannelLastMessage | null;
-        lastReadSequence: number;
-        memberAvatars: ChannelAvatarMember[];
-        memberRole: ChannelMemberRole | null;
-        mentionCount: number;
-        hidden: boolean;
-        notificationsMuted: boolean;
-        pinnedAt: Date | null;
-        replyJobs: ChannelReplyJob[];
-        sectionId: string | null;
-        sharedAgentHandle: string | null;
-        threadMentions: ChannelThreadMention[];
-        unreadCount: number;
-        displayTitle: string;
-      }
-    >
-  > => {
-    const rows = await this.db
-      .select({
-        agentOwnerId: agents.userId,
-        agentVisibility: agents.visibility,
-        agentWorkspaceId: agents.workspaceId,
-        channel: channels,
-        hidden: channelMembers.hidden,
-        lastReadSequence: channelMembers.lastReadSequence,
-        memberId: channelMembers.id,
-        notificationsMuted: notificationsMutedSql(),
-        pinnedAt: channelMembers.pinnedAt,
-        role: this.callerRole(),
-        sectionId: channelMembers.sectionId,
-        shareId: agentShares.id,
-        shareSlug: sql<string | null>`${agentShares.shareConfig} ->> 'slug'`,
-      })
-      .from(channels)
-      .innerJoin(channelMembers, eq(channelMembers.channelId, channels.id))
-      .leftJoin(agents, eq(agents.id, channels.agentId))
-      .leftJoin(agentShares, eq(agentShares.agentId, channels.agentId))
-      .where(
-        and(this.membershipWhere(), notTrashed(channels.isDeleted), isNull(channels.agentPairKey)),
-      )
-      .orderBy(desc(channels.createdAt));
-    const open = await listUnjoinedOpenChannels(this.db, this.userId, this.workspaceId);
-    const previewIds = [...rows.map(({ channel }) => channel.id), ...open.map(({ id }) => id)];
-
-    const lastMessageOf = await channelLastMessages(this.db, previewIds, this.userId);
-
-    // Main-conversation replies the list row shows as in progress: ones that can still publish,
-    // and stopped ones whose writer has not exited yet.
-    const pending = rows.length
-      ? await this.db
-          .select({
-            blockedCode: channelJobs.blockedCode,
-            channelId: channelJobs.channelId,
-            id: channelJobs.id,
-            memberId: channelJobs.memberId,
-            publicationRevoked: channelJobs.publicationRevoked,
-            status: channelJobs.status,
-            threadId: channelJobs.threadId,
-            writerHeld: channelJobs.writerHeld,
-          })
-          .from(channelJobs)
-          .where(
-            and(
-              inArray(
-                channelJobs.channelId,
-                rows.map(({ channel }) => channel.id),
-              ),
-              isNull(channelJobs.threadId),
-              or(
-                and(
-                  eq(channelJobs.publicationRevoked, false),
-                  inArray(channelJobs.status, ['queued', 'running']),
-                ),
-                and(eq(channelJobs.publicationRevoked, true), eq(channelJobs.writerHeld, true)),
-              ),
-            ),
-          )
-          .orderBy(desc(channelJobs.createdAt))
-      : [];
-    const replyJobsOf = new Map<string, ChannelReplyJob[]>();
-    for (const { channelId, ...job } of pending) {
-      const jobs = replyJobsOf.get(channelId) ?? [];
-      jobs.push(job);
-      replyJobsOf.set(channelId, jobs);
-    }
-
-    const { mentionCountOf, unreadCountOf } = await channelReadCounts(this.db, rows);
-
-    // Thread mentions outlive the read position, which opening the main conversation moves.
-    const threadMentionsOf = await channelThreadMentions(
-      this.db,
-      rows.map(({ memberId }) => memberId),
-    );
-
-    // A group Channel's list avatar pictures its first members; a direct one, its Agent or the
-    // other person, which also pictures a shared Agent the caller has no sidebar row for.
-    const avatarsOf = await channelAvatarMembers(this.db, previewIds, this.userId);
-
-    // Every active Agent member, so a page about one Agent can list the Channels it takes part in;
-    // the avatars above are capped and leave later members out.
-    const agentMembers = previewIds.length
-      ? await this.db
-          .select({ agentId: channelMembers.agentId, channelId: channelMembers.channelId })
-          .from(channelMembers)
-          .where(
-            and(
-              inArray(channelMembers.channelId, previewIds),
-              eq(channelMembers.actorType, 'agent'),
-              eq(channelMembers.status, 'active'),
-              isNotNull(channelMembers.agentId),
-            ),
-          )
-          .orderBy(channelMembers.createdAt)
-      : [];
-    const agentIdsOf = new Map<string, string[]>();
-    for (const { agentId, channelId } of agentMembers) {
-      const ids = agentIdsOf.get(channelId) ?? [];
-      ids.push(agentId!);
-      agentIdsOf.set(channelId, ids);
-    }
-
-    const joined = rows.map(
-      ({
-        channel,
-        hidden,
-        lastReadSequence,
-        notificationsMuted,
-        pinnedAt,
-        role,
-        sectionId,
-        shareId,
-        shareSlug,
-        ...agent
-      }) => {
-        return {
-          ...channel,
-          agentIds: agentIdsOf.get(channel.id) ?? [],
-          ...sharedAgentFields(channel, agent, this.userId, shareSlug ?? shareId),
-          canDelete: hasRole(role, 'admin'),
-          hidden,
-          joined: true,
-          lastMessage: lastMessageOf.get(channel.id) ?? null,
-          memberAvatars: avatarsOf.get(channel.id) ?? [],
-          memberRole: role,
-          mentionCount: mentionCountOf.get(channel.id) ?? 0,
-          notificationsMuted,
-          peerUserId: peerOf(channel, this.userId),
-          pinnedAt,
-          replyJobs: replyJobsOf.get(channel.id) ?? [],
-          sectionId,
-          threadMentions: threadMentionsOf.get(channel.id) ?? [],
-          lastReadSequence: lastReadSequence ?? 0,
-          unreadCount: unreadCountOf.get(channel.id) ?? 0,
-        };
-      },
-    );
-    const items = [
-      ...joined,
-      // Not joined: nothing is unread or pending for the caller yet.
-      ...open.map((channel) => ({
-        ...channel,
-        agentIds: agentIdsOf.get(channel.id) ?? [],
-        sharedAgent: false,
-        sharedAgentHandle: null,
-        canDelete: false,
-        hidden: false,
-        joined: false,
-        lastMessage: lastMessageOf.get(channel.id) ?? null,
-        lastReadSequence: channel.sequence,
-        memberAvatars: avatarsOf.get(channel.id) ?? [],
-        memberRole: null,
-        mentionCount: 0,
-        notificationsMuted: false,
-        peerUserId: peerOf(channel, this.userId),
-        pinnedAt: null,
-        replyJobs: [],
-        sectionId: null,
-        threadMentions: [],
-        unreadCount: 0,
-      })),
-    ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-    return withDisplayTitles(this.db, items);
-  };
+  list = () => listChannels(this.db, this.scope);
 
   /**
    * The caller's one-on-one conversation with another person in this scope, opened by either of
@@ -788,72 +474,7 @@ export class ChannelRepository {
    * can address another Agent. Archived and trashed Channels are left out, since nothing posted
    * there is answered.
    */
-  directory = async (): Promise<
-    Array<{
-      agents: Array<{
-        agentId: string;
-        description: string | null;
-        memberId: string;
-        name: string;
-      }>;
-      channel: ChannelItem;
-    }>
-  > => {
-    const rows = await this.db
-      .select({ channel: channels })
-      .from(channels)
-      .innerJoin(channelMembers, eq(channelMembers.channelId, channels.id))
-      .where(
-        and(this.membershipWhere(), notTrashed(channels.isDeleted), eq(channels.status, 'active')),
-      )
-      .orderBy(desc(channels.createdAt));
-    if (!rows.length) return [];
-
-    const members = await this.db
-      .select({
-        agentId: channelMembers.agentId,
-        agentName: agents.name,
-        agentTitle: agentTitleSql(),
-        channelId: channelMembers.channelId,
-        description: sql<
-          string | null
-        >`coalesce(nullif(${channelMembers.description}, ''), ${agents.description})`,
-        label: channelMembers.name,
-        memberId: channelMembers.id,
-      })
-      .from(channelMembers)
-      .innerJoin(agents, eq(agents.id, channelMembers.agentId))
-      .where(
-        and(
-          inArray(
-            channelMembers.channelId,
-            rows.map(({ channel }) => channel.id),
-          ),
-          eq(channelMembers.actorType, 'agent'),
-          eq(channelMembers.status, 'active'),
-        ),
-      )
-      .orderBy(channelMembers.createdAt);
-
-    const agentsOf = new Map<
-      string,
-      Array<{ agentId: string; description: string | null; memberId: string; name: string }>
-    >();
-    for (const member of members) {
-      const list = agentsOf.get(member.channelId) ?? [];
-      list.push({
-        agentId: member.agentId!,
-        description: member.description,
-        memberId: member.memberId,
-        // The member label is how the Channel names it, and what `@Name` in a message matches.
-        name:
-          member.label ||
-          agentDisplayName({ name: member.agentName, title: member.agentTitle }, 'Agent'),
-      });
-      agentsOf.set(member.channelId, list);
-    }
-    return rows.map(({ channel }) => ({ agents: agentsOf.get(channel.id) ?? [], channel }));
-  };
+  directory = () => listChannelDirectory(this.db, this.scope);
 
   /** Read access. Returns undefined when the channel is missing or the caller is no member. */
   findAccess = async (channelId: string): Promise<ChannelAccess | undefined> => {
@@ -861,7 +482,7 @@ export class ChannelRepository {
       .select({ channel: channels, member: channelMembers })
       .from(channels)
       .innerJoin(channelMembers, eq(channelMembers.channelId, channels.id))
-      .where(and(eq(channels.id, channelId), this.membershipWhere()))
+      .where(and(eq(channels.id, channelId), membershipWhere(this.scope)))
       .limit(1);
 
     return row;
@@ -869,7 +490,7 @@ export class ChannelRepository {
 
   /** The caller's direct conversation with an Agent in this scope, trashed or not. */
   findDirectAccess = (agentId: string): Promise<ChannelAccess | undefined> =>
-    this.findDirect(this.db, agentId);
+    findDirectChannel(this.db, this.scope, agentId);
 
   /**
    * Runs `fn` while holding the channel row lock, after checking that the caller is an
@@ -885,7 +506,7 @@ export class ChannelRepository {
 
       // Read membership only after the lock: a removal or demotion committed by the previous
       // lock holder must be visible here, not the snapshot from before the wait.
-      let access: ChannelAccess | undefined = await this.memberAccess(tx, channelId);
+      let access: ChannelAccess | undefined = await readMemberAccess(tx, this.scope, channelId);
       if (!access && options.joinOpen) {
         // Joining is itself a write, so a trashed or archived Channel stays closed to newcomers.
         const open = await findOpenChannel(tx, this.userId, this.workspaceId, channelId);
@@ -954,90 +575,34 @@ export class ChannelRepository {
    * everything in it like a deletion and keeps receipts until the coordinator confirms exit.
    */
   archive = async (channelId: string): Promise<ChannelJobItem[]> =>
-    this.write(
-      channelId,
-      async (tx, { channel }) => {
-        const writers = await stopScope(tx, channelId, { all: true });
-        if (channel.status !== 'archived') {
-          await tx.update(channels).set({ status: 'archived' }).where(eq(channels.id, channelId));
-          await audit(tx, channelId, 'archived', channelId);
-        }
-        return writers;
-      },
-      { allowArchived: true, minRole: 'admin' },
-    );
+    this.write(channelId, (tx, { channel }) => archiveChannel(tx, channelId, channel), {
+      allowArchived: true,
+      minRole: 'admin',
+    });
 
   /** Reopens an archived channel. Work stopped by the archive stays stopped. */
   unarchive = async (channelId: string): Promise<void> =>
-    this.write(
-      channelId,
-      async (tx, { channel }) => {
-        if (channel.status === 'active') return;
-        await tx.update(channels).set({ status: 'active' }).where(eq(channels.id, channelId));
-        await audit(tx, channelId, 'unarchived', channelId);
-      },
-      { allowArchived: true, minRole: 'admin' },
-    );
+    this.write(channelId, (tx, { channel }) => unarchiveChannel(tx, channelId, channel), {
+      allowArchived: true,
+      minRole: 'admin',
+    });
 
   /** Archive a branch: its history stays readable, but it takes no replies and leaves Agent context. */
   archiveThread = async (channelId: string, threadId: string): Promise<ChannelJobItem[]> =>
-    this.write(
-      channelId,
-      async (tx) => {
-        const thread = await findThread(tx, channelId, threadId);
-        const writers = await stopScope(tx, channelId, { threadId });
-        if (thread?.status !== 'archived') {
-          await tx
-            .update(channelThreads)
-            .set({ status: 'archived' })
-            .where(eq(channelThreads.id, threadId));
-          await audit(tx, channelId, 'thread_archived', threadId);
-        }
-        return writers;
-      },
-      { minRole: 'admin' },
-    );
+    this.write(channelId, (tx) => archiveChannelThread(tx, channelId, threadId), {
+      minRole: 'admin',
+    });
 
   unarchiveThread = async (channelId: string, threadId: string): Promise<void> =>
-    this.write(
-      channelId,
-      async (tx) => {
-        const thread = await findThread(tx, channelId, threadId);
-        if (thread?.status === 'active') return;
-        await tx
-          .update(channelThreads)
-          .set({ status: 'active' })
-          .where(eq(channelThreads.id, threadId));
-        await audit(tx, channelId, 'thread_unarchived', threadId);
-      },
-      { minRole: 'admin' },
-    );
+    this.write(channelId, (tx) => unarchiveChannelThread(tx, channelId, threadId), {
+      minRole: 'admin',
+    });
 
   /** Soft-delete under the same lock as dispatch/publication; retain receipts until exit. */
   remove = async (channelId: string): Promise<ChannelJobItem[]> =>
     this.write(
       channelId,
-      async (tx, { channel }) => {
-        const writers = await stopScope(tx, channelId, { all: true });
-        if (!channel.isDeleted) {
-          const deletedAt = new Date();
-          await tx.update(channels).set(trashStamp(deletedAt)).where(eq(channels.id, channelId));
-          await new TrashModel(this.db, this.userId, this.workspaceId ?? undefined).register(
-            {
-              deletedAt,
-              root: {
-                projectId: channel.projectId,
-                resourceId: channel.id,
-                resourceType: 'channel',
-                title: channel.title,
-              },
-            },
-            tx,
-          );
-          await audit(tx, channelId, 'trashed', channelId);
-        }
-        return writers;
-      },
+      (tx, { channel }) => trashChannel(this.db, tx, this.scope, channelId, channel),
       { allowArchived: true, allowTrashed: true, minRole: 'admin' },
     );
 
@@ -1048,43 +613,8 @@ export class ChannelRepository {
   removeThread = async (channelId: string, threadId: string): Promise<void> =>
     this.write(
       channelId,
-      async (tx, { channel }) => {
-        const [row] = await tx
-          .select({ root: channelMessages.content, thread: channelThreads })
-          .from(channelThreads)
-          .innerJoin(
-            channelMessages,
-            and(
-              eq(channelMessages.channelId, channelThreads.channelId),
-              eq(channelMessages.id, channelThreads.rootMessageId),
-            ),
-          )
-          .where(and(eq(channelThreads.channelId, channelId), eq(channelThreads.id, threadId)));
-        if (!row) throw new ChannelError('NOT_FOUND', 'Thread not found');
-        // A retry after a scheduling failure must still be authorized, but must not
-        // repeat the stamp or release a writer before the coordinator confirms exit.
-        if (row.thread.isDeleted) return;
-        await stopScope(tx, channelId, { threadId });
-        const deletedAt = new Date();
-        await tx
-          .update(channelThreads)
-          .set(trashStamp(deletedAt))
-          .where(eq(channelThreads.id, threadId));
-        await new TrashModel(this.db, this.userId, this.workspaceId ?? undefined).register(
-          {
-            deletedAt,
-            root: {
-              meta: { parentTitle: channel.title },
-              projectId: channel.projectId,
-              resourceId: threadId,
-              resourceType: 'channelThread',
-              title: row.root.trim().slice(0, CHANNEL_THREAD_TITLE_LENGTH) || null,
-            },
-          },
-          tx,
-        );
-        await audit(tx, channelId, 'thread_trashed', threadId);
-      },
+      (tx, { channel }) =>
+        trashChannelThread(this.db, tx, this.scope, channelId, channel, threadId),
       { minRole: 'admin' },
     );
 
@@ -1131,78 +661,4 @@ export class ChannelRepository {
     this.write(channelId, (tx, { member }) =>
       retryJob(tx, channelId, jobId, mode, hasRole(member.role, 'admin') ? undefined : member.id),
     );
-
-  private addOwner = async (tx: Transaction, channelId: string) => {
-    const [member] = await tx
-      .insert(channelMembers)
-      .values({
-        actorType: 'user',
-        channelId,
-        lastReadSequence: 0,
-        role: 'owner',
-        userId: this.userId,
-      })
-      .returning();
-    return member;
-  };
-
-  private findDirect = async (
-    tx: LobeChatDatabase | Transaction,
-    agentId: string,
-  ): Promise<ChannelAccess | undefined> => {
-    const [row] = await tx
-      .select({ channel: channels, member: channelMembers })
-      .from(channels)
-      .innerJoin(channelMembers, eq(channelMembers.channelId, channels.id))
-      .where(
-        and(
-          eq(channels.agentId, agentId),
-          eq(channels.userId, this.userId),
-          this.membershipWhere(),
-        ),
-      )
-      .limit(1);
-    return row;
-  };
-
-  /** The caller's active membership, with the role permission checks see. */
-  private memberAccess = async (tx: Transaction, channelId: string) => {
-    const [row] = await tx
-      .select({ channel: channels, member: channelMembers, role: this.callerRole() })
-      .from(channels)
-      .innerJoin(channelMembers, eq(channelMembers.channelId, channels.id))
-      .where(and(eq(channels.id, channelId), this.membershipWhere()))
-      .limit(1);
-    return row && { channel: row.channel, member: { ...row.member, role: row.role } };
-  };
-
-  /**
-   * The caller's role as permission checks see it. A workspace owner or admin counts at least as
-   * an admin of the group Channels they belong to in that workspace; direct and peer
-   * conversations stay with their participants. The stored member row keeps its own role.
-   */
-  private callerRole() {
-    if (!this.workspaceId) return sql<ChannelMemberRole | null>`${channelMembers.role}`;
-    return sql<ChannelMemberRole | null>`CASE
-      WHEN ${channelMembers.role} = 'owner' THEN ${channelMembers.role}
-      WHEN ${channels.agentId} IS NULL AND ${channels.peerUserId} IS NULL AND EXISTS (
-        SELECT 1 FROM ${workspaceMembers}
-        WHERE ${workspaceMembers.workspaceId} = ${channels.workspaceId}
-          AND ${workspaceMembers.userId} = ${this.userId}
-          AND ${workspaceMembers.deletedAt} IS NULL
-          AND ${inArray(workspaceMembers.role, WORKSPACE_MANAGER_ROLES)}
-      ) THEN 'admin'
-      ELSE ${channelMembers.role}
-    END`;
-  }
-
-  private membershipWhere() {
-    return and(
-      eq(channelMembers.actorType, 'user'),
-      eq(channelMembers.userId, this.userId),
-      eq(channelMembers.status, 'active'),
-      or(isNull(channels.agentId), eq(channels.userId, this.userId)),
-      this.workspaceId ? eq(channels.workspaceId, this.workspaceId) : isNull(channels.workspaceId),
-    );
-  }
 }
