@@ -4,7 +4,7 @@ import {
   excludeDisabledComposioServices,
   generateCredsList,
   resolveAvailableComposioServices,
-} from './helpers';
+} from './utils';
 
 describe('generateCredsList', () => {
   it("tags a member-shared credential with who shared it, never as the workspace's own", () => {

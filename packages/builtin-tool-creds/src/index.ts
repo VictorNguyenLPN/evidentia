@@ -1,19 +1,5 @@
 export type { ICredsService } from './ExecutionRuntime';
 export {
-  checkCredsSatisfied,
-  type ComposioAppTypeLike,
-  type ComposioServiceSummary,
-  type CredRequirement,
-  type CredSummary,
-  excludeDisabledComposioServices,
-  generateComposioServicesList,
-  generateCredsList,
-  groupCredsByType,
-  injectCredsContext,
-  resolveAvailableComposioServices,
-  type UserCredsContext,
-} from './helpers';
-export {
   buildInjectCredsResult,
   type InjectCredsResultInput,
   type InjectCredsResultSummary,
@@ -33,3 +19,17 @@ export {
   type RequestCredsInputParams,
   type RequestCredsInputState,
 } from './types';
+export {
+  checkCredsSatisfied,
+  type ComposioAppTypeLike,
+  type ComposioServiceSummary,
+  type CredRequirement,
+  type CredSummary,
+  excludeDisabledComposioServices,
+  generateComposioServicesList,
+  generateCredsList,
+  groupCredsByType,
+  injectCredsContext,
+  resolveAvailableComposioServices,
+  type UserCredsContext,
+} from './utils';

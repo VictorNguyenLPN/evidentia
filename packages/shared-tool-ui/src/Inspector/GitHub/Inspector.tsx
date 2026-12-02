@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { GitBranch, Hash } from 'lucide-react';
 import { memo } from 'react';
 
-import { inspectorTextStyles, shinyTextStyles } from '../../styles';
+import { inspectorTextStyles, shinyTextStyles } from '../../style';
 import { parseGitHubToolName, staticGitHubLabelFor } from './labels';
 
 const styles = stylex.create({

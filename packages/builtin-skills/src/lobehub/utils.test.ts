@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { readSkillVersion } from './helpers';
+import { readSkillVersion } from './utils';
 
 const skill = (frontmatter: string) => `---\n${frontmatter}\n---\n\n# Body\n`;
 

@@ -8,7 +8,7 @@ import { createOpenAICompatibleRuntime } from '../../core/openaiCompatible';
 import { convertIterableToStream } from '../../core/streams';
 import { AgentRuntimeErrorType } from '../../types/error';
 import { processMultiProviderModelList } from '../../utils/modelParse';
-import type { HuggingFaceRouterResponse } from './type';
+import type { HuggingFaceRouterResponse } from './types';
 
 export const params = {
   chatCompletion: {

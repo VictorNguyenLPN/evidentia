@@ -1,7 +1,7 @@
 import { unzip } from 'fflate';
 import { z } from 'zod';
 
-import { readSkillVersion } from '../lobehub/helpers';
+import { readSkillVersion } from '../lobehub/utils';
 
 export const AcceptanceIdentifier = 'acceptance';
 const repository = 'lobehub/acceptance';

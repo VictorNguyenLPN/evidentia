@@ -1,8 +1,7 @@
-import { Avatar } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui';
+import { Avatar, cssVar } from '@lobehub/ui';
 import { memo } from 'react';
 
-import { ENGINE_ICON_MAP } from '../../const';
+import { ENGINE_ICON_MAP } from '../../constants';
 
 interface EngineAvatarGroupProps {
   engines: string[];

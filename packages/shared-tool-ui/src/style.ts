@@ -1,5 +1,4 @@
-import { textStyles } from '@lobehub/ui';
-import { createStaticStyles, cx } from '@lobehub/ui';
+import { createStaticStyles, cx, textStyles } from '@lobehub/ui';
 
 const localTextGroupStyles = createStaticStyles(({ css }) => ({
   shinyGroup: css`

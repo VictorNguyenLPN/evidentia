@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { CreateFolderArgs, CreateFolderState } from '../../../types';
 import DocumentRef from '../../shared/DocumentRef';
-import { cardStyles } from '../../shared/styles';
+import { cardStyles } from '../../shared/style';
 import { useAgentDocumentLookup } from '../../shared/useAgentDocumentLookup';
 
 /** Result of createFolder: the folder, where it lives, and whether it was reused. */

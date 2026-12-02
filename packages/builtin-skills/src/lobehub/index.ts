@@ -1,7 +1,6 @@
 import { type BuiltinSkill } from '@lobechat/types';
 
 import { systemPrompt } from './content';
-import { toResourceMeta } from './helpers';
 import { LobeHubIdentifier, LobeHubManifest } from './manifest';
 import agent from './references/agent';
 import agentGroup from './references/agent-group';
@@ -39,6 +38,7 @@ import trace from './references/trace';
 import webhook from './references/webhook';
 import work from './references/work';
 import workspace from './references/workspace';
+import { toResourceMeta } from './utils';
 
 export { LobeHubIdentifier };
 

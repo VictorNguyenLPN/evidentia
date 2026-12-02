@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FilePathDisplay } from '../../components/FilePathDisplay';
-import { inspectorTextStyles, shinyTextStyles } from '../../styles';
+import { inspectorTextStyles, shinyTextStyles } from '../../style';
 
 interface ListFilesArgs {
   directoryPath?: string;

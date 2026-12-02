@@ -1,7 +1,7 @@
 import qs from 'query-string';
 import urlJoin from 'url-join';
 
-import type { CrawlImpl, CrawlSuccessResult } from '../type';
+import type { CrawlImpl, CrawlSuccessResult } from '../types';
 import { assertNotChallengePage } from '../utils/challengePage';
 import { PageNotFoundError, toFetchError } from '../utils/errorType';
 import { htmlToMarkdown } from '../utils/htmlToMarkdown';

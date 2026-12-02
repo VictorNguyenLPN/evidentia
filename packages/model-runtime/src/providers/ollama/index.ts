@@ -29,7 +29,7 @@ import { createErrorResponse } from '../../utils/errorResponse';
 import { imageUrlToBase64 } from '../../utils/imageToBase64';
 import { StreamingResponse } from '../../utils/response';
 import { parseDataUri } from '../../utils/uriParser';
-import type { OllamaMessage } from './type';
+import type { OllamaMessage } from './types';
 
 export interface OllamaModelCard {
   name: string;

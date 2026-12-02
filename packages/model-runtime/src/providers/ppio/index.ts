@@ -2,7 +2,7 @@ import type { ChatModelCard } from '@lobechat/types';
 import { ModelProvider } from 'model-bank';
 
 import { createOpenAICompatibleRuntime } from '../../core/openaiCompatible';
-import type { PPIOModelCard } from './type';
+import type { PPIOModelCard } from './types';
 
 export const LobePPIOAI = createOpenAICompatibleRuntime({
   baseURL: 'https://api.ppinfra.com/v3/openai',

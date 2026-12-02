@@ -6,7 +6,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
-import { inspectorTextStyles, shinyTextStyles } from '../../styles';
+import { inspectorTextStyles, shinyTextStyles } from '../../style';
 import { type ParsedTwitterTool, parseTwitterToolName, staticTwitterLabelFor } from './labels';
 
 const styles = stylex.create({

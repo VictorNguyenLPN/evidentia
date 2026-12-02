@@ -9,7 +9,7 @@ import { Check, X } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { inspectorTextStyles, shinyTextStyles } from '../../styles';
+import { inspectorTextStyles, shinyTextStyles } from '../../style';
 
 const styles = stylex.create({
   baseline: { alignItems: 'baseline' },

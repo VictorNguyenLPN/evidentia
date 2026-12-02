@@ -7,7 +7,7 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FilePathDisplay, getFilePathDisplayInfo } from '../../components/FilePathDisplay';
-import { inspectorTextStyles, shinyTextStyles } from '../../styles';
+import { inspectorTextStyles, shinyTextStyles } from '../../style';
 import { formatReadLineRange } from './formatLineRange';
 
 interface ReadFileArgs {

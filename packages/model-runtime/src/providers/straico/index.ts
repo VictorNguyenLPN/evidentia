@@ -2,7 +2,7 @@ import { ModelProvider } from 'model-bank';
 
 import { createOpenAICompatibleRuntime } from '../../core/openaiCompatible';
 import { processMultiProviderModelList } from '../../utils/modelParse';
-import type { StraicoChatModel, StraicoModelsResponse } from './type';
+import type { StraicoChatModel, StraicoModelsResponse } from './types';
 
 const formatPrice = (pricing?: { coins?: number; words?: number }) => {
   if (!pricing || typeof pricing.coins !== 'number' || typeof pricing.words !== 'number') {

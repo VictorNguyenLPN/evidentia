@@ -2,7 +2,7 @@ import { ModelProvider } from 'model-bank';
 
 import { createOpenAICompatibleRuntime } from '../../core/openaiCompatible';
 import { processMultiProviderModelList } from '../../utils/modelParse';
-import type { NovitaModelCard } from './type';
+import type { NovitaModelCard } from './types';
 
 const formatPrice = (price?: number) => {
   if (price === undefined || price === null) return undefined;

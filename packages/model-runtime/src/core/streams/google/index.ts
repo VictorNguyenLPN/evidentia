@@ -19,7 +19,7 @@ import type {
   StreamToolCallChunkData,
 } from '../protocol';
 import { createTokenSpeedCalculator, generateToolCallId } from '../protocol';
-import { GOOGLE_AI_BLOCK_REASON } from './const';
+import { GOOGLE_AI_BLOCK_REASON } from './constants';
 
 export const LOBE_ERROR_KEY = '__lobe_error';
 

@@ -1,8 +1,7 @@
-import { Avatar } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui';
+import { Avatar, cssVar } from '@lobehub/ui';
 import { memo } from 'react';
 
-import { CATEGORY_ICON_MAP } from '../../const';
+import { CATEGORY_ICON_MAP } from '../../constants';
 
 interface CategoryAvatarProps {
   category: string;
