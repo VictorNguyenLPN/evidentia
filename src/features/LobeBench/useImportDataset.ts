@@ -1,10 +1,10 @@
 import { toast } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
+import { createDatasetImportModal } from '@/features/Eval/DatasetImportModal';
 import { refreshLobeBenchDatasets } from '@/features/LobeBench/datasetCases';
 import { LOBE_BENCH_PATH } from '@/features/LobeBench/lobeBench';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import { createDatasetImportModal } from '@/routes/(main)/eval/features/DatasetImportModal';
 import { useEvalStore } from '@/store/eval';
 
 /**

@@ -15,9 +15,8 @@ import { Ellipsis, ExternalLink, FileUp, Pencil, Plus, Search, Trash2 } from 'lu
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import SegmentBar from '@/features/Eval/SegmentBar';
 import { densityVars } from '@/styles/densityVars';
-
-import SegmentBar from '../../../../features/SegmentBar';
 
 const styles = createStaticStyles(({ css }) => ({
   filterButton: css`

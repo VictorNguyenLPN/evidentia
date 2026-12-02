@@ -6,9 +6,9 @@ import { CloudUpload, ImportIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { type DatasetPreset } from '@/routes/(main)/eval/config/datasetPresets';
 import { densityVars } from '@/styles/densityVars';
 
-import { type DatasetPreset } from '../../config/datasetPresets';
 import { ROLE_COLORS } from './constants';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({

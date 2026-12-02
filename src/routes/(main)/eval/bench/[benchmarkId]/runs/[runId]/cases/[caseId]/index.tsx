@@ -8,16 +8,15 @@ import { useParams, useSearchParams } from 'react-router';
 
 import AsyncBoundary from '@/components/AsyncBoundary';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
+import CaseHeader from '@/features/Eval/Case/CaseBanner';
+import ChatArea from '@/features/Eval/Case/ChatArea';
+import InfoSidebar from '@/features/Eval/Case/InfoSidebar';
 import {
   experimentContextSuffix,
   parseExperimentId,
 } from '@/features/LobeBench/experimentNavigation';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { runSelectors, useEvalStore } from '@/store/eval';
-
-import CaseHeader from './features/CaseBanner';
-import ChatArea from './features/ChatArea';
-import InfoSidebar from './features/InfoSidebar';
 
 const POLLING_INTERVAL = 3000;
 

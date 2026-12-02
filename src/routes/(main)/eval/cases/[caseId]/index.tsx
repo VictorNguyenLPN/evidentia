@@ -7,10 +7,9 @@ import { useParams } from 'react-router';
 
 import AsyncBoundary from '@/components/AsyncBoundary';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
+import TestCaseDetail from '@/features/Eval/TestCaseDetail';
 import { useEvalStore } from '@/store/eval';
 import { isTrpcErrorCode } from '@/utils/trpcError';
-
-import TestCaseDetail from '../../features/TestCaseDetail';
 
 const Page = memo(() => {
   const { t } = useTranslation('eval');

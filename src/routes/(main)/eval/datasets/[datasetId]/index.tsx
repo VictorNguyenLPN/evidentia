@@ -17,21 +17,20 @@ import { useParams } from 'react-router';
 import AsyncBoundary from '@/components/AsyncBoundary';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { DatasetConnections } from '@/features/AgentEval/ConnectorBindings/DatasetConnections';
+import TestCasePreviewPanel from '@/features/Eval/Benchmark/DatasetsTab/TestCasePreviewPanel';
+import TestCaseTable from '@/features/Eval/Benchmark/DatasetsTab/TestCaseTable';
+import { useCreateRun } from '@/features/Eval/Benchmark/RunCreateModal/useCreateRun';
+import EmptyState from '@/features/Eval/Benchmark/RunsTab/EmptyState';
+import RunCard from '@/features/Eval/Benchmark/RunsTab/RunCard';
+import { createDatasetEditModal } from '@/features/Eval/DatasetEditModal';
+import { createDatasetImportModal } from '@/features/Eval/DatasetImportModal';
+import SegmentBar from '@/features/Eval/SegmentBar';
+import { createTestCaseCreateModal } from '@/features/Eval/TestCaseCreateModal';
+import { createTestCaseEditModal } from '@/features/Eval/TestCaseEditModal';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { agentEvalService } from '@/services/agentEval';
 import { runSelectors, testCaseSelectors, useEvalStore } from '@/store/eval';
-
-import TestCasePreviewPanel from '../../bench/[benchmarkId]/features/DatasetsTab/TestCasePreviewPanel';
-import TestCaseTable from '../../bench/[benchmarkId]/features/DatasetsTab/TestCaseTable';
-import { useCreateRun } from '../../bench/[benchmarkId]/features/RunCreateModal/useCreateRun';
-import EmptyState from '../../bench/[benchmarkId]/features/RunsTab/EmptyState';
-import RunCard from '../../bench/[benchmarkId]/features/RunsTab/RunCard';
-import { createDatasetEditModal } from '../../features/DatasetEditModal';
-import { createDatasetImportModal } from '../../features/DatasetImportModal';
-import SegmentBar from '../../features/SegmentBar';
-import { createTestCaseCreateModal } from '../../features/TestCaseCreateModal';
-import { createTestCaseEditModal } from '../../features/TestCaseEditModal';
 
 const styles = createStaticStyles(({ css }) => ({
   backLink: css`

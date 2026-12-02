@@ -18,10 +18,9 @@ import { useTranslation } from 'react-i18next';
 
 import { levelLabelKey, resolveCaseDifficulty } from '@/features/Eval/caseDifficulty';
 import { getJudgeFailure } from '@/features/Eval/judgeError';
+import SegmentBar from '@/features/Eval/SegmentBar';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { densityVars } from '@/styles/densityVars';
-
-import SegmentBar from '../../../../../../../../features/SegmentBar';
 
 const styles = createStaticStyles(({ css }) => ({
   container: css`

@@ -15,10 +15,9 @@ import { Edit, EllipsisVertical, type LucideIcon, Server, Trash2, User } from 'l
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { createBenchmarkEditModal } from '@/features/Eval/BenchmarkEditModal';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useEvalStore } from '@/store/eval';
-
-import { createBenchmarkEditModal } from '../../../../features/BenchmarkEditModal';
 
 const styles = stylex.create({
   description: {

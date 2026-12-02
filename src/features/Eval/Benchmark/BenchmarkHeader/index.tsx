@@ -7,10 +7,10 @@ import { CircleDollarSign, Clock, Layers, type LucideIcon, Trophy } from 'lucide
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import Sparkline from '@/features/Eval/Sparkline';
+import { formatDuration, formatDurationMinutes } from '@/routes/(main)/eval/utils';
 import { densityVars } from '@/styles/densityVars';
 
-import Sparkline from '../../../../features/Sparkline';
-import { formatDuration, formatDurationMinutes } from '../../../../utils';
 import BenchmarkTitleBar from './TitleBar';
 import { topPerformersOf } from './topPerformers';
 

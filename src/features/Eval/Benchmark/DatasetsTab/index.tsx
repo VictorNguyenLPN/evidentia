@@ -15,14 +15,14 @@ import { Plus } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { createDatasetCreateModal } from '@/features/Eval/DatasetCreateModal';
+import { createDatasetEditModal } from '@/features/Eval/DatasetEditModal';
+import { createDatasetImportModal } from '@/features/Eval/DatasetImportModal';
+import { createTestCaseCreateModal } from '@/features/Eval/TestCaseCreateModal';
 import { agentEvalService } from '@/services/agentEval';
 import { testCaseSelectors, useEvalStore } from '@/store/eval';
 import { densityVars } from '@/styles/densityVars';
 
-import { createDatasetCreateModal } from '../../../../features/DatasetCreateModal';
-import { createDatasetEditModal } from '../../../../features/DatasetEditModal';
-import { createDatasetImportModal } from '../../../../features/DatasetImportModal';
-import { createTestCaseCreateModal } from '../../../../features/TestCaseCreateModal';
 import { useCreateRun } from '../RunCreateModal/useCreateRun';
 import DatasetCard from './DatasetCard';
 import EmptyState from './EmptyState';

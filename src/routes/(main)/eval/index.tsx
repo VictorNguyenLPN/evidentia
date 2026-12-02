@@ -6,6 +6,9 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import AsyncBoundary from '@/components/AsyncBoundary';
+import BenchmarkCard from '@/features/Eval/BenchmarkCard';
+import { createCreateBenchmarkModal } from '@/features/Eval/CreateBenchmarkModal';
+import { createExperimentModal, ExperimentSummaryCard } from '@/features/Eval/Experiments';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import {
   benchmarkSelectors,
@@ -14,10 +17,6 @@ import {
   useEvalStore,
 } from '@/store/eval';
 import { densityVars } from '@/styles/densityVars';
-
-import BenchmarkCard from './features/BenchmarkCard';
-import { createCreateBenchmarkModal } from './features/CreateBenchmarkModal';
-import { createExperimentModal, ExperimentSummaryCard } from './features/Experiments';
 
 const styles = createStaticStyles(({ css }) => ({
   container: css`

@@ -11,11 +11,11 @@ import { useTranslation } from 'react-i18next';
 import { hasPartialConnectorBindings } from '@/features/AgentEval/ConnectorBindings/bindings';
 import { DatasetPackagePreview } from '@/features/AgentEval/DatasetPackagePreview';
 import { datasetImportErrorMessage } from '@/features/AgentEval/DatasetPackagePreview/importError';
+import { getPresetById } from '@/routes/(main)/eval/config/datasetPresets';
 import { agentEvalService } from '@/services/agentEval';
 import { uploadService } from '@/services/upload';
 import { type FileUploadState } from '@/types/files/upload';
 
-import { getPresetById } from '../../config/datasetPresets';
 import MappingStep, { autoInferMapping, type FieldMappingValue } from './MappingStep';
 import UploadStep from './UploadStep';
 

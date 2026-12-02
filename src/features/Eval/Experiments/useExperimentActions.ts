@@ -3,7 +3,7 @@
 import type { AgentEvalDatasetListItem, AgentEvalExperimentDetail } from '@lobechat/types';
 import { useMemo } from 'react';
 
-import { createRunCreateModal } from '@/routes/(main)/eval/bench/[benchmarkId]/features/RunCreateModal';
+import { createRunCreateModal } from '@/features/Eval/Benchmark/RunCreateModal';
 
 /**
  * Shared derivations + mutations for the experiment workspace. The single

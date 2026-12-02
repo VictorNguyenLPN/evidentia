@@ -7,9 +7,9 @@ import { CheckCircle2, Clock, DollarSign, Hash } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { formatDuration } from '@/routes/(main)/eval/utils';
 import { densityVars } from '@/styles/densityVars';
 
-import { formatDuration } from '../../../../../../utils';
 import { attemptRates } from './attemptRates';
 
 const styles = createStaticStyles(({ css }) => ({

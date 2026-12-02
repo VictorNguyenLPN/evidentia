@@ -13,7 +13,8 @@ import {
 import { memo, type ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { type DatasetPreset } from '../../config/datasetPresets';
+import { type DatasetPreset } from '@/routes/(main)/eval/config/datasetPresets';
+
 import { ROLE_COLORS } from './constants';
 
 // Known candidate names for auto-inference
