@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { parse } from '../parse';
-import type { Message } from '../types';
+import { parse } from '../../parse';
+import type { Message } from '../../types';
 
 const agentCall = (id: string, description: string) => ({
   apiName: 'Agent',
