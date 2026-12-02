@@ -6,12 +6,12 @@ import { startCase } from 'es-toolkit/compat';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import Title from '@/features/Community/Title';
 import { useDetailContext } from '@/features/MCPPluginDetail/DetailProvider';
 import { useQuery } from '@/hooks/useQuery';
 import { useToc } from '@/routes/(main)/community/(detail)/features/Toc/useToc';
 import { McpNavKey } from '@/types/discover';
 
-import Title from '../../../../../features/Title';
 import Toc from '../../../../features/Toc';
 
 const TocList = memo(() => {

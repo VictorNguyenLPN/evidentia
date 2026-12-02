@@ -5,12 +5,12 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useLocation } from 'react-router';
 
+import SortButton from '@/features/Community/List/SortButton';
+import StoreSearchBar from '@/features/Community/Search';
+import UserAvatar from '@/features/Community/UserAvatar';
 import { hasCatalogPageHeader } from '@/features/Marketplace/paths';
 import NavHeader from '@/features/NavHeader';
-import StoreSearchBar from '@/routes/(main)/community/features/Search';
-import UserAvatar from '@/routes/(main)/community/features/UserAvatar';
 
-import SortButton from '../features/SortButton';
 import { styles } from './Header/style';
 
 const Header = memo(() => {

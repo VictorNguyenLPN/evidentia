@@ -5,7 +5,8 @@ import { SearchIcon } from 'lucide-react';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AssistantEmpty from '../../../features/AssistantEmpty';
+import AssistantEmpty from '@/features/Community/AssistantEmpty';
+
 import UserAgentCard from '../../user/features/UserAgentCard';
 import { useWorkspaceDetailContext } from './DetailProvider';
 import {

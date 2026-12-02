@@ -9,12 +9,12 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useSearchParams } from 'react-router';
 
+import { SCROLL_PARENT_ID } from '@/features/Community/constants';
 import { CustomConnectorModal } from '@/features/Connectors';
 import { openSkillImportModal } from '@/features/SkillStore/SkillImportModal';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { useConnectorManageable } from '@/hooks/useConnectorManagePolicy';
 import { usePermission } from '@/hooks/usePermission';
-import { SCROLL_PARENT_ID } from '@/routes/(main)/community/features/constants';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
 import type { CatalogKind } from '../CatalogViewTabs';

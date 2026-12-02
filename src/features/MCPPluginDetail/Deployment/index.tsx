@@ -31,7 +31,7 @@ import { useTranslation } from 'react-i18next';
 
 import Descriptions from '@/components/Descriptions';
 import InlineTable from '@/components/InlineTable';
-import Title from '@/routes/(main)/community/features/Title';
+import Title from '@/features/Community/Title';
 import { markdownToTxt } from '@/utils/markdownToTxt';
 
 import InstallationIcon from '../../../components/MCPDepsIcon';

@@ -4,11 +4,11 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
+import Title from '@/features/Community/Title';
 import { MARKETPLACE_MCP_PATH } from '@/features/Marketplace/paths';
 import { useDetailContext } from '@/features/MCPPluginDetail/DetailProvider';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 
-import Title from '../../../../../features/Title';
 import Item from './Item';
 
 const Related = memo(() => {

@@ -3,7 +3,8 @@ import { MessageCircleHeartIcon, MessageCircleQuestionIcon } from 'lucide-react'
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Title from '../../../../../features/Title';
+import Title from '@/features/Community/Title';
+
 import MarkdownRender from '../../../../features/MakedownRender';
 import { useDetailContext } from '../../DetailProvider';
 import TagList from './TagList';

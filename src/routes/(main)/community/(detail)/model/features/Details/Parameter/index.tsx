@@ -13,7 +13,7 @@ import {
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Title from '@/routes/(main)/community/features/Title';
+import Title from '@/features/Community/Title';
 import { formatTokenNumber } from '@/utils/format';
 
 import { useDetailContext } from '../../DetailProvider';

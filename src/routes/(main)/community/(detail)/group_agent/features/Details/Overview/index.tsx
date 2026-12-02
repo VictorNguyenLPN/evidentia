@@ -8,11 +8,11 @@ import { useTranslation } from 'react-i18next';
 
 import Avatar from '@/components/Avatar';
 import { DEFAULT_USER_AVATAR_URL } from '@/const/meta';
+import Title from '@/features/Community/Title';
 import { useUserStore } from '@/store/user';
 import { authSelectors, userProfileSelectors } from '@/store/user/selectors';
 import { densityTokens } from '@/styles/density.stylex';
 
-import Title from '../../../../../features/Title';
 import { useDetailContext } from '../../DetailProvider';
 
 const styles = stylex.create({

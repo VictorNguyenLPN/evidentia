@@ -9,6 +9,9 @@ import urlJoin from 'url-join';
 
 import AsyncBoundary from '@/components/AsyncBoundary';
 import { CatalogRowsSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
+import Pagination from '@/features/Community/List/Pagination';
+import SortButton from '@/features/Community/List/SortButton';
+import SkillEmpty from '@/features/Community/SkillEmpty';
 import { useMarketSkillInstall } from '@/features/CommunitySkillDetail/useMarketSkillInstall';
 import AgentSkillItem from '@/features/Settings/skill/features/AgentSkillItem';
 import { matchesConnectorKeyword } from '@/features/Settings/skill/features/connectorSections';
@@ -16,9 +19,6 @@ import { RowAddAction, RowMoreMenu } from '@/features/Settings/skill/features/Ro
 import SkillListRow from '@/features/Settings/skill/features/SkillListRow';
 import { useQuery } from '@/hooks/useQuery';
 import { useSkillCategory } from '@/hooks/useSkillCategory';
-import Pagination from '@/routes/(main)/community/(list)/features/Pagination';
-import SortButton from '@/routes/(main)/community/(list)/features/SortButton';
-import SkillEmpty from '@/routes/(main)/community/features/SkillEmpty';
 import { discoverService } from '@/services/discover';
 import { useDiscoverStore } from '@/store/discover';
 import { skillSelectors } from '@/store/discover/selectors';

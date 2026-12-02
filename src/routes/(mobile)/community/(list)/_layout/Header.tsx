@@ -10,10 +10,10 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
 import { MOBILE_HEADER_ICON_SIZE } from '@/const/layoutTokens';
+import StoreSearchBar from '@/features/Community/Search';
 import { hasCatalogPageHeader } from '@/features/Marketplace/paths';
 import { mobileHeaderSticky } from '@/styles/mobileHeader';
 
-import StoreSearchBar from '../../../../(main)/community/features/Search';
 import Nav from './Nav';
 
 const styles = stylex.create({

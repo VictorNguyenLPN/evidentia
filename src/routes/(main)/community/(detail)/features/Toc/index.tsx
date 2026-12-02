@@ -5,7 +5,7 @@ import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 
-import { SCROLL_PARENT_ID } from '@/routes/(main)/community/features/constants';
+import { SCROLL_PARENT_ID } from '@/features/Community/constants';
 import { sx } from '@/styles/sx';
 
 import { createTOCTree } from './useToc';

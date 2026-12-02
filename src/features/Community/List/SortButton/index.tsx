@@ -4,6 +4,7 @@ import { ArrowDownWideNarrow, ChevronDown } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { MARKETPLACE_CONNECTOR_TAB } from '@/features/Community/useNav';
 import { getMarketplaceSubPath } from '@/features/Marketplace/paths';
 import { useQueryRoute } from '@/hooks/useQueryRoute';
 import { usePathname, useQuery } from '@/libs/router/navigation';
@@ -16,8 +17,6 @@ import {
   ProviderSorts,
   SkillSorts,
 } from '@/types/discover';
-
-import { MARKETPLACE_CONNECTOR_TAB } from '../../../features/useNav';
 
 const SortButton = memo<{ resetPage?: boolean }>(({ resetPage }) => {
   const { t } = useTranslation('discover');

@@ -5,14 +5,14 @@ import qs from 'query-string';
 import { memo, useMemo } from 'react';
 
 import { withSuspense } from '@/components/withSuspense';
+import { SCROLL_PARENT_ID } from '@/features/Community/constants';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { useQuery } from '@/hooks/useQuery';
-import { SCROLL_PARENT_ID } from '@/routes/(main)/community/features/constants';
+import CategoryMenu from '@/routes/(main)/community/components/CategoryMenu';
 import { useDiscoverStore } from '@/store/discover';
 import { modelSelectors } from '@/store/discover/selectors';
 
-import CategoryMenu from '../../../../components/CategoryMenu';
 import { useCategory } from './useCategory';
 
 const Category = memo(() => {
