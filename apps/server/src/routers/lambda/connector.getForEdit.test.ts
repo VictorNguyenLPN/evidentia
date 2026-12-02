@@ -5,7 +5,7 @@ import { AgentModel } from '@/database/models/agent';
 import { ConnectorModel } from '@/database/models/connector';
 import { ConnectorLinkModel } from '@/database/models/connectorLink';
 import { ConnectorToolModel } from '@/database/models/connectorTool';
-import { toolSetsFrom } from '@/server/services/aiAgent/__tests__/helpers/connectorToolSets';
+import { toolSetsFrom } from '@/server/services/aiAgent/__tests__/testUtils/connectorToolSets';
 
 import { connectorRouter } from './connector';
 

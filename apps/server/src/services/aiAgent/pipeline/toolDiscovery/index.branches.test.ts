@@ -22,7 +22,7 @@ import {
   collectBorrowedConnectors,
 } from '@/server/utils/connectorAttribution';
 
-import { toolSetsFrom } from '../../__tests__/helpers/connectorToolSets';
+import { toolSetsFrom } from '../../__tests__/testUtils/connectorToolSets';
 import { discoverTools } from '.';
 
 vi.mock('@/business/client/model-bank/loadModels', () => ({

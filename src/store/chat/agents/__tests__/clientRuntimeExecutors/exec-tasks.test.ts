@@ -9,7 +9,7 @@ import { aiAgentService } from '@/services/aiAgent';
 
 import { createExecSubAgentsInstruction } from './fixtures';
 import { createMockStore } from './fixtures/mockStore';
-import { createInitialState, createTestContext, executeWithMockContext } from './helpers';
+import { createInitialState, createTestContext, executeWithMockContext } from './testUtils';
 
 // Mock aiAgentService
 vi.mock('@/services/aiAgent', () => ({

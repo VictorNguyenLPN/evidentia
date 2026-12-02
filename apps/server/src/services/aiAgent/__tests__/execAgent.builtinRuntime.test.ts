@@ -11,7 +11,7 @@ import { AgentRuntimeService } from '@/server/services/agentRuntime';
 import { enqueueAgentSignalSourceEvent } from '@/server/services/agentSignal';
 
 import { AiAgentService } from '../index';
-import { toolSetsFrom } from './helpers/connectorToolSets';
+import { toolSetsFrom } from './testUtils/connectorToolSets';
 
 const runtimeAgentConfig = (chatConfig: Record<string, unknown>, id: string, slug: string) => ({
   chatConfig,

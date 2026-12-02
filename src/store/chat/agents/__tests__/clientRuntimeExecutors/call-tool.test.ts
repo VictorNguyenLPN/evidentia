@@ -13,7 +13,7 @@ import {
   createTestContext,
   executeWithMockContext,
   simulateOperationCancellation,
-} from './helpers';
+} from './testUtils';
 
 vi.mock('@/utils/localStorage', () => {
   class AsyncLocalStorage<State> {

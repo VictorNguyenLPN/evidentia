@@ -7,7 +7,7 @@ import {
   createPendingToolMessage,
   createRequestHumanApproveInstruction,
 } from './fixtures';
-import { createInitialState, createTestContext, executeWithMockContext } from './helpers';
+import { createInitialState, createTestContext, executeWithMockContext } from './testUtils';
 
 const createSearchTool = (): ChatToolPayload => ({
   id: 'tool_1',

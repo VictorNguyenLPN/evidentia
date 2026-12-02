@@ -2,7 +2,7 @@ import { DashboardIdentifier, LegacyDashboardIdentifier } from '@lobechat/builti
 import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { toolSetsFrom } from '../../__tests__/helpers/connectorToolSets';
+import { toolSetsFrom } from '../../__tests__/testUtils/connectorToolSets';
 import { AiAgentService } from '../../index';
 
 // Feature-flagged builtin tools must leave a server run's tool pool while

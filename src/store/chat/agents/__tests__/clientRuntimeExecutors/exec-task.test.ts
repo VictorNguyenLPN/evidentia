@@ -6,7 +6,7 @@ import { aiAgentService } from '@/services/aiAgent';
 
 import { createExecSubAgentInstruction } from './fixtures';
 import { createMockStore } from './fixtures/mockStore';
-import { createInitialState, createTestContext, executeWithMockContext } from './helpers';
+import { createInitialState, createTestContext, executeWithMockContext } from './testUtils';
 
 const createTaskSuccessResponse = () => ({
   assistantMessageId: 'asst_1',

@@ -5,8 +5,8 @@ import {
   TEST_FLUX_MODELS,
   TEST_SD35_MODELS,
 } from '@/server/services/comfyui/__tests__/fixtures/testModels';
-import { mockContext } from '@/server/services/comfyui/__tests__/helpers/mockContext';
 import { setupAllMocks } from '@/server/services/comfyui/__tests__/setup/unifiedMocks';
+import { mockContext } from '@/server/services/comfyui/__tests__/testUtils/mockContext';
 import { WorkflowError } from '@/server/services/comfyui/errors';
 import { buildFluxDevWorkflow } from '@/server/services/comfyui/workflows/flux-dev';
 import { buildFluxKontextWorkflow } from '@/server/services/comfyui/workflows/flux-kontext';
