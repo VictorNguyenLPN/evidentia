@@ -1,11 +1,13 @@
 'use client';
 
-import { BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_EMAIL, BRANDING_NAME } from '@lobechat/business-const';
 import { isDesktop } from '@lobechat/const';
 import { Divider, Flexbox, Grid } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { useTranslation } from 'react-i18next';
+
+import { CHANGELOG_URL, PRIVACY_URL, TERMS_URL } from '@/const/url';
 
 import SkeletonBar from '../../Bar';
 import { SettingsFormSkeleton, SWITCH_CONTROL } from '../Section';
@@ -13,6 +15,13 @@ import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
 const SOCIAL_COUNT = 5;
+
+const contactKeys = [
+  BRANDING_EMAIL.support && 'mail.support',
+  BRANDING_EMAIL.business && 'mail.business',
+].filter(Boolean) as string[];
+
+const legalKeys = [TERMS_URL && 'terms', PRIVACY_URL && 'privacy'].filter(Boolean) as string[];
 
 const sectionTitle = {
   color: cssVar.colorTextSecondary,
@@ -36,8 +45,8 @@ const LinkRow = ({ keys }: { keys: string[] }) => {
 };
 
 /**
- * The "About" group (logo + version row, the desktop update channel, the five social cards, contact and
- * legal links) above the single-row analytics group.
+ * The "About" group (logo + inline version pill + subtitle, desktop update channel,
+ * configured social cards, contact and legal links) above the single-row analytics group.
  */
 const Body = () => {
   const { t, ready } = useTranslation('common');
@@ -54,14 +63,24 @@ const Body = () => {
       >
         <Flexbox gap={20} paddingBlock={20} width={'100%'}>
           <Flexbox horizontal align={'center'} gap={16} justify={'space-between'} width={'100%'}>
-            <Flexbox horizontal align={'center'} gap={16}>
+            <Flexbox horizontal align={'center'} flex={1} gap={16} style={{ minWidth: 0 }}>
               <SkeletonBar height={64} radius={16} width={64} />
-              <Flexbox align={'flex-start'} gap={6}>
-                <div style={{ fontSize: 18, fontWeight: 'bolder' }}>{BRANDING_NAME}</div>
-                <SkeletonBar height={22} width={56} />
+              <Flexbox align={'flex-start'} flex={1} gap={6} style={{ minWidth: 0 }}>
+                <Flexbox horizontal align={'center'} gap={8}>
+                  <div style={{ fontSize: 18, fontWeight: 'bolder' }}>{BRANDING_NAME}</div>
+                  <SkeletonBar height={22} radius={6} width={52} />
+                </Flexbox>
+                <div style={{ maxWidth: 460, width: '100%' }}>
+                  <SkeletonBar height={16} />
+                </div>
               </Flexbox>
             </Flexbox>
-            <SkeletonBar height={32} radius={8} width={80} />
+            {(CHANGELOG_URL || isDesktop) && (
+              <Flexbox horizontal gap={8}>
+                {CHANGELOG_URL && <SkeletonBar height={32} radius={8} width={80} />}
+                {isDesktop && <SkeletonBar height={32} radius={8} width={116} />}
+              </Flexbox>
+            )}
           </Flexbox>
           {isDesktop && (
             <Flexbox horizontal align={'center'} gap={16} justify={'space-between'} width={'100%'}>
@@ -77,21 +96,35 @@ const Body = () => {
             </Flexbox>
           )}
           <Divider style={{ marginBlock: 0 }} />
-          <Grid gap={8} maxItemWidth={160} rows={SOCIAL_COUNT} width={'100%'}>
+          <Grid
+            data-testid={'about-skeleton-social-grid'}
+            gap={8}
+            maxItemWidth={160}
+            rows={SOCIAL_COUNT}
+            width={'100%'}
+          >
             {Array.from({ length: SOCIAL_COUNT }, (_, index) => (
               <SkeletonBar height={46} key={index} radius={8} />
             ))}
           </Grid>
-          <Divider style={{ marginBlock: 0 }} />
-          <div style={sectionTitle}>
-            {ready ? t('contact') : <SkeletonBar height={14} width={56} />}
-          </div>
-          <LinkRow keys={['officialSite', 'mail.support', 'mail.business']} />
-          <Divider style={{ marginBlock: 0 }} />
-          <div style={sectionTitle}>
-            {ready ? t('legal') : <SkeletonBar height={14} width={56} />}
-          </div>
-          <LinkRow keys={['terms', 'privacy']} />
+          {contactKeys.length > 0 && (
+            <>
+              <Divider style={{ marginBlock: 0 }} />
+              <div style={sectionTitle}>
+                {ready ? t('contact') : <SkeletonBar height={14} width={56} />}
+              </div>
+              <LinkRow keys={contactKeys} />
+            </>
+          )}
+          {legalKeys.length > 0 && (
+            <>
+              <Divider style={{ marginBlock: 0 }} />
+              <div style={sectionTitle}>
+                {ready ? t('legal') : <SkeletonBar height={14} width={56} />}
+              </div>
+              <LinkRow keys={legalKeys} />
+            </>
+          )}
         </Flexbox>
       </Form.Group>
       <SettingsFormSkeleton
