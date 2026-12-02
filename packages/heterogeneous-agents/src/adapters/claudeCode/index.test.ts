@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ClaudeCodeAdapter, ClaudeCodeSdkAdapter } from '.';
+import { ClaudeCodeAdapter, ClaudeCodeSdkAdapter } from '..';
 
 const createToolUseEvent = (
   messageId: string,

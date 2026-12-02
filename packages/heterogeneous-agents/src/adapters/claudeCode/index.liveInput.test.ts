@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ClaudeCodeAdapter } from './claudeCode';
+import { ClaudeCodeAdapter } from './index';
 
 const init = {
   model: 'claude-sonnet-4-6',

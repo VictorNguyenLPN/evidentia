@@ -36,14 +36,14 @@
  * - `tool_result` blocks are in `type: 'user'` events, not assistant events
  */
 
-import { getHeterogeneousAgentConfigOrThrow } from '../config';
+import { getHeterogeneousAgentConfigOrThrow } from '../../config';
 import {
   classifyCliQuotaMessage,
   CLI_SERVER_THROTTLE_PATTERNS,
   CLI_USER_RATE_LIMIT_PATTERNS,
-} from '../errors/cliQuota';
-import type { HeteroErrorKind } from '../errors/specs';
-import { imagePlaceholder } from '../imageEcho';
+} from '../../errors/cliQuota';
+import type { HeteroErrorKind } from '../../errors/specs';
+import { imagePlaceholder } from '../../imageEcho';
 import type {
   AgentEventAdapter,
   ExternalSignalContext,
@@ -57,9 +57,9 @@ import type {
   ToolCallPayload,
   ToolResultData,
   UsageData,
-} from '../types';
-import { ClaudeCodeBackgroundTasks } from './claudeCodeBackgroundTasks';
-import { ClaudeCodeTaskSignals } from './claudeCodeTaskSignals';
+} from '../../types';
+import { ClaudeCodeBackgroundTasks } from '../claudeCodeBackgroundTasks';
+import { ClaudeCodeTaskSignals } from '../claudeCodeTaskSignals';
 
 /**
  * The CC tool_use `name` we synthesize `pluginState.todos` for. Inlined here
