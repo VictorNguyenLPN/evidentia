@@ -10,7 +10,7 @@ import {
 import { memo, useCallback, useState } from 'react';
 
 import { PanelContent } from './components/PanelContent';
-import { styles } from './styles';
+import { styles } from './style';
 import { type ModelSwitchPanelProps } from './types';
 
 const ModelSwitchPanel = memo<ModelSwitchPanelProps>(

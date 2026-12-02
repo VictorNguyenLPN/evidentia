@@ -13,7 +13,7 @@ import {
   useTopicCommentStore,
 } from '@/store/topicComment';
 
-import { styles } from './styles';
+import { styles } from './style';
 import TopicCommentEditor, { type TopicCommentEditorRef } from './TopicCommentEditor';
 import { useComposerSubmit } from './useComposerSubmit';
 

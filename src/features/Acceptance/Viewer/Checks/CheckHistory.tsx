@@ -16,9 +16,9 @@ import { TerminalEvidenceCard } from '../../Report/TerminalEvidence';
 import { AnnotatedImage } from '../Evidence/Annotation';
 import { AttachmentThumbs } from '../Evidence/attachments';
 import { IMAGE_EVIDENCE, imageRatio } from '../Evidence/evidence';
-import { styles as evidenceStyles } from '../Evidence/styles';
+import { styles as evidenceStyles } from '../Evidence/style';
 import { VideoFeedbackNotes } from '../Evidence/Video/VideoFeedbackNotes';
-import { styles } from './styles';
+import { styles } from './style';
 import type { AcceptanceCheck, AcceptanceCheckReviewEntry, AcceptanceEvidence } from './types';
 
 /**

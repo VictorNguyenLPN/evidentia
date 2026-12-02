@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import WideScreenContainer from '@/features/WideScreenContainer';
 
-import { styles } from './styles';
+import { styles } from './style';
 
 /**
  * Stands in for the composer while a shared Agent's owner reads a visitor's conversation with it:

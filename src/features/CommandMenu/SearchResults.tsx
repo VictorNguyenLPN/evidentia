@@ -38,7 +38,7 @@ import { markdownToTxt } from '@/utils/markdownToTxt';
 
 import type { CommandMenuResultClick } from './analytics';
 import { CommandItem, HighlightedText } from './components';
-import { styles } from './styles';
+import { styles } from './style';
 import { goalResultStatusKey } from './utils/goalResults';
 import { shouldShowMarketplaceFallback } from './utils/marketplaceFallback';
 import { type ValidSearchType } from './utils/queryParser';

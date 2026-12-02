@@ -17,7 +17,7 @@ import GateLead from './GateLead';
 import GateSection from './GateSection';
 import { formatTokenEstimate, summarizeGate } from './gateSummary';
 import PlanSection from './PlanSection';
-import { gateStyles } from './styles';
+import { gateStyles } from './style';
 import UnitPanel, { type GateSelection, selectionKey } from './UnitPanel';
 import { NextRow, ResultRow, UnitList } from './UnitRows';
 

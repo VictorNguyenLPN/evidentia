@@ -11,7 +11,7 @@ import { useAcceptanceScope } from '../AcceptanceScope';
 import AccessRequestEntry from '../Comments/AccessRequestEntry';
 import CommentContent from '../Comments/CommentContent';
 import { buildDiscussionTimeline } from '../Comments/discussionTimeline';
-import { styles } from '../Comments/styles';
+import { styles } from '../Comments/style';
 import { groupCommentThreads } from '../Comments/threads';
 import TimelineEvent from '../Comments/TimelineEvent';
 import { useAcceptanceCommentList } from '../Comments/useAcceptanceCommentList';

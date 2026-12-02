@@ -16,7 +16,7 @@ import type { RuleGroup } from '@/services/expertise';
 import { useInterfaceDensity } from '@/styles/density';
 
 import { useScopeLabel } from './labels';
-import { styles } from './styles';
+import { styles } from './style';
 
 interface GroupSectionProps {
   collapsed: boolean;

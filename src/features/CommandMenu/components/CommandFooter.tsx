@@ -2,7 +2,7 @@ import { ArrowUpDown, CornerDownLeft } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { styles } from '../styles';
+import { styles } from '../style';
 
 /**
  * Show avaialble keyboard action for the CMDK Menu.

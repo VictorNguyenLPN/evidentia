@@ -8,7 +8,7 @@ import { mainTimelineFailures } from './jobStatus';
 import type { ReplyEntry } from './MessageReceipts';
 import { ReplyDetail, replyEntries } from './MessageReceipts';
 import { REPLY_FAILURE_ATTRIBUTE } from './ReplyFailure';
-import { statusStyles, toneStyles } from './styles';
+import { statusStyles, toneStyles } from './style';
 
 /**
  * The failure's card in the main conversation, else the request it answered, if either is in

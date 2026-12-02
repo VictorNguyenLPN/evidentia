@@ -2,7 +2,7 @@ import { Fragment, memo } from 'react';
 
 import type { BodyItem, SheetOutline, SheetSection } from './classifySheet';
 import type { CellModel } from './model';
-import { styles } from './styles';
+import { styles } from './style';
 
 const alignOf = (cell: CellModel) =>
   cell.s.h === 'right' ? 'right' : cell.s.h === 'center' ? 'center' : undefined;

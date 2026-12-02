@@ -7,7 +7,7 @@ import { devDockPanelStyles } from '@/features/DevDock/panelStyles';
 
 import { inspectorStyles as styles } from '../inspectorStyles';
 import type { ReplicaResourceSummary } from './model';
-import { replicaStyles } from './styles';
+import { replicaStyles } from './style';
 
 interface ResourceListProps {
   onSearchChange: (value: string) => void;

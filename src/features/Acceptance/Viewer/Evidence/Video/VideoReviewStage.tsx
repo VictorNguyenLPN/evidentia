@@ -13,7 +13,7 @@ import { ChapterScrubber } from './ChapterScrubber';
 import { readStoredRate, storeRate } from './playbackRate';
 import { AddNoteRow, ReviewControls } from './ReviewControls';
 import { buildVideoStory, spanFromFrame, storyNoteId } from './story';
-import { styles } from './styles';
+import { styles } from './style';
 import { useReviewKeys, type VideoLoop } from './useReviewKeys';
 import { useVideoRegionGesture } from './useVideoRegionGesture';
 import { DraftRegion, FrameRegions } from './VideoChrome';

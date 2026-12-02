@@ -40,7 +40,7 @@ import {
   isCatalogListView,
   orderCategoriesByCount,
 } from './sections';
-import { catalogStyles } from './styles';
+import { catalogStyles } from './style';
 import { useCatalogDetailNavigate } from './useCatalogDetailNavigate';
 
 const McpCatalogRow = memo<{ item: DiscoverMcpItem }>(({ item }) => {

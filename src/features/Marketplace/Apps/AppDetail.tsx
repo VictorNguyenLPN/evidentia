@@ -25,7 +25,7 @@ import { useToolStore } from '@/store/tool';
 import { connectorSelectors, isIntegrationInConnectorTab } from '@/store/tool/slices/connector';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import { catalogStyles } from '../Catalog/styles';
+import { catalogStyles } from '../Catalog/style';
 import { MARKETPLACE_APPS_PATH } from '../paths';
 import { CONNECT_ON_OPEN_PARAM } from './AppCatalog';
 import AppTile from './AppTile';

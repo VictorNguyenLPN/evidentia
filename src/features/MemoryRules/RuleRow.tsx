@@ -20,7 +20,7 @@ import { useInterfaceDensity } from '@/styles/density';
 
 import DirectionToggle from './DirectionToggle';
 import EnforcementToggle from './EnforcementToggle';
-import { styles } from './styles';
+import { styles } from './style';
 
 interface RuleRowProps {
   active: boolean;

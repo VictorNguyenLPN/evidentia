@@ -4,7 +4,7 @@ import { Flexbox } from '@lobehub/ui';
 import { Surface } from '@lobehub/ui/dashboard';
 import * as stylex from '@stylexjs/stylex';
 
-import { catalogStyles } from '@/features/Marketplace/Catalog/styles';
+import { catalogStyles } from '@/features/Marketplace/Catalog/style';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
 import SkeletonBar from './Bar';

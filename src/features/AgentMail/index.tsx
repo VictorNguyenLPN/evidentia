@@ -19,7 +19,7 @@ import InboxSection from './InboxSection';
 import MailboxCard from './MailboxCard';
 import MailboxEmptyState from './MailboxEmptyState';
 import MailSplitView, { MailNavHeader } from './MailSplitView';
-import { identityStyles } from './styles';
+import { identityStyles } from './style';
 import { useAgentInbox, useMailbox, useOpenableChannel } from './useAgentIdentity';
 
 const styles = StyleSheet.create({

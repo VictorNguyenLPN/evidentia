@@ -3,7 +3,7 @@ import { type ComponentProps, type ReactNode } from 'react';
 import { cloneElement, isValidElement, memo } from 'react';
 
 import { useCommandMenuContext } from '../CommandMenuContext';
-import { styles } from '../styles';
+import { styles } from '../style';
 
 type BaseCommandItemProps = Omit<ComponentProps<typeof Command.Item>, 'children' | 'title'> & {
   /**

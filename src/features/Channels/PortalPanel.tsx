@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { PortalContent } from '@/features/Portal/router';
 import RightPanel from '@/features/RightPanel';
 
-import { styles } from './styles';
+import { styles } from './style';
 import { THREAD_FLOAT_BREAKPOINT } from './ThreadPanel';
 import { useChannelPortalViewType, usePortalPanel } from './usePortalPanel';
 
@@ -46,7 +46,7 @@ export function PortalPanel({
     >
       {open && (
         <Flexbox {...stylex.props(styles.body)}>
-          <PortalContent onClose={close} viewType={viewType} />
+          <PortalContent viewType={viewType} onClose={close} />
         </Flexbox>
       )}
     </RightPanel>

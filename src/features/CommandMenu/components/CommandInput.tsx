@@ -10,7 +10,7 @@ import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 
 import { useCommandMenuContext } from '../CommandMenuContext';
-import { styles } from '../styles';
+import { styles } from '../style';
 import { useCommandMenu } from '../useCommandMenu';
 import { type ValidSearchType } from '../utils/queryParser';
 

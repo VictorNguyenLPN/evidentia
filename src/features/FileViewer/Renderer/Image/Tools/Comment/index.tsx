@@ -21,7 +21,7 @@ import {
 } from '../markup';
 import MarkupPreview from '../MarkupPreview';
 import SendToChatButton from '../SendToChatButton';
-import { toolStyles } from '../styles';
+import { toolStyles } from '../style';
 import { useToolKeys } from '../useToolKeys';
 import CommentMarkers, { markerStyles } from './CommentMarkers';
 

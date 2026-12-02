@@ -11,7 +11,7 @@ import { useImageStage } from '../../context';
 import type { NormalizedRect, Point, Size } from '../../geometry';
 import BarButton from '../BarButton';
 import { renderImageToBlob } from '../exportImage';
-import { toolStyles } from '../styles';
+import { toolStyles } from '../style';
 import { useSaveDerivedImage } from '../useSaveDerivedImage';
 import { useToolKeys } from '../useToolKeys';
 import {

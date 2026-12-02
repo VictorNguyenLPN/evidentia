@@ -33,7 +33,7 @@ import { ReplyActivity } from './ReplyActivity';
 import { ReplyFailureRow } from './ReplyFailure';
 import type { ReplyTopic } from './ReplyTopicPanel';
 import { withoutShareRefusals } from './shareRefusal';
-import { styles } from './styles';
+import { styles } from './style';
 import type { ChannelThreadDraft } from './threadDraft';
 import { useChannelEvents } from './useChannelEvents';
 import { channelDraftKey } from './useComposerDraft';

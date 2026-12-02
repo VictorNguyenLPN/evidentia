@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import type { ExpertiseDomainItem } from '@/services/expertise';
 
 import { countTiers, layerLabel, profileWord } from '../utils';
-import { portraitStyles as styles } from './styles';
+import { portraitStyles as styles } from './style';
 import TierBar from './TierBar';
 
 /** 「它在哪儿强、哪儿弱」—— 按领域自己的分层，一层一行。 */

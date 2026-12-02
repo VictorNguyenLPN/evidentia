@@ -4,7 +4,7 @@ import { useTheme } from 'next-themes';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { styles } from './styles';
+import { styles } from './style';
 import { useCommandMenu } from './useCommandMenu';
 
 const ThemeMenu = memo(() => {

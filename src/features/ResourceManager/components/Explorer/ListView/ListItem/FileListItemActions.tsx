@@ -9,7 +9,7 @@ import { usePermission } from '@/hooks/usePermission';
 import { getChunkTargetId } from '@/store/file';
 
 import ChunksBadge from './ChunkTag';
-import { styles } from './styles';
+import { styles } from './style';
 
 interface FileListItemActionsProps {
   chunkCount?: number | null;

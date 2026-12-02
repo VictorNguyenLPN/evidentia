@@ -17,7 +17,7 @@ import { usePageEditorStore } from '../../store';
 import { useCommentAnchors } from '../anchor/context';
 import Composer from '../Composer';
 import { useDocumentComments } from '../context';
-import { styles } from '../styles';
+import { styles } from '../style';
 import Thread from '../Thread';
 import type { DocumentCommentsState } from '../useDocumentCommentsState';
 import { useForwardWheel } from './useForwardWheel';

@@ -12,7 +12,7 @@ import { useElectronStore } from '@/store/electron';
 import { type ResolvedTab } from '../TabBar/hooks/useResolvedTabs';
 import { isSameTabTarget } from '../TabBar/scope';
 import TabMetaIcon from '../TabBar/TabMetaIcon';
-import { useStyles } from './styles';
+import { useStyles } from './style';
 
 interface PageItemProps {
   isPinned: boolean;

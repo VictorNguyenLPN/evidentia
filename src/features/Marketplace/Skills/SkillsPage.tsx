@@ -17,7 +17,7 @@ import { SkillCategory, SkillSorts } from '@/types/discover';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
 import DiscoverCatalogHeader from '../Catalog/DiscoverCatalogHeader';
-import { catalogStyles } from '../Catalog/styles';
+import { catalogStyles } from '../Catalog/style';
 import BackLink from './BackLink';
 import { CustomSkills, useCustomSkills } from './CustomSkills';
 import GithubImportPage from './github/GithubImportPage';

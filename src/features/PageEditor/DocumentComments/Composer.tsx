@@ -24,7 +24,7 @@ import { prefersReducedMotion } from './anchor/commentLocator';
 import { useCommentAnchors } from './anchor/context';
 import DocumentCommentEditor, { type DocumentCommentEditorRef } from './DocumentCommentEditor';
 import type { DocumentCommentSubmitInput } from './optimistic';
-import { COMMENT_INPUT_MAX_HEIGHT, styles } from './styles';
+import { COMMENT_INPUT_MAX_HEIGHT, styles } from './style';
 import { useGutterComposerFocus } from './useGutterComposerFocus';
 
 export interface Draft {

@@ -11,7 +11,7 @@ import NavHeader from '@/features/NavHeader';
 import RightPanel from '@/features/RightPanel';
 
 import { MemberList, useMemberEntries } from './MemberList';
-import { styles } from './styles';
+import { styles } from './style';
 
 export const MEMBER_PANEL_WIDTH = 256;
 export const MEMBER_FLOAT_BREAKPOINT = 640;

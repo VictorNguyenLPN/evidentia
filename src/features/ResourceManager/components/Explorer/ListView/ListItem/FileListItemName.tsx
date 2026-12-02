@@ -4,7 +4,7 @@ import { FileText, FolderIcon, LockIcon } from 'lucide-react';
 import FileIcon from '@/components/FileIcon';
 
 import LibraryTags from '../../LibraryTags';
-import { styles } from './styles';
+import { styles } from './style';
 import TruncatedFileName from './TruncatedFileName';
 
 interface FileListItemNameProps {

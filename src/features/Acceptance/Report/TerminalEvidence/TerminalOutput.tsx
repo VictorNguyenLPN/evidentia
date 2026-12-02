@@ -16,7 +16,7 @@ import {
   type TerminalTextSource,
   type TerminalTextView,
 } from './model';
-import { styles } from './styles';
+import { styles } from './style';
 import { castPlainText } from './timeline';
 import { useAsciicast } from './useAsciicast';
 

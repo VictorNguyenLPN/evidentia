@@ -6,7 +6,7 @@ import { X } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { styles } from '../styles';
+import { styles } from '../style';
 
 interface AnchorQuoteProps {
   anchor: DocumentCommentSelectionAnchor;

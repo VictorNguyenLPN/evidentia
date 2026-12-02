@@ -23,7 +23,7 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 import { useGoalStore } from '@/store/goal';
 
 import { refreshGoalAsks } from './refreshGoalAsks';
-import { styles } from './styles';
+import { styles } from './style';
 import type { IslandGoalItem } from './usePendingGoalDecisions';
 
 interface GoalDecisionCardProps {

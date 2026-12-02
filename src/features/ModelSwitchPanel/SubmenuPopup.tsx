@@ -9,7 +9,7 @@ import { memo, type ReactNode } from 'react';
 import type { EnabledProviderWithModels } from '@/types/aiProvider';
 
 import { PanelContent } from './components/PanelContent';
-import { styles } from './styles';
+import { styles } from './style';
 
 interface ModelSwitchSubmenuPopupProps {
   /** Muted text shown after the active model's name, e.g. its reasoning effort */

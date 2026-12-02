@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useBoardCapabilities } from '../Viewport/capabilities';
 import BoardPlaceholder from './BoardPlaceholder';
 import DecisionPill from './DecisionPill';
-import { canvasStyles } from './styles';
+import { canvasStyles } from './style';
 
 const styles = stylex.create({
   canvas: {

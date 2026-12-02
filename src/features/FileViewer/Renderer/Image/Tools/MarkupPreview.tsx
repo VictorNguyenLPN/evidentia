@@ -7,7 +7,7 @@ import { useImageStage } from '../context';
 import { type AnnotationShape, drawShapes } from './Annotate/shapes';
 import CommentMarkers from './Comment/CommentMarkers';
 import type { MarkupComment } from './markup';
-import { toolStyles } from './styles';
+import { toolStyles } from './style';
 
 interface MarkupPreviewProps {
   comments?: MarkupComment[];

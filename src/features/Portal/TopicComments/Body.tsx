@@ -12,7 +12,7 @@ import { useTopicCommentStore } from '@/store/topicComment';
 
 import CommentCard from './CommentCard';
 import Composer from './Composer';
-import { styles } from './styles';
+import { styles } from './style';
 import { useTopicCommentEvents } from './useTopicCommentEvents';
 
 const Body = memo(() => {

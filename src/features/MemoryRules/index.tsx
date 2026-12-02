@@ -36,7 +36,7 @@ import PartSwitcher from './PartSwitcher';
 import { buildRuleMenu } from './ruleMenu';
 import RuleRow from './RuleRow';
 import RulesOnboarding, { type RulesOnboardingAgents } from './RulesOnboarding';
-import { styles } from './styles';
+import { styles } from './style';
 import { useJudgeDirections } from './useJudgeDirections';
 
 /**

@@ -16,7 +16,7 @@ import {
 } from './hooks';
 import type { DocumentCommentSubmitInput } from './optimistic';
 import { isOptimisticDocumentComment } from './optimistic';
-import { styles } from './styles';
+import { styles } from './style';
 import { useAutoLoadReplies } from './useAutoLoadReplies';
 import type {
   DocumentCommentFocus,

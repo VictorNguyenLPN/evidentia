@@ -35,7 +35,7 @@ import HierarchyNodeMenuButton from './HierarchyNodeMenuButton';
 import HierarchyNodeToggle from './HierarchyNodeToggle';
 import { isRowOwnClick, resolveFolderRowClick } from './rowClick';
 import { isHierarchyNodeActive, resolveDeletedFolderRedirect } from './selection';
-import { styles } from './styles';
+import { styles } from './style';
 
 interface HierarchyNodeProps {
   /**

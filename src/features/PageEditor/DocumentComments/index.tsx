@@ -9,7 +9,7 @@ import SurfaceSkeleton from '@/components/Skeleton/Surface';
 
 import Composer from './Composer';
 import { useDocumentComments } from './context';
-import { styles } from './styles';
+import { styles } from './style';
 import Thread from './Thread';
 import type { DocumentCommentFocus } from './useDocumentCommentDeepLink';
 import type { DocumentCommentsState } from './useDocumentCommentsState';

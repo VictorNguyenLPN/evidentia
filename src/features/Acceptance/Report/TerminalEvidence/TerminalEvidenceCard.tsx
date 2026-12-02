@@ -12,7 +12,7 @@ import {
   terminalFoldTitle,
   type TerminalTextViewKey,
 } from './model';
-import { styles } from './styles';
+import { styles } from './style';
 import { TerminalFacts, TerminalOutcomeBadge, TerminalSourceBadge } from './TerminalFacts';
 import { TerminalOutput } from './TerminalOutput';
 

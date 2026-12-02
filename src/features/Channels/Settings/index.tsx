@@ -12,12 +12,12 @@ import { channelActions, channelSelectors, useChannelStore } from '@/store/chann
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import { visibleChannelDetail } from '../channelAccess';
-import { styles } from '../styles';
+import { styles } from '../style';
 import { DangerSection } from './DangerSection';
 import { GeneralSection } from './GeneralSection';
 import { MembersSection } from './MembersSection';
 import { ReplySection } from './ReplySection';
-import { settingsStyles } from './styles';
+import { settingsStyles } from './style';
 import { channelSettingsTabs, resolveChannelSettingsTab } from './tabs';
 import { VisibilitySection } from './VisibilitySection';
 

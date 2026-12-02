@@ -31,7 +31,7 @@ import { useTranslation } from 'react-i18next';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import AgentAvatar from '@/components/AgentAvatar';
 import { type SidebarAgentItem } from '@/database/repositories/home';
-import { styles } from '@/features/CommandMenu/styles';
+import { styles } from '@/features/CommandMenu/style';
 import { usePermission } from '@/hooks/usePermission';
 import type { TaskListItem } from '@/store/task/slices/list/initialState';
 import { useUserStore } from '@/store/user';

@@ -21,7 +21,7 @@ import {
   userReviewState,
 } from './checkState';
 import { GroupFeedbackTrail } from './GroupFeedbackTrail';
-import { styles } from './styles';
+import { styles } from './style';
 import type { AcceptanceCheck, CheckReviewInput, ProposalDismissInput } from './types';
 
 interface CheckListProps {

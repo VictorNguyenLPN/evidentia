@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { Check } from 'lucide-react';
 
 import type { ChannelStatusTone } from './jobStatus';
-import { statusStyles, toneStyles } from './styles';
+import { statusStyles, toneStyles } from './style';
 
 /**
  * A status line led by a tone dot, or by a check once the reply landed. `hideDot` is for a line

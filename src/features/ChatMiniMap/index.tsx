@@ -5,7 +5,7 @@ import { memo, useRef, useState } from 'react';
 
 import { MinimapIndicator } from './MinimapIndicator';
 import { MinimapPreview } from './MinimapPreview';
-import { minimapStyles } from './styles';
+import { minimapStyles } from './style';
 import { useMinimapData } from './useMinimapData';
 import { MIN_MESSAGES_THRESHOLD } from './utils';
 

@@ -8,7 +8,7 @@ import ShareOwnerContactCard from '@/business/client/features/ShareOwnerContactC
 import ShareTipAction from '@/business/client/features/ShareTipAction';
 
 import { receiptErrorKey } from './MessageReceipts';
-import { statusStyles, toneStyles } from './styles';
+import { statusStyles, toneStyles } from './style';
 
 /**
  * Below a visitor's message whose reply a shared Agent's limit refused: why, the creator's card

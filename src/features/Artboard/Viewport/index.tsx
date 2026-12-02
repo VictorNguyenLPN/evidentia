@@ -8,7 +8,7 @@ import { useBoard } from '../BoardContext';
 import BoardNode from '../Canvas/BoardNode';
 import Edges from '../Canvas/Edges';
 import Groups from '../Canvas/Groups';
-import { canvasStyles } from '../Canvas/styles';
+import { canvasStyles } from '../Canvas/style';
 import { useViewport, type ViewState } from '../Canvas/useViewport';
 import { nextLiveBoards } from '../Canvas/visibleBoards';
 import type { BoardModel } from '../model';

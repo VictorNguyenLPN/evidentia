@@ -23,7 +23,7 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useInterfaceDensity } from '@/styles/density';
 
-import { styles } from '../../styles';
+import { styles } from '../../style';
 import { type ListItem } from '../../types';
 import { menuKey, resolveModelDisabledReason } from '../../utils';
 import ModelDetailPanel from '../ModelDetailPanel';

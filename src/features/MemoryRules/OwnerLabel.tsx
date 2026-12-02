@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import AgentAvatar from '@/components/AgentAvatar';
 
 import type { OwnerSection } from './labels';
-import { styles } from './styles';
+import { styles } from './style';
 
 interface OwnerLabelProps {
   count: number;

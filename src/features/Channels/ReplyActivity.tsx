@@ -8,7 +8,7 @@ import AgentAvatar from '@/components/AgentAvatar';
 import { activityLabel } from './activityLabel';
 import { channelJobStatus, conversationReplies, memberCurrentJob } from './jobStatus';
 import { replyEntries, ReplyList } from './MessageReceipts';
-import { activityStyles, styles } from './styles';
+import { activityStyles, styles } from './style';
 import { TypingDots } from './TypingDots';
 
 const MAX_AVATARS = 3;

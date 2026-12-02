@@ -5,7 +5,7 @@ import { cx, Icon, Tooltip } from '@lobehub/ui';
 import { BanIcon, CircleDashedIcon, type LucideIcon, SparklesIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { styles } from './styles';
+import { styles } from './style';
 
 /** Shared with the document's property row, so the sheet and the document read the same. */
 export const DIRECTION_ICON: Record<ExpertiseRuleDirection | 'unset', LucideIcon> = {

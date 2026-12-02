@@ -8,7 +8,7 @@ import { userProfileSelectors } from '@/store/user/selectors';
 import type { ChannelJoinEvent } from './joinEvents';
 import { MemberAvatar } from './MemberAvatar';
 import { isCurrentUserMember, memberName } from './memberName';
-import { styles } from './styles';
+import { styles } from './style';
 
 /** “You invited A, B and C to the channel”, as a system line in the timeline. */
 export function JoinEventLine({ event: { inviter, members } }: { event: ChannelJoinEvent }) {

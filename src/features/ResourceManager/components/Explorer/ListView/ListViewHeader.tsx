@@ -16,7 +16,7 @@ import {
 import ColumnResizeHandle from './ColumnResizeHandle';
 import { getListViewMinWidth } from './ListItem/constants';
 import ListViewSelectAllHint from './ListViewSelectAllHint';
-import { styles } from './styles';
+import { styles } from './style';
 
 interface ListViewHeaderProps {
   columnWidths: {

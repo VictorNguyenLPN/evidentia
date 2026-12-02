@@ -11,7 +11,7 @@ import { SkillListVariantProvider } from '@/features/Settings/skill/features/Ski
 
 import SectionHeading from './SectionHeading';
 import { CATALOG_SECTION_SIZE } from './sections';
-import { catalogStyles } from './styles';
+import { catalogStyles } from './style';
 
 /**
  * Whether a group has come near the viewport. A group fetches its preview only

@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import NavHeader from '@/features/NavHeader';
 
 import InboxMessageDetail from './InboxMessageDetail';
-import { identityStyles } from './styles';
+import { identityStyles } from './style';
 
 interface MailSplitViewProps {
   inbox: ReactNode;

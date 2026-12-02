@@ -12,7 +12,7 @@ import { usePageEditorStore } from '../store';
 import { useCommentAnchors } from './anchor/context';
 import { captureRangeAnchor } from './anchor/textAnchor';
 import { useDocumentComments } from './context';
-import { styles } from './styles';
+import { styles } from './style';
 
 interface MarkerTarget {
   /** The visual line under the pointer, as a live DOM range. */

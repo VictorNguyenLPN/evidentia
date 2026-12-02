@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { SelectAllState } from '@/features/ResourceManager/store/initialState';
 
 import { getListViewMinWidth } from './ListItem/constants';
-import { styles } from './styles';
+import { styles } from './style';
 
 interface ListViewSelectAllHintProps {
   dataLength: number;

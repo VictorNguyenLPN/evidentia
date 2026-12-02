@@ -43,7 +43,7 @@ import {
   isCatalogListView,
   orderCategoriesByCount,
 } from './sections';
-import { catalogStyles } from './styles';
+import { catalogStyles } from './style';
 import { useCatalogDetailNavigate } from './useCatalogDetailNavigate';
 
 const SkillCatalogRow = memo<{ item: DiscoverSkillItem }>(({ item }) => {

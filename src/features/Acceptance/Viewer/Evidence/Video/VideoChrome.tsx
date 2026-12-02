@@ -5,7 +5,7 @@ import * as stylex from '@stylexjs/stylex';
 
 import { sx } from '@/styles/sx';
 
-import { styles } from './styles';
+import { styles } from './style';
 import { isOnFrame } from './videoTime';
 
 type Rect = { height: number; width: number; x: number; y: number };

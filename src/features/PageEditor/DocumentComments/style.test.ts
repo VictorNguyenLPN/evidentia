@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { RESIZED_IMAGE_SELECTOR } from './styles';
+import { RESIZED_IMAGE_SELECTOR } from './style';
 
 const matches = (style: string) => {
   const img = document.createElement('img');

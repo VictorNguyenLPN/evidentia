@@ -6,7 +6,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 
-import { CLAIM_COLOR } from './styles';
+import { CLAIM_COLOR } from './style';
 import { formatVideoClock, formatVideoTime } from './videoTime';
 
 const styles = stylex.create({

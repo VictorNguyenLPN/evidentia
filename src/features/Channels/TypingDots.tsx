@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 
-import { activityStyles } from './styles';
+import { activityStyles } from './style';
 
 /** Three blinking dots after a "typing" label, like a chat app's typing indicator. */
 export const TypingDots = () => (

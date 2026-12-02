@@ -19,7 +19,7 @@ import CommandFooter from './components/CommandFooter';
 import CommandInput from './components/CommandInput';
 import MainMenu from './MainMenu';
 import SearchResults from './SearchResults';
-import { styles } from './styles';
+import { styles } from './style';
 import ThemeMenu from './ThemeMenu';
 import { useCommandMenu } from './useCommandMenu';
 

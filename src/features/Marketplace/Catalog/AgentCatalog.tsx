@@ -43,7 +43,7 @@ import {
   isCatalogListView,
   orderCategoriesByCount,
 } from './sections';
-import { catalogStyles } from './styles';
+import { catalogStyles } from './style';
 
 type AgentsTab = 'all' | 'public' | 'verified';
 

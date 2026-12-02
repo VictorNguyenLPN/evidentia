@@ -5,7 +5,7 @@ import { cx, Icon, Tooltip } from '@lobehub/ui';
 import { BellIcon, ShieldCheckIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { styles } from './styles';
+import { styles } from './style';
 
 interface EnforcementToggleProps {
   disabled?: boolean;

@@ -9,7 +9,7 @@ import WideScreenContainer from '@/features/WideScreenContainer';
 import { ArchivedNotice } from './ArchivedNotice';
 import { ThreadRootMessage } from './ChannelMessage';
 import { type ChannelComposerSend, Composer } from './Composer';
-import { styles } from './styles';
+import { styles } from './style';
 import type { ChannelThreadDraft } from './threadDraft';
 import { channelDraftKey } from './useComposerDraft';
 
