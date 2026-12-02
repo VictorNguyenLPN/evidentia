@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 // exist as `[data-tier]` selectors in a static stylesheet, and a happy-dom render
 // reproduces neither the attribute cascade nor the thing that makes them wrong — the tier
 // landing a whole spring ahead of the width it describes.
-import source from './styles.ts?raw';
+import source from './style.ts?raw';
 
 const ruleBody = (selector: string): string => {
   const start = source.indexOf(selector);
