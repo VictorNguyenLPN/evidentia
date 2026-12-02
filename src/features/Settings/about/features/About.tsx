@@ -2,8 +2,7 @@
 
 import SiDiscord from '@icons-pack/react-simple-icons/icons/SiDiscord';
 import SiGithub from '@icons-pack/react-simple-icons/icons/SiGithub';
-import SiRss from '@icons-pack/react-simple-icons/icons/SiRss';
-import SiX from '@icons-pack/react-simple-icons/icons/SiX';
+import SiHuggingface from '@icons-pack/react-simple-icons/icons/SiHuggingface';
 import SiYoutube from '@icons-pack/react-simple-icons/icons/SiYoutube';
 import { BRANDING_EMAIL, BRANDING_NAME, SOCIAL_URL } from '@lobechat/business-const';
 import { isDesktop } from '@lobechat/const';
@@ -11,10 +10,11 @@ import { Divider, Flexbox } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
+import { Globe } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ABOUT, BLOG, mailTo, PRIVACY_URL, TERMS_URL } from '@/const/url';
+import { ABOUT, mailTo, PRIVACY_URL, TERMS_URL } from '@/const/url';
 import { densityTokens } from '@/styles/density.stylex';
 
 import AboutList from './AboutList';
@@ -36,16 +36,17 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
 
   const socialItems = [
     {
-      href: BLOG,
-      icon: SiRss,
-      label: t('blog'),
-      value: 'blog',
-    },
-    {
       href: SOCIAL_URL.github,
       icon: SiGithub,
       label: 'GitHub',
       value: 'feedback',
+    },
+    {
+      href: ABOUT,
+      icon: Globe as any,
+      iconFill: false,
+      label: t('officialSite'),
+      value: 'officialSite',
     },
     {
       href: SOCIAL_URL.discord,
@@ -54,25 +55,20 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
       value: 'discord',
     },
     {
-      href: SOCIAL_URL.x,
-      icon: SiX as any,
-      label: 'X / Twitter',
-      value: 'x',
-    },
-    {
       href: SOCIAL_URL.youtube,
       icon: SiYoutube,
       label: 'YouTube',
       value: 'youtube',
     },
-  ].filter((item) => Boolean(item.href));
+    {
+      href: '',
+      icon: SiHuggingface,
+      label: 'Hugging Face',
+      value: 'huggingface',
+    },
+  ];
 
   const contactItems = [
-    {
-      href: ABOUT,
-      label: t('officialSite'),
-      value: 'officialSite',
-    },
     {
       href: mailTo(BRANDING_EMAIL.support),
       label: t('mail.support'),
