@@ -5,7 +5,7 @@ import MobileContentLayout from '@/components/server/MobileNavLayout';
 import Footer from '@/features/Setting/Footer';
 import { RouteSkeletonChromeProvider } from '@/spa/router/routeSkeletonChrome';
 
-import { SCROLL_PARENT_ID } from '../../../../(main)/community/features/const';
+import { SCROLL_PARENT_ID } from '../../../../(main)/community/features/constants';
 import Header from './Header';
 import { styles } from './style';
 

@@ -8,7 +8,7 @@ import { useChatStore } from '../../../../store';
 import { messageMapKey } from '../../../../utils/messageMapKey';
 import { mergeFetchedMessagesWithLocalState } from '../../../message/transcript/mergeFetched';
 import { createMockMessage } from '../__tests__/fixtures';
-import { resetTestEnvironment } from '../__tests__/helpers';
+import { resetTestEnvironment } from '../__tests__/utils';
 
 vi.mock('@/libs/trpc/client', () => ({
   lambdaClient: {

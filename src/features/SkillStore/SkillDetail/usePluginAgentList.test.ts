@@ -18,7 +18,7 @@ import {
 } from '@/store/discover/__tests__/replicaHarness';
 import { pluginAgentsParams } from '@/store/discover/slices/market/action';
 import { pluginAgentsQueryKey } from '@/store/discover/slices/market/projection';
-import { globalHelpers } from '@/store/global/helpers';
+import { globalHelpers } from '@/store/global/utils';
 
 import { usePluginAgentList } from './usePluginAgentList';
 

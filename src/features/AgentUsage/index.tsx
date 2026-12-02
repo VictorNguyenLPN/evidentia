@@ -11,7 +11,7 @@ import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';
 import { type AgentUsageGranularity } from '@/types/usage/usageRecord';
-import { StyleSheet } from '@/utils/styles';
+import { StyleSheet } from '@/utils/style';
 
 import {
   DEFAULT_GRANULARITY,

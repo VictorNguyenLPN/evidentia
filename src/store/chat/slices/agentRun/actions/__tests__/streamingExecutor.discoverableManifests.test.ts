@@ -13,7 +13,7 @@ import {
   createMockMessage,
   TEST_IDS,
 } from './fixtures';
-import { resetTestEnvironment } from './helpers';
+import { resetTestEnvironment } from './utils';
 
 const discoverableTool = {
   identifier: 'test-discoverable',

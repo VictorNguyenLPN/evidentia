@@ -8,7 +8,7 @@ import { memo, type ReactNode, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
-import { SCROLL_PARENT_ID } from '@/routes/(main)/community/features/const';
+import { SCROLL_PARENT_ID } from '@/routes/(main)/community/features/constants';
 import { useDiscoverStore } from '@/store/discover';
 import { skillSelectors } from '@/store/discover/selectors';
 import { useToolStore } from '@/store/tool';

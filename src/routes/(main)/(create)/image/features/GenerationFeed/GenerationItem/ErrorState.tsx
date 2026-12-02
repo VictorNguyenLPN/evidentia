@@ -10,7 +10,7 @@ import { AsyncTaskErrorType } from '@/types/asyncTask';
 import { getRuntimeErrorMessage } from '@/utils/locale/runtimeErrorMessage';
 
 import { ActionButtons } from './ActionButtons';
-import { styles } from './styles';
+import { styles } from './style';
 import { type ErrorStateProps } from './types';
 import { getThumbnailMaxWidth } from './utils';
 

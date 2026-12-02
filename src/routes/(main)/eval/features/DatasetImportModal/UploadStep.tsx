@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { densityVars } from '@/styles/densityVars';
 
 import { type DatasetPreset } from '../../config/datasetPresets';
-import { ROLE_COLORS } from './const';
+import { ROLE_COLORS } from './constants';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   // Preset summary panel — a single tonal card describing the chosen format.

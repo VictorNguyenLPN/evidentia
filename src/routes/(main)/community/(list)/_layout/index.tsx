@@ -5,7 +5,7 @@ import { Outlet } from 'react-router';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { RouteSkeletonChromeProvider } from '@/spa/router/routeSkeletonChrome';
 
-import { MAX_WIDTH, SCROLL_PARENT_ID } from '../../features/const';
+import { MAX_WIDTH, SCROLL_PARENT_ID } from '../../features/constants';
 import Footer from './Footer';
 import Header from './Header';
 import { styles } from './style';

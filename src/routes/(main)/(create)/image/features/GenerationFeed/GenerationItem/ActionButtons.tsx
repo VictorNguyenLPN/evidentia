@@ -6,7 +6,7 @@ import { Dices, Download, Share2, Trash2 } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { styles } from './styles';
+import { styles } from './style';
 import { type ActionButtonsProps } from './types';
 
 const actionIconProps: Partial<Omit<ActionIconProps, 'size' | 'ref' | 'icon'>> = {

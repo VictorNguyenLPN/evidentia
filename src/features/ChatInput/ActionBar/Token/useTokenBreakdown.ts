@@ -23,7 +23,7 @@ import { aiModelSelectors, aiProviderSelectors } from '@/store/aiInfra/selectors
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { useToolStore } from '@/store/tool';
-import { pluginHelpers } from '@/store/tool/helpers';
+import { pluginHelpers } from '@/store/tool/utils';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
 

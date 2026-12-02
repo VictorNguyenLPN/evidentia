@@ -1,6 +1,6 @@
 import { useChatStore } from '@/store/chat';
 import { threadSelectors } from '@/store/chat/selectors';
-import { getForwardableMessages } from '@/store/chat/slices/forward/helpers';
+import { getForwardableMessages } from '@/store/chat/slices/forward/utils';
 
 import { type State } from '../../initialState';
 import { indexDisplayMessages } from '../data/messageIndex';

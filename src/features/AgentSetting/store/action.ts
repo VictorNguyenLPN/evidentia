@@ -12,7 +12,7 @@ import { type StateCreator } from 'zustand/vanilla';
 
 import { analyticsClient } from '@/libs/analytics/client';
 import { chatService } from '@/services/chat';
-import { globalHelpers } from '@/store/global/helpers';
+import { globalHelpers } from '@/store/global/utils';
 import { useUserStore } from '@/store/user';
 import { systemAgentSelectors } from '@/store/user/slices/settings/selectors';
 import { type LobeAgentChatConfig, type LobeAgentConfig } from '@/types/agent';

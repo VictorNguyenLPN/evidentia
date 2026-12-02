@@ -576,7 +576,7 @@
   "src/routes/(main)/(create)/image/features/ConfigPanel/components/ImageUpload.tsx",
   "src/routes/(main)/(create)/image/features/ConfigPanel/style.ts",
   "src/routes/(main)/(create)/image/features/GenerationFeed/BatchItem.tsx",
-  "src/routes/(main)/(create)/image/features/GenerationFeed/GenerationItem/styles.ts",
+  "src/routes/(main)/(create)/image/features/GenerationFeed/GenerationItem/style.ts",
   "src/routes/(main)/(create)/image/features/GenerationFeed/ReferenceImages.tsx",
   "src/routes/(main)/(create)/video/features/GenerationFeed/BatchItem.tsx",
   "src/routes/(main)/(create)/video/features/GenerationFeed/EditSourceLink.tsx",

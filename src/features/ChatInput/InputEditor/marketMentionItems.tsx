@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 
 import Avatar from '@/components/Avatar';
 import { discoverService } from '@/services/discover';
-import { globalHelpers } from '@/store/global/helpers';
+import { globalHelpers } from '@/store/global/utils';
 import type { DiscoverAssistantItem, DiscoverSkillItem } from '@/types/discover';
 
 import { marketAgentMentionId, type MarketInstallVisibility } from './marketMention';

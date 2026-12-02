@@ -21,7 +21,6 @@ import { resolveAssigneeUserId } from './assignee';
 import { registerCheckpointCommands } from './checkpoint';
 import { registerDepCommands } from './dep';
 import { registerDocCommands } from './doc';
-import { briefIcon, priorityLabel, statusBadge } from './helpers';
 import {
   collectLabels,
   expandLabelRefs,
@@ -35,6 +34,7 @@ import { type TaskOriginInput, toCreateOrigin } from './origin';
 import { registerReviewCommands } from './review';
 import { registerTopicCommands } from './topic';
 import { resolveAppUrl, resolveAppUrlBuilder, taskPath } from './url';
+import { briefIcon, priorityLabel, statusBadge } from './utils';
 import {
   describeVisibilityError,
   parseVisibility,

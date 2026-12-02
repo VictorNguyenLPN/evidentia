@@ -7,7 +7,7 @@ import { type Generation, type GenerationBatch } from '@/types/generation';
 import zhCNError from '../../../../../../../../locales/zh-CN/error.json';
 import { ErrorState } from './ErrorState';
 
-vi.mock('./styles', () => ({
+vi.mock('./style', () => ({
   styles: {
     generationActionButton: 'generation-actions',
     placeholderContainer: 'placeholder-container',

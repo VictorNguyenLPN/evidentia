@@ -6,7 +6,7 @@ import { useLocation } from 'react-router';
 
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useQuery } from '@/hooks/useQuery';
-import { SCROLL_PARENT_ID } from '@/routes/(main)/community/features/const';
+import { SCROLL_PARENT_ID } from '@/routes/(main)/community/features/constants';
 import { type DiscoverTab } from '@/types/discover';
 
 const SCROLL_CONTAINER_ID = 'lobe-mobile-scroll-container';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isRemoteLocalFile } from './helpers';
+import { isRemoteLocalFile } from './utils';
 
 describe('isRemoteLocalFile', () => {
   const file = { filePath: '/work/index.html', workingDirectory: '/work' };

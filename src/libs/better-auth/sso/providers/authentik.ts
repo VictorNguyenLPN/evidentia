@@ -1,7 +1,7 @@
 import { authEnv } from '@/envs/auth';
 
-import { buildOidcConfig } from '../helpers';
 import { type GenericProviderDefinition } from '../types';
+import { buildOidcConfig } from '../utils';
 
 const provider: GenericProviderDefinition<{
   AUTH_AUTHENTIK_ID: string;

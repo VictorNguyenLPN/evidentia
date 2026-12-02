@@ -11,7 +11,7 @@ import { useAiInfraStore } from '@/store/aiInfra';
 import { useChatStore } from '../../../../store';
 import { messageMapKey } from '../../../../utils/messageMapKey';
 import { TEST_CONTENT, TEST_IDS } from './fixtures';
-import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from './helpers';
+import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from './utils';
 
 const mode = vi.hoisted(() => ({ value: 'steer' as 'queue' | 'steer' }));
 vi.mock('../lifecycle/followUpMode', () => ({ getFollowUpMode: () => mode.value }));

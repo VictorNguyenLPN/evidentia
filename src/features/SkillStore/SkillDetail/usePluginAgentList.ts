@@ -4,7 +4,7 @@ import { useDiscoverStore } from '@/store/discover';
 import { marketSelectors } from '@/store/discover/selectors';
 import { pluginAgentsParams } from '@/store/discover/slices/market/action';
 import { pluginAgentsQueryKey } from '@/store/discover/slices/market/projection';
-import { globalHelpers } from '@/store/global/helpers';
+import { globalHelpers } from '@/store/global/utils';
 import { type DiscoverAssistantItem } from '@/types/discover';
 
 const pageKey = (pluginId: string, page: number) =>

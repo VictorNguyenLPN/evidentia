@@ -7,8 +7,8 @@ import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { topicMapKey } from '@/store/chat/utils/topicMapKey';
 
-import { createLocalFileScopeKey, createLocalFileTabId } from './helpers';
 import { PortalViewType } from './initialState';
+import { createLocalFileScopeKey, createLocalFileTabId } from './utils';
 
 const dashboardFlag = vi.hoisted(() => ({ enabled: true }));
 vi.mock('@/store/serverConfig', async (importOriginal) => ({

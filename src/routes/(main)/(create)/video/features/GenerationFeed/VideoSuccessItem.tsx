@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ActionButtons } from '@/routes/(main)/(create)/image/features/GenerationFeed/GenerationItem/ActionButtons';
-import { styles } from '@/routes/(main)/(create)/image/features/GenerationFeed/GenerationItem/styles';
+import { styles } from '@/routes/(main)/(create)/image/features/GenerationFeed/GenerationItem/style';
 import type { Generation, VideoGenerationAsset } from '@/types/generation';
 
 const editingStyles = createStaticStyles(({ css, cssVar }) => ({

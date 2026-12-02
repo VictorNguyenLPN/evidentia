@@ -6,7 +6,7 @@ import { memo } from 'react';
 import ImageItem from '@/components/ImageItem';
 
 import { ActionButtons } from './ActionButtons';
-import { styles } from './styles';
+import { styles } from './style';
 import { type SuccessStateProps } from './types';
 import { getThumbnailMaxWidth } from './utils';
 

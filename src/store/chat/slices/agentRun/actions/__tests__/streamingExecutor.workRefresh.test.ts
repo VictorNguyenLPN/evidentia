@@ -10,7 +10,7 @@ import { useAiInfraStore } from '@/store/aiInfra';
 import { useChatStore } from '../../../../store';
 import { messageMapKey } from '../../../../utils/messageMapKey';
 import { TEST_CONTENT, TEST_IDS } from './fixtures';
-import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from './helpers';
+import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from './utils';
 
 vi.mock('@/utils/localStorage', () => {
   class AsyncLocalStorage<State> {

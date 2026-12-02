@@ -11,7 +11,7 @@ import { memo } from 'react';
 
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 
-import { SCROLL_PARENT_ID } from '../features/const';
+import { SCROLL_PARENT_ID } from '../features/constants';
 
 const SCROLL_CONTAINER_ID = 'lobe-mobile-scroll-container';
 

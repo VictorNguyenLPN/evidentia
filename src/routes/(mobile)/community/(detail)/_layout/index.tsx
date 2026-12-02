@@ -2,7 +2,7 @@ import { Outlet } from 'react-router';
 
 import MobileContentLayout from '@/components/server/MobileNavLayout';
 import Footer from '@/features/Setting/Footer';
-import { SCROLL_PARENT_ID } from '@/routes/(main)/community/features/const';
+import { SCROLL_PARENT_ID } from '@/routes/(main)/community/features/constants';
 import { RouteSkeletonChromeProvider } from '@/spa/router/routeSkeletonChrome';
 
 import Header from './Header';

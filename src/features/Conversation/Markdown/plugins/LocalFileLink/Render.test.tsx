@@ -8,7 +8,7 @@ import type { ComponentType } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { useChatStore } from '@/store/chat';
-import { createLocalFileTabId } from '@/store/chat/slices/portal/helpers';
+import { createLocalFileTabId } from '@/store/chat/slices/portal/utils';
 import { useDeviceStore } from '@/store/device';
 import { DEVICE_LIST_KEY } from '@/store/device/projection';
 

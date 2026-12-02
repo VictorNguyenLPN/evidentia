@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { type ChatStoreState } from '@/store/chat';
 import { topicMapKey } from '@/store/chat/utils/topicMapKey';
 
-import { createLocalFileScopeKey, createLocalFileTabId } from './helpers';
 import { PortalViewType } from './initialState';
 import { chatPortalSelectors } from './selectors';
+import { createLocalFileScopeKey, createLocalFileTabId } from './utils';
 
 const localFileTabId = ({
   deviceId,

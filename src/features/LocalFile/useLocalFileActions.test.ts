@@ -5,7 +5,7 @@ import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { useChatStore } from '@/store/chat';
-import { createLocalFileTabId } from '@/store/chat/slices/portal/helpers';
+import { createLocalFileTabId } from '@/store/chat/slices/portal/utils';
 
 import { useLocalFileActions } from './useLocalFileActions';
 

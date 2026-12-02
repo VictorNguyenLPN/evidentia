@@ -4,14 +4,14 @@ import { type PortalArtifact } from '@/types/artifact';
 
 import { dbMessageSelectors } from '../message/selectors';
 import { topicSelectors } from '../topic/selectors';
+import { type OpenLocalFileEntry, type PortalFile, type PortalViewData } from './initialState';
+import { PortalViewType } from './initialState';
 import {
   createLocalFileScopeKey,
   createSandboxLocalFileScopeKey,
   getLocalFileTabId,
   isRemoteLocalFile,
-} from './helpers';
-import { type OpenLocalFileEntry, type PortalFile, type PortalViewData } from './initialState';
-import { PortalViewType } from './initialState';
+} from './utils';
 
 // ============== Core Stack Selectors ==============
 

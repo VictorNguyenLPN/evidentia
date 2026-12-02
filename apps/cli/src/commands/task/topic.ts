@@ -5,7 +5,7 @@ import { getTrpcClient } from '../../api/client';
 import { confirm, outputJson, printTable, timeAgo, truncate } from '../../utils/format';
 import { log } from '../../utils/logger';
 import { resolveUrlBuilder, resourcePath, withUrls } from '../resourceUrl';
-import { statusBadge } from './helpers';
+import { statusBadge } from './utils';
 
 export function registerTopicCommands(task: Command) {
   // ── topic ──────────────────────────────────────────────

@@ -10,7 +10,7 @@ import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useAgentGroupStore } from '@/store/agentGroup';
 import { agentGroupSelectors } from '@/store/agentGroup/selectors';
-import { StyleSheet } from '@/utils/styles';
+import { StyleSheet } from '@/utils/style';
 
 import GroupBreadcrumb from './GroupBreadcrumb';
 import PermissionForm from './PermissionForm';

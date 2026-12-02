@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { discoverService } from '@/services/discover';
 import { mcpService } from '@/services/mcp';
-import { globalHelpers } from '@/store/global/helpers';
+import { globalHelpers } from '@/store/global/utils';
 import { type CheckMcpInstallResult } from '@/types/plugins';
 import { MCPInstallStep } from '@/types/plugins';
 import type * as PlatformModule from '@/utils/platform';
@@ -80,7 +80,7 @@ const bootstrapToolStoreWithDesktop = async (isDesktopEnv: boolean) => {
 
   const storeModule = await import('@/store/tool');
   const discoverModule = await import('@/services/discover');
-  const helpersModule = await import('@/store/global/helpers');
+  const helpersModule = await import('@/store/global/utils');
 
   const cleanup = () => {
     vi.resetModules();

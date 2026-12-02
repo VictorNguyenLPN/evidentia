@@ -4,7 +4,7 @@ import { memoryAdapter } from 'better-auth/adapters/memory';
 import { genericOAuth } from 'better-auth/plugins';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { buildOidcConfig } from './helpers';
+import { buildOidcConfig } from './utils';
 
 const BASE_URL = 'http://localhost:3000';
 const PROVIDER_ID = 'custom-oauth';

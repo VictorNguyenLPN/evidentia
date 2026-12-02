@@ -26,7 +26,7 @@ import {
 import { localFileService } from '@/services/electron/localFileService';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
-import { createLocalFileTabId } from '@/store/chat/slices/portal/helpers';
+import { createLocalFileTabId } from '@/store/chat/slices/portal/utils';
 import { useLocalFilePreview, useLocalFilePreviewStore } from '@/store/localFilePreview';
 import { densityVars } from '@/styles/densityVars';
 import {

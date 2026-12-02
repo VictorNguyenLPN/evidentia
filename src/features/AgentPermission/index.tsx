@@ -11,7 +11,7 @@ import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
-import { StyleSheet } from '@/utils/styles';
+import { StyleSheet } from '@/utils/style';
 
 import PermissionForm from './PermissionForm';
 

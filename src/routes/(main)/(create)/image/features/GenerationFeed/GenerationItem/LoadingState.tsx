@@ -7,7 +7,7 @@ import { AsyncTaskStatus } from '@/types/asyncTask';
 
 import { ActionButtons } from './ActionButtons';
 import { ElapsedTime } from './ElapsedTime';
-import { styles } from './styles';
+import { styles } from './style';
 import { type LoadingStateProps } from './types';
 import { getThumbnailMaxWidth } from './utils';
 

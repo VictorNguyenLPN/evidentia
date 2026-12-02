@@ -18,7 +18,7 @@ import FileIcon from '@/components/FileIcon';
 import { localFileService } from '@/services/electron/localFileService';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
-import { getLocalFileTabId, isRemoteLocalFile } from '@/store/chat/slices/portal/helpers';
+import { getLocalFileTabId, isRemoteLocalFile } from '@/store/chat/slices/portal/utils';
 
 const SKILL_PATH_RE = /\/\.(?:agents|claude)\/skills\/([^/]+)\/SKILL\.md$/;
 

@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createLocalFileScopeKey, createLocalFileTabId } from '@/store/chat/slices/portal/helpers';
+import { createLocalFileScopeKey, createLocalFileTabId } from '@/store/chat/slices/portal/utils';
 import { topicMapKey } from '@/store/chat/utils/topicMapKey';
 
 import Body from './Body';
