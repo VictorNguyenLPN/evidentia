@@ -2,10 +2,7 @@
 import type { RouteObject } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import {
-  agentChatDesktopRouteMeta,
-  agentRouteMeta,
-} from '@/routes/(main)/agent/features/routeMeta';
+import { agentChatDesktopRouteMeta, agentRouteMeta } from '@/features/AgentChat/routeMeta';
 
 import { agentChatTopicListLoader } from './agentChatTopicListLoader';
 import { desktopRoutes } from './desktopRouter.config';

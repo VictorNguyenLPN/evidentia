@@ -1,8 +1,5 @@
 import type { RouteObject } from 'react-router';
 
-import { agentDocumentRouteMeta } from '@/features/AgentDocumentPage/routeMeta';
-import { goalDetailRouteMeta } from '@/features/AgentGoals/routeMeta';
-import { taskRouteMeta } from '@/features/AgentTasks/routeMeta';
 import {
   agentAutomationsRouteMeta,
   agentChannelDetailRouteMeta,
@@ -27,7 +24,10 @@ import {
   agentToolsRouteMeta,
   agentWebhookRouteMeta,
   topicsRouteMeta,
-} from '@/routes/(main)/agent/features/routeMeta';
+} from '@/features/AgentChat/routeMeta';
+import { agentDocumentRouteMeta } from '@/features/AgentDocumentPage/routeMeta';
+import { goalDetailRouteMeta } from '@/features/AgentGoals/routeMeta';
+import { taskRouteMeta } from '@/features/AgentTasks/routeMeta';
 import { agentDocumentListLoader } from '@/spa/router/agentDocumentListLoader';
 import { agentUsageLoader } from '@/spa/router/agentUsageLoader';
 import { channelDataLoader } from '@/spa/router/channelDataLoader';

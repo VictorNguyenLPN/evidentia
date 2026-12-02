@@ -1,6 +1,6 @@
+import PortalPanel from '@/features/AgentChat/Portal/features/PortalPanel';
 import ConversationArea from '@/features/GroupChat/Conversation/ConversationArea';
 import TelemetryNotification from '@/features/GroupChat/TelemetryNotification';
-import PortalPanel from '@/routes/(main)/agent/features/Portal/features/PortalPanel';
 
 import { MobileGroupTopics } from './Topics';
 

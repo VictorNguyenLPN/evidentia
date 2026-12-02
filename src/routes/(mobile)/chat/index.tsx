@@ -2,11 +2,11 @@
 
 import { memo } from 'react';
 
+import ChatHydration from '@/features/AgentChat/Conversation/ChatHydration';
+import ConversationArea from '@/features/AgentChat/Conversation/ConversationArea';
+import PortalPanel from '@/features/AgentChat/Portal/features/PortalPanel';
+import TelemetryNotification from '@/features/AgentChat/TelemetryNotification';
 import Topic from '@/features/MobileChat/Topic';
-import ChatHydration from '@/routes/(main)/agent/features/Conversation/ChatHydration';
-import ConversationArea from '@/routes/(main)/agent/features/Conversation/ConversationArea';
-import PortalPanel from '@/routes/(main)/agent/features/Portal/features/PortalPanel';
-import TelemetryNotification from '@/routes/(main)/agent/features/TelemetryNotification';
 
 const MobileChatPage = memo(() => {
   return (

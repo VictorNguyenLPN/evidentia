@@ -33,7 +33,7 @@ vi.mock('@/features/Conversation', async () => {
   };
 });
 
-vi.mock('@/routes/(main)/agent/features/Conversation/HeterogeneousChatInput', () => ({
+vi.mock('@/features/AgentChat/Conversation/HeterogeneousChatInput', () => ({
   default: () => <div data-testid="hetero-input" />,
 }));
 
