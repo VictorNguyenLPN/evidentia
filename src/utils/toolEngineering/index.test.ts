@@ -291,7 +291,7 @@ vi.mock('@/store/user/selectors', () => ({
 
 let mockUseApplicationBuiltinSearchTool = true;
 
-vi.mock('@/helpers/getSearchConfig', () => ({
+vi.mock('@/utils/getSearchConfig', () => ({
   getSearchConfig: () => ({
     get useApplicationBuiltinSearchTool() {
       return mockUseApplicationBuiltinSearchTool;

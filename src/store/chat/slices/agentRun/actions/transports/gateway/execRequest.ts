@@ -12,16 +12,6 @@ import type {
 import { resolveAgentAgencyConfig } from '@lobechat/types';
 
 import { isDesktop } from '@/const/version';
-import {
-  ensureAgentManagementAccess,
-  getRuntimeCanManageAgent,
-} from '@/helpers/agentManagementAccess';
-import {
-  applyTopicDeviceBinding,
-  getTopicBoundDeviceId,
-  resolveExecutionTarget,
-  resolveWorkspaceScoped,
-} from '@/helpers/executionTarget';
 import type { QueuedFollowUpRequest } from '@/services/aiAgent';
 import { gatewayConnectionService } from '@/services/electron/gatewayConnection';
 import { getAgentStoreState } from '@/store/agent';
@@ -31,6 +21,16 @@ import type { ChatStore } from '@/store/chat/store';
 import { getElectronStoreState } from '@/store/electron';
 import { useUserStore } from '@/store/user';
 import { toolInterventionSelectors, userProfileSelectors } from '@/store/user/selectors';
+import {
+  ensureAgentManagementAccess,
+  getRuntimeCanManageAgent,
+} from '@/utils/agentManagementAccess';
+import {
+  applyTopicDeviceBinding,
+  getTopicBoundDeviceId,
+  resolveExecutionTarget,
+  resolveWorkspaceScoped,
+} from '@/utils/executionTarget';
 
 import { resolveNewThreadIntent } from '../../dispatch/newThreadIntent';
 

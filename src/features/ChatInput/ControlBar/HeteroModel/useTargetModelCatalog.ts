@@ -2,14 +2,14 @@ import type { ListHeterogeneousAgentModelsParams } from '@lobechat/types';
 import { useMemo } from 'react';
 
 import { isDesktop } from '@/const/version';
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
-import { resolveExecutionTarget } from '@/helpers/executionTarget';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { deviceSelectors, useDeviceStore } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
+import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
+import { resolveExecutionTarget } from '@/utils/executionTarget';
 
 import { useTopicId } from '../../hooks/useTopicId';
 import { groupAntigravityModels } from './antigravityModels';

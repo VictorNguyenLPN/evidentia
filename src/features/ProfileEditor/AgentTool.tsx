@@ -41,10 +41,6 @@ import ToolItem from '@/features/ChatInput/ActionBar/Tools/ToolItem';
 import ToolItemDetailPopover from '@/features/ChatInput/ActionBar/Tools/ToolItemDetailPopover';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import { createSkillStoreModal } from '@/features/SkillStore';
-import {
-  getConnectedConnectorIds,
-  getConnectorIdentifiers,
-} from '@/helpers/toolEngineering/connectorActivation';
 import { useFetchInstalledPlugins } from '@/hooks/useFetchInstalledPlugins';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
@@ -64,6 +60,10 @@ import {
 } from '@/store/tool/slices/builtin/projection';
 import type { LobeToolMetaWithAvailability } from '@/store/tool/slices/builtin/selectors';
 import { connectorSelectors } from '@/store/tool/slices/connector';
+import {
+  getConnectedConnectorIds,
+  getConnectorIdentifiers,
+} from '@/utils/toolEngineering/connectorActivation';
 
 import { type ItemDetail } from './ItemDetailPanel';
 import PluginTag from './PluginTag';

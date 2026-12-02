@@ -1,10 +1,10 @@
 import { act } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import * as toolEngineering from '@/helpers/toolEngineering';
 import * as agentConfigResolver from '@/services/chat/mecha/agentConfigResolver';
 import { useAgentStore } from '@/store/agent';
 import { useToolStore } from '@/store/tool';
+import * as toolEngineering from '@/utils/toolEngineering';
 
 import { useChatStore } from '../../../../store';
 import {

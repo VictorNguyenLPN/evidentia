@@ -23,16 +23,16 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
+import { usePermission } from '@/hooks/usePermission';
+import { refreshScopedCreds, useCredsForContext, usePersonalCreds } from '@/hooks/useScopedCreds';
+import { deleteClaudeCodeToken, saveClaudeCodeToken } from '@/services/claudeCodeToken';
+import { densityVars } from '@/styles/densityVars';
 import {
   canRemoveClaudeCodeToken,
   CLAUDE_CODE_TOKEN_CRED_KEY,
   type ClaudeCodeTokenStatus,
   resolveClaudeCodeTokenStatus,
-} from '@/helpers/claudeCodeTokenCred';
-import { usePermission } from '@/hooks/usePermission';
-import { refreshScopedCreds, useCredsForContext, usePersonalCreds } from '@/hooks/useScopedCreds';
-import { deleteClaudeCodeToken, saveClaudeCodeToken } from '@/services/claudeCodeToken';
-import { densityVars } from '@/styles/densityVars';
+} from '@/utils/claudeCodeTokenCred';
 
 const styles = createStaticStyles(({ css }) => ({
   card: css`

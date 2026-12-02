@@ -4,16 +4,16 @@ import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 
 import {
-  isDeviceCapablePlan,
-  isDeviceLockedPlan,
-  resolveExecutionPlan,
-  resolveToolMode,
-} from '@/helpers/executionTarget';
-import {
   findWakeableManagedDevices,
   wakeManagedDevice,
 } from '@/server/services/deviceGateway/managedDeviceWake';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
+import {
+  isDeviceCapablePlan,
+  isDeviceLockedPlan,
+  resolveExecutionPlan,
+  resolveToolMode,
+} from '@/utils/executionTarget';
 
 import { shareGateGrantsCloudSandbox } from '../../shareGate';
 import type { ExecRunContext } from '../../types';

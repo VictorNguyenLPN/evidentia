@@ -1,11 +1,11 @@
 import { isDesktop } from '@lobechat/const';
 import type { LobeAgentAgencyConfig } from '@lobechat/types';
 
-import { resolveExecutionTarget } from '@/helpers/executionTarget';
-import { useIsGatewayModeEnabled } from '@/helpers/gatewayMode';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
+import { resolveExecutionTarget } from '@/utils/executionTarget';
+import { useIsGatewayModeEnabled } from '@/utils/gatewayMode';
 
 import { useTopicId } from '../hooks/useTopicId';
 

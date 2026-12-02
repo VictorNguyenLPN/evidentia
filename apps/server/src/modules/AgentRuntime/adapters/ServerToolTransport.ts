@@ -25,7 +25,6 @@ import { RequestTrigger } from '@lobechat/types';
 
 import { AgentModel } from '@/database/models/agent';
 import { AgentOperationModel } from '@/database/models/agentOperation';
-import { isDeviceCapablePlan, isLocalSandboxEnabled } from '@/helpers/executionTarget';
 import {
   controlDeferredToolResult,
   loadDurableToolResultHooks,
@@ -37,6 +36,7 @@ import {
   logDeviceToolAudit,
 } from '@/server/services/aiAgent/deviceToolAudit';
 import { resolveRunWorkAccessScope } from '@/server/services/workRegistration';
+import { isDeviceCapablePlan, isLocalSandboxEnabled } from '@/utils/executionTarget';
 
 import { parkAsyncShell } from '../asyncShellPark';
 import type { RuntimeExecutorContext } from '../context';

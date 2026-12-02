@@ -29,8 +29,6 @@ import {
   type WorkingModel,
 } from '@lobechat/types';
 
-import { applyToolNameMaxLength } from '@/helpers/applyToolNameMaxLength';
-import { isToolAvailableInCurrentEnv } from '@/helpers/toolAvailability';
 import { getRunConnectors } from '@/services/runConnectors';
 import { getAgentStoreState } from '@/store/agent';
 import {
@@ -55,6 +53,8 @@ import {
 } from '@/store/tool/slices/connector';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
+import { applyToolNameMaxLength } from '@/utils/applyToolNameMaxLength';
+import { isToolAvailableInCurrentEnv } from '@/utils/toolAvailability';
 
 import { getSearchConfig } from '../getSearchConfig';
 import { isCanUseFC } from '../isCanUseFC';

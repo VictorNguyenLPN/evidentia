@@ -71,7 +71,7 @@ vi.mock('@/hooks/useEffectiveAgencyConfig', () => ({
       : { ...mocks.agency, ...mocks.activeTopicAgency },
 }));
 
-vi.mock('@/helpers/gatewayMode', () => ({
+vi.mock('@/utils/gatewayMode', () => ({
   useIsGatewayModeEnabled: () => false,
 }));
 

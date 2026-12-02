@@ -31,7 +31,6 @@ import { type CallReportRequest } from '@lobehub/market-types';
 import { type ReadResourceResult } from '@modelcontextprotocol/client';
 import { omit } from 'es-toolkit/compat';
 
-import { runsOnAnotherDevice } from '@/helpers/mcpDeviceBinding';
 import { type MCPToolCallResult } from '@/libs/mcp';
 import {
   resolveLocalConnectorHttpParams,
@@ -43,6 +42,7 @@ import { toolsClient } from '@/libs/trpc/client';
 import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { getServerConfigStoreState } from '@/store/serverConfig/store';
 import { ensureElectronIpc } from '@/utils/electron/ipc';
+import { runsOnAnotherDevice } from '@/utils/mcpDeviceBinding';
 
 import { resolveRunConnector } from './connectorRun';
 import { discoverService } from './discover';

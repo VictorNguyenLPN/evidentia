@@ -1,7 +1,7 @@
 import { type LobeTool, type Meta, type ToolManifest } from '@lobechat/types';
 
-import { isInstalledPluginAvailableInCurrentEnv } from '@/helpers/toolAvailability';
 import { type InstallPluginMeta, type LobeToolCustomPlugin } from '@/types/tool/plugin';
+import { isInstalledPluginAvailableInCurrentEnv } from '@/utils/toolAvailability';
 
 import { type ToolStoreState } from '../../initialState';
 import { connectorSelectors } from '../connector/selectors';

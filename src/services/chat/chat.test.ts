@@ -9,8 +9,6 @@ import { type EnabledAiModel, ModelProvider } from 'model-bank';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DEFAULT_AGENT_CONFIG } from '@/const/settings';
-import { isCanUseFC } from '@/helpers/isCanUseFC';
-import * as toolEngineeringModule from '@/helpers/toolEngineering';
 import { agentDocumentService } from '@/services/agentDocument';
 import { oneShotRelay } from '@/services/llmRelay';
 import { useAgentStore } from '@/store/agent';
@@ -20,6 +18,8 @@ import { useChatStore } from '@/store/chat';
 import { useToolStore } from '@/store/tool';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
+import { isCanUseFC } from '@/utils/isCanUseFC';
+import * as toolEngineeringModule from '@/utils/toolEngineering';
 
 import * as chatHelper from './helper';
 import { chatService } from './index';
@@ -172,7 +172,7 @@ vi.mock('../_auth', () => ({
 }));
 
 // Mock isCanUseFC to control function calling behavior in tests
-vi.mock('@/helpers/isCanUseFC', () => ({
+vi.mock('@/utils/isCanUseFC', () => ({
   isCanUseFC: vi.fn(() => true), // Default to true, tests can override
 }));
 

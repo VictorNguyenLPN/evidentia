@@ -7,8 +7,6 @@ import { useTranslation } from 'react-i18next';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useCommitWorkingDirectory } from '@/features/ChatInput/ControlBar/useCommitWorkingDirectory';
 import { openPickWorkingDirModal, type PickedWorkingDir } from '@/features/WorkingDirectory';
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
-import { getWorkingDirectoryPathString } from '@/helpers/workingDirectoryPath';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useQueryRoute } from '@/hooks/useQueryRoute';
@@ -18,6 +16,8 @@ import { agentSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
 import { deviceSelectors, useDeviceStore } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
+import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
+import { getWorkingDirectoryPathString } from '@/utils/workingDirectoryPath';
 
 import { buildPrefixedAgentRoutePath, parseAgentPathname } from '../utils/agentPathname';
 

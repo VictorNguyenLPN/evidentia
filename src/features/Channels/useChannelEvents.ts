@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 
-import { canUseGatewayProtocolV2 } from '@/helpers/gatewayProtocol';
 import type { ChannelViewParams } from '@/services/channel';
 import { channelActions } from '@/store/channel';
 import {
@@ -9,6 +8,7 @@ import {
   markGatewayMuxUnavailable,
 } from '@/store/chat/slices/agentRun/actions/transports/gateway/muxRegistry';
 import { useServerConfigStore } from '@/store/serverConfig';
+import { canUseGatewayProtocolV2 } from '@/utils/gatewayProtocol';
 
 /**
  * One gateway event reaches every mounted subscriber (sidebar, main conversation, thread

@@ -15,11 +15,11 @@ import { createElement, useEffect } from 'react';
 import { SWRConfig, useSWRConfig } from 'swr';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { isInstalledPluginAvailableInCurrentEnv } from '@/helpers/toolAvailability';
 import { cacheScope, REPLICA_INDEX_KEY } from '@/libs/replica';
 import { broadcastCacheScope, resetCacheScopeBroadcast } from '@/libs/replica/cacheScopeEvents';
 import { setScopedMutate } from '@/libs/swr/mutate';
 import { pluginService } from '@/services/plugin';
+import { isInstalledPluginAvailableInCurrentEnv } from '@/utils/toolAvailability';
 
 import { toolSelectors } from '../../selectors';
 import { useToolStore } from '../../store';

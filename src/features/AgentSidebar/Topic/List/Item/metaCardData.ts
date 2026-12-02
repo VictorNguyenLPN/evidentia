@@ -23,7 +23,7 @@ import {
   getConfigRepoType,
   getWorkingDirectoryName,
   isWorktreeCheckout,
-} from '@/helpers/workingDirectoryPath';
+} from '@/utils/workingDirectoryPath';
 
 export type PullRequestState = 'open' | 'merged' | 'closed';
 

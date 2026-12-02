@@ -8,11 +8,11 @@ import {
   shouldConnectViaDevice,
 } from '@lobechat/utils/mcpEndpoint';
 
-import { isInstalledPluginAvailableInCurrentEnv } from '@/helpers/toolAvailability';
 import type { RunConnectorRow } from '@/services/runConnectors';
 import { getServerConfigStoreState } from '@/store/serverConfig/store';
 import { connectorSelectors } from '@/store/tool/slices/connector/selectors';
 import type { ToolStore } from '@/store/tool/store';
+import { isInstalledPluginAvailableInCurrentEnv } from '@/utils/toolAvailability';
 
 export interface AppEntrypoint extends McpAppThreadEntry {
   /** Name of the account it opens as, on a connector holding several. */

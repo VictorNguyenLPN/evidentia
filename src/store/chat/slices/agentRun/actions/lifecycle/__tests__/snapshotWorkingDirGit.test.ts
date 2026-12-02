@@ -46,7 +46,7 @@ vi.mock('@/store/electron', () => ({
   }),
 }));
 
-vi.mock('@/helpers/agentWorkingDirectory', () => ({
+vi.mock('@/utils/agentWorkingDirectory', () => ({
   resolveTargetDeviceId: () => env.targetDeviceId,
 }));
 

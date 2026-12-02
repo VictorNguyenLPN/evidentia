@@ -88,7 +88,7 @@ vi.mock('@/store/electron', () => ({
     selector({ gatewayDeviceInfo: { deviceId: 'device-1' } }),
 }));
 
-vi.mock('@/helpers/agentWorkingDirectory', () => ({
+vi.mock('@/utils/agentWorkingDirectory', () => ({
   resolveTargetDeviceId: () => 'device-1',
 }));
 
@@ -129,7 +129,7 @@ vi.mock('@/features/ChatInput/ControlBar/useCommitWorkingDirectory', () => ({
   }),
 }));
 
-vi.mock('@/helpers/executionTarget', () => ({
+vi.mock('@/utils/executionTarget', () => ({
   resolveExecutionTarget: () => 'device',
 }));
 

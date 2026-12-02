@@ -1,5 +1,5 @@
-import { CLAUDE_CODE_TOKEN_CRED_KEY } from '@/helpers/claudeCodeTokenCred';
 import { lambdaClient } from '@/libs/trpc/client';
+import { CLAUDE_CODE_TOKEN_CRED_KEY } from '@/utils/claudeCodeTokenCred';
 
 interface SaveClaudeCodeTokenParams {
   inWorkspace: boolean;

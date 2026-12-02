@@ -2,13 +2,13 @@ import type { FocusEvent, PointerEvent } from 'react';
 import { useEffect, useMemo } from 'react';
 
 import { hasReadingPositionSnapshot } from '@/features/Conversation/ChatList/utils/scrollSnapshotStore';
-import { isProjectedConversationRead } from '@/helpers/conversationMessageRead';
 import { fetchTopicPreviews, hasRecentTopicPreviewAttempt } from '@/services/message/topicPreview';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { getServerConfigStoreState } from '@/store/serverConfig';
 import { serverConfigSelectors } from '@/store/serverConfig/selectors';
+import { isProjectedConversationRead } from '@/utils/conversationMessageRead';
 
 import {
   canPrefetchTopicFirstPage,

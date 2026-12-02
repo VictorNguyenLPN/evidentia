@@ -3,13 +3,13 @@ import type { DeviceListItem } from '@lobechat/types';
 import { useMemo } from 'react';
 
 import { isCurrentMachineDevice, useCurrentMachine } from '@/features/DeviceManager/devicePicker';
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
-import { resolveExecutionTarget } from '@/helpers/executionTarget';
-import { useIsGatewayModeEnabled } from '@/helpers/gatewayMode';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { canHostTerminal, deviceSelectors, useDeviceStore } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
+import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
+import { resolveExecutionTarget } from '@/utils/executionTarget';
+import { useIsGatewayModeEnabled } from '@/utils/gatewayMode';
 
 import { useChatTerminalStore } from './store';
 import { LOCAL_TARGET, resolveTerminalCwd, resolveTerminalDevice } from './targetOptions';

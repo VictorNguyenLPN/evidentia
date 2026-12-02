@@ -10,12 +10,12 @@ import { useTranslation } from 'react-i18next';
 import DirIcon from '@/features/ChatInput/ControlBar/DirIcon';
 import { formatLockedControlTooltip } from '@/features/ChatInput/utils/lockedControlTooltip';
 import { openAddWorkingDirModal } from '@/features/WorkingDirectory';
+import { deviceService } from '@/services/device';
+import { useDeviceList } from '@/store/device';
 import {
   getWorkingDirectoryName,
   getWorkingDirectoryPathString,
-} from '@/helpers/workingDirectoryPath';
-import { deviceService } from '@/services/device';
-import { useDeviceList } from '@/store/device';
+} from '@/utils/workingDirectoryPath';
 
 import { taskExecutionStyles as styles } from './taskExecutionStyles';
 import TaskPickerOption from './TaskPickerOption';

@@ -9,13 +9,13 @@ import {
   type MessageMapScope,
 } from '@lobechat/types';
 
-import { filterBuiltinSkills } from '@/helpers/skillFilters';
 import { agentSkillService } from '@/services/skill';
 import { getAgentStoreState } from '@/store/agent';
 import { getChatStoreState } from '@/store/chat';
 import { collectSelectedSkillIds } from '@/store/chat/slices/agentRun/actions/entries/commandBus/parseCommands';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { getToolStoreState } from '@/store/tool';
+import { filterBuiltinSkills } from '@/utils/skillFilters';
 
 import { installedImplicitBuiltinSkillIds, legacyDisabledBuiltinSkillsForRun } from '../projection';
 

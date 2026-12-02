@@ -3,7 +3,7 @@ import type { WorkingDirConfig, WorkingDirEntry } from '@lobechat/types';
 import {
   getWorkingDirectoryName,
   getWorkingDirectoryPathString,
-} from '@/helpers/workingDirectoryPath';
+} from '@/utils/workingDirectoryPath';
 
 export interface StaleWorktreeReset {
   /** The entry to commit: the source repo with the worktree override dropped. */

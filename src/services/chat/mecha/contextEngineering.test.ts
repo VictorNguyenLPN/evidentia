@@ -2,12 +2,12 @@ import { AgentBuilderIdentifier } from '@lobechat/builtin-tool-agent-builder';
 import { type UIChatMessage } from '@lobechat/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import * as isCanUseFCModule from '@/helpers/isCanUseFC';
 import { agentService } from '@/services/agent';
 import { agentDocumentService } from '@/services/agentDocument';
 import { useAgentStore } from '@/store/agent';
 import { useChatStore } from '@/store/chat';
 import { useUserStore } from '@/store/user';
+import * as isCanUseFCModule from '@/utils/isCanUseFC';
 
 import * as helpers from '../helper';
 import { contextEngineering } from './contextEngineering';
@@ -36,7 +36,7 @@ vi.hoisted(() => {
 });
 
 // Mock VARIABLE_GENERATORS
-vi.mock('@/helpers/parserPlaceholder', () => ({
+vi.mock('@/utils/parserPlaceholder', () => ({
   HOST_VARIABLE_GENERATORS: {
     username: () => 'TestUser',
     random: () => '12345',

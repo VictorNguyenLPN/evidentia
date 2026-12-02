@@ -1,6 +1,6 @@
 import type { BuiltinSkill } from '@lobechat/types';
 
-import { filterBuiltinSkills } from '@/helpers/skillFilters';
+import { filterBuiltinSkills } from '@/utils/skillFilters';
 
 let loading: Promise<BuiltinSkill[]> | undefined;
 

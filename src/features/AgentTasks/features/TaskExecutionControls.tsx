@@ -4,7 +4,7 @@ import type { TaskExecutionConfig } from '@lobechat/types';
 import { getWorkingDirEffectivePath } from '@lobechat/types';
 import { memo } from 'react';
 
-import { getWorkingDirectoryName } from '@/helpers/workingDirectoryPath';
+import { getWorkingDirectoryName } from '@/utils/workingDirectoryPath';
 
 import TaskDeviceChip from './TaskDeviceChip';
 import TaskRepoChip from './TaskRepoChip';

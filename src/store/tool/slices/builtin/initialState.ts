@@ -2,8 +2,8 @@ import { builtinSkillManifests } from '@lobechat/builtin-skills/manifests';
 import { builtinTools, defaultUninstalledBuiltinTools } from '@lobechat/builtin-tools';
 import { type BuiltinSkillManifest, type LobeBuiltinTool } from '@lobechat/types';
 
-import { filterBuiltinSkills } from '@/helpers/skillFilters';
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
+import { filterBuiltinSkills } from '@/utils/skillFilters';
 
 export interface BuiltinToolState {
   builtinSkills: BuiltinSkillManifest[];

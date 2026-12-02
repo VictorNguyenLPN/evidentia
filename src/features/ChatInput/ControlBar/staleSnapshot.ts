@@ -1,6 +1,6 @@
 import type { WorkingDirGitState } from '@lobechat/types';
 
-import { getWorkingDirectoryName, isWorktreeCheckout } from '@/helpers/workingDirectoryPath';
+import { getWorkingDirectoryName, isWorktreeCheckout } from '@/utils/workingDirectoryPath';
 
 export type StaleSnapshotExplanationKey =
   'workingDirectory.staleSnapshot' | 'workingDirectory.staleWorktreeSnapshot';

@@ -17,17 +17,17 @@ import { ChatInput } from '@/features/Conversation';
 import { contextSelectors, useConversationStore } from '@/features/Conversation/store';
 import { useProviderBindingValidation } from '@/features/HeterogeneousAgent/hooks/useProviderBinding';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
+import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
+import { useRemoteAgentDeviceGuard } from '@/hooks/useRemoteAgentDeviceGuard';
+import { useChatStore } from '@/store/chat';
+import { useProjectDirectoryStore } from '@/store/projectWorkingDirectory';
 import {
   isExecutionTargetUnselected,
   isHeterogeneousSandboxExecutionAvailable,
   isProjectDirectoryTargetDecided,
   resolveExecutionTarget,
-} from '@/helpers/executionTarget';
-import { resolveProviderBindingGuard } from '@/helpers/providerBinding';
-import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
-import { useRemoteAgentDeviceGuard } from '@/hooks/useRemoteAgentDeviceGuard';
-import { useChatStore } from '@/store/chat';
-import { useProjectDirectoryStore } from '@/store/projectWorkingDirectory';
+} from '@/utils/executionTarget';
+import { resolveProviderBindingGuard } from '@/utils/providerBinding';
 
 import ApiModeModelBar from './ApiModeModelBar';
 import HeteroPlus from './HeteroPlus';

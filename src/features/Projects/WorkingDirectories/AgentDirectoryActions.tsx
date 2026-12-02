@@ -11,10 +11,10 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useElectronStore } from '@/store/electron';
 import { useProjectDirectories, useProjectDirectoryStore } from '@/store/projectWorkingDirectory';
+import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
 
 import { openBindDirectoryModal } from './BindDirectoryModal';
 

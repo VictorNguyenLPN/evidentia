@@ -16,8 +16,8 @@ import {
   type RuntimeEnvConfig,
 } from '@lobechat/types';
 
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
-import { globalAgentContextManager } from '@/helpers/GlobalAgentContextManager';
+import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
+import { globalAgentContextManager } from '@/utils/GlobalAgentContextManager';
 
 import { type AgentStoreState } from '../initialState';
 import { agentSelectors } from './selectors';

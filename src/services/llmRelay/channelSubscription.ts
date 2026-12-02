@@ -1,13 +1,13 @@
 import type { AgentStreamEvent } from '@lobechat/agent-gateway-client';
 import { AgentStreamClient } from '@lobechat/agent-gateway-client';
 
-import { canUseGatewayProtocolV2 } from '@/helpers/gatewayProtocol';
 import { aiAgentService } from '@/services/aiAgent';
 import {
   getGatewayMux,
   isGatewayMuxUnavailable,
   markGatewayMuxUnavailable,
 } from '@/store/chat/slices/agentRun/actions/transports/gateway/muxRegistry';
+import { canUseGatewayProtocolV2 } from '@/utils/gatewayProtocol';
 
 import { getLlmRelayClientId } from './clientId';
 import type { OneShotChannelSubscription } from './oneShot';

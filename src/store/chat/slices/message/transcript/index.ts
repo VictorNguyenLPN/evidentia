@@ -1,10 +1,6 @@
 import { type ChatTopic, type ConversationContext, type UIChatMessage } from '@lobechat/types';
 import debug from 'debug';
 
-import {
-  readConversationMessageListPage,
-  readEarlierConversationMessages,
-} from '@/helpers/conversationMessageRead';
 import { createReplicaSlice, readReplicaStoredKeys } from '@/libs/replica';
 import { lambdaClient } from '@/libs/trpc/client';
 import {
@@ -37,6 +33,10 @@ import {
   reconcileStreamingInterventions,
 } from '@/store/chat/utils/interventionSync';
 import { type StoreSetter } from '@/store/types';
+import {
+  readConversationMessageListPage,
+  readEarlierConversationMessages,
+} from '@/utils/conversationMessageRead';
 
 import { reconcileAssistantToolLinks } from '../utils/reconcileTools';
 import { bucketOfKey, createTranscriptLens } from './lens';

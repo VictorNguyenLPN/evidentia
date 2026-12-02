@@ -6,14 +6,14 @@ import { getWorkingDirEffectivePath } from '@lobechat/types';
 import { memo } from 'react';
 
 import SafeBoundary from '@/components/ErrorBoundary';
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
-import { getConfigRepoType, getWorkingDirectoryPathString } from '@/helpers/workingDirectoryPath';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { deviceSelectors, useDeviceStore } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
+import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
+import { getConfigRepoType, getWorkingDirectoryPathString } from '@/utils/workingDirectoryPath';
 
 import { useTopicId } from '../hooks/useTopicId';
 import GitStatus from './GitStatus';

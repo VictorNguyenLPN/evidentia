@@ -9,9 +9,9 @@ import {
 import { type ChatToolPayload } from '@lobechat/types';
 import debug from 'debug';
 
-import { isDeviceCapablePlan, isDeviceLockedPlan } from '@/helpers/executionTarget';
 import { runMayUseDevice } from '@/server/modules/AgentRuntime/executors/resolveRunActiveDeviceId';
 import { buildClientLlmWaitResumeContext } from '@/server/modules/AgentRuntime/llmRelay/clientWait';
+import { isDeviceCapablePlan, isDeviceLockedPlan } from '@/utils/executionTarget';
 
 import { type AgentExecutionParams } from '../../types';
 import type { AgentRuntimeServiceContext } from '../types';

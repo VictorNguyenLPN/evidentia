@@ -20,7 +20,6 @@ import type { BuiltinToolResult, ConversationContext, UIChatMessage } from '@lob
 import { isClientLlmWaitableError } from '@lobechat/types';
 import { isRecord, pickNonEmptyString, toRecord } from '@lobechat/utils/object';
 
-import { readConversationMessages } from '@/helpers/conversationMessageRead';
 import { llmRelayExecutor } from '@/services/llmRelay';
 import type { RelayProtocolChunk } from '@/services/llmRelay/protocolChunks';
 import { messageService } from '@/services/message';
@@ -35,6 +34,7 @@ import { operationSelectors } from '@/store/chat/slices/operation/selectors';
 import type { ChatStore } from '@/store/chat/store';
 import { notifyDesktopHumanApprovalRequired } from '@/store/chat/utils/desktopNotification';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
+import { readConversationMessages } from '@/utils/conversationMessageRead';
 
 import { applyMessagePatch } from '../messagePatch';
 import {

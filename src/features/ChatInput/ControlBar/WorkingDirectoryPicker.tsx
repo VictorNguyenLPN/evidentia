@@ -19,14 +19,6 @@ import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { openPickWorkingDirModal } from '@/features/WorkingDirectory';
-import {
-  resolveAgentWorkingDirectorySource,
-  resolveTargetDeviceId,
-} from '@/helpers/agentWorkingDirectory';
-import {
-  getWorkingDirectoryName,
-  getWorkingDirectoryPathString,
-} from '@/helpers/workingDirectoryPath';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { electronSystemService } from '@/services/electron/system';
 import { useAgentStore } from '@/store/agent';
@@ -36,6 +28,14 @@ import { deviceSelectors, useDeviceStore } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
+import {
+  resolveAgentWorkingDirectorySource,
+  resolveTargetDeviceId,
+} from '@/utils/agentWorkingDirectory';
+import {
+  getWorkingDirectoryName,
+  getWorkingDirectoryPathString,
+} from '@/utils/workingDirectoryPath';
 
 import { useTopicId } from '../hooks/useTopicId';
 import DashedFolderIcon from './DashedFolderIcon';

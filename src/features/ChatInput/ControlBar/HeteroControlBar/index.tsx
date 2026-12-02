@@ -20,10 +20,10 @@ import WorkspaceControls from '@/features/ChatInput/ControlBar/WorkspaceControls
 import { useAgentId } from '@/features/ChatInput/hooks/useAgentId';
 import { useChatInputResourceAccess } from '@/features/ChatInput/hooks/useChatInputResourceAccess';
 import { useTopicId } from '@/features/ChatInput/hooks/useTopicId';
-import { resolveExecutionTarget } from '@/helpers/executionTarget';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
+import { resolveExecutionTarget } from '@/utils/executionTarget';
 
 import PermissionModeSelector from './PermissionMode';
 import PlanModeSwitch from './PlanMode';

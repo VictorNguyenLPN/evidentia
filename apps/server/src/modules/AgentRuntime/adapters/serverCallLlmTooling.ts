@@ -11,7 +11,7 @@ import {
   ToolResolver,
 } from '@lobechat/context-engine';
 
-import type { ExecutionPlan } from '@/helpers/executionTarget';
+import type { ExecutionPlan } from '@/utils/executionTarget';
 
 import type { RuntimeExecutorContext } from '../context';
 import { buildToolDiscoveryConfig, log } from '../executorHelpers';

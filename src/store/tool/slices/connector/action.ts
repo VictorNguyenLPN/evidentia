@@ -8,7 +8,6 @@ import {
 import type { SWRResponse } from 'swr';
 
 import type { ConnectorToolPermission } from '@/database/schemas';
-import { runsOnAnotherDevice } from '@/helpers/mcpDeviceBinding';
 import { buildCloudMcpManifest, cloudManifestTools } from '@/libs/mcp/cloudManifest';
 import { resolveLocalConnectorHttpParams } from '@/libs/mcp/localConnector';
 import {
@@ -25,6 +24,7 @@ import { discoverService } from '@/services/discover';
 import { type LocalMcpTool, mcpService } from '@/services/mcp';
 import type { StoreSetter } from '@/store/types';
 import { ConnectorOAuthError, waitForConnectorOAuth } from '@/utils/connectorOAuth';
+import { runsOnAnotherDevice } from '@/utils/mcpDeviceBinding';
 
 import type { ToolStore } from '../../store';
 import {

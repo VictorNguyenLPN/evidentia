@@ -45,12 +45,6 @@ import { toast } from '@lobehub/ui';
 import { t } from 'i18next';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import {
-  removeHeteroSessionBindingKeyForWorkingDirectory,
-  removeHeteroSessionIdForWorkingDirectory,
-  setHeteroSessionBindingKeyForWorkingDirectory,
-  setHeteroSessionIdForWorkingDirectory,
-} from '@/helpers/heteroSessionByWorkingDirectory';
 import { createPayloadWithKeyVaults } from '@/services/_auth';
 import { agentQuotaService } from '@/services/agentQuota';
 import { heterogeneousAgentService } from '@/services/electron/heterogeneousAgent';
@@ -72,6 +66,12 @@ import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { getElectronStoreState } from '@/store/electron';
 import { getUserStoreState, useUserStore } from '@/store/user';
 import { labPreferSelectors, userProfileSelectors } from '@/store/user/selectors';
+import {
+  removeHeteroSessionBindingKeyForWorkingDirectory,
+  removeHeteroSessionIdForWorkingDirectory,
+  setHeteroSessionBindingKeyForWorkingDirectory,
+  setHeteroSessionIdForWorkingDirectory,
+} from '@/utils/heteroSessionByWorkingDirectory';
 
 import { dispatchInterventionState } from '../../entries/interventionProjection';
 import { buildRunLifecycle } from '../../lifecycle/buildRunLifecycle';

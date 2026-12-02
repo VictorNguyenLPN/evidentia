@@ -20,7 +20,7 @@ vi.mock('@lobechat/builtin-skills', () => {
   };
 });
 
-vi.mock('@/helpers/skillFilters', () => ({
+vi.mock('@/utils/skillFilters', () => ({
   filterBuiltinSkills: (skills: unknown[]) => skills,
 }));
 

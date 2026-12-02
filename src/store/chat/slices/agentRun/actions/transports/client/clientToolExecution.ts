@@ -5,10 +5,6 @@ import debug from 'debug';
 import { produce } from 'immer';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-// Import the state-taking resolver, NOT `@/helpers/parserPlaceholder` — that
-// module imports `useChatStore`, which would close a cycle back into this store
-// and leave the action classes undefined at module-eval time.
-import { resolveEffectiveWorkingDirectory } from '@/helpers/effectiveWorkingDirectory';
 import { mcpService } from '@/services/mcp';
 import { type ChatStore } from '@/store/chat/store';
 import { hasExecutor, invokeExecutor } from '@/store/tool/slices/builtin/executors';
@@ -16,6 +12,10 @@ import { type StoreSetter } from '@/store/types';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { takeWorkIntent } from '@/utils/clientWorkIntentStash';
+// Import the state-taking resolver, NOT `@/utils/parserPlaceholder` — that
+// module imports `useChatStore`, which would close a cycle back into this store
+// and leave the action classes undefined at module-eval time.
+import { resolveEffectiveWorkingDirectory } from '@/utils/effectiveWorkingDirectory';
 import { safeParseJSON } from '@/utils/safeParseJSON';
 
 const log = debug('lobe-store:client-tool-execution');

@@ -35,11 +35,6 @@ import {
 } from '@lobechat/types';
 import debug from 'debug';
 
-import { createAgentToolsEngine } from '@/helpers/toolEngineering';
-import {
-  applyAgentConnectorActivation,
-  resolveAgentConnectorActivation,
-} from '@/helpers/toolEngineering/connectorActivation';
 import { aiAgentService } from '@/services/aiAgent';
 import { isCanUseAudio, isCanUseVideo, isCanUseVision } from '@/services/chat/helper';
 import { type ResolvedAgentConfig } from '@/services/chat/mecha';
@@ -69,6 +64,11 @@ import { getToolStoreState } from '@/store/tool';
 import { type StoreSetter } from '@/store/types';
 import { toolInterventionSelectors } from '@/store/user/selectors';
 import { getUserStoreState } from '@/store/user/store';
+import { createAgentToolsEngine } from '@/utils/toolEngineering';
+import {
+  applyAgentConnectorActivation,
+  resolveAgentConnectorActivation,
+} from '@/utils/toolEngineering/connectorActivation';
 
 import { buildRunLifecycle } from '../../lifecycle/buildRunLifecycle';
 import { getFollowUpMode } from '../../lifecycle/followUpMode';

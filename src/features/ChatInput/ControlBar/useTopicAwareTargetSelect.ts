@@ -4,12 +4,12 @@ import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { useSelectExecutionTarget } from '@/features/ChatInput/hooks/useSelectExecutionTarget';
-import { getTopicBoundDeviceId, isTopicDeviceUnknown } from '@/helpers/executionTarget';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { localFileService } from '@/services/electron/localFileService';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { getElectronStoreState } from '@/store/electron';
+import { getTopicBoundDeviceId, isTopicDeviceUnknown } from '@/utils/executionTarget';
 
 import { moveTopicToTarget } from './moveTopicToTarget';
 import { useCommitWorkingDirectory } from './useCommitWorkingDirectory';

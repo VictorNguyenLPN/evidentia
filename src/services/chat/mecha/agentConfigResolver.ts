@@ -5,7 +5,6 @@ import type {
 } from '@lobechat/mecha';
 import { resolveAgentConfig as resolveFromSnapshot } from '@lobechat/mecha';
 
-import { getRuntimeCanManageAgent } from '@/helpers/agentManagementAccess';
 import { getAgentStoreState } from '@/store/agent';
 import {
   agentByIdSelectors,
@@ -16,6 +15,7 @@ import { getChatGroupStoreState } from '@/store/agentGroup';
 import { agentGroupByIdSelectors, agentGroupSelectors } from '@/store/agentGroup/selectors';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors, userProfileSelectors } from '@/store/user/selectors';
+import { getRuntimeCanManageAgent } from '@/utils/agentManagementAccess';
 import { isDev } from '@/utils/env';
 
 export type { AgentConfigResolverContext, ResolvedAgentConfig };

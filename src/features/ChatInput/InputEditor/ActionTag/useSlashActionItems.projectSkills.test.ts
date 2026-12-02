@@ -18,7 +18,7 @@ vi.mock('@/features/ChatInput/store', () => ({
     selector({ agentId: 'agent-1', editor: undefined, topicId: state.composerTopicId }),
 }));
 
-vi.mock('@/helpers/gatewayMode', () => ({ useIsGatewayModeEnabled: () => true }));
+vi.mock('@/utils/gatewayMode', () => ({ useIsGatewayModeEnabled: () => true }));
 
 // The main column's topic runs in the cloud sandbox; the side-by-side pane's
 // topic is pinned to a device.

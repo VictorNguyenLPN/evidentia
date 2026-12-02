@@ -1,15 +1,6 @@
 import { isHeterogeneousAgentModelId } from '@lobechat/const';
 import { type ConversationContext, resolveAgentAgencyConfig } from '@lobechat/types';
 
-import {
-  ensureAgentManagementAccess,
-  getRuntimeCanManageAgent,
-} from '@/helpers/agentManagementAccess';
-import {
-  applyTopicDeviceBinding,
-  getTopicBoundDeviceId,
-  resolveWorkspaceScoped,
-} from '@/helpers/executionTarget';
 import { getAgentStoreState } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors } from '@/store/agent/selectors';
 import { topicSelectors } from '@/store/chat/selectors';
@@ -18,6 +9,15 @@ import { type ChatStore } from '@/store/chat/store';
 import { getElectronStoreState } from '@/store/electron';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
+import {
+  ensureAgentManagementAccess,
+  getRuntimeCanManageAgent,
+} from '@/utils/agentManagementAccess';
+import {
+  applyTopicDeviceBinding,
+  getTopicBoundDeviceId,
+  resolveWorkspaceScoped,
+} from '@/utils/executionTarget';
 
 import { selectRuntimeType } from '../dispatch/agentDispatcher';
 

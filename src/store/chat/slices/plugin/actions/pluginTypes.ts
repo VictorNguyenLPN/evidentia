@@ -7,8 +7,6 @@ import { toRecord } from '@lobechat/utils/object';
 import debug from 'debug';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import { resolveEffectiveWorkingDirectory } from '@/helpers/effectiveWorkingDirectory';
-import { resolveClientLocalSandbox } from '@/helpers/localSandbox';
 import { type MCPToolCallResult } from '@/libs/mcp';
 import { mcpService } from '@/services/mcp';
 import { messageService } from '@/services/message';
@@ -19,6 +17,8 @@ import { useToolStore } from '@/store/tool';
 import { composioStoreSelectors, lobehubSkillStoreSelectors } from '@/store/tool/selectors';
 import { hasExecutor } from '@/store/tool/slices/builtin/executors';
 import { type StoreSetter } from '@/store/types';
+import { resolveEffectiveWorkingDirectory } from '@/utils/effectiveWorkingDirectory';
+import { resolveClientLocalSandbox } from '@/utils/localSandbox';
 import { safeParseJSON } from '@/utils/safeParseJSON';
 
 import { dbMessageSelectors } from '../../message/selectors';

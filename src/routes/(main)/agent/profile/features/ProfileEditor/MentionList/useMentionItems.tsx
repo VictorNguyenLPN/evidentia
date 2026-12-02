@@ -11,12 +11,12 @@ import isEqual from 'fast-deep-equal';
 import { memo, useCallback, useMemo } from 'react';
 
 import PluginAvatar from '@/components/Plugins/PluginAvatar';
-import { applyToolNameMaxLength } from '@/helpers/applyToolNameMaxLength';
-import { globalAgentContextManager } from '@/helpers/GlobalAgentContextManager';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { pluginHelpers, useToolStore } from '@/store/tool';
 import { toolSelectors } from '@/store/tool/selectors';
+import { applyToolNameMaxLength } from '@/utils/applyToolNameMaxLength';
+import { globalAgentContextManager } from '@/utils/GlobalAgentContextManager';
 import { hydrationPrompt } from '@/utils/promptTemplate';
 
 import MentionDropdown from './MentionDropdown';

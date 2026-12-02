@@ -4,8 +4,8 @@ import { AgentModel } from '@/database/models/agent';
 import type { SafeMessengerAccountLink } from '@/database/models/messengerAccountLink';
 import { WorkspaceUserSettingsModel } from '@/database/models/workspaceUserSettings';
 import type { LobeChatDatabase } from '@/database/types';
-import { resolveToolMode } from '@/helpers/executionTarget';
 import { isResourceAuthorOrAdmin } from '@/server/services/resourcePermission';
+import { resolveToolMode } from '@/utils/executionTarget';
 
 import type { getMessengerSystemStrings } from '../systemReply';
 import type { AgentPickerEntry } from '../types';

@@ -1,7 +1,7 @@
 import { isRemoteHeterogeneousType } from '@lobechat/heterogeneous-agents';
 
-import { resolveExecutionPlan, resolveWorkspaceScoped } from '@/helpers/executionTarget';
 import { findWakeableManagedDevices } from '@/server/services/deviceGateway/managedDeviceWake';
+import { resolveExecutionPlan, resolveWorkspaceScoped } from '@/utils/executionTarget';
 
 import type { ExecRunContext } from '../../types';
 import { supportsCloudHeterogeneousSandbox } from '../../utils/heteroErrors';

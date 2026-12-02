@@ -2,12 +2,12 @@ import { isDesktop } from '@lobechat/const';
 import type { LobeAgentAgencyConfig } from '@lobechat/types';
 import { resolveAgentAgencyConfig } from '@lobechat/types';
 
-import { getRuntimeCanManageAgent } from '@/helpers/agentManagementAccess';
-import { isLocalSandboxEnabled, resolveExecutionTarget } from '@/helpers/executionTarget';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
+import { getRuntimeCanManageAgent } from '@/utils/agentManagementAccess';
+import { isLocalSandboxEnabled, resolveExecutionTarget } from '@/utils/executionTarget';
 
 export interface ClientLocalSandboxDecision {
   /** Confine this command (writes scoped to the working directory). */

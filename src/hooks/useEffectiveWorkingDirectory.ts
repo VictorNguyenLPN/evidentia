@@ -1,10 +1,5 @@
 import { isDesktop } from '@lobechat/const';
 
-import {
-  resolveAgentWorkingDirectory,
-  resolveTargetDeviceId,
-} from '@/helpers/agentWorkingDirectory';
-import { globalAgentContextManager } from '@/helpers/GlobalAgentContextManager';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useAgentStore } from '@/store/agent';
 import { useChatStore } from '@/store/chat';
@@ -13,6 +8,8 @@ import { deviceSelectors, useDeviceStore } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
+import { resolveAgentWorkingDirectory, resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
+import { globalAgentContextManager } from '@/utils/GlobalAgentContextManager';
 
 interface UseEffectiveWorkingDirectoryOptions {
   /**

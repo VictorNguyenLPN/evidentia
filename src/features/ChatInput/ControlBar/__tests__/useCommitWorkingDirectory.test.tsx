@@ -60,7 +60,7 @@ vi.mock('@/store/electron', () => ({
     selector({ gatewayDeviceInfo: { deviceId: testState.currentDeviceId } }),
 }));
 
-vi.mock('@/helpers/heteroSessionByWorkingDirectory', () => ({
+vi.mock('@/utils/heteroSessionByWorkingDirectory', () => ({
   getHeteroSessionIdForWorkingDirectory: () => undefined,
 }));
 

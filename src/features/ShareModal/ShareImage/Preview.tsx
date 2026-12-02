@@ -12,9 +12,9 @@ import AgentAvatar from '@/components/AgentAvatar';
 import { ProductLogo } from '@/components/Branding';
 import { ModelTag } from '@/components/LobeIcons';
 import PluginTag from '@/features/PluginTag';
-import { filterToolIds } from '@/helpers/toolFilters';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
+import { filterToolIds } from '@/utils/toolFilters';
 
 import pkg from '../../../../package.json';
 import { containerStyles } from '../style';

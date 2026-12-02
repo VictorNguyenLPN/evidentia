@@ -33,7 +33,7 @@ vi.hoisted(() => {
 });
 
 // Mock VARIABLE_GENERATORS
-vi.mock('@/helpers/parserPlaceholder', () => ({
+vi.mock('@/utils/parserPlaceholder', () => ({
   HOST_VARIABLE_GENERATORS: {
     username: () => 'TestUser',
     random: () => '12345',

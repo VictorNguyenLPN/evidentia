@@ -33,7 +33,7 @@ vi.mock('@/hooks/useEffectiveAgencyConfig', () => ({
 vi.mock('@/hooks/useEffectiveWorkingDirectory', () => ({
   useEffectiveWorkingDirectory: () => '/repo-on-b',
 }));
-vi.mock('@/helpers/gatewayMode', () => ({ useIsGatewayModeEnabled: () => true }));
+vi.mock('@/utils/gatewayMode', () => ({ useIsGatewayModeEnabled: () => true }));
 
 vi.mock('@/store/electron', () => ({
   useElectronStore: (selector: (s: unknown) => unknown) =>

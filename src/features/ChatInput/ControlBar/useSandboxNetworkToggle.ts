@@ -2,8 +2,8 @@ import { isDesktop } from '@lobechat/const';
 import { useCallback } from 'react';
 
 import type { useSelectExecutionTarget } from '@/features/ChatInput/hooks/useSelectExecutionTarget';
-import { isLocalSandboxEnabled, resolveExecutionTarget } from '@/helpers/executionTarget';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
+import { isLocalSandboxEnabled, resolveExecutionTarget } from '@/utils/executionTarget';
 
 interface UseSandboxNetworkToggleOptions {
   agentId: string;

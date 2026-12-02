@@ -27,9 +27,9 @@ import {
   parseExecutionTargetValue,
 } from '@/features/ExecutionTargetPicker';
 import { useAgentManagementAccess } from '@/features/ResourcePermission/useAgentManagementAccess';
-import { isHeterogeneousSandboxExecutionAvailable } from '@/helpers/executionTarget';
 import { useAgentStore } from '@/store/agent';
 import { useDeviceList } from '@/store/device';
+import { isHeterogeneousSandboxExecutionAvailable } from '@/utils/executionTarget';
 
 import {
   getPrivateDeviceBlock,

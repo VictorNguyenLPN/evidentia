@@ -26,13 +26,13 @@ import type {
 } from '@lobechat/types';
 import type { SearchDecision } from 'model-bank';
 
-import type { ExecutionPlan } from '@/helpers/executionTarget';
 import type {
   EvalContext,
   ServerUserMemoryConfig,
 } from '@/server/modules/Mecha/ContextEngineering/types';
 import type { AgentSignalOperationMarker } from '@/server/services/agentSignal/operationMarker';
 import type { DeviceAccessReason } from '@/server/services/aiAgent/deviceAccessPolicy';
+import type { ExecutionPlan } from '@/utils/executionTarget';
 
 import { type AgentHook } from './hooks/types';
 

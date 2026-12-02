@@ -2,7 +2,7 @@ import { type AgentState } from '@lobechat/agent-runtime';
 import { type ChatToolPayload } from '@lobechat/types';
 import { describe, expect, it, vi } from 'vitest';
 
-import { resolveExecutionPlan } from '@/helpers/executionTarget';
+import { resolveExecutionPlan } from '@/utils/executionTarget';
 
 import { type RuntimeExecutorContext } from '../context';
 import { buildServerVirtualSubAgentRunner } from '../executorHelpers';
