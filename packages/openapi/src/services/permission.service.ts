@@ -4,8 +4,6 @@ import { permissions, rolePermissions } from '@/database/schemas/rbac';
 import type { LobeChatDatabase } from '@/database/types';
 
 import { BaseService } from '../common/base.service';
-import { processPaginationConditions } from '../helpers/pagination';
-import { projectPublicPermission, type PublicPermission } from '../helpers/public-fields';
 import type { ServiceResult } from '../types';
 import type { DeletedResource } from '../types/common.type';
 import type {
@@ -14,6 +12,8 @@ import type {
   PermissionsListResponse,
   UpdatePermissionRequest,
 } from '../types/permission.type';
+import { processPaginationConditions } from '../utils/pagination';
+import { projectPublicPermission, type PublicPermission } from '../utils/public-fields';
 
 export class PermissionService extends BaseService {
   constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {

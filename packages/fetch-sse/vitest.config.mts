@@ -8,7 +8,7 @@ export default defineConfig({
       {
         // Keep the root import unit-testable without shadowing package subpath exports.
         find: /^@lobechat\/model-runtime$/,
-        replacement: path.resolve(__dirname, '../model-runtime/src/helpers/index.ts'),
+        replacement: path.resolve(__dirname, '../model-runtime/src/utils/index.ts'),
       },
     ],
     coverage: {

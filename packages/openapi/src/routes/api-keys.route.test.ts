@@ -19,7 +19,7 @@ vi.mock('../services/api-key.service', () => ({
 
 const { default: ApiKeysRoutes } = await import('./api-keys.route');
 const { ApiKeySchema } = await import('../types/api-key.type');
-const { paginatedListSchema } = await import('../helpers/pagination');
+const { paginatedListSchema } = await import('../utils/pagination');
 
 const apiKey = (i: number) => ({
   createdAt: new Date(2026, 0, i + 1).toISOString(),

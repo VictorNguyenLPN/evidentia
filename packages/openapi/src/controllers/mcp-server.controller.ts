@@ -1,10 +1,10 @@
 import type { Context } from 'hono';
 
 import { BaseController } from '../common/base.controller';
-import type { LegacyArrayListQuery } from '../helpers/legacy-array-list';
-import { pageLoadedList } from '../helpers/legacy-array-list';
 import { McpServerService } from '../services/mcp-server.service';
 import type { CreateMcpServerRequest, UpdateMcpServerRequest } from '../types/mcp-server.type';
+import type { LegacyArrayListQuery } from '../utils/legacy-array-list';
+import { pageLoadedList } from '../utils/legacy-array-list';
 
 export class McpServerController extends BaseController {
   private async getService(c: Context) {

@@ -9,8 +9,6 @@ import type { LobeChatDatabase } from '@/database/types';
 import { idGenerator } from '@/database/utils/idGenerator';
 
 import { BaseService } from '../common/base.service';
-import { processPaginationConditions } from '../helpers/pagination';
-import { projectPublicRole, projectPublicUser } from '../helpers/public-fields';
 import type { ServiceResult } from '../types';
 import type { DeletedResource, DeletedResources } from '../types/common.type';
 import type {
@@ -23,6 +21,8 @@ import type {
   UserRolesResponse,
   UserWithRoles,
 } from '../types/user.type';
+import { processPaginationConditions } from '../utils/pagination';
+import { projectPublicRole, projectPublicUser } from '../utils/public-fields';
 
 /**
  * User service implementation class

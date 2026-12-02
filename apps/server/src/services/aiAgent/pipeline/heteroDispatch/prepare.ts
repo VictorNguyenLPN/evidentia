@@ -31,8 +31,8 @@ import type { UnansweredUserTurn } from '@/server/services/heterogeneousAgent/un
 import { collectUnansweredUserTurns } from '@/server/services/heterogeneousAgent/unansweredUserTurns';
 import { resolveSandboxSessionConfig } from '@/server/services/sandbox/session';
 
-import { supportsCloudHeterogeneousSandbox } from '../../helpers/heteroErrors';
 import type { ExecRunContext } from '../../types';
+import { supportsCloudHeterogeneousSandbox } from '../../utils/heteroErrors';
 import { heteroOperationCapabilities } from '../heteroOperationCapabilities';
 import { buildHeteroProjectContext } from '../projectContext';
 import { traceHeteroStage } from '../sendTracing';

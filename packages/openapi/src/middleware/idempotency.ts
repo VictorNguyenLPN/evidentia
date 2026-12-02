@@ -5,7 +5,7 @@ import type { Context, Next } from 'hono';
 import { redisService } from '@/server/services/redis';
 
 import { getRequestId, renderApiError } from '../common/errors';
-import { logFailOpen } from '../helpers/fail-open-log';
+import { logFailOpen } from '../utils/fail-open-log';
 
 export const IDEMPOTENCY_KEY_HEADER = 'Idempotency-Key';
 /** Set on a response replayed from the stored first result of its key. */

@@ -5,7 +5,7 @@ import type {
   PublicEvalDataset,
   PublicEvalRunTopic,
   PublicEvalTestCase,
-} from '../helpers/public-fields';
+} from '../utils/public-fields';
 import type { PaginationQueryResponse } from './common.type';
 import { EvalPaginationSchema } from './eval-resource.type';
 

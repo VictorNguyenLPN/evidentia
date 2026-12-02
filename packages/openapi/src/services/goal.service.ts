@@ -6,7 +6,6 @@ import { advanceGoal } from '@/server/services/goal/advanceGoal';
 import { scheduleGoalAdvance } from '@/server/services/goal/scheduler';
 
 import { BaseService } from '../common/base.service';
-import { resolvePagination } from '../helpers/pagination';
 import type { ServiceResult } from '../types';
 import type { DeletedResource } from '../types/common.type';
 import type {
@@ -15,6 +14,7 @@ import type {
   RestartGoalRequest,
   UpdateGoalRequest,
 } from '../types/goal.type';
+import { resolvePagination } from '../utils/pagination';
 
 /** The model's own default page size, kept so omitting `limit` still returns 50 rows. */
 export const GOAL_LIST_DEFAULT_LIMIT = 50;

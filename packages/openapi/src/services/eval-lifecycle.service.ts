@@ -15,8 +15,8 @@ import {
 import { AgentEvalRunWorkflow } from '@/server/workflows/agentEvalRun';
 
 import { BaseService } from '../common/base.service';
-import { projectRun } from '../helpers/eval-run';
 import type { EvalBatchReport, EvalReport, EvalSetStatus } from '../types/eval.type';
+import { projectRun } from '../utils/eval-run';
 import { EvalResourceService } from './eval-resource.service';
 
 export class EvalLifecycleService extends BaseService {

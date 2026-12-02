@@ -5,11 +5,11 @@ import { createStreamEventManager } from '@/server/modules/AgentRuntime/factory'
 import { deviceGateway } from '@/server/services/deviceGateway';
 import { resolveDeviceDispatchAuthorizationFailure } from '@/server/services/deviceGateway/dispatchAuthorization';
 
+import type { ExecRunContext } from '../../types';
 import {
   humanizeHeteroDispatchError,
   resolveHeteroDispatchErrorType,
-} from '../../helpers/heteroErrors';
-import type { ExecRunContext } from '../../types';
+} from '../../utils/heteroErrors';
 import type { HeteroDispatchDeps, HeteroDispatchInput, HeteroRun } from './types';
 import { failHeteroDispatch } from './utils';
 

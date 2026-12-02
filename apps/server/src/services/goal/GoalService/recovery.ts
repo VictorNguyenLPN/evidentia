@@ -13,7 +13,7 @@ import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { AgentRuntimeCoordinator } from '@/server/modules/AgentRuntime/AgentRuntimeCoordinator';
 
-import { readDeviceDispatchRoute } from '../../aiAgent/helpers/heteroErrors';
+import { readDeviceDispatchRoute } from '../../aiAgent/utils/heteroErrors';
 import { deviceGateway } from '../../deviceGateway';
 import { isOrphanedRun, readRunTopicMetadata, stopStaleRun } from '../abandonedRun';
 import { LEASE_EXPIRED_ERROR } from '../decideNextMove';

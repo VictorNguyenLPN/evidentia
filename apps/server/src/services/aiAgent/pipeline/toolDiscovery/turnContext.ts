@@ -10,16 +10,13 @@ import type { ModelAbilities } from 'model-bank';
 
 import { ChatGroupModel } from '@/database/models/chatGroup';
 
-import {
-  buildBotConversationGroupContext,
-  buildGroupAgentContext,
-} from '../../helpers/groupContext';
+import type { ExecRunContext } from '../../types';
+import { buildBotConversationGroupContext, buildGroupAgentContext } from '../../utils/groupContext';
 import {
   getMediaAvailabilityFromFileTypes,
   getMediaAvailabilityFromMessages,
   isMultimodalUnderstandingConfigured,
-} from '../../helpers/mediaAvailability';
-import type { ExecRunContext } from '../../types';
+} from '../../utils/mediaAvailability';
 import type { ToolDiscoveryDeps, ToolDiscoveryInput } from './types';
 
 const log = debug('lobe-server:ai-agent-service');

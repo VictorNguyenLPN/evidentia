@@ -44,7 +44,7 @@ import {
   legacyOffsetQueryShape,
   pageInfoShape,
   totalShape,
-} from '../helpers/pagination';
+} from '../utils/pagination';
 import { dateTimeSchema, jsonObjectSchema } from './common.type';
 
 // ==================== Path / Query Schemas ====================

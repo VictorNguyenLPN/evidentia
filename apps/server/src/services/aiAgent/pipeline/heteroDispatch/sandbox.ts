@@ -9,7 +9,7 @@ import { spawnHeteroSandbox } from '@/server/services/heterogeneousAgent/sandbox
 import {
   getHeterogeneousAgentTitle,
   supportsCloudHeterogeneousSandbox,
-} from '../../helpers/heteroErrors';
+} from '../../utils/heteroErrors';
 import { finalizeHeteroDispatchError } from '../finalizeHeteroDispatchError';
 import type { PreparedHeteroRun } from './prepare';
 import type { HeteroDispatchDeps, HeteroDispatchInput, HeteroRun } from './types';

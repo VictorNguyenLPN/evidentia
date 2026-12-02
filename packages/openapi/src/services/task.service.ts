@@ -16,7 +16,6 @@ import { normalizeTaskConfig, resolveTaskOrThrow } from '@/server/services/task/
 import { TaskRunnerService } from '@/server/services/taskRunner';
 
 import { BaseService } from '../common/base.service';
-import { resolvePagination } from '../helpers/pagination';
 import type { ServiceResult } from '../types';
 import type { DeletedResource } from '../types/common.type';
 import type {
@@ -27,6 +26,7 @@ import type {
   UpdateTaskRequest,
   UpdateTaskStatusRequest,
 } from '../types/task.type';
+import { resolvePagination } from '../utils/pagination';
 
 /** The model's own default page size, kept so omitting `limit` still returns 50 rows. */
 export const TASK_LIST_DEFAULT_LIMIT = 50;

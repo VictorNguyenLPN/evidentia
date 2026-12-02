@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { CursorPaginationQuerySchema, paginatedListSchema } from '../helpers/pagination';
+import { CursorPaginationQuerySchema, paginatedListSchema } from '../utils/pagination';
 
 /**
  * Image / video generation on the public REST API.

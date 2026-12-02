@@ -2,8 +2,8 @@ import { z } from 'zod';
 
 import type { AiProviderConfig, AiProviderSettings } from '@/types/aiProvider';
 
-import { pageInfoShape, totalShape } from '../helpers/pagination';
-import type { PublicProvider } from '../helpers/public-fields';
+import { pageInfoShape, totalShape } from '../utils/pagination';
+import type { PublicProvider } from '../utils/public-fields';
 import type { IPaginationQuery, PaginationQueryResponse } from './common.type';
 import { dateTimeSchema, jsonObjectSchema, PaginationQuerySchema } from './common.type';
 

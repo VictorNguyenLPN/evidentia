@@ -19,14 +19,14 @@ import { buildRemoteDeviceHeteroContext } from '@/server/services/heterogeneousA
 import { restoreOwnedWorktreeBeforeServerRun } from '@/server/services/worktreeCleanup';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 
+import { resolveDeviceWorkingDirectoryConfig } from '../../resolveDeviceWorkingDirectory';
+import type { ExecRunContext } from '../../types';
 import {
   humanizeHeteroDispatchError,
   isDeviceResponseTimeout,
   resolveHeteroDispatchErrorType,
   supportsCloudHeterogeneousSandbox,
-} from '../../helpers/heteroErrors';
-import { resolveDeviceWorkingDirectoryConfig } from '../../resolveDeviceWorkingDirectory';
-import type { ExecRunContext } from '../../types';
+} from '../../utils/heteroErrors';
 import { selectCodexDeviceDispatch } from '../codexDeviceRuntime';
 import { traceHeteroStage } from '../sendTracing';
 import { forDeviceRuntime } from './codexCollaboration';

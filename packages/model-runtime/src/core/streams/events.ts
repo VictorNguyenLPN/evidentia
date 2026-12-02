@@ -1,8 +1,8 @@
 import type { ModelPerformance, ModelReasoningResponseItem, ModelUsage } from '@lobechat/types';
 
-import { parseToolCalls } from '../../helpers';
 import type { ChatStreamCallbacks, OnFinishData } from '../../types';
 import { AgentRuntimeErrorType } from '../../types/error';
+import { parseToolCalls } from '../../utils';
 import { nanoid } from '../../utils/uuid';
 import type {
   StreamContext,

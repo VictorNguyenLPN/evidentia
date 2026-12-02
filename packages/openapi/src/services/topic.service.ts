@@ -5,8 +5,6 @@ import type { LobeChatDatabase } from '@/database/types';
 import { idGenerator } from '@/database/utils/idGenerator';
 
 import { BaseService } from '../common/base.service';
-import { processPaginationConditions } from '../helpers/pagination';
-import { projectPublicTopic, projectPublicUser } from '../helpers/public-fields';
 import type {
   TopicCreateRequest,
   TopicListQuery,
@@ -14,6 +12,8 @@ import type {
   TopicResponse,
   TopicUpdateRequest,
 } from '../types/topic.type';
+import { processPaginationConditions } from '../utils/pagination';
+import { projectPublicTopic, projectPublicUser } from '../utils/public-fields';
 
 export class TopicService extends BaseService {
   constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {

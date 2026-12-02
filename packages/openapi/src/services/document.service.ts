@@ -20,7 +20,6 @@ import {
 
 import { BaseService } from '../common/base.service';
 import { ApiException } from '../common/errors';
-import { resolvePagination } from '../helpers/pagination';
 import type {
   CreateDocumentRequest,
   DocumentListQuery,
@@ -28,6 +27,7 @@ import type {
   PublicDocument,
   UpdateDocumentRequest,
 } from '../types/document.type';
+import { resolvePagination } from '../utils/pagination';
 
 /** The stored fields this API exposes; `content` and `editorData` are absent from list rows. */
 interface DocumentRow {

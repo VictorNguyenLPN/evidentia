@@ -3,8 +3,8 @@ import { isRemoteHeterogeneousType } from '@lobechat/heterogeneous-agents';
 import { resolveExecutionPlan, resolveWorkspaceScoped } from '@/helpers/executionTarget';
 import { findWakeableManagedDevices } from '@/server/services/deviceGateway/managedDeviceWake';
 
-import { supportsCloudHeterogeneousSandbox } from '../../helpers/heteroErrors';
 import type { ExecRunContext } from '../../types';
+import { supportsCloudHeterogeneousSandbox } from '../../utils/heteroErrors';
 import type { HeteroDispatchDeps, HeteroDispatchInput } from './types';
 
 /**

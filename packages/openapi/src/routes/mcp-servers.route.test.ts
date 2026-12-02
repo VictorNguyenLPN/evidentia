@@ -19,7 +19,7 @@ vi.mock('../services/mcp-server.service', () => ({
 
 const { default: McpServersRoutes } = await import('./mcp-servers.route');
 const { McpServerSchema } = await import('../types/mcp-server.type');
-const { paginatedListSchema } = await import('../helpers/pagination');
+const { paginatedListSchema } = await import('../utils/pagination');
 
 const server = (i: number) => ({
   createdAt: new Date(2026, 0, i + 1).toISOString(),

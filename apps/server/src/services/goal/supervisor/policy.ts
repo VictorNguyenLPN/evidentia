@@ -7,7 +7,7 @@ import type {
 import { isAgentOperationInFlight } from '@lobechat/types';
 
 import type { AgentOperationItem } from '@/database/schemas/agentOperations';
-import { HETERO_DISPATCH_ERROR_HEADLINES } from '@/server/services/aiAgent/helpers/heteroErrors';
+import { HETERO_DISPATCH_ERROR_HEADLINES } from '@/server/services/aiAgent/utils/heteroErrors';
 
 import { classifyGoalFailure } from '../failureClass';
 import {

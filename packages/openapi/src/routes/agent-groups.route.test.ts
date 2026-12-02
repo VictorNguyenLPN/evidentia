@@ -21,7 +21,7 @@ vi.mock('../middleware/auth', () => ({
 const { default: AgentGroupRoutes } = await import('./agent-groups.route');
 const { AgentGroupSchema, CreatedAgentGroupSchema } = await import('../types/agent-group.type');
 const { DeletedResourceSchema } = await import('../types/common.type');
-const { paginatedListSchema } = await import('../helpers/pagination');
+const { paginatedListSchema } = await import('../utils/pagination');
 
 const USER = 'agent-group-user';
 

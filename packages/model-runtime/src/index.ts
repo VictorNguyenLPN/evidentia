@@ -43,7 +43,6 @@ export {
   type RuntimeErrorI18nKey,
   type SpecErrorCode,
 } from './errors';
-export * from './helpers';
 export { LobeAkashChatAI } from './providers/akashchat';
 export { LobeAntGroupAI } from './providers/antgroup';
 export { LobeAnthropicAI } from './providers/anthropic';
@@ -102,6 +101,7 @@ export {
 } from './runtimeLoaders';
 export * from './types';
 export * from './types/error';
+export * from './utils';
 export { awaitFirstResponseChunk } from './utils/awaitFirstResponseChunk';
 export { consumeStreamUntilDone } from './utils/consumeStream';
 export { AgentRuntimeError } from './utils/createError';

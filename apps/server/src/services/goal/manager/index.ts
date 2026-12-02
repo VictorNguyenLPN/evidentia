@@ -20,8 +20,8 @@ import { TopicModel } from '@/database/models/topic';
 import { GoalRepository } from '@/database/repositories/goal';
 import type { LobeChatDatabase } from '@/database/types';
 import { AiAgentService } from '@/server/services/aiAgent';
-import { readDeviceDispatchRoute } from '@/server/services/aiAgent/helpers/heteroErrors';
 import { TopicStartReservationError } from '@/server/services/aiAgent/topicStartReservation';
+import { readDeviceDispatchRoute } from '@/server/services/aiAgent/utils/heteroErrors';
 import { deviceGateway } from '@/server/services/deviceGateway';
 
 import { goalModelOverride } from '../modelConfig';

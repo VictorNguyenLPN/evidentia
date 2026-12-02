@@ -13,7 +13,6 @@ import { videoRouter } from '@/server/routers/lambda/video';
 
 import { BaseService } from '../common/base.service';
 import { ApiException } from '../common/errors';
-import { resolvePagination } from '../helpers/pagination';
 import type { DeletedResource } from '../types/common.type';
 import type {
   CreateImageGenerationRequest,
@@ -24,6 +23,7 @@ import type {
   GenerationPayload,
 } from '../types/generation.type';
 import { GENERATION_KINDS, TERMINAL_GENERATION_STATUSES } from '../types/generation.type';
+import { resolvePagination } from '../utils/pagination';
 
 const WAIT_POLL_INTERVAL_MS = 2000;
 

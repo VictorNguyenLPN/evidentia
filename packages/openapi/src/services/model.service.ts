@@ -4,8 +4,6 @@ import { aiModels } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
 
 import { BaseService } from '../common/base.service';
-import { processPaginationConditions } from '../helpers/pagination';
-import { projectPublicModel } from '../helpers/public-fields';
 import type { ServiceResult } from '../types';
 import type {
   CreateModelRequest,
@@ -14,6 +12,8 @@ import type {
   ModelsListQuery,
   UpdateModelRequest,
 } from '../types/model.type';
+import { processPaginationConditions } from '../utils/pagination';
+import { projectPublicModel } from '../utils/public-fields';
 
 // `stt` was renamed to the standard `asr`. Old rows / deprecated API inputs are
 // normalized at the service boundary instead of running a bulk data migration —

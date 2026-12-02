@@ -1,6 +1,6 @@
 import type { DeviceUnavailableErrorData, ErrorType, ExecAgentResult } from '@lobechat/types';
 
-import type { DeviceDispatchRoute } from '../../helpers/heteroErrors';
+import type { DeviceDispatchRoute } from '../../utils/heteroErrors';
 import { finalizeHeteroDispatchError } from '../finalizeHeteroDispatchError';
 import type { HeteroDispatchDeps, HeteroRun } from './types';
 

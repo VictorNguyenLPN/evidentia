@@ -5,8 +5,6 @@ import { permissions, rolePermissions, roles, userRoles } from '@/database/schem
 import type { LobeChatDatabase } from '@/database/types';
 
 import { BaseService } from '../common/base.service';
-import { processPaginationConditions } from '../helpers/pagination';
-import { projectPublicRole, type PublicRole } from '../helpers/public-fields';
 import type { ServiceResult } from '../types';
 import type { DeletedResource, DeletedResources } from '../types/common.type';
 import type {
@@ -18,6 +16,8 @@ import type {
   UpdateRolePermissionsRequest,
   UpdateRoleRequest,
 } from '../types/role.type';
+import { processPaginationConditions } from '../utils/pagination';
+import { projectPublicRole, type PublicRole } from '../utils/public-fields';
 
 export class RoleService extends BaseService {
   constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {

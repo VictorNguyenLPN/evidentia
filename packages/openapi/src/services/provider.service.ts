@@ -7,8 +7,6 @@ import type { LobeChatDatabase } from '@/database/types';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { BaseService } from '../common/base.service';
-import { processPaginationConditions } from '../helpers/pagination';
-import { projectPublicProvider } from '../helpers/public-fields';
 import type { ServiceResult } from '../types';
 import type { DeletedResource } from '../types/common.type';
 import type {
@@ -21,6 +19,8 @@ import type {
   ProviderListQuery,
   UpdateProviderRequest,
 } from '../types/provider.type';
+import { processPaginationConditions } from '../utils/pagination';
+import { projectPublicProvider } from '../utils/public-fields';
 
 /**
  * Provider service implementation class, responsible for handling AI Provider business logic

@@ -107,7 +107,7 @@ vi.mock('@/server/utils/connectorAttribution', () => ({
   collectBorrowedConnectors: vi.fn().mockReturnValue([]),
   resolveUserDisplayMap: vi.fn().mockResolvedValue(new Map()),
 }));
-vi.mock('@/server/services/aiAgent/helpers/mediaAvailability', async (importOriginal) => ({
+vi.mock('@/server/services/aiAgent/utils/mediaAvailability', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   isMultimodalUnderstandingConfigured: vi.fn(() => true),
 }));

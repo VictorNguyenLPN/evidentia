@@ -13,12 +13,6 @@ import { AgentEvalRunService, RUN_CREATE_ID_CONFLICT } from '@/server/services/a
 import { AgentEvalRunWorkflow } from '@/server/workflows/agentEvalRun';
 
 import { BaseService } from '../common/base.service';
-import { projectRun } from '../helpers/eval-run';
-import {
-  projectPublicEvalDataset,
-  projectPublicEvalRunTopic,
-  projectPublicEvalTestCase,
-} from '../helpers/public-fields';
 import type {
   CreateEvalRunRequest,
   EvalDatasetDetailResponse,
@@ -32,6 +26,12 @@ import type {
   EvalRunTopicListResponse,
 } from '../types/eval.type';
 import { evalPagination as processPaginationConditions } from '../types/eval-resource.type';
+import { projectRun } from '../utils/eval-run';
+import {
+  projectPublicEvalDataset,
+  projectPublicEvalRunTopic,
+  projectPublicEvalTestCase,
+} from '../utils/public-fields';
 import { EvalResourceService } from './eval-resource.service';
 
 const projectResult = (value: EvalRunTopicResult | null): EvalRunTopicResult | null => {

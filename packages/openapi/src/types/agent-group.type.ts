@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { PublicAgentGroup } from '../helpers/public-fields';
+import type { PublicAgentGroup } from '../utils/public-fields';
 import { dateTimeSchema } from './common.type';
 
 // ==================== Agent Group CRUD Types ====================

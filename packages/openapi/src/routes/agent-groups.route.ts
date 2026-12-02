@@ -5,11 +5,6 @@ import { getAllScopePermissions } from '@/utils/rbac';
 import { routeDoc } from '../common/openapi';
 import { zValidator } from '../common/validator';
 import { AgentGroupController } from '../controllers/agent-group.controller';
-import {
-  LEGACY_ARRAY_LIST_DESCRIPTION,
-  LegacyArrayListQuerySchema,
-} from '../helpers/legacy-array-list';
-import { paginatedListSchema } from '../helpers/pagination';
 import { requireAuth } from '../middleware/auth';
 import { requireAnyPermission } from '../middleware/permission-check';
 import {
@@ -20,6 +15,11 @@ import {
   UpdateAgentGroupRequestSchema,
 } from '../types/agent-group.type';
 import { DeletedResourceSchema } from '../types/common.type';
+import {
+  LEGACY_ARRAY_LIST_DESCRIPTION,
+  LegacyArrayListQuerySchema,
+} from '../utils/legacy-array-list';
+import { paginatedListSchema } from '../utils/pagination';
 
 // AgentGroup-related routes (agent groups)
 const AgentGroupRoutes = new Hono();

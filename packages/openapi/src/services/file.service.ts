@@ -29,8 +29,6 @@ import { isChunkingUnsupported } from '@/utils/isChunkingUnsupported';
 import { nanoid } from '@/utils/uuid';
 
 import { BaseService } from '../common/base.service';
-import { processPaginationConditions } from '../helpers/pagination';
-import { projectPublicFile, projectPublicUser } from '../helpers/public-fields';
 import type { DeletedResource } from '../types/common.type';
 import type {
   AsyncTaskErrorResponse,
@@ -57,6 +55,8 @@ import type {
   MoveKnowledgeBaseFilesRequest,
   MoveKnowledgeBaseFilesResponse,
 } from '../types/knowledge-base.type';
+import { processPaginationConditions } from '../utils/pagination';
+import { projectPublicFile, projectPublicUser } from '../utils/public-fields';
 
 /**
  * File upload service class

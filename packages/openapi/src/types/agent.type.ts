@@ -5,8 +5,8 @@ import { z } from 'zod';
 
 import { KNOWLEDGE_BASE_VISIBILITY } from '@/database/schemas';
 
-import { pageInfoShape, totalShape } from '../helpers/pagination';
-import type { PublicAgent, PublicFile, PublicKnowledgeBase } from '../helpers/public-fields';
+import { pageInfoShape, totalShape } from '../utils/pagination';
+import type { PublicAgent, PublicFile, PublicKnowledgeBase } from '../utils/public-fields';
 import type { IPaginationQuery, PaginationQueryResponse } from './common.type';
 import { dateTimeSchema, jsonObjectSchema, PaginationQuerySchema } from './common.type';
 

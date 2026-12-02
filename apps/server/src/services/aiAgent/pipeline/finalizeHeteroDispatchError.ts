@@ -13,7 +13,7 @@ import { createStreamEventManager } from '@/server/modules/AgentRuntime/factory'
 import { CompletionLifecycle } from '@/server/services/agentRuntime/CompletionLifecycle';
 import { hookDispatcher } from '@/server/services/agentRuntime/hooks';
 
-import type { DeviceDispatchRoute } from '../helpers/heteroErrors';
+import type { DeviceDispatchRoute } from '../utils/heteroErrors';
 
 const log = debug('lobe-server:ai-agent-service');
 

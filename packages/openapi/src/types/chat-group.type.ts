@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { pageInfoShape, totalShape } from '../helpers/pagination';
-import type { PublicChatGroup, PublicChatGroupMember } from '../helpers/public-fields';
+import { pageInfoShape, totalShape } from '../utils/pagination';
+import type { PublicChatGroup, PublicChatGroupMember } from '../utils/public-fields';
 import type { IPaginationQuery } from './common.type';
 import { dateTimeSchema, PaginationQuerySchema } from './common.type';
 

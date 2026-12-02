@@ -5,7 +5,7 @@ import {
 } from '@lobechat/const/goal';
 import type { GoalItem, TaskItem } from '@lobechat/types';
 
-import { HETERO_DISPATCH_ERROR_HEADLINES } from '@/server/services/aiAgent/helpers/heteroErrors';
+import { HETERO_DISPATCH_ERROR_HEADLINES } from '@/server/services/aiAgent/utils/heteroErrors';
 
 import { classifyGoalFailure } from './failureClass';
 

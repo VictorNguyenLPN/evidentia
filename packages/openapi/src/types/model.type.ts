@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { pageInfoShape, totalShape } from '../helpers/pagination';
-import type { PublicModel } from '../helpers/public-fields';
+import { pageInfoShape, totalShape } from '../utils/pagination';
+import type { PublicModel } from '../utils/public-fields';
 import type { IPaginationQuery, PaginationQueryResponse } from './common.type';
 import { dateTimeSchema, jsonObjectSchema, PaginationQuerySchema } from './common.type';
 
