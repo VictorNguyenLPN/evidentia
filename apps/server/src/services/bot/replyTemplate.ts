@@ -15,7 +15,7 @@ import { getExtremeAck } from './ackPhrases';
 // `./platforms` barrel: the barrel instantiates every platform definition
 // (and its ClientFactory) at import time, and platform leaf files such as the
 // Telegram Guest outbound path import this template for localized copy.
-import { type BotReplyLocale } from './platforms/const';
+import { type BotReplyLocale } from './platforms/constants';
 import { formatDuration } from './platforms/utils';
 import { renderDispatchError } from './renderDispatchError';
 import { renderHeterogeneousError } from './renderHeterogeneousError';

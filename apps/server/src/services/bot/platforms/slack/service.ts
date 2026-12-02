@@ -43,7 +43,7 @@ import { PlatformUnsupportedError } from '@/server/services/toolExecution/server
 import type { AttachmentSendResult } from '../attachmentDelivery';
 import { attachmentDeliveryState, warnAttachmentFailures } from '../attachmentDelivery';
 import type { SlackApi } from './api';
-import { MAX_SLACK_HISTORY_LIMIT } from './const';
+import { MAX_SLACK_HISTORY_LIMIT } from './constants';
 import { sendSlackAttachments } from './sendAttachments';
 
 /**

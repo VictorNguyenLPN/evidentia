@@ -2,7 +2,7 @@ import { appEnv } from '@/envs/app';
 
 import { LocalQueueServiceImpl } from './local';
 import { QStashQueueServiceImpl } from './qstash';
-import { type QueueServiceImpl } from './type';
+import { type QueueServiceImpl } from './types';
 
 /**
  * Check if queue-based agent runtime is enabled
@@ -36,4 +36,4 @@ export const createQueueServiceModule = (): QueueServiceImpl => {
 };
 
 export { LocalQueueServiceImpl } from './local';
-export type { QueueServiceImpl } from './type';
+export type { QueueServiceImpl } from './types';

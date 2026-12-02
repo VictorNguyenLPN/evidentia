@@ -22,7 +22,7 @@ import {
   createMockResponsesAPIStream,
   createMockResponsesStream,
   waitForOperationComplete,
-} from './helpers';
+} from './utils';
 
 // Set fake API key for testing to bypass OpenAI SDK validation
 process.env.OPENAI_API_KEY = 'sk-test-fake-api-key-for-testing';

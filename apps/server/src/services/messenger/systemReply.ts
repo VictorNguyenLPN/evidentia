@@ -1,4 +1,4 @@
-import { getBotReplyLocale } from '@/server/services/bot/platforms/const';
+import { getBotReplyLocale } from '@/server/services/bot/platforms/constants';
 
 interface MessengerSystemStrings {
   accountAlreadyLinked: string;

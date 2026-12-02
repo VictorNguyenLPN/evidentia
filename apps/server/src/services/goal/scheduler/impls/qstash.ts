@@ -1,7 +1,7 @@
 import type { Client } from '@upstash/qstash';
 import debug from 'debug';
 
-import type { GoalSchedulerImpl, ScheduleGoalAdvanceParams } from './type';
+import type { GoalSchedulerImpl, ScheduleGoalAdvanceParams } from './types';
 
 const log = debug('goal-scheduler:qstash');
 

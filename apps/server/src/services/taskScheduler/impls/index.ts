@@ -3,7 +3,7 @@ import { qstashClient } from '@/libs/qstash';
 
 import { LocalTaskScheduler, type TaskExecutionCallback } from './local';
 import { QStashTaskScheduler } from './qstash';
-import type { TaskSchedulerImpl } from './type';
+import type { TaskSchedulerImpl } from './types';
 
 let cachedScheduler: TaskSchedulerImpl | null = null;
 let cachedExecutionCallback: TaskExecutionCallback | null = null;
@@ -62,4 +62,4 @@ export const setTaskSchedulerExecutionCallback = (callback: TaskExecutionCallbac
 
 export { LocalTaskScheduler } from './local';
 export { QStashTaskScheduler } from './qstash';
-export type { TaskSchedulerImpl } from './type';
+export type { TaskSchedulerImpl } from './types';

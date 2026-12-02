@@ -7,7 +7,7 @@ import { AiAgentService } from '@/server/services/aiAgent';
 import { AgentBridgeService } from '@/server/services/bot/AgentBridgeService';
 import { submitBotFeedback } from '@/server/services/bot/feedbackSubmit';
 import type { PlatformClient } from '@/server/services/bot/platforms';
-import { getBotReplyLocale } from '@/server/services/bot/platforms/const';
+import { getBotReplyLocale } from '@/server/services/bot/platforms/constants';
 import {
   renderCommandReply,
   renderFeedbackSubmitted,

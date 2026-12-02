@@ -3,7 +3,7 @@ import { qstashClient } from '@/libs/qstash';
 
 import { LocalGoalScheduler } from './local';
 import { QStashGoalScheduler } from './qstash';
-import type { GoalSchedulerImpl } from './type';
+import type { GoalSchedulerImpl } from './types';
 
 let cached: GoalSchedulerImpl | null = null;
 
@@ -33,4 +33,4 @@ export const createGoalSchedulerModule = (): GoalSchedulerImpl => {
 export { LocalGoalScheduler } from './local';
 export { GOAL_ADVANCE_PATH } from './qstash';
 export { QStashGoalScheduler } from './qstash';
-export type { GoalSchedulerImpl, ScheduleGoalAdvanceParams } from './type';
+export type { GoalSchedulerImpl, ScheduleGoalAdvanceParams } from './types';

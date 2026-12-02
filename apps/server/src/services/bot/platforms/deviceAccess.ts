@@ -1,4 +1,4 @@
-import { parseIdList } from './const';
+import { parseIdList } from './constants';
 import type { FieldSchema } from './types';
 
 /**

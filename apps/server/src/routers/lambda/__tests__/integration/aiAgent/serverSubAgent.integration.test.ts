@@ -26,7 +26,7 @@ import { inMemoryStreamEventManager } from '@/server/modules/AgentRuntime/InMemo
 
 import { aiAgentRouter } from '../../../aiAgent';
 import { cleanupTestUser, createTestUser } from '../setup';
-import { createMockResponsesStream, waitForOperationComplete } from './helpers';
+import { createMockResponsesStream, waitForOperationComplete } from './utils';
 
 process.env.OPENAI_API_KEY = 'sk-test-fake-api-key-for-testing';
 

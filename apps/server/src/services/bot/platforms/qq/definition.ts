@@ -3,7 +3,7 @@ import { channelDocUrl } from '@lobechat/const';
 import { PLATFORM_UNSUPPORTED_MESSAGE_APIS } from '../messageCapabilities';
 import type { PlatformDefinition } from '../types';
 import { QQClientFactory } from './client';
-import { DEFAULT_QQ_CONNECTION_MODE } from './const';
+import { DEFAULT_QQ_CONNECTION_MODE } from './constants';
 import { schema } from './schema';
 
 export const qq: PlatformDefinition = {

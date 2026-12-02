@@ -6,7 +6,7 @@ import {
   normalizeBotReactionMode,
   reactionModeField,
   shouldApplyReaction,
-} from './const';
+} from './constants';
 
 describe('normalizeBotReactionMode', () => {
   it('passes known modes through', () => {

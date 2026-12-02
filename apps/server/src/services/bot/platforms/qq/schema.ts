@@ -8,11 +8,11 @@ import {
   makeUserIdField,
   processingMessageField,
   watchKeywordsField,
-} from '../const';
+} from '../constants';
 import { deviceAccessFields, deviceChannelFields } from '../deviceAccess';
 import { replyStyleFields } from '../replyStyle';
 import type { FieldSchema } from '../types';
-import { DEFAULT_QQ_CONNECTION_MODE } from './const';
+import { DEFAULT_QQ_CONNECTION_MODE } from './constants';
 
 export const schema: FieldSchema[] = [
   {

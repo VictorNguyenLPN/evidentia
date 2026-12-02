@@ -1,6 +1,6 @@
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 
-import type { BotReplyLocale } from '../const';
+import type { BotReplyLocale } from '../constants';
 
 /**
  * Cross-process Guest Mode reply state. The first outbound call answers the

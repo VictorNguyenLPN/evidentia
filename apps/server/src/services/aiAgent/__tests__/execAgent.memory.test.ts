@@ -18,7 +18,7 @@ import { inMemoryStreamEventManager } from '@/server/modules/AgentRuntime/InMemo
 import {
   createMockResponsesAPIStream,
   waitForOperationComplete,
-} from '../../../routers/lambda/__tests__/integration/aiAgent/helpers';
+} from '../../../routers/lambda/__tests__/integration/aiAgent/utils';
 import {
   cleanupTestUser,
   createTestUser,

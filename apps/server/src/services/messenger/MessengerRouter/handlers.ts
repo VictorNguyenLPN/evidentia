@@ -13,7 +13,7 @@ import { buildBotContext } from '@/server/services/bot/buildBotContext';
 import { isWholeGroupChatThreadId } from '@/server/services/bot/isWholeGroupChatThreadId';
 import { getSameSenderMessages, mergeBotMessages } from '@/server/services/bot/mergeMessages';
 import type { PlatformClient } from '@/server/services/bot/platforms';
-import { getBotReplyLocale } from '@/server/services/bot/platforms/const';
+import { getBotReplyLocale } from '@/server/services/bot/platforms/constants';
 import { renderInlineError } from '@/server/services/bot/replyTemplate';
 
 import type { InstallationCredentials } from '../installations/types';

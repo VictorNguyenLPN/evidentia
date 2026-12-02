@@ -3,7 +3,7 @@ import { channelDocUrl } from '@lobechat/const';
 import { PLATFORM_UNSUPPORTED_MESSAGE_APIS } from '../messageCapabilities';
 import type { PlatformDefinition } from '../types';
 import { DingTalkClientFactory } from './client';
-import { DEFAULT_DINGTALK_CONNECTION_MODE } from './const';
+import { DEFAULT_DINGTALK_CONNECTION_MODE } from './constants';
 import { schema } from './schema';
 
 export const dingtalk: PlatformDefinition = {

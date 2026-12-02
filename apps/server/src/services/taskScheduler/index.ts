@@ -4,4 +4,4 @@ export {
   QStashTaskScheduler,
   setTaskSchedulerExecutionCallback,
 } from './impls';
-export type { ScheduleNextTopicParams, TaskSchedulerImpl } from './impls/type';
+export type { ScheduleNextTopicParams, TaskSchedulerImpl } from './impls/types';

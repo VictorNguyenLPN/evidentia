@@ -6,7 +6,7 @@ import {
   resolveTelegramSecretToken,
   setTelegramWebhook,
   TELEGRAM_ALLOWED_UPDATES,
-} from './helpers';
+} from './utils';
 
 const BOT_TOKEN = '8654315085:AAH-fake-token-for-tests';
 

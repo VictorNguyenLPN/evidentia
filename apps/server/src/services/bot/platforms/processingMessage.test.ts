@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { processingMessageField, shouldPostProcessingMessage } from './const';
+import { processingMessageField, shouldPostProcessingMessage } from './constants';
 import { schema as dingtalkSchema } from './dingtalk/schema';
 import { schema as discordSchema } from './discord/schema';
 import { sharedSchema as feishuSchema } from './feishu/definitions/schema';

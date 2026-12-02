@@ -5,7 +5,7 @@ import { Resend } from 'resend';
 
 import { emailEnv } from '@/envs/email';
 
-import { type EmailPayload, type EmailResponse, type EmailServiceImpl } from '../type';
+import { type EmailPayload, type EmailResponse, type EmailServiceImpl } from '../types';
 
 const log = debug('lobe-email:Resend');
 

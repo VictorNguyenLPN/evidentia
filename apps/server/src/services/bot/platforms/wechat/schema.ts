@@ -1,6 +1,6 @@
 import { DEFAULT_BOT_DEBOUNCE_MS, MAX_BOT_DEBOUNCE_MS } from '@lobechat/const';
 
-import { displayToolCallsField, processingMessageField, watchKeywordsField } from '../const';
+import { displayToolCallsField, processingMessageField, watchKeywordsField } from '../constants';
 import { replyStyleFields } from '../replyStyle';
 import type { FieldSchema } from '../types';
 

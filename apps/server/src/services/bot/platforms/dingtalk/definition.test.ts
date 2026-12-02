@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { maskCredentials } from '../../credentialMasking';
-import { getBotReplyLocale } from '../const';
+import { getBotReplyLocale } from '../constants';
 import { platformRegistry } from '../index';
 import { PLATFORM_UNSUPPORTED_MESSAGE_APIS } from '../messageCapabilities';
 import { resolveConnectionMode } from '../utils';

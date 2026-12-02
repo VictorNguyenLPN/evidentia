@@ -24,7 +24,7 @@ import {
   THINKING_REACTION_EMOJI,
   validateAccessSettings,
   WORKING_REACTION_EMOJI,
-} from '../const';
+} from '../constants';
 
 describe('normalizeBotReplyLocale', () => {
   it('returns undefined for empty / nullish input so callers fall back', () => {

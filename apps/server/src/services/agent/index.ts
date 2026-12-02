@@ -40,7 +40,7 @@ import {
 import { assertCanPerformResourceAction } from '@/server/services/resourcePermission';
 import { merge } from '@/utils/merge';
 
-import { type UpdateAgentResult } from './type';
+import { type UpdateAgentResult } from './types';
 
 interface DefaultAgentConfigLayers {
   accountDefault?: PersonalAgentDefaults;
