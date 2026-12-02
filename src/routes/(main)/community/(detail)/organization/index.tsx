@@ -6,15 +6,15 @@ import { useLocation, useParams } from 'react-router';
 import { useCommunityWorkspaceProfile } from '@/business/client/hooks/useCommunityWorkspaceProfile';
 import AsyncError from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
+import { OrganizationDetailProvider } from '@/features/Community/Detail/Organization/DetailProvider';
+import OrganizationHeader from '@/features/Community/Detail/Organization/Header';
+import OrganizationContent from '@/features/Community/Detail/Organization/OrganizationContent';
+import { resolveWorkspaceCommunityProfileRedirect } from '@/features/Community/Detail/Workspace/resolveWorkspaceProfileEdit';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useDiscoverStore } from '@/store/discover';
 import { userSelectors } from '@/store/discover/selectors';
 
 import NotFound from '../components/NotFound';
-import { resolveWorkspaceCommunityProfileRedirect } from '../workspace/features/resolveWorkspaceProfileEdit';
-import { OrganizationDetailProvider } from './features/DetailProvider';
-import OrganizationHeader from './features/Header';
-import OrganizationContent from './features/OrganizationContent';
 
 interface OrganizationDetailPageProps {
   mobile?: boolean;

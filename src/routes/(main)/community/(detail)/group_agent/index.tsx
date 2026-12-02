@@ -6,17 +6,17 @@ import { useParams } from 'react-router';
 
 import AsyncError from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
+import { DetailProvider } from '@/features/Community/Detail/GroupAgent/DetailProvider';
+import Details from '@/features/Community/Detail/GroupAgent/Details';
+import Header from '@/features/Community/Detail/GroupAgent/Header';
+import StatusPage from '@/features/Community/Detail/GroupAgent/StatusPage';
+import { TocProvider } from '@/features/Community/Detail/Toc/useToc';
 import { useQuery } from '@/hooks/useQuery';
 import { useDiscoverStore } from '@/store/discover';
 import { groupAgentSelectors } from '@/store/discover/selectors';
 import { isTrpcErrorCode } from '@/utils/trpcError';
 
 import NotFound from '../components/NotFound';
-import { TocProvider } from '../features/Toc/useToc';
-import { DetailProvider } from './features/DetailProvider';
-import Details from './features/Details';
-import Header from './features/Header';
-import StatusPage from './features/StatusPage';
 
 interface GroupAgentDetailPageProps {
   mobile?: boolean;

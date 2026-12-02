@@ -3,7 +3,8 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import MarkdownRender from '../features/MakedownRender';
+import MarkdownRender from '@/features/Community/Detail/MakedownRender';
+
 import Header from './Header';
 
 vi.mock('@/features/NavHeader', () => ({

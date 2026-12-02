@@ -3,10 +3,10 @@ import qs from 'query-string';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import MarkdownRender from '@/features/Community/Detail/MakedownRender';
 import McpList from '@/features/Community/List/Mcp/List';
 import Title from '@/features/Community/Title';
 import { MARKETPLACE_MCP_PATH } from '@/features/Marketplace/paths';
-import MarkdownRender from '@/routes/(main)/community/(detail)/features/MakedownRender';
 
 import { useDetailContext } from '../DetailProvider';
 import TagList from './TagList';

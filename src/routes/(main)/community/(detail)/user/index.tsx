@@ -6,6 +6,11 @@ import { useLocation, useParams } from 'react-router';
 import { useCommunityWorkspaceProfile } from '@/business/client/hooks/useCommunityWorkspaceProfile';
 import AsyncError from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
+import { UserDetailProvider } from '@/features/Community/Detail/User/DetailProvider';
+import UserHeader from '@/features/Community/Detail/User/Header';
+import UserContent from '@/features/Community/Detail/User/UserContent';
+import { useUserDetail } from '@/features/Community/Detail/User/useUserDetail';
+import { resolveWorkspaceCommunityProfileRedirect } from '@/features/Community/Detail/Workspace/resolveWorkspaceProfileEdit';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useMarketAuth, useMarketUserProfile } from '@/layout/AuthProvider/MarketAuth';
 import { type MarketUserProfile } from '@/layout/AuthProvider/MarketAuth/types';
@@ -13,11 +18,6 @@ import { useDiscoverStore } from '@/store/discover';
 import { userSelectors } from '@/store/discover/selectors';
 
 import NotFound from '../components/NotFound';
-import { resolveWorkspaceCommunityProfileRedirect } from '../workspace/features/resolveWorkspaceProfileEdit';
-import { UserDetailProvider } from './features/DetailProvider';
-import UserHeader from './features/Header';
-import UserContent from './features/UserContent';
-import { useUserDetail } from './features/useUserDetail';
 
 interface UserDetailPageProps {
   mobile?: boolean;
