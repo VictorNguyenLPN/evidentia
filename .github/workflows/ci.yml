@@ -32,6 +32,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
 
       - name: Setup environment
         uses: ./.github/actions/setup-env
@@ -51,6 +53,10 @@ jobs:
       - name: Check circular imports
         run: bun run lint:circular
 
+      - name: Check conventions (PR)
+        if: github.event_name == 'pull_request'
+        run: bun run .agents/scripts/check/conventions-gate.ts --base HEAD^1
+
   build:
     name: Web Build
     if: github.event_name == 'workflow_dispatch'
@@ -59,6 +65,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
 
       - name: Setup environment
         uses: ./.github/actions/setup-env

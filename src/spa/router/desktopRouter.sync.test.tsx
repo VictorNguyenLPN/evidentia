@@ -33,7 +33,7 @@ import DevicesPageSkeleton from '@/features/DeviceManager/Skeleton';
 import { WORKSPACE_SETTINGS_TABS } from '@/features/Workspace/workspaceAwarePath';
 import { LegacyCommunityRedirect, LegacyPathRedirect } from '@/spa/router/legacyPathRedirect';
 import { resolveRouteSkeleton } from '@/spa/router/useRouteSkeleton';
-import StaticLoadingHold from '@/spa/StaticLoadingHold';
+import { StaticLoadingHold } from '@/spa/StaticLoadingHold';
 
 import {
   createMainAreaChildren as createWebMainAreaChildren,
