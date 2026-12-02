@@ -77,8 +77,8 @@ describe('findConventionViolations', () => {
 describe('checkConventions', () => {
   it('fails new violating paths, skips pre-existing legacy paths, and deduplicates inputs', async () => {
     const inspectBasePath = vi.fn(async (file: string) => ({
+      basePath: file.includes('Legacy') ? file : null,
       baseRef: 'origin/main',
-      exists: file.includes('Legacy'),
     }));
 
     const errors = await checkConventions(
@@ -100,6 +100,40 @@ describe('checkConventions', () => {
       ),
     ]);
     expect(errors[0]).toContain('(new relative to origin/main)');
+  });
+
+  it('allows renaming a legacy filename inside src/routes/**/features/ without re-triggering the directory rule', async () => {
+    const errors = await checkConventions(
+      ['src/routes/(main)/community/features/constants.ts'],
+      async () => ({
+        basePath: 'src/routes/(main)/community/features/const.ts',
+        baseRef: 'HEAD',
+      }),
+    );
+
+    expect(errors).toEqual([]);
+  });
+
+  it('fails when renaming a clean file into a disallowed shared filename', async () => {
+    const errors = await checkConventions(['src/features/A/const.ts'], async () => ({
+      basePath: 'src/features/A/constants.ts',
+      baseRef: 'HEAD',
+    }));
+
+    expect(errors).toEqual([
+      expect.stringContaining(
+        'src/features/A/const.ts: disallowed shared filename "const.ts"; use "constants.ts" instead',
+      ),
+    ]);
+  });
+
+  it('fails when moving a legacy routes/**/features file into a newly introduced helpers/ directory', async () => {
+    const errors = await checkConventions(['src/helpers/Panel.tsx'], async () => ({
+      basePath: 'src/routes/(main)/agent/features/Panel.tsx',
+      baseRef: 'HEAD',
+    }));
+
+    expect(errors).toEqual([expect.stringContaining('disallowed "helpers/" directory')]);
   });
 
   it('skips cleanly when the base ref cannot be inspected', async () => {
