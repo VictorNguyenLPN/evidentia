@@ -5,7 +5,7 @@ import { CloudOffIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MemoryAnalysis from '@/routes/(main)/memory/features/MemoryAnalysis';
+import MemoryAnalysis from '@/features/Memory/MemoryAnalysis';
 import { useInterfaceDensity } from '@/styles/density';
 import { densityTokens } from '@/styles/density.stylex';
 
