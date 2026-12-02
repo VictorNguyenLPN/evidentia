@@ -7,7 +7,6 @@
     "**/*.spec.ts",
     "**/*.spec.tsx",
     "**/examples/**",
-    "e2e/**",
-    "apps/desktop/**"
+    "e2e/**"
   ]
 }

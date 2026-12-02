@@ -13,7 +13,7 @@ import { MacOSSearchServiceImpl } from '../impl/macOS';
  * Run with: bunx vitest run 'macOS.integration.test'
  */
 
-// Get repository root path (assumes test runs from apps/desktop)
+// Get repository root path
 const repoRoot = path.resolve(__dirname, '../../../../..');
 
 describe.skipIf(process.platform !== 'darwin')('MacOSSearchServiceImpl Integration', () => {
@@ -90,25 +90,25 @@ describe.skipIf(process.platform !== 'darwin')('MacOSSearchServiceImpl Integrati
       expect(macOSFile!.contentType).toBe('code');
     });
 
-    it('should find files in apps/desktop directory', async () => {
-      const desktopPath = path.join(repoRoot, 'apps/desktop');
+    it('should find files in packages/local-file-shell directory', async () => {
+      const packagePath = path.join(repoRoot, 'packages/local-file-shell');
 
       const results = await searchService.search({
         keywords: 'src',
         limit: 20,
-        onlyIn: desktopPath,
+        onlyIn: packagePath,
       });
 
       // Spotlight indexing may not be complete for this directory
       // so we make the test lenient
       if (results.length > 0) {
-        // All results should be within apps/desktop
+        // All results should be within packages/local-file-shell
         results.forEach((result) => {
-          expect(result.path).toContain('apps/desktop');
+          expect(result.path).toContain('packages/local-file-shell');
         });
       } else {
         console.warn(
-          '⚠️  No results found in apps/desktop - Spotlight indexing may not be complete',
+          '⚠️  No results found in packages/local-file-shell - Spotlight indexing may not be complete',
         );
       }
 
@@ -145,7 +145,7 @@ describe.skipIf(process.platform !== 'darwin')('MacOSSearchServiceImpl Integrati
     });
 
     it('should search in specific subdirectory only', async () => {
-      const srcPath = path.join(repoRoot, 'apps/desktop/src');
+      const srcPath = path.join(repoRoot, 'packages/local-file-shell/src');
 
       const results = await searchService.search({
         keywords: 'index',
@@ -155,7 +155,7 @@ describe.skipIf(process.platform !== 'darwin')('MacOSSearchServiceImpl Integrati
 
       // All results should be within the specified directory
       results.forEach((result) => {
-        expect(result.path).toContain('apps/desktop/src');
+        expect(result.path).toContain('packages/local-file-shell/src');
       });
     });
 

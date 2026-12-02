@@ -108,7 +108,6 @@ async function findAllTranslationCalls(): Promise<Set<string>> {
   // Patterns to search for translation calls
   const patterns = [
     'src/**/*.{ts,tsx,js,jsx}',
-    'apps/desktop/src/**/*.{ts,tsx,js,jsx}',
     'packages/**/src/**/*.{ts,tsx,js,jsx}', // Include packages directory
     '!**/*.test.{ts,tsx}',
     '!**/*.spec.{ts,tsx}',
