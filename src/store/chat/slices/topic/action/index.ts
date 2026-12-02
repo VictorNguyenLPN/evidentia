@@ -59,9 +59,9 @@ import {
 import { type ChatTopic, type ChatTopicStatus, type CreateTopicParams } from '@/types/topic';
 import { setNamespace } from '@/utils/storeDebug';
 
-import { displayMessageSelectors } from '../message/selectors';
-import { type PendingNewTopicDirectory, type TopicData } from './initialState';
-import { type PendingTopicStatusSource, PendingTopicStatusWrites } from './pendingStatusWrites';
+import { displayMessageSelectors } from '../../message/selectors';
+import { type PendingNewTopicDirectory, type TopicData } from '../initialState';
+import { type PendingTopicStatusSource, PendingTopicStatusWrites } from '../pendingStatusWrites';
 import {
   applyTopicDispatchToBucket,
   normalizeTopicListParams,
@@ -70,10 +70,10 @@ import {
   type TopicListParams,
   topicListResource,
   topicListViewFields,
-} from './projection';
-import { type ChatTopicDispatch } from './reducer';
-import { topicSelectors } from './selectors';
-import { createTopicDetailSlice, RUN_WATCH_INTERVAL } from './topicDetail';
+} from '../projection';
+import { type ChatTopicDispatch } from '../reducer';
+import { topicSelectors } from '../selectors';
+import { createTopicDetailSlice, RUN_WATCH_INTERVAL } from '../topicDetail';
 
 const n = setNamespace('t');
 
