@@ -34,7 +34,7 @@ import type {
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import { useProviderName } from '@/hooks/useProviderName';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { binaryService } from '@/services/electron/binary';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';

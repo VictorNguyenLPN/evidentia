@@ -11,4 +11,4 @@ const PrePaintSignal = ({ children }: PropsWithChildren) => {
   return <>{children}</>;
 };
 
-export default PrePaintSignal;
+export { PrePaintSignal };

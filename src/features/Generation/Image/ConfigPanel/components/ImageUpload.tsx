@@ -10,7 +10,7 @@ import { useDragAndDrop } from '@/features/Generation/Image/ConfigPanel/hooks/us
 import { useUploadFilesValidation } from '@/features/Generation/Image/ConfigPanel/hooks/useUploadFilesValidation';
 import { configPanelStyles } from '@/features/Generation/Image/ConfigPanel/style';
 import { type ImageConstraints } from '@/features/Generation/Image/ConfigPanel/utils/imageValidation';
-import Image from '@/libs/next/Image';
+import { Image } from '@/libs/next/Image';
 import { useFileStore } from '@/store/file';
 import { densityVars } from '@/styles/densityVars';
 import { type FileUploadStatus } from '@/types/files/upload';

@@ -48,4 +48,4 @@ function dynamic<P = NonNullable<unknown>>(
   return DynamicWrapper as ComponentType<P>;
 }
 
-export default dynamic;
+export { dynamic };

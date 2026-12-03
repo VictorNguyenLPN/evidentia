@@ -40,7 +40,7 @@ import { AsyncError } from '@/components/AsyncError';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { NavPanelDensityContext } from '@/features/NavPanel/density';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { mutate } from '@/libs/swr';
 import { inboxKeys } from '@/libs/swr/keys';
 import { useHomeStore } from '@/store/home';

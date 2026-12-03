@@ -12,7 +12,7 @@ import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { ImperativeModal } from '@/components/ImperativeModal';
 import { DEFAULT_INBOX_AVATAR } from '@/const/meta';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import Link from '@/libs/router/Link';
+import { Link } from '@/libs/router/Link';
 import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';

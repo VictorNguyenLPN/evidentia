@@ -22,4 +22,4 @@ const DeferredStoreInitialization = memo<DeferredStoreInitializationProps>(({ is
   return null;
 });
 
-export default DeferredStoreInitialization;
+export { DeferredStoreInitialization };

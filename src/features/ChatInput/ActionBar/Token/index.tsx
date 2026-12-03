@@ -1,7 +1,7 @@
 import { type PropsWithChildren } from 'react';
 import { memo } from 'react';
 
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 
 import { useShowContextWindow } from './useShowContextWindow';
 

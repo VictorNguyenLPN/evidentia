@@ -23,5 +23,3 @@ export const markdownToTxt = (markdown: string): string => {
  * point at attachments and say nothing about the topic, so they are left out.
  */
 export const toTitleText = (prompt: string): string => markdownToTxt(stripImageRefs(prompt)).trim();
-
-export default markdownToTxt;

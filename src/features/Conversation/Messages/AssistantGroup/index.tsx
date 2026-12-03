@@ -15,7 +15,7 @@ import { selectionStyles } from '@/features/Conversation/MessageForward/selectio
 import { useMessageCommentCount } from '@/features/TopicComment/hooks';
 import { MessageCommentBadge } from '@/features/TopicComment/MessageCommentBadge';
 import { useOpenChatSettings } from '@/hooks/useInterceptingRoutes';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { useAgentGroupStore } from '@/store/agentGroup';

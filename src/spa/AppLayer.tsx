@@ -13,4 +13,4 @@ const AppLayer = memo<PropsWithChildren>(({ children }) => {
 
 AppLayer.displayName = 'AppLayer';
 
-export default AppLayer;
+export { AppLayer };

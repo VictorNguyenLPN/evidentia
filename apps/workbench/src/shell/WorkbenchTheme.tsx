@@ -9,8 +9,8 @@ import { domMax, LazyMotion } from 'motion/react';
 import * as m from 'motion/react-m';
 import { memo, type PropsWithChildren } from 'react';
 
-import Image from '@/libs/next/Image';
-import Link from '@/libs/next/Link';
+import { Image } from '@/libs/next/Image';
+import { Link } from '@/libs/next/Link';
 
 interface WorkbenchThemeProps extends PropsWithChildren {
   enableCustomFonts?: boolean;

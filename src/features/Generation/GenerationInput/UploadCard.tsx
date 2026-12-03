@@ -5,7 +5,7 @@ import { Plus, X } from 'lucide-react';
 import type { ChangeEvent, CSSProperties } from 'react';
 import { memo, useCallback, useRef, useState } from 'react';
 
-import Image from '@/libs/next/Image';
+import { Image } from '@/libs/next/Image';
 import { useFileStore } from '@/store/file';
 
 export const UPLOAD_CARD_SIZE = 64;

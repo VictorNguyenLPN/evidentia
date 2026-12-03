@@ -158,7 +158,7 @@ vi.mock('@/hooks/useProviderName', () => ({
 }));
 
 vi.mock('@/libs/next/dynamic', () => ({
-  default: () => (props: { onRetry?: () => void }) => {
+  dynamic: () => (props: { onRetry?: () => void }) => {
     dynamicComponentPropsMock(props);
 
     return (

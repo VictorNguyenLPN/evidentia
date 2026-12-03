@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { SideBarDrawer } from '@/features/NavPanel/SideBarDrawer';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 
 const Content = dynamic(() => import('./Content').then((m) => ({ default: m.Content })), {
   loading: () => (

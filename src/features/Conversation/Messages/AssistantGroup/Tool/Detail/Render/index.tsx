@@ -6,7 +6,7 @@ import { memo } from 'react';
 
 import { useToolResultPayload } from '@/hooks/useToolResultPayload';
 import { canServeMcpAppHere, getMcpAppFromState, unwrapMcpToolState } from '@/libs/mcp/mcpApp';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { useElectronStore } from '@/store/electron';
 import { electronGatewaySelectors } from '@/store/electron/selectors/gateway';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';

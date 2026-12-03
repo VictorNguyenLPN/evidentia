@@ -5,7 +5,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ClaimResourcesModal from './ClaimResourcesModal';
+import { ClaimResourcesModal } from './ClaimResourcesModal';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({

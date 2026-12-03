@@ -1,6 +1,6 @@
 import { isDesktop } from '@/const/version';
 import { analyticsEnv } from '@/envs/analytics';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 
 import { DesktopAnalytics as Desktop } from './Desktop';
 import { GoogleAnalytics as Google } from './Google';

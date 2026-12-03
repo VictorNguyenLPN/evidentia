@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 
 import { SettingsChunkSkeleton } from '@/components/Skeleton/Settings/Page';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { SettingsTabs } from '@/store/global/initialState';
 
 const loading = (_debugId: string) => () => createElement(SettingsChunkSkeleton);

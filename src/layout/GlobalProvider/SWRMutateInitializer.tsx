@@ -19,4 +19,4 @@ const SWRMutateInitializer = ({ children }: PropsWithChildren) => {
   return <>{children}</>;
 };
 
-export default SWRMutateInitializer;
+export { SWRMutateInitializer };

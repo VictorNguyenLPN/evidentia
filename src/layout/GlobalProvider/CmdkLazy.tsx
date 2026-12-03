@@ -14,4 +14,4 @@ const CmdkLazy = () => (
   </Suspense>
 );
 
-export default CmdkLazy;
+export { CmdkLazy };

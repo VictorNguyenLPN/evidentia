@@ -31,7 +31,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
 });
 
 vi.mock('@/libs/next/dynamic', () => ({
-  default: () =>
+  dynamic: () =>
     function DynamicComponent({ children }: { children?: ReactNode }) {
       return <div data-testid="share-popover">{children}</div>;
     },

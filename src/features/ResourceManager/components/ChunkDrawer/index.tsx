@@ -1,7 +1,7 @@
 import { cssVar, Drawer, Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { fileManagerSelectors, useFileStore } from '@/store/file';
 
 import { Content } from './Content';

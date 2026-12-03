@@ -10,8 +10,8 @@ import * as m from 'motion/react-m';
 import { type PropsWithChildren } from 'react';
 import { memo } from 'react';
 
-import Image from '@/libs/next/Image';
-import Link from '@/libs/next/Link';
+import { Image } from '@/libs/next/Image';
+import { Link } from '@/libs/next/Link';
 
 interface AuthThemeLiteProps extends PropsWithChildren {
   globalCDN?: boolean;

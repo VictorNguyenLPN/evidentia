@@ -8,35 +8,40 @@ import { LobeAnalyticsProviderWrapper } from '@/components/Analytics/LobeAnalyti
 import { DragUploadProvider } from '@/components/DragUploadZone/DragUploadProvider';
 import { isDesktop } from '@/const/version';
 import { useDevDockMounted } from '@/hooks/useDevDockMounted';
-import AuthProvider from '@/layout/AuthProvider';
+import { AuthProvider } from '@/layout/AuthProvider';
 import { MarketAuthProvider } from '@/layout/AuthProvider/MarketAuth';
-import AppTheme from '@/layout/GlobalProvider/AppTheme';
+import { AppTheme } from '@/layout/GlobalProvider/AppTheme';
 import { FaviconProvider } from '@/layout/GlobalProvider/FaviconProvider';
 import { GroupWizardProvider } from '@/layout/GlobalProvider/GroupWizardProvider';
-import QueryProvider from '@/layout/GlobalProvider/Query';
-import StoreInitialization, {
+import { QueryProvider } from '@/layout/GlobalProvider/Query';
+import {
   BuiltinAgentInitialization,
+  StoreInitialization,
 } from '@/layout/GlobalProvider/StoreInitialization';
-import PrePaintSignal from '@/libs/replica/PrePaintSignal';
+import { PrePaintSignal } from '@/libs/replica/PrePaintSignal';
 import { usePostRenderReady } from '@/spa/atoms/app';
 import { ServerConfigStoreProvider } from '@/store/serverConfig/Provider';
 import type { SPAServerConfig } from '@/types/spaServerConfig';
 
-import Locale from './Locale';
+import { Locale } from './Locale';
 
 if (isDesktop) {
   void import('@/libs/contextMenu').then(({ registerNativeContextMenuInterceptor }) => {
     registerNativeContextMenuInterceptor();
   });
 }
-const ServerVersionOutdatedAlert = lazy(
-  () => import('@/layout/GlobalProvider/ServerVersionOutdatedAlert'),
+const ServerVersionOutdatedAlert = lazy(() =>
+  import('@/layout/GlobalProvider/ServerVersionOutdatedAlert').then((m) => ({
+    default: m.ServerVersionOutdatedAlert,
+  })),
 );
 const DevDock = lazy(() => import('@/features/DevDock').then((m) => ({ default: m.DevDock })));
 const ImperativeMountHost = lazy(() =>
   import('@/components/ImperativeMount').then((m) => ({ default: m.ImperativeMountHost })),
 );
-const DynamicFavicon = lazy(() => import('@/layout/GlobalProvider/DynamicFavicon'));
+const DynamicFavicon = lazy(() =>
+  import('@/layout/GlobalProvider/DynamicFavicon').then((m) => ({ default: m.DynamicFavicon })),
+);
 const BackgroundActivityMonitor = lazy(() =>
   import('@/features/BackgroundActivity/Monitor').then((m) => ({
     default: m.BackgroundActivityMonitor,
@@ -154,4 +159,4 @@ const SPAGlobalProvider = memo<PropsWithChildren>(({ children }) => {
 
 SPAGlobalProvider.displayName = 'SPAGlobalProvider';
 
-export default SPAGlobalProvider;
+export { SPAGlobalProvider };

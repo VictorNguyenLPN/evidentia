@@ -8,7 +8,7 @@ import { mutate } from '@/libs/swr';
 import { useCacheScope } from '@/libs/swr/useCacheScope';
 import { lambdaQuery, lambdaQueryClient } from '@/libs/trpc/client';
 
-import SWRMutateInitializer from './SWRMutateInitializer';
+import { SWRMutateInitializer } from './SWRMutateInitializer';
 
 const QueryProvider = ({ children }: PropsWithChildren) => {
   const [queryClient] = useState(() => new QueryClient());
@@ -43,4 +43,4 @@ const QueryProvider = ({ children }: PropsWithChildren) => {
   );
 };
 
-export default QueryProvider;
+export { QueryProvider };

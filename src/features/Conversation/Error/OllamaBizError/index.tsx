@@ -3,7 +3,7 @@ import { type AlertProps, Skeleton } from '@lobehub/ui';
 import { memo } from 'react';
 
 import { ErrorContent } from '@/features/Conversation/ChatItem/components/ErrorContent';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 
 import { getOllamaErrorMessage, getUnresolvedOllamaModel } from './parseOllamaError';
 

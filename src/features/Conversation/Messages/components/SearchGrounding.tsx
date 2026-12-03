@@ -8,7 +8,7 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useIsDark } from '@/hooks/useIsDark';
-import Image from '@/libs/next/Image';
+import { Image } from '@/libs/next/Image';
 import { type GroundingSearch } from '@/types/search';
 
 // Resolve the favicon host defensively: some providers (e.g. OpenRouter built-in

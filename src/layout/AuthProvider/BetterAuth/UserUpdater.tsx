@@ -152,4 +152,4 @@ const UserUpdater = memo(({ children }: PropsWithChildren) => {
   );
 });
 
-export default UserUpdater;
+export { UserUpdater };

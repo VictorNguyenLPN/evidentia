@@ -8,7 +8,7 @@ import { InlineTable } from '@/components/InlineTable';
 import { PublishedTime } from '@/components/PublishedTime';
 import { Title } from '@/features/Community/Title';
 import { useDetailContext } from '@/features/MCPPluginDetail/DetailProvider';
-import Link from '@/libs/router/Link';
+import { Link } from '@/libs/router/Link';
 import { usePathname } from '@/libs/router/navigation';
 
 const Versions = memo(() => {

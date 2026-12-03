@@ -1,5 +1,5 @@
 import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 
 const NewAPI = dynamic(() => import('./newapi').then((m) => ({ default: m.Page })), {
   loading: () => <SurfaceSkeleton header={false} variant={'form'} />,

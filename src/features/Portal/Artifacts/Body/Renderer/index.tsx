@@ -1,7 +1,7 @@
 import { Markdown, Mermaid } from '@lobehub/ui';
 import { memo } from 'react';
 
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 
 import { HTMLRenderer } from './HTML';
 import { SVGRenderer as SVGRender } from './SVG';

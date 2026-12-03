@@ -25,6 +25,6 @@ const Link = memo<LinkProps>(({ href, to, ...props }) => {
 
 Link.displayName = 'Link';
 
-export default Link;
+export { Link };
 
 export type { LinkProps };

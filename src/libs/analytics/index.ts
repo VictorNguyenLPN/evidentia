@@ -21,5 +21,3 @@ export const initializeServerAnalytics = async () => {
   await serverAnalytics.initialize();
   return serverAnalytics;
 };
-
-export default serverAnalytics;

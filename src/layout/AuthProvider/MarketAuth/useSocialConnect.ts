@@ -303,5 +303,3 @@ export const useSocialConnect = ({
     profile,
   };
 };
-
-export default useSocialConnect;

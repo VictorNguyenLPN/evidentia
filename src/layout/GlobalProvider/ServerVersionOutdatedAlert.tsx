@@ -117,4 +117,4 @@ const ServerVersionOutdatedAlert = () => {
   );
 };
 
-export default ServerVersionOutdatedAlert;
+export { ServerVersionOutdatedAlert };

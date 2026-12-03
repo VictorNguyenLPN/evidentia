@@ -8,8 +8,8 @@ import WorkspaceContextSlot from '@/business/client/WorkspaceContextSlot';
 import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import { RouteMetaBridge } from '@/features/RouteMeta';
 import { useMobileNavigation } from '@/hooks/useMobileNavigation';
-import CmdkLazy from '@/layout/GlobalProvider/CmdkLazy';
-import dynamic from '@/libs/next/dynamic';
+import { CmdkLazy } from '@/layout/GlobalProvider/CmdkLazy';
+import { dynamic } from '@/libs/next/dynamic';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import NavBar from './NavBar';

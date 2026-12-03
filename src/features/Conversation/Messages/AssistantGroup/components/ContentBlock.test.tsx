@@ -72,7 +72,7 @@ vi.mock('@/hooks/useProviderName', () => ({
 }));
 
 vi.mock('@/libs/next/dynamic', () => ({
-  default: () => () => <div>dynamic</div>,
+  dynamic: () => () => <div>dynamic</div>,
 }));
 
 vi.mock('@/store/serverConfig', () => ({

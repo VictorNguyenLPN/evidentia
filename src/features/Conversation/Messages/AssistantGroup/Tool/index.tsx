@@ -5,7 +5,7 @@ import { memo, useState } from 'react';
 
 import { SafeBoundary } from '@/components/ErrorBoundary';
 import { getMcpAppFromState } from '@/libs/mcp/mcpApp';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/slices/operation/selectors';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';

@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import AppShellSkeleton from './AppShellSkeleton';
+import { AppShellSkeleton } from './AppShellSkeleton';
 import { useBootShell } from './useBootShell';
 
 export const BOOT_SHELL_ID = 'boot-shell';
@@ -17,4 +17,4 @@ const BootShell = memo(() => {
 
 BootShell.displayName = 'BootShell';
 
-export default BootShell;
+export { BootShell };

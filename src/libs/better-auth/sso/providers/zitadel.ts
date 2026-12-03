@@ -33,4 +33,4 @@ const provider: GenericProviderDefinition<ZitadelEnv> = {
   type: 'generic',
 };
 
-export default provider;
+export { provider };

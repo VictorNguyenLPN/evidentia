@@ -6,23 +6,23 @@ import { authEnv } from '@/envs/auth';
 import { BUILTIN_BETTER_AUTH_PROVIDERS } from '@/libs/better-auth/constants';
 import { parseSSOProviders } from '@/libs/better-auth/utils/server';
 
-import Apple from './providers/apple';
-import Auth0 from './providers/auth0';
-import Authelia from './providers/authelia';
-import Authentik from './providers/authentik';
-import Casdoor from './providers/casdoor';
-import CloudflareZeroTrust from './providers/cloudflareZeroTrust';
-import Cognito from './providers/cognito';
-import Feishu from './providers/feishu';
-import GenericOIDC from './providers/genericOidc';
-import Github from './providers/github';
-import Google from './providers/google';
-import Keycloak from './providers/keycloak';
-import Logto from './providers/logto';
-import Microsoft from './providers/microsoft';
-import Okta from './providers/okta';
-import Wechat from './providers/wechat';
-import Zitadel from './providers/zitadel';
+import { provider as Apple } from './providers/apple';
+import { provider as Auth0 } from './providers/auth0';
+import { provider as Authelia } from './providers/authelia';
+import { provider as Authentik } from './providers/authentik';
+import { provider as Casdoor } from './providers/casdoor';
+import { provider as CloudflareZeroTrust } from './providers/cloudflareZeroTrust';
+import { provider as Cognito } from './providers/cognito';
+import { provider as Feishu } from './providers/feishu';
+import { provider as GenericOIDC } from './providers/genericOidc';
+import { provider as Github } from './providers/github';
+import { provider as Google } from './providers/google';
+import { provider as Keycloak } from './providers/keycloak';
+import { provider as Logto } from './providers/logto';
+import { provider as Microsoft } from './providers/microsoft';
+import { provider as Okta } from './providers/okta';
+import { provider as Wechat } from './providers/wechat';
+import { provider as Zitadel } from './providers/zitadel';
 
 const providerDefinitions = [
   Apple,

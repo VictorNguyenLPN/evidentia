@@ -15,7 +15,7 @@ import {
 import { isRtlLang } from 'rtl-detect';
 
 import { ErrorCapture, type ErrorType } from '@/components/Error';
-import NextThemeProvider from '@/layout/GlobalProvider/NextThemeProvider';
+import { NextThemeProvider } from '@/layout/GlobalProvider/NextThemeProvider';
 import { resolveRequestLocale } from '@/locales/requestLocale';
 import { isChunkLoadError, notifyChunkError } from '@/utils/chunkError';
 

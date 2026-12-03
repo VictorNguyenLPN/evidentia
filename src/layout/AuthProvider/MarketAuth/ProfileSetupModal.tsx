@@ -32,9 +32,9 @@ import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import SocialConnectButton from './SocialConnectButton';
+import { SocialConnectButton } from './SocialConnectButton';
 import { type MarketUserProfile } from './types';
-import useSocialConnect, { type ClaimableResources } from './useSocialConnect';
+import { type ClaimableResources, useSocialConnect } from './useSocialConnect';
 
 const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB limit
 
@@ -656,4 +656,4 @@ const ProfileSetupModal = memo<ProfileSetupModalProps>(
 
 ProfileSetupModal.displayName = 'ProfileSetupModal';
 
-export default ProfileSetupModal;
+export { ProfileSetupModal };

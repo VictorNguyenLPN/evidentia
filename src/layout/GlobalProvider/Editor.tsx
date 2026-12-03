@@ -28,4 +28,4 @@ const Editor = memo<PropsWithChildren>(({ children }) => {
 
 Editor.displayName = 'Editor';
 
-export default Editor;
+export { Editor };

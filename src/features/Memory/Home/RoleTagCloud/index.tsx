@@ -4,7 +4,7 @@ import { memo, useEffect, useState } from 'react';
 
 import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { type QueryTagsResult } from '@/database/models/userMemory';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { useHeaderActionSize } from '@/styles/density';
 
 const TagCloudCanvas = dynamic(

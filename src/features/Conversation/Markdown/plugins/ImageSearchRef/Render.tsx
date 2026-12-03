@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 
-import Image from '@/libs/next/Image';
+import { Image } from '@/libs/next/Image';
 
 import { dataSelectors, useConversationStore } from '../../../store';
 import { type MarkdownElementProps } from '../types';

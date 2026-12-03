@@ -9,7 +9,7 @@ import { memo } from 'react';
 import { ChatInputNotice } from '@/features/ChatInput/ChatInputNotice';
 import { ComposerExpandButton } from '@/features/ChatInput/components/ComposerExpandButton';
 import { useChatInputStore } from '@/features/ChatInput/store';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { ActionToolbar as ActionBar } from '../ActionBar';

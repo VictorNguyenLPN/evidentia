@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import { MessagesSquareIcon } from 'lucide-react';
 import { memo } from 'react';
 
-import Link from '@/libs/router/Link';
+import { Link } from '@/libs/router/Link';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { useStoryFormat } from '../format';

@@ -2,7 +2,7 @@ import { renderHook } from '@testing-library/react';
 import { createElement, type PropsWithChildren } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import NextThemeProvider from '@/layout/GlobalProvider/NextThemeProvider';
+import { NextThemeProvider } from '@/layout/GlobalProvider/NextThemeProvider';
 
 import { useIsDark } from './useIsDark';
 

@@ -94,4 +94,4 @@ const MarketAuthConfirmModal = memo<MarketAuthConfirmModalProps>(
 
 MarketAuthConfirmModal.displayName = 'MarketAuthConfirmModal';
 
-export default MarketAuthConfirmModal;
+export { MarketAuthConfirmModal };

@@ -13,10 +13,12 @@ import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
 
-import ElectronAppStateSync from './ElectronAppStateSync';
+import { ElectronAppStateSync } from './ElectronAppStateSync';
 import { useUserStateRedirect } from './useUserStateRedirect';
 
-const DeferredStoreInitialization = lazy(() => import('./DeferredStoreInitialization'));
+const DeferredStoreInitialization = lazy(() =>
+  import('./DeferredStoreInitialization').then((m) => ({ default: m.DeferredStoreInitialization })),
+);
 
 /** Initializes the builtin Inbox agent inside the app tree (`PrePaintSignal`). */
 export const BuiltinAgentInitialization = () => {
@@ -90,4 +92,4 @@ const StoreInitialization = memo(() => {
   );
 });
 
-export default StoreInitialization;
+export { StoreInitialization };

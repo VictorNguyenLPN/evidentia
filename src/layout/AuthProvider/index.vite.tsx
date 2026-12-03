@@ -1,8 +1,8 @@
 import { isDesktop } from '@lobechat/const';
 import { type PropsWithChildren } from 'react';
 
-import BetterAuth from './BetterAuth';
-import Desktop from './Desktop';
+import { BetterAuth } from './BetterAuth';
+import { DesktopAuthProvider as Desktop } from './Desktop';
 
 const AuthProvider = ({ children }: PropsWithChildren) => {
   if (isDesktop) {
@@ -15,4 +15,4 @@ const AuthProvider = ({ children }: PropsWithChildren) => {
   return <BetterAuth>{children}</BetterAuth>;
 };
 
-export default AuthProvider;
+export { AuthProvider };

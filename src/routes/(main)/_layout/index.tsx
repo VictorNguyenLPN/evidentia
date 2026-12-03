@@ -17,8 +17,8 @@ import { NavPanelShell } from '@/features/NavPanel/Shell';
 import { DndContextWrapper } from '@/features/ResourceManager/DndContextWrapper';
 import { RouteMetaBridge } from '@/features/RouteMeta';
 import { usePlatform } from '@/hooks/usePlatform';
-import CmdkLazy from '@/layout/GlobalProvider/CmdkLazy';
-import dynamic from '@/libs/next/dynamic';
+import { CmdkLazy } from '@/layout/GlobalProvider/CmdkLazy';
+import { dynamic } from '@/libs/next/dynamic';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import DesktopHome from '../home';

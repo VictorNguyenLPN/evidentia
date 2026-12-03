@@ -6,4 +6,4 @@ const AuthProvider = ({ children }: PropsWithChildren) => {
   return <>{children}</>;
 };
 
-export default AuthProvider;
+export { AuthProvider };

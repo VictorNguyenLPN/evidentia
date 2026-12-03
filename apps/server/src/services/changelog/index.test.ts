@@ -20,7 +20,6 @@ vi.mock('gray-matter', () => ({
 }));
 
 vi.mock('@/utils/markdownToTxt', () => ({
-  default: vi.fn().mockImplementation((text: string) => text),
   markdownToTxt: vi.fn().mockImplementation((text: string) => text),
 }));
 

@@ -4,7 +4,7 @@ import { type CSSProperties } from 'react';
 import { memo, useState } from 'react';
 
 import { Actions } from '@/features/Conversation/Messages/AssistantGroup/Tool/Actions';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { useDensity } from '@/styles/density';
 
 import { STEP_TRIGGER_STYLES } from '../../../components/stepTriggerStyles';
