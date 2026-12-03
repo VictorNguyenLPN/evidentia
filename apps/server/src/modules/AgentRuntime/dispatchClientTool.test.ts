@@ -11,7 +11,7 @@ const mockDisconnect = vi.fn();
 const mockDuplicate = vi.fn();
 let currentRedis: any;
 
-vi.mock('./redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => currentRedis,
 }));
 

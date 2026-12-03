@@ -18,7 +18,7 @@ import { RelayModelRuntime } from './RelayModelRuntime';
 
 let redis: FakeRedis;
 
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => redis,
 }));
 

@@ -3,6 +3,8 @@ import { agentDocumentIndex } from './agentDocumentIndex';
 import { agentIdentity } from './agentIdentity';
 import { agentRunSlots } from './agentRunSlots';
 import { agentRuntime } from './agentRuntime';
+import { agentRuntimeState } from './agentRuntimeState';
+import { agentRuntimeStream } from './agentRuntimeStream';
 import { agentRuntimeSweep } from './agentRuntimeSweep';
 import { agentSignal } from './agentSignal';
 import { agentSignalStore } from './agentSignalStore';
@@ -59,6 +61,8 @@ export const redisService = {
   agentIdentity,
   agentRunSlots,
   agentRuntime,
+  agentRuntimeState,
+  agentRuntimeStream,
   agentRuntimeSweep,
   agentSignal,
   agentSignalStore,

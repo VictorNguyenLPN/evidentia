@@ -40,7 +40,7 @@ vi.mock('@/envs/app', () => ({
   appEnv: mockAppEnv,
 }));
 
-vi.mock('./redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: mockGetAgentRuntimeRedisClient,
   isAgentRuntimeRedisEnabled: () => mockGetAgentRuntimeRedisClient() !== null,
 }));

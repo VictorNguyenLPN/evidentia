@@ -12,7 +12,7 @@ import { DocumentService } from './index';
 const { checkDocumentCharLimit } = vi.hoisted(() => ({ checkDocumentCharLimit: vi.fn() }));
 
 vi.mock('@/business/server/document/writeLimit', () => ({ checkDocumentCharLimit }));
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({ getAgentRuntimeRedisClient: () => null }));
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({ getAgentRuntimeRedisClient: () => null }));
 vi.mock('@/server/services/resourceEvents', () => ({ publishResourceEvent: vi.fn() }));
 vi.mock('@/database/models/document');
 vi.mock('@/database/models/file');

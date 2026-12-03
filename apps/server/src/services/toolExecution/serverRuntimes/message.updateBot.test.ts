@@ -41,7 +41,7 @@ vi.mock('@/server/services/messenger/installations', () => ({
   getInstallationStore: vi.fn(),
 }));
 vi.mock('@/server/services/messenger/push', () => ({ sendMessengerPush: vi.fn() }));
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => null,
 }));
 

@@ -6,7 +6,7 @@ const state = vi.hoisted(() => ({
   rawRedis: null as Record<string, any> | null,
 }));
 
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => state.rawRedis,
 }));
 

@@ -23,7 +23,7 @@ vi.mock('../github/app', () => ({
   updateGitHubPullRequestComment: mocks.updateComment,
 }));
 vi.mock('@/server/services/aiAgent', () => ({ AiAgentService: vi.fn() }));
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => ({ set: vi.fn(async () => 'OK') }),
 }));
 vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.test/' } }));

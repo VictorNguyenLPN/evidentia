@@ -25,7 +25,7 @@ import {
 } from './testUtils';
 
 vi.mock('@/database/core/dbAdaptor', async () => (await import('./testUtils')).dbAdaptorModule());
-vi.mock('@/server/modules/AgentRuntime/redis', async () =>
+vi.mock('@/server/modules/Redis/agentRuntime', async () =>
   (await import('./testUtils')).agentRuntimeRedisModule(),
 );
 vi.mock('@/business/server/bot/featureAccess', async () =>

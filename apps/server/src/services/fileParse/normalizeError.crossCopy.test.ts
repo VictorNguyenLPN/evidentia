@@ -8,7 +8,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { FILE_PARSE_WORKER_PATH_ENV } from './artifact';
 import { DEFAULT_FILE_PARSE_LIMITS } from './runner';
 
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({ getAgentRuntimeRedisClient: () => null }));
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({ getAgentRuntimeRedisClient: () => null }));
 vi.mock('@/database/models/document');
 vi.mock('@/database/models/file');
 vi.mock('@/database/models/knowledgeBase');

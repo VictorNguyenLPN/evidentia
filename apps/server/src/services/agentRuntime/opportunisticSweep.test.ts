@@ -42,7 +42,7 @@ vi.mock('@/database/core/dbAdaptor', () => ({
 
 const redisSetMock = vi.fn().mockResolvedValue('OK');
 let redisClient: { set: typeof redisSetMock } | null = { set: redisSetMock };
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => redisClient,
 }));
 

@@ -1,12 +1,12 @@
 import debug from 'debug';
 
 import { appEnv } from '@/envs/app';
+import { redisService } from '@/server/services/redis';
 
 import { AgentStateManager } from './AgentStateManager';
 import { GatewayStreamNotifier, type GatewayStreamNotifierOptions } from './GatewayStreamNotifier';
 import { inMemoryAgentStateManager } from './InMemoryAgentStateManager';
 import { inMemoryStreamEventManager } from './InMemoryStreamEventManager';
-import { getAgentRuntimeRedisClient } from './redis';
 import { StreamEventManager } from './StreamEventManager';
 import { type IAgentStateManager, type IStreamEventManager } from './types';
 
@@ -16,7 +16,7 @@ const log = debug('lobe-server:agent-runtime:factory');
  * Check if Redis is available for Agent Runtime
  */
 export const isRedisAvailable = (): boolean => {
-  return getAgentRuntimeRedisClient() !== null;
+  return redisService.agentRuntime.isAvailable();
 };
 
 /**

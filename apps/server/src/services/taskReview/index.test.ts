@@ -20,7 +20,7 @@ vi.mock('@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite', () => 
   resolveProviderRelay,
 }));
 // A deployment that can relay (Agent Gateway + Redis).
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({ getAgentRuntimeRedisClient: () => ({}) }));
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({ getAgentRuntimeRedisClient: () => ({}) }));
 vi.mock('@/server/modules/AgentRuntime/factory', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   createStreamEventManager: () => ({ openLlmRelayChannel: vi.fn(), sendLlmExecute: vi.fn() }),

@@ -41,7 +41,7 @@ vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
       .mockResolvedValue({ decrypt: vi.fn().mockResolvedValue({ plaintext: '{}' }) }),
   },
 }));
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: vi.fn().mockReturnValue(null),
 }));
 vi.mock('./AgentBridgeService', () => ({

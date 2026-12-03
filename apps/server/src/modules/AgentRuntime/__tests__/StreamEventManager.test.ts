@@ -32,7 +32,7 @@ const mockRedis = {
   xrange: vi.fn(),
 };
 
-vi.mock('../redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => mockRedis,
 }));
 

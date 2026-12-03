@@ -15,7 +15,7 @@ import { DocumentHistoryService } from './history';
 import { DocumentService } from './index';
 import { PARSED_FILE_CONTENT_MAX_CHARS } from './parsedFileCap';
 
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({ getAgentRuntimeRedisClient: () => null }));
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({ getAgentRuntimeRedisClient: () => null }));
 vi.mock('@/database/models/document');
 vi.mock('@/database/models/file');
 vi.mock('@/database/models/knowledgeBase');

@@ -20,7 +20,7 @@ let streamManager: any;
 const resolveProviderRelay = vi.hoisted(() => vi.fn());
 const initModelRuntimeFromDB = vi.hoisted(() => vi.fn(async () => ({ server: true })));
 
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => redis,
 }));
 vi.mock('@/server/modules/AgentRuntime/factory', () => ({

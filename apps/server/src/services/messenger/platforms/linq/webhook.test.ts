@@ -14,7 +14,7 @@ vi.mock('@/config/messenger', () => ({
 
 const redisStore = vi.hoisted(() => new Map<string, string>());
 
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: vi.fn(() => ({
     del: vi.fn(async (key: string) => (redisStore.delete(key) ? 1 : 0)),
     set: vi.fn(async (key: string, value: string, ...args: unknown[]) => {

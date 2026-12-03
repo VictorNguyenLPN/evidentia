@@ -2,12 +2,11 @@ import { mcpTransportCallId } from '@lobechat/mcp-elicitation/transport';
 import type { ChatToolPayload } from '@lobechat/types';
 import debug from 'debug';
 
+import type { ToolResultPayload } from '@/server/modules/AgentRuntime/ToolResultWaiter';
+import { redisService } from '@/server/services/redis';
 import type { ToolExecutionResultResponse } from '@/server/services/toolExecution/types';
 
-import { getAgentRuntimeRedisClient } from './redis';
 import { GLOBAL_DEFAULT_TIMEOUT_MS, MAX_TIMEOUT_MS, MIN_TIMEOUT_MS } from './resolveToolTimeout';
-import type { ToolResultPayload } from './ToolResultWaiter';
-import { ToolResultWaiter } from './ToolResultWaiter';
 import type { IStreamEventManager } from './types';
 
 const log = debug('lobe-server:agent-runtime:dispatch-client-tool');
@@ -102,19 +101,14 @@ export async function dispatchClientTool(
     );
   }
 
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) {
+  const waiter = redisService.agentToolResults.createWaiter();
+  if (!waiter) {
     return buildErrorResult(
       0,
       'Redis is not available for tool result waiting',
       'redis_unavailable',
     );
   }
-
-  // BLPOP holds the underlying socket, so we need a dedicated connection per
-  // dispatch. Cleanup in `finally` so we never leak on the error path.
-  const blockingClient = redis.duplicate();
-  const waiter = new ToolResultWaiter(blockingClient, redis);
 
   const timeoutMs = clampTimeout(ctx.timeoutMs ?? GLOBAL_DEFAULT_TIMEOUT_MS);
 
@@ -165,7 +159,7 @@ export async function dispatchClientTool(
     log('[%s] client tool dispatch failed: %O', operationId, error);
     return buildErrorResult(executionTime, error);
   } finally {
-    blockingClient.disconnect();
+    waiter.close();
   }
 }
 

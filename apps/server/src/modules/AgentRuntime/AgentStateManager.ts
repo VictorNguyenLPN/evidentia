@@ -6,48 +6,14 @@ import {
   normalizeAgentState,
 } from '@lobechat/agent-runtime';
 import debug from 'debug';
-import { type Redis } from 'ioredis';
 
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
+import { redisService } from '@/server/services/redis';
 
 import { hasNonPersistedMessage } from './messagePersistence';
-import { getAgentRuntimeRedisClient } from './redis';
 import { restoreSlimState, slimStateForPersist } from './slimAgentState';
 
 const log = debug('lobe-server:agent-runtime:agent-state-manager');
-
-const REFRESH_OWNED_LOCK_SCRIPT =
-  "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('expire', KEYS[1], ARGV[2]) else return 0 end";
-/**
- * Drop the inline envelope only while this worker still owns the operation lock.
- *
- * An unconditional DEL is unsafe: a redelivery can read envelope k, stall while
- * the active worker finishes k and parks k+1, then lose the lock race and be
- * told its step is stale. Clearing there would delete a live worker's newer
- * recovery pointer. Ownership of the lock is exactly the right predicate —
- * whoever holds it is the worker whose envelope this is.
- *
- * KEYS[1] = operation lock, KEYS[2] = inline resume envelope, ARGV[1] = owner.
- */
-const CLEAR_OWNED_INLINE_RESUME_SCRIPT =
-  "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[2]) else return 0 end";
-const RELEASE_OWNED_LOCK_SCRIPT =
-  "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end";
-/**
- * Claim the lock, or re-enter it when this exact owner already holds it.
- *
- * Re-entry exists for the inline step loop, which runs several steps under one
- * lock. Owner ids carry a random UUID (see `createStepLockOwner`), so only the
- * invocation that took the lock can present its owner id — a redelivery from
- * the queue always mints a different one and still loses the race.
- */
-const CLAIM_OR_REENTER_LOCK_SCRIPT = `
-if redis.call('set', KEYS[1], ARGV[1], 'EX', ARGV[2], 'NX') then return 1 end
-if redis.call('get', KEYS[1]) == ARGV[1] then
-  redis.call('expire', KEYS[1], ARGV[2])
-  return 1
-end
-return 0`;
 
 /**
  * Process-local cache of each operation's serialized tool set, keyed by
@@ -213,22 +179,10 @@ export interface AgentOperationMetadata {
 }
 
 export class AgentStateManager {
-  private redis: Redis;
-  private readonly STATE_PREFIX = 'agent_runtime_state';
-  private readonly TOOLSET_PREFIX = 'agent_runtime_toolset';
-  private readonly STEPS_PREFIX = 'agent_runtime_steps';
-  private readonly METADATA_PREFIX = 'agent_runtime_meta';
-  private readonly INTERRUPT_PREFIX = 'agent_runtime_interrupt';
-  private readonly QUEUED_MESSAGES_PREFIX = 'agent_runtime_queued_messages';
-  private readonly INLINE_RESUME_PREFIX = 'agent_runtime_inline_resume';
-  private readonly DEFAULT_TTL = 2 * 3600; // 2h
-
   constructor() {
-    const redisClient = getAgentRuntimeRedisClient();
-    if (!redisClient) {
+    if (!redisService.agentRuntimeState.isAvailable()) {
       throw new Error('Redis is not available. Please configure REDIS_URL environment variable.');
     }
-    this.redis = redisClient;
   }
 
   /**
@@ -278,10 +232,6 @@ export class AgentStateManager {
     return JSON.stringify(rest);
   }
 
-  private toolSetKey(operationId: string): string {
-    return `${this.TOOLSET_PREFIX}:${operationId}`;
-  }
-
   /**
    * Persist the operation's tool set to its own key, once per process.
    *
@@ -297,8 +247,8 @@ export class AgentStateManager {
     if (!toolSet) return;
     if (readToolSetCache(operationId)) return;
     const json = JSON.stringify(toolSet);
-    await this.redis.setex(this.toolSetKey(operationId), this.DEFAULT_TTL, json);
-    writeToolSetCache(operationId, json, this.DEFAULT_TTL);
+    await redisService.agentRuntimeState.saveToolSet(operationId, json);
+    writeToolSetCache(operationId, json, redisService.agentRuntimeState.ttlSeconds);
   }
 
   /**
@@ -313,8 +263,10 @@ export class AgentStateManager {
     if ((state as { operationToolSet?: unknown }).operationToolSet) return;
     let json = readToolSetCache(operationId);
     if (!json) {
-      json = (await this.redis.get(this.toolSetKey(operationId))) ?? undefined;
-      if (json) writeToolSetCache(operationId, json, this.DEFAULT_TTL);
+      json = (await redisService.agentRuntimeState.getToolSet(operationId)) ?? undefined;
+      if (json) {
+        writeToolSetCache(operationId, json, redisService.agentRuntimeState.ttlSeconds);
+      }
     }
     if (json) {
       (state as { operationToolSet?: unknown }).operationToolSet = JSON.parse(json);
@@ -325,29 +277,23 @@ export class AgentStateManager {
    * Save Agent state
    */
   async saveAgentState(operationId: string, state: AgentState): Promise<void> {
-    const stateKey = `${this.STATE_PREFIX}:${operationId}`;
-
     try {
       const slim = await resolveSlim(state.origin?.userId);
       await this.externalizeToolSet(operationId, state);
       const serializedState = this.serializeStateForPersist(state, slim);
       // One MULTI, like `saveStepResult`: `loadAgentStatus` reads the status
       // from the metadata hash, so it must never disagree with the blob.
-      const pipeline = this.redis.multi();
-      pipeline.setex(stateKey, this.DEFAULT_TTL, serializedState);
-      // Keep the externalized tool set alive in lockstep with the blob so a
-      // long run never loads a stripped blob whose tool set has expired.
-      pipeline.expire(this.toolSetKey(operationId), this.DEFAULT_TTL);
-      const metaKey = `${this.METADATA_PREFIX}:${operationId}`;
       const metadata: Partial<AgentOperationMetadata> = {
         lastActiveAt: new Date().toISOString(),
         status: state.status,
         totalCost: state.cost?.total || 0,
         totalSteps: getLlmCallCount(state),
       };
-      pipeline.hmset(metaKey, metadata as any);
-      pipeline.expire(metaKey, this.DEFAULT_TTL);
-      await pipeline.exec();
+      await redisService.agentRuntimeState.saveStateAndMetadata(
+        operationId,
+        serializedState,
+        metadata,
+      );
 
       // State change events are recorded through the events array in saveStepResult
 
@@ -362,10 +308,8 @@ export class AgentStateManager {
    * Load Agent state
    */
   async loadAgentState(operationId: string): Promise<AgentState | null> {
-    const stateKey = `${this.STATE_PREFIX}:${operationId}`;
-
     try {
-      const serializedState = await this.redis.get(stateKey);
+      const serializedState = await redisService.agentRuntimeState.getState(operationId);
 
       if (!serializedState) {
         return null;
@@ -394,7 +338,7 @@ export class AgentStateManager {
    * only when the hash has no status field.
    */
   async loadAgentStatus(operationId: string): Promise<AgentState['status'] | null> {
-    const status = await this.redis.hget(`${this.METADATA_PREFIX}:${operationId}`, 'status');
+    const status = await redisService.agentRuntimeState.getStatus(operationId);
     if (status) return status as AgentState['status'];
     return (await this.loadAgentState(operationId))?.status ?? null;
   }
@@ -406,15 +350,14 @@ export class AgentStateManager {
    * blob's `status: 'interrupted'` stays the authoritative record.
    */
   async markInterrupted(operationId: string): Promise<void> {
-    await this.redis.setex(`${this.INTERRUPT_PREFIX}:${operationId}`, this.DEFAULT_TTL, '1');
+    await redisService.agentRuntimeState.markInterrupted(operationId);
   }
 
   /**
    * Check the interrupt sentinel without loading the state blob.
    */
   async isInterrupted(operationId: string): Promise<boolean> {
-    const exists = await this.redis.exists(`${this.INTERRUPT_PREFIX}:${operationId}`);
-    return exists === 1;
+    return redisService.agentRuntimeState.isInterrupted(operationId);
   }
 
   /**
@@ -423,14 +366,11 @@ export class AgentStateManager {
    * without loading the state blob. Clearing deletes the key.
    */
   async setQueuedMessages(operationId: string, pending: boolean): Promise<void> {
-    const key = `${this.QUEUED_MESSAGES_PREFIX}:${operationId}`;
-    if (pending) await this.redis.setex(key, this.DEFAULT_TTL, '1');
-    else await this.redis.del(key);
+    await redisService.agentRuntimeState.setQueuedMessages(operationId, pending);
   }
 
   async hasQueuedMessages(operationId: string): Promise<boolean> {
-    const exists = await this.redis.exists(`${this.QUEUED_MESSAGES_PREFIX}:${operationId}`);
-    return exists === 1;
+    return redisService.agentRuntimeState.hasQueuedMessages(operationId);
   }
 
   /**
@@ -443,20 +383,7 @@ export class AgentStateManager {
       const slim = await resolveSlim(stepResult.newState.origin?.userId);
       await this.externalizeToolSet(operationId, stepResult.newState);
 
-      const pipeline = this.redis.multi();
-
-      // Save latest state
-      const stateKey = `${this.STATE_PREFIX}:${operationId}`;
-      pipeline.setex(
-        stateKey,
-        this.DEFAULT_TTL,
-        this.serializeStateForPersist(stepResult.newState, slim),
-      );
-      // Refresh the externalized tool set's TTL alongside the blob.
-      pipeline.expire(this.toolSetKey(operationId), this.DEFAULT_TTL);
-
-      // Save step history
-      const stepsKey = `${this.STEPS_PREFIX}:${operationId}`;
+      const serializedState = this.serializeStateForPersist(stepResult.newState, slim);
       const stepData = {
         context: stepResult.nextContext,
         cost: stepResult.newState.cost?.total || 0,
@@ -465,28 +392,19 @@ export class AgentStateManager {
         stepIndex: stepResult.stepIndex,
         timestamp: Date.now(),
       };
-
-      pipeline.lpush(stepsKey, JSON.stringify(stepData));
-      pipeline.ltrim(stepsKey, 0, 199); // Keep most recent 200 steps
-      pipeline.expire(stepsKey, this.DEFAULT_TTL);
-
-      // `stepResult.events` is intentionally NOT persisted: nothing ever read
-      // the `agent_runtime_events` list back — the same events already reach
-      // clients through the live stream and land durably in the operation
-      // trace, so the list only duplicated every streamed byte into Redis.
-
-      // Update operation metadata
-      const metaKey = `${this.METADATA_PREFIX}:${operationId}`;
       const metadata: Partial<AgentOperationMetadata> = {
         lastActiveAt: new Date().toISOString(),
         status: stepResult.newState.status,
         totalCost: stepResult.newState.cost?.total || 0,
         totalSteps: getLlmCallCount(stepResult.newState),
       };
-      pipeline.hmset(metaKey, metadata as any);
-      pipeline.expire(metaKey, this.DEFAULT_TTL);
 
-      await pipeline.exec();
+      await redisService.agentRuntimeState.saveStepAndMetadata(
+        operationId,
+        serializedState,
+        JSON.stringify(stepData),
+        metadata,
+      );
 
       log('[%s:%d] Saved step result', operationId, stepResult.stepIndex);
     } catch (error) {
@@ -499,10 +417,8 @@ export class AgentStateManager {
    * Get execution history
    */
   async getExecutionHistory(operationId: string, limit: number = 50): Promise<any[]> {
-    const stepsKey = `${this.STEPS_PREFIX}:${operationId}`;
-
     try {
-      const history = await this.redis.lrange(stepsKey, 0, limit - 1);
+      const history = await redisService.agentRuntimeState.getStepHistoryRaw(operationId, limit);
       return history.map((item) => JSON.parse(item)).reverse(); // Earliest first
     } catch (error) {
       console.error('Failed to get execution history:', error);
@@ -514,10 +430,8 @@ export class AgentStateManager {
    * Get operation metadata
    */
   async getOperationMetadata(operationId: string): Promise<AgentOperationMetadata | null> {
-    const metaKey = `${this.METADATA_PREFIX}:${operationId}`;
-
     try {
-      const metadata = await this.redis.hgetall(metaKey);
+      const metadata = await redisService.agentRuntimeState.getMetadataHash(operationId);
 
       if (Object.keys(metadata).length === 0) {
         return null;
@@ -560,8 +474,6 @@ export class AgentStateManager {
       workspaceId?: string;
     },
   ): Promise<void> {
-    const metaKey = `${this.METADATA_PREFIX}:${operationId}`;
-
     try {
       const metadata: AgentOperationMetadata = {
         acceptsMemberRuntimeEnd: data.acceptsMemberRuntimeEnd,
@@ -597,8 +509,7 @@ export class AgentStateManager {
         redisData.modelRuntimeConfig = JSON.stringify(metadata.modelRuntimeConfig);
       if (metadata.agentConfig) redisData.agentConfig = JSON.stringify(metadata.agentConfig);
 
-      await this.redis.hmset(metaKey, redisData);
-      await this.redis.expire(metaKey, this.DEFAULT_TTL);
+      await redisService.agentRuntimeState.saveMetadataHash(operationId, redisData);
 
       log('[%s] Created operation metadata', operationId);
     } catch (error) {
@@ -611,19 +522,9 @@ export class AgentStateManager {
    * Delete all data for Agent operation
    */
   async deleteAgentOperation(operationId: string): Promise<void> {
-    const keys = [
-      `${this.STATE_PREFIX}:${operationId}`,
-      this.toolSetKey(operationId),
-      `${this.STEPS_PREFIX}:${operationId}`,
-      `${this.METADATA_PREFIX}:${operationId}`,
-      `${this.INTERRUPT_PREFIX}:${operationId}`,
-      `${this.QUEUED_MESSAGES_PREFIX}:${operationId}`,
-      `${this.INLINE_RESUME_PREFIX}:${operationId}`,
-    ];
-
     try {
       toolSetJsonCache.delete(operationId);
-      await this.redis.del(...keys);
+      await redisService.agentRuntimeState.deleteOperationKeys(operationId);
       log('Deleted operation %s', operationId);
     } catch (error) {
       console.error('Failed to delete agent operation:', error);
@@ -636,9 +537,7 @@ export class AgentStateManager {
    */
   async getActiveOperations(): Promise<string[]> {
     try {
-      const pattern = `${this.STATE_PREFIX}:*`;
-      const keys = await this.redis.keys(pattern);
-      return keys.map((key) => key.replace(`${this.STATE_PREFIX}:`, ''));
+      return await redisService.agentRuntimeState.listActiveOperationIds();
     } catch (error) {
       console.error('Failed to get active operations:', error);
       return [];
@@ -738,11 +637,7 @@ export class AgentStateManager {
    */
   async saveInlineResume(operationId: string, serialized: string): Promise<boolean> {
     try {
-      await this.redis.setex(
-        `${this.INLINE_RESUME_PREFIX}:${operationId}`,
-        this.DEFAULT_TTL,
-        serialized,
-      );
+      await redisService.agentRuntimeState.saveInlineResume(operationId, serialized);
       return true;
     } catch (error) {
       // Reported, never swallowed: the caller must fall back to the queue, or
@@ -760,7 +655,7 @@ export class AgentStateManager {
    * the run, so the failure propagates and the queue retries instead.
    */
   async loadInlineResume(operationId: string): Promise<null | string> {
-    return this.redis.get(`${this.INLINE_RESUME_PREFIX}:${operationId}`);
+    return redisService.agentRuntimeState.loadInlineResume(operationId);
   }
 
   /**
@@ -772,20 +667,10 @@ export class AgentStateManager {
    */
   async clearInlineResume(operationId: string, ownerId: string): Promise<void> {
     try {
-      await this.redis.eval(
-        CLEAR_OWNED_INLINE_RESUME_SCRIPT,
-        2,
-        this.executionLockKey(operationId),
-        `${this.INLINE_RESUME_PREFIX}:${operationId}`,
-        ownerId,
-      );
+      await redisService.agentRuntimeState.clearInlineResume(operationId, ownerId);
     } catch (error) {
       console.error('Failed to clear inline resume pointer:', error);
     }
-  }
-
-  private executionLockKey(operationId: string): string {
-    return `agent_runtime_operation_lock:${operationId}`;
   }
 
   async tryClaimStep(
@@ -795,15 +680,11 @@ export class AgentStateManager {
     ownerId: string = Date.now().toString(),
   ): Promise<boolean> {
     try {
-      const result = await this.redis.eval(
-        CLAIM_OR_REENTER_LOCK_SCRIPT,
-        1,
-        this.executionLockKey(operationId),
+      return await redisService.agentRuntimeState.tryClaimStepLock(
+        operationId,
+        ttlSeconds,
         ownerId,
-        ttlSeconds.toString(),
       );
-
-      return result === 1;
     } catch (error) {
       // Fail-open: on Redis error, allow execution to proceed
       console.error('Failed to acquire step lock:', error);
@@ -818,20 +699,7 @@ export class AgentStateManager {
     ownerId?: string,
   ): Promise<boolean> {
     try {
-      const key = this.executionLockKey(operationId);
-      if (!ownerId) {
-        return (await this.redis.expire(key, ttlSeconds)) === 1;
-      }
-
-      const result = await this.redis.eval(
-        REFRESH_OWNED_LOCK_SCRIPT,
-        1,
-        key,
-        ownerId,
-        ttlSeconds.toString(),
-      );
-
-      return result === 1;
+      return await redisService.agentRuntimeState.refreshStepLock(operationId, ttlSeconds, ownerId);
     } catch (error) {
       console.error('Failed to refresh step lock:', error);
       return false;
@@ -840,13 +708,7 @@ export class AgentStateManager {
 
   async releaseStepLock(operationId: string, _stepIndex: number, ownerId?: string): Promise<void> {
     try {
-      const key = this.executionLockKey(operationId);
-      if (!ownerId) {
-        await this.redis.del(key);
-        return;
-      }
-
-      await this.redis.eval(RELEASE_OWNED_LOCK_SCRIPT, 1, key, ownerId);
+      await redisService.agentRuntimeState.releaseStepLock(operationId, ownerId);
     } catch (error) {
       console.error('Failed to release step lock:', error);
     }
@@ -856,6 +718,6 @@ export class AgentStateManager {
    * Close Redis connection
    */
   async disconnect(): Promise<void> {
-    await this.redis.quit();
+    await redisService.agentRuntimeState.quit();
   }
 }

@@ -17,9 +17,9 @@ vi.mock('ioredis', () => ({
 const redisEnv: Record<string, unknown> = {};
 
 vi.mock('@/envs/redis', () => ({ redisEnv }));
-vi.mock('@/server/modules/Redis', () => ({ isRedisDisabledByEnv: () => false }));
+vi.mock('./manager', () => ({ isRedisDisabledByEnv: () => false }));
 
-const { createAgentRuntimeRedisClient } = await import('../redis');
+const { createAgentRuntimeRedisClient } = await import('./agentRuntime');
 
 describe('createAgentRuntimeRedisClient', () => {
   afterEach(() => {

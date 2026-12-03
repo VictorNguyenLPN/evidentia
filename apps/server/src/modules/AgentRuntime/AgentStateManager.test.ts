@@ -33,7 +33,7 @@ const { redisMock, pipelineMock } = vi.hoisted(() => {
   return { pipelineMock, redisMock };
 });
 
-vi.mock('./redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => redisMock,
 }));
 

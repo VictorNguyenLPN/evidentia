@@ -72,7 +72,7 @@ vi.mock('@/server/modules/AgentRuntime/factory', (...args) =>
   ),
 );
 
-vi.mock('@/server/modules/AgentRuntime/redis', (...args) =>
+vi.mock('@/server/modules/Redis/agentRuntime', (...args) =>
   import('./__tests__/testUtils').then((m) =>
     (m.serverModulesAgentRuntimeRedisModule as (...a: any[]) => any)(...args),
   ),

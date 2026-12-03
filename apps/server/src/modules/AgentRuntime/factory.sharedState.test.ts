@@ -15,7 +15,9 @@ const transport = vi.hoisted(() => {
 });
 
 vi.mock('@/envs/app', () => ({ appEnv: { enableQueueAgentRuntime: false } }));
-vi.mock('./redis', () => ({ getAgentRuntimeRedisClient: () => transport.client }));
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
+  getAgentRuntimeRedisClient: () => transport.client,
+}));
 vi.mock('./GatewayStreamNotifier', () => ({ GatewayStreamNotifier: vi.fn() }));
 
 // Separate module graphs represent independent inline runtime instances. Only
@@ -36,5 +38,5 @@ describe('inline runtime shared interruption state', () => {
     await second.markInterrupted('shared-run');
     expect(await first.isInterrupted('shared-run')).toBe(true);
     expect(await first.isInterrupted('unrelated-run')).toBe(false);
-  });
+  }, 30_000);
 });

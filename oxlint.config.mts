@@ -144,7 +144,6 @@ const browserRuntimeRestrictedImportPatterns = [
 ];
 
 // Business code uses domain methods in services/redis. The client lib is infrastructure.
-// Existing consumers are migration debt; this list only shrinks.
 const redisAccessRestrictedImportPaths = [
   {
     message:
@@ -162,11 +161,6 @@ const redisAccessRestrictedImportPaths = [
     message:
       'Server code must not open its own ioredis client. Use domain methods in "@/server/services/redis"; add missing business capabilities there.',
     name: 'ioredis',
-  },
-  {
-    message:
-      'The raw agent-runtime Redis client is legacy. New code uses domain methods in "@/server/services/redis".',
-    name: '@/server/modules/AgentRuntime/redis',
   },
 ];
 const redisAccessRestrictedSyntax = [
@@ -201,14 +195,6 @@ const serverI18nRestrictedImportPatterns = [
     ],
     message: serverI18nMessage,
   },
-];
-
-const legacyRawRedisClientConsumers = [
-  'apps/server/src/modules/AgentRuntime/redis.ts',
-  'apps/server/src/modules/AgentRuntime/AgentStateManager.ts',
-  'apps/server/src/modules/AgentRuntime/StreamEventManager.ts',
-  'apps/server/src/modules/AgentRuntime/dispatchClientTool.ts',
-  'apps/server/src/modules/AgentRuntime/factory.ts',
 ];
 
 interface RestrictedImportRuleOptions {
@@ -720,12 +706,10 @@ export default defineConfig(
     ],
   ),
   // Redis access boundary for server code (see `redisAccessRestrictedImportPaths`).
-  // Tests of the legacy consumers import the raw module to mock or seed it;
-  // the boundary is about production code paths.
+  // Tests mock the raw runtime client module; the boundary is about production code paths.
   ...(() => {
     const files = ['apps/server/src/**/*.{ts,tsx}'];
     const excludeFiles = [
-      ...legacyRawRedisClientConsumers,
       'apps/server/src/services/redis/**',
       'apps/server/src/modules/Redis/**',
       '**/*.test.{ts,tsx}',

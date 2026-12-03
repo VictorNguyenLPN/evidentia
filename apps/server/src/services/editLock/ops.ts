@@ -29,7 +29,10 @@ export interface EditLockRedisClient {
   eval: (script: string, numkeys: number, ...args: (string | number)[]) => Promise<unknown>;
   get: (key: string) => Promise<string | null>;
   mget: (keys: string[]) => Promise<(string | null)[]>;
-  set: (key: string, value: string, ...args: (string | number)[]) => Promise<unknown>;
+  set: {
+    (key: string, value: string, secondsToken: 'EX', seconds: number): Promise<unknown>;
+    (key: string, value: string, secondsToken: 'EX', seconds: number, nx: 'NX'): Promise<unknown>;
+  };
 }
 
 const UNLOCKED: EditLockResult = {

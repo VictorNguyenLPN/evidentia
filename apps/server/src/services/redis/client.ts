@@ -1,7 +1,6 @@
 import type Redis from 'ioredis';
 
 import { getRedisConfig } from '@/envs/redis';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import {
   createDedicatedIoRedisClient,
   initializeRedis,
@@ -11,6 +10,7 @@ import {
   RedisKeyScopeNamespace,
   tryInitializeRedisWithPrefix,
 } from '@/server/modules/Redis';
+import { getAgentRuntimeRedisClient } from '@/server/modules/Redis/agentRuntime';
 import type { BaseRedisProvider } from '@/server/modules/Redis/types';
 
 // The send-path caches are an optimization layered on a hot path, so a send

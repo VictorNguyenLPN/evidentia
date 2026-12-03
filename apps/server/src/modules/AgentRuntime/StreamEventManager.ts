@@ -2,9 +2,9 @@ import { type AgentStreamEventType } from '@lobechat/agent-gateway-client';
 import { type ChatToolPayload } from '@lobechat/types';
 import { isRecord } from '@lobechat/utils/object';
 import debug from 'debug';
-import { type Redis } from 'ioredis';
 
-import { getAgentRuntimeRedisClient } from './redis';
+import { redisService } from '@/server/services/redis';
+
 import { type PublishAgentRuntimeEndParams } from './types';
 
 const log = debug('lobe-server:agent-runtime:stream-event-manager');
@@ -206,39 +206,9 @@ const parseStreamEntry = (id: string, fields: string[]): StreamEvent => {
 };
 
 export class StreamEventManager {
-  private redis: Redis;
-  private readonly STREAM_PREFIX = 'agent_runtime_stream';
-  private readonly STREAM_RETENTION = 2 * 3600; // 2 hours
-
   constructor() {
-    const redisClient = getAgentRuntimeRedisClient();
-    if (!redisClient) {
+    if (!redisService.agentRuntimeStream.isAvailable()) {
       throw new Error('Redis is not available. Please configure REDIS_URL environment variable.');
-    }
-    this.redis = redisClient;
-  }
-
-  /**
-   * Run blocking reads on a short-lived duplicated connection. ioredis
-   * executes commands on one connection strictly in order, so an
-   * `XREAD BLOCK` issued on the shared client parks the connection for up to
-   * the block timeout and every concurrent command (XADD / EXPIRE, plus any
-   * other module sharing the client) queues behind it — with an SSE
-   * subscriber attached, each publish paid up to ~1s, serializing streaming
-   * into a chunk-per-second drip.
-   *
-   * The connection is scoped to the read rather than the instance: managers
-   * are constructed per request (`createStreamEventManager()`) and most
-   * callers never `disconnect()`, so an instance-held duplicate would leak a
-   * socket per request. Scoping also lets concurrent blocking readers block
-   * independently instead of queueing on one shared blocking connection.
-   */
-  private async withBlockingConnection<T>(fn: (conn: Redis) => Promise<T>): Promise<T> {
-    const conn = this.redis.duplicate();
-    try {
-      return await fn(conn);
-    } finally {
-      conn.disconnect();
     }
   }
 
@@ -249,8 +219,6 @@ export class StreamEventManager {
     operationId: string,
     event: Omit<StreamEvent, 'operationId' | 'timestamp'>,
   ): Promise<string> {
-    const streamKey = `${this.STREAM_PREFIX}:${operationId}`;
-
     const eventData: StreamEvent = {
       ...event,
       // Chokepoint strip — every event passing through here gets its
@@ -264,26 +232,14 @@ export class StreamEventManager {
 
     try {
       const xaddStart = Date.now();
-      const eventId = await this.redis.xadd(
-        streamKey,
-        // Retain every event until the stream's inactivity TTL expires.
-        // Count trimming makes a reconnect silently lose earlier output.
-        '*', // Auto-generate ID
-        'type',
-        eventData.type,
-        'stepIndex',
-        eventData.stepIndex.toString(),
-        'operationId',
-        eventData.operationId,
-        'data',
-        JSON.stringify(eventData.data),
-        'timestamp',
-        eventData.timestamp.toString(),
-      );
+      const eventId = await redisService.agentRuntimeStream.appendEvent(operationId, {
+        operationId: eventData.operationId,
+        serializedData: JSON.stringify(eventData.data),
+        stepIndex: eventData.stepIndex,
+        timestamp: eventData.timestamp,
+        type: eventData.type,
+      });
       const xaddEnd = Date.now();
-
-      // Set expiration time
-      await this.redis.expire(streamKey, this.STREAM_RETENTION);
 
       log(
         'Published event %s for operation %s:%d',
@@ -301,7 +257,7 @@ export class StreamEventManager {
         xaddEnd - xaddStart,
       );
 
-      return eventId as string;
+      return eventId;
     } catch (error) {
       console.error('[StreamEventManager] Failed to publish stream event:', error);
       throw error;
@@ -309,8 +265,7 @@ export class StreamEventManager {
   }
 
   async deleteStreamEvents(operationId: string, eventIds: string[]): Promise<void> {
-    if (eventIds.length === 0) return;
-    await this.redis.xdel(`${this.STREAM_PREFIX}:${operationId}`, ...eventIds);
+    await redisService.agentRuntimeStream.deleteEvents(operationId, eventIds);
   }
 
   /**
@@ -380,27 +335,19 @@ export class StreamEventManager {
     onEvents: (events: StreamEvent[]) => void,
     signal?: AbortSignal,
   ): Promise<void> {
-    const streamKey = `${this.STREAM_PREFIX}:${operationId}`;
     let currentLastId = lastEventId;
 
     log('Starting subscription for operation %s from %s', operationId, lastEventId);
 
     // One dedicated connection for the whole subscription loop.
-    await this.withBlockingConnection(async (conn) => {
+    await redisService.agentRuntimeStream.withReader(operationId, async (readOnce) => {
       while (!signal?.aborted) {
         try {
           const xreadStart = Date.now();
-          const results = await conn.xread(
-            'BLOCK',
-            1000, // 1 second timeout
-            'STREAMS',
-            streamKey,
-            currentLastId,
-          );
+          const messages = await readOnce(currentLastId, 1000);
           const xreadEnd = Date.now();
 
-          if (results && results.length > 0) {
-            const [, messages] = results[0];
+          if (messages && messages.length > 0) {
             const events: StreamEvent[] = [];
 
             for (const [id, fields] of messages) {
@@ -466,23 +413,19 @@ export class StreamEventManager {
     lastEventId: string = '$',
     blockMs: number = 25_000,
   ): Promise<{ events: StreamEvent[]; lastEventId: string }> {
-    const streamKey = `${this.STREAM_PREFIX}:${operationId}`;
-
     // Resolve the '$' sentinel to a concrete tail id up front (see doc above).
     // A timeout on a blocking XREAD means nothing was appended after this id, so
     // it is still the true tail — safe to hand back for the next poll.
     let fromId = lastEventId;
     if (fromId === '$') {
-      const tail = await this.redis.xrevrange(streamKey, '+', '-', 'COUNT', 1);
-      fromId = tail.length > 0 ? tail[0][0] : '0';
+      fromId = await redisService.agentRuntimeStream.getLatestEntryId(operationId);
     }
 
-    const results = await this.withBlockingConnection((conn) =>
-      conn.xread('BLOCK', blockMs, 'STREAMS', streamKey, fromId),
+    const messages = await redisService.agentRuntimeStream.withReader(operationId, (readOnce) =>
+      readOnce(fromId, blockMs),
     );
-    if (!results || results.length === 0) return { events: [], lastEventId: fromId };
+    if (!messages || messages.length === 0) return { events: [], lastEventId: fromId };
 
-    const [, messages] = results[0];
     const events: StreamEvent[] = [];
     let currentLastId = fromId;
 
@@ -498,10 +441,8 @@ export class StreamEventManager {
    * Get stream event history
    */
   async getStreamHistory(operationId: string, count: number = 100): Promise<StreamEvent[]> {
-    const streamKey = `${this.STREAM_PREFIX}:${operationId}`;
-
     try {
-      const results = await this.redis.xrevrange(streamKey, '+', '-', 'COUNT', count);
+      const results = await redisService.agentRuntimeStream.getRecentRawEntries(operationId, count);
 
       return results.map(([id, fields]) => parseStreamEntry(id, fields));
     } catch (error) {
@@ -516,17 +457,26 @@ export class StreamEventManager {
     cursor = '0',
     limit = 200,
   ): Promise<StreamHistoryPage> {
-    const key = `${this.STREAM_PREFIX}:${operationId}`;
     const unavailable = { available: false, events: [], hasMore: false, nextCursor: cursor };
     let cursorRemoved = false;
     if (cursor !== '0') {
-      const previous = await this.redis.xrange(key, cursor, cursor, 'COUNT', 1);
+      const previous = await redisService.agentRuntimeStream.rangeRawEntries(
+        operationId,
+        cursor,
+        cursor,
+        1,
+      );
       if (previous.length === 0) {
         // A missing cursor is either lost history (expired stream, legacy
         // trimmed prefix) or a superseded snapshot removed by
         // `deleteStreamEvents`. Removal only happens mid-stream: the stream
         // still starts at its init and a newer entry follows the cursor.
-        const [first] = await this.redis.xrange(key, '-', '+', 'COUNT', 1);
+        const [first] = await redisService.agentRuntimeStream.rangeRawEntries(
+          operationId,
+          '-',
+          '+',
+          1,
+        );
         const anchored =
           !!first &&
           parseStreamEntry(first[0], first[1]).type === 'agent_runtime_init' &&
@@ -535,11 +485,10 @@ export class StreamEventManager {
         cursorRemoved = true;
       }
     }
-    const rows = await this.redis.xrange(
-      key,
+    const rows = await redisService.agentRuntimeStream.rangeRawEntries(
+      operationId,
       cursor === '0' ? '-' : `(${cursor}`,
       '+',
-      'COUNT',
       limit + 1,
     );
     if (cursorRemoved && rows.length === 0) return unavailable;
@@ -558,10 +507,8 @@ export class StreamEventManager {
    * Clean up stream data for operation
    */
   async cleanupOperation(operationId: string): Promise<void> {
-    const streamKey = `${this.STREAM_PREFIX}:${operationId}`;
-
     try {
-      await this.redis.del(streamKey);
+      await redisService.agentRuntimeStream.deleteStream(operationId);
       log('Cleaned up operation %s', operationId);
     } catch (error) {
       console.error('[StreamEventManager] Failed to cleanup operation:', error);
@@ -573,9 +520,7 @@ export class StreamEventManager {
    */
   async getActiveOperationsCount(): Promise<number> {
     try {
-      const pattern = `${this.STREAM_PREFIX}:*`;
-      const keys = await this.redis.keys(pattern);
-      return keys.length;
+      return await redisService.agentRuntimeStream.countActiveStreams();
     } catch (error) {
       console.error('[StreamEventManager] Failed to get active operations count:', error);
       return 0;
@@ -586,6 +531,6 @@ export class StreamEventManager {
    * Close Redis connection
    */
   async disconnect(): Promise<void> {
-    await this.redis.quit();
+    await redisService.agentRuntimeStream.quit();
   }
 }
