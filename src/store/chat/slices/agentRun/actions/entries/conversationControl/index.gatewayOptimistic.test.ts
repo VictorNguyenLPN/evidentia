@@ -4,11 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { lambdaClient } from '@/libs/trpc/client';
 import * as roundCursorPage from '@/services/message/roundCursorPage';
 
-import { useChatStore } from '../../../../store';
-import { messageMapKey } from '../../../../utils/messageMapKey';
-import { mergeFetchedMessagesWithLocalState } from '../../../message/transcript/mergeFetched';
-import { createMockMessage } from '../__tests__/fixtures';
-import { resetTestEnvironment } from '../__tests__/utils';
+import { useChatStore } from '../../../../../store';
+import { messageMapKey } from '../../../../../utils/messageMapKey';
+import { mergeFetchedMessagesWithLocalState } from '../../../../message/transcript/mergeFetched';
+import { createMockMessage } from '../../__tests__/fixtures';
+import { resetTestEnvironment } from '../../__tests__/utils';
 
 vi.mock('@/libs/trpc/client', () => ({
   lambdaClient: {

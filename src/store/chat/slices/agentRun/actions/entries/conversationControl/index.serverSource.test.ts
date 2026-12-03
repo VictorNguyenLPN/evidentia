@@ -7,7 +7,7 @@ import { operationSelectors } from '@/store/chat/slices/operation/selectors';
 import { useChatStore } from '@/store/chat/store';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import { createMockMessage, createMockResolvedAgentConfig } from '../__tests__/fixtures';
+import { createMockMessage, createMockResolvedAgentConfig } from '../../__tests__/fixtures';
 
 vi.mock('@/libs/trpc/client', () => ({
   lambdaClient: {

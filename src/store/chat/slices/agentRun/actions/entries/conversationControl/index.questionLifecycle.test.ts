@@ -10,9 +10,9 @@ import { messagesReducer } from '@/store/chat/slices/message/reducer';
 import type { ChatStore } from '@/store/chat/store';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import { createMockMessage } from '../__tests__/fixtures';
-import { preserveSkippedIntervention } from '../transports/hetero/interventionAck';
-import { ConversationControlActionImpl } from './conversationControl';
+import { createMockMessage } from '../../__tests__/fixtures';
+import { preserveSkippedIntervention } from '../../transports/hetero/interventionAck';
+import { ConversationControlActionImpl } from './index';
 
 vi.mock('@/services/aiAgent', () => ({
   aiAgentService: { resolveAgentInterventionBySource: vi.fn() },

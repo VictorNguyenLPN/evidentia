@@ -28,15 +28,15 @@ import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { type StoreSetter } from '@/store/types';
 import { useUserStore } from '@/store/user';
 
-import { buildRunLifecycle } from '../lifecycle/buildRunLifecycle';
-import { type RunScope } from '../lifecycle/types';
-import { readClientRunInputs } from './ensureFullHistoryForClientRun';
+import { buildRunLifecycle } from '../../lifecycle/buildRunLifecycle';
+import { type RunScope } from '../../lifecycle/types';
+import { readClientRunInputs } from '../ensureFullHistoryForClientRun';
 import {
   shouldUseConfiguredGatewayResume as resolveConfiguredGatewayResume,
   shouldUseGatewayResume as resolveGatewayResume,
-} from './gatewayResume';
-import { createInterventionProjection } from './interventionProjection';
-import { submitRemoteHeteroIntervention } from './remoteHeteroIntervention';
+} from '../gatewayResume';
+import { createInterventionProjection } from '../interventionProjection';
+import { submitRemoteHeteroIntervention } from '../remoteHeteroIntervention';
 
 /**
  * Actions for controlling conversation operations like cancellation and error handling
