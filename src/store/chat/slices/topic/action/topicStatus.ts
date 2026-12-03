@@ -5,8 +5,8 @@ import { topicMapKey, type TopicMapScope } from '@/store/chat/utils/topicMapKey'
 import { type ChatTopic, type ChatTopicStatus } from '@/types/topic';
 
 import {
-  type PendingTopicStatusWrites,
   type PendingTopicStatusSource,
+  type PendingTopicStatusWrites,
 } from '../pendingStatusWrites';
 
 const UNREAD_TOPIC_PREFETCH_LIMIT = 5;
