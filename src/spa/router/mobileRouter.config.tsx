@@ -182,7 +182,10 @@ export const sharedMainAreaChildren: RouteObject[] = [
           {
             element: dynamicElement(
               // Mobile keeps the one-column catalog; the desktop route has the two-column Skills page.
-              () => import('@/features/Marketplace/Catalog/SkillCatalog'),
+              () =>
+                import('@/features/Marketplace/Catalog/SkillCatalog').then((m) => ({
+                  default: m.SkillCatalog,
+                })),
               'Mobile > Discover > List > Skill',
             ),
             handle: {

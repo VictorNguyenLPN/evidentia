@@ -9,8 +9,8 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
 import { useWorkspaceMembers } from '@/business/client/hooks/useWorkspaceMembers';
 import { UserAvatar } from '@/components/UserAvatar';
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { usePermission } from '@/hooks/usePermission';
 import { useTaskStore } from '@/store/task';
 import { useUserStore } from '@/store/user';

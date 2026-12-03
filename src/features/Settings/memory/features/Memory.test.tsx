@@ -31,7 +31,7 @@ vi.mock('@/store/user', () => ({
 vi.mock('@/components/Editor/AutoSaveHint', () => ({ AutoSaveHint: () => null }));
 vi.mock('@/const/layoutTokens', () => ({ FORM_STYLE: {} }));
 vi.mock('@/features/ModelSwitchPanel/components/ControlsForm/LevelSlider', () => ({
-  default: () => null,
+  LevelSliderComponent: () => null,
 }));
 
 describe('MemorySetting', () => {

@@ -4,7 +4,7 @@ import { memo } from 'react';
 import dynamic from '@/libs/next/dynamic';
 import { fileManagerSelectors, useFileStore } from '@/store/file';
 
-import Content from './Content';
+import { Content } from './Content';
 
 const FileViewer = dynamic(
   () => import('@/features/FileViewer').then((m) => ({ default: m.FileViewer })),
@@ -48,4 +48,4 @@ const ChunkDrawer = memo(() => {
   );
 });
 
-export default ChunkDrawer;
+export { ChunkDrawer };

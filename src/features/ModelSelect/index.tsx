@@ -454,4 +454,4 @@ const ModelSelect = memo<ModelSelectProps>(
   },
 );
 
-export default ModelSelect;
+export { ModelSelect };

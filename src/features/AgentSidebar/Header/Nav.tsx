@@ -6,7 +6,7 @@ import { DnaIcon, ListTodoIcon, MessageSquarePlusIcon, SearchIcon } from 'lucide
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { isMacDesktop } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { useSelfLearningSurface } from '@/features/SelfLearning/SurfaceGate/useSelfLearningSurface';
 import { useActiveLocation } from '@/hooks/useActiveLocation';

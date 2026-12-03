@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ClassicOnboardingPage from './index';
+import { ClassicOnboardingPage } from './index';
 
 const metrics = vi.hoisted(() => ({
   trackOnboardingStepCompleted: vi.fn(),
@@ -31,11 +31,11 @@ vi.mock('@/hooks/useOnboardingAgentTemplates', () => ({
 }));
 
 vi.mock('@/features/Onboarding/Layout', () => ({
-  default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  OnBoardingContainer: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 
 vi.mock('@/features/Onboarding/steps/AgentPickerStep', () => ({
-  default: ({ onBack }: { onBack: () => void }) => (
+  AgentPickerStep: ({ onBack }: { onBack: () => void }) => (
     <div>
       AgentPickerStep
       <button type="button" onClick={onBack}>
@@ -46,7 +46,7 @@ vi.mock('@/features/Onboarding/steps/AgentPickerStep', () => ({
 }));
 
 vi.mock('@/features/Onboarding/steps/FullNameStep', () => ({
-  default: ({ onBack, onNext }: { onBack: () => void; onNext: () => void }) => (
+  FullNameStep: ({ onBack, onNext }: { onBack: () => void; onNext: () => void }) => (
     <div>
       FullNameStep
       <button type="button" onClick={onBack}>
@@ -60,7 +60,7 @@ vi.mock('@/features/Onboarding/steps/FullNameStep', () => ({
 }));
 
 vi.mock('@/features/Onboarding/steps/InterestsStep', () => ({
-  default: ({ onBack, onNext }: { onBack: () => void; onNext: () => void }) => (
+  InterestsStep: ({ onBack, onNext }: { onBack: () => void; onNext: () => void }) => (
     <div>
       InterestsStep
       <button type="button" onClick={onBack}>
@@ -74,7 +74,7 @@ vi.mock('@/features/Onboarding/steps/InterestsStep', () => ({
 }));
 
 vi.mock('@/features/Onboarding/steps/ProSettingsStep', () => ({
-  default: ({ onBack, onNext }: { onBack: () => void; onNext: () => void }) => (
+  ProSettingsStep: ({ onBack, onNext }: { onBack: () => void; onNext: () => void }) => (
     <div>
       ProSettingsStep
       <button type="button" onClick={onBack}>

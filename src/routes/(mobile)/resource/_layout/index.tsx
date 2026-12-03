@@ -1,1 +1,1 @@
-export { default } from '@/features/MobileShell/ResourceLayout';
+export { MobileResourceLayout as default } from '@/features/MobileShell/ResourceLayout';

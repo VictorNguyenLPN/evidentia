@@ -99,4 +99,4 @@ const SlackBody = memo<SlackBodyProps>(
 );
 SlackBody.displayName = 'MessengerVerifySlackBody';
 
-export default SlackBody;
+export { SlackBody };

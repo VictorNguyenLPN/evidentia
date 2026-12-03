@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { parseGithubRepository } from './githubRepository';
-import RepositoryList from './RepositoryList';
+import { RepositoryList } from './RepositoryList';
 import { useScmRepositories } from './useScmRepositories';
 
 /** A repository picked for the new project or environment. */
@@ -362,4 +362,4 @@ export const AdvancedRepositories = ({
   );
 };
 
-export default RepositoryField;
+export { RepositoryField };

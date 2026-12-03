@@ -4,11 +4,11 @@ import { Flexbox, SearchBar } from '@lobehub/ui';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
-import SideBarDrawer from '@/features/NavPanel/SideBarDrawer';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { SideBarDrawer } from '@/features/NavPanel/SideBarDrawer';
 import dynamic from '@/libs/next/dynamic';
 
-const Content = dynamic(() => import('./Content'), {
+const Content = dynamic(() => import('./Content').then((m) => ({ default: m.Content })), {
   loading: () => (
     <Flexbox gap={1} paddingBlock={1} paddingInline={4}>
       <SkeletonList rows={3} />
@@ -52,4 +52,4 @@ const AllPagesDrawer = memo<AllPagesDrawerProps>(({ open, onClose }) => {
 
 AllPagesDrawer.displayName = 'AllPagesDrawer';
 
-export default AllPagesDrawer;
+export { AllPagesDrawer };

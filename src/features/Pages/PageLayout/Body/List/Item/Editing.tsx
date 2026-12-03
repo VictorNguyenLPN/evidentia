@@ -104,4 +104,4 @@ const Editing = memo<EditingProps>(({ documentId, title, currentEmoji, toggleEdi
   );
 });
 
-export default Editing;
+export { Editing };

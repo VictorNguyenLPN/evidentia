@@ -25,4 +25,4 @@ const CateTag = memo<CateTagProps>(({ cate }) => {
   );
 });
 
-export default CateTag;
+export { CateTag };

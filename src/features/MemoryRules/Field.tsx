@@ -116,4 +116,4 @@ const Field = ({ editable, label, muted, onSave, placeholder, value }: FieldProp
   );
 };
 
-export default Field;
+export { Field };

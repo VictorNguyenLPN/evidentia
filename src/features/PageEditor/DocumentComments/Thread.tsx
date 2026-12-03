@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { AsyncError } from '@/components/AsyncError';
 import { documentCommentActions } from '@/store/documentComment';
 
-import CommentCard from './CommentCard';
-import Composer from './Composer';
+import { CommentCard } from './CommentCard';
+import { Composer } from './Composer';
 import {
   handleDocumentCommentUpdate,
   useDocumentCommentDetail,
@@ -253,4 +253,4 @@ const Thread = memo<ThreadProps>(
 
 Thread.displayName = 'DocumentCommentThread';
 
-export default Thread;
+export { Thread };

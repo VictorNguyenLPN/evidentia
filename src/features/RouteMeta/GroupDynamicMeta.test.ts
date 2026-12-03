@@ -7,7 +7,7 @@ import type { TopicData } from '@/store/chat/slices/topic/initialState';
 import { useSessionStore } from '@/store/session';
 import type { ChatTopic } from '@/types/topic';
 
-import GroupDynamicMeta from './GroupDynamicMeta';
+import { GroupDynamicMeta } from './GroupDynamicMeta';
 
 vi.mock('./workspaceScope', () => ({
   matchesRouteWorkspace: () => true,

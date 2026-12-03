@@ -72,4 +72,4 @@ const ChatHeaderTitle = memo(() => {
   );
 });
 
-export default ChatHeaderTitle;
+export { ChatHeaderTitle };

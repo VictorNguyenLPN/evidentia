@@ -9,8 +9,8 @@ import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
 
 import { useComposioOAuth } from '../hooks/useComposioOAuth';
 import { useComposioServerActions } from '../hooks/useComposioServerActions';
-import ServerIcon from './ServerIcon';
-import ServerStatusControl from './ServerStatusControl';
+import { ServerIcon } from './ServerIcon';
+import { ServerStatusControl } from './ServerStatusControl';
 
 interface ComposioServerItemProps {
   appSlug: string;
@@ -94,4 +94,4 @@ const ComposioServerItem = memo<ComposioServerItemProps>(
 
 ComposioServerItem.displayName = 'ComposioServerItem';
 
-export default ComposioServerItem;
+export { ComposioServerItem };

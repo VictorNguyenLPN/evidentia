@@ -34,7 +34,7 @@ import { Link } from 'react-router';
 
 import { OfficialIcon } from '@/components/OfficialIcon';
 import { MARKETPLACE_MCP_PATH } from '@/features/Marketplace/paths';
-import Scores from '@/features/MCP/Scores';
+import { Scores } from '@/features/MCP/Scores';
 import { getLanguageColor, getRecommendedDeployment } from '@/features/MCP/utils';
 import { useCategory } from '@/hooks/useMCPCategory';
 import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
@@ -280,4 +280,4 @@ const Header = memo<{ inModal?: boolean; mobile?: boolean }>(({ mobile: isMobile
   );
 });
 
-export default Header;
+export { Header };

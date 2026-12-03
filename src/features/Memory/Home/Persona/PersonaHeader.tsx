@@ -55,4 +55,4 @@ const PersonaHeader = () => {
   );
 };
 
-export default PersonaHeader;
+export { PersonaHeader };

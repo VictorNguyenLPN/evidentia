@@ -21,4 +21,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

@@ -28,16 +28,16 @@ import { densityVars } from '@/styles/densityVars';
 import { type FileListItem } from '@/types/files';
 
 import { useFileItemClick, useFileItemDoubleClick } from '../../hooks/useFileItemClick';
-import DropdownMenu from '../../ItemDropdown/DropdownMenu';
+import { DropdownMenu } from '../../ItemDropdown/DropdownMenu';
 import { useFileItemDropdown } from '../../ItemDropdown/useFileItemDropdown';
-import LibraryTags from '../../LibraryTags';
-import AudioFileItem from './AudioFileItem';
-import DefaultFileItem from './DefaultFileItem';
-import ImageFileItem from './ImageFileItem';
-import MarkdownFileItem from './MarkdownFileItem';
-import NoteFileItem from './NoteFileItem';
-import VideoFileItem from './VideoFileItem';
-import WebpageFileItem from './WebpageFileItem';
+import { LibraryTags } from '../../LibraryTags';
+import { AudioFileItem } from './AudioFileItem';
+import { DefaultFileItem } from './DefaultFileItem';
+import { ImageFileItem } from './ImageFileItem';
+import { MarkdownFileItem } from './MarkdownFileItem';
+import { NoteFileItem } from './NoteFileItem';
+import { VideoFileItem } from './VideoFileItem';
+import { WebpageFileItem } from './WebpageFileItem';
 
 // Image file types
 const IMAGE_TYPES = new Set([
@@ -535,4 +535,4 @@ const MasonryFileItem = memo<MasonryFileItemProps>(
   },
 );
 
-export default MasonryFileItem;
+export { MasonryFileItem };

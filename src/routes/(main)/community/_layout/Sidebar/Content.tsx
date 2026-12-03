@@ -1,5 +1,5 @@
-import InstalledNav from '@/features/Marketplace/InstalledNav';
-import SideBarLayout from '@/features/NavPanel/SideBarLayout';
+import { InstalledNav } from '@/features/Marketplace/InstalledNav';
+import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
 
 import Header from './Header';
 

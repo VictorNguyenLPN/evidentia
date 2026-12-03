@@ -22,7 +22,7 @@ import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 import { CharLimitBanner } from '@/features/EditorCanvas/CharLimitBanner';
 import { FileNotFound } from '@/features/FileNotFound';
 import { FileDocumentPreview } from '@/features/FileViewer/FileDocumentPreview';
-import TableOfContents, { TOC_RAIL_GUTTER } from '@/features/PageEditor/TableOfContents';
+import { TableOfContents, TOC_RAIL_GUTTER } from '@/features/PageEditor/TableOfContents';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useDocumentStore } from '@/store/document';
 import { densityVars } from '@/styles/densityVars';
@@ -33,9 +33,9 @@ import {
 } from '@/utils/skillMarkdown';
 
 import { useDocumentViewFullPage, useResolvedDocumentId } from './documentViewContext';
-import EditorCanvas from './EditorCanvas';
-import SkillFrontmatterCard from './SkillFrontmatterCard';
-import TodoList from './TodoList';
+import { EditorCanvas } from './EditorCanvas';
+import { SkillFrontmatterCard } from './SkillFrontmatterCard';
+import { TodoList } from './TodoList';
 import { useHighlightSave } from './useHighlightSave';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -345,4 +345,4 @@ const DocumentBody = memo(() => {
   );
 });
 
-export default DocumentBody;
+export { DocumentBody };

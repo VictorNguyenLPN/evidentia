@@ -59,4 +59,4 @@ const Resources = memo<{ mode?: ModeType }>(({ mode }) => {
   );
 });
 
-export default Resources;
+export { Resources };

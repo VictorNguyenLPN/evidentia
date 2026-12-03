@@ -4,7 +4,7 @@ import { createRef } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { FileListItemMenuGetter } from './FileListItemMenu';
-import FileListItemMenu from './FileListItemMenu';
+import { FileListItemMenu } from './FileListItemMenu';
 
 const mocks = vi.hoisted(() => ({
   dropdownItems: vi.fn(),
@@ -21,7 +21,7 @@ vi.mock('../../ItemDropdown/useFileItemDropdown', () => ({
 }));
 
 vi.mock('../../ItemDropdown/DropdownMenu', () => ({
-  default: ({ items }: { items: unknown }) => {
+  DropdownMenu: ({ items }: { items: unknown }) => {
     mocks.dropdownItems(items);
     return <button type="button">menu-trigger</button>;
   },

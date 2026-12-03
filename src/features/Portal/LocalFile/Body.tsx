@@ -36,10 +36,10 @@ import {
 } from '@/utils/skillMarkdown';
 
 import { getFileExtension } from './Body.helpers';
-import MarkdownImage from './MarkdownImage';
-import PreviewToolbar, { ToolbarActionButton } from './PreviewToolbar';
-import UnsupportedPreview from './UnsupportedPreview';
-import VideoPreview from './VideoPreview';
+import { MarkdownImage } from './MarkdownImage';
+import { PreviewToolbar, ToolbarActionButton } from './PreviewToolbar';
+import { UnsupportedPreview } from './UnsupportedPreview';
+import { VideoPreview } from './VideoPreview';
 
 // Deferred: pulls in react-pdf, only needed once a binary document is opened.
 const DocumentPreview = lazy(() =>
@@ -575,4 +575,4 @@ const Body = memo(() => {
 
 Body.displayName = 'LocalFileBody';
 
-export default Body;
+export { Body };

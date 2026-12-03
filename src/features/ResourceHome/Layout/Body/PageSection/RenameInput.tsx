@@ -116,4 +116,4 @@ const RenameInput = memo<RenameInputProps>(({ id, title, onDone }) => {
 
 RenameInput.displayName = 'PageRenameInput';
 
-export default RenameInput;
+export { RenameInput };

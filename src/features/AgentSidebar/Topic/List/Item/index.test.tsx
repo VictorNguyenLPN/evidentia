@@ -68,7 +68,7 @@ vi.mock('@/const/version', () => ({
   },
 }));
 vi.mock('@/features/NavPanel/components/NavItem', () => ({
-  default: ({
+  NavItem: ({
     actions,
     active,
     description,

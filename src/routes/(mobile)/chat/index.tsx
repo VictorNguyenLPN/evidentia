@@ -6,7 +6,7 @@ import { ChatHydration } from '@/features/AgentChat/Conversation/ChatHydration';
 import { Conversation as ConversationArea } from '@/features/AgentChat/Conversation/ConversationArea';
 import { PortalPanel } from '@/features/AgentChat/Portal/features/PortalPanel';
 import { TelemetryNotification } from '@/features/AgentChat/TelemetryNotification';
-import Topic from '@/features/MobileChat/Topic';
+import { Topic } from '@/features/MobileChat/Topic';
 
 const MobileChatPage = memo(() => {
   return (

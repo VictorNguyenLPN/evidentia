@@ -3,7 +3,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode } from 'react';
 
-import AppTile from './AppTile';
+import { AppTile } from './AppTile';
 import type { MarketplaceApp } from './catalog';
 
 const styles = stylex.create({
@@ -71,4 +71,4 @@ const AppRow = memo<{
 
 AppRow.displayName = 'MarketplaceAppRow';
 
-export default AppRow;
+export { AppRow };

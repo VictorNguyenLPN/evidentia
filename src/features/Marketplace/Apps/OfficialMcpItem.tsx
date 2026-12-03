@@ -14,7 +14,7 @@ import { ConnectorOAuthError, openConnectorOAuthPopup } from '@/utils/connectorO
 
 import { useCatalogDetailNavigate } from '../Catalog/useCatalogDetailNavigate';
 import { buildInstalledDetailPath } from '../paths';
-import AppRow from './AppRow';
+import { AppRow } from './AppRow';
 import type { MarketplaceApp } from './catalog';
 import { connectOfficialMcp } from './connectOfficialMcp';
 
@@ -89,4 +89,4 @@ const OfficialMcpItem = memo<OfficialMcpItemProps>(({ app, server, summary }) =>
 
 OfficialMcpItem.displayName = 'OfficialMcpItem';
 
-export default OfficialMcpItem;
+export { OfficialMcpItem };

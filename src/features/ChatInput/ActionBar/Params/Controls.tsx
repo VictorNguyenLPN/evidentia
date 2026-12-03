@@ -26,8 +26,8 @@ import { useTranslation } from 'react-i18next';
 import type { PartialDeep } from 'type-fest';
 
 import { InfoTooltip } from '@/components/InfoTooltip';
-import ModelSelect from '@/features/ModelSelect';
-import ControlsForm from '@/features/ModelSwitchPanel/components/ControlsForm';
+import { ModelSelect } from '@/features/ModelSelect';
+import { ControlsForm } from '@/features/ModelSwitchPanel/components/ControlsForm';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';

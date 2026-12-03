@@ -5,7 +5,7 @@ import { Loader2Icon, PanelsTopLeftIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PortalMoreMenu from '@/features/Portal/components/PortalMoreMenu';
+import { PortalMoreMenu } from '@/features/Portal/components/PortalMoreMenu';
 import { densityTokens, sidebarRow } from '@/styles/density.stylex';
 
 import { CanvasFrame } from './CanvasFrame';

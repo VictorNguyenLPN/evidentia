@@ -7,4 +7,4 @@ const RegisterHotkeys = () => {
   return null;
 };
 
-export default RegisterHotkeys;
+export { RegisterHotkeys };

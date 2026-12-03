@@ -11,7 +11,7 @@ import { PlatformAvatar } from './constants';
 import { getDiscordInstallErrorReason, getSlackInstallErrorReason } from './i18n';
 import type { MessengerOAuthInstallPlatform } from './installHref';
 
-export default function InstallResult({ platform }: { platform: MessengerOAuthInstallPlatform }) {
+export function InstallResult({ platform }: { platform: MessengerOAuthInstallPlatform }) {
   const { t, ready } = useTranslation('messenger');
   const { pathname, search, hash, state, key } = useLocation();
   const navigate = useNavigate();

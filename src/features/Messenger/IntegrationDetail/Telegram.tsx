@@ -101,4 +101,4 @@ const TelegramDetail = memo<TelegramDetailProps>(({ appId, botUsername, name, on
 
 TelegramDetail.displayName = 'MessengerTelegramDetail';
 
-export default TelegramDetail;
+export { TelegramDetail };

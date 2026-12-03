@@ -22,7 +22,7 @@ import {
   GitHubSkillUpdateIndicator,
   hasGitHubSource,
 } from '@/features/AgentSkillDetail/GitHubSkillUpdate';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { usePermission } from '@/hooks/usePermission';
 import { useResourceManageable } from '@/hooks/useResourceManageable';
 import { agentSkillService } from '@/services/skill';

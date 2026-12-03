@@ -47,4 +47,4 @@ const UnsupportedPreview = memo<UnsupportedPreviewProps>(({ filePath, isLocalFil
 
 UnsupportedPreview.displayName = 'UnsupportedPreview';
 
-export default UnsupportedPreview;
+export { UnsupportedPreview };

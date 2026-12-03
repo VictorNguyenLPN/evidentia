@@ -122,4 +122,4 @@ const SkillAgentList = memo<SkillAgentListProps>(
 
 SkillAgentList.displayName = 'MarketSkillAgentList';
 
-export default SkillAgentList;
+export { SkillAgentList };

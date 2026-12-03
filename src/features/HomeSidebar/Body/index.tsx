@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { Recents } from '@/features/Home/Recents';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';

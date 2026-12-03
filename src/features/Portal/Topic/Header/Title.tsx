@@ -23,4 +23,4 @@ const Title = memo(() => {
 
 Title.displayName = 'PortalTopicTitle';
 
-export default Title;
+export { Title };

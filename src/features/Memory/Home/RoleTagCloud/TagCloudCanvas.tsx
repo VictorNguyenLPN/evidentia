@@ -493,4 +493,4 @@ const TagCloudCanvas = memo<TagCloudCanvasProps>(({ tags }) => {
   );
 });
 
-export default TagCloudCanvas;
+export { TagCloudCanvas };

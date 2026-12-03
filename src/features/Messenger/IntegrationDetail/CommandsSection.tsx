@@ -130,4 +130,4 @@ const CommandsSection = memo<CommandsSectionProps>(({ platform }) => {
 });
 CommandsSection.displayName = 'MessengerCommandsSection';
 
-export default CommandsSection;
+export { CommandsSection };

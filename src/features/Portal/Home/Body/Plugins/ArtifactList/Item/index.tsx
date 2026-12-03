@@ -5,7 +5,7 @@ import { CircuitBoard } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PluginAvatar from '@/features/PluginAvatar';
+import { PluginAvatar } from '@/features/PluginAvatar';
 import { useYamlArguments } from '@/hooks/useYamlArguments';
 import { useChatStore } from '@/store/chat';
 import { pluginHelpers, useToolStore } from '@/store/tool';
@@ -68,4 +68,4 @@ const ArtifactItem = memo<ArtifactItemProps>(({ payload, messageId, identifier =
   );
 });
 
-export default ArtifactItem;
+export { ArtifactItem };

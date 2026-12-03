@@ -64,4 +64,4 @@ const MobileNavPanelButton = memo(() => {
 
 MobileNavPanelButton.displayName = 'MobileNavPanelButton';
 
-export default MobileNavPanelButton;
+export { MobileNavPanelButton };

@@ -36,4 +36,4 @@ const AgentBuilderWelcome = memo(() => {
   );
 });
 
-export default AgentBuilderWelcome;
+export { AgentBuilderWelcome };

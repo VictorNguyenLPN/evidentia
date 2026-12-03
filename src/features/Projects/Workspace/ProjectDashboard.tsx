@@ -30,7 +30,7 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { AsyncError } from '@/components/AsyncError';
 import { ArticleSkeleton } from '@/components/Skeleton';
 import { taskDetailPath } from '@/features/AgentTasks/shared/taskDetailPath';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import {
   getProjectAcceptancePath,
   getProjectGoalsPath,
@@ -379,4 +379,4 @@ const ProjectDashboard = memo<ProjectDashboardProps>(({ detail, projectId }) => 
 
 ProjectDashboard.displayName = 'ProjectDashboard';
 
-export default ProjectDashboard;
+export { ProjectDashboard };

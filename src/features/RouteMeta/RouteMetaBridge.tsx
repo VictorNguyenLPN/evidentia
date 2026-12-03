@@ -14,7 +14,7 @@ import {
 } from '@/spa/router/routeMeta';
 import { useElectronStore } from '@/store/electron';
 
-import DynamicMetaRunner from './DynamicMetaRunner';
+import { DynamicMetaRunner } from './DynamicMetaRunner';
 import { mergeSearchParams } from './params';
 
 interface MatchedRouteMeta {
@@ -114,4 +114,4 @@ const RouteMetaBridge = memo(() => {
 
 RouteMetaBridge.displayName = 'RouteMetaBridge';
 
-export default RouteMetaBridge;
+export { RouteMetaBridge };

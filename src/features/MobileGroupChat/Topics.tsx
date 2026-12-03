@@ -3,7 +3,7 @@ import { MessageSquarePlusIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { OverlayContainerContext } from '@/features/NavPanel/OverlayContainer';
 import Actions from '@/routes/(main)/group/_layout/Sidebar/Topic/Actions';
 import TopicList from '@/routes/(main)/group/_layout/Sidebar/Topic/List';

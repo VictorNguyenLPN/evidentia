@@ -103,4 +103,4 @@ const CreateProjectMoreFields = ({
   );
 };
 
-export default CreateProjectMoreFields;
+export { CreateProjectMoreFields };

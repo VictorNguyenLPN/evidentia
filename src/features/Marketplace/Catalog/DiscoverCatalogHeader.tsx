@@ -205,4 +205,4 @@ const DiscoverCatalogHeader = ({
   );
 };
 
-export default DiscoverCatalogHeader;
+export { DiscoverCatalogHeader };

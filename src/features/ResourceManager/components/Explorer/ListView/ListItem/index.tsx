@@ -24,9 +24,9 @@ import { formatSize } from '@/utils/format';
 
 import { useFileItemClick, useFileItemDoubleClick } from '../../hooks/useFileItemClick';
 import { getListViewMinWidth } from './constants';
-import FileListItemActions from './FileListItemActions';
-import FileListItemMenu, { type FileListItemMenuGetter } from './FileListItemMenu';
-import FileListItemName from './FileListItemName';
+import { FileListItemActions } from './FileListItemActions';
+import { FileListItemMenu, type FileListItemMenuGetter } from './FileListItemMenu';
+import { FileListItemName } from './FileListItemName';
 import { useFileListItemDrag } from './useFileListItemDrag';
 import { useFileListItemMeta } from './useFileListItemMeta';
 import { useFileListItemRename } from './useFileListItemRename';
@@ -497,4 +497,4 @@ const FileListItem = ({
   );
 };
 
-export default memo(FileListItem);
+export const ListItem = memo(FileListItem);

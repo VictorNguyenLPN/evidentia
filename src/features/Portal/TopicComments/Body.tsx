@@ -10,8 +10,8 @@ import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { useTopicCommentStore } from '@/store/topicComment';
 
-import CommentCard from './CommentCard';
-import Composer from './Composer';
+import { CommentCard } from './CommentCard';
+import { Composer } from './Composer';
 import { styles } from './style';
 import { useTopicCommentEvents } from './useTopicCommentEvents';
 
@@ -100,4 +100,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

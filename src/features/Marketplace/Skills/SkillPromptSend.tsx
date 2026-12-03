@@ -117,4 +117,4 @@ const SkillPromptSend = memo<SkillPromptSendProps>(({ agents, identifier, name }
 
 SkillPromptSend.displayName = 'MarketSkillPromptSend';
 
-export default SkillPromptSend;
+export { SkillPromptSend };

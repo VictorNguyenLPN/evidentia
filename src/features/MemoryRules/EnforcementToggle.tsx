@@ -36,4 +36,4 @@ const EnforcementToggle = ({ disabled, onChange, value }: EnforcementToggleProps
   );
 };
 
-export default EnforcementToggle;
+export { EnforcementToggle };

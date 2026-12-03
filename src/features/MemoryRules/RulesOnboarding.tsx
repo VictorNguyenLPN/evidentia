@@ -252,4 +252,4 @@ const RulesOnboarding = ({
   );
 };
 
-export default RulesOnboarding;
+export { RulesOnboarding };

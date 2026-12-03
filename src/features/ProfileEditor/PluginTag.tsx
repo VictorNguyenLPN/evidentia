@@ -38,7 +38,7 @@ import { type LobeToolMetaWithAvailability } from '@/store/tool/slices/builtin/s
 import { connectorSelectors } from '@/store/tool/slices/connector/selectors';
 
 import { type ItemConnection, type ItemDetail } from './ItemDetailPanel';
-import ItemRow from './ItemRow';
+import { ItemRow } from './ItemRow';
 
 /**
  * Composio server icon component
@@ -639,4 +639,4 @@ const PluginTag = memo<PluginTagProps>(
 
 PluginTag.displayName = 'PluginTag';
 
-export default PluginTag;
+export { PluginTag };

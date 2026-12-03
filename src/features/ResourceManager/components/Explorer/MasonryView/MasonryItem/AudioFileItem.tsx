@@ -84,4 +84,4 @@ const AudioFileItem = memo<AudioFileItemProps>(({ isInView, name, size, url }) =
 
 AudioFileItem.displayName = 'AudioFileItem';
 
-export default AudioFileItem;
+export { AudioFileItem };

@@ -10,7 +10,7 @@ import isEqual from 'fast-deep-equal';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 
 import { TopicItem } from '../../List/Item';
 import { type GroupItemComponentProps } from '../GroupedAccordion';

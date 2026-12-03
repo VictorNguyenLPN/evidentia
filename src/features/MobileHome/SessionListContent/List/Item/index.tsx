@@ -9,8 +9,8 @@ import { useAgentGroupStore } from '@/store/agentGroup';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/selectors';
 
-import ListItem from '../../ListItem';
-import Actions from './Actions';
+import { ListItem } from '../../ListItem';
+import { Actions } from './Actions';
 
 const AgentItem = ({ item, groupId }: { item: SidebarAgentItem; groupId?: string | null }) => {
   const { t } = useTranslation('chat');
@@ -50,4 +50,4 @@ const AgentItem = ({ item, groupId }: { item: SidebarAgentItem; groupId?: string
     />
   );
 };
-export default AgentItem;
+export { AgentItem };

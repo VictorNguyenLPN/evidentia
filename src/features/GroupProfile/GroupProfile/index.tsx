@@ -21,7 +21,7 @@ import { useAgentGroupTransferToMemberMenuItem } from '@/business/client/hooks/u
 import { useHasActiveWorkspace } from '@/business/client/hooks/useHasActiveWorkspace';
 import { EditingIndicator, type EditLockClient, useEditLock } from '@/features/EditLock';
 import { EditorCanvas } from '@/features/EditorCanvas';
-import AccessLevelTag from '@/features/ResourcePermission/AccessLevelTag';
+import { AccessLevelTag } from '@/features/ResourcePermission/AccessLevelTag';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';

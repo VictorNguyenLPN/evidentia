@@ -2,12 +2,12 @@
 
 import { memo } from 'react';
 
-import DetailPanel from '@/features/Memory/DetailPanel';
+import { DetailPanel } from '@/features/Memory/DetailPanel';
 import { useQueryState } from '@/hooks/useQueryParam';
 import { useHeaderActionSize } from '@/styles/density';
 
-import IdentityDetail from './IdentityDetail';
-import IdentityDropdown from './IdentityDropdown';
+import { IdentityDetail } from './IdentityDetail';
+import { IdentityDropdown } from './IdentityDropdown';
 
 const IdentityRightPanel = memo(() => {
   const [identityId] = useQueryState('identityId', { clearOnDefault: true });
@@ -26,4 +26,4 @@ const IdentityRightPanel = memo(() => {
   );
 });
 
-export default IdentityRightPanel;
+export { IdentityRightPanel };

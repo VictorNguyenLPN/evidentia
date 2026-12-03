@@ -3,7 +3,7 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SideBarHeaderLayout from '@/features/NavPanel/SideBarHeaderLayout';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 
 const Header = memo(() => {
   const { t } = useTranslation('setting');

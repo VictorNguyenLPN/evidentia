@@ -3,15 +3,15 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo, useState } from 'react';
 
-import MCPInstallProgress from '@/features/MCP/MCPInstallProgress';
-import Deployment from '@/features/MCPPluginDetail/Deployment';
+import { MCPInstallProgress } from '@/features/MCP/MCPInstallProgress';
+import { Deployment } from '@/features/MCPPluginDetail/Deployment';
 import { type DetailContextConfig } from '@/features/MCPPluginDetail/DetailProvider';
 import { DetailProvider } from '@/features/MCPPluginDetail/DetailProvider';
-import Header from '@/features/MCPPluginDetail/Header';
-import Nav from '@/features/MCPPluginDetail/Nav';
-import Overview from '@/features/MCPPluginDetail/Overview';
-import Schema from '@/features/MCPPluginDetail/Schema';
-import Score from '@/features/MCPPluginDetail/Score';
+import { Header } from '@/features/MCPPluginDetail/Header';
+import { Nav } from '@/features/MCPPluginDetail/Nav';
+import { Overview } from '@/features/MCPPluginDetail/Overview';
+import { Schema } from '@/features/MCPPluginDetail/Schema';
+import { Score } from '@/features/MCPPluginDetail/Score';
 import { McpNavKey } from '@/types/discover';
 
 interface OfficialDetailProps {
@@ -42,4 +42,4 @@ const OfficialDetail = memo<OfficialDetailProps>(({ data, identifier }) => {
 
 OfficialDetail.displayName = 'OfficialDetail';
 
-export default OfficialDetail;
+export { OfficialDetail };

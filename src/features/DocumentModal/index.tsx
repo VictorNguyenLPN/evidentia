@@ -4,7 +4,7 @@ import { createModal } from '@lobehub/ui';
 import { memo } from 'react';
 
 import { PageAgentPanelOverrideProvider } from '@/features/PageEditor/RightPanel/OverrideContext';
-import PageExplorer from '@/features/PageExplorer';
+import { PageExplorer } from '@/features/PageExplorer';
 
 import { DocumentModalHeader } from './Header';
 

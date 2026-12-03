@@ -1,9 +1,9 @@
 import { type IdentityListItem } from '@lobechat/types';
 import { memo } from 'react';
 
-import GridCard from '@/features/Memory/GridView/GridCard';
+import { GridCard } from '@/features/Memory/GridView/GridCard';
 
-import IdentityDropdown from '../../IdentityDropdown';
+import { IdentityDropdown } from '../../IdentityDropdown';
 
 interface IdentityCardProps {
   identity: IdentityListItem;
@@ -25,4 +25,4 @@ const IdentityCard = memo<IdentityCardProps>(({ identity, onClick }) => {
   );
 });
 
-export default IdentityCard;
+export { IdentityCard };

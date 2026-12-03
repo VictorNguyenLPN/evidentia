@@ -15,11 +15,11 @@ import { memo, Suspense, useEffect, useState } from 'react';
 
 import { useHeaderActionSize } from '@/styles/density';
 
-import SkeletonList from './components/SkeletonList';
+import { SkeletonList } from './components/SkeletonList';
 import { NAV_PANEL_RIGHT_DRAWER_ID } from './constants';
 import { useNavItemMetrics } from './density';
 import { OverlayContainerContext } from './OverlayContainer';
-import SideBarHeaderLayout from './SideBarHeaderLayout';
+import { SideBarHeaderLayout } from './SideBarHeaderLayout';
 
 const DRAWER_WIDTH = 280;
 
@@ -136,4 +136,4 @@ const SideBarDrawer = memo<SideBarDrawerProps>(
   },
 );
 
-export default SideBarDrawer;
+export { SideBarDrawer };

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FilesTabs, ResourceSourceFilter } from '@/types/files';
 
-import EmptyPlaceholder from './EmptyPlaceholder';
+import { EmptyPlaceholder } from './EmptyPlaceholder';
 
 const mockOpen = vi.fn();
 const mockPushDockFileList = vi.fn();

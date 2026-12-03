@@ -40,4 +40,4 @@ const MessageDetailBody = () => {
   );
 };
 
-export default MessageDetailBody;
+export { MessageDetailBody };

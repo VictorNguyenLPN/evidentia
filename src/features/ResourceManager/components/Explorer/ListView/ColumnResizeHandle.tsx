@@ -144,4 +144,4 @@ const ColumnResizeHandle = memo<ColumnResizeHandleProps>(
 
 ColumnResizeHandle.displayName = 'ColumnResizeHandle';
 
-export default ColumnResizeHandle;
+export { ColumnResizeHandle };

@@ -8,8 +8,8 @@ import { useTranslation } from 'react-i18next';
 
 import { EntityDataContext } from './context';
 import { lastTouchedOf } from './derive';
-import EntityList from './EntityList';
-import EntityPage from './EntityPage';
+import { EntityList } from './EntityList';
+import { EntityPage } from './EntityPage';
 import { ErrorState, FirstRunState, LoadingState } from './States';
 import { useEntityData } from './useEntityData';
 import { useSelection } from './useSelection';
@@ -65,4 +65,4 @@ const MemoryEntities = memo(() => {
 
 MemoryEntities.displayName = 'MemoryEntities';
 
-export default MemoryEntities;
+export { MemoryEntities };

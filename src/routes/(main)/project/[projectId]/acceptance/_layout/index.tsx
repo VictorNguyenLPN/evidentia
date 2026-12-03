@@ -1,1 +1,1 @@
-export { default } from '@/features/Projects/Acceptance';
+export { ProjectAcceptanceLayout as default } from '@/features/Projects/Acceptance';

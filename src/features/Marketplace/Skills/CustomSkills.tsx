@@ -10,7 +10,7 @@ import type { AgentSkillListItem } from '@/store/tool/slices/agentSkills/project
 
 import { customSkillsOf } from './customSkillFilter';
 import { Row } from './github/GithubRows';
-import SkillIcon from './SkillIcon';
+import { SkillIcon } from './SkillIcon';
 import { useUninstallLibrarySkill } from './useUninstallLibrarySkill';
 
 const AgentSkillDetail = lazy(() =>

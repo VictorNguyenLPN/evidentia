@@ -21,8 +21,8 @@ import { useFileStore } from '@/store/file';
 import { useTreeStore } from '@/store/tree';
 import { FilesTabs } from '@/types/files';
 
-import useNotionImport from './hooks/useNotionImport';
-import useUploadFolder from './hooks/useUploadFolder';
+import { useNotionImport } from './hooks/useNotionImport';
+import { useUploadFolder } from './hooks/useUploadFolder';
 
 const getAcceptedFileTypes = (category: FilesTabs): string | undefined => {
   switch (category) {
@@ -354,4 +354,4 @@ const AddButton = ({ iconOnly, rootLevel }: AddButtonProps = {}) => {
   );
 };
 
-export default AddButton;
+export { AddButton };

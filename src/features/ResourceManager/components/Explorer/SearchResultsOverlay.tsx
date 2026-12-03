@@ -18,10 +18,10 @@ import {
 
 import { useExplorerSearchResults } from './hooks/useExplorerSearchResults';
 import { useExplorerSelectionActions } from './hooks/useExplorerSelection';
-import ListViewHeader from './ListView/ListViewHeader';
-import VirtualizedFileList from './ListView/VirtualizedFileList';
-import MasonryItemWrapper from './MasonryView/MasonryItem/MasonryItemWrapper';
-import SelectionToolbar from './MasonryView/SelectionToolbar';
+import { ListViewHeader } from './ListView/ListViewHeader';
+import { VirtualizedFileList } from './ListView/VirtualizedFileList';
+import { MasonryItemWrapper } from './MasonryView/MasonryItem/MasonryItemWrapper';
+import { SelectionToolbar } from './MasonryView/SelectionToolbar';
 import { useContainerMasonryColumnCount } from './useMasonryColumnCount';
 
 const SearchResultsOverlay = memo(() => {
@@ -194,4 +194,4 @@ const SearchResultsOverlay = memo(() => {
 
 SearchResultsOverlay.displayName = 'SearchResultsOverlay';
 
-export default SearchResultsOverlay;
+export { SearchResultsOverlay };

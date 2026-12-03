@@ -13,7 +13,7 @@ import {
   summarizeCanvasStorage,
   useFetchCanvasStorage,
 } from '@/features/CanvasStorage/useCanvasStorage';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { densityVars } from '@/styles/densityVars';
 import { isMobileSurface } from '@/utils/mobileSurface';

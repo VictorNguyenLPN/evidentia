@@ -85,4 +85,4 @@ const EvidenceRow = memo<{ evidence: MemoryContextStoryEvidence }>(({ evidence }
 
 EvidenceRow.displayName = 'StoryEvidenceRow';
 
-export default EvidenceRow;
+export { EvidenceRow };

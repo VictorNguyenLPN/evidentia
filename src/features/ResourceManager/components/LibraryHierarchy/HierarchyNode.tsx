@@ -30,9 +30,9 @@ import { isExpandable, useTreeStore } from '@/store/tree';
 
 import { useFileItemClick } from '../Explorer/hooks/useFileItemClick';
 import { useFileItemDropdown } from '../Explorer/ItemDropdown/useFileItemDropdown';
-import FolderAddButton from './FolderAddButton';
-import HierarchyNodeMenuButton from './HierarchyNodeMenuButton';
-import HierarchyNodeToggle from './HierarchyNodeToggle';
+import { FolderAddButton } from './FolderAddButton';
+import { HierarchyNodeMenuButton } from './HierarchyNodeMenuButton';
+import { HierarchyNodeToggle } from './HierarchyNodeToggle';
 import { isRowOwnClick, resolveFolderRowClick } from './rowClick';
 import { isHierarchyNodeActive, resolveDeletedFolderRedirect } from './selection';
 import { styles } from './style';

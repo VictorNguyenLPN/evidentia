@@ -128,7 +128,7 @@ vi.mock('@/store/user', () => ({
 }));
 
 vi.mock('../AgentSelect', () => ({
-  default: ({ defaultToInbox }: { defaultToInbox?: boolean }) => (
+  AgentSelect: ({ defaultToInbox }: { defaultToInbox?: boolean }) => (
     <div data-default-to-inbox={defaultToInbox} data-testid="agent-select" />
   ),
 }));

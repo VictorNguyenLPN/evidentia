@@ -241,4 +241,4 @@ const SyncRules = memo<SyncRulesProps>(({ connections, jobs, onJobStarted, proje
 
 SyncRules.displayName = 'LinearSyncRules';
 
-export default SyncRules;
+export { SyncRules };

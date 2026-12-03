@@ -3,14 +3,14 @@ import React, { memo, useCallback, useMemo } from 'react';
 import { type CSSProperties } from 'react';
 
 import { LibraryStatusIcon } from '@/components/LibIcon/StatusIcon';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import { useKnowledgeBaseStore } from '@/store/library';
 
-import Actions from './Actions';
-import Editing from './Editing';
+import { Actions } from './Actions';
+import { Editing } from './Editing';
 import { useDropdownMenu } from './useDropdownMenu';
 
 interface KnowledgeBaseItemProps {
@@ -131,4 +131,4 @@ const KnowledgeBaseItem = memo<KnowledgeBaseItemProps>(
   },
 );
 
-export default KnowledgeBaseItem;
+export { KnowledgeBaseItem };

@@ -153,4 +153,4 @@ const Breadcrumb = memo<BreadcrumbProps>(({ category, fileName }) => {
 
 Breadcrumb.displayName = 'Breadcrumb';
 
-export default Breadcrumb;
+export { Breadcrumb };

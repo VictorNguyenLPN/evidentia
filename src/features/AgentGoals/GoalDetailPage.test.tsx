@@ -95,7 +95,7 @@ vi.mock('@/features/Portal/usePortalPanelWidth', () => ({
 }));
 
 vi.mock('@/features/RightPanel', () => ({
-  default: ({ children, expand }: { children: ReactNode; expand: boolean }) => (
+  RightPanel: ({ children, expand }: { children: ReactNode; expand: boolean }) => (
     <div data-expand={String(expand)} data-testid="goal-right-panel">
       {children}
     </div>
@@ -121,7 +121,7 @@ vi.mock('@/features/Favorites', () => ({
   useFavoriteMenuItem: () => null,
 }));
 vi.mock('@/features/NavHeader', () => ({
-  default: ({ left, right }: { left: ReactNode; right: ReactNode }) => (
+  NavHeader: ({ left, right }: { left: ReactNode; right: ReactNode }) => (
     <div>
       {left}
       {right}

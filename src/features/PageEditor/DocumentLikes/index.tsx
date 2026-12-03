@@ -282,4 +282,4 @@ const DocumentLikes = memo<{ documentId: string }>(({ documentId }) => {
 
 DocumentLikes.displayName = 'DocumentLikes';
 
-export default DocumentLikes;
+export { DocumentLikes };

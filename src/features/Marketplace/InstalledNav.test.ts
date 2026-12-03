@@ -3,10 +3,10 @@ import { createElement } from 'react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import InstalledNav from './InstalledNav';
+import { InstalledNav } from './InstalledNav';
 import { buildInstalledDetailPath } from './paths';
 
-vi.mock('./Apps/ConnectedAppNav', () => ({ default: () => null }));
+vi.mock('./Apps/ConnectedAppNav', () => ({ ConnectedAppNav: () => null }));
 vi.mock('@/hooks/useActiveLocation', () => ({
   useActiveLocation: () => ({ pathname: '/acme/marketplace/mcp', search: '' }),
 }));

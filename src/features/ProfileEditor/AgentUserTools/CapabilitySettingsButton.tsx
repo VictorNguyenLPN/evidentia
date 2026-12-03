@@ -86,4 +86,4 @@ const CapabilitySettingsButton = memo<{ enabled: boolean; pluginId: string }>(
 
 CapabilitySettingsButton.displayName = 'CapabilitySettingsButton';
 
-export default CapabilitySettingsButton;
+export { CapabilitySettingsButton };

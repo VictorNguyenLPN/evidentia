@@ -7,7 +7,7 @@ import urlJoin from 'url-join';
 
 import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import { AGENT_PROFILE_TABS_CENTER_STYLE, AgentProfileTabs } from '@/features/AgentProfileTabs';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useServerConfigStore } from '@/store/serverConfig';

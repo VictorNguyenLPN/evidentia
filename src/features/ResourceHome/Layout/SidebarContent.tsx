@@ -5,13 +5,13 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import SideBarLayout from '@/features/NavPanel/SideBarLayout';
+import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
 import { pageActions, usePageStore } from '@/store/page';
 
-import SidebarBody from './Body';
-import PageSection from './Body/PageSection';
-import FullListDrawer from './Body/PageSection/FullListDrawer';
-import Header from './Header';
+import { SidebarBody } from './Body';
+import { PageSection } from './Body/PageSection';
+import { FullListDrawer } from './Body/PageSection/FullListDrawer';
+import { Header } from './Header';
 
 /**
  * Every page of a section, not just the first rows it lists. The sections only
@@ -75,4 +75,4 @@ const ResourceSidebarContent = memo(() => {
 
 ResourceSidebarContent.displayName = 'ResourceSidebarContent';
 
-export default ResourceSidebarContent;
+export { ResourceSidebarContent };

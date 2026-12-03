@@ -93,4 +93,4 @@ const ImageAspectRatio2Select = memo<ImageAspectRatio2SelectProps>(
   },
 );
 
-export default ImageAspectRatio2Select;
+export { ImageAspectRatio2Select };

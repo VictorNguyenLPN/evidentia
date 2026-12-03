@@ -159,4 +159,4 @@ const ToolListGroup = memo<ToolListGroupProps>(
 
 ToolListGroup.displayName = 'ToolListGroup';
 
-export default ToolListGroup;
+export { ToolListGroup };

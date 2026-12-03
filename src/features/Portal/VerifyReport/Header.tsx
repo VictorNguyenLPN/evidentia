@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { useHeaderActionSize } from '@/styles/density';
 import { openTrustedExternalUrl } from '@/utils/openTrustedExternalUrl';
 
-import Header from '../components/Header';
-import Title from './Title';
+import { Header } from '../components/Header';
+import { Title } from './Title';
 import { useVerifyReportUrl } from './useReportUrl';
 
 const VerifyReportHeader = memo<{ onClose?: () => void }>(({ onClose }) => {
@@ -38,4 +38,4 @@ const VerifyReportHeader = memo<{ onClose?: () => void }>(({ onClose }) => {
   );
 });
 
-export default VerifyReportHeader;
+export { VerifyReportHeader };

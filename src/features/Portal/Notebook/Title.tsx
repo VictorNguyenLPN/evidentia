@@ -10,4 +10,4 @@ const Title = memo(() => {
   return <Text type={'secondary'}>{t('notebook.title')}</Text>;
 });
 
-export default Title;
+export { Title };

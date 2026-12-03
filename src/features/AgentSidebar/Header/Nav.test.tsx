@@ -11,7 +11,7 @@ import { HeaderInfo as Nav } from './index';
 vi.mock('./Agent', () => ({ Agent: () => null }));
 const platformMock = vi.hoisted(() => ({ isMacDesktop: true }));
 vi.mock('@/features/NavPanel/ToggleLeftPanelButton', () => ({
-  default: () => null,
+  ToggleLeftPanelButton: () => null,
   get isMacDesktop() {
     return platformMock.isMacDesktop;
   },
@@ -42,7 +42,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
 });
 vi.mock('@/features/NavPanel/backOrigin', () => ({ useBackButtonProps: () => ({}) }));
 vi.mock('@/features/NavPanel/SideBarHeaderLayout', () => ({
-  default: ({ left, right }: { left: ReactNode; right?: ReactNode }) => (
+  SideBarHeaderLayout: ({ left, right }: { left: ReactNode; right?: ReactNode }) => (
     <header>
       {left}
       {right}
@@ -81,7 +81,7 @@ vi.mock('react-router', async () => {
 });
 
 vi.mock('@/features/NavPanel/components/NavItem', () => ({
-  default: ({
+  NavItem: ({
     active,
     disabled,
     onClick,

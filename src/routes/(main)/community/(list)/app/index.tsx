@@ -1,1 +1,1 @@
-export { default } from '@/features/Marketplace/Apps/AppCatalog';
+export { AppCatalog as default } from '@/features/Marketplace/Apps/AppCatalog';

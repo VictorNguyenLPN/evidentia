@@ -117,4 +117,4 @@ const RightPanel = memo<RightPanelProps>(
   },
 );
 
-export default RightPanel;
+export { RightPanel };

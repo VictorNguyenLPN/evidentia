@@ -24,7 +24,7 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { densityVars } from '@/styles/densityVars';
 
-import AgentSelect from '../AgentSelect';
+import { AgentSelect } from '../AgentSelect';
 import { type MessengerPlatform, PlatformAvatar } from '../constants';
 import { getMessengerErrorMessage, type MessengerTranslationKey } from '../i18n';
 import {
@@ -33,7 +33,7 @@ import {
   PERSONAL_SCOPE,
   resolvePersonalScopeLabel,
 } from '../scopeOptions';
-import CommandsSection from './CommandsSection';
+import { CommandsSection } from './CommandsSection';
 
 export const styles = createStaticStyles(({ css, cssVar }) => ({
   backButton: css`

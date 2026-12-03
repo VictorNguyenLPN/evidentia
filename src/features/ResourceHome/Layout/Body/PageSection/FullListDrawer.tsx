@@ -7,14 +7,14 @@ import { useTranslation } from 'react-i18next';
 import { VList, type VListHandle } from 'virtua';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
-import SideBarDrawer from '@/features/NavPanel/SideBarDrawer';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { SideBarDrawer } from '@/features/NavPanel/SideBarDrawer';
 import { pageActions, pageSelectors, usePageStore } from '@/store/page';
 import type { PageSectionScope } from '@/store/page/projection';
 
 import { groupPageRows } from './group';
-import GroupTitle from './GroupTitle';
-import PageRow from './PageRow';
+import { GroupTitle } from './GroupTitle';
+import { PageRow } from './PageRow';
 import { buildPageTree } from './tree';
 import { useOpenPage } from './useOpenPage';
 import { isSectionNarrowed, useSectionView, useSectionViewMenu } from './useSectionView';
@@ -150,4 +150,4 @@ const FullListDrawer = memo<FullListDrawerProps>(({ open, onClose, scope, title 
 
 FullListDrawer.displayName = 'PageSectionFullListDrawer';
 
-export default FullListDrawer;
+export { FullListDrawer };

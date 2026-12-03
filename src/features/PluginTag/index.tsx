@@ -10,7 +10,7 @@ import { pluginHelpers, useToolStore } from '@/store/tool';
 import { pluginSelectors, toolSelectors } from '@/store/tool/selectors';
 import { filterToolIdsByCurrentEnv } from '@/utils/toolAvailability';
 
-import PluginStatus from './PluginStatus';
+import { PluginStatus } from './PluginStatus';
 
 export interface PluginTagProps {
   plugins: string[];
@@ -67,4 +67,4 @@ const PluginTag = memo<PluginTagProps>(({ plugins }) => {
   );
 });
 
-export default PluginTag;
+export { PluginTag };

@@ -12,7 +12,7 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { useDensityTokens, useInterfaceDensity } from '@/styles/density';
 
-import ProjectCreator from '../ProjectCreator';
+import { ProjectCreator } from '../ProjectCreator';
 import { openAddMemberModal } from './AddMemberModal';
 import { MemberRow } from './MemberRow';
 import { actorLast } from './memberSearch';

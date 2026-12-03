@@ -6,7 +6,7 @@ import { useParams } from 'react-router';
 import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { StatusPage } from '@/features/Community/Detail/Agent/StatusPage';
-import AgentDetail from '@/features/Marketplace/Agents/AgentDetail';
+import { AgentDetail } from '@/features/Marketplace/Agents/AgentDetail';
 import { useQuery } from '@/hooks/useQuery';
 import { useDiscoverStore } from '@/store/discover';
 import { assistantSelectors } from '@/store/discover/selectors';

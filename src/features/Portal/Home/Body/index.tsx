@@ -1,7 +1,7 @@
 import { Flexbox } from '@lobehub/ui';
 
-import Files from './Files';
-import Plugins from './Plugins';
+import { Files } from './Files';
+import { Artifacts as Plugins } from './Plugins';
 
 const Home = () => {
   return (
@@ -12,4 +12,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export { Home };

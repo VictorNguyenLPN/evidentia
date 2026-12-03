@@ -88,4 +88,4 @@ const ForeignTaskDetail = memo(() => {
 
 ForeignTaskDetail.displayName = 'ForeignTaskDetail';
 
-export default ForeignTaskDetail;
+export { ForeignTaskDetail };

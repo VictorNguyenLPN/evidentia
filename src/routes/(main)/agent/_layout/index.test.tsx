@@ -21,7 +21,7 @@ vi.mock(import('@/const/version'), async (importOriginal) => ({
   isDesktop: false,
 }));
 vi.mock('@/hooks/useInitAgentConfig', () => ({ useInitAgentConfig: vi.fn() }));
-vi.mock('@/features/ProtocolUrlHandler', () => ({ default: () => null }));
+vi.mock('@/features/ProtocolUrlHandler', () => ({ ProtocolUrlHandler: () => null }));
 vi.mock('./RegisterHotkeys', () => ({ default: () => null }));
 vi.mock('@/features/AgentSidebar', () => ({
   Sidebar: () => <div data-testid="agent-layout-sidebar" />,

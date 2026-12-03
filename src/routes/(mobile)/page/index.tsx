@@ -1,1 +1,1 @@
-export { default } from '@/features/Pages/MobilePageList';
+export { MobilePageList as default } from '@/features/Pages/MobilePageList';

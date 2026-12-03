@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { PresencePeer } from '../collab/presence';
-import PresenceStack from './PresenceStack';
+import { PresenceStack } from './PresenceStack';
 
 const mockPage: { current: { collab?: { status: string }; documentId: string } } = {
   current: { collab: { status: 'synced' }, documentId: 'doc-1' },

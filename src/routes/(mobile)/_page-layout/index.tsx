@@ -1,1 +1,1 @@
-export { default } from '@/features/MobileShell/PageLayout';
+export { MobilePageLayout as default } from '@/features/MobileShell/PageLayout';

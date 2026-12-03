@@ -40,4 +40,4 @@ const CategoryFilter = memo<CategoryFilterProps>(({ active, allLabel, categories
 
 CategoryFilter.displayName = 'CategoryFilter';
 
-export default CategoryFilter;
+export { CategoryFilter };

@@ -27,7 +27,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { toFavoritePath } from '@/features/Favorites/path';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { useHomeStore } from '@/store/home';
 import { isOptimisticId } from '@/store/home/slices/favorite/action';

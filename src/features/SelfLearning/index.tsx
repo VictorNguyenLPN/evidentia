@@ -23,7 +23,7 @@ import urlJoin from 'url-join';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import type { ExpertiseDomainItem } from '@/services/expertise';

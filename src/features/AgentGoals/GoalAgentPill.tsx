@@ -14,7 +14,7 @@ import { AssigneeAgentSelector } from '@/features/AgentTasks/features/AssigneeAg
 import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
 import { HeterogeneousTag } from '@/features/HeterogeneousTag';
-import ModelSelect from '@/features/ModelSelect';
+import { ModelSelect } from '@/features/ModelSelect';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 

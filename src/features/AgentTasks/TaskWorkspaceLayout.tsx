@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { Outlet } from 'react-router';
 
 import { AgentTaskManager } from '@/features/AgentTaskManager';
-import MobilePortal from '@/features/Portal/Mobile';
+import { MobilePortal } from '@/features/Portal/Mobile';
 import { WorkspaceSidePanelProvider } from '@/features/RightPanel/WorkspaceSidePanel';
 import { useIsMobile } from '@/hooks/useIsMobile';
 

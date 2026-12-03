@@ -5,8 +5,8 @@ import { GitBranch, Maximize2, MoreHorizontal, X } from 'lucide-react';
 import { Activity, type ComponentProps, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavHeader from '@/features/NavHeader';
-import RightPanel from '@/features/RightPanel';
+import { NavHeader } from '@/features/NavHeader';
+import { RightPanel } from '@/features/RightPanel';
 import { channelSelectors, useChannelStore } from '@/store/channel';
 
 import { ChannelConversation } from './ChannelConversation';

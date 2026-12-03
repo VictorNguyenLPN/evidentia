@@ -26,12 +26,12 @@ import { useUserStore } from '@/store/user';
 
 import type { AgentToolProps } from '../AgentTool';
 import type { ItemConnection } from '../ItemDetailPanel';
-import PluginTag from '../PluginTag';
-import ProfilePopoverContent from '../PopoverContent';
-import ToolListGroup, { type ToolGroupMeta } from '../ToolListGroup';
+import { PluginTag } from '../PluginTag';
+import { PopoverContent as ProfilePopoverContent } from '../PopoverContent';
+import { type ToolGroupMeta, ToolListGroup } from '../ToolListGroup';
 import { buildAgentToolRows, countAvailableTools } from './agentToolRows';
-import CapabilitySettingsButton, { isConfigurableCapability } from './CapabilitySettingsButton';
-import ConnectionMenu from './ConnectionMenu';
+import { CapabilitySettingsButton, isConfigurableCapability } from './CapabilitySettingsButton';
+import { ConnectionMenu } from './ConnectionMenu';
 import { isAvailableLibraryConnection, isComposioConnection } from './useOwnConnection';
 
 interface Props extends Pick<AgentToolProps, 'onOpenDetail'> {
@@ -260,4 +260,4 @@ const AgentToolList = ({ agentId, ...props }: Props) => (
   </Provider>
 );
 
-export default AgentToolList;
+export { AgentToolList };

@@ -8,8 +8,8 @@ import { useTranslation } from 'react-i18next';
 
 import type { PermissionResourceType, ResourceAccessLevel } from '@/services/resourcePermission';
 
-import AddCollaboratorsContent from './AddCollaboratorsContent';
-import CollaboratorList from './CollaboratorList';
+import { AddCollaboratorsContent } from './AddCollaboratorsContent';
+import { CollaboratorList } from './CollaboratorList';
 
 /**
  * The level a newly added collaborator receives, per resource type. Grants are
@@ -76,5 +76,4 @@ export const AddCollaboratorButton = memo<CollaboratorTargetProps>(
 
 AddCollaboratorButton.displayName = 'AddCollaboratorButton';
 
-export { default as CollaboratorList } from './CollaboratorList';
-export default CollaboratorList;
+export { CollaboratorList } from './CollaboratorList';

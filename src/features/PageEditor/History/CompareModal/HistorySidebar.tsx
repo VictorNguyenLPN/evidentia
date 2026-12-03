@@ -269,4 +269,4 @@ const HistorySidebar = memo<HistorySidebarProps>(
 
 HistorySidebar.displayName = 'HistorySidebar';
 
-export default HistorySidebar;
+export { HistorySidebar };

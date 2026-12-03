@@ -15,7 +15,7 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { densityVars } from '@/styles/densityVars';
 
-import AgentSelect from '../../AgentSelect';
+import { AgentSelect } from '../../AgentSelect';
 import { type MessengerPlatform, PlatformBrandIcon } from '../../constants';
 import { getMessengerErrorMessage } from '../../i18n';
 import {

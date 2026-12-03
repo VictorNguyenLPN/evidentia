@@ -19,7 +19,7 @@ import { styles } from '../../style';
 import { type GroupMode } from '../../types';
 import { menuKey, resolvePanelHiddenPredicate } from '../../utils';
 import type { PricingMode } from '../ModelDetailPanel';
-import GenerationListItemRenderer from './GenerationListItemRenderer';
+import { GenerationListItemRenderer } from './GenerationListItemRenderer';
 import { ListItemRenderer } from './ListItemRenderer';
 import { MetaColumnsContext, resolveMetaColumns } from './metaColumns';
 

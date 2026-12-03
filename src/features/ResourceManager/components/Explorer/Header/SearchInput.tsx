@@ -100,4 +100,4 @@ const SearchInput = memo(() => {
 
 SearchInput.displayName = 'SearchInput';
 
-export default SearchInput;
+export { SearchInput };

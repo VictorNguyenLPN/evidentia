@@ -8,7 +8,7 @@ import { SkeletonLoading } from '@/components/Loading/SkeletonLoading';
 import { useChatStore } from '@/store/chat';
 import { chatSelectors } from '@/store/chat/selectors';
 
-import FileItem from './Item';
+import { FileItem } from './Item';
 
 /**
  * Native balancing instead of react-wrap-balancer: this empty state is pre-rendered
@@ -51,4 +51,4 @@ const FileList = () => {
   );
 };
 
-export default FileList;
+export { FileList };

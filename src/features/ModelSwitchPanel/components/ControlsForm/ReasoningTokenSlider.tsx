@@ -77,4 +77,4 @@ const ReasoningTokenSlider = memo<MaxTokenSliderProps>(({ value, onChange, defau
     </Flexbox>
   );
 });
-export default ReasoningTokenSlider;
+export { ReasoningTokenSlider };

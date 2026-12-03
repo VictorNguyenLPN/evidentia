@@ -14,7 +14,7 @@ import { useToolStore } from '@/store/tool';
 import { mcpStoreSelectors } from '@/store/tool/selectors';
 import { type McpConnectionParams } from '@/types/plugins';
 
-import ConfigDisplay from './ConfigDisplay';
+import { ConfigDisplay } from './ConfigDisplay';
 import { type McpInstallRequest } from './types';
 
 interface CustomPluginInstallModalProps {
@@ -237,4 +237,4 @@ const CustomPluginInstallModal = memo<CustomPluginInstallModalProps>(
 
 CustomPluginInstallModal.displayName = 'CustomPluginInstallModal';
 
-export default CustomPluginInstallModal;
+export { CustomPluginInstallModal };

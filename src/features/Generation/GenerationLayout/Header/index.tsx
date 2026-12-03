@@ -5,8 +5,8 @@ import { MessageSquarePlusIcon, SearchIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SideBarHeaderLayout from '@/features/NavPanel/SideBarHeaderLayout';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { useGlobalStore } from '@/store/global';
 
 import type { GenerationLayoutCommonProps } from '../types';

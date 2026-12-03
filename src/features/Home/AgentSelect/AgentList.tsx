@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { AsyncBoundary } from '@/components/AsyncBoundary';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 import { useDensityTokens, useInterfaceDensity } from '@/styles/density';

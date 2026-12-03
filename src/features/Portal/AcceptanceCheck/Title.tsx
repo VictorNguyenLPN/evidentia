@@ -35,4 +35,4 @@ const Title = memo(() => {
 
 Title.displayName = 'AcceptanceCheckPortalTitle';
 
-export default Title;
+export { Title };

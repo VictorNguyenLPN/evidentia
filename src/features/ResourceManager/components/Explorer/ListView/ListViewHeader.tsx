@@ -13,9 +13,9 @@ import {
   useExplorerSelectionActions,
   useExplorerSelectionSummary,
 } from '../hooks/useExplorerSelection';
-import ColumnResizeHandle from './ColumnResizeHandle';
+import { ColumnResizeHandle } from './ColumnResizeHandle';
 import { getListViewMinWidth } from './ListItem/constants';
-import ListViewSelectAllHint from './ListViewSelectAllHint';
+import { ListViewSelectAllHint } from './ListViewSelectAllHint';
 import { styles } from './style';
 
 interface ListViewHeaderProps {
@@ -248,4 +248,4 @@ const ListViewHeader = ({
   );
 };
 
-export default ListViewHeader;
+export { ListViewHeader };

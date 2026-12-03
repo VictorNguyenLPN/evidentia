@@ -2,9 +2,9 @@ import { type ActivityListItem } from '@lobechat/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TimeLineCard from '@/features/Memory/TimeLineView/TimeLineCard';
+import { TimeLineCard } from '@/features/Memory/TimeLineView/TimeLineCard';
 
-import ActivityDropdown from '../../ActivityDropdown';
+import { ActivityDropdown } from '../../ActivityDropdown';
 
 interface ActivityCardProps {
   activity: ActivityListItem;
@@ -31,4 +31,4 @@ const ActivityCard = memo<ActivityCardProps>(({ activity, onClick }) => {
   );
 });
 
-export default ActivityCard;
+export { ActivityCard };

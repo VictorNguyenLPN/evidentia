@@ -29,4 +29,4 @@ const GroupTitle = memo<{ id: string }>(({ id }) => {
 
 GroupTitle.displayName = 'PageSectionGroupTitle';
 
-export default GroupTitle;
+export { GroupTitle };

@@ -21,7 +21,7 @@ import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useFetchTaskLabels } from '@/hooks/useFetchTaskLabels';
 import { usePermission } from '@/hooks/usePermission';
 import { useTaskStore } from '@/store/task';

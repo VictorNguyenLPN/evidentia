@@ -12,7 +12,7 @@ import { FileDocumentPreview } from '@/features/FileViewer/FileDocumentPreview';
 import { FloatingChatPanel } from '@/features/FloatingChatPanel';
 import { useDocumentChatTopic } from '@/features/FloatingChatPanel/useDocumentChatTopic';
 import { PageEditor } from '@/features/PageEditor';
-import RightPanel from '@/features/RightPanel';
+import { RightPanel } from '@/features/RightPanel';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { getDocumentRenderMode } from '@/utils/documentRenderMode';

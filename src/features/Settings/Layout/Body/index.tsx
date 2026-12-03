@@ -4,8 +4,8 @@ import { Accordion, Flexbox } from '@lobehub/ui';
 import { Fragment, memo, useCallback, useMemo } from 'react';
 import { Link } from 'react-router';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { getTabUrl, SearchSection } from '@/features/SettingsSearch';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useActiveLocation } from '@/hooks/useActiveLocation';

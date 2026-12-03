@@ -29,4 +29,4 @@ const FilePreview = memo<FilePreviewProps>(({ file }) => {
   return <FileViewer {...file} id={file.fileId ?? file.id} imageTools={<ImageEditTools />} />;
 });
 
-export default FilePreview;
+export { FilePreview };

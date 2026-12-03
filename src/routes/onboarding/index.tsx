@@ -1,1 +1,1 @@
-export { default } from '@/features/Onboarding';
+export { OnboardingPage as default } from '@/features/Onboarding';

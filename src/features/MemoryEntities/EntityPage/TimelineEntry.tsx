@@ -84,4 +84,4 @@ const TimelineEntry = memo<TimelineEntryProps>(({ activity, matched, upcoming })
 
 TimelineEntry.displayName = 'TimelineEntry';
 
-export default TimelineEntry;
+export { TimelineEntry };

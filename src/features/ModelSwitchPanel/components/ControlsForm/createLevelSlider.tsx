@@ -9,7 +9,7 @@ import { useUpdateAgentConfig } from '@/features/ChatInput/hooks/useUpdateAgentC
 import { useAgentStore } from '@/store/agent';
 import { chatConfigByIdSelectors } from '@/store/agent/selectors';
 
-import LevelSlider, { type LevelSliderMark } from './LevelSlider';
+import { LevelSliderComponent as LevelSlider, type LevelSliderMark } from './LevelSlider';
 
 export interface LevelSliderConfig<T extends string> {
   /**

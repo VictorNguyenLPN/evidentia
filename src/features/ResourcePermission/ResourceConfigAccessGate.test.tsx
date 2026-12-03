@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ResourceGeneralAccess } from '@/services/resourcePermission';
 
-import ResourceConfigAccessGate from './ResourceConfigAccessGate';
+import { ResourceConfigAccessGate } from './ResourceConfigAccessGate';
 
 const mocks = vi.hoisted(() => ({
   access: undefined as Partial<ResourceGeneralAccess> | undefined,

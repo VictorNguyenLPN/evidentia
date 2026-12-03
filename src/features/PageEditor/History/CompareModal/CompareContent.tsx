@@ -13,9 +13,9 @@ import type {
 } from '@/server/routers/lambda/_schema/documentHistory';
 import { densityVars } from '@/styles/densityVars';
 
-import DocumentHistoryDiff from '../DocumentHistoryDiff';
+import { DocumentHistoryDiff } from '../DocumentHistoryDiff';
 import { formatHistoryAbsoluteTime } from '../formatHistoryDate';
-import HistorySidebar from './HistorySidebar';
+import { HistorySidebar } from './HistorySidebar';
 
 const styles = createStaticStyles(({ css }) => ({
   arrow: css`
@@ -162,4 +162,4 @@ const CompareContent = memo<CompareContentProps>(
 
 CompareContent.displayName = 'CompareContent';
 
-export default CompareContent;
+export { CompareContent };

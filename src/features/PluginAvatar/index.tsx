@@ -26,4 +26,4 @@ const PluginAvatar = memo<PluginAvatarProps>(({ identifier, size = 32 }) => {
     <Icon icon={LucideToyBrick} />
   );
 });
-export default PluginAvatar;
+export { PluginAvatar };

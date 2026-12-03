@@ -12,7 +12,7 @@ import { ReadOnlyConversationSkeleton } from '@/components/Skeleton/Conversation
 import { UserAvatar } from '@/components/UserAvatar';
 import { ChatList, ConversationProvider } from '@/features/Conversation';
 import { MessageItem } from '@/features/Conversation/Messages';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 
 import { useShareVisitorTopic } from './useShareVisitorTopics';
 

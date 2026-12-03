@@ -1,15 +1,15 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MemoryAnalysis from '@/features/Memory/MemoryAnalysis';
-import MemoryEmpty from '@/features/Memory/MemoryEmpty';
+import { MemoryAnalysis } from '@/features/Memory/MemoryAnalysis';
+import { MemoryEmpty } from '@/features/Memory/MemoryEmpty';
 import { type ViewMode } from '@/features/Memory/ViewModeSwitcher';
 import { useQueryState } from '@/hooks/useQueryParam';
 import { useGlobalStore } from '@/store/global';
 import { useUserMemoryStore } from '@/store/userMemory';
 
-import GridView from './GridView';
-import TimelineView from './TimelineView';
+import { IdentityGridView as GridView } from './GridView';
+import { TimelineView } from './TimelineView';
 
 export type IdentityType = 'all' | 'demographic' | 'personal' | 'professional';
 
@@ -43,4 +43,4 @@ const IdentitiesList = memo<IdentitiesListProps>(({ isLoading, searchValue, view
   return <GridView identities={identities} isLoading={isLoading} onClick={handleCardClick} />;
 });
 
-export default IdentitiesList;
+export { IdentitiesList };

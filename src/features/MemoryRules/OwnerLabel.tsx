@@ -44,4 +44,4 @@ const OwnerLabel = ({ count, owner }: OwnerLabelProps) => {
   );
 };
 
-export default OwnerLabel;
+export { OwnerLabel };

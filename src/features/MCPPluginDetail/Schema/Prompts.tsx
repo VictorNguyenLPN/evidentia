@@ -80,4 +80,4 @@ const Prompts = memo<PromptsProps>(({ mode, activeKey = [], setActiveKey }) => {
   );
 });
 
-export default Prompts;
+export { Prompts };

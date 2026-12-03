@@ -1,1 +1,1 @@
-export { default } from '@/features/ResourceHome/Layout';
+export { HomeLayout as default } from '@/features/ResourceHome/Layout';

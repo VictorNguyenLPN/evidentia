@@ -1,1 +1,1 @@
-export { default as ShellTopBar } from './ShellTopBar';
+export { ShellTopBar } from './ShellTopBar';

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import CollabBlockedBanner from './CollabBlockedBanner';
+import { CollabBlockedBanner } from './CollabBlockedBanner';
 
 const editorState = vi.hoisted(() => ({ value: {} as Record<string, unknown> }));
 

@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
 import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ToggleLeftPanelButton from '@/features/NavPanel/ToggleLeftPanelButton';
+import { ToggleLeftPanelButton } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useElectronStore } from '@/store/electron';
 import { useGlobalStore } from '@/store/global';

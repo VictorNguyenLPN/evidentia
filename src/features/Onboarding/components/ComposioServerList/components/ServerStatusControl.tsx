@@ -55,4 +55,4 @@ const ServerStatusControl = memo<ServerStatusControlProps>(
 
 ServerStatusControl.displayName = 'ServerStatusControl';
 
-export default ServerStatusControl;
+export { ServerStatusControl };

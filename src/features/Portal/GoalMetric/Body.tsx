@@ -33,7 +33,7 @@ import { chatPortalSelectors } from '@/store/chat/selectors';
 import { goalSelectors, useGoalStore } from '@/store/goal';
 
 import { costBreakdownColumns, costBreakdownRows } from './costBreakdownRows';
-import Lifecycle from './Lifecycle';
+import { Lifecycle } from './Lifecycle';
 import {
   metricRowTaskId,
   taskRowSpan,
@@ -613,4 +613,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

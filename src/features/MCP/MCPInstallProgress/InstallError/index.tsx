@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useToolStore } from '@/store/tool';
 import { type MCPErrorInfo } from '@/types/plugins';
 
-import ErrorDetails from './ErrorDetails';
+import { ErrorDetails } from './ErrorDetails';
 
 interface InstallErrorProps {
   errorInfo: MCPErrorInfo;
@@ -45,4 +45,4 @@ const InstallError = memo<InstallErrorProps>(({ errorInfo, identifier }) => {
     </Flexbox>
   );
 });
-export default InstallError;
+export { InstallError };

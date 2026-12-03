@@ -39,4 +39,4 @@ const ChunksBadge = memo<ChunkTagProps>(({ id, ...res }) => {
   );
 });
 
-export default ChunksBadge;
+export { ChunksBadge };

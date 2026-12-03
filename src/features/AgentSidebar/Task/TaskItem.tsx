@@ -4,7 +4,7 @@ import { cssVar, Text } from '@lobehub/ui';
 import { memo, useCallback } from 'react';
 
 import { useNavigateToTaskDetail } from '@/features/AgentTasks/shared/taskDetailPath';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import type { TaskGroupItem } from '@/store/task/slices/list/initialState';
 
 type TaskRow = TaskGroupItem['tasks'][number];

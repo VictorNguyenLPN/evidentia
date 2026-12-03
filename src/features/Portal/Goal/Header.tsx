@@ -7,8 +7,8 @@ import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { useHeaderActionSize } from '@/styles/density';
 
-import PortalHeader from '../components/Header';
-import Title from './Title';
+import { Header as PortalHeader } from '../components/Header';
+import { Title } from './Title';
 import { useOpenGoalPage } from './useOpenGoalPage';
 
 const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
@@ -38,4 +38,4 @@ const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
 
 Header.displayName = 'GoalPortalHeader';
 
-export default Header;
+export { Header };

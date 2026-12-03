@@ -8,9 +8,9 @@ import { useTranslation } from 'react-i18next';
 import { useDiscoverStore } from '@/store/discover';
 import { skillSelectors } from '@/store/discover/selectors';
 
-import RowAddAction from './RowAddAction';
-import SkillAgentStatus from './SkillAgentStatus';
-import SkillIcon from './SkillIcon';
+import { RowAddAction } from './RowAddAction';
+import { SkillAgentStatus } from './SkillAgentStatus';
+import { SkillIcon } from './SkillIcon';
 import { useMarketSkillInstall } from './useMarketSkillInstall';
 import { useSkillAgentStatus } from './useSkillAgents';
 
@@ -127,4 +127,4 @@ const SkillRow = memo<{ onOpen: () => void; showAgents?: boolean; skill: SkillSu
 
 SkillRow.displayName = 'MarketSkillRow';
 
-export default SkillRow;
+export { SkillRow };

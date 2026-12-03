@@ -86,4 +86,4 @@ const ReasoningTokenSlider80k = memo<ReasoningTokenSlider80kProps>(
   },
 );
 
-export default ReasoningTokenSlider80k;
+export { ReasoningTokenSlider80k };

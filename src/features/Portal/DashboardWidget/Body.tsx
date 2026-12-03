@@ -176,4 +176,4 @@ const Body = memo(() => {
 
 Body.displayName = 'DashboardWidgetPortalBody';
 
-export default Body;
+export { Body };

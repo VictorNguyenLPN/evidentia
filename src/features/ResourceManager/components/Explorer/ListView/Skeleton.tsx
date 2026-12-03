@@ -81,4 +81,4 @@ const ListViewSkeleton = ({
   );
 };
 
-export default ListViewSkeleton;
+export { ListViewSkeleton };

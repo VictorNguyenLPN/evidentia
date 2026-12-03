@@ -1,1 +1,1 @@
-export { default } from '@/features/PagePermission';
+export { PagePermission as default } from '@/features/PagePermission';

@@ -27,9 +27,9 @@ import { agentByIdSelectors } from '@/store/agent/selectors';
 import type { ProjectDetail } from '@/store/project';
 
 import { useCanManageProject } from '../useCanManageProject';
-import ProjectAgentSelect from './ProjectAgentSelect';
+import { ProjectAgentSelect } from './ProjectAgentSelect';
 import { projectComposerAgents } from './projectComposerAgents';
-import ProjectWorkLocationPicker from './ProjectWorkLocationPicker';
+import { ProjectWorkLocationPicker } from './ProjectWorkLocationPicker';
 import {
   AttachmentsNotReadyError,
   DirectoryUnavailableError,
@@ -319,4 +319,4 @@ const ProjectComposer = memo<ProjectComposerProps>(({ detail, request }) => {
 
 ProjectComposer.displayName = 'ProjectComposer';
 
-export default ProjectComposer;
+export { ProjectComposer };

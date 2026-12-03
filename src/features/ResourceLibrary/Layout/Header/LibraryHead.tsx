@@ -183,4 +183,4 @@ const Head = memo<{ id: string }>(({ id }) => {
 
 Head.displayName = 'Head';
 
-export default Head;
+export { Head };

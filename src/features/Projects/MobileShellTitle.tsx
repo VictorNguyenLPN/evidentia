@@ -23,4 +23,4 @@ const ProjectMobileShellTitle = () => {
   );
 };
 
-export default ProjectMobileShellTitle;
+export { ProjectMobileShellTitle };

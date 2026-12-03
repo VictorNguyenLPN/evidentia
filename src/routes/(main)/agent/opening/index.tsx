@@ -5,7 +5,7 @@ import { useParams } from 'react-router';
 
 import { AgentOpening } from '@/features/AgentSetting/AgentOpening';
 import { AgentSettingsPage } from '@/features/AgentSettingsPage';
-import ResourceConfigAccessGate from '@/features/ResourcePermission/ResourceConfigAccessGate';
+import { ResourceConfigAccessGate } from '@/features/ResourcePermission/ResourceConfigAccessGate';
 
 const AgentOpeningPage = () => {
   const { t } = useTranslation('setting');

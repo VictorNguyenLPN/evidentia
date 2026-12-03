@@ -5,7 +5,7 @@ import isEqual from 'fast-deep-equal';
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 

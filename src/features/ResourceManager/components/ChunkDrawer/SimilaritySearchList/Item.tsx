@@ -56,4 +56,4 @@ const SearchItem = memo<ChunkItemProps>(({ text, pageNumber, type, similarity })
   );
 });
 
-export default SearchItem;
+export { SearchItem };

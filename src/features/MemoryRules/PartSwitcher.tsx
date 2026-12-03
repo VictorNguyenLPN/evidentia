@@ -4,7 +4,7 @@ import { Flexbox, Segmented, Select } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
 import { agentSectionsByCount, liveCount, type OwnerSection } from './labels';
-import OwnerLabel from './OwnerLabel';
+import { OwnerLabel } from './OwnerLabel';
 import { styles } from './style';
 import { useAgentToReopen } from './useAgentToReopen';
 
@@ -84,4 +84,4 @@ const PartSwitcher = ({ onChange, sections, value }: PartSwitcherProps) => {
   );
 };
 
-export default PartSwitcher;
+export { PartSwitcher };

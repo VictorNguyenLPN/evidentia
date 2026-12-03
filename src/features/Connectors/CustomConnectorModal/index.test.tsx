@@ -57,7 +57,7 @@ vi.mock('@/store/tool/slices/connector', () => ({
 // The form itself is a heavy antd form; what matters here is the value the
 // modal seeds it with.
 vi.mock('@/features/PluginDevModal', () => ({
-  default: (props: NonNullable<typeof mocks.devModal> & { value?: unknown }) => {
+  DevModal: (props: NonNullable<typeof mocks.devModal> & { value?: unknown }) => {
     mocks.devModal = props;
     return <div data-testid="seed">{JSON.stringify(props.value ?? null)}</div>;
   },

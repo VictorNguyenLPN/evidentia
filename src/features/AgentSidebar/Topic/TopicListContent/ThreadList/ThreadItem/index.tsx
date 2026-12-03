@@ -4,7 +4,7 @@ import type { DragEvent } from 'react';
 import { memo, useCallback } from 'react';
 
 import { startThreadDrag } from '@/features/ChatInput/InputEditor/ReferTopic/threadDragData';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useChatStore } from '@/store/chat';
 import { portalThreadSelectors } from '@/store/chat/selectors';

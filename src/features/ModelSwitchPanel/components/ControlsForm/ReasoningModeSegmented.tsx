@@ -87,4 +87,4 @@ const ReasoningModeSegmented = memo<ReasoningModeSegmentedProps>(
   },
 );
 
-export default ReasoningModeSegmented;
+export { ReasoningModeSegmented };

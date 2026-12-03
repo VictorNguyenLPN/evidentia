@@ -3,9 +3,9 @@ import { Tag } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GridCard from '@/features/Memory/GridView/GridCard';
+import { GridCard } from '@/features/Memory/GridView/GridCard';
 
-import ActivityDropdown from '../../ActivityDropdown';
+import { ActivityDropdown } from '../../ActivityDropdown';
 
 interface ActivityCardProps {
   activity: ActivityListItem;
@@ -33,4 +33,4 @@ const ActivityCard = memo<ActivityCardProps>(({ activity, onClick }) => {
   );
 });
 
-export default ActivityCard;
+export { ActivityCard };

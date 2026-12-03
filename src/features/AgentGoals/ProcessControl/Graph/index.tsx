@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 
 import { PortalContent } from '@/features/Portal/PortalContent';
 import { usePortalPanelWidth } from '@/features/Portal/usePortalPanelWidth';
-import RightPanel from '@/features/RightPanel';
+import { RightPanel } from '@/features/RightPanel';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 

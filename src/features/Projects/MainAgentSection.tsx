@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { AgentAvatar } from '@/components/AgentAvatar';
 
 import type { MainAgentMode } from './createProjectForm';
-import MainAgentField from './MainAgentField';
+import { MainAgentField } from './MainAgentField';
 
 const styles = stylex.create({
   preview: {
@@ -105,4 +105,4 @@ const MainAgentSection = memo<MainAgentSectionProps>(
 
 MainAgentSection.displayName = 'MainAgentSection';
 
-export default MainAgentSection;
+export { MainAgentSection };

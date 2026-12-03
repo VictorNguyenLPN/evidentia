@@ -35,7 +35,7 @@ vi.mock('@/features/PageEditor', () => ({
 }));
 
 vi.mock('@/features/RightPanel', () => ({
-  default: ({ children, expand }: { children?: ReactNode; expand?: boolean }) => (
+  RightPanel: ({ children, expand }: { children?: ReactNode; expand?: boolean }) => (
     <aside data-expand={String(expand)} data-testid="right-panel">
       {children}
     </aside>

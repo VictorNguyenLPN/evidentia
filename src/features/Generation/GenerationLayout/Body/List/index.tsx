@@ -3,7 +3,7 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import NavSkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList as NavSkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { useUserStore } from '@/store/user';

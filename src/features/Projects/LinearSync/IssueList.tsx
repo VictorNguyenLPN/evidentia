@@ -16,7 +16,7 @@ import { type LinearIssueFilterParams, linearService } from '@/services/linear';
 import { useInterfaceDensity } from '@/styles/density';
 import { densityTokens } from '@/styles/density.stylex';
 
-import StateIcon from './StateIcon';
+import { StateIcon } from './StateIcon';
 import { linearIssueListCounts, linearSyncErrorMessage } from './utils';
 
 const styles = stylex.create({
@@ -261,4 +261,4 @@ const IssueList = memo<IssueListProps>(({ disabled, filter, onSelectionChange, s
 
 IssueList.displayName = 'LinearIssueList';
 
-export default IssueList;
+export { IssueList };

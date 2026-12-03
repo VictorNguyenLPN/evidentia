@@ -63,4 +63,4 @@ const IdentityDropdown = memo<IdentityDropdownProps>(({ id, size = 'small' }) =>
   );
 });
 
-export default IdentityDropdown;
+export { IdentityDropdown };

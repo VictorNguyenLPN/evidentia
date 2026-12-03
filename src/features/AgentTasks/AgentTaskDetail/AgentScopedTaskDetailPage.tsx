@@ -4,7 +4,7 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
 import { AgentTaskManager } from '@/features/AgentTaskManager';
-import MobilePortal from '@/features/Portal/Mobile';
+import { MobilePortal } from '@/features/Portal/Mobile';
 import { useIsMobile } from '@/hooks/useIsMobile';
 
 import { useCanonicalTaskSlug } from '../shared/useCanonicalTaskSlug';

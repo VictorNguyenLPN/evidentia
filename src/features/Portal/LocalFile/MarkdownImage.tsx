@@ -97,4 +97,4 @@ const MarkdownImage = memo<MarkdownImageProps>(
 
 MarkdownImage.displayName = 'MarkdownImage';
 
-export default MarkdownImage;
+export { MarkdownImage };

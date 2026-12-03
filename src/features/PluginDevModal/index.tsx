@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { InlineErrorText } from '@/components/InlineErrorText';
 import { openConnectorOAuthPopup } from '@/utils/connectorOAuth';
 
-import MCPManifestForm from './MCPManifestForm';
+import { MCPManifestForm } from './MCPManifestForm';
 import {
   AUTHORIZE_ALWAYS,
   type DevModalOAuthFields,
@@ -244,4 +244,4 @@ const DevModal = memo<DevModalProps>(
   },
 );
 
-export default DevModal;
+export { DevModal };

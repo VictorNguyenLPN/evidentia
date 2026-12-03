@@ -314,4 +314,4 @@ const AddCollaboratorsContent = memo<AddCollaboratorsContentProps>(
 
 AddCollaboratorsContent.displayName = 'AddCollaboratorsContent';
 
-export default AddCollaboratorsContent;
+export { AddCollaboratorsContent };

@@ -9,7 +9,7 @@ import { densityTokens } from '@/styles/density.stylex';
 
 import { groupStories } from '../derive';
 import { useStoryFormat } from '../format';
-import ListItem from './ListItem';
+import { ListItem } from './ListItem';
 
 const styles = stylex.create({
   root: {
@@ -199,4 +199,4 @@ const StoryList = memo<StoryListProps>(({ data, onOpenLegacy, onSelect, selected
 
 StoryList.displayName = 'StoryList';
 
-export default StoryList;
+export { StoryList };

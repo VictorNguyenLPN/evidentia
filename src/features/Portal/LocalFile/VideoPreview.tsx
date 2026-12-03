@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 
-import UnsupportedPreview from './UnsupportedPreview';
+import { UnsupportedPreview } from './UnsupportedPreview';
 import { useLocalVideo } from './useLocalVideo';
 
 interface VideoPreviewProps {
@@ -53,4 +53,4 @@ const VideoPreview = memo<VideoPreviewProps>(
 
 VideoPreview.displayName = 'VideoPreview';
 
-export default VideoPreview;
+export { VideoPreview };

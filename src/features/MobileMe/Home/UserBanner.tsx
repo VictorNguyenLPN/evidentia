@@ -36,4 +36,4 @@ const UserBanner = memo(() => {
   );
 });
 
-export default UserBanner;
+export { UserBanner };

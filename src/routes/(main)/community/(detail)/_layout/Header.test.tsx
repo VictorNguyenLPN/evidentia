@@ -8,7 +8,7 @@ import { MarkdownRender } from '@/features/Community/Detail/MakedownRender';
 import Header from './Header';
 
 vi.mock('@/features/NavHeader', () => ({
-  default: ({ left, right }: { left?: React.ReactNode; right?: React.ReactNode }) => (
+  NavHeader: ({ left, right }: { left?: React.ReactNode; right?: React.ReactNode }) => (
     <header>
       <div>{left}</div>
       <div>{right}</div>

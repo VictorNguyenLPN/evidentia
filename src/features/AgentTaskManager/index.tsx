@@ -2,7 +2,7 @@ import { memo } from 'react';
 
 import { useTopicDrawerArtifactPortal } from '@/features/AgentTasks/hooks/useTopicDrawerArtifactPortal';
 import { PortalContent } from '@/features/Portal/PortalContent';
-import RightPanel from '@/features/RightPanel';
+import { RightPanel } from '@/features/RightPanel';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { PortalViewType } from '@/store/chat/slices/portal/initialState';

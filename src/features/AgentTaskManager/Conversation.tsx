@@ -19,7 +19,7 @@ import {
   conversationSelectors,
   useConversationStore,
 } from '@/features/Conversation';
-import CopilotModelSelect from '@/features/PageEditor/Copilot/CopilotModelSelect';
+import { CopilotModelSelect } from '@/features/PageEditor/Copilot/CopilotModelSelect';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 

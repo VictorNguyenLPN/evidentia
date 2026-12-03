@@ -6,7 +6,7 @@ import { useLinearIntegration } from '@/features/Integrations/useLinearIntegrati
 import { useTaskStore } from '@/store/task';
 
 import { useCanManageProject } from '../useCanManageProject';
-import ImportTrigger from './ImportTrigger';
+import { ImportTrigger } from './ImportTrigger';
 import { useLinearSyncRules } from './SyncRules';
 import { useLinearSyncJobNotifier, useLinearSyncJobs } from './useLinearSyncJobs';
 
@@ -51,4 +51,4 @@ const LinearSyncEntry = memo<LinearSyncEntryProps>(({ projectId }) => {
 
 LinearSyncEntry.displayName = 'ProjectLinearSyncEntry';
 
-export default LinearSyncEntry;
+export { LinearSyncEntry };

@@ -205,4 +205,4 @@ const ConfigDisplay = memo<ConfigDisplayProps>(({ schema, onConfigUpdate }) => {
 
 ConfigDisplay.displayName = 'ConfigDisplay';
 
-export default ConfigDisplay;
+export { ConfigDisplay };

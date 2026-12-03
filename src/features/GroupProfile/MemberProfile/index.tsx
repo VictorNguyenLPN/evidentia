@@ -9,7 +9,7 @@ import { useParams } from 'react-router';
 import urlJoin from 'url-join';
 
 import { EditorCanvas } from '@/features/EditorCanvas';
-import ModelSelect from '@/features/ModelSelect';
+import { ModelSelect } from '@/features/ModelSelect';
 import { usePermission } from '@/hooks/usePermission';
 import { useQueryRoute } from '@/hooks/useQueryRoute';
 import { useAgentStore } from '@/store/agent';

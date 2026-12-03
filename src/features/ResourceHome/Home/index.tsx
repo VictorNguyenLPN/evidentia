@@ -6,13 +6,13 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavHeader from '@/features/NavHeader';
-import AddButton from '@/features/ResourceManager/components/Header/AddButton';
+import { NavHeader } from '@/features/NavHeader';
+import { AddButton } from '@/features/ResourceManager/components/Header/AddButton';
 import { useHomeStore } from '@/store/home';
 import type { DocsHomeTab } from '@/store/home/slices/recent/projection';
 
-import HomeList from './HomeList';
-import QuickActions from './QuickActions';
+import { HomeList } from './HomeList';
+import { QuickActions } from './QuickActions';
 
 const styles = stylex.create({
   content: {
@@ -56,4 +56,4 @@ const ResourceHomeDashboard = memo(() => {
 
 ResourceHomeDashboard.displayName = 'ResourceHomeDashboard';
 
-export default ResourceHomeDashboard;
+export { ResourceHomeDashboard };

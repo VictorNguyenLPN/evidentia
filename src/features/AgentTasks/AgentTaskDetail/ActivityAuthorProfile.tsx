@@ -2,7 +2,7 @@ import type { TaskDetailActivityAuthor } from '@lobechat/types';
 import { memo, type ReactNode } from 'react';
 
 import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
-import MemberProfilePopup from '@/features/MemberProfileCard/MemberProfilePopup';
+import { MemberProfilePopup } from '@/features/MemberProfileCard/MemberProfilePopup';
 
 /**
  * Hovering an activity author's name or avatar opens who they are: the Agent's

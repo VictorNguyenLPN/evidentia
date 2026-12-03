@@ -87,4 +87,4 @@ const TelegramLinkBody = memo<TelegramLinkBodyProps>(({ botUsername, disabled, n
 
 TelegramLinkBody.displayName = 'MessengerTelegramLinkBody';
 
-export default TelegramLinkBody;
+export { TelegramLinkBody };

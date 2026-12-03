@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useAuthorInfo } from '@/business/client/hooks/useAuthorInfo';
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
-import MemberProfilePopup from '@/features/MemberProfileCard/MemberProfilePopup';
+import { MemberProfilePopup } from '@/features/MemberProfileCard/MemberProfilePopup';
 import { useEventCallback } from '@/hooks/useEventCallback';
 import type { DocumentHistorySaveSource } from '@/server/routers/lambda/_schema/documentHistory';
 import { densityVars } from '@/styles/densityVars';

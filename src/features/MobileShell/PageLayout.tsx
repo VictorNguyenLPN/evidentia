@@ -5,7 +5,7 @@ import { type ComponentType, type FC, type PropsWithChildren, Suspense, useMemo 
 import { Outlet, useMatches } from 'react-router';
 
 import { MobileContentLayout } from '@/components/server/MobileNavLayout';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { findRouteTitleKey } from '@/features/NavHeader/routeTitle';
 import { useRouteTitle } from '@/features/NavHeader/useRouteTitle';
 
@@ -86,4 +86,4 @@ const MobilePageLayout: FC<PropsWithChildren> = ({ children }) => {
   );
 };
 
-export default MobilePageLayout;
+export { MobilePageLayout };

@@ -35,4 +35,4 @@ const NewThreadHeader = () => {
   );
 };
 
-export default NewThreadHeader;
+export { NewThreadHeader };

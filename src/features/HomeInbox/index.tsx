@@ -14,7 +14,7 @@ import { GroupBlock } from '@/features/Home/components/GroupBlock';
 import { homeType } from '@/features/Home/components/homeType';
 import { RailCard } from '@/features/Home/components/RailCard';
 import { useHomeSpacing } from '@/features/Home/homeDensity';
-import Recommendations, { useRecommendationsVisible } from '@/features/Recommendations';
+import { Recommendations, useRecommendationsVisible } from '@/features/Recommendations';
 // Direct module import, not the feature barrel: home must not pull the whole
 // acceptance workspace into its chunk for one hook.
 import { useCacheScope } from '@/libs/swr/useCacheScope';

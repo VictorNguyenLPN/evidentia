@@ -7,7 +7,7 @@ import { GroupAvatarComponent as GroupAvatar } from '@/features/GroupAvatar';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { densityVars } from '@/styles/densityVars';
 
-import Item from './BaseListItem';
+import { BaseListItem as Item } from './BaseListItem';
 import type { ListItemProps } from './types';
 
 const styles = createStaticStyles(({ css, cssVar }) => {
@@ -77,4 +77,4 @@ const ListItem = memo<
   );
 });
 
-export default ListItem;
+export { ListItem };

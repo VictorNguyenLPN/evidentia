@@ -32,4 +32,4 @@ const AddButton = ({
     </Flexbox>
   );
 };
-export default AddButton;
+export { AddButton };

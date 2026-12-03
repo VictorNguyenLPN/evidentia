@@ -3,7 +3,7 @@
 import { Flexbox } from '@lobehub/ui';
 import type { ReactNode } from 'react';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 
 import LabOff from './LabOff';
 import { useSelfLearningSurface } from './useSelfLearningSurface';

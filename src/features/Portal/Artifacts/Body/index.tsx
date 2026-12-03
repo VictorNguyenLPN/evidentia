@@ -6,7 +6,7 @@ import { chatPortalSelectors, messageStateSelectors } from '@/store/chat/selecto
 import { ArtifactDisplayMode } from '@/store/chat/slices/portal/initialState';
 import { ArtifactType } from '@/types/artifact';
 
-import Renderer from './Renderer';
+import { Renderer } from './Renderer';
 
 const ArtifactsUI = memo(() => {
   const [
@@ -96,4 +96,4 @@ const ArtifactsUI = memo(() => {
   );
 });
 
-export default ArtifactsUI;
+export { ArtifactsUI };

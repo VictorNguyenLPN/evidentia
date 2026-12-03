@@ -21,7 +21,7 @@ import { useCurrentProjectList, useProjectStore } from '@/store/project';
 import { useProjectDirectoryStore, useProjectEnvironments } from '@/store/projectWorkingDirectory';
 
 import { openCreateProjectModal } from '../CreateProjectModal';
-import ProjectAvatar from '../ProjectAvatar';
+import { ProjectAvatar } from '../ProjectAvatar';
 import { openEnvironmentModal } from './EnvironmentModal';
 import { useBindDirectory } from './useBindDirectory';
 

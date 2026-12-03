@@ -13,7 +13,7 @@ import { PrivateLockIcon } from '@/components/PrivateLockIcon';
 import { useAgentAvatarActivity } from '@/features/AgentAvatarActivity/useAgentAvatarActivity';
 import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 import { useAgentVisibilityControl } from '@/features/AgentVisibility/useAgentVisibilityControl';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import {
   type BuildMenuItems,
   useLazyMenuItems,

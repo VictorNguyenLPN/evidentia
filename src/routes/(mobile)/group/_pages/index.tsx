@@ -1,1 +1,1 @@
-export { default } from '@/features/MobileShell/GroupPagesLayout';
+export { MobileGroupPagesLayout as default } from '@/features/MobileShell/GroupPagesLayout';

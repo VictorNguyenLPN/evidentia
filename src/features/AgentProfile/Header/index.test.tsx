@@ -168,7 +168,7 @@ vi.mock('@/business/client/hooks/useHasActiveWorkspace', () => ({
 }));
 
 vi.mock('@/features/ResourcePermission/AccessLevelTag', () => ({
-  default: ({ resourceId }: { resourceId?: string }) => (
+  AccessLevelTag: ({ resourceId }: { resourceId?: string }) => (
     <span data-testid="access-level-resource-id">{resourceId}</span>
   ),
 }));
@@ -182,7 +182,7 @@ vi.mock('@/features/ResourcePermission/useResourceAccess', () => ({
 }));
 
 vi.mock('@/features/NavHeader', () => ({
-  default: ({
+  NavHeader: ({
     left,
     right,
     styles,
@@ -201,7 +201,7 @@ vi.mock('@/features/NavHeader', () => ({
 }));
 
 vi.mock('@/features/RightPanel/ToggleRightPanelButton', () => ({
-  default: () => <button type="button">agentBuilder</button>,
+  ToggleRightPanelButton: () => <button type="button">agentBuilder</button>,
 }));
 
 vi.mock('@/store/agent', () => ({

@@ -17,14 +17,14 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
-import PageEmpty from '@/features/PageEmpty';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { PageEmpty } from '@/features/PageEmpty';
 import { pageActions, pageSelectors, usePageStore } from '@/store/page';
 
-import Actions from './Actions';
-import AllPagesDrawer from './AllPagesDrawer';
-import List from './List';
+import { Actions } from './Actions';
+import { AllPagesDrawer } from './AllPagesDrawer';
+import { PageList as List } from './List';
 import { useDropdownMenu } from './useDropdownMenu';
 
 export enum GroupKey {
@@ -111,4 +111,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

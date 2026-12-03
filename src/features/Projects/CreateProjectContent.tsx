@@ -23,9 +23,9 @@ import {
   type MainAgentMode,
   reserveProjectIds,
 } from './createProjectForm';
-import CreateProjectMoreFields from './CreateProjectMoreFields';
-import MainAgentSection from './MainAgentSection';
-import ProjectAvatarField from './ProjectAvatarField';
+import { CreateProjectMoreFields } from './CreateProjectMoreFields';
+import { MainAgentSection } from './MainAgentSection';
+import { ProjectAvatarField } from './ProjectAvatarField';
 
 export interface CreateProjectOptions {
   /**
@@ -237,4 +237,4 @@ const CreateProjectContent = memo<CreateProjectOptions>(({ onCreated }) => {
   );
 });
 
-export default CreateProjectContent;
+export { CreateProjectContent };

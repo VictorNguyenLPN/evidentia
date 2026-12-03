@@ -97,4 +97,4 @@ const FilePreview = () => {
   );
 };
 
-export default FilePreview;
+export { FilePreview };

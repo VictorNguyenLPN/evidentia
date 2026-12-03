@@ -11,7 +11,7 @@ import { densityVars } from '@/styles/densityVars';
 import { type AsyncTaskStatus, type IAsyncTaskError } from '@/types/asyncTask';
 import { formatSize } from '@/utils/format';
 
-import ChunksBadge from '../../ListView/ListItem/ChunkTag';
+import { ChunksBadge } from '../../ListView/ListItem/ChunkTag';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   floatingChunkBadge: css`
@@ -211,4 +211,4 @@ const MarkdownFileItem = memo<MarkdownFileItemProps>(
   },
 );
 
-export default MarkdownFileItem;
+export { MarkdownFileItem };

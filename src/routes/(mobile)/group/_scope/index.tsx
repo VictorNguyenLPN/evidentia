@@ -1,1 +1,1 @@
-export { default } from '@/features/MobileShell/GroupScopeLayout';
+export { GroupScopeLayout as default } from '@/features/MobileShell/GroupScopeLayout';

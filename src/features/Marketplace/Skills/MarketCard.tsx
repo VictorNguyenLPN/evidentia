@@ -23,4 +23,4 @@ const MarketCard = memo<{ children: ReactNode; gap?: number; onClick?: () => voi
 
 MarketCard.displayName = 'MarketCard';
 
-export default MarketCard;
+export { MarketCard };

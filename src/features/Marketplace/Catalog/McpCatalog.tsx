@@ -26,11 +26,11 @@ import { pluginSelectors } from '@/store/tool/selectors';
 import { connectorSelectors } from '@/store/tool/slices/connector';
 import { type DiscoverMcpItem, McpCategory, type McpQueryParams, McpSorts } from '@/types/discover';
 
-import CatalogViewTabs from '../CatalogViewTabs';
+import { CatalogViewTabs } from '../CatalogViewTabs';
 import { buildInstalledDetailPath, MARKETPLACE_MCP_PATH } from '../paths';
-import CatalogListView from './CatalogListView';
-import CatalogSection, { useSeenOnce } from './CatalogSection';
-import DiscoverCatalogHeader from './DiscoverCatalogHeader';
+import { CatalogListView } from './CatalogListView';
+import { CatalogSection, useSeenOnce } from './CatalogSection';
+import { DiscoverCatalogHeader } from './DiscoverCatalogHeader';
 import { getInstalledMcpItems } from './installedMcps';
 import { openMcpConnectModal } from './McpConnectModal';
 import {
@@ -344,4 +344,4 @@ const McpCatalog = () => {
   );
 };
 
-export default McpCatalog;
+export { McpCatalog };

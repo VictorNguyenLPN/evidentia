@@ -10,9 +10,9 @@ import { TerminalPanelToggle } from '@/features/AgentChat/Conversation/Header/Te
 import { WorkingPanelToggle } from '@/features/AgentChat/Conversation/Header/WorkingPanelToggle';
 import { useRegisterArtboardTool } from '@/features/Artboard';
 import { ConversationWorkspace } from '@/features/Conversation/Workspace';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 
-import ProjectTopicActions from './ProjectTopicActions';
+import { ProjectTopicActions } from './ProjectTopicActions';
 import { useProjectConversation } from './useProjectConversation';
 
 const ProjectConversation = memo(() => {
@@ -64,4 +64,4 @@ const ProjectConversation = memo(() => {
 
 ProjectConversation.displayName = 'ProjectConversation';
 
-export default ProjectConversation;
+export { ProjectConversation };

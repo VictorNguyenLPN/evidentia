@@ -143,4 +143,4 @@ const MCPConfigForm = memo<MCPConfigFormProps>(({ configSchema, identifier, onCa
   );
 });
 
-export default MCPConfigForm;
+export { MCPConfigForm };

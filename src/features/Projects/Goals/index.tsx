@@ -22,4 +22,4 @@ const ProjectGoals = () => {
   return <AgentGoalsPage projectId={detail.project.id} />;
 };
 
-export default ProjectGoals;
+export { ProjectGoals };

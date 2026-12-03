@@ -75,4 +75,4 @@ const ConnectTile = ({ done, icon, onClick, status, title, waiting }: ConnectTil
   </button>
 );
 
-export default ConnectTile;
+export { ConnectTile };

@@ -41,4 +41,4 @@ const CollapseDesc = memo<PropsWithChildren<{ hide?: boolean }>>(({ children, hi
   );
 });
 
-export default CollapseDesc;
+export { CollapseDesc };

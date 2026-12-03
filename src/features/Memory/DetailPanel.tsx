@@ -2,10 +2,10 @@ import { type FlexboxProps } from '@lobehub/ui';
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { type NavHeaderProps } from '@/features/NavHeader';
-import RightPanel from '@/features/RightPanel';
-import ToggleRightPanelButton from '@/features/RightPanel/ToggleRightPanelButton';
+import { RightPanel } from '@/features/RightPanel';
+import { ToggleRightPanelButton } from '@/features/RightPanel/ToggleRightPanelButton';
 
 interface DetailPanelProps extends FlexboxProps {
   header?: NavHeaderProps;
@@ -43,4 +43,4 @@ const DetailPanel = memo<DetailPanelProps>(({ children, style, header, ...rest }
   );
 });
 
-export default DetailPanel;
+export { DetailPanel };

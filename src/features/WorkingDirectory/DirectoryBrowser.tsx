@@ -12,7 +12,7 @@ import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 
 import { type DirectorySource, displayedDirectoryPath } from './directorySource';
 import { getFolderIcon } from './folderIcons';

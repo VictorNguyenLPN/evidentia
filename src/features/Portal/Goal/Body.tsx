@@ -192,4 +192,4 @@ const Body = memo(() => {
 
 Body.displayName = 'GoalPortalBody';
 
-export default Body;
+export { Body };

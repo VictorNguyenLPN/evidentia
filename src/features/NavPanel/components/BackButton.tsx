@@ -39,4 +39,4 @@ const BackButton = memo<BackButtonProps>(({ to = '/', escape, onClick, ...rest }
   );
 });
 
-export default BackButton;
+export { BackButton };

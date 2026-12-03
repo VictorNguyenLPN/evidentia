@@ -7,14 +7,16 @@ import { useParams } from 'react-router';
 
 import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
-import ProjectDisabled from '@/features/Projects/ProjectDisabled';
+import { ProjectDisabled } from '@/features/Projects/ProjectDisabled';
 import { useCurrentProjectDetail, useProjectStore } from '@/store/project';
 import { useUserStore } from '@/store/user';
 import { labPreferSelectors } from '@/store/user/selectors';
 
-import ProjectComposer, { type ProjectComposerRequest } from './ProjectComposer';
+import { ProjectComposer, type ProjectComposerRequest } from './ProjectComposer';
 
-const ProjectOnboardingCard = lazy(() => import('../Onboarding/ProjectOnboardingCard'));
+const ProjectOnboardingCard = lazy(() =>
+  import('../Onboarding/ProjectOnboardingCard').then((m) => ({ default: m.ProjectOnboardingCard })),
+);
 
 const styles = createStaticStyles(({ css }) => ({
   content: css`
@@ -91,4 +93,4 @@ const ProjectWorkspace = memo(() => {
 
 ProjectWorkspace.displayName = 'ProjectWorkspace';
 
-export default ProjectWorkspace;
+export { ProjectWorkspace };

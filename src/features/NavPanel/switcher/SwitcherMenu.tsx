@@ -12,10 +12,10 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 
 import { filterSwitcherItems, pickRecentItems, type SwitcherItem } from './switcherItems';
-import SwitcherRow from './SwitcherRow';
+import { SwitcherRow } from './SwitcherRow';
 import { useSwitcherRecents } from './useSwitcherRecents';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -178,4 +178,4 @@ const SwitcherMenu = memo<SwitcherMenuProps>(
 
 SwitcherMenu.displayName = 'SwitcherMenu';
 
-export default SwitcherMenu;
+export { SwitcherMenu };

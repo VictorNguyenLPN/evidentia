@@ -1,7 +1,7 @@
 import { Divider, Flexbox } from '@lobehub/ui';
 import { Fragment, memo } from 'react';
 
-import ScoreItem from './ScoreItem';
+import { ScoreItem } from './ScoreItem';
 import { type ScoreItemProps } from './ScoreItem';
 
 interface ScoreListProps {
@@ -21,4 +21,4 @@ const ScoreList = memo<ScoreListProps>(({ items }) => {
   );
 });
 
-export default ScoreList;
+export { ScoreList };

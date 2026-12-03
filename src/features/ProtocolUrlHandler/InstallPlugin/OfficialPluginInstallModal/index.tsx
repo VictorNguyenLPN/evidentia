@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ImperativeModal } from '@/components/ImperativeModal';
 import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
-import DetailLoading from '@/features/MCP/MCPDetail/Loading';
+import { DetailsLoading as DetailLoading } from '@/features/MCP/MCPDetail/Loading';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { useDiscoverStore } from '@/store/discover';
@@ -17,7 +17,7 @@ import { mcpStoreSelectors } from '@/store/tool/selectors';
 import { pluginSelectors } from '@/store/tool/slices/plugin/selectors';
 
 import { type McpInstallRequest } from '../types';
-import OfficialDetail from './Detail';
+import { OfficialDetail } from './Detail';
 import { useProtocolPluginInstall } from './useProtocolPluginInstall';
 
 interface OfficialPluginInstallModalProps {
@@ -130,4 +130,4 @@ const OfficialPluginInstallModal = memo<OfficialPluginInstallModalProps>(
 
 OfficialPluginInstallModal.displayName = 'OfficialPluginInstallModal';
 
-export default OfficialPluginInstallModal;
+export { OfficialPluginInstallModal };

@@ -11,7 +11,7 @@ import { memo } from 'react';
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { ProductLogo } from '@/components/Branding';
 import { ModelTag } from '@/components/LobeIcons';
-import PluginTag from '@/features/PluginTag';
+import { PluginTag } from '@/features/PluginTag';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { filterToolIds } from '@/utils/toolFilters';

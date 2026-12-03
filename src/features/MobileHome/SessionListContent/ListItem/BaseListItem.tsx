@@ -140,4 +140,4 @@ const BaseListItem = memo<ListItemProps>(
 
 BaseListItem.displayName = 'BaseListItem';
 
-export default BaseListItem;
+export { BaseListItem };

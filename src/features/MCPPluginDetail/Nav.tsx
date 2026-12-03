@@ -211,4 +211,4 @@ const Nav = memo<NavProps>(
   },
 );
 
-export default Nav;
+export { Nav };

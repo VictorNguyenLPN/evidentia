@@ -7,10 +7,13 @@ import { type QueryTagsResult } from '@/database/models/userMemory';
 import dynamic from '@/libs/next/dynamic';
 import { useHeaderActionSize } from '@/styles/density';
 
-const TagCloudCanvas = dynamic(() => import('./TagCloudCanvas'), {
-  loading: () => <SkeletonBar height={400} radius={12} />,
-  ssr: false,
-});
+const TagCloudCanvas = dynamic(
+  () => import('./TagCloudCanvas').then((m) => ({ default: m.TagCloudCanvas })),
+  {
+    loading: () => <SkeletonBar height={400} radius={12} />,
+    ssr: false,
+  },
+);
 
 const styles = createStaticStyles(({ css }) => ({
   fullscreen: css`
@@ -88,4 +91,4 @@ const RoleTagCloud = memo<RoleTagCloudProps>(({ tags }) => {
   );
 });
 
-export default RoleTagCloud;
+export { RoleTagCloud };

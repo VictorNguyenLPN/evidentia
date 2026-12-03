@@ -149,7 +149,7 @@ vi.mock('@/hooks/useOperationState', () => ({
 }));
 
 vi.mock('@/features/PageEditor/Copilot/Toolbar', () => ({
-  default: ({
+  CopilotToolbar: ({
     onTopicChange,
     topicId,
   }: {

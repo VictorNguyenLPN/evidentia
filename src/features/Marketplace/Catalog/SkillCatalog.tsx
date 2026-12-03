@@ -31,11 +31,11 @@ import {
   SkillSorts,
 } from '@/types/discover';
 
-import CatalogViewTabs from '../CatalogViewTabs';
+import { CatalogViewTabs } from '../CatalogViewTabs';
 import { buildInstalledDetailPath, MARKETPLACE_SKILL_PATH } from '../paths';
-import CatalogListView from './CatalogListView';
-import CatalogSection, { useSeenOnce } from './CatalogSection';
-import DiscoverCatalogHeader from './DiscoverCatalogHeader';
+import { CatalogListView } from './CatalogListView';
+import { CatalogSection, useSeenOnce } from './CatalogSection';
+import { DiscoverCatalogHeader } from './DiscoverCatalogHeader';
 import {
   buildCatalogListUrl,
   CATALOG_LIST_PAGE_SIZE,
@@ -293,4 +293,4 @@ const SkillCatalog = () => {
   );
 };
 
-export default SkillCatalog;
+export { SkillCatalog };

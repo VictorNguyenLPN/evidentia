@@ -61,4 +61,4 @@ const Title = memo(() => {
 });
 
 Title.displayName = 'TaskResultPortalTitle';
-export default Title;
+export { Title };

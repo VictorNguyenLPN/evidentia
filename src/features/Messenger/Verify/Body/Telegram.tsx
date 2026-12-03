@@ -94,4 +94,4 @@ const TelegramBody = memo<TelegramBodyProps>(
 );
 TelegramBody.displayName = 'MessengerVerifyTelegramBody';
 
-export default TelegramBody;
+export { TelegramBody };

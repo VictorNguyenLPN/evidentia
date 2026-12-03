@@ -2,7 +2,7 @@ import { memo } from 'react';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
 
-import IconTile from './IconTile';
+import { IconTile } from './IconTile';
 
 /**
  * A Marketplace Agent's picture on the Surface tile: its image or emoji, else the generated
@@ -32,4 +32,4 @@ const MarketAgentAvatar = memo<{
 
 MarketAgentAvatar.displayName = 'MarketplaceAgentAvatar';
 
-export default MarketAgentAvatar;
+export { MarketAgentAvatar };

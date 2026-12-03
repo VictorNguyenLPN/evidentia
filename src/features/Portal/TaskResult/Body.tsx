@@ -81,4 +81,4 @@ const Body = memo(() => {
 });
 
 Body.displayName = 'TaskResultPortalBody';
-export default Body;
+export { Body };

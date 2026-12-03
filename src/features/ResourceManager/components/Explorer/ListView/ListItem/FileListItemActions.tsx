@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
 import { usePermission } from '@/hooks/usePermission';
 import { getChunkTargetId } from '@/store/file';
 
-import ChunksBadge from './ChunkTag';
+import { ChunksBadge } from './ChunkTag';
 import { styles } from './style';
 
 interface FileListItemActionsProps {
@@ -132,4 +132,4 @@ const FileListItemActions = ({
   );
 };
 
-export default FileListItemActions;
+export { FileListItemActions };

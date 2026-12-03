@@ -9,7 +9,7 @@ import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import type { AssistantMarketSource } from '@/types/discover';
 
 import type { MarketAgentSummary } from './marketAgentCatalog';
-import MarketAgentRow from './MarketAgentRow';
+import { MarketAgentRow } from './MarketAgentRow';
 
 export const agentGridStyles = stylex.create({
   cards: {

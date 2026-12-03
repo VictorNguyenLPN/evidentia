@@ -32,8 +32,8 @@ import {
   StepsSliderInput,
 } from '@/features/Generation/Image/ConfigPanel';
 import { ImageModelItem } from '@/features/Generation/Image/ConfigPanel/components/ModelSelect/ImageModelItem';
-import ModelSwitchPanel from '@/features/ModelSwitchPanel';
-import PromptTransformAction from '@/features/PromptTransform/PromptTransformAction';
+import { ModelSwitchPanel } from '@/features/ModelSwitchPanel';
+import { PromptTransformAction } from '@/features/PromptTransform/PromptTransformAction';
 import { useFetchAiImageConfig } from '@/hooks/useFetchAiImageConfig';
 import { useIsDark } from '@/hooks/useIsDark';
 import { usePermission } from '@/hooks/usePermission';

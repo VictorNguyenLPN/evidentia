@@ -8,8 +8,8 @@ import {
   RESOURCE_HOME_SECTIONS,
   ResourceSectionSkeleton,
 } from '@/components/Skeleton/ResourceHome';
-import ListViewSkeleton from '@/features/ResourceManager/components/Explorer/ListView/Skeleton';
-import MasonryViewSkeleton from '@/features/ResourceManager/components/Explorer/MasonryView/Skeleton';
+import { ListViewSkeleton } from '@/features/ResourceManager/components/Explorer/ListView/Skeleton';
+import { MasonryViewSkeleton } from '@/features/ResourceManager/components/Explorer/MasonryView/Skeleton';
 import { useMasonryColumnCount } from '@/features/ResourceManager/components/Explorer/useMasonryColumnCount';
 import WorkGallerySkeleton from '@/features/WorkGallery/Skeleton';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
@@ -58,4 +58,4 @@ const ResourceCategorySkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => {
   );
 };
 
-export default ResourceCategorySkeleton;
+export { ResourceCategorySkeleton };

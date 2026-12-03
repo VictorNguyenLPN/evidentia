@@ -21,7 +21,7 @@ import { useProjectDirectories, useProjectDirectoryStore } from '@/store/project
 
 import { openCreateProjectModal } from '../CreateProjectModal';
 import { getProjectTopicPath } from '../Layout/navigation';
-import ProjectAvatar from '../ProjectAvatar';
+import { ProjectAvatar } from '../ProjectAvatar';
 import { openBindDirectoryModal } from './BindDirectoryModal';
 
 function AssociateTopicContent({ topicId, agentId }: { topicId: string; agentId?: string }) {

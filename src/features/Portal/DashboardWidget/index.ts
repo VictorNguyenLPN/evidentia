@@ -3,8 +3,8 @@ import { createElement, memo } from 'react';
 import { DashboardFeatureGate } from '@/features/Dashboard/FeatureGate';
 
 import { type PortalImpl } from '../types';
-import BodyContent from './Body';
-import TitleContent from './Title';
+import { Body as BodyContent } from './Body';
+import { Title as TitleContent } from './Title';
 import { useDashboardWidgetMoreMenu } from './useMoreMenu';
 
 // Nothing of the widget view renders while the `dashboard` flag is off.

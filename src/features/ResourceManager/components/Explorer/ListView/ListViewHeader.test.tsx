@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ListViewHeader from './ListViewHeader';
+import { ListViewHeader } from './ListViewHeader';
 
 const mockUpdateColumnWidth = vi.fn();
 const selectionMocks = vi.hoisted(() => ({
@@ -50,7 +50,7 @@ vi.mock('../hooks/useExplorerSelection', () => ({
 }));
 
 vi.mock('./ListViewSelectAllHint', () => ({
-  default: () => null,
+  ListViewSelectAllHint: () => null,
 }));
 
 const columnWidths = { date: 160, name: 400, size: 140, uploader: 180 };

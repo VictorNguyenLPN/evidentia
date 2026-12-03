@@ -27,7 +27,7 @@ import { type MessageMapKeyInput } from '@/store/chat/utils/messageMapKey';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
 import { getThreadInputMode } from './inputMode';
-import ThreadDivider from './ThreadDivider';
+import { ThreadDivider } from './ThreadDivider';
 import { useThreadActionsBarConfig } from './useThreadActionsBarConfig';
 
 /**
@@ -288,4 +288,4 @@ const ThreadChat = memo(() => {
 
 ThreadChat.displayName = 'ThreadChat';
 
-export default ThreadChat;
+export { ThreadChat };

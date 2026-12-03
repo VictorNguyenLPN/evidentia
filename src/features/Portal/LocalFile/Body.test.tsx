@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLocalFileScopeKey, createLocalFileTabId } from '@/store/chat/slices/portal/utils';
 import { topicMapKey } from '@/store/chat/utils/topicMapKey';
 
-import Body from './Body';
+import { Body } from './Body';
 
 vi.mock('@lobechat/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
@@ -122,7 +122,7 @@ vi.mock('@/utils/skillMarkdown', () => ({
 }));
 
 vi.mock('./MarkdownImage', () => ({
-  default: () => null,
+  MarkdownImage: () => null,
 }));
 
 vi.mock('./PublishHtmlArtifactButton', () => ({

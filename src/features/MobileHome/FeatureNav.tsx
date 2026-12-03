@@ -83,4 +83,4 @@ const FeatureNav = memo(() => {
 
 FeatureNav.displayName = 'MobileHomeFeatureNav';
 
-export default FeatureNav;
+export { FeatureNav };

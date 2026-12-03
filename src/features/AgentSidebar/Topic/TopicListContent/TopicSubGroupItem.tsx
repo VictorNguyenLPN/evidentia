@@ -18,7 +18,7 @@ import { memo, type ReactNode, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { TailMarquee } from '@/components/TailMarquee';
-import EmptyNavItem from '@/features/NavPanel/components/EmptyNavItem';
+import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { type ChatTopic, type GroupedTopic } from '@/types/topic';
 

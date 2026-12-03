@@ -19,15 +19,16 @@ import { useTranslation } from 'react-i18next';
 
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
 import { RichTextMessage } from '@/features/Conversation/Messages/User/components/RichTextMessage';
-import MemberProfilePopup from '@/features/MemberProfileCard/MemberProfilePopup';
+import { MemberProfilePopup } from '@/features/MemberProfileCard/MemberProfilePopup';
 import { useTopicCommentMutations } from '@/features/TopicComment/hooks';
 import { useActivityTime } from '@/hooks/useActivityTime';
 import { useEnterToSend } from '@/hooks/useEnterToSend';
 
-import AnchorPreview from './AnchorPreview';
+import { AnchorPreview } from './AnchorPreview';
 import { createTopicCommentUpdateInput, hasTopicCommentEditorData } from './commentContent';
 import { styles } from './style';
-import TopicCommentEditor, {
+import {
+  TopicCommentEditor,
   type TopicCommentEditorRef,
   type TopicCommentEditorValue,
 } from './TopicCommentEditor';
@@ -300,4 +301,4 @@ const CommentCard = memo<CommentCardProps>(
 
 CommentCard.displayName = 'TopicCommentCard';
 
-export default CommentCard;
+export { CommentCard };

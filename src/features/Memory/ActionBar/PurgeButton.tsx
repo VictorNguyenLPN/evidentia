@@ -89,4 +89,4 @@ const PurgeButton = memo<Props>(({ iconOnly }) => {
   );
 });
 
-export default PurgeButton;
+export { PurgeButton };

@@ -44,4 +44,4 @@ const SessionSearchBar = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default SessionSearchBar;
+export { SessionSearchBar };

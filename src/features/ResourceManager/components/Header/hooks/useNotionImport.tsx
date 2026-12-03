@@ -175,4 +175,4 @@ const useNotionImport = ({
   };
 };
 
-export default useNotionImport;
+export { useNotionImport };

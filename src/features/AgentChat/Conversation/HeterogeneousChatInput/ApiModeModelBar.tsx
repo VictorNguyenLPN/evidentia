@@ -16,7 +16,7 @@ import {
   modelPickerStyles,
   resolveServerDefaultAgentModels,
 } from '@/features/HeterogeneousAgent/modelPicker';
-import ModelSelect from '@/features/ModelSelect';
+import { ModelSelect } from '@/features/ModelSelect';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors } from '@/store/agent/selectors';
 import { useAiInfraStore } from '@/store/aiInfra';

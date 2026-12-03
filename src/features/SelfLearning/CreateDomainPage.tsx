@@ -32,7 +32,7 @@ import urlJoin from 'url-join';
 import { GeneratingBorder } from '@/components/GeneratingBorder';
 import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import { useResolvedAgentRouteId } from '@/features/AgentRoute/useResolvedAgentRouteId';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import type { ExpertiseDomainDraft } from '@/services/expertise';

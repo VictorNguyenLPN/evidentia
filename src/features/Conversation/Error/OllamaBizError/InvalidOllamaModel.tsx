@@ -2,7 +2,7 @@ import { Button } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import OllamaModelDownloader from '@/features/OllamaModelDownloader';
+import { OllamaModelDownloader } from '@/features/OllamaModelDownloader';
 
 import { useConversationStore } from '../../store';
 import { ErrorActionContainer } from '../style';

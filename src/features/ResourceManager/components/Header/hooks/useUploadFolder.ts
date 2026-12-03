@@ -108,4 +108,4 @@ const useUploadFolder = ({
   return { handleFolderUpload };
 };
 
-export default useUploadFolder;
+export { useUploadFolder };

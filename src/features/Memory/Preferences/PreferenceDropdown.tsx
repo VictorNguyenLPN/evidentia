@@ -63,4 +63,4 @@ const PreferenceDropdown = memo<PreferenceDropdownProps>(({ id, size = 'small' }
   );
 });
 
-export default PreferenceDropdown;
+export { PreferenceDropdown };

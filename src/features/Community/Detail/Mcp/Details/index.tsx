@@ -3,12 +3,12 @@
 import { Flexbox, useResponsive } from '@lobehub/ui';
 import { memo } from 'react';
 
-import Agents from '@/features/MCPPluginDetail/Agents';
-import Deployment from '@/features/MCPPluginDetail/Deployment';
-import Nav from '@/features/MCPPluginDetail/Nav';
-import Overview from '@/features/MCPPluginDetail/Overview';
-import Schema from '@/features/MCPPluginDetail/Schema';
-import Score from '@/features/MCPPluginDetail/Score';
+import { Agents } from '@/features/MCPPluginDetail/Agents';
+import { Deployment } from '@/features/MCPPluginDetail/Deployment';
+import { Nav } from '@/features/MCPPluginDetail/Nav';
+import { Overview } from '@/features/MCPPluginDetail/Overview';
+import { Schema } from '@/features/MCPPluginDetail/Schema';
+import { Score } from '@/features/MCPPluginDetail/Score';
 import { useQueryState } from '@/hooks/useQueryParam';
 import { McpNavKey } from '@/types/discover';
 

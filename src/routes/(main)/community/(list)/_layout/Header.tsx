@@ -9,7 +9,7 @@ import { SortButton } from '@/features/Community/List/SortButton';
 import { SearchComponent as StoreSearchBar } from '@/features/Community/Search';
 import { UserAvatar } from '@/features/Community/UserAvatar';
 import { hasCatalogPageHeader } from '@/features/Marketplace/paths';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 
 import { styles } from './Header/style';
 

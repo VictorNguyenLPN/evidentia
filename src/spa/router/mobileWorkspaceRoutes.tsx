@@ -28,7 +28,11 @@ import { dynamicElement, dynamicLayout, ErrorBoundary, redirectElement } from '@
  */
 
 // Reads the project store, so keep it out of the router's entry graph.
-const ProjectMobileShellTitle = lazy(() => import('@/features/Projects/MobileShellTitle'));
+const ProjectMobileShellTitle = lazy(() =>
+  import('@/features/Projects/MobileShellTitle').then((m) => ({
+    default: m.ProjectMobileShellTitle,
+  })),
+);
 
 const pageLayout = (name: string) =>
   dynamicLayout(() => import('@/routes/(mobile)/_page-layout'), name);

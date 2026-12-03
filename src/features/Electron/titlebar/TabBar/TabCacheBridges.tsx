@@ -2,7 +2,7 @@
 
 import { memo, useCallback } from 'react';
 
-import DynamicMetaRunner from '@/features/RouteMeta/DynamicMetaRunner';
+import { DynamicMetaRunner } from '@/features/RouteMeta/DynamicMetaRunner';
 import { mainAreaMetaRoutes } from '@/spa/router/desktopRouter.config';
 import type { DynamicRouteMeta } from '@/spa/router/routeMeta';
 import { useElectronStore } from '@/store/electron';

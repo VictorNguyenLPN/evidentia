@@ -70,4 +70,4 @@ const SectionHeading = ({ count, id, label, to }: SectionHeadingProps) => {
   );
 };
 
-export default SectionHeading;
+export { SectionHeading };

@@ -31,5 +31,3 @@ export const NavPanelPortal = memo<NavPanelPortalProps>(({ children, navKey = 'd
 });
 
 NavPanelPortal.displayName = 'NavPanelPortal';
-
-export default NavPanelPortal;

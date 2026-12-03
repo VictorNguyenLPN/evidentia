@@ -40,4 +40,4 @@ const ProjectAcceptanceLayout = () => {
   );
 };
 
-export default ProjectAcceptanceLayout;
+export { ProjectAcceptanceLayout };

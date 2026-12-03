@@ -7,7 +7,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { NavPanelDensityContext } from '@/features/NavPanel/density';
 import { useAiInfraStore } from '@/store/aiInfra/store';
 import { useInterfaceDensity } from '@/styles/density';

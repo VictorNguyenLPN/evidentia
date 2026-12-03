@@ -62,4 +62,4 @@ const LibraryHero = memo<LibraryHeroProps>(({ library }) => {
 
 LibraryHero.displayName = 'LibraryHero';
 
-export default LibraryHero;
+export { LibraryHero };

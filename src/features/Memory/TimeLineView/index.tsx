@@ -8,7 +8,7 @@ import { GroupedVirtuoso } from 'react-virtuoso';
 
 import { useIsDark } from '@/hooks/useIsDark';
 
-import LoadMoreFooter from '../LoadMoreFooter';
+import { LoadMoreFooter } from '../LoadMoreFooter';
 import { autoLoadMoreProps, resolveLoadMoreFooter } from '../loadMoreFooterState';
 import { useScrollParent } from './useScrollParent';
 

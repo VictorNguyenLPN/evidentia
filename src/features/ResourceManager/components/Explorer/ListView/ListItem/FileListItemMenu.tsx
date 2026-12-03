@@ -4,7 +4,7 @@ import { memo, useCallback, useLayoutEffect, useRef } from 'react';
 
 import { useFileTransferMenuItem } from '@/business/client/hooks/useFileTransferMenuItem';
 
-import DropdownMenu from '../../ItemDropdown/DropdownMenu';
+import { DropdownMenu } from '../../ItemDropdown/DropdownMenu';
 import { useFileItemDropdown } from '../../ItemDropdown/useFileItemDropdown';
 import { appendTransferMenuItemsBeforeDelete } from './FileListItemActions';
 
@@ -113,4 +113,4 @@ const FileListItemMenu = memo<FileListItemMenuProps>(
 
 FileListItemMenu.displayName = 'FileListItemMenu';
 
-export default FileListItemMenu;
+export { FileListItemMenu };

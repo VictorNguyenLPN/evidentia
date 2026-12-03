@@ -21,7 +21,7 @@ import { toTreeItem } from '@/store/tree';
 import { HierarchyNode } from './HierarchyNode';
 import { resolveSearchViewState } from './searchViewState';
 import { resolveHierarchySelectedKey } from './selection';
-import TreeSkeleton from './TreeSkeleton';
+import { TreeSkeleton } from './TreeSkeleton';
 
 const noop = () => {};
 
@@ -165,4 +165,4 @@ const SearchResults = memo<SearchResultsProps>(({ libraryId, query }) => {
 
 SearchResults.displayName = 'LibraryHierarchySearchResults';
 
-export default SearchResults;
+export { SearchResults };

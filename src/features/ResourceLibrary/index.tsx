@@ -7,8 +7,8 @@ import { NotFound } from '@/components/404';
 import { AsyncError } from '@/components/AsyncError';
 import { NProgress } from '@/components/NProgress';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
-import Container from '@/features/ResourceLibrary/Container';
-import ResourceManager from '@/features/ResourceManager';
+import { Container } from '@/features/ResourceLibrary/Container';
+import { ResourceManager } from '@/features/ResourceManager';
 import { useInitFileCheck } from '@/features/ResourceManager/hooks/useInitFileCheck';
 import { useKnowledgeBaseItem } from '@/features/ResourceManager/hooks/useKnowledgeItem';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
@@ -20,7 +20,7 @@ import {
 import { useFileStore } from '@/store/file';
 import { isForbiddenError } from '@/utils/forbiddenError';
 
-import LibraryHero from './LibraryHero';
+import { LibraryHero } from './LibraryHero';
 
 const MainContent = memo(() => {
   const {
@@ -113,4 +113,4 @@ const LibraryPage = () => {
   );
 };
 
-export default LibraryPage;
+export { LibraryPage };

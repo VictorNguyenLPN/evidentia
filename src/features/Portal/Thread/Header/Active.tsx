@@ -64,4 +64,4 @@ const Active = memo(() => {
   );
 });
 
-export default Active;
+export { Active };

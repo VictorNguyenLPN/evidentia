@@ -48,7 +48,7 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
 }));
 
 vi.mock('@/features/NavHeader', () => ({
-  default: ({
+  NavHeader: ({
     children,
     left,
     right,

@@ -149,4 +149,4 @@ const DiscordDetail = memo<DiscordDetailProps>(({ appId, botUsername, name, onBa
 
 DiscordDetail.displayName = 'MessengerDiscordDetail';
 
-export default DiscordDetail;
+export { DiscordDetail };

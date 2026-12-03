@@ -42,14 +42,14 @@ import { useNavigate } from 'react-router';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { docsFilePath, docsPagePath } from '@/features/ResourceHome/paths';
-import RightPanel from '@/features/RightPanel';
+import { RightPanel } from '@/features/RightPanel';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import type { RuleGroup, RuleItem, UpdateRuleInput } from '@/services/expertise';
 import { expertiseActions } from '@/store/expertise';
 import { densityVars } from '@/styles/densityVars';
 
 import { DIRECTION_ICON } from './DirectionToggle';
-import Field from './Field';
+import { Field } from './Field';
 import { useRuleRevisions, useRuleSources } from './hooks';
 import {
   appendException,
@@ -717,4 +717,4 @@ const DetailPanel = ({ code, onClose, rule, ...rest }: DetailPanelProps) => (
   </RightPanel>
 );
 
-export default DetailPanel;
+export { DetailPanel };

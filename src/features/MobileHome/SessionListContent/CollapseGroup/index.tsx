@@ -58,4 +58,4 @@ const CollapseGroup = memo<CollapseGroupProps>(({ activeKey, items, onChange }) 
   );
 });
 
-export default CollapseGroup;
+export { CollapseGroup };

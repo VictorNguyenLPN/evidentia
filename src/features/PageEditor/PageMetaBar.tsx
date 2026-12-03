@@ -1,3 +1,3 @@
 const PageMetaBar = () => null;
 
-export default PageMetaBar;
+export { PageMetaBar };

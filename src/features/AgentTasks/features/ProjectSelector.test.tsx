@@ -62,7 +62,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 }));
 
 vi.mock('@/features/NavPanel/components/NavItem', () => ({
-  default: ({
+  NavItem: ({
     active,
     extra,
     onClick,
@@ -81,11 +81,11 @@ vi.mock('@/features/NavPanel/components/NavItem', () => ({
 }));
 
 vi.mock('@/features/NavPanel/components/SkeletonList', () => ({
-  default: () => <div data-testid="skeleton" />,
+  SkeletonList: () => <div data-testid="skeleton" />,
 }));
 
 vi.mock('@/features/Projects/ProjectAvatar', () => ({
-  default: ({ name }: { name: string }) => <span data-testid={`avatar-${name}`} />,
+  ProjectAvatar: ({ name }: { name: string }) => <span data-testid={`avatar-${name}`} />,
 }));
 
 vi.mock('@/hooks/usePermission', () => ({

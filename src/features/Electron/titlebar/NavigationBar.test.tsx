@@ -22,7 +22,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
   createStaticStyles: () => ({ clock: 'clock', root: 'root' }),
 }));
 
-vi.mock('@/features/NavPanel/ToggleLeftPanelButton', () => ({ default: () => null }));
+vi.mock('@/features/NavPanel/ToggleLeftPanelButton', () => ({ ToggleLeftPanelButton: () => null }));
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
   useWorkspaceAwareNavigate: () => mocks.navigate,
 }));

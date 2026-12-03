@@ -103,4 +103,4 @@ const ResourceConfigAccessGate = memo<ResourceConfigAccessGateProps>(
 
 ResourceConfigAccessGate.displayName = 'ResourceConfigAccessGate';
 
-export default ResourceConfigAccessGate;
+export { ResourceConfigAccessGate };

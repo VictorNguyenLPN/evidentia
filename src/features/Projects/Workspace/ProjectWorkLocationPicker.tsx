@@ -467,4 +467,4 @@ const ProjectWorkLocationPicker = ({
   );
 };
 
-export default ProjectWorkLocationPicker;
+export { ProjectWorkLocationPicker };

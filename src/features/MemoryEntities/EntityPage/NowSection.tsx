@@ -10,7 +10,7 @@ import { useEntityDataContext } from '../context';
 import { resolveDraft, useDraftStore } from '../drafts';
 import { useEntityFormat } from '../format';
 import { type MemoryEntity } from '../types';
-import Section from './Section';
+import { Section } from './Section';
 
 const styles = stylex.create({
   text: {
@@ -114,4 +114,4 @@ const NowSection = memo<NowSectionProps>(({ entity }) => {
 
 NowSection.displayName = 'NowSection';
 
-export default NowSection;
+export { NowSection };

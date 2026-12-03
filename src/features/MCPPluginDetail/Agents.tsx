@@ -81,4 +81,4 @@ const Agents = memo<AgentsProps>(({ inModal }) => {
   );
 });
 
-export default Agents;
+export { Agents };

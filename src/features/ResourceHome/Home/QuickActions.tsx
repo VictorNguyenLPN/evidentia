@@ -165,4 +165,4 @@ const QuickActions = memo<QuickActionsProps>(({ onCreated }) => {
 
 QuickActions.displayName = 'QuickActions';
 
-export default QuickActions;
+export { QuickActions };

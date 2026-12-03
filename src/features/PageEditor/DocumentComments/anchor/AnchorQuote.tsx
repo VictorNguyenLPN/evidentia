@@ -89,4 +89,4 @@ const AnchorQuote = memo<AnchorQuoteProps>(
 
 AnchorQuote.displayName = 'DocumentCommentAnchorQuote';
 
-export default AnchorQuote;
+export { AnchorQuote };

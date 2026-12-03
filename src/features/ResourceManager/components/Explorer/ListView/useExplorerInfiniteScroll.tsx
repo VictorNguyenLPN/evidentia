@@ -3,7 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { AsyncError } from '@/components/AsyncError';
 import { useFileStore } from '@/store/file';
 
-import ListViewSkeleton from './Skeleton';
+import { ListViewSkeleton } from './Skeleton';
 
 interface ColumnWidths {
   date: number;

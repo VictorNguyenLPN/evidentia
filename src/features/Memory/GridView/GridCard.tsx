@@ -2,8 +2,8 @@ import { Block, Center, createStaticStyles, cssVar, cx, Flexbox, Tag, Text } fro
 import { type ReactNode } from 'react';
 import { memo } from 'react';
 
-import HashTags from '../HashTags';
-import Time from '../Time';
+import { HashTags } from '../HashTags';
+import { Time } from '../Time';
 import { useCateColor } from '../useCateColor';
 
 const ACTION_CLASSNAME = 'memory-masonry-actions';
@@ -185,4 +185,4 @@ const GridCard = memo<GridCardProps>(
   },
 );
 
-export default GridCard;
+export { GridCard };

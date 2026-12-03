@@ -8,7 +8,7 @@ import { useAgentStore } from '@/store/agent';
 import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { useServerConfigStore } from '@/store/serverConfig';
 
-import ListItem from '../ListItem';
+import { ListItem } from '../ListItem';
 
 const Inbox = memo(() => {
   const mobile = useServerConfigStore((s) => s.isMobile);
@@ -48,4 +48,4 @@ const Inbox = memo(() => {
   );
 });
 
-export default Inbox;
+export { Inbox };

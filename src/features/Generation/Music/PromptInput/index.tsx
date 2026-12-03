@@ -16,7 +16,7 @@ import {
   GenerationVisibilitySelector,
   useMusicGenerationModelNotice,
 } from '@/features/Generation/GenerationInput';
-import ModelSwitchPanel from '@/features/ModelSwitchPanel';
+import { ModelSwitchPanel } from '@/features/ModelSwitchPanel';
 import { useFetchAiMusicConfig } from '@/hooks/useFetchAiMusicConfig';
 import { useIsDark } from '@/hooks/useIsDark';
 import { usePermission } from '@/hooks/usePermission';

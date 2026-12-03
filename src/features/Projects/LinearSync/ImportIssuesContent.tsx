@@ -10,10 +10,10 @@ import useSWR from 'swr';
 import { linearKeys } from '@/features/Integrations/Linear/swrKeys';
 import { linearService } from '@/services/linear';
 
-import ImportOptions from './ImportOptions';
-import IssueList from './IssueList';
-import RunStep from './RunStep';
-import ScopeStep from './ScopeStep';
+import { ImportOptions } from './ImportOptions';
+import { IssueList } from './IssueList';
+import { RunStep } from './RunStep';
+import { ScopeStep } from './ScopeStep';
 import {
   initialImportFilter,
   type LinearImportFilter,
@@ -284,4 +284,4 @@ const ImportIssuesContent = memo<LinearIssueImportModalOptions>(
 
 ImportIssuesContent.displayName = 'LinearImportIssuesContent';
 
-export default ImportIssuesContent;
+export { ImportIssuesContent };

@@ -39,4 +39,4 @@ const ViewModeSwitcher = memo<ViewModeSwitcherProps>(({ value, onChange }) => {
   );
 });
 
-export default ViewModeSwitcher;
+export { ViewModeSwitcher };

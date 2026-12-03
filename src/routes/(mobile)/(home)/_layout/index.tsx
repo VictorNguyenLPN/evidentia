@@ -1,1 +1,1 @@
-export { default } from '@/features/MobileHome/Layout';
+export { Layout as default } from '@/features/MobileHome/Layout';

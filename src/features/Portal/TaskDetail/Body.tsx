@@ -13,7 +13,7 @@ import {
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 
-import ForeignTaskDetail from './ForeignTaskDetail';
+import { ForeignTaskDetail } from './ForeignTaskDetail';
 
 const ActiveScopeBody = memo(() => {
   const { t } = useTranslation('chat');
@@ -74,4 +74,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

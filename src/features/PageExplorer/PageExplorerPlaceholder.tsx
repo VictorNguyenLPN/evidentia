@@ -14,9 +14,9 @@ import { ArrowUpIcon, PlusIcon } from 'lucide-react';
 import React, { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { docsPagePath } from '@/features/ResourceHome/paths';
-import useNotionImport from '@/features/ResourceManager/components/Header/hooks/useNotionImport';
+import { useNotionImport } from '@/features/ResourceManager/components/Header/hooks/useNotionImport';
 import { usePermission } from '@/hooks/usePermission';
 import { useFileStore } from '@/store/file';
 import { pageActions } from '@/store/page';
@@ -331,4 +331,4 @@ const PageExplorerPlaceholder = memo<PageExplorerPlaceholderProps>(
   },
 );
 
-export default PageExplorerPlaceholder;
+export { PageExplorerPlaceholder };

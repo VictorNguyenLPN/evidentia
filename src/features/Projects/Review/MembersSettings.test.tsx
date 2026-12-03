@@ -15,7 +15,7 @@ vi.mock('./useProjectReview', () => ({
 }));
 
 vi.mock('../ProjectCreator', () => ({
-  default: ({ userId }: { userId: string }) => <div data-testid="creator-row">{userId}</div>,
+  ProjectCreator: ({ userId }: { userId: string }) => <div data-testid="creator-row">{userId}</div>,
 }));
 
 vi.mock('./MemberRow', () => ({

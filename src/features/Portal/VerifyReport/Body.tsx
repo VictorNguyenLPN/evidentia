@@ -10,4 +10,4 @@ const Body = memo(() => {
   return <ReportViewer runId={runId} />;
 });
 
-export default Body;
+export { Body };

@@ -313,4 +313,4 @@ const TabStrip = memo(() => {
 
 TabStrip.displayName = 'LocalFileTabStrip';
 
-export default TabStrip;
+export { TabStrip };

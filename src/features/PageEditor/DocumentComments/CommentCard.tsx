@@ -24,15 +24,16 @@ import {
   insertExistingAttachmentsIntoEditor,
   insertFilesIntoEditor,
 } from '@/features/EditorCanvas/editorAttachments';
-import MemberProfilePopup from '@/features/MemberProfileCard/MemberProfilePopup';
+import { MemberProfilePopup } from '@/features/MemberProfileCard/MemberProfilePopup';
 import { useActivityTime } from '@/hooks/useActivityTime';
 import { useEnterToSend } from '@/hooks/useEnterToSend';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
 import { documentCommentService } from '@/services/documentComment';
 
-import AnchorQuote from './anchor/AnchorQuote';
+import { AnchorQuote } from './anchor/AnchorQuote';
 import { useCommentAnchors } from './anchor/context';
-import DocumentCommentEditor, {
+import {
+  DocumentCommentEditor,
   type DocumentCommentEditorRef,
   type DocumentCommentEditorValue,
 } from './DocumentCommentEditor';
@@ -456,4 +457,4 @@ const CommentCard = memo<CommentCardProps>(
 
 CommentCard.displayName = 'DocumentCommentCard';
 
-export default CommentCard;
+export { CommentCard };

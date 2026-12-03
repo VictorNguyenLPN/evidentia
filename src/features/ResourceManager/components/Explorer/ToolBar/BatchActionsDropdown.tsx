@@ -18,7 +18,7 @@ import { openWorkspaceDeleteAllModal } from '@/features/WorkspaceDeleteAllModal'
 import { usePermission } from '@/hooks/usePermission';
 import { useKnowledgeBaseStore } from '@/store/library';
 
-import ActionIconWithChevron from './ActionIconWithChevron';
+import { ActionIconWithChevron } from './ActionIconWithChevron';
 
 export type MultiSelectActionType =
   | 'addToKnowledgeBase'
@@ -252,4 +252,4 @@ const BatchActionsDropdown = memo<BatchActionsDropdownProps>(({ selectCount, onA
 
 BatchActionsDropdown.displayName = 'BatchActionsDropdown';
 
-export default BatchActionsDropdown;
+export { BatchActionsDropdown };

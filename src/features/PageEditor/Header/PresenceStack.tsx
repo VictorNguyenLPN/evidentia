@@ -237,4 +237,4 @@ const PresenceStack = () => {
   );
 };
 
-export default PresenceStack;
+export { PresenceStack };

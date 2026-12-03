@@ -4,7 +4,7 @@ import { Grid, TooltipGroup } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import EmptyNavItem from '@/features/NavPanel/components/EmptyNavItem';
+import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 

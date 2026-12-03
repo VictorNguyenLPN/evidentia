@@ -3,7 +3,7 @@ import { type ReactNode } from 'react';
 import { memo } from 'react';
 import { VirtuosoGrid } from 'react-virtuoso';
 
-import LoadMoreFooter from '../LoadMoreFooter';
+import { LoadMoreFooter } from '../LoadMoreFooter';
 import { autoLoadMoreProps, resolveLoadMoreFooter } from '../loadMoreFooterState';
 import { useScrollParent } from '../TimeLineView/useScrollParent';
 

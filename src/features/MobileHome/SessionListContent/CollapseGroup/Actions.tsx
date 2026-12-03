@@ -198,4 +198,4 @@ const Actions = memo<ActionsProps>(
   },
 );
 
-export default Actions;
+export { Actions };

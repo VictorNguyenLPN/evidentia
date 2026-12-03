@@ -156,4 +156,4 @@ const WebpageFileItem = memo<WebpageFileItemProps>(({ contentPreview, name, url 
 
 WebpageFileItem.displayName = 'WebpageFileItem';
 
-export default WebpageFileItem;
+export { WebpageFileItem };

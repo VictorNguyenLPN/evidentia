@@ -44,4 +44,4 @@ const Topics = memo(({ children }: PropsWithChildren) => {
   );
 });
 
-export default Topics;
+export { Topics };

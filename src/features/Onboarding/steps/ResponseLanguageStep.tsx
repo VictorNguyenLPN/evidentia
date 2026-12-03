@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { localeOptions } from '@/locales/resources';
 import { useUserStore } from '@/store/user';
 
-import LobeMessage from '../components/LobeMessage';
+import { LobeMessage } from '../components/LobeMessage';
 
 interface ResponseLanguageStepProps {
   onBack: () => void;
@@ -124,4 +124,4 @@ const ResponseLanguageStep = memo<ResponseLanguageStepProps>(({ onBack, onNext }
 
 ResponseLanguageStep.displayName = 'ResponseLanguageStep';
 
-export default ResponseLanguageStep;
+export { ResponseLanguageStep };

@@ -385,4 +385,4 @@ const HomeList = memo<HomeListProps>(({ onTabChange, tab }) => {
 
 HomeList.displayName = 'DocsHomeList';
 
-export default HomeList;
+export { HomeList };

@@ -13,7 +13,7 @@ import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { BANNER_HEIGHT } from '@/features/AlertBanner/CloudBanner';
 import { DesktopLayoutContainer } from '@/features/DesktopLayoutContainer';
 import { HotkeyHelperPanel } from '@/features/HotkeyHelperPanel';
-import NavPanelShell from '@/features/NavPanel/Shell';
+import { NavPanelShell } from '@/features/NavPanel/Shell';
 import { DndContextWrapper } from '@/features/ResourceManager/DndContextWrapper';
 import { RouteMetaBridge } from '@/features/RouteMeta';
 import { usePlatform } from '@/hooks/usePlatform';

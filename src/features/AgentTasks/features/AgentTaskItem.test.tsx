@@ -58,7 +58,7 @@ vi.mock('@/features/AgentProfileCard/AgentProfilePopup', () => ({
 }));
 
 vi.mock('@/features/MemberProfileCard/MemberProfilePopup', () => ({
-  default: ({
+  MemberProfilePopup: ({
     children,
     fallback,
     userId,
@@ -149,7 +149,7 @@ vi.mock('@/store/user/selectors', () => ({
 }));
 
 vi.mock('@/features/Projects/ProjectAvatar', () => ({
-  default: () => <i data-testid="project-avatar" />,
+  ProjectAvatar: () => <i data-testid="project-avatar" />,
 }));
 
 vi.mock('./useTaskItemContextMenu', () => ({

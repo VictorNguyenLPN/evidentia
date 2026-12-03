@@ -4,7 +4,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import RenameInput from './RenameInput';
+import { RenameInput } from './RenameInput';
 
 const renamePage = vi.hoisted(() => vi.fn(async () => {}));
 

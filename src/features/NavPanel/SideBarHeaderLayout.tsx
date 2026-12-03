@@ -18,9 +18,9 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 import { useDensityTokens, useHeaderActionSize } from '@/styles/density';
 import { isModifierClick } from '@/utils/navigation';
 
-import BackButton from './components/BackButton';
+import { BackButton } from './components/BackButton';
 import { useNavItemMetrics } from './density';
-import ToggleLeftPanelButton from './ToggleLeftPanelButton';
+import { ToggleLeftPanelButton } from './ToggleLeftPanelButton';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   breadcrumb: css`
@@ -142,4 +142,4 @@ const SideBarHeaderLayout = memo<SideBarHeaderLayoutProps>(
   },
 );
 
-export default SideBarHeaderLayout;
+export { SideBarHeaderLayout };

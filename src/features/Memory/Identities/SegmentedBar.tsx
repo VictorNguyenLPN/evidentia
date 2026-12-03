@@ -26,4 +26,4 @@ const SegmentedBar = memo<SegmentedBarProps>(({ typeValue, onTypeChange }) => {
   );
 });
 
-export default SegmentedBar;
+export { SegmentedBar };

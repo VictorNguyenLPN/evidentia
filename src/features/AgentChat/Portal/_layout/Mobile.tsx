@@ -1,1 +1,1 @@
-export { default as Mobile } from '@/features/Portal/Mobile';
+export { MobilePortal as Mobile } from '@/features/Portal/Mobile';

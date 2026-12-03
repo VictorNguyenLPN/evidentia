@@ -27,7 +27,7 @@ vi.mock('@/store/task', () => ({
   ) => selector({ ...fixture.task, updateTaskModelConfig: fixture.updateTaskModelConfig }),
 }));
 vi.mock('@/features/ModelSelect', () => ({
-  default: ({ value }: { value: { model: string; provider: string } }) => (
+  ModelSelect: ({ value }: { value: { model: string; provider: string } }) => (
     <button>
       {value.provider} / {value.model}
     </button>

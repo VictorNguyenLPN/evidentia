@@ -60,4 +60,4 @@ const SkillAgentStatus = memo<{ agents: SkillAgent[] }>(({ agents }) => {
 
 SkillAgentStatus.displayName = 'MarketSkillAgentStatus';
 
-export default SkillAgentStatus;
+export { SkillAgentStatus };

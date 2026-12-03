@@ -21,7 +21,7 @@ import { ArticleSkeleton } from '@/components/Skeleton';
 import { UserAvatar } from '@/components/UserAvatar';
 import { stopCardClick } from '@/features/MemberProfileCard/stopCardClick';
 import { useWorkspaceMemberProfile } from '@/features/MemberProfileCard/useWorkspaceMemberProfile';
-import ModelSelect from '@/features/ModelSelect';
+import { ModelSelect } from '@/features/ModelSelect';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';

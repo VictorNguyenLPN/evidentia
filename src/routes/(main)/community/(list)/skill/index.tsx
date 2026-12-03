@@ -1,1 +1,1 @@
-export { default } from '@/features/Marketplace/Skills/SkillsPage';
+export { SkillsPage as default } from '@/features/Marketplace/Skills/SkillsPage';

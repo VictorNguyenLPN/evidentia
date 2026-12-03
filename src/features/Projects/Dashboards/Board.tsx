@@ -27,4 +27,4 @@ const ProjectDashboardBoard = () => {
   );
 };
 
-export default ProjectDashboardBoard;
+export { ProjectDashboardBoard };

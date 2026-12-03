@@ -48,4 +48,4 @@ const APIs = memo<{
   );
 });
 
-export default APIs;
+export { APIs };

@@ -3,7 +3,9 @@ import { lazy, Suspense } from 'react';
 
 import type { CreateProjectOptions } from './CreateProjectContent';
 
-const CreateProjectContent = lazy(() => import('./CreateProjectContent'));
+const CreateProjectContent = lazy(() =>
+  import('./CreateProjectContent').then((m) => ({ default: m.CreateProjectContent })),
+);
 const CreateProjectTitle = lazy(() =>
   import('./CreateProjectContent').then((m) => ({ default: m.CreateProjectTitle })),
 );

@@ -57,4 +57,4 @@ const TreeSkeleton = ({ count = 6 }: TreeSkeletonProps) => {
   );
 };
 
-export default TreeSkeleton;
+export { TreeSkeleton };

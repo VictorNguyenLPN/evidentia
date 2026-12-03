@@ -13,7 +13,7 @@ import { useEntityFormat } from '../format';
 import { CONTEXT_KINDS } from '../kinds';
 import { useRemoteContextSearch } from '../useEntityData';
 import { useSelection } from '../useSelection';
-import ListItem from './ListItem';
+import { ListItem } from './ListItem';
 
 const styles = stylex.create({
   root: {
@@ -183,4 +183,4 @@ const EntityList = memo(() => {
 
 EntityList.displayName = 'EntityList';
 
-export default EntityList;
+export { EntityList };

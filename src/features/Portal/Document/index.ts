@@ -1,9 +1,9 @@
 import { type PortalImpl } from '../types';
-import Body from './Body';
-import Header from './Header';
-import PortalHeader from './PortalHeader';
+import { DocumentBody as Body } from './Body';
+import { Header } from './Header';
+import { PortalHeader } from './PortalHeader';
 import { useDocumentMoreMenu } from './useMoreMenu';
-import Wrapper from './Wrapper';
+import { Wrapper } from './Wrapper';
 
 export const Document: PortalImpl = {
   Body,

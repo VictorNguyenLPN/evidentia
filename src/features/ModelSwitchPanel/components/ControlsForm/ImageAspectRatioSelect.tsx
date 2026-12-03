@@ -87,4 +87,4 @@ const ImageAspectRatioSelect = memo<ImageAspectRatioSelectProps>(
   },
 );
 
-export default ImageAspectRatioSelect;
+export { ImageAspectRatioSelect };

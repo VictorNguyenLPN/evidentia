@@ -71,4 +71,4 @@ export const GroupPermissionDynamicMeta = ({ onResolve, params }: DynamicRouteMe
   return null;
 };
 
-export default GroupDynamicMeta;
+export { GroupDynamicMeta };

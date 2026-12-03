@@ -15,7 +15,7 @@ import {
   MARKETPLACE_MCP_PATH,
   MARKETPLACE_SKILL_PATH,
 } from '@/features/Marketplace/paths';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { type NavItemProps } from '@/features/NavPanel/components/NavItem';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';

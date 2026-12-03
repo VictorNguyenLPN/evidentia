@@ -188,7 +188,7 @@ vi.mock('motion/react-m', () => ({
 }));
 
 vi.mock('@/features/RightPanel', () => ({
-  default: (props: CapturedRightPanelProps) => {
+  RightPanel: (props: CapturedRightPanelProps) => {
     rightPanel.current = props;
     return (
       <div data-testid="right-panel" style={props.style}>
@@ -221,7 +221,7 @@ vi.mock('../Review', () => ({
 vi.mock('../ProgressSection', () => ({ ProgressSection: () => <div /> }));
 vi.mock('../ResourcesSection', () => ({ ResourcesSection: () => <div /> }));
 vi.mock('@/features/NavPanel/components/SkeletonList', () => ({
-  default: () => <div data-testid="sidebar-skeleton" />,
+  SkeletonList: () => <div data-testid="sidebar-skeleton" />,
 }));
 vi.mock('../ParamsSection', () => ({
   ParamsSection: () => {
@@ -270,7 +270,7 @@ vi.mock('../Overview', () => ({
   ),
 }));
 vi.mock('@/features/Portal/TopicComments/Sidebar', () => ({
-  default: () => <div data-testid="comments" />,
+  TopicCommentsSidebar: () => <div data-testid="comments" />,
 }));
 
 vi.mock('@/store/agent', () => ({

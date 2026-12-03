@@ -162,4 +162,4 @@ const SortableProjectRows = memo<SortableProjectRowsProps>(
 
 SortableProjectRows.displayName = 'SortableProjectRows';
 
-export default SortableProjectRows;
+export { SortableProjectRows };

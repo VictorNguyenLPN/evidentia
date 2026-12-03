@@ -105,4 +105,4 @@ const Tools = memo<ToolsProps>(({ mode, activeKey = [], setActiveKey }) => {
   );
 });
 
-export default Tools;
+export { Tools };

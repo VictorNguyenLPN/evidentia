@@ -2,7 +2,7 @@
 
 import { Flexbox } from '@lobehub/ui';
 
-import ThreadChatList from './ThreadChatList';
+import { ThreadChatList } from './ThreadChatList';
 
 const Body = () => {
   return (
@@ -14,4 +14,4 @@ const Body = () => {
   );
 };
 
-export default Body;
+export { Body };

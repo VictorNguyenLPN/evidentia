@@ -68,4 +68,4 @@ const ImportTrigger = memo<ImportTriggerProps>(
 
 ImportTrigger.displayName = 'LinearImportTrigger';
 
-export default ImportTrigger;
+export { ImportTrigger };

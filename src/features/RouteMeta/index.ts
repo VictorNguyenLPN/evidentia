@@ -1,1 +1,1 @@
-export { default as RouteMetaBridge } from './RouteMetaBridge';
+export { RouteMetaBridge } from './RouteMetaBridge';

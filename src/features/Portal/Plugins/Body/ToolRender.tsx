@@ -39,4 +39,4 @@ const ToolRender = memo(() => {
   );
 });
 
-export default ToolRender;
+export { ToolRender };

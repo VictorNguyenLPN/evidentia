@@ -327,4 +327,4 @@ const TableOfContents = memo<TableOfContentsProps>(({ contentRef, onVisibleChang
 
 TableOfContents.displayName = 'PageTableOfContents';
 
-export default TableOfContents;
+export { TableOfContents };

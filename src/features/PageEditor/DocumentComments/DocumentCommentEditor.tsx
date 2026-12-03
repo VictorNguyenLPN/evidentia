@@ -130,4 +130,4 @@ const DocumentCommentEditor = memo<DocumentCommentEditorProps>(
 
 DocumentCommentEditor.displayName = 'DocumentCommentEditor';
 
-export default DocumentCommentEditor;
+export { DocumentCommentEditor };

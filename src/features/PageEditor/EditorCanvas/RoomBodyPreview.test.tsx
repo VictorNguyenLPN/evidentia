@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { EditorCanvas } from '@/features/EditorCanvas';
 
-import RoomBodyPreview from './RoomBodyPreview';
+import { RoomBodyPreview } from './RoomBodyPreview';
 
 const previewEditor = { id: 'preview-editor' };
 const storedEditorData = { root: { children: [{ type: 'paragraph' }] } };

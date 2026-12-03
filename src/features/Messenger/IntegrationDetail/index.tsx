@@ -3,11 +3,11 @@
 import { memo } from 'react';
 
 import type { MessengerPlatform } from '../constants';
-import DiscordDetail from './Discord';
-import LinqDetail from './Linq';
-import SlackDetail from './Slack';
-import TelegramDetail from './Telegram';
-import WechatDetail from './Wechat';
+import { DiscordDetail } from './Discord';
+import { LinqDetail } from './Linq';
+import { SlackDetail } from './Slack';
+import { TelegramDetail } from './Telegram';
+import { WechatDetail } from './Wechat';
 
 interface IntegrationDetailProps {
   access?: {
@@ -45,4 +45,4 @@ const IntegrationDetail = memo<IntegrationDetailProps>(({ platform, ...rest }) =
 
 IntegrationDetail.displayName = 'MessengerIntegrationDetail';
 
-export default IntegrationDetail;
+export { IntegrationDetail };

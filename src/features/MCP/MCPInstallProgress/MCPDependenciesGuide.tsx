@@ -224,4 +224,4 @@ const MCPDependenciesGuide = memo<MCPDependenciesGuideProps>(
   },
 );
 
-export default MCPDependenciesGuide;
+export { MCPDependenciesGuide };

@@ -7,7 +7,7 @@ import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors, dbMessageSelectors } from '@/store/chat/selectors';
 import { safeParseJSON } from '@/utils/safeParseJSON';
 
-import ToolRender from './ToolRender';
+import { ToolRender } from './ToolRender';
 
 const ToolUI = () => {
   const messageId = useChatStore(chatPortalSelectors.toolMessageId);
@@ -48,4 +48,4 @@ const ToolUI = () => {
   );
 };
 
-export default ToolUI;
+export { ToolUI };

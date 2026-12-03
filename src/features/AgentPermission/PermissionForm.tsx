@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
 import { FORM_STYLE } from '@/const/layoutTokens';
-import PolicySelect, { type PolicyOption } from '@/features/ResourcePermission/PolicySelect';
+import { type PolicyOption, PolicySelect } from '@/features/ResourcePermission/PolicySelect';
 import { getSelectionPolicyLabelKeys } from '@/features/ResourcePermission/selectionPolicyLabels';
 import { useAccessLevelOptions } from '@/features/ResourcePermission/useAccessLevelOptions';
 

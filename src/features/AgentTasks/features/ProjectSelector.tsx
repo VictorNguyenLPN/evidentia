@@ -6,9 +6,9 @@ import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
-import ProjectAvatar from '@/features/Projects/ProjectAvatar';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { ProjectAvatar } from '@/features/Projects/ProjectAvatar';
 import { resolveProjectListState } from '@/features/Projects/projectListState';
 import { usePermission } from '@/hooks/usePermission';
 import { type ProjectListItem, useCurrentProjectList, useProjectStore } from '@/store/project';

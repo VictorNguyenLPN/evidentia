@@ -3,10 +3,10 @@ import { memo } from 'react';
 
 import { useEntityDataContext } from '../context';
 import { type MemoryEntity } from '../types';
-import Header from './Header';
-import NowSection from './NowSection';
-import Related from './Related';
-import Timeline from './Timeline';
+import { Header } from './Header';
+import { NowSection } from './NowSection';
+import { Related } from './Related';
+import { Timeline } from './Timeline';
 
 const styles = stylex.create({
   scroll: { flex: '1', height: '100%', minWidth: 0, overflowY: 'auto' },
@@ -49,4 +49,4 @@ const EntityPage = memo<EntityPageProps>(({ entity }) => {
 
 EntityPage.displayName = 'EntityPage';
 
-export default EntityPage;
+export { EntityPage };

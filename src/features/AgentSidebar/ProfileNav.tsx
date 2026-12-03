@@ -31,9 +31,9 @@ import {
   groupAgentProfileTabOptions,
 } from '@/features/AgentProfileTabs/tabOptions';
 import { useAgentProfileTabOptions } from '@/features/AgentProfileTabs/useAgentProfileTabOptions';
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SideBarLayout from '@/features/NavPanel/SideBarLayout';
-import ToggleLeftPanelButton from '@/features/NavPanel/ToggleLeftPanelButton';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
+import { ToggleLeftPanelButton } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 

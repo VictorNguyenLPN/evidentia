@@ -233,7 +233,7 @@ vi.mock('@/features/HeterogeneousAgent/hooks/useProviderBinding', () => ({
 }));
 
 vi.mock('@/features/ModelSelect', () => ({
-  default: ({ allowClear, onClear }: { allowClear?: boolean; onClear?: () => void }) => (
+  ModelSelect: ({ allowClear, onClear }: { allowClear?: boolean; onClear?: () => void }) => (
     <div>
       Model Select
       {allowClear && (

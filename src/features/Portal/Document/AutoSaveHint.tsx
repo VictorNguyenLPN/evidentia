@@ -14,4 +14,4 @@ const AutoSaveHint = memo(() => {
   return <SharedAutoSaveHint documentId={documentId} />;
 });
 
-export default AutoSaveHint;
+export { AutoSaveHint };

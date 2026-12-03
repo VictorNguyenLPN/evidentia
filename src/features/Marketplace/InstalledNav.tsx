@@ -6,11 +6,11 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 
-import ConnectedAppNav from './Apps/ConnectedAppNav';
+import { ConnectedAppNav } from './Apps/ConnectedAppNav';
 import { getMarketplaceSubPath, MARKETPLACE_CONNECTED_APPS_PATH } from './paths';
 
 const styles = stylex.create({
@@ -51,4 +51,4 @@ const InstalledNav = memo(() => {
 
 InstalledNav.displayName = 'MarketplaceInstalledNav';
 
-export default InstalledNav;
+export { InstalledNav };

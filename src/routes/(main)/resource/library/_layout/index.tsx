@@ -1,1 +1,1 @@
-export { default } from '@/features/ResourceLibrary/Layout';
+export { LibraryLayout as default } from '@/features/ResourceLibrary/Layout';

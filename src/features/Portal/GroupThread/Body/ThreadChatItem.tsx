@@ -23,4 +23,4 @@ const ThreadChatItem = memo<ThreadChatItemProps>(({ id, index }) => {
   );
 });
 
-export default ThreadChatItem;
+export { ThreadChatItem };

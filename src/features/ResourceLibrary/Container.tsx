@@ -20,4 +20,4 @@ const Container: FC<PropsWithChildren> = ({ children }) => {
   );
 };
 
-export default Container;
+export { Container };

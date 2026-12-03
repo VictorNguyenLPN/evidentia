@@ -92,4 +92,4 @@ const SwitcherRow = memo<SwitcherRowProps>(({ active, item, kind, onSelect, priv
 
 SwitcherRow.displayName = 'SwitcherRow';
 
-export default SwitcherRow;
+export { SwitcherRow };

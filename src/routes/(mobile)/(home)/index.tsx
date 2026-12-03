@@ -1,1 +1,1 @@
-export { default } from '@/features/MobileHome';
+export { Home as default } from '@/features/MobileHome';

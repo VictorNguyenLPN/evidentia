@@ -45,4 +45,4 @@ const HierarchyNodeMenuButton = memo<HierarchyNodeMenuButtonProps>(({ menuItems 
 
 HierarchyNodeMenuButton.displayName = 'HierarchyNodeMenuButton';
 
-export default HierarchyNodeMenuButton;
+export { HierarchyNodeMenuButton };

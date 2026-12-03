@@ -66,4 +66,4 @@ const ListViewSelectAllHint = ({
   );
 };
 
-export default ListViewSelectAllHint;
+export { ListViewSelectAllHint };

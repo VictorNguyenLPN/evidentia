@@ -92,4 +92,4 @@ const AgentSelect = memo<AgentSelectProps>(
 
 AgentSelect.displayName = 'MessengerAgentSelect';
 
-export default AgentSelect;
+export { AgentSelect };

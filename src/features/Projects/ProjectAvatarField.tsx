@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { EmojiPicker } from '@/components/EmojiPicker';
 
 import { isLocalAvatarPreview } from './pickedAvatar';
-import ProjectAvatar from './ProjectAvatar';
+import { ProjectAvatar } from './ProjectAvatar';
 import { useAvatarFileDrop } from './useAvatarFileDrop';
 import { useProjectAvatarUpload } from './useProjectAvatarUpload';
 
@@ -148,4 +148,4 @@ const ProjectAvatarField = memo<ProjectAvatarFieldProps>(
 
 ProjectAvatarField.displayName = 'ProjectAvatarField';
 
-export default ProjectAvatarField;
+export { ProjectAvatarField };

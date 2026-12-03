@@ -23,7 +23,7 @@ import {
 
 import { AgentGrid, agentGridStyles, AgentSection } from '../Agents/AgentSection';
 import { AgentGridSkeleton, AgentSectionSkeleton, FeaturedSkeleton } from '../Agents/AgentSkeleton';
-import FeaturedAgentCard from '../Agents/FeaturedAgentCard';
+import { FeaturedAgentCard } from '../Agents/FeaturedAgentCard';
 import {
   AGENT_PREVIEW_COUNT,
   fromCommunity,
@@ -35,7 +35,7 @@ import {
 } from '../Agents/marketAgentCatalog';
 import { MARKETPLACE_AGENT_PATH } from '../paths';
 import { useSeenOnce } from './CatalogSection';
-import DiscoverCatalogHeader from './DiscoverCatalogHeader';
+import { DiscoverCatalogHeader } from './DiscoverCatalogHeader';
 import {
   buildCatalogListUrl,
   CATALOG_LIST_PAGE_SIZE,

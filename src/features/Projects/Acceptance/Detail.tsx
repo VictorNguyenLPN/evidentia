@@ -11,7 +11,7 @@ import {
   useAcceptanceRouteBase,
 } from '@/features/Acceptance';
 import { TopicPanel } from '@/features/Acceptance/Viewer/Conversation/TopicPanel';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
 /** `project/:projectId/acceptance/:acceptanceId` — one acceptance, back to the project's list. */
@@ -49,4 +49,4 @@ const ProjectAcceptanceDetail = () => {
   );
 };
 
-export default ProjectAcceptanceDetail;
+export { ProjectAcceptanceDetail };

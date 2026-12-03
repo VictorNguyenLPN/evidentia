@@ -255,4 +255,4 @@ const BlockCommentMarker = memo<{ hostRef: React.RefObject<HTMLElement | null> }
 
 BlockCommentMarker.displayName = 'DocumentCommentBlockMarker';
 
-export default BlockCommentMarker;
+export { BlockCommentMarker };

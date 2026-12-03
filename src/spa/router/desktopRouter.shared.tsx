@@ -27,7 +27,7 @@ import {
   groupRouteMeta,
 } from '@/features/GroupChat/routeMeta';
 import { pageRouteMeta } from '@/features/Pages/routeMeta';
-import ResourceCategorySkeleton from '@/features/ResourceHome/Skeleton';
+import { ResourceCategorySkeleton } from '@/features/ResourceHome/Skeleton';
 import {
   createSettingsRouteMeta,
   providerDetailRouteMeta,

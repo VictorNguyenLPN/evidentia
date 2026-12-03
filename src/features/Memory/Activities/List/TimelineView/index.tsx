@@ -7,7 +7,7 @@ import { TimelineView as GenericTimelineView } from '@/features/Memory/TimeLineV
 import { PeriodHeader, TimelineItemWrapper } from '@/features/Memory/TimeLineView/PeriodGroup';
 import { useUserMemoryStore } from '@/store/userMemory';
 
-import ActivityCard from './ActivityCard';
+import { ActivityCard } from './ActivityCard';
 
 interface ActivityTimelineViewProps {
   activities: ActivityListItem[];
@@ -42,4 +42,4 @@ const ActivityTimelineView = memo<ActivityTimelineViewProps>(
   },
 );
 
-export default ActivityTimelineView;
+export { ActivityTimelineView };

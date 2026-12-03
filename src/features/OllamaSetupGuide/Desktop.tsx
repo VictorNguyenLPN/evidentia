@@ -30,4 +30,4 @@ const OllamaDesktopSetupGuide = memo(() => {
   );
 });
 
-export default OllamaDesktopSetupGuide;
+export { OllamaDesktopSetupGuide };

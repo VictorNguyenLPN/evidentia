@@ -53,4 +53,4 @@ const ProjectCreator = memo<ProjectCreatorProps>(({ createdAt, userId }) => {
 
 ProjectCreator.displayName = 'ProjectCreator';
 
-export default ProjectCreator;
+export { ProjectCreator };

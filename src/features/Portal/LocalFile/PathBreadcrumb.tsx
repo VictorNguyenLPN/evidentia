@@ -226,4 +226,4 @@ const PathBreadcrumb = memo<PathBreadcrumbProps>(({ deviceId, path, rootPath }) 
 
 PathBreadcrumb.displayName = 'PathBreadcrumb';
 
-export default PathBreadcrumb;
+export { PathBreadcrumb };

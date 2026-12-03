@@ -22,4 +22,4 @@ const Wrapper = memo<PropsWithChildren>(({ children }) => {
 
 Wrapper.displayName = 'GoalNodePortalWrapper';
 
-export default Wrapper;
+export { Wrapper };

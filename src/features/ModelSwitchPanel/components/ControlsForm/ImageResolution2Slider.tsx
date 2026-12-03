@@ -13,4 +13,4 @@ const ImageResolution2Slider = createLevelSliderComponent<ImageResolution2>({
   style: { minWidth: 190 },
 });
 
-export default ImageResolution2Slider;
+export { ImageResolution2Slider };

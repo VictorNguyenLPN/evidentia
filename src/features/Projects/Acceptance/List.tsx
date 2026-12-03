@@ -4,7 +4,7 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
 import { AcceptanceListPanel, useAcceptanceProjectActionItems } from '@/features/Acceptance';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 import { useCurrentProjectDetail } from '@/store/project';
 
@@ -49,4 +49,4 @@ const ProjectAcceptanceList = () => {
   );
 };
 
-export default ProjectAcceptanceList;
+export { ProjectAcceptanceList };

@@ -2,12 +2,12 @@
 
 import { memo } from 'react';
 
-import DetailPanel from '@/features/Memory/DetailPanel';
+import { DetailPanel } from '@/features/Memory/DetailPanel';
 import { useQueryState } from '@/hooks/useQueryParam';
 import { useHeaderActionSize } from '@/styles/density';
 
-import ActivityDetail from './ActivityDetail';
-import ActivityDropdown from './ActivityDropdown';
+import { ActivityDetail } from './ActivityDetail';
+import { ActivityDropdown } from './ActivityDropdown';
 
 const ActivityRightPanel = memo(() => {
   const [activityId] = useQueryState('activityId', { clearOnDefault: true });
@@ -26,4 +26,4 @@ const ActivityRightPanel = memo(() => {
   );
 });
 
-export default ActivityRightPanel;
+export { ActivityRightPanel };

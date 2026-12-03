@@ -12,7 +12,7 @@ import { VList } from 'virtua';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { AsyncError } from '@/components/AsyncError';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { TransferRequestItem } from '@/features/ResourceTransferRequest';
 import type { PendingTransferRequest } from '@/services/resourceTransferRequest';
 import { useHomeStore } from '@/store/home';

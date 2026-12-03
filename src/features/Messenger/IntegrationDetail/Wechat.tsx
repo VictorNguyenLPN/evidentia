@@ -381,4 +381,4 @@ const WechatDetail = memo<WechatDetailProps>(({ access, name, onBack }) => {
 
 WechatDetail.displayName = 'MessengerWechatDetail';
 
-export default WechatDetail;
+export { WechatDetail };

@@ -139,4 +139,4 @@ const SlackDetail = memo<SlackDetailProps>(({ appId, botUsername, name, onBack }
 
 SlackDetail.displayName = 'MessengerSlackDetail';
 
-export default SlackDetail;
+export { SlackDetail };

@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { K_OPTIONS, type LobeBenchProtocol } from '@/features/LobeBench/lobeBench';
-import ModelSelect from '@/features/ModelSelect';
+import { ModelSelect } from '@/features/ModelSelect';
 
 export interface BenchmarkStandard {
   judge?: { model: string; provider: string };

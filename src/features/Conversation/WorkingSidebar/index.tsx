@@ -41,8 +41,8 @@ import {
 } from '@/features/AgentSidebar/Topic/List/Item/metaCardData';
 import { useRepoType } from '@/features/ChatInput/ControlBar/useRepoType';
 import { getPortalViewWidth } from '@/features/Portal/portalWidth';
-import TopicCommentsSidebar from '@/features/Portal/TopicComments/Sidebar';
-import RightPanel from '@/features/RightPanel';
+import { TopicCommentsSidebar } from '@/features/Portal/TopicComments/Sidebar';
+import { RightPanel } from '@/features/RightPanel';
 import TopicPullRequestProbes from '@/features/TopicPullRequests/TopicPullRequestProbes';
 import { useDeferredMount } from '@/hooks/useDeferredMount';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';

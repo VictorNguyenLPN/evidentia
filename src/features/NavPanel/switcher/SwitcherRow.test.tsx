@@ -4,7 +4,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import SwitcherRow from './SwitcherRow';
+import { SwitcherRow } from './SwitcherRow';
 
 describe('SwitcherRow', () => {
   it('renders the given avatar image', () => {

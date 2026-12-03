@@ -6,7 +6,7 @@ import { AGENT_SHARE_ALLOWED_PROVIDERS } from '@/business/agent-share';
 import { useBusinessModelListGuard } from '@/business/client/hooks/useBusinessModelListGuard';
 import { useAgentShareSupported } from '@/business/client/useAgentShareSupported';
 import { SkeletonBar } from '@/components/Skeleton';
-import ModelSwitchPanel from '@/features/ModelSwitchPanel';
+import { ModelSwitchPanel } from '@/features/ModelSwitchPanel';
 import { resolveModelDisabledReason } from '@/features/ModelSwitchPanel/utils';
 import { useEnabledChatModels } from '@/hooks/useEnabledChatModels';
 import { useAgentStore } from '@/store/agent';

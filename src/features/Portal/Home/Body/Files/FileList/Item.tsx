@@ -48,4 +48,4 @@ const FileItem = memo<ChatFileItem>(({ name, fileType, size, id }) => {
   );
 });
 
-export default FileItem;
+export { FileItem };

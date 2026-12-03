@@ -44,4 +44,4 @@ const AccessLevelTag = memo<AccessLevelTagProps>(({ resourceId, resourceType }) 
 
 AccessLevelTag.displayName = 'AccessLevelTag';
 
-export default AccessLevelTag;
+export { AccessLevelTag };

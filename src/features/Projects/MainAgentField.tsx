@@ -80,4 +80,4 @@ const MainAgentField = memo<MainAgentFieldProps>(({ agentId, disabled, onChange 
 
 MainAgentField.displayName = 'MainAgentField';
 
-export default MainAgentField;
+export { MainAgentField };

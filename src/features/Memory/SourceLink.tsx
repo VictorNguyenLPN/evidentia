@@ -39,4 +39,4 @@ const SourceLink = memo<{ source?: MemorySource | null }>(({ source }) => {
   );
 });
 
-export default SourceLink;
+export { SourceLink };

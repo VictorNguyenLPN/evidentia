@@ -96,4 +96,4 @@ const ImportOptions = memo<ImportOptionsProps>(
 
 ImportOptions.displayName = 'LinearImportOptions';
 
-export default ImportOptions;
+export { ImportOptions };

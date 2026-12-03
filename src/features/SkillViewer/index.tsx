@@ -16,7 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { ContentViewer } from '@/features/AgentSkillDetail/ContentViewer';
 import { EditorCanvas } from '@/features/EditorCanvas';
 import { FileTree } from '@/features/FileTree';
-import SkillFrontmatterCard from '@/features/Portal/Document/SkillFrontmatterCard';
+import { SkillFrontmatterCard } from '@/features/Portal/Document/SkillFrontmatterCard';
 import { densityTokens } from '@/styles/density.stylex';
 import { parseSkillMarkdownFrontmatter } from '@/utils/skillMarkdown';
 

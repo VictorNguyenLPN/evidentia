@@ -4,11 +4,11 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { Outlet } from 'react-router';
 
-import ProjectDisabled from '@/features/Projects/ProjectDisabled';
+import { ProjectDisabled } from '@/features/Projects/ProjectDisabled';
 import { useUserStore } from '@/store/user';
 import { labPreferSelectors } from '@/store/user/selectors';
 
-import ProjectSidebar from './Sidebar';
+import { ProjectSidebar } from './Sidebar';
 
 const ProjectLayout = memo(() => {
   const enabled = useUserStore(labPreferSelectors.enableProjects);
@@ -27,4 +27,4 @@ const ProjectLayout = memo(() => {
 
 ProjectLayout.displayName = 'ProjectLayout';
 
-export default ProjectLayout;
+export { ProjectLayout };

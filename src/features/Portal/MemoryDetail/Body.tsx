@@ -4,11 +4,11 @@ import { LayersEnum } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import ActivityDetail from '@/features/Memory/Activities/ActivityDetail';
-import ContextDetail from '@/features/Memory/Contexts/ContextDetail';
-import DetailNotFound from '@/features/Memory/DetailNotFound';
-import IdentityDetail from '@/features/Memory/Identities/IdentityDetail';
-import PreferenceDetail from '@/features/Memory/Preferences/PreferenceDetail';
+import { ActivityDetail } from '@/features/Memory/Activities/ActivityDetail';
+import { ContextDetail } from '@/features/Memory/Contexts/ContextDetail';
+import { DetailNotFound } from '@/features/Memory/DetailNotFound';
+import { IdentityDetail } from '@/features/Memory/Identities/IdentityDetail';
+import { PreferenceDetail } from '@/features/Memory/Preferences/PreferenceDetail';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 
@@ -51,4 +51,4 @@ const Body = memo(() => {
 
 Body.displayName = 'MemoryDetailBody';
 
-export default Body;
+export { Body };

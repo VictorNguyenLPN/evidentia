@@ -18,10 +18,10 @@ import type { ProjectDetail } from '@/store/project';
 import { densityTokens } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
 
-import ImportTrigger from '../LinearSync/ImportTrigger';
+import { ImportTrigger } from '../LinearSync/ImportTrigger';
 import type { ProjectComposerMode } from '../Workspace/useProjectComposer';
-import BasicRow from './BasicRow';
-import ConnectTile from './ConnectTile';
+import { BasicRow } from './BasicRow';
+import { ConnectTile } from './ConnectTile';
 import { getOnboardingCardVisible, type OnboardingConnection } from './steps';
 import { useOnboardingActions, useOnboardingCardAllowed } from './useOnboardingActions';
 import { useOnboardingChecklist } from './useOnboardingChecklist';
@@ -195,4 +195,4 @@ const ProjectOnboardingCard = (props: ProjectOnboardingCardProps) => {
   return <OnboardingChecklistCard {...props} />;
 };
 
-export default ProjectOnboardingCard;
+export { ProjectOnboardingCard };

@@ -4,7 +4,7 @@ import { type PropsWithChildren } from 'react';
 
 import { AgentList as List } from '@/features/HomeSidebar/Body/Agent/List';
 import { AgentModalProvider } from '@/features/HomeSidebar/Body/Agent/ModalProvider';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useCloseOnNavigate } from '@/hooks/useCloseOnNavigate';
 

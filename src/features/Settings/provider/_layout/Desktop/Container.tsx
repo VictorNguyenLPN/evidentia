@@ -4,7 +4,7 @@ import { Flexbox } from '@lobehub/ui';
 import { type FC, type PropsWithChildren, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import SettingContainer from '@/features/Setting/SettingContainer';
 
 const Container: FC<PropsWithChildren> = ({ children }) => {

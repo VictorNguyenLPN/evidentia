@@ -56,7 +56,7 @@ vi.mock('@/store/chat/selectors', () => ({
 
 describe('image tool hosts', () => {
   it('resource detail panel mounts the editing tools on the real file id', async () => {
-    const { default: FilePreview } =
+    const { FilePreview } =
       await import('@/features/ResourceManager/components/Explorer/FileDetailPanel/FilePreview');
     viewerProps.length = 0;
     render(<FilePreview file={file} />);
@@ -66,7 +66,7 @@ describe('image tool hosts', () => {
   });
 
   it('full-screen resource editor mounts the tools and forwards close', async () => {
-    const { default: FileContent } =
+    const { FilePreviewer: FileContent } =
       await import('@/features/ResourceManager/components/Editor/FileContent');
     const onClose = vi.fn();
     viewerProps.length = 0;
@@ -77,7 +77,7 @@ describe('image tool hosts', () => {
   });
 
   it('conversation portal file preview mounts the tools', async () => {
-    const { default: PortalFilePreview } = await import('@/features/Portal/FilePreview/Body');
+    const { FilePreview: PortalFilePreview } = await import('@/features/Portal/FilePreview/Body');
     viewerProps.length = 0;
     render(<PortalFilePreview />);
 

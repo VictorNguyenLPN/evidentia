@@ -2,7 +2,7 @@
 
 import { Center } from '@lobehub/ui';
 
-import MessengerVerifyPage from '.';
+import { MessengerVerifyPage } from '.';
 
 const MessengerVerifyStandalonePage = () => (
   <Center padding={16} style={{ minHeight: '100dvh' }} width={'100%'}>
@@ -10,4 +10,4 @@ const MessengerVerifyStandalonePage = () => (
   </Center>
 );
 
-export default MessengerVerifyStandalonePage;
+export { MessengerVerifyStandalonePage };

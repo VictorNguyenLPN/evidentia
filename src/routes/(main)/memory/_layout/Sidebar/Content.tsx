@@ -1,4 +1,4 @@
-import SideBarLayout from '@/features/NavPanel/SideBarLayout';
+import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
 
 import Header from './Header';
 

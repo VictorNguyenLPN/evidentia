@@ -2,7 +2,9 @@ import { createModal } from '@lobehub/ui';
 import { lazy, Suspense } from 'react';
 import { Trans } from 'react-i18next';
 
-const CreateFromGithubContent = lazy(() => import('./Content'));
+const CreateFromGithubContent = lazy(() =>
+  import('./Content').then((m) => ({ default: m.CreateFromGithubContent })),
+);
 
 export const openCreateProjectFromGithubModal = () =>
   createModal({

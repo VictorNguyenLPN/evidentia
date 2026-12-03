@@ -38,7 +38,9 @@ import { goalsRouteMeta } from '@/features/AgentGoals/routeMeta';
 import { tasksRouteMeta } from '@/features/AgentTasks/routeMeta';
 import { NoRouteSkeleton, routeMeta } from '@/spa/router/routeMeta';
 
-const AgentDynamicMeta = lazy(() => import('@/features/RouteMeta/AgentDynamicMeta'));
+const AgentDynamicMeta = lazy(() =>
+  import('@/features/RouteMeta/AgentDynamicMeta').then((m) => ({ default: m.AgentDynamicMeta })),
+);
 const TopicsDynamicMeta = lazy(() =>
   import('@/features/RouteMeta/AgentDynamicMeta').then((module) => ({
     default: module.TopicsDynamicMeta,

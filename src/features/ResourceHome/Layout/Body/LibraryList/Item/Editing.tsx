@@ -79,4 +79,4 @@ const Editing = memo<EditingProps>(({ id, name, toggleEditing }) => {
   );
 });
 
-export default Editing;
+export { Editing };

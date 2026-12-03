@@ -170,4 +170,4 @@ const ProjectAgentSelect = memo<ProjectAgentSelectProps>(
 
 ProjectAgentSelect.displayName = 'ProjectAgentSelect';
 
-export default ProjectAgentSelect;
+export { ProjectAgentSelect };

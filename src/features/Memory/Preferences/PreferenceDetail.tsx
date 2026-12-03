@@ -6,14 +6,14 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
-import CateTag from '@/features/Memory/CateTag';
-import DetailLoading from '@/features/Memory/DetailLoading';
-import DetailNotFound from '@/features/Memory/DetailNotFound';
-import HashTags from '@/features/Memory/HashTags';
-import HighlightedContent from '@/features/Memory/HighlightedContent';
-import ProgressIcon from '@/features/Memory/ProgressIcon';
-import SourceLink from '@/features/Memory/SourceLink';
-import Time from '@/features/Memory/Time';
+import { CateTag } from '@/features/Memory/CateTag';
+import { DetailLoading } from '@/features/Memory/DetailLoading';
+import { DetailNotFound } from '@/features/Memory/DetailNotFound';
+import { HashTags } from '@/features/Memory/HashTags';
+import { HighlightedContent } from '@/features/Memory/HighlightedContent';
+import { ProgressIcon } from '@/features/Memory/ProgressIcon';
+import { SourceLink } from '@/features/Memory/SourceLink';
+import { Time } from '@/features/Memory/Time';
 import { useUserMemoryStore } from '@/store/userMemory';
 import { LayersEnum } from '@/types/userMemory';
 
@@ -106,4 +106,4 @@ const PreferenceDetail = memo<PreferenceDetailProps>(({ id: preferenceId }) => {
 
 PreferenceDetail.displayName = 'PreferenceDetail';
 
-export default PreferenceDetail;
+export { PreferenceDetail };

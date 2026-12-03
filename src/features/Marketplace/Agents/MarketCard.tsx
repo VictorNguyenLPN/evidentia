@@ -31,4 +31,4 @@ const MarketCard = memo<{
 
 MarketCard.displayName = 'MarketplaceAgentCard';
 
-export default MarketCard;
+export { MarketCard };

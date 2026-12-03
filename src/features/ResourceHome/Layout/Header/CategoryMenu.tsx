@@ -16,7 +16,7 @@ import { Link } from 'react-router';
 import { useBusinessResourceCategories } from '@/business/client/features/ResourceCategories';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
@@ -112,4 +112,4 @@ const CategoryMenu = memo(() => {
 
 CategoryMenu.displayName = 'CategoryMenu';
 
-export default CategoryMenu;
+export { CategoryMenu };

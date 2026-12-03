@@ -58,4 +58,4 @@ const LibraryTags = memo<LibraryTagsProps>(({ knowledgeBaseIds }) => {
 
 LibraryTags.displayName = 'LibraryTags';
 
-export default LibraryTags;
+export { LibraryTags };

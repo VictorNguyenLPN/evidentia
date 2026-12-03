@@ -15,13 +15,13 @@ import {
 import { useFetchResources, useResourceStore } from '@/store/file/slices/resource/hooks';
 
 import { KnowledgeBaseListProvider } from '../KnowledgeBaseListProvider';
-import EmptyPlaceholder from './EmptyPlaceholder';
-import FileDetailPanel from './FileDetailPanel';
-import Header from './Header';
+import { EmptyPlaceholder } from './EmptyPlaceholder';
+import { FileDetailPanel } from './FileDetailPanel';
+import { Header } from './Header';
 import { useResetSelectionOnQueryChange } from './hooks/useResetSelectionOnQueryChange';
-import ListView from './ListView';
-import MasonryView from './MasonryView';
-import SearchResultsOverlay from './SearchResultsOverlay';
+import { ListView } from './ListView';
+import { MasonryView } from './MasonryView';
+import { SearchResultsOverlay } from './SearchResultsOverlay';
 import { useCheckTaskStatus } from './useCheckTaskStatus';
 
 /**
@@ -186,4 +186,4 @@ const ResourceExplorer = memo<ResourceExplorerProps>(({ hero }) => {
 
 ResourceExplorer.displayName = 'ResourceExplorer';
 
-export default ResourceExplorer;
+export { ResourceExplorer };

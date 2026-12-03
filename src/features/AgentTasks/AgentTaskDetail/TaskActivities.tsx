@@ -23,7 +23,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { Avatar } from '@/components/Avatar';
 import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 import type { BriefItem } from '@/features/DailyBrief/types';
-import MemberProfilePopup from '@/features/MemberProfileCard/MemberProfilePopup';
+import { MemberProfilePopup } from '@/features/MemberProfileCard/MemberProfilePopup';
 import { useActivityTime } from '@/hooks/useActivityTime';
 import { useTaskStore } from '@/store/task';
 import { taskActivitySelectors, taskDetailSelectors } from '@/store/task/selectors';

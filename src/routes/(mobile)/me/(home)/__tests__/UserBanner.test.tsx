@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import UserBanner from '@/features/MobileMe/Home/UserBanner';
+import { UserBanner } from '@/features/MobileMe/Home/UserBanner';
 import { useUserStore } from '@/store/user';
 
 // Mock dependencies

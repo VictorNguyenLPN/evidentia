@@ -7,7 +7,7 @@ import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup
 import type { AgentProfilePreview } from '@/features/AgentProfileCard/useAgentProfileDetail';
 import { useIsMobile } from '@/hooks/useIsMobile';
 
-import MemberProfilePopup from './MemberProfilePopup';
+import { MemberProfilePopup } from './MemberProfilePopup';
 import { isAgentMention } from './mentionTarget';
 
 interface MentionProfileTriggerProps {
@@ -52,4 +52,4 @@ const MentionProfileTrigger = memo<MentionProfileTriggerProps>(({ agent, childre
 
 MentionProfileTrigger.displayName = 'MentionProfileTrigger';
 
-export default MentionProfileTrigger;
+export { MentionProfileTrigger };

@@ -51,4 +51,4 @@ const PageExplorer = memo<PageExplorerProps>(({ pageId, header, fullWidthHeader,
   );
 });
 
-export default PageExplorer;
+export { PageExplorer };

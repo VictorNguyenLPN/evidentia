@@ -7,12 +7,12 @@ import type { VirtuosoHandle } from 'react-virtuoso';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import type { ResourceQueryParams } from '@/types/resource';
 
-import ListViewDropZone from './ListViewDropZone';
-import ListViewHeader from './ListViewHeader';
-import ListViewSkeleton from './Skeleton';
+import { ListViewDropZone } from './ListViewDropZone';
+import { ListViewHeader } from './ListViewHeader';
+import { ListViewSkeleton } from './Skeleton';
 import { styles } from './style';
 import { useExplorerListData } from './useExplorerListData';
-import VirtualizedFileList from './VirtualizedFileList';
+import { VirtualizedFileList } from './VirtualizedFileList';
 
 interface ListViewProps {
   isLoading?: boolean;
@@ -58,4 +58,4 @@ const ListView = ({ isLoading, isValidating, queryParams }: ListViewProps) => {
   );
 };
 
-export default ListView;
+export { ListView };

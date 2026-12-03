@@ -35,4 +35,4 @@ const ProgressIcon = memo<ProgressIconProps>(({ showInfo, format, percent, ...re
   return <Tooltip title={format?.(percent)}>{content}</Tooltip>;
 });
 
-export default ProgressIcon;
+export { ProgressIcon };

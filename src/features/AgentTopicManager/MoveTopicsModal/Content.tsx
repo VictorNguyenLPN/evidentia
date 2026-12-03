@@ -19,8 +19,8 @@ import { useTranslation } from 'react-i18next';
 
 import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
-import AgentItem from '@/features/PageEditor/Copilot/AgentSelector/AgentItem';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { AgentItem } from '@/features/PageEditor/Copilot/AgentSelector/AgentItem';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { useAgentStore } from '@/store/agent';

@@ -4,13 +4,13 @@ import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FavoriteButton } from '@/features/Favorites';
-import SideBarHeaderLayout from '@/features/NavPanel/SideBarHeaderLayout';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import {
   SidebarHeaderSelectPopover,
   SidebarHeaderSelectTrigger,
 } from '@/features/NavPanel/SidebarHeaderSelect';
 import type { SwitcherItem } from '@/features/NavPanel/switcher/switcherItems';
-import SwitcherMenu from '@/features/NavPanel/switcher/SwitcherMenu';
+import { SwitcherMenu } from '@/features/NavPanel/switcher/SwitcherMenu';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import type { ProjectListItem } from '@/store/project';
 import { useLoadedProjectList, useProjectStore } from '@/store/project';
@@ -80,4 +80,4 @@ const ProjectHeader = memo<ProjectHeaderProps>(({ project }) => {
 
 ProjectHeader.displayName = 'ProjectHeader';
 
-export default ProjectHeader;
+export { ProjectHeader };

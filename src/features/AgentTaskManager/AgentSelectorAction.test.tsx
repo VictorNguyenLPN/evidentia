@@ -76,11 +76,11 @@ vi.mock('@/features/Conversation', () => ({
 }));
 
 vi.mock('@/features/NavPanel/components/SkeletonList', () => ({
-  default: () => <div data-testid="skeleton" />,
+  SkeletonList: () => <div data-testid="skeleton" />,
 }));
 
 vi.mock('@/features/PageEditor/Copilot/AgentSelector/AgentItem', () => ({
-  default: ({
+  AgentItem: ({
     agentId,
     agentTitle,
     onAgentChange,

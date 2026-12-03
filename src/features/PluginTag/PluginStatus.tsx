@@ -94,4 +94,4 @@ const PluginStatus = memo<PluginStatusProps>(({ title, id, deprecated }) => {
   );
 });
 
-export default PluginStatus;
+export { PluginStatus };

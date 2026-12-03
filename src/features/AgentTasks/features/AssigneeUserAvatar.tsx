@@ -3,7 +3,7 @@ import { CircleUser } from 'lucide-react';
 import { memo } from 'react';
 
 import { UserAvatar } from '@/components/UserAvatar';
-import MemberProfilePopup from '@/features/MemberProfileCard/MemberProfilePopup';
+import { MemberProfilePopup } from '@/features/MemberProfileCard/MemberProfilePopup';
 
 import { useUserDisplayMeta } from '../shared/useUserDisplayMeta';
 

@@ -31,8 +31,8 @@ import {
 import { AspectRatioSelect } from '@/features/Generation/Image/ConfigPanel';
 import { SizeSelect as Select } from '@/features/Generation/Image/ConfigPanel/components/Select';
 import { VideoModelItem } from '@/features/Generation/Video/ConfigPanel/components/ModelSelect/VideoModelItem';
-import ModelSwitchPanel from '@/features/ModelSwitchPanel';
-import PromptTransformAction from '@/features/PromptTransform/PromptTransformAction';
+import { ModelSwitchPanel } from '@/features/ModelSwitchPanel';
+import { PromptTransformAction } from '@/features/PromptTransform/PromptTransformAction';
 import { useFetchAiVideoConfig } from '@/hooks/useFetchAiVideoConfig';
 import { useIsDark } from '@/hooks/useIsDark';
 import { usePermission } from '@/hooks/usePermission';

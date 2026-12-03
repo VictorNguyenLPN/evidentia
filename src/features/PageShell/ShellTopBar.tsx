@@ -147,4 +147,4 @@ const ShellTopBar = ({ actions, onBack, scope, title, titleExtra }: ShellTopBarP
   );
 };
 
-export default ShellTopBar;
+export { ShellTopBar };

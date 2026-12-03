@@ -1,1 +1,1 @@
-export { default } from '@/features/Projects/Acceptance/List';
+export { ProjectAcceptanceList as default } from '@/features/Projects/Acceptance/List';

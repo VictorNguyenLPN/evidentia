@@ -5,10 +5,10 @@ import { memo, useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
-import ClassicOnboardingPage from '@/features/Onboarding/Classic';
-import OnboardingContainer from '@/features/Onboarding/Layout';
-import ResponseLanguageStep from '@/features/Onboarding/steps/ResponseLanguageStep';
-import TelemetryStep from '@/features/Onboarding/steps/TelemetryStep';
+import { ClassicOnboardingPage } from '@/features/Onboarding/Classic';
+import { OnBoardingContainer as OnboardingContainer } from '@/features/Onboarding/Layout';
+import { ResponseLanguageStep } from '@/features/Onboarding/steps/ResponseLanguageStep';
+import { TelemetryStep } from '@/features/Onboarding/steps/TelemetryStep';
 import { useOnboardingAgentTemplates } from '@/hooks/useOnboardingAgentTemplates';
 import { useSingleton } from '@/hooks/useSingleton';
 import {
@@ -94,4 +94,4 @@ const OnboardingPage = memo(() => {
 
 OnboardingPage.displayName = 'OnboardingPage';
 
-export default OnboardingPage;
+export { OnboardingPage };

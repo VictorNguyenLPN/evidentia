@@ -1,6 +1,6 @@
 import { type PortalImpl } from '../types';
-import Body from './Body';
-import Title from './Title';
+import { ArtifactsUI as Body } from './Body';
+import { Title } from './Title';
 
 export const Artifacts: PortalImpl = {
   Body,

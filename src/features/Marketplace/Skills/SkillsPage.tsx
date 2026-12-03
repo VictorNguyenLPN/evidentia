@@ -16,11 +16,11 @@ import { agentSkillsSelectors } from '@/store/tool/selectors';
 import { SkillCategory, SkillSorts } from '@/types/discover';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import DiscoverCatalogHeader from '../Catalog/DiscoverCatalogHeader';
+import { DiscoverCatalogHeader } from '../Catalog/DiscoverCatalogHeader';
 import { catalogStyles } from '../Catalog/style';
-import BackLink from './BackLink';
+import { BackLink } from './BackLink';
 import { CustomSkills, useCustomSkills } from './CustomSkills';
-import GithubImportPage from './github/GithubImportPage';
+import { GithubImportPage } from './github/GithubImportPage';
 import { GithubAddressRow } from './github/GithubRows';
 import {
   GithubSearchResults,
@@ -29,9 +29,9 @@ import {
 } from './github/GithubSkillGroups';
 import { parseGithubSource } from './github/githubSource';
 import { RowGridSkeleton, SectionSkeleton } from './MarketSkeleton';
-import SkillRow, { type SkillSummary } from './SkillRow';
+import { SkillRow, type SkillSummary } from './SkillRow';
 import { useSkillsNav } from './useSkillsNav';
-import VirtualGrid, { MarketScrollProvider } from './VirtualGrid';
+import { MarketScrollProvider, VirtualGridComponent as VirtualGrid } from './VirtualGrid';
 
 /** Rows a group previews before its "all" arrow. */
 const PREVIEW_COUNT = 6;
@@ -430,4 +430,4 @@ const SkillsPage = memo(() => {
 
 SkillsPage.displayName = 'MarketSkillsPage';
 
-export default SkillsPage;
+export { SkillsPage };

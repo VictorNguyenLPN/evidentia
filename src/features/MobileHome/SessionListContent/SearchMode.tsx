@@ -3,7 +3,7 @@ import { memo } from 'react';
 import { useHomeStore } from '@/store/home';
 
 import { useAgentSearch } from '../Layout/AgentSearchContext';
-import SkeletonList from '../SkeletonList';
+import { SkeletonList } from '../SkeletonList';
 import { AgentSearchList } from './AgentSearchList';
 
 const SearchMode = memo(() => {
@@ -17,4 +17,4 @@ const SearchMode = memo(() => {
 
 SearchMode.displayName = 'SessionSearchMode';
 
-export default SearchMode;
+export { SearchMode };

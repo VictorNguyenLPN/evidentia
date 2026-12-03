@@ -2,7 +2,7 @@
 
 import { memo, useCallback } from 'react';
 
-import PromptTransformAction from '@/features/PromptTransform/PromptTransformAction';
+import { PromptTransformAction } from '@/features/PromptTransform/PromptTransformAction';
 
 import { useChatInputStore } from '../../store';
 import { ChatInputAction } from '../components/ChatInputAction';

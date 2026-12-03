@@ -3,9 +3,9 @@
 import { type FC } from 'react';
 import { Outlet } from 'react-router';
 
-import MobilePageLayout from '@/features/MobileShell/PageLayout';
+import { MobilePageLayout } from '@/features/MobileShell/PageLayout';
 
-import DataSync from './PageLayout/DataSync';
+import { DataSync } from './PageLayout/DataSync';
 
 /**
  * Mobile `/page/*`: `DataSync` hands the page store its router `navigate`, which
@@ -21,4 +21,4 @@ const MobilePagesLayout: FC = () => (
   </>
 );
 
-export default MobilePagesLayout;
+export { MobilePagesLayout };

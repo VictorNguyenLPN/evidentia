@@ -35,10 +35,10 @@ import { Title } from '@/features/Community/Title';
 import { markdownToTxt } from '@/utils/markdownToTxt';
 
 import { InstallationIcon } from '../../../components/MCPDepsIcon';
-import CollapseDesc from '../CollapseDesc';
-import CollapseLayout from '../CollapseLayout';
+import { CollapseDesc } from '../CollapseDesc';
+import { CollapseLayout } from '../CollapseLayout';
 import { useDetailContext } from '../DetailProvider';
-import Platform from './Platform';
+import { Platform } from './Platform';
 
 const styles = createStaticStyles(({ css }) => {
   return {
@@ -333,4 +333,4 @@ const Deployment = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default Deployment;
+export { Deployment };

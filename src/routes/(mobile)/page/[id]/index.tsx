@@ -7,8 +7,8 @@ import { createStoreUpdater } from 'zustand-utils';
 
 import { delayed } from '@/components/Skeleton/Delayed';
 import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
-import PageExplorer from '@/features/PageExplorer';
-import MobilePageHeader from '@/features/Pages/MobilePageHeader';
+import { PageExplorer } from '@/features/PageExplorer';
+import { MobilePageHeader } from '@/features/Pages/MobilePageHeader';
 import { pageActions, usePageStore } from '@/store/page';
 import { getIdFromIdentifier } from '@/utils/identifier';
 

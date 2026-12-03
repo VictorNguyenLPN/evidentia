@@ -8,7 +8,7 @@ import { AGENT_PROFILE_TABS_CENTER_STYLE } from '@/features/AgentProfileTabs';
 import { AreaSwitch } from '@/features/LobeBench/AreaSwitch';
 import { Sidebar } from '@/features/LobeBench/Layout/Sidebar';
 import { useNarrowBenchNavigation } from '@/features/LobeBench/useNarrowBenchNavigation';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { styles } from '@/routes/(main)/eval/_layout/style';
 
 const LobeBenchLayout: FC = () => {

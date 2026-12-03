@@ -3,7 +3,7 @@
 import { Flexbox, Text } from '@lobehub/ui';
 import type { ReactNode } from 'react';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import SettingContainer from '@/features/Setting/SettingContainer';
 import { getSettingsContainerMaxWidth } from '@/features/Settings/features/ownFrameTabs';
 import { SettingsPageActionsRow } from '@/features/Settings/features/SettingsPageActions';

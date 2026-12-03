@@ -67,4 +67,4 @@ const AppRowMenu = memo<{ app: MarketplaceApp; label: string; onOpenDetail: () =
 
 AppRowMenu.displayName = 'MarketplaceAppRowMenu';
 
-export default AppRowMenu;
+export { AppRowMenu };

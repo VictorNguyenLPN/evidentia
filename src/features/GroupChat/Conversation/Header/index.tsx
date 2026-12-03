@@ -4,7 +4,7 @@ import { cssVar, Flexbox } from '@lobehub/ui';
 import { memo, Suspense } from 'react';
 
 import { AgentMigrationBadge } from '@/features/AgentTransferMigration';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import WideScreenButton from '@/features/WideScreenContainer/WideScreenButton';
 import { useAgentGroupStore } from '@/store/agentGroup';
 

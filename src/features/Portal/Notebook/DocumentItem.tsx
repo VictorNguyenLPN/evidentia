@@ -91,4 +91,4 @@ const DocumentItem = memo<DocumentItemProps>(({ document, topicId }) => {
   );
 });
 
-export default DocumentItem;
+export { DocumentItem };

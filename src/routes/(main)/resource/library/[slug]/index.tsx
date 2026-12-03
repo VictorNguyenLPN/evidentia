@@ -1,1 +1,1 @@
-export { default } from '@/features/ResourceLibrary';
+export { LibraryPage as default } from '@/features/ResourceLibrary';

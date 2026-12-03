@@ -30,4 +30,4 @@ const KindIcon = memo<KindIconProps>(({ kind, size = 'sm' }) => (
 
 KindIcon.displayName = 'KindIcon';
 
-export default KindIcon;
+export { KindIcon };

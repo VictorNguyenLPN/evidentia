@@ -26,7 +26,7 @@ vi.mock('@/features/NavPanel/SideBarLayout', () => {
     );
   };
 
-  return { default: MockSideBarLayout };
+  return { SideBarLayout: MockSideBarLayout };
 });
 
 vi.mock('@/store/global', () => ({

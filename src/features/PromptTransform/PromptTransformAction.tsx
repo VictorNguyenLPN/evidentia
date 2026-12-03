@@ -92,4 +92,4 @@ const PromptTransformAction = memo<PromptTransformActionProps>(
 
 PromptTransformAction.displayName = 'PromptTransformAction';
 
-export default PromptTransformAction;
+export { PromptTransformAction };

@@ -12,7 +12,7 @@ import { EditorCanvas as SharedEditorCanvas } from '@/features/EditorCanvas';
 import { usePageCollab } from '../collab/usePageCollab';
 import { usePageEditorStore } from '../store';
 import { usePageEditable } from '../usePageEditable';
-import RoomBodyPreview from './RoomBodyPreview';
+import { RoomBodyPreview } from './RoomBodyPreview';
 import { useAddCommentItem } from './useAddCommentItem';
 import { useAskCopilotItem } from './useAskCopilotItem';
 import { useDocumentMentionOption } from './useDocumentMentionOption';
@@ -100,4 +100,4 @@ const EditorCanvas = memo<EditorCanvasProps>(({ askCopilotTarget, placeholder, s
   );
 });
 
-export default EditorCanvas;
+export { EditorCanvas };

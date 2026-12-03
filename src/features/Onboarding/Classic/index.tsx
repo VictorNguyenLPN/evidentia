@@ -6,11 +6,11 @@ import { memo, useCallback, useEffect, useRef } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 
 import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
-import OnboardingContainer from '@/features/Onboarding/Layout';
-import AgentPickerStep from '@/features/Onboarding/steps/AgentPickerStep';
-import FullNameStep from '@/features/Onboarding/steps/FullNameStep';
-import InterestsStep from '@/features/Onboarding/steps/InterestsStep';
-import ProSettingsStep from '@/features/Onboarding/steps/ProSettingsStep';
+import { OnBoardingContainer as OnboardingContainer } from '@/features/Onboarding/Layout';
+import { AgentPickerStep } from '@/features/Onboarding/steps/AgentPickerStep';
+import { FullNameStep } from '@/features/Onboarding/steps/FullNameStep';
+import { InterestsStep } from '@/features/Onboarding/steps/InterestsStep';
+import { ProSettingsStep } from '@/features/Onboarding/steps/ProSettingsStep';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { useOnboardingAgentTemplates } from '@/hooks/useOnboardingAgentTemplates';
 import { useSingleton } from '@/hooks/useSingleton';
@@ -220,4 +220,4 @@ const ClassicOnboardingPage = memo(() => {
 
 ClassicOnboardingPage.displayName = 'ClassicOnboardingPage';
 
-export default ClassicOnboardingPage;
+export { ClassicOnboardingPage };

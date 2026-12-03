@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router';
 
 import { AgentSearchProvider } from './AgentSearchContext';
-import MobileLayout from './MobileLayout';
+import { MobileLayout } from './MobileLayout';
 
 const Layout = () => (
   <AgentSearchProvider>
@@ -11,4 +11,4 @@ const Layout = () => (
   </AgentSearchProvider>
 );
 
-export default Layout;
+export { Layout };

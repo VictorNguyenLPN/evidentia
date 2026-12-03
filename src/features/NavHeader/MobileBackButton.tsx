@@ -35,4 +35,4 @@ const MobileBackButton = memo<MobileBackButtonProps>(({ fallback }) => {
 
 MobileBackButton.displayName = 'MobileBackButton';
 
-export default MobileBackButton;
+export { MobileBackButton };

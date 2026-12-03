@@ -23,7 +23,7 @@ import { AutoSaveHint } from '@/features/EditorCanvas';
 import { useMenu } from '@/features/PageEditor/Header/useMenu';
 import { usePageAgentPanelControl } from '@/features/PageEditor/RightPanel/OverrideContext';
 import { usePageEditorStore } from '@/features/PageEditor/store';
-import ToggleRightPanelButton from '@/features/RightPanel/ToggleRightPanelButton';
+import { ToggleRightPanelButton } from '@/features/RightPanel/ToggleRightPanelButton';
 import { useAppOrigin } from '@/hooks/useAppOrigin';
 import { useDocumentStore } from '@/store/document';
 import { editorSelectors } from '@/store/document/slices/editor';

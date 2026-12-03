@@ -63,4 +63,4 @@ const PortalMoreMenu = memo<PortalMoreMenuProps>(({ config, outdent }) => {
 
 PortalMoreMenu.displayName = 'PortalMoreMenu';
 
-export default PortalMoreMenu;
+export { PortalMoreMenu };

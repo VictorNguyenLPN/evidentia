@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { SWRConfig } from 'swr';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import SyncRules from './SyncRules';
+import { SyncRules } from './SyncRules';
 
 const linearServiceMocks = vi.hoisted(() => ({
   deleteSyncRule: vi.fn(),

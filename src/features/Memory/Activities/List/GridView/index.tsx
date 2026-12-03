@@ -4,7 +4,7 @@ import { memo } from 'react';
 import { GridView } from '@/features/Memory/GridView';
 import { useUserMemoryStore } from '@/store/userMemory';
 
-import ActivityCard from './ActivityCard';
+import { ActivityCard } from './ActivityCard';
 
 interface GridViewProps {
   activities: ActivityListItem[];
@@ -33,4 +33,4 @@ const ActivitiesGridView = memo<GridViewProps>(({ activities, isLoading, onClick
   );
 });
 
-export default ActivitiesGridView;
+export { ActivitiesGridView };

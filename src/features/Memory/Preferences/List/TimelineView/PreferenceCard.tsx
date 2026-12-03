@@ -1,9 +1,9 @@
 import { memo } from 'react';
 
 import { type DisplayPreferenceMemory } from '@/database/repositories/userMemory';
-import TimeLineCard from '@/features/Memory/TimeLineView/TimeLineCard';
+import { TimeLineCard } from '@/features/Memory/TimeLineView/TimeLineCard';
 
-import PreferenceDropdown from '../../PreferenceDropdown';
+import { PreferenceDropdown } from '../../PreferenceDropdown';
 
 interface PreferenceCardProps {
   onClick?: () => void;
@@ -25,4 +25,4 @@ const PreferenceCard = memo<PreferenceCardProps>(({ preference, onClick }) => {
   );
 });
 
-export default PreferenceCard;
+export { PreferenceCard };

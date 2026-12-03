@@ -4,14 +4,14 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { conversationSelectors, useConversationStore } from '@/features/Conversation';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { useFetchAgentChatTopics } from '@/hooks/useFetchChatTopics';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/slices/topic/selectors';
 import { useHeaderActionSize } from '@/styles/density';
 
 import { usePageAgentPanelControl, usePageAgentPanelOverride } from '../RightPanel/OverrideContext';
-import TopicItem from './TopicSelector/TopicItem';
+import { TopicItem } from './TopicSelector/TopicItem';
 
 interface CopilotToolbarProps {
   /** Collapse the hosting panel; when set, the close button calls this instead of the page-agent panel. */
@@ -130,4 +130,4 @@ const CopilotToolbar = memo<CopilotToolbarProps>(({ onCollapse, onTopicChange, t
 
 CopilotToolbar.displayName = 'CopilotToolbar';
 
-export default CopilotToolbar;
+export { CopilotToolbar };

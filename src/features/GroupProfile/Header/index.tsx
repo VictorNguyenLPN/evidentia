@@ -7,8 +7,8 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
 import { AddGroupMemberModal } from '@/features/AddAgentMemberModal';
-import MobileHeaderNav from '@/features/NavHeader/MobileHeaderNav';
-import ToggleLeftPanelButton from '@/features/NavPanel/ToggleLeftPanelButton';
+import { MobileHeaderNav } from '@/features/NavHeader/MobileHeaderNav';
+import { ToggleLeftPanelButton } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { usePermission } from '@/hooks/usePermission';
 import { parseAsString, useQueryState } from '@/hooks/useQueryParam';
 import { useAgentGroupStore } from '@/store/agentGroup';

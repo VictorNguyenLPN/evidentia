@@ -1,15 +1,15 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MemoryAnalysis from '@/features/Memory/MemoryAnalysis';
-import MemoryEmpty from '@/features/Memory/MemoryEmpty';
+import { MemoryAnalysis } from '@/features/Memory/MemoryAnalysis';
+import { MemoryEmpty } from '@/features/Memory/MemoryEmpty';
 import { type ViewMode } from '@/features/Memory/ViewModeSwitcher';
 import { useQueryState } from '@/hooks/useQueryParam';
 import { useGlobalStore } from '@/store/global';
 import { useUserMemoryStore } from '@/store/userMemory';
 
-import GridView from './GridView';
-import TimelineView from './TimelineView';
+import { PreferenceGridView as GridView } from './GridView';
+import { PreferenceTimelineView as TimelineView } from './TimelineView';
 
 interface PreferencesListProps {
   isLoading?: boolean;
@@ -45,4 +45,4 @@ const PreferencesList = memo<PreferencesListProps>(({ isLoading, searchValue, vi
   );
 });
 
-export default PreferencesList;
+export { PreferencesList };

@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Body } from '@/features/Generation/GenerationLayout/Body';
 import { Header } from '@/features/Generation/GenerationLayout/Header';
 import type { GenerationLayoutCommonProps } from '@/features/Generation/GenerationLayout/types';
-import SideBarLayout from '@/features/NavPanel/SideBarLayout';
+import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
 import { useVideoStore } from '@/store/video';
 import { generationTopicSelectors } from '@/store/video/slices/generationTopic/selectors';
 

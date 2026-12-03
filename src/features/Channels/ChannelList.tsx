@@ -33,13 +33,14 @@ import { useTranslation } from 'react-i18next';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { AsyncError } from '@/components/AsyncError';
-import EmptyNavItem from '@/features/NavPanel/components/EmptyNavItem';
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SectionTitle, {
+import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import {
   sectionItemClassName,
+  SectionTitle,
   useSectionTriggerStyle,
 } from '@/features/NavPanel/components/SectionTitle';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';

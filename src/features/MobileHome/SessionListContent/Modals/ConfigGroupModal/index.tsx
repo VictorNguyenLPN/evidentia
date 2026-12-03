@@ -10,7 +10,7 @@ import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 import { type SessionGroupItemBase } from '@/types/session';
 
-import GroupItem from './GroupItem';
+import { GroupItem } from './GroupItem';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   container: css`
@@ -101,4 +101,4 @@ const ConfigGroupModal = memo<ConfigGroupModalProps>(({ open, onCancel, scope = 
   );
 });
 
-export default ConfigGroupModal;
+export { ConfigGroupModal };

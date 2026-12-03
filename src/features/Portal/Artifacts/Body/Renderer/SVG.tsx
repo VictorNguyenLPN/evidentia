@@ -107,4 +107,4 @@ const SVGRenderer = ({ content }: SVGRendererProps) => {
   );
 };
 
-export default SVGRenderer;
+export { SVGRenderer };

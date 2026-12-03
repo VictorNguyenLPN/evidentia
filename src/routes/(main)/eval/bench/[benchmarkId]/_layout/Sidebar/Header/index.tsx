@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { benchmarkSidebarBackPath } from '@/features/LobeBench/experimentNavigation';
 import { useIsLobeBenchBenchmark } from '@/features/LobeBench/useIsLobeBenchBenchmark';
-import SideBarHeaderLayout from '@/features/NavPanel/SideBarHeaderLayout';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 
 import { useActiveBenchmarkId } from '../useActiveBenchmarkId';
 import BenchmarkHead from './BenchmarkHead';

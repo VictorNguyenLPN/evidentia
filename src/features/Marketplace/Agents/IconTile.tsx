@@ -21,4 +21,4 @@ const IconTile = memo<{ children: ReactNode; size: number }>(({ children, size }
 
 IconTile.displayName = 'MarketplaceIconTile';
 
-export default IconTile;
+export { IconTile };

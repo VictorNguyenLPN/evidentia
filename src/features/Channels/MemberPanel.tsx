@@ -7,8 +7,8 @@ import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavHeader from '@/features/NavHeader';
-import RightPanel from '@/features/RightPanel';
+import { NavHeader } from '@/features/NavHeader';
+import { RightPanel } from '@/features/RightPanel';
 
 import { MemberList, useMemberEntries } from './MemberList';
 import { styles } from './style';

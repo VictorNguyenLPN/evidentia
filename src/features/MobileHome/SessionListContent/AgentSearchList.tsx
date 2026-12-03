@@ -9,7 +9,7 @@ import LazyLoad from 'react-lazy-load';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { useServerConfigStore } from '@/store/serverConfig';
 
-import ListItem from './ListItem';
+import { ListItem } from './ListItem';
 import { useListNavigation } from './useListNavigation';
 
 const styles = createStaticStyles(({ css }) => ({

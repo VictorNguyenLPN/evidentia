@@ -2,12 +2,12 @@
 
 import { memo } from 'react';
 
-import DetailPanel from '@/features/Memory/DetailPanel';
+import { DetailPanel } from '@/features/Memory/DetailPanel';
 import { useQueryState } from '@/hooks/useQueryParam';
 import { useHeaderActionSize } from '@/styles/density';
 
-import PreferenceDetail from './PreferenceDetail';
-import PreferenceDropdown from './PreferenceDropdown';
+import { PreferenceDetail } from './PreferenceDetail';
+import { PreferenceDropdown } from './PreferenceDropdown';
 
 const PreferenceRightPanel = memo(() => {
   const [preferenceId] = useQueryState('preferenceId', { clearOnDefault: true });
@@ -26,4 +26,4 @@ const PreferenceRightPanel = memo(() => {
   );
 });
 
-export default PreferenceRightPanel;
+export { PreferenceRightPanel };

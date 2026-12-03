@@ -51,7 +51,7 @@ vi.mock('@/features/Portal/PortalContent', () => ({
 }));
 
 vi.mock('@/features/RightPanel', () => ({
-  default: ({ children, expand }: { children: ReactNode; expand: boolean }) => (
+  RightPanel: ({ children, expand }: { children: ReactNode; expand: boolean }) => (
     <div data-expand={String(expand)} data-testid="task-agent-manager">
       {children}
     </div>
@@ -81,7 +81,7 @@ vi.mock('@/store/global/selectors', () => ({
 }));
 
 vi.mock('@/features/Portal/Mobile', () => ({
-  default: () => <div data-testid="mobile-task-portal" />,
+  MobilePortal: () => <div data-testid="mobile-task-portal" />,
 }));
 vi.mock('@/hooks/useIsMobile', () => ({
   useIsMobile: () => mocks.isMobile,

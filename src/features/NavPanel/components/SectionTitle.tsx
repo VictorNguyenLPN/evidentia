@@ -37,4 +37,4 @@ export const useSectionTriggerStyle = () => {
  */
 export const sectionItemClassName = stylex.props(styles.item).className;
 
-export default SectionTitle;
+export { SectionTitle };

@@ -27,4 +27,4 @@ const PagesToDocsRedirect = memo(() => {
 
 PagesToDocsRedirect.displayName = 'PagesToDocsRedirect';
 
-export default PagesToDocsRedirect;
+export { PagesToDocsRedirect };

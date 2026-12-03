@@ -32,4 +32,4 @@ const AddButton = memo(() => {
   );
 });
 
-export default AddButton;
+export { AddButton };

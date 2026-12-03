@@ -21,4 +21,4 @@ const ProjectTopicActions = ({ topic }: { topic: ProjectConversationTopic }) => 
   );
 };
 
-export default ProjectTopicActions;
+export { ProjectTopicActions };

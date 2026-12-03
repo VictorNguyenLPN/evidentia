@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import FileListItem from './index';
+import { ListItem as FileListItem } from './index';
 
 vi.mock('@lobehub/ui', async (importOriginal) => ({
   ...(await importOriginal<object>()),
@@ -53,7 +53,13 @@ vi.mock('../../hooks/useFileItemClick', () => ({
 }));
 
 vi.mock('./FileListItemMenu', () => ({
-  default: ({ focusOnMount, openOnMount }: { focusOnMount?: boolean; openOnMount?: boolean }) => (
+  FileListItemMenu: ({
+    focusOnMount,
+    openOnMount,
+  }: {
+    focusOnMount?: boolean;
+    openOnMount?: boolean;
+  }) => (
     <span
       data-focus-on-mount={String(!!focusOnMount)}
       data-open-on-mount={String(!!openOnMount)}
@@ -63,11 +69,11 @@ vi.mock('./FileListItemMenu', () => ({
 }));
 
 vi.mock('./FileListItemActions', () => ({
-  default: ({ menu }: { menu: React.ReactNode }) => <>{menu}</>,
+  FileListItemActions: ({ menu }: { menu: React.ReactNode }) => <>{menu}</>,
 }));
 
 vi.mock('./FileListItemName', () => ({
-  default: ({ name }: { name: string }) => <span>{name}</span>,
+  FileListItemName: ({ name }: { name: string }) => <span>{name}</span>,
 }));
 
 vi.mock('./useFileListItemDrag', () => ({

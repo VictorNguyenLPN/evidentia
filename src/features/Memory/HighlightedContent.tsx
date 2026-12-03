@@ -31,4 +31,4 @@ const HighlightedContent = memo<HighlightedContentProps>(({ title, children }) =
   );
 });
 
-export default HighlightedContent;
+export { HighlightedContent };

@@ -3,8 +3,8 @@ import { Skeleton } from '@lobehub/ui';
 import { useChatStore } from '@/store/chat';
 import { threadSelectors } from '@/store/chat/selectors';
 
-import ActiveThread from './Active';
-import NewThread from './New';
+import { Active as ActiveThread } from './Active';
+import { NewThreadHeader as NewThread } from './New';
 
 const Header = () => {
   const isInNew = useChatStore((s) => s.startToForkThread);
@@ -17,4 +17,4 @@ const Header = () => {
   return isInNew ? <NewThread /> : <ActiveThread />;
 };
 
-export default Header;
+export { Header };

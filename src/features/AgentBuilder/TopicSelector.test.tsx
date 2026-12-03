@@ -34,7 +34,7 @@ vi.mock('@/const/layoutTokens', () => ({
 }));
 
 vi.mock('@/features/NavHeader', () => ({
-  default: ({ left, right }: any) => (
+  NavHeader: ({ left, right }: any) => (
     <div>
       {left}
       {right}

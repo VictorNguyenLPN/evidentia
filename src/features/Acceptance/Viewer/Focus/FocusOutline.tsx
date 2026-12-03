@@ -7,7 +7,7 @@ import { BadgeCheck, Ban, ChevronRight, CircleDashed, PencilLine, RotateCcw } fr
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 
 import { checkFilterState } from '../Checks/checkState';
 import type { AcceptanceCheck } from '../Checks/types';

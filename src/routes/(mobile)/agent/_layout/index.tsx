@@ -1,1 +1,1 @@
-export { default } from '@/features/MobileShell/AgentScopeLayout';
+export { AgentScopeLayout as default } from '@/features/MobileShell/AgentScopeLayout';

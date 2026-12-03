@@ -325,4 +325,4 @@ const LinqDetail = memo<LinqDetailProps>(({ name, onBack }) => {
 
 LinqDetail.displayName = 'MessengerLinqDetail';
 
-export default LinqDetail;
+export { LinqDetail };

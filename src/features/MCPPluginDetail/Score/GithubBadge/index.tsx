@@ -80,4 +80,4 @@ const GithubBadge = memo(() => {
   );
 });
 
-export default GithubBadge;
+export { GithubBadge };

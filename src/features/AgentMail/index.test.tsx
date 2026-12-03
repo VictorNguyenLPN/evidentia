@@ -26,7 +26,7 @@ vi.mock('@/store/serverConfig', () => ({
       serverConfigLoaded: server.loaded,
     }),
 }));
-vi.mock('@/features/NavHeader', () => ({ default: () => null }));
+vi.mock('@/features/NavHeader', () => ({ NavHeader: () => null }));
 vi.mock('@/features/AgentBreadcrumb', () => ({ AgentBreadcrumb: () => null }));
 vi.mock('@/features/AgentProfileTabs', () => ({
   AGENT_PROFILE_TABS_CENTER_STYLE: {},

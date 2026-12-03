@@ -1,6 +1,6 @@
 'use client';
 
-import SideBarHeaderLayout from '@/features/NavPanel/SideBarHeaderLayout';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 
 import { HeaderActions } from './components/HeaderActions';
 import { Nav } from './components/Nav';

@@ -7,13 +7,13 @@ import { useTranslation } from 'react-i18next';
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { conversationSelectors, useConversationStore } from '@/features/Conversation';
 import { AgentModalProvider } from '@/features/HomeSidebar/Body/Agent/ModalProvider';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { useAgentStore } from '@/store/agent';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 
-import AgentItem from './AgentItem';
+import { AgentItem } from './AgentItem';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   chevron: css`
@@ -146,4 +146,4 @@ const AgentSelectorAction = memo<AgentSelectorActionProps>(({ onAgentChange }) =
 
 AgentSelectorAction.displayName = 'AgentSelectorAction';
 
-export default AgentSelectorAction;
+export { AgentSelectorAction };

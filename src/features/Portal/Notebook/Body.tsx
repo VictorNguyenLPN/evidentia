@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useFetchNotebookDocuments } from '@/hooks/useFetchNotebookDocuments';
 import { useChatStore } from '@/store/chat';
 
-import DocumentItem from './DocumentItem';
+import { DocumentItem } from './DocumentItem';
 
 const NotebookBody = memo(() => {
   const { t } = useTranslation('portal');
@@ -52,4 +52,4 @@ const NotebookBody = memo(() => {
   );
 });
 
-export default NotebookBody;
+export { NotebookBody };

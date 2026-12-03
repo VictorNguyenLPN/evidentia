@@ -8,15 +8,22 @@ import Container from './Container';
 
 const loading = () => <Skeleton style={{ width: 400 }} />;
 
-const OllamaSetupGuide = dynamic(() => import('@/features/OllamaSetupGuide'), {
-  loading,
-  ssr: false,
-});
+const OllamaSetupGuide = dynamic(
+  () => import('@/features/OllamaSetupGuide').then((m) => ({ default: m.SetupGuide })),
+  {
+    loading,
+    ssr: false,
+  },
+);
 
-const InvalidModel = dynamic(() => import('@/features/OllamaModelDownloader'), {
-  loading,
-  ssr: false,
-});
+const InvalidModel = dynamic(
+  () =>
+    import('@/features/OllamaModelDownloader').then((m) => ({ default: m.OllamaModelDownloader })),
+  {
+    loading,
+    ssr: false,
+  },
+);
 
 interface OllamaError {
   code: string | null;

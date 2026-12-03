@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { draftToMainComposer, useComposerDraftBus } from '@/features/Conversation/composerDraftBus';
 
-import Body from './Body';
+import { Body } from './Body';
 
 const mocks = vi.hoisted(() => ({
   captured: { onDraftToComposer: undefined as undefined | ((text: string) => boolean) },

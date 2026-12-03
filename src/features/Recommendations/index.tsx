@@ -155,4 +155,4 @@ const Recommendations = memo<RecommendationsProps>(({ variant = 'default' }) => 
 
 Recommendations.displayName = 'Recommendations';
 
-export default Recommendations;
+export { Recommendations };

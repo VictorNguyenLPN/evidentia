@@ -31,4 +31,4 @@ const ScoreItem = memo<ScoreItemProps>(({ required, check, desc, title }) => {
   );
 });
 
-export default ScoreItem;
+export { ScoreItem };

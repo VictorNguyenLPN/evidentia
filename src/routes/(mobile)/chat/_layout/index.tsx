@@ -6,7 +6,7 @@ import { Outlet } from 'react-router';
 
 import { MobileContentLayout } from '@/components/server/MobileNavLayout';
 import { AgentNotFoundGuard } from '@/features/AgentNotFound';
-import ChatHeader from '@/features/MobileChat/ChatHeader';
+import { MobileHeader as ChatHeader } from '@/features/MobileChat/ChatHeader';
 
 import { styles } from './style';
 

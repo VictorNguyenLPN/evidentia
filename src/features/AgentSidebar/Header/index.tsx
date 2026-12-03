@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
 import { useBackButtonProps } from '@/features/NavPanel/backOrigin';
-import SideBarHeaderLayout from '@/features/NavPanel/SideBarHeaderLayout';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { isMacDesktop } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';

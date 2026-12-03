@@ -189,4 +189,4 @@ const MemberProfileCard = memo<MemberProfileCardProps>(({ member }) => {
 
 MemberProfileCard.displayName = 'MemberProfileCard';
 
-export default MemberProfileCard;
+export { MemberProfileCard };

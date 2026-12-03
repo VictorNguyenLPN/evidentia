@@ -51,4 +51,4 @@ const EmptyNavItem = memo<EmptyStatusProps>(({ title, onClick, className, disabl
   );
 });
 
-export default EmptyNavItem;
+export { EmptyNavItem };

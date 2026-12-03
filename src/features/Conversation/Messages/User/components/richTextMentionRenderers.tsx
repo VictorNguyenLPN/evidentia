@@ -1,6 +1,6 @@
 import { createDefaultRenderers, type NodeRenderer } from '@lobehub/editor/renderer';
 
-import MentionProfileTrigger from '@/features/MemberProfileCard/MentionProfileTrigger';
+import { MentionProfileTrigger } from '@/features/MemberProfileCard/MentionProfileTrigger';
 
 const stockMention = createDefaultRenderers().get('mention');
 

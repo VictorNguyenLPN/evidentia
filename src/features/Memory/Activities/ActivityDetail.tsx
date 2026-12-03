@@ -6,13 +6,13 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
-import CateTag from '@/features/Memory/CateTag';
-import DetailLoading from '@/features/Memory/DetailLoading';
-import DetailNotFound from '@/features/Memory/DetailNotFound';
-import HashTags from '@/features/Memory/HashTags';
-import HighlightedContent from '@/features/Memory/HighlightedContent';
-import SourceLink from '@/features/Memory/SourceLink';
-import Time from '@/features/Memory/Time';
+import { CateTag } from '@/features/Memory/CateTag';
+import { DetailLoading } from '@/features/Memory/DetailLoading';
+import { DetailNotFound } from '@/features/Memory/DetailNotFound';
+import { HashTags } from '@/features/Memory/HashTags';
+import { HighlightedContent } from '@/features/Memory/HighlightedContent';
+import { SourceLink } from '@/features/Memory/SourceLink';
+import { Time } from '@/features/Memory/Time';
 import { useUserMemoryStore } from '@/store/userMemory';
 import { LayersEnum } from '@/types/userMemory';
 
@@ -125,4 +125,4 @@ const ActivityDetail = memo<ActivityDetailProps>(({ id: activityId }) => {
 
 ActivityDetail.displayName = 'ActivityDetail';
 
-export default ActivityDetail;
+export { ActivityDetail };

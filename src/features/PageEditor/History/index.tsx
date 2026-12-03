@@ -17,8 +17,8 @@ import { memo, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
-import NavHeader from '@/features/NavHeader';
-import ToggleRightPanelButton from '@/features/RightPanel/ToggleRightPanelButton';
+import { NavHeader } from '@/features/NavHeader';
+import { ToggleRightPanelButton } from '@/features/RightPanel/ToggleRightPanelButton';
 import { useEventCallback } from '@/hooks/useEventCallback';
 import type {
   DocumentHistoryListItem,
@@ -283,4 +283,4 @@ const HistoryPanel = memo(() => {
 
 HistoryPanel.displayName = 'HistoryPanel';
 
-export default HistoryPanel;
+export { HistoryPanel };

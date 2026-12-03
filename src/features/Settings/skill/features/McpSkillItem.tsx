@@ -8,8 +8,8 @@ import { useTranslation } from 'react-i18next';
 
 import { MCPTag } from '@/components/Plugins/MCPTag';
 import { PluginTag } from '@/components/Plugins/PluginTag';
-import McpDetail from '@/features/MCP/MCPDetail';
-import McpDetailLoading from '@/features/MCP/MCPDetail/Loading';
+import { Detail as McpDetail } from '@/features/MCP/MCPDetail';
+import { DetailsLoading as McpDetailLoading } from '@/features/MCP/MCPDetail/Loading';
 import { createPluginDetailModal } from '@/features/PluginDetailModal';
 import { useToolStore } from '@/store/tool';
 import { pluginSelectors } from '@/store/tool/selectors';

@@ -30,4 +30,4 @@ const PageEmpty = memo<PageEmptyProps>(({ search, ...rest }) => {
 
 PageEmpty.displayName = 'PageEmpty';
 
-export default PageEmpty;
+export { PageEmpty };

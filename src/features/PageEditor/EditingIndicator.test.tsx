@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import EditingIndicator from './EditingIndicator';
+import { EditingIndicator } from './EditingIndicator';
 
 const mockPage: { current: Record<string, unknown> } = { current: {} };
 const lock = vi.hoisted(() => ({ lockedByOther: false }));

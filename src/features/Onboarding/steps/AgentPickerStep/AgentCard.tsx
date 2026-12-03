@@ -52,4 +52,4 @@ const AgentCard = memo<AgentCardProps>(({ onToggle, selected, template }) => {
 
 AgentCard.displayName = 'AgentCard';
 
-export default AgentCard;
+export { AgentCard };

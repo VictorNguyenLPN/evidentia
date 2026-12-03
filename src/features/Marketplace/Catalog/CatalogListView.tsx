@@ -51,4 +51,4 @@ const CatalogListView = memo<CatalogListViewProps>(
 
 CatalogListView.displayName = 'MarketplaceCatalogListView';
 
-export default CatalogListView;
+export { CatalogListView };

@@ -50,4 +50,4 @@ const HtmlPageBody = () => {
   );
 };
 
-export default HtmlPageBody;
+export { HtmlPageBody };

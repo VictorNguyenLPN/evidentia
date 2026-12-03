@@ -5,11 +5,11 @@ import { MoreHorizontal } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { pageActions, pageSelectors, usePageStore } from '@/store/page';
 
-import Item from './Item';
+import { PageListItem as Item } from './Item';
 
 const PageList = memo(() => {
   const { t } = useTranslation(['file', 'common']);
@@ -40,4 +40,4 @@ const PageList = memo(() => {
   );
 });
 
-export default PageList;
+export { PageList };

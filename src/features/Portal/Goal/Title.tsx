@@ -25,4 +25,4 @@ const Title = memo(() => {
 
 Title.displayName = 'GoalPortalTitle';
 
-export default Title;
+export { Title };

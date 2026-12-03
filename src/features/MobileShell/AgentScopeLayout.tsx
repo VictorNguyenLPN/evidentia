@@ -27,4 +27,4 @@ const AgentScopeLayout: FC = () => {
   );
 };
 
-export default AgentScopeLayout;
+export { AgentScopeLayout };

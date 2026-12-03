@@ -62,4 +62,4 @@ const DiscordLinkBody = memo<DiscordLinkBodyProps>(({ appId, disabled, name }) =
 
 DiscordLinkBody.displayName = 'MessengerDiscordLinkBody';
 
-export default DiscordLinkBody;
+export { DiscordLinkBody };

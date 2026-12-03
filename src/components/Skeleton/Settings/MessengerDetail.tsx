@@ -11,7 +11,7 @@ import {
   PlatformAvatar,
   SUPPORTED_MESSENGER_PLATFORMS,
 } from '@/features/Messenger/constants';
-import CommandsSection from '@/features/Messenger/IntegrationDetail/CommandsSection';
+import { CommandsSection } from '@/features/Messenger/IntegrationDetail/CommandsSection';
 
 import { SkeletonBar } from '../Bar';
 

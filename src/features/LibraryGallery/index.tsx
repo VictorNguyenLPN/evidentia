@@ -13,7 +13,7 @@ import {
   ResourceSectionSkeleton,
 } from '@/components/Skeleton/ResourceHome';
 import { useCreateNewModal } from '@/features/LibraryModal';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';

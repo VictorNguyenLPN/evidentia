@@ -104,4 +104,4 @@ const TitleSection = memo(() => {
   );
 });
 
-export default TitleSection;
+export { TitleSection };

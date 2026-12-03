@@ -4,7 +4,7 @@ import { Icon } from '@lobehub/ui';
 import { HomeIcon } from 'lucide-react';
 import { memo } from 'react';
 
-import SideBarHeaderLayout from '@/features/NavPanel/SideBarHeaderLayout';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { useSettingsBreadcrumb } from '@/features/SettingsSwitch/useSettingsBreadcrumb';
 
 import { useWorkspaceSettingsScope } from '../hooks/useWorkspaceSettingsScope';

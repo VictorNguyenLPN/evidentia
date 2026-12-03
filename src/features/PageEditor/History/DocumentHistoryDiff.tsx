@@ -105,4 +105,4 @@ const DocumentHistoryDiff = memo<DocumentHistoryDiffProps>(({ documentId, histor
 
 DocumentHistoryDiff.displayName = 'DocumentHistoryDiff';
 
-export default DocumentHistoryDiff;
+export { DocumentHistoryDiff };

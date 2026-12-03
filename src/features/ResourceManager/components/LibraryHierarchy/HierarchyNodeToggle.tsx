@@ -38,4 +38,4 @@ const HierarchyNodeToggle = ({ isExpanded, isLoading, onToggle }: HierarchyNodeT
     </m.div>
   );
 
-export default HierarchyNodeToggle;
+export { HierarchyNodeToggle };

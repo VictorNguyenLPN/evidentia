@@ -14,8 +14,8 @@ import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { MarketplaceDetailBodySkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import { ConnectorDetailEmbeddedContext } from '@/features/Connectors/ConnectorDetail';
 import { hasConnectorPage } from '@/features/Integrations/connectorPage';
-import InstallResult from '@/features/Messenger/InstallResult';
-import IntegrationDetail from '@/features/Messenger/IntegrationDetail';
+import { InstallResult } from '@/features/Messenger/InstallResult';
+import { IntegrationDetail } from '@/features/Messenger/IntegrationDetail';
 import ComposioSkillItem from '@/features/Settings/skill/features/ComposioSkillItem';
 import SkillDetail from '@/features/Settings/skill/features/SkillDetail';
 import { useSkillConnect } from '@/features/SkillStore/SkillList/LobeHub/useSkillConnect';
@@ -28,8 +28,8 @@ import { isMobileSurface } from '@/utils/mobileSurface';
 import { catalogStyles } from '../Catalog/style';
 import { MARKETPLACE_APPS_PATH } from '../paths';
 import { CONNECT_ON_OPEN_PARAM } from './AppCatalog';
-import AppTile from './AppTile';
-import BackLink from './BackLink';
+import { AppTile } from './AppTile';
+import { BackLink } from './BackLink';
 import {
   getAppFacts,
   getInlineConnectTool,
@@ -182,7 +182,7 @@ InfoCard.displayName = 'MarketplaceAppInfoCard';
  * shows its connector page in cards; otherwise an Information card says what
  * the app is and who makes it.
  */
-export default function AppDetail() {
+export function AppDetail() {
   const { appId } = useParams();
   const [params, setParams] = useSearchParams();
   const location = useLocation();

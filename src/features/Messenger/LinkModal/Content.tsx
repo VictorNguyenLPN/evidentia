@@ -4,9 +4,9 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
 import type { MessengerPlatform } from '../constants';
-import DiscordLinkBody from './Discord';
-import SlackLinkBody from './Slack';
-import TelegramLinkBody from './Telegram';
+import { DiscordLinkBody } from './Discord';
+import { SlackLinkBody } from './Slack';
+import { TelegramLinkBody } from './Telegram';
 
 export interface LinkModalContentProps {
   appId?: string;
@@ -39,4 +39,4 @@ const LinkModalContent = memo<LinkModalContentProps>(({ appId, botUsername, name
 
 LinkModalContent.displayName = 'MessengerLinkModalContent';
 
-export default LinkModalContent;
+export { LinkModalContent };

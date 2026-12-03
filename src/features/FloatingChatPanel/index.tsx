@@ -20,7 +20,7 @@ import {
 import { useChatFollowUp } from '@/features/Conversation/hooks/useChatFollowUp';
 import { type ConversationContext } from '@/features/Conversation/types';
 import { mergeConversationHooks } from '@/features/Conversation/utils/mergeConversationHooks';
-import CopilotToolbar from '@/features/PageEditor/Copilot/Toolbar';
+import { CopilotToolbar } from '@/features/PageEditor/Copilot/Toolbar';
 import { PageAgentPanelOverrideProvider } from '@/features/PageEditor/RightPanel/OverrideContext';
 import { useOperationState } from '@/hooks/useOperationState';
 import { useAgentStore } from '@/store/agent';

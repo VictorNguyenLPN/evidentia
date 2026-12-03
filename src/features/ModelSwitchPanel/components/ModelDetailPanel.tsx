@@ -26,7 +26,8 @@ import { UNIT_ICON_MAP, useModelDetailPanel } from '../hooks/useModelDetailPanel
 import type { PricingMode } from '../types';
 import { openBenchmarkModal } from './BenchmarkModal';
 import type { RadarDimensionDatum } from './ModelRatingRadar';
-import ModelRatingRadar, {
+import {
+  ModelRatingRadar,
   RADAR_MIN_DIMENSIONS,
   RATING_DIMENSION_ORDER,
   RATING_SOURCE_NAMES,
@@ -444,4 +445,4 @@ const ModelDetailPanel: FC<ModelDetailPanelProps> = memo(
 
 ModelDetailPanel.displayName = 'ModelDetailPanel';
 
-export default ModelDetailPanel;
+export { ModelDetailPanel };

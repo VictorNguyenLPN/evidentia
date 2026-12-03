@@ -1,1 +1,1 @@
-export { default } from './ControlsForm';
+export { ControlsForm } from './ControlsForm';

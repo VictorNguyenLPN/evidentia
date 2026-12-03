@@ -32,4 +32,4 @@ const FilePreviewer = memo<FilePreviewerProps>(({ fileId, onClose }) => {
 
 FilePreviewer.displayName = 'FilePreviewer';
 
-export default FilePreviewer;
+export { FilePreviewer };

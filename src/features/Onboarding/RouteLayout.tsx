@@ -28,4 +28,4 @@ const OnboardingRouteLayout = memo(() => {
 
 OnboardingRouteLayout.displayName = 'OnboardingRouteLayout';
 
-export default OnboardingRouteLayout;
+export { OnboardingRouteLayout };

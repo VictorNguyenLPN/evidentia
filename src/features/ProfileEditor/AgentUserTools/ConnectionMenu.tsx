@@ -99,4 +99,4 @@ const ConnectionMenu = ({
   );
 };
 
-export default ConnectionMenu;
+export { ConnectionMenu };

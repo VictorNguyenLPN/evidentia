@@ -95,4 +95,4 @@ const Breadcrumb = memo(() => {
 
 Breadcrumb.displayName = 'Breadcrumb';
 
-export default Breadcrumb;
+export { Breadcrumb };

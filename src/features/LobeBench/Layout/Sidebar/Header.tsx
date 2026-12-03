@@ -4,7 +4,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { LOBE_BENCH_PATH } from '@/features/LobeBench/lobeBench';
-import SideBarHeaderLayout from '@/features/NavPanel/SideBarHeaderLayout';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 
 /**
  * Lobe Bench sits next to the Evaluation Lab under the one `/eval` entry (the

@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { MemorySkeleton } from '@/components/Skeleton/Settings/tabs/Memory';
 import { FORM_STYLE } from '@/const/layoutTokens';
-import LevelSlider from '@/features/ModelSwitchPanel/components/ControlsForm/LevelSlider';
+import { LevelSliderComponent as LevelSlider } from '@/features/ModelSwitchPanel/components/ControlsForm/LevelSlider';
 import { usePermission } from '@/hooks/usePermission';
 import { useSaveState } from '@/hooks/useSaveState';
 import { useUserStore } from '@/store/user';

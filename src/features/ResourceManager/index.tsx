@@ -18,11 +18,14 @@ import { useFileStore } from '@/store/file';
 import { documentSelectors } from '@/store/file/slices/document/selectors';
 import { pageSelectors, usePageStore } from '@/store/page';
 
-import FileEditor from './components/Editor';
-import Explorer from './components/Explorer';
+import { FileEditor } from './components/Editor';
+import { ResourceExplorer as Explorer } from './components/Explorer';
 import { useTopLevelFileUpload } from './hooks/useTopLevelFileUpload';
 
-const ChunkDrawer = dynamic(() => import('./components/ChunkDrawer'), { ssr: false });
+const ChunkDrawer = dynamic(
+  () => import('./components/ChunkDrawer').then((m) => ({ default: m.ChunkDrawer })),
+  { ssr: false },
+);
 
 const styles = createStaticStyles(({ css, cssVar }) => {
   return {
@@ -197,4 +200,4 @@ const ResourceManager = memo<ResourceManagerProps>(({ content, explorerHero }) =
   );
 });
 
-export default ResourceManager;
+export { ResourceManager };

@@ -15,12 +15,12 @@ import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
 import { SessionDefaultGroup } from '@/types/session';
 
-import FeatureNav from '../FeatureNav';
-import CollapseGroup, { type CollapseGroupItem } from './CollapseGroup';
-import Actions from './CollapseGroup/Actions';
-import Inbox from './Inbox';
-import SessionList from './List';
-import ConfigGroupModal from './Modals/ConfigGroupModal';
+import { FeatureNav } from '../FeatureNav';
+import { CollapseGroup, type CollapseGroupItem } from './CollapseGroup';
+import { Actions } from './CollapseGroup/Actions';
+import { Inbox } from './Inbox';
+import { AgentList as SessionList } from './List';
+import { ConfigGroupModal } from './Modals/ConfigGroupModal';
 import { openRenameGroupModal } from './Modals/RenameGroupModal';
 
 const DefaultMode = memo(() => {
@@ -116,4 +116,4 @@ const DefaultMode = memo(() => {
 
 DefaultMode.displayName = 'SessionDefaultMode';
 
-export default DefaultMode;
+export { DefaultMode };

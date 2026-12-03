@@ -68,4 +68,4 @@ const OnBoardingContainer: FC<PropsWithChildren> = ({ children }) => {
   );
 };
 
-export default OnBoardingContainer;
+export { OnBoardingContainer };

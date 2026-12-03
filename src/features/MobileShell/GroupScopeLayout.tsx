@@ -23,4 +23,4 @@ const GroupScopeLayout: FC = () => {
   );
 };
 
-export default GroupScopeLayout;
+export { GroupScopeLayout };

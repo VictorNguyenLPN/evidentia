@@ -132,4 +132,4 @@ const TopicChat = memo(() => {
 
 TopicChat.displayName = 'TopicChat';
 
-export default TopicChat;
+export { TopicChat };

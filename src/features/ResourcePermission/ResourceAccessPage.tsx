@@ -11,7 +11,7 @@ import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspa
 import { AsyncError } from '@/components/AsyncError';
 import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import { FORM_STYLE } from '@/const/layoutTokens';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
@@ -19,7 +19,7 @@ import type { PermissionResourceType } from '@/services/resourcePermission';
 import { isForbiddenError } from '@/utils/forbiddenError';
 
 import { AddCollaboratorButton, CollaboratorList } from './Collaborators';
-import PolicySelect from './PolicySelect';
+import { PolicySelect } from './PolicySelect';
 import { useAccessLevelOptions } from './useAccessLevelOptions';
 import { useResourcePermission } from './useResourcePermission';
 
@@ -216,4 +216,4 @@ const ResourceAccessPage = memo<ResourceAccessPageProps>(
 
 ResourceAccessPage.displayName = 'ResourceAccessPage';
 
-export default ResourceAccessPage;
+export { ResourceAccessPage };

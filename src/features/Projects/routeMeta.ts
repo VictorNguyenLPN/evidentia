@@ -11,8 +11,10 @@ import { routeMeta } from '@/spa/router/routeMeta';
 
 // Route metas load with the router on first paint; the runner reads the chat
 // and project stores, so keep it out of the entry graph.
-const ProjectConversationDynamicMeta = lazy(
-  () => import('@/features/RouteMeta/ProjectDynamicMeta'),
+const ProjectConversationDynamicMeta = lazy(() =>
+  import('@/features/RouteMeta/ProjectDynamicMeta').then((m) => ({
+    default: m.ProjectConversationDynamicMeta,
+  })),
 );
 const ProjectSectionDynamicMeta = lazy(() =>
   import('@/features/RouteMeta/ProjectDynamicMeta').then((module) => ({

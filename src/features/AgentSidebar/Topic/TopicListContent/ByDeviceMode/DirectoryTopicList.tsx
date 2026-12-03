@@ -4,7 +4,7 @@ import { FolderClosedIcon, FolderXIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ProjectAvatar from '@/features/Projects/ProjectAvatar';
+import { ProjectAvatar } from '@/features/Projects/ProjectAvatar';
 import { canStageDraftOn } from '@/features/Projects/WorkingDirectories/startProjectTopicDraft';
 import { useAgentFixedDeviceId } from '@/features/Projects/WorkingDirectories/useAgentFixedDeviceId';
 import { useProjectDirectories } from '@/store/projectWorkingDirectory';

@@ -19,4 +19,4 @@ const Empty = memo(() => {
 
 Empty.displayName = 'ToolEmpty';
 
-export default Empty;
+export { Empty };

@@ -10,7 +10,7 @@ import { AsyncError } from '@/components/AsyncError';
 import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { ChatAssistSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
 import { FORM_STYLE } from '@/const/layoutTokens';
-import ModelSelect from '@/features/ModelSelect';
+import { ModelSelect } from '@/features/ModelSelect';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';

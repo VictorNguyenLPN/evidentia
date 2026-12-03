@@ -2,7 +2,7 @@ import { cssVar, Icon } from '@lobehub/ui';
 import { CornerDownRight } from 'lucide-react';
 import { memo, useCallback } from 'react';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { useChatStore } from '@/store/chat';
 
 import { useThreadNavigation } from '../../../hooks/useThreadNavigation';

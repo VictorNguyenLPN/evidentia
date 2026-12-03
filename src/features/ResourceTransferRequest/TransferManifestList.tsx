@@ -146,4 +146,4 @@ const TransferManifestList = ({
   );
 };
 
-export default TransferManifestList;
+export { TransferManifestList };

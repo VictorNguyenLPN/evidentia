@@ -7,9 +7,9 @@ import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/
 import { ChatHydration } from '@/features/AgentChat/Conversation/ChatHydration';
 import { Conversation as ConversationArea } from '@/features/AgentChat/Conversation/ConversationArea';
 import { PortalPanel } from '@/features/AgentChat/Portal/features/PortalPanel';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 
-import ProjectTopicActions from './ProjectTopicActions';
+import { ProjectTopicActions } from './ProjectTopicActions';
 import { useProjectConversation } from './useProjectConversation';
 
 /**
@@ -54,4 +54,4 @@ const MobileProjectConversation = memo(() => {
 
 MobileProjectConversation.displayName = 'MobileProjectConversation';
 
-export default MobileProjectConversation;
+export { MobileProjectConversation };

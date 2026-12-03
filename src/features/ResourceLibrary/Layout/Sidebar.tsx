@@ -1,10 +1,10 @@
 'use client';
 
 import { NavPanelPortal } from '@/features/NavPanel/NavPanelPortal';
-import SideBarLayout from '@/features/NavPanel/SideBarLayout';
-import LibraryHierarchy from '@/features/ResourceManager/components/LibraryHierarchy';
+import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
+import { LibraryHierarchy } from '@/features/ResourceManager/components/LibraryHierarchy';
 
-import Header from './Header';
+import { Header } from './Header';
 
 const Sidebar = () => {
   return (
@@ -14,4 +14,4 @@ const Sidebar = () => {
   );
 };
 
-export default Sidebar;
+export { Sidebar };

@@ -53,7 +53,7 @@ vi.mock('@/features/NavPanel/SidebarHeaderSelect', () => ({
   ),
 }));
 vi.mock('@/features/NavPanel/switcher/SwitcherMenu', () => ({
-  default: ({ items, kind }: { items: SwitcherItem[]; kind: string }) => {
+  SwitcherMenu: ({ items, kind }: { items: SwitcherItem[]; kind: string }) => {
     captured.items = items;
     captured.kind = kind;
     return null;

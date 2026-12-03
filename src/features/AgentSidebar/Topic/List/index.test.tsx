@@ -37,7 +37,7 @@ vi.mock('./TopicListSkeleton', () => ({
 }));
 
 vi.mock('@/features/NavPanel/components/EmptyNavItem', () => ({
-  default: ({
+  EmptyNavItem: ({
     disabled,
     onClick,
     title,
@@ -53,7 +53,7 @@ vi.mock('@/features/NavPanel/components/EmptyNavItem', () => ({
 }));
 
 vi.mock('@/features/NavPanel/components/NavItem', () => ({
-  default: ({ onClick, title }: { onClick: () => void; title: string }) => (
+  NavItem: ({ onClick, title }: { onClick: () => void; title: string }) => (
     <button type="button" onClick={onClick}>
       {title}
     </button>
@@ -61,7 +61,7 @@ vi.mock('@/features/NavPanel/components/NavItem', () => ({
 }));
 
 vi.mock('@/features/NavPanel/components/SkeletonList', () => ({
-  default: () => <div data-testid="skeleton-list" />,
+  SkeletonList: () => <div data-testid="skeleton-list" />,
 }));
 
 vi.mock('@/hooks/useFetchChatTopics', () => ({

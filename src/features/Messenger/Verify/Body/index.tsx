@@ -3,10 +3,10 @@
 import { memo } from 'react';
 
 import type { MessengerPlatform } from '../../constants';
-import DiscordBody from './Discord';
+import { DiscordBody } from './Discord';
 import type { ExistingLink, PeekedToken, PlatformMeta } from './shared';
-import SlackBody from './Slack';
-import TelegramBody from './Telegram';
+import { SlackBody } from './Slack';
+import { TelegramBody } from './Telegram';
 
 interface BodyProps {
   existingLink?: ExistingLink | null;
@@ -35,4 +35,4 @@ const Body = memo<BodyProps>(({ platform, ...rest }) => {
 
 Body.displayName = 'MessengerVerifyBody';
 
-export default Body;
+export { Body };

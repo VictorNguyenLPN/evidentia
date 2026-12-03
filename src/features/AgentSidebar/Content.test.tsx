@@ -9,7 +9,7 @@ vi.mock('@/hooks/useActiveLocation', () => ({
   useActiveLocation: () => ({ pathname: mocks.pathname }),
 }));
 vi.mock('@/features/NavPanel/SideBarLayout', () => ({
-  default: ({ body }: { body: React.ReactNode }) => <div>{body}</div>,
+  SideBarLayout: ({ body }: { body: React.ReactNode }) => <div>{body}</div>,
 }));
 vi.mock('./Body', () => ({ Body: () => <div>topics</div> }));
 vi.mock('./Header', () => ({ HeaderInfo: () => null }));

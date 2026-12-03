@@ -136,4 +136,4 @@ const CollaboratorList = memo<CollaboratorListProps>(({ resourceId, resourceType
 
 CollaboratorList.displayName = 'CollaboratorList';
 
-export default CollaboratorList;
+export { CollaboratorList };

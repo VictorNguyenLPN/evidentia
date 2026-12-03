@@ -210,4 +210,4 @@ const TelemetryStep = memo<TelemetryStepProps>(({ onNext }) => {
 
 TelemetryStep.displayName = 'TelemetryStep';
 
-export default TelemetryStep;
+export { TelemetryStep };

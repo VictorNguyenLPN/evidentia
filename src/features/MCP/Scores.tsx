@@ -276,4 +276,4 @@ const Scores = memo<ScoresProps>(
   },
 );
 
-export default Scores;
+export { Scores };

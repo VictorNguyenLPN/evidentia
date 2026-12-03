@@ -23,11 +23,11 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { resolvePostOnboardingTargetUrl } from '@/utils/onboardingRedirect';
 
-import LobeMessage from '../../components/LobeMessage';
+import { LobeMessage } from '../../components/LobeMessage';
 import { interestsToCategoryHints } from '../../interestCategoryMap';
-import AgentCard from './AgentCard';
-import CategoryFilter, { type ActiveCategory } from './CategoryFilter';
-import AgentPickerSkeleton from './Skeleton';
+import { AgentCard } from './AgentCard';
+import { type ActiveCategory, CategoryFilter } from './CategoryFilter';
+import { AgentPickerSkeleton } from './Skeleton';
 import { styles } from './style';
 
 interface AgentPickerStepProps {
@@ -221,4 +221,4 @@ const AgentPickerStep = memo<AgentPickerStepProps>(({ onBack }) => {
 
 AgentPickerStep.displayName = 'AgentPickerStep';
 
-export default AgentPickerStep;
+export { AgentPickerStep };

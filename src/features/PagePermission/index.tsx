@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
 import { docsPagePath } from '@/features/ResourceHome/paths';
-import ResourceAccessPage from '@/features/ResourcePermission/ResourceAccessPage';
+import { ResourceAccessPage } from '@/features/ResourcePermission/ResourceAccessPage';
 import { pageActions, pageSelectors, usePageStore } from '@/store/page';
 
 /**
@@ -42,4 +42,4 @@ const PagePermission = memo(() => {
 
 PagePermission.displayName = 'PagePermission';
 
-export default PagePermission;
+export { PagePermission };

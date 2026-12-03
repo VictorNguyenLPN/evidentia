@@ -41,4 +41,4 @@ const Stars = memo<{ size?: number; value: number }>(({ size = 12, value }) => {
 
 Stars.displayName = 'MarketStars';
 
-export default Stars;
+export { Stars };

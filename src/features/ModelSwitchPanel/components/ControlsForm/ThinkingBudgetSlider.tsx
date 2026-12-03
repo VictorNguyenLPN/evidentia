@@ -129,4 +129,4 @@ const ThinkingBudgetSlider = memo<ThinkingBudgetSliderProps>(
   },
 );
 
-export default ThinkingBudgetSlider;
+export { ThinkingBudgetSlider };

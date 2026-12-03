@@ -17,8 +17,9 @@ import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
 import { useFetchFavorites } from '@/features/Favorites';
-import SectionTitle, {
+import {
   sectionItemClassName,
+  SectionTitle,
   useSectionTriggerStyle,
 } from '@/features/NavPanel/components/SectionTitle';
 import { useHomeStore } from '@/store/home';

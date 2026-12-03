@@ -8,7 +8,7 @@ import { ShareButtonComponent as ShareButton } from '@/features/AgentChat/Conver
 import TopicCommentButton from '@/features/TopicComment/TopicCommentButton';
 import { useQueryRoute } from '@/hooks/useQueryRoute';
 
-import ChatHeaderTitle from './ChatHeaderTitle';
+import { ChatHeaderTitle } from './ChatHeaderTitle';
 
 const MobileHeader = memo(() => {
   const router = useQueryRoute();
@@ -34,4 +34,4 @@ const MobileHeader = memo(() => {
   );
 });
 
-export default MobileHeader;
+export { MobileHeader };

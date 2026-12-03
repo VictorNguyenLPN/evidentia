@@ -2,7 +2,7 @@
 
 import { ToolSettings } from '@/features/Settings/skill';
 
-import CatalogViewTabs from './CatalogViewTabs';
+import { CatalogViewTabs } from './CatalogViewTabs';
 
 /**
  * `/marketplace/connector/installed`: the connector manager (formerly
@@ -17,4 +17,4 @@ const Connectors = () => (
 
 Connectors.displayName = 'MarketplaceConnectors';
 
-export default Connectors;
+export { Connectors };

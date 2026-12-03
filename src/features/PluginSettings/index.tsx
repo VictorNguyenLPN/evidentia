@@ -86,4 +86,4 @@ const PluginSettingsConfig = memo<PluginSettingsConfigProps>(({ schema, id }) =>
   );
 });
 
-export default PluginSettingsConfig;
+export { PluginSettingsConfig };

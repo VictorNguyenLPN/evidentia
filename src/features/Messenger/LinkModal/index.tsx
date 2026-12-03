@@ -2,7 +2,7 @@
 
 import { createModal, type ModalInstance } from '@lobehub/ui';
 
-import LinkModalContent, { type LinkModalContentProps } from './Content';
+import { LinkModalContent, type LinkModalContentProps } from './Content';
 
 export const createMessengerLinkModal = (props: LinkModalContentProps): ModalInstance =>
   createModal({

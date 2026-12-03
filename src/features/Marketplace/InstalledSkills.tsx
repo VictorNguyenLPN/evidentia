@@ -2,7 +2,7 @@
 
 import { ToolSettings } from '@/features/Settings/skill';
 
-import CatalogViewTabs from './CatalogViewTabs';
+import { CatalogViewTabs } from './CatalogViewTabs';
 
 /** `/marketplace/skill/installed`: the installed skills manager (formerly `/settings/skill`). */
 const InstalledSkills = () => (
@@ -14,4 +14,4 @@ const InstalledSkills = () => (
 
 InstalledSkills.displayName = 'MarketplaceInstalledSkills';
 
-export default InstalledSkills;
+export { InstalledSkills };

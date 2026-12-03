@@ -130,7 +130,11 @@ export const marketplaceAppAndMcpRoutes: RouteObject[] = [
     ),
     handle: {
       meta: routeMeta({
-        DynamicMeta: lazy(() => import('@/features/Marketplace/Apps/AppDynamicMeta')),
+        DynamicMeta: lazy(() =>
+          import('@/features/Marketplace/Apps/AppDynamicMeta').then((m) => ({
+            default: m.AppDynamicMeta,
+          })),
+        ),
         icon: Blocks,
         Skeleton: MarketplaceDetailSkeleton,
         titleKey: 'navigation.marketplaceApps',

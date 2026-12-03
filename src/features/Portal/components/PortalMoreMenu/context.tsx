@@ -2,7 +2,7 @@
 
 import { createContext, memo, use } from 'react';
 
-import PortalMoreMenu from './index';
+import { PortalMoreMenu } from './index';
 import { type UsePortalMoreMenu } from './types';
 
 interface PortalMoreMenuSource {

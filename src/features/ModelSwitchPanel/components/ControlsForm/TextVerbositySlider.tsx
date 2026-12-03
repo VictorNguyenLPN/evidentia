@@ -13,4 +13,4 @@ const TextVerbositySlider = createLevelSliderComponent<TextVerbosity>({
   style: { minWidth: 160 },
 });
 
-export default TextVerbositySlider;
+export { TextVerbositySlider };

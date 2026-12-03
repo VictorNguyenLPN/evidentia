@@ -4,8 +4,8 @@ import { Flexbox, SearchBar } from '@lobehub/ui';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
-import SideBarDrawer from '@/features/NavPanel/SideBarDrawer';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { SideBarDrawer } from '@/features/NavPanel/SideBarDrawer';
 import dynamic from '@/libs/next/dynamic';
 
 const Content = dynamic(() => import('./Content').then((m) => ({ default: m.Content })), {

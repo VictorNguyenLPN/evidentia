@@ -5,7 +5,7 @@ import { Outlet } from 'react-router';
 
 import { GroupNotFoundGuard } from '@/features/GroupNotFound';
 
-import MobilePageLayout from './PageLayout';
+import { MobilePageLayout } from './PageLayout';
 
 /** Full-screen group sub-pages (profile, permission) with the group 404 fallback. */
 const MobileGroupPagesLayout: FC = () => (
@@ -16,4 +16,4 @@ const MobileGroupPagesLayout: FC = () => (
   </MobilePageLayout>
 );
 
-export default MobileGroupPagesLayout;
+export { MobileGroupPagesLayout };

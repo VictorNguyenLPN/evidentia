@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 import { AsyncError } from '@/components/AsyncError';
 
-import Loading from './Loading';
+import { Loading } from './Loading';
 import { type LoadMoreFooterState } from './loadMoreFooterState';
 import { type ViewMode } from './ViewModeSwitcher';
 
@@ -29,4 +29,4 @@ const LoadMoreFooter = memo<LoadMoreFooterProps>(
   },
 );
 
-export default LoadMoreFooter;
+export { LoadMoreFooter };

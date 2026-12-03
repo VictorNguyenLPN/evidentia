@@ -33,4 +33,4 @@ const CollapseLayout = memo<CollapseLayoutProps>(({ items }) => {
   );
 });
 
-export default CollapseLayout;
+export { CollapseLayout };

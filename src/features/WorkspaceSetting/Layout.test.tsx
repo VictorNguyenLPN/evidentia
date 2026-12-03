@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import WorkspaceSettingsLayout, { WorkspaceSettingsContentLayout } from './Layout';
 
 vi.mock('@/features/NavHeader', () => ({
-  default: ({ children }: { children?: React.ReactNode }) =>
+  NavHeader: ({ children }: { children?: React.ReactNode }) =>
     React.createElement('header', undefined, children),
 }));
 

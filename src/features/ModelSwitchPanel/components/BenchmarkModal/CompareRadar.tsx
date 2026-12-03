@@ -79,4 +79,4 @@ const CompareRadar: FC<CompareRadarProps> = memo(({ dimensions, series }) => {
 
 CompareRadar.displayName = 'CompareRadar';
 
-export default CompareRadar;
+export { CompareRadar };

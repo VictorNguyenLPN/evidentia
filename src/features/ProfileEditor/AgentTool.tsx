@@ -67,11 +67,11 @@ import {
 } from '@/utils/toolEngineering/connectorActivation';
 
 import { type ItemDetail } from './ItemDetailPanel';
-import PluginTag from './PluginTag';
-import PopoverContent from './PopoverContent';
+import { PluginTag } from './PluginTag';
+import { PopoverContent } from './PopoverContent';
 import { getVisibleProfileToolIds } from './profileToolVisibility';
 import { selectProfileToolCatalogsSynced, useStalePluginAutoResolve } from './staleProfilePlugins';
-import ToolListGroup, { type ToolGroupMeta } from './ToolListGroup';
+import { type ToolGroupMeta, ToolListGroup } from './ToolListGroup';
 
 export interface AgentToolProps {
   /**
@@ -1130,4 +1130,4 @@ const AgentTool = memo<AgentToolProps>(
 
 AgentTool.displayName = 'AgentTool';
 
-export default AgentTool;
+export { AgentTool };

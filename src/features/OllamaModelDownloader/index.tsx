@@ -139,4 +139,4 @@ const OllamaModelDownloader = memo<OllamaModelDownloaderProps>(
   },
 );
 
-export default OllamaModelDownloader;
+export { OllamaModelDownloader };

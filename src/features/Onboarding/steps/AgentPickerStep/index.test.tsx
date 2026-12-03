@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { peekOnboardingCallbackUrl, stashOnboardingCallbackUrl } from '@/utils/onboardingRedirect';
 
-import AgentPickerStep from './index';
+import { AgentPickerStep } from './index';
 
 // base-ui Button needs a MotionProvider the app wires globally but the unit env
 // lacks; stub it to a native button so the assertions can run.
@@ -65,7 +65,7 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('../../components/LobeMessage', () => ({
-  default: ({ sentences }: { sentences: string[] }) => <div>{sentences.join(' / ')}</div>,
+  LobeMessage: ({ sentences }: { sentences: string[] }) => <div>{sentences.join(' / ')}</div>,
 }));
 
 vi.mock('@/services/agentMarketplace', () => ({

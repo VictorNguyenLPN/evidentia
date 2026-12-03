@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { SwitcherItem } from '@/features/NavPanel/switcher/switcherItems';
 
-import ProjectHeader from './ProjectHeader';
+import { ProjectHeader } from './ProjectHeader';
 
 const captured = vi.hoisted(() => ({
   items: [] as SwitcherItem[],
@@ -23,7 +23,7 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
   useWorkspaceAwareNavigate: () => vi.fn(),
 }));
 vi.mock('@/features/NavPanel/SideBarHeaderLayout', () => ({
-  default: ({ left, right }: { left: ReactNode; right?: ReactNode }) => (
+  SideBarHeaderLayout: ({ left, right }: { left: ReactNode; right?: ReactNode }) => (
     <div>
       {left}
       {right}
@@ -52,7 +52,7 @@ vi.mock('@/features/NavPanel/SidebarHeaderSelect', () => ({
   },
 }));
 vi.mock('@/features/NavPanel/switcher/SwitcherMenu', () => ({
-  default: ({ items }: { items: SwitcherItem[] }) => {
+  SwitcherMenu: ({ items }: { items: SwitcherItem[] }) => {
     captured.items = items;
     return null;
   },

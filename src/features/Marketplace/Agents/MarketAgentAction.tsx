@@ -50,4 +50,4 @@ const MarketAgentAction = memo<{ id: string; onAdded?: () => void; title: string
 
 MarketAgentAction.displayName = 'MarketplaceAgentAction';
 
-export default MarketAgentAction;
+export { MarketAgentAction };

@@ -307,4 +307,4 @@ const Body = memo(() => {
 
 Body.displayName = 'GoalNorthStarBody';
 
-export default Body;
+export { Body };

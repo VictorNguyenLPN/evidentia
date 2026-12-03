@@ -3,7 +3,7 @@
 import { createModal } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import ImportIssuesContent from './ImportIssuesContent';
+import { ImportIssuesContent } from './ImportIssuesContent';
 import type { LinearIssueImportModalOptions } from './types';
 
 export const openLinearIssueImportModal = (options: LinearIssueImportModalOptions) =>

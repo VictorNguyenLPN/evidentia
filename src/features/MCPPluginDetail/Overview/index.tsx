@@ -9,7 +9,7 @@ import { Title } from '@/features/Community/Title';
 import { MARKETPLACE_MCP_PATH } from '@/features/Marketplace/paths';
 
 import { useDetailContext } from '../DetailProvider';
-import TagList from './TagList';
+import { TagList } from './TagList';
 
 const Overview = memo<{ inModal?: boolean }>(({ inModal }) => {
   const { t } = useTranslation('discover');
@@ -56,4 +56,4 @@ const Overview = memo<{ inModal?: boolean }>(({ inModal }) => {
   );
 });
 
-export default Overview;
+export { Overview };

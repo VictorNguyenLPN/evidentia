@@ -3,14 +3,14 @@
 import { memo, useLayoutEffect } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
 
-import ResourceManager from '@/features/ResourceManager';
+import { ResourceManager } from '@/features/ResourceManager';
 import { useInitFileCheck } from '@/features/ResourceManager/hooks/useInitFileCheck';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import WorkGallery from '@/features/WorkGallery';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { FilesTabs } from '@/types/files';
 
-import HomeDashboard from './Home';
+import { ResourceHomeDashboard as HomeDashboard } from './Home';
 import { resolveResourceRoute } from './paths';
 
 const ResourceHomePage = memo(() => {
@@ -67,4 +67,4 @@ const ResourceHomePage = memo(() => {
 
 ResourceHomePage.displayName = 'ResourceHomePage';
 
-export default ResourceHomePage;
+export { ResourceHomePage };

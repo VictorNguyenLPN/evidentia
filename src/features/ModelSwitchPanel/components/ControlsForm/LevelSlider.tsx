@@ -212,4 +212,4 @@ function LevelSlider<T extends string = string>({
   );
 }
 
-export default memo(LevelSlider) as typeof LevelSlider;
+export const LevelSliderComponent = memo(LevelSlider) as typeof LevelSlider;

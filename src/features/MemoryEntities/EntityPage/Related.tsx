@@ -5,12 +5,12 @@ import { memo } from 'react';
 import { Avatar } from '@/components/Avatar';
 import { densityTokens } from '@/styles/density.stylex';
 
-import KindIcon from '../components/KindIcon';
+import { KindIcon } from '../components/KindIcon';
 import { useEntityDataContext } from '../context';
 import { useEntityFormat } from '../format';
 import { type MemoryEntity } from '../types';
 import { useSelection } from '../useSelection';
-import Section from './Section';
+import { Section } from './Section';
 
 const styles = stylex.create({
   grid: {
@@ -145,4 +145,4 @@ const Related = memo<RelatedProps>(({ entity }) => {
 
 Related.displayName = 'EntityRelated';
 
-export default Related;
+export { Related };

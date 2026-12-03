@@ -52,4 +52,4 @@ const DriveCategoryTabs = memo(() => {
 
 DriveCategoryTabs.displayName = 'DriveCategoryTabs';
 
-export default DriveCategoryTabs;
+export { DriveCategoryTabs };

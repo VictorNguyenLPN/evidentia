@@ -91,7 +91,7 @@ vi.mock('react-router', () => ({
 }));
 
 vi.mock('@/features/NavPanel/components/NavItem', () => ({
-  default: ({ active, title }: { active?: boolean; title: string }) => (
+  NavItem: ({ active, title }: { active?: boolean; title: string }) => (
     <div data-active={active}>{title}</div>
   ),
 }));

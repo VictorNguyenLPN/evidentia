@@ -110,7 +110,7 @@ vi.mock('@/components/ModelSelect', () => ({
 }));
 
 vi.mock('../ModelDetailPanel', () => ({
-  default: ({ model, provider }: { model: string; provider: string }) => (
+  ModelDetailPanel: ({ model, provider }: { model: string; provider: string }) => (
     <div data-testid="model-detail-panel">
       {provider}/{model}
     </div>

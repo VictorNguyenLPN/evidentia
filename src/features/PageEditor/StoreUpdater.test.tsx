@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createStore, Provider, usePageEditorStore } from './store';
-import StoreUpdater from './StoreUpdater';
+import { StoreUpdater } from './StoreUpdater';
 
 const performSaveMock = vi.fn();
 

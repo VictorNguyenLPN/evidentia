@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getSkillCategoryStyle } from './skillCategoryStyle';
-import Stars from './Stars';
+import { Stars } from './Stars';
 
 /** 2.6k, 1.2M: App Store-style short counts in the UI language. */
 export const useCompactNumber = () => {
@@ -98,4 +98,4 @@ const SkillStats = memo<{ data: SkillStatsData }>(({ data }) => {
 
 SkillStats.displayName = 'MarketSkillStats';
 
-export default SkillStats;
+export { SkillStats };

@@ -208,4 +208,4 @@ const BoundDeviceSelect = memo<BoundDeviceSelectProps>(({ onChange, privateConne
 
 BoundDeviceSelect.displayName = 'BoundDeviceSelect';
 
-export default BoundDeviceSelect;
+export { BoundDeviceSelect };

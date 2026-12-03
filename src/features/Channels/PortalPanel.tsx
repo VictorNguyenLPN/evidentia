@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 
 import { PortalContent } from '@/features/Portal/PortalContent';
-import RightPanel from '@/features/RightPanel';
+import { RightPanel } from '@/features/RightPanel';
 
 import { styles } from './style';
 import { THREAD_FLOAT_BREAKPOINT } from './ThreadPanel';

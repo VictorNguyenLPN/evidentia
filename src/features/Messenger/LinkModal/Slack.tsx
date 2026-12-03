@@ -42,4 +42,4 @@ const SlackLinkBody = memo<SlackLinkBodyProps>(({ disabled }) => {
 
 SlackLinkBody.displayName = 'MessengerSlackLinkBody';
 
-export default SlackLinkBody;
+export { SlackLinkBody };

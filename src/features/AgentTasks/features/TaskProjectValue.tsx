@@ -3,7 +3,7 @@ import { FolderKanbanIcon } from 'lucide-react';
 import { type CSSProperties, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ProjectAvatar from '@/features/Projects/ProjectAvatar';
+import { ProjectAvatar } from '@/features/Projects/ProjectAvatar';
 import { useLoadedProjectList } from '@/store/project';
 
 import { resolveTaskProjectDisplay } from './projectSelectorModel';

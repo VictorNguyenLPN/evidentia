@@ -4,7 +4,7 @@ import { Accordion, type AccordionItemType, Flexbox, Tag, Text } from '@lobehub/
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Lifecycle from '@/features/Portal/GoalMetric/Lifecycle';
+import { Lifecycle } from '@/features/Portal/GoalMetric/Lifecycle';
 import { usePermission } from '@/hooks/usePermission';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';

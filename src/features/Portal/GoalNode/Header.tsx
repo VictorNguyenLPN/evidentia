@@ -9,8 +9,8 @@ import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { goalSelectors, useGoalStore } from '@/store/goal';
 
-import PortalHeader from '../components/Header';
-import Title from './Title';
+import { Header as PortalHeader } from '../components/Header';
+import { Title } from './Title';
 
 /** The shared portal header; a batch's plan adds its version controls on the right. */
 const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
@@ -36,4 +36,4 @@ const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
 
 Header.displayName = 'GoalNodePortalHeader';
 
-export default Header;
+export { Header };

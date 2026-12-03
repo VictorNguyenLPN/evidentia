@@ -242,4 +242,4 @@ const TruncatedFileName = memo<TruncatedFileNameProps>(({ name, className }) => 
 
 TruncatedFileName.displayName = 'TruncatedFileName';
 
-export default TruncatedFileName;
+export { TruncatedFileName };

@@ -38,4 +38,4 @@ const Category = memo(() => {
   );
 });
 
-export default Category;
+export { Category };

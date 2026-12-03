@@ -13,7 +13,7 @@ import { chatSelectors } from '@/store/chat/selectors';
 import { useSessionStore } from '@/store/session';
 import { sessionSelectors } from '@/store/session/selectors';
 
-import ThreadChatItem from './ThreadChatItem';
+import { ThreadChatItem } from './ThreadChatItem';
 
 const ThreadChatList = memo(() => {
   const { t } = useTranslation('chat');
@@ -57,4 +57,4 @@ const ThreadChatList = memo(() => {
   );
 });
 
-export default ThreadChatList;
+export { ThreadChatList };
