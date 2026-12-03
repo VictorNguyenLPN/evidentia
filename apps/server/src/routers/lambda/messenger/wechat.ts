@@ -13,13 +13,7 @@ import {
 } from '@/database/models/messengerAccountLink';
 import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
-import {
-  wechatLegacyTokenKey,
-  wechatPendingPushKey,
-  wechatWindowKey,
-} from '@/server/services/bot/platforms/wechat/contextWindow';
 import { GatewayService } from '@/server/services/gateway';
 import { getBotRuntimeStatus } from '@/server/services/gateway/runtimeStatus';
 import {
@@ -31,6 +25,7 @@ import {
   releaseWechatQrFinalizeLock,
 } from '@/server/services/messenger';
 import { wechatInstallationKey } from '@/server/services/messenger/installations';
+import { redisService } from '@/server/services/redis';
 
 import { resolveAuthorizedAgentScope } from './agentScope';
 import { messengerProcedure } from './procedures';
@@ -51,14 +46,7 @@ export const disconnectWechatAccountLink = async (
   getMessengerRouter().invalidateBot(installationKey);
 
   if (!link.applicationId) return;
-  const redis = getAgentRuntimeRedisClient();
-  if (redis) {
-    await redis.del(
-      wechatLegacyTokenKey(link.applicationId, link.tenantId),
-      wechatWindowKey(link.applicationId, link.tenantId),
-      wechatPendingPushKey(link.applicationId, link.tenantId),
-    );
-  }
+  await redisService.wechatWindow.clearAccount(link.applicationId, link.tenantId);
 };
 
 export const wechatRouter = router({

@@ -4,7 +4,6 @@ import debug from 'debug';
 
 import { MessengerAccountLinkModel } from '@/database/models/messengerAccountLink';
 import type { LobeChatDatabase } from '@/database/types';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import type { AttachmentDegradation } from '@/server/services/bot/platforms/attachmentBudget';
 import {
@@ -18,16 +17,14 @@ import {
   consumeSendCredits,
   drainPendingPushes,
   type DrainPendingResult,
-  enqueuePendingPush,
   peekWindow,
   WECHAT_WINDOW_MAX_SENDS,
   type WechatPendingPush,
-  wechatPendingPushKey,
-  wechatWindowKey,
   type WechatWindowRedis,
 } from '@/server/services/bot/platforms/wechat/contextWindow';
 import type { WechatOutboundAttachment } from '@/server/services/bot/platforms/wechat/sendAttachments';
 import { sendWechatAttachments } from '@/server/services/bot/platforms/wechat/sendAttachments';
+import { redisService } from '@/server/services/redis';
 
 const log = debug('lobe-server:messenger:wechat-push');
 
@@ -323,27 +320,18 @@ export const getWechatPushWindowStatus = async (params: {
   const link = await linkModel.findByPlatform('wechat');
   if (!link?.applicationId) return { ...CLOSED_WINDOW, linked: false, queued: 0 };
 
-  const redis = getAgentRuntimeRedisClient() as WechatWindowRedis | null;
-  if (!redis) return { ...CLOSED_WINDOW, linked: true, queued: 0 };
+  const status = await redisService.wechatWindow.getStatus(link.applicationId, link.platformUserId);
+  if (!status) return { ...CLOSED_WINDOW, linked: true, queued: 0 };
 
-  const applicationId = link.applicationId;
-  const platformUserId = link.platformUserId;
-
-  const sendWindow = await peekWindow(redis, applicationId, platformUserId);
-  const [queued, ttl] = await Promise.all([
-    redis.llen(wechatPendingPushKey(applicationId, platformUserId)),
-    sendWindow ? redis.ttl(wechatWindowKey(applicationId, platformUserId)) : Promise.resolve(-1),
-  ]);
-
-  if (!sendWindow) return { ...CLOSED_WINDOW, linked: true, queued };
+  if (!status.sendWindow) return { ...CLOSED_WINDOW, linked: true, queued: status.queued };
 
   return {
-    expiresInSeconds: ttl > 0 ? ttl : null,
+    expiresInSeconds: status.ttl > 0 ? status.ttl : null,
     linked: true,
-    maxSends: WECHAT_WINDOW_MAX_SENDS,
-    queued,
-    remaining: Math.max(0, sendWindow.remaining),
-    windowOpen: sendWindow.remaining > 0,
+    maxSends: status.maxSends,
+    queued: status.queued,
+    remaining: Math.max(0, status.sendWindow.remaining),
+    windowOpen: status.sendWindow.remaining > 0,
   };
 };
 
@@ -369,8 +357,7 @@ export const sendProactiveWechatMessage = async (params: {
   const target = await resolveWechatTarget(serverDB, userId);
   if (!target) return { status: 'unlinked' };
 
-  const redis = getAgentRuntimeRedisClient() as WechatWindowRedis | null;
-  if (!redis) {
+  if (!redisService.wechatWindow.isAvailable()) {
     log('sendProactiveWechatMessage: redis unavailable, cannot resolve send window');
     return { status: 'unavailable' };
   }
@@ -384,9 +371,16 @@ export const sendProactiveWechatMessage = async (params: {
 
   // Skip the budget pass entirely when the window is already closed: the queue
   // stores the untouched payload and the replay prepares it again.
-  const window = await peekWindow(redis, target.applicationId, target.platformUserId);
+  const window = await redisService.wechatWindow.peekWindow(
+    target.applicationId,
+    target.platformUserId,
+  );
   if (!window || window.remaining <= 0) {
-    await enqueuePendingPush(redis, target.applicationId, target.platformUserId, payload);
+    await redisService.wechatWindow.enqueuePendingPush(
+      target.applicationId,
+      target.platformUserId,
+      payload,
+    );
     log('sendProactiveWechatMessage: window closed for user %s — queued', target.platformUserId);
     return { reason: 'window_closed', status: 'queued' };
   }
@@ -400,7 +394,6 @@ export const sendProactiveWechatMessage = async (params: {
     api: target.api,
     applicationId: target.applicationId,
     platformUserId: target.platformUserId,
-    redis,
   });
 
   // Only send now if THIS call drained the queue and left it empty.
@@ -413,7 +406,11 @@ export const sendProactiveWechatMessage = async (params: {
   // delivered. Sending in either case lets a fresh (often smaller) push jump
   // ahead of older ones, exactly the FIFO break this block exists to prevent.
   if (!drain.drained || drain.remaining > 0) {
-    await enqueuePendingPush(redis, target.applicationId, target.platformUserId, payload);
+    await redisService.wechatWindow.enqueuePendingPush(
+      target.applicationId,
+      target.platformUserId,
+      payload,
+    );
     log(
       'sendProactiveWechatMessage: queued behind backlog for %s (drained=%s, remaining=%d)',
       target.platformUserId,
@@ -424,7 +421,10 @@ export const sendProactiveWechatMessage = async (params: {
 
     // Distinguish "the drain ran out of credits" from "a replay failed", so the
     // toast matches what the user sees in the window state.
-    const afterDrain = await peekWindow(redis, target.applicationId, target.platformUserId);
+    const afterDrain = await redisService.wechatWindow.peekWindow(
+      target.applicationId,
+      target.platformUserId,
+    );
     if (!afterDrain) return { reason: 'window_closed', status: 'queued' };
     return {
       reason: afterDrain.remaining <= RESERVED_REPLY_CREDITS ? 'quota_exhausted' : 'send_failed',
@@ -433,15 +433,18 @@ export const sendProactiveWechatMessage = async (params: {
   }
 
   const prepared = await prepareWechatDelivery(payload);
-  const credit = await consumeSendCredits(
-    redis,
+  const credit = await redisService.wechatWindow.consumeSendCredits(
     target.applicationId,
     target.platformUserId,
     wechatDeliverySendCount(prepared),
   );
 
   if (credit.status !== 'ok') {
-    await enqueuePendingPush(redis, target.applicationId, target.platformUserId, payload);
+    await redisService.wechatWindow.enqueuePendingPush(
+      target.applicationId,
+      target.platformUserId,
+      payload,
+    );
     log(
       'sendProactiveWechatMessage: window %s for user %s — queued',
       credit.status,
@@ -472,7 +475,11 @@ export const sendProactiveWechatMessage = async (params: {
     log('sendProactiveWechatMessage: send failed, queueing for replay: %O', error);
     const remaining = undeliveredPayload(payload, progress);
     if (!remaining) return { remaining: credit.remaining, status: 'sent' };
-    await enqueuePendingPush(redis, target.applicationId, target.platformUserId, remaining);
+    await redisService.wechatWindow.enqueuePendingPush(
+      target.applicationId,
+      target.platformUserId,
+      remaining,
+    );
     return { reason: 'send_failed', status: 'queued' };
   }
 };
@@ -488,12 +495,16 @@ const drainQueuedPushes = async (params: {
   api: WechatApiClient;
   applicationId: string;
   platformUserId: string;
-  redis: WechatWindowRedis;
+  redis?: WechatWindowRedis;
 }): Promise<DrainPendingResult> => {
   const { api, redis, applicationId, platformUserId } = params;
 
-  return drainPendingPushes(redis, applicationId, platformUserId, async (payload) => {
-    const sendWindow = await peekWindow(redis, applicationId, platformUserId);
+  const sendPayload = async (
+    payload: WechatPendingPush,
+  ): Promise<'sent' | 'stop' | { requeue: WechatPendingPush }> => {
+    const sendWindow = redis
+      ? await peekWindow(redis, applicationId, platformUserId)
+      : await redisService.wechatWindow.peekWindow(applicationId, platformUserId);
     if (!sendWindow || sendWindow.remaining <= RESERVED_REPLY_CREDITS) return 'stop';
 
     // Prepare before the quota check: degradation collapses over-budget
@@ -504,7 +515,9 @@ const drainQueuedPushes = async (params: {
     const count = wechatDeliverySendCount(prepared);
     if (sendWindow.remaining - count < RESERVED_REPLY_CREDITS) return 'stop';
 
-    const credit = await consumeSendCredits(redis, applicationId, platformUserId, count);
+    const credit = redis
+      ? await consumeSendCredits(redis, applicationId, platformUserId, count)
+      : await redisService.wechatWindow.consumeSendCredits(applicationId, platformUserId, count);
     if (credit.status !== 'ok') return 'stop';
 
     const progress: DeliveryProgress = { contentDelivered: false };
@@ -517,7 +530,17 @@ const drainQueuedPushes = async (params: {
       const remaining = undeliveredPayload(payload, progress);
       return remaining ? { requeue: remaining } : 'sent';
     }
-  });
+  };
+
+  if (redis) return drainPendingPushes(redis, applicationId, platformUserId, sendPayload);
+
+  return (
+    (await redisService.wechatWindow.drainPendingPushes(
+      applicationId,
+      platformUserId,
+      sendPayload,
+    )) ?? { drained: false, remaining: 0, sent: 0 }
+  );
 };
 
 /**
@@ -530,7 +553,7 @@ export const flushPendingWechatPushes = async (params: {
   botId?: string;
   botToken: string;
   platformUserId: string;
-  redis: WechatWindowRedis;
+  redis?: WechatWindowRedis;
 }): Promise<number> =>
   drainQueuedPushes({
     api: new WechatApiClient(params.botToken, params.botId, params.baseUrl),

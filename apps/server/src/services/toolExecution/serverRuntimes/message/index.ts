@@ -25,7 +25,6 @@ import { MessengerInstallationModel } from '@/database/models/messengerInstallat
 import { TopicModel } from '@/database/models/topic';
 import { agents } from '@/database/schemas';
 import { notTrashed } from '@/database/utils/softDelete';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import {
   assertBotAccessSettings,
@@ -42,11 +41,6 @@ import {
   resolveMessengerKeyTarget,
 } from '@/server/services/bot/messageTarget';
 import { platformRegistry } from '@/server/services/bot/platforms';
-import {
-  wechatLegacyTokenKey,
-  wechatPendingPushKey,
-  wechatWindowKey,
-} from '@/server/services/bot/platforms/wechat/contextWindow';
 import { flattenBotWakeSettings } from '@/server/services/conversationWake/config';
 import { GatewayService } from '@/server/services/gateway';
 import { getReplyConnectionUnavailableReason } from '@/server/services/gateway/replyConnectionHost';
@@ -57,6 +51,7 @@ import { wechatInstallationKey } from '@/server/services/messenger/installations
 import type { TelegramInstallationView } from '@/server/services/messenger/installationViews';
 import { maybeSynthesizeTelegramInstall } from '@/server/services/messenger/installationViews';
 import { sendMessengerPush } from '@/server/services/messenger/push';
+import { redisService } from '@/server/services/redis';
 
 import type { ServerRuntimeRegistration } from '../types';
 import type { MessageRouteParams } from './MessageDispatcherService';
@@ -141,13 +136,7 @@ const disconnectWechatAccountLink = async (
   getMessengerRouter().invalidateBot(installationKey);
   if (!link.applicationId) return;
 
-  const redis = getAgentRuntimeRedisClient();
-  if (redis)
-    await redis.del(
-      wechatLegacyTokenKey(link.applicationId, link.tenantId),
-      wechatWindowKey(link.applicationId, link.tenantId),
-      wechatPendingPushKey(link.applicationId, link.tenantId),
-    );
+  await redisService.wechatWindow.clearAccount(link.applicationId, link.tenantId);
 };
 
 /**

@@ -6,7 +6,9 @@ import { agentRuntimeSweep } from './agentRuntimeSweep';
 import { agentSignal } from './agentSignal';
 import { agentToolResults } from './agentToolResults';
 import { aiGeneration } from './aiGeneration';
+import { botChatComposition } from './botChatComposition';
 import { botDeferred } from './botDeferred';
+import { botReaction } from './botReaction';
 import { botReply } from './botReply';
 import { botWake } from './botWake';
 import { channelWatch } from './channelWatch';
@@ -19,6 +21,7 @@ import { inboundWebhook } from './inboundWebhook';
 import { linear } from './linear';
 import { linqWebhook } from './linqWebhook';
 import { mcpDeviceRelay } from './mcpDeviceRelay';
+import { messengerLinkToken } from './messengerLinkToken';
 import { messengerOAuth } from './messengerOAuth';
 import { onboardingProgress } from './onboardingProgress';
 import { openapi } from './openapi';
@@ -31,10 +34,13 @@ import { skillIndex } from './skillIndex';
 import { skillTools } from './skillTools';
 import { steerQueue } from './steerQueue';
 import { taskRunDelivery } from './taskRunDelivery';
+import { telegramGuest } from './telegramGuest';
 import { threadStartFence } from './threadStartFence';
 import { understandingSource } from './understandingSource';
 import { vent } from './vent';
 import { videoLatency } from './videoLatency';
+import { wechatQrSession } from './wechatQrSession';
+import { wechatWindow } from './wechatWindow';
 import { workflowRunGuard } from './workflowRunGuard';
 import { workspaceRescan } from './workspaceRescan';
 
@@ -48,7 +54,9 @@ export const redisService = {
   agentToolResults,
   agentSignal,
   aiGeneration,
+  botChatComposition,
   botDeferred,
+  botReaction,
   botReply,
   botWake,
   channelWatch,
@@ -61,6 +69,7 @@ export const redisService = {
   linear,
   linqWebhook,
   mcpDeviceRelay,
+  messengerLinkToken,
   messengerOAuth,
   onboardingProgress,
   openapi,
@@ -73,10 +82,13 @@ export const redisService = {
   skillTools,
   steerQueue,
   taskRunDelivery,
+  telegramGuest,
   threadStartFence,
   understandingSource,
   vent,
   videoLatency,
+  wechatQrSession,
+  wechatWindow,
   workflowRunGuard,
   workspaceRescan,
 };

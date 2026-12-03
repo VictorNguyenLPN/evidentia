@@ -1,7 +1,6 @@
 import type { Message } from 'chat';
 import debug from 'debug';
 
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { redisService } from '@/server/services/redis';
 
 import { getOriginMessageId, isReplayMessage } from './mergeMessages';
@@ -55,7 +54,8 @@ export const MAX_REPLAYS_PER_MESSAGE = 3;
  * Whether deferral is available at all — it needs Redis because the replay
  * happens in the callback process, not the one that received the message.
  */
-export const isDeferredMessagesAvailable = (): boolean => !!getAgentRuntimeRedisClient();
+export const isDeferredMessagesAvailable = (): boolean =>
+  redisService.botDeferred.isQueueAvailable();
 
 /**
  * Park messages (chronological) for replay after the running agent completes.
@@ -71,20 +71,18 @@ export async function deferBotMessages(
   platformThreadId: string,
   messages: Message[],
 ): Promise<boolean> {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis || messages.length === 0) return false;
+  if (!redisService.botDeferred.isQueueAvailable() || messages.length === 0) return false;
 
   const key = buildDeferredMessagesKey(applicationId, platformThreadId);
   try {
     const payloads = messages.map((message) => JSON.stringify(message.toJSON()));
-    const results = await redis
-      .multi()
-      .rpush(key, ...payloads)
-      .ltrim(key, -MAX_DEFERRED_PER_THREAD, -1)
-      .expire(key, TTL_SECONDS)
-      .exec();
-    const failure = results?.find(([error]) => error)?.[0];
-    if (!results || failure) throw failure ?? new Error('Deferred write aborted');
+    const stored = await redisService.botDeferred.enqueueParkedMessages(
+      key,
+      payloads,
+      MAX_DEFERRED_PER_THREAD,
+      TTL_SECONDS,
+    );
+    if (!stored) return false;
     // A replay parked again was delivered without running: give back the lap its delivery is
     // about to be counted for, so waiting behind other senders never spends the budget. Only once
     // the park is stored; a lost refund costs one lap, never the message.
@@ -118,10 +116,8 @@ const readSnapshot = async (
   applicationId: string,
   platformThreadId: string,
 ): Promise<DeferredSnapshotEntry[]> => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return [];
   const key = buildDeferredMessagesKey(applicationId, platformThreadId);
-  const payloads = await redis.lrange(key, 0, -1);
+  const payloads = await redisService.botDeferred.readParkedPayloads(key);
   const entries: DeferredSnapshotEntry[] = [];
   for (const payload of payloads) {
     try {
@@ -212,12 +208,9 @@ export async function replayDeferredBotMessages(
     );
   }
 
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) throw new Error('Redis unavailable while acknowledging deferred messages');
   const key = buildDeferredMessagesKey(applicationId, platformThreadId);
-  const transaction = redis.multi();
-  for (const entry of snapshot) transaction.lrem(key, 1, entry.payload);
-  const results = await transaction.exec();
-  const failure = results?.find(([error]) => error)?.[0];
-  if (!results || failure) throw failure ?? new Error('Deferred replay acknowledgement aborted');
+  await redisService.botDeferred.acknowledgeParkedPayloads(
+    key,
+    snapshot.map((entry) => entry.payload),
+  );
 }

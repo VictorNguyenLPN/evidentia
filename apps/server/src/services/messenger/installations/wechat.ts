@@ -5,11 +5,9 @@ import { getMessengerWechatConfig } from '@/config/messenger';
 import { getServerDB } from '@/database/core/dbAdaptor';
 import type { DecryptedMessengerAccountLink } from '@/database/models/messengerAccountLink';
 import { MessengerAccountLinkModel } from '@/database/models/messengerAccountLink';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
-import type { WechatWindowRedis } from '@/server/services/bot/platforms/wechat/contextWindow';
-import { recordInboundToken } from '@/server/services/bot/platforms/wechat/contextWindow';
 import { flushPendingWechatPushes } from '@/server/services/messenger/wechatPush';
+import { redisService } from '@/server/services/redis';
 
 import type { InstallationCredentials, MessengerInstallationStore } from './types';
 
@@ -75,15 +73,12 @@ export class WechatInstallationStore implements MessengerInstallationStore {
     if (!credentials) return null;
 
     if (payload.context_token) {
-      const redis = getAgentRuntimeRedisClient() as WechatWindowRedis | null;
-      if (redis) {
-        await recordInboundToken(
-          redis,
-          credentials.applicationId,
-          payload.from_user_id,
-          payload.context_token,
-        );
-
+      const recorded = await redisService.wechatWindow.recordInboundToken(
+        credentials.applicationId,
+        payload.from_user_id,
+        payload.context_token,
+      );
+      if (recorded) {
         // The window just reopened — replay proactive pushes queued while it
         // was closed. Fire-and-forget: the inbound message still has to reach
         // the router and start the agent run, which keeps the process alive
@@ -94,7 +89,6 @@ export class WechatInstallationStore implements MessengerInstallationStore {
           botId: credentials.botId,
           botToken: credentials.botToken,
           platformUserId: payload.from_user_id,
-          redis,
         }).catch((error) => {
           log('resolveByPayload: pending push flush failed: %O', error);
         });

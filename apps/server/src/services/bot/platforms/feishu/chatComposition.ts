@@ -1,7 +1,7 @@
 import type { LarkApiClient } from '@lobechat/chat-adapter-feishu';
 import debug from 'debug';
 
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
+import { redisService } from '@/server/services/redis';
 
 import { createBoundedMemoryCache } from './boundedMemoryCache';
 
@@ -68,16 +68,14 @@ export async function isSoloBotChat(
   // Consulted on every inbound group message — cache it rather than spending
   // an API round-trip per message. Redis when available (queue-mode callbacks
   // land in other processes), process memory otherwise.
-  const redis = getAgentRuntimeRedisClient();
   const key = buildKey(applicationId, chatId);
-  if (redis) {
-    try {
-      const cached = await redis.get(key);
-      if (cached === '1') return true;
-      if (cached === '0') return false;
-    } catch (error) {
-      log('isSoloBotChat: cache read failed: %O', error);
-    }
+  const cachedVerdict = await redisService.botChatComposition.readSoloVerdict(
+    'feishu',
+    applicationId,
+    chatId,
+  );
+  if (cachedVerdict.available) {
+    if (cachedVerdict.solo !== undefined) return cachedVerdict.solo;
   } else {
     const cached = memoryCache.get(key);
     if (cached !== undefined) return cached;
@@ -104,13 +102,14 @@ export async function isSoloBotChat(
   }
 
   const ttlSeconds = solo ? SOLO_TTL_SECONDS : SHARED_TTL_SECONDS;
-  if (redis) {
-    try {
-      await redis.set(key, solo ? '1' : '0', 'EX', ttlSeconds);
-    } catch (error) {
-      log('isSoloBotChat: cache write failed: %O', error);
-    }
-  } else {
+  const cachedInRedis = await redisService.botChatComposition.writeSoloVerdict(
+    'feishu',
+    applicationId,
+    chatId,
+    solo,
+    ttlSeconds,
+  );
+  if (!cachedInRedis) {
     memoryCache.set(key, solo, ttlSeconds);
   }
   return solo;

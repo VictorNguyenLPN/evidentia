@@ -37,13 +37,12 @@ import type {
 import type { WechatApiClient } from '@lobechat/chat-adapter-wechat';
 import { getWechatTextSendCount } from '@lobechat/chat-adapter-wechat';
 
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
+import { redisService } from '@/server/services/redis';
 import type { MessageRuntimeService } from '@/server/services/toolExecution/serverRuntimes/message/adapters/types';
 import { PlatformUnsupportedError } from '@/server/services/toolExecution/serverRuntimes/message/PlatformUnsupportedError';
 
 import type { AttachmentSendResult } from '../attachmentDelivery';
 import { attachmentDeliveryState, warnAttachmentFailures } from '../attachmentDelivery';
-import { consumeSendCredits, type WechatWindowRedis } from './contextWindow';
 import { sendWechatAttachments } from './sendAttachments';
 
 /**
@@ -76,15 +75,15 @@ export class WechatMessageService implements MessageRuntimeService {
    */
   private async resolveContextToken(userId: string, sendCount: number): Promise<string> {
     try {
-      const redis = getAgentRuntimeRedisClient() as WechatWindowRedis | null;
-      if (redis) {
-        // Overdraft allowed — this is a user-facing tool call, not a silent
-        // proactive push; the counter just has to stay honest.
-        const credit = await consumeSendCredits(redis, this.applicationId, userId, sendCount, {
-          allowOverdraft: true,
-        });
-        if (credit.status === 'ok') return credit.token;
-      }
+      // Overdraft allowed — this is a user-facing tool call, not a silent
+      // proactive push; the counter just has to stay honest.
+      const credit = await redisService.wechatWindow.consumeSendCredits(
+        this.applicationId,
+        userId,
+        sendCount,
+        { allowOverdraft: true },
+      );
+      if (credit.status === 'ok') return credit.token;
     } catch {
       // Redis unavailable — fall through
     }

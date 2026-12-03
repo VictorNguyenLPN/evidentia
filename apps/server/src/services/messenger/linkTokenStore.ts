@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import debug from 'debug';
 
 import { getMessengerLinkTokenTtl, type MessengerPlatform } from '@/config/messenger';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
+import { redisService } from '@/server/services/redis';
 
 const log = debug('lobe-server:messenger:link-token');
 
@@ -32,25 +32,6 @@ export interface LinkTokenPayload {
   tenantName?: string;
 }
 
-const tokenKey = (token: LinkToken): string => `messenger:link-token:${token}`;
-
-/** Existing token reuse map — same `(platform, platformUserId)` shouldn't
- * generate a fresh token each /start; reuse the live one if it hasn't expired
- * so the user's previous "Link Account" button still works. */
-const reuseKey = (platform: MessengerPlatform, platformUserId: string): string =>
-  `messenger:link-token-reuse:${platform}:${platformUserId}`;
-
-/** Marker written when a token is consumed via `confirmLink`. Lets the
- * verify-im page distinguish "token expired" (TTL ran out before binding)
- * from "binding succeeded earlier" (token was deliberately consumed) when
- * the user later refreshes or revisits the URL. */
-const consumedKey = (token: LinkToken): string => `messenger:link-token-consumed:${token}`;
-
-/** TTL for the "consumed" marker. Picked to comfortably outlive the active
- * token TTL so a refresh after binding still resolves to a "consumed" hit
- * instead of a misleading "expired" message. */
-const CONSUMED_MARKER_TTL_SECONDS = 24 * 60 * 60;
-
 export interface ConsumedLinkTokenMarker {
   consumedAt: number;
   platform: MessengerPlatform;
@@ -65,102 +46,53 @@ export interface ConsumedLinkTokenMarker {
 export const issueLinkToken = async (
   payload: Omit<LinkTokenPayload, 'createdAt'>,
 ): Promise<LinkToken> => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) {
-    throw new Error('Redis is required for messenger link token storage');
-  }
-
-  const ttl = getMessengerLinkTokenTtl();
-  const existing = await redis.get(reuseKey(payload.platform, payload.platformUserId));
+  const existing = await redisService.messengerLinkToken.findReusableToken(
+    payload.platform,
+    payload.platformUserId,
+  );
   if (existing) {
-    const live = await redis.get(tokenKey(existing));
-    if (live) {
-      log(
-        'issueLinkToken: reusing existing token for %s:%s',
-        payload.platform,
-        payload.platformUserId,
-      );
-      return existing;
-    }
+    log(
+      'issueLinkToken: reusing existing token for %s:%s',
+      payload.platform,
+      payload.platformUserId,
+    );
+    return existing;
   }
 
+  const ttlSeconds = getMessengerLinkTokenTtl();
   const token = randomUUID().replaceAll('-', '');
   const value: LinkTokenPayload = { ...payload, createdAt: Date.now() };
 
-  await redis.set(tokenKey(token), JSON.stringify(value), 'EX', ttl);
-  await redis.set(reuseKey(payload.platform, payload.platformUserId), token, 'EX', ttl);
+  await redisService.messengerLinkToken.saveIssuedToken({
+    payload: value,
+    platform: payload.platform,
+    platformUserId: payload.platformUserId,
+    token,
+    ttlSeconds,
+  });
 
   log(
     'issueLinkToken: issued token for %s:%s ttl=%ds',
     payload.platform,
     payload.platformUserId,
-    ttl,
+    ttlSeconds,
   );
   return token;
 };
 
-export const peekLinkToken = async (token: LinkToken): Promise<LinkTokenPayload | null> => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return null;
+export const peekLinkToken = (token: LinkToken): Promise<LinkTokenPayload | null> =>
+  redisService.messengerLinkToken.peekToken<LinkTokenPayload>(token);
 
-  const raw = await redis.get(tokenKey(token));
-  if (!raw) return null;
-
-  try {
-    return JSON.parse(raw) as LinkTokenPayload;
-  } catch {
-    return null;
-  }
-};
-
-export const consumeLinkToken = async (token: LinkToken): Promise<LinkTokenPayload | null> => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return null;
-
-  const raw = await redis.get(tokenKey(token));
-  if (!raw) return null;
-
-  let payload: LinkTokenPayload;
-  try {
-    payload = JSON.parse(raw) as LinkTokenPayload;
-  } catch {
-    await redis.del(tokenKey(token));
-    return null;
-  }
-
-  await redis.del(tokenKey(token));
-  await redis.del(reuseKey(payload.platform, payload.platformUserId));
-
-  const marker: ConsumedLinkTokenMarker = {
-    consumedAt: Date.now(),
-    platform: payload.platform,
-    tenantId: payload.tenantId,
-  };
-  await redis.set(consumedKey(token), JSON.stringify(marker), 'EX', CONSUMED_MARKER_TTL_SECONDS);
-
-  return payload;
-};
+export const consumeLinkToken = (token: LinkToken): Promise<LinkTokenPayload | null> =>
+  redisService.messengerLinkToken.consumeToken<LinkTokenPayload>(token);
 
 /**
  * Read the "consumed" marker for a token. Returns null when the token was
  * never consumed (or the marker has itself expired). Used by the verify-im
  * peek endpoint to tell the user whether their binding already succeeded.
  */
-export const peekConsumedLinkToken = async (
-  token: LinkToken,
-): Promise<ConsumedLinkTokenMarker | null> => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return null;
-
-  const raw = await redis.get(consumedKey(token));
-  if (!raw) return null;
-
-  try {
-    return JSON.parse(raw) as ConsumedLinkTokenMarker;
-  } catch {
-    return null;
-  }
-};
+export const peekConsumedLinkToken = (token: LinkToken): Promise<ConsumedLinkTokenMarker | null> =>
+  redisService.messengerLinkToken.peekConsumedMarker<ConsumedLinkTokenMarker>(token);
 
 // ---------------------------------------------------------------------------
 // Web-initiated link codes.
@@ -198,17 +130,6 @@ interface LinkCodePollRecord {
   userId: string;
 }
 
-const linkCodeKey = (code: LinkCode): string => `messenger:link-code:${code.toUpperCase()}`;
-const linkCodeReuseKey = (platform: MessengerPlatform, userId: string): string =>
-  `messenger:link-code-reuse:${platform}:${userId}`;
-const linkCodePollKey = (pollId: string): string => `messenger:link-code-poll:${pollId}`;
-
-const requireRedis = () => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) throw new Error('Redis is required for messenger link code storage');
-  return redis;
-};
-
 /**
  * Issue (or reuse) a link code for a signed-in user. `mintCode` is injected so
  * each platform keeps its own code format — Linq codes are `LH-` prefixed so
@@ -221,57 +142,47 @@ const requireRedis = () => {
 export const issueLinkCode = async (
   params: Omit<LinkCodePayload, 'createdAt' | 'pollId'> & { mintCode: () => LinkCode },
 ): Promise<{ code: LinkCode; expiresAt: number; pollId: string }> => {
-  const redis = requireRedis();
   const { mintCode, ...payload } = params;
 
-  const existing = await redis.get(linkCodeReuseKey(payload.platform, payload.userId));
-  if (existing) {
-    const raw = await redis.get(linkCodeKey(existing));
-    const ttl = raw ? await redis.ttl(linkCodeKey(existing)) : -2;
-    if (raw && ttl > 0) {
-      try {
-        const live = JSON.parse(raw) as LinkCodePayload;
-        // Re-pin the agent the user just picked; the code itself stays.
-        const updated: LinkCodePayload = {
-          ...live,
-          activeAgentId: payload.activeAgentId,
-          workspaceId: payload.workspaceId,
-        };
-        await redis.set(linkCodeKey(existing), JSON.stringify(updated), 'EX', ttl);
-        return { code: existing, expiresAt: Date.now() + ttl * 1000, pollId: live.pollId };
-      } catch {
-        // Corrupt entry — fall through and mint a fresh one.
-      }
-    }
-  }
+  const reused = await redisService.messengerLinkToken.refreshReusableCode<LinkCodePayload>({
+    platform: payload.platform,
+    update: (live) => ({
+      ...live,
+      activeAgentId: payload.activeAgentId,
+      workspaceId: payload.workspaceId,
+    }),
+    userId: payload.userId,
+  });
+  if (reused) return reused;
 
-  const ttl = getMessengerLinkTokenTtl();
+  const ttlSeconds = getMessengerLinkTokenTtl();
   const code = mintCode().toUpperCase();
   const pollId = randomUUID().replaceAll('-', '');
   const value: LinkCodePayload = { ...payload, createdAt: Date.now(), pollId };
-  const poll: LinkCodePollRecord = {
+  const pollRecord: LinkCodePollRecord = {
     code,
     platform: payload.platform,
     result: { status: 'pending' },
     userId: payload.userId,
   };
 
-  // NX: a collision with a live code is astronomically unlikely, but it must
-  // never silently hand someone else's pending code a new owner.
-  const created = await redis.set(linkCodeKey(code), JSON.stringify(value), 'EX', ttl, 'NX');
-  if (created !== 'OK') throw new Error('Link code collision, retry');
-  await redis.set(linkCodeReuseKey(payload.platform, payload.userId), code, 'EX', ttl);
-  // The poll record outlives the code so a page polling right at expiry still
-  // sees the `linked` outcome instead of a misleading `expired`.
-  await redis.set(
-    linkCodePollKey(pollId),
-    JSON.stringify(poll),
-    'EX',
-    ttl + CONSUMED_MARKER_TTL_SECONDS,
-  );
+  await redisService.messengerLinkToken.saveIssuedCode({
+    code,
+    platform: payload.platform,
+    pollId,
+    pollRecord,
+    ttlSeconds,
+    userId: payload.userId,
+    value,
+  });
 
-  log('issueLinkCode: issued %s code for user=%s ttl=%ds', payload.platform, payload.userId, ttl);
-  return { code, expiresAt: Date.now() + ttl * 1000, pollId };
+  log(
+    'issueLinkCode: issued %s code for user=%s ttl=%ds',
+    payload.platform,
+    payload.userId,
+    ttlSeconds,
+  );
+  return { code, expiresAt: Date.now() + ttlSeconds * 1000, pollId };
 };
 
 /**
@@ -283,73 +194,30 @@ export const consumeLinkCode = async (
   code: LinkCode,
   platform: MessengerPlatform,
 ): Promise<LinkCodePayload | null> => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return null;
-
-  const raw = await redis.getdel(linkCodeKey(code));
-  if (!raw) return null;
-
-  let payload: LinkCodePayload;
-  try {
-    payload = JSON.parse(raw) as LinkCodePayload;
-  } catch {
-    return null;
-  }
-  if (payload.platform !== platform) {
-    log('consumeLinkCode: platform mismatch code=%s expected=%s', payload.platform, platform);
-    return null;
-  }
-
-  await redis.del(linkCodeReuseKey(payload.platform, payload.userId));
+  const payload = await redisService.messengerLinkToken.takeCode<LinkCodePayload>(code, platform);
+  if (!payload) return null;
   return payload;
 };
 
 /** Record the outcome of a consumed code so the polling web page can settle. */
-export const settleLinkCode = async (
+export const settleLinkCode = (
   pollId: string,
   result: Exclude<LinkCodePollStatus, { status: 'pending' }>,
-): Promise<void> => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return;
-
-  const key = linkCodePollKey(pollId);
-  const raw = await redis.get(key);
-  if (!raw) return;
-  try {
-    const record = JSON.parse(raw) as LinkCodePollRecord;
-    await redis.set(key, JSON.stringify({ ...record, result }), 'EX', CONSUMED_MARKER_TTL_SECONDS);
-  } catch {
-    /* corrupt record — the page falls back to `expired` */
-  }
-};
+): Promise<void> =>
+  redisService.messengerLinkToken.settleCodePoll<LinkCodePollRecord & Record<string, unknown>>(
+    pollId,
+    (record) => ({ ...record, result }),
+  );
 
 /**
  * Read a poll record for its owner. Returns `expired` when the record is gone,
  * belongs to someone else, or the code ran out while still pending.
  */
-export const peekLinkCodeStatus = async (
+export const peekLinkCodeStatus = (
   pollId: string,
   userId: string,
-): Promise<LinkCodePollStatus | { status: 'expired' }> => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return { status: 'expired' };
-
-  const raw = await redis.get(linkCodePollKey(pollId));
-  if (!raw) return { status: 'expired' };
-
-  let record: LinkCodePollRecord;
-  try {
-    record = JSON.parse(raw) as LinkCodePollRecord;
-  } catch {
-    return { status: 'expired' };
-  }
-  if (record.userId !== userId) return { status: 'expired' };
-
-  if (record.result.status === 'pending' && !(await redis.exists(linkCodeKey(record.code)))) {
-    return { status: 'expired' };
-  }
-  return record.result;
-};
+): Promise<LinkCodePollStatus | { status: 'expired' }> =>
+  redisService.messengerLinkToken.readCodePollStatus<LinkCodePollRecord>(pollId, userId);
 
 /**
  * Put a consumed code back after the bind it was consumed for failed for an
@@ -359,26 +227,16 @@ export const peekLinkCodeStatus = async (
  * keeps this from clobbering anything that claimed the key in the meantime.
  */
 export const restoreLinkCode = async (code: LinkCode, payload: LinkCodePayload): Promise<void> => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return;
-
-  const remaining =
+  const remainingSeconds =
     getMessengerLinkTokenTtl() - Math.floor((Date.now() - payload.createdAt) / 1000);
-  if (remaining <= 0) return;
-
-  const restored = await redis.set(
-    linkCodeKey(code),
-    JSON.stringify(payload),
-    'EX',
-    remaining,
-    'NX',
-  );
-  if (restored !== 'OK') return;
-  await redis.set(
-    linkCodeReuseKey(payload.platform, payload.userId),
-    code.toUpperCase(),
-    'EX',
-    remaining,
-  );
-  log('restoreLinkCode: restored %s code for user=%s', payload.platform, payload.userId);
+  const restored = await redisService.messengerLinkToken.restoreCode({
+    code,
+    payload,
+    platform: payload.platform,
+    remainingSeconds,
+    userId: payload.userId,
+  });
+  if (restored) {
+    log('restoreLinkCode: restored %s code for user=%s', payload.platform, payload.userId);
+  }
 };

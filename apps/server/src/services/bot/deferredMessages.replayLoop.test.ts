@@ -9,6 +9,7 @@ vi.mock('@/server/modules/AgentRuntime/redis', () => ({
 // Replay counts go through `redisService.botDeferred`; only its connection seam is faked.
 const serviceClient = vi.hoisted(() => ({ current: null as unknown }));
 vi.mock('@/server/services/redis/client', () => ({
+  getRawRuntimeRedisClient: mockGetAgentRuntimeRedisClient,
   getRedisServiceClient: async () => serviceClient.current,
 }));
 

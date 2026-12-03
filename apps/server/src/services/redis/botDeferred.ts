@@ -2,7 +2,7 @@ import debug from 'debug';
 
 import { RedisKeys } from '@/server/modules/Redis';
 
-import { getRedisServiceClient } from './client';
+import { getRawRuntimeRedisClient, getRedisServiceClient } from './client';
 
 const log = debug('lobe-server:redis:bot-deferred');
 
@@ -49,6 +49,47 @@ export const botDeferred = {
   /** Give back the lap of each replayed message parked again without running. */
   async refundReplays(applicationId: string, threadId: string, messageIds: string[]) {
     await adjust(applicationId, threadId, messageIds, 'decr');
+  },
+
+  isQueueAvailable(): boolean {
+    return getRawRuntimeRedisClient() !== null;
+  },
+
+  async enqueueParkedMessages(
+    queueKey: string,
+    payloads: string[],
+    maxPerThread: number,
+    ttlSeconds: number,
+  ): Promise<boolean> {
+    const redis = getRawRuntimeRedisClient();
+    if (!redis || payloads.length === 0) return false;
+
+    const results = await redis
+      .multi()
+      .rpush(queueKey, ...payloads)
+      .ltrim(queueKey, -maxPerThread, -1)
+      .expire(queueKey, ttlSeconds)
+      .exec();
+    const failure = results?.find(([error]) => error)?.[0];
+    if (!results || failure) throw failure ?? new Error('Deferred write aborted');
+    return true;
+  },
+
+  async readParkedPayloads(queueKey: string): Promise<string[]> {
+    const redis = getRawRuntimeRedisClient();
+    if (!redis) return [];
+    return redis.lrange(queueKey, 0, -1);
+  },
+
+  async acknowledgeParkedPayloads(queueKey: string, payloads: string[]): Promise<void> {
+    const redis = getRawRuntimeRedisClient();
+    if (!redis) throw new Error('Redis unavailable while acknowledging deferred messages');
+
+    const transaction = redis.multi();
+    for (const payload of payloads) transaction.lrem(queueKey, 1, payload);
+    const results = await transaction.exec();
+    const failure = results?.find(([error]) => error)?.[0];
+    if (!results || failure) throw failure ?? new Error('Deferred replay acknowledgement aborted');
   },
 };
 

@@ -7,7 +7,10 @@ vi.mock('@/server/modules/AgentRuntime/redis', () => ({
 }));
 
 // No `redisService` connection: the replay budget fails open, as it does without Redis.
-vi.mock('@/server/services/redis/client', () => ({ getRedisServiceClient: async () => null }));
+vi.mock('@/server/services/redis/client', () => ({
+  getRawRuntimeRedisClient: mockGetAgentRuntimeRedisClient,
+  getRedisServiceClient: async () => null,
+}));
 
 const {
   buildDeferredMessagesKey,

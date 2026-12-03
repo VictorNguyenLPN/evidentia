@@ -1,4 +1,4 @@
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
+import { redisService } from '@/server/services/redis';
 
 import type { BotReplyLocale } from '../constants';
 
@@ -81,21 +81,7 @@ export async function saveTelegramGuestSession(
   // from this newer in-memory write.
   const stamped = { ...session, savedAt: Date.now() };
   writeMemory(key, stamped);
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return;
-  try {
-    await redis.set(key, JSON.stringify(stamped), 'EX', TTL_SECONDS);
-  } catch (error) {
-    // console (not debug): a failed set means the webhook -> callback handoff
-    // may lose this session and the guest reply will later fail with "no
-    // session" / "no inline_message_id". Same-process delivery still works
-    // off memory, so we do not fail the save itself, but the data-loss risk
-    // must stay visible in production logs.
-    console.error(
-      `[guestSession] failed to persist Telegram guest session to Redis (thread=${threadId}); the reply may be undeliverable from another process`,
-      error,
-    );
-  }
+  await redisService.telegramGuest.save(sessionScope, threadId, stamped, TTL_SECONDS);
 }
 
 /**
@@ -111,29 +97,19 @@ export async function initializeTelegramGuestSession(
   if (readMemory(key)) return;
 
   const stamped = { ...session, savedAt: Date.now() };
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) {
-    writeMemory(key, stamped);
+  const status = await redisService.telegramGuest.initializeIfAbsent(
+    sessionScope,
+    threadId,
+    stamped,
+    TTL_SECONDS,
+  );
+  if (status === 'exists') return;
+  if (status === 'created') {
+    writeMemoryIfAbsent(key, stamped);
     return;
   }
 
-  try {
-    const created = await redis.set(key, JSON.stringify(stamped), 'EX', TTL_SECONDS, 'NX');
-    if (!created) return;
-
-    // An outbound save can complete locally while the Redis command is in
-    // flight. Keep that newer local state instead of replacing it with the
-    // inbound-only initialization.
-    writeMemoryIfAbsent(key, stamped);
-  } catch (error) {
-    // Redis being unavailable removes the cross-process guarantee, but the
-    // same-process fallback must still preserve an existing outbound session.
-    writeMemoryIfAbsent(key, stamped);
-    console.error(
-      `[guestSession] failed to initialize Telegram guest session in Redis (thread=${threadId}); using in-memory state`,
-      error,
-    );
-  }
+  writeMemoryIfAbsent(key, stamped);
 }
 
 export async function getTelegramGuestSession(
@@ -141,35 +117,23 @@ export async function getTelegramGuestSession(
   threadId: string,
 ): Promise<TelegramGuestSession | undefined> {
   const key = buildKey(sessionScope, threadId);
-  const redis = getAgentRuntimeRedisClient();
-  if (redis) {
-    try {
-      const raw = await redis.get(key);
-      if (raw) {
-        const redisSession = JSON.parse(raw) as TelegramGuestSession;
-        const memorySession = readMemory(key);
-        // A transiently failed `set` can leave Redis holding an older copy
-        // while this process already holds the newer write. Preferring Redis
-        // unconditionally would write the stale copy back over memory and
-        // permanently lose the newer `lastText` / `inlineMessageId`, so pick
-        // the copy with the newer `savedAt` (ties and legacy unstamped
-        // sessions defer to Redis, the cross-process source of truth).
-        if (memorySession && (memorySession.savedAt ?? 0) > (redisSession.savedAt ?? 0)) {
-          return memorySession;
-        }
-        writeMemory(key, redisSession);
-        return redisSession;
-      }
-    } catch (error) {
-      // Boundary: Redis is the cross-process store; same-process memory is a
-      // valid cache holding the newest local write, so a transient read (or
-      // corrupt value) failure degrades to the local copy instead of failing
-      // the reply. Log loudly since the fallback may be stale or absent.
-      console.error(
-        `[guestSession] failed to read Telegram guest session from Redis (thread=${threadId}); falling back to in-memory state`,
-        error,
-      );
+  const redisSession = await redisService.telegramGuest.read<TelegramGuestSession>(
+    sessionScope,
+    threadId,
+  );
+  if (redisSession) {
+    const memorySession = readMemory(key);
+    // A transiently failed `set` can leave Redis holding an older copy
+    // while this process already holds the newer write. Preferring Redis
+    // unconditionally would write the stale copy back over memory and
+    // permanently lose the newer `lastText` / `inlineMessageId`, so pick
+    // the copy with the newer `savedAt` (ties and legacy unstamped
+    // sessions defer to Redis, the cross-process source of truth).
+    if (memorySession && (memorySession.savedAt ?? 0) > (redisSession.savedAt ?? 0)) {
+      return memorySession;
     }
+    writeMemory(key, redisSession);
+    return redisSession;
   }
   return readMemory(key);
 }

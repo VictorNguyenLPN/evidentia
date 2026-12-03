@@ -1,10 +1,6 @@
-import debug from 'debug';
-
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
+import { redisService } from '@/server/services/redis';
 
 import { createBoundedMemoryCache } from './boundedMemoryCache';
-
-const log = debug('bot-platform:feishu:reaction-tracker');
 
 /**
  * Remembers which reactions the bot placed on a message, so it can take them
@@ -42,36 +38,20 @@ export const clearReactionTrackerMemoryCache = (): void => memoryCache.clear();
 const buildKey = (platform: string, applicationId: string, messageId: string): string =>
   `bot:feishu-reaction-id:${platform}:${applicationId}:${messageId}`;
 
-/**
- * Accept both the JSON list written today and the bare id written by earlier
- * builds, so a rolling deploy can still clean up reactions placed before it.
- */
-const parseIds = (raw: string | null): string[] => {
-  if (!raw) return [];
-  try {
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) return parsed.filter((id): id is string => typeof id === 'string');
-  } catch {
-    // not JSON — legacy single id
-  }
-  return [raw];
-};
-
 /** The `reaction_id`s the bot has placed on `messageId` and not yet removed. */
 export async function readReactionIds(
   platform: string,
   applicationId: string,
   messageId: string,
 ): Promise<string[]> {
-  const key = buildKey(platform, applicationId, messageId);
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return memoryCache.get(key) ?? [];
-  try {
-    return parseIds(await redis.get(key));
-  } catch (error) {
-    log('readReactionIds failed: %O', error);
-    return [];
-  }
+  const fromRedis = await redisService.botReaction.readFeishuIds(
+    platform,
+    applicationId,
+    messageId,
+  );
+  if (fromRedis !== undefined) return fromRedis;
+
+  return memoryCache.get(buildKey(platform, applicationId, messageId)) ?? [];
 }
 
 /** Replace the tracked set; an empty list clears the entry. */
@@ -84,17 +64,14 @@ export async function writeReactionIds(
   const ids = reactionIds.filter(Boolean);
   if (ids.length === 0) return deleteReactionIds(platform, applicationId, messageId);
 
-  const key = buildKey(platform, applicationId, messageId);
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) {
-    memoryCache.set(key, ids, TTL_SECONDS);
-    return;
-  }
-  try {
-    await redis.set(key, JSON.stringify(ids), 'EX', TTL_SECONDS);
-  } catch (error) {
-    log('writeReactionIds failed: %O', error);
-  }
+  const written = await redisService.botReaction.writeFeishuIds(
+    platform,
+    applicationId,
+    messageId,
+    ids,
+    TTL_SECONDS,
+  );
+  if (!written) memoryCache.set(buildKey(platform, applicationId, messageId), ids, TTL_SECONDS);
 }
 
 export async function deleteReactionIds(
@@ -102,15 +79,10 @@ export async function deleteReactionIds(
   applicationId: string,
   messageId: string,
 ): Promise<void> {
-  const key = buildKey(platform, applicationId, messageId);
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) {
-    memoryCache.delete(key);
-    return;
-  }
-  try {
-    await redis.del(key);
-  } catch (error) {
-    log('deleteReactionIds failed: %O', error);
-  }
+  const deleted = await redisService.botReaction.deleteFeishuIds(
+    platform,
+    applicationId,
+    messageId,
+  );
+  if (!deleted) memoryCache.delete(buildKey(platform, applicationId, messageId));
 }
