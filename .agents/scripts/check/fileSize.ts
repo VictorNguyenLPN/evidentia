@@ -9,12 +9,19 @@ export const MAX_FILE_LINES = 1200;
 
 const SOURCE_PATTERN = /\.[cm]?[jt]sx?$/;
 /**
- * Declarations, default locale tables, and generated code are data or tool
- * output, not hand-written code that splits on a module boundary.
+ * Declarations, default locale tables, model-bank data tables, and generated
+ * code are data or tool output, not hand-written code that splits on a module
+ * boundary.
  */
 const EXEMPT_PATTERN =
   /\.d\.[cm]?ts$|\.gen\.[cm]?[jt]sx?$|(?:^|\/)generated\/|(?:^|\/)locales\/(?:src\/)?default\//;
+const MODEL_BANK_DATA_PATTERN = /(?:^|\/)model-bank\/src\/aiModels\//;
+const TEST_FILE_PATTERN = /\.(?:test|spec)\.[cm]?[jt]sx?$|\/__tests__\//;
 const RULE_REFERENCE = '.agents/skills/source-layout/SKILL.md §3';
+
+const isExemptFile = (file: string) =>
+  EXEMPT_PATTERN.test(file) ||
+  (MODEL_BANK_DATA_PATTERN.test(file) && !TEST_FILE_PATTERN.test(file));
 
 /** Line count at the merge base; `null` when the file does not exist there. */
 interface BaseLines {
@@ -75,7 +82,7 @@ export const checkFileSizes = async (
 ): Promise<FileSizeFindings> => {
   const findings: FileSizeFindings = { advisories: [], errors: [] };
   const candidates = [
-    ...new Set(files.filter((file) => SOURCE_PATTERN.test(file) && !EXEMPT_PATTERN.test(file))),
+    ...new Set(files.filter((file) => SOURCE_PATTERN.test(file) && !isExemptFile(file))),
   ];
 
   const sizes = await Promise.all(candidates.map((file) => readCurrentLines(file)));

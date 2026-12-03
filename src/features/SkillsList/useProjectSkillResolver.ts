@@ -1,11 +1,11 @@
 import { isDesktop } from '@lobechat/const';
 import { useCallback } from 'react';
 
-import { resolveExecutionTarget } from '@/helpers/executionTarget';
-import { useIsGatewayModeEnabled } from '@/helpers/gatewayMode';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
+import { resolveExecutionTarget } from '@/utils/executionTarget';
+import { useIsGatewayModeEnabled } from '@/utils/gatewayMode';
 
 import { useProjectSkills } from './useProjectSkills';
 

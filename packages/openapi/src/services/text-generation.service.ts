@@ -3,7 +3,7 @@ import { getErrorCodeSpec, StructuredOutputError } from '@lobechat/model-runtime
 import type { OpenAIChatMessage } from '@lobechat/types';
 import { RequestTrigger } from '@lobechat/types';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 
 import { BaseService } from '../common/base.service';

@@ -28,7 +28,7 @@ import { floatingActionHostMarker, videoPlayerMarker } from '../../markers.style
 import FloatingCommentAction from '../FloatingCommentAction';
 import { noteKeyOf, toClaimMarkers, toNoteMarkers, toSections } from './chapters';
 import { readStoredRate, storeRate } from './playbackRate';
-import { styles } from './styles';
+import { styles } from './style';
 import { useVideoRegionGesture } from './useVideoRegionGesture';
 import { DraftRegion, type FrameRegion, FrameRegions } from './VideoChrome';
 import { VideoClaimList } from './VideoClaimList';

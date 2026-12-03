@@ -14,7 +14,7 @@ import LiteTable, { type LiteTableColumn } from '@/components/LiteTable';
 import { densityTokens } from '@/styles/density.stylex';
 
 import AutomationStatus from './AutomationStatus';
-import { LastDeliveryCell, SubscriptionCell, TargetCell, TopicCell } from './cells';
+import { LastDeliveryCell, SubscriptionCell, TargetCell, TopicCell } from './Cells';
 import { COLUMN_WIDTH } from './columnWidth';
 import RowActions from './RowActions';
 import { useAutomationList } from './useAutomationList';

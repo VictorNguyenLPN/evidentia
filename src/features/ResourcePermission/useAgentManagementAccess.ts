@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
 
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
-import { rememberAgentManagementAccess } from '@/helpers/agentManagementAccess';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
+import { rememberAgentManagementAccess } from '@/utils/agentManagementAccess';
 
 /**
  * Resolve whether the current caller manages an Agent rather than merely

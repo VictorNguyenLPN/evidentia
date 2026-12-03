@@ -5,7 +5,7 @@ import { getTestDB } from '@/database/core/getTestDB';
 import { goalExplorationSnapshot } from '@/database/models/goalExploration';
 import { TaskModel } from '@/database/models/task';
 import { taskTopics, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { GoalService } from './GoalService';
 import { managerSnapshot } from './manager/turnState';

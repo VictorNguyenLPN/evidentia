@@ -9,7 +9,7 @@ import { useSkillConnect } from '@/features/SkillStore/SkillList/LobeHub/useSkil
 import { usePermission } from '@/hooks/usePermission';
 
 import { useDetailContext } from './DetailContext';
-import { ICON_SIZE, styles } from './styles';
+import { ICON_SIZE, styles } from './style';
 
 // Check if a string is likely an emoji or short text (not a URL or icon component)
 const isEmojiOrText = (str: string): boolean => {

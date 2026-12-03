@@ -14,7 +14,7 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { idGenerator } from '../../utils/idGenerator';
 import { AGENT_COPY_IN_PROGRESS, AgentCopyJobModel } from '../agentCopyJob';
 import { processNextAgentHistoryJobTopic } from '../agentHistoryJob';

@@ -44,7 +44,7 @@ import type { MessageRuntimeService } from '@/server/services/toolExecution/serv
 import type { AttachmentSendResult } from '../attachmentDelivery';
 import { attachmentDeliveryState, warnAttachmentFailures } from '../attachmentDelivery';
 import type { DiscordApi } from './api';
-import { MAX_DISCORD_HISTORY_LIMIT } from './const';
+import { MAX_DISCORD_HISTORY_LIMIT } from './constants';
 import { normalizeDiscordEmbeds } from './embeds';
 import { batchDiscordFiles, materializeAttachmentsForDiscord } from './sendAttachments';
 

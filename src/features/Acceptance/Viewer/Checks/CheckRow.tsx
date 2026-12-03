@@ -22,7 +22,7 @@ import { STATE_META } from './checkStatus';
 import PhoneDecisionBar from './PhoneDecisionBar';
 import { splitCheckReviews } from './readPresentation';
 import { checkRowDisclosure } from './rowDisclosure';
-import { styles } from './styles';
+import { styles } from './style';
 import type { AcceptanceCheck, CheckReviewInput, ProposalDismissInput } from './types';
 import { useCheckReviewActions } from './useCheckReviewActions';
 

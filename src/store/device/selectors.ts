@@ -6,7 +6,7 @@ import {
 } from '@lobechat/types';
 
 import { getChannelKind } from '@/features/DeviceManager/channelKind';
-import { resolveSoleOwnDeviceId } from '@/helpers/executionTarget';
+import { resolveSoleOwnDeviceId } from '@/utils/executionTarget';
 
 import type { DeviceState } from './initialState';
 import {

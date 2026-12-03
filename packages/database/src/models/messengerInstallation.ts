@@ -2,7 +2,7 @@ import { and, eq, gt, isNotNull, isNull, lte, type SQL } from 'drizzle-orm';
 
 import type { MessengerInstallationItem, NewMessengerInstallation } from '../schemas';
 import { messengerInstallations } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 interface GateKeeper {
   decrypt: (ciphertext: string) => Promise<{ plaintext: string }>;

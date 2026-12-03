@@ -13,7 +13,7 @@ import {
   userSettings,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { AgentSignalNightlyReviewModel } from '../nightlyReview';
 
 const serverDB: LobeChatDatabase = await getTestDB();

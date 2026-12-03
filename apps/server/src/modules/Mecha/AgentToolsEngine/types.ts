@@ -7,7 +7,7 @@ import {
 } from '@lobechat/types';
 import type { ModelAbilities } from 'model-bank';
 
-import type { ExecutionPlan } from '@/helpers/executionTarget';
+import type { ExecutionPlan } from '@/utils/executionTarget';
 
 /**
  * Installed plugin with manifest

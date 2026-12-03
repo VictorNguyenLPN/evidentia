@@ -15,7 +15,7 @@ import {
   documents,
   sessions,
 } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import {
   collectBoundDeviceIds,
   sanitizeAgencyConfigsForWorkspace,

@@ -5,7 +5,7 @@ import { and, asc, eq, isNull } from 'drizzle-orm';
 
 import { ProjectMemberModel, ProjectSiteModel } from '@/database/models/projectReview';
 import { acceptances, projectSites, users, verifyRuns, workspaceMembers } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import {
   findProjectReviewScope,
   type ProjectReviewScope,

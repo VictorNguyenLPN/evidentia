@@ -8,14 +8,14 @@ import type {
   ChannelRoutedDeviceInput,
 } from '@/database/repositories/channel';
 import { agents } from '@/database/schemas';
-import { resolveExecutionPlan } from '@/helpers/executionTarget';
-import { supportsCloudHeterogeneousSandbox } from '@/server/services/aiAgent/helpers/heteroErrors';
 import {
   loadWorkspaceMemberOverrides,
   resolveCanManage,
 } from '@/server/services/aiAgent/pipeline/resolveRunAgentConfig';
+import { supportsCloudHeterogeneousSandbox } from '@/server/services/aiAgent/utils/heteroErrors';
 import { findWakeableManagedDevices } from '@/server/services/deviceGateway/managedDeviceWake';
 import { getScopedOnlineDevices } from '@/server/services/deviceGateway/scopedDevices';
+import { resolveExecutionPlan } from '@/utils/executionTarget';
 
 export interface RoutedDevicePresence {
   /** Whether `userId` can reach `deviceId` online in the run's `workspaceId` scope. */

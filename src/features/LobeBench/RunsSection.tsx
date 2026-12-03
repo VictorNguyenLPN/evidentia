@@ -7,6 +7,8 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { createRunEditModal } from '@/features/Eval/Benchmark/RunEditModal';
+import RunCard from '@/features/Eval/Benchmark/RunsTab/RunCard';
 import {
   isFullRun,
   isRunOnCaseVersion,
@@ -14,8 +16,6 @@ import {
   runCaseCount,
   runCoversSet,
 } from '@/features/LobeBench/lobeBench';
-import { createRunEditModal } from '@/routes/(main)/eval/bench/[benchmarkId]/features/RunEditModal';
-import RunCard from '@/routes/(main)/eval/bench/[benchmarkId]/features/RunsTab/RunCard';
 import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({

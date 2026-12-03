@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import GateSection from './GateSection';
 import { planDigest } from './gateSummary';
 import SkillDirectory from './SkillDirectory';
-import { gateStyles } from './styles';
+import { gateStyles } from './style';
 import { usePlanFiles } from './usePlanFiles';
 
 const styles = stylex.create({

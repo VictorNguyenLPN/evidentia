@@ -8,7 +8,7 @@ import debug from 'debug';
 
 import { SignalModel } from '@/database/models/signal';
 import { SignalDecisionModel } from '@/database/models/signalDecision';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { resolveSignalPersistence, shouldPersistSignal } from './policy';
 

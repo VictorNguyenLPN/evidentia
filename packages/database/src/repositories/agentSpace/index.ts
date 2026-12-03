@@ -8,7 +8,7 @@ import {
   documents,
   knowledgeBases,
 } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { isDedicatedToAgentWhere } from '../../utils/agentDocumentsOwnership';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 

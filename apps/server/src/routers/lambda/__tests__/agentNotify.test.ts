@@ -6,7 +6,7 @@ import type { AgentHook } from '@/server/services/agentRuntime/hooks/types';
 
 // serverDatabase middleware calls getServerDB(); stub it (our model mocks
 // ignore the db handle anyway).
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return {};
   }),

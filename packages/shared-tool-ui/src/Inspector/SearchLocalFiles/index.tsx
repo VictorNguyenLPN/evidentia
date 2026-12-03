@@ -2,12 +2,11 @@
 
 import type { SearchFilesState } from '@lobechat/tool-runtime';
 import type { BuiltinInspectorProps } from '@lobechat/types';
-import { Text } from '@lobehub/ui';
-import { cssVar, cx } from '@lobehub/ui';
+import { cssVar, cx, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { highlightTextStyles, inspectorTextStyles, shinyTextStyles } from '../../styles';
+import { highlightTextStyles, inspectorTextStyles, shinyTextStyles } from '../../style';
 
 interface SearchFilesArgs {
   keyword?: string;

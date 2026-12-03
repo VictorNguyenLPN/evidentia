@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { SkillManagementDocumentService } from '@/server/services/skillManagement';
 
 import { createReviewRuntimePrimitives, createServerSelfReviewPolicyOptions } from '../server';

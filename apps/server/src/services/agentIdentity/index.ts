@@ -16,8 +16,8 @@ import type {
   AgentAccountView,
 } from '@/database/models/agentAccount';
 import { AgentAccountModel, ROUTING_KEY_HELD_STATUSES } from '@/database/models/agentAccount';
-import type { LobeChatDatabase } from '@/database/type';
-import { assertAgentUsableBy } from '@/database/utils/agent-access';
+import type { LobeChatDatabase } from '@/database/types';
+import { assertAgentUsableBy } from '@/database/utils/agentAccess';
 import { unwrapPgError } from '@/server/modules/AgentRuntime/pgError';
 import {
   assertCanEditResource,

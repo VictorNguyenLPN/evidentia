@@ -8,7 +8,7 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { formatTerminalDuration, terminalOutcomeLabel, terminalOutcomeTone } from './model';
-import { styles } from './styles';
+import { styles } from './style';
 
 const TONE_COLOR = { error: 'error', neutral: undefined, success: 'success', warning: 'warning' };
 

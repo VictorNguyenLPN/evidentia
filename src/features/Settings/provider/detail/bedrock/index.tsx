@@ -17,8 +17,8 @@ import {
   normalizeBedrockKeyVaultsForAuthMode,
 } from '@/utils/bedrockAuthMode';
 
-import { KeyVaultsConfigKey } from '../../const';
-import { type ProviderItem } from '../../type';
+import { KeyVaultsConfigKey } from '../../constants';
+import { type ProviderItem } from '../../types';
 import ProviderDetail from '../default';
 
 const providerKey: GlobalLLMProviderKey = 'bedrock';

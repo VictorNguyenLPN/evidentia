@@ -4,7 +4,7 @@ import { useCallback, useEffect } from 'react';
 import { flattenExportMessages } from '../flattenExportMessages';
 import { useShareData } from '../ShareDataProvider';
 import { generateMarkdown } from '../ShareText/template';
-import { type FieldType } from '../ShareText/type';
+import { type FieldType } from '../ShareText/types';
 import { useExportMessages } from '../useExportMessages';
 import { usePdfGeneration } from './usePdfGeneration';
 

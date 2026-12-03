@@ -4,8 +4,8 @@ import debug from 'debug';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 
-import type { OIDCSessionCookieContext } from '@/libs/oidc-provider/session-cleanup';
-import { clearCurrentOIDCSession } from '@/libs/oidc-provider/session-cleanup';
+import type { OIDCSessionCookieContext } from '@/libs/oidc-provider/sessionCleanup';
+import { clearCurrentOIDCSession } from '@/libs/oidc-provider/sessionCleanup';
 
 const log = debug('lobe-oidc:clear-session');
 

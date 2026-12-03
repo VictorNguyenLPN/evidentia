@@ -1,5 +1,5 @@
 import type { BotCredentialErrorCode, ValidationError, ValidationResult } from '../types';
-import { DISCORD_BOT_TOKEN_PATTERN, DISCORD_PUBLIC_KEY_PATTERN } from './const';
+import { DISCORD_BOT_TOKEN_PATTERN, DISCORD_PUBLIC_KEY_PATTERN } from './constants';
 
 const DISCORD_API_BASE = 'https://discord.com/api/v10';
 

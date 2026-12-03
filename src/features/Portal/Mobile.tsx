@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useChatStore } from '@/store/chat';
 import { portalThreadSelectors } from '@/store/chat/selectors';
 
-import { PortalContent } from './router';
+import { PortalContent } from './PortalContent';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   container: css`

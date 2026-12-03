@@ -10,7 +10,7 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import {
   DOCUMENT_COMMENT_DOCUMENT_NOT_FOUND,
   DOCUMENT_COMMENT_PARENT_NOT_FOUND,

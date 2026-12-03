@@ -22,7 +22,7 @@ import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import { styles } from './styles';
+import { styles } from './style';
 import { type GlobalApprovalGroup } from './useGlobalPendingApprovals';
 
 interface ApprovalCardProps {

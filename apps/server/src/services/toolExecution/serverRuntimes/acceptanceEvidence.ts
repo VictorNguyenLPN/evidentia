@@ -12,7 +12,7 @@ import { FileModel } from '@/database/models/file';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { fileCheckDispute } from '@/server/services/verify/dispute';
 import { evidenceTypeForStoredFile } from '@/server/services/verify/evidenceMedium';
 

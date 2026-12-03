@@ -5,11 +5,11 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { Outlet } from 'react-router';
 
+import { MAX_WIDTH, SCROLL_PARENT_ID } from '@/features/Community/constants';
 import Footer from '@/features/Setting/Footer';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { RouteSkeletonChromeProvider } from '@/spa/router/routeSkeletonChrome';
 
-import { MAX_WIDTH, SCROLL_PARENT_ID } from '../../features/const';
 import Header from './Header';
 import { styles } from './style';
 

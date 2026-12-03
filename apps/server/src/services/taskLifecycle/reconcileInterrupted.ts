@@ -3,7 +3,7 @@ import debug from 'debug';
 import type { InterruptedRunningTopic } from '@/database/models/task';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { ORPHANED_RUN_GRACE_MS } from './reconcile';
 

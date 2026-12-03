@@ -13,7 +13,7 @@ import { DocumentModel } from '@/database/models/document';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
 import { VerifyReportModel } from '@/database/models/verifyReport';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 
 import { countStats, meanConfidence, rollupVerdict } from './reportRollup';

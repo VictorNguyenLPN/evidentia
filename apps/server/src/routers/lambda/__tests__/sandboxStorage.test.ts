@@ -8,7 +8,7 @@ const { mockServerDB } = vi.hoisted(() => ({
   mockServerDB: { transaction: async (fn: (tx: unknown) => Promise<unknown>) => fn({}) },
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return mockServerDB;
   }),

@@ -17,7 +17,7 @@ import {
   userMemoriesPreferences,
   userPersonaDocuments,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { notAgentShareDocument } from '../../utils/documentVisibility';
 import { notAgentShareFile, notAgentShareFileReference } from '../../utils/fileVisibility';
 import { searchableMessage } from '../../utils/searchableMessage';

@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 import { MessageModel } from '@/database/models/message';
 import { TopicShareModel } from '@/database/models/topicShare';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { FileService } from '@/server/services/file';
 
 import {

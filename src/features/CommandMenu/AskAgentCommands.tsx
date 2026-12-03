@@ -13,7 +13,7 @@ import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 
 import { useCommandMenuContext } from './CommandMenuContext';
-import { styles } from './styles';
+import { styles } from './style';
 
 const AskAgentCommands = memo(() => {
   const { t } = useTranslation('common');

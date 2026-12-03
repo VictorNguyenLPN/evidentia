@@ -1,7 +1,7 @@
 import { getHeterogeneousTypeLabel } from '@lobechat/heterogeneous-agents';
 import type { ChatErrorDispatchContext } from '@lobechat/types';
 
-import type { BotReplyLocale } from './platforms/const';
+import type { BotReplyLocale } from './platforms/constants';
 
 interface DispatchCopy {
   credential: (name: string) => string;

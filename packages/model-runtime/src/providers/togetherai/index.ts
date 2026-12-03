@@ -3,7 +3,7 @@ import { ModelProvider } from 'model-bank';
 
 import type { OpenAICompatibleFactoryOptions } from '../../core/openaiCompatible';
 import { createOpenAICompatibleRuntime } from '../../core/openaiCompatible';
-import type { TogetherAIModel } from './type';
+import type { TogetherAIModel } from './types';
 
 export const params = {
   baseURL: 'https://api.together.xyz/v1',
@@ -64,4 +64,4 @@ export const params = {
 
 export const LobeTogetherAI = createOpenAICompatibleRuntime(params);
 
-export type { TogetherAIModel } from './type';
+export type { TogetherAIModel } from './types';

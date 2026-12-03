@@ -36,7 +36,7 @@ vi.mock('@/server/services/verify/sweep', () => ({
 }));
 
 const getServerDBMock = vi.fn().mockResolvedValue({ db: 'server' });
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: (...args: any[]) => getServerDBMock(...args),
 }));
 

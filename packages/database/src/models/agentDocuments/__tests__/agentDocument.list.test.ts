@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, documents, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { AgentDocumentModel } from '../agentDocument';
 
 const userId = 'agent-document-list-test-user';

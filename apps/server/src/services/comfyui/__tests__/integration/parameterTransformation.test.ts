@@ -2,8 +2,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { parametersFixture } from '@/server/services/comfyui/__tests__/fixtures/parameters.fixture';
-import { mockContext } from '@/server/services/comfyui/__tests__/helpers/mockContext';
 import { setupAllMocks } from '@/server/services/comfyui/__tests__/setup/unifiedMocks';
+import { mockContext } from '@/server/services/comfyui/__tests__/testUtils/mockContext';
 // Import transformation utilities
 import { buildFluxDevWorkflow } from '@/server/services/comfyui/workflows/flux-dev';
 import { buildFluxKontextWorkflow } from '@/server/services/comfyui/workflows/flux-kontext';

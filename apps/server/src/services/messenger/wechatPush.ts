@@ -3,7 +3,7 @@ import type { MessengerOversizeImageStrategy } from '@lobechat/const';
 import debug from 'debug';
 
 import { MessengerAccountLinkModel } from '@/database/models/messengerAccountLink';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import type { AttachmentDegradation } from '@/server/services/bot/platforms/attachmentBudget';

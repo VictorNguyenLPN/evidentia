@@ -8,7 +8,7 @@ import { and, eq } from 'drizzle-orm';
 
 import type { ScmIdentityItem } from '../../schemas';
 import { scmIdentities } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 interface GateKeeper {
   decrypt: (ciphertext: string) => Promise<{ plaintext: string }>;

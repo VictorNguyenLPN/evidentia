@@ -1,10 +1,9 @@
 import { and, eq } from 'drizzle-orm';
 
 import { messages, messageTranslates } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { BaseService } from '../common/base.service';
-import { removeSystemContext } from '../helpers/translate';
 import type { ServiceResult } from '../types';
 import type { DeletedResource } from '../types/common.type';
 import type {
@@ -13,6 +12,7 @@ import type {
   MessageTranslateTriggerRequest,
   MessageTranslateWriteResponse,
 } from '../types/message-translations.type';
+import { removeSystemContext } from '../utils/translate';
 import { ChatService } from './chat.service';
 
 export class MessageTranslateService extends BaseService {

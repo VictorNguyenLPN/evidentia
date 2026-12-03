@@ -20,7 +20,7 @@ import { RequestTrigger } from '@lobechat/types';
 import debug from 'debug';
 import { z } from 'zod';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 
 import { resolveGoalModelConfig } from './modelConfig';

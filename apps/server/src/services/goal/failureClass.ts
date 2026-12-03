@@ -1,4 +1,4 @@
-import { HETERO_DISPATCH_ERROR_HEADLINES } from '@/server/services/aiAgent/helpers/heteroErrors';
+import { HETERO_DISPATCH_ERROR_HEADLINES } from '@/server/services/aiAgent/utils/heteroErrors';
 
 /**
  * What kind of problem stopped a Goal Task, read off the error it was paused with.

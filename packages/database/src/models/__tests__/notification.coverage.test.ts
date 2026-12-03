@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../core/getTestDB';
 import { NotificationModel } from '../../models/notification';
 import { users } from '../../schemas/user';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { createProxyTestDB } from './_proxyTestDB';
 
 const serverDB: LobeChatDatabase = await getTestDB();

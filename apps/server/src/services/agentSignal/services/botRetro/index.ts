@@ -11,7 +11,7 @@ import debug from 'debug';
 import { z } from 'zod';
 
 import { AgentBotRetroModel, type BotRetroVentRow } from '@/database/models/agentSignal/botRetro';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AgentDocumentsService } from '@/server/services/agentDocuments';
 import { AgentDocumentVfsError } from '@/server/services/agentDocumentVfs/errors';
 import { AiGenerationService } from '@/server/services/aiGeneration';

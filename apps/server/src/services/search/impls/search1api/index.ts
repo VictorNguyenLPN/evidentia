@@ -7,8 +7,8 @@ import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import urlJoin from 'url-join';
 
-import { type SearchServiceImpl } from '../type';
-import { type Search1ApiRawResponse, type TimeRange } from './type';
+import { type SearchServiceImpl } from '../types';
+import { type Search1ApiRawResponse, type TimeRange } from './types';
 
 const timeRangeMapping: Record<string, TimeRange | undefined> = {
   day: 'day',

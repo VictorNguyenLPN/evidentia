@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useChatStore } from '../../../../store';
 import { TEST_IDS } from './fixtures';
-import { resetTestEnvironment } from './helpers';
+import { resetTestEnvironment } from './utils';
 
 beforeEach(() => {
   resetTestEnvironment();

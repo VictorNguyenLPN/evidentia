@@ -17,7 +17,7 @@ import {
 } from '../../core/providerDiagnostics';
 import { GoogleGenerativeAIStream } from '../../core/streams';
 import { LOBE_ERROR_KEY } from '../../core/streams/google';
-import { convertGoogleAIUsage } from '../../core/usageConverters/google-ai';
+import { convertGoogleAIUsage } from '../../core/usageConverters/googleAi';
 import type {
   ASROptions,
   ASRPayload,

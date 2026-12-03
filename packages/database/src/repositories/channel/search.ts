@@ -1,7 +1,7 @@
 import { and, desc, eq, isNull, lt, or } from 'drizzle-orm';
 
 import { agents, channelMessages, channelThreads, users } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { ilikeContains } from '../../utils/like';
 import { notTrashed } from '../../utils/softDelete';
 import { publicMessage, publicMessageColumns } from './view';

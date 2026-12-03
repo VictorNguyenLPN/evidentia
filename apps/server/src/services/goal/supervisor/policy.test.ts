@@ -3,7 +3,7 @@ import { summarizeGoalSupervision } from '@lobechat/types';
 import { describe, expect, it } from 'vitest';
 
 import type { AgentOperationItem } from '@/database/schemas/agentOperations';
-import { humanizeHeteroDispatchError } from '@/server/services/aiAgent/helpers/heteroErrors';
+import { humanizeHeteroDispatchError } from '@/server/services/aiAgent/utils/heteroErrors';
 
 import { recoveryEligibility, statusAuthoredByActor } from './policy';
 

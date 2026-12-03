@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 /** The caller as Cloud resolves them: a workspace's external contact, or not. */
 const caller = vi.hoisted(() => ({ external: true }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return {};
   }),

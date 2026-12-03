@@ -1,7 +1,7 @@
 import debug from 'debug';
 
 import { getMessengerSlackConfig } from '@/config/messenger';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import {
   type DecryptedMessengerInstallation,
   MessengerInstallationModel,

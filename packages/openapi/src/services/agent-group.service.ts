@@ -2,10 +2,9 @@ import { and, asc, desc, eq } from 'drizzle-orm';
 
 import { SessionGroupModel } from '@/database/models/sessionGroup';
 import { sessionGroups } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { BaseService } from '../common/base.service';
-import { projectPublicAgentGroup } from '../helpers/public-fields';
 import type { ServiceResult } from '../types';
 import type {
   AgentGroupListResponse,
@@ -13,6 +12,7 @@ import type {
   DeleteAgentGroupRequest,
   UpdateAgentGroupRequest,
 } from '../types/agent-group.type';
+import { projectPublicAgentGroup } from '../utils/public-fields';
 
 /**
  * AgentGroup service implementation class

@@ -20,7 +20,7 @@ import {
 import type { DocumentCommentItem } from '../schemas/documentComment';
 import { documentCommentMentions, documentComments } from '../schemas/documentComment';
 import { documents } from '../schemas/file';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { notTrashed } from '../utils/softDelete';
 import { nonNull } from './utils/rows';
 

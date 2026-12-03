@@ -9,9 +9,8 @@ import { ChevronRight } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { memo } from 'react';
 
+import { SCROLL_PARENT_ID } from '@/features/Community/constants';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
-
-import { SCROLL_PARENT_ID } from '../features/const';
 
 const SCROLL_CONTAINER_ID = 'lobe-mobile-scroll-container';
 

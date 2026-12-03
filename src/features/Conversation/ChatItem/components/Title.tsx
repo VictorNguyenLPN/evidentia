@@ -9,7 +9,7 @@ import { useActivityTime } from '@/hooks/useActivityTime';
 import { useDensity } from '@/styles/density';
 
 import { revealStyles } from '../revealStyles';
-import { type ChatItemProps } from '../type';
+import { type ChatItemProps } from '../types';
 
 export interface TitleProps {
   avatar: ChatItemProps['avatar'];

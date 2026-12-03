@@ -1,7 +1,7 @@
 export async function register() {
   // In local development, write debug logs to logs/server.log
   if (process.env.NODE_ENV !== 'production' && process.env.NEXT_RUNTIME === 'nodejs') {
-    await import('./libs/debug-file-logger');
+    await import('./libs/debugFileLogger');
   }
 
   // Auto-start GatewayManager on server start for non-Vercel environments (Docker, local).

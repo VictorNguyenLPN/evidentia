@@ -15,7 +15,7 @@ import {
   messageTranslates,
   messageTTS,
 } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 export type IdPair = [sourceId: string, newId: string];
 

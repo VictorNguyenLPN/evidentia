@@ -11,7 +11,7 @@ import { useChatStore } from '../../../../store';
 import { messageMapKey } from '../../../../utils/messageMapKey';
 import { resetReleasedMarkers } from '../transports/gateway/untrackedHeteroRun';
 import { createMockAgentConfig, TEST_IDS } from './fixtures';
-import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from './helpers';
+import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from './utils';
 
 vi.mock('../transports/hetero/heterogeneousAgentExecutor', () => ({
   executeHeterogeneousAgent: vi.fn(),

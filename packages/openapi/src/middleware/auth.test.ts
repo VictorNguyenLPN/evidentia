@@ -37,7 +37,7 @@ const {
   mockValidateOIDCJWT: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: mockGetServerDB,
 }));
 
@@ -52,7 +52,7 @@ vi.mock('@/envs/auth', () => ({
   authEnv: mockAuthEnv,
 }));
 
-vi.mock('@/libs/oidc-provider/access-control', () => ({
+vi.mock('@/libs/oidc-provider/accessControl', () => ({
   assertOIDCUserActive: mockAssertOIDCUserActive,
 }));
 

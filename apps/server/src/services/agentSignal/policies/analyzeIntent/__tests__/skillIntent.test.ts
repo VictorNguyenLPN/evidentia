@@ -2,7 +2,7 @@
 import { RequestTrigger } from '@lobechat/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 
 import {

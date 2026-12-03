@@ -43,7 +43,6 @@ import {
 import debug from 'debug';
 
 import { loadModels } from '@/business/client/model-bank/loadModels';
-import { type ExecutionPlan, executionPlanToManifestExecutionEnv } from '@/helpers/executionTarget';
 import { buildConnectorManifests } from '@/libs/mcp/buildConnectorManifests';
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 import type { ServerAgentToolsContext } from '@/server/modules/Mecha';
@@ -57,6 +56,7 @@ import { resolveUnsupportedMessageApis } from '@/server/services/bot/platforms/m
 import { deviceGateway } from '@/server/services/deviceGateway';
 import { isMcpAppsEnabled } from '@/server/services/mcp/featureGate';
 import { buildPluginMcpParams } from '@/server/services/mcp/pluginParams';
+import { type ExecutionPlan, executionPlanToManifestExecutionEnv } from '@/utils/executionTarget';
 
 import { buildAllowedBuiltinTools } from '../../deviceToolRegistry';
 import { applyFrozenEvalManifests } from '../../evalGate/frozenManifests';

@@ -43,7 +43,7 @@ const styles = stylex.create({
 // about 1MB gzipped, for a panel that starts collapsed. Loading it on first open
 // keeps it off the download the transcript waits for.
 const PortalContent = lazy(() =>
-  import('@/features/Portal/router').then((module) => ({ default: module.PortalContent })),
+  import('@/features/Portal/PortalContent').then((module) => ({ default: module.PortalContent })),
 );
 
 const SharePortal = memo(() => {

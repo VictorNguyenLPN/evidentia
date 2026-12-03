@@ -3,7 +3,7 @@ import debug from 'debug';
 import pMap from 'p-map';
 
 import { ScmInstallationModel } from '@/database/models/scm';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { scmEnv } from '@/envs/scm';
 
 import { findGitHubInstallationFor } from './cloneCredential';

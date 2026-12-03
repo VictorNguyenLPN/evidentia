@@ -13,7 +13,7 @@ import BarButton from '../BarButton';
 import type { ImageMarkup } from '../markup';
 import MarkupPreview from '../MarkupPreview';
 import SendToChatButton from '../SendToChatButton';
-import { toolStyles as styles } from '../styles';
+import { toolStyles as styles } from '../style';
 import { useToolKeys } from '../useToolKeys';
 import {
   ANNOTATION_COLOR_NAMES,

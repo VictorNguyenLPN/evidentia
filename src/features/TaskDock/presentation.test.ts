@@ -6,7 +6,7 @@ import {
   resolveDockOverview,
   shouldAutoDismiss,
 } from './presentation';
-import type { DockTask, DockTaskStatus } from './type';
+import type { DockTask, DockTaskStatus } from './types';
 
 const task = (status: DockTaskStatus, extra: Partial<DockTask> = {}): DockTask => ({
   groupLabel: 'Uploads',

@@ -6,6 +6,8 @@ import { useParams } from 'react-router';
 
 import AsyncError from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
+import Details from '@/features/Community/Detail/Mcp/Details';
+import { TocProvider } from '@/features/Community/Detail/Toc/useToc';
 import { DetailProvider } from '@/features/MCPPluginDetail/DetailProvider';
 import Header from '@/features/MCPPluginDetail/Header';
 import { useFetchInstalledPlugins } from '@/hooks/useFetchInstalledPlugins';
@@ -14,8 +16,6 @@ import { useDiscoverStore } from '@/store/discover';
 import { mcpSelectors } from '@/store/discover/selectors';
 
 import NotFound from '../components/NotFound';
-import { TocProvider } from '../features/Toc/useToc';
-import Details from './features/Details';
 
 interface McpDetailPageProps {
   mobile?: boolean;

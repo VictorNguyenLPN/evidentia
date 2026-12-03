@@ -1,6 +1,6 @@
 'use client';
 
-import Category from './features/Category';
+import Category from '@/features/MobileMe/Profile/Category';
 
 const MeProfilePage = () => {
   return <Category />;

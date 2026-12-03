@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 
 import { AcceptanceCommentModel } from '@/database/models/acceptanceComment';
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { resolveAcceptanceCommentAccess } from '@/server/routers/lambda/_helpers/acceptanceCommentAccess';
 import { canManageAcceptance } from '@/server/routers/lambda/_helpers/acceptanceWriteScope';
 

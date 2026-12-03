@@ -42,7 +42,7 @@ import {
 import { briefs, tasks } from '../schemas/task';
 import { acceptances } from '../schemas/verify';
 import { works, workVersions } from '../schemas/work';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { notTrashed } from '../utils/softDelete';
 import { buildWorkspaceWhere } from '../utils/workspace';
 import { assertContainerEdge } from './goalEdgeRules';

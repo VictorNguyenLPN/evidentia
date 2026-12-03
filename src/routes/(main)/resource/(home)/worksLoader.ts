@@ -3,7 +3,7 @@ import type { LoaderFunctionArgs } from 'react-router';
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
-import { parseWorkGalleryKey, type WorkGalleryKey } from '@/features/WorkGallery/const';
+import { parseWorkGalleryKey, type WorkGalleryKey } from '@/features/WorkGallery/constants';
 import { workspaceWorksParams } from '@/features/WorkGallery/hooks';
 import { PRE_PAINT_HYDRATE_TIMEOUT, settleWithin } from '@/libs/replica/prePaint';
 import { workActions } from '@/store/work';

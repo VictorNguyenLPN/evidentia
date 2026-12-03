@@ -23,9 +23,9 @@ import {
 } from '@lobechat/types';
 
 import { DEFAULT_OPENING_QUESTIONS } from '@/features/AgentSetting/store/selectors';
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
-import { globalAgentContextManager } from '@/helpers/GlobalAgentContextManager';
-import { filterToolIds } from '@/helpers/toolFilters';
+import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
+import { globalAgentContextManager } from '@/utils/GlobalAgentContextManager';
+import { filterToolIds } from '@/utils/toolFilters';
 
 import { type AgentStoreState } from '../initialState';
 import { builtinAgentSelectors } from './builtinAgentSelectors';

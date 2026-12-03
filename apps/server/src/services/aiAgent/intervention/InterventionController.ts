@@ -21,9 +21,9 @@ import type { TopicModel } from '@/database/models/topic';
 import type { AgentRuntimeService } from '@/server/services/agentRuntime';
 import { deviceGateway } from '@/server/services/deviceGateway';
 
-import { STOPPED_TOOL_CONTENT } from '../helpers/agentFactory';
 import { readHeteroDeviceRoute } from '../pipeline/heteroDispatch/deviceRoute';
 import { releaseHeteroSteers } from '../steerQueue/hetero';
+import { STOPPED_TOOL_CONTENT } from '../utils/agentFactory';
 
 const log = debug('lobe-server:ai-agent-service');
 

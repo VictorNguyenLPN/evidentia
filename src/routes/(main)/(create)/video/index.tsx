@@ -2,11 +2,10 @@
 
 import { memo } from 'react';
 
-import CreateGenerationPage from '@/routes/(main)/(create)/features/CreateGenerationPage';
-
-import PromptInput from './features/PromptInput';
-import { useVideoReferenceUpload } from './features/PromptInput/useVideoReferenceUpload';
-import VideoWorkspace from './features/VideoWorkspace';
+import CreateGenerationPage from '@/features/Generation/CreateGenerationPage';
+import PromptInput from '@/features/Generation/Video/PromptInput';
+import { useVideoReferenceUpload } from '@/features/Generation/Video/PromptInput/useVideoReferenceUpload';
+import VideoWorkspace from '@/features/Generation/Video/VideoWorkspace';
 
 const DesktopVideoPage = memo(() => {
   const { canDropImage, handleUploadFiles } = useVideoReferenceUpload();

@@ -15,11 +15,11 @@ import {
   processingMessageField,
   reactionModeField,
   watchKeywordsField,
-} from '../../const';
+} from '../../constants';
 import { deviceAccessFields, deviceChannelFields } from '../../deviceAccess';
 import { replyStyleFields } from '../../replyStyle';
 import type { FieldSchema } from '../../types';
-import { DEFAULT_FEISHU_CONNECTION_MODE, MAX_FEISHU_HISTORY_LIMIT } from '../const';
+import { DEFAULT_FEISHU_CONNECTION_MODE, MAX_FEISHU_HISTORY_LIMIT } from '../constants';
 
 export const sharedSchema: FieldSchema[] = [
   {

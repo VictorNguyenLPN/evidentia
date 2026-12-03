@@ -21,11 +21,11 @@ import type { ConnectorModel } from '@/database/models/connector';
 import type { ConnectorToolModel } from '@/database/models/connectorTool';
 import type { MessageModel } from '@/database/models/message';
 import type { PluginModel } from '@/database/models/plugin';
-import type { ExecutionPlan } from '@/helpers/executionTarget';
 import type { buildConnectorManifests } from '@/libs/mcp/buildConnectorManifests';
 import type { AgentDocumentsService } from '@/server/services/agentDocuments';
 import type { ComposioService } from '@/server/services/composio';
 import type { MarketService } from '@/server/services/market';
+import type { ExecutionPlan } from '@/utils/executionTarget';
 
 import type { resolveServerSearchDecision } from '../../searchDecision';
 import type { InternalExecAgentParams } from '../../types';

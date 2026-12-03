@@ -33,7 +33,7 @@ vi.mock('@/services/skill', () => ({
 }));
 
 // Keep all skills available in the test environment.
-vi.mock('@/helpers/toolAvailability', () => ({
+vi.mock('@/utils/toolAvailability', () => ({
   isBuiltinSkillAvailableInCurrentEnv: () => true,
 }));
 

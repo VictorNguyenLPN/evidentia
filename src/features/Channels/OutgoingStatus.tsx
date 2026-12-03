@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { channelActions, type ChannelOutgoingMessage } from '@/store/channel';
 
 import { receiptErrorKey } from './MessageReceipts';
-import { statusStyles, toneStyles } from './styles';
+import { statusStyles, toneStyles } from './style';
 
 /** Below a message this tab sent that failed: why, when the server said, then retry and delete. */
 export function OutgoingStatus({

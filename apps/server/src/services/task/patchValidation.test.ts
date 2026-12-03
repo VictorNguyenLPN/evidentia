@@ -15,7 +15,7 @@ vi.mock('@/database/models/project', () => ({
   },
 }));
 
-vi.mock('@/database/utils/agent-access', () => ({
+vi.mock('@/database/utils/agentAccess', () => ({
   assertAgentUsableBy: assertAgentUsableByMock,
 }));
 

@@ -1,6 +1,6 @@
 import type { BuiltinToolManifest } from '@lobechat/types';
 
-import { isDesktop } from './const';
+import { isDesktop } from './constants';
 import { systemPrompt } from './systemRole';
 import { GroupManagementApiName } from './types';
 

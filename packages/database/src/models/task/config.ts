@@ -2,7 +2,7 @@ import type { CheckpointConfig, TaskItem, TaskVerifyConfig } from '@lobechat/typ
 import { and, eq } from 'drizzle-orm';
 
 import { tasks } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { type TaskModelContext, taskOwnership } from './context';
 import { writeRow } from './rows';
 

@@ -7,7 +7,7 @@ import { FileModel } from '@/database/models/file';
 import { GoalModel } from '@/database/models/goal';
 import { VerifyCriterionModel } from '@/database/models/verifyCriterion';
 import { goalNodes } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { TransferErrorCode } from '@/types/transferError';
 
 import { GoalService } from './GoalService';

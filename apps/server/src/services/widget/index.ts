@@ -4,7 +4,7 @@ import { validateCronPattern } from '@lobechat/utils/cronEval';
 
 import { UserModel } from '@/database/models/user';
 import { type CreateWidgetVersionInput, WidgetModel } from '@/database/models/widget';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { executeWidgetRun, type ResolveWidgetEnv } from './executeRun';
 import { createWidgetSandboxRunner } from './sandbox';

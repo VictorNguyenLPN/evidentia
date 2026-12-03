@@ -2,7 +2,7 @@ import type { CategoryItem, CategoryListQuery } from '@lobehub/market-sdk';
 
 import { createReplicaSlice, recordLens, type ReplicaSyncResult } from '@/libs/replica';
 import type { DiscoverStore } from '@/store/discover';
-import { globalHelpers } from '@/store/global/helpers';
+import { globalHelpers } from '@/store/global/utils';
 import type { StoreSetter } from '@/store/types';
 import type { DiscoverMcpDetail, McpListResponse, McpQueryParams } from '@/types/discover';
 import { setNamespace } from '@/utils/storeDebug';

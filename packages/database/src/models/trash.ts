@@ -40,7 +40,7 @@ import {
   trashItems,
   widgets,
 } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 /** Rows per multi-row registry insert — well under Postgres' bind-parameter cap. */

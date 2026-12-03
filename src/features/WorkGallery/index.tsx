@@ -19,7 +19,7 @@ import { densityVars } from '@/styles/densityVars';
 import { isMobileSurface } from '@/utils/mobileSurface';
 import { formatWorkVersionCost } from '@/utils/workVersionCost';
 
-import type { WorkGalleryKey } from './const';
+import type { WorkGalleryKey } from './constants';
 import { useWorkspaceWorksInfinite } from './hooks';
 import WorkGallerySkeleton, { WorkGalleryCardsSkeleton } from './Skeleton';
 import { useOpenWork } from './useOpenWork';

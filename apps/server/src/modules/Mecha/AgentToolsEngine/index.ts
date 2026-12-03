@@ -16,8 +16,8 @@ import { assembleManifestPool, resolveToolRules } from '@lobechat/mecha';
 import { type RuntimePlatform } from '@lobechat/types';
 import debug from 'debug';
 
-import { isDeviceLockedPlan, resolveExecutionTarget } from '@/helpers/executionTarget';
 import { buildAllowedBuiltinTools } from '@/server/services/aiAgent/deviceToolRegistry';
+import { isDeviceLockedPlan, resolveExecutionTarget } from '@/utils/executionTarget';
 
 import {
   type ServerAgentToolsContext,

@@ -22,7 +22,7 @@ import { EMPTY_MARKUP, type ImageMarkup, isMarkupEmpty } from './markup';
 import MarkupPreview from './MarkupPreview';
 import ResizeMode from './Resize';
 import SendToChatButton from './SendToChatButton';
-import { toolStyles as styles } from './styles';
+import { toolStyles as styles } from './style';
 
 // AI editing pulls in the model and generation services; load it only when used.
 const AIEditMode = lazy(() => import('./AIEdit'));

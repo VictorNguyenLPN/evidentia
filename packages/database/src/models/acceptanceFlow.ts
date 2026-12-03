@@ -26,7 +26,7 @@ import {
   verifyEvidence,
   verifyRuns,
 } from '../schemas/verify';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { buildWorkspaceWhere } from '../utils/workspace';
 import { VerifyCriterionModel } from './verifyCriterion';
 

@@ -6,7 +6,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { describe, expect, it, vi } from 'vitest';
 
 import { executeDeviceOperation, registerDeviceOperationResource } from './deviceOperation';
-import { ShellProcessManager } from './process-manager';
+import { ShellProcessManager } from './processManager';
 import { runCommand } from './runner';
 
 const unused = async () => ({ content: 'Unexpected lifecycle dispatch', success: false });

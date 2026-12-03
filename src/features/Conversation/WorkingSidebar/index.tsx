@@ -44,10 +44,6 @@ import { getPortalViewWidth } from '@/features/Portal/portalWidth';
 import TopicCommentsSidebar from '@/features/Portal/TopicComments/Sidebar';
 import RightPanel from '@/features/RightPanel';
 import TopicPullRequestProbes from '@/features/TopicPullRequests/TopicPullRequestProbes';
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
-import { resolveExecutionTarget } from '@/helpers/executionTarget';
-import { useIsGatewayModeEnabled } from '@/helpers/gatewayMode';
-import { getWorkingDirectoryPathString } from '@/helpers/workingDirectoryPath';
 import { useDeferredMount } from '@/hooks/useDeferredMount';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
@@ -70,7 +66,11 @@ import {
   useInterfaceDensity,
 } from '@/styles/density';
 import { densityTokens, sidebarRow } from '@/styles/density.stylex';
+import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
+import { resolveExecutionTarget } from '@/utils/executionTarget';
+import { useIsGatewayModeEnabled } from '@/utils/gatewayMode';
 import { openTrustedExternalUrl } from '@/utils/openTrustedExternalUrl';
+import { getWorkingDirectoryPathString } from '@/utils/workingDirectoryPath';
 
 import { type ComposerTarget, createComposerTarget, resolveThreadComposerTarget } from '../types';
 import DeferredSkeleton from './DeferredSkeleton';

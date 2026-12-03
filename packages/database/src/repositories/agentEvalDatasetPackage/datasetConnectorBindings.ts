@@ -16,7 +16,7 @@ import {
   agentEvalTestCases,
   userConnectors,
 } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../../utils/workspace';
 import { AgentEvalEnvironmentConnectionRepo } from '../agentEvalEnvironmentConnection';
 import { assertCompleteConnectorBindings, environmentMockServices } from './bindings';

@@ -26,7 +26,7 @@ import {
 import { alias } from 'drizzle-orm/pg-core';
 
 import { agentOperations, agents, documents, tasks, topics, works, workVersions } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { getTotalCostByWorkIds } from './work/cost';
 import { sanitizeExternalUrl } from './work/toolResultParsing';
 

@@ -2,10 +2,10 @@ import * as stylex from '@stylexjs/stylex';
 import { Outlet } from 'react-router';
 
 import MobileContentLayout from '@/components/server/MobileNavLayout';
+import { SCROLL_PARENT_ID } from '@/features/Community/constants';
 import Footer from '@/features/Setting/Footer';
 import { RouteSkeletonChromeProvider } from '@/spa/router/routeSkeletonChrome';
 
-import { SCROLL_PARENT_ID } from '../../../../(main)/community/features/const';
 import Header from './Header';
 import { styles } from './style';
 

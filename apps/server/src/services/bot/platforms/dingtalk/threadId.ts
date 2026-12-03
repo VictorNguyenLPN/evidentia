@@ -1,4 +1,4 @@
-import { DINGTALK_THREAD_PREFIX } from './const';
+import { DINGTALK_THREAD_PREFIX } from './constants';
 
 export type DingTalkConversationType = 'single' | 'group';
 

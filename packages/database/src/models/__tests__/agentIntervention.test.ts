@@ -16,7 +16,7 @@ import {
   userSettings,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import {
   AGENT_INTERVENTION_IDENTITY_CONFLICT,
   AGENT_INTERVENTION_INVALID_ACTION,

@@ -2,7 +2,7 @@ import { channelMessageDeletedAt, channelMessageEditedAt } from '@lobechat/types
 import { and, count, eq } from 'drizzle-orm';
 
 import { channelMessageFiles, channelMessages } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { assertThreadOpen, findThread } from './delivery';
 import { ChannelError } from './error';
 import { audit } from './transaction';

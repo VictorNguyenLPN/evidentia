@@ -2,7 +2,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 
 import type { ChannelJobItem } from '../../schemas';
 import { channelJobs, channelMembers } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { requireAgentMember } from './agent';
 import { ChannelError } from './error';
 import { stopScope } from './stop';

@@ -8,7 +8,7 @@ import { agentAccountService } from '@/services/agentAccount';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 
-import { IDENTITY_CHANNELS } from './const';
+import { IDENTITY_CHANNELS } from './constants';
 
 /** The channel to offer; one this deployment cannot fulfil would only fail on click. */
 export const useOpenableChannel = () => {

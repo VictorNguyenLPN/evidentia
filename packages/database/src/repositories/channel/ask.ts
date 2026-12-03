@@ -8,7 +8,7 @@ import {
 import { and, eq } from 'drizzle-orm';
 
 import { channelMessages } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import type { ChannelContacts } from './contacts';
 import { noChannelContacts } from './contacts';
 import { ChannelError } from './error';

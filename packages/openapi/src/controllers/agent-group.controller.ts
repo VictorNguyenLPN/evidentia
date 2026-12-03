@@ -1,8 +1,6 @@
 import type { Context } from 'hono';
 
 import { BaseController } from '../common/base.controller';
-import type { LegacyArrayListQuery } from '../helpers/legacy-array-list';
-import { pageLoadedList } from '../helpers/legacy-array-list';
 import { AgentGroupService } from '../services/agent-group.service';
 import type {
   CreateAgentGroupRequest,
@@ -10,6 +8,8 @@ import type {
   UpdateAgentGroupRequest,
 } from '../types/agent-group.type';
 import type { DeletedResource } from '../types/common.type';
+import type { LegacyArrayListQuery } from '../utils/legacy-array-list';
+import { pageLoadedList } from '../utils/legacy-array-list';
 
 /**
  * AgentGroup controller class

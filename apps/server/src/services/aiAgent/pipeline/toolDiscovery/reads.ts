@@ -12,7 +12,6 @@ import { ConnectorModel, type DecryptedConnector } from '@/database/models/conne
 import { DocumentModel } from '@/database/models/document';
 import { FileModel } from '@/database/models/file';
 import type { UserConnectorToolItem } from '@/database/schemas';
-import { resolveSoleOwnDeviceId } from '@/helpers/executionTarget';
 import { buildConnectorManifests } from '@/libs/mcp/buildConnectorManifests';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import {
@@ -29,6 +28,7 @@ import { deviceGateway } from '@/server/services/deviceGateway';
 import { getScopedOnlineDevices } from '@/server/services/deviceGateway/scopedDevices';
 import { isWebhookEnabled } from '@/server/services/inboundWebhook/featureGate';
 import { isMcpAppsEnabled } from '@/server/services/mcp/featureGate';
+import { resolveSoleOwnDeviceId } from '@/utils/executionTarget';
 
 import type { ExecRunContext } from '../../types';
 import { markDegradedStage, traceDiscoveryStage } from '../discoveryTracing';

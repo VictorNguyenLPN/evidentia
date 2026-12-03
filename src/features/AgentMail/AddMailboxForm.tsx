@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { AgentAccountView } from '@/services/agentAccount';
 
-import type { IdentityChannel } from './const';
+import type { IdentityChannel } from './constants';
 import { useAccountActions } from './useIdentityActions';
 
 interface AddMailboxFormProps {

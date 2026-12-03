@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useDensityTokens, useInterfaceDensity } from '@/styles/density';
 
-import { styles } from '../styles';
+import { styles } from '../style';
 import { type GroupMode } from '../types';
 
 interface ToolbarProps {

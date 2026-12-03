@@ -11,7 +11,7 @@ import { vi } from 'vitest';
 
 export const mockGetBotFeatureAccessState = vi.fn();
 
-/** Factory for `vi.mock('@/database/core/db-adaptor')`. */
+/** Factory for `vi.mock('@/database/core/dbAdaptor')`. */
 export const dbAdaptorModule = () => ({
   getServerDB: vi.fn().mockResolvedValue({}),
 });

@@ -3,7 +3,7 @@ import { and, asc, count, desc, eq, inArray, isNotNull, isNull, or } from 'drizz
 import isEqual from 'fast-deep-equal';
 
 import { agentEvalDatasets, agentEvalTestCases, type NewAgentEvalDataset } from '../../schemas';
-import { type LobeChatDatabase } from '../../type';
+import { type LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere, normalizeWorkspaceId } from '../../utils/workspace';
 import {
   AgentEvalDatasetWriteError,

@@ -3,7 +3,7 @@ import { and, eq, sql } from 'drizzle-orm';
 
 import type { CreateTopicParams, ModelTimingContext } from '../../models/topic';
 import { agentOperations, messageGroups, messages, topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { copyMessagesInDatabase } from '../../utils/copyMessagesInDatabase';
 import { idGenerator } from '../../utils/idGenerator';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../../utils/workspace';

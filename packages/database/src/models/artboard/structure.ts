@@ -9,7 +9,7 @@ import {
   artboardRounds,
   artboards,
 } from '../../schemas/artboard';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { accessibleArtboardIds, type ArtboardDatabase } from './index';
 import { fail } from './structureError';
 import type {

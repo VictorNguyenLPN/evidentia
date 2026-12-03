@@ -4,7 +4,7 @@ import pMap from 'p-map';
 
 import { type CreateTopicParams, type ModelTimingContext, TopicModel } from '../../models/topic';
 import { messages, type TopicItem } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { messageOwnership, type TopicRepositoryScope } from './scope';
 
 /** Bounds the per-topic message re-parenting fan-out inside one transaction. */

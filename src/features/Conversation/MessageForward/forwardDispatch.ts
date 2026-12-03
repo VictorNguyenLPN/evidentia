@@ -1,4 +1,4 @@
-export { buildForwardedContent } from '@/store/chat/slices/forward/helpers';
+export { buildForwardedContent } from '@/store/chat/slices/forward/utils';
 
 /**
  * A forward request parked in {@link useForwardDispatchStore} while we navigate

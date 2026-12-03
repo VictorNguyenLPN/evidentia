@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { getApiKeys } = vi.hoisted(() => ({ getApiKeys: vi.fn() }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => ({}) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => ({}) }));
 vi.mock('@/database/models/rbac', () => ({
   RbacModel: class {
     hasAnyPermission = async () => true;
@@ -19,7 +19,7 @@ vi.mock('../services/api-key.service', () => ({
 
 const { default: ApiKeysRoutes } = await import('./api-keys.route');
 const { ApiKeySchema } = await import('../types/api-key.type');
-const { paginatedListSchema } = await import('../helpers/pagination');
+const { paginatedListSchema } = await import('../utils/pagination');
 
 const apiKey = (i: number) => ({
   createdAt: new Date(2026, 0, i + 1).toISOString(),

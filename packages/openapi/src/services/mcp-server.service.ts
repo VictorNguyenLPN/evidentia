@@ -5,7 +5,7 @@ import {
   ConnectorSourceType,
   ConnectorStatus,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { syncConnectorToolsById } from '@/server/services/connector/sync';
 

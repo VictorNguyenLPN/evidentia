@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { aiModels, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AiModelModel } from '../aiModel';
 
 vi.mock('@lobechat/business-model-bank/model-config', () => ({

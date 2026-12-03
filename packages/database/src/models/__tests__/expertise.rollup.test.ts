@@ -9,7 +9,7 @@ import {
   expertiseRuns,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { ExpertiseModel } from '../expertise';
 
 const serverDB: LobeChatDatabase = await getTestDB();

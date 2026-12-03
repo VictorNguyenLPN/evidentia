@@ -9,7 +9,6 @@ import {
 } from '@/database/schemas';
 
 import { BaseService } from '../common/base.service';
-import { projectPublicEvalDataset, projectPublicEvalTestCase } from '../helpers/public-fields';
 import type { DeletedResource } from '../types/common.type';
 import type {
   CreateBenchmark,
@@ -18,6 +17,7 @@ import type {
   EvalPagination,
 } from '../types/eval-resource.type';
 import { evalPagination } from '../types/eval-resource.type';
+import { projectPublicEvalDataset, projectPublicEvalTestCase } from '../utils/public-fields';
 
 export const projectBenchmark = (row: AgentEvalBenchmarkItem) => ({
   id: row.id,

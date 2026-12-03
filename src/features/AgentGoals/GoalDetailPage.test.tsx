@@ -112,7 +112,7 @@ vi.mock('./GoalSupervisorToggle', () => ({
   ),
 }));
 
-vi.mock('@/features/Portal/router', () => ({
+vi.mock('@/features/Portal/PortalContent', () => ({
   PortalContent: () => <div data-testid="goal-portal-content" />,
 }));
 vi.mock('@/features/Favorites', () => ({

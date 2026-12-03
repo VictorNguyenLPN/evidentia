@@ -7,7 +7,7 @@ import { useDevDockStore } from '@/features/DevDock/store';
 import { useDevDockMounted } from '@/hooks/useDevDockMounted';
 
 import { messageStateSelectors, useConversationStore, virtuaListSelectors } from '../../../store';
-import { AT_BOTTOM_THRESHOLD } from './const';
+import { AT_BOTTOM_THRESHOLD } from './constants';
 
 export const ScrollDebugThresholdOverlay = memo<{ atBottom: boolean }>(({ atBottom }) => {
   const mounted = useDevDockMounted();

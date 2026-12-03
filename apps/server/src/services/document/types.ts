@@ -1,6 +1,6 @@
 import type { DocumentWriteSource } from '@lobechat/types';
 
-import type { LobeChatDatabase, Transaction } from '@/database/type';
+import type { LobeChatDatabase, Transaction } from '@/database/types';
 
 export type DocumentHistorySaveSource = 'autosave' | 'manual' | 'restore' | 'system' | 'llm_call';
 

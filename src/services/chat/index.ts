@@ -30,8 +30,6 @@ import { merge } from 'es-toolkit/compat';
 import { ModelProvider } from 'model-bank/modelProvider';
 
 import { DEFAULT_AGENT_CONFIG } from '@/const/settings';
-import { getSearchConfig } from '@/helpers/getSearchConfig';
-import { resolveAgentConnectorActivation } from '@/helpers/toolEngineering/connectorActivation';
 import { oneShotRelay } from '@/services/llmRelay';
 import { getAgentStoreState } from '@/store/agent';
 import { agentChatConfigSelectors, agentSelectors } from '@/store/agent/selectors';
@@ -46,6 +44,8 @@ import {
 } from '@/store/user/selectors';
 import { type ChatStreamPayload } from '@/types/openai/chat';
 import { createErrorResponse } from '@/utils/errorResponse';
+import { getSearchConfig } from '@/utils/getSearchConfig';
+import { resolveAgentConnectorActivation } from '@/utils/toolEngineering/connectorActivation';
 import { createTraceHeader } from '@/utils/trace';
 
 import { createHeaderWithAuth } from '../_auth';

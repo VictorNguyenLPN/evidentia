@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { BotWakeConfig } from '@/server/services/conversationWake/types';
 
 import type { CreateDefaultAgentSignalPoliciesOptions } from '../policies';

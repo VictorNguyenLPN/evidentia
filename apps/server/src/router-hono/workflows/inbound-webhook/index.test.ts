@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({
   verify: vi.fn(),
   wake: vi.fn(),
 }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: mocks.getServerDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: mocks.getServerDB }));
 vi.mock('@/server/services/inboundWebhook/sweep', () => ({ sweepInboundWebhooks: mocks.sweep }));
 vi.mock('@/server/services/inboundWebhook/waker', () => ({ wakeInboundWebhook: mocks.wake }));
 vi.mock('@/libs/qstash', () => ({ verifyQStashSignature: mocks.verify }));

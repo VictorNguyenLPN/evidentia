@@ -66,7 +66,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 
 const { default: AgentMail } = await import('./index');
 const { default: AddMailboxForm } = await import('./AddMailboxForm');
-const { IDENTITY_CHANNELS } = await import('./const');
+const { IDENTITY_CHANNELS } = await import('./constants');
 
 const account = (id: string, identifier: string) => ({
   agentId: 'agt_1',

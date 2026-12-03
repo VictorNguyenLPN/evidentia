@@ -6,7 +6,7 @@ import { uuid } from '@/utils/uuid';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agents, embeddings, files, messages, sessions, topics, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { MessageModel } from '../../message';
 import { MessageScope } from '../../message/scope';
 import { codeEmbedding } from '../fixtures/embedding';

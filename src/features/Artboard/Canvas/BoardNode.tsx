@@ -11,7 +11,7 @@ import { useBoardCapabilities } from '../Viewport/capabilities';
 import BoardBody from './BoardBody';
 import BoardLabel from './BoardLabel';
 import CompareBody from './CompareBody';
-import { canvasStyles } from './styles';
+import { canvasStyles } from './style';
 
 const SELECTION_STROKE = 1.5;
 const PICKED_STROKE = 3;

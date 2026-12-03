@@ -15,7 +15,7 @@ import {
   userMemoriesContexts,
 } from '../../../schemas/userMemories';
 import { workspaces } from '../../../schemas/workspace';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { describeFtsSearchFileContentBehavior } from '../__tests__/fileContentBehavior';
 import {
   describeFtsSearchProductBehavior,

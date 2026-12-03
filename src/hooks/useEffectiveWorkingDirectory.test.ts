@@ -14,7 +14,7 @@ vi.mock('@lobechat/const', async (importOriginal) => ({
   isDesktop: true,
 }));
 
-vi.mock('@/helpers/GlobalAgentContextManager', () => ({
+vi.mock('@/utils/GlobalAgentContextManager', () => ({
   globalAgentContextManager: {
     getContext: () => ({ desktopPath: '/Users/me/Desktop', homePath: '/Users/me' }),
   },

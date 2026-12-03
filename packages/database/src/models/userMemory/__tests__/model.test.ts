@@ -21,7 +21,7 @@ import {
   userMemoriesPreferences,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { UserMemoryModel } from '../model';
 
 const userId = 'memory-model-test-user';

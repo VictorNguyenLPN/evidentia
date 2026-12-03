@@ -7,7 +7,7 @@ import { ChevronRightIcon } from 'lucide-react';
 import { memo, type ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { type MarkdownElementProps } from '../type';
+import { type MarkdownElementProps } from '../types';
 import { buildMcpEventCard } from './cardModel';
 import {
   formatEventData,

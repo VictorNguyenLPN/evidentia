@@ -21,7 +21,7 @@ import { lifecycleRouter } from './lifecycle';
 const creatorRows = vi.hoisted(() => ({
   rows: [] as { fullName: string | null; username: string | null }[],
 }));
-vi.mock('@/database/core/db-adaptor', () => {
+vi.mock('@/database/core/dbAdaptor', () => {
   const chain: any = {
     from: () => chain,
     limit: () => Promise.resolve(creatorRows.rows),

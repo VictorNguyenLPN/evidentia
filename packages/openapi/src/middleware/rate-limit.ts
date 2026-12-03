@@ -3,7 +3,7 @@ import type { Context, Next } from 'hono';
 import { redisService } from '@/server/services/redis';
 
 import { renderApiError } from '../common/errors';
-import { logFailOpen } from '../helpers/fail-open-log';
+import { logFailOpen } from '../utils/fail-open-log';
 
 export const RATE_LIMIT_HEADERS = {
   limit: 'X-RateLimit-Limit',

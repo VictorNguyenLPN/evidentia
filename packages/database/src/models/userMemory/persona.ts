@@ -9,7 +9,7 @@ import { and, desc, eq } from 'drizzle-orm';
 import isEqual from 'fast-deep-equal';
 
 import { userPersonaDocumentHistories, userPersonaDocuments, users } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 
 export interface UpsertUserPersonaParams {
   capturedAt?: Date;

@@ -18,7 +18,7 @@ import { useIsMobile } from '@/hooks/useIsMobile';
 import { useChatStore } from '@/store/chat';
 import { chatToolSelectors } from '@/store/chat/selectors';
 
-import { CATEGORY_ICON_MAP, ENGINE_ICON_MAP } from '../../const';
+import { CATEGORY_ICON_MAP, ENGINE_ICON_MAP } from '../../constants';
 import { CategoryAvatar } from './CategoryAvatar';
 import { EngineAvatar } from './EngineAvatar';
 

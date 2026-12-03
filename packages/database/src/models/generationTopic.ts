@@ -10,7 +10,7 @@ import { FileService } from '@/server/services/file';
 import type { GenerationTopicItem } from '../schemas/generation';
 import { generationTopics } from '../schemas/generation';
 import { users } from '../schemas/user';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import type { GenerationTopicType } from '../types/generation';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 

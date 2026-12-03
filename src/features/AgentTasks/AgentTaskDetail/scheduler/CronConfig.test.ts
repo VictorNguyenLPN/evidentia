@@ -7,7 +7,7 @@ import {
   parseCronPattern,
   updateCronPatternField,
 } from './CronConfig';
-import { formatScheduleDescription } from './helpers';
+import { formatScheduleDescription } from './utils';
 
 const time = (hour: number, minute: number) => dayjs().hour(hour).minute(minute);
 

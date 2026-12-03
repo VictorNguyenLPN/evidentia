@@ -12,7 +12,7 @@ import {
   SKILL_VERSION_FILE_TYPE,
   USER_SKILL_SOURCE,
 } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 import { FileModel } from './file';
 import { nonNull } from './utils/rows';

@@ -10,7 +10,7 @@ import { VisualizationDeltaBadge } from '../../Report/VisualizationRenderer';
 import type { evidenceCounts } from '../Evidence/evidence';
 import type { CheckDecision } from './checkDecision';
 import { DECISION_ICON, DECISION_LABEL_KEY } from './checkDecision';
-import { styles } from './styles';
+import { styles } from './style';
 import type { AcceptanceCheck } from './types';
 
 const EVIDENCE_BADGES = [

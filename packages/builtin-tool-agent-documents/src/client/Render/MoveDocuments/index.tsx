@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { MoveDocumentsArgs, MoveDocumentsState } from '../../../types';
 import DocumentRef from '../../shared/DocumentRef';
-import { cardStyles } from '../../shared/styles';
+import { cardStyles } from '../../shared/style';
 import { useAgentDocumentLookup } from '../../shared/useAgentDocumentLookup';
 
 const STATUS_TYPE = { failed: 'danger', moved: 'success', unchanged: 'secondary' } as const;

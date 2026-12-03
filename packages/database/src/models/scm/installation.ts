@@ -8,7 +8,7 @@ import { and, desc, eq, isNull, ne } from 'drizzle-orm';
 
 import type { ScmInstallationItem } from '../../schemas';
 import { scmInstallations } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /**
  * CRUD for `scm_installations`. Callers are server-side (webhook ingest, the

@@ -1,6 +1,6 @@
 import { TASK_TAG } from '@/const/plugin';
 
-import { type MarkdownElement } from '../type';
+import { type MarkdownElement } from '../types';
 import { remarkTaskBlock } from './remarkTaskBlock';
 import Component from './Render';
 

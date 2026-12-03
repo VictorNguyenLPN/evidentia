@@ -13,7 +13,7 @@ import WideScreenContainer from '@/features/WideScreenContainer';
 import { useRegisterFilesHotkeys } from '@/hooks/useHotkeys';
 import { usePermission } from '@/hooks/usePermission';
 import { pageActions } from '@/store/page';
-import { StyleSheet } from '@/utils/styles';
+import { StyleSheet } from '@/utils/style';
 
 import { focusEditorAtBlankPoint } from './blankAreaClick';
 import CollabBlockedBanner from './collab/CollabBlockedBanner';

@@ -10,9 +10,9 @@ import debug from 'debug';
 import type { AgentModel } from '@/database/models/agent';
 import { AgentSkillModel } from '@/database/models/agentSkill';
 import { TaskModel } from '@/database/models/task';
-import { isDeviceCapablePlan } from '@/helpers/executionTarget';
 import type { AgentDocumentsService } from '@/server/services/agentDocuments';
 import { readTaskSkillIds, UserSkillService } from '@/server/services/userSkill';
+import { isDeviceCapablePlan } from '@/utils/executionTarget';
 
 import { filterSkillsByShareGate } from '../shareGate';
 import type { ExecRunContext, ResolvedWorkspaceInit } from '../types';

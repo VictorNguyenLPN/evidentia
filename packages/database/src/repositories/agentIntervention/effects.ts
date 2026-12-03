@@ -20,7 +20,7 @@ import {
   messages,
   userSettings,
 } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 
 export const applyArgumentEffect = async (

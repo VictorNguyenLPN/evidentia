@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { ExpertiseDomainItem } from '@/services/expertise';
 
-import { earlyPassRate, passRateSeries, recentPassRate, zeroViolationStreak } from '../helpers';
+import { earlyPassRate, passRateSeries, recentPassRate, zeroViolationStreak } from '../utils';
 
 const styles = createStaticStyles(({ css }) => ({
   chart: css`

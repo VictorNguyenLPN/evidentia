@@ -11,7 +11,7 @@ import {
 } from '@lobehub/market-types';
 
 import { lambdaClient } from '@/libs/trpc/client';
-import { globalHelpers } from '@/store/global/helpers';
+import { globalHelpers } from '@/store/global/utils';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 import {

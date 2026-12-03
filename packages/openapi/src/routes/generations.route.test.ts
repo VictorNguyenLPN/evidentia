@@ -21,7 +21,7 @@ const holder = vi.hoisted(() => ({
   serverDB: undefined as unknown,
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: async () => holder.serverDB,
 }));
 

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { systemBotProviders } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { SystemBotProviderModel } from '../systemBotProvider';
 
 const serverDB: LobeChatDatabase = await getTestDB();

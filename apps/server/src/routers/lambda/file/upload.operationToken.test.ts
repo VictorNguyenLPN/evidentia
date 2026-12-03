@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(() => mocks.serverDB) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(() => mocks.serverDB) }));
 vi.mock('@/business/server/lambda-routers/file', () => ({
   businessFileUploadCheck: vi.fn(),
 }));

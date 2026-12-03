@@ -5,15 +5,15 @@ import type { DeviceExecutionTarget } from '@lobechat/types';
 
 import { useSelectExecutionTarget } from '@/features/ChatInput/hooks/useSelectExecutionTarget';
 import { devicePoolForAgent } from '@/features/ExecutionTargetPicker';
-import {
-  isHeterogeneousSandboxExecutionAvailable,
-  resolveExecutionTarget,
-} from '@/helpers/executionTarget';
-import { useIsGatewayModeEnabled } from '@/helpers/gatewayMode';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useAgentStore } from '@/store/agent';
 import { useDeviceList } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
+import {
+  isHeterogeneousSandboxExecutionAvailable,
+  resolveExecutionTarget,
+} from '@/utils/executionTarget';
+import { useIsGatewayModeEnabled } from '@/utils/gatewayMode';
 
 /**
  * Where the picked agent's new conversation runs, resolved the way the run

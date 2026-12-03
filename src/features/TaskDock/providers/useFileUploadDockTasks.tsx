@@ -9,7 +9,7 @@ import { fileManagerSelectors, useFileStore } from '@/store/file';
 import type { UploadFileItem } from '@/types/files/upload';
 import { formatSize, formatSpeed, formatTime } from '@/utils/format';
 
-import type { DockTask, DockTaskStatus } from '../type';
+import type { DockTask, DockTaskStatus } from '../types';
 
 const STATUS_MAP: Record<UploadFileItem['status'], DockTaskStatus> = {
   cancelled: 'cancelled',

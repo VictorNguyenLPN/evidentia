@@ -82,7 +82,7 @@ vi.mock('@/database/models/user', () => ({
   }),
 }));
 
-vi.mock('@/helpers/skillFilters', () => ({
+vi.mock('@/utils/skillFilters', () => ({
   filterBuiltinSkills: vi.fn(function (skills: unknown) {
     return skills;
   }),

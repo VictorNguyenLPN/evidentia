@@ -3,11 +3,11 @@ import type { AiModelReasoningEffortSettings } from 'model-bank/aiModel';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DEFAULT_AGENT_CONFIG } from '@/const/settings';
-import { isCanUseFC } from '@/helpers/isCanUseFC';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 import { useChatStore } from '@/store/chat';
+import { isCanUseFC } from '@/utils/isCanUseFC';
 
 import { chatService } from './index';
 import { type ResolvedAgentConfig } from './mecha';
@@ -148,7 +148,7 @@ vi.mock('../_auth', () => ({
 }));
 
 // Mock isCanUseFC to control function calling behavior in tests
-vi.mock('@/helpers/isCanUseFC', () => ({
+vi.mock('@/utils/isCanUseFC', () => ({
   isCanUseFC: vi.fn(() => true), // Default to true, tests can override
 }));
 

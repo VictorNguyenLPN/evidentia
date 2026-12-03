@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ExtractFilesResult } from '../types';
 import { TelegramApi } from './api';
 import { TelegramClientFactory } from './client';
-import { resolveTelegramSecretToken } from './helpers';
+import { resolveTelegramSecretToken } from './utils';
 
 const { createTelegramAdapterMock } = vi.hoisted(() => ({
   // Typed parameter so `mock.calls[n][0]` is a config object, not `never`.

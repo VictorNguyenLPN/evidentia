@@ -3,7 +3,7 @@ import type {
   AgentSignalSourceEventInput,
 } from '@lobechat/agent-signal/source';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { enqueueAgentSignalSourceEvent } from '@/server/services/agentSignal';
 import { listAgentSignalReceipts } from '@/server/services/agentSignal/services/receiptService';
 import { assertAgentSignalTriggerRateLimit } from '@/server/services/agentSignal/triggerRateLimit';

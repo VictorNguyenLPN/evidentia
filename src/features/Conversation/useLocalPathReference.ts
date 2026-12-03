@@ -4,11 +4,6 @@ import { useCallback } from 'react';
 
 import type { DroppedLocalPath } from '@/components/DragUploadZone';
 import { insertLocalPathTags } from '@/features/ChatInput/InputEditor/insertLocalFileTags';
-import {
-  canExecutionTargetReadLocalPaths,
-  resolveExecutionTarget,
-} from '@/helpers/executionTarget';
-import { useIsGatewayModeEnabled } from '@/helpers/gatewayMode';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { useAgentStore } from '@/store/agent';
@@ -19,6 +14,8 @@ import {
   selectRuntimeType,
 } from '@/store/chat/slices/agentRun/actions/dispatch/agentDispatcher';
 import { useElectronStore } from '@/store/electron';
+import { canExecutionTargetReadLocalPaths, resolveExecutionTarget } from '@/utils/executionTarget';
+import { useIsGatewayModeEnabled } from '@/utils/gatewayMode';
 
 /**
  * Whether a run of this agent is offered a tool that reads local files. Heterogeneous agents bring

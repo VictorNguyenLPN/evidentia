@@ -12,7 +12,7 @@ import { hashApiKey, hashApiKeyWithSecret } from '@/utils/server/apiKeyHash';
 
 import { getTestDB } from '../../core/getTestDB';
 import { apiKeys, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { ApiKeyModel } from '../apiKey';
 
 const serverDB: LobeChatDatabase = await getTestDB();

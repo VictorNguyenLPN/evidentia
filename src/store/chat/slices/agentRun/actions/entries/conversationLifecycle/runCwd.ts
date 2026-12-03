@@ -10,17 +10,17 @@ import type {
 } from '@lobechat/types';
 import { getWorkingDirEffectivePath, getWorkingDirSessionPath } from '@lobechat/types';
 
+import { deviceService } from '@/services/device';
+import type { PendingNewTopicDirectory } from '@/store/chat/slices/topic/initialState';
+import { deviceSelectors, getDeviceStoreState } from '@/store/device';
 import {
   resolveAgentWorkingDirectory,
   resolveAgentWorkingDirectoryConfig,
   resolveTargetDeviceId,
-} from '@/helpers/agentWorkingDirectory';
-import { resolveExecutionTarget, resolveToolMode } from '@/helpers/executionTarget';
-import { globalAgentContextManager } from '@/helpers/GlobalAgentContextManager';
-import { deviceService } from '@/services/device';
-import type { PendingNewTopicDirectory } from '@/store/chat/slices/topic/initialState';
-import { deviceSelectors, getDeviceStoreState } from '@/store/device';
+} from '@/utils/agentWorkingDirectory';
 import { ensureElectronIpc } from '@/utils/electron/ipc';
+import { resolveExecutionTarget, resolveToolMode } from '@/utils/executionTarget';
+import { globalAgentContextManager } from '@/utils/GlobalAgentContextManager';
 
 import { resolveProjectDirectoryRun } from '../resolveProjectDirectoryRun';
 

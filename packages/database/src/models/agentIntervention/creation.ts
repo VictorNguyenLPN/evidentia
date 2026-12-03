@@ -2,7 +2,7 @@ import type { AgentInterventionSanitizedRequest } from '@lobechat/types';
 import { and, asc, eq, isNull } from 'drizzle-orm';
 
 import { type AgentInterventionItem, agentInterventions, agentOperations } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { isUniqueViolation } from '../../utils/uniqueViolation';
 import {
   AGENT_INTERVENTION_IDENTITY_CONFLICT,

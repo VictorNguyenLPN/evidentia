@@ -4,7 +4,7 @@ import pMap from 'p-map';
 
 import { AcceptanceReviewModel } from '@/database/models/acceptanceReview';
 import { acceptanceReviews, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { createEvidenceFileResolver } from '@/server/services/verify/evidenceFiles';
 
 const NAME_EXCERPT = 30;

@@ -9,7 +9,7 @@ import { FileModel } from '@/database/models/file';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import { files } from '@/database/schemas/file';
 import { verifyCheckResults, verifyEvidence, verifyRuns } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
 import type { FileService } from '@/server/services/file';
 

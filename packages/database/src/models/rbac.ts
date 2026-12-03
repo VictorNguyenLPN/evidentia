@@ -4,7 +4,7 @@ import {
 } from '@lobechat/const/rbac';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type { RoleItem } from '../schemas/rbac';
 import { permissions, rolePermissions, roles, userRoles } from '../schemas/rbac';

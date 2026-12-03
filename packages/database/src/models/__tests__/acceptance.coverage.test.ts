@@ -5,7 +5,7 @@ import { getTestDB } from '../../core/getTestDB';
 import { deleteTestUsers } from '../../core/testCleanup';
 import { ProjectRepository } from '../../repositories/project';
 import { topics, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AcceptanceModel } from '../acceptance';
 
 const serverDB: LobeChatDatabase = await getTestDB();

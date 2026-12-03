@@ -4,7 +4,7 @@ import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import type { ChannelJobItem } from '../../schemas';
 import { channelJobs, channelMessageFiles, channelMessages } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { assertThreadOpen, findThread } from './delivery';
 import { ChannelError } from './error';
 import { stopScope } from './stop';

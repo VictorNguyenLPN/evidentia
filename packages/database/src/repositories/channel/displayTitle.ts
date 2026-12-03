@@ -2,7 +2,7 @@ import { CHANNEL_LIMITS, type ChannelMetadata } from '@lobechat/types';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import { channels, projects } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 
 interface TitledChannel {

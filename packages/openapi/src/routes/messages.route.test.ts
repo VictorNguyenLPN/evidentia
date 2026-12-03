@@ -10,7 +10,7 @@ import { MessageCountSchema, MessageListSchema, MessageSchema } from '../types/m
 
 const db = await getTestDB();
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => db }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => db }));
 vi.mock('@/database/models/rbac', () => ({
   RbacModel: class {
     hasAnyPermission = async () => true;

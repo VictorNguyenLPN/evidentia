@@ -1,7 +1,7 @@
 import type { MiddlewareHandler } from 'hono';
 
 import { appEnv } from '@/envs/app';
-import { apiBearerChallenge } from '@/libs/oidc-provider/discovery-metadata';
+import { apiBearerChallenge } from '@/libs/oidc-provider/discoveryMetadata';
 
 export const WWW_AUTHENTICATE_HEADER = 'WWW-Authenticate';
 

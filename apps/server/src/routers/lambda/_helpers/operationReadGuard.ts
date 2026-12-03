@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 import { and, eq } from 'drizzle-orm';
 
 import { agentOperations } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notShareVisitorTopicRef } from '@/database/utils/shareVisitor';
 import { createAgentStateManager } from '@/server/modules/AgentRuntime/factory';
 

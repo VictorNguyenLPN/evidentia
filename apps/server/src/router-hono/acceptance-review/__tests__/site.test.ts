@@ -15,7 +15,7 @@ import { ProjectReviewService } from '@/server/services/projectReview';
 
 let serverDB: LobeChatDatabase;
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => serverDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => serverDB }));
 vi.mock('@/libs/oidc-provider/jwt', () => ({
   verifyAcceptanceReviewJWT: async (token: string) => {
     const [userId, siteId, origin, clientId = 'lobehub-acceptance'] = token.split('|');

@@ -1,6 +1,6 @@
 import { ssrfSafeFetch } from '@lobechat/ssrf-safe-fetch';
 
-import type { CrawlImpl, CrawlSuccessResult } from '../type';
+import type { CrawlImpl, CrawlSuccessResult } from '../types';
 import { assertNotChallengePage } from '../utils/challengePage';
 import {
   BlockedPageError,

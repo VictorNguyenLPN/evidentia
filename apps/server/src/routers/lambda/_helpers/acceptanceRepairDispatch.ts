@@ -5,7 +5,7 @@ import debug from 'debug';
 import { GoalModel } from '@/database/models/goal';
 import { TopicModel } from '@/database/models/topic';
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notifyAcceptance } from '@/server/services/acceptanceReview/events';
 import { GoalService } from '@/server/services/goal';
 import { scheduleGoalAdvance } from '@/server/services/goal/scheduler';

@@ -21,7 +21,7 @@ import type { evidenceCounts } from '../Evidence/evidence';
 import { rowHeaderMarker } from '../markers.stylex';
 import type { CheckDecision } from './checkDecision';
 import { CheckRowMeta } from './CheckRowMeta';
-import { styles } from './styles';
+import { styles } from './style';
 import type { AcceptanceCheck } from './types';
 import type { CheckReviewActions } from './useCheckReviewActions';
 

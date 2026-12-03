@@ -4,9 +4,9 @@ import { createStaticStyles, cssVar, cx, Flexbox } from '@lobehub/ui';
 import { ChevronDown, Wrench } from 'lucide-react';
 import { Fragment, memo } from 'react';
 
-import { BAR_HEIGHT, BAR_OVERLAP, DOCK_Z_INDEX } from './const';
+import { BAR_HEIGHT, BAR_OVERLAP, DOCK_Z_INDEX } from './constants';
 import OverflowMenu from './OverflowMenu';
-import { PinnedAction, PinnedSelect, PinnedToggle, WidgetSlot } from './pinnedItems';
+import { PinnedAction, PinnedSelect, PinnedToggle, WidgetSlot } from './PinnedItems';
 import {
   type DevDockItem,
   type DevDockPanelItem,

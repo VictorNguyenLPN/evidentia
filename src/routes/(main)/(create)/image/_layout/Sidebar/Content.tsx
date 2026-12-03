@@ -3,10 +3,10 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import Body from '@/features/Generation/GenerationLayout/Body';
+import Header from '@/features/Generation/GenerationLayout/Header';
+import type { GenerationLayoutCommonProps } from '@/features/Generation/GenerationLayout/types';
 import SideBarLayout from '@/features/NavPanel/SideBarLayout';
-import Body from '@/routes/(main)/(create)/features/GenerationLayout/Body';
-import Header from '@/routes/(main)/(create)/features/GenerationLayout/Header';
-import type { GenerationLayoutCommonProps } from '@/routes/(main)/(create)/features/GenerationLayout/types';
 import { useImageStore } from '@/store/image';
 import { generationTopicSelectors } from '@/store/image/slices/generationTopic/selectors';
 

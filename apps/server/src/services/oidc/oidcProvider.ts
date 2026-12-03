@@ -1,4 +1,4 @@
-import { getDBInstance } from '@/database/core/web-server';
+import { getDBInstance } from '@/database/core/webServer';
 import { authEnv } from '@/envs/auth';
 import { type OIDCProvider } from '@/libs/oidc-provider/provider';
 import { createOIDCProvider } from '@/libs/oidc-provider/provider';

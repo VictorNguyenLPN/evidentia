@@ -2,7 +2,7 @@ import { inArray } from 'drizzle-orm';
 
 import { RbacModel } from '@/database/models/rbac';
 import { agentsToSessions, messages, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import {
   assertCanPerformResourceAction,
   canPerformResourceAction,

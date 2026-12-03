@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { documents, users, works, workspaces, workVersions } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { createProxyTestDB } from '../../__tests__/_proxyTestDB';
 import { WorkModel } from '..';
 import { registerWorkVersion } from '../writes';

@@ -2,7 +2,7 @@ import type { DocumentAccessScope } from '@lobechat/types';
 import { ordinaryDocumentAccessScope } from '@lobechat/types';
 
 import { AgentDocumentRepository } from '../../../repositories/agentDocument';
-import type { LobeChatDatabase, Transaction } from '../../../type';
+import type { LobeChatDatabase, Transaction } from '../../../types';
 import type {
   AgentDocument,
   AgentDocumentContextQueryOptions,

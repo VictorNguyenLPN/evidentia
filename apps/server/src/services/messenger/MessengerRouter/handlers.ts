@@ -3,17 +3,17 @@ import debug from 'debug';
 
 import { getBotFeatureAccessState } from '@/business/server/bot/featureAccess';
 import type { MessengerPlatform } from '@/config/messenger';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { AgentModel } from '@/database/models/agent';
 import type { SafeMessengerAccountLink } from '@/database/models/messengerAccountLink';
 import { MessengerAccountLinkModel } from '@/database/models/messengerAccountLink';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AgentBridgeService } from '@/server/services/bot/AgentBridgeService';
 import { buildBotContext } from '@/server/services/bot/buildBotContext';
 import { isWholeGroupChatThreadId } from '@/server/services/bot/isWholeGroupChatThreadId';
 import { getSameSenderMessages, mergeBotMessages } from '@/server/services/bot/mergeMessages';
 import type { PlatformClient } from '@/server/services/bot/platforms';
-import { getBotReplyLocale } from '@/server/services/bot/platforms/const';
+import { getBotReplyLocale } from '@/server/services/bot/platforms/constants';
 import { renderInlineError } from '@/server/services/bot/replyTemplate';
 
 import type { InstallationCredentials } from '../installations/types';

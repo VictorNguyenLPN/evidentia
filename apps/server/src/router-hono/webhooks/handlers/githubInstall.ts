@@ -2,7 +2,7 @@ import debug from 'debug';
 import type { Context } from 'hono';
 
 import { auth } from '@/auth';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { scmEnv } from '@/envs/scm';
 import { buildGitHubInstallUrl } from '@/server/services/scm/github/app';
 import { issueScmInstallState } from '@/server/services/scm/oauth/stateStore';

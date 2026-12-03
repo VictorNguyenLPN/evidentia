@@ -32,7 +32,7 @@ import { useUserStore } from '@/store/user';
 
 import { useChatStore } from '../../../../store';
 import { createMockAgentConfig, createMockMessage, TEST_CONTENT, TEST_IDS } from './fixtures';
-import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from './helpers';
+import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from './utils';
 
 const executeHeterogeneousAgentMock = vi.hoisted(() => vi.fn());
 const mockConstEnv = vi.hoisted(() => ({ isDesktop: false }));
@@ -4372,7 +4372,7 @@ describe('ConversationLifecycle actions', () => {
             ({ userId: 'author-user', visibility: 'public', workspaceId: 'workspace-1' }) as any,
         );
         const { rememberAgentManagementAccess, clearAgentManagementAccessCache } =
-          await import('@/helpers/agentManagementAccess');
+          await import('@/utils/agentManagementAccess');
         useUserStore.setState({
           user: { id: 'admin-user' } as any,
           workspaceUserPreference: {
@@ -4432,7 +4432,7 @@ describe('ConversationLifecycle actions', () => {
           () =>
             ({ userId: 'author-user', visibility: 'public', workspaceId: 'workspace-1' }) as any,
         );
-        const { clearAgentManagementAccessCache } = await import('@/helpers/agentManagementAccess');
+        const { clearAgentManagementAccessCache } = await import('@/utils/agentManagementAccess');
         clearAgentManagementAccessCache();
         getGeneralAccessMock.mockResolvedValue({ canManage: true });
         useUserStore.setState({

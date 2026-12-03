@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import type { PlatformClient, PlatformDefinition } from '@/server/services/bot/platforms';
 
@@ -13,7 +13,7 @@ const { mockFindEnabledByPlatform, mockFindEnabledByPlatformAndAppId } = vi.hois
   mockFindEnabledByPlatformAndAppId: vi.fn().mockResolvedValue(null),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(),
 }));
 

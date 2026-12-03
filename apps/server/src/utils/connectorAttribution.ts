@@ -1,7 +1,7 @@
 import { sanitizeConnectorPromptText } from '@lobechat/mecha';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * Connector provenance helpers — "who authorized this connector".

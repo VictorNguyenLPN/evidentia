@@ -2,13 +2,13 @@ import type { OperationEditedFile } from '@lobechat/builtin-tools/operationArtif
 import { useCallback } from 'react';
 
 import { isDesktop } from '@/const/version';
-import { resolveExecutionTarget } from '@/helpers/executionTarget';
-import { useIsGatewayModeEnabled } from '@/helpers/gatewayMode';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
+import { resolveExecutionTarget } from '@/utils/executionTarget';
+import { useIsGatewayModeEnabled } from '@/utils/gatewayMode';
 
 import { useConversationStore } from '../../store';
 

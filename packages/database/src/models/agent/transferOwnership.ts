@@ -11,7 +11,7 @@ import {
   projects,
   tasks,
 } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { rehomeAgentConnectorsForRecipient } from '../../utils/agentConnectors';
 import { rehomeAgentDocumentsForRecipient } from '../../utils/agentDocumentsOwnership';
 import { rehomeAgentExpertiseForRecipient } from '../../utils/agentExpertise';

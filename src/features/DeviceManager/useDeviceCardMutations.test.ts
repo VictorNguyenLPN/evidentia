@@ -26,7 +26,7 @@ vi.mock('@lobehub/ui', () => ({ toast: { error: vi.fn() } }));
 vi.mock('i18next', () => ({
   t: (key: string, options?: { ns?: string }) => `${options?.ns}:${key}`,
 }));
-vi.mock('./const', () => ({ refreshDeviceList: vi.fn() }));
+vi.mock('./constants', () => ({ refreshDeviceList: vi.fn() }));
 
 const fixedAgentRefusal = Object.assign(new Error('This device is fixed to workspace agents.'), {
   data: { code: 'PRECONDITION_FAILED', errorData: { code: DEVICE_BOUND_TO_FIXED_AGENT } },

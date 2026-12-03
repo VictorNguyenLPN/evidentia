@@ -7,7 +7,7 @@ import type {
   NewChatGroupAgent,
 } from '../../schemas';
 import { agents, chatGroups, chatGroupsAgents, sessionGroups } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import type { GroupMemberRole } from '../../utils/groupMembership';
 import { GROUP_SUPERVISOR_ROLE } from '../../utils/groupMembership';
 import { normalizeInboxAgentAvatar } from '../../utils/inboxAgent';

@@ -14,7 +14,7 @@ vi.mock('@lobechat/const', async (importOriginal) => ({
   ...(await importOriginal<typeof LobechatConst>()),
   isDesktop: true,
 }));
-vi.mock('@/helpers/gatewayMode', () => ({ useIsGatewayModeEnabled: () => true }));
+vi.mock('@/utils/gatewayMode', () => ({ useIsGatewayModeEnabled: () => true }));
 vi.mock('@/hooks/useEffectiveAgencyConfig', () => ({ useEffectiveAgencyConfig: () => state }));
 vi.mock('@/store/agent', () => ({
   useAgentStore: (

@@ -1,4 +1,4 @@
-import { styles } from '../styles';
+import { styles } from '../style';
 
 /** How long a located card / anchor keeps its emphasis before settling back. */
 export const LOCATE_FLASH_DURATION = 2400;

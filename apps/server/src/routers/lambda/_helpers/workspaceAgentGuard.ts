@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 
 import { agents, chatGroupsAgents } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notTrashed } from '@/database/utils/softDelete';
 import { assertCanPerformResourceAction } from '@/server/services/resourcePermission';
 

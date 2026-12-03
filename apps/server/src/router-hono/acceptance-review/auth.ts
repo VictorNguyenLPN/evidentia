@@ -1,8 +1,8 @@
 import { siteOriginMatches } from '@lobechat/utils/siteOrigin';
 import type { MiddlewareHandler } from 'hono';
 
-import { getServerDB } from '@/database/core/db-adaptor';
-import type { LobeChatDatabase } from '@/database/type';
+import { getServerDB } from '@/database/core/dbAdaptor';
+import type { LobeChatDatabase } from '@/database/types';
 import { appEnv } from '@/envs/app';
 import { verifyAcceptanceReviewJWT } from '@/libs/oidc-provider/jwt';
 import type { ReviewAccess } from '@/server/services/acceptanceReview/access';

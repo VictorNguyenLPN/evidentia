@@ -2,7 +2,7 @@ import type { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
 import { type AgentSignalOperationMarker, RequestTrigger, ThreadType } from '@lobechat/types';
 
 import { ThreadModel } from '@/database/models/thread';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /** The builtin self-iteration agent slugs an execAgent run can dispatch to. */
 export type SelfIterationSlug =

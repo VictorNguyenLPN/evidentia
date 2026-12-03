@@ -43,8 +43,8 @@ import { GoalStartService } from './start';
 import { answerDistill, pendingRelease as heldRelease } from './testUtils';
 import { GoalWaitService } from './wait';
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => db }));
-vi.mock('@/libs/oidc-provider/access-control', () => ({ assertOIDCUserActive: async () => {} }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: () => db }));
+vi.mock('@/libs/oidc-provider/accessControl', () => ({ assertOIDCUserActive: async () => {} }));
 vi.mock('@/database/models/rbac', () => ({
   RbacModel: class {
     hasAnyPermission = async () => true;

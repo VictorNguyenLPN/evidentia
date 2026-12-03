@@ -3,10 +3,10 @@ import debug from 'debug';
 
 import { AgentModel } from '@/database/models/agent';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
-import type { LobeChatDatabase } from '@/database/type';
-import { resolveToolMode } from '@/helpers/executionTarget';
+import type { LobeChatDatabase } from '@/database/types';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { AiAgentService } from '@/server/services/aiAgent';
+import { resolveToolMode } from '@/utils/executionTarget';
 
 import { AgentBridgeService } from '../AgentBridgeService';
 import { deletePairingRequest, peekPairingRequest, releasePairingClaim } from '../dmPairingStore';

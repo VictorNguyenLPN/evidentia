@@ -9,7 +9,7 @@ import UserUpdater from './UserUpdater';
 
 const useSessionMock = vi.hoisted(() => vi.fn());
 
-vi.mock('@/libs/better-auth/auth-client', () => ({
+vi.mock('@/libs/better-auth/authClient', () => ({
   useSession: useSessionMock,
 }));
 

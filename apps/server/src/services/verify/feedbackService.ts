@@ -1,7 +1,7 @@
 import type { VerifyCheckDecisionDetail, VerifyUserDecision, VerifyVerdict } from '@lobechat/types';
 
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * Ground-truth derived from comparing the user's decision against the verifier's

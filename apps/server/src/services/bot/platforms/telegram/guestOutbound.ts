@@ -1,7 +1,7 @@
 import debug from 'debug';
 
 import { renderGuestCopy, renderGuestTruncated } from '../../replyTemplate';
-import type { BotReplyLocale } from '../const';
+import type { BotReplyLocale } from '../constants';
 import type { BotMessageAttachment, MessengerContent } from '../types';
 import { messengerContentText } from '../types';
 import type { TelegramApi } from './api';

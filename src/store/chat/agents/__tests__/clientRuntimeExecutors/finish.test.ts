@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { createFinishInstruction } from './fixtures';
 import { createMockStore } from './fixtures/mockStore';
-import { createInitialState, createTestContext, executeWithMockContext } from './helpers';
+import { createInitialState, createTestContext, executeWithMockContext } from './testUtils';
 
 describe('finish executor', () => {
   describe('Basic Behavior', () => {

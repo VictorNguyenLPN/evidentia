@@ -16,7 +16,7 @@ import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 
 import type { MeetingItem } from '../schemas/meeting';
 import { meetingMinutes, meetings, meetingSegments, meetingSpeakers } from '../schemas/meeting';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { isUuid } from '../utils/uuid';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 

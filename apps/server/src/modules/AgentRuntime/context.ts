@@ -11,7 +11,7 @@ import {
 } from '@lobechat/types';
 
 import { type MessageModel } from '@/database/models/message';
-import { type LobeChatDatabase } from '@/database/type';
+import { type LobeChatDatabase } from '@/database/types';
 import type { HookDispatcher } from '@/server/services/agentRuntime/hooks/HookDispatcher';
 import type {
   ExecGroupMemberParams,

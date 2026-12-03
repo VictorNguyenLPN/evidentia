@@ -4,7 +4,7 @@ import { and, eq, inArray, isNotNull, isNull, ne, or, sql } from 'drizzle-orm';
 import { agents } from '../schemas/agent';
 import { projectAgents, projects } from '../schemas/project';
 import { topics } from '../schemas/topic';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 
 /**
  * An agent that works on a project topic is a member of that project: add the

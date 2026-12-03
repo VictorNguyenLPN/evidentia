@@ -14,7 +14,7 @@ export {
   LINQ_URL_MEDIA_MAX_BYTES,
   LinqApiClient,
 } from './api';
-export type { LinqDeepLink, LinqDeepLinkInput, LinqNumberOptions } from './deep-link';
+export type { LinqDeepLink, LinqDeepLinkInput, LinqNumberOptions } from './deepLink';
 export {
   buildLinqDeepLink,
   createLinqLinkCode,
@@ -24,8 +24,8 @@ export {
   LINQ_LINK_CODE_PATTERN,
   LINQ_LINK_CODE_PREFIX,
   normalizeLinqNumber,
-} from './deep-link';
-export { markdownToPlainText } from './format-converter';
+} from './deepLink';
+export { markdownToPlainText } from './formatConverter';
 export type {
   LinqApiConfig,
   LinqAttachmentCreateResponse,

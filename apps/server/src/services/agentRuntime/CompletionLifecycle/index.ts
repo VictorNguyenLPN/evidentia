@@ -9,7 +9,7 @@ import {
 } from '@/database/models/agentOperation';
 import { MessageModel } from '@/database/models/message';
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { formatErrorForState } from '@/server/modules/AgentRuntime/formatErrorForState';
 import { recordShareRunResult } from '@/server/services/aiAgent/shareGate/runMetrics';
 import {

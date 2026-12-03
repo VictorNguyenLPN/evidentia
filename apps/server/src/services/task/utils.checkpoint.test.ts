@@ -2,7 +2,7 @@ import type { CheckpointConfig } from '@lobechat/types';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { normalizeCheckpointTaskRefs } from './utils';
 

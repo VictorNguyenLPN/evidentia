@@ -23,7 +23,7 @@ vi.mock('@/config/messenger', () => ({
 
 vi.mock('@/envs/app', () => ({ appEnv: { APP_URL: 'https://app.test' } }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
 
 vi.mock('@/database/models/messengerAccountLink', () => {
   class MessengerAccountLinkConflictError extends Error {}

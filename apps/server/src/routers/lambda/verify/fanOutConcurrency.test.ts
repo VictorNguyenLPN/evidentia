@@ -18,7 +18,7 @@ const mocks = vi.hoisted(() => ({
   upsertByCheckItem: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
 
 vi.mock('@/database/models/verifyCriterion', () => ({
   VerifyCriterionModel: vi.fn(function () {

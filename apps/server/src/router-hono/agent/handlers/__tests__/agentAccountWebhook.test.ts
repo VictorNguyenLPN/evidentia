@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { handle } = vi.hoisted(() => ({ handle: vi.fn() }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
 vi.mock('@/server/services/agentIdentity/inbound', () => ({
   createAgentInboundService: vi.fn(async () => ({ handle })),
 }));

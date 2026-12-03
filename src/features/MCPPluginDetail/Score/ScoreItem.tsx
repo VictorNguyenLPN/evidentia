@@ -3,7 +3,7 @@ import { BanIcon, CircleCheckBigIcon, CircleDashedIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { memo } from 'react';
 
-import Title from '@/routes/(main)/community/features/Title';
+import Title from '@/features/Community/Title';
 
 export interface ScoreItemProps {
   check: boolean;

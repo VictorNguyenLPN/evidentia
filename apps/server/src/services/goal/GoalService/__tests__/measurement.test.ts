@@ -6,7 +6,7 @@ import { GoalModel } from '@/database/models/goal';
 import { GoalGraphModel } from '@/database/models/goalGraph';
 import { MetricModel } from '@/database/models/metric';
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { TaskRunnerService } from '../../../taskRunner';
 import { registerGoalServiceTestCleanup } from '../../testUtils';

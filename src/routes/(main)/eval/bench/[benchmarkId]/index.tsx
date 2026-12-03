@@ -20,13 +20,12 @@ import { useParams } from 'react-router';
 
 import AsyncError from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
+import BenchmarkHeader from '@/features/Eval/Benchmark/BenchmarkHeader';
+import DatasetsTab from '@/features/Eval/Benchmark/DatasetsTab';
+import RunsTab from '@/features/Eval/Benchmark/RunsTab';
 import BenchmarkLeaderboard from '@/features/LobeBench/BenchmarkLeaderboard';
 import { useIsLobeBenchBenchmark } from '@/features/LobeBench/useIsLobeBenchBenchmark';
 import { datasetSelectors, runSelectors, useEvalStore } from '@/store/eval';
-
-import BenchmarkHeader from './features/BenchmarkHeader';
-import DatasetsTab from './features/DatasetsTab';
-import RunsTab from './features/RunsTab';
 
 const SYSTEM_ICONS = [
   LoaderPinwheel,

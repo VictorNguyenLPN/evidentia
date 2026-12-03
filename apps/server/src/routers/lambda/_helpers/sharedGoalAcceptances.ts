@@ -1,7 +1,7 @@
 import type { GoalNodeAcceptance } from '@lobechat/types';
 import pMap from 'p-map';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AcceptanceService, buildAcceptanceCheckUnion } from '@/server/services/verify';
 
 import type { SharedGoalAcceptanceInput } from './sharedGoalView';

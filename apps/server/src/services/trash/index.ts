@@ -12,7 +12,7 @@ import debug from 'debug';
 import { TopicModel } from '@/database/models/topic';
 import { TrashModel } from '@/database/models/trash';
 import type { TrashItemRow } from '@/database/schemas';
-import type { LobeChatDatabase, Transaction } from '@/database/type';
+import type { LobeChatDatabase, Transaction } from '@/database/types';
 import type { SoftDeleteOptions } from '@/database/utils/softDelete';
 import { FileService } from '@/server/services/file';
 import { removeByAgent, removeByTopics } from '@/server/services/inboundWebhook/lifecycle';

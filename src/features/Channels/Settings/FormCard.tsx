@@ -2,7 +2,7 @@ import { Flexbox, Text } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 
-import { settingsStyles as styles } from './styles';
+import { settingsStyles as styles } from './style';
 
 interface FormCardProps {
   action?: ReactNode;

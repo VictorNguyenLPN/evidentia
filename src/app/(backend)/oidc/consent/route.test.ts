@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
   resolveReviewAccess: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
 
 vi.mock('@/server/services/acceptanceReview/access', () => ({
   resolveReviewAccess: mocks.resolveReviewAccess,

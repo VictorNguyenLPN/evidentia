@@ -3,7 +3,7 @@ import { and, desc, eq, exists, inArray, isNull, or, sql } from 'drizzle-orm';
 
 import { artboardPages, artboards } from '../../schemas/artboard';
 import { tasks } from '../../schemas/task';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import type { ArtboardRow } from './types';
 

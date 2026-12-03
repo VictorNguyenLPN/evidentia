@@ -15,7 +15,7 @@ import {
   type ElasticsearchFtsSearchEntity,
   isElasticsearchFtsSearchConversationEntity,
   isElasticsearchFtsSearchMemoryEntity,
-} from './query-fields';
+} from './queryFields';
 import type {
   ElasticsearchFtsSearchCandidateContext,
   ElasticsearchFtsSearchCandidateOptions,

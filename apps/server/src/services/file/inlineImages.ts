@@ -1,5 +1,5 @@
 import { isModelImageFileType } from '@/database/models/message/attachments';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { extractFinalReplyImageUrls } from '@/server/services/agentRuntime/finalReplyImages';
 
 import { resolveFileIdsFromUrls } from './extractFileIdsFromEditorData';

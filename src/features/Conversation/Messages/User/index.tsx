@@ -25,7 +25,7 @@ import { dataSelectors, messageStateSelectors, useConversationStore } from '../.
 import {
   useSetMessageItemActionElementPortialContext,
   useSetMessageItemActionTypeContext,
-} from '../Contexts/message-action-context';
+} from '../Contexts/MessageActionContext';
 import Actions from './Actions';
 import AgentSenderSourceLink from './components/AgentSenderSourceLink';
 import { McpEventAvatar, McpEventSenderTitle } from './components/McpEventSender';

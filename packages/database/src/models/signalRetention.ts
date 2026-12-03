@@ -1,7 +1,7 @@
 import { and, isNull, lt, sql } from 'drizzle-orm';
 
 import { signals } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 /** Rows kept per `(user, channel, source)` bucket when the caller does not say otherwise. */
 export const DEFAULT_SIGNAL_RETENTION_PER_SOURCE = 10_000;

@@ -19,7 +19,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cacheScope } from '@/libs/replica';
 import { setScopedMutate } from '@/libs/swr/mutate';
 import { discoverService } from '@/services/discover';
-import { globalHelpers } from '@/store/global/helpers';
+import { globalHelpers } from '@/store/global/utils';
 import { McpConnectionType, type McpListResponse } from '@/types/discover';
 
 import { useToolStore } from '../../store';

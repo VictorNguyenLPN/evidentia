@@ -7,7 +7,7 @@ import { and, desc, eq, isNull } from 'drizzle-orm';
 
 import type { LinearConnectionItem } from '../../schemas';
 import { linearConnections } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 interface GateKeeper {
   decrypt: (ciphertext: string) => Promise<{ plaintext: string }>;

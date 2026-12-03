@@ -5,7 +5,7 @@ import { ModelProvider } from 'model-bank';
 import { isProviderFetchOnClient } from 'model-bank/modelProviders';
 
 import { AiProviderModel } from '@/database/models/aiProvider';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 import { getServerFetchOnClientOverride } from '@/server/globalConfig/serverFetchOnClient';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';

@@ -60,7 +60,7 @@ vi.mock('@/store/serverConfig', () => ({
     selector({ featureFlags: {} }),
 }));
 vi.mock('@/components/InfoTooltip', () => ({ default: () => null }));
-vi.mock('@/features/AgentChannel/const', () => ({ getPlatformIcon: () => null }));
+vi.mock('@/features/AgentChannel/constants', () => ({ getPlatformIcon: () => null }));
 // A narrow window keeps the chat preview in a drawer, out of the way.
 vi.mock('./useNarrowLayout', () => ({ useNarrowLayout: () => true }));
 

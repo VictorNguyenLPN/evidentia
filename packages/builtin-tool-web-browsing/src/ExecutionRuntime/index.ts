@@ -14,7 +14,7 @@ import {
   CRAWL_CONTENT_LIMITED_COUNT,
   CRAWL_SAVE_MAX_CHARS,
   SEARCH_ITEM_LIMITED_COUNT,
-} from '../const';
+} from '../constants';
 
 const MAX_LOGGED_ERROR_LENGTH = 500;
 

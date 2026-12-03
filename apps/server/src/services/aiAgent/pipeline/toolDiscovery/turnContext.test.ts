@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { collectSelectedToolIds, resolveTurnScopedPluginIds } from './turnContext';
 
-vi.mock('../../helpers/mediaAvailability', async (importOriginal) => ({
+vi.mock('../../utils/mediaAvailability', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   isMultimodalUnderstandingConfigured: () => false,
 }));

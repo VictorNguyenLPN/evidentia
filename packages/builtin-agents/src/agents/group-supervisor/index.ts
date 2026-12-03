@@ -4,7 +4,7 @@ import { GroupManagementIdentifier } from '@lobechat/builtin-tool-group-manageme
 import type { BuiltinAgentDefinition } from '../../types';
 import { BUILTIN_AGENT_SLUGS } from '../../types';
 import { supervisorSystemRole } from './systemRole';
-import type { GroupSupervisorContext } from './type';
+import type { GroupSupervisorContext } from './types';
 
 /**
  * Replace template variables in system role

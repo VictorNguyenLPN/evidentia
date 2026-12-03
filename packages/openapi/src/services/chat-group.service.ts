@@ -8,7 +8,7 @@ import { ResourceTransferRequestModel } from '@/database/models/resourceTransfer
 import { AgentGroupRepository } from '@/database/repositories/agentGroup';
 import type { ChatGroupAgentItem, ChatGroupItem } from '@/database/schemas';
 import { DEFAULT_RESOURCE_ACCESS_LEVELS } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { isWorkspaceNonOwner } from '@/server/routers/lambda/_helpers/assertWorkspaceRowManageable';
 import { getResourceConfigAccess } from '@/server/routers/lambda/_helpers/resourceConfigGuard';
 import { EditLockService } from '@/server/services/editLock';
@@ -18,8 +18,6 @@ import {
 } from '@/server/services/resourcePermission';
 
 import { BaseService } from '../common/base.service';
-import { processPaginationConditions } from '../helpers/pagination';
-import { projectPublicChatGroup, type PublicChatGroup } from '../helpers/public-fields';
 import type { ServiceResult } from '../types';
 import type {
   ChatGroupListResponse,
@@ -27,6 +25,8 @@ import type {
   GetChatGroupsRequest,
   UpdateChatGroupRequest,
 } from '../types/chat-group.type';
+import { processPaginationConditions } from '../utils/pagination';
+import { projectPublicChatGroup, type PublicChatGroup } from '../utils/public-fields';
 
 const CONFIG_ACCESS_LOOKUP_CONCURRENCY = 5;
 

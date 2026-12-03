@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createMockResponse } from '../../test-utils';
+import { createMockResponse } from '../../testUtils';
 import { BlockedPageError, NetworkConnectionError, PageNotFoundError } from '../../utils/errorType';
 import { withTimeout } from '../../utils/withTimeout';
 import { deepseek } from '../deepseek';

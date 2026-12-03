@@ -7,7 +7,7 @@ import {
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { deleteTestUsers, getTestDB } from '../../../tests/test-utils';
+import { deleteTestUsers, getTestDB } from '../../../tests/testUtils';
 import { ProjectRepository } from '../../repositories/project';
 import {
   agents,
@@ -21,7 +21,7 @@ import {
 } from '../../schemas';
 import { taskTopics } from '../../schemas/task';
 import { works } from '../../schemas/work';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { taskActivityActor, TaskModel } from '../task';
 import { WorkModel } from '../work';
 

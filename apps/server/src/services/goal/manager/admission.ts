@@ -10,7 +10,7 @@ import { TRPCError } from '@trpc/server';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { GoalModel } from '@/database/models/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { budgetFacts, reviewFeedback } from './planningInputs';
 import type { GoalPlan } from './planSchema';

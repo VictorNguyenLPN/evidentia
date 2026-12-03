@@ -8,7 +8,7 @@ import {
   AgentProviderAccountModel,
 } from '@/database/models/agentQuota';
 import { agents, devices, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { QuotaBindingRole } from '@/database/types/agentQuota';
 
 import { AccountNotSignedInOnDeviceError, AgentQuotaService } from '../index';

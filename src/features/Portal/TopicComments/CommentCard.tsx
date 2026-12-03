@@ -26,7 +26,7 @@ import { useEnterToSend } from '@/hooks/useEnterToSend';
 
 import AnchorPreview from './AnchorPreview';
 import { createTopicCommentUpdateInput, hasTopicCommentEditorData } from './commentContent';
-import { styles } from './styles';
+import { styles } from './style';
 import TopicCommentEditor, {
   type TopicCommentEditorRef,
   type TopicCommentEditorValue,

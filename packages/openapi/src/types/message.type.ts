@@ -3,13 +3,8 @@ import { z } from 'zod';
 import { files } from '@/database/schemas/file';
 import { SESSION_TYPE } from '@/database/schemas/session';
 
-import { pageInfoShape, totalShape } from '../helpers/pagination';
-import type {
-  PublicFile,
-  PublicMessage,
-  PublicSession,
-  PublicTopic,
-} from '../helpers/public-fields';
+import { pageInfoShape, totalShape } from '../utils/pagination';
+import type { PublicFile, PublicMessage, PublicSession, PublicTopic } from '../utils/public-fields';
 import type { IPaginationQuery, PaginationQueryResponse } from './common.type';
 import { dateTimeSchema, jsonObjectSchema, PaginationQuerySchema } from './common.type';
 import { EvalPaginationSchema } from './eval-resource.type';

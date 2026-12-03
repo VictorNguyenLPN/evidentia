@@ -10,12 +10,6 @@ import { type PortalArtifact } from '@/types/artifact';
 
 import { topicSelectors } from '../topic/selectors';
 import {
-  createLocalFileScopeKey,
-  createLocalFileTabId,
-  createSandboxLocalFileScopeKey,
-  getLocalFileTabId,
-} from './helpers';
-import {
   type GoalMetricKind,
   type OpenLocalFileParams,
   type PortalFile,
@@ -23,6 +17,12 @@ import {
   type PortalViewData,
 } from './initialState';
 import { PortalViewType } from './initialState';
+import {
+  createLocalFileScopeKey,
+  createLocalFileTabId,
+  createSandboxLocalFileScopeKey,
+  getLocalFileTabId,
+} from './utils';
 
 // Helper to get current view type from stack
 const getCurrentViewType = (portalStack: PortalViewData[]): PortalViewType | null => {

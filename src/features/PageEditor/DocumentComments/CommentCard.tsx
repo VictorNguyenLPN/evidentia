@@ -38,7 +38,7 @@ import DocumentCommentEditor, {
 } from './DocumentCommentEditor';
 import type { DocumentCommentUpdateHandler } from './optimistic';
 import { isOptimisticDocumentComment } from './optimistic';
-import { COMMENT_INPUT_MAX_HEIGHT, styles } from './styles';
+import { COMMENT_INPUT_MAX_HEIGHT, styles } from './style';
 
 interface CommentCardProps {
   comment: DocumentCommentItem;

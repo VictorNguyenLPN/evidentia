@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm';
 import { ProjectMemberModel } from '@/database/models/projectReview';
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
 import { projects } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 export type ProjectReviewScope = Pick<
   typeof projects.$inferSelect,

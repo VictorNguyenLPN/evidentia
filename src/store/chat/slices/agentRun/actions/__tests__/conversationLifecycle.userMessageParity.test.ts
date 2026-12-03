@@ -9,7 +9,7 @@ import { getSessionStoreState } from '@/store/session';
 
 import { useChatStore } from '../../../../store';
 import { createMockAgentConfig, createMockMessage, TEST_IDS } from './fixtures';
-import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from './helpers';
+import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from './utils';
 
 vi.mock('@/libs/trpc/client', () => ({
   lambdaClient: { session: { updateSession: { mutate: vi.fn().mockResolvedValue(undefined) } } },

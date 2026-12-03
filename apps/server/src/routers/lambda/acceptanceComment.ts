@@ -28,8 +28,8 @@ import {
 } from '@/database/schemas';
 import type { AcceptanceCommentRow } from '@/database/schemas/acceptanceComment';
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
-import { assertAgentUsableBy } from '@/database/utils/agent-access';
+import type { LobeChatDatabase } from '@/database/types';
+import { assertAgentUsableBy } from '@/database/utils/agentAccess';
 import { authedProcedure, publicProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { notifyAcceptance } from '@/server/services/acceptanceReview/events';

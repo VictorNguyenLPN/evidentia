@@ -19,7 +19,7 @@ import {
   messages,
   messagesFiles,
 } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { buildWorkspacePayload } from '../../utils/workspace';
 import { recomputeTopicUsage } from '../topicUsage';
 import { MessageScope } from './scope';

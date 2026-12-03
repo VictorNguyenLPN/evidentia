@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { agentAccountService, type AgentAccountView } from '@/services/agentAccount';
 
-import type { IdentityChannel } from './const';
+import type { IdentityChannel } from './constants';
 
 export interface UseAccountActionsParams {
   agentId: string;

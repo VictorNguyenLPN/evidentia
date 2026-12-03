@@ -26,7 +26,7 @@ let serverDB: LobeChatDatabase;
 
 const mocks = vi.hoisted(() => ({ submit: vi.fn(), upload: vi.fn(), uploaderId: '' }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => serverDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => serverDB }));
 vi.mock('@/libs/oidc-provider/jwt', () => ({
   verifyAcceptanceReviewJWT: async (token: string) => {
     const [userId, siteId, origin] = token.split('|');

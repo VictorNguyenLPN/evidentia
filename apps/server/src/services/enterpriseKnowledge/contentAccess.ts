@@ -11,7 +11,7 @@ import { and, eq, inArray, isNull, or } from 'drizzle-orm';
 import pMap from 'p-map';
 
 import { documents, files, knowledgeBaseFiles, knowledgeBases } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * Caller eligible to read managed content on surfaces that bypass the tRPC credential

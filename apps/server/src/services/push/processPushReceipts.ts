@@ -4,7 +4,7 @@ import { Expo } from 'expo-server-sdk';
 
 import { deletePushTokensByExpoTokens } from '@/database/models/pushToken';
 import { notificationDeliveries } from '@/database/schemas/notification';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type { PushTicketRecord } from './types';
 

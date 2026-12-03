@@ -1,7 +1,7 @@
 import { and, desc, eq, isNull, notExists, sql } from 'drizzle-orm';
 
 import { channelMembers, channels } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { ilikeContains } from '../../utils/like';
 import { notTrashed } from '../../utils/softDelete';
 import { withDisplayTitles } from './displayTitle';

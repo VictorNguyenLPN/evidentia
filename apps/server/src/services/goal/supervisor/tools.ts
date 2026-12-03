@@ -8,7 +8,7 @@ import { GoalGraphModel } from '@/database/models/goalGraph';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { ToolExecutionContext } from '@/server/services/toolExecution/types';
 
 const scopeSchema = z.object({ goalId: z.string().min(1), incidentId: z.string().min(1) });

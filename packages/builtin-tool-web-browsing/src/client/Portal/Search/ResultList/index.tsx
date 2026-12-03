@@ -2,7 +2,7 @@ import type { UniformSearchResult } from '@lobechat/types';
 import React, { memo, useCallback } from 'react';
 import { Virtuoso } from 'react-virtuoso';
 
-import { SEARCH_ITEM_LIMITED_COUNT } from '../../../../const';
+import { SEARCH_ITEM_LIMITED_COUNT } from '../../../../constants';
 import Item from './SearchItem';
 
 interface ResultListProps {

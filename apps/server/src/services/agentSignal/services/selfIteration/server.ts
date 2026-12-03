@@ -3,7 +3,7 @@ import { tracer } from '@lobechat/observability-otel/modules/agent-signal';
 
 import type { AgentSignalReviewContextModel } from '@/database/models/agentSignal/reviewContext';
 import type { BriefModel } from '@/database/models/brief';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { NIGHTLY_REVIEW_BRIEF_TRIGGER } from './review/brief';
 import type { ProposalActivityDigest } from './review/collect';

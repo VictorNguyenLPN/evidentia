@@ -1,7 +1,7 @@
 import { and, asc, eq, exists, isNull, or } from 'drizzle-orm';
 
 import { channelMembers, channels, projects } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { openChannelWhere } from './projectAccess';

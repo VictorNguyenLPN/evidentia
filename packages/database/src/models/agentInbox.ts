@@ -18,8 +18,8 @@ import {
 
 import type { AgentInboxMessageItem, NewAgentInboxMessage } from '../schemas';
 import { agentInboxMessages, agentMails, signalDecisions } from '../schemas';
-import type { LobeChatDatabase } from '../type';
-import { agentUsableBy } from '../utils/agent-access';
+import type { LobeChatDatabase } from '../types';
+import { agentUsableBy } from '../utils/agentAccess';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 /** What the inbound edge supplies when an item lands in the inbox. */

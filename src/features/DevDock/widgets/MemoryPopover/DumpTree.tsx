@@ -6,7 +6,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 import { Fragment, memo, useState } from 'react';
 
 import { formatCompactSize } from '../memoryFormat';
-import { styles } from './styles';
+import { styles } from './style';
 
 const OBJECT_COUNT_KEYS = [
   'Node',

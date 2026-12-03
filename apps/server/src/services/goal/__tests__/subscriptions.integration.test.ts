@@ -18,7 +18,7 @@ import {
   workspaceMembers,
   workspaces,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { executeWidgetRun } from '../../widget/executeRun';
 import { widgetRunLeaseMs } from '../../widget/lease';

@@ -3,7 +3,7 @@ import { getServerDefaultHeterogeneousAgentConfig } from '@lobechat/heterogeneou
 import type { MiddlewareHandler } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import type { HeteroOperationJwtClaims } from '@/libs/trpc/utils/internalJwt';
 import { validateHeteroOperationJWT } from '@/libs/trpc/utils/internalJwt';

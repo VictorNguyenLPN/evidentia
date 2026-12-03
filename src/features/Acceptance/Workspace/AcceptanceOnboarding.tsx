@@ -17,7 +17,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import CommandLine from '@/components/CommandLine';
-import { CLI_INSTALL_COMMAND } from '@/features/Apps/const';
+import { CLI_INSTALL_COMMAND } from '@/features/Apps/constants';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { densityTokens } from '@/styles/density.stylex';
 

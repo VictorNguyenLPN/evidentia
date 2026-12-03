@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 
 import { ModelIcon } from '@/components/LobeIcons';
 
-import { styles } from './styles';
+import { styles } from './style';
 
 interface ModelLabelProps {
   /** Gray text on the right, e.g. 「系统推荐」 in a tier picker. */

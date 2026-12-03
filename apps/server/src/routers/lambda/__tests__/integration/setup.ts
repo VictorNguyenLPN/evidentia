@@ -1,7 +1,7 @@
 /**
  * Common integration test setup
  */
-import { type LobeChatDatabase } from '@/database/type';
+import { type LobeChatDatabase } from '@/database/types';
 import { uuid } from '@/utils/uuid';
 
 /**

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { type ModelRef } from '../serviceModelState';
 import ModelLabel from './ModelLabel';
-import { styles } from './styles';
+import { styles } from './style';
 import { type ModelKind, toOptionValue, useModelName, useModelOptions } from './useModelCatalog';
 
 const SYSTEM_VALUE = '__system__';

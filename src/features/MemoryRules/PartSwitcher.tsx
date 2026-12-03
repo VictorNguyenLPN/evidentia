@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { agentSectionsByCount, liveCount, type OwnerSection } from './labels';
 import OwnerLabel from './OwnerLabel';
-import { styles } from './styles';
+import { styles } from './style';
 import { useAgentToReopen } from './useAgentToReopen';
 
 /** Past this many agents the picker gets a search box; below it, scanning the list is faster. */

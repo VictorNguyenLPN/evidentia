@@ -29,7 +29,7 @@ vi.mock('@/hooks/useEffectiveAgencyConfig', () => ({
     workspaceScoped: false,
   }),
 }));
-vi.mock('@/helpers/agentWorkingDirectory', () => ({ resolveTargetDeviceId: () => 'dev-1' }));
+vi.mock('@/utils/agentWorkingDirectory', () => ({ resolveTargetDeviceId: () => 'dev-1' }));
 vi.mock('@/hooks/useEffectiveWorkingDirectory', () => ({
   useEffectiveWorkingDirectory: () => '/repo',
 }));

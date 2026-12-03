@@ -3,7 +3,7 @@ import type { MessengerOversizeImageStrategy } from '@lobechat/const';
 import type { MessengerPlatform } from '@/config/messenger';
 import type { SafeMessengerAccountLink } from '@/database/models/messengerAccountLink';
 import { MessengerAccountLinkModel } from '@/database/models/messengerAccountLink';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { BotMessageAttachment } from '@/server/services/bot/platforms/types';
 import { getInstallationStore } from '@/server/services/messenger/installations';
 import { sendOutboundDirectMessage } from '@/server/services/messenger/outbound';

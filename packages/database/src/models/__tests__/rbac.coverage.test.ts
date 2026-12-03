@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { permissions, rolePermissions, roles, userRoles, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { RbacModel } from '../rbac';
 import { createProxyTestDB } from './_proxyTestDB';
 

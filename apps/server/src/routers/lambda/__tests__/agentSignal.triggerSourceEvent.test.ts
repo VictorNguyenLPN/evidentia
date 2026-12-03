@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
   invokedPermissions: [] as string[],
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return {};
   }),

@@ -9,7 +9,7 @@ import { channelActions } from '@/store/channel';
 import { isTrpcErrorCode } from '@/utils/trpcError';
 
 import { FormCard } from './FormCard';
-import { settingsStyles } from './styles';
+import { settingsStyles } from './style';
 
 export function GeneralSection({ channel }: { channel: ChannelListItem }) {
   const { t } = useTranslation('channel');

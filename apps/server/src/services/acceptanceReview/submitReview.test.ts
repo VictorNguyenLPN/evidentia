@@ -30,7 +30,7 @@ import { instantiateVerifyPlanOnStart } from '@/server/services/verify/planInsta
 import { sendReviewRoundBack, submitReviewRound } from './submitReview';
 
 let serverDB: LobeChatDatabase;
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => serverDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: () => serverDB }));
 const execAgent = vi.fn();
 vi.mock('@/server/services/aiAgent', () => ({
   AiAgentService: vi.fn().mockImplementation(function () {

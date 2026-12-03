@@ -5,7 +5,7 @@ import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import AuthCard from '@/features/AuthCard';
-import { useSession } from '@/libs/better-auth/auth-client';
+import { useSession } from '@/libs/better-auth/authClient';
 import type { OidcClientMetadata } from '@/types/oidc';
 
 import OAuthApplicationLogo from './OAuthApplicationLogo';

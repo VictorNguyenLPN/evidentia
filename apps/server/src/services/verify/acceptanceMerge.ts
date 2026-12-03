@@ -11,7 +11,7 @@ import type {
   VerifyRunItem,
 } from '@/database/schemas/verify';
 import { verifyRuns } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 const log = debug('lobe-server:verify-acceptance-merge');
 

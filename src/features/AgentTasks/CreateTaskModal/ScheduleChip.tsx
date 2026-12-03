@@ -5,11 +5,8 @@ import { ClockIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import {
-  formatScheduleDescription,
-  formatTimezoneName,
-} from '../AgentTaskDetail/scheduler/helpers';
 import SchedulerForm from '../AgentTaskDetail/scheduler/SchedulerForm';
+import { formatScheduleDescription, formatTimezoneName } from '../AgentTaskDetail/scheduler/utils';
 import type { ScheduleDraft } from './scheduleDraft';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({

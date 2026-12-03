@@ -23,7 +23,7 @@ vi.mock('@/hooks/useEffectiveAgencyConfig', () => ({
   useEffectiveAgencyConfig: () => mocks.agency,
 }));
 
-vi.mock('@/helpers/gatewayMode', () => ({ useIsGatewayModeEnabled: () => true }));
+vi.mock('@/utils/gatewayMode', () => ({ useIsGatewayModeEnabled: () => true }));
 
 vi.mock('@/features/ChatInput/hooks/useSelectExecutionTarget', () => ({
   useSelectExecutionTarget: () => mocks.selectExecutionTarget,

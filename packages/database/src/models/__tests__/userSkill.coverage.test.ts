@@ -12,7 +12,7 @@ import {
   USER_SKILL_SOURCE,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { UserSkillModel } from '../userSkill';
 
 const serverDB: LobeChatDatabase = await getTestDB();

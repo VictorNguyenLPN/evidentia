@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { validateAccessSettings } from '../const';
+import { validateAccessSettings } from '../constants';
 import type { FieldSchema } from '../types';
 import { mergeWithDefaults } from '../utils';
 import { collectFieldFormatViolations } from '../validateFieldFormats';
-import { DINGTALK_CHAR_LIMIT } from './const';
+import { DINGTALK_CHAR_LIMIT } from './constants';
 import { schema } from './schema';
 
 const section = (key: string): FieldSchema | undefined => schema.find((f) => f.key === key);

@@ -3,7 +3,7 @@ import { and, asc, desc, eq, inArray, isNull, lte, or, sql, sum } from 'drizzle-
 
 import type { FileUploadItem, NewFileUpload } from '../schemas';
 import { fileUploads } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 
 const LIVE_STATUSES: FileUploadSessionStatus[] = ['active', 'cleaning'];
 const TERMINAL_STATUSES: FileUploadSessionStatus[] = ['settled', 'released', 'expired'];

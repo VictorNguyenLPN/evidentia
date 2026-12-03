@@ -11,11 +11,11 @@ import { useSingleton } from '@/hooks/useSingleton';
 import type { EnabledProviderWithModels } from '@/types/aiProvider';
 import { filterHiddenModels } from '@/utils/filterHiddenModels';
 
-import { FOOTER_HEIGHT, ITEM_HEIGHT, MAX_PANEL_HEIGHT, TOOLBAR_HEIGHT } from '../../const';
+import { FOOTER_HEIGHT, ITEM_HEIGHT, MAX_PANEL_HEIGHT, TOOLBAR_HEIGHT } from '../../constants';
 import { resolveListGuardOptions, useBuildListItems } from '../../hooks/useBuildListItems';
 import { useModelAndProvider } from '../../hooks/useModelAndProvider';
 import { usePanelHandlers } from '../../hooks/usePanelHandlers';
-import { styles } from '../../styles';
+import { styles } from '../../style';
 import { type GroupMode } from '../../types';
 import { menuKey, resolvePanelHiddenPredicate } from '../../utils';
 import type { PricingMode } from '../ModelDetailPanel';

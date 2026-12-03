@@ -2,7 +2,7 @@ import { FileSource } from '@lobechat/types';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import { files } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 export interface ArtboardStoredFile {

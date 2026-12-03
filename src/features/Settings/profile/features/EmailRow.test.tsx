@@ -30,7 +30,7 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-vi.mock('@/libs/better-auth/auth-client', () => ({ changeEmail: mocks.changeEmail }));
+vi.mock('@/libs/better-auth/authClient', () => ({ changeEmail: mocks.changeEmail }));
 
 vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.example.com' }));
 

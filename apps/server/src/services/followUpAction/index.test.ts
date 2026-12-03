@@ -2,7 +2,7 @@
 import { ModelRuntime } from '@lobechat/model-runtime';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import * as DatabaseModule from '@/database/core/db-adaptor';
+import * as DatabaseModule from '@/database/core/dbAdaptor';
 import { notShareVisitorMessage } from '@/database/utils/shareVisitor';
 import * as ModelRuntimeModule from '@/server/modules/ModelRuntime';
 import * as TracingServiceModule from '@/server/services/llmGenerationTracing';

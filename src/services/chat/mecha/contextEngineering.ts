@@ -25,8 +25,6 @@ import {
 import debug from 'debug';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import { isCanUseFC } from '@/helpers/isCanUseFC';
-import { HOST_VARIABLE_GENERATORS } from '@/helpers/parserPlaceholder';
 import { getAgentStoreState } from '@/store/agent';
 import {
   agentByIdSelectors,
@@ -44,6 +42,8 @@ import {
 } from '@/store/tool/slices/builtin/projection';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
+import { isCanUseFC } from '@/utils/isCanUseFC';
+import { HOST_VARIABLE_GENERATORS } from '@/utils/parserPlaceholder';
 
 import {
   getRuntimeModelDisplayName,

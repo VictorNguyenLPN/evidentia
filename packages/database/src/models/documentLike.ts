@@ -4,7 +4,7 @@ import { and, count, desc, eq } from 'drizzle-orm';
 import { documentLikes } from '../schemas/documentLike';
 import { documents } from '../schemas/file';
 import { users } from '../schemas/user';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { notTrashed } from '../utils/softDelete';
 import { countOf } from './utils/rows';
 

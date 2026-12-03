@@ -20,7 +20,7 @@ import MessageContent from '../../Assistant/components/MessageContent';
 import {
   useSetMessageItemActionElementPortialContext,
   useSetMessageItemActionTypeContext,
-} from '../../Contexts/message-action-context';
+} from '../../Contexts/MessageActionContext';
 import AutoScrollShadow from './AutoScrollShadow';
 
 const actionBarHolder = (

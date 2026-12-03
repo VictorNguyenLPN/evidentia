@@ -2,7 +2,7 @@ import type { UserMemoryContext, UserMemoryContextInsert } from '@lobechat/types
 import { and, desc, eq } from 'drizzle-orm';
 
 import { userMemories, userMemoriesContexts } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { buildUserMemoryWhere } from './where';
 
 export class UserMemoryContextModel {

@@ -17,7 +17,7 @@ import { MemberAvatar } from './MemberAvatar';
 import { callerMemberRole, canRemoveMember } from './memberManagement';
 import { isCurrentUserMember, memberName } from './memberName';
 import { MemberProfileTrigger } from './MemberProfileTrigger';
-import { statusStyles, styles, toneStyles } from './styles';
+import { statusStyles, styles, toneStyles } from './style';
 import { useRemoveMember } from './useMemberActions';
 import { getVisibleStatusMembers, groupMembersByActor } from './visibleMembers';
 

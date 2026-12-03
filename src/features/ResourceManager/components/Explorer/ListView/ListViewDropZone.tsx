@@ -2,7 +2,7 @@ import { createStaticStyles, cx } from '@lobehub/ui';
 import type { ReactNode, RefObject } from 'react';
 import type { VirtuosoHandle } from 'react-virtuoso';
 
-import { styles } from './styles';
+import { styles } from './style';
 import { useExplorerDropZone } from './useExplorerDropZone';
 
 interface ListViewDropZoneProps {

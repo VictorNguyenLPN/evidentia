@@ -1,6 +1,6 @@
 import { getJinaReaderBaseUrl } from '@lobechat/utils';
 
-import type { CrawlImpl } from '../type';
+import type { CrawlImpl } from '../types';
 import { assertNotChallengePage, CHALLENGE_PAGE_MAX_LENGTH } from '../utils/challengePage';
 import { BlockedPageError, toFetchError } from '../utils/errorType';
 import { createHTTPStatusError, parseJSONResponse } from '../utils/response';

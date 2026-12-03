@@ -5,7 +5,7 @@ import { getTestDB } from '../../../core/getTestDB';
 import { CanvasFileModel } from '../../../models/canvasFile';
 import { FileModel } from '../../../models/file';
 import { users, works, workspaceMembers, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { CanvasFileRepository } from '../index';
 
 const serverDB: LobeChatDatabase = await getTestDB();

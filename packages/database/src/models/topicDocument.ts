@@ -9,7 +9,7 @@ import { and, desc, eq, inArray } from 'drizzle-orm';
 
 import type { DocumentItem, NewTopicDocument } from '../schemas';
 import { documents, topicDocuments } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { documentMatchesAccessScope } from '../utils/documentVisibility';
 import { buildWorkspaceWhere } from '../utils/workspace';
 

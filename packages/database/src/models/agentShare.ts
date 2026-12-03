@@ -23,7 +23,7 @@ import type {
   NormalizedAgentShareConfig,
 } from '../schemas';
 import { agents, agentShareGrants, agentShares, users, workspaces } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { agentShareAdmits } from '../utils/agentShareAdmits';
 import type { AgentShareAuthorizationState } from '../utils/agentShareAuthorization';
 import { diffAgentShareAuthorization } from '../utils/agentShareAuthorization';

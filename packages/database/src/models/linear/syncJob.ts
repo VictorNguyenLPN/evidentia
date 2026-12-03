@@ -3,7 +3,7 @@ import { AsyncTaskStatus, AsyncTaskType } from '@lobechat/types';
 import { and, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import { asyncTasks } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import type { LinearConnectionScope } from './connection';
 

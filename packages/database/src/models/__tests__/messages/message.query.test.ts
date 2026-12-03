@@ -27,7 +27,7 @@ import {
   topics,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { MessageModel, toVisitorMessage } from '../../message';
 import { WorkModel } from '../../work';
 import { codeEmbedding } from '../fixtures/embedding';

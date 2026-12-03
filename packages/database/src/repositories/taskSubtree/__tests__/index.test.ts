@@ -8,7 +8,7 @@ import { TaskTopicModel } from '../../../models/taskTopic';
 import { WorkModel } from '../../../models/work';
 import { acceptances, documents, topics, users, works, workspaces } from '../../../schemas';
 import { taskTopics } from '../../../schemas/task';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { TaskSubtreeRepository } from '../index';
 
 const serverDB: LobeChatDatabase = await getTestDB();

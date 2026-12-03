@@ -81,7 +81,7 @@ vi.mock('@/database/models/user', () => ({
   }),
 }));
 
-vi.mock('@/helpers/skillFilters', () => ({
+vi.mock('@/utils/skillFilters', () => ({
   filterBuiltinSkills: vi.fn(function (skills: unknown) {
     return skills;
   }),
@@ -1276,7 +1276,7 @@ describe('skillsRuntime', () => {
   // with canExecuteOnDevice derived from the run's activeDeviceId, not the
   // compile-time isDesktop constant (always false on the server).
   it('gates device-only builtin skills on activeDeviceId presence', async () => {
-    const { filterBuiltinSkills } = await import('@/helpers/skillFilters');
+    const { filterBuiltinSkills } = await import('@/utils/skillFilters');
     const { skillsRuntime } = await import('../skills');
 
     await skillsRuntime.factory(createRuntimeContext());

@@ -4,7 +4,7 @@ import type { DocumentWriteSource } from '@lobechat/types';
 import debug from 'debug';
 import * as Y from 'yjs';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { withHeadlessEditorLock } from '@/server/services/agentDocuments/headlessEditor';
 import { DocumentService } from '@/server/services/document';
 import type {

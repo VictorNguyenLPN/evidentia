@@ -17,7 +17,7 @@ import DisputeNote from './DisputeNote';
 import FoldedText from './FoldedText';
 import { hasCheckHistory } from './readPresentation';
 import StandingDecision from './StandingDecision';
-import { styles } from './styles';
+import { styles } from './style';
 import type { AcceptanceCheck, AcceptanceCheckReviewEntry, AcceptanceEvidence } from './types';
 import type { CheckReviewActions } from './useCheckReviewActions';
 

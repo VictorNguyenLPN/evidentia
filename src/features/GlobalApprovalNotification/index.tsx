@@ -14,7 +14,7 @@ import { usePermission } from '@/hooks/usePermission';
 import ApprovalCard from './ApprovalCard';
 import GoalClarificationCard from './GoalClarificationCard';
 import GoalDecisionCard from './GoalDecisionCard';
-import { styles } from './styles';
+import { styles } from './style';
 import { useApprovalIslandCollapse } from './useApprovalIslandCollapse';
 import { useGlobalPendingApprovals } from './useGlobalPendingApprovals';
 import { useIslandDismissals } from './useIslandDismissals';

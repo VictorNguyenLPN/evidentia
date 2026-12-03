@@ -107,7 +107,7 @@ vi.mock('@/config/messenger', () => ({
   isMessengerPlatformEnabled: mockIsMessengerPlatformEnabled,
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: mockGetServerDB,
 }));
 

@@ -3,7 +3,7 @@ import { and, desc, eq, inArray, isNull } from 'drizzle-orm';
 
 import { TopicModel } from '@/database/models/topic';
 import { agentOperations } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { SteerQueueScope } from '@/server/services/redis/steerQueue';
 
 /** Statuses of a run that still owns its conversation, parked ones included. */

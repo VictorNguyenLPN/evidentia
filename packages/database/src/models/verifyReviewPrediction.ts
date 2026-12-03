@@ -3,7 +3,7 @@ import { and, desc, eq, inArray, isNotNull, isNull } from 'drizzle-orm';
 
 import type { NewVerifyReviewPrediction } from '../schemas/verify';
 import { verifyCheckResults, verifyReviewPredictions } from '../schemas/verify';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 /** Caller-supplied fields for one prediction (ownership is injected). */

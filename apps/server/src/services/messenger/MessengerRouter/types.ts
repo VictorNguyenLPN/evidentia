@@ -2,7 +2,7 @@ import type { Chat, Message } from 'chat';
 
 import type { MessengerPlatform } from '@/config/messenger';
 import type { SafeMessengerAccountLink } from '@/database/models/messengerAccountLink';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { PlatformClient } from '@/server/services/bot/platforms';
 
 import type { InstallationCredentials } from '../installations/types';

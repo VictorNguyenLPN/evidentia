@@ -3,20 +3,12 @@ import { and, count, desc, eq, ilike, inArray, isNull, not, or, sql } from 'driz
 import { AgentModel } from '@/database/models/agent';
 import type { FileItem, KnowledgeBaseItem, NewAgent } from '@/database/schemas';
 import { agents, agentsToSessions } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { getNewAgentPlugins } from '@/database/utils/agentConfig';
 import { idGenerator, randomSlug } from '@/database/utils/idGenerator';
 import { isWorkspacePrimaryOwner } from '@/server/services/workspacePermission';
 
 import { BaseService } from '../common/base.service';
-import { resolveClearedAgencyConfig } from '../helpers/agent-policy-keys';
-import { mergeJsonPatch } from '../helpers/json-patch';
-import { processPaginationConditions } from '../helpers/pagination';
-import {
-  projectPublicAgent,
-  projectPublicFile,
-  projectPublicKnowledgeBase,
-} from '../helpers/public-fields';
 import type { ServiceResult } from '../types';
 import type {
   AgentDeleteRequest,
@@ -26,6 +18,14 @@ import type {
   GetAgentsRequest,
   UpdateAgentRequest,
 } from '../types/agent.type';
+import { resolveClearedAgencyConfig } from '../utils/agent-policy-keys';
+import { mergeJsonPatch } from '../utils/json-patch';
+import { processPaginationConditions } from '../utils/pagination';
+import {
+  projectPublicAgent,
+  projectPublicFile,
+  projectPublicKnowledgeBase,
+} from '../utils/public-fields';
 
 /**
  * Agent service implementation class

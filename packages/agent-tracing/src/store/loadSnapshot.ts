@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
 
 import type { ExecutionSnapshot } from '../types';
-import { FileSnapshotStore } from './file-store';
-import { buildRemoteUrl, isOperationId, loadBaseUrl, RemoteSnapshotStore } from './remote-store';
+import { FileSnapshotStore } from './fileStore';
+import { buildRemoteUrl, isOperationId, loadBaseUrl, RemoteSnapshotStore } from './remoteStore';
 
 export interface LoadSnapshotOptions {
   /**

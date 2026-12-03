@@ -56,7 +56,7 @@ const createUpload = (overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 });
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return routerMocks.serverDB;
   }),

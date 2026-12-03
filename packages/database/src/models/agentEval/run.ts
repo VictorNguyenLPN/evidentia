@@ -7,7 +7,7 @@ import {
   agentEvalRunTopics,
   type NewAgentEvalRun,
 } from '../../schemas';
-import { type LobeChatDatabase } from '../../type';
+import { type LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { hasUnverifiedEvalAttempts } from './runEvidence';
 

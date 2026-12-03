@@ -4,7 +4,7 @@ import { and, eq } from 'drizzle-orm';
 
 import { agentLabelAssignments, agentLabels } from '../schemas/agentLabel';
 import { DEFAULT_RESOURCE_ACCESS_LEVELS } from '../schemas/resourcePermission';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 import { AgentModel } from './agent';
 import { ResourcePermissionModel } from './resourcePermission';

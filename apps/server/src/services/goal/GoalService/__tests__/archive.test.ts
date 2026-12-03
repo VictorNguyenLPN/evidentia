@@ -7,7 +7,7 @@ import { AcceptanceModel } from '@/database/models/acceptance';
 import { GoalModel } from '@/database/models/goal';
 import { GoalArchiveModel } from '@/database/models/goalArchive';
 import { goals } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { AcceptanceService } from '../../../verify/acceptanceService';
 import { GoalStartService } from '../../start';

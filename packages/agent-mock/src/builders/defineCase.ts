@@ -1,6 +1,6 @@
 import { splitTextIntoChunks } from '../snapshot/chunkSplitter';
 import type { MockCase, MockEvent } from '../types';
-import { endEvent, initEvent, stepComplete, stepStart } from './helpers';
+import { endEvent, initEvent, stepComplete, stepStart } from './utils';
 
 export interface LlmStepInput {
   chunkSize?: number;

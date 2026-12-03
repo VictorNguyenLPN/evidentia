@@ -3,7 +3,7 @@ import { TRPCError } from '@trpc/server';
 import { and, eq, inArray, ne } from 'drizzle-orm';
 
 import { agents, goalNodes, projects, tasks } from '@/database/schemas';
-import type { LobeChatDatabase, Transaction } from '@/database/type';
+import type { LobeChatDatabase, Transaction } from '@/database/types';
 
 /**
  * Whether any of the goal's agents (supervisor, dedicated executor) is private.

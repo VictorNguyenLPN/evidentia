@@ -5,7 +5,7 @@ import debug from 'debug';
 
 import { SignalModel } from '@/database/models/signal';
 import { SignalDecisionModel } from '@/database/models/signalDecision';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { BOT_WAKE_PIPELINE_VERSION } from './BotMessageRouter/wakeDecision';
 

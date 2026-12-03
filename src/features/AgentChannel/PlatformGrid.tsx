@@ -12,7 +12,7 @@ import { agentSelectors } from '@/store/agent/selectors';
 import { densityVars } from '@/styles/densityVars';
 import { type BotRuntimeStatus } from '@/types/botRuntimeStatus';
 
-import { type ChannelPlatformDefinition } from './const';
+import { type ChannelPlatformDefinition } from './constants';
 import PlatformCard from './PlatformCard';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({

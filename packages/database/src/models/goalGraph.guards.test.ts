@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../core/getTestDB';
 import { goalEvents, goalNodeDecisions, goalNodes, users } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { createProxyTestDB } from './__tests__/_proxyTestDB';
 import { GoalModel } from './goal';
 import { GoalGraphModel } from './goalGraph';

@@ -26,7 +26,7 @@ import { skillSelectors } from '@/store/discover/selectors';
 import { useToolStore } from '@/store/tool';
 import { formatShortenNumber } from '@/utils/format';
 
-import { FIRST_COMMENTS_PAGE_QUERY } from './const';
+import { FIRST_COMMENTS_PAGE_QUERY } from './constants';
 import { useDetailContext } from './DetailProvider';
 import { useMarketSkillInstall } from './useMarketSkillInstall';
 

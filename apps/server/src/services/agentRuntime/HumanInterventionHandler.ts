@@ -2,7 +2,7 @@ import type { AgentRuntimeContext } from '@lobechat/agent-runtime';
 import debug from 'debug';
 
 import type { MessageModel } from '@/database/models/message';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { hookDispatcher } from './hooks';
 

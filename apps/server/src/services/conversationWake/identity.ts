@@ -2,7 +2,7 @@ import { eq } from 'drizzle-orm';
 
 import { agents } from '@/database/schemas/agent';
 import { users } from '@/database/schemas/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /** Who the bot is and who owns it, as people know them: names and a title, never ids or contact data. */
 export interface WakeIdentity {

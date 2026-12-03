@@ -15,7 +15,7 @@ import type {
   StepLifecycleCallbacks,
 } from '@/server/services/agentRuntime/types';
 
-import { formatErrorForMetadata } from '../helpers/groupContext';
+import { formatErrorForMetadata } from '../utils/groupContext';
 
 const log = debug('lobe-server:ai-agent-service');
 

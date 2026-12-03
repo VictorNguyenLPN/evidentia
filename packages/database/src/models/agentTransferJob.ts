@@ -15,7 +15,7 @@ import {
   messageTranslates,
   messageTTS,
 } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 
 /** Transfer rejected: the agent already has an unfinished backfill job. */
 export const AGENT_TRANSFER_IN_PROGRESS = 'AGENT_TRANSFER_IN_PROGRESS';

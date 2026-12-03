@@ -10,8 +10,8 @@ import { marketplaceAppPath } from '@/features/Marketplace/paths';
 import { PlatformAvatar, SUPPORTED_MESSENGER_PLATFORMS } from '@/features/Messenger/constants';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
-import { CLI_INSTALL_COMMAND } from './const';
-import { CliScene, DesktopScene, MobileScene } from './scenes';
+import { CLI_INSTALL_COMMAND } from './constants';
+import { CliScene, DesktopScene, MobileScene } from './Scenes';
 import { styles } from './style';
 
 const openExternal = (url: string) => {

@@ -24,7 +24,7 @@ import {
   channelThreads,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import type { ChannelClaim, ChannelClaimOptions } from './claim';
 import { claimJob, notAwaitingAccess } from './claim';
 import { activeMembers, appendMessage, deliver } from './delivery';

@@ -21,7 +21,7 @@ import { acceptanceCheckPath, useAcceptanceRouteBase } from '../routes';
 import { commentAnchorId } from './anchor';
 import CommentCard, { commentAuthorName, CommentAvatar } from './CommentCard';
 import CommentThread from './CommentThread';
-import { NODE_GUTTER, styles, TIMELINE_NODE } from './styles';
+import { NODE_GUTTER, styles, TIMELINE_NODE } from './style';
 import ThreadEvidence from './ThreadEvidence';
 import TimelineEvent from './TimelineEvent';
 

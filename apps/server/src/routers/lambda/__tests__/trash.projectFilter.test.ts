@@ -21,7 +21,7 @@ import {
 import { TrashService } from '@/server/services/trash';
 
 let testDB: LobeChatDatabase;
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(() => testDB),
 }));
 vi.mock('@/server/services/file', () => ({

@@ -7,7 +7,7 @@ import type {
 import type { AppLocalStorage } from '@/libs/replica';
 import { cacheScope, defineReplica, replicaKeys } from '@/libs/replica';
 
-import { TASK_TEMPLATE_DAILY_RECOMMEND_REPLICA } from './const';
+import { TASK_TEMPLATE_DAILY_RECOMMEND_REPLICA } from './constants';
 import { getProviderMeta } from './providerMeta';
 
 export interface DailyRecommendParams {

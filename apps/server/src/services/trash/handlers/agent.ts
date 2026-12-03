@@ -8,7 +8,7 @@ import { SessionModel } from '@/database/models/session';
 import { TopicModel } from '@/database/models/topic';
 import { TrashModel } from '@/database/models/trash';
 import type { AgentItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { SoftDeleteOptions } from '@/database/utils/softDelete';
 
 import { MESSAGE_TITLE_LENGTH } from './message';

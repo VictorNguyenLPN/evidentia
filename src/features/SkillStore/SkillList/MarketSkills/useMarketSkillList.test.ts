@@ -11,7 +11,7 @@ import { useMarketSkillList } from './useMarketSkillList';
 vi.mock('@/libs/swr', async () => ({ useClientDataSWR: (await import('swr')).default }));
 vi.mock('@/services/discover', () => ({ discoverService: { getSkillList: vi.fn() } }));
 const ui = vi.hoisted(() => ({ locale: 'en-US' }));
-vi.mock('@/store/global/helpers', () => ({
+vi.mock('@/store/global/utils', () => ({
   globalHelpers: { getCurrentLanguage: () => ui.locale },
 }));
 

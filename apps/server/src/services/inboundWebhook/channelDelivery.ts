@@ -8,7 +8,7 @@ import { InboundWebhookModel } from '@/database/models/inboundWebhook';
 import { MessageModel } from '@/database/models/message';
 import { ChannelError, ChannelRepository } from '@/database/repositories/channel';
 import { channelJobs, channelMembers, channelThreads } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notTrashed } from '@/database/utils/softDelete';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { extractTextFromMessage } from '@/server/services/agentRuntime/CompletionLifecycle/messageContent';

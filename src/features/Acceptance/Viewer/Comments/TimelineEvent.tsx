@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { useActivityTime } from '@/hooks/useActivityTime';
 
 import { timelineEntryMarker } from '../markers.stylex';
-import { NODE_GUTTER, styles } from './styles';
+import { NODE_GUTTER, styles } from './style';
 
 /** A persisted event, shared by the interactive discussion and read-only report. */
 const TimelineEvent = ({

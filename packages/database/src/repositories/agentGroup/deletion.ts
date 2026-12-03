@@ -4,7 +4,7 @@ import { ChatGroupModel } from '../../models/chatGroup';
 import { RESERVED_BUILTIN_AGENT_SLUGS } from '../../models/chatGroup/constants';
 import type { ChatGroupItem } from '../../schemas';
 import { agents } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import type { AgentGroupScope } from './scope';
 
 /**

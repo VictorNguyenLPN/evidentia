@@ -2,8 +2,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TEST_FLUX_MODELS } from '@/server/services/comfyui/__tests__/fixtures/testModels';
-import { mockContext } from '@/server/services/comfyui/__tests__/helpers/mockContext';
 import { setupAllMocks } from '@/server/services/comfyui/__tests__/setup/unifiedMocks';
+import { mockContext } from '@/server/services/comfyui/__tests__/testUtils/mockContext';
 import { buildFluxKontextWorkflow } from '@/server/services/comfyui/workflows/flux-kontext';
 
 // Setup basic mocks

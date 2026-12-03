@@ -7,7 +7,7 @@ import {
 } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { DashboardModel } from '@/database/models/dashboard';
 import { WidgetModel } from '@/database/models/widget';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { DashboardService } from '@/server/services/dashboard';

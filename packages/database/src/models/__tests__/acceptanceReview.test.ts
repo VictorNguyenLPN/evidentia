@@ -5,7 +5,7 @@ import { getTestDB } from '../../core/getTestDB';
 import { deleteTestUsers } from '../../core/testCleanup';
 import { ProjectRepository } from '../../repositories/project';
 import { tasks, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AcceptanceReviewModel } from '../acceptanceReview';
 import { ProjectSiteModel } from '../projectReview';
 

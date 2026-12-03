@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { UserMemoryModel } from '../model';
 
 const createModel = () => new UserMemoryModel({} as LobeChatDatabase, 'surface-test-user');

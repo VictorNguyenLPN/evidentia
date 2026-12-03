@@ -6,7 +6,7 @@ import { DeletedResourceSchema } from '../types/common.type';
 
 // The route and the real controller run; only the db, auth and the file
 // service behind the controller are stubbed.
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn() }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn() }));
 vi.mock('@/database/models/rbac', () => ({
   RbacModel: class {
     hasAnyPermission = async () => true;

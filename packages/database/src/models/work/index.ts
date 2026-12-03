@@ -24,7 +24,7 @@ import {
 } from '@lobechat/types';
 import debug from 'debug';
 
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { ScmChangeRequestModel } from '../scm';
 import { createAgentWork, deleteAgentWork, fillAgentWorkCost, updateAgentWork } from './agentWork';
 import {

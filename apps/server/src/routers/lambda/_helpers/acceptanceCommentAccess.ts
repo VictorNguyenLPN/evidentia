@@ -5,7 +5,7 @@ import { eq } from 'drizzle-orm';
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
 import type { AcceptanceItem } from '@/database/schemas/verify';
 import { acceptances } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { isUuid } from '@/database/utils/uuid';
 import {
   findProjectReviewScope,

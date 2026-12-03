@@ -46,7 +46,7 @@ vi.mock('@/features/AgentTasks/hooks/useTopicDrawerArtifactPortal', () => ({
   useTopicDrawerArtifactPortal: () => mocks.showArtifactInTopicDrawer,
 }));
 
-vi.mock('@/features/Portal/router', () => ({
+vi.mock('@/features/Portal/PortalContent', () => ({
   PortalContent: () => <div data-testid="task-agent-portal" />,
 }));
 

@@ -1,6 +1,6 @@
 import { unpublishCanvasSite } from '@/business/server/canvasPublish';
 import type { ArtboardWork } from '@/database/models/work/artboard';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 export interface ArtboardShareOwner {
   db: LobeChatDatabase;

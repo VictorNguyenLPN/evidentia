@@ -16,7 +16,7 @@ import { Message, parseMarkdown } from 'chat';
 
 import { threadFromBody } from './connection';
 import { verifyForwardedFrame, WECOM_SIGNATURE_HEADER, WECOM_TIMESTAMP_HEADER } from './crypto';
-import { WeComFormatConverter } from './format-converter';
+import { WeComFormatConverter } from './formatConverter';
 import { createInProcessWeComOutbound } from './registry';
 import type {
   WeComAdapterConfig,

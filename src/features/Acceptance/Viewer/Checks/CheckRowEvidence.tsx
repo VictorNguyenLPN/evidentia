@@ -12,7 +12,7 @@ import { VisualizationRenderer } from '../../Report/VisualizationRenderer';
 import { HistoricalComments } from '../Comments/HistoricalComments';
 import type { useCheckComments } from '../Comments/useCheckComments';
 import { EvidenceList } from '../Evidence/EvidenceList';
-import { styles } from './styles';
+import { styles } from './style';
 import type { AcceptanceCheck, AcceptanceCheckReviewEntry, AcceptanceEvidence } from './types';
 
 interface CheckRowEvidenceProps {

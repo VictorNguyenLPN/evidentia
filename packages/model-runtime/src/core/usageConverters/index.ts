@@ -1,5 +1,5 @@
 export { buildAnthropicInitialUsage, convertAnthropicUsage } from './anthropic';
-export { convertGoogleAIUsage } from './google-ai';
+export { convertGoogleAIUsage } from './googleAi';
 export {
   convertOpenAIResponseUsage,
   convertOpenAITranscriptionUsage,

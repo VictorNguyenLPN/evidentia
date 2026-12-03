@@ -12,7 +12,7 @@ import { oidcAuth } from '../oidcAuth';
 
 const { resolvePrincipal } = vi.hoisted(() => ({ resolvePrincipal: vi.fn() }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
 
 vi.mock('@/server/services/heterogeneousAgent/operationPrincipal', () => {
   class HeteroOperationPrincipalError extends Error {

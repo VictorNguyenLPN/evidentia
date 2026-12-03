@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { HeteroOperationJwtClaims } from '@/libs/trpc/utils/internalJwt';
 
 import {
@@ -14,7 +14,7 @@ const { activeUser, hasMembership, hasPermission } = vi.hoisted(() => ({
   hasPermission: vi.fn(),
 }));
 
-vi.mock('@/libs/oidc-provider/access-control', () => ({ assertOIDCUserActive: activeUser }));
+vi.mock('@/libs/oidc-provider/accessControl', () => ({ assertOIDCUserActive: activeUser }));
 vi.mock('@/database/models/workspace', () => ({
   hasActiveWorkspaceMembership: hasMembership,
 }));

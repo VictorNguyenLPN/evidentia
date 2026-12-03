@@ -1,6 +1,6 @@
 import { NodemailerImpl } from './nodemailer';
 import { ResendImpl } from './resend';
-import { type EmailServiceImpl } from './type';
+import { type EmailServiceImpl } from './types';
 
 /**
  * Available email service implementations
@@ -32,5 +32,5 @@ export const createEmailServiceImpl = (
   }
 };
 
-export type { EmailServiceImpl } from './type';
-export type { EmailPayload, EmailResponse } from './type';
+export type { EmailServiceImpl } from './types';
+export type { EmailPayload, EmailResponse } from './types';

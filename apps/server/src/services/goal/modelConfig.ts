@@ -3,7 +3,7 @@ import { TRPCError } from '@trpc/server';
 
 import { UserModel } from '@/database/models/user';
 import { AiInfraRepos } from '@/database/repositories/aiInfra';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { getServerGlobalConfig } from '@/server/globalConfig';
 import { resolveProviderRelay } from '@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite';
 import { getUserScopedAiProviderRuntimeState } from '@/server/services/aiProviderAccess';

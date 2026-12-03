@@ -1,5 +1,5 @@
 import { messages, topics } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 
 /**
  * Seed `rounds` rounds of (1 user + `stepsPerRound` assistant) as one contiguous

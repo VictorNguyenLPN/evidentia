@@ -9,7 +9,7 @@ import { useUserStore } from '@/store/user';
 
 import { useChatStore } from '../../../../store';
 import { createMockAgentConfig, TEST_IDS } from './fixtures';
-import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from './helpers';
+import { resetTestEnvironment, setupMockSelectors, spyOnMessageService } from './utils';
 
 vi.mock('@/libs/trpc/client', () => ({
   lambdaClient: {

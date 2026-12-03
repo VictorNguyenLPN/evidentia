@@ -6,9 +6,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
-import { resolveExecutionTarget } from '@/helpers/executionTarget';
-import { getWorkingDirectoryPathString } from '@/helpers/workingDirectoryPath';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { aiAgentService } from '@/services/aiAgent';
@@ -24,6 +21,9 @@ import { useElectronStore } from '@/store/electron';
 import { useUserStore } from '@/store/user';
 import type { UserState } from '@/store/user/initialState';
 import { labPreferSelectors } from '@/store/user/selectors';
+import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
+import { resolveExecutionTarget } from '@/utils/executionTarget';
+import { getWorkingDirectoryPathString } from '@/utils/workingDirectoryPath';
 
 /** Why the switch cannot be used here, as the tooltip explains it. */
 export type PlanModeUnavailableReason = 'appServerLab' | 'unsupported';

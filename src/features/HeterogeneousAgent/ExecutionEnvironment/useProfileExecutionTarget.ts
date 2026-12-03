@@ -2,9 +2,9 @@ import { isDesktop } from '@lobechat/const';
 import type { DeviceExecutionTarget, LobeAgentAgencyConfig } from '@lobechat/types';
 
 import { isApiAuthBlockedOnTarget } from '@/features/HeterogeneousAgent/apiMode';
-import { resolveExecutionTarget } from '@/helpers/executionTarget';
-import { useIsGatewayModeEnabled } from '@/helpers/gatewayMode';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
+import { resolveExecutionTarget } from '@/utils/executionTarget';
+import { useIsGatewayModeEnabled } from '@/utils/gatewayMode';
 
 import { type HeteroProfilePanel, resolveHeteroProfilePanel } from './heteroProfilePanel';
 

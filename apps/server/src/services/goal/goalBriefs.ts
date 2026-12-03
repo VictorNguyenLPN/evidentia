@@ -5,7 +5,7 @@ import { and, eq, isNull, sql } from 'drizzle-orm';
 
 import { BriefModel } from '@/database/models/brief';
 import { acceptances, briefs } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /** Option ids the coordinator writes; anything else is the main Agent's or the planner's. */
 const COORDINATOR_OPTION_LABELS: Record<string, string> = {

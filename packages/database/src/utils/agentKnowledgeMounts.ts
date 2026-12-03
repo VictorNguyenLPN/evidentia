@@ -2,7 +2,7 @@ import { and, count, eq, exists, inArray, notExists, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 
 import { agentsFiles, agentsKnowledgeBases, files, knowledgeBases } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { buildWorkspaceWhere } from './workspace';
 
 interface AgentKnowledgeMountParams {

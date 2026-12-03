@@ -73,7 +73,6 @@ import {
   deliverBackgroundSubAgentResults,
 } from './backgroundSubAgentDelivery';
 import { resolveForegroundInterventionConfig } from './foregroundIntervention';
-import { createGraphAwareAgentFactory } from './helpers/agentFactory';
 import { InterventionController } from './intervention/InterventionController';
 import type { ApprovalClaimState } from './pipeline/approvalResume';
 import { runDeferredOperationInit } from './pipeline/deferredInit';
@@ -106,6 +105,7 @@ import {
   execIsolatedAgentMember,
 } from './subAgentRuns';
 import type { InternalExecAgentParams } from './types';
+import { createGraphAwareAgentFactory } from './utils/agentFactory';
 
 const log = debug('lobe-server:ai-agent-service');
 

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { densityVars } from '@/styles/densityVars';
 import { BOT_RUNTIME_STATUSES, type BotRuntimeStatus } from '@/types/botRuntimeStatus';
 
-import { type ChannelPlatformDefinition, getPlatformIcon } from './const';
+import { type ChannelPlatformDefinition, getPlatformIcon } from './constants';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   card: css`

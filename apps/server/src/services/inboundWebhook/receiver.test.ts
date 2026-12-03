@@ -35,7 +35,7 @@ vi.mock('@/server/utils/scheduleAfterResponse', () => ({
     );
   },
 }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => db) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => db) }));
 vi.mock('@/server/services/inboundWebhook/sweep', () => ({ scheduleInboundWebhookSweep: vi.fn() }));
 vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
   KeyVaultsGateKeeper: { initWithEnvKey: async () => gateKeeper },

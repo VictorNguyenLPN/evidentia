@@ -5,8 +5,8 @@ import { eq } from 'drizzle-orm';
 import { RbacModel } from '@/database/models/rbac';
 import { hasActiveWorkspaceMembership } from '@/database/models/workspace';
 import { agentOperations } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
-import { assertOIDCUserActive } from '@/libs/oidc-provider/access-control';
+import type { LobeChatDatabase } from '@/database/types';
+import { assertOIDCUserActive } from '@/libs/oidc-provider/accessControl';
 import type {
   HeteroOperationCapability,
   HeteroOperationJwtClaims,

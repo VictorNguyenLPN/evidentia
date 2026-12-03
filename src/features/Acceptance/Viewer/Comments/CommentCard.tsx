@@ -26,7 +26,7 @@ import { userProfileSelectors } from '@/store/user/selectors';
 import { commentAnchorUrl } from './anchor';
 import CommentContent from './CommentContent';
 import CommentReactions from './CommentReactions';
-import { styles, TIMELINE_NODE } from './styles';
+import { styles, TIMELINE_NODE } from './style';
 
 export const commentAuthorName = (author: AcceptanceCommentItem['author']) =>
   author.fullName || author.username || '—';

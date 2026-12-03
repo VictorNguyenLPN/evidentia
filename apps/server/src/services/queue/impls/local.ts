@@ -1,7 +1,7 @@
 import debug from 'debug';
 
 import { type HealthCheckResult, type QueueMessage, type QueueStats } from '../types';
-import { type QueueServiceImpl } from './type';
+import { type QueueServiceImpl } from './types';
 
 const log = debug('queue:local');
 

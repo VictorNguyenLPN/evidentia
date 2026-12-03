@@ -12,14 +12,14 @@ import WideScreenContainer from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { isMobileSurface } from '@/utils/mobileSurface';
-import { StyleSheet } from '@/utils/styles';
+import { StyleSheet } from '@/utils/style';
 
 import InboxMessageDetail from './InboxMessageDetail';
 import InboxSection from './InboxSection';
 import MailboxCard from './MailboxCard';
 import MailboxEmptyState from './MailboxEmptyState';
 import MailSplitView, { MailNavHeader } from './MailSplitView';
-import { identityStyles } from './styles';
+import { identityStyles } from './style';
 import { useAgentInbox, useMailbox, useOpenableChannel } from './useAgentIdentity';
 
 const styles = StyleSheet.create({

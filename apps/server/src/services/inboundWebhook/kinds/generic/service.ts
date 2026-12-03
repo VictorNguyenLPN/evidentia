@@ -15,7 +15,7 @@ import type { InboundWebhookView, InboundWebhookViewOf } from '@/database/models
 import { InboundWebhookModel } from '@/database/models/inboundWebhook';
 import { TopicModel } from '@/database/models/topic';
 import { inboundWebhooks } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { assertChannelDelivery } from '../../channelDelivery';

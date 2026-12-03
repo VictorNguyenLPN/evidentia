@@ -4,7 +4,7 @@ import { artboardFileContentType, normalizeArtboardFilePath } from '@lobechat/ty
 import { eq } from 'drizzle-orm';
 
 import { artboards } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { type ArtboardBlobStore, artboardFileKey } from './files';
 

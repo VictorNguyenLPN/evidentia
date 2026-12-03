@@ -21,7 +21,7 @@ vi.mock('@/envs/auth', () => ({
   },
 }));
 
-vi.mock('@/libs/oidc-provider/http-adapter', () => ({
+vi.mock('@/libs/oidc-provider/httpAdapter', () => ({
   createNodeRequest: mocks.createNodeRequest,
   createNodeResponse: mocks.createNodeResponse,
 }));

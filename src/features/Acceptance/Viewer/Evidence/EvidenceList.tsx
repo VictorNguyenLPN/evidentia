@@ -31,7 +31,7 @@ import { EvidenceGallery } from './EvidenceGallery';
 import type { EvidenceStageSize } from './EvidenceImageStage';
 import FloatingCommentAction from './FloatingCommentAction';
 import type { EvidenceOverlayMap } from './overlay';
-import { styles } from './styles';
+import { styles } from './style';
 import { TapToReviewImage } from './TapToReviewImage';
 import { VideoEvidenceDiscussion } from './Video/VideoEvidenceDiscussion';
 

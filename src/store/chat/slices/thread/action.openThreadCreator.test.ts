@@ -55,7 +55,7 @@ vi.mock('swr', async () => {
 });
 
 // Mock store helpers
-vi.mock('@/store/global/helpers', () => ({
+vi.mock('@/store/global/utils', () => ({
   globalHelpers: {
     getCurrentLanguage: vi.fn(() => 'en-US'),
   },

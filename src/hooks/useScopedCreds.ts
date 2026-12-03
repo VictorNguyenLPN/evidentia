@@ -1,8 +1,8 @@
 import { type UserCredSummary } from '@lobechat/types';
 
-import { type ContextCredSummary } from '@/helpers/claudeCodeTokenCred';
 import { mutate, useClientDataSWR } from '@/libs/swr';
 import { lambdaClient } from '@/libs/trpc/client';
+import { type ContextCredSummary } from '@/utils/claudeCodeTokenCred';
 
 /**
  * SWR keys for credential lists whose content depends on the active workspace.

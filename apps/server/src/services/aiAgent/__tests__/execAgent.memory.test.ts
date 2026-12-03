@@ -18,7 +18,7 @@ import { inMemoryStreamEventManager } from '@/server/modules/AgentRuntime/InMemo
 import {
   createMockResponsesAPIStream,
   waitForOperationComplete,
-} from '../../../routers/lambda/__tests__/integration/aiAgent/helpers';
+} from '../../../routers/lambda/__tests__/integration/aiAgent/utils';
 import {
   cleanupTestUser,
   createTestUser,
@@ -28,7 +28,7 @@ import { aiAgentRouter } from '../../../routers/lambda/aiAgent';
 process.env.OPENAI_API_KEY = 'sk-test-fake-api-key-for-testing';
 
 let testDB: LobeChatDatabase;
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
   }),

@@ -6,7 +6,7 @@ import type { OrphanedRunningTopic } from '@/database/models/task';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TaskRunClaimRepo } from '@/database/repositories/taskRunClaim';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { resolveFailedRunStatus } from '@/server/services/goal/recoveryPolicy';
 
 import { TaskLifecycleService } from './index';

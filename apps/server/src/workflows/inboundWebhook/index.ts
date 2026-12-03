@@ -1,4 +1,4 @@
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { appEnv } from '@/envs/app';
 import { qstashClient } from '@/libs/qstash';
 import { wakeInboundWebhook } from '@/server/services/inboundWebhook/waker';

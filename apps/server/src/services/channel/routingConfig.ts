@@ -2,7 +2,7 @@ import { DEFAULT_SYSTEM_AGENT_CONFIG } from '@lobechat/const';
 import type { SystemAgentItem, UserSystemAgentConfig } from '@lobechat/types';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { appEnv } from '@/envs/app';
 import { parseSystemAgent } from '@/server/globalConfig/parseSystemAgent';
 

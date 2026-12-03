@@ -8,7 +8,7 @@ import { AgentOperationModel } from '@/database/models/agentOperation';
 import { GoalModel } from '@/database/models/goal';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import { agents, goalNodes, goals } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AiAgentService } from '@/server/services/aiAgent';
 import { UserSkillService } from '@/server/services/userSkill';
 

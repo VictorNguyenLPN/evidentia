@@ -12,8 +12,8 @@ import ExportLayout, { ToolbarDivider } from '../components/ExportLayout';
 import { SelectChip, ToggleChip } from '../components/OptionChips';
 import { useShareData } from '../ShareDataProvider';
 import Preview from './Preview';
-import { type FieldType } from './type';
-import { WidthMode } from './type';
+import { type FieldType } from './types';
+import { WidthMode } from './types';
 
 const DEFAULT_FIELD_VALUE: FieldType = {
   imageType: ImageType.JPG,

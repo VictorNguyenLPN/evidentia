@@ -19,7 +19,7 @@ import {
   channelMessages,
   devices,
 } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { createNanoId } from '../../utils/idGenerator';
 import { resolveExecutionConfig } from './agent';
 import { fileAgentAccessRequest, resolveChannelAgentAccess } from './agentAccess';

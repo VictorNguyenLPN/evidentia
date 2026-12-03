@@ -9,13 +9,13 @@ import {
   type RuntimeEnvMode,
 } from '@lobechat/types';
 
+import { type AgentStoreState } from '@/store/agent/initialState';
 import {
   executionTargetToRuntimeMode,
   resolveExecutionTarget,
   resolveToolMode,
-} from '@/helpers/executionTarget';
-import { resolveGatewayModeEnabled } from '@/helpers/gatewayMode';
-import { type AgentStoreState } from '@/store/agent/initialState';
+} from '@/utils/executionTarget';
+import { resolveGatewayModeEnabled } from '@/utils/gatewayMode';
 
 import { agentSelectors } from './selectors';
 

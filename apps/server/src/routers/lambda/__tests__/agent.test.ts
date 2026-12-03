@@ -98,7 +98,7 @@ vi.mock('@/server/services/workspacePermission', () => ({
 
 // The serverDatabase middleware replaces ctx.serverDB with this. The chain is
 // awaitable-empty so the restricted-KB lookups resolve to "no restrictions".
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return {
       select: vi.fn(function () {

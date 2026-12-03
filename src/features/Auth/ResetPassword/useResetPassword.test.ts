@@ -6,7 +6,7 @@ import { useResetPassword } from './useResetPassword';
 const mockResetPassword = vi.hoisted(() => vi.fn());
 const mockToastError = vi.hoisted(() => vi.fn());
 
-vi.mock('@/libs/better-auth/auth-client', () => ({ resetPassword: mockResetPassword }));
+vi.mock('@/libs/better-auth/authClient', () => ({ resetPassword: mockResetPassword }));
 
 vi.mock('@lobehub/ui', async (importOriginal) => ({
   ...(await importOriginal<object>()),

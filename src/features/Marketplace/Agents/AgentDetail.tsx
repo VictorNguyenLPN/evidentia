@@ -14,7 +14,7 @@ import { useDiscoverStore } from '@/store/discover';
 import { skillSelectors } from '@/store/discover/selectors';
 import type { DiscoverAssistantDetail } from '@/types/discover';
 
-import { catalogStyles } from '../Catalog/styles';
+import { catalogStyles } from '../Catalog/style';
 import { useCatalogDetailNavigate } from '../Catalog/useCatalogDetailNavigate';
 import { MARKETPLACE_SKILL_PATH } from '../paths';
 import { AgentRowSkeleton } from './AgentSkeleton';

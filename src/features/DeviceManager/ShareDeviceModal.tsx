@@ -26,7 +26,7 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 import { createWorkspaceLambdaClient } from '@/libs/trpc/client';
 import { densityVars } from '@/styles/densityVars';
 
-import { refreshDeviceList } from './const';
+import { refreshDeviceList } from './constants';
 import { type DeviceShareErrorView, getDeviceShareErrorView } from './deviceActionError';
 
 const styles = createStaticStyles(({ css }) => ({

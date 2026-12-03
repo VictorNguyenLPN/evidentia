@@ -11,7 +11,7 @@ import {
   acceptanceFlowNodes as nodes,
   acceptanceFlows as flows,
 } from '../../schemas/acceptanceFlow';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AcceptanceFlowModel } from '../acceptanceFlow';
 import { createProxyTestDB } from './_proxyTestDB';
 

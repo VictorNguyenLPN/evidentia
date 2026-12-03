@@ -7,7 +7,7 @@ import { taskActivityActor, TaskModel } from '@/database/models/task';
 import { withStaleReposCleared } from '@/database/models/task/utils';
 import { TaskArchiveModel } from '@/database/models/taskArchive';
 import { TaskTopicModel } from '@/database/models/taskTopic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { takeTaskArtboardsOffline } from '@/server/services/artboard/taskCleanup';
 import { EditLockService } from '@/server/services/editLock';
 

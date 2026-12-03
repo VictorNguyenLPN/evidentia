@@ -2,7 +2,7 @@ import { FileSource } from '@lobechat/types';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { documents, files, knowledgeBaseFiles, knowledgeBases, users } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import type { FtsSearchRepo } from '../index';
 import type { FtsSearchFileResult, FtsSearchPageResult } from '../types';
 

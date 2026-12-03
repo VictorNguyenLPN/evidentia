@@ -4,7 +4,7 @@ import { and, asc, eq, inArray, or } from 'drizzle-orm';
 import type { PgUpdateSetSource } from 'drizzle-orm/pg-core';
 
 import { agents, channelMembers, channels } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { resolveAgentLabel } from '../../utils/inboxAgent';
 
 /** PostgreSQL `deadlock_detected`: the victim's transaction was rolled back. */

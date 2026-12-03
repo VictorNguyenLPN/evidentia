@@ -1,4 +1,5 @@
 import { resolve } from 'node:path';
+
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
@@ -60,6 +61,6 @@ export default defineConfig({
     // One shared database means one worker; CI sets DATABASE_TEST_WORKERS to
     // give each worker its own database (see getTestDB).
     maxWorkers: Math.max(1, Number(process.env.DATABASE_TEST_WORKERS) || 1),
-    setupFiles: './tests/setup-db.ts',
+    setupFiles: './tests/setupDb.ts',
   },
 });

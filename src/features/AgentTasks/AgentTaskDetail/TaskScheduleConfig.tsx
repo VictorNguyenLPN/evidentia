@@ -26,14 +26,14 @@ import { useTaskStore } from '@/store/task';
 import { taskDetailSelectors } from '@/store/task/selectors';
 import { densityVars } from '@/styles/densityVars';
 
+import SchedulerForm, { type SchedulerFormChange } from './scheduler/SchedulerForm';
 import {
   formatIntervalLabel,
   formatScheduleDescription,
   formatTimezoneName,
   nextHeartbeatFiring,
   nextScheduleFiring,
-} from './scheduler/helpers';
-import SchedulerForm, { type SchedulerFormChange } from './scheduler/SchedulerForm';
+} from './scheduler/utils';
 
 type IntervalUnit = 'hours' | 'minutes';
 

@@ -5,7 +5,7 @@ import { useVerifyEmail } from './useVerifyEmail';
 
 const mockSendVerificationEmail = vi.hoisted(() => vi.fn());
 
-vi.mock('@/libs/better-auth/auth-client', () => ({
+vi.mock('@/libs/better-auth/authClient', () => ({
   sendVerificationEmail: mockSendVerificationEmail,
 }));
 

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { ToggleChip } from '../components/OptionChips';
-import { type FieldType } from './type';
+import { type FieldType } from './types';
 
 interface TextOptionsProps {
   onChange: (value: FieldType) => void;

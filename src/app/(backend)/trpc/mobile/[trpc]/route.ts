@@ -3,7 +3,7 @@ import { type NextRequest } from 'next/server';
 
 import { createLambdaContext } from '@/libs/trpc/lambda/context';
 import { createTRPCErrorLogger } from '@/libs/trpc/utils/errorLogger';
-import { prepareRequestForTRPC } from '@/libs/trpc/utils/request-adapter';
+import { prepareRequestForTRPC } from '@/libs/trpc/utils/requestAdapter';
 import { createResponseMeta } from '@/libs/trpc/utils/responseMeta';
 import { mobileRouter } from '@/server/routers/mobile';
 

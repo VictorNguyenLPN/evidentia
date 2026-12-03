@@ -4,8 +4,8 @@ import type { LobeAgentAgencyConfig, RequestTrigger } from '@lobechat/types';
 import { ChatErrorType } from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
 
-import { resolveExecutionPlan } from '@/helpers/executionTarget';
 import { getScopedOnlineDevices } from '@/server/services/deviceGateway/scopedDevices';
+import { resolveExecutionPlan } from '@/utils/executionTarget';
 
 import type { AgentShareGate } from '../shareGate';
 

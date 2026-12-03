@@ -13,7 +13,7 @@ import {
   widgets as widgetsTable,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { ScopeLevelError } from '../../utils/scopeLevel';
 import { DASHBOARD_MAX_ITEMS, DashboardItemLimitError, DashboardModel } from '../dashboard';
 import { WidgetModel } from '../widget';

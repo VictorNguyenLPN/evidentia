@@ -7,7 +7,7 @@ import { and, arrayContains, desc, eq, ilike, inArray, isNull } from 'drizzle-or
 import { documents, files } from '../schemas/file';
 import type { NewVerifyCriterion, VerifyCriterionItem } from '../schemas/verify';
 import { verifyCriteria, verifyRubricCriteria } from '../schemas/verify';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 export class VerifyCriterionModel {

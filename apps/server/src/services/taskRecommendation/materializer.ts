@@ -3,7 +3,7 @@ import { OnboardingTaskRecommendationSessionSchema } from '@lobechat/types';
 import { and, eq, isNull } from 'drizzle-orm';
 
 import { topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notTrashed } from '@/database/utils/softDelete';
 import type { CreateTaskInput } from '@/server/services/task';
 import { TaskService } from '@/server/services/task';

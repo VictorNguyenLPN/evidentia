@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WorkspaceMemberModel } from '@/database/models/workspaceMember';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { TransferErrorCode } from '@/types/transferError';
 
 import { assertTransferRecipientValid, executeAcceptedTransfer } from './index';

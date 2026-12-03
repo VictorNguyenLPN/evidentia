@@ -3,7 +3,7 @@ import { createElement, type ReactNode } from 'react';
 import { MemoryRouter, useLocation } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
-import { VAULT_TAB_SEARCH } from './const';
+import { VAULT_TAB_SEARCH } from './constants';
 import { usePageTab } from './usePageTab';
 
 const render = (initialEntry: string) =>

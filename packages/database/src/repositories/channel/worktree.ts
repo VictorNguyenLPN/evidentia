@@ -3,7 +3,7 @@ import { and, eq } from 'drizzle-orm';
 
 import type { ChannelMemberItem } from '../../schemas';
 import { channelJobs, channelMembers } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { audit } from './transaction';
 
 /**

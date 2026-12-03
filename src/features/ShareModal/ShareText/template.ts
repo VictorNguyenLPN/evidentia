@@ -3,7 +3,7 @@ import { type UIChatMessage } from '@lobechat/types';
 
 import { LOADING_FLAT } from '@/const/message';
 import { normalizeThinkTags, processWithArtifact } from '@/features/Conversation/utils/markdown';
-import { type FieldType } from '@/features/ShareModal/ShareText/type';
+import { type FieldType } from '@/features/ShareModal/ShareText/types';
 
 interface MarkdownParams extends FieldType {
   messages: UIChatMessage[];

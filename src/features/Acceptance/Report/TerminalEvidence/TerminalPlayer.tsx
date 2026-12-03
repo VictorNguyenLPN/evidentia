@@ -15,7 +15,7 @@ import { buildXtermTheme } from '@/features/ChatTerminal/theme';
 
 import { terminalReplayError } from './model';
 import { styles } from './playerStyle';
-import { styles as sharedStyles } from './styles';
+import { styles as sharedStyles } from './style';
 import {
   buildTimeline,
   collectOps,

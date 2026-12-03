@@ -20,7 +20,7 @@ import type {
   userMemoriesIdentities,
   userMemoriesPreferences,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { buildUserMemoryWhere } from '../where';
 import type { UserMemoryQueryContext } from './context';
 import { buildCandidateFilters, fetchFtsSearchCandidates } from './ftsCandidates';

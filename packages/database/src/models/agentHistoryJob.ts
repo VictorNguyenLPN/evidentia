@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 
 import { agentHistoryJobs } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { AgentCopyJobModel } from './agentCopyJob';
 import { AgentTransferJobModel } from './agentTransferJob';
 

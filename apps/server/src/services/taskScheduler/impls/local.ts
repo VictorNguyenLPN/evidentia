@@ -1,6 +1,6 @@
 import debug from 'debug';
 
-import type { ScheduleNextTopicParams, TaskSchedulerImpl } from './type';
+import type { ScheduleNextTopicParams, TaskSchedulerImpl } from './types';
 
 const log = debug('task-scheduler:local');
 

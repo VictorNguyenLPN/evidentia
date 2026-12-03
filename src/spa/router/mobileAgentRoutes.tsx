@@ -2,13 +2,13 @@
 
 import type { RouteObject } from 'react-router';
 
-import { mobileAgentSettingsRouteMeta } from '@/features/RouteMeta/mobileRouteMeta';
-import { agentRouteMeta } from '@/routes/(main)/agent/features/routeMeta';
+import { agentRouteMeta } from '@/features/AgentChat/routeMeta';
 import {
   groupPermissionRouteMeta,
   groupProfileRouteMeta,
   groupRouteMeta,
-} from '@/routes/(main)/group/features/routeMeta';
+} from '@/features/GroupChat/routeMeta';
+import { mobileAgentSettingsRouteMeta } from '@/features/RouteMeta/mobileRouteMeta';
 import { loadRouteWithBuiltinToolSurfaces } from '@/spa/initialize/toolSurfaces';
 import { agentChatTopicListLoader } from '@/spa/router/agentChatTopicListLoader';
 import { agentPageChildren } from '@/spa/router/agentPageRoutes';

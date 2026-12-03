@@ -19,7 +19,7 @@ const {
   mockValidateHeteroOperationJWT: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: mockGetServerDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: mockGetServerDB }));
 vi.mock('@/database/models/agentOperation', () => ({
   AgentOperationModel: vi.fn(function AgentOperationModel() {
     return { recordServerDefaultRelayInvocation: mockRecordServerDefaultRelayInvocation };

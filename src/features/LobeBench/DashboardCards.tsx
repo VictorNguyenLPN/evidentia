@@ -8,6 +8,7 @@ import { ArrowRight, Beaker, Database, Play, User } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import RunRow from '@/features/Eval/Experiments/RunRow';
 import { getBenchmarkIcon } from '@/features/LobeBench/benchmarkIcon';
 import type { RankedContender } from '@/features/LobeBench/benchmarkRanking';
 import {
@@ -19,7 +20,6 @@ import {
 } from '@/features/LobeBench/lobeBench';
 import { experimentCaseProgress, overviewAttention } from '@/features/LobeBench/overviewResults';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
-import RunRow from '@/routes/(main)/eval/features/Experiments/RunRow';
 import { densityTokens } from '@/styles/density.stylex';
 
 // The Evaluation Lab's dashboard cards (features/BenchmarkCard, Experiments/SummaryCard),

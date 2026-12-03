@@ -4,8 +4,8 @@ import { z } from 'zod';
 
 import { TaskTreeProjectMoveError } from '@/database/models/task';
 import { TaskTakeOverError } from '@/database/repositories/taskSubtree';
-import type { LobeChatDatabase } from '@/database/type';
-import { assertAgentUsableBy } from '@/database/utils/agent-access';
+import type { LobeChatDatabase } from '@/database/types';
+import { assertAgentUsableBy } from '@/database/utils/agentAccess';
 import { router } from '@/libs/trpc/lambda';
 import { publishResourceEvent } from '@/server/services/resourceEvents';
 import { TaskService } from '@/server/services/task';

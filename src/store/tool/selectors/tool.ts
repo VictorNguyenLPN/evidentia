@@ -11,17 +11,17 @@ import {
 } from '@lobechat/types';
 
 import {
-  isInstalledPluginAvailableInCurrentEnv,
-  isToolAvailableInCurrentEnv,
-} from '@/helpers/toolAvailability';
-import { buildClientConnectorManifests } from '@/helpers/toolEngineering/buildClientConnectorManifests';
-import {
   getAllRunConnectors,
   getRunConnectors,
   type RunConnectorsTarget,
 } from '@/services/runConnectors';
 import { type MetaData } from '@/types/meta';
 import { type LobeToolMeta } from '@/types/tool/tool';
+import {
+  isInstalledPluginAvailableInCurrentEnv,
+  isToolAvailableInCurrentEnv,
+} from '@/utils/toolAvailability';
+import { buildClientConnectorManifests } from '@/utils/toolEngineering/buildClientConnectorManifests';
 
 import { type ToolStoreState } from '../initialState';
 import { agentSkillsSelectors } from '../slices/agentSkills/selectors';

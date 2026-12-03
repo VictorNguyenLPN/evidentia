@@ -12,7 +12,7 @@ import type { GoalGraphModel } from '@/database/models/goalGraph';
 import type { TaskModel } from '@/database/models/task';
 import type { TaskTopicModel } from '@/database/models/taskTopic';
 import type { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type { TaskService } from '../../task';
 import type { AcceptanceService } from '../../verify/acceptanceService';

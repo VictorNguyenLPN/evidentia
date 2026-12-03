@@ -10,8 +10,8 @@ import { SkeletonInput } from '@/components/Skeleton';
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
 import { type GlobalLLMProviderKey } from '@/types/user/settings';
 
-import { KeyVaultsConfigKey } from '../../const';
-import { type ProviderItem } from '../../type';
+import { KeyVaultsConfigKey } from '../../constants';
+import { type ProviderItem } from '../../types';
 import ProviderDetail from '../default';
 
 const providerKey: GlobalLLMProviderKey = 'comfyui';

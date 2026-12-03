@@ -18,7 +18,7 @@ import {
   workspaceMembers,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { RbacModel } from '../rbac';
 
 const serverDB: LobeChatDatabase = await getTestDB();

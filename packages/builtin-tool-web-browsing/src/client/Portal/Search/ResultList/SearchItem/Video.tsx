@@ -4,7 +4,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
 
-import { ENGINE_ICON_MAP } from '../../../../../const';
+import { ENGINE_ICON_MAP } from '../../../../../constants';
 import TitleExtra from './TitleExtra';
 
 const styles = stylex.create({

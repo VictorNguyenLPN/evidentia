@@ -4,7 +4,7 @@ import { memo } from 'react';
 
 import { ReferDocumentView } from '@/features/ChatInput/InputEditor/ReferDocument/ReferDocumentView';
 
-import { type MarkdownElementProps } from '../type';
+import { type MarkdownElementProps } from '../types';
 
 interface ReferDocumentNodeProps {
   id?: string;

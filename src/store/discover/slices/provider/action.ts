@@ -1,6 +1,6 @@
 import { createReplicaSlice, recordLens, type ReplicaSyncResult } from '@/libs/replica';
 import type { DiscoverStore } from '@/store/discover';
-import { globalHelpers } from '@/store/global/helpers';
+import { globalHelpers } from '@/store/global/utils';
 import type { StoreSetter } from '@/store/types';
 import type {
   DiscoverProviderDetail,

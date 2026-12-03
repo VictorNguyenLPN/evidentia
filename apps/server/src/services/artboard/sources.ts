@@ -4,7 +4,7 @@ import { getCanvasPublishRuntimeUrl } from '@/business/server/canvasPublish';
 import { FileModel } from '@/database/models/file';
 import { MessageModel } from '@/database/models/message';
 import { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { createCanvasStorageService } from '@/server/services/canvas';
 import { buildCanvasPublishBundle } from '@/server/services/canvas/publish';
 import { FileService } from '@/server/services/file';

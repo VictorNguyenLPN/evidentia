@@ -21,7 +21,7 @@ import {
   workspaces,
 } from '../../schemas';
 import { agentHistoryJobAgents, agentHistoryJobs } from '../../schemas/agentHistoryJob';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AgentModel } from '../agent';
 import { AGENT_TRANSFER_IN_PROGRESS } from '../agentTransferJob';
 

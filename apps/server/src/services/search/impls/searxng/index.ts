@@ -5,7 +5,7 @@ import { TRPCError } from '@trpc/server';
 import { toolsEnv } from '@/envs/tools';
 import { SearXNGClient } from '@/server/services/search/impls/searxng/client';
 
-import { type SearchServiceImpl } from '../type';
+import { type SearchServiceImpl } from '../types';
 
 /**
  * SearXNG implementation of the search service

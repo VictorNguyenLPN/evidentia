@@ -25,7 +25,7 @@ vi.mock('@/config/messenger', () => ({
   getMessengerWechatConfig: mockGetMessengerWechatConfig,
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn().mockResolvedValue({ kind: 'db' }),
 }));
 

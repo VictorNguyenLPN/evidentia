@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server';
 
 import { GET as oidcHandler } from '@/app/(backend)/oidc/[...oidc]/route';
 import { appEnv } from '@/envs/app';
-import { oidcDiscoveryUrl } from '@/libs/oidc-provider/discovery-metadata';
+import { oidcDiscoveryUrl } from '@/libs/oidc-provider/discoveryMetadata';
 
 /**
  * RFC 8414 authorization server metadata of the issuer `<origin>/oidc`, at its

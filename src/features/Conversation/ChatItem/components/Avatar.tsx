@@ -6,7 +6,7 @@ import AgentAvatar from '@/components/AgentAvatar';
 import A from '@/components/Avatar';
 
 import { contextSelectors, useConversationStore } from '../../store';
-import { type ChatItemProps } from '../type';
+import { type ChatItemProps } from '../types';
 
 export interface AvatarProps {
   /** Agent message: render an agent avatar seeded by this id (empty → conversation agent). */

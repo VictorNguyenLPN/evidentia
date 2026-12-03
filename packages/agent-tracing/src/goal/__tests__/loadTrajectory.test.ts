@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { FileGoalTraceStore } from '../store/file-store';
+import { FileGoalTraceStore } from '../store/fileStore';
 import { loadGoalTrajectory } from '../store/loadTrajectory';
 import type { GoalTrajectory } from '../types';
 import { graph, node } from './fixtures';

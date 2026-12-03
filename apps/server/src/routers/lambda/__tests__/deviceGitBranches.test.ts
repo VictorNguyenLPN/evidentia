@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
   listGitRemoteBranches: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn() }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn() }));
 vi.mock('@/database/models/device', () => ({ DeviceModel: class {} }));
 vi.mock('@/server/services/deviceGateway', async (importOriginal) => ({
   ...(await importOriginal<object>()),

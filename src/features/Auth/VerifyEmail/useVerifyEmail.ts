@@ -2,7 +2,7 @@ import { toast } from '@lobehub/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { sendVerificationEmail } from '@/libs/better-auth/auth-client';
+import { sendVerificationEmail } from '@/libs/better-auth/authClient';
 import { toAbsoluteAuthCallbackUrl } from '@/utils/onboardingRedirect';
 
 import { translateAuthError } from '../utils/translateAuthError';

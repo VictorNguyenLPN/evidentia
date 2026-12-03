@@ -1,7 +1,7 @@
 import debug from 'debug';
 import type { Context } from 'hono';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { getDocumentCharLimitErrorData } from '@/server/services/document/writeLimit';
 import { persistPageState, resolveRoomAccess } from '@/server/services/pageCollab';
 import { PageProjectionRejectedError } from '@/server/services/pageCollab/persist';

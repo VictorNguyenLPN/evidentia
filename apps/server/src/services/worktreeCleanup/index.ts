@@ -17,7 +17,7 @@ import {
 import debug from 'debug';
 
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { deviceGateway as defaultGateway } from '@/server/services/deviceGateway';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 

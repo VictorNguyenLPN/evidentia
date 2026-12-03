@@ -11,7 +11,7 @@ import {
 } from '@lobechat/types';
 import { z } from 'zod';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type { ArtboardFileChanges } from './files';
 import { type ArtboardContext, ArtboardService, ArtboardServiceError } from './index';

@@ -1,7 +1,7 @@
 import { RequestTrigger } from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { createTaskRunHooks } from '@/server/services/task/runHooks';
 import { type TopicRunReopenOutcome, TopicRunService } from '@/server/services/task/topicRun';
 

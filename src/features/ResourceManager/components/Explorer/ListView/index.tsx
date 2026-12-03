@@ -10,7 +10,7 @@ import type { ResourceQueryParams } from '@/types/resource';
 import ListViewDropZone from './ListViewDropZone';
 import ListViewHeader from './ListViewHeader';
 import ListViewSkeleton from './Skeleton';
-import { styles } from './styles';
+import { styles } from './style';
 import { useExplorerListData } from './useExplorerListData';
 import VirtualizedFileList from './VirtualizedFileList';
 

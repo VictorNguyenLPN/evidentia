@@ -2,8 +2,8 @@ import { z } from 'zod';
 
 import type { UserRoleItem } from '@/database/schemas';
 
-import { pageInfoShape, totalShape } from '../helpers/pagination';
-import type { PublicRole, PublicUser } from '../helpers/public-fields';
+import { pageInfoShape, totalShape } from '../utils/pagination';
+import type { PublicRole, PublicUser } from '../utils/public-fields';
 import type { IPaginationQuery, PaginationQueryResponse } from './common.type';
 import { dateTimeSchema } from './common.type';
 import { RoleSchema } from './role.type';

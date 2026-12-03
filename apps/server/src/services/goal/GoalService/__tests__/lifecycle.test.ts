@@ -13,7 +13,7 @@ import { TaskArchiveModel } from '@/database/models/taskArchive';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { GoalArchiveRepository } from '@/database/repositories/goalArchive';
 import { agents, goalEvents, goals, tasks, topics, users, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AiAgentService } from '@/server/services/aiAgent';
 
 import { TaskService } from '../../../task';

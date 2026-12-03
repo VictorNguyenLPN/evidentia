@@ -1,5 +1,5 @@
 import type { BriefItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { GoalService } from '@/server/services/goal';
 import { GoalBriefService } from '@/server/services/goal/goalBriefs';
 import { scheduleGoalAdvance } from '@/server/services/goal/scheduler';

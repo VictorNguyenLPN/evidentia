@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import { CircleArrowRight, CircleCheckBig, ListTodo } from 'lucide-react';
 import { memo } from 'react';
 
-import { shinyTextStyles } from '../../styles';
+import { shinyTextStyles } from '../../style';
 
 /**
  * Visual state of a todo summary:

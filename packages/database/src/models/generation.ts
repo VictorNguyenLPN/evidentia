@@ -22,7 +22,7 @@ import type {
   NewGeneration,
 } from '../schemas/generation';
 import { generationBatches, generations, generationTopics } from '../schemas/generation';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 import { FileModel } from './file';
 

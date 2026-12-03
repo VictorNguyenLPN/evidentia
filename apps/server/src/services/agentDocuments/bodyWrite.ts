@@ -1,7 +1,7 @@
 import type { DocumentWriteSource } from '@lobechat/types';
 
 import type { AgentDocumentModel } from '@/database/models/agentDocuments';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type { DocumentService } from '../document';
 import { writePageBodyThroughRoom } from '../pageCollab/bodyWriter';

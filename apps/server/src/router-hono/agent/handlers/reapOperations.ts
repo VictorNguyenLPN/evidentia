@@ -1,7 +1,7 @@
 import debug from 'debug';
 import type { Context } from 'hono';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { StaleOperationReaper } from '@/server/services/agentRuntime';
 import { recoverChannels } from '@/server/services/channel/recover';
 

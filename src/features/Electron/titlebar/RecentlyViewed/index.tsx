@@ -9,7 +9,7 @@ import { useElectronStore } from '@/store/electron';
 
 import { useResolvedPages } from './hooks/useResolvedPages';
 import Section from './Section';
-import { useStyles } from './styles';
+import { useStyles } from './style';
 
 interface RecentlyViewedProps {
   onClose: () => void;

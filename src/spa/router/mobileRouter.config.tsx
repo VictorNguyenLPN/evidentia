@@ -20,6 +20,7 @@ import {
   providerDetailRouteMeta,
 } from '@/features/Settings/features/routeMeta';
 import { workspaceHomeRouteMeta } from '@/features/Workspace/routeMeta';
+import { LegacySandboxStorageRedirect } from '@/spa/router/LegacySandboxStorageRedirect';
 import {
   legacyCommunityRoutes,
   legacyConnectorCatalogRoute,
@@ -34,7 +35,6 @@ import { mobileUnsupportedRoutes, mobileWorkspaceRoutes } from '@/spa/router/mob
 import { mobileWorkspaceSettingsChildren } from '@/spa/router/mobileWorkspaceSettingsRoutes';
 import { routeMeta } from '@/spa/router/routeMeta';
 import { overlayRoutes, withHandle } from '@/spa/router/routeOverlay';
-import { LegacySandboxStorageRedirect } from '@/spa/router/sandboxStorageRedirect';
 import { statsPageLoader } from '@/spa/router/statsPageLoader';
 import { SettingsTabs } from '@/store/global/initialState';
 import { dynamicElement, dynamicLayout, ErrorBoundary, redirectElement } from '@/utils/router';

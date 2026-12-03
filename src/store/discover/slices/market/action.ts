@@ -2,7 +2,7 @@ import { type MarketUserProfile } from '@/layout/AuthProvider/MarketAuth/types';
 import { createReplicaSlice, recordLens, type ReplicaSyncResult } from '@/libs/replica';
 import { type MarketSkillPackageFile } from '@/services/marketApi';
 import { type DiscoverStore } from '@/store/discover';
-import { globalHelpers } from '@/store/global/helpers';
+import { globalHelpers } from '@/store/global/utils';
 import { type StoreSetter } from '@/store/types';
 import type {
   AgentForkSourceResponse,

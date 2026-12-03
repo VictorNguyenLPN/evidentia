@@ -16,7 +16,7 @@ import {
   edgeLabelMode,
   edgeLabelText,
 } from './edgeLabel';
-import { canvasStyles } from './styles';
+import { canvasStyles } from './style';
 
 interface EdgeTone {
   color: string;

@@ -6,7 +6,7 @@ import {
 import { and, asc, eq, sql } from 'drizzle-orm';
 
 import { expertiseDomains, expertiseHits, expertiseLessons, expertiseRuns } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { domainScopeWhere, type ExpertiseContext } from './context';
 
 /**

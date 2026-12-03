@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { agentOperations, channelJobs, channelMessages } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import type { ChannelReplyErrorDraft } from '..';
 import { ChannelExecutionRepository } from '..';
 import { readManifestMessages } from '../manifest';

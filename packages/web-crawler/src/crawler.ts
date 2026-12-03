@@ -1,6 +1,6 @@
 import type { CrawlImplType } from './crawImpl';
 import { crawlImpls } from './crawImpl';
-import type { CrawlErrorResult, CrawlUniformResult, CrawlUrlRule } from './type';
+import type { CrawlErrorResult, CrawlUniformResult, CrawlUrlRule } from './types';
 import { crawUrlRules } from './urlRules';
 import { applyUrlRules } from './utils/appUrlRules';
 import { isChallengePage } from './utils/challengePage';

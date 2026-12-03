@@ -18,7 +18,7 @@ import type {
   TextToSpeechResponse,
 } from '../../types/tts';
 import { resolveTextToSpeechParams } from '../../types/tts';
-import type { ChatCompletionErrorPayload } from '../../types/type';
+import type { ChatCompletionErrorPayload } from '../../types/types';
 import { AgentRuntimeError } from '../../utils/createError';
 import { getModelPricing } from '../../utils/getModelPricing';
 import type { ModelIdMappingOptions } from '../../utils/modelIdMapping';

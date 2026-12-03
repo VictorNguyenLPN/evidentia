@@ -1,7 +1,7 @@
 import { and, eq, exists, sql } from 'drizzle-orm';
 
 import { goalNodes, goals, topics } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 /**

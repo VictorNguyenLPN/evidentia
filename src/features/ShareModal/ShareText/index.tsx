@@ -12,7 +12,7 @@ import { useExportMessages } from '../useExportMessages';
 import Preview from './Preview';
 import { generateMarkdown } from './template';
 import TextOptions from './TextOptions';
-import { type FieldType } from './type';
+import { type FieldType } from './types';
 
 const DEFAULT_FIELD_VALUE: FieldType = {
   includeTool: true,

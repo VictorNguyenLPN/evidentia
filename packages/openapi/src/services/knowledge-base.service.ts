@@ -3,12 +3,10 @@ import { and, count, desc, eq, ilike, or } from 'drizzle-orm';
 import { KnowledgeBaseModel } from '@/database/models/knowledgeBase';
 import type { KnowledgeBaseItem } from '@/database/schemas';
 import { knowledgeBases } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { FileService as CoreFileService } from '@/server/services/file';
 
 import { BaseService } from '../common/base.service';
-import { processPaginationConditions } from '../helpers/pagination';
-import { projectPublicKnowledgeBase } from '../helpers/public-fields';
 import type { DeletedResource } from '../types/common.type';
 import type {
   CreateKnowledgeBaseRequest,
@@ -20,6 +18,8 @@ import type {
   KnowledgeBaseListResponse,
   UpdateKnowledgeBaseRequest,
 } from '../types/knowledge-base.type';
+import { processPaginationConditions } from '../utils/pagination';
+import { projectPublicKnowledgeBase } from '../utils/public-fields';
 
 /**
  * Knowledge base service class

@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import type { MoveDocumentsArgs } from '../../../types';
 import { describeCurrentParent, type DocumentRefView } from '../../shared/describeDocumentRef';
 import DocumentRef from '../../shared/DocumentRef';
-import { cardStyles } from '../../shared/styles';
+import { cardStyles } from '../../shared/style';
 import { useAgentDocumentLookup } from '../../shared/useAgentDocumentLookup';
 
 /**

@@ -2,7 +2,7 @@ import debug from 'debug';
 import type { Context } from 'hono';
 import { z } from 'zod';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { AiAgentService } from '@/server/services/aiAgent';
 
 import { resolveOperationOwner } from './resolveOperationOwner';

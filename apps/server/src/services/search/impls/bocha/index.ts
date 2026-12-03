@@ -7,8 +7,8 @@ import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import urlJoin from 'url-join';
 
-import { type SearchServiceImpl } from '../type';
-import { type BochaResponse, type BochaSearchParameters } from './type';
+import { type SearchServiceImpl } from '../types';
+import { type BochaResponse, type BochaSearchParameters } from './types';
 
 const log = debug('lobe-search:Bocha');
 

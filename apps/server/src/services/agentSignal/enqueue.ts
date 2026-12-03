@@ -6,7 +6,7 @@ import {
 import debug from 'debug';
 
 import { getServerDB } from '@/database/server';
-import { assertAgentUsableBy } from '@/database/utils/agent-access';
+import { assertAgentUsableBy } from '@/database/utils/agentAccess';
 import { AgentSignalWorkflow } from '@/server/workflows/agentSignal';
 
 import type { AgentSignalExecutionContext, AgentSignalSourceEventInput } from './emitter';

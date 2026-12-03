@@ -3,7 +3,7 @@ import type { DynamicInterventionResolver, UserToolConfig } from '@lobechat/type
 
 import { UserModel } from '@/database/models/user';
 import { WidgetModel } from '@/database/models/widget';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * The `dryRunWidget` approval audit for a server agent run: reads the exact

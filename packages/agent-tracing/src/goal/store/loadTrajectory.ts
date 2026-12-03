@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
 
 import type { GoalTrajectory } from '../types';
-import { FileGoalTraceStore } from './file-store';
-import { RemoteGoalTraceStore } from './remote-store';
+import { FileGoalTraceStore } from './fileStore';
+import { RemoteGoalTraceStore } from './remoteStore';
 
 export interface LoadGoalTrajectoryOptions {
   /** Fetch through `resolveDownloadUrl` when the goal is not on disk. */

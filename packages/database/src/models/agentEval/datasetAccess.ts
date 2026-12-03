@@ -8,7 +8,7 @@ import {
   agentEvalTestCases,
   userConnectors,
 } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 export class AgentEvalDatasetWriteError extends Error {

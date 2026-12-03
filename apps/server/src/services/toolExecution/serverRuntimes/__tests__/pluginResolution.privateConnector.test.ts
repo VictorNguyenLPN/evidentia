@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { ConnectorModel } from '@/database/models/connector';
 import { agents, userConnectors, users, workspaces } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { resolvePluginIdentifier } from '../pluginResolution';
 

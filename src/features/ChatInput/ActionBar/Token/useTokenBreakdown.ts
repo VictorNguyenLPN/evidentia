@@ -12,7 +12,6 @@ import { debounce } from 'es-toolkit/compat';
 import { startTransition, useEffect, useMemo, useState } from 'react';
 
 import { getInputTokenRatioAnchor } from '@/features/Conversation/ChatInput/utils';
-import { createAgentToolsEngine } from '@/helpers/toolEngineering';
 import { useModelContextWindowTokens } from '@/hooks/useModelContextWindowTokens';
 import { useModelSupportToolUse } from '@/hooks/useModelSupportToolUse';
 import { useTokenCount } from '@/hooks/useTokenCount';
@@ -23,9 +22,10 @@ import { aiModelSelectors, aiProviderSelectors } from '@/store/aiInfra/selectors
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { useToolStore } from '@/store/tool';
-import { pluginHelpers } from '@/store/tool/helpers';
+import { pluginHelpers } from '@/store/tool/utils';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
+import { createAgentToolsEngine } from '@/utils/toolEngineering';
 
 import { useAgentId } from '../../hooks/useAgentId';
 import { useEffectiveModel } from '../../hooks/useEffectiveModel';

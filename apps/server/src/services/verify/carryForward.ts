@@ -4,7 +4,7 @@ import type { VerifyCheckItem } from '@lobechat/types';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
 import type { VerifyCheckResultItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /** Where a carried result came from, stored under `metadata.carriedFrom`. */
 export interface CarriedFromMetadata {

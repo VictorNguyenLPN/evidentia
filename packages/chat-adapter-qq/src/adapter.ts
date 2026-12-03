@@ -19,7 +19,7 @@ import mime from 'mime';
 import { QQApiClient } from './api';
 import { signWebhookResponse } from './crypto';
 import { isQQActiveRateLimited, isQQDuplicateReply, isQQPassiveExpired } from './errors';
-import { QQFormatConverter } from './format-converter';
+import { QQFormatConverter } from './formatConverter';
 import { QQGatewayConnection } from './gateway';
 import {
   createMemoryQQPassiveStore,
@@ -33,8 +33,8 @@ import type {
   QQAdapterConfig,
   QQAttachment,
   QQRawMessage,
-  QQThreadId,
   QQSendMessageResponse,
+  QQThreadId,
   QQWebhookEventData,
   QQWebhookPayload,
 } from './types';

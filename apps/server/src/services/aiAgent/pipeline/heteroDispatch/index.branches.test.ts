@@ -3,11 +3,11 @@ import { CHANNEL_INSTRUCTIONS } from '@lobechat/prompts';
 import { ChatErrorType } from '@lobechat/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { ExecRunContext } from '../../types';
 import {
   humanizeHeteroDispatchError,
   resolveHeteroDispatchErrorType,
-} from '../../helpers/heteroErrors';
-import type { ExecRunContext } from '../../types';
+} from '../../utils/heteroErrors';
 import type { HeteroDispatchDeps, HeteroDispatchInput } from '.';
 import { dispatchHeteroAgent } from '.';
 

@@ -3,7 +3,7 @@ import debug from 'debug';
 import { asc, desc, eq } from 'drizzle-orm';
 
 import { messages } from '@/database/schemas';
-import { type LobeChatDatabase } from '@/database/type';
+import { type LobeChatDatabase } from '@/database/types';
 import { notCopiedTranscript } from '@/database/utils/copiedTranscript';
 import { genRangeWhere, genWhere } from '@/database/utils/genWhere';
 import { hasLiveParentTopic } from '@/database/utils/topicVisibility';

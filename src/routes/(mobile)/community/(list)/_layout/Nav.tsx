@@ -8,10 +8,9 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import Menu from '@/components/Menu';
+import { useNav } from '@/features/Community/useNav';
 import { MARKETPLACE_PATH } from '@/features/Marketplace/paths';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-
-import { useNav } from '../../../../(main)/community/features/useNav';
 
 const SCROLL_CONTAINER_ID = 'lobe-mobile-scroll-container';
 

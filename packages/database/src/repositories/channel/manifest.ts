@@ -30,7 +30,7 @@ import type {
   ChannelThreadItem,
 } from '../../schemas';
 import { agents, channelJobs, channelMessages, users } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { agentTitleSql } from '../../utils/inboxAgent';
 import { fileIdsByMessage } from './attachments';
 import { isAgentAuthored } from './author';

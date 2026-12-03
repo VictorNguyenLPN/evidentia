@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { channelJobs, channelMemberGrants, channelMembers, devices } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { ChannelExecutionRepository, ChannelRepository } from '..';
 import { decideDeviceGrant, listDeviceGrants } from '../grants';
 import { createChannelFixture, deviceConfig, jobsOf, lease } from './testUtils';

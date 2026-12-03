@@ -1,8 +1,8 @@
 import { act } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { globalAgentContextManager } from '@/helpers/GlobalAgentContextManager';
 import { useElectronStore } from '@/store/electron';
+import { globalAgentContextManager } from '@/utils/GlobalAgentContextManager';
 
 describe('ElectronAppActionImpl', () => {
   beforeEach(() => {

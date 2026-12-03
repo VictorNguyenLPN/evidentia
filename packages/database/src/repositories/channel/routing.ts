@@ -8,7 +8,7 @@ import { and, eq, sql } from 'drizzle-orm';
 
 import type { ChannelMessageItem } from '../../schemas';
 import { channelMembers, channelMessages, channelThreads } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 import { assertThreadOpen, candidateAgents, deliver, findThread } from './delivery';
 import { ChannelError } from './error';

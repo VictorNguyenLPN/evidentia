@@ -4,7 +4,7 @@ import { unpublishCanvasSite } from '@/business/server/canvasPublish';
 import { CanvasFileModel } from '@/database/models/canvasFile';
 import type { WorkModel } from '@/database/models/work';
 import { CanvasFileRepository } from '@/database/repositories/canvasFile';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type { CanvasStorageService } from './storage';
 

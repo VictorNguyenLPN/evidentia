@@ -1,7 +1,7 @@
 import type { Chat } from 'chat';
 import debug from 'debug';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { MessengerAccountLinkModel } from '@/database/models/messengerAccountLink';
 
 import type { InstallationCredentials } from '../installations/types';

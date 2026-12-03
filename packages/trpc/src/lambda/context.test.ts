@@ -33,7 +33,7 @@ vi.mock('@/auth', () => ({
   },
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn().mockResolvedValue({}),
 }));
 
@@ -66,7 +66,7 @@ vi.mock('@/libs/oidc-provider/jwt', () => ({
   validateOIDCJWT: mockValidateOIDCJWT,
 }));
 
-vi.mock('@/libs/oidc-provider/access-control', () => ({
+vi.mock('@/libs/oidc-provider/accessControl', () => ({
   assertOIDCUserActive: mockAssertOIDCUserActive,
   isOIDCUserInactiveError: mockIsOIDCUserInactiveError,
 }));

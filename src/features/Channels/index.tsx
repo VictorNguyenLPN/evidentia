@@ -23,7 +23,7 @@ import { MemberStatus } from './MemberStatus';
 import { openTopic } from './openTopic';
 import { PortalPanel } from './PortalPanel';
 import { type ReplyTopic, ReplyTopicPanel } from './ReplyTopicPanel';
-import { styles } from './styles';
+import { styles } from './style';
 import { ThreadPageTitle } from './ThreadPageTitle';
 import { THREAD_FLOAT_BREAKPOINT, ThreadFollowers, ThreadPanel } from './ThreadPanel';
 import {
@@ -165,6 +165,7 @@ function EnabledChannelPage() {
                 (membersOpen && (conversationWidth ?? 1000) < MEMBER_FLOAT_BREAKPOINT) ||
                 (!!visibleTopic && (conversationWidth ?? 1000) < THREAD_FLOAT_BREAKPOINT)
               }
+              onOpenTopic={openReplyTopic}
               onOpenThread={(nextThreadId, toggle) => {
                 setTopic(null);
                 // A send that finishes behind an open report (toggle: false) must not close it.
@@ -172,7 +173,6 @@ function EnabledChannelPage() {
                 // Under a report the thread only looks closed, so bring it back, don't toggle it off.
                 panel.openThread(nextThreadId, portalOpen ? false : toggle);
               }}
-              onOpenTopic={openReplyTopic}
               onStartThread={(draft) => {
                 setTopic(null);
                 clearPortalStack();

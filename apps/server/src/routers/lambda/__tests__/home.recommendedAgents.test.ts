@@ -14,7 +14,7 @@ vi.mock('@/server/services/workspacePermission', () => ({
   getWorkspaceScopedPermissionMatches: vi.fn(),
   hasWorkspaceScopedPermission: vi.fn(),
 }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(() => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(() => ({})) }));
 
 const matches = vi.mocked(getWorkspaceScopedPermissionMatches);
 

@@ -2,7 +2,7 @@ import { and, eq, exists, isNotNull, isNull, notExists, sql } from 'drizzle-orm'
 
 import type { ChannelItem } from '../../schemas';
 import { channelMembers, channels, projects, workspaceMembers } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { ChannelError } from './error';

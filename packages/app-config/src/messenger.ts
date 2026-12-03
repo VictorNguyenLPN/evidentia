@@ -2,7 +2,7 @@ import { createEnv } from '@t3-oss/env-nextjs';
 import debug from 'debug';
 import { z } from 'zod';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import {
   type DecryptedSystemBotProvider,
   SystemBotProviderModel,

@@ -4,7 +4,7 @@ import { FileTextIcon, HashIcon, MoreHorizontalIcon } from 'lucide-react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { getPlatformIcon } from '@/features/AgentChannel/const';
+import { getPlatformIcon } from '@/features/AgentChannel/constants';
 import TaskStatusIcon from '@/features/AgentTasks/features/TaskStatusIcon';
 import RunningGlyph from '@/features/Home/components/RunningGlyph';
 import NavItem from '@/features/NavPanel/components/NavItem';

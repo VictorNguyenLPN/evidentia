@@ -10,7 +10,7 @@ import { useBusinessSignin } from '@/business/client/hooks/useBusinessSignin';
 import { useAuthAgreement } from '@/features/AuthShell/AuthAgreement';
 import { useAuthServerConfigStore } from '@/features/AuthShell/AuthServerConfigProvider';
 import { trackLoginOrSignupClicked } from '@/features/User/UserLoginOrSignup/trackLoginOrSignupClicked';
-import { requestPasswordReset, signIn } from '@/libs/better-auth/auth-client';
+import { requestPasswordReset, signIn } from '@/libs/better-auth/authClient';
 import { normalizeProviderId } from '@/libs/better-auth/utils/client';
 import {
   buildOnboardingRedirectUrl,

@@ -5,7 +5,7 @@ import { memo } from 'react';
 
 import { formatCompactSize } from '../memoryFormat';
 import { MAX_HISTORY, type MemorySample } from '../memorySamples';
-import { styles } from './styles';
+import { styles } from './style';
 
 const HEIGHT = 72;
 const WIDTH = 600;

@@ -6,7 +6,7 @@ import { AgentEvalRunModel, AgentEvalRunTopicModel } from '@/database/models/age
 import { ThreadModel } from '@/database/models/thread';
 import { AgentEvalExecutionRepo } from '@/database/repositories/agentEvalExecution';
 import { agentEvalRuns, agentEvalRunTopics, threads, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { evaluateAndFinalizeRun } from '@/server/services/agentEvalRun/aggregate';
 import {
   applyReportResult,
@@ -15,8 +15,8 @@ import {
 import { AgentEvalRunWorkflow } from '@/server/workflows/agentEvalRun';
 
 import { BaseService } from '../common/base.service';
-import { projectRun } from '../helpers/eval-run';
 import type { EvalBatchReport, EvalReport, EvalSetStatus } from '../types/eval.type';
+import { projectRun } from '../utils/eval-run';
 import { EvalResourceService } from './eval-resource.service';
 
 export class EvalLifecycleService extends BaseService {

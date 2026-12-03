@@ -8,7 +8,7 @@ import type { SQL } from 'drizzle-orm';
 import { and, desc, eq, inArray, isNotNull, ne, sql } from 'drizzle-orm';
 
 import { agents, agentShares, channelJobs, channels, topics, users } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 import { channelLastMessages } from './lastMessage';
 import { readChannelView, viewerJobs } from './view';

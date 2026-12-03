@@ -16,7 +16,7 @@ import { useTopicCommentStore } from '@/store/topicComment';
 
 import CommentCard from './CommentCard';
 import Composer from './Composer';
-import { styles } from './styles';
+import { styles } from './style';
 import { resolveTopicCommentThreadState } from './threadState';
 import { useTopicCommentEvents } from './useTopicCommentEvents';
 

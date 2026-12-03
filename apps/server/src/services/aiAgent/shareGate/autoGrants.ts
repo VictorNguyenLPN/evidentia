@@ -6,7 +6,7 @@ import { resolveShareToolGrants } from '@lobechat/const';
 import { type AgentPluginEntry, getActivePluginIds, getOptedInPluginIds } from '@lobechat/types';
 
 import type { AgentShareConfig } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { listShareActivatableExtensionIds } from '@/server/services/agentShare/activatableExtensions';
 import { listShareGrantableSkills } from '@/server/services/agentShare/grantableSkills';
 

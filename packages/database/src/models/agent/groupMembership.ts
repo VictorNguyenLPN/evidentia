@@ -1,7 +1,7 @@
 import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import { agents, chatGroups, chatGroupsAgents } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { resolveGroupMembershipType } from '../../utils/groupMembership';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { type AgentModelContext } from './context';

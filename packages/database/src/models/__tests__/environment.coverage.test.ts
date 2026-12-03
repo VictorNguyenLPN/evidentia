@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { environmentInstances, environments, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { EnvironmentModel } from '../environment';
 import { EnvironmentInstanceModel } from '../environmentInstance';
 

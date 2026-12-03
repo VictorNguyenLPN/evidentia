@@ -13,7 +13,7 @@ const { authorizeCaller, resolveOperation } = vi.hoisted(() => ({
   resolveOperation: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
 vi.mock('@/server/services/heterogeneousAgent/callerToken', async (importOriginal) => ({
   ...(await importOriginal<typeof CallerToken>()),
   authorizeHeteroCallerToken: authorizeCaller,

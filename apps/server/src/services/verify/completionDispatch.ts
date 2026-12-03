@@ -1,7 +1,7 @@
 import debug from 'debug';
 
 import { VerifyRunModel } from '@/database/models/verifyRun';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { deliverWebhook } from '@/server/services/agentRuntime/hooks/httpWebhook';
 import { isQueueAgentRuntimeEnabled } from '@/server/services/queue/impls';
 import { after } from '@/server/utils/scheduleAfterResponse';

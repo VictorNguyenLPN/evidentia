@@ -31,7 +31,7 @@ const main = async () => {
   }
 
   await runCli({
-    repos: [{ baseRef: 'origin/canary', dir: '', pipelines: lobehubPipelines }],
+    repos: [{ baseRef: 'origin/main', dir: '', pipelines: lobehubPipelines }],
     rootDir,
   });
 };

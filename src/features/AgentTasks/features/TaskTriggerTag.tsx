@@ -7,7 +7,7 @@ import {
   formatIntervalLabel,
   formatScheduleDescription,
   formatTimezoneName,
-} from '@/features/AgentTasks/AgentTaskDetail/scheduler/helpers';
+} from '@/features/AgentTasks/AgentTaskDetail/scheduler/utils';
 
 interface TaskTriggerTagProps {
   automationMode?: 'heartbeat' | 'schedule' | null;

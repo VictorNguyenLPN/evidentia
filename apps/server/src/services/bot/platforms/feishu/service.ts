@@ -52,7 +52,7 @@ import { PlatformUnsupportedError } from '@/server/services/toolExecution/server
 
 import type { AttachmentSendResult } from '../attachmentDelivery';
 import { attachmentDeliveryState, warnAttachmentFailures } from '../attachmentDelivery';
-import { MAX_FEISHU_DOCUMENT_CHARS, MAX_FEISHU_HISTORY_LIMIT } from './const';
+import { MAX_FEISHU_DOCUMENT_CHARS, MAX_FEISHU_HISTORY_LIMIT } from './constants';
 import { sendFeishuAttachments } from './sendAttachments';
 
 /**

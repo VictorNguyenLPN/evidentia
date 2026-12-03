@@ -18,7 +18,7 @@ import type {
   TaskCommentItem,
 } from '../../schemas/task';
 import { taskDependencies, tasks } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import type { SoftDeleteOptions } from '../../utils/softDelete';
 import { ProjectModel } from '../project';
 import type { TaskListFilterOptions, TaskListOptions } from '../taskListFilters';

@@ -18,7 +18,7 @@ import { goals } from '../schemas/goal';
 import { goalEdges, goalNodeDecisions, goalNodes } from '../schemas/goalGraph';
 import { tasks, taskTopics } from '../schemas/task';
 import { topics } from '../schemas/topic';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 import { GoalArchivedError, goalSignedOffSql } from './goalArchive';
 

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '../../../core/getTestDB';
 import { documents, files, knowledgeBaseFiles, knowledgeBases } from '../../../schemas/file';
 import { users } from '../../../schemas/user';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { KnowledgeRepo } from '../index';
 
 const userId = 'drive-listing-user';

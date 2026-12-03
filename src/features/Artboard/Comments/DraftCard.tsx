@@ -9,7 +9,7 @@ import { addThread } from '../data/commentActions';
 import { artboardActions } from '../store';
 import type { CommentDraft } from '../store/initialState';
 import Composer from './Composer';
-import { cardStyles } from './styles';
+import { cardStyles } from './style';
 
 const DraftCard = ({ draft }: { draft: CommentDraft }) => {
   const { t } = useTranslation('project');

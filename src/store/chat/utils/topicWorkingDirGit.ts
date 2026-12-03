@@ -2,11 +2,11 @@ import { isDesktop } from '@lobechat/const';
 import type { DeviceGitUpstreamRef, WorkingDirConfig } from '@lobechat/types';
 import { dropStaleAutoCreated } from '@lobechat/types';
 
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
-import { applyTopicDeviceBinding } from '@/helpers/executionTarget';
 import { getAgentStoreState } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { getElectronStoreState } from '@/store/electron';
+import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
+import { applyTopicDeviceBinding } from '@/utils/executionTarget';
 
 export interface TopicGitTransport {
   deviceId?: string;

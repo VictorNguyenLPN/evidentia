@@ -1,7 +1,7 @@
 import { AgentInterventionRepository } from '../../repositories/agentIntervention';
 import { completeResolution } from '../../repositories/agentIntervention/resolution';
 import type { AgentInterventionItem, AgentInterventionResolutionItem } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import type { AgentInterventionContext, AgentInterventionFamily } from './context';
 import * as creation from './creation';
 import * as customExecution from './customExecution';

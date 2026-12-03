@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { listServers } = vi.hoisted(() => ({ listServers: vi.fn() }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => ({}) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => ({}) }));
 vi.mock('@/database/models/rbac', () => ({
   RbacModel: class {
     hasAnyPermission = async () => true;
@@ -19,7 +19,7 @@ vi.mock('../services/mcp-server.service', () => ({
 
 const { default: McpServersRoutes } = await import('./mcp-servers.route');
 const { McpServerSchema } = await import('../types/mcp-server.type');
-const { paginatedListSchema } = await import('../helpers/pagination');
+const { paginatedListSchema } = await import('../utils/pagination');
 
 const server = (i: number) => ({
   createdAt: new Date(2026, 0, i + 1).toISOString(),

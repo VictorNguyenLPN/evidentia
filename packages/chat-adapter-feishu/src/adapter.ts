@@ -18,7 +18,7 @@ import { Message, parseMarkdown } from 'chat';
 import { LarkApiClient } from './api';
 import { decryptLarkEvent } from './crypto';
 import { flattenLarkMessageContent } from './docLinks';
-import { LarkFormatConverter } from './format-converter';
+import { LarkFormatConverter } from './formatConverter';
 import { toFeishuEmojiType } from './reactionEmoji';
 import type {
   LarkAdapterConfig,

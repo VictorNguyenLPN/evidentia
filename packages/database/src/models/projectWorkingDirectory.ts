@@ -14,7 +14,7 @@ import {
   projectWorkingDirectories,
   topics,
 } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 export const normalizeProjectDirectory = (value: string, platform: string | null) => {

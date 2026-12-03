@@ -6,8 +6,8 @@ import {
   TEST_SD35_MODELS,
   TEST_SDXL_MODELS,
 } from '@/server/services/comfyui/__tests__/fixtures/testModels';
-import { mockContext } from '@/server/services/comfyui/__tests__/helpers/mockContext';
 import { setupAllMocks } from '@/server/services/comfyui/__tests__/setup/unifiedMocks';
+import { mockContext } from '@/server/services/comfyui/__tests__/testUtils/mockContext';
 import { buildSimpleSDWorkflow } from '@/server/services/comfyui/workflows/simple-sd';
 
 // Setup basic mocks

@@ -5,8 +5,8 @@ import { z } from 'zod';
 import { ChatGroupModel } from '@/database/models/chatGroup';
 import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
-import { assertAgentUsableBy } from '@/database/utils/agent-access';
+import type { LobeChatDatabase } from '@/database/types';
+import { assertAgentUsableBy } from '@/database/utils/agentAccess';
 
 /**
  * Caller-supplied `context.origin`: the conversation a finished task reports

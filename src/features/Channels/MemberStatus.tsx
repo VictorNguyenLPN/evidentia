@@ -24,7 +24,7 @@ import { canInviteMembers } from './channelAccess';
 import { openInviteMembers } from './CreateChannel';
 import { FailureIndicator } from './FailureIndicator';
 import { MemberList, StatusAvatar, useMemberEntries } from './MemberList';
-import { statusStyles, styles } from './styles';
+import { statusStyles, styles } from './style';
 import { useChannelMenu } from './useChannelMenu';
 
 /** Header avatars before the rest fold into a count; the list shows everyone. */

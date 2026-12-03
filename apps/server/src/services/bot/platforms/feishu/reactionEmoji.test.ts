@@ -1,7 +1,11 @@
 import { supportedFeishuEmojiTypes, toFeishuEmojiType } from '@lobechat/chat-adapter-feishu';
 import { describe, expect, it } from 'vitest';
 
-import { RECEIVED_REACTION_EMOJI, THINKING_REACTION_EMOJI, WORKING_REACTION_EMOJI } from '../const';
+import {
+  RECEIVED_REACTION_EMOJI,
+  THINKING_REACTION_EMOJI,
+  WORKING_REACTION_EMOJI,
+} from '../constants';
 
 describe('toFeishuEmojiType', () => {
   // The bug this module exists for: the bridge fires these three on every run,

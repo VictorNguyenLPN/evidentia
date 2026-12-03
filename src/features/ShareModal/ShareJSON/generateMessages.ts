@@ -2,7 +2,7 @@ import { type UIChatMessage } from '@lobechat/types';
 
 import { LOADING_FLAT } from '@/const/message';
 
-import { type BaseExportOptions } from './type';
+import { type BaseExportOptions } from './types';
 
 interface JSONParams extends BaseExportOptions {
   messages: UIChatMessage[];

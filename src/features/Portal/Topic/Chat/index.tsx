@@ -4,6 +4,7 @@ import { cssVar, Flexbox } from '@lobehub/ui';
 import { memo, Suspense, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import HeterogeneousChatInput from '@/features/AgentChat/Conversation/HeterogeneousChatInput';
 import {
   TopicMigrationPlaceholder,
   useTopicMigrationPending,
@@ -20,7 +21,6 @@ import { useChatFollowUp } from '@/features/Conversation/hooks/useChatFollowUp';
 import { useGatewayReconnect } from '@/hooks/useGatewayReconnect';
 import { useOperationState } from '@/hooks/useOperationState';
 import { useTopicRunEvents } from '@/hooks/useTopicRunEvents';
-import HeterogeneousChatInput from '@/routes/(main)/agent/features/Conversation/HeterogeneousChatInput';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';

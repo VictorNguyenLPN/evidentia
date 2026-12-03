@@ -6,8 +6,8 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ShellBackend, ShellHandle, ShellLaunchCommand, ShellSpawnOptions } from '../backend';
-import { ChildProcessBackend } from '../child-process-backend';
-import { ShellProcessManager } from '../process-manager';
+import { ChildProcessBackend } from '../childProcessBackend';
+import { ShellProcessManager } from '../processManager';
 import { runCommand } from '../runner';
 
 type FakeHandle = EventEmitter & {

@@ -2,17 +2,11 @@ import { and, asc, count, desc, eq, ilike, inArray, isNull } from 'drizzle-orm';
 
 import type { FileItem, SessionItem, TopicItem } from '@/database/schemas';
 import { messages, messagesFiles } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { idGenerator } from '@/database/utils/idGenerator';
 import { FileService as CoreFileService } from '@/server/services/file';
 
 import { BaseService } from '../common/base.service';
-import {
-  projectPublicFile,
-  projectPublicMessage,
-  projectPublicSession,
-  projectPublicTopic,
-} from '../helpers/public-fields';
 import type { ServiceResult } from '../types';
 import type { DeletedResources } from '../types/common.type';
 import { evalPagination as processPaginationConditions } from '../types/eval-resource.type';
@@ -25,6 +19,12 @@ import type {
   MessagesListQuery,
   SearchMessagesByKeywordRequest,
 } from '../types/message.type';
+import {
+  projectPublicFile,
+  projectPublicMessage,
+  projectPublicSession,
+  projectPublicTopic,
+} from '../utils/public-fields';
 import { ChatService } from './chat.service';
 
 /**

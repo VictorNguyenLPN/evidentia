@@ -12,7 +12,7 @@ import {
   verifyEvidence,
   verifyRuns,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AgentOperationModel } from '../agentOperation';
 import { VerifyCheckResultModel } from '../verifyCheckResult';
 import { VerifyEvidenceModel } from '../verifyEvidence';
@@ -287,7 +287,7 @@ describe('VerifyEvidenceModel.listByRun', () => {
 
     const rows = await model.listByRun(verifyRunId);
     expect(rows).toHaveLength(2);
-    expect([...rows.map((r) => r.content)].sort()).toEqual(['first', 'second']);
+    expect(rows.map((r) => r.content).sort()).toEqual(['first', 'second']);
     expect(rows.every((r) => r.checkItemId === 'item-1')).toBe(true);
 
     const otherModel = new VerifyEvidenceModel(serverDB, 'someone-else');

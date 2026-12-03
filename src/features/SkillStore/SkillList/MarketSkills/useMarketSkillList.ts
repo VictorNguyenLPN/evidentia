@@ -4,7 +4,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { useDiscoverStore } from '@/store/discover';
 import { normalizeSkillListParams } from '@/store/discover/slices/skill/action';
 import { skillListQueryKey } from '@/store/discover/slices/skill/projection';
-import { globalHelpers } from '@/store/global/helpers';
+import { globalHelpers } from '@/store/global/utils';
 import { type DiscoverSkillItem, type SkillQueryParams, SkillSorts } from '@/types/discover';
 
 // All store tabs stay mounted. Deduplicate reopening the modal to avoid rate limits.

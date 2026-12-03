@@ -5,7 +5,7 @@ import type { ChatStreamCallbacks } from '../../../types';
 import { AgentRuntimeErrorType } from '../../../types/error';
 import { serializeScopedSignature } from '../../../utils/signatureScope';
 import { nanoid } from '../../../utils/uuid';
-import { convertGoogleAIUsage } from '../../usageConverters/google-ai';
+import { convertGoogleAIUsage } from '../../usageConverters/googleAi';
 import {
   createEventCallbacksTransformer,
   createModelEventTransformer,
@@ -19,7 +19,7 @@ import type {
   StreamToolCallChunkData,
 } from '../protocol';
 import { createTokenSpeedCalculator, generateToolCallId } from '../protocol';
-import { GOOGLE_AI_BLOCK_REASON } from './const';
+import { GOOGLE_AI_BLOCK_REASON } from './constants';
 
 export const LOBE_ERROR_KEY = '__lobe_error';
 

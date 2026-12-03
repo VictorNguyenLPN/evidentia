@@ -26,6 +26,7 @@ import { findNewComponentTestAdvisories } from './advisories';
 import { runAlint } from './alint';
 import { collectAutofixDiffs, snapshot, writeFullDiff } from './autofix';
 import { collectFromGit, normalizeArgs } from './collect';
+import { checkConventions } from './conventions';
 import { assertCheckRoot } from './delegate';
 import { run } from './exec';
 import { checkFileSizes } from './fileSize';
@@ -165,7 +166,10 @@ export const runCli = async (config: CheckConfig) => {
     tests = await runTestGroups(testFiles);
   }
 
-  const sizeFindings = await checkFileSizes(files);
+  const [sizeFindings, conventionErrors] = await Promise.all([
+    checkFileSizes(files),
+    checkConventions(files),
+  ]);
   const advisories = [
     ...(await findNewComponentTestAdvisories([...new Set([...files, ...testFiles])])),
     ...sizeFindings.advisories,
@@ -181,6 +185,7 @@ export const runCli = async (config: CheckConfig) => {
   const fullDiffPath = diffs.length > 0 ? await writeFullDiff(diffs) : null;
   const { failed } = printReport({
     advisories,
+    conventionErrors,
     diffs,
     fatal,
     fileCount: files.length,

@@ -1,7 +1,7 @@
 import { and, eq, isNull } from 'drizzle-orm';
 
 import { channelMembers, channels } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import type { ChannelAddAgentInput } from './agent';
 import { addAgentMember } from './agent';
 import { ChannelError } from './error';

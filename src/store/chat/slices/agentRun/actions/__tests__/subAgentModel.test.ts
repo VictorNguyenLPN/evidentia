@@ -15,7 +15,7 @@ import {
   createMockMessage,
   TEST_IDS,
 } from './fixtures';
-import { resetTestEnvironment } from './helpers';
+import { resetTestEnvironment } from './utils';
 
 /**
  * The model a `callSubAgent` sub-agent runs on is resolved at the *spawn site*

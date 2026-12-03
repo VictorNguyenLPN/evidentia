@@ -13,7 +13,7 @@ import { channelActions } from '@/store/channel';
 import { ChannelStatus } from './ChannelStatus';
 import { channelJobStatus, channelJobTone, isChannelJobActive } from './jobStatus';
 import { memberAvatar, memberName } from './memberName';
-import { statusStyles, styles } from './styles';
+import { statusStyles, styles } from './style';
 import { useOpenReplyAgent } from './useOpenReplyAgent';
 
 /** Failure categories with their own text; a shared Agent's visitor learns why only from these. */

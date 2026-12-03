@@ -2,7 +2,7 @@ import type { AgentState } from '@lobechat/agent-runtime';
 import debug from 'debug';
 import type { Context } from 'hono';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { AgentRuntimeCoordinator } from '@/server/modules/AgentRuntime';
 import { AiAgentService } from '@/server/services/aiAgent';
 

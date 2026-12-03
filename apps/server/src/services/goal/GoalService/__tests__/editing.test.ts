@@ -7,7 +7,7 @@ import { GoalModel } from '@/database/models/goal';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { agents, goalNodes, goals, taskTopics, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { TaskService } from '../../../task';
 import { registerGoalServiceTestCleanup } from '../../testUtils';

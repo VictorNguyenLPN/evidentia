@@ -5,7 +5,7 @@ import {
   legacyOffsetQueryShape,
   legacyPageQueryShape,
   resolvePagination,
-} from '../helpers/pagination';
+} from '../utils/pagination';
 
 export const EvalIdSchema = z.string().min(1).max(128);
 export const EvalResourceIdSchema = z.object({ id: EvalIdSchema });

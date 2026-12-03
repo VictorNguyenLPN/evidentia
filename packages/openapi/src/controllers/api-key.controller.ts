@@ -1,10 +1,10 @@
 import type { Context } from 'hono';
 
 import { BaseController } from '../common/base.controller';
-import type { LegacyArrayListQuery } from '../helpers/legacy-array-list';
-import { pageLoadedList } from '../helpers/legacy-array-list';
 import { ApiKeyService } from '../services/api-key.service';
 import type { CreateApiKeyRequest, UpdateApiKeyRequest } from '../types/api-key.type';
+import type { LegacyArrayListQuery } from '../utils/legacy-array-list';
+import { pageLoadedList } from '../utils/legacy-array-list';
 
 export class ApiKeyController extends BaseController {
   private async getService(c: Context) {

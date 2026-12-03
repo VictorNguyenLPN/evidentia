@@ -3,7 +3,7 @@ import type { AgentMailAddress, AgentMailAttachment } from '@lobechat/types';
 import { afterEach, beforeAll, beforeEach, vi } from 'vitest';
 
 import { agentAccounts, agentInboxMessages, agents, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AgentAccountService } from '@/server/services/agentIdentity';
 import { AgentInboxService } from '@/server/services/agentIdentity/inbox';
 import { AgentAccountProviderRegistry } from '@/server/services/agentIdentity/registry';

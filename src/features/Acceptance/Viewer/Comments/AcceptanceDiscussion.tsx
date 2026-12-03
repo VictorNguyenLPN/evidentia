@@ -34,7 +34,7 @@ import type { DiscussionEntry } from './discussionTimeline';
 import { buildDiscussionTimeline } from './discussionTimeline';
 import { useAcceptanceComments } from './hooks';
 import RoundSection from './RoundSection';
-import { styles } from './styles';
+import { styles } from './style';
 import TimelineEvent from './TimelineEvent';
 
 /** Enough room to start writing without the box dominating the column. */

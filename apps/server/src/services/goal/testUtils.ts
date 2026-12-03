@@ -20,7 +20,7 @@ import {
   topics,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { mockSkillStorage } from '../userSkill/testUtils';
 import type { GoalService } from './index';

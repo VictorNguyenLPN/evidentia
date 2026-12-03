@@ -5,15 +5,14 @@ import { memo } from 'react';
 
 import AsyncBoundary from '@/components/AsyncBoundary';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
+import List from '@/features/Community/List/Model/List';
+import Pagination from '@/features/Community/List/Pagination';
+import ModelEmpty from '@/features/Community/ModelEmpty';
 import { useQuery } from '@/hooks/useQuery';
 import { useDiscoverStore } from '@/store/discover';
 import { modelSelectors } from '@/store/discover/selectors';
 import { type ModelQueryParams } from '@/types/discover';
 import { DiscoverTab } from '@/types/discover';
-
-import ModelEmpty from '../../features/ModelEmpty';
-import Pagination from '../features/Pagination';
-import List from './features/List';
 
 const ModelPage = memo<{ mobile?: boolean }>(() => {
   const { q, page, category, sort, order } = useQuery() as ModelQueryParams;

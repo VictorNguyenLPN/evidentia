@@ -21,7 +21,7 @@ import {
   resolveDockOverview,
   shouldAutoDismiss,
 } from './presentation';
-import type { DockTask } from './type';
+import type { DockTask } from './types';
 import { useDockTasks } from './useDockTasks';
 
 /** How long a resultless success stays readable before it clears itself. */

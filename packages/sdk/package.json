@@ -11,7 +11,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "generate": "bun scripts/generate-sdk.ts",
+    "generate": "bun scripts/generateSdk.ts",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage --silent='passed-only'"
   },

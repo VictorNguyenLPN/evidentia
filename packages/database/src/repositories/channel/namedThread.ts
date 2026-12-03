@@ -1,4 +1,4 @@
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import type { ChannelContacts } from './contacts';
 import { sendMessage } from './send';
 import type { ChannelAccess } from './types';

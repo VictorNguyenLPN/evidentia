@@ -1,4 +1,4 @@
-import { isDesktop } from './const';
+import { isDesktop } from './constants';
 
 const runInClientSection = `
 <run_in_client>

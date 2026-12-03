@@ -20,7 +20,7 @@ const mockBetterAuthClient = vi.hoisted(() => ({
   signOut: vi.fn().mockResolvedValue({}),
 }));
 
-vi.mock('@/libs/better-auth/auth-client', () => mockBetterAuthClient);
+vi.mock('@/libs/better-auth/authClient', () => mockBetterAuthClient);
 
 beforeEach(() => {
   localStorage.clear();

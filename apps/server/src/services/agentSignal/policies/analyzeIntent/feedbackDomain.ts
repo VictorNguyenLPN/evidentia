@@ -1,6 +1,6 @@
 import type { RuntimeProcessorResult } from '@lobechat/agent-signal';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { classifyDomain, transitionToSignals } from '../../processors';
 import { defineSignalHandler } from '../../runtime/middleware';

@@ -8,7 +8,7 @@ import {
   signalDecisions,
   topics,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 
 /** `topics.trigger` of a topic an external bot platform (Discord, Slack, …) started. */

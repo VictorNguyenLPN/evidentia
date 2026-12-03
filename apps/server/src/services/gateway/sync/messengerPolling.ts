@@ -4,7 +4,7 @@
 import debug from 'debug';
 import pMap from 'p-map';
 
-import type { getServerDB } from '@/database/core/db-adaptor';
+import type { getServerDB } from '@/database/core/dbAdaptor';
 import {
   type DecryptedMessengerAccountLink,
   MessengerAccountLinkModel,

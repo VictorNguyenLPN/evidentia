@@ -5,7 +5,7 @@ import MemorySkeleton from '@/components/Skeleton/Memory';
 import { activityListLoader } from '@/spa/router/activityListLoader';
 import { memoryRulesLoader } from '@/spa/router/expertiseLoaders';
 import { identitiesListLoader } from '@/spa/router/identitiesListLoader';
-import { LegacyMemoryRedirect } from '@/spa/router/legacyPathRedirect';
+import { LegacyMemoryRedirect } from '@/spa/router/LegacyPathRedirect';
 import { preferenceListLoader } from '@/spa/router/preferenceListLoader';
 import { routeMeta } from '@/spa/router/routeMeta';
 import { dynamicElement } from '@/utils/router';

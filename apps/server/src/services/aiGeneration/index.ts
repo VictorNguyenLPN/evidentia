@@ -10,7 +10,7 @@ import type {
 } from '@lobechat/model-runtime';
 import type { ModelUsage, OpenAIChatMessage, RequestTrigger } from '@lobechat/types';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 

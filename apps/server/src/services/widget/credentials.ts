@@ -3,7 +3,7 @@ import { needsConnectorReauthorization, type WidgetEnvRequirement } from '@lobec
 import { ConnectorModel, type DecryptedConnector } from '@/database/models/connector';
 import type { DecryptedConnectorLink } from '@/database/models/connectorLink';
 import type { ConnectorCredentials } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import {
   loadConnectorLinksMap,

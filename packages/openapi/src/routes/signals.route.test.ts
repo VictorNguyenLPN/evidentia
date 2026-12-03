@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 // the gates the route itself declares, so both are stubbed. The permission
 // middleware is deliberately NOT stubbed: the API-key scope narrowing inside it
 // is exactly what these cases exercise.
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn() }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn() }));
 vi.mock('@/database/models/rbac', () => ({
   RbacModel: class {
     hasAnyPermission = async () => true;

@@ -1,7 +1,7 @@
 import type { TaskItem } from '@lobechat/types';
 
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 export type SubtaskRunnableStatus = 'backlog' | 'paused' | 'failed';
 

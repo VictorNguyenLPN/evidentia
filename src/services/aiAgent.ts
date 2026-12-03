@@ -18,9 +18,9 @@ import type {
   UserInterventionConfig,
 } from '@lobechat/types';
 
-import { canUseGatewayProtocolV2 } from '@/helpers/gatewayProtocol';
 import { createWorkspaceLambdaClient, lambdaClient } from '@/libs/trpc/client';
 import { buildLlmExecutorDeclaration } from '@/services/llmRelay';
+import { canUseGatewayProtocolV2 } from '@/utils/gatewayProtocol';
 
 import { workTypeOptIn } from './workTypeOptIn';
 

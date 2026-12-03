@@ -2,7 +2,7 @@
 import type { UIChatMessage } from '@lobechat/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(() => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(() => ({})) }));
 vi.mock('@/business/server/trpc-middlewares/workspaceAuth', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   cloudWorkspaceAuth: (opts: any) => opts.next({ ctx: opts.ctx }),

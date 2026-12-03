@@ -2,7 +2,7 @@ import { and, asc, eq, isNull, lt, or, sql } from 'drizzle-orm';
 
 import type { NewProjectMember, NewProjectSite, ProjectMemberItem } from '../schemas';
 import { projectMembers, projects, projectSites, workspaceMembers } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { WorkspaceMemberModel } from './workspaceMember';
 
 export type CreateProjectSiteInput = Pick<

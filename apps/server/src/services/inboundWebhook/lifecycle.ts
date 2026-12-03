@@ -1,6 +1,6 @@
 import type { InboundWebhookQuery, InboundWebhookView } from '@/database/models/inboundWebhook';
 import { InboundWebhookModel } from '@/database/models/inboundWebhook';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 

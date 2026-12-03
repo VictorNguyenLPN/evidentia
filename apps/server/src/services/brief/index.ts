@@ -4,7 +4,7 @@ import { AgentModel } from '@/database/models/agent';
 import { BriefModel } from '@/database/models/brief';
 import { TaskModel } from '@/database/models/task';
 import type { BriefItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { getLLMGenerationTracingService } from '@/server/services/llmGenerationTracing';
 import { TaskRunnerService } from '@/server/services/taskRunner';
 

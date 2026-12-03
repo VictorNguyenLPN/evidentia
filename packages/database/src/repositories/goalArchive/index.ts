@@ -5,7 +5,7 @@ import { GoalArchiveModel } from '../../models/goalArchive';
 import { TaskArchiveModel } from '../../models/taskArchive';
 import { goals } from '../../schemas/goal';
 import { goalNodes } from '../../schemas/goalGraph';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /**
  * A goal and the Tasks its graph dispatched are put away and brought back

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { messagePlugins, messages, messageTTS, topics, users } from '../../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../../type';
+import type { LobeChatDatabase, Transaction } from '../../../types';
 import { MessageModel } from '../../message';
 import { materializeChatAudioItem } from '../../message/attachments';
 import { MessageBranchSnapshots } from '../../message/branchSnapshots';

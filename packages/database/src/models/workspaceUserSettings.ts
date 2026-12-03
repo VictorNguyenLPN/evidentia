@@ -13,7 +13,7 @@ import { and, eq, isNull } from 'drizzle-orm';
 
 import { MAX_PINNED_ORDER_ITEMS } from '../repositories/home/pinnedOrder';
 import { workspaceMembers, workspaceUserSettings } from '../schemas/workspace';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 /**
  * `patch` merged on top of `current`. Top-level keys replace; per-agent and

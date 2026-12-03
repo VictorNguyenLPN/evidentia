@@ -12,7 +12,7 @@ import {
   topics,
   userConnectors,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { normalizeInboxAgentMeta } from '@/database/utils/inboxAgent';
 import { notTrashed } from '@/database/utils/softDelete';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';

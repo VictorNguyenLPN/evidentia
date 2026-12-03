@@ -18,7 +18,7 @@ import { useAgentStore } from '@/store/agent';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
 
-import { styles } from './styles';
+import { styles } from './style';
 import { THREAD_FLOAT_BREAKPOINT } from './ThreadPanel';
 
 /** The Agent topic a channel reply was produced in. */

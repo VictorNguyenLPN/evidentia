@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 
 import { AttachmentThumbs } from '../Evidence/attachments';
-import { styles } from './styles';
+import { styles } from './style';
 
 /** The persisted words and exhibits, without a composer or mutation controls. */
 const CommentContent = ({ comment }: { comment: AcceptanceCommentItem }) => {

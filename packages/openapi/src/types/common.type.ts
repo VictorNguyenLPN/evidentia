@@ -1,7 +1,7 @@
 // Import zod for common schemas
 import { z } from 'zod';
 
-import { CursorPaginationQuerySchema, legacyPageQueryShape } from '../helpers/pagination';
+import { CursorPaginationQuerySchema, legacyPageQueryShape } from '../utils/pagination';
 
 // ==================== Common Pagination Query Parameters ====================
 

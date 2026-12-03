@@ -19,7 +19,7 @@ import { isMobileSurface } from '@/utils/mobileSurface';
 
 import CatalogSection from '../Catalog/CatalogSection';
 import DiscoverCatalogHeader from '../Catalog/DiscoverCatalogHeader';
-import { catalogStyles } from '../Catalog/styles';
+import { catalogStyles } from '../Catalog/style';
 import { useCatalogDetailNavigate } from '../Catalog/useCatalogDetailNavigate';
 import { MARKETPLACE_APPS_PATH } from '../paths';
 import AppRow from './AppRow';

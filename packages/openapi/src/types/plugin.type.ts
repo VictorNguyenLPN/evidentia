@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { pageInfoShape, totalShape } from '../helpers/pagination';
+import { pageInfoShape, totalShape } from '../utils/pagination';
 import { dateTimeSchema } from './common.type';
 
 // ==================== Response Schemas ====================

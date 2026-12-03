@@ -46,7 +46,7 @@ import {
   channelMentionInvites,
 } from './mentions';
 import { createChannelSendRequest } from './sendRequest';
-import { styles } from './styles';
+import { styles } from './style';
 import { type AttachmentLimits, useAttachments } from './useAttachments';
 import { useComposerDraft } from './useComposerDraft';
 import { useMentionInvites } from './useMentionInvites';

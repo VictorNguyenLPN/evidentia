@@ -7,7 +7,7 @@ import {
   agentInterventions,
   agentOperations,
 } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { AGENT_INTERVENTION_SOURCE_TRANSITION_MISMATCH, UUID_PATTERN } from './constants';
 import { type AgentInterventionContext, resolutionOwnership } from './context';
 import type { AgentInterventionBatchMutationResult } from './types';

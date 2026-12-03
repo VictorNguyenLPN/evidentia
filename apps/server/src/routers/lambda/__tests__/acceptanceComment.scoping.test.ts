@@ -18,7 +18,7 @@ import { acceptanceCommentRouter } from '../acceptanceComment';
 import { cleanupTestUser, createTestAgent, createTestUser } from './integration/setup';
 
 let testDB: LobeChatDatabase;
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(() => testDB),
 }));
 

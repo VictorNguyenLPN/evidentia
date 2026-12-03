@@ -2,7 +2,7 @@ import { Button, createModal, ModalFooter, Text, useModalContext } from '@lobehu
 import { lazy, memo, type ReactNode, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { EditorBridge } from './type';
+import type { EditorBridge } from './types';
 import { useEditorBridgeReady } from './useEditorBridgeReady';
 
 // The editor package is heavy and this module is imported statically by hot
@@ -31,7 +31,8 @@ const EditorModalFooter = memo<EditorModalFooterProps>((props) => {
 
     setConfirmLoading(true);
     try {
-      const finalValue = (editor.getDocument('markdown', { format: false }) as unknown as string) || '';
+      const finalValue =
+        (editor.getDocument('markdown', { format: false }) as unknown as string) || '';
       const editorData = editor.getDocument('json');
       await onConfirm?.(finalValue, editorData);
       close();

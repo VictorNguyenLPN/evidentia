@@ -2,7 +2,7 @@ import type { EvalCaseEnvironment } from '@lobechat/types';
 import debug from 'debug';
 
 import { AgentEvalRunTopicModel } from '@/database/models/agentEval';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { workflowClient } from '@/libs/qstash';
 
 const log = debug('lobe-server:workflows:agent-eval-run');

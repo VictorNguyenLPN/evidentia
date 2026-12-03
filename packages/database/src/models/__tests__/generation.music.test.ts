@@ -13,7 +13,7 @@ import {
   generationTopics,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import type { GenerationModel as GenerationModelType } from '../generation';
 
 const serverDB: LobeChatDatabase = await getTestDB();

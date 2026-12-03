@@ -11,7 +11,7 @@ import {
   userMemoriesOperations,
   users,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { deriveContextStatus, UserMemoryConsolidationModel } from '../consolidation';
 import { UserMemoryContextModel } from '../context';
 

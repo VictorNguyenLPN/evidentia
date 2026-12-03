@@ -4,7 +4,7 @@ import { inArray } from 'drizzle-orm';
 import type { FtsSearchCandidateSource } from '../../repositories/ftsSearch';
 import { MessageApprovalRepo } from '../../repositories/messageApproval';
 import { messages } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { MessageAnalyticsQueries } from './analytics';
 import { MessageAnnotationMutations } from './annotation';
 import { MessageBackgroundSubAgentQueries } from './backgroundSubAgent';

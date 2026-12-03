@@ -9,7 +9,7 @@ import { Check, SquareChevronRight, X } from 'lucide-react';
 import { type ComponentType, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { inspectorTextStyles, shinyTextStyles } from '../../styles';
+import { inspectorTextStyles, shinyTextStyles } from '../../style';
 import { getRunCommandDisplayCommand } from '../../utils/runCommand';
 
 const styles = stylex.create({

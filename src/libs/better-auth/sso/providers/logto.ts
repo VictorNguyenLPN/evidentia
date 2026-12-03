@@ -1,7 +1,7 @@
 import { authEnv } from '@/envs/auth';
 
-import { buildOidcConfig, getStringClaim } from '../helpers';
 import { type GenericProviderDefinition } from '../types';
+import { buildOidcConfig, getStringClaim } from '../utils';
 
 const provider: GenericProviderDefinition<{
   AUTH_LOGTO_ID: string;

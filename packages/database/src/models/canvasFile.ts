@@ -2,7 +2,7 @@ import { FileSource } from '@lobechat/types';
 import { and, count, desc, eq, inArray, isNotNull, max, sql, sum } from 'drizzle-orm';
 
 import { files } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 export interface CanvasBlobRecord {

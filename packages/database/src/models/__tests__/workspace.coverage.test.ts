@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { agentHistoryJobs, users, workspaceMembers, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AGENT_TRANSFER_PENDING_OWNER_DELETE } from '../agentTransferJob';
 import {
   getWorkspaceApiKeyMemberCreation,

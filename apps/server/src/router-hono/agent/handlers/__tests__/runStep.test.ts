@@ -86,7 +86,7 @@ vi.mock('@/server/services/agentRuntime', () => ({
   scheduleOpportunisticVerifySweep: mockScheduleOpportunisticVerifySweep,
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: mockGetServerDB,
 }));
 

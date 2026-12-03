@@ -13,7 +13,7 @@ import { TempFileManager } from '@/server/utils/tempFileManager';
 import { isDev } from '@/utils/env';
 
 import { createFileServiceModule } from './impls';
-import type { FileServiceImpl, PreSignedUpload } from './impls/type';
+import type { FileServiceImpl, PreSignedUpload } from './impls/types';
 
 export const getFileProxyUrl = (fileId: string): string => `${appEnv.APP_URL}/f/${fileId}`;
 

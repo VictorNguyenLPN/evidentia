@@ -2,7 +2,7 @@ import type { SQLWrapper } from 'drizzle-orm';
 import { asc, inArray } from 'drizzle-orm';
 
 import { channelMessageFiles, files } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 
 /**
  * Records a new message's attachments in the order the sender gave them. Performs no access

@@ -8,7 +8,7 @@ import {
   makeUserIdField,
   processingMessageField,
   watchKeywordsField,
-} from '../const';
+} from '../constants';
 import { deviceAccessFields } from '../deviceAccess';
 import { replyStyleFields } from '../replyStyle';
 import type { FieldSchema } from '../types';
@@ -16,7 +16,7 @@ import {
   DEFAULT_DINGTALK_CONNECTION_MODE,
   DINGTALK_CHAR_LIMIT,
   DINGTALK_IDENTIFIER_PATTERN,
-} from './const';
+} from './constants';
 
 /**
  * DingTalk internal-app robot.

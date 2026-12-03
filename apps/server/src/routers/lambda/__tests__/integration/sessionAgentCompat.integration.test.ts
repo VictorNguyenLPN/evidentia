@@ -32,7 +32,7 @@ vi.hoisted(() => vi.stubEnv('FTS_SEARCH_PROVIDER', 'pg_like'));
 afterAll(() => vi.unstubAllEnvs());
 
 let db: LobeChatDatabase;
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(() => db) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(() => db) }));
 vi.mock('@/server/utils/scheduleAfterResponse', () => ({
   after: vi.fn(),
   afterUnscoped: vi.fn(),

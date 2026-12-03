@@ -33,7 +33,7 @@ import ChatList from '@/features/Conversation/ChatList';
 import { ConversationProvider } from '@/features/Conversation/ConversationProvider';
 import { TaskCardScopeProvider } from '@/features/Conversation/Markdown/plugins/Task';
 import MessageItem from '@/features/Conversation/Messages';
-import { PortalContent } from '@/features/Portal/router';
+import { PortalContent } from '@/features/Portal/PortalContent';
 import { useShareModal } from '@/features/ShareModal';
 import { LazySharePopover as SharePopover } from '@/features/SharePopover/lazy';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';

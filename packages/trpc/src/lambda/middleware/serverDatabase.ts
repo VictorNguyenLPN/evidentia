@@ -1,4 +1,4 @@
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 
 import { trpc } from '../init';
 

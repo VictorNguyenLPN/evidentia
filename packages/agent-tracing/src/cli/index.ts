@@ -2,13 +2,13 @@
 
 import { Command } from 'commander';
 
-import { registerCtxLintCommand } from './ctx-lint';
-import { registerCtxMapCommand } from './ctx-map';
+import { registerCtxLintCommand } from './ctxLint';
+import { registerCtxMapCommand } from './ctxMap';
 import { registerInspectCommand } from './inspect';
 import { registerListCommand } from './list';
 import { registerPartialCommand } from './partial';
 import { registerReplayCommand } from './replay';
-import { registerToolQualityCommand } from './tool-quality';
+import { registerToolQualityCommand } from './toolQuality';
 
 const program = new Command();
 

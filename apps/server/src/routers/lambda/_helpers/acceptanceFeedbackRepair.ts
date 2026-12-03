@@ -14,7 +14,7 @@ import { TaskModel } from '@/database/models/task';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import { agents, topics } from '@/database/schemas';
 import type { AcceptanceItem } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { notifyAcceptance } from '@/server/services/acceptanceReview/events';
 import {
   findProjectReviewScope,

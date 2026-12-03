@@ -3,7 +3,8 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import MarkdownRender from '../features/MakedownRender';
+import MarkdownRender from '@/features/Community/Detail/MakedownRender';
+
 import Header from './Header';
 
 vi.mock('@/features/NavHeader', () => ({
@@ -19,11 +20,11 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
   useWorkspaceAwareNavigate: () => vi.fn(),
 }));
 
-vi.mock('@/routes/(main)/community/features/Search', () => ({
+vi.mock('@/features/Community/Search', () => ({
   default: () => <div data-testid="community-search" />,
 }));
 
-vi.mock('@/routes/(main)/community/features/UserAvatar', () => ({
+vi.mock('@/features/Community/UserAvatar', () => ({
   default: ({ avatarOverride }: { avatarOverride?: string | null }) => (
     <div data-avatar={avatarOverride ?? ''} data-testid="community-user-avatar" />
   ),

@@ -24,10 +24,10 @@ import { formatUsageStats } from '../utils';
 import { TELEGRAM_API_BASE, TelegramApi } from './api';
 import { createLobeTelegramAdapter } from './guestAdapter';
 import { deliverGuestCreate, deliverGuestEdit } from './guestOutbound';
-import { extractBotId, resolveTelegramSecretToken, setTelegramWebhook } from './helpers';
 import { markdownToTelegramHTML } from './markdownToHTML';
 import { sendTelegramAttachments } from './sendAttachments';
 import { isGuestTelegramThreadId, parseTelegramThreadId } from './threadId';
+import { extractBotId, resolveTelegramSecretToken, setTelegramWebhook } from './utils';
 
 const log = debug('bot-platform:telegram:bot');
 

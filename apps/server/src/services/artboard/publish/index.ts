@@ -9,7 +9,7 @@ import {
 } from '@/business/server/canvasPublish';
 import { WorkModel } from '@/database/models/work';
 import type { ArtboardWork } from '@/database/models/work/artboard';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { FileService } from '@/server/services/file';
 
 import { ARTBOARD_TOOL_IDENTIFIER, ArtboardService, describeArtboard } from '..';

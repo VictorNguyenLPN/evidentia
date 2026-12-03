@@ -11,7 +11,7 @@ import debug from 'debug';
 import { TopicTrigger } from '@/const/topic';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { RunChannelPostResult } from '@/server/services/inboundWebhook/channelDelivery';
 import {
   assertChannelDelivery,

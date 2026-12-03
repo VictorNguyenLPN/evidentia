@@ -3,7 +3,7 @@
  */
 import debug from 'debug';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { gatewayEnv } from '@/envs/gateway';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { messengerPlatformRegistry } from '@/server/services/messenger/platforms';

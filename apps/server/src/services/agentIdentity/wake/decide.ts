@@ -5,7 +5,7 @@ import type { AgentAccountView } from '@/database/models/agentAccount';
 import type { AgentInboxEntry } from '@/database/models/agentInbox';
 import { AgentMailModel } from '@/database/models/agentMail';
 import { SignalDecisionModel } from '@/database/models/signalDecision';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { aggregateWakeVerdicts } from '@/server/services/conversationWake/aggregator';
 import { toWakeVerdicts } from '@/server/services/conversationWake/initiation';
 import type { WakeDecision, WakeStateSnapshot } from '@/server/services/conversationWake/types';

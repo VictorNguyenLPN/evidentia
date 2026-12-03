@@ -20,7 +20,7 @@ import {
   userSettings,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { DATA_EXPORT_CONFIG, DataExporterRepos } from './index';
 
 let db: LobeChatDatabase;

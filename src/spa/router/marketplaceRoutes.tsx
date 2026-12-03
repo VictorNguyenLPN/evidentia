@@ -30,7 +30,7 @@ import {
   LegacyCommunityRedirect,
   LegacyIntegrationRedirect,
   LegacyPathRedirect,
-} from '@/spa/router/legacyPathRedirect';
+} from '@/spa/router/LegacyPathRedirect';
 import { routeMeta } from '@/spa/router/routeMeta';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { dynamicElement, ErrorBoundary } from '@/utils/router';

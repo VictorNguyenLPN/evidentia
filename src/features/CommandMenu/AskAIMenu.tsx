@@ -16,7 +16,7 @@ import { homeAgentListSelectors } from '@/store/home/selectors';
 
 import { useCommandMenuContext } from './CommandMenuContext';
 import { CommandItem } from './components';
-import { styles } from './styles';
+import { styles } from './style';
 import { useCommandMenu } from './useCommandMenu';
 
 const AskAIMenu = memo(() => {

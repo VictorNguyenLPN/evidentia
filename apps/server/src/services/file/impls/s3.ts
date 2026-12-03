@@ -8,7 +8,7 @@ import { getRedisConfig } from '@/envs/redis';
 import { initializeRedis, isRedisEnabled } from '@/server/modules/Redis';
 import { FileS3 } from '@/server/modules/S3';
 
-import type { FileServiceImpl, PreSignedUpload } from './type';
+import type { FileServiceImpl, PreSignedUpload } from './types';
 
 const log = debug('lobe-file:s3');
 

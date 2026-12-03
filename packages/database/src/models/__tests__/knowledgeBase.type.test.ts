@@ -12,7 +12,7 @@ import {
   projects,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AgentModel } from '../agent';
 import { KnowledgeBaseModel } from '../knowledgeBase';
 import { ProjectModel } from '../project';

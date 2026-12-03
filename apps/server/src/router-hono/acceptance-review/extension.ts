@@ -4,7 +4,7 @@ import type { PgColumn } from 'drizzle-orm/pg-core';
 import type { Context, MiddlewareHandler } from 'hono';
 import { z } from 'zod';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import {
   acceptances,
   projects,
@@ -13,7 +13,7 @@ import {
   workspaceMembers,
   workspaces,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { signAcceptanceReviewToken, verifyAcceptanceExtensionJWT } from '@/libs/oidc-provider/jwt';
 import { resolveReviewAccess } from '@/server/services/acceptanceReview/access';
 import { latestPreviewOrigin } from '@/server/services/acceptanceReview/previewOrigin';

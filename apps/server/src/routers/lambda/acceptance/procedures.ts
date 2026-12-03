@@ -8,7 +8,7 @@ import {
 import { AcceptanceCommentModel } from '@/database/models/acceptanceComment';
 import type { AcceptanceItem } from '@/database/schemas/verify';
 import { acceptances } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { isUuid } from '@/database/utils/uuid';
 import { publicProcedure } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';

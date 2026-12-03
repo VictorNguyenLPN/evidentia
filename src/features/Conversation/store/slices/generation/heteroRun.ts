@@ -11,17 +11,6 @@ import { toast } from '@lobehub/ui';
 import { t } from 'i18next';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import {
-  ensureAgentManagementAccess,
-  getRuntimeCanManageAgent,
-} from '@/helpers/agentManagementAccess';
-import { resolveAgentWorkingDirectory } from '@/helpers/agentWorkingDirectory';
-import {
-  applyTopicDeviceBinding,
-  getTopicBoundDeviceId,
-  resolveWorkspaceScoped,
-} from '@/helpers/executionTarget';
-import { globalAgentContextManager } from '@/helpers/GlobalAgentContextManager';
 import { messageService } from '@/services/message';
 import { getAgentStoreState } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors } from '@/store/agent/selectors';
@@ -35,6 +24,17 @@ import { resolveTopicHeteroPin } from '@/store/chat/slices/topic/selectors';
 import { getElectronStoreState } from '@/store/electron';
 import { getUserStoreState } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
+import {
+  ensureAgentManagementAccess,
+  getRuntimeCanManageAgent,
+} from '@/utils/agentManagementAccess';
+import { resolveAgentWorkingDirectory } from '@/utils/agentWorkingDirectory';
+import {
+  applyTopicDeviceBinding,
+  getTopicBoundDeviceId,
+  resolveWorkspaceScoped,
+} from '@/utils/executionTarget';
+import { globalAgentContextManager } from '@/utils/GlobalAgentContextManager';
 
 /**
  * Hetero (Claude Code / Codex) run helpers shared by the generation actions,

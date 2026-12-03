@@ -14,7 +14,7 @@ import {
   users,
   workspaces,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { DOCUMENT_TRANSFER_FOREIGN_ROWS, DocumentModel } from '../document';
 import { DocumentHistoryModel } from '../documentHistory';
 

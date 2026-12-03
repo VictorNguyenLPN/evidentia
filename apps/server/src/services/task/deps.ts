@@ -1,7 +1,7 @@
 import type { AgentModel } from '@/database/models/agent';
 import type { TaskModel } from '@/database/models/task';
 import type { TaskTopicModel } from '@/database/models/taskTopic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * What the `TaskService` sub-domain modules read from the service.

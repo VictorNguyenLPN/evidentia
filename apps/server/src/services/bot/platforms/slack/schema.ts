@@ -16,11 +16,11 @@ import {
   reactionModeField,
   replyPlacementField,
   watchKeywordsField,
-} from '../const';
+} from '../constants';
 import { deviceAccessFields, deviceChannelFields } from '../deviceAccess';
 import { replyStyleFields } from '../replyStyle';
 import type { FieldSchema } from '../types';
-import { DEFAULT_SLACK_CONNECTION_MODE, MAX_SLACK_HISTORY_LIMIT } from './const';
+import { DEFAULT_SLACK_CONNECTION_MODE, MAX_SLACK_HISTORY_LIMIT } from './constants';
 
 export const schema: FieldSchema[] = [
   {

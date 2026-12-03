@@ -6,7 +6,7 @@ import {
 } from '@lobechat/heterogeneous-agents';
 import { type DeviceExecutionTarget, type HeterogeneousProviderConfig } from '@lobechat/types';
 
-import { resolveExecutionTarget } from '@/helpers/executionTarget';
+import { resolveExecutionTarget } from '@/utils/executionTarget';
 
 /**
  * Which agent runtime should handle an operation.

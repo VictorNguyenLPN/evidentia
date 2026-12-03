@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import Casdoor from '../providers/casdoor';
-import CloudflareZeroTrust from '../providers/cloudflare-zero-trust';
-import GenericOIDC from '../providers/generic-oidc';
+import CloudflareZeroTrust from '../providers/cloudflareZeroTrust';
+import GenericOIDC from '../providers/genericOidc';
 import Logto from '../providers/logto';
 import Okta from '../providers/okta';
 

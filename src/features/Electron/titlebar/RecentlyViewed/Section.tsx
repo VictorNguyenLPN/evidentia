@@ -4,7 +4,7 @@ import { memo } from 'react';
 
 import { type ResolvedTab } from '../TabBar/hooks/useResolvedTabs';
 import PageItem from './PageItem';
-import { useStyles } from './styles';
+import { useStyles } from './style';
 
 interface SectionProps {
   isPinned: boolean;

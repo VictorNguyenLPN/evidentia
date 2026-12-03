@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { pageInfoShape, totalShape } from '../helpers/pagination';
+import { pageInfoShape, totalShape } from '../utils/pagination';
 import { dateTimeSchema, jsonObjectSchema } from './common.type';
 import { AnswerExtractorSchema, EvalMessageSchema, RubricConfigSchema } from './eval-resource.type';
 

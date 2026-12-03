@@ -19,7 +19,7 @@ vi.mock('@lobechat/const', async (importOriginal) => ({
   },
 }));
 
-vi.mock('@/helpers/gatewayMode', () => ({
+vi.mock('@/utils/gatewayMode', () => ({
   useIsGatewayModeEnabled: () => testState.gateway,
 }));
 

@@ -6,13 +6,13 @@ import { useParams } from 'react-router';
 
 import AsyncError from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
+import { DetailProvider } from '@/features/Community/Detail/Model/DetailProvider';
+import Details from '@/features/Community/Detail/Model/Details';
+import Header from '@/features/Community/Detail/Model/Header';
 import { useDiscoverStore } from '@/store/discover';
 import { modelSelectors } from '@/store/discover/selectors';
 
 import NotFound from '../components/NotFound';
-import { DetailProvider } from './features/DetailProvider';
-import Details from './features/Details';
-import Header from './features/Header';
 
 interface ModelDetailPageProps {
   mobile?: boolean;

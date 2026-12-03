@@ -3,14 +3,6 @@ import type { LobeAgentAgencyConfig } from '@lobechat/types';
 import { resolveAgentAgencyConfig } from '@lobechat/types';
 
 import { useAgentManagementAccess } from '@/features/ResourcePermission/useAgentManagementAccess';
-import {
-  applySoleOwnDeviceDefault,
-  applyTopicDeviceBinding,
-  getTopicBoundDeviceId,
-  isTopicDeviceUnknown,
-  resolveWorkspaceScoped,
-} from '@/helpers/executionTarget';
-import { useIsGatewayModeEnabled } from '@/helpers/gatewayMode';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
@@ -18,6 +10,14 @@ import { topicSelectors } from '@/store/chat/selectors';
 import { deviceSelectors, useDeviceStore } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
 import { useUserStore } from '@/store/user';
+import {
+  applySoleOwnDeviceDefault,
+  applyTopicDeviceBinding,
+  getTopicBoundDeviceId,
+  isTopicDeviceUnknown,
+  resolveWorkspaceScoped,
+} from '@/utils/executionTarget';
+import { useIsGatewayModeEnabled } from '@/utils/gatewayMode';
 
 export interface UseEffectiveAgencyConfigResult {
   /**

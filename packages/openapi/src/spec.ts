@@ -10,12 +10,12 @@ import {
   SPEC_ERROR_EXTENSION,
 } from './common/openapi';
 import { OPERATION_ID_PATTERN, resolveOperationId } from './common/operation-id';
-import { DEFAULT_PAGE_LIMIT, MAX_PAGE_LIMIT } from './helpers/pagination';
 import { IDEMPOTENCY_KEY_HEADER, IDEMPOTENT_REPLAYED_HEADER } from './middleware/idempotency';
 import { REQUIRED_SCOPES_EXTENSION } from './middleware/permission-check';
 import { RATE_LIMIT_HEADERS } from './middleware/rate-limit';
 import { REQUEST_ID_HEADER } from './middleware/request-id';
 import { OPENAPI_WORKSPACE_HEADER } from './middleware/workspace';
+import { DEFAULT_PAGE_LIMIT, MAX_PAGE_LIMIT } from './utils/pagination';
 
 const HTTP_METHODS = new Set(['DELETE', 'GET', 'PATCH', 'POST', 'PUT']);
 

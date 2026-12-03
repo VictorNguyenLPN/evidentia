@@ -3,7 +3,7 @@ import { and, eq, inArray, or } from 'drizzle-orm';
 
 import { TrashModel } from '../../models/trash';
 import { channelJobs, channelMessages, channels, channelThreads } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { isTrashed, notTrashed, restoreStamp } from '../../utils/softDelete';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { audit, lockChannel } from './transaction';

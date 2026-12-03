@@ -13,7 +13,7 @@ import {
   channels,
   channelThreads,
 } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { agentTitleSql } from '../../utils/inboxAgent';
 import { notTrashed } from '../../utils/softDelete';
 import { accessShare, resolveChannelAgentAccess } from './agentAccess';

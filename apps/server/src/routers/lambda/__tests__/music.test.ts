@@ -33,7 +33,7 @@ vi.mock('@/database/models/generationTopic', () => ({
   }),
 }));
 vi.mock('@/server/services/file');
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn().mockResolvedValue(mockServerDB),
 }));
 vi.mock('@/database/server', () => ({

@@ -4,7 +4,7 @@ import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import type { UserConnectorItem } from '../schemas';
 import { userConnectors } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { normalizeWorkspaceId } from '../utils/workspace';
 
 /**

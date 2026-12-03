@@ -4,8 +4,6 @@ import { confirmModal } from '@lobehub/ui';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
-import { getHeteroSessionIdForWorkingDirectory } from '@/helpers/heteroSessionByWorkingDirectory';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
@@ -13,6 +11,8 @@ import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { useDeviceStore } from '@/store/device';
 import { getElectronStoreState, useElectronStore } from '@/store/electron';
+import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
+import { getHeteroSessionIdForWorkingDirectory } from '@/utils/heteroSessionByWorkingDirectory';
 
 import { stagedProjectDirectoryIdSelector } from './useProjectTopicDirectory';
 

@@ -34,7 +34,7 @@ const boundary = vi.hoisted(() => ({
 vi.mock('@/server/services/inboundWebhook/featureGate', () => ({
   isWebhookEnabled: boundary.enabled,
 }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => db }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => db }));
 vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
   KeyVaultsGateKeeper: { initWithEnvKey: async () => boundary.gate },
 }));

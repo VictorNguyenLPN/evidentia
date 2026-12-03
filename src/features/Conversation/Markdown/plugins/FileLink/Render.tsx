@@ -19,7 +19,7 @@ import { openTrustedExternalUrl } from '@/utils/openTrustedExternalUrl';
 
 import { useOpenConversationFilePreview } from '../../../hooks/useOpenConversationFilePreview';
 import { useConversationStore } from '../../../store';
-import type { MarkdownElementProps } from '../type';
+import type { MarkdownElementProps } from '../types';
 import { fileLinkMarker } from './markers.stylex';
 import {
   getFileLinkCopyHref,

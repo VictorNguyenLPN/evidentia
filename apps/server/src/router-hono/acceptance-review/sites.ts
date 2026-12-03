@@ -1,6 +1,6 @@
 import type { Context } from 'hono';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { ProjectSiteModel } from '@/database/models/projectReview';
 import { findProjectReviewScope } from '@/server/services/acceptanceReview/projectAccess';
 import { findSiteForOrigin } from '@/server/services/projectReview/sites';

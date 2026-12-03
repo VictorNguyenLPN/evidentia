@@ -10,7 +10,7 @@ import {
 } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { SCOPE_READ_MAX_LIMIT, SignalDecisionModel } from '@/database/models/signalDecision';
 import { ChannelError } from '@/database/repositories/channel';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 import type { AuthContext } from '@/libs/trpc/lambda/context';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';

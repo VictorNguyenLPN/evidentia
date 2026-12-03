@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { BaseController } from './base.controller';
 import { ApiErrorSchema, ApiException } from './errors';
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn().mockResolvedValue({}) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn().mockResolvedValue({}) }));
 
 class TestController extends BaseController {
   respond(c: Context, error: Error) {

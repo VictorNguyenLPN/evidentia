@@ -2,7 +2,7 @@ import { channelDocUrl } from '@lobechat/const';
 
 import type { PlatformDefinition } from '../types';
 import { DiscordClientFactory } from './client';
-import { DEFAULT_DISCORD_CONNECTION_MODE } from './const';
+import { DEFAULT_DISCORD_CONNECTION_MODE } from './constants';
 import { schema } from './schema';
 
 export const discord: PlatformDefinition = {

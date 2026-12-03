@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   TEST_COMPONENTS,
   TEST_MODELS,
-} from '@/server/services/comfyui/__tests__/helpers/realConfigData';
+} from '@/server/services/comfyui/__tests__/testUtils/realConfigData';
 import { type ComfyUIClientService } from '@/server/services/comfyui/core/comfyUIClientService';
 import { type ModelResolverService } from '@/server/services/comfyui/core/modelResolverService';
 import { type WorkflowContext } from '@/server/services/comfyui/core/workflowBuilderService';

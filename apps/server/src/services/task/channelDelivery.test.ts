@@ -17,7 +17,7 @@ import {
   topics,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { ChannelDeliveryError } from '@/server/services/inboundWebhook/channelDelivery';
 
 import {

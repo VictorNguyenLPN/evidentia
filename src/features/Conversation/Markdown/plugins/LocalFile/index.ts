@@ -3,7 +3,7 @@ import { type FC } from 'react';
 import { LOCAL_FILE_TAG } from '@/const/plugin';
 
 import { createRemarkSelfClosingTagPlugin } from '../remarkPlugins/createRemarkSelfClosingTagPlugin';
-import { type MarkdownElement, type MarkdownElementProps } from '../type';
+import { type MarkdownElement, type MarkdownElementProps } from '../types';
 import RenderComponent from './Render';
 
 // Define the tag name for this element

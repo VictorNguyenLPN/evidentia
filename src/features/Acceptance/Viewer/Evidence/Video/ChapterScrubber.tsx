@@ -18,7 +18,7 @@ import {
   type StoryNote,
   toScrubberSegments,
 } from './story';
-import { CLAIM_COLOR } from './styles';
+import { CLAIM_COLOR } from './style';
 import { formatVideoTime } from './videoTime';
 
 const GAP_PX = 4;

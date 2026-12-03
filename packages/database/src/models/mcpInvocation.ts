@@ -12,7 +12,7 @@ import {
   messagePlugins,
   messages,
 } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspaceWhere } from '../utils/workspace';
 
 /** MCP dispatch markers live on the existing durable operation, beside intervention recovery. */

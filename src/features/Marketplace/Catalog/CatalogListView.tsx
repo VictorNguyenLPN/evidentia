@@ -8,7 +8,7 @@ import AsyncBoundary from '@/components/AsyncBoundary';
 import { CatalogRowsSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import { SkillListVariantProvider } from '@/features/Settings/skill/features/SkillListRow';
 
-import { catalogStyles } from './styles';
+import { catalogStyles } from './style';
 
 interface CatalogListViewProps {
   children: ReactNode;

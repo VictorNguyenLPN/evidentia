@@ -45,7 +45,7 @@ vi.mock('@/store/global/selectors', () => ({
   globalGeneralSelectors: { currentLanguage: (s: { language: string }) => s.language },
   systemStatusSelectors: { topicPageSize: () => 20 },
 }));
-vi.mock('@/store/global/helpers', () => ({
+vi.mock('@/store/global/utils', () => ({
   globalHelpers: {
     getCurrentLanguage: () =>
       (mocks.globalStore?.getState() as { language: string } | undefined)?.language ?? 'en-US',

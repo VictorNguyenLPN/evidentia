@@ -9,7 +9,7 @@ import { MessageModel } from '@/database/models/message';
 import { TopicModel } from '@/database/models/topic';
 import { users } from '@/database/schemas';
 import { acceptances } from '@/database/schemas/verify';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { isUuid } from '@/database/utils/uuid';
 import { router } from '@/libs/trpc/lambda';
 import { FileService } from '@/server/services/file';

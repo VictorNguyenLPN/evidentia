@@ -4,7 +4,7 @@ import { z } from 'zod';
 import type { TaskCommentActivityRecipient } from '@/business/server/task/notifyTaskCommentActivity';
 import { notifyTaskCommentActivity } from '@/business/server/task/notifyTaskCommentActivity';
 import type { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 import { assertAssigneeAgentBelongsToUser } from '@/server/services/task/patchValidation';
 import { resolveTaskOrThrow } from '@/server/services/task/utils';

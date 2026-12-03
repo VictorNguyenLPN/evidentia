@@ -1,11 +1,11 @@
 import { isDesktop } from '@lobechat/const';
 import urlJoin from 'url-join';
 
-import { CLAUDE_CODE_TOKEN_CRED_KEY } from '@/helpers/claudeCodeTokenCred';
 import { useQueryRoute } from '@/hooks/useQueryRoute';
 import { useCredsForContext } from '@/hooks/useScopedCreds';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
+import { CLAUDE_CODE_TOKEN_CRED_KEY } from '@/utils/claudeCodeTokenCred';
 
 interface HeteroAgentCloudConfig {
   goToConfig: () => void;

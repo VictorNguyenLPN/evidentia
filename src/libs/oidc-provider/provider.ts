@@ -24,12 +24,12 @@ import {
   issuesRefreshToken,
   reviewResourceServer,
 } from './acceptanceReview';
-import { isOIDCUserBanned } from './access-control';
+import { isOIDCUserBanned } from './accessControl';
 import { DrizzleAdapter } from './adapter';
 import { stampClientLastUsed } from './clientLastUsed';
 import { defaultClaims, defaultClients, defaultScopes } from './config';
 import { getOIDCCookieKeys } from './cookies';
-import { createInteractionPolicy } from './interaction-policy';
+import { createInteractionPolicy } from './interactionPolicy';
 
 const logProvider = debug('lobe-oidc:provider');
 

@@ -6,7 +6,7 @@ import type {
 } from '@lobechat/types';
 
 import { ExpertiseModel } from '../../models/expertise';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 export type RuleSectionPatch = Partial<Record<'rule' | 'why' | 'how' | 'limits', string | null>>;
 

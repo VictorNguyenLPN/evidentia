@@ -13,7 +13,7 @@ import {
   topics,
   users,
 } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { INSERT_BATCH_SIZE } from '../../utils/batchInsert';
 import { AgentCopyJobModel } from '../agentCopyJob';
 

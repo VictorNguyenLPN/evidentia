@@ -2,7 +2,7 @@ import { cx, Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { previewStyles } from './styles';
+import { previewStyles } from './style';
 import { type MinimapIndicator } from './types';
 
 interface MinimapPreviewProps {

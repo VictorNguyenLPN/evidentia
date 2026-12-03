@@ -9,6 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
 import { DatasetConnections } from '@/features/AgentEval/ConnectorBindings/DatasetConnections';
+import { createRunEditModal } from '@/features/Eval/Benchmark/RunEditModal';
+import RunCard from '@/features/Eval/Benchmark/RunsTab/RunCard';
 import CaseTable from '@/features/LobeBench/CaseTable';
 import { refreshLobeBenchDatasets } from '@/features/LobeBench/datasetCases';
 import {
@@ -30,8 +32,6 @@ import {
 } from '@/features/LobeBench/useLobeBench';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
-import { createRunEditModal } from '@/routes/(main)/eval/bench/[benchmarkId]/features/RunEditModal';
-import RunCard from '@/routes/(main)/eval/bench/[benchmarkId]/features/RunsTab/RunCard';
 import { agentEvalService } from '@/services/agentEval';
 import { densityTokens } from '@/styles/density.stylex';
 

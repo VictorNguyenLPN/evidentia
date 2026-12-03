@@ -7,7 +7,7 @@ import { getTestDB } from '@/database/core/getTestDB';
 import { AcceptanceModel } from '@/database/models/acceptance';
 import { TaskModel } from '@/database/models/task';
 import { agents } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { TaskRunnerService } from '../../../taskRunner';
 import { GoalCriteriaGeneratorService } from '../../criteriaGenerator';

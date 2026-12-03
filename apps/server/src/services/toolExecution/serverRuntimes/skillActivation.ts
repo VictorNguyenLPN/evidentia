@@ -11,8 +11,7 @@ import debug from 'debug';
 
 import { AgentSkillModel } from '@/database/models/agentSkill';
 import { TaskModel } from '@/database/models/task';
-import type { LobeChatDatabase } from '@/database/type';
-import { filterBuiltinSkills } from '@/helpers/skillFilters';
+import type { LobeChatDatabase } from '@/database/types';
 import { AgentDocumentsService } from '@/server/services/agentDocuments';
 import { executeAuthorizedDeviceToolCall } from '@/server/services/deviceGateway/authorizedToolCall';
 import {
@@ -21,6 +20,7 @@ import {
   type UserRuntimeSkill,
   UserSkillService,
 } from '@/server/services/userSkill';
+import { filterBuiltinSkills } from '@/utils/skillFilters';
 
 import type { ToolExecutionContext } from '../types';
 import { type readSkillUserSettings, resolveAgentSkillGates } from './librarySkillGate';

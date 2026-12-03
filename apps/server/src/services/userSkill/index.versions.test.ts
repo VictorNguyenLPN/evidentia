@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getTestDB } from '@/database/core/getTestDB';
 import { UserSkillModel } from '@/database/models/userSkill';
 import { documents, files, globalFiles, users } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { UserSkillService } from './index';
 import { skillStorage } from './storage';

@@ -13,7 +13,7 @@ import { and, asc, desc, eq, gt, ilike, inArray, isNotNull, lt, or, sql } from '
 import { agentOperations } from '../schemas/agentOperations';
 import type { NewVerifyRun, VerifyRunItem } from '../schemas/verify';
 import { verifyCheckResults, verifyRuns } from '../schemas/verify';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { escapeLike } from '../utils/like';
 import { isUuid } from '../utils/uuid';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';

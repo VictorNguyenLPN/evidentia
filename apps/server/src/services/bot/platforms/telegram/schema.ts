@@ -10,7 +10,7 @@ import {
   processingMessageField,
   reactionModeField,
   watchKeywordsField,
-} from '../const';
+} from '../constants';
 import { deviceAccessFields, deviceChannelFields } from '../deviceAccess';
 import { replyStyleFields } from '../replyStyle';
 import type { FieldSchema } from '../types';

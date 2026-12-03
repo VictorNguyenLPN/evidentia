@@ -18,7 +18,7 @@ import { inMemoryStreamEventManager } from '@/server/modules/AgentRuntime/InMemo
 
 import { aiAgentRouter } from '../../../aiAgent';
 import { cleanupTestUser, createTestUser } from '../setup';
-import { createMockResponsesAPIStream } from './helpers';
+import { createMockResponsesAPIStream } from './utils';
 
 // Set fake API key for testing to bypass OpenAI SDK validation
 process.env.OPENAI_API_KEY = 'sk-test-fake-api-key-for-testing';
@@ -27,7 +27,7 @@ process.env.OPENAI_API_KEY = 'sk-test-fake-api-key-for-testing';
 let testDB: LobeChatDatabase;
 
 // Setup mocks at module level (vi.mock is hoisted)
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
   }),

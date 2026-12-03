@@ -17,7 +17,7 @@ import {
   formatIntervalLabel,
   formatScheduleDescription,
   formatTimezoneName,
-} from '../AgentTaskDetail/scheduler/helpers';
+} from '../AgentTaskDetail/scheduler/utils';
 import type { TaskItemRouteScope } from '../features/AgentTaskItem';
 import { TaskAssigneeCell } from '../features/TaskAssigneeCell';
 import TaskProjectChip from '../features/TaskProjectChip';

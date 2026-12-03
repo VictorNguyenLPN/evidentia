@@ -67,7 +67,7 @@ export {
   type WatchKeywordEntry,
   watchKeywordsField,
   WORKING_REACTION_EMOJI,
-} from './const';
+} from './constants';
 export { PlatformRegistry } from './registry';
 export {
   extractReplyEmojis,

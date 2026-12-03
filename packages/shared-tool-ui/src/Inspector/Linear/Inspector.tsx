@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { CornerLeftUp } from 'lucide-react';
 import { memo } from 'react';
 
-import { inspectorTextStyles, shinyTextStyles } from '../../styles';
+import { inspectorTextStyles, shinyTextStyles } from '../../style';
 import { capitalize, type ParsedTool, parseToolName } from './labels';
 
 const styles = stylex.create({

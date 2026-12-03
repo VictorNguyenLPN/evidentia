@@ -1,7 +1,7 @@
 import type { UserInterventionConfig, UserToolConfig } from '@lobechat/types';
 
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * Approval policy for a run the server starts to continue a user-facing

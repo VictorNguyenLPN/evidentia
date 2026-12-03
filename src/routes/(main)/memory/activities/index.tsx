@@ -5,21 +5,20 @@ import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MemoryListBoundary } from '@/features/Memory';
+import ActionBar from '@/features/Memory/ActionBar';
+import ActivityRightPanel from '@/features/Memory/Activities/ActivityRightPanel';
+import List from '@/features/Memory/Activities/List';
+import EditableModal from '@/features/Memory/EditableModal';
+import FilterBar from '@/features/Memory/FilterBar';
+import Loading from '@/features/Memory/Loading';
+import { SCROLL_PARENT_ID } from '@/features/Memory/TimeLineView/useScrollParent';
+import ViewModeSwitcher from '@/features/Memory/ViewModeSwitcher';
+import { type ViewMode } from '@/features/Memory/ViewModeSwitcher';
 import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import WideScreenButton from '@/features/WideScreenContainer/WideScreenButton';
 import { useQueryState } from '@/hooks/useQueryParam';
-import ActionBar from '@/routes/(main)/memory/features/ActionBar';
-import { SCROLL_PARENT_ID } from '@/routes/(main)/memory/features/TimeLineView/useScrollParent';
 import { useUserMemoryStore } from '@/store/userMemory';
-
-import EditableModal from '../features/EditableModal';
-import FilterBar from '../features/FilterBar';
-import Loading from '../features/Loading';
-import ViewModeSwitcher from '../features/ViewModeSwitcher';
-import { type ViewMode } from '../features/ViewModeSwitcher';
-import ActivityRightPanel from './features/ActivityRightPanel';
-import List from './features/List';
 
 const ActivitiesArea = memo(() => {
   const { t } = useTranslation('memory');

@@ -2,14 +2,14 @@ import type { Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 
 import { RBAC_PERMISSIONS } from '@/const/rbac';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { RbacModel } from '@/database/models/rbac';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
-import { parseFormData } from '../helpers/file';
-import type { PaginationRequest } from '../helpers/pagination';
-import { buildPageInfo, resolvePagination } from '../helpers/pagination';
 import type { ApiResponse } from '../types';
+import { parseFormData } from '../utils/file';
+import type { PaginationRequest } from '../utils/pagination';
+import { buildPageInfo, resolvePagination } from '../utils/pagination';
 import type { ApiErrorCode } from './errors';
 import { errorInitFromException, getRequestId, renderApiError } from './errors';
 

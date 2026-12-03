@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 // checked upstream by `workspaceAuthMiddleware`. RBAC is stubbed to deny
 // everything so a case passes only if the route no longer asks for an RBAC
 // permission a workspace viewer lacks.
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn() }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn() }));
 vi.mock('@/database/models/rbac', () => ({
   RbacModel: class {
     hasAnyPermission = async () => false;

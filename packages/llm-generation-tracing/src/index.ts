@@ -6,7 +6,7 @@ export {
   UNKNOWN_PROMPT_VERSION,
   UNKNOWN_SCENARIO,
 } from './registry';
-export { DEFAULT_DIR, FileTracingStore } from './store/file-store';
+export { DEFAULT_DIR, FileTracingStore } from './store/fileStore';
 export type { ITracingStore, SaveResult } from './store/types';
 export type {
   LlmGenerationFeedbackSignal,

@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
   updateRunTopic: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
 
 vi.mock('@/database/models/agentEval', () => ({
   AgentEvalDatasetModel: vi.fn().mockImplementation(function () {

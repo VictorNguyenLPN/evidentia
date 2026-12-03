@@ -7,7 +7,7 @@ import { eq, sql } from 'drizzle-orm';
 import { MessageModel } from '@/database/models/message';
 import { ChannelError } from '@/database/repositories/channel';
 import { channelJobs } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { assertChannelEnabled } from './featureGate';
 

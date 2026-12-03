@@ -21,9 +21,9 @@ export {
   replayGoalTrajectory,
 } from './replay';
 export { buildGoalTraceRollup, type GoalTraceRollup } from './rollup';
-export { FileGoalTraceStore } from './store/file-store';
+export { FileGoalTraceStore } from './store/fileStore';
 export { loadGoalTrajectory, type LoadGoalTrajectoryOptions } from './store/loadTrajectory';
-export { RemoteGoalTraceStore } from './store/remote-store';
+export { RemoteGoalTraceStore } from './store/remoteStore';
 export type { IGoalTraceStore } from './store/types';
 export type {
   FrontierCandidate,

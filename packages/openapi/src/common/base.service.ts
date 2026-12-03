@@ -16,11 +16,11 @@ import {
   sessions,
   topics,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { getScopePermissions } from '@/utils/rbac';
 
-import { getActionType, getResourceType } from '../helpers/permission';
 import type { IBaseService, TBatchTarget, TTarget } from '../types';
+import { getActionType, getResourceType } from '../utils/permission';
 
 const isNilOrEmptyObject = (value: unknown): boolean => {
   if (value == null) return true;

@@ -8,7 +8,7 @@ import type { ReplicaDevtoolsEntry } from '@/libs/replica/devtools';
 
 import { inspectorStyles as styles } from '../inspectorStyles';
 import { type ReplicaEntryRow, serializeReplicaDraft } from './model';
-import { replicaStyles } from './styles';
+import { replicaStyles } from './style';
 import { useEntryEditor } from './useEntryEditor';
 
 const MAX_PREVIEW_LENGTH = 100_000;

@@ -4,10 +4,10 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 
 import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
+import ChatHydration from '@/features/AgentChat/Conversation/ChatHydration';
+import ConversationArea from '@/features/AgentChat/Conversation/ConversationArea';
+import PortalPanel from '@/features/AgentChat/Portal/features/PortalPanel';
 import NavHeader from '@/features/NavHeader';
-import ChatHydration from '@/routes/(main)/agent/features/Conversation/ChatHydration';
-import ConversationArea from '@/routes/(main)/agent/features/Conversation/ConversationArea';
-import PortalPanel from '@/routes/(main)/agent/features/Portal/features/PortalPanel';
 
 import ProjectTopicActions from './ProjectTopicActions';
 import { useProjectConversation } from './useProjectConversation';

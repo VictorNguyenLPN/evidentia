@@ -2,14 +2,14 @@ import type { ExecAgentResult } from '@lobechat/types';
 import debug from 'debug';
 
 import { AgentOperationModel } from '@/database/models/agentOperation';
-import { CLAUDE_CODE_TOKEN_CRED_KEY } from '@/helpers/claudeCodeTokenCred';
 import { signUserJWT } from '@/libs/trpc/utils/internalJwt';
 import { spawnHeteroSandbox } from '@/server/services/heterogeneousAgent/sandboxRunner';
+import { CLAUDE_CODE_TOKEN_CRED_KEY } from '@/utils/claudeCodeTokenCred';
 
 import {
   getHeterogeneousAgentTitle,
   supportsCloudHeterogeneousSandbox,
-} from '../../helpers/heteroErrors';
+} from '../../utils/heteroErrors';
 import { finalizeHeteroDispatchError } from '../finalizeHeteroDispatchError';
 import type { PreparedHeteroRun } from './prepare';
 import type { HeteroDispatchDeps, HeteroDispatchInput, HeteroRun } from './types';

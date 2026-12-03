@@ -8,7 +8,7 @@ import { useServerConfigStore } from '@/store/serverConfig';
 import { densityVars } from '@/styles/densityVars';
 
 import Item from './BaseListItem';
-import type { ListItemProps } from './type';
+import type { ListItemProps } from './types';
 
 const styles = createStaticStyles(({ css, cssVar }) => {
   return {

@@ -36,7 +36,7 @@ import {
   AgentQuotaWindowModel,
 } from '@/database/models/agentQuota';
 import { DeviceModel } from '@/database/models/device';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import {
   type QuotaAccountCredentialRef,
   QuotaBindingRole,

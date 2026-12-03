@@ -1,5 +1,5 @@
 import { INBOX_SESSION_ID } from '@/const/session';
-import { sessionHelpers } from '@/store/session/slices/session/helpers';
+import { sessionHelpers } from '@/store/session/slices/session/utils';
 import {
   type CustomSessionGroup,
   type GroupMemberWithAgent,

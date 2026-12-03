@@ -7,7 +7,7 @@ import debug from 'debug';
 
 import { redisService } from '@/server/services/redis';
 
-import { DINGTALK_SESSION_WEBHOOK_HOST_PATTERN } from './const';
+import { DINGTALK_SESSION_WEBHOOK_HOST_PATTERN } from './constants';
 import { formatDingTalkThreadId } from './threadId';
 
 const log = debug('bot-platform:dingtalk:session-webhook');

@@ -7,7 +7,7 @@ import { SettingsTabs } from '@/store/global/initialState';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
 import SettingsContent from './features/SettingsContent';
-import { type LayoutProps } from './Layout/type';
+import { type LayoutProps } from './Layout/types';
 
 interface SettingsRouteHandle {
   settingsTab?: SettingsTabs;

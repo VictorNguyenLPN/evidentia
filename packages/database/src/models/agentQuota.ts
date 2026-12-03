@@ -23,7 +23,7 @@ import {
   agents,
   topics,
 } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import {
   type QuotaAccountCredentials,
   QuotaBindingRole,

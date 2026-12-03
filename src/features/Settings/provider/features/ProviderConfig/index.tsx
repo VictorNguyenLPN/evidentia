@@ -50,7 +50,7 @@ import {
 } from '@/types/aiProvider';
 import { AiProviderSourceEnum } from '@/types/aiProvider';
 
-import { KeyVaultsConfigKey, LLMProviderApiTokenKey, LLMProviderBaseUrlKey } from '../../const';
+import { KeyVaultsConfigKey, LLMProviderApiTokenKey, LLMProviderBaseUrlKey } from '../../constants';
 import { isResponsesApiSupportedSdkType } from '../providerSettings';
 import Checker from './Checker';
 import { type CheckErrorRender } from './Checker';

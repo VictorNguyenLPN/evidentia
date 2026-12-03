@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createMockResponse } from '../../test-utils';
+import { createMockResponse } from '../../testUtils';
 import {
   BlockedPageError,
   NetworkConnectionError,

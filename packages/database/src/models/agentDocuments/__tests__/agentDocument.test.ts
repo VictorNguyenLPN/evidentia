@@ -16,7 +16,7 @@ import {
   SKILL_BUNDLE_FILE_TYPE,
   SKILL_INDEX_FILE_TYPE,
 } from '../../../schemas/file';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import {
   AgentDocumentModel,
   DocumentLoadFormat,

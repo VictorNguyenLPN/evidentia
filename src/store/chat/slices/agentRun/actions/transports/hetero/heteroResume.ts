@@ -5,7 +5,7 @@ import type { ChatTopicMetadata } from '@lobechat/types';
 import {
   getHeteroSessionBindingKeyForWorkingDirectory,
   getHeteroSessionIdForWorkingDirectory,
-} from '@/helpers/heteroSessionByWorkingDirectory';
+} from '@/utils/heteroSessionByWorkingDirectory';
 
 export type HeteroResumeBlockedReason = 'binding_changed' | 'cwd_changed' | 'missing_bound_cwd';
 

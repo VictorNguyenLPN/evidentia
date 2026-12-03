@@ -7,7 +7,7 @@ import { ActionMention } from '@/features/ChatInput/InputEditor/ActionTag/Action
 import { useProjectSkillResolver } from '@/features/SkillsList/useProjectSkillResolver';
 import { useAgentStore } from '@/store/agent';
 
-import { type MarkdownElementProps } from '../type';
+import { type MarkdownElementProps } from '../types';
 
 interface SkillNodeProps {
   label?: string;

@@ -3,7 +3,7 @@ import { useForm } from '@lobehub/ui/form';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { resetPassword } from '@/libs/better-auth/auth-client';
+import { resetPassword } from '@/libs/better-auth/authClient';
 
 import { translateAuthError } from '../utils/translateAuthError';
 

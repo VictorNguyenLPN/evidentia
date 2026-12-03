@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useDetailContext } from './DetailContext';
-import { styles } from './styles';
+import { styles } from './style';
 
 const Overview = memo(() => {
   const { t } = useTranslation(['plugin']);

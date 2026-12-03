@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({
   setTopicPullRequestDismissed: vi.fn(async () => true),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return {};
   }),

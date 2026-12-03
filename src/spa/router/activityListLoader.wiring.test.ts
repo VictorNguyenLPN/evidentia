@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { activityListLoader } from './activityListLoader';
 import { desktopRoutes } from './desktopRouter.config';
-import { LegacyMemoryRedirect } from './legacyPathRedirect';
+import { LegacyMemoryRedirect } from './LegacyPathRedirect';
 
 const loaderModule = vi.hoisted(() => ({ evaluated: false }));
 

@@ -14,7 +14,7 @@ import { DraftThreadConversation } from './DraftThreadConversation';
 import { MemberAvatar } from './MemberAvatar';
 import { memberName } from './memberName';
 import type { ReplyTopic } from './ReplyTopicPanel';
-import { styles } from './styles';
+import { styles } from './style';
 import { type ChannelThreadDraft, draftThreadFollowerIds } from './threadDraft';
 import { threadTitle } from './threadTitle';
 import { useThreadMenu } from './useThreadMenu';
@@ -186,8 +186,8 @@ export function ThreadPanel({
             <ChannelConversation
               channelId={detail.channel.id}
               key={lastTarget}
-              onOpenTopic={onOpenTopic}
               threadId={lastTarget}
+              onOpenTopic={onOpenTopic}
             />
           ) : lastTarget ? (
             <DraftThreadConversation

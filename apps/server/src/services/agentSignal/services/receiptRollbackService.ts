@@ -8,7 +8,7 @@ import {
   UserMemoryIdentityModel,
   UserMemoryPreferenceModel,
 } from '@/database/models/userMemory';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import {
   type AgentSignalReceipt,
   getAgentSignalReceipt,

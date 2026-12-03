@@ -1,7 +1,7 @@
 import pMap from 'p-map';
 
 import { McpInvocationModel } from '@/database/models/mcpInvocation';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { AgentRuntimeService } from '@/server/services/agentRuntime';
 
 import { expireClientMcpStep } from './clientStep';

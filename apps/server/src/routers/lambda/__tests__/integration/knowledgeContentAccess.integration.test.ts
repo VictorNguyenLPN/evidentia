@@ -7,7 +7,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { GET } from '@/app/(backend)/f/[id]/route';
 import { createPGlite, readPGliteSnapshot } from '@/database/core/pgliteSnapshot';
 import * as schema from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { resolveEnterpriseContentScopes } from '@/server/services/enterpriseKnowledge/contentAccess';
 import { KnowledgeBaseSearchService } from '@/server/services/knowledgeBase';
 import { attachmentsRuntime } from '@/server/services/toolExecution/serverRuntimes/attachments';
@@ -22,7 +22,7 @@ const boundary = vi.hoisted(() => ({
   sign: vi.fn(async () => 'https://storage.example/temporary'),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => boundary.db }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: () => boundary.db }));
 vi.mock('@/database/server', () => ({ getServerDB: () => boundary.db }));
 vi.mock('@/libs/trpc/lambda/context', () => ({
   createLambdaContext: vi.fn(async () => ({ userId: boundary.identity, ...boundary.credential })),

@@ -4,7 +4,7 @@ import { TRPCClientError } from '@trpc/client';
 
 import { AsyncTaskModel } from '@/database/models/asyncTask';
 import { LinearSyncJobModel, LinearSyncRuleModel } from '@/database/models/linear';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { createAsyncCaller } from '@/server/routers/async';
 import { isAsyncCallRejectedBeforeRun } from '@/server/routers/async/rejection';
 import { after } from '@/server/utils/scheduleAfterResponse';

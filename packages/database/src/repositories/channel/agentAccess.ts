@@ -11,8 +11,8 @@ import { alias } from 'drizzle-orm/pg-core';
 
 import type { ChannelAgentGrantItem, ChannelItem, ChannelMessageItem } from '../../schemas';
 import { agents, channelAgentGrants, channelMembers, channels, users } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
-import { agentUsableByWhere } from '../../utils/agent-access';
+import type { LobeChatDatabase, Transaction } from '../../types';
+import { agentUsableByWhere } from '../../utils/agentAccess';
 import { findSharedChannelAgent } from './agent';
 import { isAgentAuthored } from './author';
 import { ChannelError } from './error';

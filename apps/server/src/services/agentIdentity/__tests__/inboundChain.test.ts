@@ -15,7 +15,7 @@ import {
   signals,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type * as AgentIdentityProviders from '../providers';
 
@@ -37,7 +37,7 @@ import type * as AgentIdentityProviders from '../providers';
 
 const holder = vi.hoisted(() => ({ db: undefined as unknown as LobeChatDatabase }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: async () => holder.db,
 }));
 

@@ -9,7 +9,7 @@ export {
   truncateUtf8,
 } from './api';
 export { signCallback, verifyCallbackSignature } from './crypto';
-export { DingTalkFormatConverter } from './format-converter';
+export { DingTalkFormatConverter } from './formatConverter';
 export type { DingTalkGatewayOptions, GatewayLogger } from './gateway';
 export { DEFAULT_STREAM_SUBSCRIPTIONS, DingTalkStreamConnection } from './gateway';
 export type {

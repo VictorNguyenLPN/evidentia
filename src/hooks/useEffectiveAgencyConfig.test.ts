@@ -15,7 +15,7 @@ vi.mock('@lobechat/const', async (importOriginal) => ({
     return constState.isDesktop;
   },
 }));
-vi.mock('@/helpers/gatewayMode', () => ({
+vi.mock('@/utils/gatewayMode', () => ({
   useIsGatewayModeEnabled: () => constState.gatewayMode,
 }));
 

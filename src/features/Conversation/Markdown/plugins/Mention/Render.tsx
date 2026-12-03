@@ -10,7 +10,7 @@ import { useSessionStore } from '@/store/session';
 import { sessionSelectors } from '@/store/session/selectors';
 import { mentionTokens } from '@/styles/mention.stylex';
 
-import { type MarkdownElementProps } from '../type';
+import { type MarkdownElementProps } from '../types';
 
 const styles = stylex.create({
   mention: {

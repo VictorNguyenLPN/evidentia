@@ -2,9 +2,9 @@
 
 import { memo, useEffect, useRef } from 'react';
 
+import HeterogeneousChatInput from '@/features/AgentChat/Conversation/HeterogeneousChatInput';
 import { type ActionKeys } from '@/features/ChatInput';
 import { ChatInput, conversationSelectors, useConversationStore } from '@/features/Conversation';
-import HeterogeneousChatInput from '@/routes/(main)/agent/features/Conversation/HeterogeneousChatInput';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 

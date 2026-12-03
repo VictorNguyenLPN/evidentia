@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { MAX_WIDTH, MIN_WIDTH } from '../const';
+import { MAX_WIDTH, MIN_WIDTH } from '../constants';
 
 export const usePanelWidthConstraints = (panelWidth: number) => {
   const [availableWidth, setAvailableWidth] = useState(MAX_WIDTH);

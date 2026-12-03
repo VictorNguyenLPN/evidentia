@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createReplicaState } from '@/libs/replica';
-import { globalHelpers } from '@/store/global/helpers';
+import { globalHelpers } from '@/store/global/utils';
 import type { SkillListResponse } from '@/types/discover';
 import { SkillSorts } from '@/types/discover';
 

@@ -4,7 +4,7 @@ import type { AdapterPostableMessage, RawMessage, WebhookOptions } from 'chat';
 import { Message } from 'chat';
 import debug from 'debug';
 
-import { normalizeBotReplyLocale } from '../const';
+import { normalizeBotReplyLocale } from '../constants';
 import { TelegramApi } from './api';
 import {
   deliverGuestCreate,

@@ -8,7 +8,7 @@ import { idGenerator } from '@/database/utils/idGenerator';
 
 import { getTestDB } from '../../core/getTestDB';
 import { userMemoriesIdentities, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { UserMemoryIdentityModel } from '../userMemory/identity';
 
 // Helper to generate unique identity IDs

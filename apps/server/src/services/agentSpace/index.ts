@@ -1,5 +1,5 @@
 import { AgentSpaceRepository } from '@/database/repositories/agentSpace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 import { after } from '@/server/utils/scheduleAfterResponse';
 

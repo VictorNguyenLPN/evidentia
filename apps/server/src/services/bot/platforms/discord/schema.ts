@@ -17,7 +17,7 @@ import {
   reactionModeField,
   replyPlacementField,
   watchKeywordsField,
-} from '../const';
+} from '../constants';
 import { deviceAccessFields, deviceChannelFields } from '../deviceAccess';
 import { replyStyleFields } from '../replyStyle';
 import type { FieldSchema } from '../types';
@@ -26,7 +26,7 @@ import {
   DISCORD_BOT_TOKEN_PATTERN,
   DISCORD_PUBLIC_KEY_PATTERN,
   MAX_DISCORD_HISTORY_LIMIT,
-} from './const';
+} from './constants';
 
 export const schema: FieldSchema[] = [
   {

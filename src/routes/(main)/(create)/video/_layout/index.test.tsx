@@ -5,7 +5,7 @@ import VideoLayout from './index';
 
 const generationLayoutMock = vi.fn((_props: unknown) => null);
 
-vi.mock('@/routes/(main)/(create)/features/GenerationLayout', () => ({
+vi.mock('@/features/Generation/GenerationLayout', () => ({
   default: (props: unknown) => generationLayoutMock(props),
 }));
 

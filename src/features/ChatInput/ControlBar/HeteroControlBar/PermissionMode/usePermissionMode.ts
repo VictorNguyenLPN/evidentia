@@ -9,8 +9,6 @@ import { useCallback, useEffect, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import { resolveTargetDeviceId } from '@/helpers/agentWorkingDirectory';
-import { getWorkingDirectoryPathString } from '@/helpers/workingDirectoryPath';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { aiAgentService } from '@/services/aiAgent';
@@ -30,6 +28,8 @@ import { topicSelectors } from '@/store/chat/selectors';
 import { useElectronStore } from '@/store/electron';
 import { useUserStore } from '@/store/user';
 import type { UserState } from '@/store/user/initialState';
+import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
+import { getWorkingDirectoryPathString } from '@/utils/workingDirectoryPath';
 
 /**
  * The remembered modes of whoever is acting now: this member's workspace bucket

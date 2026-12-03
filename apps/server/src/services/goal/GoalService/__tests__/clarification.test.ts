@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '@/database/core/getTestDB';
 import { GoalModel } from '@/database/models/goal';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { GoalCriteriaGeneratorService } from '../../criteriaGenerator';
 import { registerGoalServiceTestCleanup } from '../../testUtils';

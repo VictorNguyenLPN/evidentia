@@ -9,7 +9,7 @@ import {
   works,
   workspaceMembers,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { SCM_WRITE_ROLES } from './scope';
 

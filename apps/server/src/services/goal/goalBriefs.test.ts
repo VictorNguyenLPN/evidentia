@@ -24,7 +24,7 @@ import {
   userSettings,
   workspaces,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { applyGoalBriefAction } from '@/server/routers/lambda/_helpers/goalBriefAction';
 
 import { GoalBriefService } from './goalBriefs';

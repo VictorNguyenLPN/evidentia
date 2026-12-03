@@ -5,8 +5,8 @@ import debug from 'debug';
 import pMap from 'p-map';
 
 import type { MessengerPlatform } from '@/config/messenger';
-import { getServerDB } from '@/database/core/db-adaptor';
-import type { LobeChatDatabase } from '@/database/type';
+import { getServerDB } from '@/database/core/dbAdaptor';
+import type { LobeChatDatabase } from '@/database/types';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import {
   MAX_DEFERRED_PER_THREAD,

@@ -2,7 +2,7 @@ import { hasApiKeyScope, isFullAccessApiKey } from '@lobechat/const/apiKeyScope'
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { authedProcedure, router } from '@/libs/trpc/lambda';
 import { trpc } from '@/libs/trpc/lambda/init';
 import { SearchService } from '@/server/services/search';

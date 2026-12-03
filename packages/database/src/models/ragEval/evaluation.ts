@@ -5,7 +5,7 @@ import { and, count, desc, eq, inArray } from 'drizzle-orm';
 
 import type { NewEvalEvaluationItem } from '../../schemas';
 import { evalDatasets, evalEvaluation, evaluationRecords } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 export class EvalEvaluationModel {

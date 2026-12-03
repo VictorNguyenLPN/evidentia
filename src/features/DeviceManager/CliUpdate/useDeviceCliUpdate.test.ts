@@ -13,7 +13,7 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceId', () => ({
   useActiveWorkspaceId: () => undefined,
 }));
 vi.mock('@/services/device', () => ({ deviceService: { getCliUpdateState: vi.fn() } }));
-vi.mock('../const', () => ({ refreshDeviceList: vi.fn() }));
+vi.mock('../constants', () => ({ refreshDeviceList: vi.fn() }));
 
 afterEach(() => {
   vi.useRealTimers();

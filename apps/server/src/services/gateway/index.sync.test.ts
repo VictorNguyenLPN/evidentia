@@ -22,7 +22,7 @@ vi.mock('@/database/models/messengerAccountLink', () =>
   import('./testUtils').then((m) => m.messengerAccountLinkModule()),
 );
 vi.mock('./GatewayManager', () => import('./testUtils').then((m) => m.gatewayManagerModule()));
-vi.mock('@/database/core/db-adaptor', () => import('./testUtils').then((m) => m.dbAdaptorModule()));
+vi.mock('@/database/core/dbAdaptor', () => import('./testUtils').then((m) => m.dbAdaptorModule()));
 vi.mock('@/database/models/agentBotProvider', () =>
   import('./testUtils').then((m) => m.agentBotProviderModule()),
 );

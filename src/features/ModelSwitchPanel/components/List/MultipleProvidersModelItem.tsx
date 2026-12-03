@@ -21,7 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { ProviderItemRender } from '@/components/ModelSelect';
 import { useDensityTokens } from '@/styles/density';
 
-import { styles } from '../../styles';
+import { styles } from '../../style';
 import { type ModelWithProviders } from '../../types';
 import { menuKey, resolveModelDisabledReason } from '../../utils';
 import ModelDetailPanel from '../ModelDetailPanel';

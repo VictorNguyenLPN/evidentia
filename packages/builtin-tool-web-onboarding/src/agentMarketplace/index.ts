@@ -9,7 +9,7 @@ export {
   type OnboardingFullResponse,
   type RawAgentTemplate,
   setAgentTemplatesFetcher,
-} from './data/agent-templates';
+} from './data/agentTemplates';
 export { AgentMarketplaceExecutionRuntime, type TelemetryHooks } from './ExecutionRuntime';
 export { buildAgentMarketplaceToolResult, type InstallMarketplaceAgentSummary } from './pickResult';
 export {

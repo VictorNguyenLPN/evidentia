@@ -1,7 +1,7 @@
 import type { MigrationTableItem } from '@lobechat/types';
 import { sql } from 'drizzle-orm';
 
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 export class DrizzleMigrationModel {
   private db: LobeChatDatabase;

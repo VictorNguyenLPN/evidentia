@@ -34,9 +34,9 @@ import type { ExpertiseHabit } from '@/services/expertise';
 import { expertiseService } from '@/services/expertise';
 import { expertiseActions } from '@/store/expertise';
 
-import { countTiers, type HabitTier, habitTier, TIER_ORDER } from '../helpers';
+import { countTiers, type HabitTier, habitTier, TIER_ORDER } from '../utils';
 import LessonPreview from './LessonPreview';
-import { portraitStyles as styles } from './styles';
+import { portraitStyles as styles } from './style';
 import TeachBox from './TeachBox';
 
 interface HabitListProps {

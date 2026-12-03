@@ -7,11 +7,11 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
 import AsyncError from '@/components/AsyncError';
+import Pagination from '@/features/Community/List/Pagination';
 import { buildAssistantListQuery } from '@/features/CommunityAgentList/assistantListQuery';
 import { CATEGORY_LABEL_KEYS } from '@/features/Onboarding/steps/AgentPickerStep/categoryLabels';
 import { useOnboardingAgentTemplates } from '@/hooks/useOnboardingAgentTemplates';
 import { useQuery } from '@/hooks/useQuery';
-import Pagination from '@/routes/(main)/community/(list)/features/Pagination';
 import { useDiscoverStore } from '@/store/discover';
 import { assistantSelectors } from '@/store/discover/selectors';
 import {
@@ -43,7 +43,7 @@ import {
   isCatalogListView,
   orderCategoriesByCount,
 } from './sections';
-import { catalogStyles } from './styles';
+import { catalogStyles } from './style';
 
 type AgentsTab = 'all' | 'public' | 'verified';
 

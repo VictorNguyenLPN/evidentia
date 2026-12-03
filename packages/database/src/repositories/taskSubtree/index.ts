@@ -3,7 +3,7 @@ import type { TaskItem } from '@lobechat/types';
 import { AcceptanceModel } from '../../models/acceptance';
 import { TaskModel } from '../../models/task';
 import { WorkModel } from '../../models/work';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /** Why a takeover was refused; checked under the subtree lock. */
 export class TaskTakeOverError extends Error {

@@ -40,7 +40,7 @@ import {
   tierOfSlot,
 } from '../serviceModelState';
 import SlotRow, { type RowState } from './SlotRow';
-import { PICKER_WIDTH, styles } from './styles';
+import { PICKER_WIDTH, styles } from './style';
 import TierRow from './TierRow';
 import { type ModelKind } from './useModelCatalog';
 

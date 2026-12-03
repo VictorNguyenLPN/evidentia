@@ -13,7 +13,7 @@ vi.mock('@/server/services/bot/BotCallbackService', () => ({
   }),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn().mockResolvedValue({} as any),
 }));
 

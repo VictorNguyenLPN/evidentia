@@ -7,7 +7,7 @@ import {
 
 import { subscribeLlmRelayChannel } from './channelSubscription';
 
-vi.mock('@/helpers/gatewayProtocol', () => ({ canUseGatewayProtocolV2: () => true }));
+vi.mock('@/utils/gatewayProtocol', () => ({ canUseGatewayProtocolV2: () => true }));
 vi.mock('@/services/aiAgent', () => ({
   aiAgentService: { issueGatewayUserToken: vi.fn(async () => ({ token: 'jwt' })) },
 }));

@@ -5,11 +5,6 @@ import { getAllScopePermissions } from '@/utils/rbac';
 import { routeDoc } from '../common/openapi';
 import { zValidator } from '../common/validator';
 import { ApiKeyController } from '../controllers/api-key.controller';
-import {
-  LEGACY_ARRAY_LIST_DESCRIPTION,
-  LegacyArrayListQuerySchema,
-} from '../helpers/legacy-array-list';
-import { paginatedListSchema } from '../helpers/pagination';
 import { requireAuth } from '../middleware/auth';
 import { requireAnyPermission } from '../middleware/permission-check';
 import { requireWorkspaceRoleWhenScoped } from '../middleware/workspace';
@@ -21,6 +16,11 @@ import {
   UpdateApiKeyRequestSchema,
 } from '../types/api-key.type';
 import { DeletedResourceSchema } from '../types/common.type';
+import {
+  LEGACY_ARRAY_LIST_DESCRIPTION,
+  LegacyArrayListQuerySchema,
+} from '../utils/legacy-array-list';
+import { paginatedListSchema } from '../utils/pagination';
 
 const app = new Hono();
 

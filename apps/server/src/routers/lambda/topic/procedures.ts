@@ -10,7 +10,7 @@ import { AgentMigrationRepo } from '@/database/repositories/agentMigration';
 import { HeteroSessionImporterRepo } from '@/database/repositories/heteroSessionImporter';
 import { TopicRepository } from '@/database/repositories/topic';
 import { TopicImporterRepo } from '@/database/repositories/topicImporter';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { createFtsSearchRepo } from '@/server/services/ftsSearch';
 import { TrashService } from '@/server/services/trash';

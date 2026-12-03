@@ -14,7 +14,7 @@ import { ArtboardFileModel } from '@/database/models/artboardFile';
 import { TaskModel } from '@/database/models/task';
 import { TopicModel } from '@/database/models/topic';
 import { WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { FileService } from '@/server/services/file';
 import { TaskService } from '@/server/services/task';
 

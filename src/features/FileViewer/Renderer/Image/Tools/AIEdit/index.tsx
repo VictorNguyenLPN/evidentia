@@ -25,7 +25,7 @@ import {
 } from '../Annotate/shapes';
 import BarButton from '../BarButton';
 import { renderImageToBlob } from '../exportImage';
-import { toolStyles } from '../styles';
+import { toolStyles } from '../style';
 import { useToolKeys } from '../useToolKeys';
 import { loadStageImage } from './deps';
 import { type AIEditOperation, ERASE_MARK_COLOR } from './request';

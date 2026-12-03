@@ -13,5 +13,5 @@ export * from './routeAttempt';
 export * from './structureOutput';
 export * from './toolsCalling';
 export * from './tts';
-export * from './type';
+export * from './types';
 export * from './video';

@@ -3,6 +3,7 @@ import type { FileDiff, LintProblem, TestOutcome } from './types';
 
 export interface ReportInput {
   advisories: string[];
+  conventionErrors?: string[];
   diffs: FileDiff[];
   fatal: string[];
   fileCount: number;
@@ -25,6 +26,7 @@ export interface ReportInput {
 export const printReport = (input: ReportInput): { failed: boolean } => {
   const {
     advisories,
+    conventionErrors = [],
     diffs,
     fatal,
     fileCount,
@@ -44,6 +46,7 @@ export const printReport = (input: ReportInput): { failed: boolean } => {
     errors.length > 0 ||
     fatal.length > 0 ||
     sizeErrors.length > 0 ||
+    conventionErrors.length > 0 ||
     (tests?.failedOutput.length ?? 0) > 0 ||
     Boolean(typeOutput);
 
@@ -72,6 +75,7 @@ export const printReport = (input: ReportInput): { failed: boolean } => {
   }
   if (typeOutput !== null) parts.push(typeOutput ? 'types failed' : 'types clean');
   if (sizeErrors.length > 0) parts.push(`${sizeErrors.length} oversized`);
+  if (conventionErrors.length > 0) parts.push(`${conventionErrors.length} convention errors`);
   if (advisories.length > 0) parts.push(`${advisories.length} advisories`);
   if (skipped > 0) parts.push(`${skipped} skipped (no linter)`);
 
@@ -89,6 +93,11 @@ export const printReport = (input: ReportInput): { failed: boolean } => {
   if (sizeErrors.length > 0) {
     console.log('\nfile size:');
     for (const message of sizeErrors) console.log(`✗ ${message}`);
+  }
+
+  if (conventionErrors.length > 0) {
+    console.log('\nconventions:');
+    for (const message of conventionErrors) console.log(`✗ ${message}`);
   }
 
   if (advisories.length > 0) {

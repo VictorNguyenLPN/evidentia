@@ -3,7 +3,7 @@ import type { TaskTopicHandoff } from '@lobechat/types';
 import { AgentModel } from '@/database/models/agent';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { EditLockService } from '@/server/services/editLock';
 import { TaskService } from '@/server/services/task';
 import { notifyAssignedBestEffort } from '@/server/services/task/assignmentNotification';
@@ -16,7 +16,6 @@ import { normalizeTaskConfig, resolveTaskOrThrow } from '@/server/services/task/
 import { TaskRunnerService } from '@/server/services/taskRunner';
 
 import { BaseService } from '../common/base.service';
-import { resolvePagination } from '../helpers/pagination';
 import type { ServiceResult } from '../types';
 import type { DeletedResource } from '../types/common.type';
 import type {
@@ -27,6 +26,7 @@ import type {
   UpdateTaskRequest,
   UpdateTaskStatusRequest,
 } from '../types/task.type';
+import { resolvePagination } from '../utils/pagination';
 
 /** The model's own default page size, kept so omitting `limit` still returns 50 rows. */
 export const TASK_LIST_DEFAULT_LIMIT = 50;

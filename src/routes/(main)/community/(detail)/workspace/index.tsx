@@ -6,20 +6,20 @@ import { memo, useCallback, useMemo } from 'react';
 import { useCommunityWorkspaceProfile } from '@/business/client/hooks/useCommunityWorkspaceProfile';
 import AsyncError from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
+import { WorkspaceDetailProvider } from '@/features/Community/Detail/Workspace/DetailProvider';
+import WorkspaceHeader from '@/features/Community/Detail/Workspace/Header';
+import {
+  resolveWorkspaceCommunityProfile,
+  shouldShowWorkspaceProfileEdit,
+} from '@/features/Community/Detail/Workspace/resolveWorkspaceProfileEdit';
+import WorkspaceContent from '@/features/Community/Detail/Workspace/WorkspaceContent';
+import { openWorkspaceProfileModal } from '@/features/Community/Detail/Workspace/WorkspaceProfileModal';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useDiscoverStore } from '@/store/discover';
 import { userSelectors } from '@/store/discover/selectors';
 import type { DiscoverUserProfile } from '@/types/discover';
 
 import NotFound from '../components/NotFound';
-import { WorkspaceDetailProvider } from './features/DetailProvider';
-import WorkspaceHeader from './features/Header';
-import {
-  resolveWorkspaceCommunityProfile,
-  shouldShowWorkspaceProfileEdit,
-} from './features/resolveWorkspaceProfileEdit';
-import WorkspaceContent from './features/WorkspaceContent';
-import { openWorkspaceProfileModal } from './features/WorkspaceProfileModal';
 
 interface WorkspaceDetailPageProps {
   mobile?: boolean;

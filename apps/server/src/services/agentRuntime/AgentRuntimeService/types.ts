@@ -10,7 +10,7 @@ import {
 
 import type { AgentOperationModel } from '@/database/models/agentOperation';
 import type { MessageModel } from '@/database/models/message';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type {
   AgentRuntimeCoordinator,
   AgentRuntimeCoordinatorOptions,

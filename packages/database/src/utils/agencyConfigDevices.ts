@@ -3,7 +3,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 import type { PartialDeep } from 'type-fest';
 
 import { devices } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 
 /**
  * Collect device ids that an incoming `agencyConfig` patch is *setting*

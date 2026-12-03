@@ -4,8 +4,8 @@ import { BRANDING_DESCRIPTION, BRANDING_NAME } from '@lobechat/business-const';
 import { Center } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 
-import Category from './features/Category';
-import UserBanner from './features/UserBanner';
+import Category from '@/features/MobileMe/Home/Category';
+import UserBanner from '@/features/MobileMe/Home/UserBanner';
 
 const MeHomePage = () => {
   return (

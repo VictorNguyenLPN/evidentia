@@ -5,18 +5,17 @@ import { type FC } from 'react';
 import AsyncBoundary from '@/components/AsyncBoundary';
 import SkeletonBar from '@/components/Skeleton/Bar';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
+import ActionBar from '@/features/Memory/ActionBar';
+import Persona from '@/features/Memory/Home/Persona';
+import PersonaHeader from '@/features/Memory/Home/Persona/PersonaHeader';
+import RoleTagCloud from '@/features/Memory/Home/RoleTagCloud';
+import MemoryAnalysis from '@/features/Memory/MemoryAnalysis';
+import MemoryEmpty from '@/features/Memory/MemoryEmpty';
+import { SCROLL_PARENT_ID } from '@/features/Memory/TimeLineView/useScrollParent';
 import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import WideScreenButton from '@/features/WideScreenContainer/WideScreenButton';
-import ActionBar from '@/routes/(main)/memory/features/ActionBar';
-import MemoryAnalysis from '@/routes/(main)/memory/features/MemoryAnalysis';
-import MemoryEmpty from '@/routes/(main)/memory/features/MemoryEmpty';
-import { SCROLL_PARENT_ID } from '@/routes/(main)/memory/features/TimeLineView/useScrollParent';
 import { useUserMemoryStore } from '@/store/userMemory';
-
-import Persona from './features/Persona';
-import PersonaHeader from './features/Persona/PersonaHeader';
-import RoleTagCloud from './features/RoleTagCloud';
 
 const Home: FC = () => {
   const useFetchTags = useUserMemoryStore((s) => s.useFetchTags);

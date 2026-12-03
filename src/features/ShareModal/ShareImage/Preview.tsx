@@ -12,17 +12,17 @@ import AgentAvatar from '@/components/AgentAvatar';
 import { ProductLogo } from '@/components/Branding';
 import { ModelTag } from '@/components/LobeIcons';
 import PluginTag from '@/features/PluginTag';
-import { filterToolIds } from '@/helpers/toolFilters';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
+import { filterToolIds } from '@/utils/toolFilters';
 
 import pkg from '../../../../package.json';
 import { containerStyles } from '../style';
 import ChatList from './ChatList';
 import { resolveHeaderAvatar } from './resolveHeaderAvatar';
 import { styles } from './style';
-import { type FieldType } from './type';
-import { WidthMode } from './type';
+import { type FieldType } from './types';
+import { WidthMode } from './types';
 
 interface PreviewProps extends FieldType {
   context: ConversationContext;

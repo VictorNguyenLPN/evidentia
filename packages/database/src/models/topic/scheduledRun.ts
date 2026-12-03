@@ -7,7 +7,7 @@ import {
 import { and, eq, or, sql } from 'drizzle-orm';
 
 import { topics } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 import type { TopicModelContext } from './context';
 

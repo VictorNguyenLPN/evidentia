@@ -1,4 +1,4 @@
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { searchElasticsearchCandidates } from './elasticsearch/candidates';
 import {
   hydrateAgents,
@@ -13,11 +13,11 @@ import {
   hydrateTopics,
   hydrateUserMemories,
 } from './elasticsearch/hydration';
-import type { ElasticsearchFtsSearchEntity } from './elasticsearch/query-fields';
+import type { ElasticsearchFtsSearchEntity } from './elasticsearch/queryFields';
 import {
   isElasticsearchFtsSearchEntity,
   isElasticsearchFtsSearchMemoryEntity,
-} from './elasticsearch/query-fields';
+} from './elasticsearch/queryFields';
 import type {
   ElasticsearchFtsSearchBackendOptions,
   ElasticsearchFtsSearchCandidateTarget,
@@ -40,7 +40,7 @@ export type {
   ElasticsearchFtsSearchEntity,
   ElasticsearchFtsSearchMemoryEntity,
   ElasticsearchFtsSearchResourceEntity,
-} from './elasticsearch/query-fields';
+} from './elasticsearch/queryFields';
 export {
   ELASTICSEARCH_FTS_SEARCH_CONVERSATION_QUERY_FIELDS,
   ELASTICSEARCH_FTS_SEARCH_MEMORY_QUERY_FIELDS,
@@ -49,7 +49,7 @@ export {
   isElasticsearchFtsSearchEntity,
   isElasticsearchFtsSearchMemoryEntity,
   isElasticsearchFtsSearchResourceEntity,
-} from './elasticsearch/query-fields';
+} from './elasticsearch/queryFields';
 export type {
   ElasticsearchFtsSearchBackendOptions,
   ElasticsearchFtsSearchClient,

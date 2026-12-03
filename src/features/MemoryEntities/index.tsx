@@ -10,7 +10,7 @@ import { EntityDataContext } from './context';
 import { lastTouchedOf } from './derive';
 import EntityList from './EntityList';
 import EntityPage from './EntityPage';
-import { ErrorState, FirstRunState, LoadingState } from './states';
+import { ErrorState, FirstRunState, LoadingState } from './States';
 import { useEntityData } from './useEntityData';
 import { useSelection } from './useSelection';
 

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { documentComments, documents, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { DocumentCommentModel } from '../documentComment';
 import { createProxyTestDB } from './_proxyTestDB';
 
@@ -20,7 +20,7 @@ const authorModel = new DocumentCommentModel(serverDB, authorId, workspaceId);
 /** Every unfiltered `count(*)` over document_comments comes back without a row. */
 const emptyCountDB = () =>
   createProxyTestDB(serverDB, (query, result) =>
-    /^select count\(\*\) from "document_comments"/.test(query) ? [] : result.rows,
+    query.startsWith('select count(*) from "document_comments"') ? [] : result.rows,
   );
 
 const insertComment = async (values: Partial<typeof documentComments.$inferInsert>) => {

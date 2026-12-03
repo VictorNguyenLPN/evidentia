@@ -6,9 +6,9 @@ import { LucideToyBrick } from 'lucide-react';
 import { memo, useMemo } from 'react';
 
 import Avatar from '@/components/Plugins/PluginAvatar';
-import { filterToolIdsByCurrentEnv } from '@/helpers/toolAvailability';
 import { pluginHelpers, useToolStore } from '@/store/tool';
 import { pluginSelectors, toolSelectors } from '@/store/tool/selectors';
+import { filterToolIdsByCurrentEnv } from '@/utils/toolAvailability';
 
 import PluginStatus from './PluginStatus';
 

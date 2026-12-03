@@ -16,11 +16,11 @@ import Skill from './Skill';
 import Task from './Task';
 import Thinking from './Thinking';
 import Tool from './Tool';
-import { type MarkdownElement } from './type';
+import { type MarkdownElement } from './types';
 import UserFeedback from './UserFeedback';
 import WebhookEvent from './WebhookEvent';
 
-export type { MarkdownElement } from './type';
+export type { MarkdownElement } from './types';
 
 export const markdownElements: MarkdownElement[] = [
   Thinking,

@@ -5,7 +5,7 @@ import type {
 import { AGENT_SIGNAL_SOURCE_TYPES } from '@lobechat/agent-signal/source';
 
 import { MessageModel } from '@/database/models/message';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /** Reason a `client.runtime.complete` event could not become a feedback source. */
 export type ClientRuntimeCompleteHydrationSkipReason =

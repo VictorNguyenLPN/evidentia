@@ -3,7 +3,7 @@ import { TRPCError } from '@trpc/server';
 
 import { GoalModel } from '@/database/models/goal';
 import { GoalGraphModel } from '@/database/models/goalGraph';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { TERMINAL_GOAL_STATUSES } from '../goal/goalTraceRecorder';
 

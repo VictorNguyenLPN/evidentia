@@ -1,7 +1,7 @@
 import type { Context } from 'hono';
 import { z } from 'zod';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { runDigestFlush } from '@/server/services/agentIdentity/wake/digest';
 
 const payloadSchema = z.object({

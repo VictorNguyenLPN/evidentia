@@ -8,7 +8,7 @@ import { isDev } from '@/utils/env';
 
 import { contextSelectors, useConversationStore } from '../../store';
 import { revealStyles } from '../revealStyles';
-import type { ChatItemProps } from '../type';
+import type { ChatItemProps } from '../types';
 
 export interface ActionsProps {
   actionAddon?: ChatItemProps['actionAddon'];

@@ -12,7 +12,7 @@ import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath
 
 import { acceptanceOverviewPath } from '../routes';
 import { splitUnitTitle } from './gateSummary';
-import { gateStyles } from './styles';
+import { gateStyles } from './style';
 import UnitArtifacts from './UnitArtifacts';
 import { useUnitMeta } from './useUnitMeta';
 

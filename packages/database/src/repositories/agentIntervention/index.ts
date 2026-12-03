@@ -8,7 +8,7 @@ import type {
   ClaimAgentInterventionBatchParams,
   CreateAgentInterventionBatchWithSupersessionParams,
 } from '../../models/agentIntervention/types';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import * as claim from './claim';
 import * as resolution from './resolution';
 import * as supersession from './supersession';

@@ -55,7 +55,7 @@ vi.mock('../wake/opener', () => ({ createReplyOpener: () => mocks.opener }));
 vi.mock('@/server/services/conversationWake/identity', () => ({
   createWakeIdentityLoader: () => async () => ({ agentName: 'Nasa', ownerNames: ['Arvin'] }),
 }));
-vi.mock('@/database/core/db-adaptor', async () => (await import('./testUtils')).dbAdaptorModule());
+vi.mock('@/database/core/dbAdaptor', async () => (await import('./testUtils')).dbAdaptorModule());
 vi.mock('@/database/models/agentBotProvider', async () =>
   (await import('./testUtils')).agentBotProviderModule(),
 );

@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 import { resolveAgentInterventionBySource } from '@/business/server/agent-run/agentInterventionReview';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 import { AiAgentService } from '@/server/services/aiAgent';
 

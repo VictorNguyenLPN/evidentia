@@ -20,7 +20,7 @@ import {
 
 import { acceptanceComments } from '../schemas/acceptanceComment';
 import { acceptanceReviewMarks, acceptanceReviews } from '../schemas/acceptanceReview';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 export interface CreateAcceptanceReviewDraftParams {
   projectId?: string | null;

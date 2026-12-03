@@ -6,7 +6,7 @@ import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 
 import { getTestDB } from '../../core/getTestDB';
 import { oidcClients, oidcGrants, oidcRefreshTokens, users, workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { OidcClientModel } from '../oidcClient';
 
 const serverDB: LobeChatDatabase = await getTestDB();

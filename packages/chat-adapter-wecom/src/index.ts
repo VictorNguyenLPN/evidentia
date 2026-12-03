@@ -14,7 +14,7 @@ export {
   WECOM_SIGNATURE_HEADER,
   WECOM_TIMESTAMP_HEADER,
 } from './crypto';
-export { WeComFormatConverter } from './format-converter';
+export { WeComFormatConverter } from './formatConverter';
 export {
   createInProcessWeComOutbound,
   getWeComConnection,

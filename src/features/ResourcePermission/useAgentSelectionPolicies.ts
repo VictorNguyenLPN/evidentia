@@ -11,13 +11,13 @@ import {
   groupExecutionTargetDevices,
   resolveExecutionTargetSelection,
 } from '@/features/ExecutionTargetPicker';
-import { isHeterogeneousSandboxExecutionAvailable } from '@/helpers/executionTarget';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { useDeviceList } from '@/store/device';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
+import { isHeterogeneousSandboxExecutionAvailable } from '@/utils/executionTarget';
 
 export interface AgentSelectionPoliciesState {
   /**

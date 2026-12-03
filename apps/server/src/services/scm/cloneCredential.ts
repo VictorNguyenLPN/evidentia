@@ -3,7 +3,7 @@ import pMap from 'p-map';
 
 import { ScmInstallationModel } from '@/database/models/scm';
 import type { ScmInstallationItem } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { mintGitHubRepositoryToken } from './github/app';
 

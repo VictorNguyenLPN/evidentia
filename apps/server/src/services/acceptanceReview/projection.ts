@@ -8,7 +8,7 @@ import type {
 import { and, eq, inArray } from 'drizzle-orm';
 
 import { acceptances, tasks, verifyEvidence } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { appEnv } from '@/envs/app';
 import { AcceptanceService, buildAcceptanceCheckUnion } from '@/server/services/verify';
 import { createEvidenceFileResolver } from '@/server/services/verify/evidenceFiles';

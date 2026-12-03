@@ -7,7 +7,7 @@ import AgentAvatar from '@/components/AgentAvatar';
 import { ChatItem } from '@/features/Conversation/ChatItem';
 
 import { receiptErrorText, replyEntries } from './MessageReceipts';
-import { styles } from './styles';
+import { styles } from './style';
 
 /** Marks a failure card, so the header's failure list can scroll to it. */
 export const REPLY_FAILURE_ATTRIBUTE = 'data-channel-reply-failure';

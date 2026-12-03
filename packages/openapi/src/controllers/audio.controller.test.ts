@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const synthesizeMock = vi.fn();
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
 vi.mock('@/server/services/tts', async () => {
   class TTSRequestError extends Error {
     readonly name = 'TTSRequestError';

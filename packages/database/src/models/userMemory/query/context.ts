@@ -1,5 +1,5 @@
 import type { FtsSearchCandidateSource } from '../../../repositories/ftsSearch';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import type { buildUserMemoryWhere } from '../where';
 import type { buildCandidateFilters, fetchFtsSearchCandidates } from './ftsCandidates';
 import type {

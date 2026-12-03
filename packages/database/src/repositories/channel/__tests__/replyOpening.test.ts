@@ -10,7 +10,7 @@ import {
   channelMessages,
   channelThreads,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { ChannelExecutionRepository, ChannelRepository } from '..';
 import { readManifestMessages } from '../manifest';
 import { createChannelFixture, jobById, jobsOf, lease } from './testUtils';

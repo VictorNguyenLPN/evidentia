@@ -7,7 +7,7 @@ import { getTestDB } from '../../core/getTestDB';
 import { deleteTestUsers } from '../../core/testCleanup';
 import { ProjectRepository } from '../../repositories/project';
 import { agents, projects, users } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { AgentModel } from '../agent';
 import { ProjectModel } from '../project';
 import { ProjectIdentifierTakenError } from '../projectIdentifier';

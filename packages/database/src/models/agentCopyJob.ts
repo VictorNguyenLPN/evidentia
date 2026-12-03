@@ -14,7 +14,7 @@ import {
   topics,
   topicShares,
 } from '../schemas';
-import type { LobeChatDatabase, Transaction } from '../type';
+import type { LobeChatDatabase, Transaction } from '../types';
 import { insertInBatches, splitCrossBatchSelfReferences } from '../utils/batchInsert';
 import { copyMessagesInDatabase, type IdPair } from '../utils/copyMessagesInDatabase';
 import { idGenerator } from '../utils/idGenerator';

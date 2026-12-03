@@ -1,7 +1,7 @@
 import { MANAGED_CLOUD_DEVICE_IDENTITY_SOURCE } from '@lobechat/types';
 import { describe, expect, it } from 'vitest';
 
-import { resolveExecutionPlan } from '@/helpers/executionTarget';
+import { resolveExecutionPlan } from '@/utils/executionTarget';
 
 import { getDeviceOptionState } from '../deviceOptionState';
 

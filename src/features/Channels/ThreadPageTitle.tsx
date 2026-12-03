@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { channelSelectors, useChannelStore } from '@/store/channel';
 
-import { styles } from './styles';
+import { styles } from './style';
 import { threadTitle } from './threadTitle';
 
 /** The header of a thread opened as the page: `# Channel › thread`, the Channel leading back. */

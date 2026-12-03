@@ -4,7 +4,7 @@ import type { MessengerPlatform } from '@/config/messenger';
 import { AgentModel } from '@/database/models/agent';
 import { MessengerAccountLinkModel } from '@/database/models/messengerAccountLink';
 import { WorkspaceModel } from '@/database/models/workspace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { getMessengerSystemStrings } from '../systemReply';
 import type { AgentPickerEntry } from '../types';

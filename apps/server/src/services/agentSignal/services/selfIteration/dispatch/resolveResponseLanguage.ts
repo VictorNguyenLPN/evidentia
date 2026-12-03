@@ -1,5 +1,5 @@
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * Resolves the locale a self-iteration run must write user-visible output in.

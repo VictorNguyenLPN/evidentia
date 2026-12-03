@@ -9,7 +9,7 @@ import GoalClarification from '@/features/AgentGoals/GoalClarification';
 import MarkdownMessage from '@/features/Conversation/Markdown';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
-import { styles } from './styles';
+import { styles } from './style';
 import type { GoalClarificationGroup } from './usePendingGoalClarifications';
 
 interface GoalClarificationCardProps {

@@ -20,8 +20,8 @@ import { topicRouter } from '@/server/routers/lambda/topic';
 import type * as AssignmentModule from './assignment';
 import { GoalService } from './index';
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => db }));
-vi.mock('@/libs/oidc-provider/access-control', () => ({ assertOIDCUserActive: async () => {} }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: () => db }));
+vi.mock('@/libs/oidc-provider/accessControl', () => ({ assertOIDCUserActive: async () => {} }));
 // Fails the Nth `setAgent` call when set; `setAgent` is an instance field, so
 // it is wrapped per instance rather than spied on the prototype.
 const handoff = vi.hoisted(() => ({ calls: 0, failOnCall: 0 }));

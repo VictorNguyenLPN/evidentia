@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 
 import { agentOperations, topics } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import type { OperationCompletionShareVisitor } from '@/server/services/agentRuntime/CompletionLifecycle/types';
 
 /**

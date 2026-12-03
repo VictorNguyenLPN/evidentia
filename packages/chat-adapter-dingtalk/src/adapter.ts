@@ -17,7 +17,7 @@ import mime from 'mime';
 
 import { DingTalkApiClient, DingTalkApiError, MAX_MSG_PARAM_TEXT_BYTES, truncateUtf8 } from './api';
 import { verifyCallbackSignature } from './crypto';
-import { DingTalkFormatConverter } from './format-converter';
+import { DingTalkFormatConverter } from './formatConverter';
 import { DingTalkStreamConnection } from './gateway';
 import type {
   DingTalkAdapterConfig,

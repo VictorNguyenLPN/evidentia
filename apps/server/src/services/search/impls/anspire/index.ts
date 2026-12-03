@@ -7,8 +7,8 @@ import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import urlJoin from 'url-join';
 
-import { type SearchServiceImpl } from '../type';
-import { type AnspireResponse, type AnspireSearchParameters } from './type';
+import { type SearchServiceImpl } from '../types';
+import { type AnspireResponse, type AnspireSearchParameters } from './types';
 
 const log = debug('lobe-search:Anspire');
 
@@ -106,17 +106,15 @@ export class AnspireImpl implements SearchServiceImpl {
 
       log('Parsed Anspire response: %o', anspireResponse);
 
-      const mappedResults = (anspireResponse.results || []).map(
-        (result): UniformSearchResult => ({
-          category: 'general', // Default category
-          content: result.content || '', // Prioritize content
-          engines: ['anspire'], // Use 'anspire' as the engine name
-          parsedUrl: result.url ? new URL(result.url).hostname : '', // Basic URL parsing
-          score: result.score || 0, // Default score to 0 if undefined
-          title: result.title || '',
-          url: result.url,
-        }),
-      );
+      const mappedResults = (anspireResponse.results || []).map((result): UniformSearchResult => ({
+        category: 'general', // Default category
+        content: result.content || '', // Prioritize content
+        engines: ['anspire'], // Use 'anspire' as the engine name
+        parsedUrl: result.url ? new URL(result.url).hostname : '', // Basic URL parsing
+        score: result.score || 0, // Default score to 0 if undefined
+        title: result.title || '',
+        url: result.url,
+      }));
 
       log('Mapped %d results to SearchResult format', mappedResults.length);
 

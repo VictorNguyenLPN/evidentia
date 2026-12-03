@@ -10,14 +10,14 @@ import urlJoin from 'url-join';
 
 import AsyncBoundary from '@/components/AsyncBoundary';
 import { CatalogRowsSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
+import Pagination from '@/features/Community/List/Pagination';
+import McpEmpty from '@/features/Community/McpEmpty';
 import { matchesConnectorKeyword } from '@/features/Settings/skill/features/connectorSections';
 import { RowAddAction, RowMoreMenu } from '@/features/Settings/skill/features/RowActions';
 import SkillListRow from '@/features/Settings/skill/features/SkillListRow';
 import { useCategory as useMcpCategory } from '@/hooks/useMCPCategory';
 import { usePermission } from '@/hooks/usePermission';
 import { useQuery } from '@/hooks/useQuery';
-import Pagination from '@/routes/(main)/community/(list)/features/Pagination';
-import McpEmpty from '@/routes/(main)/community/features/McpEmpty';
 import { discoverService } from '@/services/discover';
 import { useDiscoverStore } from '@/store/discover';
 import { mcpSelectors } from '@/store/discover/selectors';
@@ -40,7 +40,7 @@ import {
   isCatalogListView,
   orderCategoriesByCount,
 } from './sections';
-import { catalogStyles } from './styles';
+import { catalogStyles } from './style';
 import { useCatalogDetailNavigate } from './useCatalogDetailNavigate';
 
 const McpCatalogRow = memo<{ item: DiscoverMcpItem }>(({ item }) => {

@@ -13,7 +13,7 @@ import {
   users,
   workspaces,
 } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import { TopicModel } from '../../topic';
 import { createTopicModelContext } from '../../topic/context';
 import { createProxyTestDB } from '../_proxyTestDB';

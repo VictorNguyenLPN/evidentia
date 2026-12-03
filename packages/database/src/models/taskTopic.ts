@@ -11,7 +11,7 @@ import { agentOperations } from '../schemas/agentOperations';
 import type { TaskTopicItem } from '../schemas/task';
 import { tasks, taskTopics } from '../schemas/task';
 import { topics } from '../schemas/topic';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspaceWhere } from '../utils/workspace';
 import { topicsOwnership } from './task/context';
 import { countOf } from './utils/rows';

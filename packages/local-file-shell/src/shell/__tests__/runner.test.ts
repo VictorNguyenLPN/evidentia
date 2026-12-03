@@ -5,7 +5,7 @@ import path from 'node:path';
 import { srtSandboxRuntime } from '@lobechat/device-sandbox';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { ShellProcessManager } from '../process-manager';
+import { ShellProcessManager } from '../processManager';
 import { runCommand } from '../runner';
 
 describe('runCommand', () => {

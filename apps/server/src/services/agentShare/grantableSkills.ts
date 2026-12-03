@@ -21,7 +21,7 @@ import {
 import { AgentModel } from '@/database/models/agent';
 import { AgentSkillModel } from '@/database/models/agentSkill';
 import { UserModel } from '@/database/models/user';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { AgentDocumentsService } from '@/server/services/agentDocuments';
 import { UserSkillService } from '@/server/services/userSkill';
 

@@ -9,8 +9,8 @@ import { topicSelectors } from '@/store/chat/slices/topic/selectors';
 import type { ChatStore } from '@/store/chat/store';
 import type { StoreSetter } from '@/store/types';
 
-import type { ForwardContentOptions } from './helpers';
-import { buildForwardedContent } from './helpers';
+import type { ForwardContentOptions } from './utils';
+import { buildForwardedContent } from './utils';
 
 export interface ForwardTarget {
   id: string;

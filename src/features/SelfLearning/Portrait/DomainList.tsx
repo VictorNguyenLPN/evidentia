@@ -7,8 +7,8 @@ import { useTranslation } from 'react-i18next';
 
 import type { ExpertiseDomainItem } from '@/services/expertise';
 
-import { countTiers } from '../helpers';
-import { portraitStyles as styles } from './styles';
+import { countTiers } from '../utils';
+import { portraitStyles as styles } from './style';
 import TierBar from './TierBar';
 
 interface DomainListProps {

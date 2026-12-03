@@ -16,7 +16,7 @@ import { type GoalSubscriptionRow, goalSubscriptions } from '@/database/schemas/
 import { metricPoints, metrics } from '@/database/schemas/metric';
 import { widgetRuns, widgets, widgetVersions } from '@/database/schemas/widget';
 import { workspaceMembers } from '@/database/schemas/workspace';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { widgetRunLeaseMs } from '../widget/lease';
 import { WIDGET_SANDBOX_MAX_TIMEOUT_MS } from '../widget/sandbox/types';

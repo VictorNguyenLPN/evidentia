@@ -16,7 +16,7 @@ const { mockFindByKey, mockGetSession, workspaceMembers } = vi.hoisted(() => ({
 
 vi.mock('@/auth', () => ({ auth: { api: { getSession: mockGetSession } } }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn().mockResolvedValue({}) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn().mockResolvedValue({}) }));
 
 vi.mock('@/database/models/apiKey', () => ({
   ApiKeyModel: Object.assign(

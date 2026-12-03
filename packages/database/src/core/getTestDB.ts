@@ -7,7 +7,7 @@ import { Pool as NodePool } from 'pg';
 import { serverDBEnv } from '@/config/db';
 
 import * as schema from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { createPGlite, migrationsFolder, readPGliteSnapshot } from './pgliteSnapshot';
 
 const isServerDBMode = process.env.TEST_SERVER_DB === '1';

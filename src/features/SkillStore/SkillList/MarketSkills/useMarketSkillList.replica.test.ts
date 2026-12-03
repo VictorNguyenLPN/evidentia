@@ -21,7 +21,7 @@ import { SkillSorts } from '@/types/discover';
 
 import { useMarketSkillList } from './useMarketSkillList';
 
-vi.mock('@/store/global/helpers', () => ({
+vi.mock('@/store/global/utils', () => ({
   globalHelpers: { getCurrentLanguage: () => 'en-US' },
 }));
 

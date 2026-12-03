@@ -14,7 +14,7 @@ import {
   channels,
   channelThreads,
 } from '../../schemas';
-import type { Transaction } from '../../type';
+import type { Transaction } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
 import { ChannelError } from './error';
 import { unhideForActivity } from './sections';

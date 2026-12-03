@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import DocumentRoutes from './documents.route';
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn() }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn() }));
 vi.mock('@/database/models/rbac', () => ({
   RbacModel: class {
     hasAnyPermission = async () => true;

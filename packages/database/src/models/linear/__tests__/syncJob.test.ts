@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../../core/getTestDB';
 import { asyncTasks, users, workspaces } from '../../../schemas';
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 import type { LinearSyncJobRow } from '../syncJob';
 import { LinearSyncJobModel } from '../syncJob';
 

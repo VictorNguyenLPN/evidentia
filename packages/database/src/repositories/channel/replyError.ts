@@ -18,7 +18,7 @@ import {
   channelMessages,
   channelThreads,
 } from '../../schemas';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 import { appendMessage, takeSequence } from './delivery';
 import { openingRequestKey } from './opening';
 import { unhideForActivity } from './sections';

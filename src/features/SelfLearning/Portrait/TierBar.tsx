@@ -2,8 +2,8 @@
 
 import { memo } from 'react';
 
-import type { TierCounts } from '../helpers';
-import { portraitStyles as styles } from './styles';
+import type { TierCounts } from '../utils';
+import { portraitStyles as styles } from './style';
 
 /** 已养成 = 灰、有错 = 琥珀（老毛病实心、还不稳半透）、刚学 = 留白。 */
 const TierBar = memo<{ counts: TierCounts; total: number }>(({ counts, total }) => {

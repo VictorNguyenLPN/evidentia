@@ -9,7 +9,7 @@ import type { BuiltinSkillManifest, LobeToolMeta } from '@lobechat/types';
 import {
   isBuiltinSkillAvailableInCurrentEnv,
   isBuiltinToolAvailableInCurrentEnv,
-} from '@/helpers/toolAvailability';
+} from '@/utils/toolAvailability';
 
 import type { ToolStoreState } from '../../initialState';
 import { agentSkillsSelectors } from '../agentSkills/selectors';

@@ -6,7 +6,7 @@ import { refreshToken } from '@/server/services/messenger/oauth/slackOAuth';
 
 import { SlackInstallationStore } from './slack';
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn().mockResolvedValue({}),
 }));
 

@@ -5,7 +5,7 @@ import {
   DOCUMENT_EDITOR_DATA_MAX_LENGTH,
 } from '@/server/routers/lambda/_schema/documentHistory';
 
-import { CursorPaginationQuerySchema, paginatedListSchema } from '../helpers/pagination';
+import { CursorPaginationQuerySchema, paginatedListSchema } from '../utils/pagination';
 import { dateTimeSchema } from './common.type';
 
 // ==================== Path / Query Schemas ====================

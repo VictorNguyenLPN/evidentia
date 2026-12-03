@@ -8,6 +8,7 @@ import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
+import BenchmarkTitleBar from '@/features/Eval/Benchmark/BenchmarkHeader/TitleBar';
 import { getBenchmarkIcon } from '@/features/LobeBench/benchmarkIcon';
 import ContenderRanking from '@/features/LobeBench/ContenderRanking';
 import {
@@ -29,7 +30,6 @@ import {
 } from '@/features/LobeBench/useLobeBench';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
-import BenchmarkTitleBar from '@/routes/(main)/eval/bench/[benchmarkId]/features/BenchmarkHeader/TitleBar';
 import { useEvalStore } from '@/store/eval';
 import { densityTokens } from '@/styles/density.stylex';
 

@@ -8,20 +8,19 @@ import AsyncBoundary from '@/components/AsyncBoundary';
 import { delayed } from '@/components/Skeleton/Delayed';
 import ProfileSkeleton from '@/components/Skeleton/Profile';
 import AgentBuilder from '@/features/AgentBuilder';
+import EditLockDriver from '@/features/AgentProfile/EditLockDriver';
+import Header from '@/features/AgentProfile/Header';
+import ProfileHydration from '@/features/AgentProfile/ProfileHydration';
+import ProfileProvider from '@/features/AgentProfile/ProfileProvider';
+import { selectors as profileSelectors, useProfileStore } from '@/features/AgentProfile/store';
+import { useClickToFocusEditor } from '@/features/AgentProfile/useClickToFocusEditor';
 import ItemDetailDock from '@/features/ProfileEditor/ItemDetailPanel';
 import ResourceConfigAccessGate from '@/features/ResourcePermission/ResourceConfigAccessGate';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
-import { StyleSheet } from '@/utils/styles';
-
-import EditLockDriver from './features/EditLockDriver';
-import Header from './features/Header';
-import ProfileHydration from './features/ProfileHydration';
-import ProfileProvider from './features/ProfileProvider';
-import { selectors as profileSelectors, useProfileStore } from './features/store';
-import { useClickToFocusEditor } from './features/useClickToFocusEditor';
+import { StyleSheet } from '@/utils/style';
 
 const styles = StyleSheet.create({
   contentWrapper: {
@@ -43,13 +42,13 @@ const styles = StyleSheet.create({
 });
 
 // One editor per route: the shell stays small and each page loads only its own editor.
-const EngineEditor = lazy(() => import('./features/EngineEditor'));
-const EnvironmentEditor = lazy(() => import('./features/EnvironmentEditor'));
-const InstructionEditor = lazy(() => import('./features/InstructionEditor'));
-const KnowledgeEditor = lazy(() => import('./features/KnowledgeEditor'));
-const ProfileEditor = lazy(() => import('./features/ProfileEditor'));
-const SkillsEditor = lazy(() => import('./features/SkillsEditor'));
-const ToolsEditor = lazy(() => import('./features/ToolsEditor'));
+const EngineEditor = lazy(() => import('@/features/AgentProfile/EngineEditor'));
+const EnvironmentEditor = lazy(() => import('@/features/AgentProfile/EnvironmentEditor'));
+const InstructionEditor = lazy(() => import('@/features/AgentProfile/InstructionEditor'));
+const KnowledgeEditor = lazy(() => import('@/features/AgentProfile/KnowledgeEditor'));
+const ProfileEditor = lazy(() => import('@/features/AgentProfile/ProfileEditor'));
+const SkillsEditor = lazy(() => import('@/features/AgentProfile/SkillsEditor'));
+const ToolsEditor = lazy(() => import('@/features/AgentProfile/ToolsEditor'));
 
 /** Which page of the profile group the shell renders. They share one editing session. */
 export type AgentProfileViewKey =

@@ -4,7 +4,7 @@ import type { VerifyEvidenceChapterKind } from '@lobechat/types';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { CLAIM_COLOR } from './styles';
+import { CLAIM_COLOR } from './style';
 
 export const ClaimDot = ({ kind }: { kind: VerifyEvidenceChapterKind }) => (
   <span

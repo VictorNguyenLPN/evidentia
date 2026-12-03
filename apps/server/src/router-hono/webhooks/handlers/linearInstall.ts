@@ -2,7 +2,7 @@ import debug from 'debug';
 import type { Context } from 'hono';
 
 import { auth } from '@/auth';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { linearEnv } from '@/envs/linear';
 import { buildLinearAuthorizeUrl, LINEAR_INSTALL_PATH } from '@/server/services/linear/client';
 import { redisService } from '@/server/services/redis';

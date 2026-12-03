@@ -3,7 +3,7 @@ import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 
 import type { NewTaskExternalLink, TaskExternalLinkItem } from '../schemas';
 import { taskExternalLinks, tasks } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 
 export type TaskExternalLinkCreate = Omit<
   NewTaskExternalLink,

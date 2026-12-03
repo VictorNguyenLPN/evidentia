@@ -6,7 +6,7 @@ import { deviceToolCompletion } from '../deviceToolCompletion';
 const mockCompleteDeferredShell = vi.fn(async () => ({ handled: true, resumed: true }) as any);
 const mockResolveOwner = vi.fn(async () => ({ userId: 'user_1' }) as any);
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: async () => ({}) as any,
 }));
 

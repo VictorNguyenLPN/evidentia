@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ChannelPlatformDefinition } from './const';
+import type { ChannelPlatformDefinition } from './constants';
 import { mergeChannelPlatforms } from './useAgentChannels';
 
 const def = (id: string, extra: Partial<ChannelPlatformDefinition> = {}) =>

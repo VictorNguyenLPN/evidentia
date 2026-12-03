@@ -4,7 +4,7 @@ import { Tabs } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { type PageTab } from './const';
+import { type PageTab } from './constants';
 
 interface PageTabsProps {
   onChange: (tab: PageTab) => void;

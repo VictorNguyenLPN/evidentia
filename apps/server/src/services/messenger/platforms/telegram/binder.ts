@@ -4,7 +4,10 @@ import debug from 'debug';
 import { getMessengerTelegramConfig } from '@/config/messenger';
 import { appEnv } from '@/envs/app';
 import type { PlatformClient } from '@/server/services/bot/platforms';
-import { getBotReplyLocale, normalizeBotReplyLocale } from '@/server/services/bot/platforms/const';
+import {
+  getBotReplyLocale,
+  normalizeBotReplyLocale,
+} from '@/server/services/bot/platforms/constants';
 import { TelegramApi } from '@/server/services/bot/platforms/telegram/api';
 import { TelegramClientFactory } from '@/server/services/bot/platforms/telegram/client';
 import {

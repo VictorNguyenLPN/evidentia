@@ -16,7 +16,7 @@ export {
   type LarkDocLink,
   parseLarkDocUrl,
 } from './docLinks';
-export { LarkFormatConverter } from './format-converter';
+export { LarkFormatConverter } from './formatConverter';
 export { supportedFeishuEmojiTypes, toFeishuEmojiType } from './reactionEmoji';
 export type {
   LarkAdapterConfig,

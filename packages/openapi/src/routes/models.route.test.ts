@@ -9,7 +9,7 @@ import { ModelListSchema, ModelSchema } from '../types/model.type';
 
 const db = await getTestDB();
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => db }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => db }));
 // Every scope is granted unless a test narrows it; codes end in `:all` / `:owner`.
 let grants: (code: string) => boolean = () => true;
 vi.mock('@/database/models/rbac', () => ({

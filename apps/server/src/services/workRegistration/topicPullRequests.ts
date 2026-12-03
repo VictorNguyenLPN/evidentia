@@ -14,7 +14,7 @@ import type { MessageModel } from '@/database/models/message';
 import { ScmChangeRequestModel } from '@/database/models/scm';
 import type { TopicModel } from '@/database/models/topic';
 import { parseGitPushResult, type WorkModel } from '@/database/models/work';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { SCM_MAX_WAKES } from '@/server/services/scm/limits';
 
 import { createShellPullRequestLinking } from './pullRequestLinking';

@@ -9,7 +9,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { splitUnitTitle, type UnitRemark, unitRemark } from './gateSummary';
-import { gateStyles } from './styles';
+import { gateStyles } from './style';
 import { useUnitMeta } from './useUnitMeta';
 
 const compact = '@media (width <= 767px)';

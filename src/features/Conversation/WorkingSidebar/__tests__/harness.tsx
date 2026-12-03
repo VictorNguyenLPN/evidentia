@@ -359,8 +359,8 @@ vi.mock('@/hooks/useLocalStorageState', async () => {
       ),
   };
 });
-vi.mock('@/helpers/agentWorkingDirectory', () => ({ resolveTargetDeviceId: () => undefined }));
-vi.mock('@/helpers/executionTarget', () => ({
+vi.mock('@/utils/agentWorkingDirectory', () => ({ resolveTargetDeviceId: () => undefined }));
+vi.mock('@/utils/executionTarget', () => ({
   resolveExecutionTarget: (
     agencyConfig: { executionTarget?: 'device' | 'local' } | undefined,
     options: { clientExecutionAvailable: boolean; workspaceScoped?: boolean },
@@ -371,7 +371,7 @@ vi.mock('@/helpers/executionTarget', () => ({
     return target ?? (options.clientExecutionAvailable ? 'local' : 'none');
   },
 }));
-vi.mock('@/helpers/gatewayMode', () => ({ useIsGatewayModeEnabled: () => false }));
+vi.mock('@/utils/gatewayMode', () => ({ useIsGatewayModeEnabled: () => false }));
 // Every suite renders the sidebar with MCP Apps off: the flag lives in the
 // server-config store, which needs its provider, and app discovery is covered
 // on its own (it would pull the whole tool store into the sidebar's import)

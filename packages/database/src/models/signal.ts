@@ -2,7 +2,7 @@ import { and, eq, sql } from 'drizzle-orm';
 
 import type { NewSignal, SignalItem } from '../schemas';
 import { signals } from '../schemas';
-import type { LobeChatDatabase } from '../type';
+import type { LobeChatDatabase } from '../types';
 import { buildWorkspacePayload } from '../utils/workspace';
 
 export type RecordSignalInput = Omit<NewSignal, 'id' | 'userId' | 'workspaceId'>;

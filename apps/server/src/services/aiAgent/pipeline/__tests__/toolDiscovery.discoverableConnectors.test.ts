@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { buildToolDiscoveryConfig } from '@/server/modules/AgentRuntime/executorHelpers';
 import { scheduleStaleConnectorToolsRefresh } from '@/server/services/connector/refresh';
 
-import { toolSetsFrom } from '../../__tests__/helpers/connectorToolSets';
+import { toolSetsFrom } from '../../__tests__/testUtils/connectorToolSets';
 import { discoverTools } from '../toolDiscovery';
 
 const explicitConnectorInput = (toolId: string) => ({

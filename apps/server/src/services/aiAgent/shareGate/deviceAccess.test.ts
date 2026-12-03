@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getAddressBook } from '@/business/server/contact/addressBook';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { resolveShareVisitorDeviceAccess, type ShareDeviceAccessSubject } from './deviceAccess';
 

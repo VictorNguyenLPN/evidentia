@@ -12,7 +12,7 @@ import {
   isTopicCommentAnchorDeleted,
   resolveTopicCommentMessageLocation,
 } from './messageLocator';
-import { styles } from './styles';
+import { styles } from './style';
 
 const AnchorPreview = memo<{ comment: TopicCommentItem }>(({ comment }) => {
   const { t } = useTranslation('chat');

@@ -40,7 +40,7 @@ import type {
   DocumentLoadRules,
   PolicyLoad,
 } from '../../models/agentDocuments/types';
-import type { LobeChatDatabase, Transaction } from '../../type';
+import type { LobeChatDatabase, Transaction } from '../../types';
 
 export interface AgentDocumentUpsertParams {
   createdAt?: Date;

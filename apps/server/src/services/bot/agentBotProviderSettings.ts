@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 
 import { assertBotFeatureAccess } from '@/business/server/bot/featureAccess';
 import { agents } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import {
   BOT_WAKE_SETTING_KEYS,
   flattenBotWakeSettings,

@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 
 import AgentAvatar from '@/components/AgentAvatar';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
-import { getForwardedMessageText } from '@/store/chat/slices/forward/helpers';
+import { getForwardedMessageText } from '@/store/chat/slices/forward/utils';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 import { densityTokens } from '@/styles/density.stylex';

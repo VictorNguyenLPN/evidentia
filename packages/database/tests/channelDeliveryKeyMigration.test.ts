@@ -15,7 +15,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
 import journal from '../migrations/meta/_journal.json';
 import { createChannelFixture, jobsOf } from '../src/repositories/channel/__tests__/testUtils';
 import * as schema from '../src/schemas';
-import type { LobeChatDatabase } from '../src/type';
+import type { LobeChatDatabase } from '../src/types';
 
 const migrationsFolder = path.join(__dirname, '../migrations');
 const TAG = '0197_channel_jobs_message_member_unique';

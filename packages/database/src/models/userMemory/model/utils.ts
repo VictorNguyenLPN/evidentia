@@ -1,7 +1,7 @@
 import type { AnyColumn, SQL } from 'drizzle-orm';
 import { or, sql } from 'drizzle-orm';
 
-import type { LobeChatDatabase } from '../../../type';
+import type { LobeChatDatabase } from '../../../types';
 
 export const coerceDate = (input: unknown): Date | null => {
   if (input === null || input === undefined) return null;

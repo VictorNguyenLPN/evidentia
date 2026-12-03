@@ -5,7 +5,7 @@ import type * as ModelBankModule from 'model-bank';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AiAgentService } from '../index';
-import { toolSetsFrom } from './helpers/connectorToolSets';
+import { toolSetsFrom } from './testUtils/connectorToolSets';
 
 const {
   mockCreateOperation,

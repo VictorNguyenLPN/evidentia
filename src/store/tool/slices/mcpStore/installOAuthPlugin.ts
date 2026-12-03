@@ -1,11 +1,11 @@
 import type { ToolManifest } from '@lobechat/types';
 
-import { buildClientConnectorManifests } from '@/helpers/toolEngineering/buildClientConnectorManifests';
 import type { HttpMCPClientParams } from '@/libs/mcp/types';
 import { connectorSelectors } from '@/store/tool/slices/connector/selectors';
 import type { ToolStore } from '@/store/tool/store';
 import { waitForConnectorOAuth } from '@/utils/connectorOAuth';
 import { executeOAuthCreate } from '@/utils/connectorOAuthCreate';
+import { buildClientConnectorManifests } from '@/utils/toolEngineering/buildClientConnectorManifests';
 
 interface InstallOAuthPluginParams {
   connection: HttpMCPClientParams;

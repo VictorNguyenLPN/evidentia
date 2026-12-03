@@ -3,11 +3,11 @@ import { type AgentPluginEntry, getBuiltinOverrides } from '@lobechat/types';
 import isEqual from 'fast-deep-equal';
 import { useMemo } from 'react';
 
+import { useToolStore } from '@/store/tool';
 import {
   getConnectedConnectorIds,
   getConnectorIdentifiers,
-} from '@/helpers/toolEngineering/connectorActivation';
-import { useToolStore } from '@/store/tool';
+} from '@/utils/toolEngineering/connectorActivation';
 
 import { resolveDisabledIds } from './librarySkillPolicy';
 

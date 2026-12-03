@@ -52,7 +52,7 @@ import type { ReplyTopic } from './ReplyTopicPanel';
 import { ReplyWorks } from './ReplyWorks';
 import { shareRefusalOf } from './shareRefusal';
 import { ShareRefusalNotice } from './ShareRefusalNotice';
-import { styles } from './styles';
+import { styles } from './style';
 import type { ChannelThreadDraft } from './threadDraft';
 import { ThreadPreviewCard } from './ThreadPreviewCard';
 import type { ChannelReplyTarget } from './useReplyTarget';

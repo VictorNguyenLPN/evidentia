@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildClientConnectorManifests } from '@/helpers/toolEngineering/buildClientConnectorManifests';
 import type { ToolStore } from '@/store/tool/store';
+import { buildClientConnectorManifests } from '@/utils/toolEngineering/buildClientConnectorManifests';
 
 import { connectorSelectors } from './selectors';
 import type { ConnectorWithTools } from './types';

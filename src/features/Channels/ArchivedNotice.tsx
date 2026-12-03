@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import WideScreenContainer from '@/features/WideScreenContainer';
 
-import { styles } from './styles';
+import { styles } from './style';
 import { useChannelArchive } from './useChannelArchive';
 
 /**

@@ -11,7 +11,7 @@ import { useLocation } from 'react-router';
 import { commentAnchorId, commentIdFromHash } from './anchor';
 import CommentCard, { commentAuthorName } from './CommentCard';
 import CommentComposer from './CommentComposer';
-import { styles } from './styles';
+import { styles } from './style';
 
 interface CommentThreadProps {
   canComment: boolean;

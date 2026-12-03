@@ -6,7 +6,7 @@ import { useClientDataSWR } from '@/libs/swr';
 import { deviceKeys } from '@/libs/swr/keys';
 import { deviceService } from '@/services/device';
 
-import { refreshDeviceList } from '../const';
+import { refreshDeviceList } from '../constants';
 import { deriveCliUpdateView } from './deriveCliUpdateView';
 
 export const useDeviceCliUpdate = (deviceId: string, live: boolean, canEdit: boolean) => {

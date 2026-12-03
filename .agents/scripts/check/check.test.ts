@@ -220,6 +220,10 @@ describe('checkFileSizes', () => {
     'src/Small.ts': 1200,
     'packages/locales/src/default/setting.ts': 5000,
     'packages/locales/src/create.ts': 1300,
+    'packages/model-bank/src/aiModels/higress.ts': 3400,
+    'packages/model-bank/src/aiModels/openai/index.test.ts': 1300,
+    'packages/model-bank/src/aiModels/qwen/index.ts': 3700,
+    'packages/model-bank/src/const/modelProvider.ts': 1300,
     'src/types.d.ts': 2000,
     'packages/sdk/src/generated/types.gen.ts': 12000,
     'packages/sdk/src/generated/core/client.ts': 1300,
@@ -229,6 +233,10 @@ describe('checkFileSizes', () => {
     'src/Big.ts': null,
     'packages/locales/src/create.ts': null,
     'packages/locales/src/default/setting.ts': 4000,
+    'packages/model-bank/src/aiModels/higress.ts': 3300,
+    'packages/model-bank/src/aiModels/openai/index.test.ts': null,
+    'packages/model-bank/src/aiModels/qwen/index.ts': null,
+    'packages/model-bank/src/const/modelProvider.ts': null,
     'src/types.d.ts': 1000,
     'packages/sdk/src/generated/types.gen.ts': null,
     'packages/sdk/src/generated/core/client.ts': null,
@@ -250,6 +258,12 @@ describe('checkFileSizes', () => {
       expect.stringContaining('src/Big.ts: new file has 1201 lines'),
       expect.stringContaining('src/Crossed.ts: grew from 1190 to 1300 lines'),
       expect.stringContaining('packages/locales/src/create.ts: new file has 1300 lines'),
+      expect.stringContaining(
+        'packages/model-bank/src/aiModels/openai/index.test.ts: new file has 1300 lines',
+      ),
+      expect.stringContaining(
+        'packages/model-bank/src/const/modelProvider.ts: new file has 1300 lines',
+      ),
     ]);
     expect(findings.advisories).toEqual([
       expect.stringContaining('src/Grown.tsx: already over 1200 lines and grew from 1500 to 1600'),

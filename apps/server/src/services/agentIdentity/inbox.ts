@@ -7,7 +7,7 @@ import type {
 import type { AgentInboxEntry } from '@/database/models/agentInbox';
 import { AgentInboxModel } from '@/database/models/agentInbox';
 import { AgentMailModel } from '@/database/models/agentMail';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 /**
  * Pull the verification codes out of an inbound body.

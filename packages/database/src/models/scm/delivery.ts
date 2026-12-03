@@ -7,7 +7,7 @@ import { and, eq, lt, or } from 'drizzle-orm';
 
 import type { ScmWebhookDeliveryItem } from '../../schemas';
 import { scmWebhookDeliveries } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /**
  * The idempotency gate for inbound webhooks. `claim` inserts the delivery id

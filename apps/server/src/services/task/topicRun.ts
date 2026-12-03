@@ -4,7 +4,7 @@ import { AgentOperationModel } from '@/database/models/agentOperation';
 import { TaskModel } from '@/database/models/task';
 import { TaskTopicModel } from '@/database/models/taskTopic';
 import { TopicModel } from '@/database/models/topic';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 import { isComposerSupersedableTrigger } from '@/server/services/agentRuntime/foregroundOperation';
 
 export interface TopicRunLink {

@@ -11,7 +11,7 @@ import {
 import { UserPersonaModel } from '@/database/models/userMemory/persona';
 import { buildUserMemoryWhere } from '@/database/models/userMemory/where';
 import { userMemories } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { BaseService } from '../common/base.service';
 import type { ServiceResult } from '../types';

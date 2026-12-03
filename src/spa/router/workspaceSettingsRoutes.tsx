@@ -4,9 +4,9 @@ import { createSettingsSectionsSkeleton } from '@/components/Skeleton/Settings/S
 import { WORKSPACE_SETTINGS_SECTION_SHAPES } from '@/components/Skeleton/Settings/sectionShapes';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import DevicesPageSkeleton from '@/features/DeviceManager/Skeleton';
-import { VAULT_TAB_SEARCH } from '@/features/EnvironmentsAndCreds/const';
+import { VAULT_TAB_SEARCH } from '@/features/EnvironmentsAndCreds/constants';
 import { createWorkspaceSettingsRouteMeta } from '@/features/WorkspaceSetting/routeMeta';
-import { LegacySandboxStorageRedirect } from '@/spa/router/sandboxStorageRedirect';
+import { LegacySandboxStorageRedirect } from '@/spa/router/LegacySandboxStorageRedirect';
 import { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
 import { dynamicElement, dynamicLayout, redirectElement } from '@/utils/router';
 

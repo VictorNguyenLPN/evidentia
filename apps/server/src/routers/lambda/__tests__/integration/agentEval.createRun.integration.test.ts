@@ -25,7 +25,7 @@ vi.mock('@/server/services/file', () => ({
 }));
 
 let serverDB: LobeChatDatabase;
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(() => serverDB),
 }));
 

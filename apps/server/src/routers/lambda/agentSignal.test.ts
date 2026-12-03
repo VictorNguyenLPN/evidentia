@@ -12,7 +12,7 @@ import { agentSignalRouter } from './agentSignal';
 
 const mockServerDB = vi.hoisted(() => ({}));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn().mockResolvedValue(mockServerDB),
 }));
 

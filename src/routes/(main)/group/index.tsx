@@ -3,9 +3,9 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import Conversation from './features/Conversation';
-import Portal from './features/Portal';
-import TelemetryNotification from './features/TelemetryNotification';
+import Conversation from '@/features/GroupChat/Conversation';
+import Portal from '@/features/GroupChat/Portal';
+import TelemetryNotification from '@/features/GroupChat/TelemetryNotification';
 
 const ChatPage = memo(() => {
   return (

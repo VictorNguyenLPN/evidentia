@@ -10,7 +10,6 @@
     "./errors/specs": "./src/errors/specs.ts",
     "./estimateChatCost": "./src/core/usageConverters/utils/estimateChatCost.ts",
     "./getModelPropertyWithFallback": "./src/utils/getFallbackModelProperty.ts",
-    "./helpers/parseToolCalls": "./src/helpers/parseToolCalls.ts",
     "./providers/anthropic/modelId": "./src/providers/anthropic/modelId.ts",
     "./providers/deepseek/modelId": "./src/providers/deepseek/modelId.ts",
     "./providers/moonshot/modelId": "./src/providers/moonshot/modelId.ts",
@@ -21,6 +20,7 @@
     "./utils/anthropicToolSchema": "./src/utils/anthropicToolSchema.ts",
     "./utils/createError": "./src/utils/createError.ts",
     "./utils/modelExtendParams": "./src/utils/modelExtendParams.ts",
+    "./utils/parseToolCalls": "./src/utils/parseToolCalls.ts",
     "./utils/uriParser": "./src/utils/uriParser.ts",
     "./vertexai": "./src/providers/vertexai/index.ts"
   },

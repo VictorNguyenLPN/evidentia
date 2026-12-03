@@ -3,7 +3,7 @@ import { and, asc, eq, inArray, ne, sql } from 'drizzle-orm';
 import { agents } from '../../schemas/agent';
 import { projectAgents, projects } from '../../schemas/project';
 import { tasks } from '../../schemas/task';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 
 /** Tasks a folder card lists: the latest one as its headline, the rest as rows. */

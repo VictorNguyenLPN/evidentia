@@ -2,7 +2,7 @@
 import { HOLISTIC_CHECK_TITLE } from '@lobechat/const/verify';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { fileCheckDispute } from '../dispute';
 

@@ -12,7 +12,7 @@ import {
 
 import { transferRouter } from './transfer';
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(() => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(() => ({})) }));
 vi.mock('@/database/models/agent', async (importOriginal) => ({
   ...((await importOriginal()) as object),
   AgentModel: vi.fn(),

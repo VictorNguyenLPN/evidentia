@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { getTestDB } from '@/database/core/getTestDB';
 import { goalEvents } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import { GoalCriteriaGeneratorService } from '../../criteriaGenerator';
 import { registerGoalServiceTestCleanup } from '../../testUtils';

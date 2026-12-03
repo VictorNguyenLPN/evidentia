@@ -1,6 +1,6 @@
 import type { AgentState } from '@lobechat/agent-runtime';
 
-import { isDeviceCapablePlan } from '@/helpers/executionTarget';
+import { isDeviceCapablePlan } from '@/utils/executionTarget';
 
 /**
  * Single-track device gate shared by the run executors: the execution plan

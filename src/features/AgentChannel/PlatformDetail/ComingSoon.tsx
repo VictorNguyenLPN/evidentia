@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
 
-import type { ChannelPlatformDefinition } from '../const';
-import { getPlatformIcon } from '../const';
+import type { ChannelPlatformDefinition } from '../constants';
+import { getPlatformIcon } from '../constants';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   desc: css`

@@ -13,7 +13,7 @@ import { formatCompactSize } from '../memoryFormat';
 import { type MemorySample, useMemorySamples } from '../memorySamples';
 import DumpTree from './DumpTree';
 import HistoryChart from './HistoryChart';
-import { styles } from './styles';
+import { styles } from './style';
 
 const MB = 1024 * 1024;
 

@@ -41,7 +41,7 @@ import { electronSystemService } from '@/services/electron/system';
 import { nextWorkingDirs } from '@/store/device';
 
 import AgentRuntimes from './AgentRuntimes';
-import { refreshDeviceList } from './const';
+import { refreshDeviceList } from './constants';
 import DeviceOverview from './DeviceOverview';
 import FieldLabel from './FieldLabel';
 import { getDeviceIcon } from './getDeviceIcon';

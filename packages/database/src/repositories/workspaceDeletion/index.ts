@@ -3,7 +3,7 @@ import { and, eq } from 'drizzle-orm';
 import { releaseProjectEnvironments } from '../../models/utils/projectEnvironmentCleanup';
 import { WorkspaceModel } from '../../models/workspace';
 import { workspaces } from '../../schemas';
-import type { LobeChatDatabase } from '../../type';
+import type { LobeChatDatabase } from '../../types';
 
 /**
  * Deleting a workspace, across the aggregates it takes with it.

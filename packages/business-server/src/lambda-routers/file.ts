@@ -1,4 +1,4 @@
-import type { Transaction } from '@/database/type';
+import type { Transaction } from '@/database/types';
 
 export interface BusinessFileUploadCheckParams {
   actualSize: number;

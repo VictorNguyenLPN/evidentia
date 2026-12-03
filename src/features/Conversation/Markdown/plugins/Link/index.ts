@@ -1,6 +1,6 @@
 import { EntityLinkElement } from '@/features/EntityLink';
 
-import { type MarkdownElement } from '../type';
+import { type MarkdownElement } from '../types';
 import { ConversationLink } from './Render';
 
 /**

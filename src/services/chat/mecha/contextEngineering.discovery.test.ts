@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { contextEngineering } from './contextEngineering';
 
-vi.mock('@/helpers/parserPlaceholder', () => ({
+vi.mock('@/utils/parserPlaceholder', () => ({
   HOST_VARIABLE_GENERATORS: {
     random: () => '12345',
     username: () => 'TestUser',

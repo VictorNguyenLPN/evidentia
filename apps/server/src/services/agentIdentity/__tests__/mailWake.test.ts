@@ -15,7 +15,7 @@ import {
   signalDecisions,
   users,
 } from '@/database/schemas';
-import type { LobeChatDatabase } from '@/database/type';
+import type { LobeChatDatabase } from '@/database/types';
 
 import type * as AgentIdentityProviders from '../providers';
 
@@ -33,7 +33,7 @@ import type * as AgentIdentityProviders from '../providers';
  */
 
 const holder = vi.hoisted(() => ({ db: undefined as unknown as LobeChatDatabase }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => holder.db }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => holder.db }));
 
 const runs = vi.hoisted(() => [] as Array<{ params: any; userId: string }>);
 const runFailure = vi.hoisted(() => ({ next: undefined as string | undefined }));

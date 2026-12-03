@@ -1,6 +1,6 @@
 import type { LobeAgentAgencyConfig, LobeAgentChatConfig, LobeAgentConfig } from '@lobechat/types';
 
-import type { GroupSupervisorContext } from './agents/group-supervisor/type';
+import type { GroupSupervisorContext } from './agents/group-supervisor/types';
 
 /**
  * Builtin Agent Slugs - unique identifiers for builtin agents
