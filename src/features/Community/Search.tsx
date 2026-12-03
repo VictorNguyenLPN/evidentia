@@ -49,4 +49,4 @@ const Search = memo<StoreSearchBarProps>(() => {
   );
 });
 
-export default withSuspense(Search);
+export const SearchComponent = withSuspense(Search);

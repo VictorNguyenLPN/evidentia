@@ -90,4 +90,4 @@ const ActionPopover = memo<ActionPopoverProps>(
   },
 );
 
-export default ActionPopover;
+export { ActionPopover };

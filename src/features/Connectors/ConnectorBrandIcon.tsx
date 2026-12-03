@@ -51,4 +51,4 @@ const ConnectorBrandIcon = memo<ConnectorBrandIconProps>(
 
 ConnectorBrandIcon.displayName = 'ConnectorBrandIcon';
 
-export default ConnectorBrandIcon;
+export { ConnectorBrandIcon };

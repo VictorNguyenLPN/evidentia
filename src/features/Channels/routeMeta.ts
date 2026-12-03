@@ -6,7 +6,9 @@ import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { routeMeta } from '@/spa/router/routeMeta';
 
 // Route metas load with the router on first paint; keep the Channel store out of that graph.
-const ChannelDynamicMeta = lazy(() => import('./ChannelDynamicMeta'));
+const ChannelDynamicMeta = lazy(() =>
+  import('./ChannelDynamicMeta').then((m) => ({ default: m.ChannelDynamicMeta })),
+);
 const ChannelSettingsDynamicMeta = lazy(() =>
   import('./ChannelDynamicMeta').then((module) => ({
     default: module.ChannelSettingsDynamicMeta,

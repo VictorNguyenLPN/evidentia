@@ -38,7 +38,7 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { AsyncError } from '@/components/AsyncError';
 import { PROJECT_STATUS_VISUALS, resolveProjectStatus } from '@/components/ExecutionStatus';
-import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
+import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
 import { useFavoriteToggle } from '@/features/Favorites';
 import NavHeader from '@/features/NavHeader';
 import SkeletonList from '@/features/NavPanel/components/SkeletonList';

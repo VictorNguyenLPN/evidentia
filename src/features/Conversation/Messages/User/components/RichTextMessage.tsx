@@ -59,4 +59,4 @@ const RichTextMessage = memo<RichTextMessageProps>(({ editorState, variant = 'ch
 
 RichTextMessage.displayName = 'RichTextMessage';
 
-export default RichTextMessage;
+export { RichTextMessage };

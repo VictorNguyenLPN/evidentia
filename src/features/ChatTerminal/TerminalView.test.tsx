@@ -1,7 +1,7 @@
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import TerminalView from './TerminalView';
+import { TerminalView } from './TerminalView';
 
 const { manager, preference } = vi.hoisted(() => ({
   manager: {

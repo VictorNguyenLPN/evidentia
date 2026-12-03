@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import verify from '../../../../../packages/locales/src/default/verify';
-import DecisionBar from './DecisionBar';
+import { DecisionBar } from './DecisionBar';
 import { openRejectModal } from './modals';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
@@ -14,7 +14,7 @@ vi.mock('i18next', async (importOriginal) => ({
   t: (key: string) => key,
 }));
 // The live feedback preview reads SWR and the user store; its own test covers it.
-vi.mock('./RejectFeedbackPreview', () => ({ default: () => null }));
+vi.mock('./RejectFeedbackPreview', () => ({ RejectFeedbackPreview: () => null }));
 afterEach(cleanup);
 
 describe('DecisionBar copy', () => {

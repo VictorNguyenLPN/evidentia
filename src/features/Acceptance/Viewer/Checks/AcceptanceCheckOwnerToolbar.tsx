@@ -127,4 +127,4 @@ const AcceptanceCheckOwnerToolbar = () => {
   );
 };
 
-export default AcceptanceCheckOwnerToolbar;
+export { AcceptanceCheckOwnerToolbar };

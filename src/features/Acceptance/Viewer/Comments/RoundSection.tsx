@@ -118,4 +118,4 @@ const RoundSection = memo<RoundSectionProps>(({ children, onToggle, open, sectio
 
 RoundSection.displayName = 'AcceptanceRoundSection';
 
-export default RoundSection;
+export { RoundSection };

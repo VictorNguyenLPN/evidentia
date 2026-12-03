@@ -317,4 +317,4 @@ const Render = ({ children, node }: MarkdownElementProps<GoalTurnAttributes>) =>
   );
 };
 
-export default Render;
+export { Render };

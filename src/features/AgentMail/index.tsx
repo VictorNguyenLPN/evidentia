@@ -5,8 +5,8 @@ import { useEffect } from 'react';
 import { useParams } from 'react-router';
 import urlJoin from 'url-join';
 
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
-import AgentProfileTabs, { AGENT_PROFILE_TABS_CENTER_STYLE } from '@/features/AgentProfileTabs';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
+import { AGENT_PROFILE_TABS_CENTER_STYLE, AgentProfileTabs } from '@/features/AgentProfileTabs';
 import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -14,11 +14,11 @@ import { useServerConfigStore } from '@/store/serverConfig';
 import { isMobileSurface } from '@/utils/mobileSurface';
 import { StyleSheet } from '@/utils/style';
 
-import InboxMessageDetail from './InboxMessageDetail';
-import InboxSection from './InboxSection';
-import MailboxCard from './MailboxCard';
-import MailboxEmptyState from './MailboxEmptyState';
-import MailSplitView, { MailNavHeader } from './MailSplitView';
+import { InboxMessageDetail } from './InboxMessageDetail';
+import { InboxSection } from './InboxSection';
+import { MailboxCard } from './MailboxCard';
+import { MailboxEmptyState } from './MailboxEmptyState';
+import { MailNavHeader, MailSplitView } from './MailSplitView';
 import { identityStyles } from './style';
 import { useAgentInbox, useMailbox, useOpenableChannel } from './useAgentIdentity';
 
@@ -163,4 +163,4 @@ const MailPage = ({ agentId, disabled }: AgentMailProps) => {
 /** Keyed so a selected mailbox never carries over to another agent. */
 const AgentMail = (props: AgentMailProps) => <MailPage key={props.agentId} {...props} />;
 
-export default AgentMail;
+export { AgentMail };

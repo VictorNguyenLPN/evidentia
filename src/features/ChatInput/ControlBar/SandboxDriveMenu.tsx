@@ -13,7 +13,7 @@ import useSWR from 'swr';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { sandboxStorageService } from '@/services/sandboxStorage';
 
-import OptionRow from './OptionRow';
+import { OptionRow } from './OptionRow';
 
 const styles = stylex.create({
   divider: {
@@ -181,4 +181,4 @@ const SandboxDriveMenu = memo<SandboxDriveMenuProps>(
 
 SandboxDriveMenu.displayName = 'SandboxDriveMenu';
 
-export default SandboxDriveMenu;
+export { SandboxDriveMenu };

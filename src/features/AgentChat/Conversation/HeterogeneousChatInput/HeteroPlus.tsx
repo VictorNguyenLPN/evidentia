@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { type ActionDropdownMenuItems } from '@/features/ChatInput/ActionBar/components/ActionDropdown';
 import { ChatInputAction } from '@/features/ChatInput/ActionBar/components/ChatInputAction';
-import SubmenuChevron from '@/features/ChatInput/ActionBar/components/SubmenuChevron';
+import { SubmenuChevron } from '@/features/ChatInput/ActionBar/components/SubmenuChevron';
 import { insertGoalTag } from '@/features/ChatInput/InputEditor/ActionTag/goalTag';
 import { useChatInputStore } from '@/features/ChatInput/store';
 import { useConversationStore } from '@/features/Conversation';
@@ -172,4 +172,4 @@ const HeteroPlus = memo<HeteroPlusProps>(({ providerType }) => {
 
 HeteroPlus.displayName = 'HeteroPlus';
 
-export default HeteroPlus;
+export { HeteroPlus };

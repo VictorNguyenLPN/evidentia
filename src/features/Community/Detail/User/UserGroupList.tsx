@@ -5,8 +5,8 @@ import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useUserDetailContext } from './DetailProvider';
-import StatusFilter, { type StatusFilterValue } from './StatusFilter';
-import UserGroupCard from './UserGroupCard';
+import { StatusFilter, type StatusFilterValue } from './StatusFilter';
+import { UserGroupCard } from './UserGroupCard';
 
 interface UserGroupListProps {
   pageSize?: number;
@@ -112,4 +112,4 @@ const UserGroupList = memo<UserGroupListProps>(({ rows = 4, pageSize = 8 }) => {
   );
 });
 
-export default UserGroupList;
+export { UserGroupList };

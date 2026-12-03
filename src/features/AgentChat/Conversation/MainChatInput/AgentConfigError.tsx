@@ -68,4 +68,4 @@ const AgentConfigError = memo(() => {
 
 AgentConfigError.displayName = 'AgentConfigError';
 
-export default AgentConfigError;
+export { AgentConfigError };

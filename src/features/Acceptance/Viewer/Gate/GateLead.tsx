@@ -92,4 +92,4 @@ const GateLead = ({ dossier, remaining, reworked, showAsker }: GateLeadProps) =>
   );
 };
 
-export default GateLead;
+export { GateLead };

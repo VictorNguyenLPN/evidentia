@@ -21,7 +21,7 @@ import SkeletonList from '@/features/NavPanel/components/SkeletonList';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useAgentStore } from '@/store/agent';
 
-import StatusGroup from './StatusGroup';
+import { StatusGroup } from './StatusGroup';
 import { useSidebarTaskGroups } from './useSidebarTaskGroups';
 
 interface TaskListProps {
@@ -116,4 +116,4 @@ const TaskList = memo<TaskListProps>(({ itemKey }) => {
   );
 });
 
-export default TaskList;
+export { TaskList };

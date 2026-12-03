@@ -26,7 +26,7 @@ import { isDev } from '@/utils/env';
 import { formatNumber } from '@/utils/format';
 
 import { contextSelectors, useConversationStore } from '../../../../store';
-import TokenDetail from './UsageDetail';
+import { TokenDetail } from './UsageDetail';
 import { canShowUsageCost } from './UsageDetail/cost';
 
 export const styles = stylex.create({
@@ -173,4 +173,4 @@ const Usage = memo<UsageProps>(({ model, usage, performance, provider }) => {
   );
 }, isEqual);
 
-export default Usage;
+export { Usage };

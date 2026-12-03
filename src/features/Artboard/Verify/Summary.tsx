@@ -99,4 +99,4 @@ const Summary = () => {
   );
 };
 
-export default Summary;
+export { Summary };

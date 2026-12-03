@@ -16,8 +16,8 @@ import {
   DesktopChatInput,
   type SendButtonHandler,
 } from '@/features/ChatInput';
-import FileUpload from '@/features/ChatInput/ActionBar/Upload';
-import ProjectDeviceSwitcher from '@/features/ChatInput/ControlBar/ProjectDeviceSwitcher';
+import { FileUpload } from '@/features/ChatInput/ActionBar/Upload';
+import { ProjectDeviceSwitcher } from '@/features/ChatInput/ControlBar/ProjectDeviceSwitcher';
 import InputDragUpload from '@/features/Home/InputArea/InputDragUpload';
 import ModeSelect from '@/features/Home/InputArea/ModeSelect';
 import { SANDBOX_EXECUTION_ENVIRONMENT } from '@/features/Projects/WorkingDirectories/executionEnvironmentOrder';

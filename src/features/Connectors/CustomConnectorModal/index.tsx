@@ -603,4 +603,4 @@ const CustomConnectorModal = memo<CustomConnectorModalProps>(
 
 CustomConnectorModal.displayName = 'CustomConnectorModal';
 
-export default CustomConnectorModal;
+export { CustomConnectorModal };

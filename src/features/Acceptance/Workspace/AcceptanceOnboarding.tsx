@@ -260,4 +260,4 @@ const AcceptanceOnboarding = () => {
   );
 };
 
-export default AcceptanceOnboarding;
+export { AcceptanceOnboarding };

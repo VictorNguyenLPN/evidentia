@@ -9,7 +9,7 @@ import { Link } from 'react-router';
 import { NotFound } from '@/components/404';
 import { ConversationListSkeleton as ConversationSkeleton } from '@/components/Skeleton/Conversation/List';
 import { GoalDetailSkeleton } from '@/components/Skeleton/GoalDetail';
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import { useAgentRoutePath } from '@/features/AgentBreadcrumb/useAgentRoutePath';
 import { FavoriteButton, useCurrentFavoritePath } from '@/features/Favorites';
 import NavHeader from '@/features/NavHeader';
@@ -28,20 +28,20 @@ import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { goalSelectors, useGoalStore } from '@/store/goal';
 
-import GoalAgentModelConfig from './GoalAgentModelConfig';
-import GoalChat from './GoalChat';
+import { GoalAgentModelConfig } from './GoalAgentModelConfig';
+import { GoalChat } from './GoalChat';
 import { GoalConversationContext } from './goalConversation';
-import GoalDetailActions from './GoalDetailActions';
-import GoalDetailTitle from './GoalDetailTitle';
-import GoalHeaderMetrics from './GoalHeaderMetrics';
+import { GoalDetailActions } from './GoalDetailActions';
+import { GoalDetailTitle } from './GoalDetailTitle';
+import { GoalHeaderMetrics } from './GoalHeaderMetrics';
 import { goalManagerConversation } from './goalPresentation';
-import GoalRequirement from './GoalRequirement';
+import { GoalRequirement } from './GoalRequirement';
 import { GoalSupervision } from './GoalSupervision';
-import GoalSupervisorToggle from './GoalSupervisorToggle';
-import GoalVisibilitySelector from './GoalVisibilitySelector';
-import GoalWorkspaceBreadcrumb from './GoalWorkspaceBreadcrumb';
-import NorthStarMetrics from './NorthStarMetrics';
-import ProcessControl from './ProcessControl';
+import { GoalSupervisorToggle } from './GoalSupervisorToggle';
+import { GoalVisibilitySelector } from './GoalVisibilitySelector';
+import { GoalWorkspaceBreadcrumb } from './GoalWorkspaceBreadcrumb';
+import { NorthStarMetrics } from './NorthStarMetrics';
+import { ProcessControl } from './ProcessControl';
 import { useGoalChatPanel } from './useGoalChatPanel';
 
 /**
@@ -499,4 +499,4 @@ const GoalDetailPage = memo<GoalDetailPageProps>(({ agentId, goalId }) => {
 
 GoalDetailPage.displayName = 'GoalDetailPage';
 
-export default GoalDetailPage;
+export { GoalDetailPage };

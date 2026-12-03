@@ -109,4 +109,4 @@ const AgentDocumentReader = memo<AgentDocumentReaderProps>(({ agentId, documentI
 
 AgentDocumentReader.displayName = 'AgentDocumentReader';
 
-export default AgentDocumentReader;
+export { AgentDocumentReader };

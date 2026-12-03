@@ -13,7 +13,7 @@ import { densityVars } from '@/styles/densityVars';
 import { type BotRuntimeStatus } from '@/types/botRuntimeStatus';
 
 import { type ChannelPlatformDefinition } from './constants';
-import PlatformCard from './PlatformCard';
+import { PlatformCard } from './PlatformCard';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   grid: css`
@@ -119,4 +119,4 @@ const PlatformGrid = memo<PlatformGridProps>(
 
 PlatformGrid.displayName = 'PlatformGrid';
 
-export default PlatformGrid;
+export { PlatformGrid };

@@ -76,4 +76,4 @@ const Render = memo<MarkdownElementProps<WebhookEventAttributes>>(({ children, n
 
 Render.displayName = 'WebhookEventRender';
 
-export default Render;
+export { Render };

@@ -7,19 +7,19 @@ import { useSize } from 'ahooks';
 import { type ReactNode, useEffect, useRef } from 'react';
 
 import { BoardProvider, useBoard } from '../BoardContext';
-import Canvas from '../Canvas';
-import AppBoardCapabilities from '../Canvas/AppCapabilities';
+import { Canvas } from '../Canvas';
+import { AppBoardCapabilities } from '../Canvas/AppCapabilities';
 import { resolveArtboardFileBase } from '../data/fileBase';
 import { useArtboard } from '../data/useArtboard';
 import { useArtboardRevisionWatch } from '../data/useArtboardRevisionWatch';
 import { artboardActions, artboardSelectors, useArtboardStore } from '../store';
 import { useArtboardFeature } from '../useArtboardFeature';
-import VerifyPanel from '../Verify';
-import CheckTable from '../Verify/CheckTable';
-import Header from './Header';
-import Outline from './Outline';
+import { VerifyPanel } from '../Verify';
+import { CheckTable } from '../Verify/CheckTable';
+import { Header } from './Header';
+import { Outline } from './Outline';
 import { BoardEmpty, BoardError, BoardLoading } from './States';
-import SubmitBar from './SubmitBar';
+import { SubmitBar } from './SubmitBar';
 
 const NARROW_WIDTH = 768;
 
@@ -176,4 +176,4 @@ const BoardView = ({ artboardId, onClose, onExitFullscreen }: BoardViewProps) =>
   );
 };
 
-export default BoardView;
+export { BoardView };

@@ -38,4 +38,4 @@ const TaskCompletionNotice = ({ description, toolName }: TaskCompletionSource) =
   );
 };
 
-export default TaskCompletionNotice;
+export { TaskCompletionNotice };

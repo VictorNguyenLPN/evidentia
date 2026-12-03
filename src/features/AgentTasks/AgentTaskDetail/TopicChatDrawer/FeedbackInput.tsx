@@ -6,8 +6,8 @@ import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AttachmentUploadButton } from '@/features/AttachmentInput';
-import OpStatusTray from '@/features/Conversation/ChatInput/OpStatusTray';
-import QueueTray from '@/features/Conversation/ChatInput/QueueTray';
+import { OpStatusTray } from '@/features/Conversation/ChatInput/OpStatusTray';
+import { QueueTray } from '@/features/Conversation/ChatInput/QueueTray';
 import { useConversationChatInputUiState } from '@/features/Conversation/ChatInput/useConversationChatInputUiState';
 import { useConversationResourceAccess } from '@/features/Conversation/hooks/useConversationResourceAccess';
 import { useConversationStore } from '@/features/Conversation/store';
@@ -241,4 +241,4 @@ const FeedbackInput = memo<FeedbackInputProps>(
 
 FeedbackInput.displayName = 'FeedbackInput';
 
-export default FeedbackInput;
+export { FeedbackInput };

@@ -176,4 +176,4 @@ const ProposalCard = memo<ProposalCardProps>(
 
 ProposalCard.displayName = 'AcceptanceProposalCard';
 
-export default ProposalCard;
+export { ProposalCard };

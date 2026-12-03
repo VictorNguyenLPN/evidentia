@@ -2,7 +2,7 @@ import type { DeviceGitLinkedPullRequest } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
 import { Activity, memo } from 'react';
 
-import PullRequest from '.';
+import { PullRequest } from '.';
 import { usePublishPrUrl } from './usePublishPrUrl';
 
 interface PullRequestSidebarTabProps {
@@ -49,4 +49,4 @@ const PullRequestSidebarTab = memo<PullRequestSidebarTabProps>(
 
 PullRequestSidebarTab.displayName = 'PullRequestSidebarTab';
 
-export default PullRequestSidebarTab;
+export { PullRequestSidebarTab };

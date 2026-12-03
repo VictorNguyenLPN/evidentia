@@ -5,7 +5,7 @@ import { useAgentStore } from '@/store/agent';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
-import Topic from './Topic';
+import { Topic } from './Topic';
 
 export enum ChatSidebarKey {
   Topic = 'topic',
@@ -58,4 +58,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

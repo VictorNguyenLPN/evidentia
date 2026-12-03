@@ -19,8 +19,8 @@ import { useUserStore } from '@/store/user';
 import { authSelectors, labPreferSelectors } from '@/store/user/selectors';
 
 import WideScreenContainer from '../../WideScreenContainer';
-import SkeletonList from '../components/SkeletonList';
-import MessageItem from '../Messages';
+import { ConversationListSkeleton as SkeletonList } from '../components/SkeletonList';
+import { MessageItem } from '../Messages';
 import type { WorkflowExpandLevelDefault } from '../Messages/AssistantGroup/components/WorkflowCollapse';
 import { BackgroundRunHintContext } from '../Messages/Contexts/BackgroundRunHintContext';
 import { CompressedHistoryInlineContext } from '../Messages/Contexts/CompressedHistoryInlineContext';
@@ -31,15 +31,15 @@ import {
   useConversationStore,
   useConversationStoreApi,
 } from '../store';
-import AgentSignalReceiptList from './components/AgentSignalReceiptList';
-import CompressedHistoryGap from './components/CompressedHistoryGap';
-import CompressedMemberRow from './components/CompressedMemberRow';
-import ConversationContextLoader from './components/ConversationContextLoader';
-import PreviewTail from './components/PreviewTail';
+import { AgentSignalReceiptList } from './components/AgentSignalReceiptList';
+import { CompressedHistoryGap } from './components/CompressedHistoryGap';
+import { CompressedMemberRow } from './components/CompressedMemberRow';
+import { ConversationContextLoader } from './components/ConversationContextLoader';
+import { PreviewTail } from './components/PreviewTail';
 import { resolveTopicPreview } from './components/PreviewTail/resolveTopicPreview';
 import { usePreviewHandoff } from './components/PreviewTail/usePreviewHandoff';
 import { RefreshError } from './components/RefreshError';
-import VirtualizedList from './components/VirtualizedList';
+import { VirtualizedList } from './components/VirtualizedList';
 import { useAgentSignalReceipts } from './hooks/useAgentSignalReceipts';
 import { useDeepLinkBranchActivation } from './hooks/useDeepLinkBranchActivation';
 import { useDeepLinkHistoryBackfill } from './hooks/useDeepLinkHistoryBackfill';
@@ -532,4 +532,4 @@ const ChatList = memo<ChatListProps>((props) => (
 
 ChatList.displayName = 'ConversationChatList';
 
-export default ChatList;
+export { ChatList };

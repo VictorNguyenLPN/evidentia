@@ -681,4 +681,4 @@ export const openQuotaAccountManagerModal = (
     width: 460,
   });
 
-export default QuotaAccountManager;
+export { QuotaAccountManager };

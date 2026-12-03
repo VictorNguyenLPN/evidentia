@@ -23,9 +23,9 @@ import CopilotModelSelect from '@/features/PageEditor/Copilot/CopilotModelSelect
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 
-import AgentSelectorAction from './AgentSelectorAction';
+import { AgentSelectorAction } from './AgentSelectorAction';
 import { useTaskAgentSelection } from './TaskAgentProvider';
-import Toolbar from './Toolbar';
+import { Toolbar } from './Toolbar';
 
 const Search = actionMap['search'];
 
@@ -108,4 +108,4 @@ const Conversation = memo(() => {
 
 Conversation.displayName = 'Conversation';
 
-export default Conversation;
+export { Conversation };

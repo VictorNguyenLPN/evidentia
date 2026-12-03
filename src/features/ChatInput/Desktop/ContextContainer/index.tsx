@@ -5,7 +5,7 @@ import { useChatInputUploadKey } from '@/features/ChatInput/hooks/useChatInputUp
 import { useChatInputStore } from '@/features/ChatInput/store';
 import { fileChatSelectors, useFileStore } from '@/store/file';
 
-import ContextList from './ContextList';
+import { ContextList } from './ContextList';
 import { useContentHeightTransition } from './useContentHeightTransition';
 
 const styles = stylex.create({
@@ -46,4 +46,4 @@ const ContextContainer = () => {
   );
 };
 
-export default ContextContainer;
+export { ContextContainer };

@@ -25,4 +25,4 @@ const Toc = memo<AnchorProps>(({ items, className, ...rest }) => {
   );
 });
 
-export default Toc;
+export { Toc };

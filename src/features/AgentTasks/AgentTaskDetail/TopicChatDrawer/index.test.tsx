@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useGatewayReconnect } from '@/hooks/useGatewayReconnect';
 
-import TopicChatDrawer, { TopicChatDrawerBody } from './index';
+import { TopicChatDrawer, TopicChatDrawerBody } from './index';
 
 const mocks = vi.hoisted(() => ({
   agentState: {
@@ -184,7 +184,7 @@ vi.mock('next/dynamic', () => ({
 }));
 
 vi.mock('@/features/Conversation/ChatList', () => ({
-  default: () => <div data-testid="chat-list" />,
+  ChatList: () => <div data-testid="chat-list" />,
 }));
 
 vi.mock('@/features/Conversation/ConversationProvider', () => ({
@@ -192,7 +192,7 @@ vi.mock('@/features/Conversation/ConversationProvider', () => ({
 }));
 
 vi.mock('@/features/Conversation/Messages', () => ({
-  default: ({ id }: { id: string }) => <div data-testid="message-item">{id}</div>,
+  MessageItem: ({ id }: { id: string }) => <div data-testid="message-item">{id}</div>,
 }));
 
 vi.mock('@/features/Conversation/Markdown/plugins/Task', () => ({
@@ -268,13 +268,13 @@ vi.mock('@/store/chat/utils/messageMapKey', () => ({
 }));
 
 vi.mock('../../features/AssigneeAvatar', () => ({
-  default: ({ agentId, size }: { agentId?: string; size?: number }) => (
+  AssigneeAvatar: ({ agentId, size }: { agentId?: string; size?: number }) => (
     <span data-agent-id={agentId} data-size={size} data-testid="assignee-avatar" />
   ),
 }));
 
 vi.mock('./FeedbackInput', () => ({
-  default: ({
+  FeedbackInput: ({
     defaultExpanded,
     disableCollapse,
   }: {

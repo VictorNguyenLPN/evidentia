@@ -186,4 +186,4 @@ const CloudRepoSwitcher = memo<CloudRepoSwitcherProps>(({ agentId }) => {
 
 CloudRepoSwitcher.displayName = 'CloudRepoSwitcher';
 
-export default CloudRepoSwitcher;
+export { CloudRepoSwitcher };

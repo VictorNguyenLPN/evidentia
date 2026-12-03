@@ -8,4 +8,4 @@ const ActionButton = () => {
   return <MarketMcpInstallActions haveCloudEndpoint={haveCloudEndpoint} identifier={identifier} />;
 };
 
-export default ActionButton;
+export { ActionButton };

@@ -73,4 +73,4 @@ const SwitchPanel = memo<PropsWithChildren>(({ children }) => {
 
 SwitchPanel.displayName = 'SwitchPanel';
 
-export default SwitchPanel;
+export { SwitchPanel };

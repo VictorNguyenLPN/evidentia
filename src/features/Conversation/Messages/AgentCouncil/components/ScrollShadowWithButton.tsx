@@ -109,4 +109,4 @@ const ScrollShadowWithButton = memo<FlexboxProps>(({ children, ...rest }) => {
   );
 });
 
-export default ScrollShadowWithButton;
+export { ScrollShadowWithButton };

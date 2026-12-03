@@ -11,11 +11,11 @@ import {
   AcceptanceBundleGate,
   AcceptanceScope,
 } from '@/features/Acceptance/Viewer/AcceptanceScope';
-import AcceptanceCheckInventory from '@/features/Acceptance/Viewer/Checks/AcceptanceCheckInventory';
-import AcceptanceDiscussion from '@/features/Acceptance/Viewer/Comments/AcceptanceDiscussion';
-import AcceptanceGoal from '@/features/Acceptance/Viewer/Header/AcceptanceGoal';
-import AcceptanceIdentity from '@/features/Acceptance/Viewer/Header/AcceptanceIdentity';
-import AcceptanceShare from '@/features/Acceptance/Viewer/Header/AcceptanceShare';
+import { AcceptanceCheckInventory } from '@/features/Acceptance/Viewer/Checks/AcceptanceCheckInventory';
+import { AcceptanceDiscussion } from '@/features/Acceptance/Viewer/Comments/AcceptanceDiscussion';
+import { AcceptanceGoal } from '@/features/Acceptance/Viewer/Header/AcceptanceGoal';
+import { AcceptanceIdentity } from '@/features/Acceptance/Viewer/Header/AcceptanceIdentity';
+import { AcceptanceShare } from '@/features/Acceptance/Viewer/Header/AcceptanceShare';
 import { useAcceptanceBundle } from '@/features/Acceptance/Viewer/useAcceptanceBundle';
 
 import { WorkbenchHeader } from '../../shell/WorkbenchHeader';

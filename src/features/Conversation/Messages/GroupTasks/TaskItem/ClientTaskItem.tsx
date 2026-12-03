@@ -17,7 +17,7 @@ import {
   isProcessingStatus,
   TaskMessages,
 } from '../../Tasks/shared';
-import TaskTitle from './TaskTitle';
+import { TaskTitle } from './TaskTitle';
 import { type TaskMetrics } from './TaskTitle';
 
 interface ClientTaskItemProps {
@@ -208,4 +208,4 @@ const ClientTaskItem = memo<ClientTaskItemProps>(({ item }) => {
 
 ClientTaskItem.displayName = 'ClientTaskItem';
 
-export default ClientTaskItem;
+export { ClientTaskItem };

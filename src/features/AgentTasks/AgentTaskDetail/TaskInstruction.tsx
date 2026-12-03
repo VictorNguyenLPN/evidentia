@@ -15,7 +15,7 @@ import { useTaskStore } from '@/store/task';
 import { taskDetailSelectors } from '@/store/task/selectors';
 
 import { TASK_INSTRUCTION_EDITOR_PROPS } from './taskInstructionPlugins';
-import TaskSectionHeader from './TaskSectionHeader';
+import { TaskSectionHeader } from './TaskSectionHeader';
 import { useTaskInstructionAutosave } from './useTaskInstructionAutosave';
 
 // Stable lock RPC binding for the task resource.
@@ -166,4 +166,4 @@ const TaskInstruction = memo(() => {
   );
 });
 
-export default TaskInstruction;
+export { TaskInstruction };

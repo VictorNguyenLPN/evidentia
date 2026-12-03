@@ -10,7 +10,7 @@ import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
 
-import AgentConfigError from './AgentConfigError';
+import { AgentConfigError } from './AgentConfigError';
 
 const contextWindowRightActions: ActionKeys[] = ['model', 'voiceMessage', 'contextWindow'];
 const promptTransformRightActions: ActionKeys[] = [
@@ -63,4 +63,4 @@ const MainChatInput = memo(() => {
 
 MainChatInput.displayName = 'MainChatInput';
 
-export default MainChatInput;
+export { MainChatInput };

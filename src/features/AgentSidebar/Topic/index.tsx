@@ -23,12 +23,12 @@ import { useChatStore } from '@/store/chat';
 import { operationSelectors, topicSelectors } from '@/store/chat/selectors';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import Actions from './Actions';
-import Filter from './Filter';
-import List from './List';
-import ToggleGroups from './ToggleGroups';
+import { Actions } from './Actions';
+import { Filter } from './Filter';
+import { TopicList as List } from './List';
+import { ToggleGroups } from './ToggleGroups';
 import { useTopicActionsDropdownMenu } from './useDropdownMenu';
-import ViewAllAction from './ViewAllAction';
+import { ViewAllAction } from './ViewAllAction';
 
 /**
  * Cadence of the candidate-gated stale-run sweep. A run whose terminal frame
@@ -163,4 +163,4 @@ const Topic = memo<TopicProps>(({ expanded, itemKey }) => {
   );
 });
 
-export default Topic;
+export { Topic };

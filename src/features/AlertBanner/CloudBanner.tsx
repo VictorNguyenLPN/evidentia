@@ -103,4 +103,4 @@ const CloudBanner = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default CloudBanner;
+export { CloudBanner };

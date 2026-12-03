@@ -60,4 +60,4 @@ const TaskProjectChip = ({ projectId }: TaskProjectChipProps) => {
   );
 };
 
-export default TaskProjectChip;
+export { TaskProjectChip };

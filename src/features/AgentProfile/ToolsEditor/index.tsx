@@ -41,4 +41,4 @@ const ToolsEditor = memo(() => {
 
 ToolsEditor.displayName = 'ToolsEditor';
 
-export default ToolsEditor;
+export { ToolsEditor };

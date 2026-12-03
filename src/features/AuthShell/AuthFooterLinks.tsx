@@ -62,4 +62,4 @@ const AuthFooterLinks = memo(() => {
   );
 });
 
-export default AuthFooterLinks;
+export { AuthFooterLinks };

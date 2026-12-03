@@ -1,6 +1,6 @@
 'use client';
 
-import DevSeedSignIn from './DevSeedSignIn';
+import { DevSeedSignIn } from './DevSeedSignIn';
 import { SignInEmailSentStep } from './SignInEmailSentStep';
 import { SignInEmailStep } from './SignInEmailStep';
 import { SignInPasswordStep } from './SignInPasswordStep';
@@ -86,4 +86,4 @@ const SignIn = () => {
   );
 };
 
-export default SignIn;
+export { SignIn };

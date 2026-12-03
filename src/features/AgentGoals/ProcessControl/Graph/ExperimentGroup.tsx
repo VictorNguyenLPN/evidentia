@@ -122,4 +122,4 @@ const ExperimentGroup = ({ data }: NodeProps) => {
   );
 };
 
-export default ExperimentGroup;
+export { ExperimentGroup };

@@ -160,4 +160,4 @@ const CollaborationRequestBanner = () => {
   );
 };
 
-export default CollaborationRequestBanner;
+export { CollaborationRequestBanner };

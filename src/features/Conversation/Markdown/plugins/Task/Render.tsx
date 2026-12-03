@@ -180,4 +180,4 @@ const Render = memo<TaskRenderProps>(({ children }) => {
 
 Render.displayName = 'TaskRender';
 
-export default Render;
+export { Render };

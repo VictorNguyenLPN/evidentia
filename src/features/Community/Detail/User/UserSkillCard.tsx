@@ -208,4 +208,4 @@ const UserSkillCard = memo<UserSkillCardProps>(
   },
 );
 
-export default UserSkillCard;
+export { UserSkillCard };

@@ -146,4 +146,4 @@ const UnitArtifacts = memo<{ unit: GoalReleaseGateUnit }>(({ unit }) => {
 
 UnitArtifacts.displayName = 'GateUnitArtifacts';
 
-export default UnitArtifacts;
+export { UnitArtifacts };

@@ -13,4 +13,4 @@ const ReferDocument = memo<ReferDocumentProps>(({ node }) => {
 
 ReferDocument.displayName = 'ReferDocument';
 
-export default ReferDocument;
+export { ReferDocument };

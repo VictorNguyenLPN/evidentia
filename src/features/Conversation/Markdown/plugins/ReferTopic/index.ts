@@ -1,6 +1,6 @@
 import { createRemarkSelfClosingTagPlugin } from '../remarkPlugins/createRemarkSelfClosingTagPlugin';
 import { type MarkdownElement } from '../types';
-import Render from './Render';
+import { Render } from './Render';
 
 export const REFER_TOPIC_TAG = 'refer_topic';
 
@@ -11,4 +11,4 @@ const ReferTopic: MarkdownElement = {
   tag: REFER_TOPIC_TAG,
 };
 
-export default ReferTopic;
+export { ReferTopic };

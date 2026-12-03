@@ -238,4 +238,4 @@ const FileUpload = memo<FileUploadProps>(({ icon = Paperclip, includeKnowledge =
   );
 });
 
-export default FileUpload;
+export { FileUpload };

@@ -10,7 +10,7 @@ import { displayMessageSelectors } from '@/store/chat/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
 import { TaskMessages } from '../../Tasks/shared';
-import InitializingState from './InitializingState';
+import { InitializingState } from './InitializingState';
 
 interface ClientTaskDetailProps {
   /** Agent ID from the task message (use task's agentId, not activeAgentId) */
@@ -94,4 +94,4 @@ const ClientTaskDetail = memo<ClientTaskDetailProps>(
 
 ClientTaskDetail.displayName = 'ClientTaskDetail';
 
-export default ClientTaskDetail;
+export { ClientTaskDetail };

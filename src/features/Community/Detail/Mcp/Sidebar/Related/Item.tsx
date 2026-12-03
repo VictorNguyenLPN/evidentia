@@ -49,4 +49,4 @@ const RelatedItem = memo<DiscoverMcpItem>(({ name, icon, description, identifier
   );
 });
 
-export default RelatedItem;
+export { RelatedItem };

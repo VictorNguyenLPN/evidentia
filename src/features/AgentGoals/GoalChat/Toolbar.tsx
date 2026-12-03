@@ -11,7 +11,7 @@ import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/slices/topic/selectors';
 import { useHeaderActionSize } from '@/styles/density';
 
-import TopicActions from './TopicActions';
+import { TopicActions } from './TopicActions';
 import { useConversationTopic } from './useConversationTopic';
 
 interface ToolbarProps {
@@ -148,4 +148,4 @@ const Toolbar = memo<ToolbarProps>(({ fallbackTitle, onCollapse, topicLocked }) 
 
 Toolbar.displayName = 'GoalChatToolbar';
 
-export default Toolbar;
+export { Toolbar };

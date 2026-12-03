@@ -87,4 +87,4 @@ const SandboxStorageSection = memo<SandboxStorageSectionProps>(({ agentId }) => 
 
 SandboxStorageSection.displayName = 'SandboxStorageSection';
 
-export default SandboxStorageSection;
+export { SandboxStorageSection };

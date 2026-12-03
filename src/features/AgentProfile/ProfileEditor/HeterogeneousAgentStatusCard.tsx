@@ -977,4 +977,4 @@ const HeterogeneousAgentStatusCard = memo<HeterogeneousAgentStatusCardProps>((pr
 
 HeterogeneousAgentStatusCard.displayName = 'HeterogeneousAgentStatusCard';
 
-export default HeterogeneousAgentStatusCard;
+export { HeterogeneousAgentStatusCard };

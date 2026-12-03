@@ -15,8 +15,8 @@ import { useTranslation } from 'react-i18next';
 
 import ChatInputCredits from '@/business/client/features/ChatInputCredits';
 import { SkeletonBar } from '@/components/Skeleton';
-import DeviceSwitcher from '@/features/ChatInput/ControlBar/DeviceSwitcher';
-import WorkspaceControls from '@/features/ChatInput/ControlBar/WorkspaceControls';
+import { DeviceSwitcher } from '@/features/ChatInput/ControlBar/DeviceSwitcher';
+import { WorkspaceControls } from '@/features/ChatInput/ControlBar/WorkspaceControls';
 import { useAgentId } from '@/features/ChatInput/hooks/useAgentId';
 import { useChatInputResourceAccess } from '@/features/ChatInput/hooks/useChatInputResourceAccess';
 import { useTopicId } from '@/features/ChatInput/hooks/useTopicId';
@@ -25,8 +25,8 @@ import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { resolveExecutionTarget } from '@/utils/executionTarget';
 
-import PermissionModeSelector from './PermissionMode';
-import PlanModeSwitch from './PlanMode';
+import { PermissionModeSelector } from './PermissionMode';
+import { PlanModeSwitch } from './PlanMode';
 import { ClaudeCodeQuotaMenu, CodexQuotaMenu, KimiCodeQuotaMenu } from './QuotaMenu';
 
 const styles = stylex.create({
@@ -380,4 +380,4 @@ const HeteroControlBar = memo(() => {
 
 HeteroControlBar.displayName = 'HeteroControlBar';
 
-export default HeteroControlBar;
+export { HeteroControlBar };

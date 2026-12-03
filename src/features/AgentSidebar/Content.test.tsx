@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import AgentSidebarContent from './Content';
+import { AgentSidebarContent } from './Content';
 
 const mocks = vi.hoisted(() => ({ pathname: '/agent/agt_1' }));
 
@@ -11,13 +11,13 @@ vi.mock('@/hooks/useActiveLocation', () => ({
 vi.mock('@/features/NavPanel/SideBarLayout', () => ({
   default: ({ body }: { body: React.ReactNode }) => <div>{body}</div>,
 }));
-vi.mock('./Body', () => ({ default: () => <div>topics</div> }));
-vi.mock('./Header', () => ({ default: () => null }));
+vi.mock('./Body', () => ({ Body: () => <div>topics</div> }));
+vi.mock('./Header', () => ({ HeaderInfo: () => null }));
 vi.mock('@/features/ShareVisitorTopics/SidebarNav', () => ({
   default: () => <div>visitor-nav</div>,
 }));
 vi.mock('./ProfileNav', () => ({
-  default: ({ active }: { active: string }) => <div>profile-nav:{active}</div>,
+  ProfileNav: ({ active }: { active: string }) => <div>profile-nav:{active}</div>,
 }));
 
 describe('AgentSidebarContent', () => {

@@ -4,8 +4,8 @@ import { Form, useForm } from '@lobehub/ui/form';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import OpeningMessage from './OpeningMessage';
-import OpeningQuestions from './OpeningQuestions';
+import { OpeningMessage } from './OpeningMessage';
+import { OpeningQuestions } from './OpeningQuestions';
 
 const AgentOpening = memo(() => {
   const { t } = useTranslation('setting');
@@ -34,4 +34,4 @@ const AgentOpening = memo(() => {
   );
 });
 
-export default AgentOpening;
+export { AgentOpening };

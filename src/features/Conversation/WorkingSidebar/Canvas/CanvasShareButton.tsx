@@ -67,4 +67,4 @@ const CanvasShareButton = memo<CanvasShareButtonProps>(({ data, onShared }) => {
 
 CanvasShareButton.displayName = 'CanvasShareButton';
 
-export default CanvasShareButton;
+export { CanvasShareButton };

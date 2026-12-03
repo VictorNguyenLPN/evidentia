@@ -68,4 +68,4 @@ const SplitDropZone = memo<{ children: ReactNode }>(({ children }) => {
 
 SplitDropZone.displayName = 'SplitDropZone';
 
-export default SplitDropZone;
+export { SplitDropZone };

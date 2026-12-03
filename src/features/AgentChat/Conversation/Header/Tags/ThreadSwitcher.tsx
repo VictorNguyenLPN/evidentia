@@ -141,4 +141,4 @@ const ThreadSwitcher = memo<ThreadSwitcherProps>(({ title }) => {
   );
 });
 
-export default ThreadSwitcher;
+export { ThreadSwitcher };

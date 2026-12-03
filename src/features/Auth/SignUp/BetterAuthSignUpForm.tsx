@@ -10,7 +10,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 
 import { InlineErrorText } from '@/components/InlineErrorText';
 import { AuthCard } from '@/features/AuthCard';
-import AuthAgreement from '@/features/AuthShell/AuthAgreement';
+import { AuthAgreement } from '@/features/AuthShell/AuthAgreement';
 import { isEmbeddedAuth } from '@/features/AuthShell/embedded';
 import { trackLoginOrSignupClicked } from '@/features/User/UserLoginOrSignup/trackLoginOrSignupClicked';
 
@@ -161,4 +161,4 @@ const BetterAuthSignUpForm = () => {
   );
 };
 
-export default BetterAuthSignUpForm;
+export { BetterAuthSignUpForm };

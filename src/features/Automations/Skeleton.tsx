@@ -71,4 +71,4 @@ const AutomationsSkeleton = () => {
   );
 };
 
-export default AutomationsSkeleton;
+export { AutomationsSkeleton };

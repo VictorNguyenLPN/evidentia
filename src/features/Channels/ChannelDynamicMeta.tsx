@@ -60,4 +60,4 @@ export const ChannelSettingsDynamicMeta = ({ onResolve, params }: DynamicRouteMe
   return null;
 };
 
-export default ChannelDynamicMeta;
+export { ChannelDynamicMeta };

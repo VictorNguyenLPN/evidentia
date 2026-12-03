@@ -67,4 +67,4 @@ const InputCompletionErrorAlert = memo(() => {
 
 InputCompletionErrorAlert.displayName = 'InputCompletionErrorAlert';
 
-export default InputCompletionErrorAlert;
+export { InputCompletionErrorAlert };

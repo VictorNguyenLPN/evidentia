@@ -20,7 +20,7 @@ import {
 } from '../AgentTaskDetail/scheduler/utils';
 import type { TaskItemRouteScope } from '../features/AgentTaskItem';
 import { TaskAssigneeCell } from '../features/TaskAssigneeCell';
-import TaskProjectChip from '../features/TaskProjectChip';
+import { TaskProjectChip } from '../features/TaskProjectChip';
 import { useTaskItemContextMenu } from '../features/useTaskItemContextMenu';
 import { taskDetailPath } from '../shared/taskDetailPath';
 import { useTaskListOriginState } from '../shared/taskListOrigin';

@@ -29,4 +29,4 @@ const MetBadge = memo(() => {
 
 MetBadge.displayName = 'NorthStarMetBadge';
 
-export default MetBadge;
+export { MetBadge };

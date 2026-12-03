@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 
 import { TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';
 import { formatSpan, formatUsd } from '@/features/AgentGoals/goalPresentation';
-import AssigneeProfileAvatar from '@/features/AgentGoals/ProcessControl/AssigneeProfileAvatar';
+import { AssigneeProfileAvatar } from '@/features/AgentGoals/ProcessControl/AssigneeProfileAvatar';
 import {
   buildGoalGraphView,
   type GoalGraphView,
@@ -24,7 +24,7 @@ import {
 import { KindDot } from '@/features/AgentGoals/ProcessControl/shared';
 import { TASK_HOLD_VISUALS } from '@/features/AgentGoals/ProcessControl/taskHold';
 import { formatElapsed, useElapsed } from '@/features/AgentGoals/ProcessControl/useElapsed';
-import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
+import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
 import { formatTaskItemDate } from '@/features/AgentTasks/features/formatTaskItemDate';
 import RunningGlyph from '@/features/Home/components/RunningGlyph';
 import { usePermission } from '@/hooks/usePermission';

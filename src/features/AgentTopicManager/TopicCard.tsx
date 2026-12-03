@@ -12,7 +12,7 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 import { useActivityTime } from '@/hooks/useActivityTime';
 import type { ChatTopic } from '@/types/topic';
 
-import StatusDot from './StatusDot';
+import { StatusDot } from './StatusDot';
 import { useTopicsViewStore } from './store';
 import { topicPreviewText } from './topicPreview';
 import { getProjectInfo } from './utils';
@@ -246,4 +246,4 @@ const TopicCard = memo<TopicCardProps>(({ topic, agentId }) => {
 
 TopicCard.displayName = 'AgentTopicCard';
 
-export default TopicCard;
+export { TopicCard };

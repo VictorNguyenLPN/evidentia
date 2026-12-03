@@ -119,4 +119,4 @@ const Toolbar = memo(() => {
 
 Toolbar.displayName = 'Toolbar';
 
-export default Toolbar;
+export { Toolbar };

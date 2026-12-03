@@ -141,4 +141,4 @@ const StaleGitSnapshot = memo<StaleGitSnapshotProps>(
 
 StaleGitSnapshot.displayName = 'StaleGitSnapshot';
 
-export default StaleGitSnapshot;
+export { StaleGitSnapshot };

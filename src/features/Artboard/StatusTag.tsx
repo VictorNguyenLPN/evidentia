@@ -33,4 +33,4 @@ const StatusTag = ({ state }: { state: FlowNodeState }) => {
   );
 };
 
-export default StatusTag;
+export { StatusTag };

@@ -33,7 +33,7 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
-import DirIcon from '@/features/ChatInput/ControlBar/DirIcon';
+import { DirIcon } from '@/features/ChatInput/ControlBar/DirIcon';
 import { openAddWorkingDirModal } from '@/features/WorkingDirectory';
 import { lambdaQuery } from '@/libs/trpc/client';
 import { deviceService } from '@/services/device';

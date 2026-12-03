@@ -1,1 +1,1 @@
-export { default } from '@/features/Auth/OAuthCallback/Social';
+export { SocialOAuthCallbackPage as default } from '@/features/Auth/OAuthCallback/Social';

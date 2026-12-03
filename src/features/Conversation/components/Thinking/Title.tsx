@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { shinyTextStyles } from '@/styles';
 
-import StatusIndicator from './StatusIndicator';
+import { StatusIndicator } from './StatusIndicator';
 
 interface ThinkingTitleProps {
   duration?: number;
@@ -31,4 +31,4 @@ const ThinkingTitle = memo<ThinkingTitleProps>(({ showDetail, thinking, duration
   );
 });
 
-export default ThinkingTitle;
+export { ThinkingTitle };

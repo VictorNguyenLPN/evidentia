@@ -62,4 +62,4 @@ const TopicPanel = memo<OriginTopicPanelProps>(
 
 TopicPanel.displayName = 'TopicPanel';
 
-export default TopicPanel;
+export { TopicPanel };

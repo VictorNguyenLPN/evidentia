@@ -216,4 +216,4 @@ const DeliveryLog = memo<{ agentId: string; webhookId: string }>(({ agentId, web
 
 DeliveryLog.displayName = 'AgentWebhookDeliveryLog';
 
-export default DeliveryLog;
+export { DeliveryLog };

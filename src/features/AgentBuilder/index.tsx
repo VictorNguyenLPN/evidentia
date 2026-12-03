@@ -8,8 +8,8 @@ import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
-import AgentBuilderConversation from './AgentBuilderConversation';
-import AgentBuilderProvider from './AgentBuilderProvider';
+import { AgentBuilderConversation } from './AgentBuilderConversation';
+import { AgentBuilderProvider } from './AgentBuilderProvider';
 
 const AgentBuilder = memo(() => {
   const agentId = useAgentStore((s) => s.activeAgentId);
@@ -50,4 +50,4 @@ const AgentBuilder = memo(() => {
   );
 });
 
-export default AgentBuilder;
+export { AgentBuilder };

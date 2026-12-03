@@ -282,4 +282,4 @@ const PermissionForm = memo<PermissionFormProps>(({ agentId }) => {
 
 PermissionForm.displayName = 'PermissionForm';
 
-export default PermissionForm;
+export { PermissionForm };

@@ -27,4 +27,4 @@ const StatusFilter = memo<StatusFilterProps>(({ value, onChange }) => {
   return <Select options={options} style={{ minWidth: 120 }} value={value} onChange={onChange} />;
 });
 
-export default StatusFilter;
+export { StatusFilter };

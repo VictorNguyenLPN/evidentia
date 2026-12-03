@@ -13,7 +13,7 @@ import { useAcceptanceScope } from '../AcceptanceScope';
 import { commentAnchorId } from '../Comments/anchor';
 import { acceptanceOverviewPath, useAcceptanceRouteBase } from '../routes';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
-import RejectFeedbackPreview from './RejectFeedbackPreview';
+import { RejectFeedbackPreview } from './RejectFeedbackPreview';
 import { repairPresentation } from './repairPresentation';
 
 const RepairRequestContent = ({

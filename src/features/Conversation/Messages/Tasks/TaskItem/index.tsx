@@ -5,8 +5,8 @@ import { memo } from 'react';
 
 import { type UIChatMessage } from '@/types/index';
 
-import ClientTaskItem from './ClientTaskItem';
-import ServerTaskItem from './ServerTaskItem';
+import { ClientTaskItem } from './ClientTaskItem';
+import { ServerTaskItem } from './ServerTaskItem';
 
 interface TaskItemProps {
   item: UIChatMessage;
@@ -24,4 +24,4 @@ const TaskItem = memo<TaskItemProps>(({ item }) => {
 
 TaskItem.displayName = 'TaskItem';
 
-export default TaskItem;
+export { TaskItem };

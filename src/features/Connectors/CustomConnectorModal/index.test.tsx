@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { DevModalOAuthFields, DevModalOAuthPlan } from '@/features/PluginDevModal';
 import { restoreConnector } from '@/store/tool/slices/connector/replaceConnector';
 
-import CustomConnectorModal from './index';
+import { CustomConnectorModal } from './index';
 import { saveOAuthConnectorEdit } from './oauthEdit';
 
 const mocks = vi.hoisted(() => ({

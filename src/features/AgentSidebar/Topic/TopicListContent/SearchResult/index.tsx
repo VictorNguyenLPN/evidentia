@@ -9,7 +9,7 @@ import SkeletonList from '@/features/NavPanel/components/SkeletonList';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 
-import TopicItem from '../../List/Item';
+import { TopicItem } from '../../List/Item';
 
 const SearchResult = memo(() => {
   const { t } = useTranslation('topic');
@@ -45,4 +45,4 @@ const SearchResult = memo(() => {
 
 SearchResult.displayName = 'SearchResult';
 
-export default SearchResult;
+export { SearchResult };

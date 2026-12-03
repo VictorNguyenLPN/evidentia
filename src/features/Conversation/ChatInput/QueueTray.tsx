@@ -422,4 +422,4 @@ const QueueTray = memo(() => {
 
 QueueTray.displayName = 'QueueTray';
 
-export default QueueTray;
+export { QueueTray };

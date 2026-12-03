@@ -7,7 +7,7 @@ import { type UIChatMessage } from '@/types/index';
 import { ThreadStatus } from '@/types/index';
 
 import { TaskContent } from '../shared';
-import TaskTitle from './TaskTitle';
+import { TaskTitle } from './TaskTitle';
 import { type TaskMetrics } from './TaskTitle';
 
 interface ServerTaskItemProps {
@@ -77,4 +77,4 @@ const ServerTaskItem = memo<ServerTaskItemProps>(({ item }) => {
 
 ServerTaskItem.displayName = 'ServerTaskItem';
 
-export default ServerTaskItem;
+export { ServerTaskItem };

@@ -17,7 +17,7 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
-import MetBadge from '@/features/AgentGoals/NorthStarMetrics/MetBadge';
+import { MetBadge } from '@/features/AgentGoals/NorthStarMetrics/MetBadge';
 import {
   buildNorthStarChartRows,
   buildObservationRows,

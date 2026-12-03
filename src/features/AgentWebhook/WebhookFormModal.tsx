@@ -31,7 +31,7 @@ import { type InlineErrorState, toInlineError } from '@/components/InlineErrorTe
 import { inboundWebhookService } from '@/services/inboundWebhook';
 
 import { KeyReveal } from './KeyReveal';
-import TopicPicker from './TopicPicker';
+import { TopicPicker } from './TopicPicker';
 import type { WebhookTopicOption } from './useWebhookTopics';
 
 const styles = stylex.create({

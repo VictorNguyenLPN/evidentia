@@ -100,4 +100,4 @@ const StageTrack = memo<{ stage: GoalCardStage; tone: GoalCardTone }>(({ stage, 
 
 StageTrack.displayName = 'GoalStageTrack';
 
-export default StageTrack;
+export { StageTrack };

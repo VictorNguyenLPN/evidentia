@@ -11,10 +11,10 @@ import { useEventCallback } from '@/hooks/useEventCallback';
 import { useFileStore } from '@/store/file';
 import { type UploadFileItem } from '@/types/files/upload';
 
-import Content from './Content';
+import { Content } from './Content';
 import { openFilePreviewModal } from './FilePreviewModal.loader';
-import UploadIndicator from './UploadIndicator';
-import UploadTooltipContent from './UploadTooltipContent';
+import { UploadIndicator } from './UploadIndicator';
+import { UploadTooltipContent } from './UploadTooltipContent';
 import { useUploadCompletion } from './useUploadCompletion';
 import { getFileBasename, getUploadChipSize, getUploadChipState } from './utils';
 
@@ -130,4 +130,4 @@ const ContextItem = memo<FileItemProps>((props) => {
   );
 });
 
-export default ContextItem;
+export { ContextItem };

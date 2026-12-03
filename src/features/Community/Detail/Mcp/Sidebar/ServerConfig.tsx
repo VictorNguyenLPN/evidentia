@@ -4,7 +4,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
-import Title from '@/features/Community/Title';
+import { Title } from '@/features/Community/Title';
 import { getRecommendedDeployment } from '@/features/MCP/utils';
 import Platform from '@/features/MCPPluginDetail/Deployment/Platform';
 import { useDetailContext } from '@/features/MCPPluginDetail/DetailProvider';
@@ -32,4 +32,4 @@ const ServerConfig = memo(() => {
   );
 });
 
-export default ServerConfig;
+export { ServerConfig };

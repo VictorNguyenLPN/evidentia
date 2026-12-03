@@ -324,4 +324,4 @@ const InteractionCostPanel = memo<InteractionCostPanelProps>(
 
 InteractionCostPanel.displayName = 'InteractionCostPanel';
 
-export default InteractionCostPanel;
+export { InteractionCostPanel };

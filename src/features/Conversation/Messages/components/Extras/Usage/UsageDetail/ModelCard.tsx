@@ -158,4 +158,4 @@ const ModelCard = memo<ModelCardProps>(({ pricing, id, provider, displayName, hi
   );
 });
 
-export default ModelCard;
+export { ModelCard };

@@ -1,11 +1,11 @@
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
-import Intervention from '../Messages/AssistantGroup/Tool/Detail/Intervention';
+import { Intervention } from '../Messages/AssistantGroup/Tool/Detail/Intervention';
 import { type PendingIntervention } from '../store/slices/data/pendingInterventions';
 import { McpElicitationForm } from './McpElicitationForm';
 import { styles } from './style';
-import UserInterventionErrorBoundary from './UserInterventionErrorBoundary';
+import { UserInterventionErrorBoundary } from './UserInterventionErrorBoundary';
 
 interface InterventionContentProps {
   actionsPortalTarget: HTMLDivElement | null;
@@ -56,4 +56,4 @@ const InterventionContent = memo<InterventionContentProps>(
   },
 );
 
-export default InterventionContent;
+export { InterventionContent };

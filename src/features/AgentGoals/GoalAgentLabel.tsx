@@ -3,7 +3,7 @@
 import { createStaticStyles, Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
+import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -42,4 +42,4 @@ const GoalAgentLabel = memo<GoalAgentLabelProps>(({ agentId }) => {
 
 GoalAgentLabel.displayName = 'GoalAgentLabel';
 
-export default GoalAgentLabel;
+export { GoalAgentLabel };

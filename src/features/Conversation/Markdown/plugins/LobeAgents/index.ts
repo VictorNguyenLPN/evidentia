@@ -3,8 +3,8 @@ import { type FC } from 'react';
 import { AGENTS_TAG } from '@/const/plugin';
 
 import { type MarkdownElement, type MarkdownElementProps } from '../types';
-import rehypePlugin from './rehypePlugin';
-import Component from './Render';
+import { rehypeLobeAgents as rehypePlugin } from './rehypePlugin';
+import { Render as Component } from './Render';
 
 const LobeAgentsElement: MarkdownElement = {
   Component: Component as unknown as FC<MarkdownElementProps>,
@@ -13,4 +13,4 @@ const LobeAgentsElement: MarkdownElement = {
   tag: AGENTS_TAG,
 };
 
-export default LobeAgentsElement;
+export { LobeAgentsElement };

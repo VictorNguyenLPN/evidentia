@@ -5,7 +5,7 @@ import { fireEvent, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import TopicPanel from './TopicPanel';
+import { TopicPanel } from './TopicPanel';
 
 // Real base-ui ActionIcon only surfaces its title via a hover Tooltip, so the
 // static DOM has no accessible name to query.

@@ -237,4 +237,4 @@ const ActivityTimeline = memo<ActivityTimelineProps>(
 
 ActivityTimeline.displayName = 'PullRequestActivityTimeline';
 
-export default ActivityTimeline;
+export { ActivityTimeline };

@@ -3,7 +3,7 @@ import { type ReactNode } from 'react';
 import { useMemo } from 'react';
 
 import { markdownElements } from '../../Markdown/plugins';
-import ContentPreview from './components/ContentPreview';
+import { ContentPreview } from './components/ContentPreview';
 import { shouldPreviewLongMessage } from './longMessage';
 
 const rehypePlugins = markdownElements

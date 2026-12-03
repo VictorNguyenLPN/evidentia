@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { AgentAvatar, isGeneratedAgentAvatar } from '@/components/AgentAvatar';
 import { PrivateLockIcon } from '@/components/PrivateLockIcon';
 import { useAgentAvatarActivity } from '@/features/AgentAvatarActivity/useAgentAvatarActivity';
-import AgentProfilePopup from '@/features/AgentProfileCard/AgentProfilePopup';
+import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 import { useAgentVisibilityControl } from '@/features/AgentVisibility/useAgentVisibilityControl';
 import NavItem from '@/features/NavPanel/components/NavItem';
 import {

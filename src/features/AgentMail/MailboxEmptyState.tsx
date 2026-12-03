@@ -105,4 +105,4 @@ const MailboxEmptyState = memo<MailboxEmptyStateProps>(
 
 MailboxEmptyState.displayName = 'AgentMailboxEmptyState';
 
-export default MailboxEmptyState;
+export { MailboxEmptyState };

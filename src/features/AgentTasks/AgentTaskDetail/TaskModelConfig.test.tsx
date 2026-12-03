@@ -7,7 +7,7 @@ import { initialState as initialAgentState } from '@/store/agent/initialState';
 import type { TaskStoreState } from '@/store/task/initialState';
 import { initialState as initialTaskState } from '@/store/task/initialState';
 
-import TaskModelConfig from './TaskModelConfig';
+import { TaskModelConfig } from './TaskModelConfig';
 
 const fixture = vi.hoisted(() => ({
   agent: {} as AgentStoreState,

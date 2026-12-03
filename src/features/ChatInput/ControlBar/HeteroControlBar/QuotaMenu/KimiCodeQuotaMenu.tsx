@@ -11,9 +11,9 @@ import { useTranslation } from 'react-i18next';
 import { useAgentId } from '@/features/ChatInput/hooks/useAgentId';
 import { createKimiCodeQuotaReader } from '@/services/kimiCodeQuota';
 
-import QuotaAccountSwitcher from './QuotaAccountSwitcher';
+import { QuotaAccountSwitcher } from './QuotaAccountSwitcher';
 import type { QuotaWindowItem } from './QuotaMenu';
-import QuotaMenu, { createQuotaSourceKey } from './QuotaMenu';
+import { createQuotaSourceKey, QuotaMenu } from './QuotaMenu';
 
 const styles = stylex.create({
   extraUsage: {
@@ -161,4 +161,4 @@ const KimiCodeQuotaMenu = memo<KimiCodeQuotaMenuProps>(({ deviceId, env }) => {
 
 KimiCodeQuotaMenu.displayName = 'KimiCodeQuotaMenu';
 
-export default KimiCodeQuotaMenu;
+export { KimiCodeQuotaMenu };

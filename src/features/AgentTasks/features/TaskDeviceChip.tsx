@@ -16,7 +16,7 @@ import { OfflineDevicesToggle } from '@/features/DeviceManager/OfflineDevicesTog
 import { ExecutionTargetDeviceStatus, ExecutionTargetIcon } from '@/features/ExecutionTargetPicker';
 
 import { taskExecutionStyles as styles } from './taskExecutionStyles';
-import TaskPickerOption from './TaskPickerOption';
+import { TaskPickerOption } from './TaskPickerOption';
 import { deviceLabel, getTaskDeviceLockReason, useTaskRunTarget } from './useTaskRunTarget';
 
 interface TaskDeviceChipProps {
@@ -337,4 +337,4 @@ const TaskDeviceChip = memo<TaskDeviceChipProps>(
 
 TaskDeviceChip.displayName = 'TaskDeviceChip';
 
-export default TaskDeviceChip;
+export { TaskDeviceChip };

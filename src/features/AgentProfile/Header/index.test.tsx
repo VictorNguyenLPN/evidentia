@@ -4,7 +4,7 @@ import type * as LucideReact from 'lucide-react';
 import type { CSSProperties, PropsWithChildren, ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import Header from './index';
+import { Header } from './index';
 
 const mocks = vi.hoisted(() => ({
   copyToClipboard: vi.fn(),
@@ -156,7 +156,7 @@ vi.mock('@/const/layoutTokens', () => ({
 }));
 
 vi.mock('@/features/AgentBreadcrumb', () => ({
-  default: () => null,
+  AgentBreadcrumb: () => null,
 }));
 
 vi.mock('@/features/AgentMarketSubmission/useAgentMarketSubmission', () => ({
@@ -267,11 +267,11 @@ vi.mock('../store', () => ({
 }));
 
 vi.mock('./AgentForkTag', () => ({
-  default: () => null,
+  AgentForkTag: () => null,
 }));
 
 vi.mock('./AgentStatusTag', () => ({
-  default: () => <span>Unpublished</span>,
+  AgentStatusTag: () => <span>Unpublished</span>,
 }));
 
 vi.mock('@/services/marketApi', () => ({

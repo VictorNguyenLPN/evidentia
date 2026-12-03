@@ -9,7 +9,7 @@ import { memo, Suspense, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MESSAGE_ACTION_BAR_PORTAL_ATTRIBUTES } from '@/const/messageActionPortal';
-import AgentGroupAvatar from '@/features/AgentGroupAvatar';
+import { AgentGroupAvatar } from '@/features/AgentGroupAvatar';
 import { ChatItem } from '@/features/Conversation/ChatItem';
 import { selectionStyles } from '@/features/Conversation/MessageForward/selectionStyles';
 import { useMessageCommentCount } from '@/features/TopicComment/hooks';
@@ -34,30 +34,33 @@ import {
   useConversationStore,
 } from '../../store';
 import type { SteerContinuation } from '../../store/slices/data/steerChains';
-import InterruptedHint from '../Assistant/components/InterruptedHint';
-import ActionRowSpacer from '../components/ActionRowSpacer';
-import Usage from '../components/Extras/Usage';
-import MessageBranch from '../components/MessageBranch';
-import RefreshingIndicator from '../components/RefreshingIndicator';
+import { InterruptedHint } from '../Assistant/components/InterruptedHint';
+import { ActionRowSpacer } from '../components/ActionRowSpacer';
+import { Usage } from '../components/Extras/Usage';
+import { MessageBranch } from '../components/MessageBranch';
+import { RefreshingIndicator } from '../components/RefreshingIndicator';
 import {
   useSetMessageItemActionElementPortialContext,
   useSetMessageItemActionTypeContext,
 } from '../Contexts/MessageActionContext';
-import EditedFilesCard from '../EditedFilesCard';
+import { EditedFilesCard } from '../EditedFilesCard';
 import { useOperationEditedFiles } from '../EditedFilesCard/useOperationEditedFiles';
-import GoalTaskCard from '../GoalTaskCard';
+import { GoalTaskCard } from '../GoalTaskCard';
 import { useOperationGoals } from '../GoalTaskCard/useOperationGoals';
-import MessageWorks from '../MessageWorks';
-import SignalCallbacks from '../SignalCallbacks';
-import FileListViewer from '../User/components/FileListViewer';
-import Group from './components/Group';
+import { MessageWorks } from '../MessageWorks';
+import { SignalCallbacks } from '../SignalCallbacks';
+import { FileListViewer } from '../User/components/FileListViewer';
+import { Group } from './components/Group';
 import { resolveWorkflowExpandLevel } from './components/segments';
 import type { WorkflowExpandLevelDefault } from './components/WorkflowCollapse';
 import { buildContinuationChains, collectSignalCallbacks } from './utils/continuations';
 
-const EditState = dynamic(() => import('./components/EditState'), {
-  ssr: false,
-});
+const EditState = dynamic(
+  () => import('./components/EditState').then((m) => ({ default: m.EditState })),
+  {
+    ssr: false,
+  },
+);
 
 const actionBarHolder = (
   <div
@@ -413,4 +416,4 @@ const GroupMessage = memo<GroupMessageProps>(
   isEqual,
 );
 
-export default GroupMessage;
+export { GroupMessage };

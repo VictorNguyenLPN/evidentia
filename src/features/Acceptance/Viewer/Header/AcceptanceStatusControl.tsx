@@ -12,7 +12,7 @@ import { useAcceptanceScope } from '../AcceptanceScope';
 import { getAcceptanceStatusActions } from '../statusActions';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
 import { canReviewAcceptance } from '../visibility';
-import AcceptanceStatusPill from './AcceptanceStatusPill';
+import { AcceptanceStatusPill } from './AcceptanceStatusPill';
 
 const AcceptanceStatusControl = () => {
   const { t } = useTranslation('verify');
@@ -68,4 +68,4 @@ const AcceptanceStatusControl = () => {
   );
 };
 
-export default AcceptanceStatusControl;
+export { AcceptanceStatusControl };

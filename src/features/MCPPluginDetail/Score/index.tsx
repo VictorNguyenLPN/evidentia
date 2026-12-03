@@ -2,7 +2,7 @@ import { Block, Flexbox, Grid } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Title from '@/features/Community/Title';
+import { Title } from '@/features/Community/Title';
 import {
   calculateScore,
   calculateScoreFlags,

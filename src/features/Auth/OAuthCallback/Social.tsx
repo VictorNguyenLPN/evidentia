@@ -103,4 +103,4 @@ const SocialOAuthCallbackPage = memo(() => {
 
 SocialOAuthCallbackPage.displayName = 'SocialOAuthCallbackPage';
 
-export default SocialOAuthCallbackPage;
+export { SocialOAuthCallbackPage };

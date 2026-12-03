@@ -233,4 +233,4 @@ const TextSelectionActionLayer = memo<TextSelectionActionLayerProps>(({ children
 
 TextSelectionActionLayer.displayName = 'TextSelectionActionLayer';
 
-export default TextSelectionActionLayer;
+export { TextSelectionActionLayer };

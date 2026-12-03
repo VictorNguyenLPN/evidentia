@@ -98,4 +98,4 @@ const PullRequestLinks = memo<PullRequestLinksProps>(({ pullRequests, fallback }
 
 PullRequestLinks.displayName = 'PullRequestLinks';
 
-export default PullRequestLinks;
+export { PullRequestLinks };

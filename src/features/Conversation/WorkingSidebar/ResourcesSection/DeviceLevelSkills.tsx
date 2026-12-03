@@ -88,4 +88,4 @@ const DeviceLevelSkills = memo<DeviceLevelSkillsProps>(
 
 DeviceLevelSkills.displayName = 'DeviceLevelSkills';
 
-export default DeviceLevelSkills;
+export { DeviceLevelSkills };

@@ -33,4 +33,4 @@ const HighlightedText = memo<HighlightedTextProps>(({ query, text }) => (
 
 HighlightedText.displayName = 'CommandMenuHighlightedText';
 
-export default HighlightedText;
+export { HighlightedText };

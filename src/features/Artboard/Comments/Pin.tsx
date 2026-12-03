@@ -99,4 +99,4 @@ const Pin = ({ at, label, number, onClick, open, tone = 'default', unsent }: Pin
   );
 };
 
-export default Pin;
+export { Pin };

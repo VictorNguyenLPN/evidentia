@@ -214,4 +214,4 @@ const DebugInspector = memo(() => {
 
 DebugInspector.displayName = 'DebugInspector';
 
-export default DebugInspector;
+export { DebugInspector };

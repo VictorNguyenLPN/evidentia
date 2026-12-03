@@ -60,4 +60,4 @@ const TaskProjectValue = memo<TaskProjectValueProps>(
 
 TaskProjectValue.displayName = 'TaskProjectValue';
 
-export default TaskProjectValue;
+export { TaskProjectValue };

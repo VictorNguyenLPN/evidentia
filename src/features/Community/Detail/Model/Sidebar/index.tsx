@@ -4,9 +4,9 @@ import { memo } from 'react';
 import { useQuery } from '@/hooks/useQuery';
 import { ModelNavKey } from '@/types/discover';
 
-import ActionButton from './ActionButton';
-import Related from './Related';
-import RelatedProviders from './RelatedProviders';
+import { ActionButton } from './ActionButton';
+import { Related } from './Related';
+import { Related as RelatedProviders } from './RelatedProviders';
 
 const Sidebar = memo<{ mobile?: boolean }>(({ mobile }) => {
   const { activeTab = ModelNavKey.Overview } = useQuery() as { activeTab: ModelNavKey };
@@ -40,4 +40,4 @@ const Sidebar = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default Sidebar;
+export { Sidebar };

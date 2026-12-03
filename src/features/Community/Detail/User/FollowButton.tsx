@@ -1,1 +1,1 @@
-export { default } from '@/features/Community/Detail/FollowButton';
+export { FollowButton } from '@/features/Community/Detail/FollowButton';

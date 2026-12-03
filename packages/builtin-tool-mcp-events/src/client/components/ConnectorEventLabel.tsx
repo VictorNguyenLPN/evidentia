@@ -5,7 +5,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
-import ConnectorBrandIcon from '@/features/Connectors/ConnectorBrandIcon';
+import { ConnectorBrandIcon } from '@/features/Connectors/ConnectorBrandIcon';
 import { useConnectorDisplay } from '@/features/Connectors/useConnectorDisplay';
 
 const styles = stylex.create({

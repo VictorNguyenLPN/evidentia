@@ -20,15 +20,15 @@ import { topicSelectors } from '@/store/chat/selectors';
 import { shinyTextStyles } from '@/styles/loading';
 import type { ChatTopic } from '@/types/topic';
 
-import BulkActionBar from './BulkActionBar';
-import ChannelSection from './ChannelSection';
-import EmptyState from './EmptyState';
-import Header from './Header';
-import ShareVisitorSection from './ShareVisitorSection';
+import { BulkActionBar } from './BulkActionBar';
+import { ChannelSection } from './ChannelSection';
+import { EmptyState } from './EmptyState';
+import { Header } from './Header';
+import { ShareVisitorSection } from './ShareVisitorSection';
 import { useTopicsViewStore } from './store';
-import Toolbar from './Toolbar';
-import TopicGrid from './TopicGrid';
-import TopicListView from './TopicListView';
+import { Toolbar } from './Toolbar';
+import { TopicGrid } from './TopicGrid';
+import { TopicListView } from './TopicListView';
 import type { StatusFilter } from './types';
 import { parseTriggerParam, TOPICS_TRIGGER_PARAM } from './urlState';
 import { useShareVisitors } from './useShareVisitors';
@@ -427,4 +427,4 @@ const AgentTopicManager = memo(() => {
 
 AgentTopicManager.displayName = 'AgentTopicManager';
 
-export default AgentTopicManager;
+export { AgentTopicManager };

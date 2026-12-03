@@ -8,7 +8,7 @@ import { useDensity } from '@/styles/density';
 
 import { STEP_ACTION_ICON_SIZE } from '../../../../components/stepTriggerStyles';
 import { useConversationStore } from '../../../../store';
-import Settings from './Settings';
+import { Settings } from './Settings';
 
 interface ActionsProps {
   assistantMessageId: string;
@@ -86,4 +86,4 @@ const Actions = memo<ActionsProps>(
 
 Actions.displayName = 'ToolActions';
 
-export default Actions;
+export { Actions };

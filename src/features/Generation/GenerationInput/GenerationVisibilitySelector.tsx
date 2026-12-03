@@ -9,7 +9,7 @@ import {
   getTaskVisibilityDefaultLabel,
   getTaskVisibilityLabelKey,
 } from '@/features/AgentTasks/features/taskVisibilityLabel';
-import TaskVisibilityTag from '@/features/AgentTasks/features/TaskVisibilityTag';
+import { TaskVisibilityTag } from '@/features/AgentTasks/features/TaskVisibilityTag';
 import { densityVars } from '@/styles/densityVars';
 
 interface GenerationVisibilitySelectorProps {

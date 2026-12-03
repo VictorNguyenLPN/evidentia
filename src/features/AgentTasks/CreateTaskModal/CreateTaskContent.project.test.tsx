@@ -4,7 +4,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import CreateTaskContent from './CreateTaskContent';
+import { CreateTaskContent } from './CreateTaskContent';
 
 const state = vi.hoisted(() => ({
   createTask: vi.fn(async () => ({ id: 't1', identifier: 'T-1' })),
@@ -57,17 +57,17 @@ vi.mock('@/store/user/selectors', () => ({
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
-vi.mock('../features/AssigneeAgentSelector', () => ({ default: () => null }));
-vi.mock('../features/AssigneeAvatar', () => ({ default: () => null }));
-vi.mock('../features/AssigneeMemberSelector', () => ({ default: () => null }));
-vi.mock('../features/AssigneeUserAvatar', () => ({ default: () => null }));
-vi.mock('../features/TaskExecutionControls', () => ({ default: () => null }));
-vi.mock('../features/TaskPriorityTag', () => ({ default: () => null }));
-vi.mock('../features/TaskVisibilityChipLabel', () => ({ default: () => null }));
-vi.mock('../features/TaskVisibilityTag', () => ({ default: () => null }));
+vi.mock('../features/AssigneeAgentSelector', () => ({ AssigneeAgentSelector: () => null }));
+vi.mock('../features/AssigneeAvatar', () => ({ AssigneeAvatar: () => null }));
+vi.mock('../features/AssigneeMemberSelector', () => ({ AssigneeMemberSelector: () => null }));
+vi.mock('../features/AssigneeUserAvatar', () => ({ AssigneeUserAvatar: () => null }));
+vi.mock('../features/TaskExecutionControls', () => ({ TaskExecutionControls: () => null }));
+vi.mock('../features/TaskPriorityTag', () => ({ TaskPriorityTag: () => null }));
+vi.mock('../features/TaskVisibilityChipLabel', () => ({ TaskVisibilityChipLabel: () => null }));
+vi.mock('../features/TaskVisibilityTag', () => ({ TaskVisibilityTag: () => null }));
 vi.mock('../features/UnassignedAssigneeIcon', () => ({ UnassignedAssigneeIcon: () => null }));
 vi.mock('../features/TaskProjectPickerChip', () => ({
-  default: ({
+  TaskProjectPickerChip: ({
     onChange,
     value,
   }: {

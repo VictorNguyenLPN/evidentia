@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useIsDark } from '@/hooks/useIsDark';
 import { densityTokens } from '@/styles/density.stylex';
 
-import ChunkItem from './ChunkItem';
+import { ChunkItem } from './ChunkItem';
 
 const styles = stylex.create({
   container: {
@@ -68,4 +68,4 @@ const FileChunks = memo<FileChunksProps>(({ data }) => {
   );
 });
 
-export default FileChunks;
+export { FileChunks };

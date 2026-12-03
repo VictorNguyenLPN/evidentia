@@ -57,4 +57,4 @@ const BackBottom = memo<BackBottomProps>(
   },
 );
 
-export default BackBottom;
+export { BackBottom };

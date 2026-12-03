@@ -20,4 +20,4 @@ const HistoryDivider = memo<HistoryDividerProps>(({ enable }) => {
   );
 });
 
-export default HistoryDivider;
+export { HistoryDivider };

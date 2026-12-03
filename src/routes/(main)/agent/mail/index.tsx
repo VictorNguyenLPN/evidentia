@@ -2,7 +2,7 @@
 
 import { useParams } from 'react-router';
 
-import AgentMail from '@/features/AgentMail';
+import { AgentMail } from '@/features/AgentMail';
 import ResourceConfigAccessGate from '@/features/ResourcePermission/ResourceConfigAccessGate';
 import { usePermission } from '@/hooks/usePermission';
 

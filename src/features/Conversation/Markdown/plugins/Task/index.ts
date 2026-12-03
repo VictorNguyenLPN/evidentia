@@ -2,7 +2,7 @@ import { TASK_TAG } from '@/const/plugin';
 
 import { type MarkdownElement } from '../types';
 import { remarkTaskBlock } from './remarkTaskBlock';
-import Component from './Render';
+import { Render as Component } from './Render';
 
 export { TaskCardScopeProvider } from './context';
 
@@ -13,4 +13,4 @@ const TaskElement: MarkdownElement = {
   tag: TASK_TAG,
 };
 
-export default TaskElement;
+export { TaskElement };

@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import DeviceGroupSubmenu from './DeviceGroupSubmenu';
+import { DeviceGroupSubmenu } from './DeviceGroupSubmenu';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({

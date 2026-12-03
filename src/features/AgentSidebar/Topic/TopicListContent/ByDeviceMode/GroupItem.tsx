@@ -38,7 +38,7 @@ import { deviceCategoryKey } from '../ByProjectMode/deviceIdentity';
 import { type GroupItemComponentProps } from '../GroupedAccordion';
 import { renderSubGroupTopic } from '../TopicSubGroupItem';
 import { sectionsDeviceGroupByDirectory } from './directorySections';
-import DirectoryTopicList from './DirectoryTopicList';
+import { DirectoryTopicList } from './DirectoryTopicList';
 import {
   findDeviceTopicDirectory,
   hasNamesakeDevice,
@@ -174,4 +174,4 @@ const GroupItem = memo<GroupItemComponentProps>(({ group }) => {
 
 GroupItem.displayName = 'TopicByDeviceGroupItem';
 
-export default GroupItem;
+export { GroupItem };

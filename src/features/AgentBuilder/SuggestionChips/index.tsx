@@ -161,4 +161,4 @@ const SuggestionChips = memo<SuggestionChipsProps>(
   },
 );
 
-export default SuggestionChips;
+export { SuggestionChips };

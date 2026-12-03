@@ -23,4 +23,4 @@ const DashedFolderIcon = ({ size = 14 }: { size?: number }) => (
   </svg>
 );
 
-export default DashedFolderIcon;
+export { DashedFolderIcon };

@@ -52,4 +52,4 @@ const MarkdownRender = memo<{ children?: string }>(({ children }) => {
   );
 });
 
-export default MarkdownRender;
+export { MarkdownRender };

@@ -2,7 +2,7 @@ import { Block, Divider, Flexbox, Highlighter, Text } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Arguments from '../Arguments';
+import { Arguments } from '../Arguments';
 
 interface FallbackArgumentRenderProps {
   content: string;

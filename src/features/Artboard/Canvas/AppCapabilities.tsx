@@ -7,7 +7,7 @@ import { useAgentRunningInTopic } from '../data/agentRunning';
 import { boardFileUrl } from '../model';
 import { useJourneyView } from '../Verify/useJourneyView';
 import { type BoardCapabilities, BoardCapabilitiesProvider } from '../Viewport/capabilities';
-import BoardFrame from './BoardFrame';
+import { BoardFrame } from './BoardFrame';
 
 const AppBoardCapabilities = ({ children }: { children: ReactNode }) => {
   const board = useBoard();
@@ -33,4 +33,4 @@ const AppBoardCapabilities = ({ children }: { children: ReactNode }) => {
   return <BoardCapabilitiesProvider value={value}>{children}</BoardCapabilitiesProvider>;
 };
 
-export default AppBoardCapabilities;
+export { AppBoardCapabilities };

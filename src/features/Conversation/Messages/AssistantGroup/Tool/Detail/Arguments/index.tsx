@@ -126,4 +126,4 @@ const Arguments = memo<ArgumentsProps>(
   },
 );
 
-export default Arguments;
+export { Arguments };

@@ -20,8 +20,8 @@ import { SidebarRowSkeleton } from '../DeferredSkeleton';
 import { ChevronRight, OverviewRow, rowStyles } from '../Overview/OverviewRow';
 import { SectionHeader } from '../Overview/SectionHeader';
 import { sectionProps } from '../Overview/sectionStyles';
-import ActivityTimeline from './ActivityTimeline';
-import ChecksList from './ChecksList';
+import { ActivityTimeline } from './ActivityTimeline';
+import { ChecksList } from './ChecksList';
 import { timeAgo } from './prVisual';
 import type { PullRequestBusy } from './usePullRequestActions';
 
@@ -231,4 +231,4 @@ const Sections = memo<SectionsProps>(
 
 Sections.displayName = 'PullRequestSections';
 
-export default Sections;
+export { Sections };

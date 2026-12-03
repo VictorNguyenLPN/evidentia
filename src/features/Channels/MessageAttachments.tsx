@@ -1,8 +1,8 @@
 import type { ChannelDetail } from '@lobechat/types';
 import { createModal, Flexbox } from '@lobehub/ui';
 
-import FileListViewer from '@/features/Conversation/Messages/User/components/FileListViewer';
-import ImageFileListViewer from '@/features/Conversation/Messages/User/components/ImageFileListViewer';
+import { FileListViewer } from '@/features/Conversation/Messages/User/components/FileListViewer';
+import { ImageFileListViewer } from '@/features/Conversation/Messages/User/components/ImageFileListViewer';
 import FileViewer from '@/features/FileViewer';
 
 type Attachment = ChannelDetail['attachments'][number];

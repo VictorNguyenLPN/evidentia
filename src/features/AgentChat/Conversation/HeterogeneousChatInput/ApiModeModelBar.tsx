@@ -150,4 +150,4 @@ const ApiModeModelBar = memo<ApiModeModelBarProps>(({ agentId }) => {
 
 ApiModeModelBar.displayName = 'ApiModeModelBar';
 
-export default ApiModeModelBar;
+export { ApiModeModelBar };

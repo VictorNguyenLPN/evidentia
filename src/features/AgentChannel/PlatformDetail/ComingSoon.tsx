@@ -73,4 +73,4 @@ const ComingSoonDetail = memo<ComingSoonDetailProps>(({ platformDef }) => {
   );
 });
 
-export default ComingSoonDetail;
+export { ComingSoonDetail };

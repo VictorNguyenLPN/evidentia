@@ -4,7 +4,7 @@ import { LOCAL_FILE_TAG } from '@/const/plugin';
 
 import { createRemarkSelfClosingTagPlugin } from '../remarkPlugins/createRemarkSelfClosingTagPlugin';
 import { type MarkdownElement, type MarkdownElementProps } from '../types';
-import RenderComponent from './Render';
+import { Render as RenderComponent } from './Render';
 
 // Define the tag name for this element
 
@@ -18,4 +18,4 @@ const LocalFileElement: MarkdownElement = {
   tag: LOCAL_FILE_TAG,
 };
 
-export default LocalFileElement;
+export { LocalFileElement };

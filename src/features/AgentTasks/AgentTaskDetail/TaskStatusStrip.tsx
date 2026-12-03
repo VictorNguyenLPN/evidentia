@@ -12,9 +12,9 @@ import { useTaskStore } from '@/store/task';
 import { taskDetailSelectors } from '@/store/task/selectors';
 import { densityTokens } from '@/styles/density.stylex';
 
-import TaskStatusTag from '../features/TaskStatusTag';
+import { TaskStatusTag } from '../features/TaskStatusTag';
 import { resolveTaskStatusStripLead } from './resolveTaskStatusStripLead';
-import TaskDetailRunPauseAction, { useNextRunCountdown } from './TaskDetailRunPauseAction';
+import { TaskDetailRunPauseAction, useNextRunCountdown } from './TaskDetailRunPauseAction';
 import { useOpenAcceptanceInPanel } from './useOpenAcceptanceInPanel';
 import { ACCEPTANCE_STATE_META, useTaskAcceptanceState } from './useTaskAcceptanceState';
 import { useTaskAcceptanceWait } from './useTaskAcceptanceWait';
@@ -143,4 +143,4 @@ const TaskStatusStrip = memo(() => {
 
 TaskStatusStrip.displayName = 'TaskStatusStrip';
 
-export default TaskStatusStrip;
+export { TaskStatusStrip };

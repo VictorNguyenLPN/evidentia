@@ -11,7 +11,7 @@ import type { TaskListItem } from '@/store/task/slices/list/initialState';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { useTaskSelectionStore } from './store';
-import TaskBulkActionsPanel from './TaskBulkActionsPanel';
+import { TaskBulkActionsPanel } from './TaskBulkActionsPanel';
 
 const styles = stylex.create({
   bar: {
@@ -108,4 +108,4 @@ const TaskBulkActionBar = memo<TaskBulkActionBarProps>(({ tasks }) => {
 
 TaskBulkActionBar.displayName = 'TaskBulkActionBar';
 
-export default TaskBulkActionBar;
+export { TaskBulkActionBar };

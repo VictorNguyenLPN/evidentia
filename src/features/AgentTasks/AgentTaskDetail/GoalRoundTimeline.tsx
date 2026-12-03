@@ -4,7 +4,7 @@ import { createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GoalRoundPopover from './GoalRoundPopover';
+import { GoalRoundPopover } from './GoalRoundPopover';
 
 interface GoalRound {
   report: { verdict?: string | null } | null;
@@ -183,4 +183,4 @@ const GoalRoundTimeline = memo<{ rounds?: GoalRound[] }>(({ rounds = [] }) => {
 
 GoalRoundTimeline.displayName = 'GoalRoundTimeline';
 
-export default GoalRoundTimeline;
+export { GoalRoundTimeline };

@@ -4,8 +4,8 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
 import { LOADING_FLAT } from '@/const/message';
-import MarkdownMessage from '@/features/Conversation/Markdown';
-import ContentLoading from '@/features/Conversation/Messages/components/ContentLoading';
+import { MarkdownMessage } from '@/features/Conversation/Markdown';
+import { ContentLoading } from '@/features/Conversation/Messages/components/ContentLoading';
 import {
   NoReplyNotice,
   resolveNoReplyReason,
@@ -100,4 +100,4 @@ const MessageContent = memo<MessageContentProps>(
   },
 );
 
-export default MessageContent;
+export { MessageContent };

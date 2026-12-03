@@ -31,4 +31,4 @@ const FilesPrefetch = memo<FilesPrefetchProps>(
 
 FilesPrefetch.displayName = 'AgentWorkingSidebarFilesPrefetch';
 
-export default FilesPrefetch;
+export { FilesPrefetch };

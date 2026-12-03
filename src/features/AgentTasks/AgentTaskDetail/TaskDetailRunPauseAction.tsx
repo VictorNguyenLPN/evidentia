@@ -258,4 +258,4 @@ const TaskDetailRunPauseAction = memo<TaskDetailRunPauseActionProps>(({ emphasis
   );
 });
 
-export default TaskDetailRunPauseAction;
+export { TaskDetailRunPauseAction };

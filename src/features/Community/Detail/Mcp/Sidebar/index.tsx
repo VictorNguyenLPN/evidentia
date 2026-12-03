@@ -5,11 +5,11 @@ import { isDesktop } from '@/const/version';
 import { useQuery } from '@/hooks/useQuery';
 import { McpNavKey } from '@/types/discover';
 
-import ActionButton from './ActionButton';
-import ConnectionTypeAlert from './ConnectionTypeAlert';
-import Related from './Related';
-import ServerConfig from './ServerConfig';
-import TocList from './TocList';
+import { ActionButton } from './ActionButton';
+import { ConnectionTypeAlert } from './ConnectionTypeAlert';
+import { Related } from './Related';
+import { ServerConfig } from './ServerConfig';
+import { TocList } from './TocList';
 
 const Sidebar = memo<{ mobile?: boolean }>(({ mobile }) => {
   const { activeTab = McpNavKey.Overview } = useQuery() as { activeTab: McpNavKey };
@@ -54,4 +54,4 @@ const Sidebar = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default Sidebar;
+export { Sidebar };

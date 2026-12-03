@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useIsHydrated } from '@/hooks/useIsHydrated';
 
-import DecisionStrip from '../Review/DecisionStrip';
+import { DecisionStrip } from '../Review/DecisionStrip';
 import { type AcceptanceRound, type RoundCardModel, roundStateMeta } from './roundState';
 
 const styles = stylex.create({
@@ -147,4 +147,4 @@ const RoundCard = memo<RoundCardProps>(({ active, card, onOpen }) => {
 
 RoundCard.displayName = 'AcceptanceRoundCard';
 
-export default RoundCard;
+export { RoundCard };

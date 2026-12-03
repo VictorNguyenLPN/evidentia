@@ -20,7 +20,7 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { buildSelectorSubmenu } from '../../components/buildSelectorSubmenu';
-import Trigger from '../../components/SelectorTrigger';
+import { SelectorTrigger as Trigger } from '../../components/SelectorTrigger';
 import { ModelCatalogSelector } from './ModelCatalogSelector';
 import { buildSelectorView, resolveModelSwitchSelection } from './selectorView';
 import { useTargetModelCatalog } from './useTargetModelCatalog';
@@ -126,4 +126,4 @@ const SelectorMenu = memo<SelectorMenuProps>(
 
 SelectorMenu.displayName = 'HeteroModelSelectorMenu';
 
-export default SelectorMenu;
+export { SelectorMenu };

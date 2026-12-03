@@ -4,13 +4,13 @@ import { Flexbox } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 
-import ToolAuthAlert from '@/features/Conversation/AgentWelcome/ToolAuthAlert';
+import { ToolAuthAlert } from '@/features/Conversation/AgentWelcome/ToolAuthAlert';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 
-import AgentInfo from './AgentInfo';
-import OpeningQuestions from './OpeningQuestions';
-import StagedProjectHint from './StagedProjectHint';
+import { AgentInfo } from './AgentInfo';
+import { OpeningQuestions } from './OpeningQuestions';
+import { StagedProjectHint } from './StagedProjectHint';
 import { useWelcomeExtra } from './WelcomeExtraContext';
 
 const AgentHome = memo(() => {
@@ -33,4 +33,4 @@ const AgentHome = memo(() => {
   );
 });
 
-export default AgentHome;
+export { AgentHome };

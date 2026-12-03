@@ -15,4 +15,4 @@ const PrivateConnectorTag = () => {
   );
 };
 
-export default PrivateConnectorTag;
+export { PrivateConnectorTag };

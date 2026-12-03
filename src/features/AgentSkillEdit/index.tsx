@@ -17,12 +17,12 @@ import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ArticleSkeleton } from '@/components/Skeleton';
-import ContentViewer from '@/features/AgentSkillDetail/ContentViewer';
+import { ContentViewer } from '@/features/AgentSkillDetail/ContentViewer';
 import FileTree from '@/features/FileTree';
 import { usePermission } from '@/hooks/usePermission';
 import { useToolStore } from '@/store/tool';
 
-import SkillEditForm, { type SkillEditFormValues } from './SkillEditForm';
+import { SkillEditForm, type SkillEditFormValues } from './SkillEditForm';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   divider: css`
@@ -218,4 +218,4 @@ const AgentSkillEdit = memo<AgentSkillEditProps>(({ skillId, open, onClose }) =>
 
 AgentSkillEdit.displayName = 'AgentSkillEdit';
 
-export default AgentSkillEdit;
+export { AgentSkillEdit };

@@ -71,4 +71,4 @@ const ReactionDisplay = memo<ReactionDisplayProps>(({ reactions, onReactionClick
 
 ReactionDisplay.displayName = 'ReactionDisplay';
 
-export default ReactionDisplay;
+export { ReactionDisplay };

@@ -17,7 +17,9 @@ import { TerminalFacts, TerminalOutcomeBadge, TerminalSourceBadge } from './Term
 import { TerminalOutput } from './TerminalOutput';
 
 // xterm is only needed once a reader opens Replay — keep it out of the page bundle.
-const TerminalPlayer = lazy(() => import('./TerminalPlayer'));
+const TerminalPlayer = lazy(() =>
+  import('./TerminalPlayer').then((m) => ({ default: m.TerminalPlayer })),
+);
 
 type BodyView = TerminalTextViewKey | 'replay';
 

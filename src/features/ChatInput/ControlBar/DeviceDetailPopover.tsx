@@ -39,4 +39,4 @@ const DeviceDetailPopover = ({ children, device }: DeviceDetailPopoverProps) => 
   </Popover>
 );
 
-export default DeviceDetailPopover;
+export { DeviceDetailPopover };

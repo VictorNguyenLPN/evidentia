@@ -30,8 +30,8 @@ import { discoverService } from '@/services/discover';
 import { densityTokens } from '@/styles/density.stylex';
 import { type DiscoverMcpItem } from '@/types/discover';
 
-import ConnectionTypeTag from './ConnectionTypeTag';
-import MetaInfo from './MetaInfo';
+import { ConnectionTypeTag } from './ConnectionTypeTag';
+import { MetaInfo } from './MetaInfo';
 
 const styles = stylex.create({
   author: { color: cssVar.colorTextDescription },
@@ -232,4 +232,4 @@ const McpItem = memo<DiscoverMcpItem>(
   },
 );
 
-export default McpItem;
+export { McpItem };

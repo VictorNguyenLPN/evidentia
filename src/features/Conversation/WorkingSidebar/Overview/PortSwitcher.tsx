@@ -432,4 +432,4 @@ const PortSwitcher = memo<PortSwitcherProps>(({ active, deviceId, workingDirecto
 
 PortSwitcher.displayName = 'PortSwitcher';
 
-export default PortSwitcher;
+export { PortSwitcher };

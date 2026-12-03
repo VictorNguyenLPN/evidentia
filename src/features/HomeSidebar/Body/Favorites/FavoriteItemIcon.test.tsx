@@ -18,7 +18,7 @@ vi.mock('@/store/task/selectors', () => ({
   taskDetailSelectors: { activeTaskDetail: () => state.activeDetail },
 }));
 vi.mock('@/features/AgentTasks/features/TaskStatusIcon', () => ({
-  default: ({ status }: { status: string }) => <span data-testid="status">{status}</span>,
+  TaskStatusIcon: ({ status }: { status: string }) => <span data-testid="status">{status}</span>,
 }));
 vi.mock('@/features/Home/components/RunningGlyph', () => ({
   default: () => <span data-testid="running" />,

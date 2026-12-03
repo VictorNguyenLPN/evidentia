@@ -36,7 +36,7 @@ vi.mock('@/features/Conversation/ChatItem', () => ({
     ),
 }));
 vi.mock('@/features/AgentProfileCard/AgentProfilePopup', () => ({
-  default: ({
+  AgentProfilePopup: ({
     agentId,
     agent,
     children,
@@ -86,7 +86,7 @@ vi.mock('@/components/CollapsibleContent', () => ({
 }));
 const markdownProps = vi.hoisted(() => ({ current: undefined as any }));
 vi.mock('@/features/Conversation/Markdown', () => ({
-  default: (props: unknown) => {
+  MarkdownMessage: (props: unknown) => {
     markdownProps.current = props;
     return null;
   },

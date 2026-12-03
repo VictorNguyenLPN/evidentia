@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PrintModeContext } from '@/features/Conversation/components/PrintModeContext';
 import { createStore, Provider } from '@/features/Conversation/store';
 
-import MessageContent from './index';
+import { MessageContent } from './index';
 
 const openEditorModal = vi.fn(() => ({ close: vi.fn(), update: vi.fn() }) as any);
 

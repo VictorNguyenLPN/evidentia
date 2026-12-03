@@ -4,7 +4,7 @@ import { type IThreadType, type UIChatMessage } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
 import { memo, Suspense, useCallback, useMemo } from 'react';
 
-import HeterogeneousChatInput from '@/features/AgentChat/Conversation/HeterogeneousChatInput';
+import { HeterogeneousChatInput } from '@/features/AgentChat/Conversation/HeterogeneousChatInput';
 import { type ConversationContext, type ConversationHooks } from '@/features/Conversation';
 import {
   ChatInput,
@@ -14,7 +14,7 @@ import {
   MessageItem,
   useConversationStore,
 } from '@/features/Conversation';
-import SkeletonList from '@/features/Conversation/components/SkeletonList';
+import { ConversationListSkeleton as SkeletonList } from '@/features/Conversation/components/SkeletonList';
 import { useChatFollowUp } from '@/features/Conversation/hooks/useChatFollowUp';
 import { type ComposerTarget, resolveThreadComposerTarget } from '@/features/Conversation/types';
 import { mergeConversationHooks } from '@/features/Conversation/utils/mergeConversationHooks';

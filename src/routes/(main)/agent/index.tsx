@@ -2,9 +2,9 @@
 
 import { Flexbox } from '@lobehub/ui';
 
-import Conversation from '@/features/AgentChat/Conversation';
-import ChatHydration from '@/features/AgentChat/Conversation/ChatHydration';
-import TelemetryNotification from '@/features/AgentChat/TelemetryNotification';
+import { ChatConversation as Conversation } from '@/features/AgentChat/Conversation';
+import { ChatHydration } from '@/features/AgentChat/Conversation/ChatHydration';
+import { TelemetryNotification } from '@/features/AgentChat/TelemetryNotification';
 
 const ChatPage = () => {
   return (

@@ -5,8 +5,8 @@ import * as stylex from '@stylexjs/stylex';
 import { ChevronDownIcon, ChevronRightIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 
-import TaskPriorityTag from '@/features/AgentTasks/features/TaskPriorityTag';
-import TaskStatusTag from '@/features/AgentTasks/features/TaskStatusTag';
+import { TaskPriorityTag } from '@/features/AgentTasks/features/TaskPriorityTag';
+import { TaskStatusTag } from '@/features/AgentTasks/features/TaskStatusTag';
 import { openArtboard } from '@/features/Artboard/openArtboard';
 import { openCollectionModal } from '@/features/CollectionModal/loader';
 import { getWorkTypeDescriptor, isSafeExternalUrl } from '@/features/Work/descriptors';
@@ -15,7 +15,7 @@ import { useChatStore } from '@/store/chat';
 import { useDensityTokens } from '@/styles/density';
 import { sidebarRow } from '@/styles/density.stylex';
 
-import VersionList from './VersionList';
+import { VersionList } from './VersionList';
 
 const TASK_STATUS_SET = new Set<TaskStatus>([
   'backlog',
@@ -176,4 +176,4 @@ const WorkVersionHistoryCard = memo<{ work: WorkListItem }>(({ work }) => {
 
 WorkVersionHistoryCard.displayName = 'WorkVersionHistoryCard';
 
-export default WorkVersionHistoryCard;
+export { WorkVersionHistoryCard };

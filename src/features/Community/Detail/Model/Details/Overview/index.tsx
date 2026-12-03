@@ -2,10 +2,10 @@ import { Flexbox, Tag } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Title from '@/features/Community/Title';
+import { Title } from '@/features/Community/Title';
 
 import { useDetailContext } from '../../DetailProvider';
-import ProviderList from './ProviderList';
+import { ProviderList } from './ProviderList';
 
 const Overview = memo(() => {
   const { t } = useTranslation('discover');
@@ -19,4 +19,4 @@ const Overview = memo(() => {
   );
 });
 
-export default Overview;
+export { Overview };

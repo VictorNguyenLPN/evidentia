@@ -17,4 +17,4 @@ const TopicActions = memo<GoalTopicMenuParams>((props) => {
 
 TopicActions.displayName = 'GoalChatTopicActions';
 
-export default TopicActions;
+export { TopicActions };

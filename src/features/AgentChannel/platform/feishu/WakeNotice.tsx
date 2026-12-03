@@ -26,4 +26,4 @@ const FeishuWakeNotice = memo(() => {
 
 FeishuWakeNotice.displayName = 'FeishuWakeNotice';
 
-export default FeishuWakeNotice;
+export { FeishuWakeNotice };

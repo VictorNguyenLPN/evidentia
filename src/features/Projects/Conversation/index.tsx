@@ -4,12 +4,12 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 
 import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
-import ChatConversation from '@/features/AgentChat/Conversation';
-import ChatHydration from '@/features/AgentChat/Conversation/ChatHydration';
-import TerminalPanelToggle from '@/features/AgentChat/Conversation/Header/TerminalPanelToggle';
-import WorkingPanelToggle from '@/features/AgentChat/Conversation/Header/WorkingPanelToggle';
+import { ChatConversation } from '@/features/AgentChat/Conversation';
+import { ChatHydration } from '@/features/AgentChat/Conversation/ChatHydration';
+import { TerminalPanelToggle } from '@/features/AgentChat/Conversation/Header/TerminalPanelToggle';
+import { WorkingPanelToggle } from '@/features/AgentChat/Conversation/Header/WorkingPanelToggle';
 import { useRegisterArtboardTool } from '@/features/Artboard';
-import ConversationWorkspace from '@/features/Conversation/Workspace';
+import { ConversationWorkspace } from '@/features/Conversation/Workspace';
 import NavHeader from '@/features/NavHeader';
 
 import ProjectTopicActions from './ProjectTopicActions';

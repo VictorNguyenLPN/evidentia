@@ -47,4 +47,4 @@ const ChunkItem = memo<ChunkItemProps>(({ id, fileId, similarity, text, filename
   );
 });
 
-export default ChunkItem;
+export { ChunkItem };

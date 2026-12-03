@@ -2,7 +2,7 @@
 
 import { useParams } from 'react-router';
 
-import AgentDocumentReader from '@/features/AgentDocumentReader';
+import { AgentDocumentReader } from '@/features/AgentDocumentReader';
 import { getIdFromIdentifier } from '@/utils/identifier';
 
 import { enableWorkbenchIdentity } from '../../../../shell/workbenchReplicaScope';

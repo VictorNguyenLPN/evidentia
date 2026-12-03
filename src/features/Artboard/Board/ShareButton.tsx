@@ -86,4 +86,4 @@ const ShareButton = ({ compact }: { compact?: boolean }) => {
   );
 };
 
-export default ShareButton;
+export { ShareButton };

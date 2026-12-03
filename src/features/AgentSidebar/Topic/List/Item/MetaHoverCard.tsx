@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import DirIcon from '@/features/ChatInput/ControlBar/DirIcon';
+import { DirIcon } from '@/features/ChatInput/ControlBar/DirIcon';
 import { densityVars } from '@/styles/densityVars';
 
 import { getTopicMetaCard } from './metaCardData';
@@ -132,4 +132,4 @@ const MetaHoverCard = memo<MetaHoverCardProps>(({ metadata, title, time }) => {
 
 MetaHoverCard.displayName = 'MetaHoverCard';
 
-export default MetaHoverCard;
+export { MetaHoverCard };

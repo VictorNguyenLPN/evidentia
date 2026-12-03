@@ -56,4 +56,4 @@ const Title = memo<TitleProps>(({ showTitle, time, avatar, quiet, titleAddon }) 
   );
 });
 
-export default Title;
+export { Title };

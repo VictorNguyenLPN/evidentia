@@ -28,4 +28,4 @@ const AccordionArrowIcon = memo<AccordionArrowIconProps>(
   ),
 );
 
-export default AccordionArrowIcon;
+export { AccordionArrowIcon };

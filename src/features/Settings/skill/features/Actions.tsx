@@ -12,7 +12,7 @@ import { MoreHorizontalIcon, Trash2 } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CustomConnectorModal from '@/features/Connectors/CustomConnectorModal';
+import { CustomConnectorModal } from '@/features/Connectors/CustomConnectorModal';
 import { asLegacyMigrationPlugin } from '@/features/Connectors/legacyMigrationPlugin';
 import { createPluginDetailModal } from '@/features/PluginDetailModal';
 import { usePermission } from '@/hooks/usePermission';

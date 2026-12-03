@@ -45,4 +45,4 @@ const ConnectionTypeTag = memo<ConnectionTypeTagProps>(({ type }) => {
   );
 });
 
-export default ConnectionTypeTag;
+export { ConnectionTypeTag };

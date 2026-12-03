@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import MessageItem from '../../Messages';
+import { MessageItem } from '../../Messages';
 import { KeepActionRowSpaceContext } from '../../Messages/Contexts/KeepActionRowSpaceContext';
 
 interface CompressedMemberRowProps {
@@ -29,4 +29,4 @@ const CompressedMemberRow = memo<CompressedMemberRowProps>(({ id, index }) => (
 
 CompressedMemberRow.displayName = 'CompressedMemberRow';
 
-export default CompressedMemberRow;
+export { CompressedMemberRow };

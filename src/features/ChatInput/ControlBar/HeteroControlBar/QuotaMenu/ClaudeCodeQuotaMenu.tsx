@@ -14,9 +14,9 @@ import { getAgentQuotaStoreState } from '@/store/agentQuota';
 import { getElectronStoreState } from '@/store/electron';
 
 import { useSelectedHeteroModel } from '../../HeteroModel/useEffectiveHeteroProvider';
-import QuotaAccountSwitcher from './QuotaAccountSwitcher';
+import { QuotaAccountSwitcher } from './QuotaAccountSwitcher';
 import type { FetchQuotaOptions, QuotaWindowItem } from './QuotaMenu';
-import QuotaMenu, { createQuotaSourceKey } from './QuotaMenu';
+import { createQuotaSourceKey, QuotaMenu } from './QuotaMenu';
 import {
   buildClaudePanelSnapshot,
   hasRenderableWindow,
@@ -355,4 +355,4 @@ const ClaudeCodeQuotaMenu = memo<ClaudeCodeQuotaMenuProps>(({ deviceId, env }) =
 
 ClaudeCodeQuotaMenu.displayName = 'ClaudeCodeQuotaMenu';
 
-export default ClaudeCodeQuotaMenu;
+export { ClaudeCodeQuotaMenu };

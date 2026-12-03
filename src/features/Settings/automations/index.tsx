@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import Automations from '@/features/Automations';
+import { Automations } from '@/features/Automations';
 import SettingHeader from '@/features/Settings/features/SettingHeader';
 
 interface PageProps {

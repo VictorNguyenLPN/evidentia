@@ -170,4 +170,4 @@ const ProgressSection = memo<{ className?: string }>(({ className }) => {
 
 ProgressSection.displayName = 'ProgressSection';
 
-export default ProgressSection;
+export { ProgressSection };

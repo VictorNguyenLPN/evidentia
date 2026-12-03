@@ -325,4 +325,4 @@ const Dictation = memo(() => {
 
 Dictation.displayName = 'Dictation';
 
-export default Dictation;
+export { Dictation };

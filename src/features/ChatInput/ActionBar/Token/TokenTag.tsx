@@ -2,8 +2,8 @@ import { TokenTag } from '@lobehub/ui/chat';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ActionPopover from '../components/ActionPopover';
-import TokenDetails from './TokenDetails';
+import { ActionPopover } from '../components/ActionPopover';
+import { TokenDetails } from './TokenDetails';
 import { useTokenBreakdown } from './useTokenBreakdown';
 
 const Token = memo(() => {
@@ -38,4 +38,4 @@ const Token = memo(() => {
 
 Token.displayName = 'ContextWindowToken';
 
-export default Token;
+export { Token };

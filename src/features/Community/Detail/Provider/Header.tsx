@@ -80,4 +80,4 @@ const Header = memo<{ mobile?: boolean }>(({ mobile: isMobile }) => {
   );
 });
 
-export default Header;
+export { Header };

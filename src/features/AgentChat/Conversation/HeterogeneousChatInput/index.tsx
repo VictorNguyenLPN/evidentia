@@ -10,8 +10,8 @@ import { useTranslation } from 'react-i18next';
 import { useHeteroAgentCloudConfig } from '@/business/client/hooks/useHeteroAgentCloudConfig';
 import { isDesktop } from '@/const/version';
 import { type ActionKeys } from '@/features/ChatInput';
-import HeteroControlBar from '@/features/ChatInput/ControlBar/HeteroControlBar';
-import HeteroModel from '@/features/ChatInput/ControlBar/HeteroModel';
+import { HeteroControlBar } from '@/features/ChatInput/ControlBar/HeteroControlBar';
+import { HeteroModel } from '@/features/ChatInput/ControlBar/HeteroModel';
 import { stagedProjectDirectoryIdSelector } from '@/features/ChatInput/ControlBar/useProjectTopicDirectory';
 import { ChatInput } from '@/features/Conversation';
 import { contextSelectors, useConversationStore } from '@/features/Conversation/store';
@@ -29,9 +29,9 @@ import {
 } from '@/utils/executionTarget';
 import { resolveProviderBindingGuard } from '@/utils/providerBinding';
 
-import ApiModeModelBar from './ApiModeModelBar';
-import HeteroPlus from './HeteroPlus';
-import ScheduledSendChip from './ScheduledSendChip';
+import { ApiModeModelBar } from './ApiModeModelBar';
+import { HeteroPlus } from './HeteroPlus';
+import { ScheduledSendChip } from './ScheduledSendChip';
 import { shouldShowHeteroModelSelector } from './shouldShowHeteroModelSelector';
 
 // Heterogeneous agents (e.g. Claude Code) bring their own toolchain and memory,
@@ -399,4 +399,4 @@ const HeterogeneousChatInput = memo(() => {
 
 HeterogeneousChatInput.displayName = 'HeterogeneousChatInput';
 
-export default HeterogeneousChatInput;
+export { HeterogeneousChatInput };

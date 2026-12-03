@@ -66,4 +66,4 @@ const ComposerDraftReceiver = memo(() => {
 
 ComposerDraftReceiver.displayName = 'ComposerDraftReceiver';
 
-export default ComposerDraftReceiver;
+export { ComposerDraftReceiver };

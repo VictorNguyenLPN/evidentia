@@ -656,4 +656,4 @@ const BranchSwitcher = memo<BranchSwitcherProps>(
 
 BranchSwitcher.displayName = 'BranchSwitcher';
 
-export default BranchSwitcher;
+export { BranchSwitcher };

@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useWorkspaceSidePanel } from '@/features/RightPanel/WorkspaceSidePanel';
 
-import TaskWorkspaceLayout from './TaskWorkspaceLayout';
+import { TaskWorkspaceLayout } from './TaskWorkspaceLayout';
 
 const mocks = vi.hoisted(() => ({
   isMobile: false,
@@ -35,7 +35,7 @@ vi.mock('react-router', async () => {
 });
 
 vi.mock('@/features/AgentTaskManager/Conversation', () => ({
-  default: () => <div data-testid="task-agent-conversation" />,
+  Conversation: () => <div data-testid="task-agent-conversation" />,
 }));
 
 vi.mock('@/features/AgentTaskManager/TaskAgentProvider', () => ({

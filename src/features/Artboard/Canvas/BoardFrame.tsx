@@ -31,4 +31,4 @@ const BoardFrame = memo<BoardFrameProps>(({ src, title }) => (
 
 BoardFrame.displayName = 'ArtboardBoardFrame';
 
-export default BoardFrame;
+export { BoardFrame };

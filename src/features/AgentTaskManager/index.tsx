@@ -9,7 +9,7 @@ import { PortalViewType } from '@/store/chat/slices/portal/initialState';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
-import Conversation from './Conversation';
+import { Conversation } from './Conversation';
 import { TaskAgentProvider } from './TaskAgentProvider';
 
 interface AgentTaskManagerProps {
@@ -53,4 +53,4 @@ const AgentTaskManager = memo<AgentTaskManagerProps>(({ preferredAgentId, viewed
 
 AgentTaskManager.displayName = 'AgentTaskManager';
 
-export default AgentTaskManager;
+export { AgentTaskManager };

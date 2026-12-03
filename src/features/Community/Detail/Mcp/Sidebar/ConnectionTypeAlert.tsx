@@ -31,4 +31,4 @@ const ConnectionTypeAlert = memo(() => {
   );
 });
 
-export default ConnectionTypeAlert;
+export { ConnectionTypeAlert };

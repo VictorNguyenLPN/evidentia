@@ -232,4 +232,4 @@ const Render = memo<MarkdownElementProps<FileLinkProperties>>(({ node }) => {
 
 Render.displayName = 'FileLinkRender';
 
-export default Render;
+export { Render };

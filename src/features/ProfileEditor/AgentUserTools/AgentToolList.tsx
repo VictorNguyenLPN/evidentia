@@ -11,8 +11,8 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { useIsWorkspaceOwner } from '@/business/client/hooks/useIsWorkspaceOwner';
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { createAgentSkillStoreModal } from '@/features/AgentSkillStore';
-import ActionDropdown from '@/features/ChatInput/ActionBar/components/ActionDropdown';
-import ToolItem from '@/features/ChatInput/ActionBar/Tools/ToolItem';
+import { ActionDropdown } from '@/features/ChatInput/ActionBar/components/ActionDropdown';
+import { ToolItem } from '@/features/ChatInput/ActionBar/Tools/ToolItem';
 import { useControls } from '@/features/ChatInput/ActionBar/Tools/useControls';
 import { createStore, Provider } from '@/features/ChatInput/store';
 import { createSkillStoreModal } from '@/features/SkillStore';

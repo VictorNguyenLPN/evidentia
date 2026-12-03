@@ -2,7 +2,7 @@ import { Button, Flexbox, MaskShadow } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarkdownMessage from '@/features/Conversation/Markdown';
+import { MarkdownMessage } from '@/features/Conversation/Markdown';
 
 import { useConversationStore } from '../../../store';
 

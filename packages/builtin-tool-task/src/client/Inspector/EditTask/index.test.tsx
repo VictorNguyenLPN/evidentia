@@ -23,7 +23,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/features/AgentTasks/features/AssigneeUserAvatar', () => ({
-  default: ({ userId }: { userId?: string | null }) => (
+  AssigneeUserAvatar: ({ userId }: { userId?: string | null }) => (
     <span data-testid="member-avatar" data-user-id={userId || ''} />
   ),
 }));
@@ -33,7 +33,7 @@ vi.mock('@/features/AgentTasks/shared/useUserDisplayMeta', () => ({
 }));
 
 vi.mock('@/features/AgentTasks/features/AssigneeAvatar', () => ({
-  default: ({
+  AssigneeAvatar: ({
     agentId,
     fallbackToDefault,
   }: {

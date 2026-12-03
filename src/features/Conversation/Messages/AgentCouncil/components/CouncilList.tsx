@@ -10,8 +10,8 @@ import WideScreenContainer from '@/features/WideScreenContainer';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
-import CouncilMember from './CouncilMember';
-import ScrollShadowWithButton from './ScrollShadowWithButton';
+import { CouncilMember } from './CouncilMember';
+import { ScrollShadowWithButton } from './ScrollShadowWithButton';
 
 export type DisplayMode = 'horizontal' | 'tab';
 
@@ -93,4 +93,4 @@ const CouncilList = memo<CouncilListProps>(({ members, displayMode, activeTab })
   }
 }, isEqual);
 
-export default CouncilList;
+export { CouncilList };

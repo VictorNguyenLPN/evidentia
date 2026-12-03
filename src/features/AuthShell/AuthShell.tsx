@@ -8,10 +8,10 @@ import { LobeAnalyticsProviderWrapper } from '@/components/Analytics/LobeAnalyti
 import { mapFeatureFlagsEnvToState } from '@/config/featureFlags';
 import type { AuthSPAServerConfig } from '@/types/spaServerConfig';
 
-import AuthContainer from './AuthContainer';
-import AuthLocale from './AuthLocale';
+import { AuthContainer } from './AuthContainer';
+import { AuthLocale } from './AuthLocale';
 import { AuthServerConfigProvider } from './AuthServerConfigProvider';
-import AuthThemeLite from './AuthThemeLite';
+import { AuthThemeLite } from './AuthThemeLite';
 
 const AuthShell = memo<PropsWithChildren>(({ children }) => {
   const serverConfig = window.__SERVER_CONFIG__ as unknown as AuthSPAServerConfig | undefined;
@@ -44,4 +44,4 @@ const AuthShell = memo<PropsWithChildren>(({ children }) => {
 
 AuthShell.displayName = 'AuthShell';
 
-export default AuthShell;
+export { AuthShell };

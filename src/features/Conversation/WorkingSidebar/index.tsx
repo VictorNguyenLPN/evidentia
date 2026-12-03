@@ -73,8 +73,8 @@ import { openTrustedExternalUrl } from '@/utils/openTrustedExternalUrl';
 import { getWorkingDirectoryPathString } from '@/utils/workingDirectoryPath';
 
 import { type ComposerTarget, createComposerTarget, resolveThreadComposerTarget } from '../types';
-import DeferredSkeleton from './DeferredSkeleton';
-import DynamicTabPanes, { dynamicTabDescriptor } from './DynamicTabPanes';
+import { DeferredSkeleton } from './DeferredSkeleton';
+import { dynamicTabDescriptor, DynamicTabPanes } from './DynamicTabPanes';
 import {
   BROWSER_TAB_KEY,
   BROWSER_TAB_PREFIX,
@@ -85,17 +85,17 @@ import {
   isWorkTab,
   type SidebarTabDescriptor,
 } from './dynamicTabs';
-import FilesPane from './Files/FilesPane';
+import { FilesPane } from './Files/FilesPane';
 import { useFilesPaneLocation } from './Files/useFilesPaneLocation';
 import { sidebarWidthBudget } from './fitsBesidePortal';
 import { CANVAS_MIN_WIDTH, MAX_PANEL_WIDTH, MIN_PANEL_WIDTH, OVERVIEW_PANEL_WIDTH } from './layout';
-import Overview from './Overview';
+import { Overview } from './Overview';
 import { getStatusDeviceId } from './Overview/overviewData';
-import OverviewSlot from './OverviewSlot';
-import PullRequestSidebarTab from './PullRequest/SidebarTab';
+import { OverviewSlotComponent as OverviewSlot } from './OverviewSlot';
+import { PullRequestSidebarTab } from './PullRequest/SidebarTab';
 import { useSidebarPullRequests } from './PullRequest/useSidebarPullRequests';
-import ResourcesSection from './ResourcesSection';
-import Review from './Review';
+import { ResourcesSection } from './ResourcesSection';
+import { Review } from './Review';
 import { TopicSearchPane } from './Search';
 import { useExtraWorkingSidebarTabs } from './useExtraWorkingSidebarTabs';
 import { useMcpAppSidebar } from './useMcpAppSidebar';
@@ -103,11 +103,15 @@ import { useOpenMenuItems } from './useOpenMenuItems';
 import { useRetainAfterHide } from './useRetainAfterHide';
 import { useSandboxFilesDirectory } from './useSandboxFilesDirectory';
 import { useTabContextMenuItems } from './useTabContextMenuItems';
-import WorkspaceTab from './WorkspaceTab';
-import WorksSection from './WorksSection';
+import { WorkspaceTab } from './WorkspaceTab';
+import { WorksSection } from './WorksSection';
 
-const ParamsSection = lazy(() => import('./ParamsSection'));
-const ToolsSection = lazy(() => import('./ToolsSection'));
+const ParamsSection = lazy(() =>
+  import('./ParamsSection').then((m) => ({ default: m.ParamsSection })),
+);
+const ToolsSection = lazy(() =>
+  import('./ToolsSection').then((m) => ({ default: m.ToolsSection })),
+);
 
 const styles = stylex.create({
   body: { overflowY: 'auto', flex: '1', minHeight: '0' },
@@ -1144,4 +1148,4 @@ const AgentWorkingSidebar = memo<AgentWorkingSidebarProps>(({ availableWidth }) 
   );
 });
 
-export default AgentWorkingSidebar;
+export { AgentWorkingSidebar };

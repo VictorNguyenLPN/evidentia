@@ -52,4 +52,4 @@ const AcceptanceViewReportLink = () => {
   );
 };
 
-export default AcceptanceViewReportLink;
+export { AcceptanceViewReportLink };

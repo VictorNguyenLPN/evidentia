@@ -59,4 +59,4 @@ const StatusDot = memo<StatusDotProps>(({ status: rawStatus }) => {
 
 StatusDot.displayName = 'AgentTopicManagerStatusDot';
 
-export default StatusDot;
+export { StatusDot };

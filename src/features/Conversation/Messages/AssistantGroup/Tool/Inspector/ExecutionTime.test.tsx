@@ -4,11 +4,11 @@
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import ExecutionTime from './ExecutionTime';
-import Inspectors from './index';
+import { ExecutionTime } from './ExecutionTime';
+import { Inspectors } from './index';
 
-vi.mock('./StatusIndicator', () => ({ default: () => null }));
-vi.mock('./ToolTitle', () => ({ default: () => null }));
+vi.mock('./StatusIndicator', () => ({ StatusIndicator: () => null }));
+vi.mock('./ToolTitle', () => ({ ToolTitle: () => null }));
 
 describe('ExecutionTime', () => {
   afterEach(() => {

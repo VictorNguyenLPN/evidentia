@@ -10,11 +10,11 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Virtuoso } from 'react-virtuoso';
 
-import AgentSelectionEmpty from '@/features/AgentSelectionEmpty';
+import { AgentSelectionEmpty } from '@/features/AgentSelectionEmpty';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 
-import AgentItem from './AgentItem';
+import { AgentItem } from './AgentItem';
 import { type AgentItemData } from './AgentItem';
 
 type Row = { agent: AgentItemData; type: 'agent' } | { label: string; type: 'header' };
@@ -155,4 +155,4 @@ const AvailableAgentList = memo<AvailableAgentListProps>(({ agents, isLoading })
   );
 });
 
-export default AvailableAgentList;
+export { AvailableAgentList };

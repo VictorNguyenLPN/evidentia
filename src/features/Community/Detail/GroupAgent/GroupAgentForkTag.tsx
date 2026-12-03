@@ -50,4 +50,4 @@ const GroupAgentForkTag = memo(() => {
 
 GroupAgentForkTag.displayName = 'GroupAgentForkTag';
 
-export default GroupAgentForkTag;
+export { GroupAgentForkTag };

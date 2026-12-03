@@ -37,4 +37,4 @@ const TaskGoalBar = memo(() => {
   );
 });
 
-export default TaskGoalBar;
+export { TaskGoalBar };

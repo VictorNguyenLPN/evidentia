@@ -187,4 +187,4 @@ const ProviderList = memo(() => {
   );
 });
 
-export default ProviderList;
+export { ProviderList };

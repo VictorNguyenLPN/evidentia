@@ -230,4 +230,4 @@ const GoalCriteriaResults = ({
   );
 };
 
-export default GoalCriteriaResults;
+export { GoalCriteriaResults };

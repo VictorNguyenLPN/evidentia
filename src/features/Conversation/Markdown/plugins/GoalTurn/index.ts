@@ -2,7 +2,7 @@ import { GOAL_TURN_TAG } from '@/const/plugin';
 
 import { createRemarkXmlBlockPlugin } from '../remarkPlugins/createRemarkXmlBlockPlugin';
 import { type MarkdownElement } from '../types';
-import Component from './Render';
+import { Render as Component } from './Render';
 
 const GoalTurnElement: MarkdownElement = {
   Component,
@@ -11,4 +11,4 @@ const GoalTurnElement: MarkdownElement = {
   tag: GOAL_TURN_TAG,
 };
 
-export default GoalTurnElement;
+export { GoalTurnElement };

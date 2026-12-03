@@ -12,10 +12,10 @@ import type { TaskListItem } from '@/store/task/slices/list/initialState';
 import { useDensityTokens } from '@/styles/density';
 import { sx } from '@/styles/sx';
 
-import SelectableTaskRow from '../AgentTaskList/selection/SelectableTaskRow';
-import TaskBulkActionBar from '../AgentTaskList/selection/TaskBulkActionBar';
+import { SelectableTaskRow } from '../AgentTaskList/selection/SelectableTaskRow';
+import { TaskBulkActionBar } from '../AgentTaskList/selection/TaskBulkActionBar';
 import { useTaskListSelection } from '../AgentTaskList/selection/useTaskListSelection';
-import TaskListGroupHeader from '../AgentTaskList/TaskListGroupHeader';
+import { TaskListGroupHeader } from '../AgentTaskList/TaskListGroupHeader';
 import type { TaskItemRouteScope } from '../features/AgentTaskItem';
 import { ScheduledTaskRow } from './ScheduledTaskRow';
 import { groupScheduleRows, type ScheduleGroupKey } from './scheduleState';

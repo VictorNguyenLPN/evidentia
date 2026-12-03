@@ -66,4 +66,4 @@ const ProviderConfig = memo(() => {
   );
 });
 
-export default ProviderConfig;
+export { ProviderConfig };

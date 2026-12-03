@@ -7,9 +7,9 @@ import { useTranslation } from 'react-i18next';
 
 import { useAcceptanceScope } from '@/features/Acceptance/Viewer/AcceptanceScope';
 import { isException } from '@/features/Acceptance/Viewer/Checks/checkState';
-import DecisionBar from '@/features/Acceptance/Viewer/Review/DecisionBar';
+import { DecisionBar } from '@/features/Acceptance/Viewer/Review/DecisionBar';
 import { resolveDecisionView } from '@/features/Acceptance/Viewer/Review/decisionView';
-import FeedbackDrawer from '@/features/Acceptance/Viewer/Review/FeedbackDrawer';
+import { FeedbackDrawer } from '@/features/Acceptance/Viewer/Review/FeedbackDrawer';
 import {
   openAcceptModal,
   openGroupFeedbackModal,

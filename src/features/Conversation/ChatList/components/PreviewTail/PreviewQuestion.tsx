@@ -9,7 +9,7 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
 import { ChatItem } from '../../../ChatItem';
-import UserMessageContent from '../../../Messages/User/components/MessageContent';
+import { UserMessageContent } from '../../../Messages/User/components/MessageContent';
 
 const PreviewQuestion = memo<{ message: UIChatMessage }>(({ message }) => {
   const activeWorkspaceId = useActiveWorkspaceId();
@@ -34,4 +34,4 @@ const PreviewQuestion = memo<{ message: UIChatMessage }>(({ message }) => {
 
 PreviewQuestion.displayName = 'PreviewQuestion';
 
-export default PreviewQuestion;
+export { PreviewQuestion };

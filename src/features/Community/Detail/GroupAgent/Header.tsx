@@ -29,7 +29,7 @@ import { useDiscoverStore } from '@/store/discover';
 import { socialSelectors } from '@/store/discover/selectors';
 
 import { useDetailContext } from './DetailProvider';
-import GroupAgentForkTag from './GroupAgentForkTag';
+import { GroupAgentForkTag } from './GroupAgentForkTag';
 
 const styles = stylex.create({ time: { fontSize: '12px', color: cssVar.colorTextDescription } });
 
@@ -204,4 +204,4 @@ const Header = memo<{ mobile?: boolean }>(({ mobile: isMobile }) => {
   );
 });
 
-export default Header;
+export { Header };

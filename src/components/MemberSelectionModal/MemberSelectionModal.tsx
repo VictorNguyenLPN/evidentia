@@ -25,7 +25,7 @@ import { useTranslation } from 'react-i18next';
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { ImperativeModal } from '@/components/ImperativeModal';
 import { isBuiltinAgentSlug } from '@/features/AddAgentMemberModal/selectAddableAgents';
-import AgentSelectionEmpty from '@/features/AgentSelectionEmpty';
+import { AgentSelectionEmpty } from '@/features/AgentSelectionEmpty';
 import ModelSelect from '@/features/ModelSelect';
 import { useSelectableChatModels } from '@/hooks/useSelectableChatModels';
 import { useHomeStore } from '@/store/home';

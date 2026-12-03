@@ -5,7 +5,7 @@ import type { TaskDetailActivity } from '@lobechat/types';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import TaskActivities from './TaskActivities';
+import { TaskActivities } from './TaskActivities';
 import { ACTIVITY_PAGE_SIZE, sliceActivityPage } from './useActivityPaging';
 
 const mocks = vi.hoisted(() => ({
@@ -38,22 +38,22 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('./CommentCard', () => ({
-  default: ({ activity }: { activity: TaskDetailActivity }) => (
+  CommentCard: ({ activity }: { activity: TaskDetailActivity }) => (
     <div data-testid={'comment'}>{activity.content}</div>
   ),
 }));
 vi.mock('./TopicCard', () => ({
-  default: ({ activity }: { activity: TaskDetailActivity }) => (
+  TopicCard: ({ activity }: { activity: TaskDetailActivity }) => (
     <div data-testid={'topic'}>{activity.title}</div>
   ),
 }));
 vi.mock('./TaskRunReport', () => ({
-  default: ({ activity }: { activity: TaskDetailActivity }) => (
+  TaskRunReport: ({ activity }: { activity: TaskDetailActivity }) => (
     <div data-testid={'report'}>{activity.title}</div>
   ),
 }));
-vi.mock('./CommentInput', () => ({ default: () => null }));
-vi.mock('./TaskBriefCard', () => ({ default: () => null }));
+vi.mock('./CommentInput', () => ({ CommentInput: () => null }));
+vi.mock('./TaskBriefCard', () => ({ TaskBriefCard: () => null }));
 
 const comment = (i: number): TaskDetailActivity => ({
   content: `comment-${i}`,

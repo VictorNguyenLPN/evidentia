@@ -115,4 +115,4 @@ const ProviderItem = memo<DiscoverProviderItem>(
   },
 );
 
-export default ProviderItem;
+export { ProviderItem };

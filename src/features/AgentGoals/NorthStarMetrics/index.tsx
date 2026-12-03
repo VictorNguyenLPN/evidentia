@@ -25,7 +25,7 @@ import { densityVars } from '@/styles/densityVars';
 
 import { handleCardKeyDown } from './cardKeyboard';
 import { openDeclareMetricModal } from './DeclareMetricModal';
-import MetBadge from './MetBadge';
+import { MetBadge } from './MetBadge';
 import { buildNorthStarCards, formatMetricValue, type NorthStarCard } from './northStar';
 import { openRecordObservationModal } from './RecordObservationModal';
 
@@ -261,4 +261,4 @@ const NorthStarMetrics = memo<NorthStarMetricsProps>(({ canEdit, goalId }) => {
 
 NorthStarMetrics.displayName = 'NorthStarMetrics';
 
-export default NorthStarMetrics;
+export { NorthStarMetrics };

@@ -40,4 +40,4 @@ const InvalidOllamaModel = memo<InvalidOllamaModelProps>(({ id, model }) => {
   );
 });
 
-export default InvalidOllamaModel;
+export { InvalidOllamaModel };

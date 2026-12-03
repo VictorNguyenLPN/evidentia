@@ -1,1 +1,1 @@
-export { default } from '@/features/Auth/SignUp';
+export { SignUp as default } from '@/features/Auth/SignUp';

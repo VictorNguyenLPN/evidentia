@@ -63,4 +63,4 @@ const AgentSkillModalContent = ({ agentDocumentId, agentId }: AgentSkillModalCon
   );
 };
 
-export default AgentSkillModalContent;
+export { AgentSkillModalContent };

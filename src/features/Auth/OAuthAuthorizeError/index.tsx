@@ -82,4 +82,4 @@ const OAuthAuthorizeError = memo(() => {
 
 OAuthAuthorizeError.displayName = 'OAuthAuthorizeError';
 
-export default OAuthAuthorizeError;
+export { OAuthAuthorizeError };

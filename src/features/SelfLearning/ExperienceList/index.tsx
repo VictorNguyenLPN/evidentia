@@ -9,7 +9,7 @@ import urlJoin from 'url-join';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';

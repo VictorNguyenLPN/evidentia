@@ -17,9 +17,9 @@ import { useAgentId } from '@/features/ChatInput/hooks/useAgentId';
 import { createCodexQuotaReader } from '@/services/codexQuota';
 import { heterogeneousAgentService } from '@/services/electron/heterogeneousAgent';
 
-import QuotaAccountSwitcher from './QuotaAccountSwitcher';
+import { QuotaAccountSwitcher } from './QuotaAccountSwitcher';
 import type { QuotaMenuHelpers, QuotaWindowItem } from './QuotaMenu';
-import QuotaMenu, { createQuotaSourceKey } from './QuotaMenu';
+import { createQuotaSourceKey, QuotaMenu } from './QuotaMenu';
 
 const FIVE_HOUR_WINDOW_MINUTES = 5 * 60;
 const WEEKLY_WINDOW_MINUTES = 7 * 24 * 60;
@@ -543,4 +543,4 @@ const CodexQuotaMenu = memo<CodexQuotaMenuProps>(({ command, deviceId, env }) =>
 
 CodexQuotaMenu.displayName = 'CodexQuotaMenu';
 
-export default CodexQuotaMenu;
+export { CodexQuotaMenu };

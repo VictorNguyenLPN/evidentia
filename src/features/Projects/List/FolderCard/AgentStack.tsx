@@ -4,7 +4,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
-import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
+import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
 import type { ProjectListItem, ProjectOverview } from '@/store/project';
 
 const AVATAR_SIZE = 18;

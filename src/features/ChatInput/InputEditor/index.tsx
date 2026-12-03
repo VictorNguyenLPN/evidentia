@@ -54,7 +54,7 @@ import {
 } from './ActionTag';
 import { useImageRefTagSync } from './ImageRefTag';
 import { createInputCompletionError, isInputCompletionAbortError } from './inputCompletionError';
-import InputHistoryPopup, { getHistoryPreviewText } from './InputHistoryPopup';
+import { getHistoryPreviewText, InputHistoryPopup } from './InputHistoryPopup';
 import { INSERT_LOCAL_FILE_TAG_COMMAND } from './LocalFileTag';
 import { searchMarketForMention, toMarketAgentItem, toMarketSkillItem } from './marketMentionItems';
 import {
@@ -66,7 +66,7 @@ import {
   SKILL_PRECEDING_IDS,
 } from './mentionMenuSections';
 import { mentionPlainClassName } from './mentionStyle';
-import Placeholder, { type PlaceholderVariant } from './Placeholder';
+import { Placeholder, type PlaceholderVariant } from './Placeholder';
 import { createChatInputRichPlugins } from './plugins';
 import { INSERT_REFER_TOPIC_COMMAND } from './ReferTopic';
 import { useLocalFileTag } from './useLocalFileTag';
@@ -709,4 +709,4 @@ const InputEditor = memo<{
 
 InputEditor.displayName = 'InputEditor';
 
-export default InputEditor;
+export { InputEditor };

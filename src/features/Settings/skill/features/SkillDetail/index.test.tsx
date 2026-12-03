@@ -130,7 +130,7 @@ vi.mock('@/features/Integrations/Github/RepositoryAccess', () => ({
 vi.mock('@/features/Settings/skill/features/LobehubSkillItem', () => ({ default: () => null }));
 
 vi.mock('@/features/AgentSkillDetail', () => ({
-  default: () => <div data-testid="agent-skill-detail" />,
+  AgentSkillDetail: () => <div data-testid="agent-skill-detail" />,
 }));
 
 vi.mock('@/features/Connectors', () => ({

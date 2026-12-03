@@ -37,4 +37,4 @@ const ReasoningConfigLoader = memo(() => {
 
 ReasoningConfigLoader.displayName = 'ReasoningConfigLoader';
 
-export default ReasoningConfigLoader;
+export { ReasoningConfigLoader };

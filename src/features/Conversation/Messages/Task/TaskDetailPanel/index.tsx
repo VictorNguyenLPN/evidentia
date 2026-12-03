@@ -4,7 +4,7 @@ import { memo } from 'react';
 
 import { type TaskDetail } from '@/types/index';
 
-import StatusContent from './StatusContent';
+import { StatusContent } from './StatusContent';
 
 interface TaskDetailPanelProps {
   content?: string;
@@ -23,4 +23,4 @@ const TaskDetailPanel = memo<TaskDetailPanelProps>(({ taskDetail, content, messa
 
 TaskDetailPanel.displayName = 'TaskDetailPanel';
 
-export default TaskDetailPanel;
+export { TaskDetailPanel };

@@ -513,4 +513,4 @@ const ToolAuthAlert = memo(() => {
 
 ToolAuthAlert.displayName = 'ToolAuthAlert';
 
-export default ToolAuthAlert;
+export { ToolAuthAlert };

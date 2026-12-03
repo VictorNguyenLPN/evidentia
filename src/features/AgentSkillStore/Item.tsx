@@ -122,4 +122,4 @@ const Item = memo<ItemProps>(({ agentId, appSlug, description, icon, identifier,
 
 Item.displayName = 'AgentSkillStoreItem';
 
-export default Item;
+export { Item };

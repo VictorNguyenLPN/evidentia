@@ -104,4 +104,4 @@ const RelatedSkillCard = memo<DiscoverSkillItem>(
   },
 );
 
-export default RelatedSkillCard;
+export { RelatedSkillCard };

@@ -7,8 +7,8 @@ import { useCommunityWorkspaceProfile } from '@/business/client/hooks/useCommuni
 import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { UserDetailProvider } from '@/features/Community/Detail/User/DetailProvider';
-import UserHeader from '@/features/Community/Detail/User/Header';
-import UserContent from '@/features/Community/Detail/User/UserContent';
+import { UserHeader } from '@/features/Community/Detail/User/Header';
+import { UserContent } from '@/features/Community/Detail/User/UserContent';
 import { useUserDetail } from '@/features/Community/Detail/User/useUserDetail';
 import { resolveWorkspaceCommunityProfileRedirect } from '@/features/Community/Detail/Workspace/resolveWorkspaceProfileEdit';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';

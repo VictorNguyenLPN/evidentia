@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { buildAgentProfileTabPath } from '@/features/AgentProfileTabs/tabOptions';
 import { ScrollSignalProvider } from '@/features/ChatInput/ActionBar/Tools/ScrollSignalContext';
-import ToolsList from '@/features/ChatInput/ActionBar/Tools/ToolsList';
+import { ToolsList } from '@/features/ChatInput/ActionBar/Tools/ToolsList';
 import { useControls } from '@/features/ChatInput/ActionBar/Tools/useControls';
 import { useEffectiveModel } from '@/features/ChatInput/hooks/useEffectiveModel';
 import { createStore, Provider } from '@/features/ChatInput/store';
@@ -106,4 +106,4 @@ const ToolsSection = () => {
   );
 };
 
-export default ToolsSection;
+export { ToolsSection };

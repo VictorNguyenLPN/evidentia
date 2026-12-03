@@ -12,21 +12,21 @@ import { taskDetailSelectors } from '@/store/task/selectors';
 import { useUserStore } from '@/store/user';
 import { labPreferSelectors } from '@/store/user/selectors';
 
-import AssigneeMemberSelector from '../features/AssigneeMemberSelector';
-import AssigneeUserAvatar from '../features/AssigneeUserAvatar';
-import ProjectSelector from '../features/ProjectSelector';
-import TaskPriorityTag from '../features/TaskPriorityTag';
-import TaskProjectValue from '../features/TaskProjectValue';
-import TaskStatusTag from '../features/TaskStatusTag';
-import TaskTriggerTag from '../features/TaskTriggerTag';
+import { AssigneeMemberSelector } from '../features/AssigneeMemberSelector';
+import { AssigneeUserAvatar } from '../features/AssigneeUserAvatar';
+import { ProjectSelector } from '../features/ProjectSelector';
+import { TaskPriorityTag } from '../features/TaskPriorityTag';
+import { TaskProjectValue } from '../features/TaskProjectValue';
+import { TaskStatusTag } from '../features/TaskStatusTag';
+import { TaskTriggerTag } from '../features/TaskTriggerTag';
 import { UnassignedAssigneeIcon } from '../features/UnassignedAssigneeIcon';
 import { shouldShowMemberAssignee } from '../shared/memberAssigneeMode';
 import { useUserDisplayMeta } from '../shared/useUserDisplayMeta';
-import TaskDetailAssignee from './TaskDetailAssignee';
+import { TaskDetailAssignee } from './TaskDetailAssignee';
 import { taskDetailLayoutStyles as styles } from './taskDetailLayoutStyles';
-import TaskExecutionConfig from './TaskExecutionConfig';
-import TaskModelConfig from './TaskModelConfig';
-import TaskScheduleConfig from './TaskScheduleConfig';
+import { TaskExecutionConfig } from './TaskExecutionConfig';
+import { TaskModelConfig } from './TaskModelConfig';
+import { TaskScheduleConfig } from './TaskScheduleConfig';
 import { useTaskAcceptanceWait } from './useTaskAcceptanceWait';
 
 interface StatusMeta {
@@ -280,4 +280,4 @@ const TaskProperties = memo(() => {
   );
 });
 
-export default TaskProperties;
+export { TaskProperties };

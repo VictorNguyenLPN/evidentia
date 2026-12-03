@@ -99,4 +99,4 @@ const BoardPlaceholder = ({ icon: StatusIcon, k, status, title }: BoardPlacehold
   );
 };
 
-export default BoardPlaceholder;
+export { BoardPlaceholder };

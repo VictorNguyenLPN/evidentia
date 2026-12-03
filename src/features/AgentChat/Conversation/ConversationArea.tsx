@@ -6,23 +6,23 @@ import { useTranslation } from 'react-i18next';
 
 import { useBusinessConversationAnalytics } from '@/business/client/hooks/useBusinessConversationAnalytics';
 import { RenderProfiler } from '@/components/RenderProfiler';
-import AgentHome from '@/features/AgentHome';
+import { AgentHome } from '@/features/AgentHome';
 import { useSlugRouteSendGuard } from '@/features/AgentRoute/useSlugRouteSendGuard';
 import {
   TopicMigrationPlaceholder,
   useTopicMigrationPending,
 } from '@/features/AgentTransferMigration';
-import ChatMiniMap from '@/features/ChatMiniMap';
+import { ChatMinimap as ChatMiniMap } from '@/features/ChatMiniMap';
 import { ChatList, ConversationProvider } from '@/features/Conversation';
 import { useMessageDeepLink } from '@/features/Conversation/ChatList/hooks/useMessageDeepLink';
-import ComposerDraftReceiver from '@/features/Conversation/ComposerDraftReceiver';
+import { ComposerDraftReceiver } from '@/features/Conversation/ComposerDraftReceiver';
 import { useChatFollowUp } from '@/features/Conversation/hooks/useChatFollowUp';
 import { useTopicDetailSendGuard } from '@/features/Conversation/hooks/useTopicDetailSendGuard';
 import {
   ForwardMessageDispatcher,
   MessageForwardFooter,
 } from '@/features/Conversation/MessageForward';
-import SplitDropZone from '@/features/Conversation/SplitDropZone';
+import { SplitDropZone } from '@/features/Conversation/SplitDropZone';
 import { useAgentContext } from '@/features/Conversation/useAgentContext';
 import { mergeConversationHooks } from '@/features/Conversation/utils/mergeConversationHooks';
 import { useGatewayReconnect } from '@/hooks/useGatewayReconnect';
@@ -35,11 +35,11 @@ import { useChatStore } from '@/store/chat';
 import { threadSelectors, topicSelectors } from '@/store/chat/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import ExposeMainEditor from './ExposeMainEditor';
-import HeterogeneousChatInput from './HeterogeneousChatInput';
-import MainChatInput from './MainChatInput';
-import MessageFromUrl from './MainChatInput/MessageFromUrl';
-import ThreadHydration from './ThreadHydration';
+import { ExposeMainEditor } from './ExposeMainEditor';
+import { HeterogeneousChatInput } from './HeterogeneousChatInput';
+import { MainChatInput } from './MainChatInput';
+import { MessageFromUrl } from './MainChatInput/MessageFromUrl';
+import { ThreadHydration } from './ThreadHydration';
 import { useActionsBarConfig } from './useActionsBarConfig';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -227,4 +227,4 @@ const Conversation = memo(() => {
 
 Conversation.displayName = 'ConversationArea';
 
-export default Conversation;
+export { Conversation };

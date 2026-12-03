@@ -65,4 +65,4 @@ const TaskRowIndent = ({ children, depth, muted }: TaskRowIndentProps) => {
   );
 };
 
-export default TaskRowIndent;
+export { TaskRowIndent };

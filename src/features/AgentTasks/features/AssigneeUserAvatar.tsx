@@ -62,4 +62,4 @@ const AssigneeUserAvatar = memo<AssigneeUserAvatarProps>(
   },
 );
 
-export default AssigneeUserAvatar;
+export { AssigneeUserAvatar };

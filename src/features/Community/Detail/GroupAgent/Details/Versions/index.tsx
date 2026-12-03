@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { InlineTable } from '@/components/InlineTable';
 import { PublishedTime } from '@/components/PublishedTime';
-import Title from '@/features/Community/Title';
+import { Title } from '@/features/Community/Title';
 
 import { useDetailContext } from '../../DetailProvider';
 
@@ -110,4 +110,4 @@ const Versions = memo(() => {
 
 Versions.displayName = 'GroupAgentVersions';
 
-export default Versions;
+export { Versions };

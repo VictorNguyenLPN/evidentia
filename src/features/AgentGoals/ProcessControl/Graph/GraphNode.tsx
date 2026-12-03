@@ -13,7 +13,7 @@ import { shinyTextStyles } from '@/styles';
 import { densityVars } from '@/styles/densityVars';
 
 import type { GoalGraphNodeKind } from '../../Experiments/model';
-import AssigneeProfileAvatar from '../AssigneeProfileAvatar';
+import { AssigneeProfileAvatar } from '../AssigneeProfileAvatar';
 import { coordinatorNodeTitleKey } from '../coordinatorCopy';
 import type { GoalNodeView } from '../goalGraphViewModel';
 import { KIND_COLOR, KIND_ICON } from '../shared';
@@ -515,4 +515,4 @@ export const GhostNodeView = memo(() => {
 
 GhostNodeView.displayName = 'GoalGraphGhostNodeView';
 
-export default GraphNodeView;
+export { GraphNodeView };

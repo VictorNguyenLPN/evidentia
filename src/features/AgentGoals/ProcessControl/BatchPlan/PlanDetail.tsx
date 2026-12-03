@@ -70,4 +70,4 @@ const PlanDetail = memo<PlanDetailProps>(({ graph, model, round }) => {
 
 PlanDetail.displayName = 'GoalBatchPlanDetail';
 
-export default PlanDetail;
+export { PlanDetail };

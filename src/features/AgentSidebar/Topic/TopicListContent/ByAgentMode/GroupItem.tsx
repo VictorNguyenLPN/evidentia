@@ -38,9 +38,9 @@ import { systemStatusSelectors } from '@/store/global/selectors';
 import { useProjectDirectories } from '@/store/projectWorkingDirectory';
 
 import { useTopicListScope } from '../../TopicListScope';
-import ProjectTopicList from '../ByProjectMode/ProjectTopicList';
+import { ProjectTopicList } from '../ByProjectMode/ProjectTopicList';
 import { type GroupItemComponentProps } from '../GroupedAccordion';
-import DevicePresenceDot from './DevicePresenceDot';
+import { DevicePresenceDot } from './DevicePresenceDot';
 
 const AGENT_GROUP_PREFIX = 'agent:';
 const SUB_GROUP_MODES: ProjectTopicSubGroupMode[] = ['none', 'byDevice', 'byTime', 'byStatus'];
@@ -226,4 +226,4 @@ const GroupItem = memo<GroupItemComponentProps>(({ group }) => {
 
 GroupItem.displayName = 'TopicByAgentGroupItem';
 
-export default GroupItem;
+export { GroupItem };

@@ -3,8 +3,8 @@
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import AgentOpening from '@/features/AgentSetting/AgentOpening';
-import AgentSettingsPage from '@/features/AgentSettingsPage';
+import { AgentOpening } from '@/features/AgentSetting/AgentOpening';
+import { AgentSettingsPage } from '@/features/AgentSettingsPage';
 import ResourceConfigAccessGate from '@/features/ResourcePermission/ResourceConfigAccessGate';
 
 const AgentOpeningPage = () => {

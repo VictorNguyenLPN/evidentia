@@ -15,4 +15,4 @@ const OAuthGuard = memo<PropsWithChildren>(({ children }) => {
 
 OAuthGuard.displayName = 'OAuthGuard';
 
-export default OAuthGuard;
+export { OAuthGuard };

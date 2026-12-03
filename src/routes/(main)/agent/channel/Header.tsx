@@ -26,8 +26,8 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { SkeletonBar } from '@/components/Skeleton/Bar';
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
-import AgentProfileTabs, { AGENT_PROFILE_TABS_CENTER_STYLE } from '@/features/AgentProfileTabs';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
+import { AGENT_PROFILE_TABS_CENTER_STYLE, AgentProfileTabs } from '@/features/AgentProfileTabs';
 import NavHeader from '@/features/NavHeader';
 import type { SerializedPlatformDefinition } from '@/server/services/bot/platforms/types';
 import { useAgentStore } from '@/store/agent';

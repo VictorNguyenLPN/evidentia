@@ -21,16 +21,16 @@ import { connectorSelectors } from '@/store/tool/slices/connector';
 import { densityTokens } from '@/styles/density.stylex';
 import { type ConnectorActionError, toConnectorActionError } from '@/utils/connectorActionError';
 
-import ConnectorActionErrorText from '../ConnectorActionErrorText';
-import CustomConnectorModal from '../CustomConnectorModal';
+import { ConnectorActionErrorText } from '../ConnectorActionErrorText';
+import { CustomConnectorModal } from '../CustomConnectorModal';
 import { formatConnectorActionErrorToast } from '../formatConnectorActionError';
-import ConnectorAccounts from './ConnectorAccounts';
-import ConnectorDetailIcon from './ConnectorDetailIcon';
-import ConnectorOverviewInfo, { getConnectorKind } from './ConnectorOverviewInfo';
+import { ConnectorAccounts } from './ConnectorAccounts';
+import { ConnectorDetailIcon } from './ConnectorDetailIcon';
+import { ConnectorOverviewInfo, getConnectorKind } from './ConnectorOverviewInfo';
 import { getLocalizedConnectorDetail } from './localization';
-import ManageTooltip from './ManageTooltip';
-import Section from './Section';
-import ToolPermissionGroup from './ToolPermissionGroup';
+import { ManageTooltip } from './ManageTooltip';
+import { Section } from './Section';
+import { ToolPermissionGroup } from './ToolPermissionGroup';
 
 /**
  * Set by a page that already shows the connector's icon and name (the
@@ -622,4 +622,4 @@ const ConnectorDetail = memo<ConnectorDetailProps>(
 
 ConnectorDetail.displayName = 'ConnectorDetail';
 
-export default ConnectorDetail;
+export { ConnectorDetail };

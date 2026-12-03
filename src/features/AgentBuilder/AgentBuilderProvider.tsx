@@ -61,4 +61,4 @@ const AgentBuilderProvider = memo<AgentBuilderProviderProps>(
   },
 );
 
-export default AgentBuilderProvider;
+export { AgentBuilderProvider };

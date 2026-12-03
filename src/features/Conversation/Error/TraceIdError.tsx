@@ -7,7 +7,7 @@ import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ChatErrorSupportAction } from '@/business/client/features/ChatErrorSupportAction';
-import BaseErrorForm from '@/features/Conversation/Error/BaseErrorForm';
+import { BaseErrorForm } from '@/features/Conversation/Error/BaseErrorForm';
 import { useConversationStore } from '@/features/Conversation/store';
 
 import { useFailedMessage } from './useFailedMessage';
@@ -128,4 +128,4 @@ const TraceIdError = memo<TraceIdErrorProps>(
   },
 );
 
-export default TraceIdError;
+export { TraceIdError };

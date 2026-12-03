@@ -7,7 +7,7 @@ import { agentByIdSelectors } from '@/store/agent/selectors';
 
 import { useAgentId } from '../../hooks/useAgentId';
 import { ChatInputAction } from '../components/ChatInputAction';
-import Controls from './Controls';
+import { Controls } from './Controls';
 
 const Params = memo(() => {
   const agentId = useAgentId();
@@ -39,4 +39,4 @@ const Params = memo(() => {
   );
 });
 
-export default Params;
+export { Params };

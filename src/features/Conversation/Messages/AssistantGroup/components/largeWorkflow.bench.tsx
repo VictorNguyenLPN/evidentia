@@ -24,7 +24,7 @@ import { createStore, Provider } from '@/features/Conversation/store';
 import { ServerConfigStoreProvider } from '@/store/serverConfig/Provider';
 
 import type { RenderableAssistantContentBlock } from './types';
-import WorkflowExpandedList from './WorkflowExpandedList';
+import { WorkflowExpandedList } from './WorkflowExpandedList';
 
 vi.mock('react-i18next', () => ({
   Trans: ({ children }: PropsWithChildren) => children,

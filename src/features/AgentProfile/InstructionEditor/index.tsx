@@ -4,7 +4,7 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import EditorCanvas from '../EditorCanvas';
+import { EditorCanvas } from '../EditorCanvas';
 
 /**
  * The Instruction page: the agent's core prompt, on a page of its own. Heterogeneous agents
@@ -30,4 +30,4 @@ const InstructionEditor = memo(() => {
 
 InstructionEditor.displayName = 'InstructionEditor';
 
-export default InstructionEditor;
+export { InstructionEditor };

@@ -446,4 +446,4 @@ const ActionDropdown = memo<ActionDropdownProps>(
   },
 );
 
-export default ActionDropdown;
+export { ActionDropdown };

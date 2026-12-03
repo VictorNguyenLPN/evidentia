@@ -10,7 +10,7 @@ import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfi
 import { useToolStore } from '@/store/tool';
 import { connectorSelectors } from '@/store/tool/slices/connector';
 
-import Item from './Item';
+import { Item } from './Item';
 
 /**
  * "Connect new tool" store for a single agent — a trimmed, agent-scoped mirror
@@ -58,4 +58,4 @@ const AgentSkillStoreContent = memo<{ agentId: string }>(({ agentId }) => {
 
 AgentSkillStoreContent.displayName = 'AgentSkillStoreContent';
 
-export default AgentSkillStoreContent;
+export { AgentSkillStoreContent };

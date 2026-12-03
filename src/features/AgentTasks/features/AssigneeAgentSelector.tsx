@@ -570,4 +570,4 @@ const AssigneeAgentSelector = memo<AssigneeAgentSelectorProps>(
   },
 );
 
-export default AssigneeAgentSelector;
+export { AssigneeAgentSelector };

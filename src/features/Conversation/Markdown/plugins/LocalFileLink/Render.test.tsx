@@ -13,7 +13,7 @@ import { useDeviceStore } from '@/store/device';
 import { DEVICE_LIST_KEY } from '@/store/device/projection';
 
 import type { MarkdownElementProps } from '../types';
-import Render from './Render';
+import { Render } from './Render';
 
 interface LocalFileLinkProperties {
   linkHref?: string;

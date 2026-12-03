@@ -171,4 +171,4 @@ const Controls = memo(() => {
   );
 });
 
-export default Controls;
+export { Controls };

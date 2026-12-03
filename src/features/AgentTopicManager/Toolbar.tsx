@@ -641,4 +641,4 @@ const Toolbar = memo<ToolbarProps>(({ projects, statusCounts, botChannelOptions 
 
 Toolbar.displayName = 'AgentTopicManagerToolbar';
 
-export default Toolbar;
+export { Toolbar };

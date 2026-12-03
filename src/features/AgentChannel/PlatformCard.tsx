@@ -218,4 +218,4 @@ const PlatformCard = memo<PlatformCardProps>(({ onSelect, platform, status }) =>
 
 PlatformCard.displayName = 'PlatformCard';
 
-export default PlatformCard;
+export { PlatformCard };

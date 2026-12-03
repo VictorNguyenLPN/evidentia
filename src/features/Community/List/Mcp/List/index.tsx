@@ -3,10 +3,10 @@
 import { Grid } from '@lobehub/ui';
 import { memo } from 'react';
 
-import McpEmpty from '@/features/Community/McpEmpty';
+import { McpEmpty } from '@/features/Community/McpEmpty';
 import { type DiscoverMcpItem } from '@/types/discover';
 
-import Item from './Item';
+import { McpItem as Item } from './Item';
 
 interface McpListProps {
   data?: DiscoverMcpItem[];
@@ -25,4 +25,4 @@ const McpList = memo<McpListProps>(({ data = [], rows = 3 }) => {
   );
 });
 
-export default McpList;
+export { McpList };

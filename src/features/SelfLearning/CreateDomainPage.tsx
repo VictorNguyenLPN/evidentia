@@ -30,7 +30,7 @@ import { Link, useParams } from 'react-router';
 import urlJoin from 'url-join';
 
 import { GeneratingBorder } from '@/components/GeneratingBorder';
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import { useResolvedAgentRouteId } from '@/features/AgentRoute/useResolvedAgentRouteId';
 import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';

@@ -2,7 +2,7 @@ import { ARTIFACT_THINKING_TAG } from '@/const/plugin';
 
 import { createRemarkCustomTagPlugin } from '../remarkPlugins/createRemarkCustomTagPlugin';
 import { type MarkdownElement } from '../types';
-import Component from './Render';
+import { Render as Component } from './Render';
 
 const LobeThinkingElement: MarkdownElement = {
   Component,
@@ -11,4 +11,4 @@ const LobeThinkingElement: MarkdownElement = {
   tag: ARTIFACT_THINKING_TAG,
 };
 
-export default LobeThinkingElement;
+export { LobeThinkingElement };

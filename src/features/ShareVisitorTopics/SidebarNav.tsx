@@ -20,7 +20,7 @@ import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspa
 import { AsyncError } from '@/components/AsyncError';
 import { UserAvatar } from '@/components/UserAvatar';
 import { buildAgentProfileTabPath } from '@/features/AgentProfileTabs/tabOptions';
-import Agent from '@/features/AgentSidebar/Header/Agent';
+import { Agent } from '@/features/AgentSidebar/Header/Agent';
 import NavItem from '@/features/NavPanel/components/NavItem';
 import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import SideBarLayout from '@/features/NavPanel/SideBarLayout';

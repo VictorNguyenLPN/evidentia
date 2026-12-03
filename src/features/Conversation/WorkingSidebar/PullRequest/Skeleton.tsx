@@ -8,7 +8,7 @@ import { useDensityTokens } from '@/styles/density';
 import { densityTokens, sidebarRow } from '@/styles/density.stylex';
 
 import { sectionProps, sectionStyles } from '../Overview/sectionStyles';
-import PrHead, { PrStatePill, PrTitle } from './Head';
+import { PrHead, PrStatePill, PrTitle } from './Head';
 
 const styles = stylex.create({
   dock: {
@@ -106,4 +106,4 @@ const PullRequestSkeleton = memo(({ summary }: { summary?: DeviceGitLinkedPullRe
 
 PullRequestSkeleton.displayName = 'PullRequestSkeleton';
 
-export default PullRequestSkeleton;
+export { PullRequestSkeleton };

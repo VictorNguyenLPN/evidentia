@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import AgentDocumentPage from './index';
+import { AgentDocumentPage } from './index';
 
 vi.mock('@/features/FileViewer/FileDocumentPreview', () => ({
   FileDocumentPreview: ({ fileId }: { fileId?: string | null }) => (
@@ -47,7 +47,7 @@ const headerProps = vi.hoisted(() => ({
 }));
 
 vi.mock('./Header', () => ({
-  default: (props: Record<string, unknown>) => {
+  Header: (props: Record<string, unknown>) => {
     headerProps.current = props;
     return (
       <div data-document-id={props.documentId as string | undefined} data-testid="header">

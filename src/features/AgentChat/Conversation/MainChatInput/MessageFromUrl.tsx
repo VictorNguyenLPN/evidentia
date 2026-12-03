@@ -186,4 +186,4 @@ const MessageFromUrl = () => {
   return null;
 };
 
-export default MessageFromUrl;
+export { MessageFromUrl };

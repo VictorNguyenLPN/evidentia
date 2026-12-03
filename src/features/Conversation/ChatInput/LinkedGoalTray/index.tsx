@@ -8,7 +8,7 @@ import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { goalStatusKey } from '@/features/AgentGoals/goalPresentation';
-import GoalStatusGlyph from '@/features/AgentGoals/GoalStatusGlyph';
+import { GoalStatusGlyph } from '@/features/AgentGoals/GoalStatusGlyph';
 import type { GoalListItem } from '@/services/goal';
 import { useChatStore } from '@/store/chat';
 import { goalSelectors, useGoalStore } from '@/store/goal';
@@ -182,4 +182,4 @@ const LinkedGoalTray = memo<LinkedGoalTrayProps>(({ topAttached }) => {
 
 LinkedGoalTray.displayName = 'LinkedGoalTray';
 
-export default LinkedGoalTray;
+export { LinkedGoalTray };

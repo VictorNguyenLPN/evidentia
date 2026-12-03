@@ -15,7 +15,7 @@ import FileTree, { FileTreeSkeleton } from '@/features/FileTree';
 import { useToolStore } from '@/store/tool';
 import { densityVars } from '@/styles/densityVars';
 
-import ContentViewer from './ContentViewer';
+import { ContentViewer } from './ContentViewer';
 import { GitHubSkillSource, GitHubSkillUpdate, hasGitHubSource } from './GitHubSkillUpdate';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -209,4 +209,4 @@ const AgentSkillDetail = memo<AgentSkillDetailProps>(({ skillId }) => {
 
 AgentSkillDetail.displayName = 'AgentSkillDetail';
 
-export default AgentSkillDetail;
+export { AgentSkillDetail };

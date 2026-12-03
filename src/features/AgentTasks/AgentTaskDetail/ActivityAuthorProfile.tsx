@@ -1,7 +1,7 @@
 import type { TaskDetailActivityAuthor } from '@lobechat/types';
 import { memo, type ReactNode } from 'react';
 
-import AgentProfilePopup from '@/features/AgentProfileCard/AgentProfilePopup';
+import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 import MemberProfilePopup from '@/features/MemberProfileCard/MemberProfilePopup';
 
 /**
@@ -31,4 +31,4 @@ const ActivityAuthorProfile = memo<{
 
 ActivityAuthorProfile.displayName = 'ActivityAuthorProfile';
 
-export default ActivityAuthorProfile;
+export { ActivityAuthorProfile };

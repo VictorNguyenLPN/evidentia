@@ -13,4 +13,4 @@ const ActionRowSpacer = () => {
   return <div aria-hidden {...sx(selectionStyles.hidden, { height: '28px' })} />;
 };
 
-export default ActionRowSpacer;
+export { ActionRowSpacer };

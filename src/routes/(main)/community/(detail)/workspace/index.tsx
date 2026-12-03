@@ -7,12 +7,12 @@ import { useCommunityWorkspaceProfile } from '@/business/client/hooks/useCommuni
 import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { WorkspaceDetailProvider } from '@/features/Community/Detail/Workspace/DetailProvider';
-import WorkspaceHeader from '@/features/Community/Detail/Workspace/Header';
+import { WorkspaceHeader } from '@/features/Community/Detail/Workspace/Header';
 import {
   resolveWorkspaceCommunityProfile,
   shouldShowWorkspaceProfileEdit,
 } from '@/features/Community/Detail/Workspace/resolveWorkspaceProfileEdit';
-import WorkspaceContent from '@/features/Community/Detail/Workspace/WorkspaceContent';
+import { WorkspaceContent } from '@/features/Community/Detail/Workspace/WorkspaceContent';
 import { openWorkspaceProfileModal } from '@/features/Community/Detail/Workspace/WorkspaceProfileModal';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useDiscoverStore } from '@/store/discover';

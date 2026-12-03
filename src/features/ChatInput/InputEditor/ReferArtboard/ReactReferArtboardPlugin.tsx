@@ -26,4 +26,4 @@ const ReactReferArtboardPlugin: FC = () => {
 
 ReactReferArtboardPlugin.displayName = 'ReactReferArtboardPlugin';
 
-export default ReactReferArtboardPlugin;
+export { ReactReferArtboardPlugin };

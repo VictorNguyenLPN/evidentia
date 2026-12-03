@@ -7,7 +7,7 @@ import React, { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useConversationStore } from '@/features/Conversation';
-import ToolAuthAlert from '@/features/Conversation/AgentWelcome/ToolAuthAlert';
+import { ToolAuthAlert } from '@/features/Conversation/AgentWelcome/ToolAuthAlert';
 import { contextSelectors } from '@/features/Conversation/store';
 import SupervisorAvatar from '@/features/GroupChat/GroupAvatar';
 import { useIsMobile } from '@/hooks/useIsMobile';

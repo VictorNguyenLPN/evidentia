@@ -4,7 +4,7 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import DevicePresenceDot from './DevicePresenceDot';
+import { DevicePresenceDot } from './DevicePresenceDot';
 
 const mocks = vi.hoisted(() => ({
   binding: undefined as string | null | undefined,

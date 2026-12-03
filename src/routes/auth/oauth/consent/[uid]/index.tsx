@@ -1,1 +1,1 @@
-export { default } from '@/features/Auth/OAuthConsent';
+export { OAuthConsent as default } from '@/features/Auth/OAuthConsent';

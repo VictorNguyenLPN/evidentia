@@ -177,4 +177,4 @@ const ListConfig = memo<ListConfigProps>(
 
 ListConfig.displayName = 'AgentViewAllListConfig';
 
-export default ListConfig;
+export { ListConfig };

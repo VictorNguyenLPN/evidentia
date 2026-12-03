@@ -18,12 +18,12 @@ import { useTranslation } from 'react-i18next';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { densityVars } from '@/styles/densityVars';
 
-import AgentPendant from './AgentPendant';
+import { AgentPendant } from './AgentPendant';
 import type { AgentRowAuthor } from './AgentRow';
 import { coverPattern } from './coverColor';
-import ItemActions from './ItemActions';
+import { ItemActions } from './ItemActions';
 import { resolveAgentBadge } from './resolveAgentBadge';
-import SidebarItemAvatar from './SidebarItemAvatar';
+import { SidebarItemAvatar } from './SidebarItemAvatar';
 import { useAgentCoverColor } from './useAgentCoverColor';
 
 // Badge-wall layout: cover → avatar → name → role chip → two-line description,
@@ -421,4 +421,4 @@ const AgentCard = memo<AgentCardProps>(({ item, onToggleSidebar, owner, sidebarH
 
 AgentCard.displayName = 'AgentCard';
 
-export default AgentCard;
+export { AgentCard };

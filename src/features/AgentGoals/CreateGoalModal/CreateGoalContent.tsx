@@ -51,7 +51,7 @@ import { useGoalStore } from '@/store/goal';
 import { shinyTextStyles } from '@/styles';
 import { densityVars } from '@/styles/densityVars';
 
-import GoalAgentPill from '../GoalAgentPill';
+import { GoalAgentPill } from '../GoalAgentPill';
 import { buildGoalAgents, buildGoalCreateInput, buildReviewedGoalContent } from './goalConfig';
 import { createFallbackGoalCriterion, generateGoalCriteria } from './goalCriteria';
 import { GOAL_INSTRUCTION_EDITOR_PROPS } from './goalEditor';
@@ -866,4 +866,4 @@ const CreateGoalContent = memo<CreateGoalContentProps>((props) => {
 
 CreateGoalContent.displayName = 'CreateGoalContent';
 
-export default CreateGoalContent;
+export { CreateGoalContent };

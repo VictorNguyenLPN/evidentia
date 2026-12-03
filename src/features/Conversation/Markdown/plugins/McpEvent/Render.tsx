@@ -280,4 +280,4 @@ const Render = memo<MarkdownElementProps<McpEventAttributes>>(({ children, node 
 
 Render.displayName = 'McpEventRender';
 
-export default Render;
+export { Render };

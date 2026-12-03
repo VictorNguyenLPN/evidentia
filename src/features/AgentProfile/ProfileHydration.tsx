@@ -12,4 +12,4 @@ const ProfileHydration = memo(() => {
   return null;
 });
 
-export default ProfileHydration;
+export { ProfileHydration };

@@ -5,8 +5,8 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { dedupeArtifacts } from './deliverableList';
-import Deliverables from './Deliverables';
-import Findings from './Findings';
+import { Deliverables } from './Deliverables';
+import { Findings } from './Findings';
 import type { GoalGraphView } from './goalGraphViewModel';
 
 /**
@@ -64,4 +64,4 @@ const DeliveryTabs = memo<DeliveryTabsProps>(({ graph, onSelect }) => {
 
 DeliveryTabs.displayName = 'GoalDeliveryTabs';
 
-export default DeliveryTabs;
+export { DeliveryTabs };

@@ -3,7 +3,7 @@
 import { Block, Divider, Flexbox } from '@lobehub/ui';
 import { Fragment } from 'react';
 
-import TaskItemSkeleton from '@/features/AgentTasks/AgentTaskList/TaskItemSkeleton';
+import { TaskItemSkeleton } from '@/features/AgentTasks/AgentTaskList/TaskItemSkeleton';
 import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';

@@ -6,8 +6,8 @@ import { UserMinus } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AddGroupMemberModal from '@/features/AddAgentMemberModal';
-import AgentProfilePopup from '@/features/AgentProfileCard/AgentProfilePopup';
+import { AddGroupMemberModal } from '@/features/AddAgentMemberModal';
+import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 import NavItem from '@/features/NavPanel/components/NavItem';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import UserAvatar from '@/features/User/UserAvatar';

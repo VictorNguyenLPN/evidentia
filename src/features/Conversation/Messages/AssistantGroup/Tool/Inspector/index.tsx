@@ -13,10 +13,10 @@ import { memo } from 'react';
 import { SafeBoundary } from '@/components/ErrorBoundary';
 
 import { isPendingMcpToolResult } from '../toolResultBody';
-import ExecutionTime from './ExecutionTime';
+import { ExecutionTime } from './ExecutionTime';
 import { isAnsweredAskUserQuestion } from './isAnsweredAskUserQuestion';
-import StatusIndicator from './StatusIndicator';
-import ToolTitle from './ToolTitle';
+import { StatusIndicator } from './StatusIndicator';
+import { ToolTitle } from './ToolTitle';
 
 interface InspectorProps {
   apiName: string;
@@ -171,4 +171,4 @@ const Inspectors = memo<InspectorProps>(
   },
 );
 
-export default Inspectors;
+export { Inspectors };

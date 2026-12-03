@@ -9,8 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
 import { commentAnchorId, commentIdFromHash } from './anchor';
-import CommentCard, { commentAuthorName } from './CommentCard';
-import CommentComposer from './CommentComposer';
+import { commentAuthorName, CommentCard } from './CommentCard';
+import { CommentComposer } from './CommentComposer';
 import { styles } from './style';
 
 interface CommentThreadProps {
@@ -149,4 +149,4 @@ const CommentThread = memo<CommentThreadProps>(
 
 CommentThread.displayName = 'AcceptanceCommentThread';
 
-export default CommentThread;
+export { CommentThread };

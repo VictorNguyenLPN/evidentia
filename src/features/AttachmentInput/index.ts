@@ -1,2 +1,2 @@
-export { default as AttachmentMenu } from './AttachmentMenu';
-export { default as AttachmentUploadButton } from './AttachmentUploadButton';
+export { AttachmentMenu } from './AttachmentMenu';
+export { AttachmentUploadButton } from './AttachmentUploadButton';

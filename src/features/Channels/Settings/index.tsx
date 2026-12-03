@@ -102,7 +102,7 @@ function EnabledChannelSettings() {
   );
 }
 
-export default function ChannelSettingsPage() {
+export function ChannelSettingsPage() {
   const ready = useServerConfigStore((s) => s.serverConfigInit);
   const enabled = useServerConfigStore(serverConfigSelectors.enableChannels);
   if (!ready) return <RouteLoading />;

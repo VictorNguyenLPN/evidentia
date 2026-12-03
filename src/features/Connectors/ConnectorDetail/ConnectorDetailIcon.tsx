@@ -5,7 +5,7 @@ import { memo } from 'react';
 
 import type { ConnectorWithTools } from '@/store/tool/slices/connector/types';
 
-import ConnectorBrandIcon from '../ConnectorBrandIcon';
+import { ConnectorBrandIcon } from '../ConnectorBrandIcon';
 
 const ICON_SIZE = { large: 40, middle: 28 } as const;
 
@@ -51,4 +51,4 @@ const ConnectorDetailIcon = memo<ConnectorDetailIconProps>(({ connector, size = 
 
 ConnectorDetailIcon.displayName = 'ConnectorDetailIcon';
 
-export default ConnectorDetailIcon;
+export { ConnectorDetailIcon };

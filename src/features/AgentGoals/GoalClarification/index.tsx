@@ -3,8 +3,9 @@
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ClarificationQuestions, {
+import {
   type ClarificationAnswer,
+  ClarificationQuestions,
 } from '@/features/ClarificationQuestions';
 import { useGoalStore } from '@/store/goal';
 
@@ -68,4 +69,4 @@ const GoalClarification = memo<GoalClarificationProps>(
 
 GoalClarification.displayName = 'GoalClarification';
 
-export default GoalClarification;
+export { GoalClarification };

@@ -29,4 +29,4 @@ const Preview = memo<PreviewProps>(
   },
 );
 
-export default Preview;
+export { Preview };

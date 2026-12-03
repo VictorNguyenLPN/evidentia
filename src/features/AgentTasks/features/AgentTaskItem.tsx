@@ -14,11 +14,11 @@ import { taskDetailPath } from '../shared/taskDetailPath';
 import { useTaskListOriginState } from '../shared/taskListOrigin';
 import { formatTaskItemDate } from './formatTaskItemDate';
 import { TaskAssigneeCell } from './TaskAssigneeCell';
-import TaskPriorityTag from './TaskPriorityTag';
-import TaskProjectChip from './TaskProjectChip';
-import TaskStatusTag from './TaskStatusTag';
-import TaskSubtaskProgressTag from './TaskSubtaskProgressTag';
-import TaskTriggerTag from './TaskTriggerTag';
+import { TaskPriorityTag } from './TaskPriorityTag';
+import { TaskProjectChip } from './TaskProjectChip';
+import { TaskStatusTag } from './TaskStatusTag';
+import { TaskSubtaskProgressTag } from './TaskSubtaskProgressTag';
+import { TaskTriggerTag } from './TaskTriggerTag';
 import { useTaskItemContextMenu } from './useTaskItemContextMenu';
 
 export type TaskItemRouteScope = 'agent' | 'global';
@@ -253,4 +253,4 @@ const AgentTaskItem = memo<TaskItemProps>((props) => {
   );
 });
 
-export default AgentTaskItem;
+export { AgentTaskItem };

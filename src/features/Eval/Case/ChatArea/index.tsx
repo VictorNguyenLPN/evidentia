@@ -5,7 +5,7 @@ import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ChatList, ConversationProvider } from '@/features/Conversation';
-import MessageItem from '@/features/Conversation/Messages';
+import { MessageItem } from '@/features/Conversation/Messages';
 import { useInitAgentConfig } from '@/hooks/useInitAgentConfig';
 import { densityVars } from '@/styles/densityVars';
 

@@ -90,4 +90,4 @@ const AcceptanceTabs = ({
   );
 };
 
-export default AcceptanceTabs;
+export { AcceptanceTabs };

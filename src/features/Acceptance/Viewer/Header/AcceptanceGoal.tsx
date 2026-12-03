@@ -106,4 +106,4 @@ const AcceptanceGoal = ({ editSlot }: AcceptanceGoalProps) => {
   );
 };
 
-export default AcceptanceGoal;
+export { AcceptanceGoal };

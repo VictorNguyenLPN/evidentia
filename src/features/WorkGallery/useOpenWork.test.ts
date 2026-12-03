@@ -29,7 +29,7 @@ vi.mock('@/features/DocumentModal/loader', () => ({ openDocumentModal: vi.fn() }
 vi.mock('@/components/AsyncBoundary', () => ({ AsyncBoundary: () => null }));
 vi.mock('@/libs/swr', () => ({ useClientDataSWR: vi.fn() }));
 vi.mock('@/features/Conversation/WorkingSidebar/Canvas/CanvasFrame', () => ({
-  default: () => null,
+  CanvasFrame: () => null,
 }));
 
 describe('useOpenWork Canvas entry', () => {

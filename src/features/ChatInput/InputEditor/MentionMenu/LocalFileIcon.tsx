@@ -67,4 +67,4 @@ const LocalFileIcon = memo<LocalFileIconProps>(({ name, isDirectory }) => (
 
 LocalFileIcon.displayName = 'LocalFileIcon';
 
-export default LocalFileIcon;
+export { LocalFileIcon };

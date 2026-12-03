@@ -26,8 +26,8 @@ import {
   useProjectEnvironments,
 } from '@/store/projectWorkingDirectory';
 
-import DeviceDetailPopover from './DeviceDetailPopover';
-import OptionRow from './OptionRow';
+import { DeviceDetailPopover } from './DeviceDetailPopover';
+import { OptionRow } from './OptionRow';
 import {
   isProjectSandboxRowDisabled,
   listProjectDeviceTargets,
@@ -350,4 +350,4 @@ const ProjectDeviceSwitcher = ({
   );
 };
 
-export default ProjectDeviceSwitcher;
+export { ProjectDeviceSwitcher };

@@ -59,4 +59,4 @@ const ChecksList = memo<ChecksListProps>(({ checks }) => {
 
 ChecksList.displayName = 'PullRequestChecksList';
 
-export default ChecksList;
+export { ChecksList };

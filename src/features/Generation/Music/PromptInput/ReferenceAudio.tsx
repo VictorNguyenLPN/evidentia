@@ -5,7 +5,7 @@ import { Trash2Icon, UploadIcon } from 'lucide-react';
 import { type ChangeEvent, memo, useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AudioPlayer from '@/features/AudioPlayer';
+import { AudioPlayer } from '@/features/AudioPlayer';
 import { useFileStore } from '@/store/file';
 import { useMusicStore } from '@/store/music';
 import { musicGenerationConfigSelectors } from '@/store/music/selectors';

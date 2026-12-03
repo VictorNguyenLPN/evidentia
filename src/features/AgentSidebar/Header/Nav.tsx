@@ -113,4 +113,4 @@ const Nav = ({ onOpenProfile, showProfile }: NavProps) => {
   );
 };
 
-export default Nav;
+export { Nav };

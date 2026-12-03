@@ -28,14 +28,19 @@ import { densityVars } from '@/styles/densityVars';
 import { sanitizeInboxPreview } from './sanitizeInboxPreview';
 import { type InboxTopic } from './useHomeInboxTopics';
 
-const MarkdownMessage = lazy(() => import('@/features/Conversation/Markdown'));
+const MarkdownMessage = lazy(() =>
+  import('@/features/Conversation/Markdown').then((m) => ({ default: m.MarkdownMessage })),
+);
 
 const DOT_WIDTH = 14;
 const ROW_GAP = 8;
 const ROW_PADDING_INLINE = 14;
 const AVATAR_SIZE = 20;
 
-const loadRunReplyEditor = () => import('@/features/AgentTasks/AgentTaskDetail/RunReplyEditor');
+const loadRunReplyEditor = () =>
+  import('@/features/AgentTasks/AgentTaskDetail/RunReplyEditor').then((m) => ({
+    default: m.RunReplyEditor,
+  }));
 const RunReplyEditor = lazy(loadRunReplyEditor);
 
 const preloadRunReplyEditor = () => {

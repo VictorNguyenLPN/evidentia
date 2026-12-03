@@ -13,7 +13,7 @@ import type { ReactNode } from 'react';
 
 import { useDensityTokens, useInterfaceDensity } from '@/styles/density';
 
-import AccordionArrowIcon from '../shared/AccordionArrowIcon';
+import { AccordionArrowIcon } from '../shared/AccordionArrowIcon';
 
 /** Space above a non-first top-level group header; Compact stacks them like Linear. */
 const GROUP_GAP = { compact: 4, loose: 16 } as const;
@@ -120,4 +120,4 @@ const TaskListGroupHeader = ({
   );
 };
 
-export default TaskListGroupHeader;
+export { TaskListGroupHeader };

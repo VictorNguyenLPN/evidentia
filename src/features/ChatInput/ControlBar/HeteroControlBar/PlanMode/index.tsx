@@ -74,4 +74,4 @@ const PlanModeSwitch = ({ agentId, topicId }: PlanModeSwitchProps) => {
   );
 };
 
-export default PlanModeSwitch;
+export { PlanModeSwitch };

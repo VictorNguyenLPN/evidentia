@@ -10,7 +10,7 @@ import { useAgentFixedDeviceId } from '@/features/Projects/WorkingDirectories/us
 import { useProjectDirectories } from '@/store/projectWorkingDirectory';
 import { type ChatTopic } from '@/types/topic';
 
-import TopicSubGroupItem, { renderSubGroupTopic, useSubGroupExpansion } from '../TopicSubGroupItem';
+import { renderSubGroupTopic, TopicSubGroupItem, useSubGroupExpansion } from '../TopicSubGroupItem';
 import { useStartTopicInDirectory } from '../useStartTopicInDirectory';
 import {
   directorySectionTag,
@@ -100,4 +100,4 @@ const DirectoryTopicList = memo<DirectoryTopicListProps>(({ topics }) => {
 
 DirectoryTopicList.displayName = 'DeviceDirectoryTopicList';
 
-export default DirectoryTopicList;
+export { DirectoryTopicList };

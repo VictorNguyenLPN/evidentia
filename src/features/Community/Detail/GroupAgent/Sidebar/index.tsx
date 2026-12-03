@@ -4,8 +4,8 @@ import { memo } from 'react';
 import { useQuery } from '@/hooks/useQuery';
 
 import { GroupAgentNavKey } from '../Details/Nav';
-import ActionButton from './ActionButton';
-import Summary from './Summary';
+import { ActionButton } from './ActionButton';
+import { Summary } from './Summary';
 
 const Sidebar = memo<{ mobile?: boolean }>(({ mobile }) => {
   const { activeTab = GroupAgentNavKey.Overview } = useQuery() as { activeTab: GroupAgentNavKey };
@@ -38,4 +38,4 @@ const Sidebar = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default Sidebar;
+export { Sidebar };

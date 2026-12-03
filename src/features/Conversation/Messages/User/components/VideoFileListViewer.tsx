@@ -18,4 +18,4 @@ const VideoFileListViewer = memo<VideoFileListViewerProps>(({ items }) => {
   );
 });
 
-export default VideoFileListViewer;
+export { VideoFileListViewer };

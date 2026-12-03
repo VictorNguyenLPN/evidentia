@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import HeterogeneousAgentStatusCard from './HeterogeneousAgentStatusCard';
+import { HeterogeneousAgentStatusCard } from './HeterogeneousAgentStatusCard';
 
 const { detectHeterogeneousAgentCommand, getClaudeAuthStatus } = vi.hoisted(() => ({
   detectHeterogeneousAgentCommand: vi.fn(),

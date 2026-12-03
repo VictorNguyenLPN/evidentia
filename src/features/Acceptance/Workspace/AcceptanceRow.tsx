@@ -429,4 +429,4 @@ const AcceptanceRow = memo<{
 
 AcceptanceRow.displayName = 'AcceptanceRow';
 
-export default AcceptanceRow;
+export { AcceptanceRow };

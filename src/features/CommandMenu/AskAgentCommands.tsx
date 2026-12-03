@@ -113,4 +113,4 @@ const AskAgentCommands = memo(() => {
 
 AskAgentCommands.displayName = 'AskAgentCommands';
 
-export default AskAgentCommands;
+export { AskAgentCommands };

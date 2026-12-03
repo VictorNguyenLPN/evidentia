@@ -7,7 +7,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { GoalGraphView, GoalNodeView } from './goalGraphViewModel';
-import ResultTrail from './ResultTrail';
+import { ResultTrail } from './ResultTrail';
 
 const chatState = vi.hoisted(() => ({
   openDocument: vi.fn(),

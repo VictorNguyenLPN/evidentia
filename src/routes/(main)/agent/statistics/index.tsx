@@ -1,6 +1,6 @@
 'use client';
 
-import AgentUsage from '@/features/AgentUsage';
+import { AgentUsage } from '@/features/AgentUsage';
 
 const AgentStatisticsPage = () => <AgentUsage />;
 

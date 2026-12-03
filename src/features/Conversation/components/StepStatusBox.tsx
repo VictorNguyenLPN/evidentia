@@ -28,4 +28,4 @@ const StepStatusBox = ({ children }: StepStatusBoxProps) => {
   );
 };
 
-export default StepStatusBox;
+export { StepStatusBox };

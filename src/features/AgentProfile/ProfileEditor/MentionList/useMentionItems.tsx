@@ -19,7 +19,7 @@ import { applyToolNameMaxLength } from '@/utils/applyToolNameMaxLength';
 import { globalAgentContextManager } from '@/utils/GlobalAgentContextManager';
 import { hydrationPrompt } from '@/utils/promptTemplate';
 
-import MentionDropdown from './MentionDropdown';
+import { MentionDropdown } from './MentionDropdown';
 import { type MentionListOption, type MentionMetadata } from './types';
 
 // Get Composio server type config by identifier
@@ -237,4 +237,4 @@ const useMentionOptions = () => {
   );
 };
 
-export default useMentionOptions;
+export { useMentionOptions };

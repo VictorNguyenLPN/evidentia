@@ -153,4 +153,4 @@ const SkillEditForm = memo<SkillEditFormProps>(({ name, disabled, form, initialV
 
 SkillEditForm.displayName = 'SkillEditForm';
 
-export default SkillEditForm;
+export { SkillEditForm };

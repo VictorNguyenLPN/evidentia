@@ -9,7 +9,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import ChatList from './ChatList';
+import { ChatList } from './ChatList';
 import { ConversationProvider } from './ConversationProvider';
 import { dataSelectors, useConversationStore, useConversationStoreApi } from './store';
 
@@ -29,11 +29,11 @@ const chatListMocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/features/Conversation/ChatList/components/AgentSignalReceiptList', () => ({
-  default: () => null,
+  AgentSignalReceiptList: () => null,
 }));
 
 vi.mock('@/features/Conversation/ChatList/components/VirtualizedList', () => ({
-  default: ({ dataSource }: { dataSource: string[] }) => (
+  VirtualizedList: ({ dataSource }: { dataSource: string[] }) => (
     <div data-testid={'virtualized-list'}>{dataSource.join(',')}</div>
   ),
 }));
@@ -47,11 +47,11 @@ vi.mock('@/features/Conversation/ChatList/hooks/useMessageRefreshError', () => (
 }));
 
 vi.mock('@/features/Conversation/components/SkeletonList', () => ({
-  default: () => <div data-testid={'skeleton-list'} />,
+  ConversationListSkeleton: () => <div data-testid={'skeleton-list'} />,
 }));
 
 vi.mock('@/features/Conversation/Messages', () => ({
-  default: ({ id }: { id: string }) => <div>{id}</div>,
+  MessageItem: ({ id }: { id: string }) => <div>{id}</div>,
 }));
 
 vi.mock('@/features/Conversation/Messages/Contexts/MessageActionProvider', () => ({

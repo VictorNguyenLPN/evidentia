@@ -149,4 +149,4 @@ const ScheduledRunFooter = memo<ScheduledRunFooterProps>(({ id }) => {
 
 ScheduledRunFooter.displayName = 'ScheduledRunFooter';
 
-export default ScheduledRunFooter;
+export { ScheduledRunFooter };

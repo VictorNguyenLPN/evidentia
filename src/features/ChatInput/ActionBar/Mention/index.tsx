@@ -66,4 +66,4 @@ const Mention = memo(() => {
   );
 });
 
-export default Mention;
+export { Mention };

@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 
 import { loginRequired } from '@/components/Error/loginRequiredNotification';
 import { ModelIcon } from '@/components/LobeIcons';
-import Action from '@/features/ChatInput/ActionBar/components/Action';
+import { Action } from '@/features/ChatInput/ActionBar/components/Action';
 import {
   ConfigAction,
   GenerationMediaModeSegment,

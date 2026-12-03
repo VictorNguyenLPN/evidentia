@@ -113,4 +113,4 @@ const Render = memo<MarkdownElementProps>(({ children }) => {
 
 Render.displayName = 'UserFeedbackRender';
 
-export default Render;
+export { Render };

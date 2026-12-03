@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { type BoardCapabilities, BoardCapabilitiesProvider } from '../Viewport/capabilities';
-import BoardBody from './BoardBody';
+import { BoardBody } from './BoardBody';
 
 const board = (patch: Partial<ArtboardBoardView> = {}): ArtboardBoardView => ({
   expected: null,

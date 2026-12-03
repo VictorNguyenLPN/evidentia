@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { AssistantContentBlock } from '@/types/index';
 
-import WorkflowCollapse from './WorkflowCollapse';
+import { WorkflowCollapse } from './WorkflowCollapse';
 
 let mockIsGenerating = true;
 let mockDbMessages: { createdAt?: Date; id: string; updatedAt?: Date }[] = [];
@@ -127,7 +127,7 @@ vi.mock('../../../store', () => ({
 }));
 
 vi.mock('./WorkflowExpandedList', () => ({
-  default: () => <div>workflow-expanded-list</div>,
+  WorkflowExpandedList: () => <div>workflow-expanded-list</div>,
 }));
 
 const makeBlocks = (toolOverrides: Record<string, unknown> = {}): AssistantContentBlock[] => [

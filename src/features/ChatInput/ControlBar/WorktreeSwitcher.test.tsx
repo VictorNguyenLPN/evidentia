@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import WorktreeSwitcher from './WorktreeSwitcher';
+import { WorktreeSwitcher } from './WorktreeSwitcher';
 
 const commitMock = vi.hoisted(() => vi.fn());
 const confirmModalMock = vi.hoisted(() => vi.fn());

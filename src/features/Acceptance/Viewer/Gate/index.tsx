@@ -5,7 +5,7 @@ import { createModal, useModalContext } from '@lobehub/ui';
 import { AcceptanceBundleGate, AcceptanceScope } from '../AcceptanceScope';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
 import { latestRound } from './dossier';
-import GateReview, { type GateDecisionKind } from './GateReview';
+import { type GateDecisionKind, GateReview } from './GateReview';
 
 export type { GateDecisionKind } from './GateReview';
 

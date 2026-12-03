@@ -7,7 +7,7 @@ import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ChatItem } from '@/features/Conversation/ChatItem';
-import TaskAvatar from '@/features/Conversation/Messages/Tasks/shared/TaskAvatar';
+import { TaskAvatar } from '@/features/Conversation/Messages/Tasks/shared/TaskAvatar';
 import { useMessageCommentCount } from '@/features/TopicComment/hooks';
 import MessageCommentBadge from '@/features/TopicComment/MessageCommentBadge';
 import { useOpenChatSettings } from '@/hooks/useInterceptingRoutes';
@@ -15,13 +15,13 @@ import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { useGlobalStore } from '@/store/global';
 
-import ErrorMessageExtra, { useErrorContent } from '../../Error';
+import { ErrorMessageExtra, useErrorContent } from '../../Error';
 import { useAgentMeta, useDoubleClickEdit } from '../../hooks';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../store';
 import { normalizeThinkTags, processWithArtifact } from '../../utils/markdown';
 import { AssistantActionsBar } from './Actions';
-import ClientTaskDetail from './ClientTaskDetail';
-import TaskDetailPanel from './TaskDetailPanel';
+import { ClientTaskDetail } from './ClientTaskDetail';
+import { TaskDetailPanel } from './TaskDetailPanel';
 
 interface TaskMessageProps {
   disableEditing?: boolean;
@@ -116,4 +116,4 @@ const TaskMessage = memo<TaskMessageProps>(({ id, disableEditing }) => {
 
 TaskMessage.displayName = 'AssistantMessage';
 
-export default TaskMessage;
+export { TaskMessage };

@@ -29,10 +29,10 @@ import { saveToast } from '@/store/utils/saveToast';
 import { densityVars } from '@/styles/densityVars';
 
 import type { TaskItemRouteScope } from '../features/AgentTaskItem';
-import AgentTaskItem from '../features/AgentTaskItem';
+import { AgentTaskItem } from '../features/AgentTaskItem';
 import { useTaskProjectList } from '../features/useTaskProjectList';
 import { useTaskStatusChange } from '../features/useTaskStatusChange';
-import HiddenColumnsPanel from './HiddenColumnsPanel';
+import { HiddenColumnsPanel } from './HiddenColumnsPanel';
 import {
   buildKanbanColumns,
   buildKanbanGroupQuery,
@@ -46,7 +46,7 @@ import {
   moveTaskBetweenKanbanGroups,
   normalizeKanbanGroupBy,
 } from './kanbanBoardModel';
-import KanbanColumn, { COLUMN_I18N_KEYS, COLUMN_STATUS_ICON, COLUMN_WIDTH } from './KanbanColumn';
+import { COLUMN_I18N_KEYS, COLUMN_STATUS_ICON, COLUMN_WIDTH, KanbanColumn } from './KanbanColumn';
 import type { TaskListViewOptions } from './listViewOptions';
 import {
   getCompletedWithin,
@@ -480,4 +480,4 @@ const KanbanBoard = memo<KanbanBoardProps>((props) => {
   );
 });
 
-export default KanbanBoard;
+export { KanbanBoard };

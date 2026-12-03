@@ -5,7 +5,7 @@ import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import IdentityFields from '@/features/AgentIdentityModal/IdentityFields';
+import { IdentityFields } from '@/features/AgentIdentityModal/IdentityFields';
 import { useAgentIdentityForm } from '@/features/AgentIdentityModal/useAgentIdentityForm';
 import { AgentProfileArtwork } from '@/features/AgentProfileArtwork';
 import { usePermission } from '@/hooks/usePermission';
@@ -103,4 +103,4 @@ const ProfileEditor = memo(() => {
 
 ProfileEditor.displayName = 'ProfileEditor';
 
-export default ProfileEditor;
+export { ProfileEditor };

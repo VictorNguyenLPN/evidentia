@@ -13,9 +13,9 @@ import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 
-import AgentBuilderWelcome from './AgentBuilderWelcome';
+import { AgentBuilderWelcome } from './AgentBuilderWelcome';
 import { useResolveFeedbackOnSend } from './SuggestionChips/useResolveFeedbackOnSend';
-import TopicSelector from './TopicSelector';
+import { TopicSelector } from './TopicSelector';
 
 interface AgentBuilderConversationProps {
   agentId: string;
@@ -61,4 +61,4 @@ const AgentBuilderConversation = memo<AgentBuilderConversationProps>(({ agentId 
   );
 });
 
-export default AgentBuilderConversation;
+export { AgentBuilderConversation };

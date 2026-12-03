@@ -6,11 +6,11 @@ import { useParams } from 'react-router';
 
 import { NotFound } from '@/components/404';
 
-import OAuthGuard from '../OAuthGuard';
-import ClientError from './ClientError';
-import Consent from './Consent';
-import InteractionDetailsSkeleton from './InteractionDetailsSkeleton';
-import Login from './Login';
+import { OAuthGuard } from '../OAuthGuard';
+import { ConsentClientError as ClientError } from './ClientError';
+import { ConsentClient as Consent } from './Consent';
+import { InteractionDetailsSkeleton } from './InteractionDetailsSkeleton';
+import { LoginConfirmClient as Login } from './Login';
 import { InteractionDetailsError, useInteractionDetails } from './useInteractionDetails';
 
 const renderError = (error: unknown): ReactNode => {
@@ -91,4 +91,4 @@ const OAuthConsent = () => (
   </OAuthGuard>
 );
 
-export default OAuthConsent;
+export { OAuthConsent };

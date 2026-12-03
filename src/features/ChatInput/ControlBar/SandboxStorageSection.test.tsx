@@ -8,7 +8,7 @@ import {
 } from '@/store/chat/pendingSandboxSelection';
 
 import { useTopicId } from '../hooks/useTopicId';
-import SandboxStorageSection from './SandboxStorageSection';
+import { SandboxStorageSection } from './SandboxStorageSection';
 import { useSandboxOptions } from './useSandboxOptions';
 import type { SandboxSelection } from './useSandboxPlacement';
 

@@ -50,4 +50,4 @@ const HistoryPageError = memo<{ side: HistoryPageSide }>(({ side }) => {
 
 HistoryPageError.displayName = 'HistoryPageError';
 
-export default HistoryPageError;
+export { HistoryPageError };

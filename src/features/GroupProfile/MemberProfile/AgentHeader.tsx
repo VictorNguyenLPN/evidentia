@@ -21,7 +21,7 @@ import { AgentAvatar } from '@/components/AgentAvatar';
 import { createAgentCharacterTab } from '@/components/AgentAvatar/pickerTab';
 import { isDefaultAgentAvatar } from '@/components/AgentAvatar/resolve';
 import { EmojiPicker } from '@/components/EmojiPicker';
-import BackgroundSwatches from '@/features/AgentSetting/AgentMeta/BackgroundSwatches';
+import { BackgroundSwatches } from '@/features/AgentSetting/AgentMeta/BackgroundSwatches';
 import SupervisorAvatar from '@/features/GroupChat/GroupAvatar';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';

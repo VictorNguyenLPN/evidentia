@@ -81,4 +81,4 @@ const Category = memo(() => {
   );
 });
 
-export default withSuspense(Category);
+export const CategoryComponent = withSuspense(Category);

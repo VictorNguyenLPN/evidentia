@@ -18,7 +18,7 @@ import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
-import RichTextMessage from '@/features/Conversation/Messages/User/components/RichTextMessage';
+import { RichTextMessage } from '@/features/Conversation/Messages/User/components/RichTextMessage';
 import MemberProfilePopup from '@/features/MemberProfileCard/MemberProfilePopup';
 import { useTopicCommentMutations } from '@/features/TopicComment/hooks';
 import { useActivityTime } from '@/hooks/useActivityTime';

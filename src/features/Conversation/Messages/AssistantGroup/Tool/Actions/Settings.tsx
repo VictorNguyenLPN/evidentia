@@ -30,4 +30,4 @@ const Settings = memo<{ id: string; size: ActionIconSize }>(({ id, size }) => {
   );
 });
 
-export default Settings;
+export { Settings };

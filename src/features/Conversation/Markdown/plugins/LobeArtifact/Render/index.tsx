@@ -10,7 +10,7 @@ import { chatPortalSelectors, messageStateSelectors } from '@/store/chat/selecto
 import { dotLoading } from '@/styles/loading';
 
 import { type MarkdownElementProps } from '../../types';
-import ArtifactIcon from './Icon';
+import { ArtifactIcon } from './Icon';
 import { useArtifactCodeLength } from './useArtifactCodeLength';
 
 const styles = stylex.create({
@@ -123,4 +123,4 @@ const Render = memo<ArtifactProps>(({ identifier, title, type, language, childre
   );
 });
 
-export default Render;
+export { Render };

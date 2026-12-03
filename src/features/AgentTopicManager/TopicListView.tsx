@@ -24,7 +24,7 @@ import { useActivityTime } from '@/hooks/useActivityTime';
 import { densityVars } from '@/styles/densityVars';
 import type { ChatTopic } from '@/types/topic';
 
-import StatusDot from './StatusDot';
+import { StatusDot } from './StatusDot';
 import { useTopicsViewStore } from './store';
 import type { GroupBy, TriggerFilter } from './types';
 import { getProjectGroupTitle, getProjectLabel, getTimeGroupTitle } from './utils';
@@ -325,4 +325,4 @@ const TopicListView = memo<TopicListViewProps>(({ groups, agentId, showGroupTitl
 
 TopicListView.displayName = 'AgentTopicManagerListView';
 
-export default TopicListView;
+export { TopicListView };

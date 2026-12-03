@@ -127,4 +127,4 @@ const UserLevelSkills = memo<UserLevelSkillsProps>(({ hideHeader, onManage, sear
 
 UserLevelSkills.displayName = 'UserLevelSkills';
 
-export default UserLevelSkills;
+export { UserLevelSkills };

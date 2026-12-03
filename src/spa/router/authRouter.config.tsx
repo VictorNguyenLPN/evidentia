@@ -5,7 +5,7 @@ import type { RouteObject } from 'react-router';
 import { Outlet, useRouteError } from 'react-router';
 
 import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
-import AuthShell from '@/features/AuthShell';
+import { AuthShell } from '@/features/AuthShell';
 import { isChunkLoadError, notifyChunkError } from '@/utils/chunkError';
 
 // Local helper on purpose: @/utils/router's dynamicElement would pull SPAGlobalProvider/global store into the auth bundle

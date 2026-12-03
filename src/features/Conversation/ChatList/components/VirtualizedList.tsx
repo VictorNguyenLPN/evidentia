@@ -39,15 +39,17 @@ import { useSelectionMessageIds } from '../hooks/useSelectionMessageIds';
 import { type InitialScrollPosition, useTopicScrollPersist } from '../hooks/useTopicScrollPersist';
 import { resolveAutoScrollDetached } from '../utils/autoScrollFollow';
 import type { ResolvedMessageDeepLink } from '../utils/messageDeepLink';
-import AutoScroll from './AutoScroll';
+import { AutoScroll } from './AutoScroll';
 import { AT_BOTTOM_THRESHOLD } from './AutoScroll/constants';
 import { useAutoScrollEnabled } from './AutoScroll/useAutoScrollEnabled';
-import BackBottom from './BackBottom';
-import HistoryPageError from './HistoryPageError';
-import HistoryPageSkeleton from './HistoryPageSkeleton';
-import PrintTranscript from './PrintTranscript';
+import { BackBottom } from './BackBottom';
+import { HistoryPageError } from './HistoryPageError';
+import { HistoryPageSkeleton } from './HistoryPageSkeleton';
+import { PrintTranscript } from './PrintTranscript';
 
-const DebugInspector = lazy(() => import('./AutoScroll/DebugInspector'));
+const DebugInspector = lazy(() =>
+  import('./AutoScroll/DebugInspector').then((m) => ({ default: m.DebugInspector })),
+);
 
 const CONVERSATION_FOOTER_ID = '__conversation_footer__';
 const CONVERSATION_HEADER_ID = '__conversation_header__';
@@ -643,4 +645,4 @@ const VirtualizedList = memo<VirtualizedListProps>(
 
 VirtualizedList.displayName = 'ConversationVirtualizedList';
 
-export default VirtualizedList;
+export { VirtualizedList };

@@ -103,4 +103,4 @@ const TopicPullRequestChip = memo<TopicPullRequestChipProps>(({ deviceId, path, 
 
 TopicPullRequestChip.displayName = 'TopicPullRequestChip';
 
-export default TopicPullRequestChip;
+export { TopicPullRequestChip };

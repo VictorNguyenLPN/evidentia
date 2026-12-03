@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useTaskSelectionStore } from './store';
-import TaskBulkActionsPanel from './TaskBulkActionsPanel';
+import { TaskBulkActionsPanel } from './TaskBulkActionsPanel';
 
 const run = vi.fn();
 const confirmModal = vi.fn();

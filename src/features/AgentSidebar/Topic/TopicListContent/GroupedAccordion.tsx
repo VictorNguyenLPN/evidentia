@@ -97,4 +97,4 @@ const GroupedAccordion = memo<GroupedAccordionProps>(({ GroupItem }) => {
 
 GroupedAccordion.displayName = 'GroupedAccordion';
 
-export default GroupedAccordion;
+export { GroupedAccordion };

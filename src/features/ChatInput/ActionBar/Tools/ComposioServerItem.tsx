@@ -390,4 +390,4 @@ const ComposioServerItem = memo<ComposioServerItemProps>(
   },
 );
 
-export default ComposioServerItem;
+export { ComposioServerItem };

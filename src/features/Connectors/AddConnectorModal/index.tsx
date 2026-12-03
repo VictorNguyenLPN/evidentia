@@ -443,4 +443,4 @@ const AddConnectorModal = memo<AddConnectorModalProps>(({ open, onClose, connect
 
 AddConnectorModal.displayName = 'AddConnectorModal';
 
-export default AddConnectorModal;
+export { AddConnectorModal };

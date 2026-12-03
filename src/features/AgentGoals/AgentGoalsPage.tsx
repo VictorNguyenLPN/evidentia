@@ -31,10 +31,10 @@ import { useDensityTokens } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 
 import { createGoalModal } from './CreateGoalModal';
-import GoalAgentFilter from './GoalAgentFilter';
+import { GoalAgentFilter } from './GoalAgentFilter';
 import { goalAgentFilterOptions } from './goalAgentFilterOptions';
 import { GoalCardItem } from './GoalCardItem';
-import GoalEmptyState from './GoalEmptyState';
+import { GoalEmptyState } from './GoalEmptyState';
 import type { GoalExampleSeed } from './goalExamples';
 import { filterGoalsByKeyword, normalizeGoalKeyword } from './goalKeywordFilter';
 import { GoalListItem } from './GoalListItem';
@@ -515,4 +515,4 @@ const AgentGoalsPage = memo<AgentGoalsPageProps>(({ agentId, projectId }) => {
 
 AgentGoalsPage.displayName = 'AgentGoalsPage';
 
-export default AgentGoalsPage;
+export { AgentGoalsPage };

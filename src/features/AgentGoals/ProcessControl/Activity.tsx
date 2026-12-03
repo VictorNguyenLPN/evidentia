@@ -245,4 +245,4 @@ const Activity = memo<{ graph: GoalGraphView; onSelect: (nodeId: string) => void
 
 Activity.displayName = 'GoalActivity';
 
-export default Activity;
+export { Activity };

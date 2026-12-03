@@ -9,7 +9,7 @@ import type { ComponentProps } from 'react';
 import type * as ReactRouterDom from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import AgentDocumentsGroup from './AgentDocumentsGroup';
+import { AgentDocumentsGroupComponent as AgentDocumentsGroup } from './AgentDocumentsGroup';
 
 // What the agent's document-list replica holds for this render
 // (`data` undefined = no entry yet) and its sync flags.

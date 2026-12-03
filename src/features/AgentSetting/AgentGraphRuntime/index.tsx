@@ -166,4 +166,4 @@ const AgentGraphRuntime = memo(() => {
   );
 });
 
-export default AgentGraphRuntime;
+export { AgentGraphRuntime };

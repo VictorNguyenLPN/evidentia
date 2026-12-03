@@ -28,7 +28,9 @@ import { densityTokens } from '@/styles/density.stylex';
 
 import { getLocalizedBuiltinSkillDetail, getNoPermissionsTitle } from './localization';
 
-const AgentSkillDetail = lazy(() => import('@/features/AgentSkillDetail'));
+const AgentSkillDetail = lazy(() =>
+  import('@/features/AgentSkillDetail').then((m) => ({ default: m.AgentSkillDetail })),
+);
 // Lazy so `SkillDetail`'s static import graph stays free of the agent-navigation
 // chain (`useNavigateToAgent` → chat store); only agent connectors need it.
 const AgentConnectorUsage = lazy(() => import('../AgentConnectorUsage'));

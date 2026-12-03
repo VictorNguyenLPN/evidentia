@@ -4,10 +4,10 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { type WorkspaceDetailContextConfig, WorkspaceDetailProvider } from '../DetailProvider';
-import WorkspaceHeader from './index';
+import { WorkspaceHeader } from './index';
 
 vi.mock('./Banner', () => ({
-  default: () => <div data-testid="workspace-banner" />,
+  Banner: () => <div data-testid="workspace-banner" />,
 }));
 
 afterEach(() => {

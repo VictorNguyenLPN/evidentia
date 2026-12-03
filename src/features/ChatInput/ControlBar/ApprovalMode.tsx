@@ -173,4 +173,4 @@ const ModeSelector = memo(() => {
   );
 });
 
-export default ModeSelector;
+export { ModeSelector };

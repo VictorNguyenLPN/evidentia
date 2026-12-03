@@ -10,8 +10,8 @@ import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 
 import { GoalChatProvider } from './GoalChatProvider';
-import GoalConversationInput from './GoalConversationInput';
-import Toolbar from './Toolbar';
+import { GoalConversationInput } from './GoalConversationInput';
+import { Toolbar } from './Toolbar';
 
 const Welcome = memo(() => {
   const { t } = useTranslation('chat');
@@ -99,4 +99,4 @@ const GoalChat = memo<GoalChatProps>(
 
 GoalChat.displayName = 'GoalChat';
 
-export default GoalChat;
+export { GoalChat };

@@ -218,4 +218,4 @@ const SortButton = memo<{ resetPage?: boolean }>(({ resetPage }) => {
   );
 });
 
-export default SortButton;
+export { SortButton };

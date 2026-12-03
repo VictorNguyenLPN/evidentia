@@ -189,4 +189,4 @@ const DeviceStatusContent = ({ data, device, error }: DeviceStatusContentProps) 
   );
 };
 
-export default DeviceStatusSection;
+export { DeviceStatusSection };

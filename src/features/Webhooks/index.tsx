@@ -8,7 +8,7 @@ import { NotFound } from '@/components/404';
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { useAgentWebhooks } from '@/features/AgentWebhook/useAgentWebhooks';
-import WebhookItem from '@/features/AgentWebhook/WebhookItem';
+import { WebhookItem } from '@/features/AgentWebhook/WebhookItem';
 import { resolveAutomationsGate } from '@/features/Automations/gate';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 

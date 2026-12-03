@@ -314,4 +314,4 @@ const ProjectSelector = memo<ProjectSelectorProps>(
 
 ProjectSelector.displayName = 'ProjectSelector';
 
-export default ProjectSelector;
+export { ProjectSelector };

@@ -18,7 +18,7 @@ import { densityTokens } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
 import { type AssistantMarketSource, type DiscoverAssistantItem } from '@/types/discover';
 
-import TokenTag from './TokenTag';
+import { TokenTag } from './TokenTag';
 
 const styles = stylex.create({
   author: {
@@ -233,4 +233,4 @@ const AssistantItem = memo<DiscoverAssistantItem>(
   },
 );
 
-export default AssistantItem;
+export { AssistantItem };

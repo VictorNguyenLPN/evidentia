@@ -121,4 +121,4 @@ const SkillDirectory = memo<SkillDirectoryProps>(
 
 SkillDirectory.displayName = 'GateSkillDirectory';
 
-export default SkillDirectory;
+export { SkillDirectory };

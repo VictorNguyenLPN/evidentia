@@ -25,7 +25,7 @@ vi.mock('@/hooks/useDeferredMount', () => ({ useDeferredMount: () => deferredMou
 let AgentWorkingSidebar: ComponentType<{ availableWidth?: number }>;
 
 beforeAll(async () => {
-  AgentWorkingSidebar = (await import('../index')).default;
+  AgentWorkingSidebar = (await import('../index')).AgentWorkingSidebar;
 });
 
 describe('AgentWorkingSidebar — Files cold start', () => {

@@ -17,23 +17,23 @@ import { userProfileSelectors } from '@/store/user/selectors';
 import { sx } from '@/styles/sx';
 
 import { ReactionDisplay } from '../../components/Reaction';
-import ErrorMessageExtra, { useErrorContent } from '../../Error';
+import { ErrorMessageExtra, useErrorContent } from '../../Error';
 import { useAgentMeta, useDoubleClickEdit } from '../../hooks';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../store';
 import { normalizeThinkTags, processWithArtifact } from '../../utils/markdown';
-import ActionRowSpacer from '../components/ActionRowSpacer';
-import MessageBranch from '../components/MessageBranch';
-import Reasoning from '../components/Reasoning';
-import RefreshingIndicator from '../components/RefreshingIndicator';
+import { ActionRowSpacer } from '../components/ActionRowSpacer';
+import { MessageBranch } from '../components/MessageBranch';
+import { Reasoning } from '../components/Reasoning';
+import { RefreshingIndicator } from '../components/RefreshingIndicator';
 import {
   useSetMessageItemActionElementPortialContext,
   useSetMessageItemActionTypeContext,
 } from '../Contexts/MessageActionContext';
-import MessageWorks from '../MessageWorks';
-import DirectMentionProgress, { DirectMentionStatus } from './components/DirectMentionProgress';
-import InterruptedHint from './components/InterruptedHint';
-import MessageContent from './components/MessageContent';
-import ThreadExecutionSummary from './components/ThreadExecutionSummary';
+import { MessageWorks } from '../MessageWorks';
+import { DirectMentionProgress, DirectMentionStatus } from './components/DirectMentionProgress';
+import { InterruptedHint } from './components/InterruptedHint';
+import { MessageContent } from './components/MessageContent';
+import { ThreadExecutionSummary } from './components/ThreadExecutionSummary';
 import { AssistantMessageExtra } from './Extra';
 import { shouldShowReasoningAboveError } from './reasoningAboveError';
 
@@ -248,4 +248,4 @@ const AssistantMessage = memo<AssistantMessageProps>(
 
 AssistantMessage.displayName = 'AssistantMessage';
 
-export default AssistantMessage;
+export { AssistantMessage };

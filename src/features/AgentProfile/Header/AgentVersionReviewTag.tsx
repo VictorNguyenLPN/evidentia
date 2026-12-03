@@ -4,7 +4,7 @@ import { Tag } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentStatusTag from './AgentStatusTag';
+import { AgentStatusTag } from './AgentStatusTag';
 import { useAgentMarketTags } from './useAgentMarketTags';
 
 /**
@@ -28,4 +28,4 @@ const AgentVersionReviewTag = memo(({ submitted = false }: { submitted?: boolean
 
 AgentVersionReviewTag.displayName = 'AgentVersionReviewTag';
 
-export default AgentVersionReviewTag;
+export { AgentVersionReviewTag };

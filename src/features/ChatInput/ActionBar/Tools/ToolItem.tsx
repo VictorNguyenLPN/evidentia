@@ -4,7 +4,7 @@ import { memo, Suspense } from 'react';
 import { DebugNode } from '@/components/DebugNode';
 
 import type { CheckboxItemProps } from '../components/CheckboxWithLoading';
-import CheckboxItem from '../components/CheckboxWithLoading';
+import { CheckboxItem } from '../components/CheckboxWithLoading';
 
 const ToolItem = memo<CheckboxItemProps>(({ id, onUpdate, label, checked, disabled }) => {
   return (
@@ -32,4 +32,4 @@ const ToolItem = memo<CheckboxItemProps>(({ id, onUpdate, label, checked, disabl
   );
 });
 
-export default ToolItem;
+export { ToolItem };

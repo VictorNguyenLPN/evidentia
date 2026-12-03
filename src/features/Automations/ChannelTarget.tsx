@@ -61,4 +61,4 @@ const ChannelTarget = memo<{ item: InboundWebhookItem }>(({ item }) => {
 
 ChannelTarget.displayName = 'AutomationChannelTarget';
 
-export default ChannelTarget;
+export { ChannelTarget };

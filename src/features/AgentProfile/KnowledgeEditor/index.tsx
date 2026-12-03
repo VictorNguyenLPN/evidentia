@@ -151,4 +151,4 @@ const KnowledgeEditor = memo(() => {
 
 KnowledgeEditor.displayName = 'KnowledgeEditor';
 
-export default KnowledgeEditor;
+export { KnowledgeEditor };

@@ -24,8 +24,8 @@ import { systemStatusSelectors } from '@/store/global/selectors';
 import { densityVars } from '@/styles/densityVars';
 
 import { AGENT_GRID_MIN_COLUMN } from './AgentCard';
-import ItemActions from './ItemActions';
-import SidebarItemAvatar from './SidebarItemAvatar';
+import { ItemActions } from './ItemActions';
+import { SidebarItemAvatar } from './SidebarItemAvatar';
 
 // "In sidebar" overview: a collapsible card grid pinned above the main list
 // so the user can see at a glance which agents currently show in the sidebar
@@ -241,4 +241,4 @@ const SidebarAgentsSection = memo<SidebarAgentsSectionProps>(({ items, onToggleS
 
 SidebarAgentsSection.displayName = 'SidebarAgentsSection';
 
-export default SidebarAgentsSection;
+export { SidebarAgentsSection };

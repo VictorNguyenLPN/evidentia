@@ -26,4 +26,4 @@ const AgentCategory = memo<CategoryContentProps>(({ setTab, tab }) => {
   );
 });
 
-export default AgentCategory;
+export { AgentCategory };

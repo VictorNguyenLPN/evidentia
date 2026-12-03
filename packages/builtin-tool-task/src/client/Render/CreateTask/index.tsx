@@ -8,8 +8,8 @@ import { PanelRight, PanelRightClose } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TaskPriorityTag from '@/features/AgentTasks/features/TaskPriorityTag';
-import TaskStatusTag from '@/features/AgentTasks/features/TaskStatusTag';
+import { TaskPriorityTag } from '@/features/AgentTasks/features/TaskPriorityTag';
+import { TaskStatusTag } from '@/features/AgentTasks/features/TaskStatusTag';
 
 import { resolveTaskOpenTarget } from '../../../taskRef';
 import type { CreateTaskParams, CreateTaskState } from '../../../types';

@@ -231,4 +231,4 @@ const ContentViewer = memo<ContentViewerProps>(
 
 ContentViewer.displayName = 'ContentViewer';
 
-export default ContentViewer;
+export { ContentViewer };

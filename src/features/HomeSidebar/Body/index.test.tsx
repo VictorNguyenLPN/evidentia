@@ -113,7 +113,7 @@ vi.mock('@/features/Home/Recents', () => ({
 }));
 
 vi.mock('@/features/Channels/ChannelList', () => ({
-  default: () => <div data-testid="sidebar-channels" />,
+  ChannelList: () => <div data-testid="sidebar-channels" />,
 }));
 
 vi.mock('@/features/Channels/useChannelsEnabled', () => ({

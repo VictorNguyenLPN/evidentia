@@ -6,7 +6,7 @@ import { useAnalytics } from '@/libs/analytics/client';
 import { useGlobalStore } from '@/store/global';
 import { useServerConfigStore } from '@/store/serverConfig';
 
-import BillboardCarousel from './Carousel';
+import { BillboardCarousel } from './Carousel';
 
 export const billboardDismissKey = (slug: string) => `billboard:${slug}`;
 export const BILLBOARD_ANCHOR_ATTR = 'data-billboard-anchor';
@@ -83,4 +83,4 @@ const Billboard = memo(() => {
 
 Billboard.displayName = 'Billboard';
 
-export default Billboard;
+export { Billboard };

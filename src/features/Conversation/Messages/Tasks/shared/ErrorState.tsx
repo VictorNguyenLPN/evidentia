@@ -146,4 +146,4 @@ const ErrorState = memo<ErrorStateProps>(({ taskDetail }) => {
 
 ErrorState.displayName = 'ErrorState';
 
-export default ErrorState;
+export { ErrorState };

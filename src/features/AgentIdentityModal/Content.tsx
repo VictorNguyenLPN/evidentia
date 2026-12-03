@@ -4,7 +4,7 @@ import { Button, Flexbox, useModalContext } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import IdentityFields from './IdentityFields';
+import { IdentityFields } from './IdentityFields';
 import { useAgentIdentityForm } from './useAgentIdentityForm';
 
 interface AgentIdentityContentProps {
@@ -43,4 +43,4 @@ const AgentIdentityContent = memo<AgentIdentityContentProps>(({ agentId }) => {
   );
 });
 
-export default AgentIdentityContent;
+export { AgentIdentityContent };

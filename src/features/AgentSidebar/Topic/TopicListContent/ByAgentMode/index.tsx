@@ -2,8 +2,8 @@
 
 import { useDeviceList } from '@/store/device';
 
-import GroupedAccordion from '../GroupedAccordion';
-import GroupItem from './GroupItem';
+import { GroupedAccordion } from '../GroupedAccordion';
+import { GroupItem } from './GroupItem';
 
 /** How often the device list is re-read while this list is on screen. */
 export const DEVICE_PRESENCE_POLL_MS = 30_000;
@@ -17,4 +17,4 @@ const ByAgentMode = () => {
   return <GroupedAccordion GroupItem={GroupItem} />;
 };
 
-export default ByAgentMode;
+export { ByAgentMode };

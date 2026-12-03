@@ -3,12 +3,12 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AgentTaskManager from '@/features/AgentTaskManager';
+import { AgentTaskManager } from '@/features/AgentTaskManager';
 import MobilePortal from '@/features/Portal/Mobile';
 import { useIsMobile } from '@/hooks/useIsMobile';
 
 import { useCanonicalTaskSlug } from '../shared/useCanonicalTaskSlug';
-import TaskDetailPage from './TaskDetailPage';
+import { TaskDetailPage } from './TaskDetailPage';
 
 interface AgentScopedTaskDetailPageProps {
   agentId?: string;
@@ -38,4 +38,4 @@ const AgentScopedTaskDetailPage = memo<AgentScopedTaskDetailPageProps>(({ agentI
 
 AgentScopedTaskDetailPage.displayName = 'AgentScopedTaskDetailPage';
 
-export default AgentScopedTaskDetailPage;
+export { AgentScopedTaskDetailPage };

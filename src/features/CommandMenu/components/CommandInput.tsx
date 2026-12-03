@@ -144,4 +144,4 @@ const CommandInput = memo<CommandInputProps>(({ onInputChange, onTypeFilterChang
 
 CommandInput.displayName = 'CommandInput';
 
-export default CommandInput;
+export { CommandInput };

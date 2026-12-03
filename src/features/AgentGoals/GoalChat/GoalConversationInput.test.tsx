@@ -4,7 +4,7 @@
 import { act, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import GoalConversationInput from './GoalConversationInput';
+import { GoalConversationInput } from './GoalConversationInput';
 
 const state = vi.hoisted(() => ({
   configLoading: false,
@@ -34,7 +34,7 @@ vi.mock('@/features/Conversation', async () => {
 });
 
 vi.mock('@/features/AgentChat/Conversation/HeterogeneousChatInput', () => ({
-  default: () => <div data-testid="hetero-input" />,
+  HeterogeneousChatInput: () => <div data-testid="hetero-input" />,
 }));
 
 vi.mock('@/store/agent', () => ({

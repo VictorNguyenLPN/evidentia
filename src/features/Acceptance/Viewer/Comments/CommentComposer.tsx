@@ -120,4 +120,4 @@ const CommentComposer = memo<CommentComposerProps>(
 
 CommentComposer.displayName = 'AcceptanceCommentComposer';
 
-export default CommentComposer;
+export { CommentComposer };

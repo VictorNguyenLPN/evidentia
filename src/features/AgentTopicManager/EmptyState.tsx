@@ -42,4 +42,4 @@ const EmptyState = memo<EmptyStateProps>(({ agentId, hasFilters, onClearFilters 
 
 EmptyState.displayName = 'AgentTopicManagerEmptyState';
 
-export default EmptyState;
+export { EmptyState };

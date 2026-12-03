@@ -9,13 +9,13 @@ import { sx } from '@/styles/sx';
 
 import { revealStyles } from '../../../ChatItem/revealStyles';
 import { type MessageActionsConfig } from '../../../types';
-import ActionRowSpacer from '../../components/ActionRowSpacer';
+import { ActionRowSpacer } from '../../components/ActionRowSpacer';
 import {
   MessageActionBar,
   type MessageActionContext,
   type MessageActionSlot,
 } from '../../components/MessageActionBar';
-import MessageBranch from '../../components/MessageBranch';
+import { MessageBranch } from '../../components/MessageBranch';
 import { shouldShowUserActions } from './visibility';
 
 const DEFAULT_BAR: MessageActionSlot[] = ['regenerate', 'edit', 'copy'];
@@ -96,4 +96,4 @@ const Actions = memo<ActionsProps>(({ id, data, disableEditing }) => {
 
 Actions.displayName = 'UserActions';
 
-export default Actions;
+export { Actions };

@@ -3,8 +3,8 @@
 import { memo, useCallback } from 'react';
 
 import type { PlatformCredentialBodyProps } from '../types';
-import ConnectedInfo from './ConnectedInfo';
-import QrCodeAuth from './QrCodeAuth';
+import { WechatConnectedInfo as ConnectedInfo } from './ConnectedInfo';
+import { QrCodeAuth } from './QrCodeAuth';
 
 const CredentialBody = memo<PlatformCredentialBodyProps>(
   ({ currentConfig, disabled, hasConfig, onAuthenticated }) => {
@@ -48,4 +48,4 @@ const CredentialBody = memo<PlatformCredentialBodyProps>(
   },
 );
 
-export default CredentialBody;
+export { CredentialBody };

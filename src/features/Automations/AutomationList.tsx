@@ -13,10 +13,10 @@ import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { LiteTable, type LiteTableColumn } from '@/components/LiteTable';
 import { densityTokens } from '@/styles/density.stylex';
 
-import AutomationStatus from './AutomationStatus';
+import { AutomationStatus } from './AutomationStatus';
 import { LastDeliveryCell, SubscriptionCell, TargetCell, TopicCell } from './Cells';
 import { COLUMN_WIDTH } from './columnWidth';
-import RowActions from './RowActions';
+import { RowActions } from './RowActions';
 import { useAutomationList } from './useAutomationList';
 
 const styles = stylex.create({
@@ -150,4 +150,4 @@ const AutomationList = memo<{ agentId?: string }>(({ agentId }) => {
 
 AutomationList.displayName = 'AutomationList';
 
-export default AutomationList;
+export { AutomationList };

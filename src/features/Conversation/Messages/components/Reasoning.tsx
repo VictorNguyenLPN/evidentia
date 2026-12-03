@@ -2,7 +2,7 @@ import { type MessageContentPart, type ModelReasoning } from '@lobechat/types';
 import { deserializeParts } from '@lobechat/utils';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
-import Thinking from '@/features/Conversation/components/Thinking';
+import { Thinking } from '@/features/Conversation/components/Thinking';
 import { cacheScope } from '@/libs/replica';
 import {
   getCachedReasoningSync,
@@ -163,4 +163,4 @@ const Reasoning = memo<ReasoningProps>(
   },
 );
 
-export default Reasoning;
+export { Reasoning };

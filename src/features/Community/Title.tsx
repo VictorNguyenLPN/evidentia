@@ -93,4 +93,4 @@ const Title = memo<TitleProps>(
   },
 );
 
-export default Title;
+export { Title };

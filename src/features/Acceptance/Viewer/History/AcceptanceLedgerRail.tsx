@@ -8,14 +8,14 @@ import { useTranslation } from 'react-i18next';
 import { useParams, useSearchParams } from 'react-router';
 
 import { AcceptanceDrawer } from '../../AcceptanceDrawer';
-import ReportViewer from '../../Report/ReportViewer';
+import { ReportViewer } from '../../Report/ReportViewer';
 import { resolveRoundParam } from '../../utils';
 import { useAcceptanceScope } from '../AcceptanceScope';
 import { originTopicPanelProps } from '../Conversation/originConversation';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
 import { canViewAcceptanceHistory } from '../visibility';
-import AcceptanceInteractionCost from './AcceptanceInteractionCost';
-import LedgerPanel from './LedgerPanel';
+import { AcceptanceInteractionCost } from './AcceptanceInteractionCost';
+import { LedgerPanel } from './LedgerPanel';
 import { type AcceptanceRound, buildRoundCards } from './roundState';
 import { useAcceptanceRailState } from './useAcceptanceRailState';
 
@@ -182,4 +182,4 @@ const AcceptanceLedgerRail = () => {
   );
 };
 
-export default AcceptanceLedgerRail;
+export { AcceptanceLedgerRail };

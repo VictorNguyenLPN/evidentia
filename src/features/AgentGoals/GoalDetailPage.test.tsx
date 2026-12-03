@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { WorkspaceSidePanelProvider } from '@/features/RightPanel/WorkspaceSidePanel';
 
-import GoalDetailPage from './GoalDetailPage';
+import { GoalDetailPage } from './GoalDetailPage';
 
 const mocks = vi.hoisted(() => ({
   canEdit: true,
@@ -105,7 +105,7 @@ vi.mock('@/features/RightPanel', () => ({
 // The toggle itself is store-backed (agent display meta); its own contract is
 // that a press reaches `onToggle`, so the page tests drive the press, not the avatar.
 vi.mock('./GoalSupervisorToggle', () => ({
-  default: ({ label, onToggle }: { label: string; onToggle: () => void }) => (
+  GoalSupervisorToggle: ({ label, onToggle }: { label: string; onToggle: () => void }) => (
     <button data-testid="goal-supervisor-toggle" onClick={onToggle}>
       {label}
     </button>
@@ -128,7 +128,7 @@ vi.mock('@/features/NavHeader', () => ({
     </div>
   ),
 }));
-vi.mock('@/features/AgentBreadcrumb', () => ({ default: () => null }));
+vi.mock('@/features/AgentBreadcrumb', () => ({ AgentBreadcrumb: () => null }));
 vi.mock('@/features/AgentBreadcrumb/useAgentRoutePath', () => ({
   useAgentRoutePath: () => () => '/',
 }));
@@ -136,7 +136,7 @@ vi.mock('@/features/WideScreenContainer', () => ({
   default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 vi.mock('./GoalChat', () => ({
-  default: ({
+  GoalChat: ({
     agentId,
     initialMessage,
     initialTopicId,
@@ -153,15 +153,19 @@ vi.mock('./GoalChat', () => ({
     />
   ),
 }));
-vi.mock('./GoalDetailActions', () => ({ default: () => null }));
-vi.mock('./GoalDetailTitle', () => ({ default: () => null }));
-vi.mock('./GoalHeaderMetrics', () => ({ default: () => null }));
-vi.mock('./GoalRequirement', () => ({ default: () => <div data-testid="goal-requirement" /> }));
-vi.mock('./NorthStarMetrics', () => ({ default: () => <div data-testid="goal-north-star" /> }));
+vi.mock('./GoalDetailActions', () => ({ GoalDetailActions: () => null }));
+vi.mock('./GoalDetailTitle', () => ({ GoalDetailTitle: () => null }));
+vi.mock('./GoalHeaderMetrics', () => ({ GoalHeaderMetrics: () => null }));
+vi.mock('./GoalRequirement', () => ({
+  GoalRequirement: () => <div data-testid="goal-requirement" />,
+}));
+vi.mock('./NorthStarMetrics', () => ({
+  NorthStarMetrics: () => <div data-testid="goal-north-star" />,
+}));
 // The result page's composer lives inside ProcessControl; the page owns where
 // its message goes, so the stub only exposes the hand-off.
 vi.mock('./ProcessControl', () => ({
-  default: ({ onFollowUp }: { onFollowUp?: (message: string) => void }) =>
+  ProcessControl: ({ onFollowUp }: { onFollowUp?: (message: string) => void }) =>
     onFollowUp ? (
       <button data-testid="goal-follow-up" onClick={() => onFollowUp('what next?')}>
         follow up

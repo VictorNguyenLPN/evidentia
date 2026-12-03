@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router';
 
 import { MobileContentLayout } from '@/components/server/MobileNavLayout';
 import { useCategory } from '@/features/AgentSetting/AgentCategory/useCategory';
-import AgentSettings from '@/features/AgentSetting/AgentSettings';
+import { AgentSettings } from '@/features/AgentSetting/AgentSettings';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import Footer from '@/features/Setting/Footer';
 import { usePermission } from '@/hooks/usePermission';

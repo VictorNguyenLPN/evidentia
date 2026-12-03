@@ -3,7 +3,7 @@
 import { memo } from 'react';
 
 import { useCanonicalTaskSlug } from '../shared/useCanonicalTaskSlug';
-import TaskDetailPage from './TaskDetailPage';
+import { TaskDetailPage } from './TaskDetailPage';
 
 interface RoutedTaskDetailPageProps {
   taskId: string;
@@ -23,4 +23,4 @@ const RoutedTaskDetailPage = memo<RoutedTaskDetailPageProps>(({ taskId }) => {
 
 RoutedTaskDetailPage.displayName = 'RoutedTaskDetailPage';
 
-export default RoutedTaskDetailPage;
+export { RoutedTaskDetailPage };

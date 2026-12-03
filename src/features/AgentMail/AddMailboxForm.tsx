@@ -64,4 +64,4 @@ const AddMailboxForm = ({ agentId, channel, onAdded, onChanged }: AddMailboxForm
   );
 };
 
-export default AddMailboxForm;
+export { AddMailboxForm };

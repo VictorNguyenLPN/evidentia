@@ -46,7 +46,7 @@ import { userProfileSelectors } from '@/store/user/selectors';
 import { getWorkspaceMemberName } from '@/utils/workspaceMemberName';
 
 import { PRIORITY_META } from '../../features/TaskPriorityTag';
-import TaskStatusIcon from '../../features/TaskStatusIcon';
+import { TaskStatusIcon } from '../../features/TaskStatusIcon';
 import { UnassignedAssigneeIcon } from '../../features/UnassignedAssigneeIcon';
 import { hasWorkspaceMemberDirectory } from '../../shared/memberAssigneeMode';
 import { toAgentFilterOption } from './agentFilterOption';

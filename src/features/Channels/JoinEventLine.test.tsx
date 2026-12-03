@@ -20,7 +20,7 @@ vi.mock('@/store/user/selectors', () => ({
 }));
 vi.mock('./MemberAvatar', () => ({ MemberAvatar: () => null }));
 vi.mock('@/features/AgentProfileCard/AgentProfilePopup', () => ({
-  default: ({
+  AgentProfilePopup: ({
     agent,
     agentId,
     children,

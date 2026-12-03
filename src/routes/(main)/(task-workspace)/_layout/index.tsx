@@ -1,1 +1,1 @@
-export { default } from '@/features/AgentTasks/TaskWorkspaceLayout';
+export { TaskWorkspaceLayout as default } from '@/features/AgentTasks/TaskWorkspaceLayout';

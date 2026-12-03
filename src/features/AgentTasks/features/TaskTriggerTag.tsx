@@ -105,4 +105,4 @@ const TaskTriggerTag = memo<TaskTriggerTagProps>(
   },
 );
 
-export default TaskTriggerTag;
+export { TaskTriggerTag };

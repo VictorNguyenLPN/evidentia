@@ -6,7 +6,7 @@ import { createElement, type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ActionBarContext } from './context';
-import ActionToolbar from './index';
+import { ActionToolbar } from './index';
 
 vi.mock('../ActionBar/config', async () => {
   const { useActionBarContext } = await import('./context');

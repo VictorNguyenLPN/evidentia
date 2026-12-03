@@ -31,7 +31,7 @@ import {
   Provider,
   useConversationStore,
 } from '../store';
-import SelectCircle from './SelectCircle';
+import { SelectCircle } from './SelectCircle';
 import { useForwardMessages } from './useForwardMessages';
 import { useForwardTargets } from './useForwardTargets';
 

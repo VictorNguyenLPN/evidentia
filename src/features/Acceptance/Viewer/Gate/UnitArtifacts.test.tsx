@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import UnitArtifacts from './UnitArtifacts';
+import { UnitArtifacts } from './UnitArtifacts';
 
 /**
  * Regression: the panel opened outputs through the Work gallery's opener,

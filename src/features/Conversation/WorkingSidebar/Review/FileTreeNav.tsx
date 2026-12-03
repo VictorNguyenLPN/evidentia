@@ -106,4 +106,4 @@ const FileTreeNav = memo<FileTreeNavProps>(
 
 FileTreeNav.displayName = 'AgentWorkingSidebarReviewFileTreeNav';
 
-export default FileTreeNav;
+export { FileTreeNav };

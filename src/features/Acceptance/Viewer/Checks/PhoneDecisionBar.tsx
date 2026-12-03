@@ -104,4 +104,4 @@ const PhoneDecisionBar = memo<PhoneDecisionBarProps>(
 
 PhoneDecisionBar.displayName = 'AcceptancePhoneDecisionBar';
 
-export default PhoneDecisionBar;
+export { PhoneDecisionBar };

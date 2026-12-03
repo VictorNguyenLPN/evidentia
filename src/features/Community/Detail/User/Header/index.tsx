@@ -18,9 +18,9 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useUserDetailContext } from '../DetailProvider';
-import FollowButton from '../FollowButton';
-import FollowStats from '../FollowStats';
-import Banner from './Banner';
+import { FollowButton } from '../FollowButton';
+import { FollowStats } from '../FollowStats';
+import { Banner } from './Banner';
 
 const UserHeader = memo(() => {
   const { t } = useTranslation('discover');
@@ -130,4 +130,4 @@ const UserHeader = memo(() => {
   );
 });
 
-export default UserHeader;
+export { UserHeader };

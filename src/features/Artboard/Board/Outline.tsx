@@ -298,4 +298,4 @@ const Outline = () => {
     </nav>
   );
 };
-export default Outline;
+export { Outline };

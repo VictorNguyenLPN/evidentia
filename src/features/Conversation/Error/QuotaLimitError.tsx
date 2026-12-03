@@ -3,7 +3,7 @@ import { AlertTriangle, RotateCw } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BaseErrorForm from '@/features/Conversation/Error/BaseErrorForm';
+import { BaseErrorForm } from '@/features/Conversation/Error/BaseErrorForm';
 
 import { useRetryParentMessage } from './useRetryParentMessage';
 
@@ -41,4 +41,4 @@ const QuotaLimitError = memo<QuotaLimitErrorProps>(({ id, onRetry }) => {
   );
 });
 
-export default QuotaLimitError;
+export { QuotaLimitError };

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { gitService } from '@/services/git';
 
-import GitStatus from './GitStatus';
+import { GitStatus } from './GitStatus';
 
 const globalStoreMock = vi.hoisted(() => ({
   openWorkingSidebar: vi.fn(),
@@ -33,7 +33,7 @@ const gitHookMocks = vi.hoisted(() => ({
 }));
 
 vi.mock('./BranchSwitcher', () => ({
-  default: ({ children }: { children: ReactNode }) => (
+  BranchSwitcher: ({ children }: { children: ReactNode }) => (
     <span data-testid="branch-switcher">{children}</span>
   ),
 }));
@@ -47,13 +47,13 @@ vi.mock('./DraftGit/WorktreeToggle', () => ({
 }));
 
 vi.mock('./TopicPullRequestChip', () => ({
-  default: ({ topicId }: { topicId: string }) => (
+  TopicPullRequestChip: ({ topicId }: { topicId: string }) => (
     <span data-testid="topic-pull-request-chip">{topicId}</span>
   ),
 }));
 
 vi.mock('./StaleGitSnapshot', () => ({
-  default: ({ git }: { git: { branch?: string } }) => (
+  StaleGitSnapshot: ({ git }: { git: { branch?: string } }) => (
     <span data-branch={git.branch} data-testid="stale-git-snapshot" />
   ),
 }));

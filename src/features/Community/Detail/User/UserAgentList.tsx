@@ -4,11 +4,11 @@ import { Flexbox, Grid, Pagination, SearchBar, Tag, Text } from '@lobehub/ui';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AssistantEmpty from '@/features/Community/AssistantEmpty';
+import { AssistantEmpty } from '@/features/Community/AssistantEmpty';
 
 import { useUserDetailContext } from './DetailProvider';
-import StatusFilter, { type StatusFilterValue } from './StatusFilter';
-import UserAgentCard from './UserAgentCard';
+import { StatusFilter, type StatusFilterValue } from './StatusFilter';
+import { UserAgentCard } from './UserAgentCard';
 
 interface UserAgentListProps {
   pageSize?: number;
@@ -128,4 +128,4 @@ const UserAgentList = memo<UserAgentListProps>(({ rows = 4, pageSize = 8 }) => {
   );
 });
 
-export default UserAgentList;
+export { UserAgentList };

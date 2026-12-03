@@ -69,4 +69,4 @@ const AddTaskContent = memo<AddTaskContentProps>(({ onAdd }) => {
 
 AddTaskContent.displayName = 'AddGoalTaskContent';
 
-export default AddTaskContent;
+export { AddTaskContent };

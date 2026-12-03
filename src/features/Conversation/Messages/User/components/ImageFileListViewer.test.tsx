@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { rememberLocalImagePreview } from '@/utils/localImagePreview';
 
-import ImageFileListViewer from './ImageFileListViewer';
+import { ImageFileListViewer } from './ImageFileListViewer';
 
 const srcs = (container: HTMLElement) =>
   [...container.querySelectorAll('img')].map((img) => img.getAttribute('src'));

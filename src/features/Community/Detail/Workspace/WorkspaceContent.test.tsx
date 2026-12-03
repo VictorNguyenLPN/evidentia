@@ -3,22 +3,22 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { type WorkspaceDetailContextConfig, WorkspaceDetailProvider } from './DetailProvider';
-import WorkspaceContent from './WorkspaceContent';
+import { WorkspaceContent } from './WorkspaceContent';
 
 vi.mock('@/features/Community/Detail/User/useUserDetail', () => ({
   useUserDetail: () => ({ handleStatusChange: vi.fn() }),
 }));
 
 vi.mock('./WorkspaceAgentList', () => ({
-  default: () => <div>Created Agents</div>,
+  WorkspaceAgentList: () => <div>Created Agents</div>,
 }));
 
 vi.mock('./WorkspaceGroupList', () => ({
-  default: () => <div>Agent Groups</div>,
+  WorkspaceGroupList: () => <div>Agent Groups</div>,
 }));
 
 vi.mock('./WorkspacePluginList', () => ({
-  default: () => <div>MCP</div>,
+  WorkspacePluginList: () => <div>MCP</div>,
 }));
 
 const createConfig = (

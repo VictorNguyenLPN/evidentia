@@ -192,4 +192,4 @@ const KeyValueEditor = memo<KeyValueEditorProps>(({ initialValue = {}, onFinish,
   );
 });
 
-export default KeyValueEditor;
+export { KeyValueEditor };

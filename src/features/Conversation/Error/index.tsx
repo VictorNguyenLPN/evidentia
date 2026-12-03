@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 import useBusinessErrorAlertConfig from '@/business/client/hooks/useBusinessErrorAlertConfig';
 import useBusinessErrorContent from '@/business/client/hooks/useBusinessErrorContent';
 import useRenderBusinessChatErrorMessageExtra from '@/business/client/hooks/useRenderBusinessChatErrorMessageExtra';
-import ErrorContent from '@/features/Conversation/ChatItem/components/ErrorContent';
+import { ErrorContent } from '@/features/Conversation/ChatItem/components/ErrorContent';
 import { useConversationResourceAccess } from '@/features/Conversation/hooks/useConversationResourceAccess';
 import { createTopicForwardModal } from '@/features/Conversation/MessageForward/TopicForwardModal';
 import {
@@ -41,12 +41,12 @@ import { topicSelectors } from '@/store/chat/selectors';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { getRuntimeErrorMessage } from '@/utils/locale/runtimeErrorMessage';
 
-import ChatInvalidAPIKey from './ChatInvalidApiKey';
+import { ChatInvalidAPIKey } from './ChatInvalidApiKey';
 import { readClientLlmWait } from './clientLlmWait';
 import { type DedicatedErrorCardType, isDedicatedErrorCardType } from './dedicatedErrorCards';
 import { isHeterogeneousAgentStatusGuideError } from './heterogeneous';
 import { useHeterogeneousAutoRetry } from './useHeterogeneousAutoRetry';
-import WorkingDirectoryStatusGuide from './WorkingDirectoryStatusGuide';
+import { WorkingDirectoryStatusGuide } from './WorkingDirectoryStatusGuide';
 
 // Re-export so existing barrel consumers (ContentBlock, message action bar) can
 // keep importing the guard from '@/features/Conversation/Error'.
@@ -126,33 +126,58 @@ const loading = () => (
   </Block>
 );
 
-const ExceededContextWindowError = dynamic(() => import('./ExceededContextWindowError'), {
-  loading,
-  ssr: false,
-});
+const ExceededContextWindowError = dynamic(
+  () =>
+    import('./ExceededContextWindowError').then((m) => ({ default: m.ExceededContextWindowError })),
+  {
+    loading,
+    ssr: false,
+  },
+);
 
-const OllamaBizError = dynamic(() => import('./OllamaBizError'), { loading, ssr: false });
+const OllamaBizError = dynamic(
+  () => import('./OllamaBizError').then((m) => ({ default: m.OllamaBizError })),
+  { loading, ssr: false },
+);
 
-const OllamaSetupGuide = dynamic(() => import('./OllamaSetupGuide'), {
-  loading,
-  ssr: false,
-});
+const OllamaSetupGuide = dynamic(
+  () => import('./OllamaSetupGuide').then((m) => ({ default: m.SetupGuide })),
+  {
+    loading,
+    ssr: false,
+  },
+);
 
-const PlanLimitCard = dynamic(() => import('./PlanLimitCard'), { loading, ssr: false });
+const PlanLimitCard = dynamic(
+  () => import('./PlanLimitCard').then((m) => ({ default: m.PlanLimitCard })),
+  { loading, ssr: false },
+);
 
-const DeprecatedModelError = dynamic(() => import('./DeprecatedModelError'), {
-  loading,
-  ssr: false,
-});
+const DeprecatedModelError = dynamic(
+  () => import('./DeprecatedModelError').then((m) => ({ default: m.DeprecatedModelError })),
+  {
+    loading,
+    ssr: false,
+  },
+);
 
-const QuotaLimitError = dynamic(() => import('./QuotaLimitError'), { loading, ssr: false });
+const QuotaLimitError = dynamic(
+  () => import('./QuotaLimitError').then((m) => ({ default: m.QuotaLimitError })),
+  { loading, ssr: false },
+);
 
-const TraceIdError = dynamic(() => import('./TraceIdError'), { loading, ssr: false });
+const TraceIdError = dynamic(
+  () => import('./TraceIdError').then((m) => ({ default: m.TraceIdError })),
+  { loading, ssr: false },
+);
 
-const ClientLlmWaitingCard = dynamic(() => import('./ClientLlmWaitingCard'), {
-  loading,
-  ssr: false,
-});
+const ClientLlmWaitingCard = dynamic(
+  () => import('./ClientLlmWaitingCard').then((m) => ({ default: m.ClientLlmWaitingCard })),
+  {
+    loading,
+    ssr: false,
+  },
+);
 
 // `UnknownChatFetchError` is excluded: its localized copy is a generic
 // "unknown error" message, so the trace-id report UI is strictly more useful.
@@ -681,4 +706,4 @@ const ErrorMessageExtra = memo<ErrorExtraProps>(
   },
 );
 
-export default ErrorMessageExtra;
+export { ErrorMessageExtra };

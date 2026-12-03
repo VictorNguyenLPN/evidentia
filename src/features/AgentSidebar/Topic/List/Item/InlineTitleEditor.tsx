@@ -100,4 +100,4 @@ const InlineTitleEditor = memo<InlineTitleEditorProps>(
 
 InlineTitleEditor.displayName = 'InlineTitleEditor';
 
-export default InlineTitleEditor;
+export { InlineTitleEditor };

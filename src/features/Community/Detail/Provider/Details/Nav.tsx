@@ -117,4 +117,4 @@ const Nav = memo<NavProps>(({ mobile, setActiveTab, activeTab = ProviderNavKey.O
   );
 });
 
-export default Nav;
+export { Nav };

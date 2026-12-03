@@ -51,7 +51,7 @@ import { sx } from '@/styles/sx';
 import { useAcceptanceList, useAcceptanceListInfinite } from '../hooks';
 import { acceptanceHomePath, useAcceptanceRouteBase } from '../Viewer/routes';
 import type { AcceptanceStatusAction } from '../Viewer/statusActions';
-import AcceptanceBatchBar from './AcceptanceBatchBar';
+import { AcceptanceBatchBar } from './AcceptanceBatchBar';
 import { openAcceptanceDeleteConfirm } from './AcceptanceDeleteConfirm';
 import {
   acceptanceListEmptyVariant,
@@ -66,8 +66,8 @@ import {
   normalizeAcceptanceListFilter,
   resetAcceptanceListFacets,
 } from './acceptanceListFilter';
-import AcceptanceRow from './AcceptanceRow';
-import AcceptanceScopeSwitcher from './AcceptanceScopeSwitcher';
+import { AcceptanceRow } from './AcceptanceRow';
+import { AcceptanceScopeSwitcher } from './AcceptanceScopeSwitcher';
 import {
   acceptanceBatchTargets,
   acceptanceProjectTargets,
@@ -962,4 +962,4 @@ const AcceptanceListPanel = memo<AcceptanceListPanelProps>(
 
 AcceptanceListPanel.displayName = 'AcceptanceListPanel';
 
-export default AcceptanceListPanel;
+export { AcceptanceListPanel };

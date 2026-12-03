@@ -32,4 +32,4 @@ const McpEmpty = memo<McpEmptyProps>(({ search, ...rest }) => {
 
 McpEmpty.displayName = 'McpEmpty';
 
-export default McpEmpty;
+export { McpEmpty };

@@ -11,7 +11,7 @@ import { useChatStore } from '@/store/chat';
 import { threadSelectors } from '@/store/chat/selectors';
 
 import { getThreadListHeadingKey } from './heading';
-import ThreadList from './index';
+import { ThreadList } from './index';
 
 /**
  * Right working-panel presentation of a topic's thread list: a section heading
@@ -42,4 +42,4 @@ const ThreadListSection = memo(
 
 ThreadListSection.displayName = 'ThreadListSection';
 
-export default ThreadListSection;
+export { ThreadListSection };

@@ -68,7 +68,7 @@ import { type GroupItemComponentProps } from '../GroupedAccordion';
 import { useStartTopicInDirectory } from '../useStartTopicInDirectory';
 import { indicatorStyles, useCollapsedIndicators } from './CollapsedIndicators';
 import { deviceCategoryKey, deviceDisplayName } from './deviceIdentity';
-import ProjectTopicList from './ProjectTopicList';
+import { ProjectTopicList } from './ProjectTopicList';
 
 const PROJECT_GROUP_PREFIX = 'project:';
 const PROJECT_ID_GROUP_PREFIX = 'project-id:';
@@ -507,4 +507,4 @@ const GroupItem = memo<GroupItemComponentProps>(({ group, expanded }) => {
 
 GroupItem.displayName = 'TopicByProjectGroupItem';
 
-export default GroupItem;
+export { GroupItem };

@@ -6,10 +6,10 @@ import urlJoin from 'url-join';
 
 import { ModelIcon } from '@/components/LobeIcons';
 import { OFFICIAL_URL } from '@/const/url';
-import ShareButton from '@/features/Community/Detail/ShareButton';
+import { ShareButton } from '@/features/Community/Detail/ShareButton';
 
 import { useDetailContext } from '../../DetailProvider';
-import ChatWithModel from './ChatWithModel';
+import { ChatWithModel } from './ChatWithModel';
 
 const ActionButton = memo(() => {
   const { description, providers, displayName, identifier } = useDetailContext();
@@ -29,4 +29,4 @@ const ActionButton = memo(() => {
   );
 });
 
-export default ActionButton;
+export { ActionButton };

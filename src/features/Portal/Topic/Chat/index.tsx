@@ -4,7 +4,7 @@ import { cssVar, Flexbox } from '@lobehub/ui';
 import { memo, Suspense, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import HeterogeneousChatInput from '@/features/AgentChat/Conversation/HeterogeneousChatInput';
+import { HeterogeneousChatInput } from '@/features/AgentChat/Conversation/HeterogeneousChatInput';
 import {
   TopicMigrationPlaceholder,
   useTopicMigrationPending,
@@ -16,7 +16,7 @@ import {
   type ConversationHooks,
   ConversationProvider,
 } from '@/features/Conversation';
-import SkeletonList from '@/features/Conversation/components/SkeletonList';
+import { ConversationListSkeleton as SkeletonList } from '@/features/Conversation/components/SkeletonList';
 import { useChatFollowUp } from '@/features/Conversation/hooks/useChatFollowUp';
 import { useGatewayReconnect } from '@/hooks/useGatewayReconnect';
 import { useOperationState } from '@/hooks/useOperationState';

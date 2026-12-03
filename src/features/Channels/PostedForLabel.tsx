@@ -29,4 +29,4 @@ const PostedForLabel = memo<{ postedFor: ChannelMessagePostedFor }>(({ postedFor
 
 PostedForLabel.displayName = 'PostedForLabel';
 
-export default PostedForLabel;
+export { PostedForLabel };

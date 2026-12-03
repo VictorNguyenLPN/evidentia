@@ -68,4 +68,4 @@ const AcceptanceOriginTopic = () => {
   );
 };
 
-export default AcceptanceOriginTopic;
+export { AcceptanceOriginTopic };

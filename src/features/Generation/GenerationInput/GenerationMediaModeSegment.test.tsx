@@ -63,11 +63,11 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
 }));
 
 vi.mock('@/features/ChatInput/ActionBar/components/ActionDropdown', () => ({
-  default: ({ children }: { children: ReactNode }) => <>{children}</>,
+  ActionDropdown: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
 
 vi.mock('@/features/ChatInput/ActionBar/components/ActionPopover', () => ({
-  default: ({ children, content }: { children: ReactNode; content?: ReactNode }) => (
+  ActionPopover: ({ children, content }: { children: ReactNode; content?: ReactNode }) => (
     <div>
       {children}
       {content}

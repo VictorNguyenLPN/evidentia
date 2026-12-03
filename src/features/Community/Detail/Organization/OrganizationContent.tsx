@@ -7,10 +7,10 @@ import {
   type WorkspaceDetailContextConfig,
   WorkspaceDetailProvider,
 } from '@/features/Community/Detail/Workspace/DetailProvider';
-import WorkspaceAgentList from '@/features/Community/Detail/Workspace/WorkspaceAgentList';
-import WorkspaceGroupList from '@/features/Community/Detail/Workspace/WorkspaceGroupList';
-import WorkspacePluginList from '@/features/Community/Detail/Workspace/WorkspacePluginList';
-import WorkspaceSkillList from '@/features/Community/Detail/Workspace/WorkspaceSkillList';
+import { WorkspaceAgentList } from '@/features/Community/Detail/Workspace/WorkspaceAgentList';
+import { WorkspaceGroupList } from '@/features/Community/Detail/Workspace/WorkspaceGroupList';
+import { WorkspacePluginList } from '@/features/Community/Detail/Workspace/WorkspacePluginList';
+import { WorkspaceSkillList } from '@/features/Community/Detail/Workspace/WorkspaceSkillList';
 
 import { useOrganizationDetailContext } from './DetailProvider';
 
@@ -55,4 +55,4 @@ const OrganizationContent = memo(() => {
   );
 });
 
-export default OrganizationContent;
+export { OrganizationContent };

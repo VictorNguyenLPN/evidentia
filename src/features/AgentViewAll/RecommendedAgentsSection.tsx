@@ -213,4 +213,4 @@ const RecommendedAgentsSection = memo<RecommendedAgentsSectionProps>(
 
 RecommendedAgentsSection.displayName = 'RecommendedAgentsSection';
 
-export default RecommendedAgentsSection;
+export { RecommendedAgentsSection };

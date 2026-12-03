@@ -8,7 +8,7 @@ import { createRoot } from 'react-dom/client';
 
 import { ArticleSkeleton } from '@/components/Skeleton';
 import { ConversationListSkeleton } from '@/components/Skeleton/Conversation/List';
-import TaskItemSkeleton from '@/features/AgentTasks/AgentTaskList/TaskItemSkeleton';
+import { TaskItemSkeleton } from '@/features/AgentTasks/AgentTaskList/TaskItemSkeleton';
 import { BriefCardSkeleton } from '@/features/DailyBrief/BriefCardSkeleton';
 import MemoryDetailLoading from '@/features/Memory/DetailLoading';
 import MemoryLoading from '@/features/Memory/Loading';

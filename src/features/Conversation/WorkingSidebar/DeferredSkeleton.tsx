@@ -55,4 +55,4 @@ const DeferredSkeleton = () => {
   );
 };
 
-export default DeferredSkeleton;
+export { DeferredSkeleton };

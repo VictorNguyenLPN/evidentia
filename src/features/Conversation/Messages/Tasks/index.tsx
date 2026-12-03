@@ -7,12 +7,12 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ChatItem } from '@/features/Conversation/ChatItem';
-import TaskAvatar from '@/features/Conversation/Messages/Tasks/shared/TaskAvatar';
+import { TaskAvatar } from '@/features/Conversation/Messages/Tasks/shared/TaskAvatar';
 
 import { useAgentMeta } from '../../hooks';
 import { dataSelectors, useConversationStore } from '../../store';
 import { AssistantActionsBar } from '../Task/Actions';
-import TaskItem from './TaskItem';
+import { TaskItem } from './TaskItem';
 
 interface TasksMessageProps {
   id: string;
@@ -59,4 +59,4 @@ const TasksMessage = memo<TasksMessageProps>(({ id }) => {
 
 TasksMessage.displayName = 'TasksMessage';
 
-export default TasksMessage;
+export { TasksMessage };

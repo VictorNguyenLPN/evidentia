@@ -30,4 +30,4 @@ const FinalDocument = ({ documentId }: { documentId: string }) => {
   );
 };
 
-export default FinalDocument;
+export { FinalDocument };

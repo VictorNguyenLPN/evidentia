@@ -17,14 +17,14 @@ import { useVerifyStore } from '@/store/verify';
 
 import { useAcceptanceScope } from '../AcceptanceScope';
 import { hasVisualEvidence } from '../Evidence/evidence';
-import AcceptanceInteractionCost from '../History/AcceptanceInteractionCost';
+import { AcceptanceInteractionCost } from '../History/AcceptanceInteractionCost';
 import { RunsPanelContext } from '../History/runsPanel';
 import { acceptanceCheckPath, useAcceptanceRouteBase } from '../routes';
 import { checksForTurn } from '../turnChecks';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
 import { useAcceptanceTurn } from '../useAcceptanceTurn';
 import { canReviewAcceptance, canViewAcceptanceHistory } from '../visibility';
-import CheckList from './CheckList';
+import { CheckList } from './CheckList';
 import {
   type CheckFilter,
   checkFilterState,
@@ -423,4 +423,4 @@ const AcceptanceCheckInventory = ({
   );
 };
 
-export default AcceptanceCheckInventory;
+export { AcceptanceCheckInventory };

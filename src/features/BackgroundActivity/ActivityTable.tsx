@@ -29,7 +29,7 @@ import {
   refreshActivities,
   useActivities,
 } from './state';
-import StopButton from './StopButton';
+import { StopButton } from './StopButton';
 
 export const topicName = (id?: string) => {
   if (!id) return undefined;
@@ -247,7 +247,7 @@ function ActivityRows({ activity, selected }: { activity: Activity; selected: bo
   );
 }
 
-export default function ActivityTable() {
+export function ActivityTable() {
   const { t } = useTranslation('chat');
   const state = useActivities();
   if (!state.loaded)

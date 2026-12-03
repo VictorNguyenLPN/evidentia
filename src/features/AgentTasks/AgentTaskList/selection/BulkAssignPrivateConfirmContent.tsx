@@ -41,4 +41,4 @@ const BulkAssignPrivateConfirmContent = memo<BulkAssignPrivateConfirmContentProp
 
 BulkAssignPrivateConfirmContent.displayName = 'BulkAssignPrivateConfirmContent';
 
-export default BulkAssignPrivateConfirmContent;
+export { BulkAssignPrivateConfirmContent };

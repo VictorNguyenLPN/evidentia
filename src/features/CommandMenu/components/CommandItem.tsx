@@ -81,4 +81,4 @@ const CommandItem = memo<CommandItemProps>((props) => {
 
 CommandItem.displayName = 'CommandItem';
 
-export default CommandItem;
+export { CommandItem };

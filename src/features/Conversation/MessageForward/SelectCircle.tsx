@@ -45,4 +45,4 @@ const SelectCircle = memo<SelectCircleProps>(({ checked, className }) => (
 
 SelectCircle.displayName = 'SelectCircle';
 
-export default SelectCircle;
+export { SelectCircle };

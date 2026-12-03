@@ -6,8 +6,8 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineError from './InlineError';
-import SectionHeader from './SectionHeader';
+import { InlineError } from './InlineError';
+import { SectionHeader } from './SectionHeader';
 import { identityStyles } from './style';
 import { useAgentInbox, useAgentInboxUnreadCount } from './useAgentIdentity';
 import { useInboxActions } from './useIdentityActions';
@@ -174,4 +174,4 @@ const InboxSection = memo<InboxSectionProps>(({ accountId, agentId, onOpen, sele
 
 InboxSection.displayName = 'AgentInboxSection';
 
-export default InboxSection;
+export { InboxSection };

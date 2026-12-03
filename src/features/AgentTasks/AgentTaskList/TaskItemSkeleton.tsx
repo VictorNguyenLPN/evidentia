@@ -55,4 +55,4 @@ const TaskItemSkeleton = memo<TaskItemSkeletonProps>(({ variant = 'default' }) =
 
 TaskItemSkeleton.displayName = 'TaskItemSkeleton';
 
-export default TaskItemSkeleton;
+export { TaskItemSkeleton };

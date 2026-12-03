@@ -7,7 +7,7 @@ import { FileParsingStatus } from '@/components/FileParsingStatus';
 import { type FileParsingTask } from '@/types/asyncTask';
 import { type FileUploadState, type FileUploadStatus } from '@/types/files';
 
-import UploadStatus from './UploadStatus';
+import { UploadStatus } from './UploadStatus';
 
 const styles = stylex.create({
   status: { paddingInline: '0', backgroundColor: 'transparent', backgroundImage: 'none' },
@@ -44,4 +44,4 @@ const UploadDetail = memo<UploadDetailProps>(({ error, uploadState, status, size
   );
 });
 
-export default UploadDetail;
+export { UploadDetail };

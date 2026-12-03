@@ -42,4 +42,4 @@ const BuiltinConsent = memo<BuiltinConsentProps>(({ uid }) => {
 
 BuiltinConsent.displayName = 'BuiltinConsent';
 
-export default BuiltinConsent;
+export { BuiltinConsent };

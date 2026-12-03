@@ -117,4 +117,4 @@ const Header = memo<HeaderProps>(
 
 Header.displayName = 'AgentDocumentPageHeader';
 
-export default Header;
+export { Header };

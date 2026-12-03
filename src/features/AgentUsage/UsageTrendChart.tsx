@@ -121,4 +121,4 @@ const UsageTrendChart = memo<UsageTrendChartProps>(({ buckets, isLoading }) => {
   );
 });
 
-export default UsageTrendChart;
+export { UsageTrendChart };

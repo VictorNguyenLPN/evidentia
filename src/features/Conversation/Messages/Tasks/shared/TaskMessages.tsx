@@ -12,11 +12,11 @@ import { useAutoScroll } from '@/hooks/useAutoScroll';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
-import ContentBlock from '../../AssistantGroup/components/ContentBlock';
-import ContentBlocksScroll from '../../AssistantGroup/components/ContentBlocksScroll';
+import { ContentBlock } from '../../AssistantGroup/components/ContentBlock';
+import { ContentBlocksScroll } from '../../AssistantGroup/components/ContentBlocksScroll';
 import { resolveAssistantGroupFromMessages } from '../../AssistantGroup/utils/resolveAssistantGroupFromMessages';
-import Usage from '../../components/Extras/Usage';
-import AnimatedNumber from '../../components/Extras/Usage/UsageDetail/AnimatedNumber';
+import { Usage } from '../../components/Extras/Usage';
+import { AnimatedNumber } from '../../components/Extras/Usage/UsageDetail/AnimatedNumber';
 import { accumulateUsage, formatDuration, formatElapsedTime } from './utils';
 
 const styles = stylex.create({ instructionContent: { overflow: 'auto', maxHeight: '300px' } });
@@ -371,4 +371,4 @@ const TaskMessages = memo<TaskMessagesProps>(
 
 TaskMessages.displayName = 'TaskMessages';
 
-export default TaskMessages;
+export { TaskMessages };

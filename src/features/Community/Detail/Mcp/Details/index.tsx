@@ -12,9 +12,9 @@ import Score from '@/features/MCPPluginDetail/Score';
 import { useQueryState } from '@/hooks/useQueryParam';
 import { McpNavKey } from '@/types/discover';
 
-import Sidebar from '../Sidebar';
-import Related from './Related';
-import Versions from './Versions';
+import { Sidebar } from '../Sidebar';
+import { Related } from './Related';
+import { Versions } from './Versions';
 
 interface DetailsProps {
   mobile?: boolean;
@@ -61,4 +61,4 @@ const Details = memo<DetailsProps>(({ mobile: isMobile }) => {
   );
 });
 
-export default Details;
+export { Details };

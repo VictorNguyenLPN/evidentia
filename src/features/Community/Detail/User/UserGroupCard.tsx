@@ -319,4 +319,4 @@ const UserGroupCard = memo<UserGroupCardProps>(
   },
 );
 
-export default UserGroupCard;
+export { UserGroupCard };

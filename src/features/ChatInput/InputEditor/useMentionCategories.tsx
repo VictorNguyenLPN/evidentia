@@ -34,7 +34,7 @@ import {
   toMarketAgentItem,
   toMarketSkillItem,
 } from './marketMentionItems';
-import MentionItemIcon from './MentionItemIcon';
+import { MentionItemIcon } from './MentionItemIcon';
 import type { MentionCategory } from './MentionMenu/types';
 import { AGENT_CATEGORY_IDS, mergeIntoCategory, SKILL_PRECEDING_IDS } from './mentionMenuSections';
 

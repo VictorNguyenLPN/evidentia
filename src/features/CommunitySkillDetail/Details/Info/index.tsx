@@ -196,4 +196,4 @@ const Info = memo(() => {
   );
 });
 
-export default Info;
+export { Info };

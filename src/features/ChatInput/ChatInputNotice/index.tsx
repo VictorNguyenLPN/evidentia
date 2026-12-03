@@ -13,4 +13,4 @@ const ChatInputNotice = memo(() => {
 
 ChatInputNotice.displayName = 'ChatInputNotice';
 
-export default ChatInputNotice;
+export { ChatInputNotice };

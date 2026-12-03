@@ -129,4 +129,4 @@ const VersionList = memo<{ workId: string }>(({ workId }) => {
 
 VersionList.displayName = 'VersionList';
 
-export default VersionList;
+export { VersionList };

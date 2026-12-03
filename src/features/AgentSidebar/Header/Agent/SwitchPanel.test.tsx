@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { SwitcherItem } from '@/features/NavPanel/switcher/switcherItems';
 
-import SwitchPanel from './SwitchPanel';
+import { SwitchPanel } from './SwitchPanel';
 
 const captured = vi.hoisted(() => ({ items: [] as SwitcherItem[], kind: '' as string }));
 const rows = vi.hoisted(() => ({

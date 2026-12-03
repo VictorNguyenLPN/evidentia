@@ -139,4 +139,4 @@ const AgentProfileCard = memo<AgentProfileCardProps>(
   },
 );
 
-export default AgentProfileCard;
+export { AgentProfileCard };

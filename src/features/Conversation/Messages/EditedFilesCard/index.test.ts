@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { useChatStore } from '@/store/chat';
 
-import EditedFilesCard, { getEditedFileIconName, getEditedFilesCardMode } from './index';
+import { EditedFilesCard, getEditedFileIconName, getEditedFilesCardMode } from './index';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({

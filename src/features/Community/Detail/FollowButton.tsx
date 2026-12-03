@@ -69,4 +69,4 @@ const FollowButton = memo<FollowButtonProps>(({ userId }) => {
   );
 });
 
-export default FollowButton;
+export { FollowButton };

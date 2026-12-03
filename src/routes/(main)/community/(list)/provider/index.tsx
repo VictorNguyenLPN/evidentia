@@ -5,9 +5,9 @@ import { memo } from 'react';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
-import Pagination from '@/features/Community/List/Pagination';
-import List from '@/features/Community/List/Provider/List';
-import ProviderEmpty from '@/features/Community/ProviderEmpty';
+import { Pagination } from '@/features/Community/List/Pagination';
+import { ProvoderList as List } from '@/features/Community/List/Provider/List';
+import { ProviderEmpty } from '@/features/Community/ProviderEmpty';
 import { useQuery } from '@/hooks/useQuery';
 import { useDiscoverStore } from '@/store/discover';
 import { providerSelectors } from '@/store/discover/selectors';

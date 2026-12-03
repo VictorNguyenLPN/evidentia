@@ -49,4 +49,4 @@ const AgentSkillModalTitle = ({ agentDocumentId, agentId, title }: AgentSkillMod
   );
 };
 
-export default AgentSkillModalTitle;
+export { AgentSkillModalTitle };

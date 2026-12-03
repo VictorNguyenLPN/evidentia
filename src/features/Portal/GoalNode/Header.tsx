@@ -2,7 +2,7 @@
 
 import { memo, useMemo } from 'react';
 
-import PlanHeaderActions from '@/features/AgentGoals/ProcessControl/BatchPlan/PlanHeaderActions';
+import { PlanHeaderActions } from '@/features/AgentGoals/ProcessControl/BatchPlan/PlanHeaderActions';
 import { buildGoalGraphView } from '@/features/AgentGoals/ProcessControl/goalGraphViewModel';
 import { findBatchPlan } from '@/features/AgentGoals/ProcessControl/Graph/batchModel';
 import { useChatStore } from '@/store/chat';

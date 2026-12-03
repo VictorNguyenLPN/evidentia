@@ -35,4 +35,4 @@ const ThirdPartyNotice = memo<ThirdPartyNoticeProps>(({ developerName, policyUri
 
 ThirdPartyNotice.displayName = 'ThirdPartyNotice';
 
-export default ThirdPartyNotice;
+export { ThirdPartyNotice };

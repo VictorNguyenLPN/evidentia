@@ -61,4 +61,4 @@ const CanvasStorageSummary = memo<CanvasStorageSummaryProps>(({ summary }) => {
 
 CanvasStorageSummary.displayName = 'CanvasStorageSummary';
 
-export default CanvasStorageSummary;
+export { CanvasStorageSummary };

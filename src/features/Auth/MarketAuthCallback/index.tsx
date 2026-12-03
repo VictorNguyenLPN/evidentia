@@ -190,4 +190,4 @@ const MarketAuthCallbackPage = () => {
   );
 };
 
-export default MarketAuthCallbackPage;
+export { MarketAuthCallbackPage };

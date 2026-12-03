@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { FormInput, FormPassword } from '@/components/FormInput';
 
-import QrCodeAuth from './QrCodeAuth';
+import { QrCodeAuth } from './QrCodeAuth';
 
 const styles = createStaticStyles(({ css }) => ({
   header: css`
@@ -96,4 +96,4 @@ const WechatConnectedInfo = memo<WechatConnectedInfoProps>(
   },
 );
 
-export default WechatConnectedInfo;
+export { WechatConnectedInfo };

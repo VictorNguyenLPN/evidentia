@@ -15,7 +15,9 @@ vi.mock('@/store/chat', () => ({
 }));
 
 vi.mock('@/features/AgentGoals/ProcessControl/AssigneeProfileAvatar', () => ({
-  default: ({ agentId }: { agentId: string }) => <span data-testid={`assignee-${agentId}`} />,
+  AssigneeProfileAvatar: ({ agentId }: { agentId: string }) => (
+    <span data-testid={`assignee-${agentId}`} />
+  ),
 }));
 
 const baseView: GoalWorkflowView = {

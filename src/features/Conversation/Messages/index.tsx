@@ -17,26 +17,26 @@ import { useUserStore } from '@/store/user';
 import { labPreferSelectors } from '@/store/user/selectors';
 import { sx } from '@/styles/sx';
 
-import History from '../components/History';
+import { History } from '../components/History';
 import { useChatItemContextMenu } from '../hooks/useChatItemContextMenu';
-import MessageSelectionWrapper from '../MessageForward/MessageSelectionWrapper';
+import { MessageSelectionWrapper } from '../MessageForward/MessageSelectionWrapper';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../store';
 import type { SteerContinuation } from '../store/slices/data/steerChains';
-import AgentCouncilMessage from './AgentCouncil';
-import AssistantMessage from './Assistant';
-import AssistantGroupMessage from './AssistantGroup';
+import { AgentCouncilMessage } from './AgentCouncil';
+import { AssistantMessage } from './Assistant';
+import { GroupMessage as AssistantGroupMessage } from './AssistantGroup';
 import type { WorkflowExpandLevelDefault } from './AssistantGroup/components/WorkflowCollapse';
-import PendingRetryTurn from './components/PendingRetryTurn';
-import TextSelectionActionLayer from './components/TextSelectionActionLayer';
-import CompressedGroupMessage from './CompressedGroup';
-import GroupTasksMessage from './GroupTasks';
+import { PendingRetryTurn } from './components/PendingRetryTurn';
+import { TextSelectionActionLayer } from './components/TextSelectionActionLayer';
+import { CompressedGroupMessage } from './CompressedGroup';
+import { GroupTasksMessage } from './GroupTasks';
 import { getMessageContextMenuAction, getMessageInteractionState } from './messageInteraction';
-import TaskMessage from './Task';
-import TaskCallbackMessage from './TaskCallback';
-import TasksMessage from './Tasks';
-import ToolMessage from './Tool';
-import UserMessage from './User';
-import VerifyMessage from './Verify';
+import { TaskMessage } from './Task';
+import { TaskCallbackMessage } from './TaskCallback';
+import { TasksMessage } from './Tasks';
+import { ToolMessage } from './Tool';
+import { UserMessage } from './User';
+import { VerifyMessage } from './Verify';
 
 const styles = stylex.create({
   loading: { opacity: 0.6 },
@@ -317,4 +317,4 @@ const MessageItem = memo<MessageItemProps>(
 
 MessageItem.displayName = 'MessageItem';
 
-export default MessageItem;
+export { MessageItem };

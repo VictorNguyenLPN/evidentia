@@ -37,4 +37,4 @@ const ReactLocalFileTagPlugin: FC = () => {
 
 ReactLocalFileTagPlugin.displayName = 'ReactLocalFileTagPlugin';
 
-export default ReactLocalFileTagPlugin;
+export { ReactLocalFileTagPlugin };

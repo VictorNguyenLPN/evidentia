@@ -12,4 +12,4 @@ const BoardTabLabel = memo<{ artboardId: string }>(({ artboardId }) => {
 
 BoardTabLabel.displayName = 'ArtboardTabLabel';
 
-export default BoardTabLabel;
+export { BoardTabLabel };

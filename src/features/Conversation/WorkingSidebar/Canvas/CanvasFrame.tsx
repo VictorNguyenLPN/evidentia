@@ -175,4 +175,4 @@ const CanvasFrame = (props: CanvasFrameProps) => (
   </SWRConfig>
 );
 
-export default CanvasFrame;
+export { CanvasFrame };

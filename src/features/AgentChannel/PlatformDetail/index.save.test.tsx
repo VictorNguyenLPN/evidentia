@@ -9,7 +9,7 @@ import { schema as discordSchema } from '@/server/services/bot/platforms/discord
 import type { SerializedPlatformDefinition } from '@/server/services/bot/platforms/types';
 
 import agentEn from '../../../../packages/locales/src/default/agent';
-import PlatformDetail, { type CurrentConfig } from './index';
+import { type CurrentConfig, PlatformDetail } from './index';
 
 const mocks = vi.hoisted(() => ({
   connectBot: vi.fn(),

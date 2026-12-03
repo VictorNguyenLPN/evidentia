@@ -27,8 +27,8 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 }));
 
 const { IDENTITY_CHANNELS } = await import('./constants');
-const { default: InboxMessageDetail } = await import('./InboxMessageDetail');
-const { default: InboxSection } = await import('./InboxSection');
+const { InboxMessageDetail } = await import('./InboxMessageDetail');
+const { InboxSection } = await import('./InboxSection');
 const { INBOX_REFRESH_INTERVAL_MS, useAgentAccounts } = await import('./useAgentIdentity');
 
 const fresh = (node: React.ReactNode) =>

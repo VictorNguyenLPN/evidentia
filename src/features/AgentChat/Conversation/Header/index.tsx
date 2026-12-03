@@ -16,11 +16,11 @@ import { agentSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors
 import { useElectronStore } from '@/store/electron';
 import { sidebarRow } from '@/styles/density.stylex';
 
-import HeaderActions from './HeaderActions';
-import ShareButton from './ShareButton';
-import Tags from './Tags';
-import TerminalPanelToggle from './TerminalPanelToggle';
-import WorkingPanelToggle from './WorkingPanelToggle';
+import { HeaderActions } from './HeaderActions';
+import { ShareButtonComponent as ShareButton } from './ShareButton';
+import { TitleTags as Tags } from './Tags';
+import { TerminalPanelToggle } from './TerminalPanelToggle';
+import { WorkingPanelToggle } from './WorkingPanelToggle';
 
 // Below this column width the header is a solid in-flow bar with a bottom
 // border; at or above it, the header floats above the full-bleed message
@@ -210,4 +210,4 @@ const Header = memo(() => {
   );
 });
 
-export default Header;
+export { Header };

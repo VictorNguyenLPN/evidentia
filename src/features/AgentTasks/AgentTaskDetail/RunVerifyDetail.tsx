@@ -118,4 +118,4 @@ const RunVerifyDetail = memo<{
 
 RunVerifyDetail.displayName = 'RunVerifyDetail';
 
-export default RunVerifyDetail;
+export { RunVerifyDetail };

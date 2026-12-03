@@ -1,7 +1,7 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AudioPlayer from '@/features/AudioPlayer';
+import { AudioPlayer } from '@/features/AudioPlayer';
 import { useChatStore } from '@/store/chat';
 import { type ChatAudioItem } from '@/types/index';
 
@@ -34,4 +34,4 @@ const AudioFileListViewer = memo<AudioFileListViewerProps>(({ items, messageId }
   );
 });
 
-export default AudioFileListViewer;
+export { AudioFileListViewer };

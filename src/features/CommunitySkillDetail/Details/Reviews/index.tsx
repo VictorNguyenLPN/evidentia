@@ -70,4 +70,4 @@ const Reviews = memo(() => {
   );
 });
 
-export default Reviews;
+export { Reviews };

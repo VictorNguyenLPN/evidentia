@@ -4,7 +4,7 @@ import { Navigate } from 'react-router';
 
 import { useAuthServerConfigStore } from '@/features/AuthShell/AuthServerConfigProvider';
 
-import BetterAuthSignUpForm from './BetterAuthSignUpForm';
+import { BetterAuthSignUpForm } from './BetterAuthSignUpForm';
 
 const SignUp = () => {
   const disableEmailPassword = useAuthServerConfigStore(
@@ -16,4 +16,4 @@ const SignUp = () => {
   return <BetterAuthSignUpForm />;
 };
 
-export default SignUp;
+export { SignUp };

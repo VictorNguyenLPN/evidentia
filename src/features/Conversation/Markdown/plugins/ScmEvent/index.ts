@@ -2,7 +2,7 @@ import { SCM_EVENT_TAG } from '@/const/plugin';
 
 import { type MarkdownElement } from '../types';
 import { remarkScmEventBlock } from './remarkScmEventBlock';
-import Component from './Render';
+import { Render as Component } from './Render';
 
 const ScmEventElement: MarkdownElement = {
   Component,
@@ -11,4 +11,4 @@ const ScmEventElement: MarkdownElement = {
   tag: SCM_EVENT_TAG,
 };
 
-export default ScmEventElement;
+export { ScmEventElement };

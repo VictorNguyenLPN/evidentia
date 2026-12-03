@@ -118,4 +118,4 @@ const GraphLegend = memo<GraphLegendProps>(
 
 GraphLegend.displayName = 'GoalGraphLegend';
 
-export default GraphLegend;
+export { GraphLegend };

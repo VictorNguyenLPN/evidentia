@@ -5,17 +5,17 @@ import { memo, useCallback } from 'react';
 import AssistantMessageNotice from '@/business/client/components/AssistantMessageNotice';
 import { SafeBoundary } from '@/components/ErrorBoundary';
 import { LOADING_FLAT } from '@/const/message';
-import ErrorMessageExtra, { useErrorContent } from '@/features/Conversation/Error';
+import { ErrorMessageExtra, useErrorContent } from '@/features/Conversation/Error';
 import { useDensity } from '@/styles/density';
 
-import ErrorContent from '../../../ChatItem/components/ErrorContent';
+import { ErrorContent } from '../../../ChatItem/components/ErrorContent';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../../store';
-import ImageFileListViewer from '../../components/ImageFileListViewer';
-import Reasoning, { hasRenderableReasoning } from '../../components/Reasoning';
+import { ImageFileListViewer } from '../../components/ImageFileListViewer';
+import { hasRenderableReasoning, Reasoning } from '../../components/Reasoning';
 import { Tools } from '../Tools';
 import { resolveTaskCompletionSource } from '../utils/taskCompletionSource';
-import MessageContent from './MessageContent';
-import TaskCompletionNotice from './TaskCompletionNotice';
+import { MessageContent } from './MessageContent';
+import { TaskCompletionNotice } from './TaskCompletionNotice';
 import type { RenderableAssistantContentBlock } from './types';
 
 interface ContentBlockProps extends RenderableAssistantContentBlock {
@@ -172,4 +172,4 @@ const ContentBlock = memo<ContentBlockProps>(
   },
 );
 
-export default ContentBlock;
+export { ContentBlock };

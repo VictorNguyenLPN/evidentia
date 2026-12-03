@@ -2,7 +2,7 @@ import { ActionIcon, Center, createStaticStyles, Flexbox } from '@lobehub/ui';
 import { ChevronDownIcon, Settings2Icon } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 
-import ActionPopover from '@/features/ChatInput/ActionBar/components/ActionPopover';
+import { ActionPopover } from '@/features/ChatInput/ActionBar/components/ActionPopover';
 import { conversationSelectors, useConversationStore } from '@/features/Conversation';
 import ModelSwitchPanel from '@/features/ModelSwitchPanel';
 import ControlsForm from '@/features/ModelSwitchPanel/components/ControlsForm';

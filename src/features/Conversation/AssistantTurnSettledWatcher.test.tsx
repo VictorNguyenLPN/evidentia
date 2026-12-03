@@ -5,7 +5,7 @@ import { render, waitFor } from '@testing-library/react';
 import debug from 'debug';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import AssistantTurnSettledWatcher from './AssistantTurnSettledWatcher';
+import { AssistantTurnSettledWatcher } from './AssistantTurnSettledWatcher';
 
 const { mockState, mockChatState } = vi.hoisted(() => ({
   mockChatState: {

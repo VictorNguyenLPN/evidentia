@@ -353,4 +353,4 @@ const ProcessingState = memo<ProcessingStateProps>(
 
 ProcessingState.displayName = 'ProcessingState';
 
-export default ProcessingState;
+export { ProcessingState };

@@ -6,9 +6,9 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentSelectionEmpty from '@/features/AgentSelectionEmpty';
+import { AgentSelectionEmpty } from '@/features/AgentSelectionEmpty';
 
-import AgentItem from './AgentItem';
+import { AgentItem } from './AgentItem';
 import { type AgentItemData } from './AgentItem';
 import { useAgentSelectionStore } from './store';
 
@@ -57,4 +57,4 @@ const SelectedAgentList = memo<SelectedAgentListProps>(({ agents }) => {
   );
 });
 
-export default SelectedAgentList;
+export { SelectedAgentList };

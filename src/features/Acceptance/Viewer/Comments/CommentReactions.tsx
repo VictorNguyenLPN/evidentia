@@ -207,4 +207,4 @@ const CommentReactions = memo<CommentReactionsProps>(({ onReact, reactions }) =>
 
 CommentReactions.displayName = 'AcceptanceCommentReactions';
 
-export default CommentReactions;
+export { CommentReactions };

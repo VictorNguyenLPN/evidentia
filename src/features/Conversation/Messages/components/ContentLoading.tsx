@@ -172,4 +172,4 @@ const ContentLoading = memo<ContentLoadingProps>(({ id, startTime: startTimeOver
   );
 });
 
-export default ContentLoading;
+export { ContentLoading };

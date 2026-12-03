@@ -1,10 +1,10 @@
-export { default as TaskFilterBar } from './TaskFilterBar';
-export { default as TaskFilterButton } from './TaskFilterButton';
+export { TaskFilterBar } from './TaskFilterBar';
+export { TaskFilterButton } from './TaskFilterButton';
 export {
   pickOfferedTaskFilter,
   setTaskFilterContent,
   taskListFilterScopeKey,
 } from './taskFilterState';
-export { default as TaskListFind } from './TaskListFind';
+export { TaskListFind } from './TaskListFind';
 export { useTaskFilterFields } from './useTaskFilterFields';
 export { useTaskListFilter } from './useTaskListFilter';

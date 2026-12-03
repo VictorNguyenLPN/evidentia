@@ -9,8 +9,8 @@ import { topicSelectors } from '@/store/chat/selectors';
 import { useProjectDirectories, useProjectDirectoryStore } from '@/store/projectWorkingDirectory';
 
 import { useTopicId } from '../hooks/useTopicId';
-import HeteroDeviceSwitcher from './HeteroDeviceSwitcher';
-import ProjectDeviceSwitcher from './ProjectDeviceSwitcher';
+import { HeteroDeviceSwitcher } from './HeteroDeviceSwitcher';
+import { ProjectDeviceSwitcher } from './ProjectDeviceSwitcher';
 import { type ProjectDeviceTarget } from './projectDeviceTargets';
 import { useBlankProjectAuto } from './useBlankProjectAuto';
 import {
@@ -197,4 +197,4 @@ const DeviceSwitcher = ({ agentId }: DeviceSwitcherProps) => {
   return <HeteroDeviceSwitcher agentId={agentId} />;
 };
 
-export default DeviceSwitcher;
+export { DeviceSwitcher };

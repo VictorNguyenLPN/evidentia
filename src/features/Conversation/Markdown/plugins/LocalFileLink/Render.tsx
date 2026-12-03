@@ -125,4 +125,4 @@ const Render = memo<MarkdownElementProps<LocalFileLinkProperties>>(({ node }) =>
 
 Render.displayName = 'LocalFileLinkRender';
 
-export default Render;
+export { Render };

@@ -7,8 +7,8 @@ import type { ReactNode } from 'react';
 import { MemoryRouter, useLocation } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import PlatformDetail, { type ChannelFormValues } from '@/features/AgentChannel/PlatformDetail';
-import Body from '@/features/AgentChannel/PlatformDetail/Body';
+import { type ChannelFormValues, PlatformDetail } from '@/features/AgentChannel/PlatformDetail';
+import { Body } from '@/features/AgentChannel/PlatformDetail/Body';
 import { FooterActions } from '@/features/AgentChannel/PlatformDetail/Footer';
 import type { SerializedPlatformDefinition } from '@/server/services/bot/platforms/types';
 
@@ -66,7 +66,7 @@ vi.mock('@/features/NavHeader', () => ({
 }));
 
 vi.mock('@/features/AgentBreadcrumb', () => ({
-  default: ({ extraItems, title }: { extraItems?: ReactNode[]; title?: ReactNode }) => (
+  AgentBreadcrumb: ({ extraItems, title }: { extraItems?: ReactNode[]; title?: ReactNode }) => (
     <nav>
       {title}
       {extraItems}

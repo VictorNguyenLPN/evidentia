@@ -767,4 +767,4 @@ const SearchResults = memo<SearchResultsProps>(
 
 SearchResults.displayName = 'SearchResults';
 
-export default SearchResults;
+export { SearchResults };

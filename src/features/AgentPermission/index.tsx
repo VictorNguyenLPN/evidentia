@@ -6,14 +6,14 @@ import { useTranslation } from 'react-i18next';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { StyleSheet } from '@/utils/style';
 
-import PermissionForm from './PermissionForm';
+import { PermissionForm } from './PermissionForm';
 
 const styles = StyleSheet.create({
   body: {
@@ -65,4 +65,4 @@ const AgentPermission = memo(() => {
 
 AgentPermission.displayName = 'AgentPermission';
 
-export default AgentPermission;
+export { AgentPermission };

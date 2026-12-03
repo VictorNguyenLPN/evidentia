@@ -80,4 +80,4 @@ const TaskModelConfig = memo(() => {
   );
 });
 
-export default TaskModelConfig;
+export { TaskModelConfig };

@@ -17,7 +17,7 @@ import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { densityTokens } from '@/styles/density.stylex';
 import { type DiscoverModelItem } from '@/types/discover';
 
-import ModelTypeIcon from './ModelTypeIcon';
+import { ModelTypeIcon } from './ModelTypeIcon';
 
 const styles = stylex.create({
   author: { color: cssVar.colorTextDescription },
@@ -180,4 +180,4 @@ const ModelItem = memo<DiscoverModelItem>(
   },
 );
 
-export default ModelItem;
+export { ModelItem };

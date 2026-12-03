@@ -13,7 +13,9 @@ import { Row } from './github/GithubRows';
 import SkillIcon from './SkillIcon';
 import { useUninstallLibrarySkill } from './useUninstallLibrarySkill';
 
-const AgentSkillDetail = lazy(() => import('@/features/AgentSkillDetail'));
+const AgentSkillDetail = lazy(() =>
+  import('@/features/AgentSkillDetail').then((m) => ({ default: m.AgentSkillDetail })),
+);
 
 const styles = stylex.create({
   grid: {

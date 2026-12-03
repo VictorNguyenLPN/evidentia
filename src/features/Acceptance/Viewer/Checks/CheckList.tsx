@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { hasVisualEvidence } from '../Evidence/evidence';
 import { openGroupFeedbackModal } from '../Review/modals';
 import { decisionSections } from './checkDecision';
-import CheckGroupHeader from './CheckGroupHeader';
+import { CheckGroupHeader } from './CheckGroupHeader';
 import { AcceptanceCheckRow } from './CheckRow';
 import type { CheckFilter } from './checkState';
 import {
@@ -248,4 +248,4 @@ const CheckList = memo<CheckListProps>(
 
 CheckList.displayName = 'AcceptanceCheckList';
 
-export default CheckList;
+export { CheckList };

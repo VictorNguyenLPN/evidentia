@@ -38,8 +38,8 @@ import {
 } from '@/utils/workingDirectoryPath';
 
 import { useTopicId } from '../hooks/useTopicId';
-import DashedFolderIcon from './DashedFolderIcon';
-import DirIcon from './DirIcon';
+import { DashedFolderIcon } from './DashedFolderIcon';
+import { DirIcon } from './DirIcon';
 import { useCommitWorkingDirectory } from './useCommitWorkingDirectory';
 import { useMigrateDeviceRecents } from './useMigrateDeviceRecents';
 import { workingDirectoryChipStyles } from './workingDirectoryChipStyles';
@@ -529,4 +529,4 @@ const WorkingDirectoryPicker = memo<WorkingDirectoryPickerProps>(({ agentId }) =
 
 WorkingDirectoryPicker.displayName = 'WorkingDirectoryPicker';
 
-export default WorkingDirectoryPicker;
+export { WorkingDirectoryPicker };

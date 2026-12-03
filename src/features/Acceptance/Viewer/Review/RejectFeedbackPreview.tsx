@@ -244,4 +244,4 @@ const RejectFeedbackPreview = memo<{ acceptanceId: string }>(({ acceptanceId }) 
 
 RejectFeedbackPreview.displayName = 'AcceptanceRejectFeedbackPreview';
 
-export default RejectFeedbackPreview;
+export { RejectFeedbackPreview };

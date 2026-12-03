@@ -560,4 +560,4 @@ const ChannelList = ({ layoutMenuItems }: Pick<ChannelSectionProps, 'layoutMenuI
     </AccordionRoot>
   ) : null;
 
-export default ChannelList;
+export { ChannelList };

@@ -39,4 +39,4 @@ const ReleaseGateEntry = memo<{
 
 ReleaseGateEntry.displayName = 'GoalReleaseGateEntry';
 
-export default ReleaseGateEntry;
+export { ReleaseGateEntry };

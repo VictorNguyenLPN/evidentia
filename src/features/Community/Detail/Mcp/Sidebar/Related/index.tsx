@@ -4,12 +4,12 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
-import Title from '@/features/Community/Title';
+import { Title } from '@/features/Community/Title';
 import { MARKETPLACE_MCP_PATH } from '@/features/Marketplace/paths';
 import { useDetailContext } from '@/features/MCPPluginDetail/DetailProvider';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 
-import Item from './Item';
+import { RelatedItem as Item } from './Item';
 
 const Related = memo(() => {
   const { t } = useTranslation('discover');
@@ -42,4 +42,4 @@ const Related = memo(() => {
   );
 });
 
-export default Related;
+export { Related };

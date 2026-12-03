@@ -125,4 +125,4 @@ const ActionToolbar = memo<ActionToolbarComponentProps>(
   },
 );
 
-export default ActionToolbar;
+export { ActionToolbar };

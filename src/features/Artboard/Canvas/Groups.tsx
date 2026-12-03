@@ -116,4 +116,4 @@ const Groups = ({ k }: { k: number }) => {
   });
 };
 
-export default Groups;
+export { Groups };

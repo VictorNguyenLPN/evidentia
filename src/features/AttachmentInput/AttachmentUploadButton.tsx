@@ -28,4 +28,4 @@ const AttachmentUploadButton = memo<AttachmentUploadButtonProps>(
   },
 );
 
-export default AttachmentUploadButton;
+export { AttachmentUploadButton };

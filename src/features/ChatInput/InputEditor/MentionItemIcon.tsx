@@ -35,4 +35,4 @@ const MentionItemIcon = memo<MentionItemIconProps>(({ avatar, category, label, s
 
 MentionItemIcon.displayName = 'MentionItemIcon';
 
-export default MentionItemIcon;
+export { MentionItemIcon };

@@ -6,7 +6,7 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ActionProps } from '@/features/ChatInput/ActionBar/components/Action';
-import Action from '@/features/ChatInput/ActionBar/components/Action';
+import { Action } from '@/features/ChatInput/ActionBar/components/Action';
 
 import { usePromptTransform } from './usePromptTransform';
 

@@ -35,4 +35,4 @@ const ImageFileListViewer = memo<FileListProps>(({ items }) => {
   );
 });
 
-export default ImageFileListViewer;
+export { ImageFileListViewer };

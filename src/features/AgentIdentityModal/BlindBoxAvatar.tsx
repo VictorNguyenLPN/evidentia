@@ -88,4 +88,4 @@ const BlindBoxAvatar = memo<BlindBoxAvatarProps>(({ className, name, ref, size, 
   );
 });
 
-export default BlindBoxAvatar;
+export { BlindBoxAvatar };

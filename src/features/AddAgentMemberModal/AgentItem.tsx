@@ -120,4 +120,4 @@ const AgentItem = memo<AgentItemProps>(({ agent, defaultTitle, showCheckbox, sho
   );
 });
 
-export default AgentItem;
+export { AgentItem };

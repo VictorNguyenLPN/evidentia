@@ -11,7 +11,7 @@ import { useParams } from 'react-router';
 import { ReadOnlyConversationSkeleton } from '@/components/Skeleton/Conversation/ReadOnly';
 import { UserAvatar } from '@/components/UserAvatar';
 import { ChatList, ConversationProvider } from '@/features/Conversation';
-import MessageItem from '@/features/Conversation/Messages';
+import { MessageItem } from '@/features/Conversation/Messages';
 import NavHeader from '@/features/NavHeader';
 
 import { useShareVisitorTopic } from './useShareVisitorTopics';

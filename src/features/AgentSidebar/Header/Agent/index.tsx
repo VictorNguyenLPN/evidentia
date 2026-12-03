@@ -14,7 +14,7 @@ import { SidebarHeaderSelectTrigger } from '@/features/NavPanel/SidebarHeaderSel
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 
-import SwitchPanel from './SwitchPanel';
+import { SwitchPanel } from './SwitchPanel';
 
 const Agent = memo<PropsWithChildren>(() => {
   const { t } = useTranslation(['chat', 'common']);
@@ -58,4 +58,4 @@ const Agent = memo<PropsWithChildren>(() => {
   );
 });
 
-export default Agent;
+export { Agent };

@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LOADING_FLAT } from '@/const/message';
 import type { AssistantContentBlock } from '@/types/index';
 
-import Group from './Group';
+import { Group } from './Group';
 
 let mockIsCollapsed = false;
 let mockIsGenerating = false;
@@ -40,7 +40,7 @@ vi.mock('@/store/serverConfig', () => ({
 // render chain (→ shared-tool-ui inspectors → `@lobehub/ui` `keyframes`), which is
 // out of scope for this unit test.
 vi.mock('../../AgentCouncil/components/CouncilList', () => ({
-  default: ({ members }: { members?: unknown[] }) => <div>council:{members?.length ?? 0}</div>,
+  CouncilList: ({ members }: { members?: unknown[] }) => <div>council:{members?.length ?? 0}</div>,
 }));
 
 vi.mock('../../../store', () => ({
@@ -55,7 +55,7 @@ vi.mock('../../../store', () => ({
 }));
 
 vi.mock('./SteerMessage', () => ({
-  default: ({ id }: { id: string }) => <div data-id={id} data-testid="steer-message" />,
+  SteerMessage: ({ id }: { id: string }) => <div data-id={id} data-testid="steer-message" />,
 }));
 
 vi.mock('./CollapsedMessage', () => ({
@@ -63,7 +63,7 @@ vi.mock('./CollapsedMessage', () => ({
 }));
 
 vi.mock('./WorkflowCollapse', () => ({
-  default: ({
+  WorkflowCollapse: ({
     blocks,
     workflowChromeComplete,
   }: {
@@ -107,7 +107,7 @@ vi.mock('./WorkflowCollapse', () => ({
 }));
 
 vi.mock('./ProcessFold', () => ({
-  default: ({
+  ProcessFold: ({
     children,
     stepCount,
   }: {
@@ -122,7 +122,7 @@ vi.mock('./ProcessFold', () => ({
 }));
 
 vi.mock('./GroupItem', () => ({
-  default: ({
+  GroupItem: ({
     content,
     contentOverride,
     disableMarkdownStreaming,
@@ -161,7 +161,7 @@ vi.mock('./GroupItem', () => ({
 }));
 
 vi.mock('@/features/Conversation/Messages/components/ContentLoading', () => ({
-  default: ({ id, startTime }: { id: string; startTime?: number }) => (
+  ContentLoading: ({ id, startTime }: { id: string; startTime?: number }) => (
     <div data-id={id} data-start-time={startTime} data-testid="tail-running" />
   ),
 }));

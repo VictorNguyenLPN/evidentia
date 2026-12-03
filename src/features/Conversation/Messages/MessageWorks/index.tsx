@@ -63,4 +63,4 @@ const MessageWorks = memo<MessageWorksProps>(({ rootOperationId }) => {
 
 MessageWorks.displayName = 'MessageWorks';
 
-export default MessageWorks;
+export { MessageWorks };

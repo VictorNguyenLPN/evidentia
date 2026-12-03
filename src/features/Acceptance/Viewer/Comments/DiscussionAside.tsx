@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AcceptanceStatusPill from '../Header/AcceptanceStatusPill';
+import { AcceptanceStatusPill } from '../Header/AcceptanceStatusPill';
 import { commentAuthorName, CommentAvatar } from './CommentCard';
 
 const MAX_FACES = 8;
@@ -122,4 +122,4 @@ const DiscussionAside = memo<DiscussionAsideProps>(
 
 DiscussionAside.displayName = 'AcceptanceDiscussionAside';
 
-export default DiscussionAside;
+export { DiscussionAside };

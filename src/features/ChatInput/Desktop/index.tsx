@@ -10,8 +10,8 @@ import { memo, type ReactNode, use, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
-import ChatInputNotice from '@/features/ChatInput/ChatInputNotice';
-import ComposerExpandButton from '@/features/ChatInput/components/ComposerExpandButton';
+import { ChatInputNotice } from '@/features/ChatInput/ChatInputNotice';
+import { ComposerExpandButton } from '@/features/ChatInput/components/ComposerExpandButton';
 import { useChatInputStore } from '@/features/ChatInput/store';
 import { LayoutContainerContext } from '@/features/DesktopLayoutContainer/LayoutContainerContext';
 import { useChatStore } from '@/store/chat';
@@ -19,10 +19,10 @@ import { chatSelectors } from '@/store/chat/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
-import ActionBar from '../ActionBar';
+import { ActionToolbar as ActionBar } from '../ActionBar';
 import { type ActionToolbarProps } from '../ActionBar';
-import ControlBar from '../ControlBar';
-import InputEditor from '../InputEditor';
+import { ControlBar } from '../ControlBar';
+import { InputEditor } from '../InputEditor';
 import { useSkillDrop } from '../InputEditor/ActionTag/useSkillDrop';
 import { type PlaceholderVariant } from '../InputEditor/Placeholder';
 import { useDocumentDrop } from '../InputEditor/ReferDocument/useDocumentDrop';
@@ -30,9 +30,9 @@ import { useTopicDrop } from '../InputEditor/ReferTopic/useTopicDrop';
 import { useWorkspaceFileDrop } from '../InputEditor/useWorkspaceFileDrop';
 import { composerHoverMarker } from '../markers.stylex';
 import { McpAppContextChips } from '../McpAppContextChips';
-import SendArea from '../SendArea';
-import TypoBar from '../TypoBar';
-import ContextContainer from './ContextContainer';
+import { SendArea } from '../SendArea';
+import { TypoBar } from '../TypoBar';
+import { ContextContainer } from './ContextContainer';
 
 const styles = stylex.create({
   footnote: { fontSize: '10px' },
@@ -292,4 +292,4 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
 
 DesktopChatInput.displayName = 'DesktopChatInput';
 
-export default DesktopChatInput;
+export { DesktopChatInput };

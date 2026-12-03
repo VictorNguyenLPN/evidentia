@@ -830,4 +830,4 @@ const ArtworkStudioContent = memo<ArtworkStudioContentProps>(
 
 ArtworkStudioContent.displayName = 'ArtworkStudioContent';
 
-export default ArtworkStudioContent;
+export { ArtworkStudioContent };

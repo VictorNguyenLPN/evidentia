@@ -1076,4 +1076,4 @@ const Controls = ({ variant = 'popover' }: ControlsProps) => {
   );
 };
 
-export default Controls;
+export { Controls };

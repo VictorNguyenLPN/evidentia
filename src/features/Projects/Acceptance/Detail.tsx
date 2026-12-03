@@ -10,7 +10,7 @@ import {
   OriginConversationProvider,
   useAcceptanceRouteBase,
 } from '@/features/Acceptance';
-import TopicPanel from '@/features/Acceptance/Viewer/Conversation/TopicPanel';
+import { TopicPanel } from '@/features/Acceptance/Viewer/Conversation/TopicPanel';
 import NavHeader from '@/features/NavHeader';
 import { isMobileSurface } from '@/utils/mobileSurface';
 

@@ -75,4 +75,4 @@ const ChatMinimap = memo(() => {
 
 ChatMinimap.displayName = 'ChatMinimap';
 
-export default ChatMinimap;
+export { ChatMinimap };

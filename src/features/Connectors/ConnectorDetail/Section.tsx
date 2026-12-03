@@ -35,4 +35,4 @@ const Section = ({ children, extra, label }: SectionProps) => (
   </Flexbox>
 );
 
-export default Section;
+export { Section };

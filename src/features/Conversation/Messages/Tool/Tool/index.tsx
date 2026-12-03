@@ -3,23 +3,29 @@ import { Accordion, Flexbox, Skeleton } from '@lobehub/ui';
 import { type CSSProperties } from 'react';
 import { memo, useState } from 'react';
 
-import Actions from '@/features/Conversation/Messages/AssistantGroup/Tool/Actions';
+import { Actions } from '@/features/Conversation/Messages/AssistantGroup/Tool/Actions';
 import dynamic from '@/libs/next/dynamic';
 import { useDensity } from '@/styles/density';
 
 import { STEP_TRIGGER_STYLES } from '../../../components/stepTriggerStyles';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../../store';
-import Inspectors from '../../AssistantGroup/Tool/Inspector';
+import { Inspectors } from '../../AssistantGroup/Tool/Inspector';
 
-const Debug = dynamic(() => import('../../AssistantGroup/Tool/Debug'), {
-  loading: () => <Skeleton height={300} width={'100%'} />,
-  ssr: false,
-});
+const Debug = dynamic(
+  () => import('../../AssistantGroup/Tool/Debug').then((m) => ({ default: m.Debug })),
+  {
+    loading: () => <Skeleton height={300} width={'100%'} />,
+    ssr: false,
+  },
+);
 
-const Detail = dynamic(() => import('../../AssistantGroup/Tool/Detail'), {
-  loading: () => <Skeleton height={120} width={'100%'} />,
-  ssr: false,
-});
+const Detail = dynamic(
+  () => import('../../AssistantGroup/Tool/Detail').then((m) => ({ default: m.Render })),
+  {
+    loading: () => <Skeleton height={120} width={'100%'} />,
+    ssr: false,
+  },
+);
 
 export interface InspectorProps {
   apiName: string;
@@ -144,4 +150,4 @@ const Tool = memo<InspectorProps>(
 
 Tool.displayName = 'AssistantTool';
 
-export default Tool;
+export { Tool };

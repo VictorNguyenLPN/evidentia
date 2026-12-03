@@ -240,4 +240,4 @@ const ItemActions = memo<ItemActionsProps>((props) => {
 
 ItemActions.displayName = 'ItemActions';
 
-export default ItemActions;
+export { ItemActions };

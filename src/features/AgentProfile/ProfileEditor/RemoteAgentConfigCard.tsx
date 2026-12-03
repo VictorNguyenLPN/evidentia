@@ -468,4 +468,4 @@ const RemoteAgentConfigCard = memo<RemoteAgentConfigCardProps>(
 
 RemoteAgentConfigCard.displayName = 'RemoteAgentConfigCard';
 
-export default RemoteAgentConfigCard;
+export { RemoteAgentConfigCard };

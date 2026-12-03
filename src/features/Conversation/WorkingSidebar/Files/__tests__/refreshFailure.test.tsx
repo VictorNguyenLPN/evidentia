@@ -8,7 +8,7 @@ import { gitFilesMock, projectFilesMock } from './harness';
 let Files: ComponentType<{ workingDirectory: string }>;
 
 beforeAll(async () => {
-  Files = (await import('../index')).default;
+  Files = (await import('../index')).Files;
 });
 
 describe('Files — refresh failure with a saved tree', () => {

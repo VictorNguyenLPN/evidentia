@@ -116,4 +116,4 @@ const CommentInput = memo<{ taskId: string }>(({ taskId }) => {
   );
 });
 
-export default CommentInput;
+export { CommentInput };

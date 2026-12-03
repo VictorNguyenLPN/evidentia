@@ -51,13 +51,13 @@ import { useIsGatewayModeEnabled } from '@/utils/gatewayMode';
 import { useTopicId } from '../hooks/useTopicId';
 import { formatLockedControlTooltip } from '../utils/lockedControlTooltip';
 import { autoDispatchPool, summarizeAutoTarget } from './autoTargetSummary';
-import CloudSandboxOptions from './CloudSandboxOptions';
-import DeviceGroupSubmenu from './DeviceGroupSubmenu';
-import DeviceOptionRow from './DeviceOptionRow';
+import { CloudSandboxOptions } from './CloudSandboxOptions';
+import { DeviceGroupSubmenu } from './DeviceGroupSubmenu';
+import { DeviceOptionRow } from './DeviceOptionRow';
 import { getDevicePoolStatus } from './devicePoolStatus';
-import GroupSubmenu from './GroupSubmenu';
+import { GroupSubmenu } from './GroupSubmenu';
 import { LOCAL_SANDBOX_ENTRY_ENABLED } from './localSandboxEntry';
-import OptionRow from './OptionRow';
+import { OptionRow } from './OptionRow';
 import { reconnectDevice } from './reconnectDevice';
 import { isThisComputerDevice, splitThisComputerDevices } from './thisComputerDevices';
 import { useSandboxNetworkToggle } from './useSandboxNetworkToggle';
@@ -923,4 +923,4 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId }) => {
 
 HeteroDeviceSwitcher.displayName = 'HeteroDeviceSwitcher';
 
-export default HeteroDeviceSwitcher;
+export { HeteroDeviceSwitcher };

@@ -23,10 +23,10 @@ import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors } from '@/store/agent/selectors';
 
-import CloudHeterogeneousConfig from '../ProfileEditor/CloudHeterogeneousConfig';
-import HeterogeneousAgentStatusCard from '../ProfileEditor/HeterogeneousAgentStatusCard';
-import RemoteAgentConfigCard from '../ProfileEditor/RemoteAgentConfigCard';
-import WorkspaceAgentDevicePolicy from '../ProfileEditor/WorkspaceAgentDevicePolicy';
+import { CloudHeterogeneousConfig } from '../ProfileEditor/CloudHeterogeneousConfig';
+import { HeterogeneousAgentStatusCard } from '../ProfileEditor/HeterogeneousAgentStatusCard';
+import { RemoteAgentConfigCard } from '../ProfileEditor/RemoteAgentConfigCard';
+import { WorkspaceAgentDevicePolicy } from '../ProfileEditor/WorkspaceAgentDevicePolicy';
 import { WorkspaceAgentPolicyCard } from '../ProfileEditor/WorkspaceAgentPolicyCard';
 
 const EnvironmentEditor = memo(() => {
@@ -282,4 +282,4 @@ const EnvironmentEditor = memo(() => {
 
 EnvironmentEditor.displayName = 'EnvironmentEditor';
 
-export default EnvironmentEditor;
+export { EnvironmentEditor };

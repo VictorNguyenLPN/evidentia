@@ -95,4 +95,4 @@ const AgentSenderSourceLink = memo<AgentSenderSourceLinkProps>(
 
 AgentSenderSourceLink.displayName = 'AgentSenderSourceLink';
 
-export default AgentSenderSourceLink;
+export { AgentSenderSourceLink };

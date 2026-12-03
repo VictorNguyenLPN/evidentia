@@ -1,4 +1,4 @@
-export { default as ReactReferDocumentPlugin } from './ReactReferDocumentPlugin';
+export { ReactReferDocumentPlugin } from './ReactReferDocumentPlugin';
 export type { SerializedReferDocumentNode } from './ReferDocumentNode';
 export {
   $createReferDocumentNode,

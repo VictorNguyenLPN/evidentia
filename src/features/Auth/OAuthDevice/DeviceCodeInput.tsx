@@ -4,7 +4,7 @@ import { Block, Button, Flexbox, Input, Text } from '@lobehub/ui';
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AuthCard from '@/features/AuthCard';
+import { AuthCard } from '@/features/AuthCard';
 
 interface DeviceCodeInputProps {
   errorKey?: string;
@@ -50,4 +50,4 @@ const DeviceCodeInput = memo<DeviceCodeInputProps>(({ xsrf, errorKey, userCode }
 
 DeviceCodeInput.displayName = 'DeviceCodeInput';
 
-export default DeviceCodeInput;
+export { DeviceCodeInput };

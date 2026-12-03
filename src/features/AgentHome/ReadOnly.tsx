@@ -3,7 +3,7 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AgentInfo from './AgentInfo';
+import { AgentInfo } from './AgentInfo';
 
 /**
  * Welcome surface for viewers who do not own the agent (e.g. the agent-share
@@ -21,4 +21,4 @@ const ReadOnlyAgentHome = memo(() => (
 
 ReadOnlyAgentHome.displayName = 'ReadOnlyAgentHome';
 
-export default ReadOnlyAgentHome;
+export { ReadOnlyAgentHome };

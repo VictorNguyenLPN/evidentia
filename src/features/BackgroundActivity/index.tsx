@@ -2,10 +2,10 @@ import { Flexbox } from '@lobehub/ui';
 
 import { devDockPanelStyles } from '@/features/DevDock/panelStyles';
 
-import ActivityTable from './ActivityTable';
+import { ActivityTable } from './ActivityTable';
 import { formatCpu, formatMemory, sumCpu, useActivities } from './state';
 
-export default function BackgroundActivityPanel() {
+export function BackgroundActivityPanel() {
   const { activities, sampledAt } = useActivities();
   const processes = activities.reduce((sum, row) => sum + row.processes.length, 0);
   return (

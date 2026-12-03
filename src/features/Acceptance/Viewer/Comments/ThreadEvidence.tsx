@@ -186,4 +186,4 @@ const ThreadEvidence = memo<ThreadEvidenceProps>(({ comment, evidence, roundInde
 
 ThreadEvidence.displayName = 'AcceptanceThreadEvidence';
 
-export default ThreadEvidence;
+export { ThreadEvidence };

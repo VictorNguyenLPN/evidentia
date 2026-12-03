@@ -9,8 +9,9 @@ import { useTranslation } from 'react-i18next';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
-import ClarificationQuestions, {
+import {
   type ClarificationAnswer,
+  ClarificationQuestions,
 } from '@/features/ClarificationQuestions';
 import { densityVars } from '@/styles/densityVars';
 
@@ -415,4 +416,4 @@ const GoalDecisionCase = ({
   );
 };
 
-export default GoalDecisionCase;
+export { GoalDecisionCase };

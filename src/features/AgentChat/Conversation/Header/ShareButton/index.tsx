@@ -67,4 +67,4 @@ const ShareButton = memo<ShareButtonProps>(({ mobile, setOpen, open }) => {
   );
 });
 
-export default withSuspense(ShareButton);
+export const ShareButtonComponent = withSuspense(ShareButton);

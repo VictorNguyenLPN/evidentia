@@ -115,4 +115,4 @@ const TaskListFind = memo<TaskListFindProps>(({ content, onChange }) => {
 
 TaskListFind.displayName = 'TaskListFind';
 
-export default TaskListFind;
+export { TaskListFind };

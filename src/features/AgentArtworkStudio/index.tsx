@@ -3,7 +3,7 @@
 import { createModal, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import AgentArtworkStudioContent from './Content';
+import { AgentArtworkStudioContent } from './Content';
 
 export { styleReferencesForArtworkStyle } from '@/features/ArtworkStudio';
 

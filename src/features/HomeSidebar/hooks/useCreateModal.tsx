@@ -18,8 +18,9 @@ import {
   ChatInputProvider,
   DesktopChatInput,
 } from '@/features/ChatInput';
-import CreateVisibilityField, {
+import {
   type CreateVisibility,
+  CreateVisibilityField,
   type CreateVisibilityOptions,
   useCreateVisibility,
 } from '@/features/CreateVisibilityField';

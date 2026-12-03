@@ -29,7 +29,7 @@ import { densityTokens } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
 
 import { useDetailActionContext, useDetailContext } from '../../DetailProvider';
-import RelatedSkillCard from './RelatedSkillCard';
+import { RelatedSkillCard } from './RelatedSkillCard';
 
 const styles = stylex.create({
   relatedGrid: {
@@ -196,4 +196,4 @@ const Overview = memo(() => {
   );
 });
 
-export default Overview;
+export { Overview };

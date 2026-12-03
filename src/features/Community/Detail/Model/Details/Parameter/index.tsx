@@ -13,11 +13,11 @@ import {
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Title from '@/features/Community/Title';
+import { Title } from '@/features/Community/Title';
 import { formatTokenNumber } from '@/utils/format';
 
 import { useDetailContext } from '../../DetailProvider';
-import ParameterItem from './ParameterItem';
+import { ParameterItem } from './ParameterItem';
 
 interface Parameter {
   defaultValue: string | number;
@@ -117,4 +117,4 @@ const ParameterList = memo(() => {
   );
 });
 
-export default ParameterList;
+export { ParameterList };

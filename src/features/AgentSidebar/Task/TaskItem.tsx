@@ -40,4 +40,4 @@ const TaskItem = memo<TaskItemProps>(({ task, active }) => {
   );
 });
 
-export default TaskItem;
+export { TaskItem };

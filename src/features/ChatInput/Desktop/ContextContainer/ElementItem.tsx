@@ -98,4 +98,4 @@ const ElementItem = memo<ChatContextContent>(({ element, id, preview }) => {
 
 ElementItem.displayName = 'ElementItem';
 
-export default ElementItem;
+export { ElementItem };

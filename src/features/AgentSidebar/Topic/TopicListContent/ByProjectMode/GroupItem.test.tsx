@@ -6,7 +6,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TopicListScopeContext } from '../../TopicListScope';
-import GroupItem from './GroupItem';
+import { GroupItem } from './GroupItem';
 
 const commitAgentDefaultMock = vi.hoisted(() => vi.fn());
 const switchTopicMock = vi.hoisted(() => vi.fn());
@@ -211,7 +211,7 @@ vi.mock('@/store/chat/selectors', () => ({
 }));
 
 vi.mock('../../List/Item', () => ({
-  default: ({ title }: { title: string }) => <div>{title}</div>,
+  TopicItem: ({ title }: { title: string }) => <div>{title}</div>,
 }));
 
 describe('Project topic group item', () => {

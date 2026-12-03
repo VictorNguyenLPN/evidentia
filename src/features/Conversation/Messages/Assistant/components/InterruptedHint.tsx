@@ -28,4 +28,4 @@ const InterruptedHint = memo(() => {
 
 InterruptedHint.displayName = 'InterruptedHint';
 
-export default InterruptedHint;
+export { InterruptedHint };

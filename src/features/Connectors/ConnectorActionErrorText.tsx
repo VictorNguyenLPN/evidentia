@@ -23,4 +23,4 @@ const ConnectorActionErrorText = memo<ConnectorActionErrorTextProps>(({ error, n
 
 ConnectorActionErrorText.displayName = 'ConnectorActionErrorText';
 
-export default ConnectorActionErrorText;
+export { ConnectorActionErrorText };

@@ -49,4 +49,4 @@ const RecommendBadge = ({ k, label, width }: RecommendBadgeProps) => {
   );
 };
 
-export default RecommendBadge;
+export { RecommendBadge };

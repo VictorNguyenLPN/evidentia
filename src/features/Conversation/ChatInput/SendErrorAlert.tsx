@@ -72,4 +72,4 @@ const SendErrorAlert = memo<SendErrorAlertProps>(({ errorMessage, onClose }) => 
 
 SendErrorAlert.displayName = 'SendErrorAlert';
 
-export default SendErrorAlert;
+export { SendErrorAlert };

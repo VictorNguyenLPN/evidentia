@@ -15,7 +15,7 @@ import { type KeyboardEvent, memo, useCallback, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
-import AssigneeProfileAvatar from '@/features/AgentGoals/ProcessControl/AssigneeProfileAvatar';
+import { AssigneeProfileAvatar } from '@/features/AgentGoals/ProcessControl/AssigneeProfileAvatar';
 import { useChatStore } from '@/store/chat';
 import { useDensityTokens } from '@/styles/density';
 import { sidebarRow } from '@/styles/density.stylex';
@@ -383,4 +383,4 @@ const GoalWorkflowCardContainer = memo<{
 GoalWorkflowCardContainer.displayName = 'GoalWorkflowCardContainer';
 
 export { GoalWorkflowCard };
-export default GoalWorkflowCardContainer;
+export { GoalWorkflowCardContainer };

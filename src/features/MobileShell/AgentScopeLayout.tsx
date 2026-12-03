@@ -3,7 +3,7 @@
 import { type FC } from 'react';
 import { Outlet } from 'react-router';
 
-import AgentSidebar from '@/features/AgentSidebar';
+import { Sidebar as AgentSidebar } from '@/features/AgentSidebar';
 import { useInitAgentConfig } from '@/hooks/useInitAgentConfig';
 import AgentIdSync from '@/routes/(main)/agent/_layout/AgentIdSync';
 

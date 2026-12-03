@@ -292,4 +292,4 @@ const Render = memo<MarkdownElementProps<ScmEventAttributes>>(({ children, node 
 
 Render.displayName = 'ScmEventRender';
 
-export default Render;
+export { Render };

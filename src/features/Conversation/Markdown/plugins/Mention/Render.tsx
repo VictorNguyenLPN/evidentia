@@ -81,4 +81,4 @@ const Render = memo<MarkdownElementProps<MentionProps>>(({ children, node }) => 
 
 Render.displayName = 'MentionRender';
 
-export default Render;
+export { Render };

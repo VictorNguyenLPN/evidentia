@@ -44,8 +44,9 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { AsyncError } from '@/components/AsyncError';
 import { CommandLine } from '@/components/CommandLine';
 import { DOWNLOAD_URL } from '@/const/url';
-import CreateVisibilityField, {
+import {
   type CreateVisibility,
+  CreateVisibilityField,
   useCreateVisibility,
 } from '@/features/CreateVisibilityField';
 import {

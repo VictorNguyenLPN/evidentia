@@ -52,4 +52,4 @@ const ConversationContextLoader = memo(() => {
 
 ConversationContextLoader.displayName = 'ConversationContextLoader';
 
-export default ConversationContextLoader;
+export { ConversationContextLoader };

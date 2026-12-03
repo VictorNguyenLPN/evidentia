@@ -10,8 +10,8 @@ import {
 } from '@lobehub/ui';
 import { Settings2Icon } from 'lucide-react';
 
-import AssigneeAgentSelector from '@/features/AgentTasks/features/AssigneeAgentSelector';
-import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
+import { AssigneeAgentSelector } from '@/features/AgentTasks/features/AssigneeAgentSelector';
+import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
 import HeterogeneousTag from '@/features/HeterogeneousTag';
 import ModelSelect from '@/features/ModelSelect';
@@ -153,4 +153,4 @@ const GoalAgentPill = ({
   );
 };
 
-export default GoalAgentPill;
+export { GoalAgentPill };

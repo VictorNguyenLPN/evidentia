@@ -5,7 +5,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import TaskDetailHeaderActions from './TaskDetailHeaderActions';
+import { TaskDetailHeaderActions } from './TaskDetailHeaderActions';
 
 const locationMock = vi.hoisted(() => ({ state: undefined as unknown }));
 

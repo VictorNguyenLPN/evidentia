@@ -12,15 +12,15 @@ import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { useGlobalStore } from '@/store/global';
 
 import { useCommandMenuAnalytics } from './analytics';
-import AskAgentCommands from './AskAgentCommands';
-import AskAIMenu from './AskAIMenu';
+import { AskAgentCommands } from './AskAgentCommands';
+import { AskAIMenu } from './AskAIMenu';
 import { CommandMenuProvider, useCommandMenuContext } from './CommandMenuContext';
-import CommandFooter from './components/CommandFooter';
-import CommandInput from './components/CommandInput';
-import MainMenu from './MainMenu';
-import SearchResults from './SearchResults';
+import { CommandFooter } from './components/CommandFooter';
+import { CommandInput } from './components/CommandInput';
+import { MainMenu } from './MainMenu';
+import { SearchResults } from './SearchResults';
 import { styles } from './style';
-import ThemeMenu from './ThemeMenu';
+import { ThemeMenu } from './ThemeMenu';
 import { useCommandMenu } from './useCommandMenu';
 
 const CLOSE_ANIMATION_DURATION = 150;
@@ -331,4 +331,4 @@ const CommandMenu = memo(() => {
 
 CommandMenu.displayName = 'CommandMenu';
 
-export default CommandMenu;
+export { CommandMenu };

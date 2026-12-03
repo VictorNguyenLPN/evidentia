@@ -3,7 +3,7 @@
 import { memo, type ReactNode } from 'react';
 
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
-import AgentProfilePopup from '@/features/AgentProfileCard/AgentProfilePopup';
+import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 import type { AgentProfilePreview } from '@/features/AgentProfileCard/useAgentProfileDetail';
 import { useIsMobile } from '@/hooks/useIsMobile';
 

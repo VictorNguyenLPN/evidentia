@@ -53,4 +53,4 @@ const TopicItemContextMenu = memo<PropsWithChildren<TopicItemDropdownMenuProps>>
 
 TopicItemContextMenu.displayName = 'TopicItemContextMenu';
 
-export default TopicItemContextMenu;
+export { TopicItemContextMenu };

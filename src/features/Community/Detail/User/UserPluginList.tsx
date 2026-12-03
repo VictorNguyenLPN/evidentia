@@ -6,7 +6,7 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useUserDetailContext } from './DetailProvider';
-import UserPluginCard from './UserPluginCard';
+import { UserPluginCard } from './UserPluginCard';
 
 interface UserPluginListProps {
   pageSize?: number;
@@ -89,4 +89,4 @@ const UserPluginList = memo<UserPluginListProps>(({ rows = 4, pageSize = 8 }) =>
   );
 });
 
-export default UserPluginList;
+export { UserPluginList };

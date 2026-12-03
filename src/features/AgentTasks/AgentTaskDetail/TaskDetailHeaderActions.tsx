@@ -303,4 +303,4 @@ const TaskDetailHeaderActions = memo(() => {
   );
 });
 
-export default TaskDetailHeaderActions;
+export { TaskDetailHeaderActions };

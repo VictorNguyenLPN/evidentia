@@ -4,7 +4,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import ProjectTopicList from './ProjectTopicList';
+import { ProjectTopicList } from './ProjectTopicList';
 
 vi.mock('@lobehub/ui', async (importOriginal) => ({
   ...(await importOriginal<object>()),
@@ -60,7 +60,7 @@ vi.mock('@/store/chat/selectors', () => ({
 }));
 
 vi.mock('../../List/Item', () => ({
-  default: ({ title }: { title: string }) => <div>{title}</div>,
+  TopicItem: ({ title }: { title: string }) => <div>{title}</div>,
 }));
 
 const topics = [

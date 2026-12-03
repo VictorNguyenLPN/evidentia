@@ -34,4 +34,4 @@ const SecurityBlacklistWarning = memo<SecurityBlacklistWarningProps>(({ args }) 
 
 SecurityBlacklistWarning.displayName = 'SecurityBlacklistWarning';
 
-export default SecurityBlacklistWarning;
+export { SecurityBlacklistWarning };

@@ -79,4 +79,4 @@ const ModelBreakdown = memo<ModelBreakdownProps>(({ rows, isLoading }) => {
   );
 });
 
-export default ModelBreakdown;
+export { ModelBreakdown };

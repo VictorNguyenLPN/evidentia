@@ -12,7 +12,7 @@ vi.mock('@/libs/trpc/client', () => {
 });
 vi.mock('@/features/Conversation/WorkingSidebar/Canvas/CanvasFrame', () => {
   reached.add('CanvasFrame');
-  return { default: () => null };
+  return { CanvasFrame: () => null };
 });
 vi.mock('@/features/Acceptance/Viewer/useAcceptanceBundle', () => {
   reached.add('useAcceptanceBundle');

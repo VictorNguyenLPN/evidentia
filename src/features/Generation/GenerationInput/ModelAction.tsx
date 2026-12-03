@@ -4,7 +4,7 @@ import { Bot } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
 
-import Action from '@/features/ChatInput/ActionBar/components/Action';
+import { Action } from '@/features/ChatInput/ActionBar/components/Action';
 
 interface ModelActionProps {
   content: ReactNode;

@@ -2,7 +2,7 @@
 
 import { createModal, type ModalInstance } from '@lobehub/ui';
 
-import CreateGoalContent, { type CreateGoalContentProps } from './CreateGoalContent';
+import { CreateGoalContent, type CreateGoalContentProps } from './CreateGoalContent';
 
 export type { CreateGoalContentProps };
 

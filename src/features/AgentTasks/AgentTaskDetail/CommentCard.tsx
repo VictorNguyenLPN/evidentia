@@ -36,7 +36,7 @@ import { useTaskStore } from '@/store/task';
 import { isOptimisticActivityId } from '@/store/task/slices/detail/optimisticActivity';
 
 import { styles } from '../shared/style';
-import ActivityAuthorProfile from './ActivityAuthorProfile';
+import { ActivityAuthorProfile } from './ActivityAuthorProfile';
 import { commentMarkdownProps } from './commentMarkdown';
 import { resolveMarkdownSnapshotContent } from './commentRenderSource';
 
@@ -250,4 +250,4 @@ const CommentCard = memo<CommentCardProps>(({ activity }) => {
   );
 });
 
-export default CommentCard;
+export { CommentCard };

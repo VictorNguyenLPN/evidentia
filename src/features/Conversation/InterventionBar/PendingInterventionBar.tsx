@@ -1,7 +1,7 @@
 import { memo } from 'react';
 
 import { usePendingInterventions } from '../hooks/usePendingInterventions';
-import InterventionBar from './index';
+import { InterventionBar } from './index';
 
 /**
  * The conversation's pending approval / question cards, self-selected from the
@@ -18,4 +18,4 @@ const PendingInterventionBar = memo(() => {
 
 PendingInterventionBar.displayName = 'PendingInterventionBar';
 
-export default PendingInterventionBar;
+export { PendingInterventionBar };

@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { DiscoverAssistantItem } from '@/types/discover';
 
-import AssistantItem from './Item';
+import { AssistantItem } from './Item';
 
 const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),

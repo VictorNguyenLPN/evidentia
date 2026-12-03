@@ -12,8 +12,8 @@ import { toolInterventionSelectors } from '@/store/user/selectors';
 
 import { useConversationResourceAccess } from '../../../../../hooks/useConversationResourceAccess';
 import { dataSelectors, useConversationStore } from '../../../../../store';
-import Arguments from '../Arguments';
-import ApprovalActions from './ApprovalActions';
+import { Arguments } from '../Arguments';
+import { ApprovalActions } from './ApprovalActions';
 import {
   isAgentMarketplaceCall,
   isApprovalBackedInteraction,
@@ -23,9 +23,9 @@ import {
   recordCustomInteractionResolution,
   toApprovalDecision,
 } from './customInteractionHandlers';
-import Fallback from './Fallback';
-import KeyValueEditor from './KeyValueEditor';
-import SecurityBlacklistWarning from './SecurityBlacklistWarning';
+import { FallbackIntervention as Fallback } from './Fallback';
+import { KeyValueEditor } from './KeyValueEditor';
+import { SecurityBlacklistWarning } from './SecurityBlacklistWarning';
 
 export type { ApprovalMode } from '@/store/user/slices/settings/selectors';
 
@@ -369,4 +369,4 @@ const Intervention = memo<InterventionProps>(
   },
 );
 
-export default Intervention;
+export { Intervention };

@@ -1,1 +1,1 @@
-export { default } from '@/features/Auth/OAuthCallback/Success';
+export { SuccessPage as default } from '@/features/Auth/OAuthCallback/Success';

@@ -46,4 +46,4 @@ const ContextMotionItem = memo<{ children: ReactNode }>(({ children }) => {
 
 ContextMotionItem.displayName = 'ContextMotionItem';
 
-export default ContextMotionItem;
+export { ContextMotionItem };

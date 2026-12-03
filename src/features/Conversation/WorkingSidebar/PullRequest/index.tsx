@@ -18,11 +18,11 @@ import { openTrustedExternalUrl } from '@/utils/openTrustedExternalUrl';
 
 import { sectionProps } from '../Overview/sectionStyles';
 import { resolvePullRequestActionLock } from './actionLock';
-import Header from './Header';
-import MergeDock from './MergeDock';
+import { Header } from './Header';
+import { MergeDock } from './MergeDock';
 import { checkoutPublishesTo } from './mergeDockData';
-import Sections from './Sections';
-import PullRequestSkeleton from './Skeleton';
+import { Sections } from './Sections';
+import { PullRequestSkeleton } from './Skeleton';
 import { usePullRequestActions } from './usePullRequestActions';
 
 const styles = stylex.create({
@@ -242,4 +242,4 @@ const PullRequest = memo<PullRequestProps>(
 
 PullRequest.displayName = 'PullRequestPane';
 
-export default PullRequest;
+export { PullRequest };

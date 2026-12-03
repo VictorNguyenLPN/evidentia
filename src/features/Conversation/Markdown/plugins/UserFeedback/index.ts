@@ -2,7 +2,7 @@ import { USER_FEEDBACK_TAG } from '@/const/plugin';
 
 import { type MarkdownElement } from '../types';
 import { remarkUserFeedbackBlock } from './remarkUserFeedbackBlock';
-import Component from './Render';
+import { Render as Component } from './Render';
 
 const UserFeedbackElement: MarkdownElement = {
   Component,
@@ -11,4 +11,4 @@ const UserFeedbackElement: MarkdownElement = {
   tag: USER_FEEDBACK_TAG,
 };
 
-export default UserFeedbackElement;
+export { UserFeedbackElement };

@@ -7,7 +7,7 @@ import { FileClock, PanelRightClose } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import RoundCard from './RoundCard';
+import { RoundCard } from './RoundCard';
 import type { AcceptanceRound, RoundCardModel } from './roundState';
 
 const styles = stylex.create({
@@ -67,4 +67,4 @@ const LedgerPanel = memo<LedgerPanelProps>(
 
 LedgerPanel.displayName = 'AcceptanceLedgerPanel';
 
-export default LedgerPanel;
+export { LedgerPanel };

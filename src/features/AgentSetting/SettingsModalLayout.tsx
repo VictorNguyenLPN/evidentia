@@ -117,4 +117,4 @@ const SettingsModalLayout = memo<SettingsModalLayoutProps>(
   },
 );
 
-export default SettingsModalLayout;
+export { SettingsModalLayout };

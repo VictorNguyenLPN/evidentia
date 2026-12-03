@@ -11,7 +11,7 @@ import { AcceptanceDrawer } from '../../AcceptanceDrawer';
 import { useAcceptanceScope } from '../AcceptanceScope';
 import { useAcceptanceRailState } from '../History/useAcceptanceRailState';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
-import CollaboratorTopicPanel from './CollaboratorTopicPanel';
+import { CollaboratorTopicPanel } from './CollaboratorTopicPanel';
 
 const styles = stylex.create({
   // Same footprint as the owner's collapsed ledger chip: a thumb-width strip on
@@ -102,4 +102,4 @@ const CollaboratorConversationRail = () => {
   );
 };
 
-export default CollaboratorConversationRail;
+export { CollaboratorConversationRail };

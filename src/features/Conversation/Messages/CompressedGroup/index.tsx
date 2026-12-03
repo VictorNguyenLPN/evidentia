@@ -27,7 +27,7 @@ import { shinyTextStyles } from '@/styles/loading';
 import { dataSelectors, useConversationStore, useConversationStoreApi } from '../../store';
 import { useCompressedHistoryInline } from '../Contexts/CompressedHistoryInlineContext';
 import { CompactIcon } from './CompactIcon';
-import CompressedMessageItem from './CompressedMessageItem';
+import { CompressedMessageItem } from './CompressedMessageItem';
 import {
   getCompressedTurnCount,
   isCompressionSummaryGenerating,
@@ -274,4 +274,4 @@ const CompressedGroupMessage = memo<CompressedGroupMessageProps>(({ id }) => {
 
 CompressedGroupMessage.displayName = 'CompressedGroupMessage';
 
-export default CompressedGroupMessage;
+export { CompressedGroupMessage };

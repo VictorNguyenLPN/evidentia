@@ -1,6 +1,6 @@
 'use client';
 
-import AutomationsBody from '@/features/Automations/Skeleton';
+import { AutomationsSkeleton as AutomationsBody } from '@/features/Automations/Skeleton';
 
 import type { SettingsTabSkeleton } from './types';
 

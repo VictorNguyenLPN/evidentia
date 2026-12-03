@@ -20,4 +20,4 @@ const AuthLocale = memo<AuthLocaleProps>(({ children, defaultLang }) => {
 
 AuthLocale.displayName = 'AuthLocale';
 
-export default AuthLocale;
+export { AuthLocale };

@@ -3,7 +3,7 @@ import { act, render, screen } from '@testing-library/react';
 import type { ComponentType } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import WorkspaceAgentDevicePolicy from './WorkspaceAgentDevicePolicy';
+import { WorkspaceAgentDevicePolicy } from './WorkspaceAgentDevicePolicy';
 
 const testState = vi.hoisted(() => ({
   agent: {

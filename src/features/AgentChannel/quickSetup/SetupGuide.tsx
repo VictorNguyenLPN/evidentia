@@ -142,4 +142,4 @@ const SetupGuide = memo<SetupGuideProps>(({ connectStep, guide, renderField }) =
 
 SetupGuide.displayName = 'ChannelSetupGuide';
 
-export default SetupGuide;
+export { SetupGuide };

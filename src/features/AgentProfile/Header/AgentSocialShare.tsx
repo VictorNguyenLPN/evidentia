@@ -69,4 +69,4 @@ const AgentSocialShare = memo(() => {
 
 AgentSocialShare.displayName = 'AgentSocialShare';
 
-export default AgentSocialShare;
+export { AgentSocialShare };

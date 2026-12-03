@@ -1,7 +1,7 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AgentBuilderWelcome from '@/features/AgentBuilder/AgentBuilderWelcome';
+import { AgentBuilderWelcome } from '@/features/AgentBuilder/AgentBuilderWelcome';
 import { useResolveFeedbackOnSend } from '@/features/AgentBuilder/SuggestionChips/useResolveFeedbackOnSend';
 import { type ActionKeys } from '@/features/ChatInput';
 import { ChatInput, ChatList } from '@/features/Conversation';

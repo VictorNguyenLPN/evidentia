@@ -140,4 +140,4 @@ const AppsPage = () => {
   );
 };
 
-export default AppsPage;
+export { AppsPage };

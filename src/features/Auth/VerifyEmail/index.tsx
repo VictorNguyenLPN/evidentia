@@ -5,7 +5,7 @@ import { ChevronLeftIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 
-import AuthCard from '@/features/AuthCard';
+import { AuthCard } from '@/features/AuthCard';
 
 import { VerifyEmailContent } from './VerifyEmailContent';
 
@@ -32,4 +32,4 @@ const VerifyEmailPage = () => {
   );
 };
 
-export default VerifyEmailPage;
+export { VerifyEmailPage };

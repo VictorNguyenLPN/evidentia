@@ -5,13 +5,13 @@ import { Block, Button, Flexbox, Text } from '@lobehub/ui';
 import React, { memo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AuthCard from '@/features/AuthCard';
+import { AuthCard } from '@/features/AuthCard';
 import type { OidcClientMetadata, OidcInteractionDetailsResponse } from '@/types/oidc';
 
-import OAuthApplicationLogo from '../OAuthApplicationLogo';
-import ThirdPartyNotice from '../ThirdPartyNotice';
-import BuiltinConsent from './BuiltinConsent';
-import ReviewTarget from './ReviewTarget';
+import { OAuthApplicationLogo } from '../OAuthApplicationLogo';
+import { ThirdPartyNotice } from '../ThirdPartyNotice';
+import { BuiltinConsent } from './BuiltinConsent';
+import { ReviewTarget } from './ReviewTarget';
 
 interface ClientProps {
   acceptanceReview?: OidcInteractionDetailsResponse['acceptanceReview'];
@@ -124,4 +124,4 @@ const ConsentClient = memo<ClientProps>(
 
 ConsentClient.displayName = 'ConsentClient';
 
-export default ConsentClient;
+export { ConsentClient };

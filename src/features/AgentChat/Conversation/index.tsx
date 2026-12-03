@@ -11,7 +11,7 @@ import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import ConversationArea from './ConversationArea';
+import { Conversation as ConversationArea } from './ConversationArea';
 
 const wrapperStyle: React.CSSProperties = {
   flex: 1,
@@ -73,4 +73,4 @@ const ChatConversation = memo(() => {
 
 ChatConversation.displayName = 'ChatConversation';
 
-export default ChatConversation;
+export { ChatConversation };

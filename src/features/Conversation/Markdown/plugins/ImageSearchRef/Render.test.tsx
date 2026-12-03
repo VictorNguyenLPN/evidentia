@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import * as storeModule from '../../../store';
-import Render from './Render';
+import { Render } from './Render';
 
 vi.mock('../../../store', async (importOriginal) => {
   const original = await importOriginal<typeof storeModule>();

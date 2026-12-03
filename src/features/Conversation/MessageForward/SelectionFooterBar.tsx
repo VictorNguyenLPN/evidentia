@@ -123,4 +123,4 @@ const SelectionFooterBar = memo(() => {
 
 SelectionFooterBar.displayName = 'MessageForwardSelectionFooterBar';
 
-export default SelectionFooterBar;
+export { SelectionFooterBar };

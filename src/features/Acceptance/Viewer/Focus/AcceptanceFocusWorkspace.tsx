@@ -15,7 +15,7 @@ import { checksForTurn } from '../turnChecks';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
 import { useAcceptanceTurn } from '../useAcceptanceTurn';
 import { canReviewAcceptance } from '../visibility';
-import AcceptanceFocusReview from './AcceptanceFocusReview';
+import { AcceptanceFocusReview } from './AcceptanceFocusReview';
 
 const AcceptanceFocusWorkspace = () => {
   const { t } = useTranslation('verify');
@@ -126,4 +126,4 @@ const AcceptanceFocusWorkspace = () => {
   );
 };
 
-export default AcceptanceFocusWorkspace;
+export { AcceptanceFocusWorkspace };

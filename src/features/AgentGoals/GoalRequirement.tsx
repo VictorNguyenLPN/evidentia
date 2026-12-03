@@ -135,4 +135,4 @@ const GoalRequirement = memo<GoalRequirementProps>(({ goalId, requirement }) => 
 
 GoalRequirement.displayName = 'GoalRequirement';
 
-export default GoalRequirement;
+export { GoalRequirement };

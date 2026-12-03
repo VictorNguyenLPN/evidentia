@@ -44,4 +44,4 @@ const ConsentClientError = memo<ClientProps>(({ error }) => {
 
 ConsentClientError.displayName = 'ConsentClientError';
 
-export default ConsentClientError;
+export { ConsentClientError };

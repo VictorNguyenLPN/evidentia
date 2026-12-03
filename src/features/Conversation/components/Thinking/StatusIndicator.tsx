@@ -2,7 +2,7 @@ import { cssVar, Icon, Spin } from '@lobehub/ui';
 import { AtomIcon } from 'lucide-react';
 import { memo } from 'react';
 
-import StepStatusBox from '../StepStatusBox';
+import { StepStatusBox } from '../StepStatusBox';
 
 interface StatusIndicatorProps {
   showDetail?: boolean;
@@ -23,4 +23,4 @@ const StatusIndicator = memo<StatusIndicatorProps>(({ thinking, showDetail }) =>
   return <StepStatusBox>{icon}</StepStatusBox>;
 });
 
-export default StatusIndicator;
+export { StatusIndicator };

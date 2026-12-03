@@ -2,7 +2,7 @@ import { confirmModal } from '@lobehub/ui';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import FileItemBody, { FileItemHeader } from './FileItem';
+import { FileItemBody, FileItemHeader } from './FileItem';
 
 const mockRevealInFilesTab = vi.fn();
 

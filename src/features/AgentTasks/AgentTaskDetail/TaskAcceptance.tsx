@@ -41,8 +41,8 @@ import {
   AcceptanceBundleGate,
   AcceptanceScope,
 } from '@/features/Acceptance/Viewer/AcceptanceScope';
-import AcceptanceCheckInventory from '@/features/Acceptance/Viewer/Checks/AcceptanceCheckInventory';
-import AcceptanceDecision from '@/features/Acceptance/Viewer/Review/AcceptanceDecision';
+import { AcceptanceCheckInventory } from '@/features/Acceptance/Viewer/Checks/AcceptanceCheckInventory';
+import { AcceptanceDecision } from '@/features/Acceptance/Viewer/Review/AcceptanceDecision';
 import { openAcceptanceDeleteConfirm } from '@/features/Acceptance/Workspace/AcceptanceDeleteConfirm';
 import { usePermission } from '@/hooks/usePermission';
 import { verifyService } from '@/services/verify';
@@ -54,9 +54,9 @@ import { useVerifyStore } from '@/store/verify';
 import { densityVars } from '@/styles/densityVars';
 
 import { resolveTaskAcceptanceRequirement } from './resolveTaskAcceptanceProjection';
-import TaskAcceptanceRounds from './TaskAcceptanceRounds';
-import TaskSectionHeader from './TaskSectionHeader';
-import TaskVerifyConfig from './TaskVerifyConfig';
+import { TaskAcceptanceRounds } from './TaskAcceptanceRounds';
+import { TaskSectionHeader } from './TaskSectionHeader';
+import { TaskVerifyConfig } from './TaskVerifyConfig';
 
 const styles = createStaticStyles(({ css }) => ({
   error: css`
@@ -428,4 +428,4 @@ const TaskAcceptance = memo<TaskAcceptanceProps>(({ variant = 'default' }) => {
 
 TaskAcceptance.displayName = 'TaskAcceptance';
 
-export default TaskAcceptance;
+export { TaskAcceptance };

@@ -21,4 +21,4 @@ const GoalStatusGlyph = memo<{ size?: number; status: GoalStatus }>(({ status, s
   return <Icon color={visual.color} icon={visual.icon} size={size} style={{ flexShrink: 0 }} />;
 });
 
-export default GoalStatusGlyph;
+export { GoalStatusGlyph };

@@ -29,16 +29,17 @@ import React, { memo, Suspense, useCallback, useEffect, useMemo, useState } from
 import { useTranslation } from 'react-i18next';
 
 import { MarketSkillIcon } from '@/components/MarketSkillIcon';
-import ActionDropdown from '@/features/ChatInput/ActionBar/components/ActionDropdown';
-import ComposioServerItem from '@/features/ChatInput/ActionBar/Tools/ComposioServerItem';
-import ComposioSkillIcon, {
+import { ActionDropdown } from '@/features/ChatInput/ActionBar/components/ActionDropdown';
+import { ComposioServerItem } from '@/features/ChatInput/ActionBar/Tools/ComposioServerItem';
+import {
+  ComposioSkillIcon,
   SKILL_ICON_SIZE,
 } from '@/features/ChatInput/ActionBar/Tools/ComposioSkillIcon';
-import LobehubSkillIcon from '@/features/ChatInput/ActionBar/Tools/LobehubSkillIcon';
-import LobehubSkillServerItem from '@/features/ChatInput/ActionBar/Tools/LobehubSkillServerItem';
-import MarketAgentSkillPopoverContent from '@/features/ChatInput/ActionBar/Tools/MarketAgentSkillPopoverContent';
-import ToolItem from '@/features/ChatInput/ActionBar/Tools/ToolItem';
-import ToolItemDetailPopover from '@/features/ChatInput/ActionBar/Tools/ToolItemDetailPopover';
+import { LobehubSkillIcon } from '@/features/ChatInput/ActionBar/Tools/LobehubSkillIcon';
+import { LobehubSkillServerItem } from '@/features/ChatInput/ActionBar/Tools/LobehubSkillServerItem';
+import { MarketAgentSkillPopoverContent } from '@/features/ChatInput/ActionBar/Tools/MarketAgentSkillPopoverContent';
+import { ToolItem } from '@/features/ChatInput/ActionBar/Tools/ToolItem';
+import { ToolItemDetailPopover } from '@/features/ChatInput/ActionBar/Tools/ToolItemDetailPopover';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import { createSkillStoreModal } from '@/features/SkillStore';
 import { useFetchInstalledPlugins } from '@/hooks/useFetchInstalledPlugins';

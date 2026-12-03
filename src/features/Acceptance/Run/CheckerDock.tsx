@@ -366,4 +366,4 @@ const CheckerDock = memo<CheckerDockProps>(({ operationId, embedded }) => {
 
 CheckerDock.displayName = 'CheckerDock';
 
-export default CheckerDock;
+export { CheckerDock };

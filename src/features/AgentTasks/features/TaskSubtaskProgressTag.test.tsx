@@ -5,7 +5,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import TaskSubtaskProgressTag from './TaskSubtaskProgressTag';
+import { TaskSubtaskProgressTag } from './TaskSubtaskProgressTag';
 
 const mocks = vi.hoisted(() => ({
   toastError: vi.fn(),
@@ -46,7 +46,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 }));
 
 vi.mock('./TaskStatusIcon', () => ({
-  default: () => <span>status</span>,
+  TaskStatusIcon: () => <span>status</span>,
 }));
 
 describe('TaskSubtaskProgressTag', () => {

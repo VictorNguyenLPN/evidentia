@@ -42,4 +42,4 @@ const Content = memo<UploadFileItem>(({ file, previewUrl }) => {
   return <FileIcon fileName={file.name} fileType={file.type} size={16} />;
 });
 
-export default Content;
+export { Content };

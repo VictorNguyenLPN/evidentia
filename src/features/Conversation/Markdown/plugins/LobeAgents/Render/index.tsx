@@ -88,4 +88,4 @@ const Render = memo<LobeAgentsProps>(
 
 Render.displayName = 'LobeAgentsRender';
 
-export default Render;
+export { Render };

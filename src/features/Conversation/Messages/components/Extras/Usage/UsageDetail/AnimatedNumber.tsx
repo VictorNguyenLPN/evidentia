@@ -52,4 +52,4 @@ const AnimatedNumber = memo<AnimatedNumberProps>(({ value, duration = 3000, form
   return formatter ? formatter(displayValue) : displayValue.toString();
 });
 
-export default AnimatedNumber;
+export { AnimatedNumber };

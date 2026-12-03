@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { ChatItem } from '@/features/Conversation/ChatItem';
 
 import { useAgentMeta } from '../../hooks';
-import ContentLoading from './ContentLoading';
+import { ContentLoading } from './ContentLoading';
 import { usePendingRetryTurn } from './usePendingRetryTurn';
 
 interface PendingRetryTurnProps {
@@ -49,4 +49,4 @@ const PendingRetryTurn = memo<PendingRetryTurnProps>(({ userMessageId }) => {
 
 PendingRetryTurn.displayName = 'PendingRetryTurn';
 
-export default PendingRetryTurn;
+export { PendingRetryTurn };

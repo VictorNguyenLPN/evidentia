@@ -18,4 +18,4 @@ const ReactImageRefTagPlugin: FC = () => {
 
 ReactImageRefTagPlugin.displayName = 'ReactImageRefTagPlugin';
 
-export default ReactImageRefTagPlugin;
+export { ReactImageRefTagPlugin };

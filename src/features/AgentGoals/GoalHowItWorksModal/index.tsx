@@ -3,7 +3,7 @@
 import { createModal, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import HowItWorksContent from './HowItWorksContent';
+import { HowItWorksContent } from './HowItWorksContent';
 
 export const createGoalHowItWorksModal = (): ModalInstance =>
   createModal({

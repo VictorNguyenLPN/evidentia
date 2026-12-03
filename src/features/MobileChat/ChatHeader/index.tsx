@@ -4,7 +4,7 @@ import { Flexbox } from '@lobehub/ui';
 import { ChatHeader } from '@lobehub/ui/mobile';
 import { memo, useState } from 'react';
 
-import ShareButton from '@/features/AgentChat/Conversation/Header/ShareButton';
+import { ShareButtonComponent as ShareButton } from '@/features/AgentChat/Conversation/Header/ShareButton';
 import TopicCommentButton from '@/features/TopicComment/TopicCommentButton';
 import { useQueryRoute } from '@/hooks/useQueryRoute';
 

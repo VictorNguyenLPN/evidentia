@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import UserAvatar from './index';
+import { UserAvatar } from './index';
 
 const mocks = vi.hoisted(() => ({
   communityWorkspaceProfile: {

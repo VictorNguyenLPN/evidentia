@@ -32,4 +32,4 @@ const SkillEmpty = memo<SkillEmptyProps>(({ search, ...rest }) => {
 
 SkillEmpty.displayName = 'SkillEmpty';
 
-export default SkillEmpty;
+export { SkillEmpty };

@@ -17,7 +17,7 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { getDocumentRenderMode } from '@/utils/documentRenderMode';
 
-import Header from './Header';
+import { Header } from './Header';
 import { buildAgentDocumentsPath } from './navigation';
 import { useAgentDocumentItem } from './useAgentDocumentItem';
 
@@ -215,4 +215,4 @@ const AgentDocumentPage = memo<AgentDocumentPageProps>(({ documentId }) => {
 
 AgentDocumentPage.displayName = 'AgentDocumentPage';
 
-export default AgentDocumentPage;
+export { AgentDocumentPage };

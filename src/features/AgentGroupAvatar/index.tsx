@@ -43,4 +43,4 @@ const AgentGroupAvatar = memo<AgentGroupAvatarProps>(
   },
 );
 
-export default AgentGroupAvatar;
+export { AgentGroupAvatar };

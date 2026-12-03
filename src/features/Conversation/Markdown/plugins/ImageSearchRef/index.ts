@@ -2,7 +2,7 @@ import { type FC } from 'react';
 
 import { type MarkdownElement, type MarkdownElementProps } from '../types';
 import { IMAGE_SEARCH_REF_TAG, rehypeImageSearchRef } from './rehypePlugin';
-import Render from './Render';
+import { Render } from './Render';
 
 const ImageSearchRefElement: MarkdownElement = {
   Component: Render as FC<MarkdownElementProps>,
@@ -11,4 +11,4 @@ const ImageSearchRefElement: MarkdownElement = {
   tag: IMAGE_SEARCH_REF_TAG,
 };
 
-export default ImageSearchRefElement;
+export { ImageSearchRefElement };

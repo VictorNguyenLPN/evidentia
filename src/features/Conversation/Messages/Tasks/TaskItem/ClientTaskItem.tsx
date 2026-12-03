@@ -10,7 +10,7 @@ import { type UIChatMessage } from '@/types/index';
 import { ThreadStatus } from '@/types/index';
 
 import { ErrorState, InitializingState, isProcessingStatus, TaskMessages } from '../shared';
-import TaskTitle from './TaskTitle';
+import { TaskTitle } from './TaskTitle';
 import { type TaskMetrics } from './TaskTitle';
 
 interface ClientTaskItemProps {
@@ -178,4 +178,4 @@ const ClientTaskItem = memo<ClientTaskItemProps>(({ item }) => {
 
 ClientTaskItem.displayName = 'ClientTaskItem';
 
-export default ClientTaskItem;
+export { ClientTaskItem };

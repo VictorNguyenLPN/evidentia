@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import PageSelections from './PageSelections';
+import { PageSelections } from './PageSelections';
 
 describe('PageSelections', () => {
   it('renders code selections with file line metadata and code content', () => {

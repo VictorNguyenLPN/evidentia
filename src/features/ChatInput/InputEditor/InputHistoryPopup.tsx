@@ -125,4 +125,4 @@ const InputHistoryPopup = memo<InputHistoryPopupProps>(
 
 InputHistoryPopup.displayName = 'InputHistoryPopup';
 
-export default InputHistoryPopup;
+export { InputHistoryPopup };

@@ -118,7 +118,7 @@ const renderFooter = async ({
     useHelpMenuBugReportItem: provideBugReportItem,
   }));
   vi.doMock('@/features/Billboard', () => ({
-    default: () => null,
+    Billboard: () => null,
   }));
   vi.doMock('@/features/Billboard/MenuItems', () => ({
     useBillboardMenuItems: () => billboardItems,

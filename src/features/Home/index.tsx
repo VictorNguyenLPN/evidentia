@@ -69,7 +69,11 @@ const clearOnboardingHomeModeParam = () => {
 // TaskDetailPage mounts its own; home needs one too, or the click is a silent
 // no-op. Lazy so the home bundle doesn't pay for the chat stack until a run is
 // actually opened.
-const TopicChatDrawer = lazy(() => import('@/features/AgentTasks/AgentTaskDetail/TopicChatDrawer'));
+const TopicChatDrawer = lazy(() =>
+  import('@/features/AgentTasks/AgentTaskDetail/TopicChatDrawer').then((m) => ({
+    default: m.TopicChatDrawer,
+  })),
+);
 const AcceptancePortalDrawer = lazy(() => import('./AcceptancePortalDrawer'));
 
 /** Trailing gutter that keeps the rail's cards off the page's scroll lane. */

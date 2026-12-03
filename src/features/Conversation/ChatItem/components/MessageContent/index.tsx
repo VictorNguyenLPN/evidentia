@@ -132,4 +132,4 @@ const MessageContent = memo<MessageContentProps>(
   },
 );
 
-export default MessageContent;
+export { MessageContent };

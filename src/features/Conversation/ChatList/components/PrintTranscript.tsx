@@ -44,4 +44,4 @@ const PrintTranscript = ({ dataSource, itemContent }: PrintTranscriptProps) => {
   );
 };
 
-export default PrintTranscript;
+export { PrintTranscript };

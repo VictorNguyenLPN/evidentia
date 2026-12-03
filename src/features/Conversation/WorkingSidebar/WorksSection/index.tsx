@@ -17,7 +17,7 @@ import { dbMessageSelectors, operationSelectors } from '@/store/chat/selectors';
 import { useWorkStore, workActions, workSelectors } from '@/store/work';
 import { sidebarRow } from '@/styles/density.stylex';
 
-import WorkVersionHistoryCard from './WorkVersionHistoryCard';
+import { WorkVersionHistoryCard } from './WorkVersionHistoryCard';
 
 type WorksViewMode = 'history' | 'summary';
 
@@ -204,4 +204,4 @@ const WorksSection = memo<WorksSectionProps>(({ active = true }) => {
 
 WorksSection.displayName = 'WorksSection';
 
-export default WorksSection;
+export { WorksSection };

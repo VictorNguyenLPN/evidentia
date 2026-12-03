@@ -61,4 +61,4 @@ const WorkingDirectoryStatusGuide = memo<WorkingDirectoryStatusGuideProps>(
 
 WorkingDirectoryStatusGuide.displayName = 'WorkingDirectoryStatusGuide';
 
-export default WorkingDirectoryStatusGuide;
+export { WorkingDirectoryStatusGuide };

@@ -5,8 +5,8 @@ import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 
 import { messageStateSelectors, useConversationStore } from '../../store';
-import ExtraContainer from '../components/Extras/ExtraContainer';
-import Translate from '../components/Extras/Translate';
+import { ExtraContainer } from '../components/Extras/ExtraContainer';
+import { Translate } from '../components/Extras/Translate';
 
 interface UserMessageExtraProps {
   extra: any;

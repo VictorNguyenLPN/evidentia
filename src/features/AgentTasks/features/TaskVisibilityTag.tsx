@@ -181,4 +181,4 @@ const TaskVisibilityTag = memo<TaskVisibilityTagProps>(
 
 TaskVisibilityTag.displayName = 'TaskVisibilityTag';
 
-export default TaskVisibilityTag;
+export { TaskVisibilityTag };

@@ -181,4 +181,4 @@ const ResultAnchorRail = ({ rootRef }: ResultAnchorRailProps) => {
   );
 };
 
-export default ResultAnchorRail;
+export { ResultAnchorRail };

@@ -4,11 +4,11 @@ import { Avatar, Block, Button, Flexbox, Skeleton, Text } from '@lobehub/ui';
 import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AuthCard from '@/features/AuthCard';
+import { AuthCard } from '@/features/AuthCard';
 import { useSession } from '@/libs/better-auth/authClient';
 import type { OidcClientMetadata } from '@/types/oidc';
 
-import OAuthApplicationLogo from './OAuthApplicationLogo';
+import { OAuthApplicationLogo } from './OAuthApplicationLogo';
 
 interface LoginConfirmProps {
   clientMetadata: OidcClientMetadata;
@@ -89,4 +89,4 @@ const LoginConfirmClient = memo<LoginConfirmProps>(({ uid, clientMetadata }) => 
 
 LoginConfirmClient.displayName = 'LoginConfirmClient';
 
-export default LoginConfirmClient;
+export { LoginConfirmClient };

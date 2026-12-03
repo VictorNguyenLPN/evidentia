@@ -74,4 +74,4 @@ const GoalDetailActions = memo<GoalDetailActionsProps>(
 
 GoalDetailActions.displayName = 'GoalDetailActions';
 
-export default GoalDetailActions;
+export { GoalDetailActions };

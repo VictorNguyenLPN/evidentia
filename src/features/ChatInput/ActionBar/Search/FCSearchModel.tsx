@@ -11,7 +11,7 @@ import { densityTokens } from '@/styles/density.stylex';
 
 import { useAgentId } from '../../hooks/useAgentId';
 import { useUpdateAgentConfig } from '../../hooks/useUpdateAgentConfig';
-import FunctionCallingModelSelect from './FunctionCallingModelSelect';
+import { ModelSelect as FunctionCallingModelSelect } from './FunctionCallingModelSelect';
 
 const styles = stylex.create({
   title: {
@@ -56,4 +56,4 @@ const FCSearchModel = memo<FCSearchModelProps>(({ disabled }) => {
   );
 });
 
-export default FCSearchModel;
+export { FCSearchModel };

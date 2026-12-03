@@ -80,4 +80,4 @@ const Placeholder = memo<PlaceholderProps>(
   },
 );
 
-export default Placeholder;
+export { Placeholder };

@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
 import { AttachmentMenu } from '@/features/AttachmentInput';
-import RichTextMessage from '@/features/Conversation/Messages/User/components/RichTextMessage';
+import { RichTextMessage } from '@/features/Conversation/Messages/User/components/RichTextMessage';
 import { TypoBar } from '@/features/EditorCanvas';
 import {
   getEditorAttachmentStateFromJson,

@@ -3,7 +3,7 @@
 import { Block, Flexbox, Skeleton } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AuthCard from '@/features/AuthCard';
+import { AuthCard } from '@/features/AuthCard';
 
 const InteractionDetailsSkeleton = memo(() => (
   <Flexbox gap={16} width={'min(100%,400px)'}>
@@ -42,4 +42,4 @@ const InteractionDetailsSkeleton = memo(() => (
 
 InteractionDetailsSkeleton.displayName = 'OAuthInteractionDetailsSkeleton';
 
-export default InteractionDetailsSkeleton;
+export { InteractionDetailsSkeleton };

@@ -10,7 +10,7 @@ import { type GoalMetricKind } from '@/store/chat/slices/portal/initialState';
 import { goalSelectors, useGoalStore } from '@/store/goal';
 
 import { formatSpan, formatUsd, goalStatusKey, summarizeGoalBudget } from './goalPresentation';
-import GoalStatusGlyph from './GoalStatusGlyph';
+import { GoalStatusGlyph } from './GoalStatusGlyph';
 
 /**
  * The goal's header metrics row — status, tasks, findings, spend, runtime and
@@ -181,4 +181,4 @@ const GoalHeaderMetrics = memo<{ goalId: string }>(({ goalId }) => {
 
 GoalHeaderMetrics.displayName = 'GoalHeaderMetrics';
 
-export default GoalHeaderMetrics;
+export { GoalHeaderMetrics };

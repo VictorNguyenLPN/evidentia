@@ -45,4 +45,4 @@ const GateSection = ({ children, extra, title, titleExtra }: GateSectionProps) =
   </section>
 );
 
-export default GateSection;
+export { GateSection };

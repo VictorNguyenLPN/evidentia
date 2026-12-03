@@ -549,4 +549,4 @@ const ApprovalActions = memo<ApprovalActionsProps>(
   },
 );
 
-export default ApprovalActions;
+export { ApprovalActions };

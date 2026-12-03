@@ -39,4 +39,4 @@ const AcceptanceEmptyDetail = memo(() => {
 
 AcceptanceEmptyDetail.displayName = 'AcceptanceEmptyDetail';
 
-export default AcceptanceEmptyDetail;
+export { AcceptanceEmptyDetail };

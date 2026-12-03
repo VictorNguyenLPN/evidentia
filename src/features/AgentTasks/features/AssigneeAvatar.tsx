@@ -2,7 +2,7 @@ import { cssVar, Tooltip } from '@lobehub/ui';
 import { memo } from 'react';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
-import AgentProfilePopup from '@/features/AgentProfileCard/AgentProfilePopup';
+import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 
 import { useAgentDisplayMeta } from '../shared/useAgentDisplayMeta';
 import { UnassignedAssigneeIcon } from './UnassignedAssigneeIcon';
@@ -61,4 +61,4 @@ const AssigneeAvatar = memo<AssigneeAvatarProps>(
   },
 );
 
-export default AssigneeAvatar;
+export { AssigneeAvatar };

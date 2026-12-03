@@ -31,9 +31,9 @@ import { sidebarRow } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
 
 import type { ComposerTarget } from '../../types';
-import FileRow from './FileRow';
-import FileTreeNav from './FileTreeNav';
-import GroupHeader from './GroupHeader';
+import { FileRow } from './FileRow';
+import { FileTreeNav } from './FileTreeNav';
+import { GroupHeader } from './GroupHeader';
 import { getDefaultExpandedKeys, itemKey } from './reviewTreeNodes';
 import {
   getReviewSummaryState,
@@ -684,4 +684,4 @@ const Review = memo<ReviewProps>(
 
 Review.displayName = 'AgentWorkingSidebarReview';
 
-export default Review;
+export { Review };

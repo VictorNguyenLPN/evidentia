@@ -9,7 +9,7 @@ vi.mock('./useFilesTreeSources', () => ({
   },
 }));
 
-const { default: FilesPrefetch } = await import('./FilesPrefetch');
+const { FilesPrefetch } = await import('./FilesPrefetch');
 
 describe('FilesPrefetch', () => {
   it('warms a sandbox tree once instead of enabling live polling', () => {

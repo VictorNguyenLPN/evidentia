@@ -21,7 +21,7 @@ import {
 let Files: ComponentType<{ workingDirectory: string }>;
 
 beforeAll(async () => {
-  Files = (await import('./index')).default;
+  Files = (await import('./index')).Files;
 });
 
 describe('Files — reveal request integration', () => {

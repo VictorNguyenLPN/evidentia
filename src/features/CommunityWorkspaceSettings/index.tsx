@@ -733,4 +733,4 @@ const CommunityWorkspaceSettings = memo(() => {
 
 CommunityWorkspaceSettings.displayName = 'CommunityWorkspaceSettings';
 
-export default CommunityWorkspaceSettings;
+export { CommunityWorkspaceSettings };

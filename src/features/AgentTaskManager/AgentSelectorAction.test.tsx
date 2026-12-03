@@ -5,7 +5,7 @@ import { fireEvent, render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import AgentSelectorAction from './AgentSelectorAction';
+import { AgentSelectorAction } from './AgentSelectorAction';
 
 const mocks = vi.hoisted(() => ({
   agentState: {

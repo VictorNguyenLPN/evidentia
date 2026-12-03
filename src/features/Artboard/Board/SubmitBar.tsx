@@ -163,4 +163,4 @@ const SubmitBar = ({ narrow }: { narrow: boolean }) => {
   );
 };
 
-export default SubmitBar;
+export { SubmitBar };

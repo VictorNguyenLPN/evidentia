@@ -1,4 +1,4 @@
-import Controls from '@/features/ChatInput/ActionBar/Params/Controls';
+import { Controls } from '@/features/ChatInput/ActionBar/Params/Controls';
 import { createStore, Provider } from '@/features/ChatInput/store';
 import { useAgentStore } from '@/store/agent';
 
@@ -12,4 +12,4 @@ const ParamsSection = () => {
   );
 };
 
-export default ParamsSection;
+export { ParamsSection };

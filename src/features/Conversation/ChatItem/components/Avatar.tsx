@@ -75,4 +75,4 @@ const Avatar = memo<AvatarProps>(
   },
 );
 
-export default Avatar;
+export { Avatar };

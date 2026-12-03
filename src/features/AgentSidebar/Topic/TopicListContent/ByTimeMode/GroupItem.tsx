@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 
-import TopicItem from '../../List/Item';
+import { TopicItem } from '../../List/Item';
 import { type GroupItemComponentProps } from '../GroupedAccordion';
 import { formatTimeGroupId } from './timeGroupTitle';
 
@@ -60,4 +60,4 @@ const GroupItem = memo<GroupItemComponentProps>(({ group }) => {
 
 GroupItem.displayName = 'TopicByTimeGroupItem';
 
-export default GroupItem;
+export { GroupItem };

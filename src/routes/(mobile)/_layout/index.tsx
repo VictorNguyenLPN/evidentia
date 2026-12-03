@@ -14,7 +14,9 @@ import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfi
 
 import NavBar from './NavBar';
 
-const CloudBanner = dynamic(() => import('@/features/AlertBanner/CloudBanner'));
+const CloudBanner = dynamic(() =>
+  import('@/features/AlertBanner/CloudBanner').then((m) => ({ default: m.CloudBanner })),
+);
 
 const MobileMainLayout: FC = () => {
   const { showCloudPromotion } = useServerConfigStore(featureFlagsSelectors);

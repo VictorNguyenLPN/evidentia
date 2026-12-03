@@ -24,8 +24,8 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
 import { commentAnchorUrl } from './anchor';
-import CommentContent from './CommentContent';
-import CommentReactions from './CommentReactions';
+import { CommentContent } from './CommentContent';
+import { CommentReactions } from './CommentReactions';
 import { styles, TIMELINE_NODE } from './style';
 
 export const commentAuthorName = (author: AcceptanceCommentItem['author']) =>
@@ -239,4 +239,4 @@ const CommentCard = memo<CommentCardProps>(
 
 CommentCard.displayName = 'AcceptanceCommentCard';
 
-export default CommentCard;
+export { CommentCard };

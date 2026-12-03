@@ -36,15 +36,15 @@ import {
   AutomationStatusReason,
   AutomationStatusTag,
 } from '@/features/Automations/AutomationStatus';
-import ChannelTarget from '@/features/Automations/ChannelTarget';
+import { ChannelTarget } from '@/features/Automations/ChannelTarget';
 import { openRenameAutomationModal } from '@/features/Automations/RenameAutomationModal';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { inboundWebhookService } from '@/services/inboundWebhook';
 import { densityTokens } from '@/styles/density.stylex';
 
-import DeliveryLog from './DeliveryLog';
+import { DeliveryLog } from './DeliveryLog';
 import { openWebhookKeyModal } from './KeyReveal';
-import UsageGuide from './UsageGuide';
+import { UsageGuide } from './UsageGuide';
 import { openWebhookFormModal } from './WebhookFormModal';
 
 dayjs.extend(relativeTime);
@@ -393,4 +393,4 @@ const WebhookItem = memo<WebhookItemProps>(
 
 WebhookItem.displayName = 'AgentWebhookItem';
 
-export default WebhookItem;
+export { WebhookItem };

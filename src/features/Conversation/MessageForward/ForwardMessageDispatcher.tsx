@@ -79,4 +79,4 @@ const ForwardMessageDispatcher = () => {
   return null;
 };
 
-export default ForwardMessageDispatcher;
+export { ForwardMessageDispatcher };

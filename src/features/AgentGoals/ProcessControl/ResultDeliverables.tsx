@@ -32,7 +32,7 @@ import {
   groupDeliverables,
   MANY_DELIVERABLES,
 } from './deliverableList';
-import DeliverableReader from './DeliverableReader';
+import { DeliverableReader } from './DeliverableReader';
 import { openTargetOf, useOpenGoalArtifact } from './Deliverables';
 import { CitationMark, deliverableIconOf, deliverableTitleOf } from './deliverableVisuals';
 import type { GoalGraphView } from './goalGraphViewModel';
@@ -351,4 +351,4 @@ const ResultDeliverables = ({
   );
 };
 
-export default ResultDeliverables;
+export { ResultDeliverables };

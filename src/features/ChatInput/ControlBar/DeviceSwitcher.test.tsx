@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import DeviceSwitcher from './DeviceSwitcher';
+import { DeviceSwitcher } from './DeviceSwitcher';
 
 const state = vi.hoisted(() => ({
   activeTopicId: undefined as string | undefined,
@@ -53,11 +53,11 @@ vi.mock('@/store/projectWorkingDirectory', () => ({
 vi.mock('./useBlankProjectAuto', () => ({ useBlankProjectAuto: () => undefined }));
 
 vi.mock('./HeteroDeviceSwitcher', () => ({
-  default: () => <div>general-picker</div>,
+  HeteroDeviceSwitcher: () => <div>general-picker</div>,
 }));
 
 vi.mock('./ProjectDeviceSwitcher', () => ({
-  default: (props: any) => {
+  ProjectDeviceSwitcher: (props: any) => {
     pickerProps.current = props;
     return <div>project-picker:{props.directoryId}</div>;
   },

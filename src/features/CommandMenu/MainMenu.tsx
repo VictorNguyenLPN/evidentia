@@ -24,7 +24,7 @@ import { topicSelectors } from '@/store/chat/selectors';
 
 import { useCommandMenuContext } from './CommandMenuContext';
 import { CommandItem } from './components';
-import ContextCommands from './ContextCommands';
+import { ContextCommands } from './ContextCommands';
 import { useCommandMenu } from './useCommandMenu';
 
 const MainMenu = memo(() => {
@@ -220,4 +220,4 @@ const MainMenu = memo(() => {
 
 MainMenu.displayName = 'MainMenu';
 
-export default MainMenu;
+export { MainMenu };

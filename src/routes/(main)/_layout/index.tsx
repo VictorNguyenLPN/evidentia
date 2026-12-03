@@ -28,7 +28,9 @@ import GatewayMuxWarmup from './GatewayMuxWarmup';
 import RegisterHotkeys from './RegisterHotkeys';
 import { styles } from './style';
 
-const CloudBanner = dynamic(() => import('@/features/AlertBanner/CloudBanner'));
+const CloudBanner = dynamic(() =>
+  import('@/features/AlertBanner/CloudBanner').then((m) => ({ default: m.CloudBanner })),
+);
 const GlobalApprovalNotification = dynamic(() => import('@/features/GlobalApprovalNotification'));
 
 const Layout: FC = () => {

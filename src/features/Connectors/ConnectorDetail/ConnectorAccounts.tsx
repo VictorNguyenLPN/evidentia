@@ -21,8 +21,8 @@ import type { ConnectorLinkSummary, ConnectorWithTools } from '@/store/tool/slic
 import { densityTokens } from '@/styles/density.stylex';
 
 import { getAccountDetails, getAccountsSectionModel, getRowBusyAction } from './accountsModel';
-import ManageTooltip from './ManageTooltip';
-import Section from './Section';
+import { ManageTooltip } from './ManageTooltip';
+import { Section } from './Section';
 import { useConnectorAccountFlows } from './useConnectorAccountFlows';
 
 const AVATAR_SIZE = 28;
@@ -274,4 +274,4 @@ const ConnectorAccounts = ({ canManage, connector, disabledReason }: ConnectorAc
   );
 };
 
-export default ConnectorAccounts;
+export { ConnectorAccounts };

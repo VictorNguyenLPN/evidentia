@@ -1,1 +1,1 @@
-export { default } from '@/features/Channels/Settings';
+export { ChannelSettingsPage as default } from '@/features/Channels/Settings';

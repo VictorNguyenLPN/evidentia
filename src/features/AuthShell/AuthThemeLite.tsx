@@ -38,4 +38,4 @@ const AuthThemeLite = memo<AuthThemeLiteProps>(({ children, globalCDN }) => {
 
 AuthThemeLite.displayName = 'AuthThemeLite';
 
-export default AuthThemeLite;
+export { AuthThemeLite };

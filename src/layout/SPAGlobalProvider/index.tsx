@@ -37,7 +37,11 @@ const ImperativeMountHost = lazy(() =>
   import('@/components/ImperativeMount').then((m) => ({ default: m.ImperativeMountHost })),
 );
 const DynamicFavicon = lazy(() => import('@/layout/GlobalProvider/DynamicFavicon'));
-const BackgroundActivityMonitor = lazy(() => import('@/features/BackgroundActivity/Monitor'));
+const BackgroundActivityMonitor = lazy(() =>
+  import('@/features/BackgroundActivity/Monitor').then((m) => ({
+    default: m.BackgroundActivityMonitor,
+  })),
+);
 const TaskDock = lazy(() => import('@/features/TaskDock'));
 
 const devDockLayoutStyle: CSSProperties = {

@@ -17,4 +17,4 @@ const SubmenuChevron = memo(() => (
 
 SubmenuChevron.displayName = 'SubmenuChevron';
 
-export default SubmenuChevron;
+export { SubmenuChevron };

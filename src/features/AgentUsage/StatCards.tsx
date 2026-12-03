@@ -70,4 +70,4 @@ const StatCards = memo<StatCardsProps>(({ summary, isLoading, rangeLabel }) => {
   );
 });
 
-export default StatCards;
+export { StatCards };

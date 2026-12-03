@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
 
-import GoalDecisionCase from '../../GoalDecision';
+import { GoalDecisionCase } from '../../GoalDecision';
 import type { GoalGraphView } from '../goalGraphViewModel';
 import { CELL_VISUAL } from '../Graph/BatchGroups';
 import {
@@ -17,7 +17,7 @@ import {
   type BatchRound,
   verdictChecks,
 } from '../Graph/batchModel';
-import ReleaseGateEntry from '../ReleaseGateEntry';
+import { ReleaseGateEntry } from '../ReleaseGateEntry';
 import { KIND_COLOR, KIND_ICON } from '../shared';
 import { activateProps } from './activateProps';
 import { type GateCheckLike, useGateCheckCopy } from './useGateCheckCopy';
@@ -423,4 +423,4 @@ const GateDetail = memo<GateDetailProps>(({ decide, graph, model, onOpenNode, ro
 
 GateDetail.displayName = 'GoalBatchGateDetail';
 
-export default GateDetail;
+export { GateDetail };

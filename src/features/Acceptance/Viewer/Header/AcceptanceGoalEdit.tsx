@@ -53,4 +53,4 @@ const AcceptanceGoalEdit = () => {
   );
 };
 
-export default AcceptanceGoalEdit;
+export { AcceptanceGoalEdit };

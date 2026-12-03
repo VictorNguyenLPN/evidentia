@@ -12,15 +12,15 @@ import { useQueryRoute } from '@/hooks/useQueryRoute';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 
-import AllTopicsDrawer from '../AllTopicsDrawer';
+import { AllTopicsDrawer } from '../AllTopicsDrawer';
 import { useAgentTopicGroupMode } from '../hooks/useAgentTopicGroupMode';
-import ByAgentMode from '../TopicListContent/ByAgentMode';
-import ByDeviceMode from '../TopicListContent/ByDeviceMode';
-import ByProjectMode from '../TopicListContent/ByProjectMode';
-import ByStatusMode from '../TopicListContent/ByStatusMode';
-import ByTimeMode from '../TopicListContent/ByTimeMode';
-import FlatMode from '../TopicListContent/FlatMode';
-import TopicListSkeleton from './TopicListSkeleton';
+import { ByAgentMode } from '../TopicListContent/ByAgentMode';
+import { ByDeviceMode } from '../TopicListContent/ByDeviceMode';
+import { ByProjectMode } from '../TopicListContent/ByProjectMode';
+import { ByStatusMode } from '../TopicListContent/ByStatusMode';
+import { ByTimeMode } from '../TopicListContent/ByTimeMode';
+import { FlatMode } from '../TopicListContent/FlatMode';
+import { TopicListSkeleton } from './TopicListSkeleton';
 
 const TopicList = memo(() => {
   const { t } = useTranslation('topic');
@@ -76,4 +76,4 @@ const TopicList = memo(() => {
   );
 });
 
-export default TopicList;
+export { TopicList };

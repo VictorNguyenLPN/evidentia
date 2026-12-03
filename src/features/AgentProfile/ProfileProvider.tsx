@@ -7,7 +7,7 @@ import { memo } from 'react';
 import { useAgentStore } from '@/store/agent';
 
 import { createStore, Provider } from './store';
-import StoreUpdater from './StoreUpdater';
+import { StoreUpdater } from './StoreUpdater';
 
 const AgentScopedProfileProvider = memo<PropsWithChildren>(({ children }) => {
   const editor = useEditor();
@@ -32,4 +32,4 @@ const ProfileProvider = memo<PropsWithChildren>(({ children }) => {
   );
 });
 
-export default ProfileProvider;
+export { ProfileProvider };

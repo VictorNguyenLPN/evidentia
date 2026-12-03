@@ -79,4 +79,4 @@ const CredentialExtras = memo<PlatformCredentialExtrasProps>(({ disabled }) => {
   );
 });
 
-export default CredentialExtras;
+export { CredentialExtras };

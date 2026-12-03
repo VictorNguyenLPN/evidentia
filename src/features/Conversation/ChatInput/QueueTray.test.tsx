@@ -5,7 +5,7 @@ import type { QueuedMessage } from '@/store/chat/slices/operation/types';
 import { useChatStore } from '@/store/chat/store';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import QueueTray from './QueueTray';
+import { QueueTray } from './QueueTray';
 
 const context = { agentId: 'agt-1', topicId: 'tpc-1' };
 const key = messageMapKey(context);

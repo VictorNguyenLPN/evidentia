@@ -11,10 +11,10 @@ import { useFetchAvailableAgents } from '@/hooks/useFetchAvailableAgents';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
 import { A2uiConversationHost } from './A2uiConversationHost';
-import AssistantTurnSettledWatcher from './AssistantTurnSettledWatcher';
+import { AssistantTurnSettledWatcher } from './AssistantTurnSettledWatcher';
 import { McpAppHostRegistration } from './McpAppHostRegistration';
 import { createStore, Provider } from './store';
-import StoreUpdater from './StoreUpdater';
+import { StoreUpdater } from './StoreUpdater';
 import {
   type ActionsBarConfig,
   type ComposerTarget,

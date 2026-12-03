@@ -13,7 +13,7 @@ import { DecisionActions } from './DecisionActions';
 import { decisionBarStyles as styles } from './decisionBarStyles';
 import type { DecisionBarState } from './DecisionMarks';
 import { DecisionStatusMark } from './DecisionMarks';
-import DecisionStrip from './DecisionStrip';
+import { DecisionStrip } from './DecisionStrip';
 import { DecisionTally } from './DecisionTally';
 
 interface DecisionBarProps {
@@ -234,4 +234,4 @@ const DecisionBar = memo<DecisionBarProps>(
 
 DecisionBar.displayName = 'AcceptanceDecisionBar';
 
-export default DecisionBar;
+export { DecisionBar };

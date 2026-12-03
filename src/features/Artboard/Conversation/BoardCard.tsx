@@ -105,4 +105,4 @@ const BoardCard = ({ apiName, args, pluginError, pluginState }: BoardCardProps) 
   );
 };
 
-export default BoardCard;
+export { BoardCard };

@@ -78,7 +78,7 @@ vi.mock('@/features/TopicPullRequests/useTopicPullRequests', () => ({
 vi.mock('../PullRequest', async () => {
   const { useState } = await import('react');
   return {
-    default: function PullRequestDraft() {
+    PullRequest: function PullRequestDraft() {
       const [draft, setDraft] = useState('');
       return (
         <input
@@ -201,36 +201,36 @@ vi.mock('@/features/RightPanel', () => ({
 // ─── stub every downstream dependency so the sidebar renders deterministically ──
 
 vi.mock('../Files', () => ({
-  default: (props: { deviceId?: string; workingDirectory: string }) => {
+  Files: (props: { deviceId?: string; workingDirectory: string }) => {
     filesProps.current = props;
     return <div data-testid="files" />;
   },
 }));
 vi.mock('../Files/FilesPrefetch', () => ({
-  default: (props: { deviceId?: string; workingDirectory: string }) => {
+  FilesPrefetch: (props: { deviceId?: string; workingDirectory: string }) => {
     filesPrefetchProps.current = props;
     return <div data-testid="files-prefetch" />;
   },
 }));
 vi.mock('../Review', () => ({
-  default: (props: { active: boolean; composerTarget: ComposerTarget }) => {
+  Review: (props: { active: boolean; composerTarget: ComposerTarget }) => {
     renderedReview.current = props;
     return <div data-testid="review" />;
   },
 }));
-vi.mock('../ProgressSection', () => ({ default: () => <div /> }));
-vi.mock('../ResourcesSection', () => ({ default: () => <div /> }));
+vi.mock('../ProgressSection', () => ({ ProgressSection: () => <div /> }));
+vi.mock('../ResourcesSection', () => ({ ResourcesSection: () => <div /> }));
 vi.mock('@/features/NavPanel/components/SkeletonList', () => ({
   default: () => <div data-testid="sidebar-skeleton" />,
 }));
 vi.mock('../ParamsSection', () => ({
-  default: () => {
+  ParamsSection: () => {
     if (paramsSectionState.suspend) throw paramsSectionState.pending;
     return <div data-testid="params-section" />;
   },
 }));
-vi.mock('../ToolsSection', () => ({ default: () => <div data-testid="tools-section" /> }));
-vi.mock('../WorksSection', () => ({ default: () => <div /> }));
+vi.mock('../ToolsSection', () => ({ ToolsSection: () => <div data-testid="tools-section" /> }));
+vi.mock('../WorksSection', () => ({ WorksSection: () => <div /> }));
 vi.mock('../Search', () => ({
   TopicSearchPane: ({ topicId }: { topicId: string }) => (
     <div data-testid="topic-search">{topicId}</div>
@@ -238,13 +238,13 @@ vi.mock('../Search', () => ({
 }));
 vi.mock('@/hooks/useHotkeys', () => ({ useFindInTopicHotkey: () => undefined }));
 vi.mock('../Browser', () => ({
-  default: (props: (typeof browserPanes.current)[number]) => {
+  BrowserPane: (props: (typeof browserPanes.current)[number]) => {
     browserPanes.current.push(props);
     return <div data-testid={`browser-pane-${props.sessionId}`} />;
   },
 }));
 vi.mock('../Overview', () => ({
-  default: ({
+  Overview: ({
     environmentAvailable,
     onOpenTab,
     pullRequest,

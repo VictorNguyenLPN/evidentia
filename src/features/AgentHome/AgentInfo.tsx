@@ -75,4 +75,4 @@ const AgentInfo = memo(() => {
   );
 });
 
-export default AgentInfo;
+export { AgentInfo };

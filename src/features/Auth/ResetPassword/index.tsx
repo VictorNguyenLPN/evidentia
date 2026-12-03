@@ -5,7 +5,7 @@ import { ChevronLeftIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 
-import AuthCard from '@/features/AuthCard';
+import { AuthCard } from '@/features/AuthCard';
 import { useAuthServerConfigStore } from '@/features/AuthShell/AuthServerConfigProvider';
 
 import { ResetPasswordContent } from './ResetPasswordContent';
@@ -43,4 +43,4 @@ const ResetPasswordPage = () => {
   );
 };
 
-export default ResetPasswordPage;
+export { ResetPasswordPage };

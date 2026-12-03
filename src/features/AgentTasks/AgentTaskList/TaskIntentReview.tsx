@@ -6,9 +6,10 @@ import { ArrowLeft, Sparkles, Target } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ClarificationQuestions, {
+import {
   type ClarificationAnswer,
   type ClarificationQuestion,
+  ClarificationQuestions,
 } from '@/features/ClarificationQuestions';
 import { densityVars } from '@/styles/densityVars';
 
@@ -235,4 +236,4 @@ const TaskIntentReview = memo<TaskIntentReviewProps>((props) => {
   );
 });
 
-export default TaskIntentReview;
+export { TaskIntentReview };

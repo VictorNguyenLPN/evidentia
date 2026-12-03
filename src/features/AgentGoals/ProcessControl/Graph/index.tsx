@@ -27,8 +27,8 @@ import { type GoalGraphNodeKind, isContainerKind } from '../../Experiments/model
 import { type GoalGraphView, scopeGraphView } from '../goalGraphViewModel';
 import { buildBatchStageScopes } from './flowGraph';
 import { GraphCanvas } from './GraphCanvas';
-import GraphLegend from './GraphLegend';
-import GraphTitle from './GraphTitle';
+import { GraphLegend } from './GraphLegend';
+import { GraphTitle } from './GraphTitle';
 import { resolveMainline } from './mainline';
 import type { GraphProps } from './types';
 import { useExplorationNavigation } from './useExplorationNavigation';
@@ -441,4 +441,4 @@ const Graph = memo<GraphProps>(({ extra, fullscreen = false, onFullscreenChange,
 
 Graph.displayName = 'GoalExplorationGraph';
 
-export default Graph;
+export { Graph };

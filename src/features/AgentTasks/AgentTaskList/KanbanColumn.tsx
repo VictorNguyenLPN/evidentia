@@ -19,16 +19,16 @@ import { densityVars } from '@/styles/densityVars';
 
 import { createTaskModal } from '../CreateTaskModal';
 import type { TaskItemRouteScope } from '../features/AgentTaskItem';
-import AgentTaskItem from '../features/AgentTaskItem';
-import TaskStatusIcon from '../features/TaskStatusIcon';
+import { AgentTaskItem } from '../features/AgentTaskItem';
+import { TaskStatusIcon } from '../features/TaskStatusIcon';
 import {
   getKanbanColumnHeaderVariant,
   getKanbanCreateTaskModalProps,
   type KanbanColumnCreateDefaults,
 } from './kanbanBoardModel';
 import type { TaskGroupMeta } from './listViewOptions';
-import TaskGroupLabel from './TaskGroupLabel';
-import TaskItemSkeleton from './TaskItemSkeleton';
+import { TaskGroupLabel } from './TaskGroupLabel';
+import { TaskItemSkeleton } from './TaskItemSkeleton';
 
 export const COLUMN_WIDTH = 300;
 
@@ -361,4 +361,4 @@ const KanbanColumn = memo<KanbanColumnProps>(
   },
 );
 
-export default KanbanColumn;
+export { KanbanColumn };

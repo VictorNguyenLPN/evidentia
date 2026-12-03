@@ -8,7 +8,7 @@ import { UsersRound } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TimelineEvent from './TimelineEvent';
+import { TimelineEvent } from './TimelineEvent';
 
 const styles = stylex.create({
   hint: {
@@ -127,4 +127,4 @@ const AccessRequestEntry = ({
   );
 };
 
-export default AccessRequestEntry;
+export { AccessRequestEntry };

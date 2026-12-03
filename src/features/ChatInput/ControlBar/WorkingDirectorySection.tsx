@@ -16,14 +16,14 @@ import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
 import { getConfigRepoType, getWorkingDirectoryPathString } from '@/utils/workingDirectoryPath';
 
 import { useTopicId } from '../hooks/useTopicId';
-import GitStatus from './GitStatus';
-import StagedBranchStatus from './StagedBranchStatus';
+import { GitStatus } from './GitStatus';
+import { StagedBranchStatus } from './StagedBranchStatus';
 import {
   useActiveProjectDirectoryTopicId,
   useStagedProjectDirectoryId,
 } from './useProjectTopicDirectory';
 import { useRepoType } from './useRepoType';
-import WorkingDirectoryPicker from './WorkingDirectoryPicker';
+import { WorkingDirectoryPicker } from './WorkingDirectoryPicker';
 
 interface WorkingDirectorySectionProps {
   agentId: string;
@@ -141,4 +141,4 @@ const WorkingDirectorySection = memo<WorkingDirectorySectionProps>(({ agentId })
 
 WorkingDirectorySection.displayName = 'WorkingDirectorySection';
 
-export default WorkingDirectorySection;
+export { WorkingDirectorySection };

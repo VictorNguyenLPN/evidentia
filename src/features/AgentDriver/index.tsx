@@ -218,4 +218,4 @@ const AgentDriverSelect = memo<AgentDriverSelectProps>(({ agentId, canEdit }) =>
 
 AgentDriverSelect.displayName = 'AgentDriverSelect';
 
-export default AgentDriverSelect;
+export { AgentDriverSelect };

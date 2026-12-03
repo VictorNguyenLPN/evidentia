@@ -3,7 +3,7 @@ import { DoorOpen } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GateChecksHint from '../BatchGate/GateChecksHint';
+import { GateChecksHint } from '../BatchGate/GateChecksHint';
 import type { GoalNodeView } from '../goalGraphViewModel';
 import { GATE_COLOR, SKILL_COLOR, SKILL_ICON } from '../shared';
 import { CELL_VISUAL } from './BatchGroups';

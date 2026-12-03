@@ -307,4 +307,4 @@ const SearchGrounding = memo<GroundingSearch>(
   },
 );
 
-export default SearchGrounding;
+export { SearchGrounding };

@@ -109,4 +109,4 @@ const AutomationStatus = memo<{ item: InboundWebhookItem }>(({ item }) => (
 
 AutomationStatus.displayName = 'AutomationStatus';
 
-export default AutomationStatus;
+export { AutomationStatus };

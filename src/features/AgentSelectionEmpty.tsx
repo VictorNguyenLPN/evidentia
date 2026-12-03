@@ -42,4 +42,4 @@ const AgentSelectionEmpty = memo<AgentSelectionEmptyProps>(
 
 AgentSelectionEmpty.displayName = 'AgentSelectionEmpty';
 
-export default AgentSelectionEmpty;
+export { AgentSelectionEmpty };

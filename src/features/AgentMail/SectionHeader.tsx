@@ -20,4 +20,4 @@ const SectionHeader = memo<SectionHeaderProps>(({ title, extra }) => (
 
 SectionHeader.displayName = 'AgentIdentitySectionHeader';
 
-export default SectionHeader;
+export { SectionHeader };

@@ -5,10 +5,10 @@ import { ChevronDown, ChevronRight, MessagesSquare, Reply } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarkdownMessage from '@/features/Conversation/Markdown';
+import { MarkdownMessage } from '@/features/Conversation/Markdown';
 import type { ChannelPrompt, ChannelPromptMessage } from '@/store/chat/utils/parseChannelPrompt';
 
-import ReferencedMessage from './ReferencedMessage';
+import { ReferencedMessage } from './ReferencedMessage';
 
 const styles = stylex.create({
   context: {
@@ -160,4 +160,4 @@ const ChannelPromptContent = memo<{ markdownProps: Partial<MarkdownProps>; promp
 
 ChannelPromptContent.displayName = 'UserMessageChannelPromptContent';
 
-export default ChannelPromptContent;
+export { ChannelPromptContent };

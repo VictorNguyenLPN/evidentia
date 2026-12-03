@@ -10,9 +10,9 @@ import {
   AgentChannelDetailBodySkeleton,
   AgentChannelListBodySkeleton,
 } from '@/components/Skeleton/AgentChannel';
-import PlatformDetail from '@/features/AgentChannel/PlatformDetail';
-import ComingSoonDetail from '@/features/AgentChannel/PlatformDetail/ComingSoon';
-import PlatformGrid from '@/features/AgentChannel/PlatformGrid';
+import { PlatformDetail } from '@/features/AgentChannel/PlatformDetail';
+import { ComingSoonDetail } from '@/features/AgentChannel/PlatformDetail/ComingSoon';
+import { PlatformGrid } from '@/features/AgentChannel/PlatformGrid';
 import { useAgentChannels } from '@/features/AgentChannel/useAgentChannels';
 import ResourceConfigAccessGate from '@/features/ResourcePermission/ResourceConfigAccessGate';
 import { usePermission } from '@/hooks/usePermission';

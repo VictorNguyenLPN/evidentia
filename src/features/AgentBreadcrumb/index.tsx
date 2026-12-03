@@ -98,4 +98,4 @@ const AgentBreadcrumb = memo<AgentBreadcrumbProps>(({ agentId, extraItems, title
 
 AgentBreadcrumb.displayName = 'AgentBreadcrumb';
 
-export default AgentBreadcrumb;
+export { AgentBreadcrumb };

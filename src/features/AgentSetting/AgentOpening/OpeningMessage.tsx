@@ -88,4 +88,4 @@ const OpeningMessage = memo(() => {
   );
 });
 
-export default OpeningMessage;
+export { OpeningMessage };

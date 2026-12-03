@@ -69,4 +69,4 @@ const CreateVisibilityField = memo<CreateVisibilityFieldProps>(({ state }) => {
 
 CreateVisibilityField.displayName = 'CreateVisibilityField';
 
-export default CreateVisibilityField;
+export { CreateVisibilityField };

@@ -12,9 +12,9 @@ import { useAcceptanceScope } from '../AcceptanceScope';
 import { acceptanceCodingScope } from '../History/codingScope';
 import { titleRowMarker } from '../markers.stylex';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
-import AcceptanceStatusPill from './AcceptanceStatusPill';
-import PreviewReviewLink from './PreviewReviewLink';
-import PullRequestLinks from './PullRequestLinks';
+import { AcceptanceStatusPill } from './AcceptanceStatusPill';
+import { PreviewReviewLink } from './PreviewReviewLink';
+import { PullRequestLinks } from './PullRequestLinks';
 
 const styles = stylex.create({
   titleRow: {
@@ -140,4 +140,4 @@ const AcceptanceIdentity = ({ focusSlot, statusSlot, topicSlot }: AcceptanceIden
   );
 };
 
-export default AcceptanceIdentity;
+export { AcceptanceIdentity };

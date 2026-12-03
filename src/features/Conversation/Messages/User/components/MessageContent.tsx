@@ -2,7 +2,7 @@ import { Flexbox } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 
 import { CollapsibleContent } from '@/components/CollapsibleContent';
-import MarkdownMessage from '@/features/Conversation/Markdown';
+import { MarkdownMessage } from '@/features/Conversation/Markdown';
 import { StartTopicConversationContext } from '@/features/LocalFile';
 import { cleanSpeakerTag } from '@/store/chat/utils/cleanSpeakerTag';
 import { parseChannelPrompt } from '@/store/chat/utils/parseChannelPrompt';
@@ -12,14 +12,14 @@ import { type UIChatMessage } from '@/types/index';
 import { useStartTopicConversation } from '../../../hooks/useStartTopicConversation';
 import { hasRenderableEditorData } from '../editorData';
 import { useMarkdown } from '../useMarkdown';
-import AudioFileListViewer from './AudioFileListViewer';
-import ChannelPromptContent from './ChannelPromptContent';
-import FileListViewer from './FileListViewer';
-import ImageFileListViewer from './ImageFileListViewer';
-import PageSelections from './PageSelections';
-import ReferencedMessage from './ReferencedMessage';
-import RichTextMessage from './RichTextMessage';
-import VideoFileListViewer from './VideoFileListViewer';
+import { AudioFileListViewer } from './AudioFileListViewer';
+import { ChannelPromptContent } from './ChannelPromptContent';
+import { FileListViewer } from './FileListViewer';
+import { ImageFileListViewer } from './ImageFileListViewer';
+import { PageSelections } from './PageSelections';
+import { ReferencedMessage } from './ReferencedMessage';
+import { RichTextMessage } from './RichTextMessage';
+import { VideoFileListViewer } from './VideoFileListViewer';
 
 const UserMessageContent = memo<UIChatMessage>(
   ({ id, content, editorData, imageList, videoList, audioList, fileList, metadata }) => {
@@ -70,4 +70,4 @@ const UserMessageContent = memo<UIChatMessage>(
   },
 );
 
-export default UserMessageContent;
+export { UserMessageContent };

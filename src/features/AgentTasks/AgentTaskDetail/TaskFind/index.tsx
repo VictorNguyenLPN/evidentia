@@ -6,7 +6,7 @@ import { useCallback, useState } from 'react';
 
 import { useHotkeyById } from '@/hooks/useHotkeys/useHotkeyById';
 
-import TaskFindBar from './TaskFindBar';
+import { TaskFindBar } from './TaskFindBar';
 import { useTaskFind } from './useTaskFind';
 
 // Matching walks the rendered DOM, no request involved: a short debounce only

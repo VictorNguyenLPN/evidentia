@@ -56,4 +56,4 @@ const TaskVisibilityChipLabel = memo<TaskVisibilityChipLabelProps>(
 
 TaskVisibilityChipLabel.displayName = 'TaskVisibilityChipLabel';
 
-export default TaskVisibilityChipLabel;
+export { TaskVisibilityChipLabel };

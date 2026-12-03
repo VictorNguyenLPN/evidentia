@@ -88,4 +88,4 @@ const StagedProjectHint = memo(() => {
   );
 });
 
-export default StagedProjectHint;
+export { StagedProjectHint };

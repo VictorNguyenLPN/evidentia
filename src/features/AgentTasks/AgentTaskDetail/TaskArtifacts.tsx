@@ -23,7 +23,7 @@ import Time from '@/features/Home/components/Time';
 import { useTaskStore } from '@/store/task';
 import { taskDetailSelectors } from '@/store/task/selectors';
 
-import TaskSectionHeader from './TaskSectionHeader';
+import { TaskSectionHeader } from './TaskSectionHeader';
 
 // One bordered list with hairline rows, like the acceptance checklist, instead
 // of a stack of separately outlined cards.
@@ -178,4 +178,4 @@ const TaskArtifacts = memo(() => {
   );
 });
 
-export default TaskArtifacts;
+export { TaskArtifacts };

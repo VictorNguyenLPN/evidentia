@@ -119,4 +119,4 @@ const RunVerifyTag = memo<RunVerifyTagProps>(({ verify }) => {
 
 RunVerifyTag.displayName = 'RunVerifyTag';
 
-export default RunVerifyTag;
+export { RunVerifyTag };

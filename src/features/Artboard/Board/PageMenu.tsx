@@ -98,4 +98,4 @@ const PageMenu = ({ className }: { className?: string }) => {
   );
 };
 
-export default PageMenu;
+export { PageMenu };

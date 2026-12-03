@@ -33,18 +33,18 @@ import { useTranslation } from 'react-i18next';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { CollapsibleContent } from '@/components/CollapsibleContent';
-import AgentProfilePopup from '@/features/AgentProfileCard/AgentProfilePopup';
+import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 import { useActivityTime } from '@/hooks/useActivityTime';
 import { usePermission } from '@/hooks/usePermission';
 import { useTaskStore } from '@/store/task';
 import { isForbiddenError } from '@/utils/forbiddenError';
 
 import { styles } from '../shared/style';
-import RunReplyEditor from './RunReplyEditor';
-import RunVerifyDetail from './RunVerifyDetail';
-import RunVerifyTag from './RunVerifyTag';
+import { RunReplyEditor } from './RunReplyEditor';
+import { RunVerifyDetail } from './RunVerifyDetail';
+import { RunVerifyTag } from './RunVerifyTag';
 import { shouldShowRunFollowUp } from './shouldShowRunFollowUp';
-import TopicStatusIcon from './TopicStatusIcon';
+import { TopicStatusIcon } from './TopicStatusIcon';
 import { resolveRunAgentId, useRunFollowUp } from './useRunFollowUp';
 import { useRunAcceptanceWait } from './useTaskAcceptanceWait';
 
@@ -441,4 +441,4 @@ const TopicCard = memo<TopicCardProps>(({ activity, defaultExpanded = true, prim
   );
 });
 
-export default TopicCard;
+export { TopicCard };

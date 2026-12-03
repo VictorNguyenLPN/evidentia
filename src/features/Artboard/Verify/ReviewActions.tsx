@@ -48,4 +48,4 @@ const ReviewActions = ({ boardId, compact, onReviewed, state }: ReviewActionsPro
   );
 };
 
-export default ReviewActions;
+export { ReviewActions };

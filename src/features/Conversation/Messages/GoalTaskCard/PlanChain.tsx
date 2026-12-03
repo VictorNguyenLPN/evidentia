@@ -206,4 +206,4 @@ const PlanChain = memo<{
 
 PlanChain.displayName = 'GoalPlanChain';
 
-export default PlanChain;
+export { PlanChain };

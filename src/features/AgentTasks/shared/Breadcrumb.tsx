@@ -190,4 +190,4 @@ const Breadcrumb = memo<BreadcrumbProps>(({ taskId }) => {
   );
 });
 
-export default Breadcrumb;
+export { Breadcrumb };

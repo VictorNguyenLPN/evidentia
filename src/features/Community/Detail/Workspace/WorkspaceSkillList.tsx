@@ -5,8 +5,8 @@ import { SearchIcon } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SubmitRepoModal from '@/features/Community/Detail/User/SubmitRepoModal';
-import UserSkillCard from '@/features/Community/Detail/User/UserSkillCard';
+import { SubmitRepoModal } from '@/features/Community/Detail/User/SubmitRepoModal';
+import { UserSkillCard } from '@/features/Community/Detail/User/UserSkillCard';
 import { lambdaClient } from '@/libs/trpc/client';
 
 import { useWorkspaceDetailContext } from './DetailProvider';
@@ -116,4 +116,4 @@ const WorkspaceSkillList = memo<WorkspaceSkillListProps>(({ rows = 4, pageSize =
   );
 });
 
-export default WorkspaceSkillList;
+export { WorkspaceSkillList };

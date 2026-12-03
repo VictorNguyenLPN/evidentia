@@ -3,4 +3,4 @@ import { buildAuthMeta } from '../lib/seo';
 
 export const meta = () => buildAuthMeta(resolveAuthLocale(), '/oauth/device/success');
 
-export { default } from '@/features/Auth/OAuthDevice/DeviceSuccessPage';
+export { DeviceSuccessPage as default } from '@/features/Auth/OAuthDevice/DeviceSuccessPage';

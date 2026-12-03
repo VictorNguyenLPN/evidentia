@@ -41,7 +41,7 @@ import { useDensityTokens } from '@/styles/density';
 import { sidebarRow } from '@/styles/density.stylex';
 
 import { openConvertToSkillModal, slugifySkillName } from './ConvertToSkillModal';
-import DocumentExplorerToolbar from './DocumentExplorerToolbar';
+import { DocumentExplorerToolbar } from './DocumentExplorerToolbar';
 import { useDocumentTreeOps } from './hooks/useDocumentTreeOps';
 import type { AgentDocumentItem, AgentDocumentListMutator } from './types';
 import { isOrphanSkillBundleItem, isPendingId } from './types';
@@ -612,4 +612,4 @@ const DocumentExplorerTree = memo<Props>((props) => {
 
 DocumentExplorerTree.displayName = 'DocumentExplorerTree';
 
-export default DocumentExplorerTree;
+export { DocumentExplorerTree };

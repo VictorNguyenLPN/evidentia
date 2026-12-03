@@ -9,8 +9,8 @@ import { useIsMobile } from '@/hooks/useIsMobile';
 
 import type { createStore } from '../../store';
 import { Provider, useConversationStore } from '../../store';
-import ShareImage from './ShareImage';
-import ShareText from './ShareText';
+import { ShareImage } from './ShareImage';
+import { ShareText } from './ShareText';
 
 enum Tab {
   PDF = 'pdf',
@@ -84,4 +84,4 @@ const ShareMessageModal = ({ createConversationStore, message }: ShareMessageMod
   </Provider>
 );
 
-export default ShareMessageModal;
+export { ShareMessageModal };

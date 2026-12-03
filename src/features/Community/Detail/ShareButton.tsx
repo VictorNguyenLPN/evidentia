@@ -180,4 +180,4 @@ const ShareButton = memo<ShareButtonProps>(({ meta, ...rest }) => {
   );
 });
 
-export default ShareButton;
+export { ShareButton };

@@ -54,7 +54,7 @@ import {
   extractUuid,
   renderableSurfaces,
 } from '../utils';
-import InteractionCostPanel, { readInteractionCost } from './InteractionCost';
+import { InteractionCostPanel, readInteractionCost } from './InteractionCost';
 import { narrativeMarker } from './markers.stylex';
 import { originTopicHref } from './originLink';
 import { EvidenceComparisonView, EvidenceItem } from './ReportViewer/EvidenceItem';
@@ -1157,4 +1157,4 @@ const ReportViewer = memo<ReportViewerProps>(({ runId: explicitRunId }) => {
   );
 });
 
-export default ReportViewer;
+export { ReportViewer };

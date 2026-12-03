@@ -88,4 +88,4 @@ const AutoScroll = memo(() => {
 
 AutoScroll.displayName = 'ConversationAutoScroll';
 
-export default AutoScroll;
+export { AutoScroll };

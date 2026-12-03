@@ -2,7 +2,7 @@ import { THINKING_TAG } from '@/const/plugin';
 
 import { createRemarkCustomTagPlugin } from '../remarkPlugins/createRemarkCustomTagPlugin';
 import { type MarkdownElement } from '../types';
-import Component from './Render';
+import { Render as Component } from './Render';
 
 const ThinkingElement: MarkdownElement = {
   Component,
@@ -11,4 +11,4 @@ const ThinkingElement: MarkdownElement = {
   tag: THINKING_TAG,
 };
 
-export default ThinkingElement;
+export { ThinkingElement };

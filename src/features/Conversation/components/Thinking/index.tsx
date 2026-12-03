@@ -14,13 +14,13 @@ import type { CSSProperties, ReactNode, RefObject } from 'react';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarkdownMessage from '@/features/Conversation/Markdown';
+import { MarkdownMessage } from '@/features/Conversation/Markdown';
 import { useAutoScroll } from '@/hooks/useAutoScroll';
 import { useDensity } from '@/styles/density';
 import { type ChatCitationItem } from '@/types/index';
 
 import { STEP_TRIGGER_STYLES } from '../stepTriggerStyles';
-import Title from './Title';
+import { ThinkingTitle as Title } from './Title';
 
 const styles = stylex.create({
   contentScroll: {
@@ -140,4 +140,4 @@ const Thinking = memo<ThinkingProps>((props) => {
   );
 });
 
-export default Thinking;
+export { Thinking };

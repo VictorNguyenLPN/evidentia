@@ -2,7 +2,7 @@
 
 import { createModal } from '@lobehub/ui';
 
-import GoalSignOffReport, { type GoalSignOffReportProps } from './SignOffReport';
+import { GoalSignOffReport, type GoalSignOffReportProps } from './SignOffReport';
 
 /**
  * Open a finished Goal's delivery for sign-off where the owner already is —

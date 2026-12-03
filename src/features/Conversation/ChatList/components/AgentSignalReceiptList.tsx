@@ -9,7 +9,7 @@ import { Brain, ClipboardCheck } from 'lucide-react';
 import { memo, useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PortalResourceCard from '@/features/Conversation/components/PortalResourceCard';
+import { PortalResourceCard } from '@/features/Conversation/components/PortalResourceCard';
 import {
   getMemoryDetailPath,
   hasMemoryDetailView,
@@ -338,4 +338,4 @@ const AgentSignalReceiptList = memo<AgentSignalReceiptListProps>(({ receipts }) 
 
 AgentSignalReceiptList.displayName = 'AgentSignalReceiptList';
 
-export default AgentSignalReceiptList;
+export { AgentSignalReceiptList };

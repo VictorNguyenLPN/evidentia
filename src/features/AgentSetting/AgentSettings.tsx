@@ -4,7 +4,7 @@ import { ArticleSkeleton } from '@/components/Skeleton';
 import { ChatSettingsTabs } from '@/store/global/initialState';
 import { useServerConfigStore } from '@/store/serverConfig';
 
-import AgentSettingsContent from './AgentSettingsContent';
+import { AgentSettingsContent } from './AgentSettingsContent';
 import { AgentSettingsProvider } from './AgentSettingsProvider';
 import { type StoreUpdaterProps } from './StoreUpdater';
 
@@ -27,4 +27,4 @@ const AgentSettings = memo<AgentSettingsProps>(({ tab = ChatSettingsTabs.Opening
   );
 });
 
-export default AgentSettings;
+export { AgentSettings };

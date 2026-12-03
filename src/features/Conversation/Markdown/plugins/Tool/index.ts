@@ -2,7 +2,7 @@ import { TOOL_TAG } from '@lobechat/const';
 
 import { createRemarkSelfClosingTagPlugin } from '../remarkPlugins/createRemarkSelfClosingTagPlugin';
 import { type MarkdownElement } from '../types';
-import Render from './Render';
+import { Render } from './Render';
 
 const Tool: MarkdownElement = {
   Component: Render,
@@ -11,4 +11,4 @@ const Tool: MarkdownElement = {
   tag: TOOL_TAG,
 };
 
-export default Tool;
+export { Tool };

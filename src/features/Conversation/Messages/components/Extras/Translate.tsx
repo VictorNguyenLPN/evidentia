@@ -73,4 +73,4 @@ const Translate = memo<TranslateProps>(({ content = '', from, to, id, loading })
   );
 });
 
-export default Translate;
+export { Translate };

@@ -13,7 +13,9 @@ import type { createStore } from '../../store';
 // library and pdf.js come with it. Every surface that lists messages reaches
 // this entry through its action bar; the modal opens on click and its content
 // loads inside it.
-const ShareMessageModal = lazy(() => import('./Content'));
+const ShareMessageModal = lazy(() =>
+  import('./Content').then((m) => ({ default: m.ShareMessageModal })),
+);
 
 const handleContentError = (error: unknown) => {
   if (isChunkLoadError(error)) notifyChunkError(error);

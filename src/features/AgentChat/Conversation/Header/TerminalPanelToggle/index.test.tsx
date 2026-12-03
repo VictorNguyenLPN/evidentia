@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import TerminalPanelToggle from './index';
+import { TerminalPanelToggle } from './index';
 
 const mocks = vi.hoisted(() => ({
   showTerminalPanel: false,

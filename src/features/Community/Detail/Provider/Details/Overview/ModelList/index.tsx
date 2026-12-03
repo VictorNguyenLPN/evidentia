@@ -155,4 +155,4 @@ const ModelList = memo(() => {
   );
 });
 
-export default ModelList;
+export { ModelList };

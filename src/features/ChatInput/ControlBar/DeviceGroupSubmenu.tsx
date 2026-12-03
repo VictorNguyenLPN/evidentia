@@ -9,7 +9,7 @@ import { isDeviceOffline } from '@/features/DeviceManager/devicePicker';
 import { OfflineDevicesToggle } from '@/features/DeviceManager/OfflineDevicesToggle';
 
 import { summarizeDeviceGroup } from './deviceGroupSummary';
-import GroupSubmenu from './GroupSubmenu';
+import { GroupSubmenu } from './GroupSubmenu';
 
 /** Which pool the group is: a workspace's private or shared devices, or the caller's own. */
 export type DeviceGroupKind = 'devices' | 'private' | 'workspace';
@@ -67,4 +67,4 @@ const DeviceGroupSubmenu = memo<DeviceGroupSubmenuProps>(
 
 DeviceGroupSubmenu.displayName = 'DeviceGroupSubmenu';
 
-export default DeviceGroupSubmenu;
+export { DeviceGroupSubmenu };

@@ -13,7 +13,7 @@ import { densityTokens } from '@/styles/density.stylex';
 import { messageStateSelectors, useConversationStore } from '../store';
 import { messageSelectionMarker } from './markers.stylex';
 import { isSelectableRow } from './selectableRoles';
-import SelectCircle from './SelectCircle';
+import { SelectCircle } from './SelectCircle';
 
 const styles = stylex.create({
   // Full-bleed clickable band, WeChat-style. Stretches to the full stream width
@@ -136,4 +136,4 @@ const MessageSelectionWrapper = memo<MessageSelectionWrapperProps>(
 
 MessageSelectionWrapper.displayName = 'MessageSelectionWrapper';
 
-export default MessageSelectionWrapper;
+export { MessageSelectionWrapper };

@@ -4,7 +4,7 @@ import { memo } from 'react';
 
 import { delayed } from '@/components/Skeleton/Delayed';
 
-import SkeletonList from '../../components/SkeletonList';
+import { ConversationListSkeleton as SkeletonList } from '../../components/SkeletonList';
 import { useConversationStore } from '../../store';
 
 export type HistoryPageSide = 'earlier' | 'later';
@@ -29,4 +29,4 @@ const HistoryPageSkeleton = memo<{ side: HistoryPageSide }>(({ side }) => {
 
 HistoryPageSkeleton.displayName = 'HistoryPageSkeleton';
 
-export default HistoryPageSkeleton;
+export { HistoryPageSkeleton };

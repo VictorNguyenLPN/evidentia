@@ -12,7 +12,7 @@ import { agentByIdSelectors } from '@/store/agent/selectors';
 
 import { useAgentId } from '../../hooks/useAgentId';
 import { useChatInputResourceAccess } from '../../hooks/useChatInputResourceAccess';
-import CheckboxItem from '../components/CheckboxWithLoading';
+import { CheckboxItem } from '../components/CheckboxWithLoading';
 
 // Keep every row's leading icon the same width. The menu's icon slot sizes to its
 // content, so a larger file-type icon next to a smaller line icon would widen that

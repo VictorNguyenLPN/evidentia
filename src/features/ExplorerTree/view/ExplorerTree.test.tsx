@@ -5,7 +5,7 @@ import { Activity, useRef } from 'react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import DocumentExplorerTree from '@/features/AgentDocumentsExplorer/DocumentExplorerTree';
+import { DocumentExplorerTree } from '@/features/AgentDocumentsExplorer/DocumentExplorerTree';
 import type { AgentDocumentItem } from '@/features/AgentDocumentsExplorer/types';
 import { canGoNative } from '@/libs/contextMenu/canGoNative';
 import { toNativeTemplate } from '@/libs/contextMenu/toNativeTemplate';

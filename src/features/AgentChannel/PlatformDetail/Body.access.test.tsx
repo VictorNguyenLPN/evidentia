@@ -12,7 +12,7 @@ import type { SerializedPlatformDefinition } from '@/server/services/bot/platfor
 
 import agentZh from '../../../../locales/zh-CN/agent.json';
 import agentEn from '../../../../packages/locales/src/default/agent';
-import Body, { type ModuleControls } from './Body';
+import { Body, type ModuleControls } from './Body';
 import { getChannelFormValues, mergeSettingsWithDefaults } from './formState';
 import type { ChannelFormValues } from './index';
 

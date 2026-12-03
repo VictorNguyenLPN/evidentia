@@ -25,4 +25,4 @@ const Render = memo<MarkdownElementProps<ToolNodeProps>>(({ node, children }) =>
 
 Render.displayName = 'ToolRender';
 
-export default Render;
+export { Render };

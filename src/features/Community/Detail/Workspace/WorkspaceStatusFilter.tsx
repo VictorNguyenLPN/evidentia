@@ -24,4 +24,4 @@ const WorkspaceStatusFilter = memo<WorkspaceStatusFilterProps>(({ value, onChang
   return <Select options={options} style={{ minWidth: 120 }} value={value} onChange={onChange} />;
 });
 
-export default WorkspaceStatusFilter;
+export { WorkspaceStatusFilter };

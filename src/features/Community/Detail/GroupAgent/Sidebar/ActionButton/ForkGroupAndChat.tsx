@@ -326,4 +326,4 @@ const ForkGroupAndChat = memo<{ mobile?: boolean }>(() => {
   );
 });
 
-export default ForkGroupAndChat;
+export { ForkGroupAndChat };

@@ -11,8 +11,8 @@ import { useBoard } from '../BoardContext';
 import { replyThread, settleThread } from '../data/commentActions';
 import { isAnswered, isQuestion, threadPlace } from '../data/commentModel';
 import { artboardTokens } from '../tokens.stylex';
-import Composer from './Composer';
-import Message from './Message';
+import { Composer } from './Composer';
+import { Message } from './Message';
 import { cardStyles } from './style';
 
 const ICON_SIZE = { blockSize: 22, size: 13 };
@@ -174,4 +174,4 @@ const ThreadCard = ({ number, onClose, thread }: ThreadCardProps) => {
   );
 };
 
-export default ThreadCard;
+export { ThreadCard };

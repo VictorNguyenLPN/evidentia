@@ -245,4 +245,4 @@ const TodoProgress = memo<TodoProgressProps>(({ className, topAttached }) => {
 
 TodoProgress.displayName = 'TodoProgress';
 
-export default TodoProgress;
+export { TodoProgress };

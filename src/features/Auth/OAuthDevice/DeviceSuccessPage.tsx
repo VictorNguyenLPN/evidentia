@@ -1,7 +1,7 @@
 'use client';
 
-import OAuthGuard from '../OAuthGuard';
-import DeviceSuccess from './DeviceSuccess';
+import { OAuthGuard } from '../OAuthGuard';
+import { DeviceSuccess } from './DeviceSuccess';
 
 const DeviceSuccessPage = () => (
   <OAuthGuard>
@@ -9,4 +9,4 @@ const DeviceSuccessPage = () => (
   </OAuthGuard>
 );
 
-export default DeviceSuccessPage;
+export { DeviceSuccessPage };

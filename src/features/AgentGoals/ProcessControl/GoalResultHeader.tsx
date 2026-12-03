@@ -8,7 +8,7 @@ import { usePermission } from '@/hooks/usePermission';
 import { useGoalStore } from '@/store/goal';
 import { shinyTextStyles } from '@/styles';
 
-import GoalDecisionCase from '../GoalDecision';
+import { GoalDecisionCase } from '../GoalDecision';
 import type { GoalGraphView } from './goalGraphViewModel';
 import {
   deriveGoalResultStatus,
@@ -137,4 +137,4 @@ const GoalResultHeader = ({ data, graph }: GoalResultHeaderProps) => {
   );
 };
 
-export default GoalResultHeader;
+export { GoalResultHeader };

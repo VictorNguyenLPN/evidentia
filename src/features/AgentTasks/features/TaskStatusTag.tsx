@@ -152,4 +152,4 @@ const TaskStatusTag = memo<TaskStatusTagProps>(
   },
 );
 
-export default TaskStatusTag;
+export { TaskStatusTag };

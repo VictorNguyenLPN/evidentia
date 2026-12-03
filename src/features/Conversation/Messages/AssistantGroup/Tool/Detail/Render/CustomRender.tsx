@@ -42,4 +42,4 @@ const CustomRender = memo<CustomRenderProps>(
 
 CustomRender.displayName = 'GroupCustomRender';
 
-export default CustomRender;
+export { CustomRender };

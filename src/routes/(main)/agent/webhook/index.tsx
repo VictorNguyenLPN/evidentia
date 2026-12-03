@@ -2,7 +2,7 @@
 
 import { useParams } from 'react-router';
 
-import AgentWebhook from '@/features/AgentWebhook';
+import { AgentWebhook } from '@/features/AgentWebhook';
 import ResourceConfigAccessGate from '@/features/ResourcePermission/ResourceConfigAccessGate';
 import { usePermission } from '@/hooks/usePermission';
 

@@ -8,4 +8,4 @@ export {
   INSERT_LOCAL_FILE_TAG_COMMAND,
   type InsertLocalFileTagPayload,
 } from './LocalFileTagPlugin';
-export { default as ReactLocalFileTagPlugin } from './ReactLocalFileTagPlugin';
+export { ReactLocalFileTagPlugin } from './ReactLocalFileTagPlugin';

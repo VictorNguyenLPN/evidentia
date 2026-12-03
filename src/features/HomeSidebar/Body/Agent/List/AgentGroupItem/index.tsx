@@ -7,7 +7,7 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { PrivateLockIcon } from '@/components/PrivateLockIcon';
-import AgentGroupAvatar from '@/features/AgentGroupAvatar';
+import { AgentGroupAvatar } from '@/features/AgentGroupAvatar';
 import NavItem from '@/features/NavPanel/components/NavItem';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { useGlobalStore } from '@/store/global';

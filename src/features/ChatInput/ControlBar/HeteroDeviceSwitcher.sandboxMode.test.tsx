@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import HeteroDeviceSwitcher from './HeteroDeviceSwitcher';
+import { HeteroDeviceSwitcher } from './HeteroDeviceSwitcher';
 
 const state = vi.hoisted(() => ({
   agencyConfig: { executionTarget: 'sandbox' } as Record<string, unknown>,
@@ -98,7 +98,7 @@ vi.mock('@/store/electron', () => ({
 vi.mock('../hooks/useTopicId', () => ({ useTopicId: () => 'topic-1' }));
 // A device group is one row here; its submenu has tests of its own.
 vi.mock('./DeviceGroupSubmenu', () => ({
-  default: ({ label }: { label: string }) => <div>{label}</div>,
+  DeviceGroupSubmenu: ({ label }: { label: string }) => <div>{label}</div>,
 }));
 vi.mock('./useSandboxNetworkToggle', () => ({ useSandboxNetworkToggle: () => vi.fn() }));
 vi.mock('./useTopicAwareTargetSelect', () => ({
@@ -107,7 +107,7 @@ vi.mock('./useTopicAwareTargetSelect', () => ({
 vi.mock('./useSandboxOptions', () => ({ useSandboxOptions: () => ({}) }));
 // The options are covered by their own tests; here one stands in for any pick.
 vi.mock('./CloudSandboxOptions', () => ({
-  default: ({ onEnsureSandbox }: { onEnsureSandbox: () => Promise<void> }) => (
+  CloudSandboxOptions: ({ onEnsureSandbox }: { onEnsureSandbox: () => Promise<void> }) => (
     <button onClick={() => void onEnsureSandbox()}>pick-option</button>
   ),
 }));

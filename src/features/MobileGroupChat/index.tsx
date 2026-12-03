@@ -1,4 +1,4 @@
-import PortalPanel from '@/features/AgentChat/Portal/features/PortalPanel';
+import { PortalPanel } from '@/features/AgentChat/Portal/features/PortalPanel';
 import ConversationArea from '@/features/GroupChat/Conversation/ConversationArea';
 import TelemetryNotification from '@/features/GroupChat/TelemetryNotification';
 

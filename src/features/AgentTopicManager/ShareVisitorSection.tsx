@@ -143,4 +143,4 @@ const ShareVisitorSection = memo<{ agentId: string; conversations: ShareVisitorC
 
 ShareVisitorSection.displayName = 'AgentTopicManagerShareVisitorSection';
 
-export default ShareVisitorSection;
+export { ShareVisitorSection };

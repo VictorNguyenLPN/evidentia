@@ -18,14 +18,14 @@ import { useDensity } from '@/styles/density';
 import { STEP_TRIGGER_STYLES } from '../../../components/stepTriggerStyles';
 import { dataSelectors, useConversationStore } from '../../../store';
 import { isImageReadTool } from '../toolRenderRules';
-import Actions from './Actions';
-import Detail from './Detail';
-import Inspectors from './Inspector';
+import { Actions } from './Actions';
+import { Render as Detail } from './Detail';
+import { Inspectors } from './Inspector';
 import { hasToolResultBody } from './toolResultBody';
 import { useArmOnInteraction } from './useArmOnInteraction';
 import { useToolExpandState } from './useToolExpandState';
 
-const Debug = dynamic(() => import('./Debug'), {
+const Debug = dynamic(() => import('./Debug').then((m) => ({ default: m.Debug })), {
   loading: () => <Skeleton height={300} width={'100%'} />,
   ssr: false,
 });
@@ -213,4 +213,4 @@ const Tool = memo<GroupToolProps>(({ assistantMessageId, disableEditing, id }) =
 
 Tool.displayName = 'GroupTool';
 
-export default Tool;
+export { Tool };

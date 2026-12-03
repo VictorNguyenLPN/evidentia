@@ -57,4 +57,4 @@ const FailedPage = () => {
   );
 };
 
-export default FailedPage;
+export { FailedPage };

@@ -125,4 +125,4 @@ const AcceptanceShare = () => {
   );
 };
 
-export default AcceptanceShare;
+export { AcceptanceShare };

@@ -6,7 +6,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { sx } from '@/styles/sx';
 
 import { useBoard } from '../BoardContext';
-import BoardBody from '../Canvas/BoardBody';
+import { BoardBody } from '../Canvas/BoardBody';
 import { boardFileUrl } from '../model';
 
 export const thumbStyles = stylex.create({

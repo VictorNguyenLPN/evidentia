@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { Fragment, memo, useMemo } from 'react';
 
-import ContentLoading from '@/features/Conversation/Messages/components/ContentLoading';
+import { ContentLoading } from '@/features/Conversation/Messages/components/ContentLoading';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/slices/operation/selectors';
 import type { OperationStatus } from '@/store/chat/slices/operation/types';
@@ -18,7 +18,7 @@ import { formatReasoningDuration } from '../toolDisplayNames';
 import { CollapsedMessage } from './CollapsedMessage';
 import type { GroupChainInput, GroupChainView } from './groupChain';
 import { buildChainView, getChainDurationsMs, getLastBlockCreatedAt } from './groupChain';
-import ProcessFold from './ProcessFold';
+import { ProcessFold } from './ProcessFold';
 import { getChainSegmentKey, renderChainSegment } from './renderChainSegment';
 import type { GroupRenderSegment } from './segments';
 import {
@@ -27,7 +27,7 @@ import {
   shouldFoldProcess,
   splitProcessForFold,
 } from './segments';
-import SteerMessage from './SteerMessage';
+import { SteerMessage } from './SteerMessage';
 import type { WorkflowExpandLevelDefault } from './WorkflowCollapse';
 
 const styles = stylex.create({
@@ -269,4 +269,4 @@ const Group = memo<GroupChildrenProps>(
   isEqual,
 );
 
-export default Group;
+export { Group };

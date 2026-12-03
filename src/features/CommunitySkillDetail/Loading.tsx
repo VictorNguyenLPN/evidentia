@@ -29,4 +29,4 @@ const Loading = memo(() => (
   </Flexbox>
 ));
 
-export default Loading;
+export { Loading };

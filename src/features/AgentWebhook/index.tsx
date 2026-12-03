@@ -8,8 +8,8 @@ import urlJoin from 'url-join';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
-import AgentProfileTabs, { AGENT_PROFILE_TABS_CENTER_STYLE } from '@/features/AgentProfileTabs';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
+import { AGENT_PROFILE_TABS_CENTER_STYLE, AgentProfileTabs } from '@/features/AgentProfileTabs';
 import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -17,7 +17,7 @@ import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfi
 
 import { useAgentWebhooks } from './useAgentWebhooks';
 import { openWebhookFormModal } from './WebhookFormModal';
-import WebhookItem from './WebhookItem';
+import { WebhookItem } from './WebhookItem';
 
 const PageSkeleton = createSurfaceSkeleton('list');
 
@@ -132,4 +132,4 @@ const WebhookPage = ({ agentId, disabled }: AgentWebhookProps) => {
 /** Keyed so nothing opened on one agent's page carries over to another's. */
 const AgentWebhook = (props: AgentWebhookProps) => <WebhookPage key={props.agentId} {...props} />;
 
-export default AgentWebhook;
+export { AgentWebhook };

@@ -7,7 +7,7 @@ import { useModelSupportToolUse } from '@/hooks/useModelSupportToolUse';
 import { useAgentId } from '../../hooks/useAgentId';
 import { useEffectiveModel } from '../../hooks/useEffectiveModel';
 import { ChatInputAction } from '../components/ChatInputAction';
-import PopoverContent from './PopoverContent';
+import { PopoverContent } from './PopoverContent';
 import { useControls } from './useControls';
 
 const Tools = memo(() => {
@@ -57,4 +57,4 @@ const Tools = memo(() => {
   );
 });
 
-export default Tools;
+export { Tools };

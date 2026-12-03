@@ -4,7 +4,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import TopicPullRequestChip from './TopicPullRequestChip';
+import { TopicPullRequestChip } from './TopicPullRequestChip';
 
 const mocks = vi.hoisted(() => ({
   open: vi.fn(),

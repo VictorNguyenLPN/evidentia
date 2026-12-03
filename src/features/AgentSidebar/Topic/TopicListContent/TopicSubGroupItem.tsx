@@ -22,7 +22,7 @@ import EmptyNavItem from '@/features/NavPanel/components/EmptyNavItem';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { type ChatTopic, type GroupedTopic } from '@/types/topic';
 
-import TopicItem from '../List/Item';
+import { TopicItem } from '../List/Item';
 import { indicatorStyles, useCollapsedIndicators } from './ByProjectMode/CollapsedIndicators';
 
 export const renderSubGroupTopic = (topic: ChatTopic, suppressAgentAvatar?: boolean) => (
@@ -161,7 +161,7 @@ const TopicSubGroupItem = memo<TopicSubGroupItemProps>(
 
 TopicSubGroupItem.displayName = 'TopicSubGroupItem';
 
-export default TopicSubGroupItem;
+export { TopicSubGroupItem };
 
 /** Sections start expanded; only the ones the user folds are remembered. */
 export const useSubGroupExpansion = (groups: GroupedTopic[] | undefined) => {

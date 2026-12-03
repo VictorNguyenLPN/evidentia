@@ -15,14 +15,14 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
-import Filter from '@/features/AgentSidebar/Topic/Filter';
+import { Filter } from '@/features/AgentSidebar/Topic/Filter';
 import { useAgentTopicGroupMode } from '@/features/AgentSidebar/Topic/hooks/useAgentTopicGroupMode';
-import ToggleGroups from '@/features/AgentSidebar/Topic/ToggleGroups';
-import ByAgentMode from '@/features/AgentSidebar/Topic/TopicListContent/ByAgentMode';
-import ByDeviceMode from '@/features/AgentSidebar/Topic/TopicListContent/ByDeviceMode';
-import ByStatusMode from '@/features/AgentSidebar/Topic/TopicListContent/ByStatusMode';
-import ByTimeMode from '@/features/AgentSidebar/Topic/TopicListContent/ByTimeMode';
-import FlatMode from '@/features/AgentSidebar/Topic/TopicListContent/FlatMode';
+import { ToggleGroups } from '@/features/AgentSidebar/Topic/ToggleGroups';
+import { ByAgentMode } from '@/features/AgentSidebar/Topic/TopicListContent/ByAgentMode';
+import { ByDeviceMode } from '@/features/AgentSidebar/Topic/TopicListContent/ByDeviceMode';
+import { ByStatusMode } from '@/features/AgentSidebar/Topic/TopicListContent/ByStatusMode';
+import { ByTimeMode } from '@/features/AgentSidebar/Topic/TopicListContent/ByTimeMode';
+import { FlatMode } from '@/features/AgentSidebar/Topic/TopicListContent/FlatMode';
 import {
   TopicListFilterContext,
   TopicListRevealContext,

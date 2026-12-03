@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useChatStore } from '@/store/chat';
 
 import { useConversationStore } from '../store';
-import BaseErrorForm from './BaseErrorForm';
+import { BaseErrorForm } from './BaseErrorForm';
 import { useRetryParentMessage } from './useRetryParentMessage';
 
 /**
@@ -87,4 +87,4 @@ const ExceededContextWindowError = memo<ExceededContextWindowErrorProps>(
   },
 );
 
-export default ExceededContextWindowError;
+export { ExceededContextWindowError };

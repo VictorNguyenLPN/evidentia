@@ -10,8 +10,8 @@ import urlJoin from 'url-join';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { CatalogRowsSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
-import Pagination from '@/features/Community/List/Pagination';
-import McpEmpty from '@/features/Community/McpEmpty';
+import { Pagination } from '@/features/Community/List/Pagination';
+import { McpEmpty } from '@/features/Community/McpEmpty';
 import { matchesConnectorKeyword } from '@/features/Settings/skill/features/connectorSections';
 import { RowAddAction, RowMoreMenu } from '@/features/Settings/skill/features/RowActions';
 import SkillListRow from '@/features/Settings/skill/features/SkillListRow';

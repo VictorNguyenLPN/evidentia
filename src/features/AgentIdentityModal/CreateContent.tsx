@@ -7,12 +7,12 @@ import { useTranslation } from 'react-i18next';
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { createAgentCharacterTab } from '@/components/AgentAvatar/pickerTab';
 import { EmojiPicker } from '@/components/EmojiPicker';
-import CreateVisibilityField, { useCreateVisibility } from '@/features/CreateVisibilityField';
+import { CreateVisibilityField, useCreateVisibility } from '@/features/CreateVisibilityField';
 import { useGlobalStore } from '@/store/global';
 import { globalGeneralSelectors } from '@/store/global/selectors';
 
-import BlindBoxAvatar from './BlindBoxAvatar';
-import IdentityFields from './IdentityFields';
+import { BlindBoxAvatar } from './BlindBoxAvatar';
+import { IdentityFields } from './IdentityFields';
 import {
   useCreateAgentIdentityForm,
   type UseCreateAgentIdentityFormOptions,
@@ -118,4 +118,4 @@ const CreateAgentIdentityContent = memo<CreateAgentIdentityContentProps>(
   },
 );
 
-export default CreateAgentIdentityContent;
+export { CreateAgentIdentityContent };

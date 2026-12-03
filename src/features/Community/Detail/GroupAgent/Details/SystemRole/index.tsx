@@ -3,11 +3,11 @@ import { MessageCircleHeartIcon, MessageCircleQuestionIcon } from 'lucide-react'
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarkdownRender from '@/features/Community/Detail/MakedownRender';
-import Title from '@/features/Community/Title';
+import { MarkdownRender } from '@/features/Community/Detail/MakedownRender';
+import { Title } from '@/features/Community/Title';
 
 import { useDetailContext } from '../../DetailProvider';
-import TagList from './TagList';
+import { TagList } from './TagList';
 
 const SystemRole = memo(() => {
   const { t } = useTranslation('discover');
@@ -76,4 +76,4 @@ const SystemRole = memo(() => {
   );
 });
 
-export default SystemRole;
+export { SystemRole };

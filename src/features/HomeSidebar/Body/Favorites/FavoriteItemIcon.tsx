@@ -3,7 +3,7 @@
 import type { FavoriteItem, TaskStatus } from '@lobechat/types';
 import { memo } from 'react';
 
-import TaskStatusIcon from '@/features/AgentTasks/features/TaskStatusIcon';
+import { TaskStatusIcon } from '@/features/AgentTasks/features/TaskStatusIcon';
 import { FavoriteIcon } from '@/features/Favorites';
 import RunningGlyph from '@/features/Home/components/RunningGlyph';
 import { useTaskStore } from '@/store/task';

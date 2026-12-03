@@ -117,4 +117,4 @@ const TaskDetailSkeleton = memo<RouteSkeletonProps>(({ chrome = 'page' }) =>
 
 TaskDetailSkeleton.displayName = 'TaskDetailSkeleton';
 
-export default TaskDetailSkeleton;
+export { TaskDetailSkeleton };

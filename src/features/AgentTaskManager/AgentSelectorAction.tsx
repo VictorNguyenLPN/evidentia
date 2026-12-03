@@ -202,4 +202,4 @@ const AgentSelectorAction = memo<AgentSelectorActionProps>(({ onAgentChange }) =
 
 AgentSelectorAction.displayName = 'AgentSelectorAction';
 
-export default AgentSelectorAction;
+export { AgentSelectorAction };

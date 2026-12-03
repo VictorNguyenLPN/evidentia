@@ -15,7 +15,7 @@ import { agentSelectors } from '@/store/agent/selectors';
 
 import { contextSelectors, useConversationStore } from '../../../store';
 import { styles } from '../style';
-import Preview from './Preview';
+import { Preview } from './Preview';
 import { type FieldType, WidthMode } from './types';
 
 const DEFAULT_FIELD_VALUE: FieldType = {
@@ -131,4 +131,4 @@ const ShareImage = memo<{ message: UIChatMessage; mobile?: boolean; uniqueId?: s
   },
 );
 
-export default ShareImage;
+export { ShareImage };

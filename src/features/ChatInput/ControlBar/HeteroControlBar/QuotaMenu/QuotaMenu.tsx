@@ -771,4 +771,4 @@ const QuotaMenu = <S extends QuotaSnapshotBase>({
   );
 };
 
-export default QuotaMenu;
+export { QuotaMenu };

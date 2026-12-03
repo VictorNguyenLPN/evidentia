@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 import { sidebarRow } from '@/styles/density.stylex';
 
-import GoalWorkflowCardContainer from './GoalWorkflowCard';
+import { GoalWorkflowCardContainer } from './GoalWorkflowCard';
 import { useTopicOperationGoals } from './useGoalSection';
 
 /**
@@ -40,4 +40,4 @@ const GoalSection = memo<{ className?: string }>(({ className }) => {
 
 GoalSection.displayName = 'WorkingSidebarGoalSection';
 
-export default GoalSection;
+export { GoalSection };

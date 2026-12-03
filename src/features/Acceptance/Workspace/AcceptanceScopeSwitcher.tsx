@@ -64,4 +64,4 @@ const AcceptanceScopeSwitcher = memo(() => {
 
 AcceptanceScopeSwitcher.displayName = 'AcceptanceScopeSwitcher';
 
-export default AcceptanceScopeSwitcher;
+export { AcceptanceScopeSwitcher };

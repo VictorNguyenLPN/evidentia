@@ -21,7 +21,7 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { Avatar } from '@/components/Avatar';
-import AgentProfilePopup from '@/features/AgentProfileCard/AgentProfilePopup';
+import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 import type { BriefItem } from '@/features/DailyBrief/types';
 import MemberProfilePopup from '@/features/MemberProfileCard/MemberProfilePopup';
 import { useActivityTime } from '@/hooks/useActivityTime';
@@ -30,14 +30,14 @@ import { taskActivitySelectors, taskDetailSelectors } from '@/store/task/selecto
 
 import { PRIORITY_META } from '../features/TaskPriorityTag';
 import { styles } from '../shared/style';
-import ActivityAuthorProfile from './ActivityAuthorProfile';
+import { ActivityAuthorProfile } from './ActivityAuthorProfile';
 import { resolveAssignmentActivityCopy } from './assignmentActivityCopy';
-import CommentCard from './CommentCard';
-import CommentInput from './CommentInput';
-import TaskBriefCard from './TaskBriefCard';
-import TaskRunReport from './TaskRunReport';
-import TaskSectionHeader from './TaskSectionHeader';
-import TopicCard from './TopicCard';
+import { CommentCard } from './CommentCard';
+import { CommentInput } from './CommentInput';
+import { TaskBriefCard } from './TaskBriefCard';
+import { TaskRunReport } from './TaskRunReport';
+import { TaskSectionHeader } from './TaskSectionHeader';
+import { TopicCard } from './TopicCard';
 import { useActivityPaging } from './useActivityPaging';
 
 const PRIORITY_NAME: Record<number, 'high' | 'low' | 'none' | 'normal' | 'urgent'> = {
@@ -592,4 +592,4 @@ const TaskActivities = memo<TaskActivitiesProps>(({ variant = 'activity' }) => {
   );
 });
 
-export default TaskActivities;
+export { TaskActivities };

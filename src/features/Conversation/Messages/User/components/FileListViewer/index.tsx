@@ -3,7 +3,7 @@ import { memo } from 'react';
 
 import { type ChatFileItem } from '@/types/index';
 
-import FileItem from './Item';
+import { FileItem } from './Item';
 
 interface FileListViewerProps {
   items: ChatFileItem[];
@@ -24,4 +24,4 @@ const FileListViewer = memo<FileListViewerProps>(({ items, onOpenFile }) => {
     </Flexbox>
   );
 });
-export default FileListViewer;
+export { FileListViewer };

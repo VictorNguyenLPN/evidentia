@@ -2,8 +2,8 @@ import { toast } from '@lobehub/ui';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TaskVisibilityChipLabel from '@/features/AgentTasks/features/TaskVisibilityChipLabel';
-import TaskVisibilityTag from '@/features/AgentTasks/features/TaskVisibilityTag';
+import { TaskVisibilityChipLabel } from '@/features/AgentTasks/features/TaskVisibilityChipLabel';
+import { TaskVisibilityTag } from '@/features/AgentTasks/features/TaskVisibilityTag';
 import { useAgentVisibility } from '@/features/AgentTasks/shared/useAgentVisibility';
 import { goalSelectors, useGoalStore } from '@/store/goal';
 import { projectByRefSelector, useProjectStore } from '@/store/project';
@@ -73,4 +73,4 @@ const GoalVisibilitySelector = memo<GoalVisibilitySelectorProps>(({ goalId }) =>
 
 GoalVisibilitySelector.displayName = 'GoalVisibilitySelector';
 
-export default GoalVisibilitySelector;
+export { GoalVisibilitySelector };

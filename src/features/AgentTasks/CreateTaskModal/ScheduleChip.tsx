@@ -5,7 +5,7 @@ import { ClockIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SchedulerForm from '../AgentTaskDetail/scheduler/SchedulerForm';
+import { SchedulerForm } from '../AgentTaskDetail/scheduler/SchedulerForm';
 import { formatScheduleDescription, formatTimezoneName } from '../AgentTaskDetail/scheduler/utils';
 import type { ScheduleDraft } from './scheduleDraft';
 
@@ -74,4 +74,4 @@ const ScheduleChip = memo<ScheduleChipProps>(({ disabled, onChange, value }) => 
 
 ScheduleChip.displayName = 'ScheduleChip';
 
-export default ScheduleChip;
+export { ScheduleChip };

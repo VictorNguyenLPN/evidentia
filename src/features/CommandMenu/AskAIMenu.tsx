@@ -118,4 +118,4 @@ const AskAIMenu = memo(() => {
 
 AskAIMenu.displayName = 'AskAIMenu';
 
-export default AskAIMenu;
+export { AskAIMenu };

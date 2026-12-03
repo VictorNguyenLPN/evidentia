@@ -6,7 +6,7 @@ import { memo } from 'react';
 
 import { type UploadFileItem } from '@/types/files/upload';
 
-import UploadDetail from '../../../components/UploadDetail';
+import { UploadDetail } from '../../../components/UploadDetail';
 
 const styles = stylex.create({
   errorText: { userSelect: 'text' },
@@ -31,4 +31,4 @@ const UploadTooltipContent = memo<UploadFileItem>(({ error, file, status, tasks,
 
 UploadTooltipContent.displayName = 'UploadTooltipContent';
 
-export default UploadTooltipContent;
+export { UploadTooltipContent };

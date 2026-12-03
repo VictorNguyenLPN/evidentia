@@ -3,7 +3,7 @@ import { Minimize2Icon } from 'lucide-react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BoardView from '../Board';
+import { BoardView } from '../Board';
 import { ArtboardFullscreen } from '../Board/Fullscreen';
 import { artboardActions, useArtboardStore } from '../store';
 import { useArtboardFeature } from '../useArtboardFeature';
@@ -32,4 +32,4 @@ const BoardPane = ({ artboardId }: { artboardId: string }) => {
   return <BoardView artboardId={artboardId} />;
 };
 
-export default BoardPane;
+export { BoardPane };

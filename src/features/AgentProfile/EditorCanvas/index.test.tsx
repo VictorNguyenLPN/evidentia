@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EMPTY_EDITOR_STATE } from '@/libs/editor/constants';
 import { type SaveStatus } from '@/types/saveState';
 
-import EditorCanvas from './index';
+import { EditorCanvas } from './index';
 
 const editorProps = vi.hoisted(() => ({
   last: undefined as any,
@@ -174,7 +174,7 @@ vi.mock('../store', () => ({
 }));
 
 vi.mock('./TypoBar', () => ({
-  default: () => <div />,
+  TypoBar: () => <div />,
 }));
 
 vi.mock('./useSlashItems', () => ({

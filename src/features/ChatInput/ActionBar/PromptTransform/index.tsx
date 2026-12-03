@@ -32,4 +32,4 @@ const PromptTransform = memo(() => {
 
 PromptTransform.displayName = 'PromptTransform';
 
-export default PromptTransform;
+export { PromptTransform };

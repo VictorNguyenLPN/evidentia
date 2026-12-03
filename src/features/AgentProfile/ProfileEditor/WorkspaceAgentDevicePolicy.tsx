@@ -286,4 +286,4 @@ const WorkspaceAgentDevicePolicy = memo<WorkspaceAgentDevicePolicyProps>(
 
 WorkspaceAgentDevicePolicy.displayName = 'WorkspaceAgentDevicePolicy';
 
-export default WorkspaceAgentDevicePolicy;
+export { WorkspaceAgentDevicePolicy };

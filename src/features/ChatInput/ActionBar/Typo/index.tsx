@@ -19,4 +19,4 @@ const Typo = memo(() => {
   );
 });
 
-export default Typo;
+export { Typo };

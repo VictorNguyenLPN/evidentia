@@ -332,4 +332,4 @@ const AssigneeMemberSelector = memo<AssigneeMemberSelectorProps>(
   },
 );
 
-export default AssigneeMemberSelector;
+export { AssigneeMemberSelector };

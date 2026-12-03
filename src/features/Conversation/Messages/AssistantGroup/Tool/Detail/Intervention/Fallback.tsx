@@ -21,10 +21,10 @@ import { toolInterventionSelectors } from '@/store/user/selectors';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { dataSelectors, useConversationStore } from '../../../../../store';
-import Arguments from '../Arguments';
+import { Arguments } from '../Arguments';
 import { useConnectorAccountNames } from '../useConnectorAccountNames';
-import ApprovalActions from './ApprovalActions';
-import KeyValueEditor from './KeyValueEditor';
+import { ApprovalActions } from './ApprovalActions';
+import { KeyValueEditor } from './KeyValueEditor';
 
 const styles = stylex.create({
   collapseHeader: {
@@ -259,4 +259,4 @@ const FallbackIntervention = memo<FallbackInterventionProps>(
   },
 );
 
-export default FallbackIntervention;
+export { FallbackIntervention };

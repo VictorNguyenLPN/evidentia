@@ -53,4 +53,4 @@ const ThemeMenu = memo(() => {
 
 ThemeMenu.displayName = 'ThemeMenu';
 
-export default ThemeMenu;
+export { ThemeMenu };

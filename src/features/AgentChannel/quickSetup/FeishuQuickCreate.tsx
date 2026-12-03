@@ -260,4 +260,4 @@ const FeishuQuickCreate = memo<FeishuQuickCreateProps>(
 
 FeishuQuickCreate.displayName = 'FeishuQuickCreate';
 
-export default FeishuQuickCreate;
+export { FeishuQuickCreate };

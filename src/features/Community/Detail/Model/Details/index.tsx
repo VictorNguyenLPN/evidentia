@@ -6,11 +6,11 @@ import { memo } from 'react';
 import { useQueryState } from '@/hooks/useQueryParam';
 import { ModelNavKey } from '@/types/discover';
 
-import Sidebar from '../Sidebar';
-import Nav from './Nav';
-import Overview from './Overview';
-import Parameter from './Parameter';
-import Related from './Related';
+import { Sidebar } from '../Sidebar';
+import { Nav } from './Nav';
+import { Overview } from './Overview';
+import { ParameterList as Parameter } from './Parameter';
+import { Related } from './Related';
 
 const Details = memo<{ mobile?: boolean }>(({ mobile: isMobile }) => {
   const { mobile = isMobile } = useResponsive();
@@ -43,4 +43,4 @@ const Details = memo<{ mobile?: boolean }>(({ mobile: isMobile }) => {
   );
 });
 
-export default Details;
+export { Details };

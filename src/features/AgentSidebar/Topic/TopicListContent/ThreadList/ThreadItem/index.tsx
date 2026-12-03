@@ -9,7 +9,7 @@ import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useChatStore } from '@/store/chat';
 import { portalThreadSelectors } from '@/store/chat/selectors';
 
-import Actions from './Actions';
+import { Actions } from './Actions';
 import { isThreadRowActive } from './active';
 import { useThreadItemDropdownMenu } from './useDropdownMenu';
 
@@ -69,4 +69,4 @@ const ThreadItem = memo<ThreadItemProps>(({ title, id, isSubagent, sourceMessage
   );
 });
 
-export default ThreadItem;
+export { ThreadItem };

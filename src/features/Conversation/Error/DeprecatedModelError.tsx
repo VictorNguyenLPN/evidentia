@@ -3,7 +3,7 @@ import { AlertTriangle } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BaseErrorForm from '@/features/Conversation/Error/BaseErrorForm';
+import { BaseErrorForm } from '@/features/Conversation/Error/BaseErrorForm';
 
 interface DeprecatedModelErrorProps {
   requestedModel?: string;
@@ -23,4 +23,4 @@ const DeprecatedModelError = memo<DeprecatedModelErrorProps>(({ requestedModel }
   );
 });
 
-export default DeprecatedModelError;
+export { DeprecatedModelError };

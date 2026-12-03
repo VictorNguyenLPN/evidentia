@@ -70,4 +70,4 @@ const DevSeedSignIn = memo(() => {
 
 DevSeedSignIn.displayName = 'DevSeedSignIn';
 
-export default DevSeedSignIn;
+export { DevSeedSignIn };

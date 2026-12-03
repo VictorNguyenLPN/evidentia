@@ -108,4 +108,4 @@ const GoalReportFullscreen = memo<GoalReportFullscreenProps>(
 
 GoalReportFullscreen.displayName = 'GoalReportFullscreen';
 
-export default GoalReportFullscreen;
+export { GoalReportFullscreen };

@@ -772,4 +772,4 @@ const WorktreeSwitcher = memo<WorktreeSwitcherProps>(
 
 WorktreeSwitcher.displayName = 'WorktreeSwitcher';
 
-export default WorktreeSwitcher;
+export { WorktreeSwitcher };

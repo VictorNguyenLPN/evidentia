@@ -30,7 +30,7 @@ import { useChatStore } from '@/store/chat';
 import { useGlobalStore } from '@/store/global';
 import { densityVars } from '@/styles/densityVars';
 
-import SplitView from './SplitView';
+import { SplitView } from './SplitView';
 import type { TerminalTab } from './store';
 import { useChatTerminalStore } from './store';
 import { buildTargetOptions, LOCAL_TARGET } from './targetOptions';
@@ -245,4 +245,4 @@ const Content = memo(() => {
   );
 });
 
-export default Content;
+export { Content };

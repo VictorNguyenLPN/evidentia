@@ -66,4 +66,4 @@ const EditLockDriver = memo(() => {
   return null;
 });
 
-export default EditLockDriver;
+export { EditLockDriver };

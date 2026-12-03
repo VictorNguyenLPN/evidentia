@@ -24,13 +24,14 @@ import { useChatStore } from '@/store/chat';
 import { useDensityTokens } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 
-import GoalClarification, { type PendingGoalClarification } from '../GoalClarification';
-import GoalDecisionCase, {
+import { GoalClarification, type PendingGoalClarification } from '../GoalClarification';
+import {
+  GoalDecisionCase,
   type GoalGateCategory,
   goalGateCategory,
   useGateSummary,
 } from '../GoalDecision';
-import AssigneeProfileAvatar from './AssigneeProfileAvatar';
+import { AssigneeProfileAvatar } from './AssigneeProfileAvatar';
 import {
   coordinatorGateReason,
   coordinatorNodeTitleKey,
@@ -38,7 +39,7 @@ import {
   viewGateKind,
 } from './coordinatorCopy';
 import type { FrontierItem, GoalGraphView, GoalNodeView } from './goalGraphViewModel';
-import ReleaseGateEntry from './ReleaseGateEntry';
+import { ReleaseGateEntry } from './ReleaseGateEntry';
 import { TASK_HOLD_VISUALS, useQuotaResumeText } from './taskHold';
 import { useElapsed } from './useElapsed';
 
@@ -795,4 +796,4 @@ const Frontier = memo<FrontierProps>(({ actions, canEdit, graph, onSelect, plann
 
 Frontier.displayName = 'GoalFrontier';
 
-export default Frontier;
+export { Frontier };

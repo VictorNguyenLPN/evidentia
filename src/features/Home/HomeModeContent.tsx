@@ -9,9 +9,9 @@ import { useTranslation } from 'react-i18next';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { AsyncError } from '@/components/AsyncError';
-import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
-import TaskStatusIcon from '@/features/AgentTasks/features/TaskStatusIcon';
-import TaskTriggerTag from '@/features/AgentTasks/features/TaskTriggerTag';
+import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
+import { TaskStatusIcon } from '@/features/AgentTasks/features/TaskStatusIcon';
+import { TaskTriggerTag } from '@/features/AgentTasks/features/TaskTriggerTag';
 import { taskDetailPath } from '@/features/AgentTasks/shared/taskDetailPath';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
 // Deep import, not the feature barrel: the inbox renderer loads lazily with

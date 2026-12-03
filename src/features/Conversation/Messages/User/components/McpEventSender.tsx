@@ -4,7 +4,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ConnectorBrandIcon from '@/features/Connectors/ConnectorBrandIcon';
+import { ConnectorBrandIcon } from '@/features/Connectors/ConnectorBrandIcon';
 import { useConnectorDisplay } from '@/features/Connectors/useConnectorDisplay';
 import {
   type McpEventAttributes,

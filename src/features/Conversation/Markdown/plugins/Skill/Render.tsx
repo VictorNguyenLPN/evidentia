@@ -48,4 +48,4 @@ const Render = memo<MarkdownElementProps<SkillNodeProps>>(({ node, children }) =
 
 Render.displayName = 'SkillRender';
 
-export default Render;
+export { Render };

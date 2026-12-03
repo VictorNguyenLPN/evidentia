@@ -54,4 +54,4 @@ const TaskDetailTitleInput = memo(() => {
   );
 });
 
-export default TaskDetailTitleInput;
+export { TaskDetailTitleInput };

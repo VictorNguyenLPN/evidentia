@@ -9,15 +9,15 @@ import type { TopicPreview } from '@/services/message/topicPreview';
 
 import WideScreenContainer from '../../../../WideScreenContainer';
 import { ChatItem } from '../../../ChatItem';
-import SkeletonList from '../../../components/SkeletonList';
+import { ConversationListSkeleton as SkeletonList } from '../../../components/SkeletonList';
 import { useAgentMeta } from '../../../hooks';
-import MessageContent from '../../../Messages/Assistant/components/MessageContent';
+import { MessageContent } from '../../../Messages/Assistant/components/MessageContent';
 import { AssistantMessageExtra } from '../../../Messages/Assistant/Extra';
-import ContentBlock from '../../../Messages/AssistantGroup/components/ContentBlock';
-import ProcessFold from '../../../Messages/AssistantGroup/components/ProcessFold';
+import { ContentBlock } from '../../../Messages/AssistantGroup/components/ContentBlock';
+import { ProcessFold } from '../../../Messages/AssistantGroup/components/ProcessFold';
 import { formatReasoningDuration } from '../../../Messages/AssistantGroup/toolDisplayNames';
-import EditedFilesCard from '../../../Messages/EditedFilesCard';
-import GoalTaskCard from '../../../Messages/GoalTaskCard';
+import { EditedFilesCard } from '../../../Messages/EditedFilesCard';
+import { GoalTaskCard } from '../../../Messages/GoalTaskCard';
 import { MessageWorkList } from '../../../Messages/MessageWorks';
 import {
   groupAnswerProps,
@@ -25,7 +25,7 @@ import {
   resolvePreviewProcess,
   resolveWholeTopicLeading,
 } from './layout';
-import PreviewQuestion from './PreviewQuestion';
+import { PreviewQuestion } from './PreviewQuestion';
 
 interface PreviewTailProps {
   headerSlot?: ReactNode;
@@ -150,4 +150,4 @@ const PreviewTail = memo<PreviewTailProps>(({ headerSlot, overlayHeight, preview
 
 PreviewTail.displayName = 'PreviewTail';
 
-export default PreviewTail;
+export { PreviewTail };

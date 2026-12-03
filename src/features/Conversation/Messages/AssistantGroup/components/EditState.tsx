@@ -41,4 +41,4 @@ const EditState = memo<EditStateProps>(({ id, content, editorData }) => {
   return null;
 });
 
-export default EditState;
+export { EditState };

@@ -8,7 +8,7 @@ import { useBoard } from '../BoardContext';
 import { addThread } from '../data/commentActions';
 import { artboardActions } from '../store';
 import type { CommentDraft } from '../store/initialState';
-import Composer from './Composer';
+import { Composer } from './Composer';
 import { cardStyles } from './style';
 
 const DraftCard = ({ draft }: { draft: CommentDraft }) => {
@@ -43,4 +43,4 @@ const DraftCard = ({ draft }: { draft: CommentDraft }) => {
   );
 };
 
-export default DraftCard;
+export { DraftCard };

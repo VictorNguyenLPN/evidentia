@@ -6,7 +6,7 @@ import { useAgentStore } from '@/store/agent';
 import { useChannelStore } from '@/store/channel';
 import { channelViewKey } from '@/store/channel/projection';
 
-import ChannelDynamicMeta, { ChannelSettingsDynamicMeta } from './ChannelDynamicMeta';
+import { ChannelDynamicMeta, ChannelSettingsDynamicMeta } from './ChannelDynamicMeta';
 
 vi.mock('@/features/RouteMeta/workspaceScope', () => ({
   matchesRouteWorkspace: () => true,

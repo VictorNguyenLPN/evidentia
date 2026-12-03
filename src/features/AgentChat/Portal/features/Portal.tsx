@@ -87,4 +87,4 @@ const PortalPanel = memo(({ children }: PropsWithChildren) => {
   );
 });
 
-export default PortalPanel;
+export { PortalPanel };

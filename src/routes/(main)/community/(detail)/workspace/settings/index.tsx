@@ -1,3 +1,3 @@
-import CommunityWorkspaceSettings from '@/features/CommunityWorkspaceSettings';
+import { CommunityWorkspaceSettings } from '@/features/CommunityWorkspaceSettings';
 
 export default CommunityWorkspaceSettings;

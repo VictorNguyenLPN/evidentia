@@ -25,7 +25,7 @@ import { useMentionOptions } from '../ProfileEditor/MentionList';
 import { useProfileStore, useStoreApi } from '../store';
 import { type UpdateConfigById } from '../store/action';
 import { selectors as profileSelectors } from '../store/selectors';
-import TypoBar from './TypoBar';
+import { TypoBar } from './TypoBar';
 import { useSlashItems } from './useSlashItems';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -547,4 +547,4 @@ const EditorCanvas = memo<EditorCanvasProps>(({ description, title }) => {
   );
 });
 
-export default EditorCanvas;
+export { EditorCanvas };

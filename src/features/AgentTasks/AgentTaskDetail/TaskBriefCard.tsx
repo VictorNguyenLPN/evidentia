@@ -138,4 +138,4 @@ const TaskBriefCard = memo<TaskBriefCardProps>(
   },
 );
 
-export default TaskBriefCard;
+export { TaskBriefCard };

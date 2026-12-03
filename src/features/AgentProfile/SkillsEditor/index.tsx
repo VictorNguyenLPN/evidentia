@@ -40,4 +40,4 @@ const SkillsEditor = memo(() => {
 
 SkillsEditor.displayName = 'SkillsEditor';
 
-export default SkillsEditor;
+export { SkillsEditor };

@@ -41,7 +41,8 @@ export const registerBuiltinDevDockItems = () => {
       icon: Bot,
       id: 'agent-mock',
       label: 'Agent Mock',
-      load: () => import('@/features/AgentMockDevtools'),
+      load: () =>
+        import('@/features/AgentMockDevtools').then((m) => ({ default: m.AgentMockPanel })),
       type: 'panel',
     },
     {
@@ -200,7 +201,10 @@ export const registerBuiltinDevDockItems = () => {
         id: 'background-processes',
         label: 'Background Processes',
         type: 'panel',
-        load: () => import('@/features/BackgroundActivity'),
+        load: () =>
+          import('@/features/BackgroundActivity').then((m) => ({
+            default: m.BackgroundActivityPanel,
+          })),
       },
       {
         defaultPinned: true,

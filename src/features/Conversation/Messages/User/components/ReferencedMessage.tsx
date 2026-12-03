@@ -56,4 +56,4 @@ const ReferencedMessage = memo<{ reference: ReferencedMessageData }>(({ referenc
 
 ReferencedMessage.displayName = 'UserMessageReferencedMessage';
 
-export default ReferencedMessage;
+export { ReferencedMessage };

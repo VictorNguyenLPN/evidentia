@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { AcceptanceBundle } from '@/services/verify';
 
-import InteractionCostPanel from '../../Report/InteractionCost';
+import { InteractionCostPanel } from '../../Report/InteractionCost';
 import { formatSeconds } from '../../Report/interactionCostModel';
 import { buildCheckLabels, selectPricedRound } from './interactionCost';
 
@@ -92,4 +92,4 @@ const AcceptanceInteractionCost = memo<AcceptanceInteractionCostProps>(({ data }
 
 AcceptanceInteractionCost.displayName = 'AcceptanceInteractionCost';
 
-export default AcceptanceInteractionCost;
+export { AcceptanceInteractionCost };

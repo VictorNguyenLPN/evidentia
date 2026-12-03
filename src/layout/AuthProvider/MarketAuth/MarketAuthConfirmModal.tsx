@@ -7,7 +7,7 @@ import { Trans, useTranslation } from 'react-i18next';
 
 import { ImperativeModal } from '@/components/ImperativeModal';
 import { PRIVACY_URL, TERMS_URL } from '@/const/url';
-import AuthCard from '@/features/AuthCard';
+import { AuthCard } from '@/features/AuthCard';
 
 import type { MarketAuthScene } from './scenes';
 

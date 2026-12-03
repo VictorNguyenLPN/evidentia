@@ -3,8 +3,8 @@ import qs from 'query-string';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import List from '@/features/Community/List/Model/List';
-import Title from '@/features/Community/Title';
+import { ModelList as List } from '@/features/Community/List/Model/List';
+import { Title } from '@/features/Community/Title';
 import { MARKETPLACE_MCP_PATH } from '@/features/Marketplace/paths';
 
 import { useDetailContext } from '../../DetailProvider';
@@ -30,4 +30,4 @@ const Related = memo(() => {
   );
 });
 
-export default Related;
+export { Related };

@@ -9,7 +9,7 @@ import { memo, useState } from 'react';
 import WideScreenContainer from '@/features/WideScreenContainer';
 
 import { dataSelectors, useConversationStore } from '../../store';
-import CouncilList from './components/CouncilList';
+import { CouncilList } from './components/CouncilList';
 
 export type DisplayMode = 'horizontal' | 'tab';
 
@@ -69,4 +69,4 @@ const AgentCouncilMessage = memo<AgentCouncilMessageProps>(({ id }) => {
   );
 }, isEqual);
 
-export default AgentCouncilMessage;
+export { AgentCouncilMessage };

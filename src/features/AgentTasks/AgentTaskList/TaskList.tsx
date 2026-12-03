@@ -16,7 +16,7 @@ import type { TaskListItem } from '@/store/task/slices/list/initialState';
 
 import { createTaskModal } from '../CreateTaskModal';
 import type { TaskItemRouteScope } from '../features/AgentTaskItem';
-import AgentTaskItem from '../features/AgentTaskItem';
+import { AgentTaskItem } from '../features/AgentTaskItem';
 import {
   getKanbanCreateTaskModalProps,
   getTaskGroupCreateDefaults,
@@ -31,15 +31,15 @@ import {
   isTaskHiddenByCompletedFilter,
   normalizeTaskGroupBy,
 } from './listViewOptions';
-import SelectableTaskRow, { selectableTaskItemClassName } from './selection/SelectableTaskRow';
-import TaskBulkActionBar from './selection/TaskBulkActionBar';
+import { selectableTaskItemClassName, SelectableTaskRow } from './selection/SelectableTaskRow';
+import { TaskBulkActionBar } from './selection/TaskBulkActionBar';
 import { useTaskListSelection } from './selection/useTaskListSelection';
-import TaskGroupLabel from './TaskGroupLabel';
-import TaskItemSkeleton from './TaskItemSkeleton';
-import TaskListGroupHeader from './TaskListGroupHeader';
+import { TaskGroupLabel } from './TaskGroupLabel';
+import { TaskItemSkeleton } from './TaskItemSkeleton';
+import { TaskListGroupHeader } from './TaskListGroupHeader';
 import type { TaskListGroupEntry, TaskListVirtualItem } from './taskListVirtualModel';
 import { flattenTaskListEntries } from './taskListVirtualModel';
-import TaskRowIndent from './TaskRowIndent';
+import { TaskRowIndent } from './TaskRowIndent';
 import { useClosestScrollParent } from './useClosestScrollParent';
 import { useTaskListGroupCollapse } from './useTaskListGroupCollapse';
 
@@ -426,4 +426,4 @@ const TaskList = memo<TaskListProps>((props) => {
   );
 });
 
-export default TaskList;
+export { TaskList };

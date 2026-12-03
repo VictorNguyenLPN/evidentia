@@ -5,9 +5,9 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useLocation } from 'react-router';
 
-import SortButton from '@/features/Community/List/SortButton';
-import StoreSearchBar from '@/features/Community/Search';
-import UserAvatar from '@/features/Community/UserAvatar';
+import { SortButton } from '@/features/Community/List/SortButton';
+import { SearchComponent as StoreSearchBar } from '@/features/Community/Search';
+import { UserAvatar } from '@/features/Community/UserAvatar';
 import { hasCatalogPageHeader } from '@/features/Marketplace/paths';
 import NavHeader from '@/features/NavHeader';
 

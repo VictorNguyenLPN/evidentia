@@ -69,4 +69,4 @@ const InterventionTabBar = memo<InterventionTabBarProps>(
   },
 );
 
-export default InterventionTabBar;
+export { InterventionTabBar };

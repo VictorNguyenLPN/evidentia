@@ -23,7 +23,7 @@ import { preferenceSelectors } from '@/store/user/selectors';
 import { type ChatTopic, type GroupedTopic } from '@/types/topic';
 
 import { formatTimeGroupId } from '../ByTimeMode/timeGroupTitle';
-import TopicSubGroupItem, { renderSubGroupTopic, useSubGroupExpansion } from '../TopicSubGroupItem';
+import { renderSubGroupTopic, TopicSubGroupItem, useSubGroupExpansion } from '../TopicSubGroupItem';
 import { deviceCategoryKey, deviceDisplayName } from './deviceIdentity';
 import {
   DEVICE_SUB_GROUP_PREFIX,
@@ -241,4 +241,4 @@ const ProjectTopicList = memo<ProjectTopicListProps>((props) => {
 
 ProjectTopicList.displayName = 'ProjectTopicList';
 
-export default ProjectTopicList;
+export { ProjectTopicList };

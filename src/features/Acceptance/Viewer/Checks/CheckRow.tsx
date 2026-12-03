@@ -19,7 +19,7 @@ import { CheckRowHeader } from './CheckRowHeader';
 import { CheckRowSide } from './CheckRowSide';
 import { userReviewState } from './checkState';
 import { STATE_META } from './checkStatus';
-import PhoneDecisionBar from './PhoneDecisionBar';
+import { PhoneDecisionBar } from './PhoneDecisionBar';
 import { splitCheckReviews } from './readPresentation';
 import { checkRowDisclosure } from './rowDisclosure';
 import { styles } from './style';

@@ -113,4 +113,4 @@ const DirectMentionProgress = memo<DirectMentionProgressProps>(
 
 DirectMentionProgress.displayName = 'DirectMentionProgress';
 
-export default DirectMentionProgress;
+export { DirectMentionProgress };

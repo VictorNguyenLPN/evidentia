@@ -174,4 +174,4 @@ const TaskTitle = memo<TaskTitleProps>(({ title, status, metrics, agent }) => {
 
 TaskTitle.displayName = 'TaskTitle';
 
-export default TaskTitle;
+export { TaskTitle };

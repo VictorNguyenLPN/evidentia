@@ -9,7 +9,7 @@ import UserAvatar from '@/features/User/UserAvatar';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import AssigneeProfileAvatar from './AssigneeProfileAvatar';
+import { AssigneeProfileAvatar } from './AssigneeProfileAvatar';
 
 /** Who did a thing, by face and name — shared by the activity timeline and the decision list. */
 

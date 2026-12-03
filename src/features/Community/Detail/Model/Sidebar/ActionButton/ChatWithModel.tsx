@@ -60,4 +60,4 @@ const ChatWithModel = memo(() => {
   );
 });
 
-export default ChatWithModel;
+export { ChatWithModel };

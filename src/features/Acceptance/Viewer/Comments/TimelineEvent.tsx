@@ -47,4 +47,4 @@ const TimelineEvent = ({
   );
 };
 
-export default TimelineEvent;
+export { TimelineEvent };

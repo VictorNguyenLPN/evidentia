@@ -8,7 +8,7 @@ import { MusicIcon, Share2Icon, Trash2Icon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AudioPlayer from '@/features/AudioPlayer';
+import { AudioPlayer } from '@/features/AudioPlayer';
 
 import { formatSongDuration } from './utils';
 

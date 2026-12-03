@@ -74,4 +74,4 @@ const TopicListSkeleton = memo(() => (
 
 TopicListSkeleton.displayName = 'TopicListSkeleton';
 
-export default TopicListSkeleton;
+export { TopicListSkeleton };

@@ -2,7 +2,7 @@ import { type ReactNode } from 'react';
 import { memo } from 'react';
 
 import { createStore, Provider } from './store';
-import StoreUpdater from './StoreUpdater';
+import { StoreUpdater } from './StoreUpdater';
 import { type StoreUpdaterProps } from './StoreUpdater';
 
 interface AgentSettingsProps extends StoreUpdaterProps {

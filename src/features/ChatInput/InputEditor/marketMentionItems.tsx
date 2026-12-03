@@ -8,7 +8,7 @@ import { globalHelpers } from '@/store/global/utils';
 import type { DiscoverAssistantItem, DiscoverSkillItem } from '@/types/discover';
 
 import { marketAgentMentionId, type MarketInstallVisibility } from './marketMention';
-import MentionItemIcon from './MentionItemIcon';
+import { MentionItemIcon } from './MentionItemIcon';
 
 /** Market rows fetched per list; installed ones are filtered out of it, so ask for more than shown. */
 export const MARKET_MENTION_FETCH_SIZE = 12;

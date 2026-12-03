@@ -35,4 +35,4 @@ const RunningIndicator = memo(() => {
 
 RunningIndicator.displayName = 'RunningIndicator';
 
-export default RunningIndicator;
+export { RunningIndicator };

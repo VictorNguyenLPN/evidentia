@@ -2,7 +2,7 @@ import { MENTION_TAG } from '@/const/plugin';
 
 import { createRemarkSelfClosingTagPlugin } from '../remarkPlugins/createRemarkSelfClosingTagPlugin';
 import { type MarkdownElement } from '../types';
-import Component from './Render';
+import { Render as Component } from './Render';
 
 const Mention: MarkdownElement = {
   Component,
@@ -11,4 +11,4 @@ const Mention: MarkdownElement = {
   tag: MENTION_TAG,
 };
 
-export default Mention;
+export { Mention };

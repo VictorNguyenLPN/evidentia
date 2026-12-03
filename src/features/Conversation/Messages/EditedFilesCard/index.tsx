@@ -455,4 +455,4 @@ const EditedFilesCard = memo<EditedFilesCardProps>(({ entries }) => {
 
 EditedFilesCard.displayName = 'EditedFilesCard';
 
-export default EditedFilesCard;
+export { EditedFilesCard };

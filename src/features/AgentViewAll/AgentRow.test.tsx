@@ -6,7 +6,7 @@ import { render, screen } from '@testing-library/react';
 import { type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import AgentRow from './AgentRow';
+import { AgentRow } from './AgentRow';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
@@ -20,8 +20,8 @@ vi.mock('@/features/Workspace/WorkspaceLink', () => ({
   ),
 }));
 
-vi.mock('./SidebarItemAvatar', () => ({ default: () => <span /> }));
-vi.mock('./ItemActions', () => ({ default: () => <button type={'button'}>more</button> }));
+vi.mock('./SidebarItemAvatar', () => ({ SidebarItemAvatar: () => <span /> }));
+vi.mock('./ItemActions', () => ({ ItemActions: () => <button type={'button'}>more</button> }));
 
 const baseItem = {
   id: 'agt_cook',

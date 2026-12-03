@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { useToolStore } from '@/store/tool';
 import { connectorSelectors } from '@/store/tool/slices/connector';
 
-import AddConnectorModal from '../AddConnectorModal';
-import ConnectorItem from './ConnectorItem';
+import { AddConnectorModal } from '../AddConnectorModal';
+import { ConnectorItem } from './ConnectorItem';
 
 interface ConnectorListProps {
   onSelect: (id: string) => void;
@@ -78,4 +78,4 @@ const ConnectorList = memo<ConnectorListProps>(({ onSelect, selectedId }) => {
 
 ConnectorList.displayName = 'ConnectorList';
 
-export default ConnectorList;
+export { ConnectorList };

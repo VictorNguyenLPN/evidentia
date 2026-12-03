@@ -281,4 +281,4 @@ const MoveTopicsContent = memo<MoveTopicsContentProps>(({ onMoved, sourceAgentId
 
 MoveTopicsContent.displayName = 'MoveTopicsContent';
 
-export default MoveTopicsContent;
+export { MoveTopicsContent };

@@ -10,9 +10,9 @@ import type { AcceptanceCheck, AcceptanceEvidence } from '../Checks/types';
 import { EvidenceList } from '../Evidence/EvidenceList';
 import type { EvidenceOverlayMap } from '../Evidence/overlay';
 import { commentAnchorId, useCommentAnchor } from './anchor';
-import CommentThread from './CommentThread';
+import { CommentThread } from './CommentThread';
 import { historicalCommentEntries } from './historicalThreads';
-import ThreadEvidence from './ThreadEvidence';
+import { ThreadEvidence } from './ThreadEvidence';
 
 interface HistoricalCommentsProps extends Pick<
   ComponentProps<typeof CommentThread>,

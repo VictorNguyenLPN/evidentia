@@ -32,4 +32,4 @@ const ProviderEmpty = memo<ProviderEmptyProps>(({ search, ...rest }) => {
 
 ProviderEmpty.displayName = 'ProviderEmpty';
 
-export default ProviderEmpty;
+export { ProviderEmpty };

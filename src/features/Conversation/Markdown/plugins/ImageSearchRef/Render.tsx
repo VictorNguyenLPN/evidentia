@@ -158,4 +158,4 @@ const Render = memo<MarkdownElementProps<ImageSearchRefProperties>>(({ node, id 
 
 Render.displayName = 'ImageSearchRefRender';
 
-export default Render;
+export { Render };

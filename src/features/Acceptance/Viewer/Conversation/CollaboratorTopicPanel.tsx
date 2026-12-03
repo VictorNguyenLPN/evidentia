@@ -245,4 +245,4 @@ const CollaboratorTopicPanel = ({ onCollapse }: { onCollapse: () => void }) => {
   );
 };
 
-export default CollaboratorTopicPanel;
+export { CollaboratorTopicPanel };

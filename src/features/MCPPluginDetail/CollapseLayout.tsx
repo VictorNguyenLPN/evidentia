@@ -2,7 +2,7 @@ import { Flexbox } from '@lobehub/ui';
 import { type ReactNode } from 'react';
 import { memo } from 'react';
 
-import Title from '@/features/Community/Title';
+import { Title } from '@/features/Community/Title';
 import { type TitleProps } from '@/features/Community/Title';
 
 export type CollapseItemType = {

@@ -190,4 +190,4 @@ const Debug = memo<DebugProps>(
   },
 );
 
-export default Debug;
+export { Debug };

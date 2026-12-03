@@ -11,9 +11,9 @@ import { skillSelectors } from '@/store/discover/selectors';
 import { type DiscoverSkillDetail } from '@/types/discover';
 
 import { DetailActionContext, DetailProvider } from './DetailProvider';
-import Details from './Details';
-import Header from './Header';
-import Loading from './Loading';
+import { Details } from './Details';
+import { Header } from './Header';
+import { Loading } from './Loading';
 import { type SkillNavKey } from './types';
 
 interface SkillDetailViewProps {

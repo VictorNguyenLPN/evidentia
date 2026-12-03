@@ -18,7 +18,7 @@ import {
 } from '@/components/ExecutionStatus';
 import { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 
-import TopicItem from '../../List/Item';
+import { TopicItem } from '../../List/Item';
 import { useTopicListScope } from '../../TopicListScope';
 import { type GroupItemComponentProps } from '../GroupedAccordion';
 
@@ -78,4 +78,4 @@ const GroupItem = memo<GroupItemComponentProps>(({ group }) => {
 
 GroupItem.displayName = 'TopicByStatusGroupItem';
 
-export default GroupItem;
+export { GroupItem };

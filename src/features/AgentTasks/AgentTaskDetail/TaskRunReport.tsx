@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { useTaskStore } from '@/store/task';
 
-import RunReplyEditor from './RunReplyEditor';
+import { RunReplyEditor } from './RunReplyEditor';
 import { resolveRunAgentId, useRunFollowUp } from './useRunFollowUp';
 
 /**
@@ -108,4 +108,4 @@ const TaskRunReport = memo<TaskRunReportProps>(({ activity }) => {
 
 TaskRunReport.displayName = 'TaskRunReport';
 
-export default TaskRunReport;
+export { TaskRunReport };

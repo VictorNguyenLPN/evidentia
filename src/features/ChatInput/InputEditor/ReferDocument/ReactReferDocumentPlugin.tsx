@@ -1,7 +1,7 @@
 import { useLexicalComposerContext } from '@lobehub/editor';
 import { type FC, useLayoutEffect } from 'react';
 
-import ReferDocument from './ReferDocument';
+import { ReferDocument } from './ReferDocument';
 import { ReferDocumentPlugin } from './ReferDocumentPlugin';
 
 const ReactReferDocumentPlugin: FC = () => {
@@ -20,4 +20,4 @@ const ReactReferDocumentPlugin: FC = () => {
 
 ReactReferDocumentPlugin.displayName = 'ReactReferDocumentPlugin';
 
-export default ReactReferDocumentPlugin;
+export { ReactReferDocumentPlugin };

@@ -42,21 +42,21 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { shinyTextStyles } from '@/styles';
 
-import ScheduleChip from '../CreateTaskModal/ScheduleChip';
+import { ScheduleChip } from '../CreateTaskModal/ScheduleChip';
 import {
   createDefaultScheduleDraft,
   type ScheduleDraft,
   toScheduledCreateParams,
 } from '../CreateTaskModal/scheduleDraft';
-import AssigneeAgentSelector from '../features/AssigneeAgentSelector';
-import AssigneeAvatar from '../features/AssigneeAvatar';
-import AssigneeMemberSelector from '../features/AssigneeMemberSelector';
-import AssigneeUserAvatar from '../features/AssigneeUserAvatar';
-import TaskExecutionControls from '../features/TaskExecutionControls';
-import TaskPriorityTag from '../features/TaskPriorityTag';
-import TaskProjectPickerChip from '../features/TaskProjectPickerChip';
-import TaskVisibilityChipLabel from '../features/TaskVisibilityChipLabel';
-import TaskVisibilityTag from '../features/TaskVisibilityTag';
+import { AssigneeAgentSelector } from '../features/AssigneeAgentSelector';
+import { AssigneeAvatar } from '../features/AssigneeAvatar';
+import { AssigneeMemberSelector } from '../features/AssigneeMemberSelector';
+import { AssigneeUserAvatar } from '../features/AssigneeUserAvatar';
+import { TaskExecutionControls } from '../features/TaskExecutionControls';
+import { TaskPriorityTag } from '../features/TaskPriorityTag';
+import { TaskProjectPickerChip } from '../features/TaskProjectPickerChip';
+import { TaskVisibilityChipLabel } from '../features/TaskVisibilityChipLabel';
+import { TaskVisibilityTag } from '../features/TaskVisibilityTag';
 import { UnassignedAssigneeIcon } from '../features/UnassignedAssigneeIcon';
 import { useTaskProjectChoice } from '../features/useTaskProjectChoice';
 import { resolveMemberAssignee } from '../shared/memberAssigneeMode';
@@ -78,7 +78,7 @@ import {
   type ClarificationAnswers,
   shouldConfirmIntent,
 } from './taskIntent';
-import TaskIntentReview from './TaskIntentReview';
+import { TaskIntentReview } from './TaskIntentReview';
 
 interface CreateTaskInlineEntryProps {
   agentId?: string;
@@ -1090,4 +1090,4 @@ const CreateTaskInlineEntry = memo<CreateTaskInlineEntryProps>((props) => {
   );
 });
 
-export default CreateTaskInlineEntry;
+export { CreateTaskInlineEntry };

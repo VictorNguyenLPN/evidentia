@@ -139,4 +139,4 @@ const UserPluginCard = memo<UserPluginCardProps>(
   },
 );
 
-export default UserPluginCard;
+export { UserPluginCard };

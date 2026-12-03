@@ -118,4 +118,4 @@ const MentionDropdown = memo<MenuRenderProps>(
 
 MentionDropdown.displayName = 'MentionDropdown';
 
-export default MentionDropdown;
+export { MentionDropdown };

@@ -43,4 +43,4 @@ const TaskDetailCopyActions = memo(() => {
   );
 });
 
-export default TaskDetailCopyActions;
+export { TaskDetailCopyActions };

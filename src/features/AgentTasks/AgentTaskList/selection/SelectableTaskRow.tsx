@@ -131,4 +131,4 @@ const SelectableTaskRow = memo<SelectableTaskRowProps>(({ children, id, label, o
 
 SelectableTaskRow.displayName = 'SelectableTaskRow';
 
-export default SelectableTaskRow;
+export { SelectableTaskRow };

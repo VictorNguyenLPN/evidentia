@@ -8,8 +8,8 @@ import {
   DesktopChatInput,
   type SendButtonHandler,
 } from '@/features/ChatInput';
-import ActionBar from '@/features/ChatInput/ActionBar';
-import FileUpload from '@/features/ChatInput/ActionBar/Upload';
+import { ActionToolbar as ActionBar } from '@/features/ChatInput/ActionBar';
+import { FileUpload } from '@/features/ChatInput/ActionBar/Upload';
 import { useChatStore } from '@/store/chat';
 import { useDensity } from '@/styles/density';
 

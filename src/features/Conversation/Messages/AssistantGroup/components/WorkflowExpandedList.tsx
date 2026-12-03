@@ -3,7 +3,7 @@ import { memo, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { WORKFLOW_LIST_INITIAL_STEPS, WORKFLOW_LIST_LOAD_MORE_STEPS } from '../constants';
-import ContentBlocksScroll from './ContentBlocksScroll';
+import { ContentBlocksScroll } from './ContentBlocksScroll';
 import type { RenderableAssistantContentBlock } from './types';
 import { useStepWindow } from './useStepWindow';
 
@@ -53,4 +53,4 @@ const WorkflowExpandedList = memo<WorkflowExpandedListProps>(
 
 WorkflowExpandedList.displayName = 'WorkflowExpandedList';
 
-export default WorkflowExpandedList;
+export { WorkflowExpandedList };

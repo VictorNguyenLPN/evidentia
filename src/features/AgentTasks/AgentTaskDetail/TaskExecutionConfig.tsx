@@ -10,7 +10,7 @@ import { taskDetailSelectors } from '@/store/task/selectors';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import TaskExecutionControls from '../features/TaskExecutionControls';
+import { TaskExecutionControls } from '../features/TaskExecutionControls';
 import { taskDetailLayoutStyles as styles } from './taskDetailLayoutStyles';
 
 /**
@@ -63,4 +63,4 @@ const TaskExecutionConfig = memo(() => {
 
 TaskExecutionConfig.displayName = 'TaskExecutionConfig';
 
-export default TaskExecutionConfig;
+export { TaskExecutionConfig };

@@ -9,16 +9,16 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { formatGoalCost } from '@/features/AgentGoals/GoalProgress';
-import GoalStatusGlyph from '@/features/AgentGoals/GoalStatusGlyph';
+import { GoalStatusGlyph } from '@/features/AgentGoals/GoalStatusGlyph';
 import RunningGlyph from '@/features/Home/components/RunningGlyph';
 import { useChatStore } from '@/store/chat';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { buildGoalCardModel } from './goalCardModel';
-import GoalElapsedTime from './GoalElapsedTime';
+import { GoalElapsedTime } from './GoalElapsedTime';
 import type { GoalTaskPhase } from './goalTaskProgress';
-import PlanChain from './PlanChain';
-import StageTrack from './StageTrack';
+import { PlanChain } from './PlanChain';
+import { StageTrack } from './StageTrack';
 import { useGoalTaskStatus } from './useGoalTaskStatus';
 
 const ACTIVE_PHASES = new Set<GoalTaskPhase>(['planning', 'repairing', 'running', 'verifying']);
@@ -148,4 +148,4 @@ const GoalTaskCard = memo<{ goals: OperationGoal[] }>(({ goals }) => {
 
 GoalTaskCard.displayName = 'GoalTaskCard';
 
-export default GoalTaskCard;
+export { GoalTaskCard };

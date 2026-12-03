@@ -81,4 +81,4 @@ const TaskAcceptanceWaitNotice = memo<TaskAcceptanceWaitNoticeProps>(
 
 TaskAcceptanceWaitNotice.displayName = 'TaskAcceptanceWaitNotice';
 
-export default TaskAcceptanceWaitNotice;
+export { TaskAcceptanceWaitNotice };

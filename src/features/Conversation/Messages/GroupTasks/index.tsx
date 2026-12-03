@@ -14,7 +14,7 @@ import { agentGroupSelectors } from '@/store/agentGroup/selectors';
 import { ChatItem } from '../../ChatItem';
 import { dataSelectors, useConversationStore } from '../../store';
 import { AssistantActionsBar } from '../Task/Actions';
-import TaskItem from './TaskItem';
+import { TaskItem } from './TaskItem';
 
 interface GroupTasksMessageProps {
   id: string;
@@ -143,4 +143,4 @@ const GroupTasksMessage = memo<GroupTasksMessageProps>(({ id }) => {
 
 GroupTasksMessage.displayName = 'GroupTasksMessage';
 
-export default GroupTasksMessage;
+export { GroupTasksMessage };

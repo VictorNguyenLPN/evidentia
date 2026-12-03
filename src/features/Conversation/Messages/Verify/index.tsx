@@ -66,4 +66,4 @@ const VerifyMessage = memo<VerifyMessageProps>(({ id }) => {
 
 VerifyMessage.displayName = 'VerifyMessage';
 
-export default VerifyMessage;
+export { VerifyMessage };

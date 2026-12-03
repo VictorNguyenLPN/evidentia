@@ -161,4 +161,4 @@ const TopicPicker = memo<TopicPickerProps>(({ agentId, onChange, value }) => {
 
 TopicPicker.displayName = 'AgentWebhookTopicPicker';
 
-export default TopicPicker;
+export { TopicPicker };

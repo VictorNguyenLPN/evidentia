@@ -7,7 +7,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 
-import AuthCard from '@/features/AuthCard';
+import { AuthCard } from '@/features/AuthCard';
 
 const normalizeErrorCode = (code?: string | null) =>
   (code || 'UNKNOWN').trim().toUpperCase().replaceAll('-', '_');
@@ -55,4 +55,4 @@ const AuthErrorPage = memo(() => {
 
 AuthErrorPage.displayName = 'AuthErrorPage';
 
-export default AuthErrorPage;
+export { AuthErrorPage };

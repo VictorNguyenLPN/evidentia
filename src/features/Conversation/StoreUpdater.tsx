@@ -114,4 +114,4 @@ const StoreUpdater = memo<StoreUpdaterProps>(
 
 StoreUpdater.displayName = 'ConversationStoreUpdater';
 
-export default StoreUpdater;
+export { StoreUpdater };

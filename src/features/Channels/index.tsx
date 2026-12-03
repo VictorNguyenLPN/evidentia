@@ -225,7 +225,7 @@ function EnabledChannelPage() {
 }
 
 /** Do not mount subscriptions or conversations unless the `channel` flag is on for the user. */
-export default function ChannelPage() {
+export function ChannelPage() {
   const ready = useServerConfigStore((s) => s.serverConfigInit);
   const enabled = useServerConfigStore(serverConfigSelectors.enableChannels);
   // Continue the route skeleton while the flag resolves instead of swapping to a spinner.

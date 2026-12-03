@@ -52,4 +52,4 @@ const GoalWorkspaceBreadcrumb = memo<GoalWorkspaceBreadcrumbProps>(({ title }) =
 
 GoalWorkspaceBreadcrumb.displayName = 'GoalWorkspaceBreadcrumb';
 
-export default GoalWorkspaceBreadcrumb;
+export { GoalWorkspaceBreadcrumb };

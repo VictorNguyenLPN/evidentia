@@ -11,8 +11,8 @@ import {
   getInterventionBatch,
   type PendingIntervention,
 } from '../store/slices/data/pendingInterventions';
-import InterventionContent from './InterventionContent';
-import InterventionTabBar from './InterventionTabBar';
+import { InterventionContent } from './InterventionContent';
+import { InterventionTabBar } from './InterventionTabBar';
 import { styles } from './style';
 
 interface InterventionBarProps {
@@ -115,4 +115,4 @@ const InterventionBar = memo<InterventionBarProps>(({ interventions }) => {
   );
 });
 
-export default InterventionBar;
+export { InterventionBar };

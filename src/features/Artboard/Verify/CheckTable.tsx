@@ -3,11 +3,11 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 
-import StatusTag from '../StatusTag';
+import { StatusTag } from '../StatusTag';
 import { artboardActions, useArtboardStore } from '../store';
 import { isFlagged, nodeAttempts, nodeScreenshot, nodeState } from './flow';
-import ReviewActions from './ReviewActions';
-import Summary, { useCheckBoards } from './Summary';
+import { ReviewActions } from './ReviewActions';
+import { Summary, useCheckBoards } from './Summary';
 import { EmptyThumb, Thumb, thumbStyles } from './Thumb';
 import { useJourneyView } from './useJourneyView';
 
@@ -156,4 +156,4 @@ const CheckTable = ({ narrow }: { narrow: boolean }) => {
   );
 };
 
-export default CheckTable;
+export { CheckTable };

@@ -4,7 +4,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import TopicList from './index';
+import { TopicList } from './index';
 
 const pushMock = vi.hoisted(() => vi.fn());
 const closeAllTopicsDrawerMock = vi.hoisted(() => vi.fn());
@@ -30,7 +30,7 @@ const userStoreStateMock = vi.hoisted(() => ({
 }));
 
 vi.mock('./TopicListSkeleton', () => ({
-  default: () => {
+  TopicListSkeleton: () => {
     skeletonRenderCount.value += 1;
     return <div data-testid="topic-list-skeleton" />;
   },
@@ -131,7 +131,7 @@ vi.mock('@/store/user/selectors', () => ({
 vi.mock('@/hooks/useTopicOnlyMine', () => ({ useTopicOnlyMine: () => false }));
 
 vi.mock('../AllTopicsDrawer', () => ({
-  default: ({ open }: { open: boolean }) => (
+  AllTopicsDrawer: ({ open }: { open: boolean }) => (
     <div data-open={String(open)} data-testid="all-topics-drawer" />
   ),
 }));
@@ -141,15 +141,15 @@ vi.mock('../hooks/useAgentTopicGroupMode', () => ({
 }));
 
 vi.mock('../TopicListContent/ByProjectMode', () => ({
-  default: () => <div data-testid="by-project-mode" />,
+  ByProjectMode: () => <div data-testid="by-project-mode" />,
 }));
 
 vi.mock('../TopicListContent/ByTimeMode', () => ({
-  default: () => <div data-testid="by-time-mode" />,
+  ByTimeMode: () => <div data-testid="by-time-mode" />,
 }));
 
 vi.mock('./Item', () => ({
-  default: () => <div data-testid="topic-item" />,
+  TopicItem: () => <div data-testid="topic-item" />,
 }));
 
 describe('Agent topic list', () => {

@@ -1,1 +1,1 @@
-export { default as useMentionOptions } from './useMentionItems';
+export { useMentionOptions } from './useMentionItems';

@@ -69,4 +69,4 @@ const TokenProgress = memo<TokenProgressProps>(
   },
 );
 
-export default TokenProgress;
+export { TokenProgress };

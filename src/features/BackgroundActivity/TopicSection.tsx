@@ -23,7 +23,7 @@ import {
   sumCpu,
   useActivities,
 } from './state';
-import StopButton from './StopButton';
+import { StopButton } from './StopButton';
 
 const flash = stylex.keyframes({
   from: { backgroundColor: cssVar.colorWarningBg },

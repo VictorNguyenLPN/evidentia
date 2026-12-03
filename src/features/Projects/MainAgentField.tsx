@@ -7,7 +7,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
-import AssigneeAgentSelector from '@/features/AgentTasks/features/AssigneeAgentSelector';
+import { AssigneeAgentSelector } from '@/features/AgentTasks/features/AssigneeAgentSelector';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { useHomeStore } from '@/store/home';

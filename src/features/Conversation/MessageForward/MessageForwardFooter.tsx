@@ -3,7 +3,7 @@
 import { memo, type ReactNode } from 'react';
 
 import { messageStateSelectors, useConversationStore } from '../store';
-import SelectionFooterBar from './SelectionFooterBar';
+import { SelectionFooterBar } from './SelectionFooterBar';
 
 interface MessageForwardFooterProps {
   children: ReactNode;
@@ -27,4 +27,4 @@ const MessageForwardFooter = memo<MessageForwardFooterProps>(({ children }) => {
 
 MessageForwardFooter.displayName = 'MessageForwardFooter';
 
-export default MessageForwardFooter;
+export { MessageForwardFooter };

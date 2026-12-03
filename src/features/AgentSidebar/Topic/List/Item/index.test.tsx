@@ -6,7 +6,7 @@ import type { KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TopicListScopeContext } from '../../TopicListScope';
-import TopicItem from './index';
+import { TopicItem } from './index';
 import type * as MetaCardData from './metaCardData';
 
 const scopedTopicMock = vi.hoisted(() => ({
@@ -128,7 +128,7 @@ vi.mock('@/components/RingLoading', () => ({
   RingLoadingIcon: () => <div data-testid="ring-loading" />,
 }));
 vi.mock('@/features/ChatInput/ControlBar/DirIcon', () => ({
-  default: () => <span data-testid="dir-icon" />,
+  DirIcon: () => <span data-testid="dir-icon" />,
 }));
 vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
   useActiveWorkspaceSlug: () => 'team',
@@ -201,7 +201,7 @@ vi.mock('../../hooks/useTopicNavigation', () => ({
   useTopicNavigation: () => useTopicNavigationMock(),
 }));
 vi.mock('./MetaHoverCard', () => ({
-  default: () => null,
+  MetaHoverCard: () => null,
 }));
 vi.mock('./metaCardData', async (importOriginal) => {
   const actual = await importOriginal<typeof MetaCardData>();
@@ -213,7 +213,7 @@ vi.mock('./metaCardData', async (importOriginal) => {
   };
 });
 vi.mock('./Actions', () => ({
-  default: ({
+  Actions: ({
     onRename,
     showInlineArchive,
   }: {
@@ -232,7 +232,7 @@ vi.mock('./useDropdownMenu', () => ({
 // The row only decides *whether* to mount the thread list; the list itself has
 // its own tests (`ThreadList/*.test.ts`), so stub it to a marker here.
 vi.mock('../../TopicListContent/ThreadList', () => ({
-  default: ({ topicId }: { topicId: string }) => (
+  ThreadList: ({ topicId }: { topicId: string }) => (
     <div data-testid="thread-list" data-topic-id={topicId} />
   ),
 }));

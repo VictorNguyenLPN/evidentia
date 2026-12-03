@@ -113,4 +113,4 @@ const PrHead = memo<PrHeadProps>(({ actions, meta, title }) => (
 
 PrHead.displayName = 'PrHead';
 
-export default PrHead;
+export { PrHead };

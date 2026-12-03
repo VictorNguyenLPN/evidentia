@@ -59,4 +59,4 @@ const CompressedHistoryGap = memo<CompressedHistoryGapProps>(({ anchorId, groupI
 
 CompressedHistoryGap.displayName = 'CompressedHistoryGap';
 
-export default CompressedHistoryGap;
+export { CompressedHistoryGap };

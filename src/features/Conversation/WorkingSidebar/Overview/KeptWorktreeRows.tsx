@@ -249,7 +249,7 @@ const KeptWorktreeRows = memo<KeptWorktreeRowsProps>(({ entries, onChange, topic
 
 KeptWorktreeRows.displayName = 'KeptWorktreeRows';
 
-export default KeptWorktreeRows;
+export { KeptWorktreeRows };
 
 /**
  * The topic's worktree was cleaned up (archived or trashed): its folder is gone,

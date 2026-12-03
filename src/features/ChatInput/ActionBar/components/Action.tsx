@@ -11,9 +11,9 @@ import { useDensityTokens } from '@/styles/density';
 
 import { useActionBarContext } from '../context';
 import type { ActionDropdownProps } from './ActionDropdown';
-import ActionDropdown from './ActionDropdown';
+import { ActionDropdown } from './ActionDropdown';
 import type { ActionPopoverProps } from './ActionPopover';
-import ActionPopover from './ActionPopover';
+import { ActionPopover } from './ActionPopover';
 
 export interface ActionProps extends Omit<ActionIconProps, 'popover'> {
   dropdown?: Omit<ActionDropdownProps, 'children'>;
@@ -117,4 +117,4 @@ const Action = memo<ActionProps>(
   },
 );
 
-export default Action;
+export { Action };

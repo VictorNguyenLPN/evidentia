@@ -3,7 +3,7 @@
 import { Navigate } from 'react-router';
 
 import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
-import AgentGraphRuntime from '@/features/AgentSetting/AgentGraphRuntime';
+import { AgentGraphRuntime } from '@/features/AgentSetting/AgentGraphRuntime';
 import { useUserStore } from '@/store/user';
 
 import { useAgentGraphSupported } from './useAgentGraphSupported';
@@ -20,4 +20,4 @@ const GraphSettings = () => {
   return <AgentGraphRuntime />;
 };
 
-export default GraphSettings;
+export { GraphSettings };

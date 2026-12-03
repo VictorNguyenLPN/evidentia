@@ -12,7 +12,7 @@ import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 import { densityTokens } from '@/styles/density.stylex';
 
-import SelectCircle from '../SelectCircle';
+import { SelectCircle } from '../SelectCircle';
 import { useForwardTargets } from '../useForwardTargets';
 import { useForwardTopic } from '../useForwardTopic';
 

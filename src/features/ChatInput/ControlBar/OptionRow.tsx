@@ -243,4 +243,4 @@ const OptionRow = memo<OptionRowProps>(
 
 OptionRow.displayName = 'ControlBar.OptionRow';
 
-export default OptionRow;
+export { OptionRow };

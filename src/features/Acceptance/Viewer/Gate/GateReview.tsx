@@ -12,13 +12,13 @@ import { useTranslation } from 'react-i18next';
 import { GoalDecisionAsker } from '@/features/AgentGoals/GoalDecision';
 
 import { FlowPanelHostContext } from '../Flow/FlowPanelHost';
-import GateDecision, { type GateDecisionKind } from './GateDecision';
-import GateLead from './GateLead';
-import GateSection from './GateSection';
+import { GateDecision, type GateDecisionKind } from './GateDecision';
+import { GateLead } from './GateLead';
+import { GateSection } from './GateSection';
 import { formatTokenEstimate, summarizeGate } from './gateSummary';
-import PlanSection from './PlanSection';
+import { PlanSection } from './PlanSection';
 import { gateStyles } from './style';
-import UnitPanel, { type GateSelection, selectionKey } from './UnitPanel';
+import { type GateSelection, selectionKey, UnitPanel } from './UnitPanel';
 import { NextRow, ResultRow, UnitList } from './UnitRows';
 
 export type { GateDecisionKind } from './GateDecision';
@@ -204,4 +204,4 @@ const GateReview = ({ dossier, inModal, onClose, onDecided }: GateReviewProps) =
   );
 };
 
-export default GateReview;
+export { GateReview };

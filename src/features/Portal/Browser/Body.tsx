@@ -6,7 +6,11 @@ import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { PortalViewType } from '@/store/chat/slices/portal/initialState';
 
-const BrowserPane = lazy(() => import('@/features/Conversation/WorkingSidebar/Browser'));
+const BrowserPane = lazy(() =>
+  import('@/features/Conversation/WorkingSidebar/Browser').then((m) => ({
+    default: m.BrowserPane,
+  })),
+);
 
 // The Portal sits beside a host's own composer, not inside a conversation, so the
 // screenshot and element-pick actions have nowhere to send their result.

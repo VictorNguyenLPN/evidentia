@@ -11,7 +11,7 @@ import { type SuggestMode } from '@/features/SuggestQuestions';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 
-import SuggestionChips from './SuggestionChips';
+import { SuggestionChips } from './SuggestionChips';
 
 interface AgentBuilderWelcomeProps {
   disabled?: boolean;
@@ -48,4 +48,4 @@ const AgentBuilderWelcome = memo<AgentBuilderWelcomeProps>(
   },
 );
 
-export default AgentBuilderWelcome;
+export { AgentBuilderWelcome };

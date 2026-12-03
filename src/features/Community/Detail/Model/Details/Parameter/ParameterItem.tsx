@@ -66,4 +66,4 @@ const ParameterItem = memo<ParameterItemProps>(
   },
 );
 
-export default ParameterItem;
+export { ParameterItem };

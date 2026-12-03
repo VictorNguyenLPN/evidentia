@@ -16,7 +16,7 @@ import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspaceDetailContext } from '../DetailProvider';
-import Banner from './Banner';
+import { Banner } from './Banner';
 
 const normalizeUrl = (input?: string | null) => {
   if (!input) return undefined;
@@ -106,4 +106,4 @@ const WorkspaceHeader = memo(() => {
   );
 });
 
-export default WorkspaceHeader;
+export { WorkspaceHeader };

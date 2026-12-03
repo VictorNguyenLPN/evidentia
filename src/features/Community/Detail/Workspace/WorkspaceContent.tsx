@@ -13,9 +13,9 @@ import { useUserDetail } from '@/features/Community/Detail/User/useUserDetail';
 import ListLoading from '@/routes/(main)/community/components/ListLoading';
 
 import { useWorkspaceDetailContext } from './DetailProvider';
-import WorkspaceAgentList from './WorkspaceAgentList';
-import WorkspaceGroupList from './WorkspaceGroupList';
-import WorkspacePluginList from './WorkspacePluginList';
+import { WorkspaceAgentList } from './WorkspaceAgentList';
+import { WorkspaceGroupList } from './WorkspaceGroupList';
+import { WorkspacePluginList } from './WorkspacePluginList';
 // Skill upload for organizations is not yet available, so the section is hidden for now.
 // import WorkspaceSkillList from './WorkspaceSkillList';
 
@@ -83,4 +83,4 @@ const WorkspaceContent = memo(() => {
   );
 });
 
-export default WorkspaceContent;
+export { WorkspaceContent };

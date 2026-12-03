@@ -96,4 +96,4 @@ const AgentPendant = memo<AgentPendantProps>(({ bottom, children, top }) => {
 
 AgentPendant.displayName = 'AgentPendant';
 
-export default AgentPendant;
+export { AgentPendant };

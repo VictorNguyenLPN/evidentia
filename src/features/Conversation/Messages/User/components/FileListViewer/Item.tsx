@@ -70,4 +70,4 @@ const FileItem = memo<ChatFileItem & { onClick?: () => void }>(
     );
   },
 );
-export default FileItem;
+export { FileItem };

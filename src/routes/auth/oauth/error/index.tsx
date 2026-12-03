@@ -1,1 +1,1 @@
-export { default } from '@/features/Auth/OAuthAuthorizeError';
+export { OAuthAuthorizeError as default } from '@/features/Auth/OAuthAuthorizeError';

@@ -3,10 +3,10 @@
 import { Grid } from '@lobehub/ui';
 import { memo } from 'react';
 
-import ProviderEmpty from '@/features/Community/ProviderEmpty';
+import { ProviderEmpty } from '@/features/Community/ProviderEmpty';
 import { type DiscoverProviderItem } from '@/types/discover';
 
-import Item from './Item';
+import { ProviderItem as Item } from './Item';
 
 export interface ProvoderListProps {
   data?: DiscoverProviderItem[];
@@ -25,4 +25,4 @@ const ProvoderList = memo<ProvoderListProps>(({ data = [], rows = 3 }) => {
   );
 });
 
-export default ProvoderList;
+export { ProvoderList };

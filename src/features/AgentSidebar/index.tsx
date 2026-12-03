@@ -1,7 +1,7 @@
 import { RenderProfiler } from '@/components/RenderProfiler';
 import { NavPanelPortal } from '@/features/NavPanel/NavPanelPortal';
 
-import AgentSidebarContent from './Content';
+import { AgentSidebarContent } from './Content';
 
 const Sidebar = () => {
   return (
@@ -15,4 +15,4 @@ const Sidebar = () => {
   );
 };
 
-export default Sidebar;
+export { Sidebar };

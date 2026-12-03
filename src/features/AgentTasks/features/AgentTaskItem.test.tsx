@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TaskListOriginContext } from '../shared/taskListOrigin';
-import AgentTaskItem from './AgentTaskItem';
+import { AgentTaskItem } from './AgentTaskItem';
 
 const mocks = vi.hoisted(() => ({
   activeWorkspaceId: 'workspace-1' as string | undefined,
@@ -52,7 +52,7 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceId', () => ({
 }));
 
 vi.mock('@/features/AgentProfileCard/AgentProfilePopup', () => ({
-  default: ({ agentId, children }: { agentId: string; children: ReactNode }) => (
+  AgentProfilePopup: ({ agentId, children }: { agentId: string; children: ReactNode }) => (
     <span data-agent-card={agentId}>{children}</span>
   ),
 }));
@@ -75,7 +75,7 @@ vi.mock('@/features/MemberProfileCard/MemberProfilePopup', () => ({
 }));
 
 vi.mock('./AssigneeAgentSelector', () => ({
-  default: ({ children, disabled }: { children: ReactNode; disabled?: boolean }) => (
+  AssigneeAgentSelector: ({ children, disabled }: { children: ReactNode; disabled?: boolean }) => (
     <span data-disabled={String(Boolean(disabled))} data-testid="agent-selector">
       {children}
     </span>
@@ -83,7 +83,7 @@ vi.mock('./AssigneeAgentSelector', () => ({
 }));
 
 vi.mock('./AssigneeMemberSelector', () => ({
-  default: ({ children, ...props }: { children: ReactNode; disabled?: boolean }) => (
+  AssigneeMemberSelector: ({ children, ...props }: { children: ReactNode; disabled?: boolean }) => (
     <span data-disabled={String(Boolean(props.disabled))} data-testid="member-selector">
       {children}
     </span>
@@ -105,15 +105,15 @@ vi.mock('./formatTaskItemDate', () => ({
 }));
 
 vi.mock('./TaskPriorityTag', () => ({
-  default: () => <span>priority</span>,
+  TaskPriorityTag: () => <span>priority</span>,
 }));
 
 vi.mock('./TaskStatusTag', () => ({
-  default: () => <span>status</span>,
+  TaskStatusTag: () => <span>status</span>,
 }));
 
 vi.mock('./TaskSubtaskProgressTag', () => ({
-  default: ({
+  TaskSubtaskProgressTag: ({
     onRequestSubtasks,
     progress,
   }: {
@@ -128,7 +128,7 @@ vi.mock('./TaskSubtaskProgressTag', () => ({
 }));
 
 vi.mock('./TaskTriggerTag', () => ({
-  default: ({ heartbeatInterval }: { heartbeatInterval?: number | null }) => (
+  TaskTriggerTag: ({ heartbeatInterval }: { heartbeatInterval?: number | null }) => (
     <span data-testid="trigger">{heartbeatInterval}</span>
   ),
 }));

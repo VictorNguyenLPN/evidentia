@@ -127,4 +127,4 @@ const TopicSelector = memo<TopicSelectorProps>(({ agentId, disabled }) => {
 
 TopicSelector.displayName = 'TopicSelector';
 
-export default TopicSelector;
+export { TopicSelector };

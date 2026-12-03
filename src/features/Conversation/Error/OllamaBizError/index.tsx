@@ -2,16 +2,22 @@ import { type ChatMessageError } from '@lobechat/types';
 import { type AlertProps, Skeleton } from '@lobehub/ui';
 import { memo } from 'react';
 
-import ErrorContent from '@/features/Conversation/ChatItem/components/ErrorContent';
+import { ErrorContent } from '@/features/Conversation/ChatItem/components/ErrorContent';
 import dynamic from '@/libs/next/dynamic';
 
 import { getOllamaErrorMessage, getUnresolvedOllamaModel } from './parseOllamaError';
 
 const loading = () => <Skeleton style={{ width: 300 }} />;
 
-const SetupGuide = dynamic(() => import('../OllamaSetupGuide'), { loading, ssr: false });
+const SetupGuide = dynamic(
+  () => import('../OllamaSetupGuide').then((m) => ({ default: m.SetupGuide })),
+  { loading, ssr: false },
+);
 
-const InvalidModel = dynamic(() => import('./InvalidOllamaModel'), { loading, ssr: false });
+const InvalidModel = dynamic(
+  () => import('./InvalidOllamaModel').then((m) => ({ default: m.InvalidOllamaModel })),
+  { loading, ssr: false },
+);
 
 interface OllamaBizErrorProps {
   alertError?: AlertProps;
@@ -37,4 +43,4 @@ const OllamaBizError = memo<OllamaBizErrorProps>(({ alertError, error, id }) => 
   return <ErrorContent error={alertError ?? { message: errorMessage, type: 'error' }} id={id} />;
 });
 
-export default OllamaBizError;
+export { OllamaBizError };

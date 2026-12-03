@@ -12,7 +12,7 @@ import { densityTokens } from '@/styles/density.stylex';
 
 import { useAgentId } from '../../hooks/useAgentId';
 import { ScrollSignalProvider } from './ScrollSignalContext';
-import ToolsList from './ToolsList';
+import { ToolsList } from './ToolsList';
 
 const styles = stylex.create({
   footer: {
@@ -114,4 +114,4 @@ const PopoverContent = memo<PopoverContentProps>(
 
 PopoverContent.displayName = 'PopoverContent';
 
-export default PopoverContent;
+export { PopoverContent };

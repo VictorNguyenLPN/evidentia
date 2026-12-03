@@ -404,4 +404,4 @@ const VoiceMessage = memo(() => {
 
 VoiceMessage.displayName = 'VoiceMessage';
 
-export default VoiceMessage;
+export { VoiceMessage };

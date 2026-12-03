@@ -430,4 +430,4 @@ const FileItemBody = memo<FileItemBodyProps>(
 
 FileItemBody.displayName = 'ReviewFileItemBody';
 
-export default FileItemBody;
+export { FileItemBody };

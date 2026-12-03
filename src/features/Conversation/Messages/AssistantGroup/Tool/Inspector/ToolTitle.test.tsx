@@ -2,7 +2,7 @@ import { LocalSystemApiName, LocalSystemIdentifier } from '@lobechat/builtin-too
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import ToolTitle from './ToolTitle';
+import { ToolTitle } from './ToolTitle';
 
 // ToolTitle reads the plugin namespace through react-i18next; resolve the
 // runCommand label to a fixed echo so assertions can match on it verbatim.

@@ -45,4 +45,4 @@ const ThreadHydration = memo(() => {
   return null;
 });
 
-export default ThreadHydration;
+export { ThreadHydration };

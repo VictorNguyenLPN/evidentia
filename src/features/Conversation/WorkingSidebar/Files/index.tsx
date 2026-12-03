@@ -643,4 +643,4 @@ const Files = memo<FilesProps>(
 
 Files.displayName = 'AgentWorkingSidebarFiles';
 
-export default Files;
+export { Files };

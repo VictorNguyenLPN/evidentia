@@ -414,4 +414,4 @@ const AudioPlayer = memo<AudioPlayerProps>(
 
 AudioPlayer.displayName = 'AudioPlayer';
 
-export default AudioPlayer;
+export { AudioPlayer };

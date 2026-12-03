@@ -5,8 +5,8 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { type ReactNode, useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ProjectSelector from './ProjectSelector';
-import TaskProjectValue from './TaskProjectValue';
+import { ProjectSelector } from './ProjectSelector';
+import { TaskProjectValue } from './TaskProjectValue';
 
 const state = vi.hoisted(() => ({
   allowed: true,

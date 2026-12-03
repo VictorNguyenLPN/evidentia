@@ -16,7 +16,7 @@ vi.mock('@/features/Conversation', () => ({
   ),
 }));
 vi.mock('@/features/AgentHome', () => ({
-  default: () => <div data-testid="agent-welcome">agent welcome</div>,
+  AgentHome: () => <div data-testid="agent-welcome">agent welcome</div>,
 }));
 
 describe('FloatingChatPanel ChatBody', () => {

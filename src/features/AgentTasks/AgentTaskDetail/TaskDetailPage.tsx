@@ -19,15 +19,15 @@ import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
 import { useHeaderActionSize } from '@/styles/density';
 
-import Breadcrumb from '../shared/Breadcrumb';
+import { Breadcrumb } from '../shared/Breadcrumb';
 import { useTaskListRootCrumb } from '../shared/taskListOrigin';
-import TaskDetailCopyActions from './TaskDetailCopyActions';
-import TaskDetailHeaderActions from './TaskDetailHeaderActions';
+import { TaskDetailCopyActions } from './TaskDetailCopyActions';
+import { TaskDetailHeaderActions } from './TaskDetailHeaderActions';
 import { TASK_DETAIL_PAGE_WIDTH } from './taskDetailLayoutStyles';
-import TaskDetailSections from './TaskDetailSections';
-import TaskDetailSkeleton from './TaskDetailSkeleton';
+import { TaskDetailSections } from './TaskDetailSections';
+import { TaskDetailSkeleton } from './TaskDetailSkeleton';
 import { useTaskFindBar } from './TaskFind';
-import TopicChatDrawer from './TopicChatDrawer';
+import { TopicChatDrawer } from './TopicChatDrawer';
 import { useActiveTaskDetail } from './useActiveTaskDetail';
 
 interface TaskDetailPageProps {
@@ -146,4 +146,4 @@ const TaskDetailPage = memo<TaskDetailPageProps>(({ taskId, showTaskAgentPanelTo
   );
 });
 
-export default TaskDetailPage;
+export { TaskDetailPage };

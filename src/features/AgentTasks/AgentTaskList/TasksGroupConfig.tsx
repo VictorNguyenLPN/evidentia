@@ -326,4 +326,4 @@ const TasksGroupConfig = memo<TasksHeaderProps>(
   },
 );
 
-export default TasksGroupConfig;
+export { TasksGroupConfig };

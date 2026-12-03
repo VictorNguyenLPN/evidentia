@@ -202,4 +202,4 @@ const RunResult = memo<RunResultProps>(({ operationId, round = 1, embedded }) =>
 
 RunResult.displayName = 'RunResult';
 
-export default RunResult;
+export { RunResult };

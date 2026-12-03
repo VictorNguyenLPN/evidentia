@@ -11,7 +11,7 @@ import { useDailyBriefRecommendationsUI } from '@/features/RecommendTaskTemplate
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { densityVars } from '@/styles/densityVars';
 
-import CreateTaskInlineEntry from './CreateTaskInlineEntry';
+import { CreateTaskInlineEntry } from './CreateTaskInlineEntry';
 
 const EMPTY_STATE_RECOMMEND_COUNT = 10;
 
@@ -103,4 +103,4 @@ const EmptyState = memo<EmptyStateProps>(({ agentId, projectId }) => {
 
 EmptyState.displayName = 'AgentTasksEmptyState';
 
-export default EmptyState;
+export { EmptyState };

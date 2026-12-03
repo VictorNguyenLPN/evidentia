@@ -382,4 +382,4 @@ const UserAgentCard = memo<UserAgentCardProps>(
   },
 );
 
-export default UserAgentCard;
+export { UserAgentCard };

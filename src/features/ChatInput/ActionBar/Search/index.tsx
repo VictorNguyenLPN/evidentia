@@ -12,7 +12,7 @@ import { useAgentEnableSearch } from '../../hooks/useAgentEnableSearch';
 import { useAgentId } from '../../hooks/useAgentId';
 import { useUpdateAgentConfig } from '../../hooks/useUpdateAgentConfig';
 import { ChatInputAction } from '../components/ChatInputAction';
-import Controls from './Controls';
+import { Controls } from './Controls';
 
 const Search = memo(() => {
   const { t } = useTranslation('chat');
@@ -61,4 +61,4 @@ const Search = memo(() => {
 
 Search.displayName = 'Search';
 
-export default Search;
+export { Search };

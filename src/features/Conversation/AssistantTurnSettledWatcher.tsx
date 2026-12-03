@@ -105,4 +105,4 @@ const AssistantTurnSettledWatcher = () => {
   return null;
 };
 
-export default AssistantTurnSettledWatcher;
+export { AssistantTurnSettledWatcher };

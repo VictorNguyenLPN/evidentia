@@ -34,7 +34,7 @@ import { UnreadDot } from '@/components/UnreadDot';
 import { isDesktop } from '@/const/version';
 import { getPlatformIcon } from '@/features/AgentChannel/constants';
 import { TopicMigrationIndicator } from '@/features/AgentTransferMigration';
-import DirIcon from '@/features/ChatInput/ControlBar/DirIcon';
+import { DirIcon } from '@/features/ChatInput/ControlBar/DirIcon';
 import { useHasDraft } from '@/features/ChatInput/draftStorage';
 import { startTopicDrag } from '@/features/ChatInput/InputEditor/ReferTopic/topicDragData';
 import NavItem from '@/features/NavPanel/components/NavItem';
@@ -54,14 +54,14 @@ import { getWorkingDirectoryName } from '@/utils/workingDirectoryPath';
 import { useTopicHoverPrefetch } from '../../hooks/topicHoverPrefetch/useTopicHoverPrefetch';
 import { markSidebarTopicActivation } from '../../hooks/useScrollActiveTopicIntoView';
 import { useTopicNavigation } from '../../hooks/useTopicNavigation';
-import ThreadList from '../../TopicListContent/ThreadList';
+import { ThreadList } from '../../TopicListContent/ThreadList';
 import { useTopicListScope } from '../../TopicListScope';
 import { useScopedTopic } from '../../useScopedTopics';
-import Actions from './Actions';
-import TopicItemContextMenu from './ContextMenu';
-import InlineTitleEditor from './InlineTitleEditor';
+import { Actions } from './Actions';
+import { TopicItemContextMenu } from './ContextMenu';
+import { InlineTitleEditor } from './InlineTitleEditor';
 import { getTopicMetaCard } from './metaCardData';
-import MetaHoverCard from './MetaHoverCard';
+import { MetaHoverCard } from './MetaHoverCard';
 import { focusTopicRow, handleTopicRowKeyDown, TOPIC_ROW_ATTR } from './topicRowKeyboard';
 import { useRenameTopic } from './useRenameTopic';
 
@@ -773,4 +773,4 @@ const TopicItem = memo<TopicItemProps>((props) => {
 
 TopicItem.displayName = 'TopicItem';
 
-export default TopicItem;
+export { TopicItem };

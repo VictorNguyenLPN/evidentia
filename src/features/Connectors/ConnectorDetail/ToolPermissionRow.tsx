@@ -147,4 +147,4 @@ const ToolPermissionRow = memo<ToolPermissionRowProps>(({ disabled, tool, onPerm
 
 ToolPermissionRow.displayName = 'ToolPermissionRow';
 
-export default ToolPermissionRow;
+export { ToolPermissionRow };

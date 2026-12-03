@@ -353,4 +353,4 @@ const CredentialExtras = memo(() => {
   );
 });
 
-export default CredentialExtras;
+export { CredentialExtras };

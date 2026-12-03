@@ -23,10 +23,10 @@ import { useAuthorInfo } from '@/business/client/hooks/useAuthorInfo';
 import { useBusinessAgentImportMenuItem } from '@/business/client/hooks/useBusinessAgentImportMenuItem';
 import { useHasActiveWorkspace } from '@/business/client/hooks/useHasActiveWorkspace';
 import { useAgentShareSupported } from '@/business/client/useAgentShareSupported';
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import { confirmRemoveAgent } from '@/features/AgentDeleteConfirm';
 import { useAgentMarketSubmission } from '@/features/AgentMarketSubmission/useAgentMarketSubmission';
-import AgentProfileTabs, { AGENT_PROFILE_TABS_CENTER_STYLE } from '@/features/AgentProfileTabs';
+import { AGENT_PROFILE_TABS_CENTER_STYLE, AgentProfileTabs } from '@/features/AgentProfileTabs';
 import { type AgentProfileTab } from '@/features/AgentProfileTabs/tabOptions';
 import NavHeader from '@/features/NavHeader';
 import { formatPageEditorInfoTime } from '@/features/PageEditor/formatPageEditorInfoTime';
@@ -48,9 +48,9 @@ import { isMobileSurface } from '@/utils/mobileSurface';
 import { sanitizeFileName } from '@/utils/sanitizeFileName';
 
 import { selectors as profileSelectors, useProfileStore } from '../store';
-import AgentForkTag from './AgentForkTag';
-import AgentSocialShare from './AgentSocialShare';
-import AgentVersionReviewTag from './AgentVersionReviewTag';
+import { AgentForkTag } from './AgentForkTag';
+import { AgentSocialShare } from './AgentSocialShare';
+import { AgentVersionReviewTag } from './AgentVersionReviewTag';
 
 type HeaderTranslation = TFunction<
   readonly ['setting', 'chat', 'file', 'common', 'agent'],
@@ -468,4 +468,4 @@ const Header = memo<HeaderProps>(({ active = 'profile' }) => {
   );
 });
 
-export default Header;
+export { Header };

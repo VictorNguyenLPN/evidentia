@@ -61,4 +61,4 @@ const GoalDetailTitle = memo<GoalDetailTitleProps>(({ creatorUserId, goalId, inp
 
 GoalDetailTitle.displayName = 'GoalDetailTitle';
 
-export default GoalDetailTitle;
+export { GoalDetailTitle };

@@ -26,9 +26,9 @@ import {
 } from './__tests__/harness';
 
 // Loaded after the mock harness so module mocks are registered first.
-const { default: AgentWorkingSidebar } = await import('./index');
-const { default: PullRequestHeader } = await import('./PullRequest/Header');
-const { default: PullRequestSections } = await import('./PullRequest/Sections');
+const { AgentWorkingSidebar } = await import('./index');
+const { Header: PullRequestHeader } = await import('./PullRequest/Header');
+const { Sections: PullRequestSections } = await import('./PullRequest/Sections');
 
 describe('AgentWorkingSidebar — controlled panel width', () => {
   it('resets PR state when the PR number or directory changes', () => {

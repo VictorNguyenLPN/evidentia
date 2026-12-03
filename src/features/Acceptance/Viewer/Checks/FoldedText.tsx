@@ -72,4 +72,4 @@ const FoldedText = memo<FoldedTextProps>(({ label, secondary, text }) => {
 
 FoldedText.displayName = 'AcceptanceFoldedText';
 
-export default FoldedText;
+export { FoldedText };

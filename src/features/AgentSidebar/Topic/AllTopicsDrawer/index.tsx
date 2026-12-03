@@ -8,7 +8,7 @@ import SkeletonList from '@/features/NavPanel/components/SkeletonList';
 import SideBarDrawer from '@/features/NavPanel/SideBarDrawer';
 import dynamic from '@/libs/next/dynamic';
 
-const Content = dynamic(() => import('./Content'), {
+const Content = dynamic(() => import('./Content').then((m) => ({ default: m.Content })), {
   loading: () => (
     <Flexbox gap={1} paddingBlock={1} paddingInline={4}>
       <SkeletonList rows={3} />
@@ -55,4 +55,4 @@ const AllTopicsDrawer = memo<AllTopicsDrawerProps>(({ open, onClose }) => {
 
 AllTopicsDrawer.displayName = 'AllTopicsDrawer';
 
-export default AllTopicsDrawer;
+export { AllTopicsDrawer };

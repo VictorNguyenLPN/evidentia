@@ -91,4 +91,4 @@ const SelectToHereButton = memo(() => {
 
 SelectToHereButton.displayName = 'MessageForwardSelectToHereButton';
 
-export default SelectToHereButton;
+export { SelectToHereButton };

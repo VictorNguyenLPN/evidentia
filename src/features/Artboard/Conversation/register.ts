@@ -4,7 +4,7 @@ import type { BuiltinRender } from '@lobechat/types';
 
 import { registerDeliverableTool } from '@/features/Conversation/Messages/AssistantGroup/toolRenderRules';
 
-import BoardCard from './BoardCard';
+import { BoardCard } from './BoardCard';
 import { ARTBOARD_TOOL } from './tool';
 
 let registered = false;
