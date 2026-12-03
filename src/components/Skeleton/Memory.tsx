@@ -6,7 +6,7 @@ import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 
 const MemorySkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => (
   <Flexbox aria-busy flex={1} height={'100%'}>
@@ -29,4 +29,4 @@ const MemorySkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => (
   </Flexbox>
 );
 
-export default MemorySkeleton;
+export { MemorySkeleton };

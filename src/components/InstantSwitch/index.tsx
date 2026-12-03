@@ -28,4 +28,4 @@ const InstantSwitch = memo<InstantSwitchProps>(({ disabled, enabled, onChange, s
   );
 });
 
-export default InstantSwitch;
+export { InstantSwitch };

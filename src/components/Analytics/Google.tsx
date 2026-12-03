@@ -26,4 +26,4 @@ const GoogleAnalytics = memo<GoogleAnalyticsProps>(({ gaId }) => {
   return null;
 });
 
-export default GoogleAnalytics;
+export { GoogleAnalytics };

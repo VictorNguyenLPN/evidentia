@@ -9,8 +9,8 @@ import { memo, use, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FormInput, FormPassword } from '@/components/FormInput';
-import InfoTooltip from '@/components/InfoTooltip';
-import InlineErrorText from '@/components/InlineErrorText';
+import { InfoTooltip } from '@/components/InfoTooltip';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { useClientDataSWR } from '@/libs/swr';
 import { imessageKeys } from '@/libs/swr/keys';
 import { gatewayConnectionService } from '@/services/electron/gatewayConnection';

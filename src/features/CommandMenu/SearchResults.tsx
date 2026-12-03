@@ -22,7 +22,7 @@ import {
 import { memo, type ReactNode, useLayoutEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import type { FtsSearchResult } from '@/database/repositories/ftsSearch';
 import { goalItemPath } from '@/features/AgentGoals/goalItemPath';
 import { taskDetailPath } from '@/features/AgentTasks/shared/taskDetailPath';

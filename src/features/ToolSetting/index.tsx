@@ -4,8 +4,8 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import AutoSaveHint from '@/components/Editor/AutoSaveHint';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { ToolsChannelsSkeleton } from '@/components/Skeleton/Settings/tabs/Tools';
 import SettingHeader from '@/features/Settings/features/SettingHeader';
 import SettingsPageActions from '@/features/Settings/features/SettingsPageActions';

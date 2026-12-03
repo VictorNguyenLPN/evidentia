@@ -5,7 +5,7 @@ import { SearchX } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { useDiscoverStore } from '@/store/discover';
 import { skillSelectors } from '@/store/discover/selectors';
 import { type DiscoverSkillDetail } from '@/types/discover';

@@ -35,8 +35,8 @@ import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AgentAvatar from '@/components/AgentAvatar';
-import AsyncError from '@/components/AsyncError';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { AsyncError } from '@/components/AsyncError';
 import { PROJECT_STATUS_VISUALS, resolveProjectStatus } from '@/components/ExecutionStatus';
 import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
 import { useFavoriteToggle } from '@/features/Favorites';

@@ -3,7 +3,7 @@
 import { memo } from 'react';
 import { useSearchParams } from 'react-router';
 
-import NotFound from '@/components/404';
+import { NotFound } from '@/components/404';
 
 import { useClientMetadata } from '../OAuthConsent/useClientMetadata';
 import OAuthGuard from '../OAuthGuard';

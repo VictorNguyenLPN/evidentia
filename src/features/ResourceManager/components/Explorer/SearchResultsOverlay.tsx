@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import type { VirtuosoHandle } from 'react-virtuoso';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { useGlobalStore } from '@/store/global';
 import {

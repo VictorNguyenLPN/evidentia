@@ -42,7 +42,7 @@ vi.mock('@lobechat/const', async (importOriginal) => ({
 }));
 
 vi.mock('@/components/FileIcon', () => ({
-  default: ({ fileName, size }: { fileName: string; size?: number }) => (
+  FileIcon: ({ fileName, size }: { fileName: string; size?: number }) => (
     <span data-file-name={fileName} data-size={size} data-testid="file-icon" />
   ),
 }));

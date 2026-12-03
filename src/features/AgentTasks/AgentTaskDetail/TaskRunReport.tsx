@@ -6,7 +6,7 @@ import { MessageCircle, MessagesSquare } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useTaskStore } from '@/store/task';
 
 import RunReplyEditor from './RunReplyEditor';

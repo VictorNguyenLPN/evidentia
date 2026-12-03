@@ -114,4 +114,4 @@ const StatisticCard = memo<StatisticCardProps>(
   },
 );
 
-export default StatisticCard;
+export { StatisticCard };

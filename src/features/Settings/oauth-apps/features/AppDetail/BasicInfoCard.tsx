@@ -5,7 +5,7 @@ import { Form, useForm, useWatch } from '@lobehub/ui/form';
 import { type FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AvatarUpload from '@/components/AvatarUpload';
+import { AvatarUpload } from '@/components/AvatarUpload';
 import { type OAuthAppItem, type UpdateOAuthAppParams } from '@/types/oauthApp';
 
 import { useLogoUpload } from '../../useLogoUpload';

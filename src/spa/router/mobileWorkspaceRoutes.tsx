@@ -4,7 +4,7 @@ import { FilePenIcon, Image, Music, Video } from 'lucide-react';
 import { lazy } from 'react';
 import type { RouteObject } from 'react-router';
 
-import GenerationSkeleton from '@/components/Skeleton/Generation';
+import { GenerationSkeleton } from '@/components/Skeleton/Generation';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { taskRouteMeta } from '@/features/AgentTasks/routeMeta';
 import { dashboardRouteMeta, dashboardsRouteMeta } from '@/features/Dashboard/routeMeta';

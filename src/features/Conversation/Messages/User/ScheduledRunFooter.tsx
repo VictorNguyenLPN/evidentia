@@ -6,7 +6,7 @@ import { BanIcon, ClockIcon, LoaderCircleIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { aiAgentService } from '@/services/aiAgent';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';

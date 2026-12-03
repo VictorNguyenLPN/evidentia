@@ -17,7 +17,7 @@ import { Plus, Target } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { useChatStore } from '@/store/chat';
 import { PortalViewType } from '@/store/chat/slices/portal/initialState';
 import { goalSelectors, useGoalStore } from '@/store/goal';

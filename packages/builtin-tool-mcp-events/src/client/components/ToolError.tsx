@@ -3,7 +3,7 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 
 import { type McpEventsToolError, toolErrorDetails, toolErrorTitleKey } from '../toolError';
 

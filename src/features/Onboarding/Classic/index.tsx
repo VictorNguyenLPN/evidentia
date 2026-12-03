@@ -5,7 +5,7 @@ import { Flexbox } from '@lobehub/ui';
 import { memo, useCallback, useEffect, useRef } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 
-import Loading from '@/components/Loading/BrandTextLoading';
+import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import OnboardingContainer from '@/features/Onboarding/Layout';
 import AgentPickerStep from '@/features/Onboarding/steps/AgentPickerStep';
 import FullNameStep from '@/features/Onboarding/steps/FullNameStep';

@@ -3,7 +3,7 @@ import { Center, Flexbox, Text, Tooltip } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { useIsDark } from '@/hooks/useIsDark';
 
 import { useOpenConversationFilePreview } from '../../../hooks/useOpenConversationFilePreview';

@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { ArrowRight } from 'lucide-react';
 import { memo, useCallback } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { densityTokens } from '@/styles/density.stylex';
 

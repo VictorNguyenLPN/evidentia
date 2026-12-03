@@ -10,8 +10,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
-import AutoSaveHint from '@/components/Editor/AutoSaveHint';
+import { AsyncError } from '@/components/AsyncError';
+import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { ServiceModelFormSkeleton } from '@/components/Skeleton/Settings/tabs/ServiceModel';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';

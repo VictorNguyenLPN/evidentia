@@ -4,7 +4,7 @@ import { Plus } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { usePermission } from '@/hooks/usePermission';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';

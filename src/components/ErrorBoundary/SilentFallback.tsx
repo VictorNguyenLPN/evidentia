@@ -35,4 +35,4 @@ const SilentFallback = memo<SilentFallbackProps>(({ minHeight = 36, style }) => 
 
 SilentFallback.displayName = 'SilentFallback';
 
-export default SilentFallback;
+export { SilentFallback };

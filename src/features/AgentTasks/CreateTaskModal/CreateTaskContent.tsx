@@ -19,7 +19,7 @@ import { type KeyboardEvent, memo, useCallback, useEffect, useRef, useState } fr
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { EditorCanvas } from '@/features/EditorCanvas';
 import {

@@ -9,7 +9,7 @@ import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspaces } from '@/business/client/hooks/useWorkspaces';
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { CredsListSkeleton } from '@/components/Skeleton/Settings/tabs/Creds';
 import { usePermission } from '@/hooks/usePermission';
 import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';

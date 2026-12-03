@@ -20,7 +20,7 @@ import {
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import RingLoadingIcon from '@/components/RingLoading';
+import { RingLoadingIcon } from '@/components/RingLoading';
 import type { VerifyCheckResultItem } from '@/database/schemas/verify';
 import { verifyService } from '@/services/verify';
 import { useChatStore } from '@/store/chat';

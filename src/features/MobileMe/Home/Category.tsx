@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import Cell from '@/components/Cell';
+import { Cell } from '@/components/Cell';
 
 import { useCategory } from './useCategory';
 

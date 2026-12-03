@@ -16,8 +16,8 @@ import { PinIcon, SearchIcon } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import SkeletonList from '@/features/NavPanel/components/SkeletonList';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';

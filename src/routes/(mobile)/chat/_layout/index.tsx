@@ -4,7 +4,7 @@ import * as stylex from '@stylexjs/stylex';
 import { type FC } from 'react';
 import { Outlet } from 'react-router';
 
-import MobileContentLayout from '@/components/server/MobileNavLayout';
+import { MobileContentLayout } from '@/components/server/MobileNavLayout';
 import { AgentNotFoundGuard } from '@/features/AgentNotFound';
 import ChatHeader from '@/features/MobileChat/ChatHeader';
 

@@ -3,10 +3,10 @@ import { MaximizeIcon } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { ModelIcon, ProviderIcon } from '@/components/LobeIcons';
-import StatisticCard from '@/components/StatisticCard';
-import TitleWithPercentage from '@/components/StatisticCard/TitleWithPercentage';
+import { StatisticCard } from '@/components/StatisticCard';
+import { TitleWithPercentage } from '@/components/StatisticCard/TitleWithPercentage';
 import { type UsageLog } from '@/types/usage/usageRecord';
 import { formatNumber } from '@/utils/format';
 

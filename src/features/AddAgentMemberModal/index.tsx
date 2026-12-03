@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { densityTokens } from '@/styles/density.stylex';
 
 import AvailableAgentList from './AvailableAgentList';

@@ -1,6 +1,6 @@
 import { type PropsWithChildren } from 'react';
 
-import MobileContentLayout from '@/components/server/MobileNavLayout';
+import { MobileContentLayout } from '@/components/server/MobileNavLayout';
 
 import { styles } from './MobileLayout/style';
 import SessionHeader from './SessionHeader';

@@ -7,7 +7,7 @@ import { getContainerTopInset } from '@/features/DesktopLayoutContainer/cssVaria
 import { type DensityTokens, usePanelDensityTokens } from '@/styles/density';
 import { isMacOS } from '@/utils/platform';
 
-import SkeletonBar from '../Bar';
+import { SkeletonBar } from '../Bar';
 
 const isMacDesktop = isDesktop && isMacOS();
 

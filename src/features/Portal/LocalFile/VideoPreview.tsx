@@ -1,7 +1,7 @@
 import { Center, Video } from '@lobehub/ui';
 import { memo } from 'react';
 
-import Loading from '@/components/Loading/CircleLoading';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 
 import UnsupportedPreview from './UnsupportedPreview';
 import { useLocalVideo } from './useLocalVideo';

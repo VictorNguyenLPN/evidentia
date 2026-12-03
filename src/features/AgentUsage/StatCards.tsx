@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AgentStatCardsSkeleton } from '@/components/Skeleton/AgentStatistics';
-import StatisticCard from '@/components/StatisticCard';
+import { StatisticCard } from '@/components/StatisticCard';
 import { type AgentUsageStats } from '@/types/usage/usageRecord';
 import { formatNumber, formatUsageValue } from '@/utils/format';
 

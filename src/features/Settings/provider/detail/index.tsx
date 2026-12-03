@@ -1,4 +1,4 @@
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import dynamic from '@/libs/next/dynamic';
 
 const NewAPI = dynamic(() => import('./newapi'), {

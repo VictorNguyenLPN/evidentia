@@ -8,7 +8,7 @@ import {
   useServerConfigStore,
 } from '@/store/serverConfig';
 
-import SettingsSectionSkeleton, { type SettingsSectionSkeletonGroup } from '../Section';
+import { SettingsSectionSkeleton, type SettingsSectionSkeletonGroup } from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
@@ -68,4 +68,4 @@ export const AccountDeletionSkeleton = () => {
 
 const StorageSkeleton: SettingsTabSkeleton = { Body };
 
-export default StorageSkeleton;
+export { StorageSkeleton };

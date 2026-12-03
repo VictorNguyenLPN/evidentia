@@ -4,9 +4,9 @@ import { Button, Flexbox, Text, useModalContext } from '@lobehub/ui';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { createAgentCharacterTab } from '@/components/AgentAvatar/pickerTab';
-import EmojiPicker from '@/components/EmojiPicker';
+import { EmojiPicker } from '@/components/EmojiPicker';
 import CreateVisibilityField, { useCreateVisibility } from '@/features/CreateVisibilityField';
 import { useGlobalStore } from '@/store/global';
 import { globalGeneralSelectors } from '@/store/global/selectors';

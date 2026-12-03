@@ -58,4 +58,4 @@ const FormAction = memo<
   },
 );
 
-export default FormAction;
+export { FormAction };

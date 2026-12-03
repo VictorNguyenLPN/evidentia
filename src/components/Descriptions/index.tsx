@@ -8,7 +8,7 @@ import { memo } from 'react';
 
 import { sx } from '@/styles/sx';
 
-import CopyableLabel from '../CopyableLabel';
+import { CopyableLabel } from '../CopyableLabel';
 import { copyableRevealMarker } from '../CopyableLabel/markers.stylex';
 
 const styles = stylex.create({
@@ -178,4 +178,4 @@ const Descriptions = memo<DescriptionsProps>(
   },
 );
 
-export default Descriptions;
+export { Descriptions };

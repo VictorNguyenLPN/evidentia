@@ -34,7 +34,7 @@ import {
   useState,
 } from 'react';
 
-import DebugNode from '@/components/DebugNode';
+import { DebugNode } from '@/components/DebugNode';
 import { useIsMobile } from '@/hooks/useIsMobile';
 
 import { type MenuOpenChangeDetails, shouldVetoMenuClose } from './menuCloseVeto';

@@ -46,7 +46,7 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceId', () => ({
   useActiveWorkspaceId: () => undefined,
 }));
 vi.mock('@/components/GeneratingBorder', () => ({
-  default: ({ children }: { children: ReactNode }) => <>{children}</>,
+  GeneratingBorder: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
 vi.mock('@/features/AgentGoals/CreateGoalModal', () => ({ createGoalModal: vi.fn() }));
 vi.mock('@/features/EditorCanvas', () => ({ EditorCanvas: () => null }));

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { memo } from 'react';
 import { useParams } from 'react-router';
 
-import NotFound from '@/components/404';
+import { NotFound } from '@/components/404';
 
 import OAuthGuard from '../OAuthGuard';
 import ClientError from './ClientError';

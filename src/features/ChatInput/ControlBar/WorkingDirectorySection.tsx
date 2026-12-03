@@ -5,7 +5,7 @@ import type { WorkingDirEntry } from '@lobechat/types';
 import { getWorkingDirEffectivePath } from '@lobechat/types';
 import { memo } from 'react';
 
-import SafeBoundary from '@/components/ErrorBoundary';
+import { SafeBoundary } from '@/components/ErrorBoundary';
 import { useEffectiveAgencyConfig } from '@/hooks/useEffectiveAgencyConfig';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { useChatStore } from '@/store/chat';

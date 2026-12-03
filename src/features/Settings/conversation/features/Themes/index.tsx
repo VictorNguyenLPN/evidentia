@@ -6,7 +6,7 @@ import isEqual from 'fast-deep-equal';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AutoSaveHint from '@/components/Editor/AutoSaveHint';
+import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { ThemesSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { useSaveState } from '@/hooks/useSaveState';

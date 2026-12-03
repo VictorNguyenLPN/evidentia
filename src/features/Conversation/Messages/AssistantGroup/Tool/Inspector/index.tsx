@@ -10,7 +10,7 @@ import { Flexbox } from '@lobehub/ui';
 import { MessageCircleQuestion } from 'lucide-react';
 import { memo } from 'react';
 
-import SafeBoundary from '@/components/ErrorBoundary';
+import { SafeBoundary } from '@/components/ErrorBoundary';
 
 import { isPendingMcpToolResult } from '../toolResultBody';
 import ExecutionTime from './ExecutionTime';

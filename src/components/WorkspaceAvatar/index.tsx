@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import Avatar, { type AvatarProps } from '@/components/Avatar';
+import { Avatar, type AvatarProps } from '@/components/Avatar';
 
 export interface WorkspaceAvatarProps extends Omit<AvatarProps, 'avatar' | 'name'> {
   /** The workspace's own logo (image URL or emoji). Empty draws the generated fallback. */
@@ -32,4 +32,4 @@ const WorkspaceAvatar = memo<WorkspaceAvatarProps>(
 
 WorkspaceAvatar.displayName = 'WorkspaceAvatar';
 
-export default WorkspaceAvatar;
+export { WorkspaceAvatar };

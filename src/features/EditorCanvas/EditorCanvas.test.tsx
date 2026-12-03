@@ -30,7 +30,7 @@ vi.mock('./InternalEditor', () => ({
 
 // Mock SafeBoundary to pass through children
 vi.mock('@/components/ErrorBoundary', () => ({
-  default: vi.fn(({ children }) => <>{children}</>),
+  SafeBoundary: vi.fn(({ children }) => <>{children}</>),
 }));
 
 describe('EditorCanvas', () => {

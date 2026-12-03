@@ -83,4 +83,4 @@ const Grid = memo<GridProps>(
   },
 );
 
-export default Grid;
+export { Grid };

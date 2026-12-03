@@ -6,7 +6,7 @@ import { MessageSquare, Settings2 } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { useGlobalStore } from '@/store/global';
 import { type HotkeyGroupId } from '@/types/hotkey';
 

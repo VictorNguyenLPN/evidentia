@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import { LockIcon } from 'lucide-react';
 import { memo } from 'react';
 
-import LibIcon from './index';
+import { LibIcon } from './index';
 
 const styles = stylex.create({
   badge: {
@@ -44,4 +44,4 @@ const LockedLibIcon = memo<LockedLibIconProps>(({ size = 20 }) => (
   </span>
 ));
 
-export default LockedLibIcon;
+export { LockedLibIcon };

@@ -6,7 +6,7 @@ import { ArrowDownIcon, ArrowUpIcon, TriangleAlertIcon } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import RingLoadingIcon from '@/components/RingLoading';
+import { RingLoadingIcon } from '@/components/RingLoading';
 import { gitService, isDeviceGitOutdated } from '@/services/git';
 import {
   deviceSelectors,

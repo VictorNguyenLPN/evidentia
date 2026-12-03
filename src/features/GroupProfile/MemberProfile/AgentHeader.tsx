@@ -17,10 +17,10 @@ import { PaletteIcon } from 'lucide-react';
 import { memo, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { createAgentCharacterTab } from '@/components/AgentAvatar/pickerTab';
 import { isDefaultAgentAvatar } from '@/components/AgentAvatar/resolve';
-import EmojiPicker from '@/components/EmojiPicker';
+import { EmojiPicker } from '@/components/EmojiPicker';
 import BackgroundSwatches from '@/features/AgentSetting/AgentMeta/BackgroundSwatches';
 import SupervisorAvatar from '@/features/GroupChat/GroupAvatar';
 import { usePermission } from '@/hooks/usePermission';

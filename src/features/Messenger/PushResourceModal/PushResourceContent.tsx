@@ -19,8 +19,8 @@ import {
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
-import InlineErrorText from '@/components/InlineErrorText';
+import { FileIcon } from '@/components/FileIcon';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { messengerActions, messengerSelectors, useMessengerStore } from '@/store/messenger';
 import { formatSize } from '@/utils/format';
 

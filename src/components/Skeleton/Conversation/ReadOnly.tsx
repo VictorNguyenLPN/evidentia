@@ -2,8 +2,8 @@
 
 import { Flexbox } from '@lobehub/ui';
 
-import SkeletonBar from '../Bar';
-import ConversationListSkeleton from './List';
+import { SkeletonBar } from '../Bar';
+import { ConversationListSkeleton } from './List';
 
 /** A read-only transcript page: a header naming the conversation over its messages, no composer. */
 const ReadOnlyConversationSkeleton = () => (
@@ -16,4 +16,4 @@ const ReadOnlyConversationSkeleton = () => (
   </Flexbox>
 );
 
-export default ReadOnlyConversationSkeleton;
+export { ReadOnlyConversationSkeleton };

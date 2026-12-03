@@ -2,7 +2,7 @@
 
 import { styles } from '@/features/Apps/style';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 
 const CELL_TITLE_WIDTHS = ['36%', '28%', '44%', '22%'] as const;
 
@@ -39,4 +39,4 @@ const AppsSkeleton = () => (
   </div>
 );
 
-export default AppsSkeleton;
+export { AppsSkeleton };

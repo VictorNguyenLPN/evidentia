@@ -128,4 +128,4 @@ const InlineRename = memo<InlineRenameProps>(
   },
 );
 
-export default InlineRename;
+export { InlineRename };

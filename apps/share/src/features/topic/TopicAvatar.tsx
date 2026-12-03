@@ -2,7 +2,7 @@ import { agentDisplayName } from '@lobechat/types';
 import { Avatar } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { DEFAULT_INBOX_AVATAR } from '@/const/meta';
 import GroupAvatar from '@/features/GroupAvatar';
 import { type SharedTopicData } from '@/types/topic';

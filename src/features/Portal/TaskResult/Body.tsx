@@ -2,8 +2,8 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NotFound from '@/components/404';
-import AsyncError from '@/components/AsyncError';
+import { NotFound } from '@/components/404';
+import { AsyncError } from '@/components/AsyncError';
 import TaskAcceptance from '@/features/AgentTasks/AgentTaskDetail/TaskAcceptance';
 import TaskActivities from '@/features/AgentTasks/AgentTaskDetail/TaskActivities';
 import TaskArtifacts from '@/features/AgentTasks/AgentTaskDetail/TaskArtifacts';

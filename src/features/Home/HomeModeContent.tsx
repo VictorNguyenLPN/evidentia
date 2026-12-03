@@ -7,8 +7,8 @@ import { HashIcon } from 'lucide-react';
 import { memo, type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import AsyncError from '@/components/AsyncError';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { AsyncError } from '@/components/AsyncError';
 import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
 import TaskStatusIcon from '@/features/AgentTasks/features/TaskStatusIcon';
 import TaskTriggerTag from '@/features/AgentTasks/features/TaskTriggerTag';

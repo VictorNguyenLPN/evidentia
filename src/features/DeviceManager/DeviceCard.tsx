@@ -26,8 +26,8 @@ import {
 import { memo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PrivateLockIcon from '@/components/PrivateLockIcon';
-import UserAvatar from '@/components/UserAvatar';
+import { PrivateLockIcon } from '@/components/PrivateLockIcon';
+import { UserAvatar } from '@/components/UserAvatar';
 import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';

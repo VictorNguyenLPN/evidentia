@@ -85,4 +85,4 @@ const ErrorCapture = ({ error, resetPath = '/' }: ErrorCaptureProps) => {
   );
 };
 
-export default ErrorCapture;
+export { ErrorCapture };

@@ -1,7 +1,7 @@
 import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
 import { memo } from 'react';
 
-import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
+import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
 import RightPanel from '@/features/RightPanel';
 import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';

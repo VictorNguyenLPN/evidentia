@@ -5,7 +5,7 @@ import { ImagePlusIcon, LoaderCircleIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import EmojiPicker from '@/components/EmojiPicker';
+import { EmojiPicker } from '@/components/EmojiPicker';
 
 import { isLocalAvatarPreview } from './pickedAvatar';
 import ProjectAvatar from './ProjectAvatar';

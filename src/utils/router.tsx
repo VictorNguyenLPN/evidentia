@@ -8,8 +8,8 @@ import type { RouteObject } from 'react-router';
 import { Navigate, Outlet, useRouteError } from 'react-router';
 
 import BusinessGlobalProvider from '@/business/client/BusinessGlobalProvider';
-import ErrorCapture from '@/components/Error';
-import Loading from '@/components/Loading/BrandTextLoading';
+import { ErrorCapture } from '@/components/Error';
+import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import { useIsDark } from '@/hooks/useIsDark';
 import SPAGlobalProvider from '@/layout/SPAGlobalProvider';
 import AppLayer from '@/spa/AppLayer';

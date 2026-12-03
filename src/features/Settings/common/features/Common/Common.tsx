@@ -8,7 +8,7 @@ import { useTheme as useNextThemesTheme } from 'next-themes';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AutoSaveHint from '@/components/Editor/AutoSaveHint';
+import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { CommonSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Appearance';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { imageUrl } from '@/const/url';

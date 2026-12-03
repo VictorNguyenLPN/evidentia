@@ -43,4 +43,4 @@ const ImageWrapper: FC<{ alt: string; src: string }> = async ({ alt, src, ...res
   }
 };
 
-export default ImageWrapper;
+export { ImageWrapper };

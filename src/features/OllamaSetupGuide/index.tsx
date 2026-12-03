@@ -1,7 +1,7 @@
 import { isDesktop } from '@lobechat/const';
 import { memo } from 'react';
 
-import OllamaSetupGuide from '@/components/OllamaSetupGuide';
+import { SetupGuide as OllamaSetupGuide } from '@/components/OllamaSetupGuide';
 import { ErrorActionContainer } from '@/features/Conversation/Error/style';
 
 import OllamaDesktopSetupGuide from './Desktop';

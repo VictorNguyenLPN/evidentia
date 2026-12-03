@@ -5,7 +5,7 @@ import { t } from 'i18next';
 
 import { useGlobalStore } from '@/store/global';
 
-import FeedbackContent from './FeedbackContent';
+import { FeedbackContent } from './FeedbackContent';
 import type { FeedbackInitialValues } from './types';
 
 export type { FeedbackInitialValues } from './types';
@@ -26,5 +26,3 @@ export const openFeedbackModal = ({ initialValues }: OpenFeedbackModalOptions = 
     width: 600,
   });
 };
-
-export default openFeedbackModal;

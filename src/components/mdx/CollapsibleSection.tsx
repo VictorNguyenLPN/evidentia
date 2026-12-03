@@ -45,4 +45,4 @@ const CollapsibleSection: FC<CollapsibleSectionProps> = ({ children, title = '' 
 
 CollapsibleSection.displayName = 'CollapsibleSection';
 
-export default CollapsibleSection;
+export { CollapsibleSection };

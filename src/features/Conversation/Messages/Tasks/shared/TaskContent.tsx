@@ -5,7 +5,7 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BubblesLoading from '@/components/BubblesLoading';
+import { BubblesLoading } from '@/components/BubblesLoading';
 
 import ErrorState from './ErrorState';
 import InitializingState from './InitializingState';

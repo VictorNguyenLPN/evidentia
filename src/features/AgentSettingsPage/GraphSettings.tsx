@@ -2,7 +2,7 @@
 
 import { Navigate } from 'react-router';
 
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import AgentGraphRuntime from '@/features/AgentSetting/AgentGraphRuntime';
 import { useUserStore } from '@/store/user';
 

@@ -10,8 +10,8 @@ import { memo, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
-import TopicsSkeleton from '@/components/Skeleton/Topics';
+import { AsyncError } from '@/components/AsyncError';
+import { TopicsSkeleton } from '@/components/Skeleton/Topics';
 import { useChannelsEnabled } from '@/features/Channels/useChannelsEnabled';
 import { useLocalMachineDeviceIds } from '@/hooks/useLocalMachineDeviceIds';
 import { channelActions, channelSelectors, useChannelStore } from '@/store/channel';

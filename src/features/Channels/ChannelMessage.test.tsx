@@ -59,7 +59,7 @@ vi.mock('@/features/AgentProfileCard/AgentProfilePopup', () => ({
     ),
 }));
 vi.mock('@/components/AgentAvatar', () => ({
-  default: ({ agentId, size }: { agentId?: string; size?: number }) =>
+  AgentAvatar: ({ agentId, size }: { agentId?: string; size?: number }) =>
     createElement('span', {
       'data-agent-id': agentId,
       'data-size': size,
@@ -79,7 +79,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 }));
 const collapsibleProps = vi.hoisted(() => ({ current: undefined as any }));
 vi.mock('@/components/CollapsibleContent', () => ({
-  default: (props: { children: ReactNode }) => {
+  CollapsibleContent: (props: { children: ReactNode }) => {
     collapsibleProps.current = props;
     return props.children;
   },

@@ -19,7 +19,7 @@ vi.mock('@/business/client/hooks/useHasActiveWorkspace', () => ({
 // The identity-preserving wrapper owns the initials/background fallback; this
 // component's contract is only what it hands over.
 vi.mock('@/components/Avatar', () => ({
-  default: ({
+  Avatar: ({
     avatar,
     name,
     shape,

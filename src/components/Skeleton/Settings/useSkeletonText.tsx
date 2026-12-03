@@ -3,7 +3,7 @@
 import { type ReactNode, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonBar from '../Bar';
+import { SkeletonBar } from '../Bar';
 
 /**
  * Static copy (page, group and row titles) is known before any data loads, so a

@@ -61,4 +61,4 @@ const MCPStdioCommandInput = memo<MCPStdioCommandInputProps>(({ onParsedArgs, ..
   );
 });
 
-export default MCPStdioCommandInput;
+export { MCPStdioCommandInput };

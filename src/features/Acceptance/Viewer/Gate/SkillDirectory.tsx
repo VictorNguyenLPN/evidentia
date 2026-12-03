@@ -5,8 +5,8 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo, useState } from 'react';
 
-import AsyncError from '@/components/AsyncError';
-import Loading from '@/components/Loading/CircleLoading';
+import { AsyncError } from '@/components/AsyncError';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 import {
   unreadableVersions,
   usePlanSkill,

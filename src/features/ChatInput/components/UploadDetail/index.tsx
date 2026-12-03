@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileParsingStatus from '@/components/FileParsingStatus';
+import { FileParsingStatus } from '@/components/FileParsingStatus';
 import { type FileParsingTask } from '@/types/asyncTask';
 import { type FileUploadState, type FileUploadStatus } from '@/types/files';
 

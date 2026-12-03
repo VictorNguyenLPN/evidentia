@@ -91,4 +91,4 @@ const ImperativeMountHost = memo(() => {
 
 ImperativeMountHost.displayName = 'ImperativeMountHost';
 
-export default ImperativeMountHost;
+export { ImperativeMountHost };

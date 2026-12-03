@@ -7,8 +7,8 @@ import * as stylex from '@stylexjs/stylex';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
-import AgentProfileNavSkeleton from './AgentProfileNav';
-import SkeletonBar from './Bar';
+import { AgentProfileNavSkeleton } from './AgentProfileNav';
+import { SkeletonBar } from './Bar';
 
 const styles = stylex.create({
   tableHead: {
@@ -180,4 +180,4 @@ const AgentStatisticsSkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => (
   </Flexbox>
 );
 
-export default AgentStatisticsSkeleton;
+export { AgentStatisticsSkeleton };

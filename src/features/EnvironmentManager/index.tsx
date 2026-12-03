@@ -16,9 +16,10 @@ import { ContainerIcon, PlusIcon, RefreshCwIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import VisibilityFilter, {
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import {
   matchesVisibilityFilter,
+  VisibilityFilter,
   type VisibilityFilterValue,
 } from '@/components/VisibilityFilter';
 

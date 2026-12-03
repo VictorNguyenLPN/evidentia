@@ -6,7 +6,7 @@ import { TriangleAlertIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import UserAvatar from '@/components/UserAvatar';
+import { UserAvatar } from '@/components/UserAvatar';
 import RunningGlyph from '@/features/Home/components/RunningGlyph';
 import { useClientDataSWR } from '@/libs/swr';
 import { deviceService } from '@/services/device';

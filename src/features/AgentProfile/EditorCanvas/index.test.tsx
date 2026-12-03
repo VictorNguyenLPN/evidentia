@@ -99,7 +99,7 @@ vi.mock('@lobehub/editor', () => ({
 }));
 
 vi.mock('@/components/Editor/AutoSaveHint', () => ({
-  default: vi.fn((props: any) => {
+  AutoSaveHint: vi.fn((props: any) => {
     autoSaveHintProps.last = props;
     return (
       <button data-testid="prompt-save-status" type="button" onClick={props.onRetry}>
@@ -110,7 +110,7 @@ vi.mock('@/components/Editor/AutoSaveHint', () => ({
 }));
 
 vi.mock('@/components/CodeEditorPane', () => ({
-  default: vi.fn((props: any) => {
+  CodeEditorPane: vi.fn((props: any) => {
     codeEditorPaneProps.last = props;
     return (
       <textarea
@@ -124,7 +124,7 @@ vi.mock('@/components/CodeEditorPane', () => ({
 }));
 
 vi.mock('@/components/InfoTooltip', () => ({
-  default: ({ title }: { title: string }) => (
+  InfoTooltip: ({ title }: { title: string }) => (
     <button aria-label={title} data-testid="prompt-description-tooltip" type="button" />
   ),
 }));

@@ -4,7 +4,7 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({

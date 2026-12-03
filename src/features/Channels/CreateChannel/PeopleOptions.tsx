@@ -6,8 +6,8 @@ import { X } from 'lucide-react';
 import type { Dispatch, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import Avatar from '@/components/Avatar';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { Avatar } from '@/components/Avatar';
 import type { ChannelPersonOption } from '@/services/channel';
 import { channelActions } from '@/store/channel';
 

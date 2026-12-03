@@ -25,7 +25,7 @@ import {
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import AddAgentMemberModal from '@/features/AddAgentMemberModal';
 import AssigneeAgentSelector from '@/features/AgentTasks/features/AssigneeAgentSelector';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';

@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 
 import { useDensityTokens } from '@/styles/density';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 
 /**
  * Shared by the route-level skeleton and the sections' own loading state, so
@@ -101,4 +101,4 @@ const ResourceHomeSkeleton = () => {
   );
 };
 
-export default ResourceHomeSkeleton;
+export { ResourceHomeSkeleton };

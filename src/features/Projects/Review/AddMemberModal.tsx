@@ -17,7 +17,7 @@ import { CheckIcon, SearchXIcon, UsersIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import UserAvatar from '@/components/UserAvatar';
+import { UserAvatar } from '@/components/UserAvatar';
 import { densityTokens } from '@/styles/density.stylex';
 
 import type { MemberCandidate } from './memberSearch';

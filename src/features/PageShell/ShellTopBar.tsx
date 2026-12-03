@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import { useActiveWorkspace } from '@/business/client/hooks/useActiveWorkspace';
 import { useWorkspaces } from '@/business/client/hooks/useWorkspaces';
 import { ProductLogo } from '@/components/Branding';
-import WorkspaceAvatar from '@/components/WorkspaceAvatar';
+import { WorkspaceAvatar } from '@/components/WorkspaceAvatar';
 import UserAvatar from '@/features/User/UserAvatar';
 import { densityVars } from '@/styles/densityVars';
 

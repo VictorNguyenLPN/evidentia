@@ -5,7 +5,7 @@ import { Center, Spin } from '@lobehub/ui';
 import type { CSSProperties, JSXElementConstructor, ReactNode } from 'react';
 import { memo, useCallback, useEffect, useState } from 'react';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { isHtmlFile } from '@/components/HtmlPreview';
 import { type FileListItem } from '@/types/files';
 

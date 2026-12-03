@@ -5,7 +5,7 @@ import { RotateCw, Trash } from 'lucide-react';
 import { memo } from 'react';
 
 import { FileUploadErrorActions } from '@/business/client/features/FileUploadErrorActions';
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import UploadDetail from '@/features/ChatInput/components/UploadDetail';
 import { type UploadFileItem } from '@/types/files';
 

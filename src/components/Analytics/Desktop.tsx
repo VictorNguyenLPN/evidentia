@@ -20,4 +20,4 @@ const DesktopAnalytics = memo(() => {
   return null;
 });
 
-export default DesktopAnalytics;
+export { DesktopAnalytics };

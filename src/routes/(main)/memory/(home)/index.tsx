@@ -2,8 +2,8 @@ import { Flexbox } from '@lobehub/ui';
 // import { PencilLineIcon } from 'lucide-react';
 import { type FC } from 'react';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import ActionBar from '@/features/Memory/ActionBar';
 import Persona from '@/features/Memory/Home/Persona';

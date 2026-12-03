@@ -30,7 +30,7 @@ import { useTranslation } from 'react-i18next';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
 import { useWorkspaceMembers } from '@/business/client/hooks/useWorkspaceMembers';
-import UserAvatar from '@/components/UserAvatar';
+import { UserAvatar } from '@/components/UserAvatar';
 import TaskLabelDot from '@/features/TaskLabels/TaskLabelDot';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { useFetchTaskLabels } from '@/hooks/useFetchTaskLabels';

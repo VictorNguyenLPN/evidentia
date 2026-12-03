@@ -14,7 +14,7 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { formatSize, formatSpeed, formatTime } from '@/utils/format';
 
 import { preserveInsertedFileSize } from './editorAttachments';

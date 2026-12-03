@@ -157,4 +157,4 @@ const CollapsibleContent = memo<CollapsibleContentProps>(
 
 CollapsibleContent.displayName = 'CollapsibleContent';
 
-export default CollapsibleContent;
+export { CollapsibleContent };

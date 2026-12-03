@@ -47,4 +47,4 @@ const ListSkeleton = memo<ListSkeletonProps>(({ paddingInline = 12, rows = 4 }) 
 
 ListSkeleton.displayName = 'ListSkeleton';
 
-export default ListSkeleton;
+export { ListSkeleton };

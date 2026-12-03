@@ -9,8 +9,8 @@ import { AGENT_SHARE_SETTINGS_WIDTH } from '@/const/layoutTokens';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
-import AgentProfileNavSkeleton from './AgentProfileNav';
-import SkeletonBar from './Bar';
+import { AgentProfileNavSkeleton } from './AgentProfileNav';
+import { SkeletonBar } from './Bar';
 
 const styles = stylex.create({
   notice: {
@@ -115,4 +115,4 @@ const AgentShareSkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => (
   </Flexbox>
 );
 
-export default AgentShareSkeleton;
+export { AgentShareSkeleton };

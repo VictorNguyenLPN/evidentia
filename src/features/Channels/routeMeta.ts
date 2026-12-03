@@ -1,7 +1,7 @@
 import { Hash, Settings } from 'lucide-react';
 import { lazy } from 'react';
 
-import ChannelLayoutSkeleton from '@/components/Skeleton/Channel';
+import { ChannelLayoutSkeleton } from '@/components/Skeleton/Channel';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { routeMeta } from '@/spa/router/routeMeta';
 

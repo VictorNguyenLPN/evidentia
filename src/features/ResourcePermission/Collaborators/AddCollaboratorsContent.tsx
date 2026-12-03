@@ -23,7 +23,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
 import { useWorkspaceMembers } from '@/business/client/hooks/useWorkspaceMembers';
-import UserAvatar from '@/components/UserAvatar';
+import { UserAvatar } from '@/components/UserAvatar';
 import type { PermissionResourceType, ResourceAccessLevel } from '@/services/resourcePermission';
 import { densityVars } from '@/styles/densityVars';
 import {

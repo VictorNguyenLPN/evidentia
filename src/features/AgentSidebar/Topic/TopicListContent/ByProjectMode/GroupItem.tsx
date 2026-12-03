@@ -31,7 +31,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import TailMarquee from '@/components/TailMarquee';
+import { TailMarquee } from '@/components/TailMarquee';
 import { useCommitWorkingDirectory } from '@/features/ChatInput/ControlBar/useCommitWorkingDirectory';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import ProjectAvatar from '@/features/Projects/ProjectAvatar';

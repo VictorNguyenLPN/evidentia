@@ -109,7 +109,7 @@ vi.mock('@/store/chat/selectors', () => ({
 
 vi.mock('./DevicePresenceDot', () => ({ default: () => null }));
 
-vi.mock('@/components/RingLoading', () => ({ default: () => <span /> }));
+vi.mock('@/components/RingLoading', () => ({ RingLoadingIcon: () => <span /> }));
 
 // Capture what the group hands each row: by-agent buckets are named in the
 // group header, and the whole list already sits inside one project.

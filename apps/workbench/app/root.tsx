@@ -14,7 +14,7 @@ import {
 } from 'react-router';
 import { isRtlLang } from 'rtl-detect';
 
-import ErrorCapture, { type ErrorType } from '@/components/Error';
+import { ErrorCapture, type ErrorType } from '@/components/Error';
 import { AppOriginContext } from '@/hooks/appOriginContext';
 import { resolveRequestLocale } from '@/locales/requestLocale';
 import { isChunkLoadError, notifyChunkError } from '@/utils/chunkError';

@@ -83,7 +83,7 @@ vi.mock('@/store/serverConfig', () => ({
 }));
 
 vi.mock('@/components/ErrorBoundary', () => ({
-  default: ({ children }: { children?: ReactNode }) => <>{children}</>,
+  SafeBoundary: ({ children }: { children?: ReactNode }) => <>{children}</>,
 }));
 
 vi.mock('../../../ChatItem/components/ErrorContent', () => ({

@@ -38,8 +38,8 @@ import {
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
-import UserAvatar from '@/components/UserAvatar';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
+import { UserAvatar } from '@/components/UserAvatar';
 import { createWorkspaceLambdaClient } from '@/libs/trpc/client';
 import { densityVars } from '@/styles/densityVars';
 import { formatSize } from '@/utils/format';

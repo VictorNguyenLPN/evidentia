@@ -4,8 +4,8 @@ import { Button, Center, Flexbox, Skeleton, Text } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
+import { AsyncError } from '@/components/AsyncError';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 
 import Composer from './Composer';
 import { useDocumentComments } from './context';

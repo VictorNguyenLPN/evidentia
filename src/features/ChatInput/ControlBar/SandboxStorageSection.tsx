@@ -3,7 +3,7 @@
 import { memo } from 'react';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import SafeBoundary from '@/components/ErrorBoundary';
+import { SafeBoundary } from '@/components/ErrorBoundary';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 

@@ -14,7 +14,7 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { DatasetConnections } from '@/features/AgentEval/ConnectorBindings/DatasetConnections';
 import TestCasePreviewPanel from '@/features/Eval/Benchmark/DatasetsTab/TestCasePreviewPanel';

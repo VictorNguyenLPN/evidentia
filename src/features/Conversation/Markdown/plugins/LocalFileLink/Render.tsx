@@ -8,7 +8,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { MouseEvent } from 'react';
 import { memo, useCallback } from 'react';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { useTopicRemoteDeviceId } from '@/features/LocalFile/useTopicRemoteDeviceId';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';

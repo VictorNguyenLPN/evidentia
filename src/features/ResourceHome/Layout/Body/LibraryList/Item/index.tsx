@@ -2,7 +2,7 @@ import { cssVar, Spin } from '@lobehub/ui';
 import React, { memo, useCallback, useMemo } from 'react';
 import { type CSSProperties } from 'react';
 
-import LibraryStatusIcon from '@/components/LibIcon/StatusIcon';
+import { LibraryStatusIcon } from '@/components/LibIcon/StatusIcon';
 import NavItem from '@/features/NavPanel/components/NavItem';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';

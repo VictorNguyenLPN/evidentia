@@ -6,4 +6,4 @@ import type { SettingsTabSkeleton } from './types';
 
 const AutomationsSkeleton: SettingsTabSkeleton = { Body: AutomationsBody };
 
-export default AutomationsSkeleton;
+export { AutomationsSkeleton };

@@ -78,4 +78,4 @@ const MobileContentLayout = ({
   );
 };
 
-export default MobileContentLayout;
+export { MobileContentLayout };

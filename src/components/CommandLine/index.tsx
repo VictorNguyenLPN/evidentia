@@ -46,4 +46,4 @@ const CommandLine = memo<CommandLineProps>(({ command }) => (
 
 CommandLine.displayName = 'CommandLine';
 
-export default CommandLine;
+export { CommandLine };

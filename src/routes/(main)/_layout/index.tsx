@@ -9,7 +9,7 @@ import { HotkeysProvider } from 'react-hotkeys-hook';
 import { Outlet } from 'react-router';
 
 import WorkspaceContextSlot from '@/business/client/WorkspaceContextSlot';
-import RouteSegmentSkeleton from '@/components/Skeleton/RouteSegment';
+import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { BANNER_HEIGHT } from '@/features/AlertBanner/CloudBanner';
 import DesktopLayoutContainer from '@/features/DesktopLayoutContainer';
 import HotkeyHelperPanel from '@/features/HotkeyHelperPanel';

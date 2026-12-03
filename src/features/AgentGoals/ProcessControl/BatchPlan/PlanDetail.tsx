@@ -2,8 +2,8 @@ import { Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import Loading from '@/components/Loading/CircleLoading';
+import { AsyncError } from '@/components/AsyncError';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 import SkillViewer from '@/features/SkillViewer';
 
 import type { GoalGraphView } from '../goalGraphViewModel';

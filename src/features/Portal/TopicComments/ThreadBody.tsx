@@ -3,8 +3,8 @@ import { MessageCircle } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
+import { AsyncError } from '@/components/AsyncError';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import {
   useTopicCommentDetail,
   useTopicCommentReplies,

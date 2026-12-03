@@ -4,9 +4,9 @@ import { SearchIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NotFound from '@/components/404';
-import AsyncError from '@/components/AsyncError';
-import AutoSaveHint from '@/components/Editor/AutoSaveHint';
+import { NotFound } from '@/components/404';
+import { AsyncError } from '@/components/AsyncError';
+import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import NavHeader from '@/features/NavHeader';
 import ToggleRightPanelButton from '@/features/RightPanel/ToggleRightPanelButton';
 import WideScreenContainer from '@/features/WideScreenContainer';

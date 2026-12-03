@@ -3,7 +3,7 @@
 import { createModal, Empty } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import CanvasFrame from '@/features/Conversation/WorkingSidebar/Canvas/CanvasFrame';
 import { useClientDataSWR } from '@/libs/swr';
 import { canvasService } from '@/services/canvas';

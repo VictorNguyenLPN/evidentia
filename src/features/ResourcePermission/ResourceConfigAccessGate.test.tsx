@@ -22,7 +22,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
   toast: { info: mocks.toastInfo },
 }));
 vi.mock('@/components/AsyncBoundary', () => ({
-  default: ({
+  AsyncBoundary: ({
     children,
     error,
     isLoading,
@@ -34,7 +34,7 @@ vi.mock('@/components/AsyncBoundary', () => ({
     loading: ReactNode;
   }) => (error ? <div>Access error</div> : isLoading ? loading : children),
 }));
-vi.mock('@/components/Skeleton/Surface', () => ({ default: () => <div>Skeleton</div> }));
+vi.mock('@/components/Skeleton/Surface', () => ({ SurfaceSkeleton: () => <div>Skeleton</div> }));
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
   useWorkspaceAwareNavigate: () => mocks.navigate,
 }));

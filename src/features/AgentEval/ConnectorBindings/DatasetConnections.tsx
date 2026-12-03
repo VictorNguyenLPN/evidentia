@@ -8,7 +8,7 @@ import { Block, Button, Flexbox, Modal, Spin, Text, toast } from '@lobehub/ui';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { agentEvalService } from '@/services/agentEval';
 import { useEvalStore } from '@/store/eval';
 

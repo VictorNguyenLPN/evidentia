@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import AboutSkeleton from './About';
+import { AboutSkeleton } from './About';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({

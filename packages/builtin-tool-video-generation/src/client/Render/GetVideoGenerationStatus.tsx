@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MessageVideo from '@/components/MessageVideo';
+import { MessageVideo } from '@/components/MessageVideo';
 
 import type { GetVideoGenerationStatusParams, GetVideoGenerationStatusState } from '../../types';
 

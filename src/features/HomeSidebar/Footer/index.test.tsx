@@ -106,11 +106,9 @@ const renderFooter = async ({
     useAnalytics: createAnalyticsApi,
   }));
   vi.doMock('@/components/ChangelogModal', () => ({
-    default: vi.fn(),
     openChangelogModal: vi.fn(),
   }));
   vi.doMock('@/components/FeedbackModal', () => ({
-    default: vi.fn(),
     openFeedbackModal: vi.fn(),
   }));
   function provideBugReportItem() {

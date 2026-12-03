@@ -8,7 +8,7 @@ import { BriefcaseBusiness, ListChecks, Mail } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import UserAvatar from '@/components/UserAvatar';
+import { UserAvatar } from '@/components/UserAvatar';
 import { densityTokens } from '@/styles/density.stylex';
 
 import type { WorkspaceMemberProfile } from './useWorkspaceMemberProfile';

@@ -7,8 +7,8 @@ import * as stylex from '@stylexjs/stylex';
 import { FileTextIcon } from 'lucide-react';
 import { memo } from 'react';
 
-import BubblesLoading from '@/components/BubblesLoading';
-import StreamingMarkdown from '@/components/StreamingMarkdown';
+import { BubblesLoading } from '@/components/BubblesLoading';
+import { StreamingMarkdown } from '@/components/StreamingMarkdown';
 
 import type { CreateDocumentArgs } from '../../../types';
 

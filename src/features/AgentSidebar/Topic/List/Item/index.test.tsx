@@ -125,7 +125,7 @@ vi.mock('@/features/NavPanel/components/NavItem', () => ({
   ),
 }));
 vi.mock('@/components/RingLoading', () => ({
-  default: () => <div data-testid="ring-loading" />,
+  RingLoadingIcon: () => <div data-testid="ring-loading" />,
 }));
 vi.mock('@/features/ChatInput/ControlBar/DirIcon', () => ({
   default: () => <span data-testid="dir-icon" />,

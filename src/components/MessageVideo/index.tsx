@@ -68,4 +68,4 @@ const MessageVideo = memo<MessageVideoProps>(({ maxHeight = 400, poster, src }) 
 
 MessageVideo.displayName = 'MessageVideo';
 
-export default MessageVideo;
+export { MessageVideo };

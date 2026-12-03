@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { type FileParsingTask } from '@/types/asyncTask';
 import { AsyncTaskStatus } from '@/types/asyncTask';
 
-import EmbeddingStatus from './EmbeddingStatus';
+import { EmbeddingStatus } from './EmbeddingStatus';
 
 const styles = stylex.create({
   errorReason: {
@@ -156,4 +156,4 @@ const FileParsingStatus = memo<FileParsingStatusProps>(
   },
 );
 
-export default FileParsingStatus;
+export { FileParsingStatus };

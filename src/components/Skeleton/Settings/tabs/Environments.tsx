@@ -14,4 +14,4 @@ const Body = () => (
 
 const EnvironmentsSkeleton: SettingsTabSkeleton = { Body };
 
-export default EnvironmentsSkeleton;
+export { EnvironmentsSkeleton };

@@ -1,2 +1,2 @@
 export type { MemberSelectionModalProps, MemberSelectionMode } from './MemberSelectionModal';
-export { default as MemberSelectionModal } from './MemberSelectionModal';
+export { MemberSelectionModal } from './MemberSelectionModal';

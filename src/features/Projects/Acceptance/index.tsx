@@ -3,7 +3,7 @@
 import { Outlet } from 'react-router';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { AcceptanceRouteBaseContext } from '@/features/Acceptance';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';

@@ -42,4 +42,4 @@ const AlertFallback = memo<AlertFallbackProps>(({ error, resetErrorBoundary, tit
 
 AlertFallback.displayName = 'AlertFallback';
 
-export default AlertFallback;
+export { AlertFallback };

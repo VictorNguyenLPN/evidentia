@@ -11,8 +11,8 @@ import isEqual from 'fast-deep-equal';
 import { type MouseEvent, type ReactNode } from 'react';
 import { memo, Suspense, useCallback } from 'react';
 
-import BubblesLoading from '@/components/BubblesLoading';
-import SafeBoundary from '@/components/ErrorBoundary';
+import { BubblesLoading } from '@/components/BubblesLoading';
+import { SafeBoundary } from '@/components/ErrorBoundary';
 import { useUserStore } from '@/store/user';
 import { labPreferSelectors } from '@/store/user/selectors';
 import { sx } from '@/styles/sx';

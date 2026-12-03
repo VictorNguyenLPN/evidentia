@@ -16,7 +16,7 @@ import { DownloadIcon, MoreHorizontalIcon, Trash2 } from 'lucide-react';
 import { lazy, memo, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarketSkillIcon from '@/components/MarketSkillIcon';
+import { MarketSkillIcon } from '@/components/MarketSkillIcon';
 import {
   GitHubSkillUpdate,
   GitHubSkillUpdateIndicator,

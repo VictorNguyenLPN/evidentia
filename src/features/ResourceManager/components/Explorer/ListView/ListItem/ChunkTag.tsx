@@ -1,6 +1,6 @@
 import { memo } from 'react';
 
-import FileParsingStatusTag from '@/components/FileParsingStatus';
+import { FileParsingStatus as FileParsingStatusTag } from '@/components/FileParsingStatus';
 import { fileManagerSelectors, useFileStore } from '@/store/file';
 import { type FileParsingTask } from '@/types/asyncTask';
 

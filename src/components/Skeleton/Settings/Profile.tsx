@@ -15,7 +15,7 @@ import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfi
 import { useUserStore } from '@/store/user';
 import { authSelectors, userProfileSelectors } from '@/store/user/selectors';
 
-import SkeletonBar from '../Bar';
+import { SkeletonBar } from '../Bar';
 import { useSkeletonText } from './useSkeletonText';
 
 const styles = stylex.create({
@@ -214,4 +214,4 @@ const SettingsProfileSkeleton = () => {
   );
 };
 
-export default SettingsProfileSkeleton;
+export { SettingsProfileSkeleton };

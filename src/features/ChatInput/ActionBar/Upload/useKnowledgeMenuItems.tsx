@@ -4,8 +4,8 @@ import isEqual from 'fast-deep-equal';
 import { ArrowRight, LibraryBig } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
-import RepoIcon from '@/components/LibIcon';
+import { FileIcon } from '@/components/FileIcon';
+import { LibIcon as RepoIcon } from '@/components/LibIcon';
 import { openAttachKnowledgeModal } from '@/features/LibraryModal';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';

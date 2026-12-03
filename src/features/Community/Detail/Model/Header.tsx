@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ModelIcon } from '@/components/LobeIcons';
 import { ModelInfoTags } from '@/components/ModelSelect';
-import PublishedTime from '@/components/PublishedTime';
+import { PublishedTime } from '@/components/PublishedTime';
 import ModelTypeIcon from '@/features/Community/List/Model/List/ModelTypeIcon';
 
 import { useDetailContext } from './DetailProvider';

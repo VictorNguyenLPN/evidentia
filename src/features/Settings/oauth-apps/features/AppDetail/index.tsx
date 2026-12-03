@@ -20,7 +20,7 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
 import OAuthAppStats from '@/business/client/OAuthAppStats';
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';
 import { oauthAppSelectors, useOAuthAppStore } from '@/store/oauthApp';
 import { densityTokens } from '@/styles/density.stylex';

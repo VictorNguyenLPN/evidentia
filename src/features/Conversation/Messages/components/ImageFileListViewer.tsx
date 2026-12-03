@@ -2,8 +2,8 @@ import { type ChatImageItem } from '@lobechat/types';
 import { PreviewGroup } from '@lobehub/ui';
 import { memo } from 'react';
 
-import GalleyGrid from '@/components/GalleyGrid';
-import ImageItem from '@/components/ImageItem';
+import { GalleyGrid } from '@/components/GalleyGrid';
+import { ImageItem } from '@/components/ImageItem';
 
 import { downloadPreviewImage } from './downloadPreviewImage';
 

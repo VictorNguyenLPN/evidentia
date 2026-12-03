@@ -13,4 +13,4 @@ const UmamiAnalytics = memo<UmamiAnalyticsProps>(
     websiteId && <Script defer data-website-id={websiteId} src={scriptUrl} />,
 );
 
-export default UmamiAnalytics;
+export { UmamiAnalytics };

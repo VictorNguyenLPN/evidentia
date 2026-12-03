@@ -3,7 +3,7 @@ import '@/spa/initialize';
 
 import { RouterProvider } from 'react-router/dom';
 
-import BootErrorBoundary from '@/components/BootErrorBoundary';
+import { BootErrorBoundary } from '@/components/BootErrorBoundary';
 import NextThemeProvider from '@/layout/GlobalProvider/NextThemeProvider';
 import { setReplicaScopeSource } from '@/libs/replica';
 import { createSPABrowserRouter, createSPARoot } from '@/spa/runtime';

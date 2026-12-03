@@ -18,7 +18,7 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import GoalSkeleton, { GoalListRowsSkeleton } from '@/components/Skeleton/Goal';
+import { GoalListRowsSkeleton, GoalSkeleton } from '@/components/Skeleton/Goal';
 import { AgentGoalsAndTasksTabs } from '@/features/AgentTasks/AgentGoalsAndTasksTabs';
 import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';

@@ -6,7 +6,7 @@ import { memo } from 'react';
 
 import { isCustomBranding } from '@/const/version';
 
-import CustomLogo from './Custom';
+import { CustomLogo } from './Custom';
 
 interface ProductLogoProps extends LobeHubProps {
   height?: number;

@@ -80,7 +80,7 @@ vi.mock('./InlineToolbar', () => ({
 }));
 
 vi.mock('@/components/FileIcon', () => ({
-  default: ({ fileName }: { fileName: string }) => <div>{fileName}</div>,
+  FileIcon: ({ fileName }: { fileName: string }) => <div>{fileName}</div>,
 }));
 
 vi.mock('./useImageUpload', () => ({

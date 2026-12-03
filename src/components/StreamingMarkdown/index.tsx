@@ -52,4 +52,4 @@ const StreamingMarkdown = memo<StreamingMarkdownProps>(({ children, maxHeight = 
 
 StreamingMarkdown.displayName = 'StreamingMarkdown';
 
-export default StreamingMarkdown;
+export { StreamingMarkdown };

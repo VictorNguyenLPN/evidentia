@@ -10,7 +10,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import ConnectorBrandIcon from '@/features/Connectors/ConnectorBrandIcon';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 

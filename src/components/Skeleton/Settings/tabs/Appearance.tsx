@@ -3,7 +3,7 @@
 import { isDesktop } from '@lobechat/const';
 import { Flexbox } from '@lobehub/ui';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import { SettingsFormSkeleton, SWITCH_CONTROL } from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
@@ -153,4 +153,4 @@ const Body = () => (
 
 const AppearanceSkeleton: SettingsTabSkeleton = { Body };
 
-export default AppearanceSkeleton;
+export { AppearanceSkeleton };

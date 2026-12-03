@@ -18,4 +18,4 @@ const DebugNode = ({ children, trace }: DebugNodeProps) => {
   return children ?? null;
 };
 
-export default DebugNode;
+export { DebugNode };

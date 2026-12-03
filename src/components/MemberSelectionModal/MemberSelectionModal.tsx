@@ -22,8 +22,8 @@ import { type ChangeEvent } from 'react';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import ImperativeModal from '@/components/ImperativeModal';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { isBuiltinAgentSlug } from '@/features/AddAgentMemberModal/selectAddableAgents';
 import AgentSelectionEmpty from '@/features/AgentSelectionEmpty';
 import ModelSelect from '@/features/ModelSelect';
@@ -522,4 +522,4 @@ const MemberSelectionModal = memo<MemberSelectionModalProps>(
   },
 );
 
-export default MemberSelectionModal;
+export { MemberSelectionModal };

@@ -16,7 +16,7 @@ import {
 import type { RouteObject } from 'react-router';
 
 import { BusinessResourceRoutes } from '@/business/client/BusinessDesktopRoutes';
-import ResourceHomeSkeleton from '@/components/Skeleton/ResourceHome';
+import { ResourceHomeSkeleton } from '@/components/Skeleton/ResourceHome';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import ResourceCategorySkeleton from '@/features/ResourceHome/Skeleton';
 import {

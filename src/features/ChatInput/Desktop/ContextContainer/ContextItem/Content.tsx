@@ -2,7 +2,7 @@ import { Image } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { type UploadFileItem } from '@/types/files/upload';
 
 const styles = stylex.create({

@@ -114,7 +114,7 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@/components/RingLoading', () => ({
-  default: () => <span />,
+  RingLoadingIcon: () => <span />,
 }));
 
 vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({

@@ -3,7 +3,7 @@ import { getBuiltinStreaming } from '@lobechat/builtin-tools/streamings';
 import { Accordion, Divider, Flexbox, Skeleton } from '@lobehub/ui';
 import { memo, useState } from 'react';
 
-import SafeBoundary from '@/components/ErrorBoundary';
+import { SafeBoundary } from '@/components/ErrorBoundary';
 import { getMcpAppFromState } from '@/libs/mcp/mcpApp';
 import dynamic from '@/libs/next/dynamic';
 import { useChatStore } from '@/store/chat';

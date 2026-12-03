@@ -41,8 +41,8 @@ import { memo, type ReactNode, useCallback, useEffect, useMemo, useState } from 
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AsyncError from '@/components/AsyncError';
-import CommandLine from '@/components/CommandLine';
+import { AsyncError } from '@/components/AsyncError';
+import { CommandLine } from '@/components/CommandLine';
 import { DOWNLOAD_URL } from '@/const/url';
 import CreateVisibilityField, {
   type CreateVisibility,

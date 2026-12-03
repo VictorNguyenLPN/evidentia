@@ -9,7 +9,7 @@ import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
 import { SettingsSkeletonFrame } from './Frame';
-import SettingsSectionSkeleton from './Section';
+import { SettingsSectionSkeleton } from './Section';
 import { getSettingsTabSkeleton, type SettingsTabSkeleton } from './tabs';
 
 const GENERIC: SettingsTabSkeleton = { Body: () => <SettingsSectionSkeleton /> };
@@ -82,4 +82,4 @@ const SettingsPageSkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => {
   );
 };
 
-export default SettingsPageSkeleton;
+export { SettingsPageSkeleton };

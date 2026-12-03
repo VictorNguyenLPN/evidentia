@@ -4,8 +4,8 @@ import qs from 'query-string';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineTable from '@/components/InlineTable';
-import PublishedTime from '@/components/PublishedTime';
+import { InlineTable } from '@/components/InlineTable';
+import { PublishedTime } from '@/components/PublishedTime';
 import Title from '@/features/Community/Title';
 import { useDetailContext } from '@/features/MCPPluginDetail/DetailProvider';
 import Link from '@/libs/router/Link';

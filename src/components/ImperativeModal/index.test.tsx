@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { useState } from 'react';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import ImperativeModal from '.';
+import { ImperativeModal } from '.';
 
 // Real WAAPI animations under happy-dom get canceled when the tree unmounts on
 // test cleanup, which rejects each animation's pending `finished` promise with

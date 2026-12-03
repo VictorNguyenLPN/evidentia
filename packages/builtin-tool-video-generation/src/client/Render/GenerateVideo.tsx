@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MessageVideo from '@/components/MessageVideo';
+import { MessageVideo } from '@/components/MessageVideo';
 import { useClientDataSWR } from '@/libs/swr';
 import { videoKeys } from '@/libs/swr/keys';
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';

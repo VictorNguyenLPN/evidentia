@@ -3,7 +3,7 @@ import { agentDisplayName } from '@lobechat/types';
 import { createStaticStyles, cx, Flexbox, Text } from '@lobehub/ui';
 import { memo, type ReactNode } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
 import Time from '@/features/Home/components/Time';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';

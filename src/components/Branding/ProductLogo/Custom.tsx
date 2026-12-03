@@ -120,4 +120,4 @@ const CustomLogo = memo<LobeChatProps>(({ extra, size = 32, className, style, ty
   );
 });
 
-export default CustomLogo;
+export { CustomLogo };

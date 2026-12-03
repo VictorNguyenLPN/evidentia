@@ -5,8 +5,8 @@ import { type ReactElement, useCallback, useEffect, useLayoutEffect, useMemo, us
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams, useSearchParams } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
-import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
+import { AsyncError } from '@/components/AsyncError';
+import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
 import { useInitAgentConfig } from '@/hooks/useInitAgentConfig';
 import { useAgentStore } from '@/store/agent';
 import { useChatStore } from '@/store/chat';

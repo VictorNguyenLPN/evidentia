@@ -4,7 +4,7 @@ import * as m from 'motion/react-m';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ItemRender from '@/components/JSONSchemaConfig/ItemRender';
+import { JSONSchemaItemRender as ItemRender } from '@/components/JSONSchemaConfig/ItemRender';
 import { transformPluginSettings } from '@/features/PluginSettings';
 import { useToolStore } from '@/store/tool';
 

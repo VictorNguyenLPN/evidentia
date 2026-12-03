@@ -2,7 +2,7 @@ import { Button, Center, createStaticStyles, cssVar, Flexbox, Text } from '@lobe
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { localFileService } from '@/services/electron/localFileService';
 
 const styles = createStaticStyles(({ css }) => ({

@@ -7,7 +7,7 @@ import { memo, useLayoutEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import {
   RESOURCE_HOME_SECTIONS,
   ResourceSectionSkeleton,

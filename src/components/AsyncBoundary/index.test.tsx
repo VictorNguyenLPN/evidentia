@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import AsyncBoundary from './index';
+import { AsyncBoundary } from './index';
 
 const DATA = <div>DATA_CONTENT</div>;
 const EMPTY = <div>EMPTY_ONBOARDING</div>;

@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { useGlobalStore } from '@/store/global';
 
-import AgentViewAllSkeleton from './AgentViewAll';
+import { AgentViewAllSkeleton } from './AgentViewAll';
 
 const setCollapsed = (collapsed: boolean) =>
   useGlobalStore.setState((s) => ({

@@ -8,7 +8,7 @@ import * as stylex from '@stylexjs/stylex';
 import { type CSSProperties } from 'react';
 import { memo } from 'react';
 
-import Avatar from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 import { resolveInboxAgentRouteId } from '@/features/AgentRoute/useResolvedAgentRouteId';
 import NavItem from '@/features/NavPanel/components/NavItem';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';

@@ -1,7 +1,7 @@
 import { Center, Flexbox, Icon, Input, stopPropagation, Tooltip } from '@lobehub/ui';
 import { FileText, FolderIcon, LockIcon } from 'lucide-react';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 
 import LibraryTags from '../../LibraryTags';
 import { styles } from './style';

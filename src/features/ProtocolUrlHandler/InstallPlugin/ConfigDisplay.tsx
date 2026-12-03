@@ -6,7 +6,7 @@ import { LinkIcon, Settings2Icon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import KeyValueEditor from '@/components/KeyValueEditor';
+import { KeyValueEditor } from '@/components/KeyValueEditor';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   configEditor: css`

@@ -4,7 +4,7 @@ import { type TaskDetail } from '@lobechat/types';
 import { ThreadStatus } from '@lobechat/types';
 import { memo, useMemo } from 'react';
 
-import BubblesLoading from '@/components/BubblesLoading';
+import { BubblesLoading } from '@/components/BubblesLoading';
 import { useChatStore } from '@/store/chat';
 import { displayMessageSelectors } from '@/store/chat/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';

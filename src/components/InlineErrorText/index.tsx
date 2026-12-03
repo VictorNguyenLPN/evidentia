@@ -122,4 +122,4 @@ const InlineErrorText = memo<InlineErrorTextProps>(({ children, detail, style })
 
 InlineErrorText.displayName = 'InlineErrorText';
 
-export default InlineErrorText;
+export { InlineErrorText };

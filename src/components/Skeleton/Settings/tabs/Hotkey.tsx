@@ -6,7 +6,7 @@ import { HotkeyGroupEnum } from '@lobechat/const/hotkeys';
 import { DESKTOP_HOTKEYS_REGISTRATION } from '@/const/desktopGlobalShortcuts';
 import { HOTKEYS_REGISTRATION } from '@/const/hotkeys';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import { SettingsFormSkeleton } from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
@@ -92,4 +92,4 @@ const Body = () => (
 
 const HotkeySkeleton: SettingsTabSkeleton = { Body };
 
-export default HotkeySkeleton;
+export { HotkeySkeleton };

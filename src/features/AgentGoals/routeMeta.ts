@@ -1,7 +1,7 @@
 import { TargetIcon } from 'lucide-react';
 
-import GoalSkeleton from '@/components/Skeleton/Goal';
-import GoalDetailSkeleton from '@/components/Skeleton/GoalDetail';
+import { GoalSkeleton } from '@/components/Skeleton/Goal';
+import { GoalDetailSkeleton } from '@/components/Skeleton/GoalDetail';
 import { usePublishDynamicRouteMeta } from '@/features/RouteMeta/usePublishDynamicRouteMeta';
 import type { DynamicRouteMetaProps } from '@/spa/router/routeMeta';
 import { routeMeta } from '@/spa/router/routeMeta';

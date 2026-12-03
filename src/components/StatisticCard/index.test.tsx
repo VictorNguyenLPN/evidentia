@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import type { ComponentType } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import StatisticCard from './index';
+import { StatisticCard } from './index';
 
 const blockPropsSpy = vi.hoisted(() => vi.fn());
 

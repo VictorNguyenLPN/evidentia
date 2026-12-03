@@ -3,7 +3,7 @@
 import { Block } from '@lobehub/ui';
 import { memo } from 'react';
 
-import ImageItem from '@/components/ImageItem';
+import { ImageItem } from '@/components/ImageItem';
 
 import { ActionButtons } from './ActionButtons';
 import { styles } from './style';

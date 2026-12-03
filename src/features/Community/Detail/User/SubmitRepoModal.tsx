@@ -5,8 +5,8 @@ import { Form, useForm } from '@lobehub/ui/form';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
-import InlineErrorText from '@/components/InlineErrorText';
+import { ImperativeModal } from '@/components/ImperativeModal';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { lambdaClient } from '@/libs/trpc/client';
 

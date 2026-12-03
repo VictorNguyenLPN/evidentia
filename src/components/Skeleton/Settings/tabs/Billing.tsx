@@ -8,4 +8,4 @@ const Body = () => <SettingsSectionsBody shape={SETTINGS_SECTION_SHAPES.billing}
 
 const BillingSkeleton: SettingsTabSkeleton = { Body };
 
-export default BillingSkeleton;
+export { BillingSkeleton };

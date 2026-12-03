@@ -6,7 +6,7 @@ import { ExternalLink, X } from 'lucide-react';
 import { Activity, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import ChatList from '@/features/Conversation/ChatList';
 import { ConversationProvider } from '@/features/Conversation/ConversationProvider';
 import MessageItem from '@/features/Conversation/Messages';

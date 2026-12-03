@@ -3,7 +3,7 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NotFound from '@/components/404';
+import { NotFound } from '@/components/404';
 
 /**
  * Terminal 404 card for a file whose fetch settled on nothing — it doesn't

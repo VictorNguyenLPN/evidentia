@@ -7,8 +7,9 @@ import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useIsWorkspaceViewer } from '@/business/client/hooks/useIsWorkspaceViewer';
-import VisibilityFilter, {
+import {
   matchesVisibilityFilter,
+  VisibilityFilter,
   type VisibilityFilterValue,
 } from '@/components/VisibilityFilter';
 import CreateCredButton from '@/features/Settings/creds/features/CreateCredButton';

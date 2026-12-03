@@ -5,7 +5,7 @@ import { BotIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import CateTag from '@/features/Memory/CateTag';
 import DetailLoading from '@/features/Memory/DetailLoading';
 import DetailNotFound from '@/features/Memory/DetailNotFound';

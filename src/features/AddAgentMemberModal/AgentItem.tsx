@@ -8,7 +8,7 @@ import { useHover } from 'ahooks';
 import { X } from 'lucide-react';
 import { memo, useRef } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { sidebarRow } from '@/styles/density.stylex';
 
 import { useAgentSelectionStore } from './store';

@@ -11,8 +11,8 @@ import {
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
-import SkeletonBar from '../Bar';
-import ConversationLayoutSkeleton from './Layout';
+import { SkeletonBar } from '../Bar';
+import { ConversationLayoutSkeleton } from './Layout';
 
 const styles = stylex.create({
   overviewCard: {
@@ -78,4 +78,4 @@ const AgentConversationLayoutSkeleton = () => {
   );
 };
 
-export default AgentConversationLayoutSkeleton;
+export { AgentConversationLayoutSkeleton };

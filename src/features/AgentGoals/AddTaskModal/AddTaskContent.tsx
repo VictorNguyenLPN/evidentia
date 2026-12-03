@@ -4,7 +4,7 @@ import { Button, Flexbox, Input, Text, TextArea, useModalContext } from '@lobehu
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 
 import { useAddTaskForm } from './useAddTaskForm';
 

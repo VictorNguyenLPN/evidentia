@@ -8,7 +8,7 @@ import type { ComponentType } from 'react';
 
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 
 export type SurfaceSkeletonVariant = 'detail' | 'editor' | 'form' | 'grid' | 'list';
 
@@ -184,4 +184,4 @@ export const createSurfaceSkeleton = (variant: SurfaceSkeletonVariant, header = 
   return Component;
 };
 
-export default SurfaceSkeleton;
+export { SurfaceSkeleton };

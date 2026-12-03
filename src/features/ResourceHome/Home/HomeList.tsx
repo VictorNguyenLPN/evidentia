@@ -16,10 +16,10 @@ import {
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AsyncBoundary from '@/components/AsyncBoundary';
-import FileIcon from '@/components/FileIcon';
-import LibIcon from '@/components/LibIcon';
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { FileIcon } from '@/components/FileIcon';
+import { LibIcon } from '@/components/LibIcon';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useHomeStore } from '@/store/home';
 import type { DocsHomeRow, DocsHomeTab } from '@/store/home/slices/recent/projection';

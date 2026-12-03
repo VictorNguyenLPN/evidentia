@@ -6,7 +6,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { type ReactNode } from 'react';
 import { memo, Suspense } from 'react';
 
-import DebugNode from '@/components/DebugNode';
+import { DebugNode } from '@/components/DebugNode';
 import { useIsMobile } from '@/hooks/useIsMobile';
 
 export interface ActionPopoverProps extends Omit<PopoverProps, 'title' | 'content' | 'children'> {

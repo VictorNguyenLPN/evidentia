@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 
 import { useIsWorkspaceViewer } from '@/business/client/hooks/useIsWorkspaceViewer';
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { linearKeys } from '@/features/Integrations/Linear/swrKeys';
 import { linearService } from '@/services/linear';
 import { densityTokens } from '@/styles/density.stylex';

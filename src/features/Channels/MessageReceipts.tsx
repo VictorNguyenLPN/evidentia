@@ -6,8 +6,8 @@ import { ExternalLink, Square } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import AsyncError from '@/components/AsyncError';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { AsyncError } from '@/components/AsyncError';
 import { channelActions } from '@/store/channel';
 
 import { ChannelStatus } from './ChannelStatus';

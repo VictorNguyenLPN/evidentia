@@ -6,7 +6,7 @@ import { Avatar, createStaticStyles, cssVar, Icon, Tag } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { memo, useMemo } from 'react';
 
-import PluginAvatar from '@/components/Plugins/PluginAvatar';
+import { PluginAvatar } from '@/components/Plugins/PluginAvatar';
 import { useIsDark } from '@/hooks/useIsDark';
 import { useDiscoverStore } from '@/store/discover';
 import { pluginSelectors as discoverPluginSelectors } from '@/store/discover/selectors';

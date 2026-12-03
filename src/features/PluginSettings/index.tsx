@@ -11,7 +11,7 @@ import { memo } from 'react';
 import { useToolStore } from '@/store/tool';
 import { pluginSelectors } from '@/store/tool/selectors';
 
-import ItemRender from '../../components/JSONSchemaConfig/ItemRender';
+import { JSONSchemaItemRender as ItemRender } from '../../components/JSONSchemaConfig/ItemRender';
 
 export const transformPluginSettings = (pluginSettings: ToolManifestSettings) => {
   if (!pluginSettings?.properties) return [];

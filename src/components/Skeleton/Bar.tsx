@@ -25,4 +25,4 @@ const SkeletonBar = ({ height, width = '100%', radius }: SkeletonBarProps) => (
   />
 );
 
-export default SkeletonBar;
+export { SkeletonBar };

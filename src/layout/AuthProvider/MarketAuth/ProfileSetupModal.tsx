@@ -19,9 +19,9 @@ import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 
-import EmojiPicker from '@/components/EmojiPicker';
-import ImperativeModal from '@/components/ImperativeModal';
-import InlineErrorText from '@/components/InlineErrorText';
+import { EmojiPicker } from '@/components/EmojiPicker';
+import { ImperativeModal } from '@/components/ImperativeModal';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { lambdaClient } from '@/libs/trpc/client';
 import { useFileStore } from '@/store/file';

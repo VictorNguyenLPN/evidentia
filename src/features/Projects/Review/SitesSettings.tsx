@@ -2,8 +2,8 @@ import { Button, Empty, Flexbox, Text } from '@lobehub/ui';
 import { PlusIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { AsyncError } from '@/components/AsyncError';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { useDensityTokens } from '@/styles/density';
 
 import { SiteCard } from './SiteCard';

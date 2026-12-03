@@ -2,7 +2,7 @@ import { createStaticStyles, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
 import { LockIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 
-import KnowledgeIcon from '@/components/KnowledgeIcon';
+import { KnowledgeIcon } from '@/components/KnowledgeIcon';
 import { densityVars } from '@/styles/densityVars';
 import { type KnowledgeItem } from '@/types/knowledgeBase';
 

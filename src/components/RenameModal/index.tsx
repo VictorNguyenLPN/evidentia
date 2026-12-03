@@ -116,5 +116,3 @@ export const openRenameModal = ({
     title: title ?? t('rename', { ns: 'common' }),
     width: 'min(90vw, 480px)',
   });
-
-export default openRenameModal;

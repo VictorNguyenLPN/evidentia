@@ -2,7 +2,7 @@ import { Settings } from 'lucide-react';
 import { type ComponentType, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SettingsPageSkeleton from '@/components/Skeleton/Settings/Page';
+import { SettingsPageSkeleton } from '@/components/Skeleton/Settings/Page';
 import { usePublishDynamicRouteMeta } from '@/features/RouteMeta/usePublishDynamicRouteMeta';
 import type { DynamicRouteMetaProps } from '@/spa/router/routeMeta';
 import { routeMeta } from '@/spa/router/routeMeta';

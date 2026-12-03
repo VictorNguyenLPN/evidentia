@@ -29,7 +29,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { type SidebarAgentItem } from '@/database/repositories/home';
 import { styles } from '@/features/CommandMenu/style';
 import { usePermission } from '@/hooks/usePermission';

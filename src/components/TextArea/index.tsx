@@ -36,4 +36,4 @@ const TextArea = memo<TextAreaProps>(({ onBlur, onChange, value: defaultValue, .
 
 TextArea.displayName = 'TextArea';
 
-export default TextArea;
+export { TextArea };

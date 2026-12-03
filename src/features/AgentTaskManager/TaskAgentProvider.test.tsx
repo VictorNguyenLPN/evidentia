@@ -43,7 +43,7 @@ const mocks = vi.hoisted(() => {
 });
 
 vi.mock('@/components/Skeleton/Conversation/Segment', () => ({
-  default: () => <div data-testid="loading" />,
+  ConversationSegmentSkeleton: () => <div data-testid="loading" />,
 }));
 
 vi.mock('@/features/Conversation', () => ({

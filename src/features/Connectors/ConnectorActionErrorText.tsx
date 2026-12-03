@@ -3,7 +3,7 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type ConnectorActionError } from '@/utils/connectorActionError';
 
 import { formatConnectorActionError } from './formatConnectorActionError';

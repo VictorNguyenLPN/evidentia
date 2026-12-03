@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/components/PublishedTime', () => ({
-  default: ({ date }: { date?: string }) => <span>{date}</span>,
+  PublishedTime: ({ date }: { date?: string }) => <span>{date}</span>,
 }));
 
 vi.mock('@/features/Workspace/WorkspaceLink', () => ({

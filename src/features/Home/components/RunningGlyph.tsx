@@ -1,7 +1,7 @@
 import { cssVar } from '@lobehub/ui';
 import { memo } from 'react';
 
-import RingLoadingIcon from '@/components/RingLoading';
+import { RingLoadingIcon } from '@/components/RingLoading';
 
 /**
  * The ring track is a translucent wash of the same warning color, so the

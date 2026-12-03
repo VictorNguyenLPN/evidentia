@@ -8,4 +8,4 @@ const Body = () => <SettingsSectionsBody shape={SETTINGS_SECTION_SHAPES.credits}
 
 const CreditsSkeleton: SettingsTabSkeleton = { Body };
 
-export default CreditsSkeleton;
+export { CreditsSkeleton };

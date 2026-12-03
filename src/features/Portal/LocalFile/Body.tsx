@@ -15,9 +15,9 @@ import { CodeIcon, ExternalLinkIcon, EyeIcon, RefreshCwIcon } from 'lucide-react
 import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CodeEditorPane from '@/components/CodeEditorPane';
+import { CodeEditorPane } from '@/components/CodeEditorPane';
 import { applyHtmlPreviewBaseUrl, InlineHtmlPreview, isHtmlFile } from '@/components/HtmlPreview';
-import Loading from '@/components/Loading/CircleLoading';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 import {
   PublishHtmlArtifactLiveBar,
   PublishHtmlArtifactProvider,

@@ -11,8 +11,8 @@ import { Maximize2 } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NotFound from '@/components/404';
-import AsyncError from '@/components/AsyncError';
+import { NotFound } from '@/components/404';
+import { AsyncError } from '@/components/AsyncError';
 import GoalHeaderMetrics from '@/features/AgentGoals/GoalHeaderMetrics';
 import Activity from '@/features/AgentGoals/ProcessControl/Activity';
 import Deliverables from '@/features/AgentGoals/ProcessControl/Deliverables';

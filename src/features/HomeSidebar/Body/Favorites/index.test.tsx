@@ -25,7 +25,7 @@ vi.mock('@/store/home/selectors', () => ({
   favoriteSelectors: { favoriteList: () => state.list },
 }));
 vi.mock('@/components/AsyncError', () => ({
-  default: ({ onRetry }: { onRetry: () => void }) => (
+  AsyncError: ({ onRetry }: { onRetry: () => void }) => (
     <button type="button" onClick={onRetry}>
       retry
     </button>

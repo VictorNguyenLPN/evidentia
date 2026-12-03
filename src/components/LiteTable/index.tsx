@@ -492,4 +492,4 @@ const LiteTableInner = <RecordType,>({
 
 const LiteTable = memo(LiteTableInner) as typeof LiteTableInner;
 
-export default LiteTable;
+export { LiteTable };

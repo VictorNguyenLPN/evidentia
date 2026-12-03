@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { TOPIC_STATUS_VISUALS } from '@/components/ExecutionStatus';
-import RingLoadingIcon from '@/components/RingLoading';
+import { RingLoadingIcon } from '@/components/RingLoading';
 
 // Dot colors come from the shared execution-status visuals so the management
 // table reads the same as the sidebar topic lists; `idle` is a synthetic

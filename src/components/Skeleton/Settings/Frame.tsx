@@ -9,7 +9,7 @@ import { getSettingsContainerMaxWidth } from '@/features/Settings/features/ownFr
 import { SettingsPageActionsRow } from '@/features/Settings/features/SettingsPageActions';
 import { useSettingsTabTitle } from '@/features/Settings/features/tabTitles';
 
-import SkeletonBar from '../Bar';
+import { SkeletonBar } from '../Bar';
 
 /**
  * The shared settings navigation header in its loading state. The title is

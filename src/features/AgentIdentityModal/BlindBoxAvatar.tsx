@@ -3,7 +3,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { memo, type Ref } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { pickDomProps } from '@/components/AgentAvatar/resolve';
 
 import { useBlindBoxSeed } from './useBlindBoxSeed';

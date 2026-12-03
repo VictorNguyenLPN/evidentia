@@ -3,7 +3,7 @@ import { Alert, Flexbox, Text } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { ChatItem } from '@/features/Conversation/ChatItem';
 
 import { receiptErrorText, replyEntries } from './MessageReceipts';

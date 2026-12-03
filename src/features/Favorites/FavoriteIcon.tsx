@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { memo } from 'react';
 
-import Avatar from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 
 const TYPE_ICONS: Record<FavoriteType, LucideIcon> = {
   agent: BotIcon,

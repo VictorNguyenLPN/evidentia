@@ -63,7 +63,7 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@/components/CodeEditorPane', () => ({
-  default: () => <textarea data-testid="code-editor" />,
+  CodeEditorPane: () => <textarea data-testid="code-editor" />,
 }));
 
 const mockIsHtmlFile = vi.hoisted(() => vi.fn(() => false));
@@ -76,7 +76,7 @@ vi.mock('@/components/HtmlPreview', () => ({
 }));
 
 vi.mock('@/components/Loading/CircleLoading', () => ({
-  default: () => <div data-testid="loading" />,
+  CircleLoading: () => <div data-testid="loading" />,
 }));
 
 const mockUseClientDataSWR = vi.hoisted(() => vi.fn());

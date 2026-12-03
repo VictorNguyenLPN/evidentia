@@ -106,4 +106,4 @@ const TipGuide: FC<TipGuideProps> = ({
   );
 };
 
-export default TipGuide;
+export { TipGuide };

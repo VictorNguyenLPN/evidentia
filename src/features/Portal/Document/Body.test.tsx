@@ -27,7 +27,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
 });
 
 vi.mock('@/components/CodeEditorPane', () => ({
-  default: ({
+  CodeEditorPane: ({
     onChange,
     onSave,
     value,

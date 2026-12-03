@@ -4,7 +4,7 @@ import { LucideTrash2 } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ManifestPreviewer from '@/components/ManifestPreviewer';
+import { ManifestPreviewer } from '@/components/ManifestPreviewer';
 import { useAgentStore } from '@/store/agent';
 import { useToolStore } from '@/store/tool';
 import { customPluginSelectors, toolSelectors } from '@/store/tool/selectors';

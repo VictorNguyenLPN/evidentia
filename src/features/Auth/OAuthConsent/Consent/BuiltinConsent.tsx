@@ -5,7 +5,7 @@ import { Loader2Icon } from 'lucide-react';
 import { memo, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BrandLoading from '@/components/Loading/BrandTextLoading';
+import { BrandTextLoading as BrandLoading } from '@/components/Loading/BrandTextLoading';
 import { isEmbeddedAuth } from '@/features/AuthShell/embedded';
 
 interface BuiltinConsentProps {

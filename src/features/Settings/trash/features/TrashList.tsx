@@ -33,8 +33,8 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { loadTrashPurgeNotice } from '@/business/client/loadTrashPurgeNotice';
-import Avatar from '@/components/Avatar';
-import LiteTable, { type LiteTableColumn } from '@/components/LiteTable';
+import { Avatar } from '@/components/Avatar';
+import { LiteTable, type LiteTableColumn } from '@/components/LiteTable';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { usePermission } from '@/hooks/usePermission';
 import { useCacheScope } from '@/libs/swr/useCacheScope';

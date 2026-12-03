@@ -11,7 +11,7 @@ import urlJoin from 'url-join';
 
 import { ModelIcon, ProviderIcon } from '@/components/LobeIcons';
 import { ModelInfoTags } from '@/components/ModelSelect';
-import PublishedTime from '@/components/PublishedTime';
+import { PublishedTime } from '@/components/PublishedTime';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import { densityTokens } from '@/styles/density.stylex';

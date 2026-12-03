@@ -3,8 +3,8 @@ import { BoltIcon, FileIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import Loading from '@/components/Loading/CircleLoading';
+import { AsyncError } from '@/components/AsyncError';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 import FileNotFound from '@/features/FileNotFound';
 import FileViewer from '@/features/FileViewer';
 import ImageEditTools from '@/features/FileViewer/ImageEditTools';

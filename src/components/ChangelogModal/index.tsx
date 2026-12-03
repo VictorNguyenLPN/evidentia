@@ -7,7 +7,9 @@ import { lazy, Suspense } from 'react';
 
 import { CHANGELOG_URL } from '@/const/url';
 
-const ChangelogModalContent = lazy(() => import('./ChangelogModalContent'));
+const ChangelogModalContent = lazy(() =>
+  import('./ChangelogModalContent').then((m) => ({ default: m.ChangelogModalContent })),
+);
 
 export const openChangelogModal = () =>
   createModal({
@@ -40,5 +42,3 @@ export const openChangelogModal = () =>
     ),
     width: 800,
   });
-
-export default openChangelogModal;

@@ -100,7 +100,9 @@ vi.mock('@/hooks/useFetchAgentList', () => ({
 }));
 
 vi.mock('@/components/AgentAvatar', () => ({
-  default: ({ avatar }: { avatar?: string }) => <span data-avatar={avatar} data-testid="avatar" />,
+  AgentAvatar: ({ avatar }: { avatar?: string }) => (
+    <span data-avatar={avatar} data-testid="avatar" />
+  ),
 }));
 
 vi.mock('@/features/HomeSidebar/Body/Agent/ModalProvider', () => ({

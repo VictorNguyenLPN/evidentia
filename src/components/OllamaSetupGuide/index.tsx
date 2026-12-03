@@ -225,4 +225,4 @@ Environment="OLLAMA_ORIGINS=*"`}
   );
 });
 
-export default SetupGuide;
+export { SetupGuide };

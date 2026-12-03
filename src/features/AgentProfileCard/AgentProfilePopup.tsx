@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
 import { ModelIcon } from '@/components/LobeIcons';
 import { ArticleSkeleton } from '@/components/Skeleton';
-import UserAvatar from '@/components/UserAvatar';
+import { UserAvatar } from '@/components/UserAvatar';
 import { stopCardClick } from '@/features/MemberProfileCard/stopCardClick';
 import { useWorkspaceMemberProfile } from '@/features/MemberProfileCard/useWorkspaceMemberProfile';
 import ModelSelect from '@/features/ModelSelect';

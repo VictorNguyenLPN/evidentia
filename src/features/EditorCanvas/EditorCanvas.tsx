@@ -5,7 +5,7 @@ import type { ChatInputActionsProps, Editor, EditorProps } from '@lobehub/editor
 import { type CSSProperties, type ReactNode } from 'react';
 import { memo } from 'react';
 
-import SafeBoundary from '@/components/ErrorBoundary';
+import { SafeBoundary } from '@/components/ErrorBoundary';
 
 import DocumentIdMode from './DocumentIdMode';
 import EditorDataMode from './EditorDataMode';

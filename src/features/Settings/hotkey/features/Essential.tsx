@@ -7,7 +7,7 @@ import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AutoSaveHint from '@/components/Editor/AutoSaveHint';
+import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { EssentialHotkeysSkeleton } from '@/components/Skeleton/Settings/tabs/Hotkey';
 import { HOTKEYS_REGISTRATION } from '@/const/hotkeys';
 import { FORM_STYLE } from '@/const/layoutTokens';

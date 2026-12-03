@@ -17,7 +17,7 @@ import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { useDensity } from '@/styles/density';
 import { sx } from '@/styles/sx';
 
-import SkeletonBar from '../Bar';
+import { SkeletonBar } from '../Bar';
 
 /** A static copy key: `[namespace, key]`. */
 export type SettingsSkeletonTextKey = readonly [namespace: string, key: string];
@@ -872,5 +872,3 @@ export const createSettingsSectionsSkeleton = (
   Component.displayName = `SettingsSectionsSkeleton(${frame})`;
   return Component;
 };
-
-export default SettingsSectionsSkeleton;

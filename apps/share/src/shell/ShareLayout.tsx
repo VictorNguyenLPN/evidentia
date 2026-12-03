@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import * as ShareChrome from '@/business/client/features/ShareChrome';
 import { ProductLogo } from '@/components/Branding';
-import Loading from '@/components/Loading/BrandTextLoading';
+import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import { DESKTOP_HEADER_ICON_SMALL_SIZE } from '@/const/layoutTokens';
 import ShareErrorView, { type ShareNotFoundCopy } from '@/features/Share/ErrorView';
 import { sx } from '@/styles/sx';

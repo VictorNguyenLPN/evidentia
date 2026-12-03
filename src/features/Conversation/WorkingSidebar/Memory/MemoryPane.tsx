@@ -27,7 +27,7 @@ import {
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { SkeletonList } from '@/components/Skeleton/NavPanel/List';
 import { SkillSection } from '@/features/SkillsList';
 import { localFileService } from '@/services/electron/localFileService';

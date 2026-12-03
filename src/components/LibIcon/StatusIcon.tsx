@@ -4,8 +4,8 @@ import { cssVar, Icon } from '@lobehub/ui';
 import { LockIcon } from 'lucide-react';
 import { memo } from 'react';
 
-import LibIcon from './index';
-import LockedLibIcon from './Locked';
+import { LibIcon } from './index';
+import { LockedLibIcon } from './Locked';
 
 export type LibraryIconVariant = 'private' | 'restricted' | 'workspace';
 
@@ -48,4 +48,4 @@ const LibraryStatusIcon = memo<LibraryStatusIconProps>(
 
 LibraryStatusIcon.displayName = 'LibraryStatusIcon';
 
-export default LibraryStatusIcon;
+export { LibraryStatusIcon };

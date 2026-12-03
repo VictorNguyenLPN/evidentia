@@ -55,4 +55,4 @@ const DotsLoading = memo<DotsLoadingProps>(({ size = 4, gap = 3, color, classNam
   );
 });
 
-export default DotsLoading;
+export { DotsLoading };

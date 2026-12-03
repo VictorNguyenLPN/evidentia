@@ -8,8 +8,8 @@ import { type CSSProperties, type DragEvent, type RefObject } from 'react';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar, { isGeneratedAgentAvatar } from '@/components/AgentAvatar';
-import PrivateLockIcon from '@/components/PrivateLockIcon';
+import { AgentAvatar, isGeneratedAgentAvatar } from '@/components/AgentAvatar';
+import { PrivateLockIcon } from '@/components/PrivateLockIcon';
 import { useAgentAvatarActivity } from '@/features/AgentAvatarActivity/useAgentAvatarActivity';
 import AgentProfilePopup from '@/features/AgentProfileCard/AgentProfilePopup';
 import { useAgentVisibilityControl } from '@/features/AgentVisibility/useAgentVisibilityControl';

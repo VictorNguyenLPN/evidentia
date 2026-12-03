@@ -15,8 +15,8 @@ import {
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import Avatar from '@/components/Avatar';
-import InlineErrorText from '@/components/InlineErrorText';
+import { Avatar } from '@/components/Avatar';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import type { ConnectorLinkSummary, ConnectorWithTools } from '@/store/tool/slices/connector';
 import { densityTokens } from '@/styles/density.stylex';
 

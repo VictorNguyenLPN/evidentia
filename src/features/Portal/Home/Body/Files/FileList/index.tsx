@@ -4,7 +4,7 @@ import { InboxIcon } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonLoading from '@/components/Loading/SkeletonLoading';
+import { SkeletonLoading } from '@/components/Loading/SkeletonLoading';
 import { useChatStore } from '@/store/chat';
 import { chatSelectors } from '@/store/chat/selectors';
 

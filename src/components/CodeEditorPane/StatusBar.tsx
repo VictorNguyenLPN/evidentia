@@ -111,4 +111,4 @@ const StatusBar = ({
 
 StatusBar.displayName = 'StatusBar';
 
-export default StatusBar;
+export { StatusBar };

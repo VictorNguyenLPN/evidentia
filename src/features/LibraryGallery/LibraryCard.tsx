@@ -8,7 +8,7 @@ import { PlusIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import LibraryStatusIcon from '@/components/LibIcon/StatusIcon';
+import { LibraryStatusIcon } from '@/components/LibIcon/StatusIcon';
 import LibraryCover, { libraryCoverOf } from '@/features/LibraryCover';
 import { densityTokens } from '@/styles/density.stylex';
 import type { KnowledgeBaseItem } from '@/types/knowledgeBase';

@@ -46,7 +46,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 }));
 
 vi.mock('@/components/Descriptions', () => ({
-  default: ({
+  Descriptions: ({
     items,
     wrap,
   }: {

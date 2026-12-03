@@ -7,7 +7,7 @@ import { BracesIcon, FileDownIcon, FileTextIcon, ImageIcon } from 'lucide-react'
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { ArticleSkeleton } from '@/components/Skeleton';
 import { useIsMobile } from '@/hooks/useIsMobile';
 

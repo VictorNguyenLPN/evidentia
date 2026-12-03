@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import EnvironmentForm, {
   type EnvironmentFormValue,
 } from '@/features/EnvironmentManager/EnvironmentForm';

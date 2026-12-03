@@ -2,7 +2,7 @@ import { Flexbox, InputNumber } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 import useMergeState from 'use-merge-value';
 
-import DiscreteSlider from '@/components/DiscreteSlider';
+import { DiscreteSlider } from '@/components/DiscreteSlider';
 
 const Kibi = 1024;
 const MAX_VALUE = 80 * Kibi; // 81920

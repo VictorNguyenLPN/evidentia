@@ -25,4 +25,4 @@ const Clarity = memo<ClarityProps>(
     ),
 );
 
-export default Clarity;
+export { Clarity };

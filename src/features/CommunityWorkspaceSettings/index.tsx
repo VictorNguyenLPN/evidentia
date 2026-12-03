@@ -51,9 +51,9 @@ import {
   syncCommunityWorkspaceMembers,
   updateCommunityWorkspaceProfile,
 } from '@/business/client/services/communityWorkspaceProfile';
-import EmojiPicker from '@/components/EmojiPicker';
-import SettingCard from '@/components/SettingCard';
-import UserAvatar from '@/components/UserAvatar';
+import { EmojiPicker } from '@/components/EmojiPicker';
+import { SettingCard } from '@/components/SettingCard';
+import { UserAvatar } from '@/components/UserAvatar';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import { useFileStore } from '@/store/file';

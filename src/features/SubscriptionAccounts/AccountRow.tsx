@@ -29,7 +29,7 @@ import {
 import { type CSSProperties, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PrivateLockIcon from '@/components/PrivateLockIcon';
+import { PrivateLockIcon } from '@/components/PrivateLockIcon';
 import { formatPercent, usageLevel } from '@/features/DeviceManager/DeviceHealth/format';
 import { usageTextColor } from '@/features/DeviceManager/DeviceHealth/shared';
 import { UsageBar } from '@/features/DeviceManager/DeviceHealth/UsageMeter';

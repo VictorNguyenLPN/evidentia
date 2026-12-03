@@ -4,8 +4,8 @@ import { t } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import AsyncError from '@/components/AsyncError';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { AsyncError } from '@/components/AsyncError';
 import { channelActions } from '@/store/channel';
 import { useDeviceList } from '@/store/device/useDeviceList';
 

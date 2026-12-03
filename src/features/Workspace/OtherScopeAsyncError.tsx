@@ -5,7 +5,7 @@ import { ArrowLeftRightIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError, { type AsyncErrorProps } from '@/components/AsyncError';
+import { AsyncError, type AsyncErrorProps } from '@/components/AsyncError';
 
 import { type ScopeProbe, useOtherScopeRecovery } from './useLocateInOtherScope';
 import { useWorkspaceAwareNavigate } from './useWorkspaceAwareNavigate';

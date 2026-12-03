@@ -7,8 +7,8 @@ import * as stylex from '@stylexjs/stylex';
 
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
-import AgentProfileNavSkeleton from './AgentProfileNav';
-import SkeletonBar from './Bar';
+import { AgentProfileNavSkeleton } from './AgentProfileNav';
+import { SkeletonBar } from './Bar';
 
 /** Platform cards drawn by the list skeleton — the built-in catalog fills three rows. */
 const PLATFORM_CARD_COUNT = 9;

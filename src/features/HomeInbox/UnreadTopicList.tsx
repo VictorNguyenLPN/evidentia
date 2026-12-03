@@ -15,8 +15,8 @@ import { ChevronDownIcon, ChevronRightIcon, MessageSquarePlus } from 'lucide-rea
 import { lazy, memo, Suspense, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import UnreadDot from '@/components/UnreadDot';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { UnreadDot } from '@/components/UnreadDot';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
 import { useEntityMarkdown } from '@/features/EntityLink';
 import { homeType } from '@/features/Home/components/homeType';

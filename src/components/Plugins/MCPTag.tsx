@@ -15,4 +15,4 @@ const MCPTag = memo<MCPTagProps>(({ showIcon = true, showText = true }) => {
   );
 });
 
-export default MCPTag;
+export { MCPTag };

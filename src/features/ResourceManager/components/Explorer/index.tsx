@@ -3,7 +3,7 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo, type ReactNode, useMemo } from 'react';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { useFolderPath } from '@/features/ResourceManager/hooks/useFolderPath';
 import { useResourceManagerUrlSync } from '@/features/ResourceManager/hooks/useResourceManagerUrlSync';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';

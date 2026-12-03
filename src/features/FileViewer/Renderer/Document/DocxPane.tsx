@@ -3,7 +3,7 @@
 import { createStaticStyles, cssVar } from '@lobehub/ui';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 
-import Loading from '@/components/Loading/CircleLoading';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 import { densityVars } from '@/styles/densityVars';
 
 import { DOCX_RENDER_OPTIONS, sanitizeRenderedDocx } from './docxSafety';

@@ -95,7 +95,7 @@ vi.mock('@/services/git', () => ({
 }));
 
 vi.mock('@/components/RingLoading', () => ({
-  default: () => <span data-testid="ring-loading" />,
+  RingLoadingIcon: () => <span data-testid="ring-loading" />,
 }));
 
 vi.mock('react-i18next', () => ({

@@ -2,7 +2,7 @@ import { Flexbox, InputNumber } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 import useMergeState from 'use-merge-value';
 
-import DiscreteSlider from '@/components/DiscreteSlider';
+import { DiscreteSlider } from '@/components/DiscreteSlider';
 
 // Define special value mappings
 const SPECIAL_VALUES = {

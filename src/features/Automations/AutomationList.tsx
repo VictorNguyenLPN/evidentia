@@ -9,8 +9,8 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AsyncBoundary from '@/components/AsyncBoundary';
-import LiteTable, { type LiteTableColumn } from '@/components/LiteTable';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { LiteTable, type LiteTableColumn } from '@/components/LiteTable';
 import { densityTokens } from '@/styles/density.stylex';
 
 import AutomationStatus from './AutomationStatus';

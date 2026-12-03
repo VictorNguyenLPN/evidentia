@@ -4,7 +4,7 @@ import { cssVar, Flexbox, Text } from '@lobehub/ui';
 import { ChevronDownIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import { SkeletonItem } from '../../NavPanel/List';
 import { SkillCatalogListSkeleton, SkillCatalogPageSkeleton } from './SkillCatalog';
 import type { SettingsTabSkeleton } from './types';
@@ -98,4 +98,4 @@ const Page = () => <SkillCatalogPageSkeleton viewMode={'skill'} />;
 
 const SkillSkeleton: SettingsTabSkeleton = { Body, Page };
 
-export default SkillSkeleton;
+export { SkillSkeleton };

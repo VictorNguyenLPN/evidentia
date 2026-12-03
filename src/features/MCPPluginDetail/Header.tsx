@@ -32,7 +32,7 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import OfficialIcon from '@/components/OfficialIcon';
+import { OfficialIcon } from '@/components/OfficialIcon';
 import { MARKETPLACE_MCP_PATH } from '@/features/Marketplace/paths';
 import Scores from '@/features/MCP/Scores';
 import { getLanguageColor, getRecommendedDeployment } from '@/features/MCP/utils';
@@ -42,8 +42,8 @@ import { socialService } from '@/services/social';
 import { useDiscoverStore } from '@/store/discover';
 import { socialSelectors } from '@/store/discover/selectors';
 
-import InstallationIcon from '../../components/MCPDepsIcon';
-import PublishedTime from '../../components/PublishedTime';
+import { InstallationIcon } from '../../components/MCPDepsIcon';
+import { PublishedTime } from '../../components/PublishedTime';
 import { useDetailContext } from './DetailProvider';
 
 const timeStyles = stylex.create({

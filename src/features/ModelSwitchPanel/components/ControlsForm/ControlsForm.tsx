@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { memo, useEffect, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import InfoTooltip from '@/components/InfoTooltip';
+import { InfoTooltip } from '@/components/InfoTooltip';
 import { useAgentId } from '@/features/ChatInput/hooks/useAgentId';
 import { useUpdateAgentConfig } from '@/features/ChatInput/hooks/useUpdateAgentConfig';
 import { resolveDefaultEnableAdaptiveThinkingForModel } from '@/services/chat/mecha/modelParamsResolver';

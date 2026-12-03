@@ -33,8 +33,8 @@ import {
 import { type KeyboardEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GeneratingBorder from '@/components/GeneratingBorder';
-import InlineErrorText from '@/components/InlineErrorText';
+import { GeneratingBorder } from '@/components/GeneratingBorder';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import {
   CriterionList,

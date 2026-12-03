@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useCallback } from 'react';
 import urlJoin from 'url-join';
 
-import Rate from '@/components/RatingOverview/Rate';
+import { Rate } from '@/components/RatingOverview/Rate';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { densityTokens } from '@/styles/density.stylex';
 import { type DiscoverSkillItem } from '@/types/discover';

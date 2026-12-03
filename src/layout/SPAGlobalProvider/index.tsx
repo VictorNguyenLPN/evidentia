@@ -33,7 +33,9 @@ const ServerVersionOutdatedAlert = lazy(
   () => import('@/layout/GlobalProvider/ServerVersionOutdatedAlert'),
 );
 const DevDock = lazy(() => import('@/features/DevDock'));
-const ImperativeMountHost = lazy(() => import('@/components/ImperativeMount'));
+const ImperativeMountHost = lazy(() =>
+  import('@/components/ImperativeMount').then((m) => ({ default: m.ImperativeMountHost })),
+);
 const DynamicFavicon = lazy(() => import('@/layout/GlobalProvider/DynamicFavicon'));
 const BackgroundActivityMonitor = lazy(() => import('@/features/BackgroundActivity/Monitor'));
 const TaskDock = lazy(() => import('@/features/TaskDock'));

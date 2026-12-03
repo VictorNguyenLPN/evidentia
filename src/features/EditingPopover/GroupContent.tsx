@@ -13,7 +13,7 @@ import { Check, PaletteIcon } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import EmojiPicker from '@/components/EmojiPicker';
+import { EmojiPicker } from '@/components/EmojiPicker';
 import BackgroundSwatches from '@/features/AgentSetting/AgentMeta/BackgroundSwatches';
 import GroupAvatar from '@/features/GroupAvatar';
 import { useIsDark } from '@/hooks/useIsDark';

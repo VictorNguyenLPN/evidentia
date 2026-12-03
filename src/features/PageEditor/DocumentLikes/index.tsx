@@ -7,8 +7,8 @@ import { memo, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AsyncError from '@/components/AsyncError';
-import UserAvatar from '@/components/UserAvatar';
+import { AsyncError } from '@/components/AsyncError';
+import { UserAvatar } from '@/components/UserAvatar';
 import { documentLikeService } from '@/services/documentLike';
 import {
   documentCommentActions,

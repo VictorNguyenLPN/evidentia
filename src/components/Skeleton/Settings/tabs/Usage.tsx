@@ -8,4 +8,4 @@ const Body = () => <SettingsSectionsBody shape={SETTINGS_SECTION_SHAPES.usage} /
 
 const UsageSkeleton: SettingsTabSkeleton = { Body };
 
-export default UsageSkeleton;
+export { UsageSkeleton };

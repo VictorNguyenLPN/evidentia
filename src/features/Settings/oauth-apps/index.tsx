@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import NotFound from '@/components/404';
+import { NotFound } from '@/components/404';
 import SettingHeader from '@/features/Settings/features/SettingHeader';
 import SettingsPageActions from '@/features/Settings/features/SettingsPageActions';
 import { usePermission } from '@/hooks/usePermission';

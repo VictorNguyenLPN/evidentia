@@ -3,7 +3,7 @@
 import { Center, Flexbox, Spin } from '@lobehub/ui';
 import { lazy, memo, Suspense } from 'react';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 
 import { useBlobFileLoader } from '../../hooks/useBlobFileLoader';
 import NotSupport from '../../NotSupport';

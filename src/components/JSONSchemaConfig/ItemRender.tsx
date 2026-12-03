@@ -50,4 +50,4 @@ const JSONSchemaItemRender = memo<JSONSchemaItemRenderProps>(
   },
 );
 
-export default JSONSchemaItemRender;
+export { JSONSchemaItemRender };

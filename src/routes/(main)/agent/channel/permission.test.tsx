@@ -161,7 +161,7 @@ vi.mock('@/components/FormInput', () => ({
 }));
 
 vi.mock('@/components/InfoTooltip', () => ({
-  default: ({ title }: { title?: string }) => (
+  InfoTooltip: ({ title }: { title?: string }) => (
     <span aria-hidden="true" data-testid="info-tooltip" title={title} />
   ),
 }));

@@ -1,8 +1,8 @@
 import { ClipboardCheckIcon, FolderClosedIcon } from 'lucide-react';
 import { lazy } from 'react';
 
-import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
-import ProjectHomeSkeleton from '@/components/Skeleton/ProjectHome';
+import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
+import { ProjectHomeSkeleton } from '@/components/Skeleton/ProjectHome';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { goalsRouteMeta } from '@/features/AgentGoals/routeMeta';
 import { tasksRouteMeta } from '@/features/AgentTasks/routeMeta';

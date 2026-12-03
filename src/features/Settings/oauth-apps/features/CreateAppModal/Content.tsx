@@ -9,7 +9,7 @@ import { CheckIcon, GlobeIcon, type LucideIcon, TerminalIcon } from 'lucide-reac
 import { type FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AvatarUpload from '@/components/AvatarUpload';
+import { AvatarUpload } from '@/components/AvatarUpload';
 import { densityTokens } from '@/styles/density.stylex';
 import { type CreateOAuthAppParams } from '@/types/oauthApp';
 

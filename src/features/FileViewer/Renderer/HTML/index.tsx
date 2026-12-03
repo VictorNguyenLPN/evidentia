@@ -3,7 +3,7 @@
 import { Center, createStaticStyles, Flexbox, Spin } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { InlineHtmlPreview } from '@/components/HtmlPreview';
 
 import { useTextFileLoader } from '../../hooks/useTextFileLoader';

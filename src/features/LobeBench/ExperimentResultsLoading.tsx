@@ -1,8 +1,8 @@
 import { Alert, Block, Button, Empty, Flexbox, Text } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { AsyncError } from '@/components/AsyncError';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 
 export const ExperimentResultsLoading = () => {
   const { t } = useTranslation('eval');

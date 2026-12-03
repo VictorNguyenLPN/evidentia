@@ -3,8 +3,8 @@ import { CheckIcon, MinusIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineTable from '@/components/InlineTable';
-import PublishedTime from '@/components/PublishedTime';
+import { InlineTable } from '@/components/InlineTable';
+import { PublishedTime } from '@/components/PublishedTime';
 import Title from '@/features/Community/Title';
 
 import { useDetailContext } from '../../DetailProvider';

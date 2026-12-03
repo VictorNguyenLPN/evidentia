@@ -13,7 +13,7 @@ import {
 } from '@/features/Messenger/constants';
 import CommandsSection from '@/features/Messenger/IntegrationDetail/CommandsSection';
 
-import SkeletonBar from '../Bar';
+import { SkeletonBar } from '../Bar';
 
 const styles = stylex.create({
   // Same frame as the detail page's `card` (shared.tsx).

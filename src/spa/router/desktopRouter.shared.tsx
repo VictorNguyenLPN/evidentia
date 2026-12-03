@@ -8,14 +8,15 @@ import {
   BusinessDesktopRoutesWithMainLayout,
   BusinessDesktopRoutesWithoutMainLayout,
 } from '@/business/client/BusinessDesktopRoutes';
-import AppsSkeleton from '@/components/Skeleton/Apps';
-import AgentConversationLayoutSkeleton from '@/components/Skeleton/Conversation/AgentLayout';
-import ConversationLayoutSkeleton from '@/components/Skeleton/Conversation/Layout';
-import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
+import { AppsSkeleton } from '@/components/Skeleton/Apps';
+import { AgentConversationLayoutSkeleton } from '@/components/Skeleton/Conversation/AgentLayout';
+import { ConversationLayoutSkeleton } from '@/components/Skeleton/Conversation/Layout';
+import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
 import { delayed } from '@/components/Skeleton/Delayed';
-import GenerationSkeleton from '@/components/Skeleton/Generation';
-import ProviderSettingsSkeleton, {
+import { GenerationSkeleton } from '@/components/Skeleton/Generation';
+import {
   ProviderDetailSkeleton,
+  ProviderSettingsSkeleton,
 } from '@/components/Skeleton/Settings/Provider';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { agentChatDesktopRouteMeta } from '@/features/AgentChat/routeMeta';

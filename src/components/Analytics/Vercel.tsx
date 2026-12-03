@@ -7,4 +7,4 @@ interface VercelAnalyticsProps {
 
 const VercelAnalytics = memo<VercelAnalyticsProps>(({ debug }) => <Analytics debug={debug} />);
 
-export default VercelAnalytics;
+export { VercelAnalytics };

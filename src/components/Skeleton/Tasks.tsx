@@ -30,4 +30,4 @@ const TasksSkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => (
   </Flexbox>
 );
 
-export default TasksSkeleton;
+export { TasksSkeleton };

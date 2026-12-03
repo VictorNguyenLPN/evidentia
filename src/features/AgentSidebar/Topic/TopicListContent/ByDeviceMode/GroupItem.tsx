@@ -20,7 +20,7 @@ import { MonitorIcon, PlusIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TailMarquee from '@/components/TailMarquee';
+import { TailMarquee } from '@/components/TailMarquee';
 import { getDeviceIcon } from '@/features/DeviceManager/getDeviceIcon';
 import { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { startProjectTopicDraft } from '@/features/Projects/WorkingDirectories/startProjectTopicDraft';

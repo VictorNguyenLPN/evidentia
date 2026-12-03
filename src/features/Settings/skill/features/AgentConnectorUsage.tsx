@@ -5,7 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useNavigateToAgent } from '@/hooks/useNavigateToAgent';
 
 /**

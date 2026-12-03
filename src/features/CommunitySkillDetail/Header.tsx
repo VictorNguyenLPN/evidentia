@@ -17,8 +17,8 @@ import { CheckCircle2, CheckIcon, ChevronDown, Trash2 } from 'lucide-react';
 import { memo, type ReactNode, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PublishedTime from '@/components/PublishedTime';
-import Rate from '@/components/RatingOverview/Rate';
+import { PublishedTime } from '@/components/PublishedTime';
+import { Rate } from '@/components/RatingOverview/Rate';
 import { usePermission } from '@/hooks/usePermission';
 import { useSkillCategoryItem } from '@/hooks/useSkillCategory';
 import { useDiscoverStore } from '@/store/discover';

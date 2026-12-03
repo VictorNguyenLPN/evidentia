@@ -13,7 +13,7 @@ import { ChevronDown, ChevronsRight, ChevronUp, CopyIcon, TrashIcon } from 'luci
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BubblesLoading from '@/components/BubblesLoading';
+import { BubblesLoading } from '@/components/BubblesLoading';
 
 import { useConversationStore } from '../../../store';
 

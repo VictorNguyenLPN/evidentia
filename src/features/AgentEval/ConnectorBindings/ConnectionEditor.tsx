@@ -16,8 +16,8 @@ import {
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import KeyValueEditor from '@/components/KeyValueEditor';
+import { AsyncError } from '@/components/AsyncError';
+import { KeyValueEditor } from '@/components/KeyValueEditor';
 import { agentEvalService } from '@/services/agentEval';
 import { useEvalStore } from '@/store/eval';
 

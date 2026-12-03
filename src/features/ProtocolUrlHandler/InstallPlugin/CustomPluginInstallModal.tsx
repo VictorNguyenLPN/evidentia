@@ -4,10 +4,10 @@ import { Alert, Block, Flexbox, Text, toast } from '@lobehub/ui';
 import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
-import InlineErrorText from '@/components/InlineErrorText';
-import PluginAvatar from '@/components/Plugins/PluginAvatar';
-import PluginTag from '@/components/Plugins/PluginTag';
+import { ImperativeModal } from '@/components/ImperativeModal';
+import { InlineErrorText } from '@/components/InlineErrorText';
+import { PluginAvatar } from '@/components/Plugins/PluginAvatar';
+import { PluginTag } from '@/components/Plugins/PluginTag';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { useToolStore } from '@/store/tool';

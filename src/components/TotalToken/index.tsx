@@ -56,4 +56,4 @@ const TotalToken = memo<TotalTokenProps>(({ totalTokens, totalInputTokens, total
   );
 });
 
-export default TotalToken;
+export { TotalToken };

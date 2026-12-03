@@ -4,7 +4,7 @@ import { createStaticStyles, Flexbox, useTheme } from '@lobehub/ui';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
 
-import DragUploadZone from '@/components/DragUploadZone';
+import { DragUploadZone } from '@/components/DragUploadZone';
 import { PageEditor } from '@/features/PageEditor';
 import { RESOURCE_HOME_PATH } from '@/features/ResourceHome/paths';
 import { useLibraryItemBackPath } from '@/features/ResourceManager/hooks/useLibraryItemBackPath';

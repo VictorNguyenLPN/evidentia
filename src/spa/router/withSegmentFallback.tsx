@@ -1,8 +1,8 @@
 import { createElement, isValidElement, type ReactElement, type ReactNode, Suspense } from 'react';
 import type { RouteObject } from 'react-router';
 
-import BrandTextLoading from '@/components/Loading/BrandTextLoading';
-import RouteSegmentSkeleton from '@/components/Skeleton/RouteSegment';
+import { BrandTextLoading } from '@/components/Loading/BrandTextLoading';
+import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 
 /**
  * Swap the default brand-loading fallback for a structural segment skeleton.

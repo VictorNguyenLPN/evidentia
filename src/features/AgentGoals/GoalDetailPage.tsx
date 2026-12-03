@@ -6,9 +6,9 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import NotFound from '@/components/404';
-import ConversationSkeleton from '@/components/Skeleton/Conversation/List';
-import GoalDetailSkeleton from '@/components/Skeleton/GoalDetail';
+import { NotFound } from '@/components/404';
+import { ConversationListSkeleton as ConversationSkeleton } from '@/components/Skeleton/Conversation/List';
+import { GoalDetailSkeleton } from '@/components/Skeleton/GoalDetail';
 import AgentBreadcrumb from '@/features/AgentBreadcrumb';
 import { useAgentRoutePath } from '@/features/AgentBreadcrumb/useAgentRoutePath';
 import { FavoriteButton, useCurrentFavoritePath } from '@/features/Favorites';

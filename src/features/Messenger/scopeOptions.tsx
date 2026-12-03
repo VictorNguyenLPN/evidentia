@@ -1,6 +1,6 @@
 import { Avatar, createStaticStyles, Flexbox, Tag, Text } from '@lobehub/ui';
 
-import WorkspaceAvatar from '@/components/WorkspaceAvatar';
+import { WorkspaceAvatar } from '@/components/WorkspaceAvatar';
 
 export const PERSONAL_SCOPE = 'personal';
 

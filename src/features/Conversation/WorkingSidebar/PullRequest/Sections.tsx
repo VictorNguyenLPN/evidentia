@@ -11,7 +11,7 @@ import { FolderOpenIcon, GitCommitHorizontalIcon } from 'lucide-react';
 import { memo, type ReactNode, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import type { GitReplicaReadResult } from '@/store/device';
 import { useDensityTokens } from '@/styles/density';
 import { sx } from '@/styles/sx';

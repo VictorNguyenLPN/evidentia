@@ -11,7 +11,7 @@ import { useInterfaceDensity } from '@/styles/density';
 import { sx } from '@/styles/sx';
 import { formatIntergerNumber } from '@/utils/format';
 
-import PageSizeSelect from './PageSizeSelect';
+import { PageSizeSelect } from './PageSizeSelect';
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [10, 20, 50, 100];
 /** Pages either side of the current one that stay visible before an ellipsis. */
@@ -169,4 +169,4 @@ const TablePagination = memo<TablePaginationProps>(
 
 TablePagination.displayName = 'TablePagination';
 
-export default TablePagination;
+export { TablePagination };

@@ -12,7 +12,7 @@ import { SkillsIcon } from '@lobehub/ui/icons';
 import { ChevronDownIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { SkeletonList } from '@/components/Skeleton/NavPanel/List';
 import { sidebarRow } from '@/styles/density.stylex';
 

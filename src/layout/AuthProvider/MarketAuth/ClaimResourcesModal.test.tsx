@@ -15,7 +15,7 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@/components/ImperativeModal', () => ({
-  default: ({
+  ImperativeModal: ({
     cancelText,
     children,
     okText,

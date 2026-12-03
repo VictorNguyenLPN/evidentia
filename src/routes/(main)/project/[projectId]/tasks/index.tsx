@@ -1,6 +1,6 @@
 'use client';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { AgentTasksPage } from '@/features/AgentTasks';
 import { LinearSyncEntry } from '@/features/Projects/LinearSync';

@@ -8,7 +8,7 @@ import { GitCompareArrowsIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CircleLoading from '@/components/Loading/CircleLoading';
+import { CircleLoading } from '@/components/Loading/CircleLoading';
 import { useDocumentStore } from '@/store/document';
 import { editorSelectors } from '@/store/document/slices/editor';
 

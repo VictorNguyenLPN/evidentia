@@ -5,7 +5,7 @@ import { LinkIcon, ServerIcon, Trash2Icon, UserIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { usePermission } from '@/hooks/usePermission';
 
 import { buildDiscordOpenBotUrl } from '../constants';

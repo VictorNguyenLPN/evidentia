@@ -10,7 +10,7 @@ import { cssVar, Icon, Image } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { memo, useCallback, useMemo } from 'react';
 
-import PluginAvatar from '@/components/Plugins/PluginAvatar';
+import { PluginAvatar } from '@/components/Plugins/PluginAvatar';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { pluginHelpers, useToolStore } from '@/store/tool';

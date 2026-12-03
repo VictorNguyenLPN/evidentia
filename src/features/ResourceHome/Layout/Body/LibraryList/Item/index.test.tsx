@@ -14,7 +14,7 @@ const knowledgeBaseState = vi.hoisted(() => ({
 }));
 
 vi.mock('@/components/LibIcon', () => ({
-  default: () => <span data-testid="repo-icon" />,
+  LibIcon: () => <span data-testid="repo-icon" />,
 }));
 
 vi.mock('@/features/NavPanel/components/NavItem', () => ({

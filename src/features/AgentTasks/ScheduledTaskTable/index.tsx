@@ -6,7 +6,7 @@ import { CalendarClockIcon, CircleAlert } from 'lucide-react';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { type ExecutionStatusVisual, TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';
 import type { TaskListItem } from '@/store/task/slices/list/initialState';
 import { useDensityTokens } from '@/styles/density';

@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { ListChecksIcon } from 'lucide-react';
 import { memo } from 'react';
 
-import StreamingMarkdown from '@/components/StreamingMarkdown';
+import { StreamingMarkdown } from '@/components/StreamingMarkdown';
 
 import type { CreatePlanParams } from '../../../types';
 

@@ -4,7 +4,7 @@ import { Center, cssVar, Icon } from '@lobehub/ui';
 import { HouseIcon } from 'lucide-react';
 import { memo } from 'react';
 
-import WorkspaceAvatar from '@/components/WorkspaceAvatar';
+import { WorkspaceAvatar } from '@/components/WorkspaceAvatar';
 import UserAvatar from '@/features/User/UserAvatar';
 
 import { type SettingsScope } from './settingsScope';

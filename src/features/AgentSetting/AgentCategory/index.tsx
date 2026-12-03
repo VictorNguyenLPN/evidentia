@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import Menu from '@/components/Menu';
+import { Menu } from '@/components/Menu';
 import { type ChatSettingsTabs } from '@/store/global/initialState';
 
 import { useCategory } from './useCategory';

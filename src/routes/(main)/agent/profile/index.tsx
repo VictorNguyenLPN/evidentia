@@ -4,9 +4,9 @@ import { Flexbox } from '@lobehub/ui';
 import { type FC, lazy, memo, Suspense } from 'react';
 import { useParams } from 'react-router';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { delayed } from '@/components/Skeleton/Delayed';
-import ProfileSkeleton from '@/components/Skeleton/Profile';
+import { ProfileSkeleton } from '@/components/Skeleton/Profile';
 import AgentBuilder from '@/features/AgentBuilder';
 import EditLockDriver from '@/features/AgentProfile/EditLockDriver';
 import Header from '@/features/AgentProfile/Header';

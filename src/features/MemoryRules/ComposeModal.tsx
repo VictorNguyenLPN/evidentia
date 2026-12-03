@@ -35,8 +35,8 @@ import {
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GeneratingBorder from '@/components/GeneratingBorder';
-import InlineErrorText from '@/components/InlineErrorText';
+import { GeneratingBorder } from '@/components/GeneratingBorder';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { expertiseService, type RuleDraft, type RuleGroup } from '@/services/expertise';
 import { shinyTextStyles } from '@/styles';

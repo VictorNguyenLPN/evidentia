@@ -3,7 +3,7 @@ import { Center, cssVar } from '@lobehub/ui';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import FormAction from '@/components/FormAction';
+import { FormAction } from '@/components/FormAction';
 
 const OllamaDesktopSetupGuide = memo(() => {
   const { t } = useTranslation('components');

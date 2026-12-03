@@ -3,7 +3,7 @@ import { ExternalLink, EyeIcon, FolderOpen, MessageSquarePlus } from 'lucide-rea
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 
 import { type StartTopicConversation } from './StartTopicConversation';
 import { useLocalFileActions } from './useLocalFileActions';

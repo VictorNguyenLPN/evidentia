@@ -5,7 +5,7 @@ import { createStaticStyles, cx, Flexbox, useTheme } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { highlightTextStyles, shinyTextStyles } from '@/styles';
 
 import type { CreateAgentParams } from '../../../types';

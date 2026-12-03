@@ -7,10 +7,10 @@ import { DotIcon, ExternalLinkIcon } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarketSkillIcon from '@/components/MarketSkillIcon';
-import PublishedTime from '@/components/PublishedTime';
+import { MarketSkillIcon } from '@/components/MarketSkillIcon';
+import { PublishedTime } from '@/components/PublishedTime';
 import { ArticleSkeleton } from '@/components/Skeleton';
-import SkillAvatar from '@/components/SkillAvatar';
+import { SkillAvatar } from '@/components/SkillAvatar';
 import FileTree, { FileTreeSkeleton } from '@/features/FileTree';
 import { useToolStore } from '@/store/tool';
 import { densityVars } from '@/styles/densityVars';

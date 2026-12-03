@@ -19,10 +19,10 @@ import SiYarn from '@icons-pack/react-simple-icons/icons/SiYarn';
 import { cssVar, Icon, Tooltip } from '@lobehub/ui';
 import { memo } from 'react';
 
-import Java from './Java';
-import PowerShell from './PowerShell';
-import Terminal from './Terminal';
-import UV from './UV';
+import { Icon as Java } from './Java';
+import { Icon as PowerShell } from './PowerShell';
+import { Icon as Terminal } from './Terminal';
+import { Icon as UV } from './UV';
 
 const icons: any = {
   blender: SiBlender,
@@ -65,4 +65,4 @@ const InstallationIcon = memo<{ size?: number; type: string }>(({ type, size = 2
   );
 });
 
-export default InstallationIcon;
+export { InstallationIcon };

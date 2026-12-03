@@ -7,7 +7,7 @@ import type { ComponentType, CSSProperties } from 'react';
 import { memo } from 'react';
 import { useMatch } from 'react-router';
 
-import DragUploadZone from '@/components/DragUploadZone';
+import { DragUploadZone } from '@/components/DragUploadZone';
 import NavHeader from '@/features/NavHeader';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import WideScreenButton from '@/features/WideScreenContainer/WideScreenButton';

@@ -54,7 +54,7 @@ vi.mock('@/features/Workspace/useLocateInOtherScope', () => ({
 }));
 
 vi.mock('@/components/Skeleton/GoalDetail', () => ({
-  default: () => <div data-testid="goal-detail-skeleton" />,
+  GoalDetailSkeleton: () => <div data-testid="goal-detail-skeleton" />,
 }));
 
 vi.mock('@/store/serverConfig', () => ({

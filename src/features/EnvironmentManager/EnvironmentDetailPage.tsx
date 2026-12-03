@@ -10,8 +10,8 @@ import { ArrowLeftIcon, ContainerIcon, LockIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import UserAvatar from '@/components/UserAvatar';
+import { AsyncError } from '@/components/AsyncError';
+import { UserAvatar } from '@/components/UserAvatar';
 
 import EnvironmentForm from './EnvironmentForm';
 import EnvironmentSummary from './EnvironmentSummary';

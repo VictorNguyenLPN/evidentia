@@ -4,7 +4,7 @@ import { type FC, memo, type PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import NotFound from '@/components/404';
+import { NotFound } from '@/components/404';
 import { agentGroupByIdSelectors, useAgentGroupStore } from '@/store/agentGroup';
 
 /**

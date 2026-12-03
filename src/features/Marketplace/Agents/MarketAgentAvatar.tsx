@@ -1,6 +1,6 @@
 import { memo } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 
 import IconTile from './IconTile';
 

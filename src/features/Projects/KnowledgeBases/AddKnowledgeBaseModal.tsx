@@ -4,10 +4,10 @@ import { BookOpenIcon, CheckIcon, PlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import InlineErrorText from '@/components/InlineErrorText';
+import { AsyncError } from '@/components/AsyncError';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
-import KnowledgeIcon from '@/components/KnowledgeIcon';
+import { KnowledgeIcon } from '@/components/KnowledgeIcon';
 import { knowledgeBaseSelectors, useKnowledgeBaseStore } from '@/store/library';
 import { useProjectStore } from '@/store/project';
 import { KnowledgeType } from '@/types/knowledgeBase';

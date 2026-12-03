@@ -12,7 +12,7 @@ import {
 import { LinkIcon, Trash2Icon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import KnowledgeIcon from '@/components/KnowledgeIcon';
+import { KnowledgeIcon } from '@/components/KnowledgeIcon';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import type { ProjectDetail } from '@/store/project';
 import { useProjectStore } from '@/store/project';

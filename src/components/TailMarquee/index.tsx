@@ -195,4 +195,4 @@ const TailMarquee = ({ children, className, style }: TailMarqueeProps) => {
   );
 };
 
-export default TailMarquee;
+export { TailMarquee };

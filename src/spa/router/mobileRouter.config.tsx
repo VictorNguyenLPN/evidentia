@@ -7,8 +7,8 @@ import {
   BusinessMobileRoutesWithMainLayout,
   BusinessMobileRoutesWithoutMainLayout,
 } from '@/business/client/BusinessMobileRoutes';
-import AppsSkeleton from '@/components/Skeleton/Apps';
-import CommunityListSkeleton from '@/components/Skeleton/CommunityList';
+import { AppsSkeleton } from '@/components/Skeleton/Apps';
+import { CommunityListSkeleton } from '@/components/Skeleton/CommunityList';
 import { delayed } from '@/components/Skeleton/Delayed';
 import { MarketplaceCatalogSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';

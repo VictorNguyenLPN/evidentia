@@ -18,7 +18,7 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-vi.mock('@/components/RingLoading', () => ({ default: () => <span /> }));
+vi.mock('@/components/RingLoading', () => ({ RingLoadingIcon: () => <span /> }));
 
 vi.mock('@/store/device', () => ({
   deviceSelectors: { deviceList: (s: { devices: unknown[] }) => s.devices },

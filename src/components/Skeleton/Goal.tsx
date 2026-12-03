@@ -9,7 +9,7 @@ import WideScreenContainer from '@/features/WideScreenContainer';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { useInterfaceDensity } from '@/styles/density';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 
 const styles = stylex.create({
   listRows: {
@@ -86,4 +86,4 @@ const GoalSkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => (
   </Flexbox>
 );
 
-export default GoalSkeleton;
+export { GoalSkeleton };

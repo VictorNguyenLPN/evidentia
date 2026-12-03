@@ -5,7 +5,7 @@ import BusinessPanelContent from '@/business/client/features/User/BusinessPanelC
 import UserPanelAccountSection from '@/business/client/features/User/UserPanelAccountSection';
 import UserPanelStatistics from '@/business/client/features/User/UserPanelStatistics';
 import UserPanelWorkspaceSection from '@/business/client/features/User/UserPanelWorkspaceSection';
-import Menu, { type MenuProps } from '@/components/Menu';
+import { Menu, type MenuProps } from '@/components/Menu';
 import { isDesktop } from '@/const/version';
 import UserInfo from '@/features/User/UserInfo';
 import { useSignOut } from '@/hooks/useSignOut';

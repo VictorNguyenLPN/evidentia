@@ -1,7 +1,7 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 
-import CollapsibleContent from '@/components/CollapsibleContent';
+import { CollapsibleContent } from '@/components/CollapsibleContent';
 import MarkdownMessage from '@/features/Conversation/Markdown';
 import { StartTopicConversationContext } from '@/features/LocalFile';
 import { cleanSpeakerTag } from '@/store/chat/utils/cleanSpeakerTag';

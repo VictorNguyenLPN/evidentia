@@ -106,4 +106,4 @@ const CopyableLabel = memo<CopyableLabelProps>(
   },
 );
 
-export default CopyableLabel;
+export { CopyableLabel };

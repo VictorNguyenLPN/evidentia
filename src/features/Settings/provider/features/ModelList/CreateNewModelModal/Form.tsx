@@ -4,7 +4,7 @@ import type { AiModelType, AiProviderModelListItem } from 'model-bank';
 import { memo, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MaxTokenSlider from '@/components/MaxTokenSlider';
+import { MaxTokenSlider } from '@/components/MaxTokenSlider';
 import { type ChatModelCard } from '@/types/llm';
 
 import ExtendParamsSelect from './ExtendParamsSelect';

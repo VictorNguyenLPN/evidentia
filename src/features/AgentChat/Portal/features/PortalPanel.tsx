@@ -1,6 +1,6 @@
 import { memo, Suspense } from 'react';
 
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 
 import DesktopLayout from '../_layout/Desktop';
 import MobileLayout from '../_layout/Mobile';

@@ -17,8 +17,8 @@ import { useTranslation } from 'react-i18next';
 
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
 import { useWorkspaceMembers } from '@/business/client/hooks/useWorkspaceMembers';
-import AsyncError from '@/components/AsyncError';
-import UserAvatar from '@/components/UserAvatar';
+import { AsyncError } from '@/components/AsyncError';
+import { UserAvatar } from '@/components/UserAvatar';
 import type { PermissionResourceType, ResourceCollaborator } from '@/services/resourcePermission';
 import { densityVars } from '@/styles/densityVars';
 import { getWorkspaceMemberName } from '@/utils/workspaceMemberName';

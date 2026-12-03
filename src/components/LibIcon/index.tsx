@@ -13,4 +13,4 @@ const LibIcon = memo<LibIconProps>(({ size = 20 }) => {
   return <Icon color={cssVar.geekblue} icon={LibraryBigIcon} size={size} />;
 });
 
-export default LibIcon;
+export { LibIcon };

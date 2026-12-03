@@ -6,7 +6,7 @@ import { ChevronRightIcon, MinusIcon, PlusIcon, SearchIcon } from 'lucide-react'
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Loading from '@/components/Loading/CircleLoading';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 
 import PaneFooter from './PaneFooter';
 

@@ -3,7 +3,7 @@
 import { Flexbox } from '@lobehub/ui';
 import { useLocation, useSearchParams } from 'react-router';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import {
   RESOURCE_HOME_SECTIONS,
   ResourceSectionSkeleton,

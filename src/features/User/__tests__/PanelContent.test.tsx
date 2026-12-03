@@ -14,7 +14,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('@/components/Menu', () => ({
-  default: vi.fn(({ items, onClick }) => (
+  Menu: vi.fn(({ items, onClick }) => (
     <div>
       Mocked Menu
       {items.map((item: any) => (

@@ -3,7 +3,7 @@
 import { Flexbox } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import StorageSkeleton from '@/components/Skeleton/Settings/tabs/Storage';
+import { StorageSkeleton } from '@/components/Skeleton/Settings/tabs/Storage';
 import SettingHeader from '@/features/Settings/features/SettingHeader';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';

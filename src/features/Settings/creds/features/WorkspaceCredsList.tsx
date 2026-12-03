@@ -7,8 +7,8 @@ import { EyeOffIcon, GlobeIcon, LockIcon, UsersIcon } from 'lucide-react';
 import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import Avatar from '@/components/Avatar';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { Avatar } from '@/components/Avatar';
 import { CredsListSkeleton } from '@/components/Skeleton/Settings/tabs/Creds';
 import { matchesVisibilityFilter, type VisibilityFilterValue } from '@/components/VisibilityFilter';
 import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';

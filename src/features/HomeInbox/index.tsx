@@ -8,7 +8,7 @@ import {
   useHomeUsageWidget,
   useHomeUsageWidgetActive,
 } from '@/business/client/features/HomeUsageWidget';
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { BriefCardSkeleton } from '@/features/DailyBrief/BriefCardSkeleton';
 import GroupBlock from '@/features/Home/components/GroupBlock';
 import { homeType } from '@/features/Home/components/homeType';

@@ -8,7 +8,7 @@ import { deriveFixtureProps } from '../lifecycleMode';
 import lobePageAgent from './lobe-page-agent';
 
 vi.mock('@/components/StreamingMarkdown', () => ({
-  default: ({ children }: { children?: string }) => children || null,
+  StreamingMarkdown: ({ children }: { children?: string }) => children || null,
 }));
 
 describe('lobe-page-agent render gallery fixtures', () => {

@@ -1,8 +1,8 @@
 import type { ChannelPublicMember } from '@lobechat/types';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import Avatar from '@/components/Avatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { Avatar } from '@/components/Avatar';
 import UserAvatar from '@/features/User/UserAvatar';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';

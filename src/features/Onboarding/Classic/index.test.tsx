@@ -23,7 +23,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/components/Loading/BrandTextLoading', () => ({
-  default: ({ debugId }: { debugId: string }) => <div>Loading:{debugId}</div>,
+  BrandTextLoading: ({ debugId }: { debugId: string }) => <div>Loading:{debugId}</div>,
 }));
 
 vi.mock('@/hooks/useOnboardingAgentTemplates', () => ({

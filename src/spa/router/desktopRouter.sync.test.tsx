@@ -7,27 +7,28 @@ import type { RouteObject } from 'react-router';
 import { matchRoutes, MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import BrandTextLoading from '@/components/Loading/BrandTextLoading';
-import AppsSkeleton from '@/components/Skeleton/Apps';
-import AgentConversationLayoutSkeleton from '@/components/Skeleton/Conversation/AgentLayout';
-import ConversationLayoutSkeleton from '@/components/Skeleton/Conversation/Layout';
-import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
-import DelayedFallback from '@/components/Skeleton/Delayed';
-import GoalSkeleton from '@/components/Skeleton/Goal';
-import GoalDetailSkeleton from '@/components/Skeleton/GoalDetail';
-import MemorySkeleton from '@/components/Skeleton/Memory';
-import ProfileSkeleton, { GroupProfileRouteSkeleton } from '@/components/Skeleton/Profile';
-import ProjectHomeSkeleton from '@/components/Skeleton/ProjectHome';
-import ResourceHomeSkeleton from '@/components/Skeleton/ResourceHome';
-import RouteSegmentSkeleton from '@/components/Skeleton/RouteSegment';
-import SettingsPageSkeleton from '@/components/Skeleton/Settings/Page';
-import ProviderSettingsSkeleton, {
+import { BrandTextLoading } from '@/components/Loading/BrandTextLoading';
+import { AppsSkeleton } from '@/components/Skeleton/Apps';
+import { AgentConversationLayoutSkeleton } from '@/components/Skeleton/Conversation/AgentLayout';
+import { ConversationLayoutSkeleton } from '@/components/Skeleton/Conversation/Layout';
+import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
+import { DelayedFallback } from '@/components/Skeleton/Delayed';
+import { GoalSkeleton } from '@/components/Skeleton/Goal';
+import { GoalDetailSkeleton } from '@/components/Skeleton/GoalDetail';
+import { MemorySkeleton } from '@/components/Skeleton/Memory';
+import { GroupProfileRouteSkeleton, ProfileSkeleton } from '@/components/Skeleton/Profile';
+import { ProjectHomeSkeleton } from '@/components/Skeleton/ProjectHome';
+import { ResourceHomeSkeleton } from '@/components/Skeleton/ResourceHome';
+import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
+import { SettingsPageSkeleton } from '@/components/Skeleton/Settings/Page';
+import {
   ProviderDetailSkeleton,
+  ProviderSettingsSkeleton,
 } from '@/components/Skeleton/Settings/Provider';
 import { getSettingsTabSkeleton } from '@/components/Skeleton/Settings/tabs';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
-import TasksSkeleton from '@/components/Skeleton/Tasks';
-import TopicsSkeleton from '@/components/Skeleton/Topics';
+import { TasksSkeleton } from '@/components/Skeleton/Tasks';
+import { TopicsSkeleton } from '@/components/Skeleton/Topics';
 import TaskDetailSkeleton from '@/features/AgentTasks/AgentTaskDetail/TaskDetailSkeleton';
 import DevicesPageSkeleton from '@/features/DeviceManager/Skeleton';
 import { WORKSPACE_SETTINGS_TABS } from '@/features/Workspace/workspaceAwarePath';

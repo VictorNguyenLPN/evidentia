@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import TopicsSkeleton from '@/components/Skeleton/Topics';
+import { TopicsSkeleton } from '@/components/Skeleton/Topics';
 import { routeMeta } from '@/spa/router/routeMeta';
 
 import { resolveRouteSkeleton } from './useRouteSkeleton';

@@ -6,8 +6,8 @@ import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import AutoSaveHint from '@/components/Editor/AutoSaveHint';
+import { AsyncError } from '@/components/AsyncError';
+import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { ChatAssistSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import ModelSelect from '@/features/ModelSelect';

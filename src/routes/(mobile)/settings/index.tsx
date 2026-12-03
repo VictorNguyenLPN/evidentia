@@ -1,6 +1,6 @@
 'use client';
 
-import MobileContentLayout from '@/components/server/MobileNavLayout';
+import { MobileContentLayout } from '@/components/server/MobileNavLayout';
 import Footer from '@/features/Setting/Footer';
 import SettingsContent from '@/features/Settings/features/SettingsContent';
 import { parseAsString, useQueryState } from '@/hooks/useQueryParam';

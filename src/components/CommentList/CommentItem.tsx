@@ -15,7 +15,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Rate from '@/components/RatingOverview/Rate';
+import { Rate } from '@/components/RatingOverview/Rate';
 import { type SkillCommentItem } from '@/types/discover';
 
 const styles = stylex.create({
@@ -146,4 +146,4 @@ const CommentItem = memo<{ item: SkillCommentItem }>(({ item }) => {
   );
 });
 
-export default CommentItem;
+export { CommentItem };

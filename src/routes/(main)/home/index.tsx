@@ -1,7 +1,7 @@
 import { ScrollArea } from '@lobehub/ui';
 import { type FC, lazy, Suspense } from 'react';
 
-import HomePageTracker from '@/components/Analytics/HomePageTracker';
+import { HomePageTracker } from '@/components/Analytics/HomePageTracker';
 import HomeContent from '@/features/Home';
 import { useHomeMinimalLayout } from '@/features/Home/CustomizeModal/useHomeCustomization';
 import HomeNavHeader from '@/features/Home/HomeNavHeader';

@@ -3,7 +3,7 @@ import { isChatGroupSessionId } from '@lobechat/types';
 import type { ReactNode } from 'react';
 import { memo, useEffect, useMemo, useRef } from 'react';
 
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import type { ConversationContext } from '@/features/Conversation';
 import { ConversationProvider } from '@/features/Conversation';
 import { useOperationState } from '@/hooks/useOperationState';

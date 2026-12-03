@@ -20,9 +20,9 @@ import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
-import InstallationIcon from '@/components/MCPDepsIcon';
-import OfficialIcon from '@/components/OfficialIcon';
-import PublishedTime from '@/components/PublishedTime';
+import { InstallationIcon } from '@/components/MCPDepsIcon';
+import { OfficialIcon } from '@/components/OfficialIcon';
+import { PublishedTime } from '@/components/PublishedTime';
 import Scores from '@/features/MCP/Scores';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import WorkspaceLink from '@/features/Workspace/WorkspaceLink';

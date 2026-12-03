@@ -68,4 +68,4 @@ const UnreadDot = memo<UnreadDotProps>(({ label }) => (
   </span>
 ));
 
-export default UnreadDot;
+export { UnreadDot };

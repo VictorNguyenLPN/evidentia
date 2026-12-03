@@ -3,7 +3,7 @@ import isEqual from 'fast-deep-equal';
 import { memo, useCallback } from 'react';
 
 import AssistantMessageNotice from '@/business/client/components/AssistantMessageNotice';
-import SafeBoundary from '@/components/ErrorBoundary';
+import { SafeBoundary } from '@/components/ErrorBoundary';
 import { LOADING_FLAT } from '@/const/message';
 import ErrorMessageExtra, { useErrorContent } from '@/features/Conversation/Error';
 import { useDensity } from '@/styles/density';

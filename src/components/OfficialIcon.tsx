@@ -20,4 +20,4 @@ const OfficialIcon: IconType = memo(({ size = 18, style, fill = '#1d9bf0', ...re
   );
 });
 
-export default OfficialIcon;
+export { OfficialIcon };

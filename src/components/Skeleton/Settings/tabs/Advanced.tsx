@@ -61,4 +61,4 @@ const Body = () => {
 
 const AdvancedSkeleton: SettingsTabSkeleton = { Body };
 
-export default AdvancedSkeleton;
+export { AdvancedSkeleton };

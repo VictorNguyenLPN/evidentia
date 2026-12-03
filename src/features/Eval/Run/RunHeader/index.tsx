@@ -29,7 +29,7 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { createRunEditModal } from '@/features/Eval/Benchmark/RunEditModal';
 import StatusBadge from '@/features/Eval/StatusBadge';
 import { benchmarkDatasetPath, runBackPath } from '@/features/LobeBench/experimentNavigation';

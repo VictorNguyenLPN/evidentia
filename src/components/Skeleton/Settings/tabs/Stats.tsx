@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 
 import { useInterfaceDensity } from '@/styles/density';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
@@ -118,4 +118,4 @@ const Body = () => {
 
 const StatsSkeleton: SettingsTabSkeleton = { Body };
 
-export default StatsSkeleton;
+export { StatsSkeleton };

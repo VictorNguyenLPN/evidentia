@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AGENT_SHARE_SETTINGS_WIDTH } from '@/const/layoutTokens';
 
-import AgentShareSkeleton from './AgentShare';
+import { AgentShareSkeleton } from './AgentShare';
 
 const containerWidths: (number | undefined)[] = [];
 

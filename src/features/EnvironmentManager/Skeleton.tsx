@@ -6,8 +6,8 @@ import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ListSkeleton from '@/components/ListSkeleton';
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { ListSkeleton } from '@/components/ListSkeleton';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { useDensityTokens } from '@/styles/density';
 
 const styles = stylex.create({

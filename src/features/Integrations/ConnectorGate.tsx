@@ -5,7 +5,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import LobehubSkillItem from '@/features/Settings/skill/features/LobehubSkillItem';
 import { SkillListVariantProvider } from '@/features/Settings/skill/features/SkillListRow';
 import { densityTokens } from '@/styles/density.stylex';

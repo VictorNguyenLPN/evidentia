@@ -6,7 +6,7 @@ import { ChevronRight } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { memo } from 'react';
 
-import Divider from './Divider';
+import { Divider } from './Divider';
 
 const styles = stylex.create({
   container: {
@@ -48,4 +48,4 @@ const Cell = memo<CellProps>(({ label, icon, onClick, type }) => {
   );
 });
 
-export default Cell;
+export { Cell };

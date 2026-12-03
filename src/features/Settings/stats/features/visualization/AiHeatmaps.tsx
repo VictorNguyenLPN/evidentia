@@ -5,7 +5,7 @@ import { CoinsIcon, FlameIcon, MessageSquareIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
 import { formatIntergerNumber, formatShortenNumber } from '@/utils/format';
 

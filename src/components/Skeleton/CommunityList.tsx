@@ -111,4 +111,4 @@ const CommunityListSkeleton = memo<CommunityListSkeletonProps>(
 
 CommunityListSkeleton.displayName = 'CommunityListSkeleton';
 
-export default CommunityListSkeleton;
+export { CommunityListSkeleton };

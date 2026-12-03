@@ -9,7 +9,7 @@ import { type ReactNode } from 'react';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { useDensityTokens, useInterfaceDensity } from '@/styles/density';
 
-import SkeletonBar from '../Bar';
+import { SkeletonBar } from '../Bar';
 import { sectionGroupStyles } from './sectionGroupStyles';
 
 const styles = stylex.create({
@@ -188,7 +188,7 @@ const SettingsSectionSkeleton = ({
   );
 };
 
-export default SettingsSectionSkeleton;
+export { SettingsSectionSkeleton };
 
 export interface SettingsFormSkeletonItem {
   /** Placeholder for the field's control; defaults to a control-height bar filling the column. */

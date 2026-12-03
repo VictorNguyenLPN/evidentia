@@ -4,7 +4,7 @@ import { Flexbox } from '@lobehub/ui';
 import { memo, useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router';
 
-import Loading from '@/components/Loading/BrandTextLoading';
+import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import ClassicOnboardingPage from '@/features/Onboarding/Classic';
 import OnboardingContainer from '@/features/Onboarding/Layout';
 import ResponseLanguageStep from '@/features/Onboarding/steps/ResponseLanguageStep';

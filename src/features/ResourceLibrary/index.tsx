@@ -3,9 +3,9 @@
 import { memo, useLayoutEffect } from 'react';
 import { Navigate, useLocation, useParams } from 'react-router';
 
-import NotFound from '@/components/404';
-import AsyncError from '@/components/AsyncError';
-import NProgress from '@/components/NProgress';
+import { NotFound } from '@/components/404';
+import { AsyncError } from '@/components/AsyncError';
+import { NProgress } from '@/components/NProgress';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import Container from '@/features/ResourceLibrary/Container';
 import ResourceManager from '@/features/ResourceManager';

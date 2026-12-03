@@ -27,7 +27,7 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceId', () => ({
 }));
 
 vi.mock('@/components/404', () => ({
-  default: () => <div>not-found</div>,
+  NotFound: () => <div>not-found</div>,
 }));
 
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({

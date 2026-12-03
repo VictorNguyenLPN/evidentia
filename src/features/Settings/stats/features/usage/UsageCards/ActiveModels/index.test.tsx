@@ -29,7 +29,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
 });
 
 vi.mock('@/components/StatisticCard', () => ({
-  default: ({ statistic }: { statistic: { description?: ReactNode; value?: ReactNode } }) => (
+  StatisticCard: ({ statistic }: { statistic: { description?: ReactNode; value?: ReactNode } }) => (
     <div>
       <span>{statistic.value}</span>
       {statistic.description}
@@ -38,7 +38,7 @@ vi.mock('@/components/StatisticCard', () => ({
 }));
 
 vi.mock('@/components/StatisticCard/TitleWithPercentage', () => ({
-  default: ({ title }: { title: string }) => <span>{title}</span>,
+  TitleWithPercentage: ({ title }: { title: string }) => <span>{title}</span>,
 }));
 
 const usageLog: UsageLog[] = [

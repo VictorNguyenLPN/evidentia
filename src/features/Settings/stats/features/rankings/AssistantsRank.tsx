@@ -7,9 +7,9 @@ import qs from 'query-string';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import AsyncBoundary from '@/components/AsyncBoundary';
-import ImperativeModal from '@/components/ImperativeModal';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { DEFAULT_INBOX_AVATAR } from '@/const/meta';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import Link from '@/libs/router/Link';

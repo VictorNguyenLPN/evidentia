@@ -204,4 +204,4 @@ const ImperativeModal = ({
 
 ImperativeModal.displayName = 'ImperativeModal';
 
-export default ImperativeModal;
+export { ImperativeModal };

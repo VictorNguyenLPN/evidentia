@@ -3,7 +3,7 @@ import { type LucideIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { memo } from 'react';
 
-import ImperativeModal from '@/components/ImperativeModal';
+import { ImperativeModal } from '@/components/ImperativeModal';
 
 interface DataStyleModalProps {
   children: ReactNode;
@@ -39,4 +39,4 @@ const DataStyleModal = memo<DataStyleModalProps>(
   },
 );
 
-export default DataStyleModal;
+export { DataStyleModal };

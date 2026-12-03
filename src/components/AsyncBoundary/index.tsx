@@ -3,7 +3,7 @@
 import { Center, Flexbox, Spin } from '@lobehub/ui';
 import { memo, type ReactNode } from 'react';
 
-import AsyncError, { type AsyncErrorVariant } from '../AsyncError';
+import { AsyncError, type AsyncErrorVariant } from '../AsyncError';
 
 /**
  * The four-state gate every data surface owes its user: loading / error / empty /
@@ -111,4 +111,4 @@ const AsyncBoundary = memo<AsyncBoundaryProps>(
 
 AsyncBoundary.displayName = 'AsyncBoundary';
 
-export default AsyncBoundary;
+export { AsyncBoundary };

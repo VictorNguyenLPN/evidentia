@@ -6,9 +6,10 @@ import { RefreshCwIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
-import VisibilityFilter, {
+import { SkeletonBar } from '@/components/Skeleton/Bar';
+import {
   matchesVisibilityFilter,
+  VisibilityFilter,
   type VisibilityFilterValue,
 } from '@/components/VisibilityFilter';
 import { cacheScope } from '@/libs/replica';

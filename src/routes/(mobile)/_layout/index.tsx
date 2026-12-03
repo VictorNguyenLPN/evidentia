@@ -5,7 +5,7 @@ import { Suspense } from 'react';
 import { Outlet } from 'react-router';
 
 import WorkspaceContextSlot from '@/business/client/WorkspaceContextSlot';
-import Loading from '@/components/Loading/BrandTextLoading';
+import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import { RouteMetaBridge } from '@/features/RouteMeta';
 import { useMobileNavigation } from '@/hooks/useMobileNavigation';
 import CmdkLazy from '@/layout/GlobalProvider/CmdkLazy';

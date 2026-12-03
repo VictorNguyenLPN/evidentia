@@ -1,1 +1,5 @@
-export { default, SkeletonItem, SkeletonList } from '@/components/Skeleton/NavPanel/List';
+export {
+  SkeletonList as default,
+  SkeletonItem,
+  SkeletonList,
+} from '@/components/Skeleton/NavPanel/List';

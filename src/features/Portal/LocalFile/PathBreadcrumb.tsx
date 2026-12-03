@@ -13,7 +13,7 @@ import {
 import { ChevronRightIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { useProjectFiles } from '@/features/Conversation/WorkingSidebar/Files/useProjectFiles';
 import { useChatStore } from '@/store/chat';
 

@@ -69,4 +69,4 @@ const TitleWithPercentage = memo<TitleWithPercentageProps>(
   },
 );
 
-export default TitleWithPercentage;
+export { TitleWithPercentage };

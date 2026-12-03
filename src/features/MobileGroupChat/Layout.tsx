@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router';
 
-import MobileContentLayout from '@/components/server/MobileNavLayout';
+import { MobileContentLayout } from '@/components/server/MobileNavLayout';
 import { GroupNotFoundGuard } from '@/features/GroupNotFound';
 
 import { MobileGroupHeader } from './Header';

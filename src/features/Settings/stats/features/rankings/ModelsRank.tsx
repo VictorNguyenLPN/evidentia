@@ -5,8 +5,8 @@ import { MaximizeIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import ImperativeModal from '@/components/ImperativeModal';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { ModelIcon } from '@/components/LobeIcons';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
 

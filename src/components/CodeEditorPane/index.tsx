@@ -14,7 +14,7 @@ import { useIsDark } from '@/hooks/useIsDark';
 
 import { detectIndentStyle } from './indent';
 import { getEditorLanguage } from './language';
-import StatusBar, { type CursorPosition } from './StatusBar';
+import { type CursorPosition, StatusBar } from './StatusBar';
 
 const fallback = createStaticStyles(({ css, cssVar }) => ({
   container: css`
@@ -411,4 +411,4 @@ const CodeEditorPane = memo<CodeEditorPaneProps>(
 
 CodeEditorPane.displayName = 'CodeEditorPane';
 
-export default CodeEditorPane;
+export { CodeEditorPane };

@@ -4,7 +4,7 @@ import { Center, Flexbox, ScrollArea } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ChangelogContent from './ChangelogContent';
+import { ChangelogContent } from './ChangelogContent';
 import { useChangelogModalIndex } from './useChangelog';
 
 const SCROLL_HEIGHT = 'min(80vh, 760px)';
@@ -28,4 +28,4 @@ const ChangelogModalContent = memo(() => {
 
 ChangelogModalContent.displayName = 'ChangelogModalContent';
 
-export default ChangelogModalContent;
+export { ChangelogModalContent };

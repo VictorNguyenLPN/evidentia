@@ -4,7 +4,7 @@ import { createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { densityVars } from '@/styles/densityVars';
 
 import DeviceGrid from './DeviceGrid';

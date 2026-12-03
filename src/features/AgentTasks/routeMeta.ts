@@ -1,6 +1,6 @@
 import { ListTodoIcon } from 'lucide-react';
 
-import TasksSkeleton from '@/components/Skeleton/Tasks';
+import { TasksSkeleton } from '@/components/Skeleton/Tasks';
 import TaskDetailSkeleton from '@/features/AgentTasks/AgentTaskDetail/TaskDetailSkeleton';
 import { usePublishDynamicRouteMeta } from '@/features/RouteMeta/usePublishDynamicRouteMeta';
 import { matchesRouteWorkspace, useRouteWorkspaceId } from '@/features/RouteMeta/workspaceScope';

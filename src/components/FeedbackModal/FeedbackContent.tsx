@@ -8,15 +8,15 @@ import { ImagePlus, Send } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
-import TextArea from '@/components/TextArea';
+import { TextArea } from '@/components/TextArea';
 import { lambdaClient } from '@/libs/trpc/client';
 import { useFileStore } from '@/store/file';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { useUserStore } from '@/store/user/store';
 
-import DiagnosticsField from './DiagnosticsField';
+import { DiagnosticsField } from './DiagnosticsField';
 import type { FeedbackInitialValues } from './types';
 
 interface FeedbackContentProps {
@@ -222,4 +222,4 @@ const FeedbackContent = memo<FeedbackContentProps>(({ initialValues }) => {
 
 FeedbackContent.displayName = 'FeedbackContent';
 
-export default FeedbackContent;
+export { FeedbackContent };

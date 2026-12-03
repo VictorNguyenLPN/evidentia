@@ -4,7 +4,7 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import DragUploadZone, { useUploadFiles } from '@/components/DragUploadZone';
+import { DragUploadZone, useUploadFiles } from '@/components/DragUploadZone';
 import { ChatList, conversationSelectors, useConversationStore } from '@/features/Conversation';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';

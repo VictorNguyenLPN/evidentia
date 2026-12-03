@@ -1,7 +1,7 @@
 import { cssVar, Tooltip } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import AgentProfilePopup from '@/features/AgentProfileCard/AgentProfilePopup';
 
 import { useAgentDisplayMeta } from '../shared/useAgentDisplayMeta';

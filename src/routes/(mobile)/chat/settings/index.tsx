@@ -4,7 +4,7 @@ import { cssVar, Tabs } from '@lobehub/ui';
 import { memo, useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import MobileContentLayout from '@/components/server/MobileNavLayout';
+import { MobileContentLayout } from '@/components/server/MobileNavLayout';
 import { useCategory } from '@/features/AgentSetting/AgentCategory/useCategory';
 import AgentSettings from '@/features/AgentSetting/AgentSettings';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';

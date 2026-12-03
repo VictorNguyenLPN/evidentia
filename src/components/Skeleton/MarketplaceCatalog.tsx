@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { catalogStyles } from '@/features/Marketplace/Catalog/style';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 import { CommunityPageChrome } from './CommunityList';
 
 export const CatalogRowsSkeleton = ({ count = 6 }: { count?: number }) => {

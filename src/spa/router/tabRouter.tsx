@@ -3,7 +3,7 @@
 import { Suspense } from 'react';
 import { createMemoryRouter, Outlet } from 'react-router';
 
-import RouteSegmentSkeleton from '@/components/Skeleton/RouteSegment';
+import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import TabLocationReporter from '@/features/Electron/TabHost/TabLocationReporter';
 import { ErrorBoundary } from '@/utils/router';
 

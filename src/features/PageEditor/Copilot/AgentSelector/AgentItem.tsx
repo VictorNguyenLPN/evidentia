@@ -6,7 +6,7 @@ import {
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import NavItem from '@/features/NavPanel/components/NavItem';
 
 interface AgentItemProps {

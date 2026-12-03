@@ -5,7 +5,7 @@ import { Flexbox, toast } from '@lobehub/ui';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CollapsibleContent from '@/components/CollapsibleContent';
+import { CollapsibleContent } from '@/components/CollapsibleContent';
 import { EditorCanvas } from '@/features/EditorCanvas';
 import { usePermission } from '@/hooks/usePermission';
 import { useGoalStore } from '@/store/goal';

@@ -4,7 +4,8 @@ import { BRANDING_NAME } from '@lobechat/business-const';
 import { createStaticStyles, cssVar } from '@lobehub/ui';
 import { useMemo } from 'react';
 
-import BaseUserAvatar, {
+import {
+  UserAvatar as BaseUserAvatar,
   type UserAvatarProps as BaseUserAvatarProps,
 } from '@/components/UserAvatar';
 import { DEFAULT_USER_AVATAR_URL } from '@/const/meta';

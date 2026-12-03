@@ -4,7 +4,7 @@ import { AlignLeftIcon, Paperclip } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CollapsibleContent from '@/components/CollapsibleContent';
+import { CollapsibleContent } from '@/components/CollapsibleContent';
 import { EditingIndicator, type EditLockClient, useEditLock } from '@/features/EditLock';
 import { EditorCanvas } from '@/features/EditorCanvas';
 import { seedAttachments } from '@/features/EditorCanvas/attachmentRegistry';

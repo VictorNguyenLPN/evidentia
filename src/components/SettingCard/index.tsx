@@ -84,4 +84,4 @@ const SettingCard = memo<SettingCardProps>(
 
 SettingCard.displayName = 'SettingCard';
 
-export default SettingCard;
+export { SettingCard };

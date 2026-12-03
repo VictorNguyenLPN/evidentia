@@ -4,7 +4,7 @@ import { Flexbox, Skeleton } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 
 /** Name width and body line widths per row, so the feed reads as a few distinct speakers. */
 const MESSAGE_ROWS = [
@@ -122,4 +122,4 @@ const ChannelLayoutSkeleton = () => (
   </Flexbox>
 );
 
-export default ChannelLayoutSkeleton;
+export { ChannelLayoutSkeleton };

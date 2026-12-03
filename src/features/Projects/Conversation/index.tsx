@@ -3,7 +3,7 @@
 import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 
-import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
+import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
 import ChatConversation from '@/features/AgentChat/Conversation';
 import ChatHydration from '@/features/AgentChat/Conversation/ChatHydration';
 import TerminalPanelToggle from '@/features/AgentChat/Conversation/Header/TerminalPanelToggle';

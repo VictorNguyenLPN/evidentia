@@ -43,7 +43,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 }));
 
 vi.mock('@/components/AsyncError', () => ({
-  default: ({ onRetry }: { onRetry?: () => void }) => (
+  AsyncError: ({ onRetry }: { onRetry?: () => void }) => (
     <button data-testid="async-error" onClick={onRetry}>
       async-error
     </button>

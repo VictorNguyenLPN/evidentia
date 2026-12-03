@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import AgentAvatar from './index';
+import { AgentAvatar } from './index';
 
 /**
  * An Agent author's avatar in the message list: still until hovered, then it plays its idle loop

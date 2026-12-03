@@ -38,4 +38,4 @@ const NewModelBadgeI18n = memo<NewModelBadgeI18nProps>(({ releasedAt }) => {
  * - Handles i18n via `useTranslation('common')`
  * - Renders nothing when the model is not a new release
  */
-export default NewModelBadgeI18n;
+export { NewModelBadgeI18n };

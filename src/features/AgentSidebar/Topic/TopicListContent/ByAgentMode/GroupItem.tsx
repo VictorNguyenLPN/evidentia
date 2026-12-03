@@ -24,7 +24,7 @@ import { ListFilter, LucideCheck, PlusIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import EmptyNavItem from '@/features/NavPanel/components/EmptyNavItem';
 import { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { canStageDraftOn } from '@/features/Projects/WorkingDirectories/startProjectTopicDraft';

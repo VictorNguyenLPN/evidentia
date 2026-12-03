@@ -46,4 +46,4 @@ const CodeBlock: FC<PropsWithChildren> = ({ children }) => {
   );
 };
 
-export default CodeBlock;
+export { CodeBlock };

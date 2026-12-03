@@ -4,7 +4,7 @@ import { createStaticStyles } from '@lobehub/ui';
 import { BrandLoading, LobeHubText } from '@lobehub/ui/brand';
 import * as stylex from '@stylexjs/stylex';
 
-import BrandWatermark from '@/components/BrandWatermark';
+import { BrandWatermark } from '@/components/BrandWatermark';
 import { isCustomBranding } from '@/const/version';
 
 const fallback = createStaticStyles(({ css }) => ({
@@ -164,4 +164,4 @@ const BrandTextLoading = ({ debugId }: BrandTextLoadingProps) => {
   );
 };
 
-export default BrandTextLoading;
+export { BrandTextLoading };

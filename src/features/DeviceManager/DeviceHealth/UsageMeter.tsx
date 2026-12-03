@@ -4,7 +4,7 @@ import { createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/ui';
 import { useSize } from 'ahooks';
 import { type ReactNode, useRef } from 'react';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 
 import { formatPercent, usageLevel, type UsageThresholds } from './format';
 import { USAGE_COLOR, usageTextColor } from './shared';

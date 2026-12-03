@@ -41,7 +41,7 @@ import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import Loading from '@/components/Loading/BrandTextLoading';
+import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import type { VerifyEvidenceWithUrl } from '@/services/verify';
 import { sx } from '@/styles/sx';
 

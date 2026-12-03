@@ -4,8 +4,8 @@ import { UserPlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { AsyncError } from '@/components/AsyncError';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { projectReviewService } from '@/services/projectReview';
 import type { ProjectDetail } from '@/store/project';
 import { useUserStore } from '@/store/user';

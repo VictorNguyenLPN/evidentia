@@ -20,8 +20,8 @@ import { AlertCircle, Loader2, Square, SquareCheckBig, SquareMinus, X } from 'lu
 import React, { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarketSkillIcon from '@/components/MarketSkillIcon';
-import PluginAvatar from '@/components/Plugins/PluginAvatar';
+import { MarketSkillIcon } from '@/components/MarketSkillIcon';
+import { PluginAvatar } from '@/components/Plugins/PluginAvatar';
 import { useIsDark } from '@/hooks/useIsDark';
 import { useDiscoverStore } from '@/store/discover';
 import { pluginSelectors as discoverPluginSelectors } from '@/store/discover/selectors';

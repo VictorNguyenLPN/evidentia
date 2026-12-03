@@ -5,7 +5,7 @@ import { lazy, memo, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import ProjectDisabled from '@/features/Projects/ProjectDisabled';
 import { useCurrentProjectDetail, useProjectStore } from '@/store/project';

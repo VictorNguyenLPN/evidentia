@@ -4,8 +4,8 @@ import { createStaticStyles, Flexbox } from '@lobehub/ui';
 import { memo, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
-import NotFound from '@/components/404';
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { NotFound } from '@/components/404';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import {
   AgentChannelDetailBodySkeleton,
   AgentChannelListBodySkeleton,

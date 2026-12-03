@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 
 type ProfileSkeletonVariant = 'agent' | 'group';
 
@@ -124,4 +124,4 @@ export const GroupProfileRouteSkeleton = (props: RouteSkeletonProps) => (
   <ProfileSkeleton variant={'group'} {...props} />
 );
 
-export default ProfileSkeleton;
+export { ProfileSkeleton };

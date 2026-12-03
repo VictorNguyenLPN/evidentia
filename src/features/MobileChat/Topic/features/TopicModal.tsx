@@ -4,7 +4,7 @@ import type { PropsWithChildren } from 'react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { OverlayContainerContext } from '@/features/NavPanel/OverlayContainer';
 import { useFetchChatTopics } from '@/hooks/useFetchChatTopics';
 import { useWorkspaceModal } from '@/hooks/useWorkspaceModal';

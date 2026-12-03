@@ -1,7 +1,7 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import MessageVideo from '@/components/MessageVideo';
+import { MessageVideo } from '@/components/MessageVideo';
 import { type ChatVideoItem } from '@/types/index';
 
 interface VideoFileListViewerProps {

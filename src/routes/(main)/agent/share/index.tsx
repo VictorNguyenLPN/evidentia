@@ -4,7 +4,7 @@ import { memo, Suspense } from 'react';
 import { useParams } from 'react-router';
 
 import AgentShareSettingsPage from '@/business/client/AgentShareSettingsPage';
-import AgentShareSkeleton from '@/components/Skeleton/AgentShare';
+import { AgentShareSkeleton } from '@/components/Skeleton/AgentShare';
 import ResourceConfigAccessGate from '@/features/ResourcePermission/ResourceConfigAccessGate';
 
 const AgentSharePage = memo(() => {

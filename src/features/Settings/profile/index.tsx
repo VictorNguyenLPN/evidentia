@@ -6,8 +6,8 @@ import { Form } from '@lobehub/ui/form';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
-import ProfileSkeleton from '@/components/Skeleton/Settings/tabs/Profile';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
+import { ProfileSkeleton } from '@/components/Skeleton/Settings/tabs/Profile';
 import SettingHeader from '@/features/Settings/features/SettingHeader';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { serverConfigSelectors } from '@/store/serverConfig/selectors';

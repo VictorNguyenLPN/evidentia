@@ -5,8 +5,8 @@ import { useLocation } from 'react-router';
 
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
-import SkeletonBar from './Bar';
-import SkeletonContainer from './Conversation/Container';
+import { SkeletonBar } from './Bar';
+import { ConversationSkeletonContainer as SkeletonContainer } from './Conversation/Container';
 
 const HeaderSkeleton = () => (
   <Flexbox
@@ -74,4 +74,4 @@ const GenerationSkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => {
   );
 };
 
-export default GenerationSkeleton;
+export { GenerationSkeleton };

@@ -27,9 +27,10 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ManagedDeviceCreateEntry from '@/business/client/features/ManagedDeviceCreateEntry';
-import AsyncBoundary from '@/components/AsyncBoundary';
-import VisibilityFilter, {
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import {
   matchesVisibilityFilter,
+  VisibilityFilter,
   type VisibilityFilterValue,
 } from '@/components/VisibilityFilter';
 import SettingsPageActions from '@/features/Settings/features/SettingsPageActions';

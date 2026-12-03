@@ -7,7 +7,7 @@ import { ArrowLeftIcon, MonitorXIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { useDeviceList } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
 

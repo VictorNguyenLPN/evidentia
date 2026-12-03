@@ -75,7 +75,7 @@ vi.mock('@lobehub/ui/icons', () => ({
   McpIcon: () => null,
   SkillsIcon: () => <svg data-testid="default-skill-icon" />,
 }));
-vi.mock('@/components/Plugins/PluginAvatar', () => ({ default: () => null }));
+vi.mock('@/components/Plugins/PluginAvatar', () => ({ PluginAvatar: () => null }));
 
 // Run selectors against controlled state (the mocked selectors ignore state).
 vi.mock('@/store/tool', () => ({

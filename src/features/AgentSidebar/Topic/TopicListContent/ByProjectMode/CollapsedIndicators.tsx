@@ -5,8 +5,8 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { TOPIC_STATUS_VISUALS } from '@/components/ExecutionStatus';
-import RingLoadingIcon from '@/components/RingLoading';
-import UnreadDot from '@/components/UnreadDot';
+import { RingLoadingIcon } from '@/components/RingLoading';
+import { UnreadDot } from '@/components/UnreadDot';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/selectors';
 import { type ChatTopic } from '@/types/topic';

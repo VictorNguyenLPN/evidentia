@@ -2,7 +2,7 @@ import type { ISlashMenuOption } from '@lobehub/editor';
 import { cssVar, Flexbox } from '@lobehub/ui';
 import type { ReactNode } from 'react';
 
-import Avatar from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 import { discoverService } from '@/services/discover';
 import { globalHelpers } from '@/store/global/utils';
 import type { DiscoverAssistantItem, DiscoverSkillItem } from '@/types/discover';

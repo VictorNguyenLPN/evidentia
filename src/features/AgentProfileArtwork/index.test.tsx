@@ -13,7 +13,7 @@ vi.mock('@/components/EmojiPicker', () => {
     }, []);
     return <div data-testid="picker" />;
   };
-  return { default: MockEmojiPicker };
+  return { EmojiPicker: MockEmojiPicker };
 });
 
 const props = {

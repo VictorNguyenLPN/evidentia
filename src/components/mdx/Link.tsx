@@ -35,4 +35,4 @@ const A: FC<LinkProps> = ({ href = '', children, ...props }) => {
   );
 };
 
-export default A;
+export { A };

@@ -8,7 +8,7 @@ import { Brain, UserIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import SettingHeader from '@/features/Settings/features/SettingHeader';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
 

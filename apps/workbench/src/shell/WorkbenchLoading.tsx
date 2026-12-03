@@ -1,4 +1,4 @@
-import ContentLoading from '@/components/Loading/ContentLoading';
+import { ContentLoading } from '@/components/Loading/ContentLoading';
 
 const WorkbenchLoading = () => <ContentLoading />;
 

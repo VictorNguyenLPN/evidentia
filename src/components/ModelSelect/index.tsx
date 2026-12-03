@@ -28,8 +28,8 @@ import { useDensityTokens, useInterfaceDensity } from '@/styles/density';
 import { type AiProviderSourceType } from '@/types/aiProvider';
 import { formatTokenNumber } from '@/utils/format';
 
-import NewModelBadgeI18n, { NewModelBadge as NewModelBadgeCore } from './NewModelBadge';
-import RoutingBadge from './RoutingBadge';
+import { NewModelBadge as NewModelBadgeCore, NewModelBadgeI18n } from './NewModelBadge';
+import { RoutingBadge } from './RoutingBadge';
 
 export const TAG_CLASSNAME = 'lobe-model-info-tags';
 

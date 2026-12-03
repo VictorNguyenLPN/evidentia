@@ -14,7 +14,7 @@ import { FolderIcon, PlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { getDeviceIcon } from '@/features/DeviceManager/getDeviceIcon';
 import { deviceSelectors, useDeviceStore } from '@/store/device';
 import { useCurrentProjectList, useProjectStore } from '@/store/project';

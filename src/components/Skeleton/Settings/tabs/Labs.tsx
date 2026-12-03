@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { LAB_FEATURES, type LabFeatureItem } from '@/features/Settings/labs/features';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import { SettingsFormSkeleton, type SettingsFormSkeletonItem, SWITCH_CONTROL } from '../Section';
 import type { SettingsTabSkeleton } from './types';
 
@@ -90,4 +90,4 @@ const Body = () => {
 
 const LabsSkeleton: SettingsTabSkeleton = { Body };
 
-export default LabsSkeleton;
+export { LabsSkeleton };

@@ -4,7 +4,7 @@ import { Center } from '@lobehub/ui';
 import { memo, useCallback, useMemo } from 'react';
 
 import { useCommunityWorkspaceProfile } from '@/business/client/hooks/useCommunityWorkspaceProfile';
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { WorkspaceDetailProvider } from '@/features/Community/Detail/Workspace/DetailProvider';
 import WorkspaceHeader from '@/features/Community/Detail/Workspace/Header';

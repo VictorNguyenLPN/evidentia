@@ -270,4 +270,4 @@ DragUploadZone.displayName = 'DragUploadZone';
 export type { DroppedLocalPath } from './useLocalDragUpload';
 export { usePasteFile } from './usePasteFile';
 export { useUploadFiles } from './useUploadFiles';
-export default DragUploadZone;
+export { DragUploadZone };

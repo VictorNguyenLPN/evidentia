@@ -30,11 +30,11 @@ let agentState: AgentState;
 let chatState: ChatState;
 
 vi.mock('@/components/Skeleton/Conversation/Segment', () => ({
-  default: () => <div data-testid="conversation-skeleton" />,
+  ConversationSegmentSkeleton: () => <div data-testid="conversation-skeleton" />,
 }));
 
 vi.mock('@/components/Skeleton/Surface', () => ({
-  default: ({ variant }: { variant?: string }) => (
+  SurfaceSkeleton: ({ variant }: { variant?: string }) => (
     <div data-testid="surface-skeleton" data-variant={variant} />
   ),
 }));

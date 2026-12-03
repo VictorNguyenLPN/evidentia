@@ -5,8 +5,8 @@ import { BlocksIcon, LayoutDashboardIcon, PlusIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import AsyncError from '@/components/AsyncError';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { openCreateDashboardModal } from '@/features/Dashboard/DashboardFormModal';
 import DashboardListCard, {

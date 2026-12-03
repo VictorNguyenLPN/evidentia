@@ -14,7 +14,7 @@ import { useTreeStore } from '@/store/tree';
 import { getRelativeY, resolveDropPosition } from './dragDropPosition';
 import { useResourceManagerStore } from './store';
 
-const FileIcon = lazy(() => import('@/components/FileIcon'));
+const FileIcon = lazy(() => import('@/components/FileIcon').then((m) => ({ default: m.FileIcon })));
 
 /**
  * Pre-create a transparent 1x1 pixel image for drag operations

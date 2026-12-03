@@ -2,9 +2,9 @@
 
 import { Icon } from '@lobehub/ui';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import Avatar from '@/components/Avatar';
-import WorkspaceAvatar from '@/components/WorkspaceAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { Avatar } from '@/components/Avatar';
+import { WorkspaceAvatar } from '@/components/WorkspaceAvatar';
 import ProjectAvatar from '@/features/Projects/ProjectAvatar';
 import { type ResolvedRouteMeta } from '@/spa/router/routeMeta';
 

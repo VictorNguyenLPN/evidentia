@@ -3,7 +3,7 @@
 import { memo } from 'react';
 import { Navigate } from 'react-router';
 
-import SettingsPageSkeleton from '@/components/Skeleton/Settings/Page';
+import { SettingsPageSkeleton } from '@/components/Skeleton/Settings/Page';
 
 import { useSettingsIndexUrl } from './hooks/useSettingsIndexUrl';
 

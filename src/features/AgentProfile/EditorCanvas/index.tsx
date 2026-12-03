@@ -10,8 +10,8 @@ import type { ReactNode } from 'react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CodeEditorPane from '@/components/CodeEditorPane';
-import AutoSaveHint from '@/components/Editor/AutoSaveHint';
+import { CodeEditorPane } from '@/components/CodeEditorPane';
+import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { createChatInputRichPlugins } from '@/features/ChatInput/InputEditor/plugins';
 import { EditingIndicator } from '@/features/EditLock';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';

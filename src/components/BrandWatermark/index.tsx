@@ -25,4 +25,4 @@ const BrandWatermark = memo<Omit<FlexboxProps, 'children'>>(({ style, ...rest })
   );
 });
 
-export default BrandWatermark;
+export { BrandWatermark };

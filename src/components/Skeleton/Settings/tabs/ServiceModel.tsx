@@ -10,8 +10,8 @@ import {
   useServerConfigStore,
 } from '@/store/serverConfig';
 
-import SkeletonBar from '../../Bar';
-import SettingsSectionSkeleton from '../Section';
+import { SkeletonBar } from '../../Bar';
+import { SettingsSectionSkeleton } from '../Section';
 import { sectionGroupStyles } from '../sectionGroupStyles';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
@@ -126,4 +126,4 @@ const Body = () => {
 
 const ServiceModelSkeleton: SettingsTabSkeleton = { Body };
 
-export default ServiceModelSkeleton;
+export { ServiceModelSkeleton };

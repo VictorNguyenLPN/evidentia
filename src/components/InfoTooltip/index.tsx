@@ -21,4 +21,4 @@ const InfoTooltip = memo<InfoTooltipProps>(({ size, iconStyle, ...res }) => {
   );
 });
 
-export default InfoTooltip;
+export { InfoTooltip };

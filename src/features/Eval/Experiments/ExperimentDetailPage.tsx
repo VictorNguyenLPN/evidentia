@@ -4,7 +4,7 @@ import { createStaticStyles, Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useParams } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { experimentSelectors, useEvalStore } from '@/store/eval';
 

@@ -2,8 +2,8 @@ import { agentDisplayName } from '@lobechat/types';
 import { type CSSProperties, type MouseEventHandler } from 'react';
 import { memo, useState } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import A from '@/components/Avatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { Avatar as A } from '@/components/Avatar';
 
 import { contextSelectors, useConversationStore } from '../../store';
 import { type ChatItemProps } from '../types';

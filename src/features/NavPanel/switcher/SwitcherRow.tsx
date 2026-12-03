@@ -2,7 +2,7 @@ import { Avatar, Block, createStaticStyles, cssVar, Icon, Text } from '@lobehub/
 import { CheckIcon } from 'lucide-react';
 import { memo } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { densityVars } from '@/styles/densityVars';
 
 import { useNavItemMetrics } from '../density';

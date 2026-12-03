@@ -45,4 +45,4 @@ const FormPassword = memo<FormPasswordProps>(
 
 FormPassword.displayName = 'FormPassword';
 
-export default FormPassword;
+export { FormPassword };

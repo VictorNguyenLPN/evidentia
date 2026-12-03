@@ -42,7 +42,7 @@ vi.mock('@/components/FormInput', () => ({
 }));
 
 vi.mock('@/components/InfoTooltip', () => ({
-  default: ({ title }: { title?: string }) => <span aria-hidden="true" title={title} />,
+  InfoTooltip: ({ title }: { title?: string }) => <span aria-hidden="true" title={title} />,
 }));
 
 vi.mock('@/features/AgentChannel/constants', () => ({ getPlatformIcon: () => null }));

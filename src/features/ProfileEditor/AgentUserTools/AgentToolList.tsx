@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useIsWorkspaceOwner } from '@/business/client/hooks/useIsWorkspaceOwner';
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { createAgentSkillStoreModal } from '@/features/AgentSkillStore';
 import ActionDropdown from '@/features/ChatInput/ActionBar/components/ActionDropdown';
 import ToolItem from '@/features/ChatInput/ActionBar/Tools/ToolItem';

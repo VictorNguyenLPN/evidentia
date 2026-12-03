@@ -3,8 +3,8 @@ import { createModal } from '@lobehub/ui';
 import { t } from 'i18next';
 import { lazy, Suspense } from 'react';
 
-import SafeBoundary from '@/components/ErrorBoundary';
-import ContentLoading from '@/components/Loading/ContentLoading';
+import { SafeBoundary } from '@/components/ErrorBoundary';
+import { ContentLoading } from '@/components/Loading/ContentLoading';
 import { isChunkLoadError, notifyChunkError } from '@/utils/chunkError';
 
 import type { createStore } from '../../store';

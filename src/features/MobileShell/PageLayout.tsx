@@ -4,7 +4,7 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { type ComponentType, type FC, type PropsWithChildren, Suspense, useMemo } from 'react';
 import { Outlet, useMatches } from 'react-router';
 
-import MobileContentLayout from '@/components/server/MobileNavLayout';
+import { MobileContentLayout } from '@/components/server/MobileNavLayout';
 import NavHeader from '@/features/NavHeader';
 import { findRouteTitleKey } from '@/features/NavHeader/routeTitle';
 import { useRouteTitle } from '@/features/NavHeader/useRouteTitle';

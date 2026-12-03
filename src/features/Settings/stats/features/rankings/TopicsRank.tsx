@@ -6,8 +6,8 @@ import qs from 'query-string';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import ImperativeModal from '@/components/ImperativeModal';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import Link from '@/libs/router/Link';
 import { useAgentStore } from '@/store/agent';

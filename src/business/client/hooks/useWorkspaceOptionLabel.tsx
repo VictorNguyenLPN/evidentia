@@ -3,7 +3,7 @@
 import { Flexbox, Text } from '@lobehub/ui';
 import { type ReactNode, useCallback } from 'react';
 
-import WorkspaceAvatar from '@/components/WorkspaceAvatar';
+import { WorkspaceAvatar } from '@/components/WorkspaceAvatar';
 
 import type { WorkspaceListItem } from './useActiveWorkspace';
 

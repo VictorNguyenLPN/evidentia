@@ -8,7 +8,7 @@ import * as m from 'motion/react-m';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({

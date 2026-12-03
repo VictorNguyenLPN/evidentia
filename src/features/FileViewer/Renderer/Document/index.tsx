@@ -7,8 +7,8 @@ import { Button, Center, createStaticStyles, cssVar, Flexbox, Text } from '@lobe
 import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
-import Loading from '@/components/Loading/CircleLoading';
+import { FileIcon } from '@/components/FileIcon';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 import { Document, Page, pdfjs } from '@/libs/pdfjs';
 import { localFileService } from '@/services/electron/localFileService';
 
