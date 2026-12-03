@@ -8,6 +8,7 @@ import {
   buildHeteroSpawnArgs,
   HETEROGENEOUS_AGENT_DEFAULT_SELECTION,
   type HeterogeneousProviderApiConfig,
+  type HeterogeneousServerDefaultApiConfig,
   type UIChatMessage,
 } from '@lobechat/types';
 import { t } from 'i18next';
@@ -41,8 +42,7 @@ export type ProviderBindingValidation =
       invalid: false;
       providerApiConfig: HeterogeneousProviderApiConfig | undefined;
       providerBindingActive: boolean;
-      serverDefaultApiConfig:
-        Extract<HeterogeneousProviderApiConfig, { source: 'server-default' }> | undefined;
+      serverDefaultApiConfig: HeterogeneousServerDefaultApiConfig | undefined;
       serverDefaultBindingActive: boolean;
       userProviderBindingActive: boolean;
     }

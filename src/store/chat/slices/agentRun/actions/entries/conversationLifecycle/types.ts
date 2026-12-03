@@ -1,24 +1,24 @@
 import type {
   ChatTopicMetadata,
   ConversationContext,
+  CreateThreadWithMessageParams,
   MessageMetadata,
-  ResolvedAgentAgencyConfig,
+  resolveAgentAgencyConfig,
   SendMessageParams,
   SendMessageServerResponse,
   UIChatMessage,
-  WorkingDirectoryConfig,
+  WorkingDirConfig,
 } from '@lobechat/types';
 import type { ModelProvider } from 'model-bank';
 
 import type { ChatInputEditor } from '@/features/ChatInput';
 import type { ChatStore } from '@/store/chat';
 import type { AgentRuntimeType } from '@/store/chat/slices/agentRun/actions/dispatch/agentDispatcher';
-import type { NewThreadIntent } from '@/store/chat/slices/agentRun/actions/dispatch/newThreadIntent';
 import type {
   parseMentionedAgentsFromEditorData,
-  ResolvedLocalFileReference,
+  SingleAgentMentionDirectRoute,
 } from '@/store/chat/slices/agentRun/actions/entries/commandBus';
-import type { DirectMentionRoute } from '@/store/chat/slices/agentRun/actions/entries/commandBus/parseCommands';
+import type { ParsedLocalFileReference } from '@/store/chat/slices/agentRun/actions/entries/commandBus/parseCommands';
 import type { buildRunLifecycle } from '@/store/chat/slices/agentRun/actions/lifecycle/buildRunLifecycle';
 import type { RunScope } from '@/store/chat/slices/agentRun/actions/lifecycle/types';
 import type { PendingNewTopicDirectory } from '@/store/chat/slices/topic/initialState';
@@ -93,14 +93,14 @@ export interface SendNotificationController {
 }
 
 export interface SendPreflightData {
-  agencyConfig: ResolvedAgentAgencyConfig | undefined;
+  agencyConfig: ReturnType<typeof resolveAgentAgencyConfig> | undefined;
   agentConfig: any;
   agentId: string;
   agentState: any;
   context: ConversationContext;
   contextSelections: SendMessageWithContextParams['contextSelections'];
   currentContextKey: string;
-  directMentionRoute: DirectMentionRoute | undefined;
+  directMentionRoute: SingleAgentMentionDirectRoute | undefined;
   editorData: SendMessageWithContextParams['editorData'];
   enrichedSelectedSkills: any[];
   enrichedSelectedTools: any[];
@@ -117,11 +117,11 @@ export interface SendPreflightData {
   inputMessages: SendMessageWithContextParams['messages'];
   inputParentId: SendMessageWithContextParams['parentId'];
   isGatewayMode: boolean;
-  localFileReferences: ResolvedLocalFileReference[];
+  localFileReferences: ParsedLocalFileReference[];
   mentionedAgents: ReturnType<typeof parseMentionedAgentsFromEditorData>;
   message: string;
   mintedTopicId: string | undefined;
-  newThread: NewThreadIntent | undefined;
+  newThread: CreateThreadWithMessageParams | undefined;
   newTopicProject: { projectId?: string; projectWorkingDirectoryId?: string } | undefined;
   newTopicTitle: string;
   newTopicWorkingDirectory: SendMessageWithContextParams['newTopicWorkingDirectory'];
@@ -143,7 +143,7 @@ export interface SendPreflightData {
   sendOriginActiveAgentId: string | null;
   sendOriginActiveGroupId: string | null;
   sendOriginActiveTopicId: string | null;
-  sendOriginWorkspaceId: string | undefined;
+  sendOriginWorkspaceId: string | null;
   signal: SendMessageWithContextParams['signal'];
   sourceTopic: SendMessageWithContextParams['sourceTopic'];
   stagedDirectory: any;
@@ -187,6 +187,6 @@ export interface OptimisticTurnState {
   tempAssistantId: string;
   tempId: string;
   workingDirectory: string | undefined;
-  workingDirectoryConfig: WorkingDirectoryConfig | undefined;
+  workingDirectoryConfig: WorkingDirConfig | undefined;
   workingDirectoryMetadata: ChatTopicMetadata | undefined;
 }
