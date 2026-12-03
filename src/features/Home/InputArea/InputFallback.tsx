@@ -7,7 +7,7 @@ import { densityVars } from '@/styles/densityVars';
 
 import type { HomeMode } from '../types';
 import { HOME_INPUT_BOTTOM_PADDING, HOME_INPUT_METRICS } from './constants';
-import ModeSelect from './ModeSelect';
+import { ModeSelect } from './ModeSelect';
 
 const { compact, loose } = HOME_INPUT_METRICS;
 
@@ -150,4 +150,4 @@ const InputFallback = memo<InputFallbackProps>(
 
 InputFallback.displayName = 'InputFallback';
 
-export default InputFallback;
+export { InputFallback };

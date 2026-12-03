@@ -7,7 +7,7 @@ import { flushSync } from 'react-dom';
 import { ChatInput } from '@/features/Conversation';
 import { inputSelectors, useConversationStore } from '@/features/Conversation/store';
 
-import HoverExpandBar from './HoverExpandBar';
+import { HoverExpandBar } from './HoverExpandBar';
 
 const styles = createStaticStyles(({ css }) => ({
   row: css`
@@ -139,4 +139,4 @@ const InputRow = memo<InputRowProps>(({ isCollapsed, onExpand, showExpandBar = t
 
 InputRow.displayName = 'FloatingChatPanelInputRow';
 
-export default InputRow;
+export { InputRow };

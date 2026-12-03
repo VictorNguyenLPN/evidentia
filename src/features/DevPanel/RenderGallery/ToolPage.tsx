@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from 'react';
 
 import { densityVars } from '@/styles/densityVars';
 
-import ApiList from './ApiList';
+import { ApiList } from './ApiList';
 import { LIFECYCLE_MODE_LABEL, LIFECYCLE_MODES, type LifecycleMode } from './lifecycleMode';
-import MessageList from './MessageList';
-import ToolPreview from './ToolPreview';
+import { MessageList } from './MessageList';
+import { ToolPreview } from './ToolPreview';
 import { toApiAnchor, type ToolsetEntry } from './useDevtoolsEntries';
 
 const MODE_STORAGE_KEY = 'devtools-render-gallery:lifecycle-mode';
@@ -252,4 +252,4 @@ const DevtoolsToolPage = ({ toolset }: DevtoolsToolPageProps) => {
   );
 };
 
-export default DevtoolsToolPage;
+export { DevtoolsToolPage };

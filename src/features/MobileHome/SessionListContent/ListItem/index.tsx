@@ -3,7 +3,7 @@ import { useHover } from 'ahooks';
 import { memo, useMemo, useRef } from 'react';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
-import GroupAvatar from '@/features/GroupAvatar';
+import { GroupAvatarComponent as GroupAvatar } from '@/features/GroupAvatar';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { densityVars } from '@/styles/densityVars';
 

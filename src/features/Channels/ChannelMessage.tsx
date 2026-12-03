@@ -30,7 +30,7 @@ import { CollapsibleContent } from '@/components/CollapsibleContent';
 import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 import { ChatItem } from '@/features/Conversation/ChatItem';
 import { MarkdownMessage as Markdown } from '@/features/Conversation/Markdown';
-import EntityLinkElement from '@/features/EntityLink/element';
+import { EntityLinkElement } from '@/features/EntityLink/element';
 import MemberProfilePopup from '@/features/MemberProfileCard/MemberProfilePopup';
 import UserAvatar from '@/features/User/UserAvatar';
 import { useUserStore } from '@/store/user';

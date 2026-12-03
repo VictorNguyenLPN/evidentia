@@ -69,4 +69,4 @@ const RunCreateFooter: FC<FooterProps> = ({ loading, onCreateAndStart, onCreateO
   );
 };
 
-export default RunCreateFooter;
+export { RunCreateFooter };

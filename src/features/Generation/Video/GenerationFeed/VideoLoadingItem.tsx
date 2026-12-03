@@ -54,4 +54,4 @@ const VideoLoadingItem = memo<VideoLoadingItemProps>(
 
 VideoLoadingItem.displayName = 'VideoLoadingItem';
 
-export default VideoLoadingItem;
+export { VideoLoadingItem };

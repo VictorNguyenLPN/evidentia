@@ -27,9 +27,9 @@ import { useAgentStore } from '@/store/agent';
 import { chatConfigByIdSelectors } from '@/store/agent/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import ChatBody from './ChatBody';
+import { ChatBody } from './ChatBody';
 import { useSingleInstanceGuard } from './guard';
-import InputRow from './InputRow';
+import { InputRow } from './InputRow';
 
 const SNAP_POINTS = [320, 800] as const;
 const MID_SNAP_POINT = SNAP_POINTS[0];
@@ -298,4 +298,4 @@ const FloatingChatPanel = memo<FloatingChatPanelProps>(
 
 FloatingChatPanel.displayName = 'FloatingChatPanel';
 
-export default FloatingChatPanel;
+export { FloatingChatPanel };

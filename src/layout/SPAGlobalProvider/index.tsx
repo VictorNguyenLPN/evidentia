@@ -32,7 +32,7 @@ if (isDesktop) {
 const ServerVersionOutdatedAlert = lazy(
   () => import('@/layout/GlobalProvider/ServerVersionOutdatedAlert'),
 );
-const DevDock = lazy(() => import('@/features/DevDock'));
+const DevDock = lazy(() => import('@/features/DevDock').then((m) => ({ default: m.DevDock })));
 const ImperativeMountHost = lazy(() =>
   import('@/components/ImperativeMount').then((m) => ({ default: m.ImperativeMountHost })),
 );

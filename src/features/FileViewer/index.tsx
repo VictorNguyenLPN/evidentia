@@ -10,16 +10,16 @@ import { isHtmlFile } from '@/components/HtmlPreview';
 import { type FileListItem } from '@/types/files';
 
 import { isAudioFile, isPdfFile } from './fileType';
-import NotSupport from './NotSupport';
-import AudioViewer from './Renderer/Audio';
-import CodeViewer from './Renderer/Code';
-import HTMLViewer from './Renderer/HTML';
-import ImageViewer from './Renderer/Image';
-import MarkdownViewer from './Renderer/Markdown';
-import MSDocViewer from './Renderer/MSDoc';
+import { NotSupport } from './NotSupport';
+import { AudioViewer } from './Renderer/Audio';
+import { CodeViewer } from './Renderer/Code';
+import { HTMLViewer } from './Renderer/HTML';
+import { ImageViewer } from './Renderer/Image';
+import { MarkdownViewer } from './Renderer/Markdown';
+import { MSDocViewer } from './Renderer/MSDoc';
 import type { PDFViewerProps } from './Renderer/PDF';
 import { preloadPDFRenderer } from './Renderer/PDF/loader';
-import VideoViewer from './Renderer/Video';
+import { VideoViewer } from './Renderer/Video';
 
 // File type definitions
 const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp'];
@@ -231,4 +231,4 @@ const FileViewer = memo<FileViewerProps>((props) => {
   return <CodeViewer fileId={id} fileName={name} key={url} url={url} />;
 });
 
-export default FileViewer;
+export { FileViewer };

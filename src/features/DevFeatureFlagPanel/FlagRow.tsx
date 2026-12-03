@@ -106,4 +106,4 @@ const FlagRow = memo<FlagRowProps>(({ flagKey }) => {
 
 FlagRow.displayName = 'DevFeatureFlagPanel/FlagRow';
 
-export default FlagRow;
+export { FlagRow };

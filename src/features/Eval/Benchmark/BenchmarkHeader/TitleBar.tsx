@@ -140,4 +140,4 @@ const BenchmarkTitleBar = memo<BenchmarkTitleBarProps>(
 
 BenchmarkTitleBar.displayName = 'BenchmarkTitleBar';
 
-export default BenchmarkTitleBar;
+export { BenchmarkTitleBar };

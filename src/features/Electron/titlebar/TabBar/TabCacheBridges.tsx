@@ -54,4 +54,4 @@ const TabCacheBridges = memo(() => {
 
 TabCacheBridges.displayName = 'TabCacheBridges';
 
-export default TabCacheBridges;
+export { TabCacheBridges };

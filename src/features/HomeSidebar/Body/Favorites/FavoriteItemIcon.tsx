@@ -5,7 +5,7 @@ import { memo } from 'react';
 
 import { TaskStatusIcon } from '@/features/AgentTasks/features/TaskStatusIcon';
 import { FavoriteIcon } from '@/features/Favorites';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
 import { useTaskStore } from '@/store/task';
 import { taskDetailSelectors } from '@/store/task/selectors';
 
@@ -40,4 +40,4 @@ const FavoriteItemIcon = memo<{ item: FavoriteItem }>(({ item }) => {
 
 FavoriteItemIcon.displayName = 'FavoriteItemIcon';
 
-export default FavoriteItemIcon;
+export { FavoriteItemIcon };

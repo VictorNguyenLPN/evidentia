@@ -16,8 +16,8 @@ import { type ImageGenerationTopic } from '@/types/generation';
 import { isForbiddenError } from '@/utils/forbiddenError';
 
 import { useGenerationTopicContext } from '../StoreContext';
-import GridItem from './GridItem';
-import ListItem from './ListItem';
+import { GridItem } from './GridItem';
+import { ListItem } from './ListItem';
 
 interface TopicItemProps {
   showMoreInfo?: boolean;
@@ -200,4 +200,4 @@ const TopicItem = memo<TopicItemProps>(({ topic, showMoreInfo, style }) => {
 
 TopicItem.displayName = 'TopicItem';
 
-export default TopicItem;
+export { TopicItem };

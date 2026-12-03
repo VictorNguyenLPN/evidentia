@@ -12,9 +12,9 @@ import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 import { SessionDefaultGroup } from '@/types/session';
 
-import CreateAgentButton from '../CreateAgentButton';
-import GroupItem from './AgentGroupItem';
-import AgentItem from './AgentItem';
+import { CreateAgentButton } from '../CreateAgentButton';
+import { GroupItem } from './AgentGroupItem';
+import { AgentItem } from './AgentItem';
 import { useKeepSidebarListed } from './useAgentList';
 
 interface SessionListProps {
@@ -81,4 +81,4 @@ const List = memo<SessionListProps>(
   },
 );
 
-export default List;
+export { List };

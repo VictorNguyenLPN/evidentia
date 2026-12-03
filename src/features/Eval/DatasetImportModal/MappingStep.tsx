@@ -312,4 +312,4 @@ const MappingStep = memo<MappingStepProps>(
   },
 );
 
-export default MappingStep;
+export { MappingStep };

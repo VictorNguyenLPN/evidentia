@@ -5,7 +5,7 @@ import { memo, type ReactNode } from 'react';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
-import Time from '@/features/Home/components/Time';
+import { Time } from '@/features/Home/components/Time';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useInterfaceDensity } from '@/styles/density';
 
@@ -98,4 +98,4 @@ const TopicRow = memo<TopicRowProps>(({ action, topic, leading, trailing }) => {
   );
 });
 
-export default TopicRow;
+export { TopicRow };

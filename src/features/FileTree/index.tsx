@@ -338,6 +338,6 @@ const FileTree = memo<FileTreeProps>(
 
 FileTree.displayName = 'FileTree';
 
-export { default as FileTreeSkeleton } from './Skeleton';
+export { FileTreeSkeleton } from './Skeleton';
 
-export default FileTree;
+export { FileTree };

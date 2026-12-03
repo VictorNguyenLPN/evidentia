@@ -11,7 +11,7 @@ import AccountDeletion from '@/business/client/features/AccountDeletion';
 import { useTransferAgentsFormItem } from '@/business/client/hooks/useTransferAgentsFormItem';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { useDataExportItem } from '@/features/DataExporter/useDataExportItem';
-import DataImporter from '@/features/DataImporter';
+import { DataImporter } from '@/features/DataImporter';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { featureFlagsSelectors, serverConfigSelectors } from '@/store/serverConfig/selectors';

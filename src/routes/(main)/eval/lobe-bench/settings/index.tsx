@@ -1,3 +1,3 @@
 'use client';
 
-export { default } from '@/features/LobeBench/Settings';
+export { LobeBenchSettings as default } from '@/features/LobeBench/Settings';

@@ -279,4 +279,4 @@ const CaptureContent: FC<CaptureContentProps> = ({ draft, formId, onLoadingChang
   );
 };
 
-export default CaptureContent;
+export { CaptureContent };

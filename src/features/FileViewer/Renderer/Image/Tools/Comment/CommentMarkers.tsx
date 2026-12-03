@@ -119,4 +119,4 @@ const CommentMarkers = ({ activeId, comments, onSelect, rotation }: CommentMarke
   });
 };
 
-export default CommentMarkers;
+export { CommentMarkers };

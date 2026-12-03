@@ -8,7 +8,7 @@ const viewer = vi.hoisted(() => ({ props: vi.fn() }));
 
 vi.mock('@/services/sandboxStorage', () => ({ sandboxStorageService: service }));
 vi.mock('@/features/FileViewer', () => ({
-  default: (props: Record<string, unknown>) => {
+  FileViewer: (props: Record<string, unknown>) => {
     viewer.props(props);
     return <div data-testid={'file-viewer'}>{String(props.url)}</div>;
   },

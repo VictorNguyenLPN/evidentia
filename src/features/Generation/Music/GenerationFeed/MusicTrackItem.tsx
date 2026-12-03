@@ -115,4 +115,4 @@ const MusicTrackItem = memo<MusicTrackItemProps>(
 
 MusicTrackItem.displayName = 'MusicTrackItem';
 
-export default MusicTrackItem;
+export { MusicTrackItem };

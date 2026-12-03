@@ -3,7 +3,7 @@
 import { memo } from 'react';
 
 import { type ResolvedTab } from '../TabBar/hooks/useResolvedTabs';
-import PageItem from './PageItem';
+import { PageItem } from './PageItem';
 import { useStyles } from './style';
 
 interface SectionProps {
@@ -30,4 +30,4 @@ const Section = memo<SectionProps>(({ title, items, isPinned, onClose }) => {
 
 Section.displayName = 'Section';
 
-export default Section;
+export { Section };

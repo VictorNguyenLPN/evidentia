@@ -148,4 +148,4 @@ const RecordTable = ({
   );
 };
 
-export default RecordTable;
+export { RecordTable };

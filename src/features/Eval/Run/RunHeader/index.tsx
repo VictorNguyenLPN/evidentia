@@ -31,7 +31,7 @@ import { useTranslation } from 'react-i18next';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { createRunEditModal } from '@/features/Eval/Benchmark/RunEditModal';
-import StatusBadge from '@/features/Eval/StatusBadge';
+import { StatusBadge } from '@/features/Eval/StatusBadge';
 import { benchmarkDatasetPath, runBackPath } from '@/features/LobeBench/experimentNavigation';
 import { useIsLobeBenchBenchmark } from '@/features/LobeBench/useIsLobeBenchBenchmark';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -455,4 +455,4 @@ const RunHeader = memo<RunHeaderProps>(({ run, benchmarkId, hideStart }) => {
   );
 });
 
-export default RunHeader;
+export { RunHeader };

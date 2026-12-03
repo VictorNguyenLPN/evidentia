@@ -8,4 +8,4 @@ const CfgSliderInput = memo(() => {
   return <SliderWithInput max={max} min={min} value={value} onChange={setValue} />;
 });
 
-export default CfgSliderInput;
+export { CfgSliderInput };

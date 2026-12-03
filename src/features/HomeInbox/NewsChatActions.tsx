@@ -79,4 +79,4 @@ const NewsChatActions = memo<NewsChatActionsProps>(({ agentId, taskId, title, to
 
 NewsChatActions.displayName = 'NewsChatActions';
 
-export default NewsChatActions;
+export { NewsChatActions };

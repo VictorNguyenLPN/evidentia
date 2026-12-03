@@ -24,4 +24,4 @@ const ModelAction = memo<ModelActionProps>(({ title, content }) => {
 
 ModelAction.displayName = 'ModelAction';
 
-export default ModelAction;
+export { ModelAction };

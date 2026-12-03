@@ -220,4 +220,4 @@ const LobeBenchContenders = memo(() => {
 
 LobeBenchContenders.displayName = 'LobeBenchContenders';
 
-export default LobeBenchContenders;
+export { LobeBenchContenders };

@@ -9,8 +9,8 @@ import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { useGroupProfileStore } from '@/store/groupProfile';
 
-import AgentBuilderConversation from './AgentBuilderConversation';
-import AgentBuilderProvider from './AgentBuilderProvider';
+import { AgentBuilderConversation } from './AgentBuilderConversation';
+import { AgentBuilderProvider } from './AgentBuilderProvider';
 
 const AgentBuilder = memo(() => {
   const chatPanelExpanded = useGroupProfileStore((s) => s.chatPanelExpanded);
@@ -52,4 +52,4 @@ const AgentBuilder = memo(() => {
   );
 });
 
-export default AgentBuilder;
+export { AgentBuilder };

@@ -9,8 +9,8 @@ import { AsyncError } from '@/components/AsyncError';
 import { useDocumentStore } from '@/store/document';
 import { editorSelectors } from '@/store/document/slices/editor';
 
-import DocumentIdMode from './DocumentIdMode';
-import InternalEditor from './InternalEditor';
+import { DocumentIdMode } from './DocumentIdMode';
+import { InternalEditor } from './InternalEditor';
 
 const handleContentChangeStore = vi.fn();
 const performSave = vi.fn();
@@ -75,11 +75,11 @@ vi.mock('@/store/document/slices/editor', () => ({
 }));
 
 vi.mock('./InternalEditor', () => ({
-  default: vi.fn(() => <div data-testid="internal-editor" />),
+  InternalEditor: vi.fn(() => <div data-testid="internal-editor" />),
 }));
 
 vi.mock('./UnsavedChangesGuard', () => ({
-  default: vi.fn(() => null),
+  UnsavedChangesGuard: vi.fn(() => null),
 }));
 
 describe('DocumentIdMode', () => {

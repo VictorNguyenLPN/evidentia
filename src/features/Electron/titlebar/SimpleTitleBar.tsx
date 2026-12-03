@@ -9,7 +9,7 @@ import { electronStylish } from '@/styles/electron';
 import { getPlatform, isMacOS } from '@/utils/platform';
 
 import { useWatchThemeUpdate } from '../system/useWatchThemeUpdate';
-import WinControl, { WINDOW_CONTROL_WIDTH } from './WinControl';
+import { WinControl, WINDOW_CONTROL_WIDTH } from './WinControl';
 
 const isMac = isMacOS();
 const isLinux = getPlatform() === 'Linux';
@@ -41,4 +41,4 @@ const SimpleTitleBar: FC = () => {
   );
 };
 
-export default SimpleTitleBar;
+export { SimpleTitleBar };

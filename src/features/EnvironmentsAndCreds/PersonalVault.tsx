@@ -64,4 +64,4 @@ const PersonalVault = memo<PersonalVaultProps>(({ headerLeading }) => {
 
 PersonalVault.displayName = 'PersonalVault';
 
-export default PersonalVault;
+export { PersonalVault };

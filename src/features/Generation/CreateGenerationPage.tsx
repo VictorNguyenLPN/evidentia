@@ -142,4 +142,4 @@ const CreateGenerationPage = memo<CreateGenerationPageProps>(
 
 CreateGenerationPage.displayName = 'CreateGenerationPage';
 
-export default CreateGenerationPage;
+export { CreateGenerationPage };

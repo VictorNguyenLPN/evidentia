@@ -324,4 +324,4 @@ const PermissionForm = memo<PermissionFormProps>(({ groupId }) => {
 
 PermissionForm.displayName = 'GroupPermissionForm';
 
-export default PermissionForm;
+export { PermissionForm };

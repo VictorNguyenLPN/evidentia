@@ -1,6 +1,6 @@
 import { NavPanelPortal } from '@/features/NavPanel/NavPanelPortal';
 
-import HomeSidebarContent from './Content';
+import { HomeSidebarContent } from './Content';
 
 const HomeNavPanelPortal = () => (
   <NavPanelPortal navKey="home">
@@ -8,4 +8,4 @@ const HomeNavPanelPortal = () => (
   </NavPanelPortal>
 );
 
-export default HomeNavPanelPortal;
+export { HomeNavPanelPortal };

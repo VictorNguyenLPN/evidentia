@@ -11,10 +11,10 @@ import { authSelectors } from '@/store/user/slices/auth/selectors';
 import { SessionDefaultGroup } from '@/types/index';
 
 import { resolveAgentListContentState } from './agentListContentState';
-import Group from './Group';
-import InboxItem from './InboxItem';
-import SessionList from './List';
-import SortableList from './SortableList';
+import { Group } from './Group';
+import { InboxItem } from './InboxItem';
+import { List as SessionList } from './List';
+import { SortableList } from './SortableList';
 import { useAgentList } from './useAgentList';
 
 interface AgentListContentProps {
@@ -113,4 +113,4 @@ const AgentListContent = memo<AgentListContentProps>(({ hideInbox, onMoreClick }
 
 AgentListContent.displayName = 'AgentListContent';
 
-export default AgentListContent;
+export { AgentListContent };

@@ -56,4 +56,4 @@ const EditingIndicator = memo<EditingIndicatorProps>(({ holderId, pending }) => 
   );
 });
 
-export default EditingIndicator;
+export { EditingIndicator };

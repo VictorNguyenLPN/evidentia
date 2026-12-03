@@ -9,10 +9,10 @@ import { Fragment, memo, useCallback, useState } from 'react';
 import { Document, Page, pdfjs } from '@/libs/pdfjs';
 
 import { toSameOriginFileProxyUrl } from '../../fileProxyUrl';
-import HighlightLayer from './HighlightLayer';
+import { HighlightLayer } from './HighlightLayer';
 import { styles } from './style';
 import { useChunkHighlights } from './useChunkHighlights';
-import useResizeObserver from './useResizeObserver';
+import { useResizeObserver } from './useResizeObserver';
 
 const options = {
   cMapUrl: `https://registry.npmmirror.com/pdfjs-dist/${pdfjs.version}/files/cmaps/`,
@@ -88,4 +88,4 @@ const PDFViewer = memo<PDFViewerProps>(({ url, fileId, showChunkHighlights = tru
   );
 });
 
-export default PDFViewer;
+export { PDFViewer };

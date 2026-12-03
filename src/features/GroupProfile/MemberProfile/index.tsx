@@ -18,9 +18,9 @@ import { useAgentGroupStore } from '@/store/agentGroup';
 import { agentGroupSelectors } from '@/store/agentGroup/selectors';
 import { useGroupProfileStore } from '@/store/groupProfile';
 
-import AutoSaveHint from '../Header/AutoSaveHint';
-import AgentHeader from './AgentHeader';
-import AgentTool from './AgentTool';
+import { AutoSaveHint } from '../Header/AutoSaveHint';
+import { AgentHeader } from './AgentHeader';
+import { AgentTool } from './AgentTool';
 
 const MemberProfile = memo(() => {
   const { t } = useTranslation(['setting', 'chat']);
@@ -191,4 +191,4 @@ const MemberProfile = memo(() => {
   );
 });
 
-export default MemberProfile;
+export { MemberProfile };

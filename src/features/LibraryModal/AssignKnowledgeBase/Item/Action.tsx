@@ -103,4 +103,4 @@ const Actions = memo<ActionsProps>(({ id, type, enabled }) => {
   );
 });
 
-export default Actions;
+export { Actions };

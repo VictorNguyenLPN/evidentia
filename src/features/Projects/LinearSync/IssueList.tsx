@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 import useSWRInfinite from 'swr/infinite';
 
-import LinearIcon from '@/features/Integrations/Linear/LinearIcon';
+import { LinearIcon } from '@/features/Integrations/Linear/LinearIcon';
 import { linearKeys } from '@/features/Integrations/Linear/swrKeys';
 import { type LinearIssueFilterParams, linearService } from '@/services/linear';
 import { useInterfaceDensity } from '@/styles/density';

@@ -315,4 +315,4 @@ const DatasetCreateContent: FC<DatasetCreateContentProps> = ({
   );
 };
 
-export default DatasetCreateContent;
+export { DatasetCreateContent };

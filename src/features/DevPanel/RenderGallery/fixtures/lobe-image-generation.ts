@@ -2,7 +2,7 @@
 
 import { defineFixtures, single, variants } from './_helpers';
 
-export default defineFixtures({
+export const lobeImageGenerationFixtures = defineFixtures({
   identifier: 'lobe-image-generation',
   fixtures: {
     getImageModelParameters: single({

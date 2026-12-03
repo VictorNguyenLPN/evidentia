@@ -138,4 +138,4 @@ const VersionList = memo<{ widgetId: string }>(({ widgetId }) => {
 
 VersionList.displayName = 'DashboardVersionList';
 
-export default VersionList;
+export { VersionList };

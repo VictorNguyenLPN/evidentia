@@ -56,4 +56,4 @@ const HotkeyContent = memo<HotkeyContentProps>(({ groupId }) => {
   );
 });
 
-export default HotkeyContent;
+export { HotkeyContent };

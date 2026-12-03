@@ -138,4 +138,4 @@ const Automation = memo(() => {
 
 Automation.displayName = 'GithubIntegrationAutomation';
 
-export default Automation;
+export { Automation };

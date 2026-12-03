@@ -7,8 +7,8 @@ import type { DashboardWidgetItem } from '@/services/dashboard';
 import { dashboardSelectors, useDashboardStore } from '@/store/dashboard';
 
 import { useWidgetTrend } from '../hooks/useWidgetTrend';
-import WidgetCard from '../WidgetCard';
-import WidgetRefreshButton from '../WidgetRefreshButton';
+import { WidgetCard } from '../WidgetCard';
+import { WidgetRefreshButton } from '../WidgetRefreshButton';
 
 interface BoardWidgetCardProps {
   onOpen: (widgetId: string) => void;
@@ -36,4 +36,4 @@ const BoardWidgetCard = memo<BoardWidgetCardProps>(({ view, widget, onOpen }) =>
 
 BoardWidgetCard.displayName = 'DashboardBoardWidgetCard';
 
-export default BoardWidgetCard;
+export { BoardWidgetCard };

@@ -3,7 +3,7 @@ import { Block, cssVar, Text, Tooltip } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import HeterogeneousTag from '@/features/HeterogeneousTag';
+import { HeterogeneousTag } from '@/features/HeterogeneousTag';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 import { useTaskStore } from '@/store/task';

@@ -345,4 +345,4 @@ const EnvironmentItem = memo<EnvironmentItemProps>((props) => {
 
 EnvironmentItem.displayName = 'EnvironmentItem';
 
-export default EnvironmentItem;
+export { EnvironmentItem };

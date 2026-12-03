@@ -13,7 +13,7 @@ import { dashboardSelectors, useDashboardStore } from '@/store/dashboard';
 
 import { openCreateDashboardModal } from '../DashboardFormModal';
 import { dashboardPageStyles as pageStyles } from '../pageStyles';
-import DashboardListCard, { dashboardListStyles } from './DashboardListCard';
+import { DashboardListCard, dashboardListStyles } from './DashboardListCard';
 
 /** Home: the personal boards (no workspace / project / agent) and creating one. */
 const DashboardListPage = memo(() => {
@@ -94,4 +94,4 @@ const DashboardListPage = memo(() => {
 
 DashboardListPage.displayName = 'DashboardListPage';
 
-export default DashboardListPage;
+export { DashboardListPage };

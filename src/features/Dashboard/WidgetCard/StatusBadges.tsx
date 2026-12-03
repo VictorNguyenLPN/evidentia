@@ -50,4 +50,4 @@ const StatusBadges = memo<StatusBadgesProps>(({ health, badges = health.badges }
 
 StatusBadges.displayName = 'DashboardWidgetStatusBadges';
 
-export default StatusBadges;
+export { StatusBadges };

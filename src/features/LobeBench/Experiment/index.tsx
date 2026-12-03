@@ -63,7 +63,7 @@ import {
   runStats,
   summarizeCaseResult,
 } from '@/features/LobeBench/lobeBench';
-import RunsSection from '@/features/LobeBench/RunsSection';
+import { RunsSection } from '@/features/LobeBench/RunsSection';
 import { useDeleteExperiment } from '@/features/LobeBench/useDeleteExperiment';
 import { useExperimentActions } from '@/features/LobeBench/useExperimentActions';
 import {
@@ -1189,4 +1189,4 @@ const ExperimentPage = () => (
   </LaunchPage>
 );
 
-export default ExperimentPage;
+export { ExperimentPage };

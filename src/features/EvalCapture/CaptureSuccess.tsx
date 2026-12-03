@@ -41,4 +41,4 @@ const CaptureSuccess: FC<CaptureSuccessProps> = ({ datasetName }) => {
   );
 };
 
-export default CaptureSuccess;
+export { CaptureSuccess };

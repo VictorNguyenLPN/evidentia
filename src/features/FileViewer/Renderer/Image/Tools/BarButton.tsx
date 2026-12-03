@@ -37,4 +37,4 @@ const BarButton = ({ extra, icon, label, title, ...rest }: BarButtonProps) => {
   );
 };
 
-export default BarButton;
+export { BarButton };

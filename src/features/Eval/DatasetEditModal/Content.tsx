@@ -301,4 +301,4 @@ const DatasetEditContent: FC<DatasetEditContentProps> = ({
   );
 };
 
-export default DatasetEditContent;
+export { DatasetEditContent };

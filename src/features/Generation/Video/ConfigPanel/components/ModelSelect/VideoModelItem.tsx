@@ -12,4 +12,4 @@ const VideoModelItem = (props: VideoModelItemProps) => (
   <GenerationModelItem {...props} priceKind="video" showPrice={true} />
 );
 
-export default VideoModelItem;
+export { VideoModelItem };

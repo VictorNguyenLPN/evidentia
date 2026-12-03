@@ -7,11 +7,11 @@ import { CircleDollarSign, Clock, Layers, type LucideIcon, Trophy } from 'lucide
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Sparkline from '@/features/Eval/Sparkline';
+import { Sparkline } from '@/features/Eval/Sparkline';
 import { formatDuration, formatDurationMinutes } from '@/routes/(main)/eval/utils';
 import { densityVars } from '@/styles/densityVars';
 
-import BenchmarkTitleBar from './TitleBar';
+import { BenchmarkTitleBar } from './TitleBar';
 import { topPerformersOf } from './topPerformers';
 
 const RANK_COLORS = [cssVar.colorPrimary, cssVar.colorSuccess, cssVar.colorTextQuaternary];
@@ -414,4 +414,4 @@ const BenchmarkHeader = memo<BenchmarkHeaderProps>(
   },
 );
 
-export default BenchmarkHeader;
+export { BenchmarkHeader };

@@ -95,4 +95,4 @@ const CharLimitBanner = memo<CharLimitBannerProps>(({ documentId, sticky }) => {
 
 CharLimitBanner.displayName = 'CharLimitBanner';
 
-export default CharLimitBanner;
+export { CharLimitBanner };

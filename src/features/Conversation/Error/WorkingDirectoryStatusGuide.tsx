@@ -3,7 +3,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useCommitWorkingDirectory } from '@/features/ChatInput/ControlBar/useCommitWorkingDirectory';
-import HeterogeneousAgentStatusGuide from '@/features/Electron/HeterogeneousAgent/StatusGuide';
+import { HeterogeneousAgentStatusGuide } from '@/features/Electron/HeterogeneousAgent/StatusGuide';
 import type {
   HeterogeneousAgentStatusGuideProps,
   HeterogeneousAgentWorkingDirectoryResetState,

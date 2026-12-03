@@ -8,7 +8,7 @@ import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
 import { shinyTextStyles } from '@/styles';
 import { densityVars } from '@/styles/densityVars';
 

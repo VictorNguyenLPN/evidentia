@@ -3,7 +3,7 @@
 import { MessageSquareShareIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import BarButton from './BarButton';
+import { BarButton } from './BarButton';
 import { type ImageMarkup, isMarkupEmpty } from './markup';
 import { useSendMarkupToChat } from './useSendMarkupToChat';
 
@@ -42,4 +42,4 @@ const SendToChatButton = ({ markup, onBeforeSend, onSent }: SendToChatButtonProp
   );
 };
 
-export default SendToChatButton;
+export { SendToChatButton };

@@ -10,8 +10,8 @@ import {
 import { t } from 'i18next';
 
 import { type CaptureDraft } from './buildCaptureDraft';
-import CaptureContent from './CaptureContent';
-import CaptureSuccess from './CaptureSuccess';
+import { CaptureContent } from './CaptureContent';
+import { CaptureSuccess } from './CaptureSuccess';
 
 export { buildCaptureDraft, type CaptureDraft } from './buildCaptureDraft';
 

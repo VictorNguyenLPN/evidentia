@@ -144,4 +144,4 @@ const GenerationShareContent = memo<GenerationShareContentProps>(
 
 GenerationShareContent.displayName = 'GenerationShareContent';
 
-export default GenerationShareContent;
+export { GenerationShareContent };

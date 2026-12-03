@@ -81,4 +81,4 @@ const GenerationFeed = memo<GenerationFeedProps>(({ batches, renderBatchItem }) 
 
 GenerationFeed.displayName = 'GenerationFeed';
 
-export default GenerationFeed;
+export { GenerationFeed };

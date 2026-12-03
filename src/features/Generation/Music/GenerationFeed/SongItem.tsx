@@ -10,9 +10,9 @@ import { createMusicSelectors } from '@/store/music/selectors';
 import { AsyncTaskStatus } from '@/types/asyncTask';
 import type { Generation, GenerationBatch } from '@/types/generation';
 
-import MusicErrorItem from './MusicErrorItem';
-import MusicLoadingItem from './MusicLoadingItem';
-import MusicTrackItem from './MusicTrackItem';
+import { MusicErrorItem } from './MusicErrorItem';
+import { MusicLoadingItem } from './MusicLoadingItem';
+import { MusicTrackItem } from './MusicTrackItem';
 import { getMusicAsset, getSongFileName } from './utils';
 
 interface SongItemProps {
@@ -120,4 +120,4 @@ const SongItem = memo<SongItemProps>(({ batch, generation, index, topicId }) => 
 
 SongItem.displayName = 'MusicSongItem';
 
-export default SongItem;
+export { SongItem };

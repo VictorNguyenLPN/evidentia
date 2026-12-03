@@ -3,8 +3,8 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Body from '@/features/Generation/GenerationLayout/Body';
-import Header from '@/features/Generation/GenerationLayout/Header';
+import { Body } from '@/features/Generation/GenerationLayout/Body';
+import { Header } from '@/features/Generation/GenerationLayout/Header';
 import type { GenerationLayoutCommonProps } from '@/features/Generation/GenerationLayout/types';
 import SideBarLayout from '@/features/NavPanel/SideBarLayout';
 import { useMusicStore } from '@/store/music';

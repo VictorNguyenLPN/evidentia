@@ -146,4 +146,4 @@ const HtmlView = memo<HtmlViewProps>(({ html, output, framed }) => {
 
 HtmlView.displayName = 'DashboardWidgetHtmlView';
 
-export default HtmlView;
+export { HtmlView };

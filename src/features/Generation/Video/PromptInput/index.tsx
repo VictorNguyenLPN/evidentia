@@ -29,8 +29,8 @@ import {
   useVideoGenerationModelNotice,
 } from '@/features/Generation/GenerationInput';
 import { AspectRatioSelect } from '@/features/Generation/Image/ConfigPanel';
-import Select from '@/features/Generation/Image/ConfigPanel/components/Select';
-import VideoModelItem from '@/features/Generation/Video/ConfigPanel/components/ModelSelect/VideoModelItem';
+import { SizeSelect as Select } from '@/features/Generation/Image/ConfigPanel/components/Select';
+import { VideoModelItem } from '@/features/Generation/Video/ConfigPanel/components/ModelSelect/VideoModelItem';
 import ModelSwitchPanel from '@/features/ModelSwitchPanel';
 import PromptTransformAction from '@/features/PromptTransform/PromptTransformAction';
 import { useFetchAiVideoConfig } from '@/hooks/useFetchAiVideoConfig';
@@ -53,8 +53,8 @@ import type { VideoGenerationAsset } from '@/types/generation';
 import { generateUniqueSeeds } from '@/utils/number';
 
 import { revealVideoGeneration, useVideoVersionMap } from '../GenerationFeed/videoVersion';
-import EditingVideoHeader from './EditingVideoHeader';
-import PromptTitle from './Title';
+import { EditingVideoHeader } from './EditingVideoHeader';
+import { VideoPromptTitle as PromptTitle } from './Title';
 import { useVideoReferenceUpload } from './useVideoReferenceUpload';
 
 interface PromptInputProps {
@@ -814,4 +814,4 @@ const PromptInput = ({ showTitle = false }: PromptInputProps) => {
   );
 };
 
-export default PromptInput;
+export { PromptInput };

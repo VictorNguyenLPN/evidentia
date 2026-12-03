@@ -124,4 +124,4 @@ export const openConversationPicker = (onPick: (topicId: string) => void) =>
     width: 560,
   });
 
-export default ConversationPicker;
+export { ConversationPicker };

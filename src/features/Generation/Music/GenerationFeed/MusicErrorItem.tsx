@@ -135,4 +135,4 @@ const MusicErrorItem = memo<MusicErrorItemProps>(
 
 MusicErrorItem.displayName = 'MusicErrorItem';
 
-export default MusicErrorItem;
+export { MusicErrorItem };

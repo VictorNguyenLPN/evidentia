@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useChatInputResourceAccess } from '@/features/ChatInput/hooks/useChatInputResourceAccess';
-import DeviceLoadMeter, { useDeviceLoad } from '@/features/DeviceManager/DeviceLoadMeter';
+import { DeviceLoadMeter, useDeviceLoad } from '@/features/DeviceManager/DeviceLoadMeter';
 import { isCurrentMachineDevice, useCurrentMachine } from '@/features/DeviceManager/devicePicker';
 import { OfflineDevicesToggle } from '@/features/DeviceManager/OfflineDevicesToggle';
 import { ExecutionTargetDeviceStatus, ExecutionTargetIcon } from '@/features/ExecutionTargetPicker';

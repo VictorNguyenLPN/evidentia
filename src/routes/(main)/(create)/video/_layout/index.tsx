@@ -1,6 +1,6 @@
 'use client';
 
-import GenerationLayout from '@/features/Generation/GenerationLayout';
+import { GenerationLayout } from '@/features/Generation/GenerationLayout';
 import { useVideoStore } from '@/store/video';
 
 import Sidebar from './Sidebar';

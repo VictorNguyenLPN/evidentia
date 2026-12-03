@@ -3,7 +3,7 @@ import { Icon } from '@lobehub/ui';
 import { memo } from 'react';
 
 import { TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
 
 import { goalStatusToTaskStatus } from './goalPresentation';
 

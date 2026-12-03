@@ -55,4 +55,4 @@ const FpsWidget = memo(() => {
 
 FpsWidget.displayName = 'DevDockFpsWidget';
 
-export default FpsWidget;
+export { FpsWidget };

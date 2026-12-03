@@ -68,4 +68,4 @@ const MusicLoadingItem = memo<MusicLoadingItemProps>(({ generation, avgLatencyMs
 
 MusicLoadingItem.displayName = 'MusicLoadingItem';
 
-export default MusicLoadingItem;
+export { MusicLoadingItem };

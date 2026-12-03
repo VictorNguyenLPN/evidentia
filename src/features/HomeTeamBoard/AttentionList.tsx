@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
-import AuthorChip from '@/features/HomeInbox/AuthorChip';
+import { AuthorChip } from '@/features/HomeInbox/AuthorChip';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { useDensity } from '@/styles/density';
@@ -261,4 +261,4 @@ const AttentionList = ({ items, now }: { items: AgentRunBoardAttentionItem[]; no
   );
 };
 
-export default AttentionList;
+export { AttentionList };

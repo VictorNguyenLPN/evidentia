@@ -1,6 +1,6 @@
 'use client';
 
-import HomeNavPanelPortal from '@/features/HomeSidebar';
+import { HomeNavPanelPortal } from '@/features/HomeSidebar';
 
 import BackOriginTracker from './backOrigin/Tracker';
 import NavPanel from './index';

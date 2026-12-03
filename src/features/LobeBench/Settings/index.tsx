@@ -51,4 +51,4 @@ const LobeBenchSettings = memo(() => {
 
 LobeBenchSettings.displayName = 'LobeBenchSettings';
 
-export default LobeBenchSettings;
+export { LobeBenchSettings };

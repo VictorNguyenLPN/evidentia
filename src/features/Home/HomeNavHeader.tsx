@@ -8,8 +8,8 @@ import { systemStatusSelectors } from '@/store/global/selectors';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 
-import CustomizeButton from './CustomizeButton';
-import RailToggle from './RailToggle';
+import { CustomizeButton } from './CustomizeButton';
+import { RailToggle } from './RailToggle';
 import { canHostRail } from './railVisibility';
 
 // Floats over the dashboard instead of pushing it down: the controls live in
@@ -57,4 +57,4 @@ const HomeNavHeader = memo<HomeNavHeaderProps>(({ showControls = true, tabs }) =
   );
 });
 
-export default HomeNavHeader;
+export { HomeNavHeader };

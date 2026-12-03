@@ -13,13 +13,13 @@ import { ErrorLine } from '../ErrorLine';
 import { useWidgetTrend } from '../hooks/useWidgetTrend';
 import { formatSchedule } from '../utils/schedule';
 import { getWidgetHealth, getWidgetUpdatedAt } from '../utils/widgetHealth';
-import HealthDot, { getHealthTone, HEALTH_TONE_COLOR } from '../WidgetCard/HealthDot';
-import StatusBadges from '../WidgetCard/StatusBadges';
-import WidgetOutputView from '../WidgetCard/views';
-import WidgetRefreshButton from '../WidgetRefreshButton';
-import RunHistory from './RunHistory';
-import VersionDiff from './VersionDiff';
-import VersionList from './VersionList';
+import { getHealthTone, HEALTH_TONE_COLOR, HealthDot } from '../WidgetCard/HealthDot';
+import { StatusBadges } from '../WidgetCard/StatusBadges';
+import { WidgetOutputView } from '../WidgetCard/views';
+import { WidgetRefreshButton } from '../WidgetRefreshButton';
+import { RunHistory } from './RunHistory';
+import { VersionDiff } from './VersionDiff';
+import { VersionList } from './VersionList';
 
 const styles = createStaticStyles(({ css }) => ({
   cell: css`
@@ -268,4 +268,4 @@ const WidgetDetailDrawer = memo<WidgetDetailDrawerProps>(({ widget, onClose }) =
 
 WidgetDetailDrawer.displayName = 'DashboardWidgetDetailDrawer';
 
-export default WidgetDetailDrawer;
+export { WidgetDetailDrawer };

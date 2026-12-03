@@ -95,4 +95,4 @@ const RecordDetails = ({ entry, isLoading, selectedKey }: RecordDetailsProps) =>
   );
 };
 
-export default RecordDetails;
+export { RecordDetails };

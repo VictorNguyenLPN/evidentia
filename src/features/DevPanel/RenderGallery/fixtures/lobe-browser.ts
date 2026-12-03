@@ -7,7 +7,7 @@ const pageState = {
   url: 'https://lobehub.com/docs',
 };
 
-export default defineFixtures({
+export const lobeBrowserFixtures = defineFixtures({
   identifier: 'lobe-browser',
   fixtures: {
     click: single({

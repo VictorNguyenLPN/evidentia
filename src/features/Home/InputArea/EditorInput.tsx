@@ -15,7 +15,7 @@ import { useDensity } from '@/styles/density';
 
 import type { HomeMode } from '../types';
 import { HOME_INPUT_METRICS, HOME_UPLOAD_CONTEXT_KEY } from './constants';
-import ModeSelect from './ModeSelect';
+import { ModeSelect } from './ModeSelect';
 
 const leftActions: ActionKeys[] = ['plus'];
 const rightActions: ActionKeys[] = ['model'];
@@ -121,4 +121,4 @@ const HomeEditorInput = memo<HomeEditorInputProps>(
 
 HomeEditorInput.displayName = 'HomeEditorInput';
 
-export default HomeEditorInput;
+export { HomeEditorInput };

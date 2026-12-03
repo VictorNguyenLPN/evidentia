@@ -18,7 +18,7 @@ import {
   reviewStyles,
   ReviewUnavailable,
 } from './ReviewFacts';
-import ReviewStage, { ReviewStageNote } from './ReviewStage';
+import { ReviewStage, ReviewStageNote } from './ReviewStage';
 import { useWidgetReview } from './useWidgetReview';
 
 interface PublishReviewProps {
@@ -133,4 +133,4 @@ const PublishReview = memo<PublishReviewProps>(
 
 PublishReview.displayName = 'DashboardPublishReview';
 
-export default PublishReview;
+export { PublishReview };

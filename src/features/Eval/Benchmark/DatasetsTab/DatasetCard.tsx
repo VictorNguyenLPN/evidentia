@@ -22,8 +22,8 @@ import { DATASET_PRESETS } from '@/routes/(main)/eval/config/datasetPresets';
 import { useEvalStore } from '@/store/eval';
 import { densityVars } from '@/styles/densityVars';
 
-import TestCaseEmptyState from './TestCaseEmptyState';
-import TestCaseTable from './TestCaseTable';
+import { TestCaseEmptyState } from './TestCaseEmptyState';
+import { TestCaseTable } from './TestCaseTable';
 
 const styles = createStaticStyles(({ css }) => ({
   card: css`
@@ -310,4 +310,4 @@ const DatasetCard = memo<DatasetCardProps>(
   },
 );
 
-export default DatasetCard;
+export { DatasetCard };

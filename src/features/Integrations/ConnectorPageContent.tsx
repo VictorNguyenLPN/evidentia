@@ -8,8 +8,8 @@ import { type ComponentType, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ConnectorPageId } from './connectorPage';
-import RepositoryAccess from './Github/RepositoryAccess';
-import WorkspaceAccess from './Linear/WorkspaceAccess';
+import { RepositoryAccess } from './Github/RepositoryAccess';
+import { WorkspaceAccess } from './Linear/WorkspaceAccess';
 
 const styles = stylex.create({
   docs: {
@@ -55,4 +55,4 @@ const ConnectorPageContent = memo<{ identifier: ConnectorPageId }>(({ identifier
 
 ConnectorPageContent.displayName = 'ConnectorPageContent';
 
-export default ConnectorPageContent;
+export { ConnectorPageContent };

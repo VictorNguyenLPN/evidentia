@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 
-import PaneFooter from './PaneFooter';
+import { PaneFooter } from './PaneFooter';
 
 const THUMBNAIL_WIDTH = 74;
 const ZOOM_STEP = 10;
@@ -288,4 +288,4 @@ const PptxPane = memo<PptxPaneProps>(({ blob, onError }) => {
 
 PptxPane.displayName = 'PptxPane';
 
-export default PptxPane;
+export { PptxPane };

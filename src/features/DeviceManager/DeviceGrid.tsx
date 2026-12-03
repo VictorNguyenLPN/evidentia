@@ -48,4 +48,4 @@ const DeviceGrid = ({ children, className }: DeviceGridProps) => (
   </div>
 );
 
-export default DeviceGrid;
+export { DeviceGrid };

@@ -53,4 +53,4 @@ const SeriesView = memo<SeriesViewProps>(({ output, trend, chart = 'line', heigh
 
 SeriesView.displayName = 'DashboardSeriesView';
 
-export default SeriesView;
+export { SeriesView };

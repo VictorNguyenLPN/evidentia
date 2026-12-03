@@ -13,7 +13,7 @@ import { AppUpdateAction, AppUpdateHint, useDeviceAppUpdate } from './AppUpdate'
 import { getChannelKind, getChannelVersion } from './channelKind';
 import { CliUpdate } from './CliUpdate';
 import { getIdleConnectionStatus } from './connectionCount';
-import PresenceDot from './PresenceDot';
+import { PresenceDot } from './PresenceDot';
 
 interface ConnectionCardProps {
   channel: string;
@@ -171,4 +171,4 @@ const Connections = ({ canEdit, device }: ConnectionsProps) => {
   );
 };
 
-export default Connections;
+export { Connections };

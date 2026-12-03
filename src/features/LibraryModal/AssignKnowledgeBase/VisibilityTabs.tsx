@@ -91,4 +91,4 @@ const VisibilityTabs = memo<VisibilityTabsProps>(({ value, onChange }) => {
 
 VisibilityTabs.displayName = 'VisibilityTabs';
 
-export default VisibilityTabs;
+export { VisibilityTabs };

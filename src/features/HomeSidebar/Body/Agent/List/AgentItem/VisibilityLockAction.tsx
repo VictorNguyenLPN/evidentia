@@ -42,4 +42,4 @@ const VisibilityLockAction = memo<VisibilityLockActionProps>(({ agentId }) => {
 
 VisibilityLockAction.displayName = 'VisibilityLockAction';
 
-export default VisibilityLockAction;
+export { VisibilityLockAction };

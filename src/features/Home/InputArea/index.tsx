@@ -17,8 +17,8 @@ import { HOME_INPUT_METRICS, HOME_UPLOAD_CONTEXT_KEY } from './constants';
 import { EditorSlot } from './EditorSlot';
 import { stripMarkdownLinks } from './hintFormat';
 import { InputBannerQueue, InputBannerSegment } from './InputBanner';
-import InputDragUpload from './InputDragUpload';
-import MessengerBanner, { MESSENGER_BANNER_ID } from './MessengerBanner';
+import { InputDragUpload } from './InputDragUpload';
+import { MESSENGER_BANNER_ID, MessengerBanner } from './MessengerBanner';
 import { useSend } from './useSend';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -135,4 +135,4 @@ const InputArea = ({
   );
 };
 
-export default InputArea;
+export { InputArea };

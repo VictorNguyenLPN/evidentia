@@ -15,8 +15,8 @@ import { editorSelectors } from '@/store/document/slices/editor';
 import { isTrpcErrorCode } from '@/utils/trpcError';
 
 import { type EditorCanvasProps } from './EditorCanvas';
-import InternalEditor from './InternalEditor';
-import UnsavedChangesGuard from './UnsavedChangesGuard';
+import { InternalEditor } from './InternalEditor';
+import { UnsavedChangesGuard } from './UnsavedChangesGuard';
 
 /**
  * Loading skeleton for the editor
@@ -354,4 +354,4 @@ const DocumentIdMode = memo<DocumentIdModeProps>(
 
 DocumentIdMode.displayName = 'DocumentIdMode';
 
-export default DocumentIdMode;
+export { DocumentIdMode };

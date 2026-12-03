@@ -61,7 +61,7 @@ const githubPullRequestResult = {
   url: 'https://github.com/lobehub/lobehub/pull/16430',
 };
 
-export default defineFixtures({
+export const codexFixtures = defineFixtures({
   identifier: 'codex',
   meta: {
     description: 'Codex-specific render previews and shared command cards.',

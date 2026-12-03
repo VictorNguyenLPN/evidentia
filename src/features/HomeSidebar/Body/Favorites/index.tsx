@@ -25,7 +25,7 @@ import { useHomeStore } from '@/store/home';
 import { favoriteSelectors } from '@/store/home/selectors';
 
 import { useSidebarSectionMenuItems } from '../useSidebarSectionMenuItems';
-import SortableFavoriteList from './SortableFavoriteList';
+import { SortableFavoriteList } from './SortableFavoriteList';
 
 interface FavoritesProps {
   itemKey: string;
@@ -87,4 +87,4 @@ const Favorites = memo<FavoritesProps>(({ itemKey }) => {
 
 Favorites.displayName = 'Favorites';
 
-export default Favorites;
+export { Favorites };

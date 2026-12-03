@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { getPlatformIcon } from '@/features/AgentChannel/constants';
 import { TaskStatusIcon } from '@/features/AgentTasks/features/TaskStatusIcon';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
 import NavItem from '@/features/NavPanel/components/NavItem';
 import { usePrefetchAgent } from '@/hooks/usePrefetchAgent';
 import { usePrefetchPage } from '@/hooks/usePrefetchPage';
@@ -87,4 +87,4 @@ const RecentListItem = memo<RecentItem>((item) => {
   );
 });
 
-export default RecentListItem;
+export { RecentListItem };

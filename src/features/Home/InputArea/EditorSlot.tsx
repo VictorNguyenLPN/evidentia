@@ -2,7 +2,7 @@ import type { CompositionEventHandler } from 'react';
 
 import type { HomeEditorInputProps } from './EditorInput';
 import { getFallbackPlaceholder } from './getFallbackPlaceholder';
-import InputFallback from './InputFallback';
+import { InputFallback } from './InputFallback';
 import { useProgressiveEditor } from './useProgressiveEditor';
 
 export const EditorSlot = (props: HomeEditorInputProps) => {

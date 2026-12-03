@@ -71,4 +71,4 @@ const GenerationVisibilitySelector = memo<GenerationVisibilitySelectorProps>(
 
 GenerationVisibilitySelector.displayName = 'GenerationVisibilitySelector';
 
-export default GenerationVisibilitySelector;
+export { GenerationVisibilitySelector };

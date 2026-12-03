@@ -154,4 +154,4 @@ const GpuStatusPanel = memo(() => {
 
 GpuStatusPanel.displayName = 'DevGpuStatusPanel';
 
-export default GpuStatusPanel;
+export { GpuStatusPanel };

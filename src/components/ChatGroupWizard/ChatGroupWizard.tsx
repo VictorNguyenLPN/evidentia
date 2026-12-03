@@ -24,7 +24,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { ImperativeModal } from '@/components/ImperativeModal';
-import GroupAvatar from '@/features/GroupAvatar';
+import { GroupAvatarComponent as GroupAvatar } from '@/features/GroupAvatar';
 import ModelSelect from '@/features/ModelSelect';
 import { useSelectableChatModels } from '@/hooks/useSelectableChatModels';
 import { useSessionStore } from '@/store/session';

@@ -30,7 +30,7 @@ import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { TasksSkeleton } from '@/components/Skeleton/Tasks';
 import { TopicsSkeleton } from '@/components/Skeleton/Topics';
 import { TaskDetailSkeleton } from '@/features/AgentTasks/AgentTaskDetail/TaskDetailSkeleton';
-import DevicesPageSkeleton from '@/features/DeviceManager/Skeleton';
+import { DevicesPageSkeleton } from '@/features/DeviceManager/Skeleton';
 import { WORKSPACE_SETTINGS_TABS } from '@/features/Workspace/workspaceAwarePath';
 import { LegacyCommunityRedirect, LegacyPathRedirect } from '@/spa/router/LegacyPathRedirect';
 import { resolveRouteSkeleton } from '@/spa/router/useRouteSkeleton';

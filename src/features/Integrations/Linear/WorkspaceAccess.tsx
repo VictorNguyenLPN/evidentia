@@ -13,7 +13,7 @@ import { usePermission } from '@/hooks/usePermission';
 import { IntegrationConnectionsSkeleton } from '../Skeleton';
 import { useInstallResult } from '../useInstallResult';
 import { useLinearIntegration } from '../useLinearIntegration';
-import Connections from './Connections';
+import { Connections } from './Connections';
 import { buildLinearInstallHref } from './installHref';
 
 const KNOWN_ERRORS = new Set([
@@ -73,4 +73,4 @@ const WorkspaceAccess = memo(() => {
 
 WorkspaceAccess.displayName = 'LinearWorkspaceAccess';
 
-export default WorkspaceAccess;
+export { WorkspaceAccess };

@@ -7,7 +7,9 @@ import { useEditorBridgeReady } from './useEditorBridgeReady';
 
 // The editor package is heavy and this module is imported statically by hot
 // paths (every chat message row), so the half that pulls it in stays lazy.
-const EditorModalContent = lazy(() => import('./EditorModalContent'));
+const EditorModalContent = lazy(() =>
+  import('./EditorModalContent').then((m) => ({ default: m.EditorModalContent })),
+);
 
 interface EditorModalFooterProps {
   editorBridge: EditorBridge;

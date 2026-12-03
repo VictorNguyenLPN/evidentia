@@ -31,7 +31,7 @@ import { createRecentQueryKey } from '@/store/home/slices/recent/initialState';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 
-import RecentsList from './List';
+import { RecentsList } from './List';
 
 interface RecentsProps {
   itemKey: string;
@@ -114,4 +114,4 @@ const Recents = memo<RecentsProps>(({ itemKey }) => {
   );
 });
 
-export default Recents;
+export { Recents };

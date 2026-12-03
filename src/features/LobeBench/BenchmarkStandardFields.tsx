@@ -100,4 +100,4 @@ const BenchmarkStandardFields = memo<BenchmarkStandardFieldsProps>(
 
 BenchmarkStandardFields.displayName = 'LobeBenchBenchmarkStandardFields';
 
-export default BenchmarkStandardFields;
+export { BenchmarkStandardFields };

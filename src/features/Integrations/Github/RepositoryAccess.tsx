@@ -15,8 +15,8 @@ import { densityTokens } from '@/styles/density.stylex';
 
 import { IntegrationConnectionsSkeleton } from '../Skeleton';
 import { useGithubIntegration } from '../useGithubIntegration';
-import Automation from './Automation';
-import Connections from './Connections';
+import { Automation } from './Automation';
+import { Connections } from './Connections';
 import { buildGithubInstallHref } from './installHref';
 import { useGithubInstallResult } from './useGithubInstallResult';
 
@@ -110,4 +110,4 @@ const RepositoryAccess = memo(() => {
 
 RepositoryAccess.displayName = 'GithubRepositoryAccess';
 
-export default RepositoryAccess;
+export { RepositoryAccess };

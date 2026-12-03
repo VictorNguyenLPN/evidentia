@@ -15,11 +15,11 @@ import { useHomeStore } from '@/store/home';
 import { type ImportPgDataStructure } from '@/types/export';
 
 import { parseConfigFile } from './config';
-import ImportError from './Error';
+import { Error as ImportError } from './Error';
 import { FileUploading } from './FileUploading';
-import ImportPreviewModal from './ImportDetail';
-import DataLoading from './Loading';
-import SuccessResult from './SuccessResult';
+import { ImportPreviewModal } from './ImportDetail';
+import { DataLoading } from './Loading';
+import { SuccessResult } from './SuccessResult';
 
 export interface ImportResult {
   added: number;
@@ -246,4 +246,4 @@ const DataImporter = memo<DataImporterProps>(({ children, onFinishImport }) => {
   );
 });
 
-export default DataImporter;
+export { DataImporter };

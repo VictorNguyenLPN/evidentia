@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { SheetOutline } from './classifySheet';
 import type { CellModel } from './model';
-import SheetDocument from './SheetDocument';
+import { SheetDocument } from './SheetDocument';
 
 const cell = (c: number, t: string): CellModel => ({
   c,

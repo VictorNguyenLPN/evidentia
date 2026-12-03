@@ -4,7 +4,7 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GenerationMediaModeSegment from '@/features/Generation/GenerationInput/GenerationMediaModeSegment';
+import { GenerationMediaModeSegment } from '@/features/Generation/GenerationInput/GenerationMediaModeSegment';
 
 interface PromptTitleProps {
   mode: 'image' | 'music' | 'video';

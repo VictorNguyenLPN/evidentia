@@ -79,7 +79,7 @@ vi.mock('./EditorCanvas', () => ({
 }));
 
 vi.mock('@/features/EditorCanvas/CharLimitBanner', () => ({
-  default: ({ documentId }: { documentId?: string }) => (
+  CharLimitBanner: ({ documentId }: { documentId?: string }) => (
     <div data-document-id={documentId} data-testid="char-limit-banner" />
   ),
 }));
@@ -106,7 +106,7 @@ vi.mock('@/features/PageEditor/TableOfContents', () => ({
 }));
 
 vi.mock('@/features/FloatingChatPanel', () => ({
-  default: () => <div data-testid="floating-chat-panel" />,
+  FloatingChatPanel: () => <div data-testid="floating-chat-panel" />,
 }));
 
 const mockChatState = vi.hoisted(() => ({

@@ -69,13 +69,13 @@ vi.mock('@/store/image/slices/generationTopic/selectors', () => ({
 }));
 
 vi.mock('@/features/Generation/GenerationLayout/Body/List', () => ({
-  default: ({ visibility }: { visibility?: 'private' | 'public' }) => (
+  List: ({ visibility }: { visibility?: 'private' | 'public' }) => (
     <div data-testid={`topic-list-${visibility ?? 'all'}`} />
   ),
 }));
 
 vi.mock('@/features/Generation/GenerationLayout/Header', () => ({
-  default: () => <div>image header</div>,
+  Header: () => <div>image header</div>,
 }));
 
 describe('ImageSidebarContent', () => {

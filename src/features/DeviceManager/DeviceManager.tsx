@@ -39,8 +39,8 @@ import { useElectronStore } from '@/store/electron';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { densityVars } from '@/styles/densityVars';
 
-import DeviceCard from './DeviceCard';
-import DeviceGrid from './DeviceGrid';
+import { DeviceCard } from './DeviceCard';
+import { DeviceGrid } from './DeviceGrid';
 import { getDeviceListBoundary } from './deviceListBoundary';
 import { DeviceGridSkeleton } from './Skeleton';
 
@@ -454,4 +454,4 @@ const DeviceManager = memo<DeviceManagerProps>((props) => {
 
 DeviceManager.displayName = 'DeviceManager';
 
-export default DeviceManager;
+export { DeviceManager };

@@ -5,7 +5,7 @@ import { AccordionRoot } from '@lobehub/ui';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import Favorites from './index';
+import { Favorites } from './index';
 
 const state = vi.hoisted(() => ({
   error: undefined as Error | undefined,
@@ -37,7 +37,9 @@ vi.mock('../useSidebarSectionMenuItems', () => ({
     return [{ key: 'customizeSidebar', label: 'navPanel.customizeSidebar' }];
   },
 }));
-vi.mock('./SortableFavoriteList', () => ({ default: () => <div data-testid="favorite-list" /> }));
+vi.mock('./SortableFavoriteList', () => ({
+  SortableFavoriteList: () => <div data-testid="favorite-list" />,
+}));
 
 const renderSection = () =>
   render(

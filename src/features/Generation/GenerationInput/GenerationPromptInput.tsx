@@ -171,4 +171,4 @@ const GenerationPromptInput = memo<GenerationPromptInputProps>(
 
 GenerationPromptInput.displayName = 'GenerationPromptInput';
 
-export default GenerationPromptInput;
+export { GenerationPromptInput };

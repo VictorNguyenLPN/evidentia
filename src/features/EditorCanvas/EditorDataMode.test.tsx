@@ -10,7 +10,7 @@ const internalEditorSpy = vi.hoisted(() => ({
 }));
 
 vi.mock('./InternalEditor', () => ({
-  default: (props: { onInit: (editor: IEditor) => void }) => {
+  InternalEditor: (props: { onInit: (editor: IEditor) => void }) => {
     internalEditorSpy.onInit = props.onInit;
     return null;
   },

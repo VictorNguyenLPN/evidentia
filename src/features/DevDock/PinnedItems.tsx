@@ -10,7 +10,7 @@ import {
   type DevDockToggleItem,
   getItemComponent,
 } from './registry';
-import BarButton, { barButtonStyles } from './widgets/BarButton';
+import { BarButton, barButtonStyles } from './widgets/BarButton';
 
 class WidgetBoundary extends Component<PropsWithChildren, { failed?: boolean }> {
   state = { failed: false };

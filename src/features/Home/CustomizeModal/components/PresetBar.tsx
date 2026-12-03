@@ -31,4 +31,4 @@ const PresetBar = memo<PresetBarProps>(({ onChange, value }) => {
   );
 });
 
-export default PresetBar;
+export { PresetBar };

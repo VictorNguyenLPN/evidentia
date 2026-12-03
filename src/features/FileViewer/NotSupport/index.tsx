@@ -73,4 +73,4 @@ const NotSupport: ComponentType<NotSupportProps> = ({ fileName, url, style, tooL
   );
 };
 
-export default NotSupport;
+export { NotSupport };

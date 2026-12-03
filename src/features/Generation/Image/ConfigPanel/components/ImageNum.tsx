@@ -169,4 +169,4 @@ const ImageNum = memo<ImageNumSelectorProps>(
 
 ImageNum.displayName = 'ImageCountSelector';
 
-export default ImageNum;
+export { ImageNum };

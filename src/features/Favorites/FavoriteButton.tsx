@@ -55,4 +55,4 @@ const FavoriteButton = memo<FavoriteButtonProps>(({ size, ...target }) => {
 
 FavoriteButton.displayName = 'FavoriteButton';
 
-export default FavoriteButton;
+export { FavoriteButton };

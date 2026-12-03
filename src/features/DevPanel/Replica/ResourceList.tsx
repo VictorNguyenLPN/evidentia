@@ -79,4 +79,4 @@ const ResourceList = ({
   </aside>
 );
 
-export default ResourceList;
+export { ResourceList };

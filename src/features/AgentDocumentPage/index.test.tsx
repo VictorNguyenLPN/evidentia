@@ -106,7 +106,7 @@ const panelProps = vi.hoisted(() => ({
 }));
 
 vi.mock('@/features/FloatingChatPanel', () => ({
-  default: (props: Record<string, unknown>) => {
+  FloatingChatPanel: (props: Record<string, unknown>) => {
     panelProps.current = props;
     return (
       <div data-testid="floating-chat-panel">

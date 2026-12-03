@@ -41,7 +41,7 @@ import {
   resizeByKey,
   resizeByPointer,
 } from '../utils/layout';
-import WidgetCard from '../WidgetCard';
+import { WidgetCard } from '../WidgetCard';
 import { openWidgetEditModal } from '../WidgetEditModal';
 import { cellStyle, gridStyles } from './style';
 
@@ -294,4 +294,4 @@ const LayoutEditor = memo<LayoutEditorProps>(({ dashboardId, items, initialLayou
 
 LayoutEditor.displayName = 'DashboardLayoutEditor';
 
-export default LayoutEditor;
+export { LayoutEditor };

@@ -24,4 +24,4 @@ const TestCaseEditFooter: FC<FooterProps> = ({ formId, loading }) => {
   );
 };
 
-export default TestCaseEditFooter;
+export { TestCaseEditFooter };

@@ -228,4 +228,4 @@ const AgentList = memo<AgentListProps>(({ activeAgentId, error, onRetry, onSelec
   );
 });
 
-export default AgentList;
+export { AgentList };

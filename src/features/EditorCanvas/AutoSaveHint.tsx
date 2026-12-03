@@ -35,4 +35,4 @@ const AutoSaveHint = memo<AutoSaveHintProps>(({ documentId, style }) => {
 
 AutoSaveHint.displayName = 'AutoSaveHint';
 
-export default AutoSaveHint;
+export { AutoSaveHint };

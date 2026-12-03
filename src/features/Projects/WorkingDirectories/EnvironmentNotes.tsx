@@ -3,8 +3,8 @@
 import { Text } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import InlineField from '@/features/EnvironmentManager/InlineField';
-import PanelSection from '@/features/EnvironmentManager/PanelSection';
+import { InlineField } from '@/features/EnvironmentManager/InlineField';
+import { PanelSection } from '@/features/EnvironmentManager/PanelSection';
 
 interface EnvironmentNotesProps {
   canManage: boolean;

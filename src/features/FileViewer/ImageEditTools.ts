@@ -1,1 +1,1 @@
-export { default } from './Renderer/Image/Tools';
+export { ImageEditTools } from './Renderer/Image/Tools';

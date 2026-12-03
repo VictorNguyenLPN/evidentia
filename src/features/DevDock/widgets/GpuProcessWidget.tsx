@@ -42,4 +42,4 @@ const GpuProcessWidget = memo(() => {
 
 GpuProcessWidget.displayName = 'DevDockGpuProcessWidget';
 
-export default GpuProcessWidget;
+export { GpuProcessWidget };

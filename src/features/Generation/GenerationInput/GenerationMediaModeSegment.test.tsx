@@ -5,8 +5,8 @@ import { act, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import ConfigAction from './ConfigAction';
-import GenerationMediaModeSegment from './GenerationMediaModeSegment';
+import { ConfigAction } from './ConfigAction';
+import { GenerationMediaModeSegment } from './GenerationMediaModeSegment';
 
 interface SegmentedCapture {
   classNames?: { item?: string; itemLabel?: string };

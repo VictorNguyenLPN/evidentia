@@ -35,4 +35,4 @@ const OutputFormatSelect = memo<OutputFormatSelectProps>(({ disableAnimated }) =
   return <Select options={options} style={{ width: '100%' }} value={value} onChange={setValue} />;
 });
 
-export default OutputFormatSelect;
+export { OutputFormatSelect };

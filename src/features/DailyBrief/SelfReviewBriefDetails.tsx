@@ -141,4 +141,4 @@ const SelfReviewBriefDetails = ({ agentName, content, details }: SelfReviewBrief
   );
 };
 
-export default SelfReviewBriefDetails;
+export { SelfReviewBriefDetails };

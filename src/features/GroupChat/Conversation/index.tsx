@@ -6,8 +6,8 @@ import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import ConversationArea from './ConversationArea';
-import ChatHeader from './Header';
+import { Conversation as ConversationArea } from './ConversationArea';
+import { Header as ChatHeader } from './Header';
 import { useGroupContext } from './useGroupContext';
 
 const ChatConversation = memo(() => {
@@ -36,4 +36,4 @@ const ChatConversation = memo(() => {
 
 ChatConversation.displayName = 'ChatConversation';
 
-export default ChatConversation;
+export { ChatConversation };

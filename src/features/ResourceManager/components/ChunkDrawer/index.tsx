@@ -6,7 +6,10 @@ import { fileManagerSelectors, useFileStore } from '@/store/file';
 
 import Content from './Content';
 
-const FileViewer = dynamic(() => import('@/features/FileViewer'), { ssr: false });
+const FileViewer = dynamic(
+  () => import('@/features/FileViewer').then((m) => ({ default: m.FileViewer })),
+  { ssr: false },
+);
 
 /**
  * Showing the chunk info of a file

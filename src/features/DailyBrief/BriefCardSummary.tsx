@@ -70,4 +70,4 @@ const BriefCardSummary = memo<BriefCardSummaryProps>(({ summary }) => {
   );
 });
 
-export default BriefCardSummary;
+export { BriefCardSummary };

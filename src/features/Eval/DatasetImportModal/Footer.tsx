@@ -25,4 +25,4 @@ const DatasetImportFooter: FC<FooterProps> = ({ canImport, importing, onImport, 
   );
 };
 
-export default DatasetImportFooter;
+export { DatasetImportFooter };

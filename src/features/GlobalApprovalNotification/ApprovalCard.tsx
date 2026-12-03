@@ -202,4 +202,4 @@ const ApprovalCard = memo<ApprovalCardProps>(({ group, onCollapse }) => {
 
 ApprovalCard.displayName = 'ApprovalCard';
 
-export default ApprovalCard;
+export { ApprovalCard };

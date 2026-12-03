@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { defaultCoverPreset, presetCoverValue } from '@/features/LibraryCover';
-import CoverPicker from '@/features/LibraryCover/CoverPicker';
+import { CoverPicker } from '@/features/LibraryCover/CoverPicker';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { buildLibraryPath } from '@/features/ResourceManager/utils/resourcePath';
 import { useKnowledgeBaseStore } from '@/store/library';
@@ -119,4 +119,4 @@ const CreateForm = memo<CreateFormProps>(
   },
 );
 
-export default CreateForm;
+export { CreateForm };

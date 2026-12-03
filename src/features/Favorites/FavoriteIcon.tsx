@@ -50,4 +50,4 @@ const FavoriteIcon = memo<FavoriteIconProps>(({ icon, size = 16, title, type }) 
 
 FavoriteIcon.displayName = 'FavoriteIcon';
 
-export default FavoriteIcon;
+export { FavoriteIcon };

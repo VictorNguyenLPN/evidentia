@@ -18,4 +18,4 @@ const FileNotFound = memo(() => {
 
 FileNotFound.displayName = 'FileNotFound';
 
-export default FileNotFound;
+export { FileNotFound };

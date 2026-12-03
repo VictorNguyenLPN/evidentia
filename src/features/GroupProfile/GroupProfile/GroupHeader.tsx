@@ -11,7 +11,7 @@ import { useParams } from 'react-router';
 
 import { EmojiPicker } from '@/components/EmojiPicker';
 import { BackgroundSwatches } from '@/features/AgentSetting/AgentMeta/BackgroundSwatches';
-import GroupAvatar from '@/features/GroupChat/GroupAvatar';
+import { CurrentAgentGroupAvatar as GroupAvatar } from '@/features/GroupChat/GroupAvatar';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentGroupStore } from '@/store/agentGroup';
 import { agentGroupSelectors } from '@/store/agentGroup/selectors';
@@ -213,4 +213,4 @@ const GroupHeader = memo(() => {
   );
 });
 
-export default GroupHeader;
+export { GroupHeader };

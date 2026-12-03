@@ -80,4 +80,4 @@ const Content = memo(() => {
   );
 });
 
-export default Content;
+export { Content };

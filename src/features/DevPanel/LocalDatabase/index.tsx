@@ -5,14 +5,14 @@ import { Button, Spin } from '@lobehub/ui';
 import { devDockPanelStyles } from '@/features/DevDock/panelStyles';
 
 import { inspectorStyles as styles } from '../inspectorStyles';
-import CollectionList from './CollectionList';
+import { CollectionList } from './CollectionList';
 import {
   createLocalDatabaseTableRows,
   getLocalDatabaseColumns,
   type LocalDatabaseColumn,
 } from './model';
-import RecordDetails from './RecordDetails';
-import RecordTable from './RecordTable';
+import { RecordDetails } from './RecordDetails';
+import { RecordTable } from './RecordTable';
 import { useLocalDatabaseInspector } from './useLocalDatabaseInspector';
 
 const KEY_ONLY_COLUMNS: LocalDatabaseColumn[] = [{ id: '__key', label: 'key' }];
@@ -104,4 +104,4 @@ const LocalDatabasePanel = () => {
   );
 };
 
-export default LocalDatabasePanel;
+export { LocalDatabasePanel };

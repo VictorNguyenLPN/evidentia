@@ -556,4 +556,4 @@ const LayoutNodeBody = ({
   }
 };
 
-export default LayoutNode;
+export { LayoutNode };

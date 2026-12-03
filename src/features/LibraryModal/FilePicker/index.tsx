@@ -21,10 +21,10 @@ import type { ExistingEditorAttachment } from '@/features/EditorCanvas/editorAtt
 import { useGlobalStore } from '@/store/global';
 import { KnowledgeType } from '@/types/knowledgeBase';
 
-import Item from '../AssignKnowledgeBase/Item';
-import MasonryItem from '../AssignKnowledgeBase/Item/MasonryItem';
-import Loading from '../AssignKnowledgeBase/Loading';
-import ViewSwitcher from '../AssignKnowledgeBase/ViewSwitcher';
+import { PluginItem as Item } from '../AssignKnowledgeBase/Item';
+import { MasonryItem } from '../AssignKnowledgeBase/Item/MasonryItem';
+import { Loading } from '../AssignKnowledgeBase/Loading';
+import { ViewSwitcher } from '../AssignKnowledgeBase/ViewSwitcher';
 import { type ViewMode } from '../AssignKnowledgeBase/ViewSwitcher';
 import { type AttachableFile, useLibraryFiles } from './useLibraryFiles';
 

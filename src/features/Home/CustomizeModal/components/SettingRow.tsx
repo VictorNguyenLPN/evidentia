@@ -25,4 +25,4 @@ const SettingRow = memo<SettingRowProps>(({ title, description, children }) => {
   );
 });
 
-export default SettingRow;
+export { SettingRow };

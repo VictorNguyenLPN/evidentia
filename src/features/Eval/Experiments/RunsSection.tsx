@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
 
-import RunRow from './RunRow';
+import { RunRow } from './RunRow';
 import type { useExperimentActions } from './useExperimentActions';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -52,4 +52,4 @@ const RunsSection = memo<RunsSectionProps>(({ actions, experiment }) => {
   );
 });
 
-export default RunsSection;
+export { RunsSection };

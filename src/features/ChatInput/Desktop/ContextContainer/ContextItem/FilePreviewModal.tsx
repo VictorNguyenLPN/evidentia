@@ -2,7 +2,7 @@
 
 import { createModal } from '@lobehub/ui';
 
-import FileViewer from '@/features/FileViewer';
+import { FileViewer } from '@/features/FileViewer';
 import { type UploadFileItem } from '@/types/files/upload';
 
 const FilePreviewModalContent = ({ file }: { file: UploadFileItem }) => {

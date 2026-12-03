@@ -77,4 +77,4 @@ const DatasetRow = memo<DatasetRowProps>(({ dataset, onAddRun }) => {
   );
 });
 
-export default DatasetRow;
+export { DatasetRow };

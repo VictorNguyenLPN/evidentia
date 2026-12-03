@@ -7,7 +7,7 @@ import { AsyncError } from '@/components/AsyncError';
 import { InlineHtmlPreview } from '@/components/HtmlPreview';
 
 import { useTextFileLoader } from '../../hooks/useTextFileLoader';
-import NotSupport from '../../NotSupport';
+import { NotSupport } from '../../NotSupport';
 
 const styles = createStaticStyles(({ css }) => ({
   page: css`
@@ -48,4 +48,4 @@ const HTMLViewer = memo<HTMLViewerProps>(({ url }) => {
 
 HTMLViewer.displayName = 'HTMLViewer';
 
-export default HTMLViewer;
+export { HTMLViewer };

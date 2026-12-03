@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
 import { homeType } from '@/features/Home/components/homeType';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
 import { type HomeGoalEntry, homeGoalHref, resolveHomeGoalView } from './homeGoals';
@@ -197,4 +197,4 @@ const GoalsRailCard = memo<GoalsRailCardProps>(({ bare, entries }) => {
   );
 });
 
-export default GoalsRailCard;
+export { GoalsRailCard };

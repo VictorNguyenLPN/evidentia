@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import CreateGenerationPage from './CreateGenerationPage';
+import { CreateGenerationPage } from './CreateGenerationPage';
 
 vi.mock('@/features/NavHeader', () => ({
   default: () => <div data-testid="nav-header" />,

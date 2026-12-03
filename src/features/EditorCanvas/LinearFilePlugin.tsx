@@ -316,4 +316,4 @@ const LinearFilePlugin: FC<LinearFilePluginProps> = ({ handleUpload, theme }) =>
 
 LinearFilePlugin.displayName = 'LinearFilePlugin';
 
-export default LinearFilePlugin;
+export { LinearFilePlugin };

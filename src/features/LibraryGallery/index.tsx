@@ -20,7 +20,7 @@ import { usePermission } from '@/hooks/usePermission';
 import { knowledgeBaseSelectors, useKnowledgeBaseStore } from '@/store/library';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
-import AgentSpaceGallery from './AgentSpaceGallery';
+import { AgentSpaceGallery } from './AgentSpaceGallery';
 import { CreateLibraryCard, LibraryCard, libraryCardStyles } from './LibraryCard';
 
 const TAB_PARAM = 'tab';
@@ -164,4 +164,4 @@ const LibraryGallery = memo(() => {
 
 LibraryGallery.displayName = 'LibraryGallery';
 
-export default LibraryGallery;
+export { LibraryGallery };

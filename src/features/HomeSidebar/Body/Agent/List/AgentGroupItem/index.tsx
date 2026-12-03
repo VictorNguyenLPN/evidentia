@@ -14,7 +14,7 @@ import { useGlobalStore } from '@/store/global';
 import { useHomeStore } from '@/store/home';
 
 import { useSidebarPinState } from '../../useSidebarPinState';
-import Actions from '../Item/Actions';
+import { Actions } from '../Item/Actions';
 import { useGroupDropdownMenu } from './useDropdownMenu';
 
 interface GroupItemProps {
@@ -145,4 +145,4 @@ const GroupItem = memo<GroupItemProps>(({ item, style, className, onNavigate }) 
   );
 });
 
-export default GroupItem;
+export { GroupItem };

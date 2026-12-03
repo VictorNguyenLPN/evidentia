@@ -168,4 +168,4 @@ const ApiList = memo<ApiListProps>(({ apis, activeApiName, onSelect }) => {
 
 ApiList.displayName = 'DevtoolsApiList';
 
-export default ApiList;
+export { ApiList };

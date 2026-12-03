@@ -1,12 +1,12 @@
 'use client';
 
-import GenerationWorkspace from '@/features/Generation/GenerationWorkspace';
+import { GenerationWorkspace } from '@/features/Generation/GenerationWorkspace';
 import { useVideoStore } from '@/store/video';
 import { generationBatchSelectors, videoGenerationTopicSelectors } from '@/store/video/selectors';
 
-import GenerationFeed from '../GenerationFeed';
-import PromptInput from '../PromptInput';
-import SkeletonList from './SkeletonList';
+import { VideoGenerationFeed as GenerationFeed } from '../GenerationFeed';
+import { PromptInput } from '../PromptInput';
+import { SkeletonList } from './SkeletonList';
 
 interface VideoWorkspaceProps {
   embedInput?: boolean;
@@ -28,4 +28,4 @@ const VideoWorkspace = ({ embedInput = true }: VideoWorkspaceProps) => (
   />
 );
 
-export default VideoWorkspace;
+export { VideoWorkspace };

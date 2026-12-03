@@ -89,4 +89,4 @@ const ChatHydration = memo(() => {
   return null;
 });
 
-export default ChatHydration;
+export { ChatHydration };

@@ -49,4 +49,4 @@ const PanelSection = memo<PanelSectionProps>(({ children, desc, notice, title })
 
 PanelSection.displayName = 'PanelSection';
 
-export default PanelSection;
+export { PanelSection };

@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import ChatBody from './ChatBody';
+import { ChatBody } from './ChatBody';
 
 vi.mock('@/features/Conversation', () => ({
   ChatList: ({ welcome }: { welcome?: ReactNode }) => (

@@ -3,8 +3,8 @@ import { FolderX, Undo2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GuideActions from '../GuideActions';
-import GuideShell from '../GuideShell';
+import { GuideActions } from '../GuideActions';
+import { GuideShell } from '../GuideShell';
 import type { HeterogeneousAgentGuideStateProps } from '../types';
 
 const WorkingDirectoryState = ({
@@ -69,4 +69,4 @@ const WorkingDirectoryState = ({
   );
 };
 
-export default WorkingDirectoryState;
+export { WorkingDirectoryState };

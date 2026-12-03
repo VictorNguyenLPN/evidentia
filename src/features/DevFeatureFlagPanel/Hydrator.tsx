@@ -17,4 +17,4 @@ const DevFlagOverrideHydrator = memo(() => {
 
 DevFlagOverrideHydrator.displayName = 'DevFlagOverrideHydrator';
 
-export default DevFlagOverrideHydrator;
+export { DevFlagOverrideHydrator };

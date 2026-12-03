@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { PageAgentPanelOverrideProvider } from '@/features/PageEditor/RightPanel/OverrideContext';
 import PageExplorer from '@/features/PageExplorer';
 
-import DocumentModalHeader from './Header';
+import { DocumentModalHeader } from './Header';
 
 interface DocumentModalContentProps {
   documentId: string;

@@ -7,7 +7,7 @@ import { type ActionKeys } from '@/features/ChatInput';
 import { ChatInput, ChatList } from '@/features/Conversation';
 import { usePermission } from '@/hooks/usePermission';
 
-import TopicSelector from './TopicSelector';
+import { TopicSelector } from './TopicSelector';
 
 interface AgentBuilderConversationProps {
   agentId: string;
@@ -37,4 +37,4 @@ const AgentBuilderConversation = memo<AgentBuilderConversationProps>(({ agentId 
   );
 });
 
-export default AgentBuilderConversation;
+export { AgentBuilderConversation };

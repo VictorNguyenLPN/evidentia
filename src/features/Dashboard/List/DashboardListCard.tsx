@@ -10,8 +10,8 @@ import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
 import type { DashboardListItem } from '@/services/dashboard';
 import { densityVars } from '@/styles/densityVars';
 
-import DashboardActionsMenu from '../DashboardActionsMenu';
-import DashboardAvatar from '../DashboardAvatar';
+import { DashboardActionsMenu } from '../DashboardActionsMenu';
+import { DashboardAvatar } from '../DashboardAvatar';
 
 export const dashboardListStyles = createStaticStyles(({ css }) => ({
   card: css`
@@ -121,4 +121,4 @@ const DashboardListCard = memo<DashboardListCardProps>(({ dashboard, href, level
 
 DashboardListCard.displayName = 'DashboardListCard';
 
-export default DashboardListCard;
+export { DashboardListCard };

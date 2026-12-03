@@ -178,4 +178,4 @@ const MessageList = memo<MessageListProps>(({ apis, mode }) => {
 
 MessageList.displayName = 'DevtoolsMessageList';
 
-export default MessageList;
+export { MessageList };

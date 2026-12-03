@@ -77,4 +77,4 @@ const MessageBlock = memo<MessageBlockProps>(({ badge, content, muted, role }) =
 
 MessageBlock.displayName = 'MessageBlock';
 
-export default MessageBlock;
+export { MessageBlock };

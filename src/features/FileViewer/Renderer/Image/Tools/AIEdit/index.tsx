@@ -23,7 +23,7 @@ import {
   drawShapes,
   isMeaningfulShape,
 } from '../Annotate/shapes';
-import BarButton from '../BarButton';
+import { BarButton } from '../BarButton';
 import { renderImageToBlob } from '../exportImage';
 import { toolStyles } from '../style';
 import { useToolKeys } from '../useToolKeys';
@@ -398,4 +398,4 @@ const AIEditMode = ({ deps, onExit, operation }: AIEditModeProps) => {
   );
 };
 
-export default AIEditMode;
+export { AIEditMode };

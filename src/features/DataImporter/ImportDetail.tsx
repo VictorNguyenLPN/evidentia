@@ -184,4 +184,4 @@ const ImportPreviewModal = ({
   );
 };
 
-export default ImportPreviewModal;
+export { ImportPreviewModal };

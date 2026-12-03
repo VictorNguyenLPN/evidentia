@@ -12,8 +12,8 @@ import { useHomeStore } from '@/store/home';
 import { homeRecentSelectors } from '@/store/home/selectors';
 import { createRecentQueryKey } from '@/store/home/slices/recent/initialState';
 
-import AllRecentsDrawer from './AllRecentsDrawer';
-import ConnectedItem from './ConnectedItem';
+import { AllRecentsDrawer } from './AllRecentsDrawer';
+import { ConnectedItem } from './ConnectedItem';
 
 interface RecentsListProps {
   /** Thrown error from the recents SWR — surfaced as a failure state. */
@@ -64,4 +64,4 @@ const RecentsList = memo<RecentsListProps>(({ error, onRetry }) => {
   );
 });
 
-export default RecentsList;
+export { RecentsList };

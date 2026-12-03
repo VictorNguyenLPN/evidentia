@@ -301,4 +301,4 @@ const TabHost = ({ createRouter = createTabRouter }: TabHostProps) => {
   );
 };
 
-export default TabHost;
+export { TabHost };

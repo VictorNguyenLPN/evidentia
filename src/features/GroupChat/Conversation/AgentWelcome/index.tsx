@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useConversationStore } from '@/features/Conversation';
 import { ToolAuthAlert } from '@/features/Conversation/AgentWelcome/ToolAuthAlert';
 import { contextSelectors } from '@/features/Conversation/store';
-import SupervisorAvatar from '@/features/GroupChat/GroupAvatar';
+import { CurrentAgentGroupAvatar as SupervisorAvatar } from '@/features/GroupChat/GroupAvatar';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
@@ -17,7 +17,7 @@ import { agentGroupSelectors, useAgentGroupStore } from '@/store/agentGroup';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
-import OpeningQuestions from './OpeningQuestions';
+import { OpeningQuestions } from './OpeningQuestions';
 
 const InboxWelcome = memo(() => {
   const { t } = useTranslation(['welcome', 'chat']);
@@ -90,4 +90,4 @@ const InboxWelcome = memo(() => {
   );
 });
 
-export default InboxWelcome;
+export { InboxWelcome };

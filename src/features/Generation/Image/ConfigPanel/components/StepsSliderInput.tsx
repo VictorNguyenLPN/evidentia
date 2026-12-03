@@ -8,4 +8,4 @@ const StepsSliderInput = memo(() => {
   return <SliderWithInput max={max} min={min} value={value} onChange={setValue} />;
 });
 
-export default StepsSliderInput;
+export { StepsSliderInput };

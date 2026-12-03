@@ -10,7 +10,7 @@ import { ImperativeModal } from '@/components/ImperativeModal';
 import { useGlobalStore } from '@/store/global';
 import { type HotkeyGroupId } from '@/types/hotkey';
 
-import HotkeyContent from './HotkeyContent';
+import { HotkeyContent } from './HotkeyContent';
 
 const HotkeyHelperPanel = memo(() => {
   const [open, updateSystemStatus] = useGlobalStore((s) => [
@@ -61,4 +61,4 @@ const HotkeyHelperPanel = memo(() => {
   );
 });
 
-export default HotkeyHelperPanel;
+export { HotkeyHelperPanel };

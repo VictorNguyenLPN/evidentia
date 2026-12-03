@@ -221,4 +221,4 @@ const DeviceConnectModal = memo<DeviceConnectModalProps>(
 
 DeviceConnectModal.displayName = 'DeviceConnectModal';
 
-export default DeviceConnectModal;
+export { DeviceConnectModal };

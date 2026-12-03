@@ -94,4 +94,4 @@ const ListView = memo<ListViewProps>(({ output, limit, incremental }) => {
 
 ListView.displayName = 'DashboardListView';
 
-export default ListView;
+export { ListView };

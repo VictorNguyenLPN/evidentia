@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ArticleSkeleton } from '@/components/Skeleton';
 import { ContentViewer } from '@/features/AgentSkillDetail/ContentViewer';
-import FileTree from '@/features/FileTree';
+import { FileTree } from '@/features/FileTree';
 import { usePermission } from '@/hooks/usePermission';
 import { useToolStore } from '@/store/tool';
 

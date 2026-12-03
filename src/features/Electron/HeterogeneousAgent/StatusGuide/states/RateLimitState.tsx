@@ -4,8 +4,8 @@ import { CalendarClock, Forward, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GuideActions from '../GuideActions';
-import GuideShell from '../GuideShell';
+import { GuideActions } from '../GuideActions';
+import { GuideShell } from '../GuideShell';
 import type { HeterogeneousAgentGuideStateProps } from '../types';
 
 const extractTimezoneLabel = (value?: string) => {
@@ -234,4 +234,4 @@ const RateLimitState = ({
   );
 };
 
-export default RateLimitState;
+export { RateLimitState };

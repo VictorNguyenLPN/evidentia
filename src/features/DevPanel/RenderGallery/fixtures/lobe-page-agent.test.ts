@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { deriveFixtureProps } from '../lifecycleMode';
-import lobePageAgent from './lobe-page-agent';
+import { lobePageAgentFixtures as lobePageAgent } from './lobe-page-agent';
 
 vi.mock('@/components/StreamingMarkdown', () => ({
   StreamingMarkdown: ({ children }: { children?: string }) => children || null,

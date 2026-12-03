@@ -4,10 +4,10 @@ import { memo, useMemo, useState } from 'react';
 
 import type { DashboardProjectWidgetItem } from '@/services/dashboard';
 
-import BoardWidgetCard from '../Board/BoardWidgetCard';
+import { BoardWidgetCard } from '../Board/BoardWidgetCard';
 import { cellStyle, gridStyles } from '../Board/style';
 import { resolveLayouts } from '../utils/layout';
-import WidgetDetailDrawer from '../WidgetDetail';
+import { WidgetDetailDrawer } from '../WidgetDetail';
 
 export interface DashboardWidgetGridProps {
   widgets: DashboardProjectWidgetItem[];
@@ -51,4 +51,4 @@ const DashboardWidgetGrid = memo<DashboardWidgetGridProps>(({ widgets }) => {
 
 DashboardWidgetGrid.displayName = 'DashboardWidgetGrid';
 
-export default DashboardWidgetGrid;
+export { DashboardWidgetGrid };

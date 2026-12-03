@@ -26,7 +26,7 @@ vi.mock('@/business/client/features/AccountDeletion', () => ({
 }));
 
 vi.mock('@/features/DataImporter', () => ({
-  default: ({ children }: { children: ReactNode }) => <>{children}</>,
+  DataImporter: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
 
 vi.mock('@/services/export', () => ({

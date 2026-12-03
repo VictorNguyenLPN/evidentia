@@ -11,13 +11,13 @@ import type { FileListItem } from '@/types/files';
 const viewerProps = vi.hoisted(() => [] as Array<Record<string, unknown>>);
 
 vi.mock('@/features/FileViewer', () => ({
-  default: (props: { imageTools?: ReactNode } & Record<string, unknown>) => {
+  FileViewer: (props: { imageTools?: ReactNode } & Record<string, unknown>) => {
     viewerProps.push(props);
     return <div data-testid={'file-viewer'}>{props.imageTools}</div>;
   },
 }));
 vi.mock('@/features/FileViewer/ImageEditTools', () => ({
-  default: () => <div data-testid={'image-edit-tools'} />,
+  ImageEditTools: () => <div data-testid={'image-edit-tools'} />,
 }));
 
 const file: FileListItem = {

@@ -956,4 +956,4 @@ const NewExperiment = memo(() => {
 
 NewExperiment.displayName = 'LobeBenchNewExperiment';
 
-export default NewExperiment;
+export { NewExperiment };

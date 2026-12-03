@@ -5,8 +5,8 @@ import { t } from 'i18next';
 
 import { createFormModal } from '@/utils/createFormModal';
 
-import DatasetEditContent, { type DatasetEditContentProps } from './Content';
-import DatasetEditFooter from './Footer';
+import { DatasetEditContent, type DatasetEditContentProps } from './Content';
+import { DatasetEditFooter } from './Footer';
 
 type Props = Omit<DatasetEditContentProps, 'formId' | 'onLoadingChange'>;
 

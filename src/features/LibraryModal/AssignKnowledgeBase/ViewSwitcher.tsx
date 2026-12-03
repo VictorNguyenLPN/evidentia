@@ -39,4 +39,4 @@ const ViewSwitcher = memo<ViewSwitcherProps>(({ onViewChange, view }) => {
   );
 });
 
-export default ViewSwitcher;
+export { ViewSwitcher };

@@ -24,7 +24,7 @@ import {
 } from '@/components/VisibilityFilter';
 
 import { openCreateEnvironmentModal } from './CreateEnvironmentModal';
-import EnvironmentItem from './EnvironmentItem';
+import { EnvironmentItem } from './EnvironmentItem';
 import { EnvironmentListSkeleton } from './Skeleton';
 import { type CreatedEnvironment, useEnvironments } from './useEnvironmentData';
 
@@ -239,4 +239,4 @@ const EnvironmentManager = memo<EnvironmentManagerProps>(
 
 EnvironmentManager.displayName = 'EnvironmentManager';
 
-export default EnvironmentManager;
+export { EnvironmentManager };

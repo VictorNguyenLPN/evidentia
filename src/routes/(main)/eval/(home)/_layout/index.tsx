@@ -5,7 +5,7 @@ import { type FC } from 'react';
 import { Outlet } from 'react-router';
 
 import { AGENT_PROFILE_TABS_CENTER_STYLE } from '@/features/AgentProfileTabs';
-import AreaSwitch from '@/features/LobeBench/AreaSwitch';
+import { AreaSwitch } from '@/features/LobeBench/AreaSwitch';
 import NavHeader from '@/features/NavHeader';
 
 import Sidebar from '../../_layout/Sidebar';

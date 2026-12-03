@@ -43,4 +43,4 @@ const VideoViewer = memo<VideoViewerProps>(({ url }) => {
   );
 });
 
-export default VideoViewer;
+export { VideoViewer };

@@ -29,4 +29,4 @@ const FaviconIcon = memo<FaviconIconProps>(({ domain, size = 15 }) => {
 
 FaviconIcon.displayName = 'FaviconIcon';
 
-export default FaviconIcon;
+export { FaviconIcon };

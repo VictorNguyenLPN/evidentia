@@ -2,7 +2,7 @@
 
 import { createModal, type ModalInstance } from '@lobehub/ui';
 
-import CustomizeModalContent from './Content';
+import { CustomizeModalContent } from './Content';
 
 export const openHomeCustomizeModal = (): ModalInstance =>
   createModal({

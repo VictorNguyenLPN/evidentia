@@ -5,8 +5,8 @@ import type { ComponentType } from 'react';
 import { useQueryState } from '@/hooks/useQueryParam';
 
 import type { GenerationWorkspaceContentSelectors } from './Content';
-import Content from './Content';
-import EmptyState from './EmptyState';
+import { Content } from './Content';
+import { EmptyState } from './EmptyState';
 
 interface GenerationWorkspaceProps {
   /** When false, rendered by the page-level fixed bottom input box, not embedded here (consistent with agent layout) */
@@ -46,4 +46,4 @@ const GenerationWorkspace = ({
   );
 };
 
-export default GenerationWorkspace;
+export { GenerationWorkspace };

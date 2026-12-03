@@ -34,4 +34,4 @@ const DataView = memo<{ output: WidgetDataOutput }>(({ output }) => {
 
 DataView.displayName = 'DashboardDataView';
 
-export default DataView;
+export { DataView };

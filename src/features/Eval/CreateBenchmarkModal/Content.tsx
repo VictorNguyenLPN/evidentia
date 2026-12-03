@@ -97,4 +97,4 @@ const CreateBenchmarkContent: FC<CreateBenchmarkContentProps> = ({ formId, onLoa
   );
 };
 
-export default CreateBenchmarkContent;
+export { CreateBenchmarkContent };

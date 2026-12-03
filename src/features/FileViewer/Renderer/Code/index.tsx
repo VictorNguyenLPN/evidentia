@@ -7,7 +7,7 @@ import { AsyncError } from '@/components/AsyncError';
 import { getLanguageFromFilename } from '@/utils/fileLanguage';
 
 import { useTextFileLoader } from '../../hooks/useTextFileLoader';
-import NotSupport from '../../NotSupport';
+import { NotSupport } from '../../NotSupport';
 import { formatJsonForPreview } from './formatJson';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -55,4 +55,4 @@ const CodeViewer = memo<CodeViewerProps>(({ url, fileName }) => {
   );
 });
 
-export default CodeViewer;
+export { CodeViewer };

@@ -17,10 +17,10 @@ import { electronStylish } from '@/styles/electron';
 import { getPlatform, isMacOS } from '@/utils/platform';
 
 import { useNavigationHistory } from '../navigation/useNavigationHistory';
-import RecentlyViewed from './RecentlyViewed';
+import { RecentlyViewed } from './RecentlyViewed';
 import { useTrayMenuSync } from './TrayMenu/useTrayMenuSync';
 import { useMacTrafficLightPadding } from './useMacTrafficLightPadding';
-import WindowsAppMenu from './WindowsAppMenu';
+import { WindowsAppMenu } from './WindowsAppMenu';
 
 const isMac = isMacOS();
 const isWindows = getPlatform() === 'Windows';
@@ -159,4 +159,4 @@ const NavigationBar = memo(() => {
 
 NavigationBar.displayName = 'NavigationBar';
 
-export default NavigationBar;
+export { NavigationBar };

@@ -21,7 +21,7 @@ import type { TFunction } from 'i18next';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CaseEditor, { type CaseDraft } from '@/features/LobeBench/CaseEditor';
+import { type CaseDraft, CaseEditor } from '@/features/LobeBench/CaseEditor';
 import { openConversationPicker } from '@/features/LobeBench/ConversationPicker';
 import {
   CASE_LEVELS,
@@ -627,4 +627,4 @@ const CaseTable = memo<CaseTableProps>(
 
 CaseTable.displayName = 'LobeBenchCaseTable';
 
-export default CaseTable;
+export { CaseTable };

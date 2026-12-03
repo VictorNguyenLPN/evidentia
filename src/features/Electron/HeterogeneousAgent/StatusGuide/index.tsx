@@ -4,12 +4,12 @@ import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ip
 import { memo } from 'react';
 
 import { resolveHeterogeneousAgentGuideConfig } from './config';
-import AuthRequiredState from './states/AuthRequiredState';
-import CliDetectionTimeoutState from './states/CliDetectionTimeoutState';
-import CliInstallState from './states/CliInstallState';
-import OverloadedState from './states/OverloadedState';
-import RateLimitState from './states/RateLimitState';
-import WorkingDirectoryState from './states/WorkingDirectoryState';
+import { AuthRequiredState } from './states/AuthRequiredState';
+import { CliDetectionTimeoutState } from './states/CliDetectionTimeoutState';
+import { CliInstallState } from './states/CliInstallState';
+import { OverloadedState } from './states/OverloadedState';
+import { RateLimitState } from './states/RateLimitState';
+import { WorkingDirectoryState } from './states/WorkingDirectoryState';
 import type { HeterogeneousAgentStatusGuideProps } from './types';
 
 const HeterogeneousAgentStatusGuide = memo<HeterogeneousAgentStatusGuideProps>(
@@ -72,4 +72,4 @@ const HeterogeneousAgentStatusGuide = memo<HeterogeneousAgentStatusGuideProps>(
 
 HeterogeneousAgentStatusGuide.displayName = 'HeterogeneousAgentStatusGuide';
 
-export default HeterogeneousAgentStatusGuide;
+export { HeterogeneousAgentStatusGuide };

@@ -113,4 +113,4 @@ const CollectionList = ({
   );
 };
 
-export default CollectionList;
+export { CollectionList };

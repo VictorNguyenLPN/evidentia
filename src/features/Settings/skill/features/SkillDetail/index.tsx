@@ -34,8 +34,14 @@ const AgentSkillDetail = lazy(() =>
 // Lazy so `SkillDetail`'s static import graph stays free of the agent-navigation
 // chain (`useNavigateToAgent` → chat store); only agent connectors need it.
 const AgentConnectorUsage = lazy(() => import('../AgentConnectorUsage'));
-const ConnectorGate = lazy(() => import('@/features/Integrations/ConnectorGate'));
-const ConnectorPageContent = lazy(() => import('@/features/Integrations/ConnectorPageContent'));
+const ConnectorGate = lazy(() =>
+  import('@/features/Integrations/ConnectorGate').then((m) => ({ default: m.ConnectorGate })),
+);
+const ConnectorPageContent = lazy(() =>
+  import('@/features/Integrations/ConnectorPageContent').then((m) => ({
+    default: m.ConnectorPageContent,
+  })),
+);
 
 export type ToolDetailType =
   | 'agent-connector'

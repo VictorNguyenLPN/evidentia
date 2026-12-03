@@ -72,4 +72,4 @@ const VersionSwitcher = ({ activeId, onSelect, versions }: VersionSwitcherProps)
   );
 };
 
-export default VersionSwitcher;
+export { VersionSwitcher };

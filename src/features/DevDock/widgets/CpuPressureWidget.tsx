@@ -73,4 +73,4 @@ const CpuPressureWidget = memo(() => {
 
 CpuPressureWidget.displayName = 'DevDockCpuPressureWidget';
 
-export default CpuPressureWidget;
+export { CpuPressureWidget };

@@ -2,7 +2,7 @@ import { type FC } from 'react';
 
 import { LOBE_LINK_TAG } from './parse';
 import { rehypeLobeLink } from './rehypePlugin';
-import Render from './Render';
+import { Render } from './Render';
 import { type EntityLinkElementProps } from './types';
 
 /**
@@ -20,5 +20,3 @@ export const EntityLinkElement = {
   scope: 'all' as const,
   tag: LOBE_LINK_TAG,
 };
-
-export default EntityLinkElement;

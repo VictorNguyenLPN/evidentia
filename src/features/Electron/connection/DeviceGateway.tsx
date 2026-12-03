@@ -229,4 +229,4 @@ const DeviceGatewayWithAuth = memo<{ hidden?: boolean }>(({ hidden }) => {
   return <DeviceGateway hidden={hidden} workspaceScoped={!!activeWorkspaceSlug} />;
 });
 
-export default DeviceGatewayWithAuth;
+export { DeviceGatewayWithAuth };

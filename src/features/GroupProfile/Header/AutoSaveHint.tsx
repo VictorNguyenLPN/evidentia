@@ -18,4 +18,4 @@ const AutoSaveHint = memo(() => {
   );
 });
 
-export default AutoSaveHint;
+export { AutoSaveHint };

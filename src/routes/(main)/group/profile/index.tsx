@@ -7,10 +7,10 @@ import { useParams } from 'react-router';
 
 import { delayed } from '@/components/Skeleton/Delayed';
 import { ProfileSkeleton } from '@/components/Skeleton/Profile';
-import AgentBuilder from '@/features/GroupProfile/AgentBuilder';
-import GroupProfileSettings from '@/features/GroupProfile/GroupProfile';
-import Header from '@/features/GroupProfile/Header';
-import MemberProfile from '@/features/GroupProfile/MemberProfile';
+import { AgentBuilder } from '@/features/GroupProfile/AgentBuilder';
+import { GroupProfile as GroupProfileSettings } from '@/features/GroupProfile/GroupProfile';
+import { Header } from '@/features/GroupProfile/Header';
+import { MemberProfile } from '@/features/GroupProfile/MemberProfile';
 import ResourceConfigAccessGate from '@/features/ResourcePermission/ResourceConfigAccessGate';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useAgentGroupStore } from '@/store/agentGroup';

@@ -28,8 +28,8 @@ import { densityVars } from '@/styles/densityVars';
 
 import { formatDuration } from '../utils/format';
 import { getDashboardPath } from '../utils/path';
-import WidgetCard from '../WidgetCard';
-import AddToDashboardButton from './AddToDashboardButton';
+import { WidgetCard } from '../WidgetCard';
+import { AddToDashboardButton } from './AddToDashboardButton';
 import { canPreviewPublish, getPreviewPublishState, toPreviewWidget } from './previewWidget';
 import { openPublishConfirmModal } from './PublishConfirmModal';
 
@@ -267,4 +267,4 @@ export const WidgetVersionPreviewCard = memo<{ versionId: string; widgetId: stri
 
 WidgetVersionPreviewCard.displayName = 'DashboardWidgetVersionPreviewCard';
 
-export default WidgetPreviewCard;
+export { WidgetPreviewCard };

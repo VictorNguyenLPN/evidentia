@@ -90,4 +90,4 @@ const InboxItem = memo<InboxItemProps>(({ className, style }) => {
   );
 });
 
-export default InboxItem;
+export { InboxItem };

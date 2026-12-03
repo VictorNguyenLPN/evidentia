@@ -9,7 +9,7 @@ import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { type ComposerTarget, createComposerTarget } from '@/features/Conversation/types';
 import { FileDocumentPreview } from '@/features/FileViewer/FileDocumentPreview';
-import FloatingChatPanel from '@/features/FloatingChatPanel';
+import { FloatingChatPanel } from '@/features/FloatingChatPanel';
 import { useDocumentChatTopic } from '@/features/FloatingChatPanel/useDocumentChatTopic';
 import { PageEditor } from '@/features/PageEditor';
 import RightPanel from '@/features/RightPanel';

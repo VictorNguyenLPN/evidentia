@@ -14,4 +14,4 @@ const AgentTool = () => {
   return <SharedAgentTool filterAvailableInWeb useAllMetaList agentId={agentId} />;
 };
 
-export default AgentTool;
+export { AgentTool };

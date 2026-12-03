@@ -44,4 +44,4 @@ const MainChatInput = memo(() => {
 
 MainChatInput.displayName = 'MainChatInput';
 
-export default MainChatInput;
+export { MainChatInput };

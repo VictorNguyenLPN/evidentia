@@ -6,7 +6,7 @@ import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { buildTranscript, type TranscriptMessage } from './buildTranscript';
-import MessageBlock from './MessageBlock';
+import { MessageBlock } from './MessageBlock';
 
 const styles = createStaticStyles(({ css }) => ({
   boundary: css`
@@ -100,4 +100,4 @@ const Transcript = memo<TranscriptProps>(({ input, inputSlot, messages }) => {
 
 Transcript.displayName = 'Transcript';
 
-export default Transcript;
+export { Transcript };

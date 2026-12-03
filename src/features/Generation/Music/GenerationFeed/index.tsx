@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import GenerationFeed from '@/features/Generation/GenerationFeed';
+import { GenerationFeed } from '@/features/Generation/GenerationFeed';
 import { useMusicStore } from '@/store/music';
 import { generationBatchSelectors } from '@/store/music/selectors';
 
@@ -21,4 +21,4 @@ const MusicGenerationFeed = memo(() => {
 
 MusicGenerationFeed.displayName = 'MusicGenerationFeed';
 
-export default MusicGenerationFeed;
+export { MusicGenerationFeed };

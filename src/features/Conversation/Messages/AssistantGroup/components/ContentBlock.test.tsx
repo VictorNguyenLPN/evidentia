@@ -49,7 +49,7 @@ vi.mock('@/business/client/components/AssistantMessageNotice', () => ({
 }));
 
 vi.mock('@/features/Electron/HeterogeneousAgent/StatusGuide', () => ({
-  default: ({
+  HeterogeneousAgentStatusGuide: ({
     agentType,
     error,
     onRetry,

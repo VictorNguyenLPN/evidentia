@@ -6,8 +6,8 @@ import type { FC, MouseEvent, ReactNode, UIEvent } from 'react';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import type { ComposerTarget } from '@/features/Conversation/types';
-import CharLimitBanner from '@/features/EditorCanvas/CharLimitBanner';
-import DiffAllToolbar from '@/features/EditorCanvas/DiffAllToolbar';
+import { CharLimitBanner } from '@/features/EditorCanvas/CharLimitBanner';
+import { DiffAllToolbar } from '@/features/EditorCanvas/DiffAllToolbar';
 import PageMetaBar from '@/features/PageEditor/PageMetaBar';
 import WideScreenContainer from '@/features/WideScreenContainer';
 import { useRegisterFilesHotkeys } from '@/hooks/useHotkeys';

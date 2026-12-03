@@ -28,10 +28,10 @@ import { useHomeStore } from '@/store/home';
 
 import { useAgentModal } from '../../ModalProvider';
 import { useSidebarPinState } from '../../useSidebarPinState';
-import Actions from '../Item/Actions';
+import { Actions } from '../Item/Actions';
 import { usePreservedAgentUrl } from '../usePreservedAgentUrl';
 import { useAgentDropdownMenu, type UseAgentDropdownMenuParams } from './useDropdownMenu';
-import VisibilityLockAction from './VisibilityLockAction';
+import { VisibilityLockAction } from './VisibilityLockAction';
 
 const styles = stylex.create({
   badge: {
@@ -348,4 +348,4 @@ const AgentItem = memo<AgentItemProps>((props) => {
 
 AgentItem.displayName = 'AgentItem';
 
-export default AgentItem;
+export { AgentItem };

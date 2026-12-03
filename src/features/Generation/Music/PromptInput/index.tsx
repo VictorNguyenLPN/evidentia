@@ -33,10 +33,10 @@ import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 import { densityTokens } from '@/styles/density.stylex';
 
-import MusicModelItem from '../ModelSelect/MusicModelItem';
-import AudioSettings, { useHasAudioSettings } from './AudioSettings';
-import MusicParams from './MusicParams';
-import PromptTitle from './Title';
+import { MusicModelItem } from '../ModelSelect/MusicModelItem';
+import { AudioSettings, useHasAudioSettings } from './AudioSettings';
+import { MusicParams } from './MusicParams';
+import { MusicPromptTitle as PromptTitle } from './Title';
 
 const styles = stylex.create({
   // Same inset as the blocked-prompt notice so the hint does not touch the input border
@@ -202,4 +202,4 @@ const PromptInput = memo<PromptInputProps>(({ showTitle = false }) => {
 
 PromptInput.displayName = 'MusicPromptInput';
 
-export default PromptInput;
+export { PromptInput };

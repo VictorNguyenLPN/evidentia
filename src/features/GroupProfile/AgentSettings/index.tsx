@@ -2,7 +2,7 @@
 
 import { createModal, type ModalInstance } from '@lobehub/ui';
 
-import Content from './Content';
+import { Content } from './Content';
 
 export const openGroupAgentSettingsModal = (): ModalInstance =>
   createModal({

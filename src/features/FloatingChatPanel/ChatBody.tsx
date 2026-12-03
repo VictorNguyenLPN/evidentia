@@ -19,4 +19,4 @@ const ChatBody = () => {
   );
 };
 
-export default ChatBody;
+export { ChatBody };

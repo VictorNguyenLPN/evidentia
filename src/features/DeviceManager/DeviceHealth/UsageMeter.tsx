@@ -151,4 +151,4 @@ const UsageMeter = ({ label, thresholds, value }: UsageMeterProps) => {
   );
 };
 
-export default UsageMeter;
+export { UsageMeter };

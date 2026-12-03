@@ -23,8 +23,8 @@ import { useHomeStore } from '@/store/home';
 
 import { useCreateMenuItems } from '../../../../hooks';
 import { useAgentModal } from '../../ModalProvider';
-import SessionList from '../List';
-import Actions from './Actions';
+import { List as SessionList } from '../List';
+import { Actions } from './Actions';
 import { useGroupDropdownMenu } from './useDropdownMenu';
 
 const styles = stylex.create({ item: { paddingInlineStart: '14px' } });
@@ -95,4 +95,4 @@ const GroupItem = memo<SidebarGroup>(({ items, id, name, visibility }) => {
   );
 });
 
-export default GroupItem;
+export { GroupItem };

@@ -1,6 +1,6 @@
 'use client';
 
-import GenerationLayout from '@/features/Generation/GenerationLayout';
+import { GenerationLayout } from '@/features/Generation/GenerationLayout';
 import { useMusicStore } from '@/store/music';
 
 import Sidebar from './Sidebar';

@@ -1,6 +1,6 @@
 'use client';
 
-import GenerationLayout from '@/features/Generation/GenerationLayout';
+import { GenerationLayout } from '@/features/Generation/GenerationLayout';
 import { useImageStore } from '@/store/image';
 
 import RegisterHotkeys from './RegisterHotkeys';

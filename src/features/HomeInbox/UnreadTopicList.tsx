@@ -20,7 +20,7 @@ import { UnreadDot } from '@/components/UnreadDot';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
 import { useEntityMarkdown } from '@/features/EntityLink';
 import { homeType } from '@/features/Home/components/homeType';
-import Time from '@/features/Home/components/Time';
+import { Time } from '@/features/Home/components/Time';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useChatStore } from '@/store/chat';
 import { densityVars } from '@/styles/densityVars';
@@ -284,4 +284,4 @@ const UnreadTopicList = memo<UnreadTopicListProps>(({ bare, topics, onFollowUpSe
   </Flexbox>
 ));
 
-export default UnreadTopicList;
+export { UnreadTopicList };

@@ -228,4 +228,4 @@ const OverflowMenu = memo(() => {
 
 OverflowMenu.displayName = 'DevDockOverflowMenu';
 
-export default OverflowMenu;
+export { OverflowMenu };

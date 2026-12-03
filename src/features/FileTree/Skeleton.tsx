@@ -76,4 +76,4 @@ const FileTreeSkeleton = memo<FileTreeSkeletonProps>(({ rows = 8, showRootFile =
 
 FileTreeSkeleton.displayName = 'FileTreeSkeleton';
 
-export default FileTreeSkeleton;
+export { FileTreeSkeleton };

@@ -6,7 +6,7 @@ import React, { memo } from 'react';
 import { type PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SupervisorAvatar from '@/features/GroupChat/GroupAvatar';
+import { CurrentAgentGroupAvatar as SupervisorAvatar } from '@/features/GroupChat/GroupAvatar';
 import { SkeletonItem } from '@/features/NavPanel/components/SkeletonList';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';

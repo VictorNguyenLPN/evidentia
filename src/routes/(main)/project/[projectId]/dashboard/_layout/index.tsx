@@ -1,1 +1,1 @@
-export { default } from '@/features/Dashboard/FeatureGate';
+export { DashboardRouteGate as default } from '@/features/Dashboard/FeatureGate';

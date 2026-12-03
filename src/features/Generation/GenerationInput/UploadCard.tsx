@@ -336,4 +336,4 @@ const UploadCard = memo<UploadCardProps>(
 
 UploadCard.displayName = 'UploadCard';
 
-export default UploadCard;
+export { UploadCard };

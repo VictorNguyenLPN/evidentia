@@ -56,7 +56,7 @@ vi.mock('./components/NavPanelDraggable', () => ({
 }));
 
 vi.mock('@/features/HomeSidebar/Content', () => ({
-  default: () => <div>Home sidebar</div>,
+  HomeSidebarContent: () => <div>Home sidebar</div>,
 }));
 
 describe('NavPanel', () => {

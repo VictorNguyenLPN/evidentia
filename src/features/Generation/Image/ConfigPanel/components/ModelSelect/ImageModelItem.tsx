@@ -12,4 +12,4 @@ const ImageModelItem = (props: ImageModelItemProps) => (
   <GenerationModelItem {...props} showPrice={true} />
 );
 
-export default ImageModelItem;
+export { ImageModelItem };

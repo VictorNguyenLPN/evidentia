@@ -26,7 +26,7 @@ import { TASK_HOLD_VISUALS } from '@/features/AgentGoals/ProcessControl/taskHold
 import { formatElapsed, useElapsed } from '@/features/AgentGoals/ProcessControl/useElapsed';
 import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
 import { formatTaskItemDate } from '@/features/AgentTasks/features/formatTaskItemDate';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
 import { usePermission } from '@/hooks/usePermission';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';

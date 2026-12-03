@@ -85,4 +85,4 @@ const UnsavedChangesGuard = memo<UnsavedChangesGuardProps>(
 
 UnsavedChangesGuard.displayName = 'UnsavedChangesGuard';
 
-export default UnsavedChangesGuard;
+export { UnsavedChangesGuard };

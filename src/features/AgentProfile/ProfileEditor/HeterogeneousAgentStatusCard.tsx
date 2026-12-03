@@ -34,7 +34,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ProviderItemRender } from '@/components/ModelSelect';
-import HeterogeneousAgentStatusGuide from '@/features/Electron/HeterogeneousAgent/StatusGuide';
+import { HeterogeneousAgentStatusGuide } from '@/features/Electron/HeterogeneousAgent/StatusGuide';
 import { supportsHeterogeneousApiMode } from '@/features/HeterogeneousAgent/apiMode';
 import { useProviderBindingCompatibleProviders } from '@/features/HeterogeneousAgent/hooks/useProviderBinding';
 import {

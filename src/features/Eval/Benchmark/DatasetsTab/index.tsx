@@ -24,8 +24,8 @@ import { testCaseSelectors, useEvalStore } from '@/store/eval';
 import { densityVars } from '@/styles/densityVars';
 
 import { useCreateRun } from '../RunCreateModal/useCreateRun';
-import DatasetCard from './DatasetCard';
-import EmptyState from './EmptyState';
+import { DatasetCard } from './DatasetCard';
+import { EmptyState } from './EmptyState';
 
 const loadingStyles = createStaticStyles(({ css }) => ({
   card: css`
@@ -246,4 +246,4 @@ const DatasetsTab = memo<DatasetsTabProps>(
   },
 );
 
-export default DatasetsTab;
+export { DatasetsTab };

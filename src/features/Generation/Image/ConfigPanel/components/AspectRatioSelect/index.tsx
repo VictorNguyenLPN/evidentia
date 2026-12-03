@@ -101,4 +101,4 @@ const AspectRatioSelect = memo<AspectRatioSelectProps>(
   },
 );
 
-export default AspectRatioSelect;
+export { AspectRatioSelect };

@@ -5,7 +5,7 @@ import { t as translate } from 'i18next';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PublishReview from './PublishReview';
+import { PublishReview } from './PublishReview';
 
 interface PublishConfirmModalProps {
   /** Runs when the user confirms; a failure keeps the modal open. */

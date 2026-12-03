@@ -46,4 +46,4 @@ const BriefPriorityIcon = memo<BriefPriorityIconProps>(({ muted, priority, size 
   );
 });
 
-export default BriefPriorityIcon;
+export { BriefPriorityIcon };

@@ -57,7 +57,7 @@ vi.mock('@/features/ChatInput/hooks/useSelectExecutionTarget', () => ({
   useSelectExecutionTarget: () => vi.fn(),
 }));
 vi.mock('@/features/DeviceManager/DeviceLoadMeter', () => ({
-  default: () => null,
+  DeviceLoadMeter: () => null,
   useDeviceLoad: () => null,
 }));
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({

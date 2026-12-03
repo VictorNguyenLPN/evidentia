@@ -12,7 +12,7 @@ import { toNativeTemplate } from '@/libs/contextMenu/toNativeTemplate';
 
 import type { ExplorerTreeHandle, ExplorerTreeNode, ExplorerTreeNodeComparator } from '../types';
 import { isItemToggleEventPath } from './eventPath';
-import ExplorerTree, { buildFileAppearanceCSS, getItemPathFromEventPath } from './ExplorerTree';
+import { buildFileAppearanceCSS, ExplorerTree, getItemPathFromEventPath } from './ExplorerTree';
 
 const showContextMenu = vi.hoisted(() => vi.fn());
 

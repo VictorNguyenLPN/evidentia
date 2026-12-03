@@ -57,7 +57,7 @@ vi.mock('@/features/DevDock', async () => {
   const React = await import('react');
 
   return {
-    default: () => {
+    DevDock: () => {
       if (devDockRenderError.current) throw devDockRenderError.current;
       return React.createElement('div', { 'data-testid': 'dev-dock' });
     },

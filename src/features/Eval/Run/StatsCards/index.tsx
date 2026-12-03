@@ -235,4 +235,4 @@ const StatsCards = memo<StatsCardsProps>(({ k = 1, metrics }) => {
   );
 });
 
-export default StatsCards;
+export { StatsCards };

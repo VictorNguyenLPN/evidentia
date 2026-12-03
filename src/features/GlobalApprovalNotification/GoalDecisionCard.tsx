@@ -209,4 +209,4 @@ const GoalDecisionCard = ({ item, onCollapse, onDismiss }: GoalDecisionCardProps
   );
 };
 
-export default GoalDecisionCard;
+export { GoalDecisionCard };

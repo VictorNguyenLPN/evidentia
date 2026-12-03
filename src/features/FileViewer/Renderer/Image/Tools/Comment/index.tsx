@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { useImageStage } from '../../context';
 import { imagePointToScreenFraction, type Point } from '../../geometry';
 import { rectFromPoints } from '../Annotate/shapes';
-import BarButton from '../BarButton';
+import { BarButton } from '../BarButton';
 import {
   anchorOrigin,
   describeAnchor,
@@ -19,11 +19,11 @@ import {
   MARKUP_COMMENT_MAX_LENGTH,
   type MarkupAnchor,
 } from '../markup';
-import MarkupPreview from '../MarkupPreview';
-import SendToChatButton from '../SendToChatButton';
+import { MarkupPreview } from '../MarkupPreview';
+import { SendToChatButton } from '../SendToChatButton';
 import { toolStyles } from '../style';
 import { useToolKeys } from '../useToolKeys';
-import CommentMarkers, { markerStyles } from './CommentMarkers';
+import { CommentMarkers, markerStyles } from './CommentMarkers';
 
 /** A drag shorter than this (in image fractions) is a click on a point. */
 const REGION_MIN_SIZE = 0.02;
@@ -389,4 +389,4 @@ const CommentMode = ({ markup, onChange, onExit, onSent }: CommentModeProps) => 
   );
 };
 
-export default CommentMode;
+export { CommentMode };

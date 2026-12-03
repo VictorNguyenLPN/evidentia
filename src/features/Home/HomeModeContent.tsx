@@ -17,7 +17,7 @@ import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDispla
 // Deep import, not the feature barrel: the inbox renderer loads lazily with
 // HomeInbox, and this surface must not pull it into its own chunk.
 import { EntityLinkHostProvider } from '@/features/EntityLink/host';
-import HomeInbox from '@/features/HomeInbox';
+import { HomeInbox } from '@/features/HomeInbox';
 import { filterMyInboxTopics } from '@/features/HomeInbox/scopeTogglePlacement';
 import { splitBriefs } from '@/features/HomeInbox/splitBriefs';
 import { useHomeInboxTopics } from '@/features/HomeInbox/useHomeInboxTopics';
@@ -41,12 +41,12 @@ import { densityVars } from '@/styles/densityVars';
 import { markdownToTxt } from '@/utils/markdownToTxt';
 
 import { HOME_ENTITY_PORTAL_SCOPE } from './acceptancePortalView';
-import GroupBlock from './components/GroupBlock';
+import { GroupBlock } from './components/GroupBlock';
 import { homeType } from './components/homeType';
-import RunningGlyph from './components/RunningGlyph';
-import Time from './components/Time';
+import { RunningGlyph } from './components/RunningGlyph';
+import { Time } from './components/Time';
 import { isHomeWidgetHidden } from './CustomizeModal/config';
-import EmptySuggestions from './EmptySuggestions';
+import { EmptySuggestions } from './EmptySuggestions';
 import { isRecentsSnapshotSettled, resolveHomeChatContentState } from './homeChatContentState';
 import { useHomeSpacing } from './homeDensity';
 import type { HomeMode } from './types';
@@ -643,4 +643,4 @@ const HomeModeContent = memo<HomeModeContentProps>(({ inlineRail, mode, onSugges
   return null;
 });
 
-export default HomeModeContent;
+export { HomeModeContent };

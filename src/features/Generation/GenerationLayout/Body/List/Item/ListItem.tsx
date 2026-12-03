@@ -56,4 +56,4 @@ const ListItem = memo<TopicItemProps>(
   },
 );
 
-export default ListItem;
+export { ListItem };

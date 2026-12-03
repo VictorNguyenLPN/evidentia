@@ -8,7 +8,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
   ...(await import('~base-ui-stubs')).baseUiStubs,
 }));
 
-vi.mock('./EditorModalContent', () => ({ default: () => null }));
+vi.mock('./EditorModalContent', () => ({ EditorModalContent: () => null }));
 
 const lastModalProps = () => vi.mocked(createModal).mock.calls.at(-1)![0] as Record<string, any>;
 

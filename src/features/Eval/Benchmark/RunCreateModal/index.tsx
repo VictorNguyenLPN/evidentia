@@ -3,8 +3,8 @@
 import { createModal, type ImperativeModalProps, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import RunCreateContent, { type RunCreateContentProps } from './Content';
-import RunCreateFooter from './Footer';
+import { RunCreateContent, type RunCreateContentProps } from './Content';
+import { RunCreateFooter } from './Footer';
 
 type Props = Omit<RunCreateContentProps, 'onLoadingChange' | 'onSubmitReady'>;
 

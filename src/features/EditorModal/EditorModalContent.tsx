@@ -1,7 +1,7 @@
 import { useEditor } from '@lobehub/editor/react';
 import { memo, useEffect } from 'react';
 
-import EditorCanvas from './EditorCanvas';
+import { EditorCanvas } from './EditorCanvas';
 import type { EditorBridge } from './types';
 
 interface EditorModalContentProps {
@@ -23,4 +23,4 @@ const EditorModalContent = memo<EditorModalContentProps>(({ editorBridge, editor
 
 EditorModalContent.displayName = 'EditorModalContent';
 
-export default EditorModalContent;
+export { EditorModalContent };

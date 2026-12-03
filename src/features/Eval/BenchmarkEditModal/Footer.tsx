@@ -24,4 +24,4 @@ const BenchmarkEditFooter: FC<FooterProps> = ({ formId, loading }) => {
   );
 };
 
-export default BenchmarkEditFooter;
+export { BenchmarkEditFooter };

@@ -46,7 +46,7 @@ vi.mock('@/features/CreatePlatformAgent', () => ({
 }));
 
 vi.mock('@/features/EditingPopover', () => ({
-  default: () => null,
+  EditingPopover: () => null,
 }));
 
 vi.mock('@/features/HomeSidebar/hooks/useCreateModal', () => ({
@@ -84,7 +84,7 @@ vi.mock('@/store/home', () => ({
 }));
 
 vi.mock('./Modals/ConfigGroupModal', () => ({
-  default: () => null,
+  ConfigGroupModal: () => null,
 }));
 
 vi.mock('./Modals/CreateGroupModal', () => ({

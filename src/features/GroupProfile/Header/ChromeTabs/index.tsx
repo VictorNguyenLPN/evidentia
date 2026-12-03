@@ -216,4 +216,4 @@ const ChromeTabs = memo<ChromeTabsProps>(
   },
 );
 
-export default ChromeTabs;
+export { ChromeTabs };

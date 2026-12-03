@@ -41,4 +41,4 @@ const Header = memo<GenerationLayoutCommonProps>((props) => {
 
 Header.displayName = 'GenerationLayoutHeader';
 
-export default Header;
+export { Header };

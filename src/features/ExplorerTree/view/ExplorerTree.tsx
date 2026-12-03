@@ -33,7 +33,7 @@ import type {
 } from '../types';
 import { openExplorerContextMenu } from './ContextMenu';
 import { getItemPathFromEventPath, isItemToggleEventPath } from './eventPath';
-import NameInputHint from './NameInputHint';
+import { NameInputHint } from './NameInputHint';
 import { type PendingCreate, useInlineNameEdit } from './useInlineNameEdit';
 
 const log = debug('lobe-explorer-tree');
@@ -768,4 +768,4 @@ function ExplorerTree<TData>({ ref, ...props }: ExplorerTreeProps<TData>) {
   );
 }
 
-export default ExplorerTree;
+export { ExplorerTree };

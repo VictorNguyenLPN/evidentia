@@ -2,7 +2,7 @@
 
 import { defineFixtures, single, variants } from './_helpers';
 
-export default defineFixtures({
+export const lobeUserMemoryFixtures = defineFixtures({
   identifier: 'lobe-user-memory',
   fixtures: {
     addExperienceMemory: single({

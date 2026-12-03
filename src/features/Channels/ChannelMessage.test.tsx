@@ -11,7 +11,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { act, createElement, type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import EntityLinkElement from '@/features/EntityLink/element';
+import { EntityLinkElement } from '@/features/EntityLink/element';
 
 import { ChannelMessage } from './ChannelMessage';
 import { CHANNEL_MENTION_TAG } from './mentionMarkdown';

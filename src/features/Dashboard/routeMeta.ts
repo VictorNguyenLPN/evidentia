@@ -5,7 +5,9 @@ import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { routeMeta } from '@/spa/router/routeMeta';
 
 // Route metas load with the router on first paint; keep the Dashboard store out of that graph.
-const DashboardDynamicMeta = lazy(() => import('./DashboardDynamicMeta'));
+const DashboardDynamicMeta = lazy(() =>
+  import('./DashboardDynamicMeta').then((m) => ({ default: m.DashboardDynamicMeta })),
+);
 
 export const dashboardsRouteMeta = routeMeta({
   icon: LayoutDashboardIcon,

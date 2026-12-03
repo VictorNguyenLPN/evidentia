@@ -10,8 +10,8 @@ import SkeletonList from '@/features/NavPanel/components/SkeletonList';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 
-import GroupItem from '../List/AgentGroupItem';
-import AgentItem from '../List/AgentItem';
+import { GroupItem } from '../List/AgentGroupItem';
+import { AgentItem } from '../List/AgentItem';
 import { useKeepSidebarListed } from '../List/useAgentList';
 
 interface ContentProps {
@@ -83,4 +83,4 @@ const Content = memo<ContentProps>(({ searchKeyword }) => {
 
 Content.displayName = 'AllAgentsDrawerContent';
 
-export default Content;
+export { Content };

@@ -167,4 +167,4 @@ const CreateAgentButton = memo<CreateAgentButtonProps>(({ groupId, className, vi
   return canCreate ? content : <Tooltip title={reason}>{content}</Tooltip>;
 });
 
-export default CreateAgentButton;
+export { CreateAgentButton };

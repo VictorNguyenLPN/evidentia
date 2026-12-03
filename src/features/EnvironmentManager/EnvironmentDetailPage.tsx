@@ -13,8 +13,8 @@ import { useTranslation } from 'react-i18next';
 import { AsyncError } from '@/components/AsyncError';
 import { UserAvatar } from '@/components/UserAvatar';
 
-import EnvironmentForm from './EnvironmentForm';
-import EnvironmentSummary from './EnvironmentSummary';
+import { EnvironmentForm } from './EnvironmentForm';
+import { EnvironmentSummary } from './EnvironmentSummary';
 import { EnvironmentDefinitionSkeleton } from './Skeleton';
 import { useCanEditEnvironment } from './useCanEditEnvironment';
 import { useEnvironmentActions, useEnvironments } from './useEnvironmentData';
@@ -173,4 +173,4 @@ const EnvironmentDetailPage = memo<EnvironmentDetailPageProps>(
 
 EnvironmentDetailPage.displayName = 'EnvironmentDetailPage';
 
-export default EnvironmentDetailPage;
+export { EnvironmentDetailPage };

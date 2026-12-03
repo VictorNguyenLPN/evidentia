@@ -39,4 +39,4 @@ const StatusDonut = memo<StatusDonutProps>(({ passedCases, failedCases, errorCas
   );
 });
 
-export default StatusDonut;
+export { StatusDonut };

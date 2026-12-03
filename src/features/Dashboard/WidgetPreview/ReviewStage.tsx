@@ -89,4 +89,4 @@ export const ReviewStageNote = ({ children }: { children: ReactNode }) => (
   </Text>
 );
 
-export default ReviewStage;
+export { ReviewStage };

@@ -326,4 +326,4 @@ const Footer = memo(() => {
   );
 });
 
-export default Footer;
+export { Footer };

@@ -76,4 +76,4 @@ const HistoryChart = memo<{ history: MemorySample[] }>(({ history }) => {
 
 HistoryChart.displayName = 'DevMemoryHistoryChart';
 
-export default HistoryChart;
+export { HistoryChart };

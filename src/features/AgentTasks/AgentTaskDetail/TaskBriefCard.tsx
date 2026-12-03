@@ -14,13 +14,13 @@ import { Check, ChevronDownIcon, ChevronUpIcon, MoreHorizontal, Trash } from 'lu
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BriefCardActions from '@/features/DailyBrief/BriefCardActions';
-import BriefCardArtifacts from '@/features/DailyBrief/BriefCardArtifacts';
-import BriefCardSummary from '@/features/DailyBrief/BriefCardSummary';
-import BriefIcon from '@/features/DailyBrief/BriefIcon';
+import { BriefCardActions } from '@/features/DailyBrief/BriefCardActions';
+import { BriefCardArtifacts } from '@/features/DailyBrief/BriefCardArtifacts';
+import { BriefCardSummary } from '@/features/DailyBrief/BriefCardSummary';
+import { BriefIcon } from '@/features/DailyBrief/BriefIcon';
 import { styles as briefStyles } from '@/features/DailyBrief/style';
 import type { BriefItem } from '@/features/DailyBrief/types';
-import Time from '@/features/Home/components/Time';
+import { Time } from '@/features/Home/components/Time';
 import { useBriefStore } from '@/store/brief';
 
 interface TaskBriefCardProps {

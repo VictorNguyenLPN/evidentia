@@ -6,7 +6,7 @@ import { ImportIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CaseTable from '@/features/LobeBench/CaseTable';
+import { CaseTable } from '@/features/LobeBench/CaseTable';
 import { datasetsOf, isViewDataset, libraryOf, nativeCaseId } from '@/features/LobeBench/lobeBench';
 import { useImportLobeBenchDataset } from '@/features/LobeBench/useImportDataset';
 import { useLobeBenchBenchmarks, useLobeBenchDatasets } from '@/features/LobeBench/useLobeBench';
@@ -81,4 +81,4 @@ const LobeBenchLibrary = memo(() => {
 
 LobeBenchLibrary.displayName = 'LobeBenchLibrary';
 
-export default LobeBenchLibrary;
+export { LobeBenchLibrary };

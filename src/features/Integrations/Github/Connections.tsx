@@ -204,4 +204,4 @@ const Connections = memo<ConnectionsProps>(
 
 Connections.displayName = 'GithubIntegrationConnections';
 
-export default Connections;
+export { Connections };

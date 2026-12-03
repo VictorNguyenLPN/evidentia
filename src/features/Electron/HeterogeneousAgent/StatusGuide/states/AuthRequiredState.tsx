@@ -2,8 +2,8 @@ import { isDesktop } from '@lobechat/const';
 import { Flexbox, Highlighter, Snippet, Text } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import GuideActions from '../GuideActions';
-import GuideShell from '../GuideShell';
+import { GuideActions } from '../GuideActions';
+import { GuideShell } from '../GuideShell';
 import type { HeterogeneousAgentGuideStateProps } from '../types';
 
 const AuthRequiredState = ({
@@ -75,4 +75,4 @@ const AuthRequiredState = ({
   );
 };
 
-export default AuthRequiredState;
+export { AuthRequiredState };

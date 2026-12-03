@@ -83,4 +83,4 @@ const BenchmarkEditContent: FC<BenchmarkEditContentProps> = ({
   );
 };
 
-export default BenchmarkEditContent;
+export { BenchmarkEditContent };

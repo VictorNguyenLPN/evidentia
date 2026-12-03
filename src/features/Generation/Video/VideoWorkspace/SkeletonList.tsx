@@ -3,7 +3,7 @@
 import { Block, Center, Flexbox, Skeleton } from '@lobehub/ui';
 import { memo } from 'react';
 
-import PromptInput from '@/features/Generation/Video/PromptInput';
+import { PromptInput } from '@/features/Generation/Video/PromptInput';
 
 interface SkeletonListProps {
   embedInput?: boolean;
@@ -49,4 +49,4 @@ const SkeletonList = memo<SkeletonListProps>(({ embedInput = true }) => {
 
 SkeletonList.displayName = 'SkeletonList';
 
-export default SkeletonList;
+export { SkeletonList };

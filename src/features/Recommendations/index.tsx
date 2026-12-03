@@ -8,8 +8,8 @@ import {
   type DailyBriefRecommendationsUIState,
   useDailyBriefRecommendationsUI,
 } from '@/business/client/useDailyBriefRecommendationsUI';
-import GroupBlock from '@/features/Home/components/GroupBlock';
-import RailCard from '@/features/Home/components/RailCard';
+import { GroupBlock } from '@/features/Home/components/GroupBlock';
+import { RailCard } from '@/features/Home/components/RailCard';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 

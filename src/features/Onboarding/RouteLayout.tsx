@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { Outlet } from 'react-router';
 
 import { isDesktop } from '@/const/version';
-import SimpleTitleBar from '@/features/Electron/titlebar/SimpleTitleBar';
+import { SimpleTitleBar } from '@/features/Electron/titlebar/SimpleTitleBar';
 
 /**
  * The Electron main window is frameless (`frame: false`). Without a title bar,

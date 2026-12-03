@@ -51,4 +51,4 @@ const QuotaCapacity = () => {
   );
 };
 
-export default QuotaCapacity;
+export { QuotaCapacity };

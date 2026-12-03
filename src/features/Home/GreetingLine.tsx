@@ -71,4 +71,4 @@ const GreetingLine = memo<{ parsed: ParsedGreeting }>(({ parsed }) => (
   <>{renderSpans(parsed.plain, parsed.links)}</>
 ));
 
-export default GreetingLine;
+export { GreetingLine };

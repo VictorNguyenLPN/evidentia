@@ -8,7 +8,7 @@ import NavHeader from '@/features/NavHeader';
 import WideScreenButton from '@/features/WideScreenContainer/WideScreenButton';
 import { useAgentGroupStore } from '@/store/agentGroup';
 
-import ShareButton from './ShareButton';
+import { ShareButton } from './ShareButton';
 
 const Header = memo(() => {
   // Same source as `useGroupContext` — the resolved group, not the route-synced
@@ -37,4 +37,4 @@ const Header = memo(() => {
   );
 });
 
-export default Header;
+export { Header };

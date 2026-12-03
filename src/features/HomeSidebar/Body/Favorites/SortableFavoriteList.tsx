@@ -39,8 +39,8 @@ import {
   sortableRowDropAnimation,
   suppressNextClick,
 } from '../sortableRow';
-import FavoriteItem from './FavoriteItem';
-import FavoriteItemIcon from './FavoriteItemIcon';
+import { FavoriteItem } from './FavoriteItem';
+import { FavoriteItemIcon } from './FavoriteItemIcon';
 import { useTaskFavoritesRefresh } from './useTaskFavoritesRefresh';
 
 const styles = stylex.create({
@@ -156,4 +156,4 @@ const SortableFavoriteList = memo<{ items: FavoriteItemType[] }>(({ items }) => 
 
 SortableFavoriteList.displayName = 'SortableFavoriteList';
 
-export default SortableFavoriteList;
+export { SortableFavoriteList };

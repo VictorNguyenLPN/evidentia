@@ -62,4 +62,4 @@ const Error = memo<ErrorProps>(({ error, onClick }) => {
   );
 });
 
-export default Error;
+export { Error };

@@ -283,4 +283,4 @@ const LobeBenchDashboard = memo(() => {
 
 LobeBenchDashboard.displayName = 'LobeBenchDashboard';
 
-export default LobeBenchDashboard;
+export { LobeBenchDashboard };

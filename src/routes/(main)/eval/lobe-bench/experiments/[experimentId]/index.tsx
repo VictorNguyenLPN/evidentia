@@ -1,3 +1,3 @@
 'use client';
 
-export { default } from '@/features/LobeBench/Experiment';
+export { ExperimentPage as default } from '@/features/LobeBench/Experiment';

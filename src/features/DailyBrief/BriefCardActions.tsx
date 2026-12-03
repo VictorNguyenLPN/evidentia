@@ -11,7 +11,9 @@ import { useTaskStore } from '@/store/task';
 import { BriefActionLink } from './BriefActionLink';
 import { styles } from './style';
 
-const CommentInput = lazy(() => import('./CommentInput'));
+const CommentInput = lazy(() =>
+  import('./CommentInput').then((m) => ({ default: m.CommentInput })),
+);
 
 export interface BriefCardActionsProps {
   /** Brief actions from the brief payload — falls back to DEFAULT_BRIEF_ACTIONS by type. */
@@ -428,4 +430,4 @@ const BriefCardActions = memo<BriefCardActionsProps>(
   },
 );
 
-export default BriefCardActions;
+export { BriefCardActions };

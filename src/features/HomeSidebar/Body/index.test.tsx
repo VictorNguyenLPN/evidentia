@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import Body from './index';
+import { Body } from './index';
 
 interface MockGlobalState {
   status: {
@@ -109,7 +109,7 @@ vi.mock('@/utils/navigation', () => ({
 }));
 
 vi.mock('@/features/Home/Recents', () => ({
-  default: ({ itemKey }: { itemKey: string }) => <div data-testid={`sidebar-item-${itemKey}`} />,
+  Recents: ({ itemKey }: { itemKey: string }) => <div data-testid={`sidebar-item-${itemKey}`} />,
 }));
 
 vi.mock('@/features/Channels/ChannelList', () => ({
@@ -121,7 +121,7 @@ vi.mock('@/features/Channels/useChannelsEnabled', () => ({
 }));
 
 vi.mock('./Agent', () => ({
-  default: ({ itemKey }: { itemKey: string }) => <div data-testid={`sidebar-item-${itemKey}`} />,
+  Agent: ({ itemKey }: { itemKey: string }) => <div data-testid={`sidebar-item-${itemKey}`} />,
 }));
 
 vi.mock('./CustomizeSidebarModal', () => ({

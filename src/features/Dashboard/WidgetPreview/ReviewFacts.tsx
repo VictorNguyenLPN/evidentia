@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { AsyncError } from '@/components/AsyncError';
 import type { DashboardWidgetDetail } from '@/services/dashboard';
 
-import WidgetCard from '../WidgetCard';
+import { WidgetCard } from '../WidgetCard';
 import { toPreviewWidget, toSampleWidget } from './previewWidget';
 
 export const reviewStyles = createStaticStyles(({ css }) => ({

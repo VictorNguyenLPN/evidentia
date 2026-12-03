@@ -2,7 +2,7 @@
 
 import { defineFixtures, variants } from './_helpers';
 
-export default defineFixtures({
+export const lobeUserInteractionFixtures = defineFixtures({
   identifier: 'lobe-user-interaction',
   meta: {
     description: 'User Interaction intervention previews.',

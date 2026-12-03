@@ -49,4 +49,4 @@ const MarkAllReadButton = memo<MarkAllReadButtonProps>(({ news, onResolved }) =>
   );
 });
 
-export default MarkAllReadButton;
+export { MarkAllReadButton };

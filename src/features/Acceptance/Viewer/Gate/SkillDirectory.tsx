@@ -13,7 +13,7 @@ import {
   useSkillVersion,
 } from '@/features/AgentGoals/ProcessControl/BatchPlan/skillVersions';
 import { getLanguage } from '@/features/AgentSkillDetail/ContentViewer';
-import FileTree from '@/features/FileTree';
+import { FileTree } from '@/features/FileTree';
 import { skillFileTree } from '@/features/SkillViewer/skillFileTree';
 import { parseSkillMarkdownFrontmatter } from '@/utils/skillMarkdown';
 

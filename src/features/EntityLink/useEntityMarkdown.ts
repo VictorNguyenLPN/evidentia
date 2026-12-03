@@ -3,7 +3,7 @@
 import { type MarkdownProps } from '@lobehub/ui';
 import { useMemo } from 'react';
 
-import EntityLinkElement from './element';
+import { EntityLinkElement } from './element';
 
 /**
  * Markdown props for surfaces that read LobeHub-authored content outside the

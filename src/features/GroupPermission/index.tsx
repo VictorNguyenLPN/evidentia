@@ -12,8 +12,8 @@ import { useAgentGroupStore } from '@/store/agentGroup';
 import { agentGroupSelectors } from '@/store/agentGroup/selectors';
 import { StyleSheet } from '@/utils/style';
 
-import GroupBreadcrumb from './GroupBreadcrumb';
-import PermissionForm from './PermissionForm';
+import { GroupBreadcrumb } from './GroupBreadcrumb';
+import { PermissionForm } from './PermissionForm';
 
 const styles = StyleSheet.create({
   body: {
@@ -60,4 +60,4 @@ const GroupPermission = memo(() => {
 
 GroupPermission.displayName = 'GroupPermission';
 
-export default GroupPermission;
+export { GroupPermission };

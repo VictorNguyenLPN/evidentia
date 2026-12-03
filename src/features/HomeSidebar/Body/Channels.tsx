@@ -19,4 +19,4 @@ const Channels = memo<ChannelsProps>(({ itemKey }) => {
 
 Channels.displayName = 'HomeSidebarChannels';
 
-export default Channels;
+export { Channels };

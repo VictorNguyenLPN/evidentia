@@ -20,4 +20,4 @@ const LinearIcon = memo<LinearIconProps>(({ size = '1em' }) => (
 
 LinearIcon.displayName = 'LinearIcon';
 
-export default LinearIcon;
+export { LinearIcon };

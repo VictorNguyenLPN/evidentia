@@ -42,7 +42,9 @@ import UnsupportedPreview from './UnsupportedPreview';
 import VideoPreview from './VideoPreview';
 
 // Deferred: pulls in react-pdf, only needed once a binary document is opened.
-const DocumentPreview = lazy(() => import('@/features/FileViewer/Renderer/Document'));
+const DocumentPreview = lazy(() =>
+  import('@/features/FileViewer/Renderer/Document').then((m) => ({ default: m.DocumentPreview })),
+);
 
 interface ImagePreviewProps {
   blob: Blob;

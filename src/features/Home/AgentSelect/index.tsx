@@ -26,7 +26,7 @@ import { homeAgentListSelectors } from '@/store/home/selectors';
 import { useDensity } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 
-import AgentList from './AgentList';
+import { AgentList } from './AgentList';
 import { useResolvedHomeAgentId, useSelectHomeAgent } from './useResolvedHomeAgentId';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -155,4 +155,4 @@ const AgentSelect = memo(() => {
   );
 });
 
-export default AgentSelect;
+export { AgentSelect };

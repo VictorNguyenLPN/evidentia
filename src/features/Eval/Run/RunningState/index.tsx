@@ -155,4 +155,4 @@ const RunningState = memo(() => {
   );
 });
 
-export default RunningState;
+export { RunningState };

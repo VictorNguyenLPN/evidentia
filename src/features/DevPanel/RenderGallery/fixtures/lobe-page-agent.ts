@@ -2,7 +2,7 @@
 
 import { defineFixtures, single } from './_helpers';
 
-export default defineFixtures({
+export const lobePageAgentFixtures = defineFixtures({
   identifier: 'lobe-page-agent',
   meta: {
     description: 'Page Agent inspector previews for document operations.',

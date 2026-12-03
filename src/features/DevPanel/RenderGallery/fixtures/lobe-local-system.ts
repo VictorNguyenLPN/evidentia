@@ -2,7 +2,7 @@
 
 import { defineFixtures, single, variants } from './_helpers';
 
-export default defineFixtures({
+export const lobeLocalSystemFixtures = defineFixtures({
   identifier: 'lobe-local-system',
   fixtures: {
     editFile: single({

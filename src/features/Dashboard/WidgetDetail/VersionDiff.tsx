@@ -137,4 +137,4 @@ const VersionDiff = memo<VersionDiffProps>(({ widgetId, targetVersionId }) => {
 
 VersionDiff.displayName = 'DashboardVersionDiff';
 
-export default VersionDiff;
+export { VersionDiff };

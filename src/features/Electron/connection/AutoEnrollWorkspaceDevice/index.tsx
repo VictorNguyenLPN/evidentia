@@ -99,4 +99,4 @@ const AutoEnrollWorkspaceDevice = memo(() => {
 
 AutoEnrollWorkspaceDevice.displayName = 'AutoEnrollWorkspaceDevice';
 
-export default AutoEnrollWorkspaceDevice;
+export { AutoEnrollWorkspaceDevice };

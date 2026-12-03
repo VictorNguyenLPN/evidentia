@@ -245,4 +245,4 @@ const NotificationItem = memo<NotificationItemProps>(
 
 NotificationItem.displayName = 'NotificationItem';
 
-export default NotificationItem;
+export { NotificationItem };

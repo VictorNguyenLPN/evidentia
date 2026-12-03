@@ -8,4 +8,4 @@ const TopicUrlSync = ({ useStore }: { useStore: TopicUrlSyncStore }) => {
   return null;
 };
 
-export default TopicUrlSync;
+export { TopicUrlSync };

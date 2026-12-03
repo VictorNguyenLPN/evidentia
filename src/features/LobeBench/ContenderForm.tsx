@@ -203,4 +203,4 @@ export const openContenderModal = (
     width: 520,
   });
 
-export default ContenderForm;
+export { ContenderForm };

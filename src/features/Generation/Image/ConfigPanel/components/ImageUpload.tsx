@@ -665,4 +665,4 @@ const ImageUpload: FC<ImageUploadProps> = memo(
 
 ImageUpload.displayName = 'ImageUpload';
 
-export default ImageUpload;
+export { ImageUpload };

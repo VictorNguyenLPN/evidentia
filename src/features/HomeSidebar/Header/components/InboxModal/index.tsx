@@ -51,7 +51,7 @@ import { densityTokens } from '@/styles/density.stylex';
 
 import { useNavigationCounts } from './useNavigationCounts';
 
-const Content = dynamic(() => import('./Content'), {
+const Content = dynamic(() => import('./Content').then((m) => ({ default: m.Content })), {
   loading: () => (
     <Flexbox gap={1} paddingBlock={1} paddingInline={4}>
       <SkeletonList rows={5} />

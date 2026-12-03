@@ -68,4 +68,4 @@ const GuideActions = ({
   );
 };
 
-export default GuideActions;
+export { GuideActions };

@@ -36,4 +36,4 @@ const GenerationPromptBlockedNotice = memo<GenerationPromptBlockedNoticeProps>((
 
 GenerationPromptBlockedNotice.displayName = 'GenerationPromptBlockedNotice';
 
-export default GenerationPromptBlockedNotice;
+export { GenerationPromptBlockedNotice };

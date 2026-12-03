@@ -14,7 +14,7 @@ import { useNavLayout } from '@/hooks/useNavLayout';
 import { isModifierClick } from '@/utils/navigation';
 
 import { resolveHeaderItems } from '../headerItems';
-import InboxRow from './InboxRow';
+import { InboxRow } from './InboxRow';
 
 const Nav = memo(() => {
   const tab = useActiveTabKey();
@@ -69,4 +69,4 @@ const Nav = memo(() => {
   );
 });
 
-export default Nav;
+export { Nav };

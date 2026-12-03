@@ -18,8 +18,8 @@ import { systemStatusSelectors } from '@/store/global/selectors';
 import { densityVars } from '@/styles/densityVars';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import AgentBuilderToggle from './AgentBuilderToggle';
-import ChromeTabs from './ChromeTabs';
+import { AgentBuilderToggle } from './AgentBuilderToggle';
+import { ChromeTabs } from './ChromeTabs';
 import { type ChromeTabItem } from './ChromeTabs';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -159,4 +159,4 @@ const Header = memo(() => {
   );
 });
 
-export default Header;
+export { Header };

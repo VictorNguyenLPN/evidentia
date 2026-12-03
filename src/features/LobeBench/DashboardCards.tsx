@@ -8,7 +8,7 @@ import { ArrowRight, Beaker, Database, Play, User } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import RunRow from '@/features/Eval/Experiments/RunRow';
+import { RunRow } from '@/features/Eval/Experiments/RunRow';
 import { getBenchmarkIcon } from '@/features/LobeBench/benchmarkIcon';
 import type { RankedContender } from '@/features/LobeBench/benchmarkRanking';
 import {

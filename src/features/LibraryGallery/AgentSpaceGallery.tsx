@@ -74,4 +74,4 @@ const AgentSpaceGallery = ({ onOpen }: AgentSpaceGalleryProps) => {
   );
 };
 
-export default AgentSpaceGallery;
+export { AgentSpaceGallery };

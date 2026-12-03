@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import NavigationBar from './NavigationBar';
+import { NavigationBar } from './NavigationBar';
 
 const mocks = vi.hoisted(() => ({
   isMac: false,
@@ -49,7 +49,7 @@ vi.mock('@/utils/platform', () => ({
   getPlatform: () => 'Linux',
   isMacOS: () => mocks.isMac,
 }));
-vi.mock('./WindowsAppMenu', () => ({ default: () => null }));
+vi.mock('./WindowsAppMenu', () => ({ WindowsAppMenu: () => null }));
 vi.mock('../navigation/useNavigationHistory', () => ({
   useNavigationHistory: () => ({
     canGoBack: false,
@@ -58,7 +58,7 @@ vi.mock('../navigation/useNavigationHistory', () => ({
     goForward: vi.fn(),
   }),
 }));
-vi.mock('./RecentlyViewed', () => ({ default: () => <div>recently-viewed</div> }));
+vi.mock('./RecentlyViewed', () => ({ RecentlyViewed: () => <div>recently-viewed</div> }));
 vi.mock('./TrayMenu/useTrayMenuSync', () => ({ useTrayMenuSync: vi.fn() }));
 
 describe('NavigationBar tray broadcasts', () => {
@@ -119,7 +119,7 @@ describe('NavigationBar tray broadcasts', () => {
   it('reserves the traffic light inset on macOS when the sidebar is collapsed', async () => {
     mocks.isMac = true;
     vi.resetModules();
-    const { default: MacNavigationBar } = await import('./NavigationBar');
+    const { NavigationBar: MacNavigationBar } = await import('./NavigationBar');
 
     const { container } = render(<MacNavigationBar />);
 

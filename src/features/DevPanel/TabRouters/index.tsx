@@ -234,4 +234,4 @@ const TabRouters = memo(() => {
 
 TabRouters.displayName = 'DevTabRouters';
 
-export default TabRouters;
+export { TabRouters };

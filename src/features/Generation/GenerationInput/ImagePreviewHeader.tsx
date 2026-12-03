@@ -25,4 +25,4 @@ const ImagePreviewHeader = memo<PropsWithChildren>(({ children }) => {
 
 ImagePreviewHeader.displayName = 'ImagePreviewHeader';
 
-export default ImagePreviewHeader;
+export { ImagePreviewHeader };

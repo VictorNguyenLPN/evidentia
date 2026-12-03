@@ -3,11 +3,11 @@
 import { lazy, Suspense, useCallback, useState } from 'react';
 
 import { registerBusinessDevDockItems } from '@/business/client/registerDevDockItems';
-import FlagOverrideHydrator from '@/features/DevFeatureFlagPanel/Hydrator';
+import { DevFlagOverrideHydrator as FlagOverrideHydrator } from '@/features/DevFeatureFlagPanel/Hydrator';
 
-import Bar from './Bar';
-import PanelHost from './PanelHost';
-import ReactScanController from './ReactScanController';
+import { Bar } from './Bar';
+import { PanelHost } from './PanelHost';
+import { ReactScanController } from './ReactScanController';
 import { registerBuiltinDevDockItems } from './registerBuiltinItems';
 import { useDevDockStore } from './store';
 import { installStyleSnapshot } from './styleSnapshot';
@@ -50,4 +50,4 @@ const DevDock = () => {
   );
 };
 
-export default DevDock;
+export { DevDock };

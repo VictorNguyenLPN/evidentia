@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { ArticleSkeleton } from '@/components/Skeleton';
 import { ContentViewer } from '@/features/AgentSkillDetail/ContentViewer';
 import { Title } from '@/features/Community/Title';
-import FileTree from '@/features/FileTree';
+import { FileTree } from '@/features/FileTree';
 import { DetailProvider } from '@/features/MCPPluginDetail/DetailProvider';
 import Tools from '@/features/MCPPluginDetail/Schema/Tools';
 import { ModeType } from '@/features/MCPPluginDetail/Schema/types';

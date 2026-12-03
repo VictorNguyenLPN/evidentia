@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import Content from '@/features/LobeBench/Layout/Sidebar/Content';
+import { Content } from '@/features/LobeBench/Layout/Sidebar/Content';
 import NavPanelPortal from '@/features/NavPanel/NavPanelPortal';
 
 const Sidebar = memo(() => (
@@ -11,4 +11,4 @@ const Sidebar = memo(() => (
   </NavPanelPortal>
 ));
 
-export default Sidebar;
+export { Sidebar };

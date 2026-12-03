@@ -63,4 +63,4 @@ const HealthDot = memo<{ health: WidgetHealth }>(({ health }) => {
 
 HealthDot.displayName = 'DashboardWidgetHealthDot';
 
-export default HealthDot;
+export { HealthDot };

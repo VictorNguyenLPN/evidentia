@@ -26,8 +26,8 @@ import { useFetchAgentLabels } from '@/hooks/useFetchAgentLabels';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 
 import { useCreateMenuItems } from '../../hooks';
-import Actions from './Actions';
-import List from './List';
+import { Actions } from './Actions';
+import { AgentList as List } from './List';
 import { useAgentModal } from './ModalProvider';
 import { useAgentActionsDropdownMenu } from './useDropdownMenu';
 
@@ -111,4 +111,4 @@ const Agent = memo<AgentProps>(({ itemKey }) => {
   );
 });
 
-export default Agent;
+export { Agent };

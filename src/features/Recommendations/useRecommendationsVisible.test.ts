@@ -20,8 +20,8 @@ const loadHook = async ({
     DailyBriefRecommendations: renderNothing,
   }));
   vi.doMock('./RecommendationCard', () => ({ RecommendationCard: renderNothing }));
-  vi.doMock('@/features/Home/components/GroupBlock', () => ({ default: renderNothing }));
-  vi.doMock('@/features/Home/components/RailCard', () => ({ default: renderNothing }));
+  vi.doMock('@/features/Home/components/GroupBlock', () => ({ GroupBlock: renderNothing }));
+  vi.doMock('@/features/Home/components/RailCard', () => ({ RailCard: renderNothing }));
   function translate() {
     return { i18n: { language: 'en-US' }, t: (key: string) => key };
   }

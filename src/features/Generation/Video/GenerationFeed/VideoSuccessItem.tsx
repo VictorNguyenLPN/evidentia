@@ -79,4 +79,4 @@ const VideoSuccessItem = memo<VideoSuccessItemProps>(
 
 VideoSuccessItem.displayName = 'VideoSuccessItem';
 
-export default VideoSuccessItem;
+export { VideoSuccessItem };

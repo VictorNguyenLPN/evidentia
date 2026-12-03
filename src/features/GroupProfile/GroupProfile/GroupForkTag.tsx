@@ -44,4 +44,4 @@ const GroupForkTag = memo(() => {
 
 GroupForkTag.displayName = 'GroupForkTag';
 
-export default GroupForkTag;
+export { GroupForkTag };

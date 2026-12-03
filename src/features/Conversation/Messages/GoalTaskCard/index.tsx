@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 
 import { formatGoalCost } from '@/features/AgentGoals/GoalProgress';
 import { GoalStatusGlyph } from '@/features/AgentGoals/GoalStatusGlyph';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
 import { useChatStore } from '@/store/chat';
 import { densityTokens } from '@/styles/density.stylex';
 

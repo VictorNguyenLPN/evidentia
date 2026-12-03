@@ -26,7 +26,7 @@ import {
   dataSelectors,
   useConversationStore,
 } from '@/features/Conversation/store';
-import HeterogeneousAgentStatusGuide from '@/features/Electron/HeterogeneousAgent/StatusGuide';
+import { HeterogeneousAgentStatusGuide } from '@/features/Electron/HeterogeneousAgent/StatusGuide';
 import type {
   HeterogeneousAgentScheduleState,
   HeterogeneousAgentStatusGuideProps,

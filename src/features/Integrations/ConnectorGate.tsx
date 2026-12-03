@@ -11,7 +11,7 @@ import { SkillListVariantProvider } from '@/features/Settings/skill/features/Ski
 import { densityTokens } from '@/styles/density.stylex';
 
 import type { ConnectorPageId } from './connectorPage';
-import ConnectorPageContent from './ConnectorPageContent';
+import { ConnectorPageContent } from './ConnectorPageContent';
 import { resolveConnectorPageView } from './connectorPageView';
 import { IntegrationConnectionsSkeleton } from './Skeleton';
 import { useConnectorConnection } from './useConnectorConnection';
@@ -78,4 +78,4 @@ const ConnectorGate = memo<ConnectorGateProps>(({ children, identifier }) => {
 
 ConnectorGate.displayName = 'ConnectorGate';
 
-export default ConnectorGate;
+export { ConnectorGate };

@@ -19,7 +19,7 @@ import { isTabClosable } from './tabClose';
 import { buildTabContextMenuItems } from './tabContextMenu';
 import { rubberBand } from './tabDrag';
 import { resolveTabInset, type TabTier } from './tabLayout';
-import TabMetaIcon from './TabMetaIcon';
+import { TabMetaIcon } from './TabMetaIcon';
 
 // 20px box on an 8px-round tab, inset a uniform 3px: 8 - 3 = 5 keeps the button's curve
 // concentric with the tab's own. ActionIcon writes blockSize and borderRadius straight
@@ -362,4 +362,4 @@ const TabItem = memo<TabItemProps>(
 
 TabItem.displayName = 'TabItem';
 
-export default TabItem;
+export { TabItem };

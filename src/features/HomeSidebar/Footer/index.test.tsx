@@ -169,7 +169,7 @@ const renderFooter = async ({
     useUserStore: selectFromUserStore,
   }));
 
-  const { default: Footer } = await import('./index');
+  const { Footer } = await import('./index');
 
   render(
     <MemoryRouter initialEntries={['/']}>

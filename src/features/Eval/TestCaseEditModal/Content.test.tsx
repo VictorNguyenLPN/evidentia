@@ -1,7 +1,7 @@
 import { fireEvent, render, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import TestCaseEditContent from './Content';
+import { TestCaseEditContent } from './Content';
 
 const mocks = vi.hoisted(() => ({ close: vi.fn(), updateTestCase: vi.fn() }));
 

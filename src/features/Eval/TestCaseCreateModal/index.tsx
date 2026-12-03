@@ -5,8 +5,8 @@ import { t } from 'i18next';
 
 import { createFormModal } from '@/utils/createFormModal';
 
-import TestCaseCreateContent, { type TestCaseCreateContentProps } from './Content';
-import TestCaseCreateFooter from './Footer';
+import { TestCaseCreateContent, type TestCaseCreateContentProps } from './Content';
+import { TestCaseCreateFooter } from './Footer';
 
 type Props = Omit<TestCaseCreateContentProps, 'formId' | 'onLoadingChange'>;
 

@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import GenerationFeed from '@/features/Generation/GenerationFeed';
+import { GenerationFeed } from '@/features/Generation/GenerationFeed';
 import { useVideoStore } from '@/store/video';
 import { generationBatchSelectors } from '@/store/video/selectors';
 
@@ -25,4 +25,4 @@ const VideoGenerationFeed = memo(() => {
 
 VideoGenerationFeed.displayName = 'VideoGenerationFeed';
 
-export default VideoGenerationFeed;
+export { VideoGenerationFeed };

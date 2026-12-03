@@ -90,4 +90,4 @@ const AudioViewer = memo<AudioViewerProps>(({ url, fileName }) => {
   );
 });
 
-export default AudioViewer;
+export { AudioViewer };

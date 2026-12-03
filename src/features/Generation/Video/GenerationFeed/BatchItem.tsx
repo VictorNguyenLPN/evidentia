@@ -30,11 +30,11 @@ import { AsyncTaskErrorType, AsyncTaskStatus } from '@/types/asyncTask';
 import type { GenerationBatch, VideoGenerationAsset } from '@/types/generation';
 import { downloadFile } from '@/utils/client/downloadFile';
 
-import EditSourceLink from './EditSourceLink';
-import VideoErrorItem from './VideoErrorItem';
-import VideoLoadingItem from './VideoLoadingItem';
-import VideoReferenceFrames from './VideoReferenceFrames';
-import VideoSuccessItem from './VideoSuccessItem';
+import { EditSourceLink } from './EditSourceLink';
+import { VideoErrorItem } from './VideoErrorItem';
+import { VideoLoadingItem } from './VideoLoadingItem';
+import { VideoReferenceFrames } from './VideoReferenceFrames';
+import { VideoSuccessItem } from './VideoSuccessItem';
 import { type VideoVersionNode } from './videoVersion';
 
 const styles = createStaticStyles(({ css, cssVar, cx }) => ({

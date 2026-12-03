@@ -1,12 +1,12 @@
 'use client';
 
-import GenerationWorkspace from '@/features/Generation/GenerationWorkspace';
+import { GenerationWorkspace } from '@/features/Generation/GenerationWorkspace';
 import { useImageStore } from '@/store/image';
 import { generationBatchSelectors, generationTopicSelectors } from '@/store/image/selectors';
 
-import GenerationFeed from '../GenerationFeed';
-import PromptInput from '../PromptInput';
-import SkeletonList from './SkeletonList';
+import { ImageGenerationFeed as GenerationFeed } from '../GenerationFeed';
+import { PromptInput } from '../PromptInput';
+import { SkeletonList } from './SkeletonList';
 
 interface ImageWorkspaceProps {
   /** When false, rendered by the page-level fixed bottom input box, not embedded here (consistent with agent layout) */
@@ -29,4 +29,4 @@ const ImageWorkspace = ({ embedInput = true }: ImageWorkspaceProps) => (
   />
 );
 
-export default ImageWorkspace;
+export { ImageWorkspace };

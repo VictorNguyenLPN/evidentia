@@ -15,7 +15,7 @@ import { Ellipsis, ExternalLink, FileUp, Pencil, Plus, Search, Trash2 } from 'lu
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SegmentBar from '@/features/Eval/SegmentBar';
+import { SegmentBar } from '@/features/Eval/SegmentBar';
 import { densityVars } from '@/styles/densityVars';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -413,4 +413,4 @@ const TestCaseTable = memo<TestCaseTableProps>(
   },
 );
 
-export default TestCaseTable;
+export { TestCaseTable };

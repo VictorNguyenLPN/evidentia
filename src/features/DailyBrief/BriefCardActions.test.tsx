@@ -10,7 +10,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useBriefStore } from '@/store/brief';
 import { useTaskStore } from '@/store/task';
 
-import BriefCardActions from './BriefCardActions';
+import { BriefCardActions } from './BriefCardActions';
 
 const renderWithRouter = (ui: ReactElement) => render(<MemoryRouter>{ui}</MemoryRouter>);
 
@@ -43,7 +43,7 @@ vi.mock('react-i18next', () => ({
 // back empty in jsdom, so its send button is a no-op and the submit paths would
 // be untestable. The stub keeps the affordances the other cases assert on.
 vi.mock('./CommentInput', () => ({
-  default: ({
+  CommentInput: ({
     onCancel,
     onSubmit,
   }: {

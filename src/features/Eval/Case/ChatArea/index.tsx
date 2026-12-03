@@ -60,4 +60,4 @@ const ChatArea = memo<ChatAreaProps>(({ agentId, topicId, threadId, reloadKey })
   );
 });
 
-export default ChatArea;
+export { ChatArea };

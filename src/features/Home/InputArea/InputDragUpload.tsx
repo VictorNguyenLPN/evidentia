@@ -107,4 +107,4 @@ const InputDragUpload = memo<InputDragUploadProps>(
 
 InputDragUpload.displayName = 'InputDragUpload';
 
-export default InputDragUpload;
+export { InputDragUpload };

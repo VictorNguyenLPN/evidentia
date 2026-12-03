@@ -114,4 +114,4 @@ const GuideShell = ({
   );
 };
 
-export default GuideShell;
+export { GuideShell };

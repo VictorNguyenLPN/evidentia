@@ -4,8 +4,8 @@ import { Center, Empty } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileViewer from '@/features/FileViewer';
-import ImageEditTools from '@/features/FileViewer/ImageEditTools';
+import { FileViewer } from '@/features/FileViewer';
+import { ImageEditTools } from '@/features/FileViewer/ImageEditTools';
 import { type FileListItem } from '@/types/files';
 
 interface FilePreviewProps {

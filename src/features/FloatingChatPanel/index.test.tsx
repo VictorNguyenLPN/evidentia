@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { __resetFloatingChatPanelRegistry } from './guard';
-import FloatingChatPanel from './index';
+import { FloatingChatPanel } from './index';
 
 vi.mock('./ChatBody', () => ({
-  default: () => <div data-testid="chat-body">body</div>,
+  ChatBody: () => <div data-testid="chat-body">body</div>,
 }));
 
 const sheetHandlers = vi.hoisted(() => ({

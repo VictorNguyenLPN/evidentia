@@ -51,4 +51,4 @@ const ClsWidget = memo(() => {
 
 ClsWidget.displayName = 'DevDockClsWidget';
 
-export default ClsWidget;
+export { ClsWidget };

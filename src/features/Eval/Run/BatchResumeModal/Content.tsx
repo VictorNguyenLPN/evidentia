@@ -178,4 +178,4 @@ const BatchResumeContent: FC<BatchResumeContentProps> = ({
   );
 };
 
-export default BatchResumeContent;
+export { BatchResumeContent };

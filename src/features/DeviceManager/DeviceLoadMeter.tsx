@@ -76,4 +76,4 @@ const DeviceLoadMeter = ({ load }: { load: DeviceLoad }) => {
   );
 };
 
-export default DeviceLoadMeter;
+export { DeviceLoadMeter };

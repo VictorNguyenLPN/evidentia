@@ -22,7 +22,7 @@ import {
   reviewStyles,
   ReviewUnavailable,
 } from './ReviewFacts';
-import ReviewStage, { ReviewStageNote } from './ReviewStage';
+import { ReviewStage, ReviewStageNote } from './ReviewStage';
 import { useWidgetReview } from './useWidgetReview';
 
 interface ExpectedPreviewProps {
@@ -182,4 +182,4 @@ const DryRunReview = memo<DryRunReviewProps>(
 
 DryRunReview.displayName = 'DashboardDryRunReview';
 
-export default DryRunReview;
+export { DryRunReview };

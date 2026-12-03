@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { useServerConfigStore } from '@/store/serverConfig';
 
 import { type PickerKind } from './filterPickerItems';
-import List from './List';
+import { List } from './List';
 
 export type { PickerKind } from './filterPickerItems';
 

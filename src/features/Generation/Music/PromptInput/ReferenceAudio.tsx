@@ -174,4 +174,4 @@ const ReferenceAudio = memo<ReferenceAudioProps>(({ disabled }) => {
 
 ReferenceAudio.displayName = 'ReferenceAudio';
 
-export default ReferenceAudio;
+export { ReferenceAudio };

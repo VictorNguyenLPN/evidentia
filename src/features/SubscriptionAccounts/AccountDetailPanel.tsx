@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { QuotaCalendar } from '@/features/AgentQuotaCalendar/QuotaCalendarModal';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useClientDataSWR } from '@/libs/swr';
 import { agentQuotaService } from '@/services/agentQuota';

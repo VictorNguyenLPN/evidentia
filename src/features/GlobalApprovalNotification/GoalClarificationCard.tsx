@@ -99,4 +99,4 @@ const GoalClarificationCard = memo<GoalClarificationCardProps>(
 
 GoalClarificationCard.displayName = 'GoalClarificationCard';
 
-export default GoalClarificationCard;
+export { GoalClarificationCard };

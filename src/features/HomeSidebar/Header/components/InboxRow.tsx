@@ -44,4 +44,4 @@ const InboxRow = () => {
   );
 };
 
-export default InboxRow;
+export { InboxRow };

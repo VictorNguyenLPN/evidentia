@@ -6,7 +6,7 @@ import { useUserStore } from '@/store/user';
 import { authSelectors, userProfileSelectors } from '@/store/user/slices/auth/selectors';
 import { densityVars } from '@/styles/densityVars';
 
-import AgentSelect from './AgentSelect';
+import { AgentSelect } from './AgentSelect';
 import { getGreetingKey } from './greeting';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -66,4 +66,4 @@ const HomeHeader = memo<HomeHeaderProps>(({ centered }) => {
   );
 });
 
-export default HomeHeader;
+export { HomeHeader };

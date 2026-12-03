@@ -8,7 +8,7 @@ import { densityVars } from '@/styles/densityVars';
 
 import { DOCX_RENDER_OPTIONS, sanitizeRenderedDocx } from './docxSafety';
 import { collectDocxSections, type DocxSection } from './docxSections';
-import PaneFooter from './PaneFooter';
+import { PaneFooter } from './PaneFooter';
 
 const styles = createStaticStyles(({ css }) => ({
   scroll: css`
@@ -138,4 +138,4 @@ const DocxPane = memo<DocxPaneProps>(({ blob, onError }) => {
 
 DocxPane.displayName = 'DocxPane';
 
-export default DocxPane;
+export { DocxPane };

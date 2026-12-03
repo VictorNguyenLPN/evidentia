@@ -5,8 +5,8 @@ import { t } from 'i18next';
 
 import { createFormModal } from '@/utils/createFormModal';
 
-import BenchmarkEditContent, { type BenchmarkEditContentProps } from './Content';
-import BenchmarkEditFooter from './Footer';
+import { BenchmarkEditContent, type BenchmarkEditContentProps } from './Content';
+import { BenchmarkEditFooter } from './Footer';
 
 type Props = Omit<BenchmarkEditContentProps, 'formId' | 'onLoadingChange'>;
 

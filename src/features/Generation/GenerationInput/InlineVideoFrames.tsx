@@ -5,7 +5,7 @@ import { ArrowLeftRight } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import UploadCard, { UPLOAD_CARD_SIZE, type UploadData } from './UploadCard';
+import { UPLOAD_CARD_SIZE, UploadCard, type UploadData } from './UploadCard';
 
 const STACK_OFFSET = -(UPLOAD_CARD_SIZE - 8);
 const EXPAND_OFFSET = 4;
@@ -245,4 +245,4 @@ const InlineVideoFrames = memo<InlineVideoFramesProps>(
 
 InlineVideoFrames.displayName = 'InlineVideoFrames';
 
-export default InlineVideoFrames;
+export { InlineVideoFrames };

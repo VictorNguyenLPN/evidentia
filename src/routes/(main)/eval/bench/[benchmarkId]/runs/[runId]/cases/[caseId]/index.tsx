@@ -8,9 +8,9 @@ import { useParams, useSearchParams } from 'react-router';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
-import CaseHeader from '@/features/Eval/Case/CaseBanner';
-import ChatArea from '@/features/Eval/Case/ChatArea';
-import InfoSidebar from '@/features/Eval/Case/InfoSidebar';
+import { CaseHeader } from '@/features/Eval/Case/CaseBanner';
+import { ChatArea } from '@/features/Eval/Case/ChatArea';
+import { InfoSidebar } from '@/features/Eval/Case/InfoSidebar';
 import {
   experimentContextSuffix,
   parseExperimentId,

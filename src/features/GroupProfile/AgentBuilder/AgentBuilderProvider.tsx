@@ -52,4 +52,4 @@ const AgentBuilderProvider = memo<AgentBuilderProviderProps>(({ agentId, childre
   );
 });
 
-export default AgentBuilderProvider;
+export { AgentBuilderProvider };

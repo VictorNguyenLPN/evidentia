@@ -12,10 +12,10 @@ import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 import { Document, Page, pdfjs } from '@/libs/pdfjs';
 import { localFileService } from '@/services/electron/localFileService';
 
-import DocxPane from './DocxPane';
-import OfficeOnlinePane from './OfficeOnlinePane';
-import PptxPane from './PptxPane';
-import XlsxPane from './xlsx/XlsxPane';
+import { DocxPane } from './DocxPane';
+import { OfficeOnlinePane } from './OfficeOnlinePane';
+import { PptxPane } from './PptxPane';
+import { XlsxPane } from './xlsx/XlsxPane';
 
 // Same CDN assets as the FileViewer PDF renderer — cmaps / fonts are required
 // for non-latin PDFs.
@@ -180,4 +180,4 @@ const DocumentPreview = memo<DocumentPreviewProps>(
 
 DocumentPreview.displayName = 'DocumentPreview';
 
-export default DocumentPreview;
+export { DocumentPreview };

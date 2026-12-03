@@ -124,4 +124,4 @@ const AddToDashboardButton = memo<AddToDashboardButtonProps>(
 
 AddToDashboardButton.displayName = 'DashboardAddToDashboardButton';
 
-export default AddToDashboardButton;
+export { AddToDashboardButton };

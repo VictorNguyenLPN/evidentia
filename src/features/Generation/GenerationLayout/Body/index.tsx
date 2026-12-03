@@ -13,7 +13,7 @@ import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 
 import type { GenerationLayoutCommonProps } from '../types';
-import List from './List';
+import { List } from './List';
 
 enum GroupKey {
   PrivateTopics = 'private-topics',
@@ -145,4 +145,4 @@ const Body = memo<GenerationLayoutCommonProps>((props) => {
 
 Body.displayName = 'GenerationLayoutBody';
 
-export default Body;
+export { Body };

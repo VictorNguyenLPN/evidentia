@@ -185,4 +185,4 @@ const TestCaseCreateContent: FC<TestCaseCreateContentProps> = ({
   );
 };
 
-export default TestCaseCreateContent;
+export { TestCaseCreateContent };

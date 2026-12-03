@@ -24,4 +24,4 @@ const DatasetCreateFooter: FC<FooterProps> = ({ formId, loading }) => {
   );
 };
 
-export default DatasetCreateFooter;
+export { DatasetCreateFooter };

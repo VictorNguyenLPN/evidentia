@@ -24,4 +24,4 @@ const ConfigAction = memo<ConfigActionProps>(({ title, content }) => {
 
 ConfigAction.displayName = 'ConfigAction';
 
-export default ConfigAction;
+export { ConfigAction };

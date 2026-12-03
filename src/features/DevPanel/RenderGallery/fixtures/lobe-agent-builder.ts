@@ -2,7 +2,7 @@
 
 import { defineFixtures, single, variants } from './_helpers';
 
-export default defineFixtures({
+export const lobeAgentBuilderFixtures = defineFixtures({
   identifier: 'lobe-agent-builder',
   fixtures: {
     getAvailableModels: single({

@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { useSize } from 'ahooks';
 import { describe, expect, it, vi } from 'vitest';
 
-import BriefCardSummary, { COLLAPSED_MAX_HEIGHT } from './BriefCardSummary';
+import { BriefCardSummary, COLLAPSED_MAX_HEIGHT } from './BriefCardSummary';
 
 vi.mock('ahooks', () => ({
   useSize: vi.fn(),

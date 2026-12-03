@@ -56,4 +56,4 @@ const DesktopLayoutContainer: FC<PropsWithChildren> = ({ children }) => {
     </Flexbox>
   );
 };
-export default DesktopLayoutContainer;
+export { DesktopLayoutContainer };

@@ -12,9 +12,9 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 import { dashboardSelectors, useDashboardStore } from '@/store/dashboard';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import DashboardBoard from './Board';
-import DashboardActionsMenu from './DashboardActionsMenu';
-import DashboardAvatar from './DashboardAvatar';
+import { DashboardBoard } from './Board';
+import { DashboardActionsMenu } from './DashboardActionsMenu';
+import { DashboardAvatar } from './DashboardAvatar';
 import { dashboardPageStyles as styles } from './pageStyles';
 import { getDashboardPath } from './utils/path';
 
@@ -94,4 +94,4 @@ const DashboardBoardPage = memo<DashboardBoardPageProps>(({ backPath, dashboardI
 
 DashboardBoardPage.displayName = 'DashboardBoardPage';
 
-export default DashboardBoardPage;
+export { DashboardBoardPage };

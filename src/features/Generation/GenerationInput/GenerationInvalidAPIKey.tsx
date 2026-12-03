@@ -51,4 +51,4 @@ const GenerationInvalidAPIKey = memo<GenerationInvalidAPIKeyProps>(({ provider, 
 
 GenerationInvalidAPIKey.displayName = 'GenerationInvalidAPIKey';
 
-export default GenerationInvalidAPIKey;
+export { GenerationInvalidAPIKey };

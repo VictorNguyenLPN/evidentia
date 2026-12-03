@@ -118,4 +118,4 @@ const DocumentModalHeader = memo(() => {
 
 DocumentModalHeader.displayName = 'DocumentModalHeader';
 
-export default DocumentModalHeader;
+export { DocumentModalHeader };

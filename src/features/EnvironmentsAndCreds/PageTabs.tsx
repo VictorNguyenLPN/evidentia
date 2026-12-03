@@ -37,4 +37,4 @@ const PageTabs = memo<PageTabsProps>(({ onChange, value }) => {
 
 PageTabs.displayName = 'EnvironmentsAndVaultTabs';
 
-export default PageTabs;
+export { PageTabs };

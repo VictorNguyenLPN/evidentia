@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useFileStore } from '@/store/file';
 
-import LibraryCover from './index';
+import { LibraryCover } from './index';
 import { LIBRARY_COVER_PRESETS, presetCoverValue, resolveLibraryCover } from './presets';
 
 /** Covers are banners, not documents; a larger image only slows every card down. */
@@ -133,4 +133,4 @@ const CoverPicker = memo<CoverPickerProps>(({ onChange, seed, value }) => {
 
 CoverPicker.displayName = 'CoverPicker';
 
-export default CoverPicker;
+export { CoverPicker };

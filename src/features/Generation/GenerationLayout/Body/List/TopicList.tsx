@@ -8,7 +8,7 @@ import EmptyNavItem from '@/features/NavPanel/components/EmptyNavItem';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 
-import TopicItem from './Item';
+import { TopicItem } from './Item';
 import { useGenerationTopicContext } from './StoreContext';
 
 interface TopicListProps {
@@ -66,4 +66,4 @@ const TopicsList = memo<TopicListProps>(({ viewMode = 'auto', visibility }) => {
 
 TopicsList.displayName = 'TopicsList';
 
-export default TopicsList;
+export { TopicsList };

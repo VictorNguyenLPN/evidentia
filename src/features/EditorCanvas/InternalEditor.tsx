@@ -28,14 +28,14 @@ import { createChatInputRichPlugins } from '@/features/ChatInput/InputEditor/plu
 import { writeTopicCommentMentionMarkdown } from '@/features/Portal/TopicComments/editorUtils';
 
 import { type EditorCanvasProps } from './EditorCanvas';
-import InlineToolbar from './InlineToolbar';
-import LinearFilePlugin from './LinearFilePlugin';
+import { InlineToolbar } from './InlineToolbar';
+import { LinearFilePlugin } from './LinearFilePlugin';
 import { registerAttachmentClickOpen } from './registerAttachmentClickOpen';
 import { registerBlockDecoratorCaretGuard } from './registerBlockDecoratorCaretGuard';
 import { registerBlockDecoratorClickToWrite } from './registerBlockDecoratorClickToWrite';
 import { registerImageFilePastePreference } from './registerImageFilePastePreference';
 import { needsImageRehost, rehostImage } from './rehostImage';
-import OrderedListNumberMenu from './richList/OrderedListNumberMenu';
+import { OrderedListNumberMenu } from './richList/OrderedListNumberMenu';
 import { LIST_HEADING_ATTRIBUTE, ReactRichListPlugin } from './richList/RichListPlugin';
 import { useFileUpload, useImageUpload } from './useImageUpload';
 
@@ -567,4 +567,4 @@ const InternalEditor = memo<InternalEditorProps>(
 
 InternalEditor.displayName = 'InternalEditor';
 
-export default InternalEditor;
+export { InternalEditor };

@@ -10,9 +10,9 @@ import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 
 import type { GenerationLayoutCommonProps } from '../../types';
-import GridSkeletonList from './SkeletonList';
+import { SkeletonList as GridSkeletonList } from './SkeletonList';
 import { GenerationTopicStoreProvider } from './StoreContext';
-import TopicList from './TopicList';
+import { TopicsList as TopicList } from './TopicList';
 
 const List = memo<
   Pick<GenerationLayoutCommonProps, 'namespace' | 'useStore' | 'viewModeStatusKey'> & {
@@ -38,4 +38,4 @@ const List = memo<
   );
 });
 
-export default List;
+export { List };

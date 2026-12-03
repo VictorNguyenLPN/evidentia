@@ -14,7 +14,7 @@ import { StrictMode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createEditorFileUploadTracker } from './editorFileUploadTracker';
-import InternalEditor from './InternalEditor';
+import { InternalEditor } from './InternalEditor';
 import { LinearFileCard } from './LinearFilePlugin';
 
 vi.mock('@lobehub/ui', async (importOriginal) => ({
@@ -71,12 +71,12 @@ vi.mock('./richList/RichListPlugin', () => ({
   ReactRichListPlugin: vi.fn(),
 }));
 
-vi.mock('./richList/OrderedListNumberMenu', () => ({ default: () => null }));
+vi.mock('./richList/OrderedListNumberMenu', () => ({ OrderedListNumberMenu: () => null }));
 
 vi.mock('./rehostImage', () => ({ needsImageRehost: () => true, rehostImage: vi.fn() }));
 
 vi.mock('./InlineToolbar', () => ({
-  default: () => <div />,
+  InlineToolbar: () => <div />,
 }));
 
 vi.mock('@/components/FileIcon', () => ({

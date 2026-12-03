@@ -90,4 +90,4 @@ const LinkChip = memo<LinkChipProps>(({ href, icon, label }) => {
 
 LinkChip.displayName = 'LinkChip';
 
-export default LinkChip;
+export { LinkChip };

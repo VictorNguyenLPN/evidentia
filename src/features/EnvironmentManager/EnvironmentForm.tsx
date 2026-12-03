@@ -34,11 +34,11 @@ import { parseGithubRepository } from '@/features/Projects/CreateFromGithub/gith
 import { environmentService, type SandboxEnvironmentSpecification } from '@/services/environment';
 import { densityVars } from '@/styles/densityVars';
 
-import EnvironmentVariables from './EnvironmentVariables';
+import { EnvironmentVariables } from './EnvironmentVariables';
 import { describeError } from './errorMessage';
-import GithubRepositoryPicker, { type GithubRepositorySelection } from './GithubRepositoryPicker';
-import InlineField from './InlineField';
-import PanelSection from './PanelSection';
+import { GithubRepositoryPicker, type GithubRepositorySelection } from './GithubRepositoryPicker';
+import { InlineField } from './InlineField';
+import { PanelSection } from './PanelSection';
 import type { SandboxEnvironment } from './useEnvironmentData';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -645,4 +645,4 @@ const EnvironmentForm = memo<EnvironmentFormProps>(
 
 EnvironmentForm.displayName = 'EnvironmentForm';
 
-export default EnvironmentForm;
+export { EnvironmentForm };

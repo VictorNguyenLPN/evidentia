@@ -32,4 +32,4 @@ const CurrentAgentGroupAvatar = memo<{ size?: number }>(({ size = 28 }) => {
   );
 });
 
-export default CurrentAgentGroupAvatar;
+export { CurrentAgentGroupAvatar };

@@ -11,7 +11,7 @@ import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { useDeviceList } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
 
-import DeviceDetail from './DeviceDetail';
+import { DeviceDetail } from './DeviceDetail';
 import { deviceDetailKey, getDeviceListBoundary } from './deviceListBoundary';
 import { DeviceDetailSkeleton } from './Skeleton';
 
@@ -85,4 +85,4 @@ const DeviceDetailPage = memo<DeviceDetailPageProps>(({ deviceId, onBack, scope 
 
 DeviceDetailPage.displayName = 'DeviceDetailPage';
 
-export default DeviceDetailPage;
+export { DeviceDetailPage };

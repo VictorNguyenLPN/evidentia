@@ -203,4 +203,4 @@ const TestCaseEditContent: FC<TestCaseEditContentProps> = ({
   );
 };
 
-export default TestCaseEditContent;
+export { TestCaseEditContent };

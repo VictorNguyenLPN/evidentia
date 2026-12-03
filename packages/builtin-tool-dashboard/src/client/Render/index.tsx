@@ -4,7 +4,7 @@ import type { BuiltinRender, BuiltinRenderProps } from '@lobechat/types';
 import { memo } from 'react';
 
 import { DashboardFeatureGate } from '@/features/Dashboard/FeatureGate';
-import WidgetPreviewCard, { WidgetVersionPreviewCard } from '@/features/Dashboard/WidgetPreview';
+import { WidgetPreviewCard, WidgetVersionPreviewCard } from '@/features/Dashboard/WidgetPreview';
 
 import type {
   AddWidgetToDashboardState,

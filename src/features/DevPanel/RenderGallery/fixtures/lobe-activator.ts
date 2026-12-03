@@ -2,7 +2,7 @@
 
 import { defineFixtures, single } from './_helpers';
 
-export default defineFixtures({
+export const lobeActivatorFixtures = defineFixtures({
   identifier: 'lobe-activator',
   fixtures: {
     activateSkill: single({

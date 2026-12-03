@@ -12,7 +12,7 @@ import { EntityLinkHostProvider } from '@/features/EntityLink/host';
  * `lazy` wrapper saved no bytes and only suspended the rail for one frame on
  * every refresh, painting it empty before the cards arrived.
  */
-import HomeInbox from '@/features/HomeInbox';
+import { HomeInbox } from '@/features/HomeInbox';
 import type { RailContentState } from '@/features/HomeInbox/railContentState';
 import { useCacheScope } from '@/libs/swr/useCacheScope';
 import { useChatStore } from '@/store/chat';
@@ -28,11 +28,11 @@ import { densityVars } from '@/styles/densityVars';
 import { HOME_ENTITY_PORTAL_SCOPE, isAcceptancePortalView } from './acceptancePortalView';
 import { isHomeMinimalLayout } from './CustomizeModal/config';
 import { useHomeSpacing } from './homeDensity';
-import HomeHeader from './HomeHeader';
-import HomeModeContent from './HomeModeContent';
-import HomePortrait from './HomePortrait';
-import InputArea from './InputArea';
-import PortraitBubble from './PortraitBubble';
+import { HomeHeader } from './HomeHeader';
+import { HomeModeContent } from './HomeModeContent';
+import { HomePortrait } from './HomePortrait';
+import { InputArea } from './InputArea';
+import { PortraitBubble } from './PortraitBubble';
 import {
   getHomePortraitOverlap,
   HOME_PORTRAIT_CARD_GAP,
@@ -74,7 +74,9 @@ const TopicChatDrawer = lazy(() =>
     default: m.TopicChatDrawer,
   })),
 );
-const AcceptancePortalDrawer = lazy(() => import('./AcceptancePortalDrawer'));
+const AcceptancePortalDrawer = lazy(() =>
+  import('./AcceptancePortalDrawer').then((m) => ({ default: m.AcceptancePortalDrawer })),
+);
 
 /** Trailing gutter that keeps the rail's cards off the page's scroll lane. */
 const RAIL_GUTTER = 14;
@@ -556,4 +558,4 @@ const Home = memo(() => {
   );
 });
 
-export default Home;
+export { Home };

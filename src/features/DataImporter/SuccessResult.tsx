@@ -70,4 +70,4 @@ const SuccessResult = memo<SuccessResultProps>(({ duration, dataSource, onClickF
   );
 });
 
-export default SuccessResult;
+export { SuccessResult };

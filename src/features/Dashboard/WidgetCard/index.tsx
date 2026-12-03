@@ -22,9 +22,9 @@ import { densityVars } from '@/styles/densityVars';
 
 import { ErrorLine } from '../ErrorLine';
 import { getWidgetCardBody, getWidgetHealth, getWidgetUpdatedAt } from '../utils/widgetHealth';
-import HealthDot from './HealthDot';
-import StatusBadges from './StatusBadges';
-import WidgetOutputView from './views';
+import { HealthDot } from './HealthDot';
+import { StatusBadges } from './StatusBadges';
+import { WidgetOutputView } from './views';
 import { createLayoutScope, resolveSurface, WIDGET_SURFACE_STYLES } from './views/LayoutView';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -244,4 +244,4 @@ const WidgetCard = memo<WidgetCardProps>(
 
 WidgetCard.displayName = 'DashboardWidgetCard';
 
-export default WidgetCard;
+export { WidgetCard };

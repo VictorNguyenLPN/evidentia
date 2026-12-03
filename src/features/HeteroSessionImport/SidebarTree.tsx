@@ -324,4 +324,4 @@ const SidebarTree = memo<SidebarTreeProps>(({ groups, scope, onScopeChange, onSe
   );
 });
 
-export default SidebarTree;
+export { SidebarTree };

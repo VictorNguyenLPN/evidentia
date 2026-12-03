@@ -2,7 +2,7 @@
 
 import { defineFixtures, single } from './_helpers';
 
-export default defineFixtures({
+export const kimiCodeFixtures = defineFixtures({
   identifier: 'kimi-code',
   meta: {
     description: 'Kimi Code 0.38.0 native tool previews captured from local stream-json traces.',

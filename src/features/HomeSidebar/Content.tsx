@@ -1,8 +1,8 @@
 import SideBarLayout from '@/features/NavPanel/SideBarLayout';
 
-import Body from './Body';
+import { Body } from './Body';
 import { AgentModalProvider } from './Body/Agent/ModalProvider';
-import Header from './Header';
+import { Header } from './Header';
 
 const HomeSidebarContent = () => {
   return (
@@ -17,4 +17,4 @@ const HomeSidebarContent = () => {
   );
 };
 
-export default HomeSidebarContent;
+export { HomeSidebarContent };

@@ -19,7 +19,7 @@ import { useHomeStore } from '@/store/home';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import NotificationItem from './NotificationItem';
+import { NotificationItem } from './NotificationItem';
 import { useNotificationList } from './useNotificationList';
 import { usePendingTransfers } from './usePendingTransfers';
 
@@ -274,4 +274,4 @@ const Content = memo<ContentProps>(
 
 Content.displayName = 'InboxNotificationList';
 
-export default Content;
+export { Content };

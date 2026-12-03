@@ -66,4 +66,4 @@ const TabMetaIcon = ({ iconClassName, meta }: TabMetaIconProps) => {
   }
 };
 
-export default TabMetaIcon;
+export { TabMetaIcon };

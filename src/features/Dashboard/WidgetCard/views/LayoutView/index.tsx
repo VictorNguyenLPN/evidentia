@@ -4,7 +4,7 @@ import type { WidgetLayoutNode, WidgetLayoutValue, WidgetOutput } from '@lobecha
 import { cssVar } from '@lobehub/ui';
 import { memo } from 'react';
 
-import LayoutNode from './LayoutNode';
+import { LayoutNode } from './LayoutNode';
 import { createLayoutScope, resolveSurface } from './resolve';
 import { WIDGET_SURFACE_STYLES } from './surfaces';
 
@@ -51,7 +51,7 @@ const LayoutView = memo<LayoutViewProps>(({ layout, output, framed, surface }) =
 
 LayoutView.displayName = 'DashboardWidgetLayoutView';
 
-export default LayoutView;
+export { LayoutView };
 
 export { createLayoutScope, resolveSurface } from './resolve';
 export { WIDGET_SURFACE_STYLES } from './surfaces';

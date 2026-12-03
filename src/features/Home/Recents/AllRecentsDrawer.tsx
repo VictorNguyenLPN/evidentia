@@ -12,7 +12,7 @@ import { homeRecentSelectors } from '@/store/home/selectors';
 import { createRecentQueryKey } from '@/store/home/slices/recent/initialState';
 import { useDensityTokens } from '@/styles/density';
 
-import ConnectedItem from './ConnectedItem';
+import { ConnectedItem } from './ConnectedItem';
 
 interface AllRecentsDrawerProps {
   onClose: () => void;
@@ -77,4 +77,4 @@ const AllRecentsDrawer = memo<AllRecentsDrawerProps>(({ open, onClose }) => {
 
 AllRecentsDrawer.displayName = 'AllRecentsDrawer';
 
-export default AllRecentsDrawer;
+export { AllRecentsDrawer };

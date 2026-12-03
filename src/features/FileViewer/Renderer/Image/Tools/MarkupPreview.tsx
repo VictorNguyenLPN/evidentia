@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 
 import { useImageStage } from '../context';
 import { type AnnotationShape, drawShapes } from './Annotate/shapes';
-import CommentMarkers from './Comment/CommentMarkers';
+import { CommentMarkers } from './Comment/CommentMarkers';
 import type { MarkupComment } from './markup';
 import { toolStyles } from './style';
 
@@ -69,4 +69,4 @@ const MarkupPreview = ({ comments = [], shapes = [] }: MarkupPreviewProps) => {
   );
 };
 
-export default MarkupPreview;
+export { MarkupPreview };

@@ -87,4 +87,4 @@ const User = memo<{ lite?: boolean }>(({ lite }) => {
   );
 });
 
-export default User;
+export { User };

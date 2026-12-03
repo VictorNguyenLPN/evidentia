@@ -2,10 +2,11 @@ import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
-import EnvironmentForm, {
+import {
+  EnvironmentForm,
   type EnvironmentFormValue,
 } from '@/features/EnvironmentManager/EnvironmentForm';
-import EnvironmentSummary from '@/features/EnvironmentManager/EnvironmentSummary';
+import { EnvironmentSummary } from '@/features/EnvironmentManager/EnvironmentSummary';
 import { EnvironmentListSkeleton } from '@/features/EnvironmentManager/Skeleton';
 import type { SandboxEnvironmentSpecification } from '@/services/environment';
 import { useProjectDirectoryStore, useProjectEnvironments } from '@/store/projectWorkingDirectory';

@@ -14,4 +14,4 @@ const RunningGlyph = memo<{ size?: number }>(({ size = 16 }) => (
   <RingLoadingIcon ringColor={RING_COLOR} size={size} style={{ color: cssVar.colorWarning }} />
 ));
 
-export default RunningGlyph;
+export { RunningGlyph };

@@ -84,4 +84,4 @@ const TelemetryNotification = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default TelemetryNotification;
+export { TelemetryNotification };

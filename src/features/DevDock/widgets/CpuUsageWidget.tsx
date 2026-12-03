@@ -42,4 +42,4 @@ const CpuUsageWidget = memo(() => {
 
 CpuUsageWidget.displayName = 'DevDockCpuUsageWidget';
 
-export default CpuUsageWidget;
+export { CpuUsageWidget };

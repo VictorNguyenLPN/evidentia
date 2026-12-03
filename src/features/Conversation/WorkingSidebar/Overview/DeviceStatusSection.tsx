@@ -10,7 +10,8 @@ import { useTranslation } from 'react-i18next';
 import { AsyncError } from '@/components/AsyncError';
 import { DeviceRunningSummaryValue } from '@/features/DeviceManager/DeviceActivity/RunningUsers';
 import { useDeviceMetricSeries } from '@/features/DeviceManager/DeviceHealth/shared';
-import UsageMeter, {
+import {
+  UsageMeter,
   UsageMeterGroup,
   UsageMeterSkeleton,
 } from '@/features/DeviceManager/DeviceHealth/UsageMeter';

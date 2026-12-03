@@ -41,4 +41,4 @@ const ResolutionSelect = memo(() => {
   );
 });
 
-export default ResolutionSelect;
+export { ResolutionSelect };

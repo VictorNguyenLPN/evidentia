@@ -116,4 +116,4 @@ const SizeSelect = memo<SizeSelectProps>(({ options, onChange, value, defaultVal
   );
 });
 
-export default SizeSelect;
+export { SizeSelect };

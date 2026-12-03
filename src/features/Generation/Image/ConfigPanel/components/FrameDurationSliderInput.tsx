@@ -8,4 +8,4 @@ const FrameDurationSliderInput = memo(() => {
   return <SliderWithInput max={max} min={min} step={step} value={value} onChange={setValue} />;
 });
 
-export default FrameDurationSliderInput;
+export { FrameDurationSliderInput };

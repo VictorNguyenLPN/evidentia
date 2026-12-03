@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { PublishedTime } from '@/components/PublishedTime';
 import { ArticleSkeleton } from '@/components/Skeleton';
 import { ContentViewer } from '@/features/AgentSkillDetail/ContentViewer';
-import FileTree from '@/features/FileTree';
+import { FileTree } from '@/features/FileTree';
 import { useDiscoverStore } from '@/store/discover';
 import { marketSelectors, skillSelectors } from '@/store/discover/selectors';
 import { useToolStore } from '@/store/tool';

@@ -156,4 +156,4 @@ const WorkspaceVault = memo<WorkspaceVaultProps>(({ headerLeading }) => {
 
 WorkspaceVault.displayName = 'WorkspaceVault';
 
-export default WorkspaceVault;
+export { WorkspaceVault };
