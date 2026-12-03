@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { expireLegacyHostOnlyCookies } from './host-only-cookies';
+import { expireLegacyHostOnlyCookies } from './hostOnlyCookies';
 
 const SESSION_TOKEN = '__Secure-better-auth.session_token';
 const EXPIRED = 'Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT';

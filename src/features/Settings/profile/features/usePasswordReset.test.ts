@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
   saveToast: vi.fn(),
 }));
 
-vi.mock('@/libs/better-auth/auth-client', () => ({
+vi.mock('@/libs/better-auth/authClient', () => ({
   requestPasswordReset: mocks.requestPasswordReset,
 }));
 

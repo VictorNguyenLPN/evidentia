@@ -9,7 +9,7 @@ import { getServerDB } from '@/database/core/db-adaptor';
 import type { LobeChatDatabase } from '@/database/types';
 import { LOBE_CHAT_OIDC_AUTH_HEADER } from '@/envs/auth';
 import { extractTraceContext, injectActiveTraceHeaders } from '@/libs/observability/traceparent';
-import { assertOIDCUserActive } from '@/libs/oidc-provider/access-control';
+import { assertOIDCUserActive } from '@/libs/oidc-provider/accessControl';
 import { validateOIDCJWT } from '@/libs/oidc-provider/jwt';
 import {
   HETERO_OPERATION_JWT_PURPOSE,

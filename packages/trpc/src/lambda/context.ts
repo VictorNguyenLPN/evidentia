@@ -16,7 +16,7 @@ import { hasActiveWorkspaceMembership } from '@/database/models/workspace';
 import { normalizeWorkspaceId } from '@/database/utils/workspace';
 import { authEnv, LOBE_CHAT_OIDC_AUTH_HEADER } from '@/envs/auth';
 import { extractTraceContext } from '@/libs/observability/traceparent';
-import { assertOIDCUserActive, isOIDCUserInactiveError } from '@/libs/oidc-provider/access-control';
+import { assertOIDCUserActive, isOIDCUserInactiveError } from '@/libs/oidc-provider/accessControl';
 import { validateOIDCJWT } from '@/libs/oidc-provider/jwt';
 import {
   type LlmRelayRequest,

@@ -4,7 +4,7 @@ import debug from 'debug';
 import { eq } from 'drizzle-orm';
 
 import { defaultClients } from '@/libs/oidc-provider/config';
-import { createContextForInteractionDetails } from '@/libs/oidc-provider/http-adapter';
+import { createContextForInteractionDetails } from '@/libs/oidc-provider/httpAdapter';
 import { type OIDCProvider } from '@/libs/oidc-provider/provider';
 
 import { getOIDCProvider } from './oidcProvider';

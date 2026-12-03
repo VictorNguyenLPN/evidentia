@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
 import { useAppOrigin } from '@/hooks/useAppOrigin';
-import { changeEmail } from '@/libs/better-auth/auth-client';
+import { changeEmail } from '@/libs/better-auth/authClient';
 import { CHANGE_EMAIL_IN_USE_CODE } from '@/libs/better-auth/constants';
 import { electronSystemService } from '@/services/electron/system';
 import { useUserStore } from '@/store/user';

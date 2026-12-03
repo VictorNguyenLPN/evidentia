@@ -14,7 +14,7 @@ import {
   OIDC_USER_INACTIVE_ERROR_MESSAGE,
   OIDCUserInactiveError,
   revokeOIDCArtifactsByUserId,
-} from './access-control';
+} from './accessControl';
 
 describe('OIDC access control', () => {
   beforeEach(() => {

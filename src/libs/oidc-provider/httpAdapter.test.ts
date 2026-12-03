@@ -35,7 +35,7 @@ describe('OIDC HTTP adapter', () => {
   describe('createNodeResponse', () => {
     it('captures statusCode assignments made by Koa', async () => {
       const resolvePromise = vi.fn();
-      const { createNodeResponse } = await import('./http-adapter');
+      const { createNodeResponse } = await import('./httpAdapter');
       const responseCollector = createNodeResponse(resolvePromise);
 
       responseCollector.nodeResponse.statusCode = 500;
@@ -53,14 +53,14 @@ describe('OIDC HTTP adapter', () => {
         'https://example.com/oidc/.well-known/openid-configuration',
       ) as unknown as NextRequest;
 
-      const { createNodeRequest } = await import('./http-adapter');
+      const { createNodeRequest } = await import('./httpAdapter');
       const nodeRequest = await createNodeRequest(request);
 
       expect(nodeRequest.url).toBe('/.well-known/openid-configuration');
     });
 
     it('leaves the prefixed routes untouched', async () => {
-      const { createNodeRequest } = await import('./http-adapter');
+      const { createNodeRequest } = await import('./httpAdapter');
 
       for (const path of ['/oidc/jwks', '/oidc/me', '/oidc/auth', '/oidc/token']) {
         const request = new Request(`https://example.com${path}`) as unknown as NextRequest;
@@ -80,7 +80,7 @@ describe('OIDC HTTP adapter', () => {
         method: 'POST',
       }) as unknown as NextRequest;
 
-      const { createNodeRequest } = await import('./http-adapter');
+      const { createNodeRequest } = await import('./httpAdapter');
       const nodeRequest = await createNodeRequest(request);
 
       expect(nodeRequest.headers).toMatchObject({
@@ -102,7 +102,7 @@ describe('OIDC HTTP adapter', () => {
         method: 'POST',
       }) as unknown as NextRequest;
 
-      const { createNodeRequest } = await import('./http-adapter');
+      const { createNodeRequest } = await import('./httpAdapter');
       const nodeRequest = await createNodeRequest(request);
 
       expect(nodeRequest).toMatchObject({
@@ -132,11 +132,11 @@ describe('OIDC HTTP adapter', () => {
         method: 'POST',
       }) as unknown as NextRequest;
 
-      const { createNodeRequest } = await import('./http-adapter');
+      const { createNodeRequest } = await import('./httpAdapter');
       const { urlencoded } = await import('oidc-provider/lib/shared/selective_body.js');
       const nodeRequest = await createNodeRequest(request);
       const ctx: SelectiveBodyContext = {
-        charset: 'utf-8',
+        charset: 'utf8',
         is: (contentType: string) => contentType === 'application/x-www-form-urlencoded',
         /** oidc-provider only parses URL-encoded bodies for POST requests. */
         method: nodeRequest.method,
@@ -166,7 +166,7 @@ describe('OIDC HTTP adapter', () => {
         url: 'https://example.com/oidc/token',
       } as unknown as NextRequest;
 
-      const { createNodeRequest } = await import('./http-adapter');
+      const { createNodeRequest } = await import('./httpAdapter');
       const nodeRequest = await createNodeRequest(request);
 
       expect(arrayBuffer).not.toHaveBeenCalled();

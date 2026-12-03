@@ -21,19 +21,19 @@ import {
   getVerificationEmailTemplate,
   getVerificationOTPEmailTemplate,
 } from '@/libs/better-auth/email-templates';
-import { changeEmailUniqueness } from '@/libs/better-auth/plugins/change-email-uniqueness';
-import { deferredSessionRefresh } from '@/libs/better-auth/plugins/deferred-session-refresh';
-import { emailWhitelist } from '@/libs/better-auth/plugins/email-whitelist';
-import { sessionOptions } from '@/libs/better-auth/session-options';
+import { changeEmailUniqueness } from '@/libs/better-auth/plugins/changeEmailUniqueness';
+import { deferredSessionRefresh } from '@/libs/better-auth/plugins/deferredSessionRefresh';
+import { emailWhitelist } from '@/libs/better-auth/plugins/emailWhitelist';
+import { sessionOptions } from '@/libs/better-auth/sessionOptions';
 import { initBetterAuthSSOProviders } from '@/libs/better-auth/sso';
 import {
   createSecondaryStorage,
   getPasskeyOrigins,
   getTrustedOrigins,
 } from '@/libs/better-auth/utils/config';
-import { expireLegacyHostOnlyCookies } from '@/libs/better-auth/utils/host-only-cookies';
+import { expireLegacyHostOnlyCookies } from '@/libs/better-auth/utils/hostOnlyCookies';
 import { parseSSOProviders } from '@/libs/better-auth/utils/server';
-import { clearMismatchedOIDCSession } from '@/libs/oidc-provider/session-cleanup';
+import { clearMismatchedOIDCSession } from '@/libs/oidc-provider/sessionCleanup';
 import { EmailService } from '@/server/services/email';
 import { UserService } from '@/server/services/user';
 

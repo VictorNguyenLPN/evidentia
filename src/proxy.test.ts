@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { config } from './proxy';
 
-vi.mock('@/libs/next/proxy/define-config', () => ({
+vi.mock('@/libs/next/proxy/defineConfig', () => ({
   defineConfig: () => ({ middleware: vi.fn() }),
 }));
 

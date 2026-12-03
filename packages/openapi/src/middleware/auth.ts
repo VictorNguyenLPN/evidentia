@@ -5,7 +5,7 @@ import { HTTPException } from 'hono/http-exception';
 import { getServerDB } from '@/database/core/db-adaptor';
 import { ApiKeyModel } from '@/database/models/apiKey';
 import { authEnv } from '@/envs/auth';
-import { assertOIDCUserActive } from '@/libs/oidc-provider/access-control';
+import { assertOIDCUserActive } from '@/libs/oidc-provider/accessControl';
 import { validateOIDCJWT } from '@/libs/oidc-provider/jwt';
 import { validateApiKeyFormat } from '@/utils/apiKey';
 import { extractBearerToken } from '@/utils/server/auth';

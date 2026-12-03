@@ -5,7 +5,7 @@ import { type NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
 import { authEnv } from '@/envs/auth';
-import { createNodeRequest, createNodeResponse } from '@/libs/oidc-provider/http-adapter';
+import { createNodeRequest, createNodeResponse } from '@/libs/oidc-provider/httpAdapter';
 import { getOIDCProvider } from '@/server/services/oidc/oidcProvider';
 
 const log = debug('lobe-oidc:route'); // Create a debug instance with a namespace

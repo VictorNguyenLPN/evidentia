@@ -28,7 +28,7 @@ import RefreshingIndicator from '../components/RefreshingIndicator';
 import {
   useSetMessageItemActionElementPortialContext,
   useSetMessageItemActionTypeContext,
-} from '../Contexts/message-action-context';
+} from '../Contexts/MessageActionContext';
 import MessageWorks from '../MessageWorks';
 import DirectMentionProgress, { DirectMentionStatus } from './components/DirectMentionProgress';
 import InterruptedHint from './components/InterruptedHint';

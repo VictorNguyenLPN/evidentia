@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createContextForInteractionDetails } from '@/libs/oidc-provider/http-adapter';
+import { createContextForInteractionDetails } from '@/libs/oidc-provider/httpAdapter';
 
 import { OIDCService } from '.';
 import { getOIDCProvider } from './oidcProvider';
@@ -10,7 +10,7 @@ const dbMocks = vi.hoisted(() => ({
   findFirstUser: vi.fn(),
 }));
 
-vi.mock('@/libs/oidc-provider/http-adapter', () => ({
+vi.mock('@/libs/oidc-provider/httpAdapter', () => ({
   createContextForInteractionDetails: vi.fn(),
 }));
 

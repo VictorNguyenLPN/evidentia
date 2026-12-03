@@ -85,7 +85,7 @@ vi.mock('@/libs/better-auth/email-templates', () => ({
   getVerificationOTPEmailTemplate: vi.fn(() => ({})),
 }));
 
-vi.mock('@/libs/better-auth/plugins/email-whitelist', () => ({
+vi.mock('@/libs/better-auth/plugins/emailWhitelist', () => ({
   emailWhitelist: vi.fn(() => ({ id: 'email-whitelist' })),
 }));
 
@@ -106,7 +106,7 @@ vi.mock('@/libs/better-auth/utils/server', () => ({
   parseSSOProviders: vi.fn(() => []),
 }));
 
-vi.mock('@/libs/oidc-provider/session-cleanup', () => ({
+vi.mock('@/libs/oidc-provider/sessionCleanup', () => ({
   clearMismatchedOIDCSession: mocks.clearMismatchedOIDCSession,
 }));
 
@@ -147,7 +147,7 @@ describe('defineConfig', () => {
   });
 
   it('enables stable database joins without dropping the custom ID generator', async () => {
-    const { defineConfig } = await import('./define-config');
+    const { defineConfig } = await import('./defineConfig');
     defineConfig({ plugins: [] });
     const options = mocks.betterAuth.mock.calls[0][0];
     expect(options.advanced.database.joins).toBe(true);
@@ -156,7 +156,7 @@ describe('defineConfig', () => {
   });
 
   it('should configure passkeys with the approved origins', async () => {
-    const { defineConfig } = await import('./define-config');
+    const { defineConfig } = await import('./defineConfig');
 
     defineConfig({ plugins: [] });
 
@@ -170,7 +170,7 @@ describe('defineConfig', () => {
   });
 
   it('should revoke existing sessions after password reset by default', async () => {
-    const { defineConfig } = await import('./define-config');
+    const { defineConfig } = await import('./defineConfig');
 
     defineConfig({ plugins: [] });
 
@@ -184,7 +184,7 @@ describe('defineConfig', () => {
   });
 
   it('should clear a mismatched OIDC session before creating a Better Auth session', async () => {
-    const { defineConfig } = await import('./define-config');
+    const { defineConfig } = await import('./defineConfig');
     const context = { getCookie: vi.fn(), setCookie: vi.fn() };
 
     defineConfig({ plugins: [] });
@@ -202,7 +202,7 @@ describe('defineConfig', () => {
     const cleanupError = new Error('OIDC database unavailable');
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     mocks.clearMismatchedOIDCSession.mockRejectedValueOnce(cleanupError);
-    const { defineConfig } = await import('./define-config');
+    const { defineConfig } = await import('./defineConfig');
 
     defineConfig({ plugins: [] });
     const [options] = mocks.betterAuth.mock.lastCall!;
@@ -225,7 +225,7 @@ describe('defineConfig', () => {
       NO_PROXY: 'example.com,localhost',
     };
 
-    await import('./define-config');
+    await import('./defineConfig');
 
     expect(mocks.EnvHttpProxyAgent).toHaveBeenCalledWith({
       httpProxy: 'http://127.0.0.1:7890',
@@ -242,13 +242,13 @@ describe('defineConfig', () => {
   });
 
   it('should preserve NO_PROXY wildcard semantics', async () => {
-    const { mergeLocalNoProxy } = await import('./define-config');
+    const { mergeLocalNoProxy } = await import('./defineConfig');
 
     expect(mergeLocalNoProxy('*')).toBe('*');
   });
 
   it('should keep auth cookies host-only when no cookie domain is given', async () => {
-    const { defineConfig } = await import('./define-config');
+    const { defineConfig } = await import('./defineConfig');
 
     defineConfig({ plugins: [] });
     const [options] = mocks.betterAuth.mock.lastCall!;
@@ -257,7 +257,7 @@ describe('defineConfig', () => {
   });
 
   it('should namespace every Better Auth cookie with the configured prefix', async () => {
-    const { defineConfig } = await import('./define-config');
+    const { defineConfig } = await import('./defineConfig');
 
     defineConfig({ cookiePrefix: 'example-app', plugins: [] });
     const [options] = mocks.betterAuth.mock.lastCall!;
@@ -269,7 +269,7 @@ describe('defineConfig', () => {
     'should share auth cookies across subdomains when APP_URL %s is under the cookie domain',
     async (appUrl) => {
       mocks.appEnv.APP_URL = appUrl;
-      const { defineConfig } = await import('./define-config');
+      const { defineConfig } = await import('./defineConfig');
 
       defineConfig({ cookieDomain: '.example.com', plugins: [] });
       const [options] = mocks.betterAuth.mock.lastCall!;
@@ -285,7 +285,7 @@ describe('defineConfig', () => {
     'should ignore a cookie domain that APP_URL %s does not belong to',
     async (appUrl) => {
       mocks.appEnv.APP_URL = appUrl;
-      const { defineConfig } = await import('./define-config');
+      const { defineConfig } = await import('./defineConfig');
 
       defineConfig({ cookieDomain: '.example.com', plugins: [] });
       const [options] = mocks.betterAuth.mock.lastCall!;
@@ -301,7 +301,7 @@ describe('defineConfig', () => {
         '__Secure-better-auth.session_token=token; Path=/; Domain=.example.com; HttpOnly; Secure; SameSite=Lax',
       ),
     );
-    const { defineConfig } = await import('./define-config');
+    const { defineConfig } = await import('./defineConfig');
 
     const auth = defineConfig({ cookieDomain: '.example.com', plugins: [] });
     const response = await auth.handler(
@@ -318,7 +318,7 @@ describe('defineConfig', () => {
     mocks.authHandler.mockResolvedValueOnce(
       createResponseWithCookie('__Secure-better-auth.session_token=token; Path=/; Secure'),
     );
-    const { defineConfig } = await import('./define-config');
+    const { defineConfig } = await import('./defineConfig');
 
     const auth = defineConfig({ plugins: [] });
     const response = await auth.handler(
@@ -335,7 +335,7 @@ describe('defineConfig', () => {
     process.env.DISABLE_MOBILE_AUTH = '1';
 
     try {
-      const { defineConfig } = await import('./define-config');
+      const { defineConfig } = await import('./defineConfig');
       defineConfig({ plugins: [] });
       const [options] = mocks.betterAuth.mock.lastCall!;
       const pluginIds = options.plugins.map((plugin: { id?: string }) => plugin.id);

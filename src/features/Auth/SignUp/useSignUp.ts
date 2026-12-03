@@ -10,7 +10,7 @@ import { withCaptchaToken } from '@/features/Auth/utils/authFetchOptions';
 import { useAuthAgreement } from '@/features/AuthShell/AuthAgreement';
 import { useAuthServerConfigStore } from '@/features/AuthShell/AuthServerConfigProvider';
 import { trackLoginOrSignupClicked } from '@/features/User/UserLoginOrSignup/trackLoginOrSignupClicked';
-import { signUp } from '@/libs/better-auth/auth-client';
+import { signUp } from '@/libs/better-auth/authClient';
 import { buildOnboardingRedirectUrl, toAbsoluteAuthCallbackUrl } from '@/utils/onboardingRedirect';
 
 import { resolveSignUpError, type SignUpErrorLike } from './resolveSignUpError';

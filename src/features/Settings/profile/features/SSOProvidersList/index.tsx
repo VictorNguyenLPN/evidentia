@@ -55,7 +55,7 @@ export const SSOProvidersList = memo(() => {
         danger: true,
       },
       onOk: async () => {
-        const { unlinkAccount } = await import('@/libs/better-auth/auth-client');
+        const { unlinkAccount } = await import('@/libs/better-auth/authClient');
         await unlinkAccount({ accountId });
         refreshAuthProviders();
       },
@@ -67,7 +67,7 @@ export const SSOProvidersList = memo(() => {
     if (!enableAuthActions) return;
 
     const normalizedProvider = normalizeProviderId(provider);
-    const { linkSocial } = await import('@/libs/better-auth/auth-client');
+    const { linkSocial } = await import('@/libs/better-auth/authClient');
 
     await linkSocial({
       callbackURL: '/profile',

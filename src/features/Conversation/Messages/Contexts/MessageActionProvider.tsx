@@ -9,7 +9,7 @@ import { dataSelectors, messageStateSelectors, useConversationStore } from '../.
 import { AssistantActionsBar } from '../Assistant/Actions';
 import { GroupActionsBar } from '../AssistantGroup/Actions';
 import { UserActionsBar } from '../User/Actions';
-import { type MessageActionType } from './message-action-context';
+import { type MessageActionType } from './MessageActionContext';
 import {
   MessageItemActionElementPortialContext,
   MessageItemActionTypeContext,
@@ -17,7 +17,7 @@ import {
   SetMessageItemActionTypeContext,
   useMessageItemActionElementPortialContext,
   useMessageItemActionTypeContext,
-} from './message-action-context';
+} from './MessageActionContext';
 
 interface SingletonPortalProps {
   id: string;

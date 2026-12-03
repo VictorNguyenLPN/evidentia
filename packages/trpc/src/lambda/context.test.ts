@@ -66,7 +66,7 @@ vi.mock('@/libs/oidc-provider/jwt', () => ({
   validateOIDCJWT: mockValidateOIDCJWT,
 }));
 
-vi.mock('@/libs/oidc-provider/access-control', () => ({
+vi.mock('@/libs/oidc-provider/accessControl', () => ({
   assertOIDCUserActive: mockAssertOIDCUserActive,
   isOIDCUserInactiveError: mockIsOIDCUserInactiveError,
 }));

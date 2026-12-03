@@ -1,7 +1,7 @@
-export { getChangeEmailVerificationTemplate } from './change-email';
-export { getMagicLinkEmailTemplate } from './magic-link';
-export { getResetPasswordEmailTemplate } from './reset-password';
+export { getChangeEmailVerificationTemplate } from './changeEmail';
+export { getMagicLinkEmailTemplate } from './magicLink';
+export { getResetPasswordEmailTemplate } from './resetPassword';
 export { getVerificationEmailTemplate } from './verification';
-export { getVerificationOTPEmailTemplate } from './verification-otp';
-export { getWorkspaceInviteEmailTemplate } from './workspace-invite';
-export { getWorkspaceMemberRemovedEmailTemplate } from './workspace-member-removed';
+export { getVerificationOTPEmailTemplate } from './verificationOtp';
+export { getWorkspaceInviteEmailTemplate } from './workspaceInvite';
+export { getWorkspaceMemberRemovedEmailTemplate } from './workspaceMemberRemoved';

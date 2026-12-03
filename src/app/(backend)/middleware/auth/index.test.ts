@@ -2,7 +2,7 @@ import { AgentRuntimeError } from '@lobechat/model-runtime';
 import { ChatErrorType } from '@lobechat/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { assertOIDCUserActive } from '@/libs/oidc-provider/access-control';
+import { assertOIDCUserActive } from '@/libs/oidc-provider/accessControl';
 import { validateOIDCJWT } from '@/libs/oidc-provider/jwt';
 import { createErrorResponse } from '@/utils/errorResponse';
 
@@ -68,7 +68,7 @@ vi.mock('@/libs/oidc-provider/jwt', () => ({
   validateOIDCJWT: vi.fn(),
 }));
 
-vi.mock('@/libs/oidc-provider/access-control', () => ({
+vi.mock('@/libs/oidc-provider/accessControl', () => ({
   assertOIDCUserActive: vi.fn().mockResolvedValue(undefined),
 }));
 

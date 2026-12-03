@@ -7,7 +7,7 @@ import { useSearchParams } from 'react-router';
 import useSWR from 'swr';
 
 import Loading from '@/components/Loading/BrandTextLoading';
-import { useSession } from '@/libs/better-auth/auth-client';
+import { useSession } from '@/libs/better-auth/authClient';
 import { messengerKeys } from '@/libs/swr/keys';
 import { messengerService } from '@/services/messenger';
 import { messengerActions, messengerSelectors, useMessengerStore } from '@/store/messenger';

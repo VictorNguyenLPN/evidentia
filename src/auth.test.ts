@@ -9,7 +9,7 @@ vi.mock('@/envs/auth', () => ({
   authEnv: mocks.authEnv,
 }));
 
-vi.mock('@/libs/better-auth/define-config', () => ({
+vi.mock('@/libs/better-auth/defineConfig', () => ({
   defineConfig: mocks.defineConfig,
 }));
 

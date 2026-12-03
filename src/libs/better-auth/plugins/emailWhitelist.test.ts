@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // Get mocked module
 import { authEnv } from '@/envs/auth';
 
-import { isEmailAllowed } from './email-whitelist';
+import { isEmailAllowed } from './emailWhitelist';
 
 // Mock authEnv
 vi.mock('@/envs/auth', () => ({

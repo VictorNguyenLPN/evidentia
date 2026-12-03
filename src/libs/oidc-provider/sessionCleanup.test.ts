@@ -3,7 +3,7 @@ import Keygrip from 'keygrip';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { OIDC_SESSION_COOKIE_NAMES } from './cookies';
-import { clearCurrentOIDCSession, clearMismatchedOIDCSession } from './session-cleanup';
+import { clearCurrentOIDCSession, clearMismatchedOIDCSession } from './sessionCleanup';
 
 const TEST_COOKIE_KEY = 'test-cookie-key';
 

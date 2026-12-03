@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { config as proxyConfig } from '@/proxy';
 
 import { createRouteMatcher } from './createRouteMatcher';
-import { defineConfig } from './define-config';
+import { defineConfig } from './defineConfig';
 
 vi.mock('@/auth', () => ({
   auth: { api: { getSession: vi.fn().mockResolvedValue({ user: { id: 'user-1' } }) } },

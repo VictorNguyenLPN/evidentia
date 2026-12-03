@@ -3,9 +3,9 @@ import { betterAuth } from 'better-auth';
 import { memoryAdapter } from 'better-auth/adapters/memory';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { deferredSessionRefresh } from './plugins/deferred-session-refresh';
-import { stripEmptyUntypedBody } from './request-body';
-import { sessionOptions } from './session-options';
+import { deferredSessionRefresh } from './plugins/deferredSessionRefresh';
+import { stripEmptyUntypedBody } from './requestBody';
+import { sessionOptions } from './sessionOptions';
 
 const BASE_URL = 'http://localhost:3000';
 const DAY = 24 * 60 * 60 * 1000;

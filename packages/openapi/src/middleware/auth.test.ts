@@ -52,7 +52,7 @@ vi.mock('@/envs/auth', () => ({
   authEnv: mockAuthEnv,
 }));
 
-vi.mock('@/libs/oidc-provider/access-control', () => ({
+vi.mock('@/libs/oidc-provider/accessControl', () => ({
   assertOIDCUserActive: mockAssertOIDCUserActive,
 }));
 

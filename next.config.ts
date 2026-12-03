@@ -1,4 +1,4 @@
-import { defineConfig } from './src/libs/next/config/define-config';
+import { defineConfig } from './src/libs/next/config/defineConfig';
 
 const isVercel = !!process.env.VERCEL_ENV;
 

@@ -4,7 +4,7 @@ import { memoryAdapter } from 'better-auth/adapters/memory';
 import { describe, expect, it, vi } from 'vitest';
 
 import { CHANGE_EMAIL_IN_USE_CODE } from '../constants';
-import { changeEmailUniqueness } from './change-email-uniqueness';
+import { changeEmailUniqueness } from './changeEmailUniqueness';
 
 const BASE_URL = 'http://localhost:3000';
 const PASSWORD = 'password-123456';

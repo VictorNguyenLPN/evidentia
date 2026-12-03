@@ -8,7 +8,7 @@ import {
 } from 'next/experimental/testing/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { defineConfig } from './define-config';
+import { defineConfig } from './defineConfig';
 
 describe('defineConfig', () => {
   const originalAssetBaseUrl = process.env.ASSET_BASE_URL;

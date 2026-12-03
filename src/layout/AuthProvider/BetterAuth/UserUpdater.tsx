@@ -5,7 +5,7 @@ import { memo, type PropsWithChildren, useEffect, useLayoutEffect, useState } fr
 import { useTranslation } from 'react-i18next';
 
 import { DEFAULT_PREFERENCE } from '@/const/user';
-import { useSession } from '@/libs/better-auth/auth-client';
+import { useSession } from '@/libs/better-auth/authClient';
 import { useAppPainted } from '@/spa/atoms/app';
 import { removeStaticLoadingScreen } from '@/spa/loadingScreen';
 import { useUserStore } from '@/store/user';

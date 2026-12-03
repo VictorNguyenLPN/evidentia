@@ -37,7 +37,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
   toast: { error: mockMessageError, success: mockMessageSuccess },
 }));
 
-vi.mock('@/libs/better-auth/auth-client', () => ({
+vi.mock('@/libs/better-auth/authClient', () => ({
   requestPasswordReset: mockRequestPasswordReset,
   signIn: {
     email: mockSignInEmail,

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
-import { stripEmptyUntypedBody } from './request-body';
+import { stripEmptyUntypedBody } from './requestBody';
 
 const URL = 'https://localhost/api/auth/get-session';
 

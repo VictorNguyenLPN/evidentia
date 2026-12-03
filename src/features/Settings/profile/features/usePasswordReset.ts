@@ -13,7 +13,7 @@ export const usePasswordReset = (email?: string | null) => {
 
     try {
       setSending(true);
-      const { requestPasswordReset } = await import('@/libs/better-auth/auth-client');
+      const { requestPasswordReset } = await import('@/libs/better-auth/authClient');
       // The better-auth client resolves with `{ data, error }` instead of
       // throwing, so a failed send would otherwise render as "link sent".
       const { error } = await requestPasswordReset({

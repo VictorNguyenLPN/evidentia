@@ -6,7 +6,7 @@ import {
   AUTHORIZATION_SERVER_METADATA_PATH,
   buildProtectedResourceMetadata,
   PROTECTED_RESOURCE_METADATA_PATH,
-} from './discovery-metadata';
+} from './discoveryMetadata';
 
 const ORIGIN = 'https://app.lobehub.com';
 

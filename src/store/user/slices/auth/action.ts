@@ -12,7 +12,7 @@ interface AuthProvidersData {
 }
 
 const fetchAuthProvidersData = async (): Promise<AuthProvidersData> => {
-  const { accountInfo, listAccounts } = await import('@/libs/better-auth/auth-client');
+  const { accountInfo, listAccounts } = await import('@/libs/better-auth/authClient');
   const result = await listAccounts();
   const accounts = result.data || [];
   const hasPasswordAccount = accounts.some((account) => account.providerId === 'credential');
@@ -77,7 +77,7 @@ export class UserAuthActionImpl {
       // Best-effort: don't block sign-out if the cleanup request fails
     }
 
-    const { signOut } = await import('@/libs/better-auth/auth-client');
+    const { signOut } = await import('@/libs/better-auth/authClient');
     await signOut({
       fetchOptions: {
         onSuccess: () => {
