@@ -29,9 +29,10 @@ import {
 } from './ConnectorRowFeedback';
 import { isSettledByConnection, useConnectorManageGate } from './connectorRowState';
 import { RowAddAction, RowMoreMenu } from './RowActions';
-import SkillListRow, {
+import {
   type CatalogConnectRow,
   ConnectedStatus,
+  SkillListRow,
   useSkillListVariant,
 } from './SkillListRow';
 import { styles } from './style';
@@ -542,4 +543,4 @@ const ComposioSkillItem = memo<ComposioSkillItemProps>(
 
 ComposioSkillItem.displayName = 'ComposioSkillItem';
 
-export default ComposioSkillItem;
+export { ComposioSkillItem };

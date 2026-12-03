@@ -64,4 +64,4 @@ const Desktop = memo(() => {
   );
 });
 
-export default Desktop;
+export { Desktop };

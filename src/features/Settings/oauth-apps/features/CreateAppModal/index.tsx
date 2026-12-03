@@ -3,7 +3,7 @@
 import { createModal, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import CreateAppModalContent, { type CreateAppModalContentProps } from './Content';
+import { CreateAppModalContent, type CreateAppModalContentProps } from './Content';
 
 export const createOAuthAppModal = (props: CreateAppModalContentProps): ModalInstance =>
   createModal({

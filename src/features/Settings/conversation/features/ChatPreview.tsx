@@ -16,4 +16,4 @@ const ChatPreview = ({ fontSize }: Pick<MarkdownProps, 'fontSize'>) => {
   );
 };
 
-export default ChatPreview;
+export { ChatPreview };

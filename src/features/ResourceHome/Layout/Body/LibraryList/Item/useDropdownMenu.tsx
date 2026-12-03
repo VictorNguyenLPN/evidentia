@@ -10,7 +10,7 @@ import { useFavoriteMenuItem } from '@/features/Favorites';
 import { libraryCoverOf } from '@/features/LibraryCover/presets';
 import { useCreateNewModal } from '@/features/LibraryModal';
 import { libraryFavoriteTarget } from '@/features/ResourceLibrary/libraryFavorite';
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import { useResourceManageable } from '@/hooks/useResourceManageable';

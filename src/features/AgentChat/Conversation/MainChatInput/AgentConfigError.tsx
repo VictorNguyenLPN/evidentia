@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { contextSelectors, useConversationStore } from '@/features/Conversation/store';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { densityVars } from '@/styles/densityVars';

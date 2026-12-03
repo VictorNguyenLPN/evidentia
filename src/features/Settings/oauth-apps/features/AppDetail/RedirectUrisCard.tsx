@@ -17,7 +17,7 @@ import {
   redirectUriListMessageKey,
   redirectUriMessageKey,
 } from '../../redirectUris';
-import SectionCard from './SectionCard';
+import { SectionCard } from './SectionCard';
 
 const styles = stylex.create({
   empty: {
@@ -213,4 +213,4 @@ const RedirectUrisCard: FC<RedirectUrisCardProps> = ({ canEdit, detail, onSubmit
   );
 };
 
-export default RedirectUrisCard;
+export { RedirectUrisCard };

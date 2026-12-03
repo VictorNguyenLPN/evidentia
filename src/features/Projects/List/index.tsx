@@ -46,10 +46,10 @@ import { openCreateProjectFromGithubModal } from '@/features/Projects/CreateFrom
 import { openCreateProjectModal } from '@/features/Projects/CreateProjectModal';
 import { ProjectDisabled } from '@/features/Projects/ProjectDisabled';
 import { useCanManageProject } from '@/features/Projects/useCanManageProject';
-import TopicCreatorAvatar from '@/features/TopicCreatorAvatar';
-import UserAvatar from '@/features/User/UserAvatar';
-import WideScreenContainer from '@/features/WideScreenContainer';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { TopicCreatorAvatar } from '@/features/TopicCreatorAvatar';
+import { UserAvatar } from '@/features/User/UserAvatar';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useGlobalStore } from '@/store/global';
 import type { ProjectListSortBy, ProjectListViewMode } from '@/store/global/initialState';
 import { systemStatusSelectors } from '@/store/global/selectors';

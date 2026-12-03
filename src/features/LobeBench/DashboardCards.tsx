@@ -19,7 +19,7 @@ import {
   runStats,
 } from '@/features/LobeBench/lobeBench';
 import { experimentCaseProgress, overviewAttention } from '@/features/LobeBench/overviewResults';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { densityTokens } from '@/styles/density.stylex';
 
 // The Evaluation Lab's dashboard cards (features/BenchmarkCard, Experiments/SummaryCard),

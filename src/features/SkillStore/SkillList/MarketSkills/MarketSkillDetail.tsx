@@ -225,4 +225,4 @@ const MarketSkillDetail = memo<MarketSkillDetailProps>(({ identifier }) => {
 
 MarketSkillDetail.displayName = 'MarketSkillDetail';
 
-export default MarketSkillDetail;
+export { MarketSkillDetail };

@@ -54,8 +54,8 @@ vi.mock('@/features/EditorCanvas/editorAttachments', () => ({
   getAttachmentFileIdsFromEditor: () => [],
   pickAndInsertAttachments: vi.fn(),
 }));
-vi.mock('@/features/TaskLabels/TaskLabelChips', () => ({ default: () => null }));
-vi.mock('@/features/TaskLabels/TaskLabelPicker', () => ({ default: () => null }));
+vi.mock('@/features/TaskLabels/TaskLabelChips', () => ({ TaskLabelChips: () => null }));
+vi.mock('@/features/TaskLabels/TaskLabelPicker', () => ({ TaskLabelPicker: () => null }));
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
   useWorkspaceAwareNavigate: () => vi.fn(),
 }));

@@ -3,9 +3,9 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
-import DesktopLayout from '../_layout/Desktop';
-import MobileLayout from '../_layout/Mobile';
-import ProviderDetailPage from '../detail';
+import { Layout as DesktopLayout } from '../_layout/Desktop';
+import { Layout as MobileLayout } from '../_layout/Mobile';
+import { ProviderDetailPage } from '../detail';
 
 const Page = (props: { mobile?: boolean }) => {
   const [SearchParams, setSearchParams] = useSearchParams();
@@ -25,4 +25,4 @@ const Page = (props: { mobile?: boolean }) => {
   return <ProviderLayout onProviderSelect={setProvider}>{ProviderListPage}</ProviderLayout>;
 };
 
-export default Page;
+export { Page };

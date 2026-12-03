@@ -74,4 +74,4 @@ const Webhooks = () => {
   );
 };
 
-export default Webhooks;
+export { Webhooks };

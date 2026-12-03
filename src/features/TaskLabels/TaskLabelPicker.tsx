@@ -22,7 +22,7 @@ import {
   toggleTaskLabelSelection,
   toTaskLabelRef,
 } from './labelPickerModel';
-import TaskLabelDot from './TaskLabelDot';
+import { TaskLabelDot } from './TaskLabelDot';
 
 const styles = stylex.create({
   searchInput: {
@@ -287,4 +287,4 @@ const TaskLabelPicker = memo<TaskLabelPickerProps>(({ children, disabled, onChan
 
 TaskLabelPicker.displayName = 'TaskLabelPicker';
 
-export default TaskLabelPicker;
+export { TaskLabelPicker };

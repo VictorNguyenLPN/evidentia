@@ -10,7 +10,7 @@ import { ImperativeModal } from '@/components/ImperativeModal';
 import { ModelIcon } from '@/components/LobeIcons';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
 
-import StatsFormGroup from '../components/StatsFormGroup';
+import { StatsFormGroup } from '../components/StatsFormGroup';
 
 export const TopicsRank = memo(() => {
   const [open, setOpen] = useState(false);
@@ -83,5 +83,3 @@ export const TopicsRank = memo(() => {
     </>
   );
 });
-
-export default TopicsRank;

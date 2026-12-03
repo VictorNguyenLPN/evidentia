@@ -306,4 +306,4 @@ const Preview = memo(() => {
   );
 });
 
-export default Preview;
+export { Preview };

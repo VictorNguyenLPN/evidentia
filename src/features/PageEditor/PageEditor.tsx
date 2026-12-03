@@ -9,7 +9,7 @@ import type { ComposerTarget } from '@/features/Conversation/types';
 import { CharLimitBanner } from '@/features/EditorCanvas/CharLimitBanner';
 import { DiffAllToolbar } from '@/features/EditorCanvas/DiffAllToolbar';
 import { PageMetaBar } from '@/features/PageEditor/PageMetaBar';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useRegisterFilesHotkeys } from '@/hooks/useHotkeys';
 import { usePermission } from '@/hooks/usePermission';
 import { pageActions } from '@/store/page';

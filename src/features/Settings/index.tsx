@@ -6,7 +6,7 @@ import { useMatches, useParams } from 'react-router';
 import { SettingsTabs } from '@/store/global/initialState';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import SettingsContent from './features/SettingsContent';
+import { SettingsContent } from './features/SettingsContent';
 import { type LayoutProps } from './Layout/types';
 
 interface SettingsRouteHandle {
@@ -40,4 +40,4 @@ const Layout = memo<LayoutProps>(() => {
 
 Layout.displayName = 'SettingsLayout';
 
-export default Layout;
+export { Layout };

@@ -13,7 +13,7 @@ import { getMcpEventSource } from '@/features/Conversation/Markdown/plugins/McpE
 import { getScmEventSource } from '@/features/Conversation/Markdown/plugins/ScmEvent/parseScmEvent';
 import { getWebhookEventSource } from '@/features/Conversation/Markdown/plugins/WebhookEvent/parseWebhookEvent';
 import { useMessageCommentCount } from '@/features/TopicComment/hooks';
-import MessageCommentBadge from '@/features/TopicComment/MessageCommentBadge';
+import { MessageCommentBadge } from '@/features/TopicComment/MessageCommentBadge';
 import { useUserAvatar } from '@/hooks/useUserAvatar';
 import { useSessionStore } from '@/store/session';
 import { sessionSelectors } from '@/store/session/selectors';

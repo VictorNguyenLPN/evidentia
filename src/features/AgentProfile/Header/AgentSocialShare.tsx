@@ -8,7 +8,7 @@ import urlJoin from 'url-join';
 
 import { DESKTOP_HEADER_ICON_SMALL_SIZE } from '@/const/layoutTokens';
 import { AGENTS_OFFICIAL_URL } from '@/const/url';
-import SocialShare from '@/features/SocialShare';
+import { SocialShare } from '@/features/SocialShare';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';

@@ -16,4 +16,4 @@ const ProviderDynamicMeta = ({ onResolve, params }: DynamicRouteMetaProps) => {
   return null;
 };
 
-export default ProviderDynamicMeta;
+export { ProviderDynamicMeta };

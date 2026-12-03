@@ -4,7 +4,7 @@ import { type ReactNode } from 'react';
 
 import dynamic from '@/libs/next/dynamic';
 
-import Container from './Container';
+import { Container } from './Container';
 
 const loading = () => <Skeleton style={{ width: 400 }} />;
 
@@ -76,4 +76,4 @@ const CheckError = ({
   return defaultError;
 };
 
-export default CheckError;
+export { CheckError };

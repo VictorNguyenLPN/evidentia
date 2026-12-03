@@ -23,7 +23,7 @@ import {
   type PickedRepository,
   RepositoryField,
 } from '@/features/Projects/CreateFromGithub/RepositoryField';
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useIMECompositionEvent } from '@/hooks/useIMECompositionEvent';
 

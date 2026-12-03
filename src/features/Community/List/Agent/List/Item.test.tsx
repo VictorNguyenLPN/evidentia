@@ -16,7 +16,7 @@ vi.mock('@/components/PublishedTime', () => ({
 }));
 
 vi.mock('@/features/Workspace/WorkspaceLink', () => ({
-  default: ({ children }: { children?: ReactNode }) => <>{children}</>,
+  WorkspaceLink: ({ children }: { children?: ReactNode }) => <>{children}</>,
 }));
 
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({

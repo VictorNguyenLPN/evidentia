@@ -47,7 +47,7 @@ import { labPreferSelectors, userProfileSelectors } from '@/store/user/selectors
 import { useInterfaceDensity } from '@/styles/density';
 import { densityTokens } from '@/styles/density.stylex';
 
-import DeletedByCell, { DELETED_BY_TEXT_INSET } from './DeletedByCell';
+import { DELETED_BY_TEXT_INSET, DeletedByCell } from './DeletedByCell';
 import { ProjectFilter } from './ProjectFilter';
 import {
   canEmptyTrashView,
@@ -632,4 +632,4 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
   );
 };
 
-export default TrashList;
+export { TrashList };

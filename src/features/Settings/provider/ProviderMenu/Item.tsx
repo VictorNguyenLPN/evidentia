@@ -69,4 +69,4 @@ const ProviderItem = memo<ProviderItemProps>(
     );
   },
 );
-export default ProviderItem;
+export { ProviderItem };

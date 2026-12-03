@@ -1,2 +1,2 @@
-export { default as AiHeatmaps } from './AiHeatmaps';
-export { default as HeatmapStats } from './HeatmapStats';
+export { AiHeatmaps } from './AiHeatmaps';
+export { HeatmapStats } from './HeatmapStats';

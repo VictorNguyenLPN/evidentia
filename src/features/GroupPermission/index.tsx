@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { NavHeader } from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useAgentGroupStore } from '@/store/agentGroup';
 import { agentGroupSelectors } from '@/store/agentGroup/selectors';
 import { StyleSheet } from '@/utils/style';

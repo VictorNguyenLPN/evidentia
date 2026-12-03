@@ -73,4 +73,4 @@ const VaultFilterBar: FC<VaultFilterBarProps> = ({ children, creds, onChange, va
   );
 };
 
-export default VaultFilterBar;
+export { VaultFilterBar };

@@ -190,4 +190,4 @@ const AccountDetailPanel = ({ account, onClose }: AccountDetailPanelProps) => {
   );
 };
 
-export default AccountDetailPanel;
+export { AccountDetailPanel };

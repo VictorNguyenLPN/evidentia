@@ -1,7 +1,7 @@
 'use client';
 
 import { WorkspaceApiKeyGuard } from '@/business/client/BusinessSettingPages/WorkspaceApiKeyGuard';
-import Page from '@/features/Settings/apikey';
+import { Page } from '@/features/Settings/apikey';
 
 const WorkspaceApiKeySetting = () => (
   <WorkspaceApiKeyGuard>

@@ -11,7 +11,7 @@ import { AsyncError } from '@/components/AsyncError';
 import { ArticleSkeleton } from '@/components/Skeleton';
 import { useIsMobile } from '@/hooks/useIsMobile';
 
-import ShareDataProvider, { useShareData } from './ShareDataProvider';
+import { ShareDataProvider, useShareData } from './ShareDataProvider';
 import { loadShareTabRenderer, ShareTab, type ShareTabRenderer } from './tabRegistry';
 
 type ShareTabRendererState =
@@ -138,5 +138,3 @@ export const openShareModal = ({
     title: t('shareModal.title', { ns: 'chat' }),
     width: 'min(90vw, 1024px)',
   });
-
-export default openShareModal;

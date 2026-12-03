@@ -5,7 +5,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ProxyForm from './ProxyForm';
+import { ProxyForm } from './ProxyForm';
 
 const setProxySettingsMock = vi.hoisted(() => vi.fn());
 const testProxyConfigMock = vi.hoisted(() => vi.fn());
@@ -39,7 +39,7 @@ vi.mock('@/store/electron', () => ({
 }));
 
 vi.mock('./SaveBar', () => ({
-  default: ({
+  SaveBar: ({
     error,
     isDirty,
     isSaving,

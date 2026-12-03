@@ -28,7 +28,7 @@ import { SegmentBar } from '@/features/Eval/SegmentBar';
 import { createTestCaseCreateModal } from '@/features/Eval/TestCaseCreateModal';
 import { createTestCaseEditModal } from '@/features/Eval/TestCaseEditModal';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { agentEvalService } from '@/services/agentEval';
 import { runSelectors, testCaseSelectors, useEvalStore } from '@/store/eval';
 

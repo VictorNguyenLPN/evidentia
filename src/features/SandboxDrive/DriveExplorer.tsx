@@ -466,4 +466,4 @@ const DriveExplorer = memo<DriveExplorerProps>(({ drive, isWorkspace, toolbarExt
 
 DriveExplorer.displayName = 'DriveExplorer';
 
-export default DriveExplorer;
+export { DriveExplorer };

@@ -15,7 +15,7 @@ import { isModifierClick } from '@/utils/navigation';
 import { SettingsGroupKey, useCategory } from '../../hooks/useCategory';
 import { useExpandedSettingsGroups } from '../../hooks/useExpandedSettingsGroups';
 import { usePersonalSettingsSearchScope } from '../../hooks/useSettingsSearchScope';
-import MemorySubNav from '../../memory/MemorySubNav';
+import { MemorySubNav } from '../../memory/MemorySubNav';
 
 const Body = memo(() => {
   const sectionTriggerStyle = useSectionTriggerStyle();
@@ -95,4 +95,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

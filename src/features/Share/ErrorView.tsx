@@ -80,4 +80,4 @@ const ShareErrorView = memo<ShareErrorViewProps>(({ error, notFound }) => {
 
 ShareErrorView.displayName = 'ShareErrorView';
 
-export default ShareErrorView;
+export { ShareErrorView };

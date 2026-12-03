@@ -18,4 +18,4 @@ const HighlighterPreview = ({ theme }: { theme?: HighlighterProps['theme'] }) =>
   );
 };
 
-export default HighlighterPreview;
+export { HighlighterPreview };

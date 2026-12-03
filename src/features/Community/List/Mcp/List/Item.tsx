@@ -25,7 +25,7 @@ import { OfficialIcon } from '@/components/OfficialIcon';
 import { PublishedTime } from '@/components/PublishedTime';
 import { Scores } from '@/features/MCP/Scores';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { discoverService } from '@/services/discover';
 import { densityTokens } from '@/styles/density.stylex';
 import { type DiscoverMcpItem } from '@/types/discover';

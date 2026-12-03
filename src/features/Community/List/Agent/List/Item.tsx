@@ -10,7 +10,7 @@ import urlJoin from 'url-join';
 import { Avatar } from '@/components/Avatar';
 import { PublishedTime } from '@/components/PublishedTime';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useQuery } from '@/hooks/useQuery';
 import { resolveCommunityProfileLink } from '@/routes/(main)/community/(detail)/utils/profileLink';
 import { discoverService } from '@/services/discover';

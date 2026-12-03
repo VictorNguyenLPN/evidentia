@@ -16,7 +16,7 @@ import { formatSize } from '@/utils/format';
 
 import { STORAGE_CATEGORIES } from './analysis';
 import { CATEGORY_COLORS } from './categoryMeta';
-import CategorySection from './CategorySection';
+import { CategorySection } from './CategorySection';
 import { confirmStorageDelete } from './confirmDelete';
 import { useCleanupSelection } from './useCleanupSelection';
 import { useStorageAnalysis } from './useStorageAnalysis';
@@ -238,4 +238,4 @@ const StorageCleanup = memo<StorageCleanupProps>(({ drive, onBack }) => {
 
 StorageCleanup.displayName = 'StorageCleanup';
 
-export default StorageCleanup;
+export { StorageCleanup };

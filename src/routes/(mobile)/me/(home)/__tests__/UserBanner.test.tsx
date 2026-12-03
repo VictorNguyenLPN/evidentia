@@ -14,15 +14,15 @@ vi.mock('react-router', () => ({
 }));
 
 vi.mock('@/features/User/UserInfo', () => ({
-  default: vi.fn(() => <div>Mocked UserInfo</div>),
+  UserInfo: vi.fn(() => <div>Mocked UserInfo</div>),
 }));
 
 vi.mock('@/features/User/DataStatistics', () => ({
-  default: vi.fn(() => <div>Mocked DataStatistics</div>),
+  DataStatistics: vi.fn(() => <div>Mocked DataStatistics</div>),
 }));
 
 vi.mock('@/features/User/UserLoginOrSignup/Community', () => ({
-  default: vi.fn(() => <div>Mocked UserLoginOrSignup</div>),
+  UserLoginOrSignup: vi.fn(() => <div>Mocked UserLoginOrSignup</div>),
 }));
 
 vi.mock('@/const/version', () => ({

@@ -10,7 +10,7 @@ import { aiModelSelectors, aiProviderSelectors, useAiInfraStore } from '@/store/
 
 import { KeyVaultsConfigKey, LLMProviderApiTokenKey, LLMProviderBaseUrlKey } from '../../constants';
 import { type ProviderItem } from '../../types';
-import ProviderDetail from '../default';
+import { ProviderDetail } from '../default';
 
 const providerKey = ModelProvider.Azure;
 
@@ -69,4 +69,4 @@ const Page = () => {
   return <ProviderDetail {...card} />;
 };
 
-export default Page;
+export { Page };

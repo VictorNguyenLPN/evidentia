@@ -6,9 +6,9 @@ import { Outlet, useParams } from 'react-router';
 
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
-import DesktopLayoutContainer from './_layout/Desktop/Container';
-import ProviderDetailPageComponent from './detail';
-import ProviderMenu from './ProviderMenu';
+import { Container as DesktopLayoutContainer } from './_layout/Desktop/Container';
+import { ProviderDetailPage as ProviderDetailPageComponent } from './detail';
+import { ProviderMenu } from './ProviderMenu';
 
 // Layout component that wraps provider pages with navigation
 export const ProviderLayout = memo(() => {
@@ -55,4 +55,4 @@ export const ProviderDetailPage = memo(() => {
 
 ProviderDetailPage.displayName = 'ProviderDetailPage';
 
-export { default } from './(list)';
+export { Page } from './(list)';

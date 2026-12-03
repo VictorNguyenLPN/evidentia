@@ -108,7 +108,7 @@ vi.mock('@/features/Favorites', () => ({
   useFavoriteMenuItem: () => null,
 }));
 vi.mock('@/features/VisibilityConfirmContent', () => ({
-  default: () => <div />,
+  VisibilityConfirmContent: () => <div />,
 }));
 
 vi.mock('@/store/user', () => ({

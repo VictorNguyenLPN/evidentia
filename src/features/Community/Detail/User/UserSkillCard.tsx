@@ -11,7 +11,7 @@ import urlJoin from 'url-join';
 
 import { PublishedTime } from '@/components/PublishedTime';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { discoverService } from '@/services/discover';
 import { densityTokens } from '@/styles/density.stylex';
 import { type DiscoverSkillItem } from '@/types/discover';

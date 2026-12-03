@@ -1,6 +1,6 @@
 'use client';
 
-import ConversationSetting from '@/features/Settings/conversation';
+import { Page as ConversationSetting } from '@/features/Settings/conversation';
 
 /**
  * Personal conversation preferences mirrored under

@@ -19,7 +19,7 @@ import { useAuthorInfo } from '@/business/client/hooks/useAuthorInfo';
 import { useDocumentTransferMenuItem } from '@/business/client/hooks/useDocumentTransferMenuItem';
 import { useFavoriteMenuItem } from '@/features/Favorites';
 import { useResourcePermission } from '@/features/ResourcePermission/useResourcePermission';
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import { useDocumentStore } from '@/store/document';

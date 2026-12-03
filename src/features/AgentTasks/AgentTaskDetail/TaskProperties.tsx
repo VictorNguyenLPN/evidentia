@@ -5,8 +5,8 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import TaskLabelChips from '@/features/TaskLabels/TaskLabelChips';
-import TaskLabelPicker from '@/features/TaskLabels/TaskLabelPicker';
+import { TaskLabelChips } from '@/features/TaskLabels/TaskLabelChips';
+import { TaskLabelPicker } from '@/features/TaskLabels/TaskLabelPicker';
 import { useTaskStore } from '@/store/task';
 import { taskDetailSelectors } from '@/store/task/selectors';
 import { useUserStore } from '@/store/user';

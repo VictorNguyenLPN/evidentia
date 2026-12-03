@@ -1,7 +1,7 @@
 import { DEFAULT_MODEL_PROVIDER_LIST } from 'model-bank/modelProviders';
 
-import CustomProviderDetail from './CustomProviderDetail';
-import ProviderDetail from './index';
+import { CustomProviderDetail } from './CustomProviderDetail';
+import { ProviderDetail } from './index';
 
 const ProviderDetialPage = (props: { id?: string | null }) => {
   const { id } = props;
@@ -16,4 +16,4 @@ const ProviderDetialPage = (props: { id?: string | null }) => {
   return null;
 };
 
-export default ProviderDetialPage;
+export { ProviderDetialPage };

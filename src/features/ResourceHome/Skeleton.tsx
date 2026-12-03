@@ -11,7 +11,7 @@ import {
 import { ListViewSkeleton } from '@/features/ResourceManager/components/Explorer/ListView/Skeleton';
 import { MasonryViewSkeleton } from '@/features/ResourceManager/components/Explorer/MasonryView/Skeleton';
 import { useMasonryColumnCount } from '@/features/ResourceManager/components/Explorer/useMasonryColumnCount';
-import WorkGallerySkeleton from '@/features/WorkGallery/Skeleton';
+import { WorkGallerySkeleton } from '@/features/WorkGallery/Skeleton';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { useDensityTokens } from '@/styles/density';
 

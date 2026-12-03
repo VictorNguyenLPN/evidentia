@@ -145,4 +145,4 @@ const AdvancedActions = () => {
   );
 };
 
-export default AdvancedActions;
+export { AdvancedActions };

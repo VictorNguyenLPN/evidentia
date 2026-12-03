@@ -53,7 +53,7 @@ vi.mock('./hooks', () => ({
 
 vi.mock('./useOpenWork', () => ({ useOpenWork: () => vi.fn() }));
 
-const { default: WorkGallery } = await import('./index');
+const { WorkGallery } = await import('./index');
 
 describe('WorkGallery page chrome', () => {
   beforeEach(() => {

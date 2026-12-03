@@ -63,4 +63,4 @@ const EnvironmentSelect = memo<EnvironmentSelectProps>(
 
 EnvironmentSelect.displayName = 'EnvironmentSelect';
 
-export default EnvironmentSelect;
+export { EnvironmentSelect };

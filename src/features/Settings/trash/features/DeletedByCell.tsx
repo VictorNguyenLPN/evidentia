@@ -44,4 +44,4 @@ const DeletedByCell = ({ userId }: DeletedByCellProps) => {
   );
 };
 
-export default DeletedByCell;
+export { DeletedByCell };

@@ -7,9 +7,9 @@ import { useTranslation } from 'react-i18next';
 import { MaxTokenSlider } from '@/components/MaxTokenSlider';
 import { type ChatModelCard } from '@/types/llm';
 
-import ExtendParamsSelect from './ExtendParamsSelect';
-import ReasoningEffortSettingsField from './ReasoningEffortSettingsField';
-import TTSVoiceSelect from './TTSVoiceSelect';
+import { ExtendParamsSelect } from './ExtendParamsSelect';
+import { ReasoningEffortSettingsField } from './ReasoningEffortSettingsField';
+import { TTSVoiceSelect } from './TTSVoiceSelect';
 import { CUSTOM_MODEL_TYPES, hasDuplicateModelId } from './utils';
 
 interface ModelConfigFormProps {
@@ -213,4 +213,4 @@ const ModelConfigForm = memo<ModelConfigFormProps>(
     );
   },
 );
-export default ModelConfigForm;
+export { ModelConfigForm };

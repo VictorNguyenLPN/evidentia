@@ -16,7 +16,7 @@ import { selectors as profileSelectors, useProfileStore } from '@/features/Agent
 import { useClickToFocusEditor } from '@/features/AgentProfile/useClickToFocusEditor';
 import { ItemDetailDock } from '@/features/ProfileEditor/ItemDetailPanel';
 import { ResourceConfigAccessGate } from '@/features/ResourcePermission/ResourceConfigAccessGate';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';

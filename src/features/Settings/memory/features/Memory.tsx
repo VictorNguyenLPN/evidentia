@@ -102,4 +102,4 @@ const MemorySetting = memo(() => {
   );
 });
 
-export default MemorySetting;
+export { MemorySetting };

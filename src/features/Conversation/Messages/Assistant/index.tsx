@@ -11,7 +11,7 @@ import { MESSAGE_ACTION_BAR_PORTAL_ATTRIBUTES } from '@/const/messageActionPorta
 import { ChatItem } from '@/features/Conversation/ChatItem';
 import { selectionStyles } from '@/features/Conversation/MessageForward/selectionStyles';
 import { useMessageCommentCount } from '@/features/TopicComment/hooks';
-import MessageCommentBadge from '@/features/TopicComment/MessageCommentBadge';
+import { MessageCommentBadge } from '@/features/TopicComment/MessageCommentBadge';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { sx } from '@/styles/sx';

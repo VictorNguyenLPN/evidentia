@@ -18,7 +18,7 @@ import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { useUserStore } from '@/store/user';
 import { authSelectors, labPreferSelectors } from '@/store/user/selectors';
 
-import WideScreenContainer from '../../WideScreenContainer';
+import { WideScreenContainer } from '../../WideScreenContainer';
 import { ConversationListSkeleton as SkeletonList } from '../components/SkeletonList';
 import { MessageItem } from '../Messages';
 import type { WorkflowExpandLevelDefault } from '../Messages/AssistantGroup/components/WorkflowCollapse';

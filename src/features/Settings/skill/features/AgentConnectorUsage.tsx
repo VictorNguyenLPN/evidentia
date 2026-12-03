@@ -64,4 +64,4 @@ const AgentConnectorUsage = memo<{
 
 AgentConnectorUsage.displayName = 'AgentConnectorUsage';
 
-export default AgentConnectorUsage;
+export { AgentConnectorUsage };

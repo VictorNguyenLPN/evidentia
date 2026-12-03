@@ -56,4 +56,4 @@ const WideScreenContainer = memo<WideScreenContainerProps>(
   isEqual,
 );
 
-export default WideScreenContainer;
+export { WideScreenContainer };

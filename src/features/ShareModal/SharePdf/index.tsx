@@ -8,10 +8,10 @@ import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { densityVars } from '@/styles/densityVars';
 
-import ExportLayout from '../components/ExportLayout';
-import TextOptions from '../ShareText/TextOptions';
+import { ExportLayout } from '../components/ExportLayout';
+import { TextOptions } from '../ShareText/TextOptions';
 import { type FieldType } from '../ShareText/types';
-import PdfPreview from './PdfPreview';
+import { PdfPreview } from './PdfPreview';
 import { useSharePdfExport } from './useSharePdfExport';
 
 const DEFAULT_FIELD_VALUE: FieldType = {
@@ -145,4 +145,4 @@ const SharePdf = memo<{ message?: UIChatMessage }>(({ message }) => {
   );
 });
 
-export default SharePdf;
+export { SharePdf };

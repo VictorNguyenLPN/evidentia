@@ -1,4 +1,4 @@
-export { default as WorkspaceAdminOnly } from './AdminOnly';
-export { default as WorkspaceSettingsContainer } from './Container';
-export { WorkspaceSettingsContentLayout, default as WorkspaceSettingsLayout } from './Layout';
-export { default as WorkspaceSettingsSideBar } from './SideBar';
+export { AdminOnly as WorkspaceAdminOnly } from './AdminOnly';
+export { WorkspaceSettingsContainer } from './Container';
+export { WorkspaceSettingsContentLayout, WorkspaceSettingsLayout } from './Layout';
+export { SideBar as WorkspaceSettingsSideBar } from './SideBar';

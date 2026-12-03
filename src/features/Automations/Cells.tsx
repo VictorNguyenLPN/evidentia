@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { ConnectorBrandIcon } from '@/features/Connectors/ConnectorBrandIcon';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 import { ChannelTarget, channelTargetOf } from './ChannelTarget';
 import { summarizeArguments } from './formatArguments';

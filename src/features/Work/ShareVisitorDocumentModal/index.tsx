@@ -2,7 +2,7 @@
 
 import { createModal } from '@lobehub/ui';
 
-import ShareVisitorDocumentContent, { type ShareVisitorDocumentContentProps } from './Content';
+import { ShareVisitorDocumentContent, type ShareVisitorDocumentContentProps } from './Content';
 
 export const createShareVisitorDocumentModal = (
   params: ShareVisitorDocumentContentProps & { title: string },

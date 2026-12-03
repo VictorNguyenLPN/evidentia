@@ -133,7 +133,7 @@ vi.mock('@/features/AgentBreadcrumb/useAgentRoutePath', () => ({
   useAgentRoutePath: () => () => '/',
 }));
 vi.mock('@/features/WideScreenContainer', () => ({
-  default: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  WideScreenContainer: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }));
 vi.mock('./GoalChat', () => ({
   GoalChat: ({

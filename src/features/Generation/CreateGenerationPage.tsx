@@ -9,8 +9,8 @@ import { useMatch } from 'react-router';
 
 import { DragUploadZone } from '@/components/DragUploadZone';
 import { NavHeader } from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
-import WideScreenButton from '@/features/WideScreenContainer/WideScreenButton';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
+import { WideScreenButton } from '@/features/WideScreenContainer/WideScreenButton';
 import { useQueryState } from '@/hooks/useQueryParam';
 
 // The drop zone is a sibling of NavHeader inside a column flex container.

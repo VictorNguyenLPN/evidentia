@@ -3,7 +3,7 @@
 import { Settings } from 'lucide-react';
 import type { RouteObject } from 'react-router';
 
-import WorkspaceProviderRedirect from '@/features/WorkspaceSetting/ProviderRedirect';
+import { WorkspaceProviderRedirect } from '@/features/WorkspaceSetting/ProviderRedirect';
 import { createWorkspaceSettingsRouteMeta } from '@/features/WorkspaceSetting/routeMeta';
 import { legacySettingsMarketplaceRedirects } from '@/spa/router/marketplaceRoutes';
 import { routeMeta } from '@/spa/router/routeMeta';

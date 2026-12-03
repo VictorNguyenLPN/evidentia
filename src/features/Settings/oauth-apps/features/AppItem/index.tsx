@@ -13,7 +13,7 @@ import { densityTokens } from '@/styles/density.stylex';
 import { type OAuthAppItem } from '@/types/oauthApp';
 
 import { appTypeLabelKey } from '../../appList';
-import AppLogo from '../AppLogo';
+import { AppLogo } from '../AppLogo';
 import { confirmDisableOAuthApp } from '../confirmDisable';
 
 const styles = stylex.create({
@@ -134,4 +134,4 @@ const AppItem = memo<AppItemProps>(({ app, canEdit, onOpen }) => {
 
 AppItem.displayName = 'AppItem';
 
-export default AppItem;
+export { AppItem };

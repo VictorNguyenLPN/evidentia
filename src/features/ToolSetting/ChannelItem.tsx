@@ -94,4 +94,4 @@ const ChannelItem = memo<ChannelItemProps>(({ id, enabled, locked, rank, onToggl
   );
 });
 
-export default ChannelItem;
+export { ChannelItem };

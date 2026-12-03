@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
 
-import Item from './Item';
+import { Item } from './Item';
 import {
   groupDockTasks,
   hasCancellableTask,
@@ -274,4 +274,4 @@ const TaskDock = memo(() => {
 
 TaskDock.displayName = 'TaskDock';
 
-export default TaskDock;
+export { TaskDock };

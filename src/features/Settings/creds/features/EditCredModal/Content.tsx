@@ -5,8 +5,8 @@ import { useModalContext } from '@lobehub/ui';
 import { type FC } from 'react';
 
 import { type CredsApi } from '../useCredsApi';
-import EditKVForm from './EditKVForm';
-import EditMetaForm from './EditMetaForm';
+import { EditKVForm } from './EditKVForm';
+import { EditMetaForm } from './EditMetaForm';
 
 export interface EditCredModalContentProps {
   cred: UserCredSummary;
@@ -44,4 +44,4 @@ const EditCredModalContent: FC<EditCredModalContentProps> = ({
   );
 };
 
-export default EditCredModalContent;
+export { EditCredModalContent };

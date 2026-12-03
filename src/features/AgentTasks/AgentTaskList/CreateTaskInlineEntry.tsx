@@ -30,8 +30,8 @@ import {
   pickAndInsertAttachments,
 } from '@/features/EditorCanvas/editorAttachments';
 import { pickedLabelIds, resolveTaskLabelRefs } from '@/features/TaskLabels/labelPickerModel';
-import TaskLabelChips from '@/features/TaskLabels/TaskLabelChips';
-import TaskLabelPicker from '@/features/TaskLabels/TaskLabelPicker';
+import { TaskLabelChips } from '@/features/TaskLabels/TaskLabelChips';
+import { TaskLabelPicker } from '@/features/TaskLabels/TaskLabelPicker';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import { taskService } from '@/services/task';

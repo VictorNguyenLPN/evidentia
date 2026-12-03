@@ -46,4 +46,4 @@ const CleanupEntryButton = memo<Pick<ButtonProps, 'size' | 'type'>>(
 
 CleanupEntryButton.displayName = 'SandboxDriveCleanupEntryButton';
 
-export default CleanupEntryButton;
+export { CleanupEntryButton };

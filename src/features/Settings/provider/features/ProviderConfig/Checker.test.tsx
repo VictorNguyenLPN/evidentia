@@ -2,7 +2,7 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import Checker from './Checker';
+import { Checker } from './Checker';
 
 const fetchPresetTaskResult = vi.fn();
 const checkProviderConnectivity = vi.fn();

@@ -10,11 +10,11 @@ vi.mock('@/features/NavHeader', () => ({
 }));
 
 vi.mock('@/features/WideScreenContainer', () => ({
-  default: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+  WideScreenContainer: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
 }));
 
 vi.mock('@/features/WideScreenContainer/WideScreenButton', () => ({
-  default: () => <button type="button">wide</button>,
+  WideScreenButton: () => <button type="button">wide</button>,
 }));
 
 vi.mock('@/hooks/useQueryParam', () => ({

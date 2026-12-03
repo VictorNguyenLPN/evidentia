@@ -321,4 +321,4 @@ const ViewCredModalContent: FC<ViewCredModalContentProps> = ({
   );
 };
 
-export default ViewCredModalContent;
+export { ViewCredModalContent };

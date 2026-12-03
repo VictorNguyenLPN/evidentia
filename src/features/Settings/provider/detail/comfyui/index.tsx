@@ -12,7 +12,7 @@ import { type GlobalLLMProviderKey } from '@/types/user/settings';
 
 import { KeyVaultsConfigKey } from '../../constants';
 import { type ProviderItem } from '../../types';
-import ProviderDetail from '../default';
+import { ProviderDetail } from '../default';
 
 const providerKey: GlobalLLMProviderKey = 'comfyui';
 
@@ -135,4 +135,4 @@ const Page = () => {
   return <ProviderDetail {...card} />;
 };
 
-export default Page;
+export { Page };

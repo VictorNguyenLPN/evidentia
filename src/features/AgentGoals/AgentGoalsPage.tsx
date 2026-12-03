@@ -21,7 +21,7 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { GoalListRowsSkeleton, GoalSkeleton } from '@/components/Skeleton/Goal';
 import { AgentGoalsAndTasksTabs } from '@/features/AgentTasks/AgentGoalsAndTasksTabs';
 import { NavHeader } from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useCacheScope } from '@/libs/swr/useCacheScope';
 import type { GoalListFilter } from '@/store/goal';

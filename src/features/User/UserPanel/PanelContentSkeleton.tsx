@@ -81,4 +81,4 @@ const PanelContentSkeleton = memo(() => {
 
 PanelContentSkeleton.displayName = 'PanelContentSkeleton';
 
-export default PanelContentSkeleton;
+export { PanelContentSkeleton };

@@ -14,7 +14,7 @@ import { densityTokens } from '@/styles/density.stylex';
 
 import { getIntegrationEndpoints, resolveIssuer } from '../../integrationEndpoints';
 import { integrationPromptKey, integrationPromptValues } from '../../integrationPrompt';
-import SectionCard from './SectionCard';
+import { SectionCard } from './SectionCard';
 
 const styles = stylex.create({
   prompt: {
@@ -102,4 +102,4 @@ const IntegrationCard: FC<IntegrationCardProps> = ({ applicationType, clientId, 
   );
 };
 
-export default IntegrationCard;
+export { IntegrationCard };

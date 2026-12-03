@@ -33,7 +33,7 @@ vi.mock('@/features/AgentProfileTabs', () => ({
   AgentProfileTabs: () => null,
 }));
 vi.mock('@/features/WideScreenContainer', () => ({
-  default: ({ children }: { children: React.ReactNode }) => children,
+  WideScreenContainer: ({ children }: { children: React.ReactNode }) => children,
 }));
 
 const ui = vi.hoisted(() => ({

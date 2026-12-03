@@ -162,7 +162,7 @@ vi.mock('@/store/user/selectors', () => ({
 }));
 vi.mock('@/hooks/useTopicOnlyMine', () => ({ useTopicOnlyMine: () => onlyMineMock.value }));
 vi.mock('@/features/TopicCreatorAvatar', () => ({
-  default: ({ corner, userId }: { corner?: ReactNode; userId?: string }) => (
+  TopicCreatorAvatar: ({ corner, userId }: { corner?: ReactNode; userId?: string }) => (
     <div data-testid="creator-avatar" data-user-id={userId}>
       {corner}
     </div>

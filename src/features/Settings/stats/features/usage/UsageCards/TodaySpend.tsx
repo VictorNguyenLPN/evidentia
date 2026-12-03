@@ -54,4 +54,4 @@ const TodaySpend = memo<UsageChartProps>(({ data, isLoading }) => {
   );
 });
 
-export default TodaySpend;
+export { TodaySpend };

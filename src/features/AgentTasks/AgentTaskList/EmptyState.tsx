@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { TaskTemplateCard } from '@/features/RecommendTaskTemplates/TaskTemplateCard';
 import { TaskTemplateCardSkeleton } from '@/features/RecommendTaskTemplates/TaskTemplateCardSkeleton';
 import { useDailyBriefRecommendationsUI } from '@/features/RecommendTaskTemplates/useDailyBriefRecommendationsUI';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { densityVars } from '@/styles/densityVars';
 
 import { CreateTaskInlineEntry } from './CreateTaskInlineEntry';

@@ -6,7 +6,7 @@ import isEqual from 'fast-deep-equal';
 import { BotIcon, Columns2, Layers } from 'lucide-react';
 import { memo, useState } from 'react';
 
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 
 import { dataSelectors, useConversationStore } from '../../store';
 import { CouncilList } from './components/CouncilList';

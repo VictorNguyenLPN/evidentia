@@ -9,7 +9,7 @@ import {
   getPullRequestState,
   PR_STATE_VISUAL,
 } from '@/features/AgentSidebar/Topic/List/Item/metaCardData';
-import TopicPullRequestProbes from '@/features/TopicPullRequests/TopicPullRequestProbes';
+import { TopicPullRequestProbes } from '@/features/TopicPullRequests/TopicPullRequestProbes';
 import { useTopicPullRequests } from '@/features/TopicPullRequests/useTopicPullRequests';
 import { openTrustedExternalUrl } from '@/utils/openTrustedExternalUrl';
 

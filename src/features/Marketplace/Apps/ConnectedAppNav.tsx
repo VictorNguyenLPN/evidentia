@@ -1,5 +1,5 @@
 import { NavItem } from '@/features/NavPanel/components/NavItem';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 import { AppIcon } from './AppIcon';
 import { getAppHome, hasAppConnection } from './catalog';

@@ -1,7 +1,7 @@
 import { getAgentProfileTab } from '@/features/AgentProfileTabs/tabOptions';
 import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
 import { isShareVisitorRoute } from '@/features/ShareVisitorTopics/latestVisitorTopic';
-import ShareVisitorSidebarNav from '@/features/ShareVisitorTopics/SidebarNav';
+import { ShareVisitorSidebarNav } from '@/features/ShareVisitorTopics/SidebarNav';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { isMobileSurface } from '@/utils/mobileSurface';
 

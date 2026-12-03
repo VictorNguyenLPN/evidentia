@@ -196,4 +196,4 @@ const UsageTable = memo<UsageChartProps>(({ dateStrings }) => {
   );
 });
 
-export default UsageTable;
+export { UsageTable };

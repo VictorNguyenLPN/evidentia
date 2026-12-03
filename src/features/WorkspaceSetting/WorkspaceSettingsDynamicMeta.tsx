@@ -26,4 +26,4 @@ const WorkspaceSettingsDynamicMeta = ({ onResolve, tab }: WorkspaceSettingsDynam
   return null;
 };
 
-export default WorkspaceSettingsDynamicMeta;
+export { WorkspaceSettingsDynamicMeta };

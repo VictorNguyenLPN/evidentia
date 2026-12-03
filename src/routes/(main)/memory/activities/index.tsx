@@ -15,8 +15,8 @@ import { SCROLL_PARENT_ID } from '@/features/Memory/TimeLineView/useScrollParent
 import { ViewModeSwitcher } from '@/features/Memory/ViewModeSwitcher';
 import { type ViewMode } from '@/features/Memory/ViewModeSwitcher';
 import { NavHeader } from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
-import WideScreenButton from '@/features/WideScreenContainer/WideScreenButton';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
+import { WideScreenButton } from '@/features/WideScreenContainer/WideScreenButton';
 import { useQueryState } from '@/hooks/useQueryParam';
 import { useUserMemoryStore } from '@/store/userMemory';
 

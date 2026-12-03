@@ -59,4 +59,4 @@ const ThemeButton: FC<{ placement?: DropdownMenuProps['placement']; size?: numbe
   );
 };
 
-export default ThemeButton;
+export { ThemeButton };

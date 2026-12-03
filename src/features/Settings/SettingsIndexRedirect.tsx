@@ -25,4 +25,4 @@ const SettingsIndexRedirect = memo(() => {
 
 SettingsIndexRedirect.displayName = 'SettingsIndexRedirect';
 
-export default SettingsIndexRedirect;
+export { SettingsIndexRedirect };

@@ -105,4 +105,4 @@ const TopicCreatorAvatar = memo<TopicCreatorAvatarProps>(
 
 TopicCreatorAvatar.displayName = 'TopicCreatorAvatar';
 
-export default TopicCreatorAvatar;
+export { TopicCreatorAvatar };

@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import { ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 const styles = stylex.create({
   heading: {

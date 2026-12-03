@@ -11,7 +11,7 @@ import { formatShortenNumber } from '@/utils/format';
 import { lastMonth } from '@/utils/time';
 
 import { HeatmapType } from '../../types';
-import TotalCard from './ShareButton/TotalCard';
+import { TotalCard } from './ShareButton/TotalCard';
 
 /**
  * Cumulative token count. Derived from the daily token-heatmap series (same replica
@@ -75,4 +75,4 @@ const TotalTokens = memo<{ inShare?: boolean }>(({ inShare }) => {
   );
 });
 
-export default TotalTokens;
+export { TotalTokens };

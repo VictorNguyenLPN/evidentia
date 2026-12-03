@@ -12,7 +12,7 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { saveToast } from '@/store/utils/saveToast';
 
-import ProfileRow from './ProfileRow';
+import { ProfileRow } from './ProfileRow';
 
 const InterestsRow = () => {
   const { t } = useTranslation('auth');
@@ -161,4 +161,4 @@ const InterestsRow = () => {
   );
 };
 
-export default InterestsRow;
+export { InterestsRow };

@@ -1,6 +1,6 @@
 'use client';
 
-import AppearanceSetting from '@/features/Settings/appearance';
+import { Page as AppearanceSetting } from '@/features/Settings/appearance';
 
 /**
  * Account appearance preferences mirrored under

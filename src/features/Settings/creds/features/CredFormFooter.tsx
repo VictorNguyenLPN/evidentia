@@ -30,4 +30,4 @@ const CredFormFooter: FC<{ children: ReactNode }> = ({ children }) => (
   <div {...stylex.props(styles.footer)}>{children}</div>
 );
 
-export default CredFormFooter;
+export { CredFormFooter };

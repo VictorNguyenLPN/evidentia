@@ -80,7 +80,7 @@ vi.mock('@/features/Favorites', () => ({
   useFavoriteMenuItem: favoriteMenuItemMock,
 }));
 vi.mock('@/features/VisibilityConfirmContent', () => ({
-  default: () => null,
+  VisibilityConfirmContent: () => null,
 }));
 
 vi.mock('@/features/ResourcePermission/useResourcePermission', () => ({

@@ -3,10 +3,10 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import DataStatistics from '@/features/User/DataStatistics';
-import UserInfo from '@/features/User/UserInfo';
-import UserLoginOrSignup from '@/features/User/UserLoginOrSignup/Community';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { DataStatistics } from '@/features/User/DataStatistics';
+import { UserInfo } from '@/features/User/UserInfo';
+import { UserLoginOrSignup } from '@/features/User/UserLoginOrSignup/Community';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
 

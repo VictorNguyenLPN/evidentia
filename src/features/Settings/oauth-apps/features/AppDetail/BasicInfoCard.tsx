@@ -10,7 +10,7 @@ import { type OAuthAppItem, type UpdateOAuthAppParams } from '@/types/oauthApp';
 
 import { useLogoUpload } from '../../useLogoUpload';
 import { AppLogoPlaceholder } from '../AppLogo';
-import SectionCard from './SectionCard';
+import { SectionCard } from './SectionCard';
 
 const LOGO_SIZE = 64;
 
@@ -151,4 +151,4 @@ const BasicInfoCard: FC<BasicInfoCardProps> = ({ canEdit, detail, onSubmit }) =>
   );
 };
 
-export default BasicInfoCard;
+export { BasicInfoCard };

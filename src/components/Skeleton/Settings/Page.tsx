@@ -2,9 +2,9 @@
 
 import { useLocation } from 'react-router';
 
-import SettingContainer from '@/features/Setting/SettingContainer';
+import { SettingContainer } from '@/features/Setting/SettingContainer';
 import { OWN_FRAME_TABS } from '@/features/Settings/features/ownFrameTabs';
-import SettingsPageActions from '@/features/Settings/features/SettingsPageActions';
+import { SettingsPageActions } from '@/features/Settings/features/SettingsPageActions';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { isMobileSurface } from '@/utils/mobileSurface';
 

@@ -40,4 +40,4 @@ const ShareVisitorsLanding = () => {
   );
 };
 
-export default ShareVisitorsLanding;
+export { ShareVisitorsLanding };

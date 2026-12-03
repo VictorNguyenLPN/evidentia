@@ -115,14 +115,14 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
 
 vi.mock('@/features/SkillsList', async () => {
   const { filterSkillItems } = await import('@/features/SkillsList/filterSkillItems');
-  const { default: SkillsSearchBar } = await import('@/features/SkillsList/SkillsSearchBar');
-  const { default: ActualSkillsList } = await import('@/features/SkillsList/SkillsList');
+  const { SkillsSearchBar } = await import('@/features/SkillsList/SkillsSearchBar');
+  const { SkillsList: ActualSkillsList } = await import('@/features/SkillsList/SkillsList');
   const SkillsList = (props: ComponentProps<typeof ActualSkillsList>) => (
     <div data-testid="skills-list">
       <ActualSkillsList {...props} />
     </div>
   );
-  const { default: ActualSkillSection } = await import('@/features/SkillsList/SkillSection');
+  const { SkillSection: ActualSkillSection } = await import('@/features/SkillsList/SkillSection');
   const SkillSection = (props: ComponentProps<typeof ActualSkillSection>) => (
     <div
       data-testid={

@@ -30,4 +30,4 @@ const TopicEmpty = memo<TopicEmptyProps>(({ search, ...rest }) => {
 
 TopicEmpty.displayName = 'TopicEmpty';
 
-export default TopicEmpty;
+export { TopicEmpty };

@@ -7,7 +7,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { RowAddAction, RowMoreMenu } from '@/features/Settings/skill/features/RowActions';
-import SkillListRow from '@/features/Settings/skill/features/SkillListRow';
+import { SkillListRow } from '@/features/Settings/skill/features/SkillListRow';
 import { usePermission } from '@/hooks/usePermission';
 
 import { useSkillConnect } from './useSkillConnect';
@@ -99,4 +99,4 @@ const Item = memo<ItemProps>(
 
 Item.displayName = 'LobeHubListItem';
 
-export default Item;
+export { Item };

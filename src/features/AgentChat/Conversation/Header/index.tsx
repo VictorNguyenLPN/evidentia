@@ -9,7 +9,7 @@ import { AgentMigrationBadge, useAgentTransferJob } from '@/features/AgentTransf
 import { useAgentContext } from '@/features/Conversation/useAgentContext';
 import { NavHeader } from '@/features/NavHeader';
 import { OpenInAppButton } from '@/features/OpenInAppButton';
-import TopicCommentButton from '@/features/TopicComment/TopicCommentButton';
+import { TopicCommentButton } from '@/features/TopicComment/TopicCommentButton';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';

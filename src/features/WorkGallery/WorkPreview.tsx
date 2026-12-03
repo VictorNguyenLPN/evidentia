@@ -8,7 +8,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getCollectionCoverUrl, getWorkTypeDescriptor } from '@/features/Work/descriptors';
-import LinearIcon from '@/features/Work/icons/LinearIcon';
+import { Icon as LinearIcon } from '@/features/Work/icons/LinearIcon';
 
 const styles = createStaticStyles(({ css }) => ({
   cover: css`
@@ -269,4 +269,4 @@ const WorkPreview = memo<WorkPreviewProps>(({ item, title }) => {
 
 WorkPreview.displayName = 'WorkPreview';
 
-export default WorkPreview;
+export { WorkPreview };

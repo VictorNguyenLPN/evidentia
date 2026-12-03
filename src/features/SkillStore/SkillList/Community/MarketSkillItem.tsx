@@ -27,7 +27,9 @@ import { downloadFile } from '@/utils/client/downloadFile';
 
 import { itemStyles } from '../style';
 
-const MarketSkillDetail = lazy(() => import('../MarketSkills/MarketSkillDetail'));
+const MarketSkillDetail = lazy(() =>
+  import('../MarketSkills/MarketSkillDetail').then((m) => ({ default: m.MarketSkillDetail })),
+);
 
 const styles = createStaticStyles(({ css }) => ({
   title: css`
@@ -201,4 +203,4 @@ const MarketSkillItem = memo<DiscoverSkillItem>(({ name, icon, description, iden
 
 MarketSkillItem.displayName = 'MarketSkillItem';
 
-export default MarketSkillItem;
+export { MarketSkillItem };

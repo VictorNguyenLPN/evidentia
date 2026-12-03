@@ -40,9 +40,9 @@ import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types'
 import { densityTokens } from '@/styles/density.stylex';
 import { type LobeToolType } from '@/types/tool/tool';
 
-import AgentConnectorItem from './AgentConnectorItem';
-import AgentSkillItem from './AgentSkillItem';
-import ComposioSkillItem from './ComposioSkillItem';
+import { AgentConnectorItem } from './AgentConnectorItem';
+import { AgentSkillItem } from './AgentSkillItem';
+import { ComposioSkillItem } from './ComposioSkillItem';
 import { AccountsNeedReauth, countAccountsNeedingReauth } from './ConnectorRowFeedback';
 import {
   buildIntegrationItems,
@@ -55,9 +55,9 @@ import {
   matchesIntegrationKeyword,
   partitionByInstalled,
 } from './connectorSections';
-import LobehubSkillItem from './LobehubSkillItem';
-import McpSkillItem from './McpSkillItem';
-import PageSectionHeading from './PageSectionHeading';
+import { LobehubSkillItem } from './LobehubSkillItem';
+import { McpSkillItem } from './McpSkillItem';
+import { PageSectionHeading } from './PageSectionHeading';
 import { privateTabState } from './privateTabState';
 import type { ToolDetailType } from './SkillDetail';
 import { useSkillListVariant } from './SkillListRow';
@@ -741,4 +741,4 @@ const SkillList = memo<SkillListProps>(
 
 SkillList.displayName = 'SkillList';
 
-export default SkillList;
+export { SkillList };

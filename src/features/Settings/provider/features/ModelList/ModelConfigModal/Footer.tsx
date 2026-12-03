@@ -69,4 +69,4 @@ const ModelConfigFooter = memo<ModelConfigFooterProps>(({ formRef, id, showDeplo
   );
 });
 
-export default ModelConfigFooter;
+export { ModelConfigFooter };

@@ -3,7 +3,7 @@ import { type SidebarAgentItem } from '@lobechat/types';
 import { createStaticStyles } from '@lobehub/ui';
 import LazyLoad from 'react-lazy-load';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 

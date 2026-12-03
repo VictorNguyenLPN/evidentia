@@ -15,9 +15,9 @@ import { useToolStore } from '@/store/tool';
 import { pluginSelectors } from '@/store/tool/selectors';
 import { type LobeToolType } from '@/types/tool/tool';
 
-import Actions from './Actions';
+import { Actions } from './Actions';
 import { RowMoreMenu } from './RowActions';
-import SkillListRow, { useSkillListVariant } from './SkillListRow';
+import { SkillListRow, useSkillListVariant } from './SkillListRow';
 import { styles } from './style';
 
 interface McpSkillItemProps {
@@ -154,4 +154,4 @@ const McpSkillItem = memo<McpSkillItemProps>(
 
 McpSkillItem.displayName = 'McpSkillItem';
 
-export default McpSkillItem;
+export { McpSkillItem };

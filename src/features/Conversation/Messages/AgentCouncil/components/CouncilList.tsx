@@ -6,7 +6,7 @@ import isEqual from 'fast-deep-equal';
 import { Fragment, memo } from 'react';
 
 import { CONVERSATION_MIN_WIDTH } from '@/const/layoutTokens';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 

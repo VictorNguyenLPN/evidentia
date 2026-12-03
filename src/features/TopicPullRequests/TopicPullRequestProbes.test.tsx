@@ -4,7 +4,7 @@
 import { render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import TopicPullRequestProbes from './TopicPullRequestProbes';
+import { TopicPullRequestProbes } from './TopicPullRequestProbes';
 
 const mocks = vi.hoisted(() => ({ mutate: vi.fn(), read: vi.fn() }));
 

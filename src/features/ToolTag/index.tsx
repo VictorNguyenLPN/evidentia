@@ -167,4 +167,4 @@ const ToolTag = memo<ToolTagProps>(({ identifier, variant = 'default' }) => {
 
 ToolTag.displayName = 'ToolTag';
 
-export default ToolTag;
+export { ToolTag };

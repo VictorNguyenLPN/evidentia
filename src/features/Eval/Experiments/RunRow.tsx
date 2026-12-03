@@ -5,7 +5,7 @@ import { ActionIcon, createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/
 import { ChevronRight } from 'lucide-react';
 import { memo } from 'react';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 import { SegmentBar } from '../SegmentBar';
 import { StatusBadge } from '../StatusBadge';

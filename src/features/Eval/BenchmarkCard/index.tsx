@@ -23,7 +23,7 @@ import {
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { densityVars } from '@/styles/densityVars';
 
 import { Sparkline } from '../Sparkline';

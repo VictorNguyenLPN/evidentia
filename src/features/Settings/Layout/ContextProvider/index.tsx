@@ -29,5 +29,3 @@ export const SettingsContextProvider = ({
 }) => {
   return <SettingsContext value={value}>{children}</SettingsContext>;
 };
-
-export default SettingsContextProvider;

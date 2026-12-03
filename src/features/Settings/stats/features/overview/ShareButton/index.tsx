@@ -7,7 +7,7 @@ import { memo, useState } from 'react';
 import { MOBILE_HEADER_ICON_SIZE } from '@/const/layoutTokens';
 import { useHeaderActionSize } from '@/styles/density';
 
-import ShareModal from './ShareModal';
+import { ShareModal } from './ShareModal';
 
 const ShareButton = memo<{ mobile?: boolean }>(({ mobile }) => {
   const headerActionSize = useHeaderActionSize();
@@ -25,4 +25,4 @@ const ShareButton = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default ShareButton;
+export { ShareButton };

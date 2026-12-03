@@ -11,4 +11,4 @@ const Header = memo(() => {
   return <SideBarHeaderLayout breadcrumb={[{ href: '/settings', title: t('header.title') }]} />;
 });
 
-export default Header;
+export { Header };

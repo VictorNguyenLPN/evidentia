@@ -1,1 +1,1 @@
-export { default } from '@/features/WorkspaceSetting/MobileCategory';
+export { MobileWorkspaceSettingCategory as default } from '@/features/WorkspaceSetting/MobileCategory';

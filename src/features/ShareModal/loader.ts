@@ -2,7 +2,7 @@ import { type ModalInstance } from '@lobehub/ui';
 
 import { type OpenShareModalOptions } from './Modal';
 
-const importShareModal = () => import('./Modal');
+const importShareModal = () => import('./Modal').then((m) => ({ default: m.openShareModal }));
 
 let shareModalModulePromise: ReturnType<typeof importShareModal> | undefined;
 

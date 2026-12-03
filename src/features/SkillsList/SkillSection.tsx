@@ -330,4 +330,4 @@ const SkillSection = memo<SkillSectionProps>(
 
 SkillSection.displayName = 'SkillSection';
 
-export default SkillSection;
+export { SkillSection };

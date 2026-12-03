@@ -32,7 +32,7 @@ import {
   useLobeBenchRuns,
 } from '@/features/LobeBench/useLobeBench';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({

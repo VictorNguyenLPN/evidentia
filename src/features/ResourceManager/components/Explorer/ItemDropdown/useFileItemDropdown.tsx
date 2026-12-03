@@ -25,7 +25,7 @@ import { useKnowledgeBaseListContext } from '@/features/ResourceManager/componen
 import { PAGE_FILE_TYPE } from '@/features/ResourceManager/constants';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { buildPagePath } from '@/features/ResourceManager/utils/resourcePath';
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { useAppOrigin } from '@/hooks/useAppOrigin';
 import { usePermission } from '@/hooks/usePermission';
 import { documentService } from '@/services/document';

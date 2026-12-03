@@ -109,4 +109,4 @@ const ShareVisitorTopicView = () => {
   );
 };
 
-export default ShareVisitorTopicView;
+export { ShareVisitorTopicView };

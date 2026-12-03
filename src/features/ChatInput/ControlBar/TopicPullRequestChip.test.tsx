@@ -15,7 +15,7 @@ vi.mock('@/features/TopicPullRequests/useTopicPullRequests', () => ({
   useTopicPullRequests: () => mocks.result,
 }));
 vi.mock('@/features/TopicPullRequests/TopicPullRequestProbes', () => ({
-  default: ({ probes }: { probes: { number: number }[] }) => (
+  TopicPullRequestProbes: ({ probes }: { probes: { number: number }[] }) => (
     <span data-numbers={probes.map((p) => p.number).join(',')} data-testid="probes" />
   ),
 }));

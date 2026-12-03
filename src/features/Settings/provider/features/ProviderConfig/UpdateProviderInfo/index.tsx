@@ -38,4 +38,4 @@ const UpdateProviderInfo = memo(() => {
   );
 });
 
-export default UpdateProviderInfo;
+export { UpdateProviderInfo };

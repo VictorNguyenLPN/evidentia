@@ -1,6 +1,6 @@
 'use client';
 
-import AboutSetting from '@/features/Settings/about';
+import { Page as AboutSetting } from '@/features/Settings/about';
 
 /**
  * About page mirrored under `/:workspaceSlug/settings/about`. Informational

@@ -33,4 +33,4 @@ const All = memo((props: { onClick: (activeTab: string) => void }) => {
     />
   );
 });
-export default All;
+export { All };

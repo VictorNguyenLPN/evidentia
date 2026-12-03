@@ -13,7 +13,7 @@ import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { desktopSettingsService } from '@/services/electron/settings';
 import { useElectronStore } from '@/store/electron';
 
-import SaveBar from './SaveBar';
+import { SaveBar } from './SaveBar';
 import { useProxyDirty } from './useProxyDirty';
 
 const PROXY_TYPES = ['http', 'https', 'socks5'] as const;
@@ -344,4 +344,4 @@ const ProxyForm = () => {
   );
 };
 
-export default ProxyForm;
+export { ProxyForm };

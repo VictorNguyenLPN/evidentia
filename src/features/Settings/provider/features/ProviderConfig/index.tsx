@@ -52,11 +52,11 @@ import { AiProviderSourceEnum } from '@/types/aiProvider';
 
 import { KeyVaultsConfigKey, LLMProviderApiTokenKey, LLMProviderBaseUrlKey } from '../../constants';
 import { isResponsesApiSupportedSdkType } from '../providerSettings';
-import Checker from './Checker';
+import { Checker } from './Checker';
 import { type CheckErrorRender } from './Checker';
-import EnableSwitch from './EnableSwitch';
-import OAuthDeviceFlowAuth from './OAuthDeviceFlowAuth';
-import UpdateProviderInfo from './UpdateProviderInfo';
+import { Switch as EnableSwitch } from './EnableSwitch';
+import { OAuthDeviceFlowAuth } from './OAuthDeviceFlowAuth';
+import { UpdateProviderInfo } from './UpdateProviderInfo';
 
 const styles = stylex.create({
   aceGcm: {
@@ -573,4 +573,4 @@ const ProviderConfig = memo<ProviderConfigProps>(
   },
 );
 
-export default ProviderConfig;
+export { ProviderConfig };

@@ -124,4 +124,4 @@ const Header = memo<HeaderProps>(({ type }) => {
   );
 });
 
-export default Header;
+export { Header };

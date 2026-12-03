@@ -12,7 +12,7 @@ import type { ComponentType, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { NavHeader } from '@/features/NavHeader';
-import SettingContainer from '@/features/Setting/SettingContainer';
+import { SettingContainer } from '@/features/Setting/SettingContainer';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { useDensity } from '@/styles/density';
 import { sx } from '@/styles/sx';

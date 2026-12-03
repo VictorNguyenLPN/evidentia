@@ -9,7 +9,7 @@ import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { BenchmarkCard } from '@/features/Eval/BenchmarkCard';
 import { createCreateBenchmarkModal } from '@/features/Eval/CreateBenchmarkModal';
 import { createExperimentModal, ExperimentSummaryCard } from '@/features/Eval/Experiments';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import {
   benchmarkSelectors,
   datasetSelectors,

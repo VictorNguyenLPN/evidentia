@@ -37,4 +37,4 @@ const TopicCommentButton = memo<{ mobile?: boolean }>(({ mobile }) => {
 
 TopicCommentButton.displayName = 'TopicCommentButton';
 
-export default TopicCommentButton;
+export { TopicCommentButton };

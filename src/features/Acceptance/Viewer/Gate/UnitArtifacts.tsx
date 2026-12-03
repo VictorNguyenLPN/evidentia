@@ -14,7 +14,7 @@ import {
   WORK_TYPE_DESCRIPTORS,
   type WorkIcon,
 } from '@/features/Work/descriptors';
-import WorkSummaryCard from '@/features/Work/WorkSummaryCard';
+import { WorkSummaryCard } from '@/features/Work/WorkSummaryCard';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
 import { unitArtifacts } from './dossier';

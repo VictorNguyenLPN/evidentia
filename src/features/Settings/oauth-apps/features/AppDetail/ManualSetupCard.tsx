@@ -11,7 +11,7 @@ import { densityTokens } from '@/styles/density.stylex';
 
 import { type IntegrationEndpointKey } from '../../integrationEndpoints';
 import { useIntegrationEndpoints } from './IntegrationCard';
-import SectionCard from './SectionCard';
+import { SectionCard } from './SectionCard';
 
 const styles = stylex.create({
   chevron: { color: cssVar.colorTextTertiary, transition: 'transform 0.2s ease' },
@@ -108,4 +108,4 @@ const ManualSetupCard: FC<ManualSetupCardProps> = ({ applicationType }) => {
   );
 };
 
-export default ManualSetupCard;
+export { ManualSetupCard };

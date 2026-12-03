@@ -28,8 +28,8 @@ vi.mock('@/features/EditorCanvas/editorAttachments', () => ({
 vi.mock('@/features/EditorCanvas/releaseEditorSelection', () => ({
   releaseEditorSelection: vi.fn(),
 }));
-vi.mock('@/features/TaskLabels/TaskLabelChips', () => ({ default: () => null }));
-vi.mock('@/features/TaskLabels/TaskLabelPicker', () => ({ default: () => null }));
+vi.mock('@/features/TaskLabels/TaskLabelChips', () => ({ TaskLabelChips: () => null }));
+vi.mock('@/features/TaskLabels/TaskLabelPicker', () => ({ TaskLabelPicker: () => null }));
 vi.mock('@/hooks/usePermission', () => ({ usePermission: () => ({ allowed: true }) }));
 vi.mock('@/store/global', () => ({
   useGlobalStore: (selector: (s: unknown) => unknown) => selector({}),

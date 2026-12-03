@@ -9,8 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { densityTokens } from '@/styles/density.stylex';
 import { type OAuthAppItem } from '@/types/oauthApp';
 
-import ClientIdDisplay from '../ClientIdDisplay';
-import SectionCard from './SectionCard';
+import { ClientIdDisplay } from '../ClientIdDisplay';
+import { SectionCard } from './SectionCard';
 
 const styles = stylex.create({
   label: { flex: 'none', fontSize: '12px', color: cssVar.colorTextSecondary },
@@ -96,4 +96,4 @@ const CredentialsCard: FC<CredentialsCardProps> = ({
   );
 };
 
-export default CredentialsCard;
+export { CredentialsCard };

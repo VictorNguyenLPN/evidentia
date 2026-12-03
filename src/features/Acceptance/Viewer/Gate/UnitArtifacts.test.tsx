@@ -22,7 +22,7 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
   useWorkspaceAwareNavigate: () => navigate,
 }));
 vi.mock('@/features/Work/WorkSummaryCard', () => ({
-  default: ({
+  WorkSummaryCard: ({
     item,
     onOpen,
     variant,

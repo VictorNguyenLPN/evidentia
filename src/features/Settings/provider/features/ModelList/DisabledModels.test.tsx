@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { aiModelService } from '@/services/aiModel';
 
-import DisabledModels from './DisabledModels';
+import { DisabledModels } from './DisabledModels';
 
 const models = Array.from({ length: 40 }, (_, i) => ({
   enabled: false,
@@ -31,7 +31,7 @@ vi.mock('@/store/global', () => ({
 }));
 
 vi.mock('./ModelItem', () => ({
-  default: ({ id }: { id: string }) => <div data-testid="model-item">{id}</div>,
+  ModelItem: ({ id }: { id: string }) => <div data-testid="model-item">{id}</div>,
 }));
 
 describe('DisabledModels', () => {

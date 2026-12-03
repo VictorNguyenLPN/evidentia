@@ -13,7 +13,7 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@/features/Workspace/WorkspaceLink', () => ({
-  default: ({ children, className }: { children: ReactNode; className?: string }) => (
+  WorkspaceLink: ({ children, className }: { children: ReactNode; className?: string }) => (
     <a className={className} data-testid={'identity-link'} href={'#'}>
       {children}
     </a>

@@ -5,10 +5,10 @@ import { HouseIcon } from 'lucide-react';
 import { memo } from 'react';
 
 import { WorkspaceAvatar } from '@/components/WorkspaceAvatar';
-import UserAvatar from '@/features/User/UserAvatar';
+import { UserAvatar } from '@/features/User/UserAvatar';
 
 import { type SettingsScope } from './settingsScope';
-import SettingsSwitchCard from './SwitchCard';
+import { SettingsSwitchCard } from './SwitchCard';
 import { type SettingsSpace, useSettingsScopeTitle } from './useSettingsScopeTitle';
 
 const AVATAR_SIZE = 24;
@@ -45,4 +45,4 @@ const ScopeSwitchFooter = memo<ScopeSwitchFooterProps>(({ space, switchScope, sw
 
 ScopeSwitchFooter.displayName = 'ScopeSwitchFooter';
 
-export default ScopeSwitchFooter;
+export { ScopeSwitchFooter };

@@ -9,7 +9,7 @@ import { ImperativeModal } from '@/components/ImperativeModal';
 import { usePermission } from '@/hooks/usePermission';
 import { useAiInfraStore } from '@/store/aiInfra';
 
-import ListItem from './ListItem';
+import { ListItem } from './ListItem';
 
 const styles = stylex.create({
   container: {
@@ -97,4 +97,4 @@ const SortModelModal = memo<SortModelModalProps>(({ open, onCancel, defaultItems
   );
 });
 
-export default SortModelModal;
+export { SortModelModal };

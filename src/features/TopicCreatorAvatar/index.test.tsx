@@ -4,7 +4,7 @@
 import { render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import TopicCreatorAvatar from './index';
+import { TopicCreatorAvatar } from './index';
 
 const useAuthorInfoMock = vi.hoisted(() => vi.fn());
 const hasActiveWorkspaceMock = vi.hoisted(() => ({ value: true }));

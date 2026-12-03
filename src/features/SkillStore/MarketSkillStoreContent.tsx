@@ -4,7 +4,7 @@ import { Flexbox, SearchBar } from '@lobehub/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarketSkillList from './SkillList/MarketSkills';
+import { MarketSkillList } from './SkillList/MarketSkills';
 
 export const MarketSkillStoreContent = () => {
   const { t } = useTranslation('setting');

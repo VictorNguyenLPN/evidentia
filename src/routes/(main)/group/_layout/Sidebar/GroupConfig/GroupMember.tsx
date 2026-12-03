@@ -10,7 +10,7 @@ import { AddGroupMemberModal } from '@/features/AddAgentMemberModal';
 import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
-import UserAvatar from '@/features/User/UserAvatar';
+import { UserAvatar } from '@/features/User/UserAvatar';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { usePermission } from '@/hooks/usePermission';
 import { useQueryRoute } from '@/hooks/useQueryRoute';

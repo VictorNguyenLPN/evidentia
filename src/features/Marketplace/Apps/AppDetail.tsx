@@ -16,8 +16,8 @@ import { ConnectorDetailEmbeddedContext } from '@/features/Connectors/ConnectorD
 import { hasConnectorPage } from '@/features/Integrations/connectorPage';
 import { InstallResult } from '@/features/Messenger/InstallResult';
 import { IntegrationDetail } from '@/features/Messenger/IntegrationDetail';
-import ComposioSkillItem from '@/features/Settings/skill/features/ComposioSkillItem';
-import SkillDetail from '@/features/Settings/skill/features/SkillDetail';
+import { ComposioSkillItem } from '@/features/Settings/skill/features/ComposioSkillItem';
+import { SkillDetailEntry as SkillDetail } from '@/features/Settings/skill/features/SkillDetail';
 import { useSkillConnect } from '@/features/SkillStore/SkillList/LobeHub/useSkillConnect';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';

@@ -654,4 +654,4 @@ const QuotaCalendar = ({ accounts, activeId, extra, onOpen }: QuotaCalendarProps
   );
 };
 
-export default QuotaCalendar;
+export { QuotaCalendar };

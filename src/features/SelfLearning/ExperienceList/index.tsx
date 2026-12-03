@@ -11,11 +11,11 @@ import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import { NavHeader } from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';
 
 import { useExpertiseOverview } from '../hooks';
-import HabitList from '../Portrait/HabitList';
+import { HabitList } from '../Portrait/HabitList';
 
 const styles = createStaticStyles(({ css }) => ({
   body: css`
@@ -116,4 +116,4 @@ const ExperienceList = memo(() => {
 
 ExperienceList.displayName = 'ExperienceList';
 
-export default ExperienceList;
+export { ExperienceList };

@@ -9,7 +9,7 @@ import { Check, Edit, X } from 'lucide-react';
 import React, { memo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ApiKeyDatePicker from '../ApiKeyDatePicker';
+import { ApiKeyDatePicker } from '../ApiKeyDatePicker';
 
 // Content type definition
 export type ContentType = 'text' | 'date';
@@ -200,4 +200,4 @@ const EditableCell = memo<EditableCellProps>(
 
 EditableCell.displayName = 'EditableCell';
 
-export default EditableCell;
+export { EditableCell };

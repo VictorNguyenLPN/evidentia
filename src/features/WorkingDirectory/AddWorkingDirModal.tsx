@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import { deviceService } from '@/services/device';
 
-import EnvironmentSelect from './EnvironmentSelect';
+import { EnvironmentSelect } from './EnvironmentSelect';
 import { RemoteDirectoryBrowser } from './RemoteDirectoryBrowser';
 
 interface AddWorkingDirContentProps {

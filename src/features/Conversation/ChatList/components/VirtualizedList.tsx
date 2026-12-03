@@ -17,7 +17,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useDevDockMounted } from '@/hooks/useDevDockMounted';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import WideScreenContainer from '../../../WideScreenContainer';
+import { WideScreenContainer } from '../../../WideScreenContainer';
 import { MessageForwardSelectToHere } from '../../MessageForward';
 import {
   dataSelectors,

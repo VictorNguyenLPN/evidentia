@@ -24,7 +24,7 @@ import { RingLoadingIcon } from '@/components/RingLoading';
 import { TopicMigrationIndicator } from '@/features/AgentTransferMigration';
 import { useHasDraft } from '@/features/ChatInput/draftStorage';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
-import TopicCreatorAvatar, { useTopicCreator } from '@/features/TopicCreatorAvatar';
+import { TopicCreatorAvatar, useTopicCreator } from '@/features/TopicCreatorAvatar';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useAgentGroupStore } from '@/store/agentGroup';
 import { useChatStore } from '@/store/chat';

@@ -57,4 +57,4 @@ const TopicPullRequestProbes = memo<TopicPullRequestProbesProps>(({ deviceId, pa
 
 TopicPullRequestProbes.displayName = 'TopicPullRequestProbes';
 
-export default TopicPullRequestProbes;
+export { TopicPullRequestProbes };

@@ -12,10 +12,10 @@ import { AsyncError } from '@/components/AsyncError';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
 import { resolveAppListState } from '../appList';
-import AppDetail from './AppDetail';
-import AppItem from './AppItem';
+import { AppDetail } from './AppDetail';
+import { AppItem } from './AppItem';
 import { AppRowsSkeleton } from './AppListSkeleton';
-import CreateAppButton from './CreateAppButton';
+import { CreateAppButton } from './CreateAppButton';
 import { useOAuthAppList } from './useOAuthAppList';
 
 const styles = stylex.create({
@@ -96,4 +96,4 @@ const OAuthApps: FC<OAuthAppsProps> = ({ canEdit }) => {
   );
 };
 
-export default OAuthApps;
+export { OAuthApps };

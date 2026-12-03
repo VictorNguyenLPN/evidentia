@@ -12,7 +12,7 @@ import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 
 import { credErrorKey } from '../credError';
-import CredFormFooter from '../CredFormFooter';
+import { CredFormFooter } from '../CredFormFooter';
 import { createExtras, type CredsApi } from '../useCredsApi';
 
 const styles = stylex.create({
@@ -161,4 +161,4 @@ const OAuthCredForm: FC<OAuthCredFormProps> = ({ credsApi, disabled, onCancel, o
   );
 };
 
-export default OAuthCredForm;
+export { OAuthCredForm };

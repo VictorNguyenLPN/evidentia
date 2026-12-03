@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import DriveSettings from './index';
+import { DriveSettings } from './index';
 
 const entitlement = vi.hoisted(() => ({ value: {} as any }));
 
@@ -15,8 +15,8 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceId', () => ({
 vi.mock('@/business/client/features/SandboxStorageUpsell', () => ({
   SandboxStorageUpgradeGuide: () => null,
 }));
-vi.mock('./DriveExplorer', () => ({ default: () => null }));
-vi.mock('./DriveUsage', () => ({ default: () => null }));
+vi.mock('./DriveExplorer', () => ({ DriveExplorer: () => null }));
+vi.mock('./DriveUsage', () => ({ DriveUsage: () => null }));
 
 describe('DriveSettings', () => {
   it('should offer a retry, not an endless spinner, when the entitlement cannot be read', () => {

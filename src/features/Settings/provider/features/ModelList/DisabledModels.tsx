@@ -10,7 +10,7 @@ import { aiModelSelectors } from '@/store/aiInfra/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
-import ModelItem from './ModelItem';
+import { ModelItem } from './ModelItem';
 
 interface DisabledModelsProps {
   activeTab: string;
@@ -234,4 +234,4 @@ const DisabledModels = memo<DisabledModelsProps>(({ activeTab, providerId }) => 
   );
 });
 
-export default DisabledModels;
+export { DisabledModels };

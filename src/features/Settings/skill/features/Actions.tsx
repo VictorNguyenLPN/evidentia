@@ -24,8 +24,8 @@ import { mcpStoreSelectors, pluginSelectors } from '@/store/tool/selectors';
 import { connectorSelectors } from '@/store/tool/slices/connector';
 import { type LobeToolType } from '@/types/tool/tool';
 
-import ConnectorConfigureButton from './ConnectorConfigureButton';
-import EditCustomPlugin from './EditCustomPlugin';
+import { ConnectorConfigureButton } from './ConnectorConfigureButton';
+import { EditCustomPlugin } from './EditCustomPlugin';
 
 interface ActionsProps {
   identifier: string;
@@ -209,4 +209,4 @@ const Actions = memo<ActionsProps>(({ identifier, type, isMCP }) => {
   );
 });
 
-export default Actions;
+export { Actions };

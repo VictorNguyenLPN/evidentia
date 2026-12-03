@@ -16,9 +16,9 @@ import { agentSkillsSelectors } from '@/store/tool/selectors';
 import { densityTokens } from '@/styles/density.stylex';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import DetailBreadcrumb from './features/DetailBreadcrumb';
-import LeftPanel from './features/LeftPanel';
-import SkillDetail, { type ToolDetailType } from './features/SkillDetail';
+import { DetailBreadcrumb } from './features/DetailBreadcrumb';
+import { LeftPanel } from './features/LeftPanel';
+import { SkillDetailEntry as SkillDetail, type ToolDetailType } from './features/SkillDetail';
 import { type SkillViewMode } from './features/SkillList';
 import {
   encodeMobileSelection,

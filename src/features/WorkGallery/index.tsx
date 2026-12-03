@@ -21,10 +21,10 @@ import { formatWorkVersionCost } from '@/utils/workVersionCost';
 
 import type { WorkGalleryKey } from './constants';
 import { useWorkspaceWorksInfinite } from './hooks';
-import WorkGallerySkeleton, { WorkGalleryCardsSkeleton } from './Skeleton';
+import { WorkGalleryCardsSkeleton, WorkGallerySkeleton } from './Skeleton';
 import { useOpenWork } from './useOpenWork';
-import WorkPreviewCard from './WorkPreviewCard';
-import WorksTypeTabs from './WorksTypeTabs';
+import { WorkPreviewCard } from './WorkPreviewCard';
+import { WorksTypeTabs } from './WorksTypeTabs';
 
 const styles = createStaticStyles(({ css }) => ({
   agentFilter: css`
@@ -403,4 +403,4 @@ const WorkGallery = memo<WorkGalleryProps>(({ galleryKey }) => {
 
 WorkGallery.displayName = 'WorkGallery';
 
-export default WorkGallery;
+export { WorkGallery };

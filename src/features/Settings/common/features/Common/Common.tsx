@@ -197,4 +197,4 @@ const Common = memo(() => {
   );
 });
 
-export default Common;
+export { Common };

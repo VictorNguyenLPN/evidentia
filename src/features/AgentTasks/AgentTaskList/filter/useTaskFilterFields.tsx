@@ -31,7 +31,7 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
 import { useWorkspaceMembers } from '@/business/client/hooks/useWorkspaceMembers';
 import { UserAvatar } from '@/components/UserAvatar';
-import TaskLabelDot from '@/features/TaskLabels/TaskLabelDot';
+import { TaskLabelDot } from '@/features/TaskLabels/TaskLabelDot';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { useFetchTaskLabels } from '@/hooks/useFetchTaskLabels';
 import { useAgentStore } from '@/store/agent';

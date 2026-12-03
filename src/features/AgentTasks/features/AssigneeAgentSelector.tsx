@@ -19,7 +19,7 @@ import { type SidebarAgentItem } from '@/database/repositories/home';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { AgentItem } from '@/features/PageEditor/Copilot/AgentSelector/AgentItem';
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { usePermission } from '@/hooks/usePermission';
 import { useGlobalStore } from '@/store/global';
 import { useTaskStore } from '@/store/task';

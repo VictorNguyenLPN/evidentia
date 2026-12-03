@@ -9,7 +9,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useFavoriteToggle } from '@/features/Favorites';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useIsDark } from '@/hooks/useIsDark';
 import type { ProjectListItem } from '@/store/project';
 import { useProjectOverview } from '@/store/project';

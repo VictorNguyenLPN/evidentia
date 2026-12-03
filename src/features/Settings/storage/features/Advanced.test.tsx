@@ -8,7 +8,7 @@ import { initServerConfigStore, Provider } from '@/store/serverConfig/store';
 import { useUserStore } from '@/store/user';
 import { downloadFile } from '@/utils/client/downloadFile';
 
-import AdvancedActions from './Advanced';
+import { AdvancedActions } from './Advanced';
 
 vi.hoisted(() => {
   Object.defineProperty(globalThis, 'localStorage', {

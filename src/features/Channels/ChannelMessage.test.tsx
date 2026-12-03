@@ -91,7 +91,7 @@ vi.mock('@/features/Conversation/Markdown', () => ({
     return null;
   },
 }));
-vi.mock('@/features/User/UserAvatar', () => ({ default: () => createElement('i', {}, 'me') }));
+vi.mock('@/features/User/UserAvatar', () => ({ UserAvatar: () => createElement('i', {}, 'me') }));
 vi.mock('@/store/user', () => ({
   useUserStore: (selector: (s: unknown) => unknown) => selector({}),
 }));

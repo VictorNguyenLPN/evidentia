@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 import { Outlet } from 'react-router';
 
 import { MAX_WIDTH, SCROLL_PARENT_ID } from '@/features/Community/constants';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { RouteSkeletonChromeProvider } from '@/spa/router/routeSkeletonChrome';
 
 import Footer from './Footer';

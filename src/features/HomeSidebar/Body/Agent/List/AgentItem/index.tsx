@@ -19,7 +19,7 @@ import {
   useLazyMenuItems,
   usePublishMenuItems,
 } from '@/features/NavPanel/components/useLazyMenuItems';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { usePrefetchAgent } from '@/hooks/usePrefetchAgent';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/selectors';

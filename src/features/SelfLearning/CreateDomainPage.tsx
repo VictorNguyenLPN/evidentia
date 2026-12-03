@@ -33,7 +33,7 @@ import { GeneratingBorder } from '@/components/GeneratingBorder';
 import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import { useResolvedAgentRouteId } from '@/features/AgentRoute/useResolvedAgentRouteId';
 import { NavHeader } from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import type { ExpertiseDomainDraft } from '@/services/expertise';
 import { expertiseService } from '@/services/expertise';
@@ -804,4 +804,4 @@ const CreateDomainPage = memo(() => {
 
 CreateDomainPage.displayName = 'CreateDomainPage';
 
-export default CreateDomainPage;
+export { CreateDomainPage };

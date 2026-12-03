@@ -138,4 +138,4 @@ const SaveBar = memo<SaveBarProps>(({ error, isDirty, isSaving, onReset, onSave 
 
 SaveBar.displayName = 'SaveBar';
 
-export default SaveBar;
+export { SaveBar };

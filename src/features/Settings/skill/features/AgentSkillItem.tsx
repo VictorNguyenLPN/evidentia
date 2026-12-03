@@ -30,7 +30,7 @@ import { useToolStore } from '@/store/tool';
 import { downloadFile } from '@/utils/client/downloadFile';
 
 import { RowMoreMenu } from './RowActions';
-import SkillListRow, { useSkillListVariant } from './SkillListRow';
+import { SkillListRow, useSkillListVariant } from './SkillListRow';
 import { styles } from './style';
 
 const AgentSkillDetail = lazy(() =>
@@ -258,4 +258,4 @@ const AgentSkillItem = memo<AgentSkillItemProps>(({ skill, isSelected, onSelect 
 
 AgentSkillItem.displayName = 'AgentSkillItem';
 
-export default AgentSkillItem;
+export { AgentSkillItem };

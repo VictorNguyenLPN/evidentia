@@ -50,4 +50,4 @@ const TTSVoiceSelect = memo<TTSVoiceSelectProps>(
   },
 );
 
-export default TTSVoiceSelect;
+export { TTSVoiceSelect };

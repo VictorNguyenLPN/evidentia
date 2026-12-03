@@ -111,4 +111,4 @@ const Footer = memo<PropsWithChildren>(() => {
 
 Footer.displayName = 'SettingFooter';
 
-export default Footer;
+export { Footer };

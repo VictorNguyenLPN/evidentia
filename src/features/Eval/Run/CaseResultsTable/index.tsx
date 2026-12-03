@@ -21,7 +21,7 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SegmentBar } from '@/features/Eval/SegmentBar';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { densityVars } from '@/styles/densityVars';
 
 import { getResumeTarget } from '../resumeTarget';

@@ -15,7 +15,7 @@ import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
 import { type TopicRankItem } from '@/types/topic';
 
-import StatsFormGroup from '../components/StatsFormGroup';
+import { StatsFormGroup } from '../components/StatsFormGroup';
 
 export const TopicsRank = memo<{ mobile?: boolean }>(({ mobile }) => {
   const [open, setOpen] = useState(false);
@@ -103,5 +103,3 @@ export const TopicsRank = memo<{ mobile?: boolean }>(({ mobile }) => {
     </>
   );
 });
-
-export default TopicsRank;

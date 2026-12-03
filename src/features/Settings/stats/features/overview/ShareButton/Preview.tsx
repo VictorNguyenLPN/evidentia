@@ -15,12 +15,12 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ProductLogo } from '@/components/Branding';
-import UserAvatar from '@/features/User/UserAvatar';
+import { UserAvatar } from '@/features/User/UserAvatar';
 import { sx } from '@/styles/sx';
 
-import AiHeatmaps from '../../visualization/AiHeatmaps';
-import TotalMessages from '../TotalMessages';
-import TotalTokens from '../TotalTokens';
+import { AiHeatmaps } from '../../visualization/AiHeatmaps';
+import { TotalMessages } from '../TotalMessages';
+import { TotalTokens } from '../TotalTokens';
 
 const styles = stylex.create({
   avatar: {
@@ -150,4 +150,4 @@ const Preview = memo(() => {
   );
 });
 
-export default Preview;
+export { Preview };

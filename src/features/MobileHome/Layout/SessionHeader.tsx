@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router';
 
 import { ProductLogo } from '@/components/Branding';
 import { MOBILE_HEADER_ICON_SIZE } from '@/const/layoutTokens';
-import UserAvatar from '@/features/User/UserAvatar';
+import { UserAvatar } from '@/features/User/UserAvatar';
 import { mobileHeaderSticky } from '@/styles/mobileHeader';
 
 import { useCreateAgent } from '../useCreateAgent';

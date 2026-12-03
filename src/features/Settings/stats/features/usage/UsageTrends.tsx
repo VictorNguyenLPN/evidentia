@@ -8,7 +8,7 @@ import { formatNumber } from '@/utils/format';
 
 import { type UsageChartProps, type UserDisplayResolver } from '../../types';
 import { GroupBy } from '../../types';
-import StatsFormGroup from '../components/StatsFormGroup';
+import { StatsFormGroup } from '../components/StatsFormGroup';
 import { UsageBarChart } from '../components/UsageBarChart';
 
 const recordKey = (item: UsageRecordItem, groupBy: GroupBy): string => {
@@ -134,4 +134,4 @@ const UsageTrends = memo<UsageChartProps>(({ isLoading, data, groupBy, resolveUs
   );
 });
 
-export default UsageTrends;
+export { UsageTrends };

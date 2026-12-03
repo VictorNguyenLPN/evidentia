@@ -28,4 +28,4 @@ const SettingHeader: FC<SettingHeaderProps> = ({ title, description, extra }) =>
   );
 };
 
-export default SettingHeader;
+export { SettingHeader };

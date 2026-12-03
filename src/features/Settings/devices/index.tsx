@@ -7,7 +7,7 @@ import { useNavigate, useParams } from 'react-router';
 
 import { DeviceConnectModal, DeviceDetailPage, DeviceManager } from '@/features/DeviceManager';
 
-import ThisComputer from './ThisComputer';
+import { ThisComputer } from './ThisComputer';
 
 interface PageProps {
   mobile?: boolean;
@@ -66,4 +66,4 @@ const Page = memo<PageProps>(() => {
 
 Page.displayName = 'DevicesSettings';
 
-export default Page;
+export { Page };

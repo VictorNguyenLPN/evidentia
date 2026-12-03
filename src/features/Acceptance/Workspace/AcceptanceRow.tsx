@@ -26,7 +26,7 @@ import { useTranslation } from 'react-i18next';
 
 import { openRenameModal } from '@/components/RenameModal';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
-import TopicCreatorAvatar from '@/features/TopicCreatorAvatar';
+import { TopicCreatorAvatar } from '@/features/TopicCreatorAvatar';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import type { AcceptanceListItem } from '@/services/verify';
 import { verifyService } from '@/services/verify';

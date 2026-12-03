@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { DiscreteSlider } from '@/components/DiscreteSlider';
 
-import ChatPreview from './ChatPreview';
+import { ChatPreview } from './ChatPreview';
 
 interface FontSizeControlProps {
   onChange: (value: number) => void;

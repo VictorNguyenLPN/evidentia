@@ -15,7 +15,7 @@ import {
 import { type CSSProperties, memo, type ReactNode, useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { densityVars } from '@/styles/densityVars';
 
 import { AgentPendant } from './AgentPendant';

@@ -25,10 +25,10 @@ import { useAiInfraStore } from '@/store/aiInfra/store';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
-import Actions from './Actions';
-import All from './All';
-import ProviderItem from './Item';
-import SortProviderModal from './SortProviderModal';
+import { Actions } from './Actions';
+import { All } from './All';
+import { ProviderItem } from './Item';
+import { ConfigGroupModal as SortProviderModal } from './SortProviderModal';
 import { SortType, useProviderDropdownMenu } from './useDropdownMenu';
 
 interface ProviderSectionProps {
@@ -205,4 +205,4 @@ const ProviderList = (props: {
   );
 };
 
-export default ProviderList;
+export { ProviderList };

@@ -38,7 +38,7 @@ import {
 } from '@/features/Automations/AutomationStatus';
 import { ChannelTarget } from '@/features/Automations/ChannelTarget';
 import { openRenameAutomationModal } from '@/features/Automations/RenameAutomationModal';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { inboundWebhookService } from '@/services/inboundWebhook';
 import { densityTokens } from '@/styles/density.stylex';
 

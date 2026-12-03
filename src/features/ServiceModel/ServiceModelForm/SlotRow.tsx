@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 
 import { type ModelRef, type SlotChoice } from '../serviceModelState';
-import ModelLabel from './ModelLabel';
+import { ModelLabel } from './ModelLabel';
 import { PICKER_WIDTH, styles } from './style';
 import { type ModelKind, toOptionValue, useModelName, useModelOptions } from './useModelCatalog';
 
@@ -110,4 +110,4 @@ const SlotRow = ({
   );
 };
 
-export default SlotRow;
+export { SlotRow };

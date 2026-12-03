@@ -25,4 +25,4 @@ const Icon: IconType = memo(({ size = '1em', style, ...rest }) => {
   );
 });
 
-export default Icon;
+export { Icon };

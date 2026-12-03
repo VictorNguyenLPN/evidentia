@@ -92,4 +92,4 @@ const SearchResults = memo<SearchResultsProps>(({ isIndexing, query, results }) 
 
 SearchResults.displayName = 'SearchResults';
 
-export default SearchResults;
+export { SearchResults };

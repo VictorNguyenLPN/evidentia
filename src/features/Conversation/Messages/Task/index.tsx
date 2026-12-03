@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { ChatItem } from '@/features/Conversation/ChatItem';
 import { TaskAvatar } from '@/features/Conversation/Messages/Tasks/shared/TaskAvatar';
 import { useMessageCommentCount } from '@/features/TopicComment/hooks';
-import MessageCommentBadge from '@/features/TopicComment/MessageCommentBadge';
+import { MessageCommentBadge } from '@/features/TopicComment/MessageCommentBadge';
 import { useOpenChatSettings } from '@/hooks/useInterceptingRoutes';
 import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';

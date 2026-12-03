@@ -28,4 +28,4 @@ const TextOptions = ({ onChange, value }: TextOptionsProps) => {
   ));
 };
 
-export default TextOptions;
+export { TextOptions };

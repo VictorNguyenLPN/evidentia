@@ -18,7 +18,7 @@ import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
 import { type AgentRankItem } from '@/types/agent';
 
-import StatsFormGroup from '../components/StatsFormGroup';
+import { StatsFormGroup } from '../components/StatsFormGroup';
 
 export const AssistantsRank = memo<{ mobile?: boolean }>(({ mobile }) => {
   const [open, setOpen] = useState(false);
@@ -116,5 +116,3 @@ export const AssistantsRank = memo<{ mobile?: boolean }>(({ mobile }) => {
     </>
   );
 });
-
-export default AssistantsRank;

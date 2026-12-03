@@ -15,4 +15,4 @@ const Actions = memo<ActionsProps>(({ dropdownMenu }) => {
   );
 });
 
-export default Actions;
+export { Actions };

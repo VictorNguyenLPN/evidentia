@@ -43,4 +43,4 @@ const WorkspaceSlugBoundary: FC = () => {
   return <Outlet />;
 };
 
-export default WorkspaceSlugBoundary;
+export { WorkspaceSlugBoundary };

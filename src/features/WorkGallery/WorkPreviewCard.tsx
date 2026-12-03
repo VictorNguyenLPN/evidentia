@@ -24,7 +24,7 @@ import { densityVars } from '@/styles/densityVars';
 import { getWorkVersionTotalTokens } from '@/utils/workCumulativeUsage';
 import { formatWorkVersionCost } from '@/utils/workVersionCost';
 
-import WorkPreview from './WorkPreview';
+import { WorkPreview } from './WorkPreview';
 
 const styles = createStaticStyles(({ css }) => ({
   agentAvatar: css`
@@ -302,4 +302,4 @@ const WorkPreviewCard = memo<WorkPreviewCardProps>(({ item, onOpen, storage }) =
 
 WorkPreviewCard.displayName = 'WorkPreviewCard';
 
-export default WorkPreviewCard;
+export { WorkPreviewCard };

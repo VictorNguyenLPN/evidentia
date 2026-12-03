@@ -72,4 +72,4 @@ const WorksTypeTabs = memo<WorksTypeTabsProps>(({ activeKey }) => {
 
 WorksTypeTabs.displayName = 'WorksTypeTabs';
 
-export default WorksTypeTabs;
+export { WorksTypeTabs };

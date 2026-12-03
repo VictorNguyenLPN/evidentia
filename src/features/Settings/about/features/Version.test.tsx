@@ -2,7 +2,7 @@ import type { CoreUpdateStatus, UpdaterState } from '@lobechat/electron-client-i
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import Version from './Version';
+import { Version } from './Version';
 
 const autoUpdateService = vi.hoisted(() => ({
   checkUpdate: vi.fn(),

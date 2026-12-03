@@ -116,4 +116,4 @@ const EmptyState = memo<{ provider: string }>(({ provider }) => {
   );
 });
 
-export default EmptyState;
+export { EmptyState };

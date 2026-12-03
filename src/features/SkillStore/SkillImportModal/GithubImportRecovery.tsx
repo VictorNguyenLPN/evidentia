@@ -11,7 +11,7 @@ import {
   ConnectorConnectionPopupBlockedError,
   useConnectorConnection,
 } from '@/features/RecommendTaskTemplates/useConnectorConnection';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { usePermission } from '@/hooks/usePermission';
 
 const github: TaskTemplateConnectorReference[] = [{ identifier: 'github', source: 'lobehub' }];

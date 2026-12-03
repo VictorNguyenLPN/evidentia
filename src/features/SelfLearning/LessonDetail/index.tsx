@@ -11,7 +11,7 @@ import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import { NavHeader } from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';
 import { densityVars } from '@/styles/densityVars';
 
@@ -216,4 +216,4 @@ const LessonDetail = memo(() => {
 
 LessonDetail.displayName = 'LessonDetail';
 
-export default LessonDetail;
+export { LessonDetail };

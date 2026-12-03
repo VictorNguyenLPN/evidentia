@@ -17,4 +17,4 @@ const Footer = memo(() => {
 
 Footer.displayName = 'WorkspaceSettingsSidebarFooter';
 
-export default Footer;
+export { Footer };

@@ -166,4 +166,4 @@ const TopicDoctorContent = memo<TopicDoctorContentProps>(({ agentId, topicId }) 
 
 TopicDoctorContent.displayName = 'TopicDoctorContent';
 
-export default TopicDoctorContent;
+export { TopicDoctorContent };

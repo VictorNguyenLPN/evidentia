@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { useUserStore } from '@/store/user';
 
-import Page from './index';
+import { Page } from './index';
 
 vi.hoisted(() => {
   Object.defineProperty(globalThis, 'localStorage', {
@@ -39,7 +39,7 @@ vi.mock('@/libs/trpc/client', () => ({
 }));
 
 vi.mock('@/features/Settings/features/SettingHeader', () => ({
-  default: ({ title }: { title: string }) => <h1>{title}</h1>,
+  SettingHeader: ({ title }: { title: string }) => <h1>{title}</h1>,
 }));
 
 vi.mock('./features/CreateAppModal', () => ({
@@ -55,11 +55,11 @@ vi.mock('./features/AppDetail', () => ({
 }));
 
 vi.mock('./features/AppListSkeleton', () => ({
-  default: () => <div>app-list-skeleton</div>,
+  AppListSkeleton: () => <div>app-list-skeleton</div>,
 }));
 
 vi.mock('./features/OAuthApps', () => ({
-  default: () => <div>oauth-apps-page</div>,
+  OAuthApps: () => <div>oauth-apps-page</div>,
 }));
 
 const initialUserStoreState = useUserStore.getState();

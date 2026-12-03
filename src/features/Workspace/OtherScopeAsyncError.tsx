@@ -56,4 +56,4 @@ const OtherScopeAsyncError = memo<OtherScopeAsyncErrorProps>(
 
 OtherScopeAsyncError.displayName = 'OtherScopeAsyncError';
 
-export default OtherScopeAsyncError;
+export { OtherScopeAsyncError };

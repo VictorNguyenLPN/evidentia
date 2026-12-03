@@ -49,4 +49,4 @@ const CreateAppButton = ({ size }: { size?: 'small' }) => {
   );
 };
 
-export default CreateAppButton;
+export { CreateAppButton };

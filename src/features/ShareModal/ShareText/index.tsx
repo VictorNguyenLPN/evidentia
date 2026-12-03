@@ -5,13 +5,13 @@ import { CopyIcon, DownloadIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ExportLayout from '../components/ExportLayout';
+import { ExportLayout } from '../components/ExportLayout';
 import { flattenExportMessages } from '../flattenExportMessages';
 import { useShareData } from '../ShareDataProvider';
 import { useExportMessages } from '../useExportMessages';
-import Preview from './Preview';
+import { Preview } from './Preview';
 import { generateMarkdown } from './template';
-import TextOptions from './TextOptions';
+import { TextOptions } from './TextOptions';
 import { type FieldType } from './types';
 
 const DEFAULT_FIELD_VALUE: FieldType = {
@@ -81,4 +81,4 @@ const ShareText = memo(() => {
   );
 });
 
-export default ShareText;
+export { ShareText };

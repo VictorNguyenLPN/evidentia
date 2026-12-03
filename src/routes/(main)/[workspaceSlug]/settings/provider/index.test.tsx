@@ -18,11 +18,11 @@ vi.mock('@/business/client/hooks/useIsWorkspaceLoading', () => ({
 vi.mock('@/const/version', () => ({ isCustomBranding: false }));
 
 vi.mock('@/features/Settings/provider/_layout/Desktop', () => ({
-  default: ({ children }: PropsWithChildren) => <>{children}</>,
+  Layout: ({ children }: PropsWithChildren) => <>{children}</>,
 }));
 
 vi.mock('@/features/Settings/provider/_layout/Mobile', () => ({
-  default: ({ children }: PropsWithChildren) => <>{children}</>,
+  Layout: ({ children }: PropsWithChildren) => <>{children}</>,
 }));
 
 vi.mock('@/features/Settings/provider/detail', async () => {
@@ -38,7 +38,7 @@ vi.mock('@/features/Settings/provider/detail', async () => {
     );
   };
 
-  return { default: ProviderDetail };
+  return { ProviderDetailPage: ProviderDetail };
 });
 
 const renderPage = (providerId: string) =>

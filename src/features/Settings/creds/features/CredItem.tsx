@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useDensity } from '@/styles/density';
 
-import CredIcon from './CredIcon';
+import { CredIcon } from './CredIcon';
 import { styles } from './style';
 
 interface CredItemProps {
@@ -80,4 +80,4 @@ const CredItem: FC<CredItemProps> = memo(({ cred, extra, onClick, tags, titleSuf
 
 CredItem.displayName = 'CredItem';
 
-export default CredItem;
+export { CredItem };

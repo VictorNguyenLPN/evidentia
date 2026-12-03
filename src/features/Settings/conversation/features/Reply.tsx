@@ -114,4 +114,4 @@ const Reply = memo(() => {
 
 Reply.displayName = 'ConversationReply';
 
-export default Reply;
+export { Reply };

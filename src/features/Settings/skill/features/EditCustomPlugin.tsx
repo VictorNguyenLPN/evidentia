@@ -45,4 +45,4 @@ const EditCustomPlugin = memo<EditCustomPluginProps>(
   },
 );
 
-export default EditCustomPlugin;
+export { EditCustomPlugin };

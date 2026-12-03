@@ -184,4 +184,4 @@ const ShareVisitorSidebarNav = () => {
   );
 };
 
-export default ShareVisitorSidebarNav;
+export { ShareVisitorSidebarNav };

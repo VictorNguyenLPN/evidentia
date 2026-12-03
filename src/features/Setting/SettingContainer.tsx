@@ -48,4 +48,4 @@ const SettingContainer = memo<PropsWithChildren<SettingContainerProps>>(
   },
 );
 
-export default SettingContainer;
+export { SettingContainer };

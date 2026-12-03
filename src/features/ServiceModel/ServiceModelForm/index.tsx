@@ -39,9 +39,9 @@ import {
   type StoredSystemAgent,
   tierOfSlot,
 } from '../serviceModelState';
-import SlotRow, { type RowState } from './SlotRow';
+import { type RowState, SlotRow } from './SlotRow';
 import { PICKER_WIDTH, styles } from './style';
-import TierRow from './TierRow';
+import { TierRow } from './TierRow';
 import { type ModelKind } from './useModelCatalog';
 
 /** The model new agents start with; it lives in `defaultAgent`, not in `systemAgent`. */
@@ -573,4 +573,4 @@ const ServiceModelForm = ({ scope = 'personal' }: ServiceModelFormProps) => {
   );
 };
 
-export default ServiceModelForm;
+export { ServiceModelForm };

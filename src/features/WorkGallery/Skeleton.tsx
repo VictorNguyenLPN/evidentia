@@ -61,4 +61,4 @@ const WorkGallerySkeleton = () => (
   </Flexbox>
 );
 
-export default WorkGallerySkeleton;
+export { WorkGallerySkeleton };

@@ -7,9 +7,9 @@ import { memo, Suspense, useState } from 'react';
 import { isDesktop } from '@/const/version';
 import { useCloseOnNavigate } from '@/hooks/useCloseOnNavigate';
 
-import PanelContent from './PanelContent';
-import PanelContentSkeleton from './PanelContentSkeleton';
-import UpgradeBadge from './UpgradeBadge';
+import { PanelContent } from './PanelContent';
+import { PanelContentSkeleton } from './PanelContentSkeleton';
+import { UpgradeBadge } from './UpgradeBadge';
 import { useNewVersion } from './useNewVersion';
 
 const styles = createStaticStyles(({ css }) => {
@@ -60,4 +60,4 @@ const UserPanel = memo<PropsWithChildren>(({ children }) => {
 
 UserPanel.displayName = 'UserPanel';
 
-export default UserPanel;
+export { UserPanel };

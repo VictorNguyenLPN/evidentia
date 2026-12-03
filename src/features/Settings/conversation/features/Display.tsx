@@ -14,7 +14,7 @@ import { useUserStore } from '@/store/user';
 import { settingsSelectors, userGeneralSettingsSelectors } from '@/store/user/selectors';
 
 import { FontSizeControl } from './FontSize';
-import LinkIconPreview from './LinkIconPreview';
+import { LinkIconPreview } from './LinkIconPreview';
 
 /** How messages render: text size, link icons and the per-reply usage row. */
 const Display = memo(() => {
@@ -101,4 +101,4 @@ const Display = memo(() => {
 
 Display.displayName = 'ConversationDisplay';
 
-export default Display;
+export { Display };

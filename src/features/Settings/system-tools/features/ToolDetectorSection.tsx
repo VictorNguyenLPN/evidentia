@@ -216,4 +216,4 @@ const ToolDetectorSection = memo(() => {
   );
 });
 
-export default ToolDetectorSection;
+export { ToolDetectorSection };

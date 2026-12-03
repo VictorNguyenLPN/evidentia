@@ -127,10 +127,10 @@ const renderFooter = async ({
     useActiveNavKey: () => (homeSidebar ? 'home' : 'discover'),
   }));
   vi.doMock('@/features/User/UserPanel/ThemeButton', () => ({
-    default: () => null,
+    ThemeButton: () => null,
   }));
   vi.doMock('@/features/Workspace/WorkspaceLink', () => ({
-    default: ({ children, to }: { children: React.ReactNode; to: string }) => (
+    WorkspaceLink: ({ children, to }: { children: React.ReactNode; to: string }) => (
       <a href={to}>{children}</a>
     ),
   }));

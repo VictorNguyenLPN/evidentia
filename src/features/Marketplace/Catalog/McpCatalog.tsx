@@ -14,7 +14,7 @@ import { Pagination } from '@/features/Community/List/Pagination';
 import { McpEmpty } from '@/features/Community/McpEmpty';
 import { matchesConnectorKeyword } from '@/features/Settings/skill/features/connectorSections';
 import { RowAddAction, RowMoreMenu } from '@/features/Settings/skill/features/RowActions';
-import SkillListRow from '@/features/Settings/skill/features/SkillListRow';
+import { SkillListRow } from '@/features/Settings/skill/features/SkillListRow';
 import { useCategory as useMcpCategory } from '@/hooks/useMCPCategory';
 import { usePermission } from '@/hooks/usePermission';
 import { useQuery } from '@/hooks/useQuery';

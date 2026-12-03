@@ -69,4 +69,4 @@ const MobileWorkspaceSettingCategory = memo(() => {
 
 MobileWorkspaceSettingCategory.displayName = 'MobileWorkspaceSettingCategory';
 
-export default MobileWorkspaceSettingCategory;
+export { MobileWorkspaceSettingCategory };

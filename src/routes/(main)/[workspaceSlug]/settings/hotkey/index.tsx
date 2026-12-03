@@ -1,6 +1,6 @@
 'use client';
 
-import HotkeySetting from '@/features/Settings/hotkey';
+import { Page as HotkeySetting } from '@/features/Settings/hotkey';
 
 /**
  * Account hotkeys mirrored under `/:workspaceSlug/settings/hotkey`.

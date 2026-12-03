@@ -197,4 +197,4 @@ const CatalogPageHeader = memo<CatalogPageHeaderProps>(
 );
 
 CatalogPageHeader.displayName = 'CatalogPageHeader';
-export default CatalogPageHeader;
+export { CatalogPageHeader };

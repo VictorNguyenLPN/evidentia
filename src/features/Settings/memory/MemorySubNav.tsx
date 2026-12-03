@@ -76,4 +76,4 @@ const MemorySubNav = ({ activeSection }: MemorySubNavProps) => {
   );
 };
 
-export default MemorySubNav;
+export { MemorySubNav };

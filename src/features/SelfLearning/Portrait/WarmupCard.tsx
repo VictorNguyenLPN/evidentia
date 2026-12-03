@@ -114,4 +114,4 @@ const WarmupCard = memo<WarmupCardProps>(({ candidateCount, domainTitles, warmup
 
 WarmupCard.displayName = 'ExpertiseWarmupCard';
 
-export default WarmupCard;
+export { WarmupCard };

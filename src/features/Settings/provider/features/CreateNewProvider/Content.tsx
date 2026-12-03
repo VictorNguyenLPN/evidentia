@@ -179,4 +179,4 @@ const CreateNewProviderContent = memo(() => {
   );
 });
 
-export default CreateNewProviderContent;
+export { CreateNewProviderContent };

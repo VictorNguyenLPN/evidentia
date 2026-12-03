@@ -46,4 +46,4 @@ const ThisComputer = memo(() => {
 
 ThisComputer.displayName = 'ThisComputer';
 
-export default ThisComputer;
+export { ThisComputer };

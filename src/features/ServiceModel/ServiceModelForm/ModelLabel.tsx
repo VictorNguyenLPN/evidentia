@@ -34,4 +34,4 @@ const ModelLabel = ({ hint, model, name }: ModelLabelProps) => (
   </Flexbox>
 );
 
-export default ModelLabel;
+export { ModelLabel };

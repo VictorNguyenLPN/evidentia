@@ -12,7 +12,7 @@ import { useLocation, useSearchParams } from 'react-router';
 import { SCROLL_PARENT_ID } from '@/features/Community/constants';
 import { CustomConnectorModal } from '@/features/Connectors';
 import { openSkillImportModal } from '@/features/SkillStore/SkillImportModal';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useConnectorManageable } from '@/hooks/useConnectorManagePolicy';
 import { usePermission } from '@/hooks/usePermission';
 import { isMobileSurface } from '@/utils/mobileSurface';

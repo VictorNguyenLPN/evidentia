@@ -109,4 +109,4 @@ const Schema = memo(() => {
   );
 });
 
-export default Schema;
+export { Schema };

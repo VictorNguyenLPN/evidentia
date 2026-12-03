@@ -6,7 +6,7 @@ import { FileWarningIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
-import SkillViewer from '@/features/SkillViewer';
+import { SkillViewer } from '@/features/SkillViewer';
 
 import { useAgentSkill } from './useAgentSkill';
 

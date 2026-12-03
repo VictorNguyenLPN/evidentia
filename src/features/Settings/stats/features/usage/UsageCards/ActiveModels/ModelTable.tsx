@@ -198,4 +198,4 @@ const ModelTable = memo<UsageChartProps>(({ data, isLoading, groupBy, resolveUse
   );
 });
 
-export default ModelTable;
+export { ModelTable };

@@ -31,4 +31,4 @@ const AboutList = memo<AboutListProps>(({ grid, items, ItemRender }) => {
   );
 });
 
-export default AboutList;
+export { AboutList };

@@ -8,7 +8,7 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { saveToast } from '@/store/utils/saveToast';
 
-import ProfileRow from './ProfileRow';
+import { ProfileRow } from './ProfileRow';
 
 const FullNameRow = () => {
   const { t } = useTranslation('auth');
@@ -51,4 +51,4 @@ const FullNameRow = () => {
   );
 };
 
-export default FullNameRow;
+export { FullNameRow };

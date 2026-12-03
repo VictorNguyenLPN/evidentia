@@ -4,7 +4,7 @@ import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 
 import { createStore, Provider } from '@/features/Conversation/store';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 
 import { ArchivedNotice } from './ArchivedNotice';
 import { ThreadRootMessage } from './ChannelMessage';

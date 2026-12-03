@@ -1,7 +1,7 @@
 'use client';
 
-import AppDetailSkeleton from '@/features/Settings/oauth-apps/features/AppDetailSkeleton';
-import AppListSkeleton from '@/features/Settings/oauth-apps/features/AppListSkeleton';
+import { AppDetailSkeleton } from '@/features/Settings/oauth-apps/features/AppDetailSkeleton';
+import { AppListSkeleton } from '@/features/Settings/oauth-apps/features/AppListSkeleton';
 
 import { SkeletonBar } from '../../Bar';
 import type { SettingsTabSkeleton, SettingsTabSkeletonProps } from './types';

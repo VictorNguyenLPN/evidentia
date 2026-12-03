@@ -1,5 +1,5 @@
-import DataStatistics from '@/features/User/DataStatistics';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { DataStatistics } from '@/features/User/DataStatistics';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 /**
  * Statistics section of the user panel. Business slot: the default renders the

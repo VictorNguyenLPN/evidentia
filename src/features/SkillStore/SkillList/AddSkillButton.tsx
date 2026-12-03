@@ -52,4 +52,4 @@ const AddSkillButton = () => {
   );
 };
 
-export default AddSkillButton;
+export { AddSkillButton };

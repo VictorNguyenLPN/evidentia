@@ -36,7 +36,7 @@ import { benchmarkDatasetPath, runBackPath } from '@/features/LobeBench/experime
 import { useIsLobeBenchBenchmark } from '@/features/LobeBench/useIsLobeBenchBenchmark';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useEvalStore } from '@/store/eval';
 import { densityVars } from '@/styles/densityVars';
 

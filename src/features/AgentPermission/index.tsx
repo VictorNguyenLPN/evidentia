@@ -8,7 +8,7 @@ import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import { NavHeader } from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { StyleSheet } from '@/utils/style';

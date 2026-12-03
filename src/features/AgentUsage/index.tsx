@@ -8,7 +8,7 @@ import { AsyncError } from '@/components/AsyncError';
 import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import { AGENT_PROFILE_TABS_CENTER_STYLE, AgentProfileTabs } from '@/features/AgentProfileTabs';
 import { NavHeader } from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';
 import { type AgentUsageGranularity } from '@/types/usage/usageRecord';
 import { StyleSheet } from '@/utils/style';

@@ -15,7 +15,7 @@ import { useUserStore } from '@/store/user';
 import { preferenceSelectors, userGeneralSettingsSelectors } from '@/store/user/selectors';
 
 import { APPLICATION_DEFAULT_FONT, useSystemFontOptions } from '../useSystemFontOptions';
-import FallbackFontList from './FallbackFontList';
+import { FallbackFontList } from './FallbackFontList';
 import { joinFontStack, parseFontStack } from './fontStack';
 
 const FontSettings = memo(() => {
@@ -185,4 +185,4 @@ const FontSettings = memo(() => {
   );
 });
 
-export default FontSettings;
+export { FontSettings };

@@ -3,7 +3,7 @@
 import { Button, Flexbox, Text } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import VirtuosoLoading from './VirtuosoLoading';
+import { VirtuosoLoading } from './VirtuosoLoading';
 
 /** What the "agents using this plugin" grid footer needs, passed as Virtuoso `context`. */
 export interface AgentsFooterContext {
@@ -32,4 +32,4 @@ const AgentsFooter = ({ context }: { context?: AgentsFooterContext }) => {
   return <div style={{ height: 16 }} />;
 };
 
-export default AgentsFooter;
+export { AgentsFooter };

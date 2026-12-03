@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import MemorySetting from './Memory';
+import { MemorySetting } from './Memory';
 
 const setSettingsMock = vi.hoisted(() => vi.fn());
 const memorySettingsMock = vi.hoisted(() => ({ value: {} as { enabled?: boolean } }));

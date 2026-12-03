@@ -2,8 +2,8 @@
 
 import { createModal, type ModalInstance } from '@lobehub/ui';
 
-import CredModalTitle from '../CredModalTitle';
-import ViewCredModalContent, { type ViewCredModalContentProps } from './Content';
+import { CredModalTitle } from '../CredModalTitle';
+import { ViewCredModalContent, type ViewCredModalContentProps } from './Content';
 
 export const createViewCredModal = (props: ViewCredModalContentProps): ModalInstance =>
   createModal({

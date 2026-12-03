@@ -5,7 +5,7 @@ import { ChevronRight } from 'lucide-react';
 import { memo, type ReactNode, type RefObject, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import type { AssistantMarketSource } from '@/types/discover';
 
 import type { MarketAgentSummary } from './marketAgentCatalog';

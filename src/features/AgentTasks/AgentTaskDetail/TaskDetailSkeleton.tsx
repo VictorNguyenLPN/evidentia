@@ -5,7 +5,7 @@ import { memo } from 'react';
 
 import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { NavHeader } from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { densityVars } from '@/styles/densityVars';
 

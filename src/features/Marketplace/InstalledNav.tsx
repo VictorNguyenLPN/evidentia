@@ -7,7 +7,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 
 import { ConnectedAppNav } from './Apps/ConnectedAppNav';

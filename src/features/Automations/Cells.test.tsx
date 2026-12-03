@@ -9,7 +9,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TopicCell } from './Cells';
 
 vi.mock('@/features/Workspace/WorkspaceLink', () => ({
-  default: ({ children, to }: { children: ReactNode; to: string }) => <a href={to}>{children}</a>,
+  WorkspaceLink: ({ children, to }: { children: ReactNode; to: string }) => (
+    <a href={to}>{children}</a>
+  ),
 }));
 
 const item = (patch: Partial<InboundWebhookItem>) =>

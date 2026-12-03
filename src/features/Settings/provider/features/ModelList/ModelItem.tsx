@@ -262,4 +262,4 @@ const ModelItem = memo<ModelItemProps>(
   },
 );
 
-export default ModelItem;
+export { ModelItem };

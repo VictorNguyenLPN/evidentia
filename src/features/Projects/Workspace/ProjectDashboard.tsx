@@ -37,7 +37,7 @@ import {
   getProjectSettingsPath,
   getProjectTasksPath,
 } from '@/features/Projects/Layout/navigation';
-import WorkSummaryCard from '@/features/Work/WorkSummaryCard';
+import { WorkSummaryCard } from '@/features/Work/WorkSummaryCard';
 import { useOpenWork } from '@/features/WorkGallery/useOpenWork';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { goalSelectors, useGoalStore } from '@/store/goal';

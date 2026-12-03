@@ -60,4 +60,4 @@ const MessageCommentBadge = memo<MessageCommentBadgeProps>(({ count, messageId, 
 
 MessageCommentBadge.displayName = 'MessageCommentBadge';
 
-export default MessageCommentBadge;
+export { MessageCommentBadge };

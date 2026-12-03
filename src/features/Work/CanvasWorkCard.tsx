@@ -130,4 +130,4 @@ const CanvasWorkCard = memo<CanvasWorkCardProps>(({ className, item, onOpen, xst
 
 CanvasWorkCard.displayName = 'CanvasWorkCard';
 
-export default CanvasWorkCard;
+export { CanvasWorkCard };

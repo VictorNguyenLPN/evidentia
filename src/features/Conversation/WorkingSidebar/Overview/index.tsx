@@ -27,7 +27,7 @@ import { BranchSwitcher } from '@/features/ChatInput/ControlBar/BranchSwitcher';
 import { WorktreeSwitcher } from '@/features/ChatInput/ControlBar/WorktreeSwitcher';
 import { getAllWorkSummaries } from '@/features/Conversation/store/slices/data/workSummaries';
 import type { TopicPullRequestView } from '@/features/TopicPullRequests/pullRequestView';
-import WorkSummaryCard from '@/features/Work/WorkSummaryCard';
+import { WorkSummaryCard } from '@/features/Work/WorkSummaryCard';
 import { gitService } from '@/services/git';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';

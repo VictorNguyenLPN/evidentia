@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { AsyncError } from '@/components/AsyncError';
 import { LabsFormSkeleton } from '@/components/Skeleton/Settings/tabs/Labs';
 import { FORM_STYLE } from '@/const/layoutTokens';
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
@@ -165,4 +165,4 @@ const Page = ({ showSettingHeader = true }: PageProps) => {
   );
 };
 
-export default Page;
+export { Page };

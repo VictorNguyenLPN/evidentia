@@ -5,7 +5,7 @@ import type * as BaseUI from '@lobehub/ui';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import SocialShare from '.';
+import { SocialShare } from '.';
 
 const mocks = vi.hoisted(() => ({
   copyToClipboard: vi.fn(),

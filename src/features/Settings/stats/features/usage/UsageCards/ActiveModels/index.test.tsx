@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { UsageLog } from '@/types/usage/usageRecord';
 
 import { GroupBy } from '../../../../types';
-import ActiveModels from './index';
+import { ActiveModels } from './index';
 
 vi.mock('@/components/LobeIcons', () => ({
   ModelIcon: ({ model }: { model: string }) => <span>{model}</span>,

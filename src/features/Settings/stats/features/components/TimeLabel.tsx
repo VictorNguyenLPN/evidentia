@@ -25,4 +25,4 @@ const TimeLabel = memo<{
   );
 });
 
-export default TimeLabel;
+export { TimeLabel };

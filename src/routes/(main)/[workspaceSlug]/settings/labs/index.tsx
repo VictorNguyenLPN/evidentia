@@ -1,6 +1,6 @@
 'use client';
 
-import LabsSetting from '@/features/Settings/labs';
+import { Page as LabsSetting } from '@/features/Settings/labs';
 
 /**
  * Labs (experimental features) mirrored under `/:workspaceSlug/settings/labs`.

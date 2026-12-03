@@ -190,4 +190,4 @@ const Item = memo<DiscoverMcpItem>(({ name, description, icon, identifier }) => 
 
 Item.displayName = 'CommunityListItem';
 
-export default Item;
+export { Item };

@@ -2,7 +2,7 @@ import { cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
 import { CalendarClock, FolderXIcon, HeartPulse, TagIcon, UserRound } from 'lucide-react';
 import { memo } from 'react';
 
-import TaskLabelDot from '@/features/TaskLabels/TaskLabelDot';
+import { TaskLabelDot } from '@/features/TaskLabels/TaskLabelDot';
 import { useDensityTokens } from '@/styles/density';
 
 import { AssigneeAvatar } from '../features/AssigneeAvatar';

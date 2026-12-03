@@ -62,4 +62,4 @@ const Overview = memo(() => {
   );
 });
 
-export default Overview;
+export { Overview };

@@ -13,7 +13,7 @@ import { describe, expect, it, vi } from 'vitest';
 import spend from '@/locales/default/spend';
 
 import zhSpend from '../../../../../../locales/zh-CN/spend.json';
-import UsageTable from './UsageTable';
+import { UsageTable } from './UsageTable';
 
 vi.unmock('react-i18next');
 

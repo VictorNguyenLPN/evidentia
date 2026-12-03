@@ -48,4 +48,4 @@ const Switch = ({ id, Component }: SwitchProps) => {
   return canManageProvider ? switchNode : <Tooltip title={reason}>{switchNode}</Tooltip>;
 };
 
-export default Switch;
+export { Switch };

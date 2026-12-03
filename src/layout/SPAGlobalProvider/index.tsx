@@ -42,7 +42,7 @@ const BackgroundActivityMonitor = lazy(() =>
     default: m.BackgroundActivityMonitor,
   })),
 );
-const TaskDock = lazy(() => import('@/features/TaskDock'));
+const TaskDock = lazy(() => import('@/features/TaskDock').then((m) => ({ default: m.TaskDock })));
 
 const devDockLayoutStyle: CSSProperties = {
   alignItems: 'center',

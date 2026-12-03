@@ -56,4 +56,4 @@ const AgentItem = memo<AgentItemProps>(
   },
 );
 
-export default AgentItem;
+export { AgentItem };

@@ -1,7 +1,7 @@
 'use client';
 
 import { LobehubDetailProvider } from './LobehubDetailProvider';
-import SkillDetailInner from './SkillDetailInner';
+import { SkillDetailInner } from './SkillDetailInner';
 
 export interface LobehubSkillDetailContentProps {
   identifier: string;

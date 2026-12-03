@@ -8,8 +8,8 @@ import { VirtuosoGrid } from 'react-virtuoso';
 
 import { ArticleSkeleton } from '@/components/Skeleton';
 
-import AgentItem from './AgentItem';
-import AgentsFooter, { type AgentsFooterContext } from './AgentsFooter';
+import { AgentItem } from './AgentItem';
+import { AgentsFooter, type AgentsFooterContext } from './AgentsFooter';
 import { useDetailContext } from './DetailContext';
 import { agentListStyles as styles } from './style';
 import { usePluginAgentList } from './usePluginAgentList';
@@ -69,4 +69,4 @@ const Agents = memo(() => {
   );
 });
 
-export default Agents;
+export { Agents };

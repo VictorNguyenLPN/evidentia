@@ -88,4 +88,4 @@ const TaughtList = memo<{ habits: ExpertiseHabit[] }>(({ habits }) => {
 
 TaughtList.displayName = 'ExpertiseTaughtList';
 
-export default TaughtList;
+export { TaughtList };

@@ -9,4 +9,4 @@ const WorkspaceSettingsTitle = memo<PropsWithChildren>(({ children }) => (
 
 WorkspaceSettingsTitle.displayName = 'WorkspaceSettingsTitle';
 
-export default WorkspaceSettingsTitle;
+export { WorkspaceSettingsTitle };

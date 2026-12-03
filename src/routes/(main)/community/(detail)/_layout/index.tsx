@@ -6,8 +6,8 @@ import { memo } from 'react';
 import { Outlet } from 'react-router';
 
 import { MAX_WIDTH, SCROLL_PARENT_ID } from '@/features/Community/constants';
-import Footer from '@/features/Setting/Footer';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { Footer } from '@/features/Setting/Footer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { RouteSkeletonChromeProvider } from '@/spa/router/routeSkeletonChrome';
 
 import Header from './Header';

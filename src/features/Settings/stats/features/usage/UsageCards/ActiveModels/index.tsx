@@ -12,7 +12,7 @@ import { formatNumber } from '@/utils/format';
 
 import { type UsageChartProps } from '../../../../types';
 import { GroupBy } from '../../../../types';
-import ModelTable from './ModelTable';
+import { ModelTable } from './ModelTable';
 
 const computeList = (data: UsageLog[], groupBy: GroupBy): string[] => {
   if (!data || data?.length === 0) return [];
@@ -133,4 +133,4 @@ const ActiveModels = memo<UsageChartProps>(({ data, isLoading, groupBy, resolveU
   );
 });
 
-export default ActiveModels;
+export { ActiveModels };

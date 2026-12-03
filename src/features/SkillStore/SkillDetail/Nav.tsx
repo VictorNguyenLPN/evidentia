@@ -65,4 +65,4 @@ const Nav = memo<NavProps>(({ activeTab = 'overview', setActiveTab }) => {
   );
 });
 
-export default Nav;
+export { Nav };

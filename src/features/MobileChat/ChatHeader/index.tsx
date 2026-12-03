@@ -5,7 +5,7 @@ import { ChatHeader } from '@lobehub/ui/mobile';
 import { memo, useState } from 'react';
 
 import { ShareButtonComponent as ShareButton } from '@/features/AgentChat/Conversation/Header/ShareButton';
-import TopicCommentButton from '@/features/TopicComment/TopicCommentButton';
+import { TopicCommentButton } from '@/features/TopicComment/TopicCommentButton';
 import { useQueryRoute } from '@/hooks/useQueryRoute';
 
 import { ChatHeaderTitle } from './ChatHeaderTitle';

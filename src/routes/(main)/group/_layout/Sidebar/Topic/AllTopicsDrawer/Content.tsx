@@ -7,7 +7,7 @@ import { type VListHandle } from 'virtua';
 import { VList } from 'virtua';
 
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
-import TopicEmpty from '@/features/TopicEmpty';
+import { TopicEmpty } from '@/features/TopicEmpty';
 import { useSidebarTopicSearch } from '@/hooks/useSidebarTopicSearch';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';

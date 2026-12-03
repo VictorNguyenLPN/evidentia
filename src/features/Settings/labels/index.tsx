@@ -1,6 +1,6 @@
 'use client';
 
-import LabelsContent from '@/features/TaskLabels/Settings/LabelsSettingsTabs';
+import { LabelsSettingsTabs as LabelsContent } from '@/features/TaskLabels/Settings/LabelsSettingsTabs';
 
 /**
  * Personal label registry. The same surface serves both scopes — it reads the
@@ -11,4 +11,4 @@ const LabelsSetting = () => <LabelsContent />;
 
 LabelsSetting.displayName = 'LabelsSetting';
 
-export default LabelsSetting;
+export { LabelsSetting };

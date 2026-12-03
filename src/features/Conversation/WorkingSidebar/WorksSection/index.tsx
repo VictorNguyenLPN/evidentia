@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { AsyncError } from '@/components/AsyncError';
 import { SkeletonList } from '@/components/Skeleton/NavPanel/List';
 import { getAllWorkSummaries } from '@/features/Conversation/store/slices/data/workSummaries';
-import WorkSummaryCard from '@/features/Work/WorkSummaryCard';
+import { WorkSummaryCard } from '@/features/Work/WorkSummaryCard';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
 import { workService } from '@/services/work';
 import { useChatStore } from '@/store/chat';

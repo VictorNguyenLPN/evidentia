@@ -3,7 +3,7 @@
 import { Flexbox } from '@lobehub/ui';
 
 import { NavHeader } from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
 import { SkeletonBar } from './Bar';

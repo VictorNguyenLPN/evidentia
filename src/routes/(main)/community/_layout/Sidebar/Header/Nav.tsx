@@ -18,7 +18,7 @@ import {
 import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { type NavItemProps } from '@/features/NavPanel/components/NavItem';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { DiscoverTab } from '@/types/discover';

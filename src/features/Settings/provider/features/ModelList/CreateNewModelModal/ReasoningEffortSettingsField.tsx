@@ -90,4 +90,4 @@ const ReasoningEffortSettingsField = memo<ReasoningEffortSettingsFieldProps>(
   },
 );
 
-export default ReasoningEffortSettingsField;
+export { ReasoningEffortSettingsField };

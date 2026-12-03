@@ -59,7 +59,13 @@ vi.mock('@/features/Conversation/Messages/Contexts/MessageActionProvider', () =>
 }));
 
 vi.mock('@/features/WideScreenContainer', () => ({
-  default: ({ children, style }: { children?: ReactNode; style?: React.CSSProperties }) => (
+  WideScreenContainer: ({
+    children,
+    style,
+  }: {
+    children?: ReactNode;
+    style?: React.CSSProperties;
+  }) => (
     <div data-testid={'welcome'} style={style}>
       {children}
     </div>

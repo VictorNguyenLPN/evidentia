@@ -38,7 +38,7 @@ import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { fileChatSelectors, useFileStore } from '@/store/file';
 
 import { buildMessageContextSelections } from '../../ChatInput/utils/contextSelections';
-import WideScreenContainer from '../../WideScreenContainer';
+import { WideScreenContainer } from '../../WideScreenContainer';
 import { usePendingInterventions } from '../hooks/usePendingInterventions';
 import { useRecoverClientMcpSteps } from '../hooks/useRecoverClientMcpSteps';
 import { InterventionBar } from '../InterventionBar';

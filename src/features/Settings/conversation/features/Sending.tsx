@@ -172,4 +172,4 @@ const Sending = memo(() => {
 
 Sending.displayName = 'ConversationSending';
 
-export default Sending;
+export { Sending };

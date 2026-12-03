@@ -243,4 +243,4 @@ const CreateAppModalContent: FC<CreateAppModalContentProps> = ({ onSubmit }) => 
   );
 };
 
-export default CreateAppModalContent;
+export { CreateAppModalContent };

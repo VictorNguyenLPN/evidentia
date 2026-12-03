@@ -45,4 +45,4 @@ const Item = memo<ItemProps>(({ title, description, disabled, prompt }) => {
   );
 });
 
-export default Item;
+export { Item };

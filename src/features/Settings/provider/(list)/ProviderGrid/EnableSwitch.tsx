@@ -30,4 +30,4 @@ const Switch = ({ id, Component, enabled }: SwitchProps) => {
   );
 };
 
-export default Switch;
+export { Switch };

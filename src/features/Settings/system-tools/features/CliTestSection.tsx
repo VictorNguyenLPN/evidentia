@@ -100,4 +100,4 @@ const CliTestSection = memo(() => {
   );
 });
 
-export default CliTestSection;
+export { CliTestSection };

@@ -23,8 +23,8 @@ import { API_KEY_FULL_ACCESS_SCOPE, type ApiKeyScope } from '@/const/apiKeyScope
 import { densityTokens } from '@/styles/density.stylex';
 import { type CreateApiKeyParams } from '@/types/apiKey';
 
-import ApiKeyDatePicker from '../ApiKeyDatePicker';
-import ScopeSelector from './ScopeSelector';
+import { ApiKeyDatePicker } from '../ApiKeyDatePicker';
+import { ScopeSelector } from './ScopeSelector';
 
 const styles = stylex.create({
   keyBlock: {
@@ -211,4 +211,4 @@ const ApiKeyModalContent: FC<ApiKeyModalContentProps> = ({ onSubmit }) => {
   );
 };
 
-export default ApiKeyModalContent;
+export { ApiKeyModalContent };

@@ -8,7 +8,7 @@ import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import { AGENT_PROFILE_TABS_CENTER_STYLE, AgentProfileTabs } from '@/features/AgentProfileTabs';
 import { AutomationList } from '@/features/Automations/AutomationList';
 import { NavHeader } from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 

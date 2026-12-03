@@ -10,7 +10,7 @@ import { AgentShareSkeleton } from './AgentShare';
 const containerWidths: (number | undefined)[] = [];
 
 vi.mock('@/features/WideScreenContainer', () => ({
-  default: ({ children, minWidth }: { children: ReactNode; minWidth?: number }) => {
+  WideScreenContainer: ({ children, minWidth }: { children: ReactNode; minWidth?: number }) => {
     containerWidths.push(minWidth);
     return children;
   },

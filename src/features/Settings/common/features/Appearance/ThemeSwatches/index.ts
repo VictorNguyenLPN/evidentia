@@ -1,2 +1,2 @@
-export { default as ThemeSwatchesNeutral } from './ThemeSwatchesNeutral';
-export { default as ThemeSwatchesPrimary } from './ThemeSwatchesPrimary';
+export { ThemeSwatchesNeutral } from './ThemeSwatchesNeutral';
+export { ThemeSwatchesPrimary } from './ThemeSwatchesPrimary';

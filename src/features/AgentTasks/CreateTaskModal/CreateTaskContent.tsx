@@ -28,8 +28,8 @@ import {
 } from '@/features/EditorCanvas/editorAttachments';
 import { releaseEditorSelection } from '@/features/EditorCanvas/releaseEditorSelection';
 import { pickedLabelIds, resolveTaskLabelRefs } from '@/features/TaskLabels/labelPickerModel';
-import TaskLabelChips from '@/features/TaskLabels/TaskLabelChips';
-import TaskLabelPicker from '@/features/TaskLabels/TaskLabelPicker';
+import { TaskLabelChips } from '@/features/TaskLabels/TaskLabelChips';
+import { TaskLabelPicker } from '@/features/TaskLabels/TaskLabelPicker';
 import { usePermission } from '@/hooks/usePermission';
 import { useGlobalStore } from '@/store/global';
 import { getTaskStoreState, useTaskStore } from '@/store/task';

@@ -6,7 +6,7 @@ import dayjs from 'dayjs';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import type { DashboardListItem } from '@/services/dashboard';
 import { densityVars } from '@/styles/densityVars';
 

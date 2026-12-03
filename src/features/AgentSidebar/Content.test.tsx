@@ -14,7 +14,7 @@ vi.mock('@/features/NavPanel/SideBarLayout', () => ({
 vi.mock('./Body', () => ({ Body: () => <div>topics</div> }));
 vi.mock('./Header', () => ({ HeaderInfo: () => null }));
 vi.mock('@/features/ShareVisitorTopics/SidebarNav', () => ({
-  default: () => <div>visitor-nav</div>,
+  ShareVisitorSidebarNav: () => <div>visitor-nav</div>,
 }));
 vi.mock('./ProfileNav', () => ({
   ProfileNav: ({ active }: { active: string }) => <div>profile-nav:{active}</div>,

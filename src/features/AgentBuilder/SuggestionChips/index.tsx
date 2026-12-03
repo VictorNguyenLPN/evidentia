@@ -5,7 +5,7 @@ import { RefreshCw } from 'lucide-react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SuggestQuestions, { type SuggestMode } from '@/features/SuggestQuestions';
+import { type SuggestMode, SuggestQuestions } from '@/features/SuggestQuestions';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';

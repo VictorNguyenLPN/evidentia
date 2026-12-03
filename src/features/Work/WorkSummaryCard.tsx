@@ -17,8 +17,8 @@ import { densityVars } from '@/styles/densityVars';
 import { getWorkVersionTotalTokens } from '@/utils/workCumulativeUsage';
 import { formatWorkVersionCost } from '@/utils/workVersionCost';
 
-import CanvasWorkCard from './CanvasWorkCard';
-import CollectionFan from './CollectionFan';
+import { CanvasWorkCard } from './CanvasWorkCard';
+import { CollectionFan } from './CollectionFan';
 import {
   getCollectionCoverUrl,
   getCollectionFanUrls,
@@ -554,4 +554,4 @@ const WorkSummaryCard = memo<WorkSummaryCardProps>(
 
 WorkSummaryCard.displayName = 'WorkSummaryCard';
 
-export default WorkSummaryCard;
+export { WorkSummaryCard };

@@ -17,19 +17,19 @@ export type ShareTabRenderer = (options: ShareTabRenderOptions) => ReactNode;
 
 const rendererLoaders: Record<ShareTab, () => Promise<ShareTabRenderer>> = {
   [ShareTab.JSON]: async () => {
-    const { default: ShareJSON } = await import('./ShareJSON');
+    const { ShareJSON } = await import('./ShareJSON');
     return () => <ShareJSON />;
   },
   [ShareTab.PDF]: async () => {
-    const { default: SharePdf } = await import('./SharePdf');
+    const { SharePdf } = await import('./SharePdf');
     return () => <SharePdf />;
   },
   [ShareTab.Screenshot]: async () => {
-    const { default: ShareImage } = await import('./ShareImage');
+    const { ShareImage } = await import('./ShareImage');
     return ({ mobile }) => <ShareImage mobile={mobile} />;
   },
   [ShareTab.Text]: async () => {
-    const { default: ShareText } = await import('./ShareText');
+    const { ShareText } = await import('./ShareText');
     return () => <ShareText />;
   },
 };

@@ -25,7 +25,7 @@ import { useTranslation } from 'react-i18next';
 
 import { SegmentBar } from '@/features/Eval/SegmentBar';
 import { StatusBadge } from '@/features/Eval/StatusBadge';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { formatDuration } from '@/routes/(main)/eval/utils';
 import { useEvalStore } from '@/store/eval';
 import { densityVars } from '@/styles/densityVars';

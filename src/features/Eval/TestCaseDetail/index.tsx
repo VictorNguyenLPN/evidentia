@@ -15,7 +15,7 @@ import { FileText, Pencil } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useEvalStore } from '@/store/eval';
 import { densityVars } from '@/styles/densityVars';
 

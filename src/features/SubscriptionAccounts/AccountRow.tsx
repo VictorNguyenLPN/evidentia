@@ -457,4 +457,4 @@ const AccountRow = ({ account, active, onOpen }: AccountRowProps) => {
   );
 };
 
-export default AccountRow;
+export { AccountRow };

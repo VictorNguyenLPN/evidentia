@@ -341,4 +341,4 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default Version;
+export { Version };

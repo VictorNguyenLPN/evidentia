@@ -33,7 +33,7 @@ import {
   VisibilityFilter,
   type VisibilityFilterValue,
 } from '@/components/VisibilityFilter';
-import SettingsPageActions from '@/features/Settings/features/SettingsPageActions';
+import { SettingsPageActions } from '@/features/Settings/features/SettingsPageActions';
 import { useDeviceList } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';

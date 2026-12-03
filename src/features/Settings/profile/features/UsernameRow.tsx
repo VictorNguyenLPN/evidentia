@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import ProfileRow from './ProfileRow';
+import { ProfileRow } from './ProfileRow';
 
 const UsernameRow = () => {
   const { t } = useTranslation('auth');
@@ -133,4 +133,4 @@ const UsernameRow = () => {
   );
 };
 
-export default UsernameRow;
+export { UsernameRow };

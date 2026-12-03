@@ -22,7 +22,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Avatar } from '@/components/Avatar';
 import { ImperativeModal } from '@/components/ImperativeModal';
-import SocialShare from '@/features/SocialShare';
+import { SocialShare } from '@/features/SocialShare';
 import { useShare } from '@/hooks/useShare';
 import CardBanner from '@/routes/(main)/community/components/CardBanner';
 

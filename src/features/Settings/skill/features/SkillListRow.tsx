@@ -177,4 +177,4 @@ export const ConnectedStatus = memo<{ label: string }>(({ label }) => (
 
 ConnectedStatus.displayName = 'ConnectedStatus';
 
-export default SkillListRow;
+export { SkillListRow };

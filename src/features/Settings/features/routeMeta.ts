@@ -58,7 +58,9 @@ export const createSettingsRouteMeta = ({ Skeleton, tab }: SettingsRouteMetaOpti
 export const settingsRouteMeta = createSettingsRouteMeta();
 
 // Route metas load with the router on first paint; keep the AI infra store out of that graph.
-const ProviderDynamicMeta = lazy(() => import('./ProviderDynamicMeta'));
+const ProviderDynamicMeta = lazy(() =>
+  import('./ProviderDynamicMeta').then((m) => ({ default: m.ProviderDynamicMeta })),
+);
 
 /** A provider's detail (`/settings/provider/:providerId`), titled after the provider. */
 export const providerDetailRouteMeta = routeMeta({

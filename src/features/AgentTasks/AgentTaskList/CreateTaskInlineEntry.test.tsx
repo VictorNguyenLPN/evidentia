@@ -180,7 +180,9 @@ vi.mock('@/store/user', () => ({
 // The label picker reads the label registry; its own behavior is covered by
 // `labelPickerModel.test.ts`.
 vi.mock('@/features/TaskLabels/TaskLabelPicker', () => ({
-  default: ({ children }: { children?: ReactNode }) => <div data-testid="labels">{children}</div>,
+  TaskLabelPicker: ({ children }: { children?: ReactNode }) => (
+    <div data-testid="labels">{children}</div>
+  ),
 }));
 
 vi.mock('../features/TaskPriorityTag', () => ({

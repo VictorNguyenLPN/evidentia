@@ -421,4 +421,4 @@ const ExtendParamsSelect = memo<ExtendParamsSelectProps>(({ value, onChange }) =
   );
 });
 
-export default ExtendParamsSelect;
+export { ExtendParamsSelect };

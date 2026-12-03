@@ -38,7 +38,7 @@ import { type ApiKeyItem, type CreateApiKeyParams, type UpdateApiKeyParams } fro
 import { isForbiddenError } from '@/utils/forbiddenError';
 
 import { useWorkspaceApiKeyPolicy } from '../WorkspaceApiKeyPolicyContext';
-import ApiKeyDetail from './ApiKeyDetail';
+import { ApiKeyDetail } from './ApiKeyDetail';
 import { ApiKeyDisplay, createApiKeyModal } from './index';
 
 const styles = stylex.create({
@@ -362,4 +362,4 @@ const ApiKey: FC = () => {
   );
 };
 
-export default ApiKey;
+export { ApiKey };

@@ -23,7 +23,7 @@ import { CharLimitBanner } from '@/features/EditorCanvas/CharLimitBanner';
 import { FileNotFound } from '@/features/FileNotFound';
 import { FileDocumentPreview } from '@/features/FileViewer/FileDocumentPreview';
 import { TableOfContents, TOC_RAIL_GUTTER } from '@/features/PageEditor/TableOfContents';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useDocumentStore } from '@/store/document';
 import { densityVars } from '@/styles/densityVars';
 import { getDocumentRenderMode } from '@/utils/documentRenderMode';

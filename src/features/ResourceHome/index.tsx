@@ -6,7 +6,7 @@ import { useLocation, useSearchParams } from 'react-router';
 import { ResourceManager } from '@/features/ResourceManager';
 import { useInitFileCheck } from '@/features/ResourceManager/hooks/useInitFileCheck';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
-import WorkGallery from '@/features/WorkGallery';
+import { WorkGallery } from '@/features/WorkGallery';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { FilesTabs } from '@/types/files';
 

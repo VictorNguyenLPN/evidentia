@@ -108,4 +108,4 @@ const FallbackFontList = ({
   );
 };
 
-export default FallbackFontList;
+export { FallbackFontList };

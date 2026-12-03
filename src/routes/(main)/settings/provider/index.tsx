@@ -1,1 +1,1 @@
-export { default, ProviderDetailPage, ProviderLayout } from '@/features/Settings/provider';
+export { Page as default, ProviderDetailPage, ProviderLayout } from '@/features/Settings/provider';

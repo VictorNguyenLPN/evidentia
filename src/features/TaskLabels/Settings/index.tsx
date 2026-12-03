@@ -29,7 +29,7 @@ import { taskLabelSelectors } from '@/store/task/selectors';
 import { densityTokens } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
 
-import TaskLabelDot from '../TaskLabelDot';
+import { TaskLabelDot } from '../TaskLabelDot';
 import { openTaskLabelFormModal } from './TaskLabelFormModal';
 
 const styles = stylex.create({
@@ -242,4 +242,4 @@ const TaskLabelsSettings = memo(() => {
 
 TaskLabelsSettings.displayName = 'TaskLabelsSettings';
 
-export default TaskLabelsSettings;
+export { TaskLabelsSettings };

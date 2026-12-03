@@ -16,7 +16,7 @@ import { type GlobalLLMProviderKey } from '@/types/user/settings';
 
 import { KeyVaultsConfigKey, LLMProviderApiTokenKey } from '../../constants';
 import { type ProviderItem } from '../../types';
-import ProviderDetail from '../default';
+import { ProviderDetail } from '../default';
 
 const fallback = createStaticStyles(({ css, cssVar }) => ({
   markdown: css`
@@ -126,4 +126,4 @@ const Page = () => {
   return <ProviderDetail {...card} />;
 };
 
-export default Page;
+export { Page };

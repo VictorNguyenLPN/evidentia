@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
 
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 
-import AppEnvironmentSection from './features/AppEnvironmentSection';
-import CliTestSection from './features/CliTestSection';
-import ShellSection from './features/ShellSection';
-import ToolDetectorSection from './features/ToolDetectorSection';
+import { AppEnvironmentSection } from './features/AppEnvironmentSection';
+import { CliTestSection } from './features/CliTestSection';
+import { GuardedShellSection as ShellSection } from './features/ShellSection';
+import { ToolDetectorSection } from './features/ToolDetectorSection';
 
 const Page = ({ showSettingHeader = true }: { showSettingHeader?: boolean }) => {
   const { t } = useTranslation('setting');
@@ -21,4 +21,4 @@ const Page = ({ showSettingHeader = true }: { showSettingHeader?: boolean }) => 
   );
 };
 
-export default Page;
+export { Page };

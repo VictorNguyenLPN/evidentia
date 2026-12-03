@@ -14,4 +14,4 @@ const MemorySectionLayout = () => (
   </Flexbox>
 );
 
-export default MemorySectionLayout;
+export { MemorySectionLayout };

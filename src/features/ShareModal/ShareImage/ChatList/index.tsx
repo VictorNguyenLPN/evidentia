@@ -43,4 +43,4 @@ const ChatList = memo<ChatListProps>(({ context, ids, messages }) => {
   );
 });
 
-export default ChatList;
+export { ChatList };

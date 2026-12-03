@@ -7,7 +7,7 @@ import { useHomeMinimalLayout } from '@/features/Home/CustomizeModal/useHomeCust
 import { HomeNavHeader } from '@/features/Home/HomeNavHeader';
 import { HomeViewTabs } from '@/features/Home/HomeViewTabs';
 import { useHomeView } from '@/features/Home/useHomeView';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useDensityTokens } from '@/styles/density';
 
 const HomeTeamBoard = lazy(() =>

@@ -32,7 +32,7 @@ import { ChatItem } from '@/features/Conversation/ChatItem';
 import { MarkdownMessage as Markdown } from '@/features/Conversation/Markdown';
 import { EntityLinkElement } from '@/features/EntityLink/element';
 import { MemberProfilePopup } from '@/features/MemberProfileCard/MemberProfilePopup';
-import UserAvatar from '@/features/User/UserAvatar';
+import { UserAvatar } from '@/features/User/UserAvatar';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 

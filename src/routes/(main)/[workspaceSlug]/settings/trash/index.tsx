@@ -1,7 +1,7 @@
 'use client';
 
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
-import TrashSetting from '@/features/Settings/trash';
+import { Page as TrashSetting } from '@/features/Settings/trash';
 
 /**
  * Recycle bin mirrored under `/:workspaceSlug/settings/trash`. The list,

@@ -45,4 +45,4 @@ const MarketSignInGate: FC<{ children: ReactNode }> = ({ children }) => {
   return children;
 };
 
-export default MarketSignInGate;
+export { MarketSignInGate };

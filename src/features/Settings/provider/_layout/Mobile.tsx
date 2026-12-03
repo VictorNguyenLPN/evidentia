@@ -3,7 +3,7 @@
 import { type PropsWithChildren } from 'react';
 import { useSearchParams } from 'react-router';
 
-import ProviderMenu from '../ProviderMenu';
+import { ProviderMenu } from '../ProviderMenu';
 
 interface LayoutProps extends PropsWithChildren {
   onProviderSelect: (providerKey: string) => void;
@@ -19,4 +19,4 @@ const Layout = ({ children, onProviderSelect }: LayoutProps) => {
   );
 };
 
-export default Layout;
+export { Layout };

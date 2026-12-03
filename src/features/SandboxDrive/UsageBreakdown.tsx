@@ -15,7 +15,7 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { UserAvatar } from '@/components/UserAvatar';
 import { formatSize } from '@/utils/format';
 
-import CleanupEntryButton from './Cleanup/CleanupEntryButton';
+import { CleanupEntryButton } from './Cleanup/CleanupEntryButton';
 import {
   type DriveUsageRefreshResult,
   MAX_MEASURE_CALLS,

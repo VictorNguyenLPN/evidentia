@@ -383,4 +383,4 @@ const WorkspaceLabelsContent = memo(() => {
 
 WorkspaceLabelsContent.displayName = 'WorkspaceLabelsContent';
 
-export default WorkspaceLabelsContent;
+export { WorkspaceLabelsContent };

@@ -72,7 +72,7 @@ vi.mock('@/features/ResourcePermission/useResourceAccess', () => ({
   }),
 }));
 
-vi.mock('@/features/VisibilityConfirmContent', () => ({ default: () => null }));
+vi.mock('@/features/VisibilityConfirmContent', () => ({ VisibilityConfirmContent: () => null }));
 
 vi.mock('../../useSidebarItemVisibility', () => ({
   useSidebarItemVisibility: () => ({

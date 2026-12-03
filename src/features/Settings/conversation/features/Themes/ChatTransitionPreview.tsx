@@ -72,4 +72,4 @@ const ChatTransitionPreview = memo<ChatTransitionPreviewProps>(({ mode }) => {
   );
 });
 
-export default ChatTransitionPreview;
+export { ChatTransitionPreview };

@@ -47,4 +47,4 @@ const MonthSpend = memo<UsageChartProps>(({ data, isLoading }) => {
   );
 });
 
-export default MonthSpend;
+export { MonthSpend };

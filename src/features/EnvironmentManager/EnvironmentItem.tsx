@@ -22,7 +22,7 @@ import { useTranslation } from 'react-i18next';
 
 import { PrivateLockIcon } from '@/components/PrivateLockIcon';
 import { UserAvatar } from '@/components/UserAvatar';
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { useDensity } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 

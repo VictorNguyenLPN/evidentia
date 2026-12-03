@@ -14,9 +14,9 @@ import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
 import { type UserGeneralConfig } from '@/types/user/settings';
 
-import ChatTransitionPreview from './ChatTransitionPreview';
-import HighlighterPreview from './HighlighterPreview';
-import MermaidPreview from './MermaidPreview';
+import { ChatTransitionPreview } from './ChatTransitionPreview';
+import { HighlighterPreview } from './HighlighterPreview';
+import { MermaidPreview } from './MermaidPreview';
 
 type ThemeKey = keyof Pick<
   UserGeneralConfig,
@@ -143,4 +143,4 @@ const Themes = memo(() => {
 
 Themes.displayName = 'ConversationThemes';
 
-export default Themes;
+export { Themes };

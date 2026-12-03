@@ -54,4 +54,4 @@ const CredIcon = memo<CredIconProps>(({ avatarSize, cred, size = 18 }) => {
 
 CredIcon.displayName = 'CredIcon';
 
-export default CredIcon;
+export { CredIcon };

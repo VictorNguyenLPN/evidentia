@@ -69,4 +69,4 @@ const AppMenuHotkeys = memo(() => {
 
 AppMenuHotkeys.displayName = 'AppMenuHotkeys';
 
-export default AppMenuHotkeys;
+export { AppMenuHotkeys };

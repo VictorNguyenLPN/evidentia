@@ -12,7 +12,7 @@ import { TaskItemSkeleton } from '@/features/AgentTasks/AgentTaskList/TaskItemSk
 import { BriefCardSkeleton } from '@/features/DailyBrief/BriefCardSkeleton';
 import { DetailLoading as MemoryDetailLoading } from '@/features/Memory/DetailLoading';
 import { Loading as MemoryLoading } from '@/features/Memory/Loading';
-import ModelSkeletonList from '@/features/Settings/provider/features/ModelList/SkeletonList';
+import { SkeletonList as ModelSkeletonList } from '@/features/Settings/provider/features/ModelList/SkeletonList';
 
 const Case = ({ children, title }: { children: ReactNode; title: string }) => (
   <Flexbox gap={12} style={{ borderBottom: '1px solid #eee', padding: 24 }} width={'100%'}>

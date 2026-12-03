@@ -1,1 +1,1 @@
-export { default } from '@/features/Settings/SettingsIndexRedirect';
+export { SettingsIndexRedirect as default } from '@/features/Settings/SettingsIndexRedirect';

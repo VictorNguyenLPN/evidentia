@@ -7,7 +7,7 @@ import { memo, useLayoutEffect, useRef } from 'react';
 import { delayed } from '@/components/Skeleton/Delayed';
 import type { TopicPreview } from '@/services/message/topicPreview';
 
-import WideScreenContainer from '../../../../WideScreenContainer';
+import { WideScreenContainer } from '../../../../WideScreenContainer';
 import { ChatItem } from '../../../ChatItem';
 import { ConversationListSkeleton as SkeletonList } from '../../../components/SkeletonList';
 import { useAgentMeta } from '../../../hooks';

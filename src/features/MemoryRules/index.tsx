@@ -9,7 +9,7 @@ import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import { NavHeader } from '@/features/NavHeader';
 import { SelfLearningLabOff, useSelfLearningSurface } from '@/features/SelfLearning/SurfaceGate';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import {
   expertiseService,
   type RuleItem,

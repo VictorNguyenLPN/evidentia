@@ -5,7 +5,7 @@ import { RefreshCw } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Item from './Item';
+import { Item } from './Item';
 import { type SuggestMode } from './useRandomQuestions';
 import { useRandomQuestions } from './useRandomQuestions';
 
@@ -63,4 +63,4 @@ const List = memo<ListProps>(({ mode, count = 3, disabled }) => {
   );
 });
 
-export default List;
+export { List };

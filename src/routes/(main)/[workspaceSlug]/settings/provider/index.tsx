@@ -1,8 +1,8 @@
 'use client';
 
-import SettingsContextProvider from '@/features/Settings/Layout/ContextProvider';
-import Page from '@/features/Settings/provider/(list)';
-import WorkspaceAdminOnly from '@/features/WorkspaceSetting/AdminOnly';
+import { SettingsContextProvider } from '@/features/Settings/Layout/ContextProvider';
+import { Page } from '@/features/Settings/provider/(list)';
+import { AdminOnly as WorkspaceAdminOnly } from '@/features/WorkspaceSetting/AdminOnly';
 
 const WorkspaceProviderSetting = ({ mobile }: { mobile?: boolean }) => (
   <WorkspaceAdminOnly>

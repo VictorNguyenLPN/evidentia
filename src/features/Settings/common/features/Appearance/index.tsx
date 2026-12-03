@@ -14,7 +14,7 @@ import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/slices/settings/selectors';
 import { type UserGeneralConfig } from '@/types/user/settings';
 
-import Preview from './Preview';
+import { Preview } from './Preview';
 import { ThemeSwatchesNeutral, ThemeSwatchesPrimary } from './ThemeSwatches';
 
 const Appearance = memo(() => {
@@ -74,4 +74,4 @@ const Appearance = memo(() => {
   );
 });
 
-export default Appearance;
+export { Appearance };

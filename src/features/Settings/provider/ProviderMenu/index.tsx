@@ -13,9 +13,9 @@ import { useAiInfraStore } from '@/store/aiInfra/store';
 import { useInterfaceDensity } from '@/styles/density';
 
 import { PROVIDER_MENU_WIDTH } from '../constants';
-import AddNew from './AddNew';
-import ProviderList from './List';
-import SearchResult from './SearchResult';
+import { AddNewProvider as AddNew } from './AddNew';
+import { ProviderList } from './List';
+import { SearchResult } from './SearchResult';
 
 interface ProviderMenuProps {
   children: ReactNode;
@@ -124,4 +124,4 @@ const ProviderMenu = ({
   return <Layout mobile={mobile}>{Content}</Layout>;
 };
 
-export default ProviderMenu;
+export { ProviderMenu };

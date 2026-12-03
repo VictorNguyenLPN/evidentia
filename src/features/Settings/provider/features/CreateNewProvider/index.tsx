@@ -4,7 +4,7 @@ import { createModal, Flexbox, Icon, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
 import { BrainIcon } from 'lucide-react';
 
-import CreateNewProviderContent from './Content';
+import { CreateNewProviderContent } from './Content';
 
 export const createCreateNewProviderModal = (): ModalInstance =>
   createModal({

@@ -118,4 +118,4 @@ const UserAvatar = ({
   );
 };
 
-export default UserAvatar;
+export { UserAvatar };

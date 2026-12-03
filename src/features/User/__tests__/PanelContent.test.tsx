@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { useUserStore } from '@/store/user';
 
-import PanelContent from '../UserPanel/PanelContent';
+import { PanelContent } from '../UserPanel/PanelContent';
 
 // Mock dependencies
 vi.mock('next/navigation', () => ({
@@ -27,7 +27,7 @@ vi.mock('@/components/Menu', () => ({
 }));
 
 vi.mock('../UserInfo', () => ({
-  default: vi.fn(({ onClick }) => (
+  UserInfo: vi.fn(({ onClick }) => (
     <button type={'button'} onClick={onClick}>
       Mocked UserInfo
     </button>
@@ -45,7 +45,7 @@ vi.mock('../UserPanel/useMenu', () => ({
 }));
 
 vi.mock('../UserLoginOrSignup', () => ({
-  default: vi.fn(({ onClick }) => (
+  UserLoginOrSignup: vi.fn(({ onClick }) => (
     <button type={'button'} onClick={onClick}>
       Mocked SignInBlock
     </button>
@@ -53,11 +53,11 @@ vi.mock('../UserLoginOrSignup', () => ({
 }));
 
 vi.mock('../UserPanel/LangButton', () => ({
-  default: () => <div>Language chooser</div>,
+  LangButton: () => <div>Language chooser</div>,
 }));
 
 vi.mock('../DataStatistics', () => ({
-  default: vi.fn(() => <div>Mocked DataStatistics</div>),
+  DataStatistics: vi.fn(() => <div>Mocked DataStatistics</div>),
 }));
 
 vi.mock('@/const/version', () => ({

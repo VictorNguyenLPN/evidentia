@@ -6,7 +6,7 @@ import { memo, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 import { type QueryTagsResult } from '@/database/models/userMemory';
-import UserAvatar from '@/features/User/UserAvatar';
+import { UserAvatar } from '@/features/User/UserAvatar';
 
 import { retainActiveConnections } from './retainActiveConnections';
 

@@ -136,4 +136,4 @@ const ChatAssistForm = memo(() => {
 
 ChatAssistForm.displayName = 'ChatAssistForm';
 
-export default ChatAssistForm;
+export { ChatAssistForm };

@@ -136,5 +136,3 @@ export const SSOProvidersList = memo(() => {
     </Flexbox>
   );
 });
-
-export default SSOProvidersList;

@@ -195,4 +195,4 @@ const SkillViewer = ({
   );
 };
 
-export default SkillViewer;
+export { SkillViewer };

@@ -39,4 +39,4 @@ const OverQuotaBanner = memo<{ onCleanup: () => void }>(({ onCleanup }) => {
 
 OverQuotaBanner.displayName = 'DriveOverQuotaBanner';
 
-export default OverQuotaBanner;
+export { OverQuotaBanner };

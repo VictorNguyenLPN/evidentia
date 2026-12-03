@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useUserStore } from '@/store/user';
 import { authSelectors, userProfileSelectors } from '@/store/user/selectors';
 
-import ProfileRow from './ProfileRow';
+import { ProfileRow } from './ProfileRow';
 import { usePasswordReset } from './usePasswordReset';
 
 const PasswordRow = () => {
@@ -42,4 +42,4 @@ const PasswordRow = () => {
   );
 };
 
-export default PasswordRow;
+export { PasswordRow };

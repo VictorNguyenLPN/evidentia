@@ -332,4 +332,4 @@ const PdfPreview = memo<PdfPreviewProps>(({ pdfData }) => {
   );
 });
 
-export default PdfPreview;
+export { PdfPreview };

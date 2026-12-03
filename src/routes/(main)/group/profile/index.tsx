@@ -12,7 +12,7 @@ import { GroupProfile as GroupProfileSettings } from '@/features/GroupProfile/Gr
 import { Header } from '@/features/GroupProfile/Header';
 import { MemberProfile } from '@/features/GroupProfile/MemberProfile';
 import { ResourceConfigAccessGate } from '@/features/ResourcePermission/ResourceConfigAccessGate';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useAgentGroupStore } from '@/store/agentGroup';
 import { agentGroupSelectors } from '@/store/agentGroup/selectors';
 import { useGroupProfileStore } from '@/store/groupProfile';

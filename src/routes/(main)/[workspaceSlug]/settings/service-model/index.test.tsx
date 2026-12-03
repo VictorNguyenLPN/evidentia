@@ -14,7 +14,7 @@ vi.mock('@/business/client/hooks/useIsWorkspaceLoading', () => ({
 }));
 
 vi.mock('@/features/Settings/service-model', () => ({
-  default: ({ scope }: { scope?: 'personal' | 'workspace' }) => (
+  Page: ({ scope }: { scope?: 'personal' | 'workspace' }) => (
     <div data-scope={scope} data-testid="service-model-page">
       service model settings
     </div>

@@ -101,4 +101,4 @@ const GuardedShellSection = () => {
   return <ShellSection />;
 };
 
-export default GuardedShellSection;
+export { GuardedShellSection };

@@ -10,8 +10,8 @@ import { useActiveIdentity } from '@/business/client/hooks/useActiveIdentity';
 import { ProductLogo } from '@/components/Branding';
 import { USER_DROPDOWN_ICON_ID } from '@/features/NavPanel/constants';
 import { NavPanelDensityContext, useNavItemMetrics } from '@/features/NavPanel/density';
-import UserAvatar from '@/features/User/UserAvatar';
-import UserPanel from '@/features/User/UserPanel';
+import { UserAvatar } from '@/features/User/UserAvatar';
+import { UserPanel } from '@/features/User/UserPanel';
 import { useUserStore } from '@/store/user';
 import { authSelectors, userProfileSelectors } from '@/store/user/selectors';
 

@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 
 import { AGENT_SHARE_SETTINGS_WIDTH } from '@/const/layoutTokens';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
 import { AgentProfileNavSkeleton } from './AgentProfileNav';

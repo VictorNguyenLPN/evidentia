@@ -18,7 +18,7 @@ import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { datasetSelectors, useEvalStore } from '@/store/eval';
 
 interface DatasetListProps {

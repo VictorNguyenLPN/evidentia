@@ -90,4 +90,4 @@ const KVPairsField: FC<KVPairsFieldProps> = ({ disabled, hint, type }) => {
   );
 };
 
-export default KVPairsField;
+export { KVPairsField };

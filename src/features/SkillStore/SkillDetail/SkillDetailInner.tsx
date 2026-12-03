@@ -5,13 +5,13 @@ import { lazy, memo, Suspense, useState } from 'react';
 
 import { ArticleSkeleton } from '@/components/Skeleton';
 
-import Agents from './Agents';
-import Header from './Header';
-import Nav from './Nav';
+import { Agents } from './Agents';
+import { Header } from './Header';
+import { Nav } from './Nav';
 import { type TabKey } from './Nav';
-import Overview from './Overview';
+import { Overview } from './Overview';
 
-const Schema = lazy(() => import('./Schema'));
+const Schema = lazy(() => import('./Schema').then((m) => ({ default: m.Schema })));
 
 const TabSkeleton = () => (
   <Flexbox gap={16}>
@@ -53,4 +53,4 @@ const SkillDetailInner = memo<SkillDetailInnerProps>(({ type }) => {
   );
 });
 
-export default SkillDetailInner;
+export { SkillDetailInner };

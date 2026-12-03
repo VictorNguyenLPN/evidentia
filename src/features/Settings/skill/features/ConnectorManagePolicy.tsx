@@ -134,4 +134,4 @@ const ConnectorManagePolicy = memo<ConnectorManagePolicyProps>(({ variant = 'col
 
 ConnectorManagePolicy.displayName = 'ConnectorManagePolicy';
 
-export default ConnectorManagePolicy;
+export { ConnectorManagePolicy };

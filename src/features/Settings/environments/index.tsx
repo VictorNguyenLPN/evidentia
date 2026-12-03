@@ -56,4 +56,4 @@ const Page = memo(() => {
 
 Page.displayName = 'EnvironmentsSetting';
 
-export default Page;
+export { Page };
