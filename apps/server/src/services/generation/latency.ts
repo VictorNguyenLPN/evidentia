@@ -3,11 +3,7 @@ import { and, eq, gte, isNotNull, or, sql } from 'drizzle-orm';
 
 import { asyncTasks, generationBatches, generations } from '@/database/schemas';
 import { getServerDB } from '@/database/server';
-import { getRedisConfig } from '@/envs/redis';
-import { initializeRedis, isRedisEnabled, type RedisClient } from '@/server/modules/Redis';
-
-const CACHE_KEY_PREFIX = 'video:avg_latency';
-const CACHE_TTL_SECONDS = 300; // 5 minutes
+import { redisService } from '@/server/services/redis';
 
 /** Trim ratio: remove top/bottom 10% of samples before averaging */
 const TRIM_RATIO = 0.1;
@@ -19,16 +15,6 @@ export interface VideoModelRef {
 
 /** Stable map key for a provider-scoped video model. */
 export const getVideoLatencyKey = ({ model, provider }: VideoModelRef) => `${provider}\0${model}`;
-
-async function getRedis(): Promise<RedisClient | null> {
-  const config = getRedisConfig();
-  if (!isRedisEnabled(config)) return null;
-
-  return initializeRedis(config);
-}
-
-const getCacheKey = ({ model, provider }: VideoModelRef) =>
-  `${CACHE_KEY_PREFIX}:${provider}:${model}`;
 
 const formatModelRefs = (refs: VideoModelRef[]) =>
   refs.map(({ model, provider }) => `${provider}/${model}`).join(', ');
@@ -101,42 +87,6 @@ async function queryTrimmedAvgLatencies(
   );
 }
 
-async function readCachedLatencies(
-  redis: RedisClient,
-  refs: VideoModelRef[],
-): Promise<Map<string, number | null>> {
-  const cached = new Map<string, number | null>();
-
-  try {
-    const values = await redis.mget(...refs.map(getCacheKey));
-    values.forEach((value, index) => {
-      if (value === null || value === undefined) return;
-      cached.set(getVideoLatencyKey(refs[index]), value === 'null' ? null : Number(value));
-    });
-  } catch {
-    // Cache read failed, fall through to the database
-  }
-
-  return cached;
-}
-
-async function writeCachedLatencies(
-  redis: RedisClient,
-  refs: VideoModelRef[],
-  latencies: Map<string, number | null>,
-) {
-  await Promise.all(
-    refs.map(async (ref) => {
-      try {
-        const latency = latencies.get(getVideoLatencyKey(ref));
-        await redis.set(getCacheKey(ref), String(latency ?? 'null'), { ex: CACHE_TTL_SECONDS });
-      } catch {
-        // Cache write failed, ignore
-      }
-    }),
-  );
-}
-
 /**
  * Returns the recent trimmed-average generation latency for each provider-scoped video model,
  * keyed by {@link getVideoLatencyKey}. Duplicate refs are collapsed, cached values come from one
@@ -152,17 +102,8 @@ export async function getVideoAvgLatencies(
   const result = new Map<string, number | null>();
   if (uniqueRefs.length === 0) return result;
 
-  let redis: RedisClient | null = null;
-  try {
-    redis = await getRedis();
-  } catch {
-    // Redis unavailable, fall through to direct query
-  }
-
-  if (redis) {
-    for (const [key, latency] of await readCachedLatencies(redis, uniqueRefs)) {
-      result.set(key, latency);
-    }
+  for (const [key, latency] of await redisService.videoLatency.getCached(uniqueRefs)) {
+    result.set(key, latency);
   }
 
   const missingRefs = uniqueRefs.filter((ref) => !result.has(getVideoLatencyKey(ref)));
@@ -171,7 +112,7 @@ export async function getVideoAvgLatencies(
   try {
     const queried = await queryTrimmedAvgLatencies(missingRefs);
     for (const [key, latency] of queried) result.set(key, latency);
-    if (redis) await writeCachedLatencies(redis, missingRefs, queried);
+    await redisService.videoLatency.cacheLatencies(missingRefs, queried);
   } catch (error) {
     console.error(
       '[video] Failed to load average latency for %s:',

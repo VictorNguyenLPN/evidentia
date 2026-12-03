@@ -204,13 +204,6 @@ const serverI18nRestrictedImportPatterns = [
 ];
 
 const legacyRawRedisClientConsumers = [
-  'apps/server/src/services/home/index.ts',
-  'apps/server/src/services/agent/index.ts',
-  'apps/server/src/services/file/impls/s3.ts',
-  'apps/server/src/services/generation/latency.ts',
-  'apps/server/src/workflows/runGuard/store.ts',
-  'apps/server/src/runtimeConfig/providers/RedisRuntimeConfigProvider.ts',
-  'apps/server/src/router-hono/workflows/memory-user-memory/workflows/runGuard.ts',
   'apps/server/src/modules/AgentRuntime/redis.ts',
   'apps/server/src/modules/AgentRuntime/AgentStateManager.ts',
   'apps/server/src/modules/AgentRuntime/StreamEventManager.ts',
@@ -246,7 +239,6 @@ const legacyRawRedisClientConsumers = [
   'apps/server/src/services/messenger/platforms/wechat/binder.ts',
   'apps/server/src/services/messenger/wechatPush.ts',
   'apps/server/src/services/messenger/wechatQrSessionStore.ts',
-  'apps/server/src/services/onboardingProgress/index.ts',
   'apps/server/src/services/resourceEvents/index.ts',
   'apps/server/src/services/scm/ScmControlService.ts',
   'apps/server/src/services/scm/oauth/stateStore.ts',

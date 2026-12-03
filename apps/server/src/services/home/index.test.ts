@@ -4,13 +4,15 @@ vi.mock('@/envs/redis', () => ({
   getRedisConfig: vi.fn().mockReturnValue({}),
 }));
 
-vi.mock('@/server/modules/Redis', () => ({
-  getJSONFromRedis: vi.fn(),
-  initializeRedisWithPrefix: vi.fn().mockResolvedValue({}),
-  isRedisEnabled: vi.fn().mockReturnValue(true),
-  RedisKeyNamespace: { AI_GENERATION: 'aiGeneration' },
-  RedisKeys: { aiGeneration: { homeBrief: (userId: string) => `home_brief:${userId}` } },
-}));
+vi.mock('@/server/modules/Redis', async (importOriginal) => {
+  const original = await importOriginal<Record<string, unknown>>();
+  return {
+    ...original,
+    getJSONFromRedis: vi.fn(),
+    initializeRedisWithPrefix: vi.fn().mockResolvedValue({}),
+    isRedisEnabled: vi.fn().mockReturnValue(true),
+  };
+});
 
 const { HomeService } = await import('./index');
 const { getJSONFromRedis } = await import('@/server/modules/Redis');

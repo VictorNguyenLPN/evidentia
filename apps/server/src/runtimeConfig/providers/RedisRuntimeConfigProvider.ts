@@ -1,7 +1,6 @@
 import debug from 'debug';
 
-import { getRedisConfig } from '@/envs/redis';
-import { initializeRedis } from '@/server/modules/Redis';
+import { redisService } from '@/server/services/redis';
 
 import type {
   RuntimeConfigDomain,
@@ -33,7 +32,7 @@ export class RedisRuntimeConfigProvider<T> implements RuntimeConfigProvider<T> {
   constructor(public domain: RuntimeConfigDomain<T>) {}
 
   isEnabled() {
-    return getRedisConfig().enabled;
+    return redisService.runtimeConfig.isEnabled();
   }
 
   private getCacheKey(selector?: RuntimeConfigSelector) {
@@ -134,26 +133,19 @@ export class RedisRuntimeConfigProvider<T> implements RuntimeConfigProvider<T> {
     const cached = this.getCacheRecord(selector);
     if (cached) return cached.snapshot;
 
-    try {
-      const redis = await initializeRedis(getRedisConfig());
-      if (!redis) return null;
+    const key = this.domain.getStorageKey(selector);
+    const snapshotRead = await redisService.runtimeConfig.readSnapshotRaw(key);
+    if (snapshotRead.status === 'unavailable') return null;
 
-      const key = this.domain.getStorageKey(selector);
-      const raw = await redis.get(key);
-
-      if (!raw) {
-        if (this.domain.cacheNullSnapshots !== false) {
-          this.setCacheRecord(null, selector);
-        }
-        return null;
+    if (!snapshotRead.raw) {
+      if (this.domain.cacheNullSnapshots !== false) {
+        this.setCacheRecord(null, selector);
       }
-
-      const envelope = this.resolveEnvelopeData(raw);
-      this.setCacheRecord(envelope, selector);
-      return envelope;
-    } catch (error) {
-      console.error('[RuntimeConfig] Failed to read runtime config from Redis:', error);
       return null;
     }
+
+    const envelope = this.resolveEnvelopeData(snapshotRead.raw);
+    this.setCacheRecord(envelope, selector);
+    return envelope;
   }
 }

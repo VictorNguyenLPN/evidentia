@@ -4,21 +4,17 @@ import { createStepRunner } from '@/server/workflows/testing/stepContext';
 
 const mocks = vi.hoisted(() => ({
   assertWorkflowRunAllowed: vi.fn(),
-  initializeRedis: vi.fn(),
-  isRedisEnabled: vi.fn(),
 }));
 
-vi.mock('@/server/modules/Redis', () => ({
-  initializeRedis: mocks.initializeRedis,
-  isRedisEnabled: mocks.isRedisEnabled,
-}));
-
-vi.mock('@/envs/redis', () => ({
-  getRedisConfig: vi.fn(() => ({ enabled: true, url: 'redis://test' })),
+vi.mock('@/server/services/redis', () => ({
+  redisService: {
+    workflowRunGuard: {
+      assertAllowed: mocks.assertWorkflowRunAllowed,
+    },
+  },
 }));
 
 vi.mock('@/server/workflows/runGuard', () => ({
-  assertWorkflowRunAllowed: mocks.assertWorkflowRunAllowed,
   WorkflowRunGuardError: class WorkflowRunGuardError extends Error {
     guardScope = 'workflow';
     matchedKey = 'workflow-run-guard:test';
@@ -37,10 +33,6 @@ const createContext = (payload: unknown, workflowRunId = 'wfr_context') => ({
 describe('memory workflow run guard helper', () => {
   beforeEach(() => {
     mocks.assertWorkflowRunAllowed.mockReset();
-    mocks.initializeRedis.mockReset();
-    mocks.isRedisEnabled.mockReset();
-    mocks.isRedisEnabled.mockReturnValue(true);
-    mocks.initializeRedis.mockResolvedValue({ get: vi.fn() });
     mocks.assertWorkflowRunAllowed.mockResolvedValue(undefined);
   });
 
@@ -61,8 +53,6 @@ describe('memory workflow run guard helper', () => {
   });
 
   it('runs the Redis guard lookup inside a workflow step', async () => {
-    const redis = { get: vi.fn() };
-    mocks.initializeRedis.mockResolvedValue(redis);
     const context = createContext({ userId: 'user-1', userIds: ['user-1'] });
 
     await expect(
@@ -77,7 +67,6 @@ describe('memory workflow run guard helper', () => {
       expect.any(Function),
     );
     expect(mocks.assertWorkflowRunAllowed).toHaveBeenCalledWith(
-      redis,
       expect.objectContaining({
         stepName: undefined,
         userId: 'user-1',
@@ -88,8 +77,6 @@ describe('memory workflow run guard helper', () => {
   });
 
   it('includes step scope when checking a step boundary', async () => {
-    const redis = { get: vi.fn() };
-    mocks.initializeRedis.mockResolvedValue(redis);
     const context = createContext({ userIds: ['user-2'] });
 
     await checkGuard(
@@ -105,7 +92,6 @@ describe('memory workflow run guard helper', () => {
       expect.any(Function),
     );
     expect(mocks.assertWorkflowRunAllowed).toHaveBeenCalledWith(
-      redis,
       expect.objectContaining({
         stepName: 'memory:user-memory:extract:get-users',
         userId: 'user-2',
@@ -114,8 +100,7 @@ describe('memory workflow run guard helper', () => {
     );
   });
 
-  it('passes null Redis when Redis is disabled', async () => {
-    mocks.isRedisEnabled.mockReturnValue(false);
+  it('resolves allowed when Redis guard check resolves cleanly', async () => {
     const context = createContext({ userId: 'user-1' });
 
     await expect(
@@ -125,16 +110,12 @@ describe('memory workflow run guard helper', () => {
       ),
     ).resolves.toEqual({ result: true });
 
-    expect(mocks.initializeRedis).not.toHaveBeenCalled();
     expect(mocks.assertWorkflowRunAllowed).toHaveBeenCalledWith(
-      null,
       expect.objectContaining({ userId: 'user-1' }),
     );
   });
 
   it('ignores malformed user ids from unknown payloads', async () => {
-    const redis = { get: vi.fn() };
-    mocks.initializeRedis.mockResolvedValue(redis);
     const context = createContext({ userId: 123, userIds: [false, 'user-from-array'] });
 
     await expect(
@@ -145,7 +126,6 @@ describe('memory workflow run guard helper', () => {
     ).resolves.toEqual({ result: true });
 
     expect(mocks.assertWorkflowRunAllowed).toHaveBeenCalledWith(
-      redis,
       expect.objectContaining({ userId: 'user-from-array' }),
     );
   });

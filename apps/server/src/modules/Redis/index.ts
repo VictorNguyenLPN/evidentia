@@ -1,3 +1,4 @@
+export * from './dedicated';
 export * from './keys';
 export * from './manager';
 export * from './redis';

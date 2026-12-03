@@ -1,17 +1,8 @@
 import { type WorkflowContext } from '@upstash/workflow';
 
-import { getRedisConfig } from '@/envs/redis';
-import { initializeRedis, isRedisEnabled } from '@/server/modules/Redis';
-import { type BaseRedisProvider } from '@/server/modules/Redis/types';
-import { assertWorkflowRunAllowed, WorkflowRunGuardError } from '@/server/workflows/runGuard';
+import { redisService } from '@/server/services/redis';
+import { WorkflowRunGuardError } from '@/server/workflows/runGuard';
 import { runStep } from '@/server/workflows/step';
-
-const getRedis = async (): Promise<BaseRedisProvider | null> => {
-  const config = getRedisConfig();
-  if (!isRedisEnabled(config)) return null;
-
-  return initializeRedis(config);
-};
 
 const getPayloadUserId = (payload: unknown): string | undefined => {
   if (!payload || typeof payload !== 'object') return undefined;
@@ -168,10 +159,8 @@ export const checkGuard = async <
     context,
     `memory:user-memory:run-guard:${workflowPath}:${stepName ?? 'entry'}`,
     async () => {
-      const redis = await getRedis();
-
       try {
-        await assertWorkflowRunAllowed(redis, {
+        await redisService.workflowRunGuard.assertAllowed({
           stepName,
           userId: getPayloadUserId(context.requestPayload),
           workflowPath,

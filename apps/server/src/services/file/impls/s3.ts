@@ -1,16 +1,12 @@
 import { type LobeChatDatabase } from '@lobechat/database';
-import debug from 'debug';
 import urlJoin from 'url-join';
 
 import { FileModel } from '@/database/models/file';
 import { fileEnv } from '@/envs/file';
-import { getRedisConfig } from '@/envs/redis';
-import { initializeRedis, isRedisEnabled } from '@/server/modules/Redis';
 import { FileS3 } from '@/server/modules/S3';
+import { redisService } from '@/server/services/redis';
 
 import type { FileServiceImpl, PreSignedUpload } from './types';
-
-const log = debug('lobe-file:s3');
 
 const PRESIGNED_PREVIEW_CACHE_SAFETY_SECONDS = 60;
 const PRESIGNED_PREVIEW_CACHE_MAX_SECONDS = 3600;
@@ -127,23 +123,17 @@ export class S3StaticFileImpl implements FileServiceImpl {
       return cached.url;
     }
 
-    try {
-      const redisConfig = getRedisConfig();
-      const redis = isRedisEnabled(redisConfig) ? await initializeRedis(redisConfig) : null;
-      const cachedUrl = await redis?.get(cacheKey);
+    const cachedUrl = await redisService.s3PreviewUrl.get(key, expiresInSeconds);
 
-      if (cachedUrl) {
-        if (ttlSeconds > 0) {
-          presignedPreviewUrlCache.set(cacheKey, {
-            expiresAt: now + ttlSeconds * 1000,
-            url: cachedUrl,
-          });
-        }
-
-        return cachedUrl;
+    if (cachedUrl) {
+      if (ttlSeconds > 0) {
+        presignedPreviewUrlCache.set(cacheKey, {
+          expiresAt: now + ttlSeconds * 1000,
+          url: cachedUrl,
+        });
       }
-    } catch (error) {
-      log('Failed to read presigned preview URL cache from Redis: %O', error);
+
+      return cachedUrl;
     }
 
     const url = await this.createPreSignedUrlForPreview(key, expiresIn);
@@ -154,13 +144,7 @@ export class S3StaticFileImpl implements FileServiceImpl {
         url,
       });
 
-      try {
-        const redisConfig = getRedisConfig();
-        const redis = isRedisEnabled(redisConfig) ? await initializeRedis(redisConfig) : null;
-        await redis?.set(cacheKey, url, { ex: ttlSeconds });
-      } catch (error) {
-        log('Failed to write presigned preview URL cache to Redis: %O', error);
-      }
+      await redisService.s3PreviewUrl.set(key, expiresInSeconds, url, ttlSeconds);
     }
 
     return url;

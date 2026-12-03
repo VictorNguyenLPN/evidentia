@@ -8,10 +8,14 @@ vi.mock('@/envs/redis', () => ({
   getRedisConfig: vi.fn().mockReturnValue({}),
 }));
 
-vi.mock('@/server/modules/Redis', () => ({
-  isRedisEnabled: vi.fn().mockReturnValue(false),
-  initializeRedis: vi.fn(),
-}));
+vi.mock('@/server/modules/Redis', async (importOriginal) => {
+  const original = await importOriginal<Record<string, unknown>>();
+  return {
+    ...original,
+    initializeRedis: vi.fn(),
+    isRedisEnabled: vi.fn().mockReturnValue(false),
+  };
+});
 
 // Must import after vi.mock declarations
 const { getVideoAvgLatencies, getVideoLatencyKey } = await import('./latency');
