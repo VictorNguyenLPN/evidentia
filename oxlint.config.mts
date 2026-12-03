@@ -207,14 +207,8 @@ const legacyRawRedisClientConsumers = [
   'apps/server/src/modules/AgentRuntime/redis.ts',
   'apps/server/src/modules/AgentRuntime/AgentStateManager.ts',
   'apps/server/src/modules/AgentRuntime/StreamEventManager.ts',
-  'apps/server/src/modules/AgentRuntime/adapters/ServerLLMTransport.ts',
   'apps/server/src/modules/AgentRuntime/dispatchClientTool.ts',
   'apps/server/src/modules/AgentRuntime/factory.ts',
-  'apps/server/src/router-hono/agent/handlers/llmRelay.ts',
-  'apps/server/src/router-hono/agent/handlers/toolResult.ts',
-  'apps/server/src/services/agentSignal/store/adapters/redis/shared.ts',
-  'apps/server/src/services/resourceEvents/index.ts',
-  'apps/server/src/services/taskResultBridge/redisStore.ts',
 ];
 
 interface RestrictedImportRuleOptions {

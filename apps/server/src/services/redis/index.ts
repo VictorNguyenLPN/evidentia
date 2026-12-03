@@ -2,8 +2,10 @@ import { agentAvailability } from './agentAvailability';
 import { agentDocumentIndex } from './agentDocumentIndex';
 import { agentIdentity } from './agentIdentity';
 import { agentRunSlots } from './agentRunSlots';
+import { agentRuntime } from './agentRuntime';
 import { agentRuntimeSweep } from './agentRuntimeSweep';
 import { agentSignal } from './agentSignal';
+import { agentSignalStore } from './agentSignalStore';
 import { agentToolResults } from './agentToolResults';
 import { aiGeneration } from './aiGeneration';
 import { botChatComposition } from './botChatComposition';
@@ -24,6 +26,7 @@ import { heteroControl } from './heteroControl';
 import { inboundWebhook } from './inboundWebhook';
 import { linear } from './linear';
 import { linqWebhook } from './linqWebhook';
+import { llmRelay } from './llmRelay';
 import { mcpDeviceRelay } from './mcpDeviceRelay';
 import { messengerLinkToken } from './messengerLinkToken';
 import { messengerOAuth } from './messengerOAuth';
@@ -37,6 +40,7 @@ import { scm } from './scm';
 import { skillIndex } from './skillIndex';
 import { skillTools } from './skillTools';
 import { steerQueue } from './steerQueue';
+import { taskResultCallback } from './taskResultCallback';
 import { taskRunDelivery } from './taskRunDelivery';
 import { telegramGuest } from './telegramGuest';
 import { threadStartFence } from './threadStartFence';
@@ -54,9 +58,11 @@ export const redisService = {
   agentDocumentIndex,
   agentIdentity,
   agentRunSlots,
+  agentRuntime,
   agentRuntimeSweep,
-  agentToolResults,
   agentSignal,
+  agentSignalStore,
+  agentToolResults,
   aiGeneration,
   botChatComposition,
   botChatState,
@@ -76,6 +82,7 @@ export const redisService = {
   inboundWebhook,
   linear,
   linqWebhook,
+  llmRelay,
   mcpDeviceRelay,
   messengerLinkToken,
   messengerOAuth,
@@ -89,6 +96,7 @@ export const redisService = {
   skillIndex,
   skillTools,
   steerQueue,
+  taskResultCallback,
   taskRunDelivery,
   telegramGuest,
   threadStartFence,

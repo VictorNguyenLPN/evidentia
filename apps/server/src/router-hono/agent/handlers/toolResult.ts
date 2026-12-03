@@ -2,7 +2,7 @@ import debug from 'debug';
 import type { Context } from 'hono';
 import { z } from 'zod';
 
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
+import { redisService } from '@/server/services/redis';
 
 const log = debug('lobe-server:agent:tool-result');
 
@@ -51,21 +51,17 @@ export async function toolResult(c: Context): Promise<Response> {
     return c.json({ error: 'Invalid body', issues: parsed.error.issues }, 400);
   }
 
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) {
-    log('Redis is not available');
-    return c.json({ error: 'Redis unavailable' }, 503);
-  }
-
   const { toolCallId } = parsed.data;
-  const key = `tool_result:${toolCallId}`;
 
   try {
-    await redis
-      .pipeline()
-      .lpush(key, JSON.stringify(parsed.data))
-      .expire(key, TOOL_RESULT_TTL_SECONDS)
-      .exec();
+    const status = await redisService.agentToolResults.publishToolResult(
+      parsed.data,
+      TOOL_RESULT_TTL_SECONDS,
+    );
+    if (status === 'unavailable') {
+      log('Redis is not available');
+      return c.json({ error: 'Redis unavailable' }, 503);
+    }
     log('Persisted tool result for %s (success=%s)', toolCallId, parsed.data.success);
   } catch (error) {
     log('Failed to LPUSH tool result for %s: %O', toolCallId, error);

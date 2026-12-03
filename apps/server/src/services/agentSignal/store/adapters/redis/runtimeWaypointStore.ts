@@ -1,3 +1,5 @@
+import { redisService } from '@/server/services/redis';
+
 import { AGENT_SIGNAL_DEFAULTS, AGENT_SIGNAL_KEYS } from '../../../constants';
 import type {
   AgentSignalRuntimeBackendStore,
@@ -7,14 +9,7 @@ import type {
   RuntimePendingClaim,
   RuntimeWaypoint,
 } from '../../../runtime/backend/types';
-import {
-  closeCasRedisClient,
-  getCasRedisClient,
-  getRedisClient,
-  parseJsonField,
-  readHash,
-  readHashFrom,
-} from './shared';
+import { parseJsonField } from './shared';
 
 /**
  * Compare-and-set retries for waypoint hash transitions.
@@ -53,20 +48,18 @@ const getWaypointKey = (scopeKey: string) => AGENT_SIGNAL_KEYS.waypoint(scopeKey
 const getWaypointEventsKey = (scopeKey: string) => AGENT_SIGNAL_KEYS.waypointEvents(scopeKey);
 
 const readWaypointRecord = async (scopeKey: string) => {
-  const redis = getRedisClient();
-  if (!redis) {
+  const raw = await redisService.agentSignalStore.readWaypointRaw(
+    getWaypointKey(scopeKey),
+    getWaypointEventsKey(scopeKey),
+  );
+  if (!raw) {
     return {
       events: [],
       scopeKey,
     };
   }
 
-  const [hash, eventEntries] = await Promise.all([
-    readHash(getWaypointKey(scopeKey)),
-    redis.lrange(getWaypointEventsKey(scopeKey), 0, -1),
-  ]);
-
-  return toWaypoint(scopeKey, hash, eventEntries);
+  return toWaypoint(scopeKey, raw.hash, raw.eventEntries);
 };
 
 const findNextPendingSource = (waypoint: RuntimeWaypoint) => {
@@ -91,162 +84,141 @@ const findNextPendingSource = (waypoint: RuntimeWaypoint) => {
 
 /** Appends one source to the durable waypoint for a scope. */
 export const append = async (scopeKey: string, source: RuntimePendingClaim['source']) => {
-  const redis = getRedisClient();
-  if (!redis) return;
-
-  const waypointKey = getWaypointKey(scopeKey);
-  const waypointEventsKey = getWaypointEventsKey(scopeKey);
-
-  await redis
-    .multi()
-    .rpush(waypointEventsKey, JSON.stringify(source))
-    .hset(waypointKey, { scopeKey })
-    .expire(waypointEventsKey, AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds)
-    .expire(waypointKey, AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds)
-    .exec();
+  await redisService.agentSignalStore.appendWaypointEvent(
+    getWaypointKey(scopeKey),
+    getWaypointEventsKey(scopeKey),
+    scopeKey,
+    JSON.stringify(source),
+    AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds,
+  );
 };
 
 /** Claims the next unprocessed source for one scope. */
 export const claim = async (scopeKey: string): Promise<RuntimePendingClaim | null> => {
-  const redis = getCasRedisClient();
-  if (!redis) return null;
-
   const waypointKey = getWaypointKey(scopeKey);
   const waypointEventsKey = getWaypointEventsKey(scopeKey);
 
-  try {
-    for (let attempt = 0; attempt < WAYPOINT_MUTATION_MAX_RETRIES; attempt++) {
-      await redis.watch(waypointKey, waypointEventsKey);
-
+  return redisService.agentSignalStore.runWaypointCas<RuntimePendingClaim | null>(
+    {
+      actionName: 'claim',
+      maxRetries: WAYPOINT_MUTATION_MAX_RETRIES,
+      scopeKey,
+      watchKeys: [waypointKey, waypointEventsKey],
+    },
+    async (reader) => {
       const [hash, eventEntries] = await Promise.all([
-        readHashFrom(redis, waypointKey),
-        redis.lrange(waypointEventsKey, 0, -1),
+        reader.readHash(waypointKey),
+        reader.lrange(waypointEventsKey, 0, -1),
       ]);
       const waypoint = toWaypoint(scopeKey, hash, eventEntries);
       const source = findNextPendingSource(waypoint);
 
       if (!source) {
-        await redis.unwatch();
-        return null;
+        return { done: true, value: null };
       }
 
-      const pending = {
+      const pending: RuntimePendingClaim = {
         scopeKey,
         source,
         status: 'pending',
-      } as const;
-      const result = await redis
-        .multi()
-        .hset(waypointKey, {
-          pending: JSON.stringify(pending),
-          scopeKey,
-        })
-        .expire(waypointEventsKey, AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds)
-        .expire(waypointKey, AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds)
-        .exec();
-
-      if (result) {
-        return pending;
-      }
-    }
-
-    throw new Error(`Failed to claim waypoint for scope "${scopeKey}" after retrying`);
-  } finally {
-    await closeCasRedisClient(redis);
-  }
+      };
+      return {
+        commit: {
+          hset: { pending: JSON.stringify(pending), scopeKey },
+          ttlSeconds: AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds,
+          waypointEventsKey,
+          waypointKey,
+        },
+        done: false,
+        value: pending,
+      };
+    },
+  );
 };
 
 /** Marks one claimed source as completed. */
 export const complete = async (input: RuntimeCompletionInput) => {
-  const redis = getCasRedisClient();
-  if (!redis) return;
-
   const waypointKey = getWaypointKey(input.scopeKey);
   const waypointEventsKey = getWaypointEventsKey(input.scopeKey);
 
-  try {
-    for (let attempt = 0; attempt < WAYPOINT_MUTATION_MAX_RETRIES; attempt++) {
-      await redis.watch(waypointKey);
-
-      const hash = await readHashFrom(redis, waypointKey);
+  await redisService.agentSignalStore.runWaypointCas<void>(
+    {
+      actionName: 'complete',
+      maxRetries: WAYPOINT_MUTATION_MAX_RETRIES,
+      scopeKey: input.scopeKey,
+      watchKeys: [waypointKey],
+    },
+    async (reader) => {
+      const hash = await reader.readHash(waypointKey);
       const pending = parseJsonField<RuntimePendingClaim>(hash?.pending);
 
       if (pending?.source.sourceId !== input.sourceId) {
-        await redis.unwatch();
-        return;
+        return { done: true, value: undefined };
       }
 
-      const result = await redis
-        .multi()
-        .hdel(waypointKey, 'pending')
-        .hset(waypointKey, {
-          scopeKey: input.scopeKey,
-          terminal: JSON.stringify({
-            completedAt: input.completedAt,
-            sourceId: input.sourceId,
-            status: 'completed',
-          }),
-        })
-        .expire(waypointEventsKey, AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds)
-        .expire(waypointKey, AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds)
-        .exec();
-
-      if (result) {
-        return;
-      }
-    }
-
-    throw new Error(`Failed to complete waypoint for scope "${input.scopeKey}" after retrying`);
-  } finally {
-    await closeCasRedisClient(redis);
-  }
+      return {
+        commit: {
+          hdelField: 'pending',
+          hset: {
+            scopeKey: input.scopeKey,
+            terminal: JSON.stringify({
+              completedAt: input.completedAt,
+              sourceId: input.sourceId,
+              status: 'completed',
+            }),
+          },
+          ttlSeconds: AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds,
+          waypointEventsKey,
+          waypointKey,
+        },
+        done: false,
+        value: undefined,
+      };
+    },
+  );
 };
 
 /** Marks one claimed source as failed. */
 export const fail = async (input: RuntimeFailureInput) => {
-  const redis = getCasRedisClient();
-  if (!redis) return;
-
   const waypointKey = getWaypointKey(input.scopeKey);
   const waypointEventsKey = getWaypointEventsKey(input.scopeKey);
 
-  try {
-    for (let attempt = 0; attempt < WAYPOINT_MUTATION_MAX_RETRIES; attempt++) {
-      await redis.watch(waypointKey);
-
-      const hash = await readHashFrom(redis, waypointKey);
+  await redisService.agentSignalStore.runWaypointCas<void>(
+    {
+      actionName: 'fail',
+      maxRetries: WAYPOINT_MUTATION_MAX_RETRIES,
+      scopeKey: input.scopeKey,
+      watchKeys: [waypointKey],
+    },
+    async (reader) => {
+      const hash = await reader.readHash(waypointKey);
       const pending = parseJsonField<RuntimePendingClaim>(hash?.pending);
 
       if (pending?.source.sourceId !== input.sourceId) {
-        await redis.unwatch();
-        return;
+        return { done: true, value: undefined };
       }
 
-      const result = await redis
-        .multi()
-        .hdel(waypointKey, 'pending')
-        .hset(waypointKey, {
-          scopeKey: input.scopeKey,
-          terminal: JSON.stringify({
-            error: input.error,
-            failedAt: input.failedAt,
-            sourceId: input.sourceId,
-            status: 'failed',
-          }),
-        })
-        .expire(waypointEventsKey, AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds)
-        .expire(waypointKey, AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds)
-        .exec();
-
-      if (result) {
-        return;
-      }
-    }
-
-    throw new Error(`Failed to fail waypoint for scope "${input.scopeKey}" after retrying`);
-  } finally {
-    await closeCasRedisClient(redis);
-  }
+      return {
+        commit: {
+          hdelField: 'pending',
+          hset: {
+            scopeKey: input.scopeKey,
+            terminal: JSON.stringify({
+              error: input.error,
+              failedAt: input.failedAt,
+              sourceId: input.sourceId,
+              status: 'failed',
+            }),
+          },
+          ttlSeconds: AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds,
+          waypointEventsKey,
+          waypointKey,
+        },
+        done: false,
+        value: undefined,
+      };
+    },
+  );
 };
 
 /** Loads the durable waypoint snapshot for one scope. */
@@ -256,21 +228,13 @@ export const load = async (scopeKey: string): Promise<RuntimeWaypoint> => {
 
 /** Persists the next workflow-driven wake-up for one scope. */
 export const schedule = async (input: RuntimeNextHop) => {
-  const redis = getRedisClient();
-  if (!redis) return;
-
-  const waypointKey = getWaypointKey(input.scopeKey);
-  const waypointEventsKey = getWaypointEventsKey(input.scopeKey);
-
-  await redis
-    .multi()
-    .hset(waypointKey, {
-      nextHop: JSON.stringify(input),
-      scopeKey: input.scopeKey,
-    })
-    .expire(waypointEventsKey, AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds)
-    .expire(waypointKey, AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds)
-    .exec();
+  await redisService.agentSignalStore.scheduleWaypointNextHop(
+    getWaypointKey(input.scopeKey),
+    getWaypointEventsKey(input.scopeKey),
+    input.scopeKey,
+    JSON.stringify(input),
+    AGENT_SIGNAL_DEFAULTS.runtimeWaypointTtlSeconds,
+  );
 };
 
 /** Redis-backed waypoint store used by workflow-backed runtime adapters. */

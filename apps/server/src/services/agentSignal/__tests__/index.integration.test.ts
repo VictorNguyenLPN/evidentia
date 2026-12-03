@@ -22,9 +22,15 @@ const mockRedis = {
 
 // The daily classifier budget counts through the Redis business service.
 const mockCountClassifierCall = vi.hoisted(() => vi.fn());
-vi.mock('@/server/services/redis', () => ({
-  redisService: { agentSignal: { countClassifierCall: mockCountClassifierCall } },
-}));
+vi.mock('@/server/services/redis', async () => {
+  const { agentSignalStore } = await import('@/server/services/redis/agentSignalStore');
+  return {
+    redisService: {
+      agentSignal: { countClassifierCall: mockCountClassifierCall },
+      agentSignalStore,
+    },
+  };
+});
 
 /**
  * Loads the Agent Signal service entrypoint with one test-scoped module graph.

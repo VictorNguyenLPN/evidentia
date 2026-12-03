@@ -16,8 +16,8 @@ import type {
 import { createCallbacksTransformer, estimateOpenAIChatInputTokens } from '@lobechat/model-runtime';
 import type { ModelUsage } from '@lobechat/types';
 import debug from 'debug';
-import type Redis from 'ioredis';
 
+import { redisService } from '@/server/services/redis';
 import { getInvocationDeadline } from '@/server/utils/invocationDeadline';
 import { encodeAsync } from '@/utils/tokenizer';
 
@@ -31,11 +31,11 @@ import {
   DEFAULT_LLM_RELAY_DEADLINES,
   fitLlmRelayDeadlines,
   LLM_RELAY_KEY_GRACE_MS,
-  llmRelayKeys,
   signLlmRelayLease,
 } from './protocol';
 import type { RelayDeadline, StoredRelayBatch } from './RelayBatchReader';
 import { RelayBatchReader } from './RelayBatchReader';
+import { createLlmRelayStore, type LlmRelayRedis, type LlmRelayStore } from './storeOps';
 
 const log = debug('lobe-server:agent-runtime:llm-relay');
 
@@ -55,7 +55,7 @@ export interface RelayModelRuntimeParams {
   operationId: string;
   preferredClientId?: string;
   provider: string;
-  redis: Redis;
+  redis?: LlmRelayRedis;
   runtimeProvider: string;
   stepIndex: number;
   streamManager: IStreamEventManager;
@@ -101,6 +101,7 @@ export class RelayModelRuntime implements Pick<
 
   private readonly deadlines: LlmRelayDeadlines;
   private readonly now: () => number;
+  private readonly store: LlmRelayStore;
 
   constructor(private readonly params: RelayModelRuntimeParams) {
     this.deadlines = fitLlmRelayDeadlines(
@@ -108,6 +109,7 @@ export class RelayModelRuntime implements Pick<
       getInvocationDeadline(),
     );
     this.now = params.now ?? Date.now;
+    this.store = params.redis ? createLlmRelayStore(() => params.redis!) : redisService.llmRelay;
   }
 
   async chat(payload: ChatStreamPayload, options: ChatMethodOptions = {}): Promise<Response> {
@@ -157,21 +159,17 @@ export class RelayModelRuntime implements Pick<
    * unavailable-executor error when nobody can pick it up.
    */
   private async start(method: LlmRelayMethod, payload: unknown, model: string) {
-    const { callId, provider, redis } = this.params;
+    const { callId, provider } = this.params;
     const dispatchedAt = this.now();
     const ttlMs = this.deadlines.totalMs + LLM_RELAY_KEY_GRACE_MS;
 
-    await redis
-      .multi()
-      .del(
-        llmRelayKeys.bytes(callId),
-        llmRelayKeys.cancel(callId),
-        llmRelayKeys.lease(callId),
-        llmRelayKeys.stream(callId),
-      )
-      .set(llmRelayKeys.payload(callId), JSON.stringify(payload), 'PX', ttlMs)
-      .set(llmRelayKeys.open(callId), this.params.userId, 'PX', ttlMs)
-      .exec();
+    const opened = await this.store.openCall({
+      callId,
+      serializedPayload: JSON.stringify(payload),
+      ttlMs,
+      userId: this.params.userId,
+    });
+    if (!opened) throw createClientLlmExecutorUnavailableError(provider, 'relay_unsupported');
 
     let delivered: number | undefined;
     try {
@@ -190,13 +188,13 @@ export class RelayModelRuntime implements Pick<
       throw createClientLlmExecutorUnavailableError(provider, 'not_delivered');
     }
 
-    return new RelayBatchReader(
-      redis.duplicate(),
-      llmRelayKeys.stream(callId),
-      this.deadlines,
-      dispatchedAt,
-      this.now,
-    );
+    const reader = this.store.createStreamReader(callId);
+    if (!reader) {
+      await this.cleanup();
+      throw createClientLlmExecutorUnavailableError(provider, 'relay_unsupported');
+    }
+
+    return new RelayBatchReader(reader, this.deadlines, dispatchedAt, this.now);
   }
 
   /**
@@ -514,13 +512,12 @@ export class RelayModelRuntime implements Pick<
    * `cancel: true`, the event reaches it while it is between uploads.
    */
   private async cancel(reason: LlmCancelData['reason']) {
-    const { callId, redis, stepIndex, streamManager } = this.params;
+    const { callId, stepIndex, streamManager } = this.params;
     const channel = this.channel;
     try {
-      await redis.set(
-        llmRelayKeys.cancel(callId),
+      await this.store.markCancelled(
+        callId,
         reason,
-        'PX',
         this.deadlines.totalMs + LLM_RELAY_KEY_GRACE_MS,
       );
       const data: LlmCancelData = { callId, reason };
@@ -540,14 +537,10 @@ export class RelayModelRuntime implements Pick<
 
   /** Close the call: late uploads find no open call and get `410`. */
   private async cleanup(reader?: RelayBatchReader) {
-    const { callId, redis, streamManager } = this.params;
+    const { callId, streamManager } = this.params;
     const channel = this.channel;
     try {
-      await redis
-        .multi()
-        .del(llmRelayKeys.open(callId), llmRelayKeys.payload(callId))
-        .pexpire(llmRelayKeys.stream(callId), LLM_RELAY_KEY_GRACE_MS)
-        .exec();
+      await this.store.closeCall(callId);
     } catch (error) {
       log('[%s] failed to clean up relay keys: %O', callId, error);
     }

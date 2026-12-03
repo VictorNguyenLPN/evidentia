@@ -1,4 +1,4 @@
-import { createRedisVentLedger, type VentLedger } from '@/server/services/vent';
+import { createRedisVentLedger, type VentLedger } from '@/server/services/vent/redisLedger';
 
 import { getRawRuntimeRedisClient } from './client';
 

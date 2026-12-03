@@ -5,9 +5,9 @@ import debug from 'debug';
 // which eagerly constructs the ModelRuntime ApiKeyManager at module load and
 // throws in client/test contexts. These leaf modules pull no ModelRuntime.
 import { inMemoryStreamEventManager } from '@/server/modules/AgentRuntime/InMemoryStreamEventManager';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { StreamEventManager } from '@/server/modules/AgentRuntime/StreamEventManager';
 import type { IStreamEventManager } from '@/server/modules/AgentRuntime/types';
+import { redisService } from '@/server/services/redis';
 
 import type { ReceivedResourceEvent, ResourceEvent, ResourceRef } from './types';
 
@@ -25,7 +25,7 @@ export const resourceChannelId = (ref: ResourceRef): string => `resource:${ref.t
  * Evaluated per call so it picks up Redis becoming (un)available.
  */
 const getManager = (): IStreamEventManager =>
-  getAgentRuntimeRedisClient() !== null ? new StreamEventManager() : inMemoryStreamEventManager;
+  redisService.agentRuntime.isAvailable() ? new StreamEventManager() : inMemoryStreamEventManager;
 
 /**
  * Realtime event fan-out for editable resources, keyed by (resourceType, id).

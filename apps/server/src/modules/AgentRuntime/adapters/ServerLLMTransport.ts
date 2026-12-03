@@ -48,6 +48,7 @@ import {
   resolveProviderResponseApiMode,
   resolveServerModel,
 } from '@/server/modules/ModelRuntime';
+import { redisService } from '@/server/services/redis';
 
 import type { RuntimeExecutorContext } from '../context';
 import { log, sleep } from '../executorHelpers';
@@ -61,7 +62,6 @@ import { buildLlmRelayCallId } from '../llmRelay/protocol';
 import { RelayModelRuntime } from '../llmRelay/RelayModelRuntime';
 import type { LlmExecutionSite } from '../llmRelay/resolveLlmExecutionSite';
 import { resolveLlmExecutionSite } from '../llmRelay/resolveLlmExecutionSite';
-import { getAgentRuntimeRedisClient } from '../redis';
 import type { IStreamEventManager } from '../types';
 import { createServerCallLlmAttempt, isLlmStepTimeoutError } from './serverCallLlmAttempt';
 import { resolveStepMaxTokens } from './stepOutputCap';
@@ -588,8 +588,9 @@ export class ServerLLMTransport implements LLMTransport {
     site: Extract<LlmExecutionSite, { site: 'client' }>,
     call: { assistantMessageId?: string; attempt: number; callId: string },
   ) {
-    const redis = getAgentRuntimeRedisClient();
-    if (!redis) throw createClientLlmExecutorUnavailableError(provider, 'relay_unsupported');
+    if (!redisService.llmRelay.isAvailable()) {
+      throw createClientLlmExecutorUnavailableError(provider, 'relay_unsupported');
+    }
 
     return new RelayModelRuntime({
       ...call,
@@ -597,7 +598,6 @@ export class ServerLLMTransport implements LLMTransport {
       operationId: this.ctx.operationId,
       preferredClientId: site.preferredClientId,
       provider,
-      redis,
       runtimeProvider: site.runtimeProvider,
       stepIndex: this.ctx.stepIndex,
       streamManager: this.ctx.streamManager,

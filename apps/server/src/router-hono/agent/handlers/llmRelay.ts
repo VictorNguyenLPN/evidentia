@@ -1,19 +1,15 @@
 import type { LlmRelayBatchAck } from '@lobechat/agent-gateway-client';
 import debug from 'debug';
 import type { Context } from 'hono';
-import type Redis from 'ioredis';
 import { z } from 'zod';
 
 import {
-  LLM_RELAY_KEY_GRACE_MS,
   LLM_RELAY_LEASE_HEADER,
   LLM_RELAY_MAX_BATCH_BYTES,
   LLM_RELAY_MAX_CALL_BYTES,
-  LLM_RELAY_STREAM_MAXLEN,
-  llmRelayKeys,
   verifyLlmRelayLease,
 } from '@/server/modules/AgentRuntime/llmRelay/protocol';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
+import { redisService } from '@/server/services/redis';
 
 const log = debug('lobe-server:agent:llm-relay');
 
@@ -34,7 +30,7 @@ const BatchSchema = z.object({
  * call, and the call must still be open for the token's user. A closed call
  * answers `410` so a late executor stops instead of retrying.
  */
-type Authorized = { callId: string; redis: Redis } | { response: Response };
+type Authorized = { callId: string } | { response: Response };
 
 const authorize = async (c: Context): Promise<Authorized> => {
   const callId = c.req.param('callId');
@@ -43,14 +39,12 @@ const authorize = async (c: Context): Promise<Authorized> => {
   const claims = verifyLlmRelayLease(c.req.header(LLM_RELAY_LEASE_HEADER), callId);
   if (!claims) return { response: c.json({ error: 'Invalid or expired lease' }, 401) };
 
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return { response: c.json({ error: 'Redis unavailable' }, 503) };
-
-  const owner = await redis.get(llmRelayKeys.open(callId));
+  const owner = await redisService.llmRelay.getOpenOwner(callId);
+  if (owner === undefined) return { response: c.json({ error: 'Redis unavailable' }, 503) };
   if (!owner) return { response: c.json({ cancel: true, error: 'Call is closed' }, 410) };
   if (owner !== claims.userId) return { response: c.json({ error: 'Forbidden' }, 403) };
 
-  return { callId, redis };
+  return { callId };
 };
 
 /**
@@ -88,7 +82,7 @@ export async function llmRelayPayload(c: Context): Promise<Response> {
   const auth = await authorize(c);
   if ('response' in auth) return auth.response;
 
-  const payload = await auth.redis.get(llmRelayKeys.payload(auth.callId));
+  const payload = await redisService.llmRelay.getPayload(auth.callId);
   if (!payload) return c.json({ cancel: true, error: 'Call is closed' }, 410);
 
   return c.body(payload, 200, { 'content-type': 'application/json' });
@@ -112,7 +106,7 @@ export async function llmRelayChunks(c: Context): Promise<Response> {
   // a valid lease can never make the server buffer anything.
   const auth = await authorize(c);
   if ('response' in auth) return auth.response;
-  const { callId, redis } = auth;
+  const { callId } = auth;
 
   const raw = await readBodyWithin(c.req.raw, LLM_RELAY_MAX_BATCH_BYTES);
   if (raw === undefined) return c.json({ error: 'Batch too large' }, 413);
@@ -126,37 +120,26 @@ export async function llmRelayChunks(c: Context): Promise<Response> {
   if (!parsed.success) return c.json({ error: 'Invalid body', issues: parsed.error.issues }, 400);
 
   const { clientId, ...batch } = parsed.data;
-  const ttlMs = Math.max(await redis.pttl(llmRelayKeys.open(callId)), 0) + LLM_RELAY_KEY_GRACE_MS;
-
-  await redis.set(llmRelayKeys.lease(callId), clientId, 'PX', ttlMs, 'NX');
-  const holder = await redis.get(llmRelayKeys.lease(callId));
-  if (holder !== clientId) {
-    log('[%s] batch %d from %s rejected: claimed by %s', callId, batch.seq, clientId, holder);
+  const result = await redisService.llmRelay.appendChunkBatch({
+    callId,
+    clientId,
+    maxCallBytes: LLM_RELAY_MAX_CALL_BYTES,
+    seq: batch.seq,
+    serializedBatch: JSON.stringify(batch),
+  });
+  if (result.kind === 'unavailable') return c.json({ error: 'Redis unavailable' }, 503);
+  if (result.kind === 'claimed_elsewhere') {
+    log(
+      '[%s] batch %d from %s rejected: claimed by %s',
+      callId,
+      batch.seq,
+      clientId,
+      result.holder,
+    );
     return c.json({ cancel: true, error: 'Call claimed by another client' }, 409);
   }
+  if (result.kind === 'too_large') return c.json({ error: 'Call output too large' }, 413);
 
-  const body = JSON.stringify(batch);
-  const total = await redis.incrby(llmRelayKeys.bytes(callId), Buffer.byteLength(body));
-  await redis.pexpire(llmRelayKeys.bytes(callId), ttlMs);
-  if (total > LLM_RELAY_MAX_CALL_BYTES) return c.json({ error: 'Call output too large' }, 413);
-
-  const [[, cancelled]] = (await redis
-    .multi()
-    .get(llmRelayKeys.cancel(callId))
-    .xadd(
-      llmRelayKeys.stream(callId),
-      'MAXLEN',
-      '~',
-      LLM_RELAY_STREAM_MAXLEN,
-      '*',
-      'seq',
-      String(batch.seq),
-      'body',
-      body,
-    )
-    .pexpire(llmRelayKeys.stream(callId), ttlMs)
-    .exec()) as [[Error | null, string | null], ...unknown[]];
-
-  const ack: LlmRelayBatchAck = { ackSeq: batch.seq, ...(cancelled && { cancel: true }) };
+  const ack: LlmRelayBatchAck = { ackSeq: batch.seq, ...(result.cancelled && { cancel: true }) };
   return c.json(ack);
 }

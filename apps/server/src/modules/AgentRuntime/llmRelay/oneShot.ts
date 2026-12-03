@@ -12,9 +12,9 @@ import debug from 'debug';
 
 import type { LobeChatDatabase } from '@/database/types';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
+import { redisService } from '@/server/services/redis';
 
 import { createStreamEventManager } from '../factory';
-import { getAgentRuntimeRedisClient } from '../redis';
 import type { IStreamEventManager } from '../types';
 import { createClientLlmExecutorUnavailableError } from './errors';
 import { DEFAULT_LLM_RELAY_DEADLINES } from './protocol';
@@ -55,7 +55,6 @@ const ONE_SHOT_DEADLINES: LlmRelayDeadlines = { ...DEFAULT_LLM_RELAY_DEADLINES, 
 interface OneShotRelayRuntimeParams {
   deadlines: LlmRelayDeadlines;
   provider: string;
-  redis: NonNullable<ReturnType<typeof getAgentRuntimeRedisClient>>;
   runtimeProvider: string;
   scope: LlmRelayRequestScope;
   streamManager: IStreamEventManager;
@@ -85,7 +84,7 @@ class OneShotRelayRuntime implements RequestModelRuntime {
   }
 
   private async call() {
-    const { deadlines, provider, redis, runtimeProvider, scope, streamManager } = this.params;
+    const { deadlines, provider, runtimeProvider, scope, streamManager } = this.params;
     if (scope.ended) throw noClientRequestError(provider);
 
     try {
@@ -102,7 +101,6 @@ class OneShotRelayRuntime implements RequestModelRuntime {
       operationId: scope.request.channel,
       preferredClientId: scope.request.clientId,
       provider,
-      redis,
       runtimeProvider,
       stepIndex: 0,
       streamManager,
@@ -144,9 +142,12 @@ export const initModelRuntimeForRequest = async (
   const relay = await resolveProviderRelay({ db, provider, userId, workspaceId });
   if (!relay) return initModelRuntimeFromDB(db, userId, provider, workspaceId);
 
-  const redis = getAgentRuntimeRedisClient();
   const streamManager = createStreamEventManager();
-  if (!redis || !streamManager.sendLlmExecute || !streamManager.openLlmRelayChannel) {
+  if (
+    !redisService.llmRelay.isAvailable() ||
+    !streamManager.sendLlmExecute ||
+    !streamManager.openLlmRelayChannel
+  ) {
     log('deployment cannot relay %s, calling it from the server', provider);
     return initModelRuntimeFromDB(db, userId, provider, workspaceId);
   }
@@ -160,7 +161,6 @@ export const initModelRuntimeForRequest = async (
   return new OneShotRelayRuntime({
     deadlines: { ...ONE_SHOT_DEADLINES, ...deadlines },
     provider,
-    redis,
     runtimeProvider: relay.runtimeProvider,
     scope,
     streamManager,
