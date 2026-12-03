@@ -4,7 +4,7 @@ import type { Context } from 'hono';
 import { getServerDB } from '@/database/core/dbAdaptor';
 import { ScmWebhookDeliveryModel } from '@/database/models/scm';
 import { scmEnv } from '@/envs/scm';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
+import { redisService } from '@/server/services/redis';
 import {
   describeGitHubDelivery,
   normalizeGitHubEvent,
@@ -20,9 +20,7 @@ import { ScmIngestService } from '@/server/services/scm/ScmIngestService';
  * Redis the sweep is skipped rather than run on every request.
  */
 const pruneDeliveryLedger = async (db: Awaited<ReturnType<typeof getServerDB>>) => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return;
-  if ((await redis.set('scm:delivery-prune', '1', 'EX', 86_400, 'NX')) !== 'OK') return;
+  if (!(await redisService.scm.claimDeliveryPrune())) return;
 
   const before = new Date(Date.now() - ScmWebhookDeliveryModel.RETENTION_DAYS * 86_400_000);
   const pruned = await ScmWebhookDeliveryModel.pruneBefore(db, before);

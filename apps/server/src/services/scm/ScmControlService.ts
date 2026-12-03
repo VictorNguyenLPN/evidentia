@@ -10,8 +10,8 @@ import type { ScmChangeRequestItem } from '@/database/schemas';
 import { acceptances, works, workspaces } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
 import { appEnv } from '@/envs/app';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { AiAgentService } from '@/server/services/aiAgent';
+import { redisService } from '@/server/services/redis';
 import { AcceptanceService } from '@/server/services/verify/acceptanceService';
 
 import type { GitHubReviewFeedback } from './github/app';
@@ -647,13 +647,5 @@ export class ScmControlService {
 
   /** One wake per change request per window; Redis-less deployments never debounce. */
   private claimWakeWindow = (changeRequestId: string): Promise<boolean> =>
-    this.claimOnce(`scm:wake:${changeRequestId}`, WAKE_DEBOUNCE_SECONDS);
-
-  /** Redis SETNX with a TTL; without Redis every claim succeeds. */
-  private claimOnce = async (key: string, ttlSeconds: number): Promise<boolean> => {
-    const redis = getAgentRuntimeRedisClient();
-    if (!redis) return true;
-    const claimed = await redis.set(key, '1', 'EX', ttlSeconds, 'NX');
-    return claimed === 'OK';
-  };
+    redisService.scm.claimWakeDebounce(changeRequestId, WAKE_DEBOUNCE_SECONDS);
 }

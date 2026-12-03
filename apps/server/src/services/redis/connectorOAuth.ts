@@ -1,11 +1,15 @@
 import { RedisKeys } from '@/server/modules/Redis';
 
-import { getRedisServiceClient } from './client';
+import { getRawRuntimeRedisClient, getRedisServiceClient } from './client';
 
 const getClient = () => getRedisServiceClient('integrations');
 
 /** As long as the flow's own state lives: the window asks right after the callback. */
 const COMPLETION_TTL_SECONDS = 600;
+const OAUTH_STATE_KEY_PREFIX = 'connector:oauth-state:';
+const OAUTH_STATE_TTL_SECONDS = 600;
+
+const oauthStateKey = (state: string): string => `${OAUTH_STATE_KEY_PREFIX}${state}`;
 
 export interface ConnectorOAuthCompletion {
   connectorId: string;
@@ -43,6 +47,30 @@ export const connectorOAuth = {
     if (!raw) return null;
     try {
       return JSON.parse(raw) as ConnectorOAuthCompletion;
+    } catch {
+      return null;
+    }
+  },
+
+  async saveState(state: string, payload: unknown): Promise<void> {
+    const redis = getRawRuntimeRedisClient();
+    if (!redis) throw new Error('Redis is required for connector OAuth state storage');
+
+    await redis.set(oauthStateKey(state), JSON.stringify(payload), 'EX', OAUTH_STATE_TTL_SECONDS);
+  },
+
+  async consumeState<T>(state: string): Promise<T | null> {
+    const redis = getRawRuntimeRedisClient();
+    if (!redis) return null;
+
+    const key = oauthStateKey(state);
+    const raw = await redis.get(key);
+    if (!raw) return null;
+
+    await redis.del(key);
+
+    try {
+      return JSON.parse(raw) as T;
     } catch {
       return null;
     }

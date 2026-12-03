@@ -7,7 +7,7 @@ import {
 import debug from 'debug';
 
 import { getMessengerLinqConfig } from '@/config/messenger';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
+import { redisService } from '@/server/services/redis';
 
 import type { MessengerPlatformWebhookGate } from '../types';
 
@@ -20,25 +20,16 @@ const memoryStore = createInMemoryLinqWebhookDedupeStore();
  * whichever instance the load balancer picks. Redis `SET NX EX` gives that;
  * the bounded in-memory store only covers a Redis-less dev process.
  */
-const claimKey = (id: string): string => `messenger:linq:webhook-id:${id}`;
-
 const redisDedupeStore: LinqWebhookDedupeStore = {
   claim: async (id, ttlSeconds) => {
-    const redis = getAgentRuntimeRedisClient();
-    if (!redis) return memoryStore.claim(id, ttlSeconds);
-    const result = await redis.set(claimKey(id), '1', 'EX', ttlSeconds, 'NX');
-    return result === 'OK';
+    const claimed = await redisService.linqWebhook.claim(id, ttlSeconds);
+    if (claimed === null) return memoryStore.claim(id, ttlSeconds);
+    return claimed;
   },
 };
 
 /** Drop a claim so Linq's next retry of this delivery is processed. */
-const releaseClaim = async (id: string): Promise<void> => {
-  const redis = getAgentRuntimeRedisClient();
-  // The in-memory fallback only exists for a Redis-less dev process, where a
-  // lost retry is acceptable; production always has Redis.
-  if (!redis) return;
-  await redis.del(claimKey(id));
-};
+const releaseClaim = (id: string): Promise<void> => redisService.linqWebhook.release(id);
 
 const deduplicator = new LinqWebhookDeduplicator(redisDedupeStore);
 
