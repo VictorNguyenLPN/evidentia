@@ -1,4 +1,3 @@
-import { createIoRedisState } from '@chat-adapter/state-ioredis';
 import type { Message, WebhookOptions } from 'chat';
 import { Chat, ConsoleLogger } from 'chat';
 import debug from 'debug';
@@ -9,8 +8,8 @@ import type { DecryptedBotProvider } from '@/database/models/agentBotProvider';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
 import type { LobeChatDatabase } from '@/database/types';
 import { appEnv } from '@/envs/app';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
+import { redisService } from '@/server/services/redis';
 
 import { replayDeferredBotMessages } from '../deferredMessages';
 import { buildReplayMessages } from '../mergeMessages';
@@ -35,8 +34,6 @@ import { dispatchTextCommand } from './utils';
 
 /** Minimum gap between two webhook re-registrations for the same bot. */
 const WEBHOOK_RECONCILE_COOLDOWN_MS = 5 * 60 * 1000;
-/** Redis key prefix for the fleet-wide reconcile cooldown (SET NX EX). */
-const WEBHOOK_RECONCILE_KEY_PREFIX = 'bot:webhook-reconcile';
 
 /** Max deferred messages replayed through the pipeline at the same time. */
 const REPLAY_CONCURRENCY = 3;
@@ -172,21 +169,11 @@ export class BotMessageRouter {
    * (single-instance self-hosted deployments).
    */
   private async acquireWebhookReconcileSlot(key: string): Promise<boolean> {
-    const redis = getAgentRuntimeRedisClient();
-    if (redis) {
-      try {
-        const result = await redis.set(
-          `${WEBHOOK_RECONCILE_KEY_PREFIX}:${key}`,
-          '1',
-          'EX',
-          Math.ceil(WEBHOOK_RECONCILE_COOLDOWN_MS / 1000),
-          'NX',
-        );
-        return result === 'OK';
-      } catch (error) {
-        log('webhook reconcile throttle: redis unavailable, using in-memory cooldown: %O', error);
-      }
-    }
+    const claimed = await redisService.botChatState.claimWebhookReconcileSlot(
+      key,
+      WEBHOOK_RECONCILE_COOLDOWN_MS,
+    );
+    if (claimed !== null) return claimed;
 
     const now = Date.now();
     const last = this.webhookReconciledAt.get(key);
@@ -280,7 +267,6 @@ export class BotMessageRouter {
 
     const runtimeContext: BotPlatformRuntimeContext = {
       appUrl: appEnv.APP_URL,
-      redisClient: getAgentRuntimeRedisClient() as any,
       userId,
     };
 
@@ -303,7 +289,6 @@ export class BotMessageRouter {
       applicationId,
       client,
       dmSettings,
-      getRedisClient: () => getAgentRuntimeRedisClient(),
       guestSettings,
       invalidateBot: (platform, appId) => this.invalidateBot(platform, appId),
       operatorUserId,
@@ -320,7 +305,7 @@ export class BotMessageRouter {
     // see `resolveBotConcurrency`, which also rescues channels created before
     // 'burst' existed in chat-sdk 4.29.
     const { debounceMs, strategy } = resolveBotConcurrency(platform, settings);
-    const chatBot = this.createChatBot(
+    const chatBot = await this.createChatBot(
       adapters,
       `agent-${agentId}`,
       strategy,
@@ -330,21 +315,14 @@ export class BotMessageRouter {
         return dispatchTextCommand(text, commands) !== null;
       },
     );
-    const { deferMentionThread } = registerHandlers(
-      chatBot,
-      serverDB,
-      client,
-      commands,
-      {
-        agentId,
-        applicationId,
-        platform,
-        settings,
-        userId,
-        workspaceId: workspaceId ?? undefined,
-      },
-      () => getAgentRuntimeRedisClient(),
-    );
+    const { deferMentionThread } = registerHandlers(chatBot, serverDB, client, commands, {
+      agentId,
+      applicationId,
+      platform,
+      settings,
+      userId,
+      workspaceId: workspaceId ?? undefined,
+    });
     await chatBot.initialize();
     client.applyChatPatches?.(chatBot, { deferMentionThread });
 
@@ -376,50 +354,13 @@ export class BotMessageRouter {
   // Helpers
   // ------------------------------------------------------------------
 
-  /**
-   * A proxy around the shared Redis client that suppresses duplicate `on('error', ...)`
-   * registrations. Each `createIoRedisState()` call adds an error listener to the client;
-   * with many bot instances sharing one client this would trigger
-   * MaxListenersExceededWarning. The proxy lets the first error listener through and
-   * silently drops subsequent ones, so it scales to any number of bots.
-   */
-  private sharedRedisProxy: ReturnType<typeof getAgentRuntimeRedisClient> | undefined;
-
-  private getSharedRedisProxy() {
-    if (this.sharedRedisProxy !== undefined) return this.sharedRedisProxy;
-
-    const redisClient = getAgentRuntimeRedisClient();
-    if (!redisClient) {
-      this.sharedRedisProxy = null;
-      return null;
-    }
-
-    let errorListenerRegistered = false;
-    this.sharedRedisProxy = new Proxy(redisClient, {
-      get(target, prop, receiver) {
-        if (prop === 'on') {
-          return (event: string, listener: (...args: any[]) => void) => {
-            if (event === 'error') {
-              if (errorListenerRegistered) return target;
-              errorListenerRegistered = true;
-            }
-            return target.on(event, listener);
-          };
-        }
-        return Reflect.get(target, prop, receiver);
-      },
-    });
-
-    return this.sharedRedisProxy;
-  }
-
-  private createChatBot(
+  private async createChatBot(
     adapters: Record<string, any>,
     label: string,
     concurrencyStrategy: string,
     debounceMs: number,
     isCommand: (message: Message) => boolean,
-  ): Chat<any> {
+  ): Promise<Chat<any>> {
     const config: any = {
       adapters,
       // `burst` and `debounce` both wait `debounceMs` before dispatching; they
@@ -434,13 +375,12 @@ export class BotMessageRouter {
       userName: `lobehub-bot-${label}`,
     };
 
-    const redisClient = getAgentRuntimeRedisClient();
-    if (redisClient) {
-      config.state = createIoRedisState({
-        client: redisClient,
-        keyPrefix: `chat-sdk:${label}`,
-        logger: new ConsoleLogger(),
-      });
+    const state = await redisService.botChatState.createStateAdapter({
+      keyPrefix: `chat-sdk:${label}`,
+      logger: new ConsoleLogger(),
+    });
+    if (state) {
+      config.state = state;
     }
 
     const bot = new Chat(config);

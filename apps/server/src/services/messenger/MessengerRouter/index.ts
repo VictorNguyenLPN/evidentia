@@ -1,4 +1,3 @@
-import { createIoRedisState } from '@chat-adapter/state-ioredis';
 import type { WebhookOptions } from 'chat';
 import { Chat, ConsoleLogger } from 'chat';
 import debug from 'debug';
@@ -7,7 +6,6 @@ import pMap from 'p-map';
 import type { MessengerPlatform } from '@/config/messenger';
 import { getServerDB } from '@/database/core/dbAdaptor';
 import type { LobeChatDatabase } from '@/database/types';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import {
   MAX_DEFERRED_PER_THREAD,
   replayDeferredBotMessages,
@@ -17,6 +15,7 @@ import { patchSenderBatches } from '@/server/services/bot/patchSenderBatches';
 // Leaf module, not the `./platforms` barrel: the barrel instantiates every
 // platform definition (and its ClientFactory) at import time.
 import { resolveBotConcurrency } from '@/server/services/bot/platforms/utils';
+import { redisService } from '@/server/services/redis';
 
 import { getInstallationStore } from '../installations';
 import type { InstallationCredentials } from '../installations/types';
@@ -247,7 +246,7 @@ export class MessengerRouter {
     }
 
     const adapters = client.createAdapter();
-    const chatBot = this.createChatBot(adapters, creds);
+    const chatBot = await this.createChatBot(adapters, creds);
 
     // Apply platform-specific chat-sdk patches (Discord forwarded interaction
     // ack, Discord thread recovery, etc.) so the messenger Chat handles
@@ -323,7 +322,10 @@ export class MessengerRouter {
     });
   }
 
-  private createChatBot(adapters: Record<string, any>, creds: InstallationCredentials): Chat<any> {
+  private async createChatBot(
+    adapters: Record<string, any>,
+    creds: InstallationCredentials,
+  ): Promise<Chat<any>> {
     const config: any = {
       adapters,
       // Messenger installs carry no per-channel settings, so this is purely the
@@ -340,14 +342,13 @@ export class MessengerRouter {
       userName: `messenger-bot-${creds.installationKey}`,
     };
 
-    const redisClient = getAgentRuntimeRedisClient();
-    if (redisClient) {
-      config.state = createIoRedisState({
-        client: redisClient,
-        // Per-install key prefix → Redis state isolation per workspace.
-        keyPrefix: `chat-sdk:messenger-${creds.installationKey}`,
-        logger: new ConsoleLogger(),
-      });
+    const state = await redisService.botChatState.createStateAdapter({
+      // Per-install key prefix → Redis state isolation per workspace.
+      keyPrefix: `chat-sdk:messenger-${creds.installationKey}`,
+      logger: new ConsoleLogger(),
+    });
+    if (state) {
+      config.state = state;
     }
 
     const bot = new Chat(config);

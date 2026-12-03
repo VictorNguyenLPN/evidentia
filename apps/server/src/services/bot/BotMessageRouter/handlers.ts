@@ -87,8 +87,6 @@ export function registerHandlers(
     platform: string;
     settings?: Record<string, any>;
   },
-  /** Reads the shared Redis client lazily (pairing codes). */
-  getRedisClient: () => any,
 ): { deferMentionThread: () => Promise<boolean> } {
   const { agentId, applicationId, platform, userId, workspaceId } = info;
   const bridge = new AgentBridgeService(serverDB, userId, workspaceId);
@@ -222,7 +220,6 @@ export function registerHandlers(
     bot,
     client,
     dmSettings,
-    getRedisClient,
     groupSettings,
     guestSettings,
     operatorUserId,

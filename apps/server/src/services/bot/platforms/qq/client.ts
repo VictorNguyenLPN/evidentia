@@ -192,6 +192,13 @@ class QQGatewayClient implements PlatformClient {
           client: this.context.redisClient as any,
           logger: new ConsoleLogger(),
         });
+      } else {
+        const state = await redisService.botChatState.createStateAdapter({
+          logger: new ConsoleLogger(),
+        });
+        if (state) {
+          chatConfig.state = state;
+        }
       }
 
       const bot = new Chat(chatConfig);

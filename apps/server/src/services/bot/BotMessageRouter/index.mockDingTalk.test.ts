@@ -80,6 +80,17 @@ vi.mock('@chat-adapter/state-ioredis', () => ({
 const replyRoutes = vi.hoisted(() => new Map<string, { expiresAt: number; url: string }>());
 vi.mock('@/server/services/redis', () => ({
   redisService: {
+    botChatState: {
+      claimWebhookReconcileSlot: async () => null,
+      createStateAdapter: async () =>
+        mockGetAgentRuntimeRedisClient() ? chatState.current : undefined,
+    },
+    botPairing: {
+      createOrGetRequest: async () => ({ status: 'redis-unavailable' }),
+      deleteRequest: async () => {},
+      peekRequest: async () => null,
+      releaseClaim: async () => {},
+    },
     // Bot-wake bookkeeping is best effort and not under test here.
     botWake: new Proxy({}, { get: () => async () => undefined }),
     botReply: {

@@ -1,5 +1,5 @@
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { buildRuntimeKey } from '@/server/services/bot/platforms/utils';
+import { redisService } from '@/server/services/redis';
 import {
   BOT_RUNTIME_STATUSES,
   type BotRuntimeStatus,
@@ -20,9 +20,15 @@ interface UpdateBotRuntimeStatusParams {
   status: BotRuntimeStatus;
 }
 
+export interface BotRuntimeStatusRedisClient {
+  del: (...keys: string[]) => Promise<unknown>;
+  get: (key: string) => Promise<string | null>;
+  set: (...args: any[]) => Promise<unknown>;
+}
+
 interface UpdateBotRuntimeStatusOptions {
   now?: number;
-  redisClient?: ReturnType<typeof getAgentRuntimeRedisClient>;
+  redisClient?: BotRuntimeStatusRedisClient | null;
   ttlMs?: number;
 }
 
@@ -58,19 +64,29 @@ export function getRuntimeStatusErrorMessage(error: unknown): string | undefined
 export async function getBotRuntimeStatus(
   platform: string,
   applicationId: string,
-  redisClient: ReturnType<typeof getAgentRuntimeRedisClient> = getAgentRuntimeRedisClient(),
+  redisClient?: BotRuntimeStatusRedisClient | null,
 ): Promise<BotRuntimeStatusSnapshot> {
-  if (!redisClient) {
-    return createFallbackStatus(platform, applicationId);
+  const runtimeKey = buildRuntimeKey(platform, applicationId);
+  const key = getRuntimeStatusKey(platform, applicationId);
+
+  let raw: string | null;
+  if (redisClient !== undefined) {
+    if (!redisClient) return createFallbackStatus(platform, applicationId);
+    raw = await redisClient.get(key);
+  } else {
+    raw = await redisService.botRuntimeStatus.getRaw(runtimeKey);
   }
 
-  const raw = await redisClient.get(getRuntimeStatusKey(platform, applicationId));
   if (!raw) return createFallbackStatus(platform, applicationId);
 
   try {
     return JSON.parse(raw) as BotRuntimeStatusSnapshot;
   } catch {
-    await redisClient.del(getRuntimeStatusKey(platform, applicationId));
+    if (redisClient !== undefined) {
+      await redisClient?.del(key);
+    } else {
+      await redisService.botRuntimeStatus.delete(runtimeKey);
+    }
     return createFallbackStatus(platform, applicationId);
   }
 }
@@ -79,7 +95,7 @@ export async function updateBotRuntimeStatus(
   params: UpdateBotRuntimeStatusParams,
   options: UpdateBotRuntimeStatusOptions = {},
 ): Promise<BotRuntimeStatusSnapshot> {
-  const redisClient = options.redisClient ?? getAgentRuntimeRedisClient();
+  const runtimeKey = buildRuntimeKey(params.platform, params.applicationId);
   const snapshot: BotRuntimeStatusSnapshot = {
     applicationId: params.applicationId,
     errorCode: params.errorCode,
@@ -89,21 +105,24 @@ export async function updateBotRuntimeStatus(
     updatedAt: options.now ?? Date.now(),
   };
 
-  if (!redisClient) return snapshot;
-
-  const key = getRuntimeStatusKey(params.platform, params.applicationId);
   const payload = JSON.stringify(snapshot);
+  if (options.redisClient !== undefined) {
+    if (!options.redisClient) return snapshot;
 
-  if (options.ttlMs && options.ttlMs > 0) {
-    await (redisClient as any).set(
-      key,
-      payload,
-      'EX',
-      Math.max(1, Math.ceil(options.ttlMs / 1000)),
-    );
-  } else {
-    await (redisClient as any).set(key, payload);
+    const key = getRuntimeStatusKey(params.platform, params.applicationId);
+    if (options.ttlMs && options.ttlMs > 0) {
+      await options.redisClient.set(
+        key,
+        payload,
+        'EX',
+        Math.max(1, Math.ceil(options.ttlMs / 1000)),
+      );
+    } else {
+      await options.redisClient.set(key, payload);
+    }
+    return snapshot;
   }
 
+  await redisService.botRuntimeStatus.setRaw(runtimeKey, payload, options.ttlMs);
   return snapshot;
 }

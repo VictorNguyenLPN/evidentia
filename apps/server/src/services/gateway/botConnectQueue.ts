@@ -1,12 +1,10 @@
 import debug from 'debug';
-import type Redis from 'ioredis';
 
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { buildRuntimeKey, parseRuntimeKey } from '@/server/services/bot/platforms';
+import { redisService } from '@/server/services/redis';
 
 const log = debug('lobe-server:bot:connect-queue');
 
-const QUEUE_KEY = 'bot:gateway:connect_queue';
 export const BOT_CONNECT_QUEUE_EXPIRE_MS = 10 * 60 * 1000; // 10 minutes
 
 interface ConnectEntry {
@@ -21,26 +19,16 @@ export interface BotConnectItem {
 }
 
 export class BotConnectQueue {
-  private get redis(): Redis | null {
-    return getAgentRuntimeRedisClient();
-  }
-
   async push(platform: string, applicationId: string, userId: string): Promise<void> {
-    if (!this.redis) {
-      throw new Error('Redis is not available, cannot enqueue bot connect request');
-    }
-
     const field = buildRuntimeKey(platform, applicationId);
     const value: ConnectEntry = { timestamp: Date.now(), userId };
 
-    await this.redis.hset(QUEUE_KEY, field, JSON.stringify(value));
+    await redisService.botConnectQueue.push(field, JSON.stringify(value));
     log('Pushed connect request: %s (userId=%s)', field, userId);
   }
 
   async popAll(): Promise<BotConnectItem[]> {
-    if (!this.redis) return [];
-
-    const all = await this.redis.hgetall(QUEUE_KEY);
+    const all = await redisService.botConnectQueue.getAll();
     if (!all || Object.keys(all).length === 0) return [];
 
     const now = Date.now();
@@ -70,7 +58,7 @@ export class BotConnectQueue {
     }
 
     if (expiredFields.length > 0) {
-      await this.redis.hdel(QUEUE_KEY, ...expiredFields);
+      await redisService.botConnectQueue.removeFields(...expiredFields);
       log('Cleaned %d expired entries', expiredFields.length);
     }
 
@@ -79,10 +67,8 @@ export class BotConnectQueue {
   }
 
   async remove(platform: string, applicationId: string): Promise<void> {
-    if (!this.redis) return;
-
     const field = buildRuntimeKey(platform, applicationId);
-    await this.redis.hdel(QUEUE_KEY, field);
+    await redisService.botConnectQueue.removeFields(field);
     log('Removed connect request: %s', field);
   }
 }

@@ -7,9 +7,13 @@ import { agentSignal } from './agentSignal';
 import { agentToolResults } from './agentToolResults';
 import { aiGeneration } from './aiGeneration';
 import { botChatComposition } from './botChatComposition';
+import { botChatState } from './botChatState';
+import { botConnectQueue } from './botConnectQueue';
 import { botDeferred } from './botDeferred';
+import { botPairing } from './botPairing';
 import { botReaction } from './botReaction';
 import { botReply } from './botReply';
+import { botRuntimeStatus } from './botRuntimeStatus';
 import { botWake } from './botWake';
 import { channelWatch } from './channelWatch';
 import { connectorOAuth } from './connectorOAuth';
@@ -55,9 +59,13 @@ export const redisService = {
   agentSignal,
   aiGeneration,
   botChatComposition,
+  botChatState,
+  botConnectQueue,
   botDeferred,
+  botPairing,
   botReaction,
   botReply,
+  botRuntimeStatus,
   botWake,
   channelWatch,
   connectorOAuth,

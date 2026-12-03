@@ -1,4 +1,3 @@
-import { createIoRedisState } from '@chat-adapter/state-ioredis';
 import type { DingTalkAdapter, DingTalkRawMessage } from '@lobechat/chat-adapter-dingtalk';
 import {
   createDingTalkAdapter,
@@ -15,6 +14,7 @@ import {
   getRuntimeStatusErrorMessage,
   updateBotRuntimeStatus,
 } from '@/server/services/gateway/runtimeStatus';
+import { redisService } from '@/server/services/redis';
 
 import { warnAttachmentFailures } from '../attachmentDelivery';
 import {
@@ -311,10 +311,18 @@ class DingTalkGatewayClient extends DingTalkClientBase {
       };
 
       if (this.context.redisClient) {
+        const { createIoRedisState } = await import('@chat-adapter/state-ioredis');
         chatConfig.state = createIoRedisState({
           client: this.context.redisClient as any,
           logger: new ConsoleLogger(),
         });
+      } else {
+        const state = await redisService.botChatState.createStateAdapter({
+          logger: new ConsoleLogger(),
+        });
+        if (state) {
+          chatConfig.state = state;
+        }
       }
 
       const bot = new Chat(chatConfig);
