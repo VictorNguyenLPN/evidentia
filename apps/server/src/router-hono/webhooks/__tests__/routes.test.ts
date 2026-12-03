@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import app from '../index';
+import { app } from '../index';
 
 const memoryHandler = vi.hoisted(() => vi.fn());
 const memoryPaths = [

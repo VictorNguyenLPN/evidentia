@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as managedDeviceModule from '@/business/server/managedDevice';
 
-import app from '../index';
+import { app } from '../index';
 
 type ManagedDeviceModule = typeof managedDeviceModule;
 

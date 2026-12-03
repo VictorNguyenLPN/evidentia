@@ -2,7 +2,7 @@ import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
 
-import honoApp from './index';
+import { app as honoApp } from './index';
 
 type HonoStandaloneGlobal = typeof globalThis & {
   __lobeHonoStandaloneServer?: Server;

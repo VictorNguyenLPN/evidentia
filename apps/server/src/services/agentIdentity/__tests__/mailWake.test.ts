@@ -98,7 +98,7 @@ vi.mock('../providers', async (importOriginal) => {
   };
 });
 
-const { default: agentApp } = await import('@/server/router-hono/agent');
+const { app: agentApp } = await import('@/server/router-hono/agent');
 const { MAIL_WAKE_PIPELINE_VERSION } = await import('../wake/policies');
 const { INBOUND_WAKE_LIMITS } = await import('../inbound');
 

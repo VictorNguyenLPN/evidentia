@@ -6,4 +6,4 @@ const app = new Hono().basePath('/api/composio');
 
 app.get('/oauth/callback', composioOAuthCallback);
 
-export default app;
+export { app };

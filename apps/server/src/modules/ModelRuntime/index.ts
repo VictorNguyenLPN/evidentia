@@ -41,7 +41,7 @@ import { createLLMGenerationTracingHook } from '@/server/services/llmGenerationT
 import { ensureFreshOAuthToken } from '@/server/services/oauthDeviceFlow/refresh';
 
 import { KeyVaultsGateKeeper } from '../KeyVaultsEncrypt';
-import apiKeyManager from './apiKeyManager';
+import { apiKeyManager } from './apiKeyManager';
 import { sharpInlineImageNormalizer } from './inlineImageNormalizer';
 import { createUserEndpointGuardedRuntime } from './userEndpointGuard';
 

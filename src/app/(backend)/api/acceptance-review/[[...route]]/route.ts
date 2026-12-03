@@ -1,5 +1,5 @@
 import { toPlainRequest } from '@/libs/next/plainRequest';
-import app from '@/server/router-hono/acceptance-review';
+import { app } from '@/server/router-hono/acceptance-review';
 
 export const maxDuration = 300;
 export const runtime = 'nodejs';

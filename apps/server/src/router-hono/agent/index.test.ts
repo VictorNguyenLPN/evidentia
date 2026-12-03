@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import app from './index';
+import { app } from './index';
 
 const { mockGatewayStart } = vi.hoisted(() => ({
   mockGatewayStart: vi.fn((c: { json: (body: object) => Response }) =>

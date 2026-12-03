@@ -177,7 +177,7 @@ app.get('/messenger/:platform/oauth/callback', messengerOAuthCallback);
 // POST /api/agent/messenger/webhooks/:platform — shared Messenger bot webhook
 app.post('/messenger/webhooks/:platform', messengerWebhook);
 
-export default app;
+export { app };
 
 app.post('/mcp-client-tool', mcpQueueAuth(), mcpClientTool);
 

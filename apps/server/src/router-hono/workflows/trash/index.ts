@@ -7,4 +7,4 @@ const app = new Hono();
 
 app.post('/purge', qstashAuth(), purge);
 
-export default app;
+export { app };

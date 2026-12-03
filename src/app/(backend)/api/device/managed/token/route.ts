@@ -1,5 +1,5 @@
 import { toPlainRequest } from '@/libs/next/plainRequest';
-import app from '@/server/router-hono/device';
+import { app } from '@/server/router-hono/device';
 
 export const runtime = 'nodejs';
 

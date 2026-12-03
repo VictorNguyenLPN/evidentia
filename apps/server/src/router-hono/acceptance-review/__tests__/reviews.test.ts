@@ -53,7 +53,7 @@ vi.mock('@/server/workflows/expertiseRejection', () => ({
   ExpertiseRejectionWorkflow: { trigger: vi.fn() },
 }));
 
-const { default: app } = await import('../index');
+const { app } = await import('../index');
 
 const BASE = 'http://localhost/api/acceptance-review/v1';
 const ORIGIN = 'https://fieldnotes.app';

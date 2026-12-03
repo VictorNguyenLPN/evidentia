@@ -120,4 +120,4 @@ app.post(
 app.post('/on-trajectory-complete', qstashAuth(), onTrajectoryComplete);
 app.post('/on-thread-complete', qstashAuth(), onThreadComplete);
 
-export default app;
+export { app };

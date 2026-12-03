@@ -99,5 +99,3 @@ export const createAnalyzeIntentPolicy = (options: CreateAnalyzeIntentPolicyOpti
     ...(options.userMemory ? [defineUserMemoryActionHandler(options.userMemory)] : []),
   ]);
 };
-
-export default createAnalyzeIntentPolicy;

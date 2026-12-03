@@ -6,7 +6,7 @@ import { and, eq } from 'drizzle-orm';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { qstashClient } from '@/libs/qstash';
-import widgetWorkflowApp from '@/server/router-hono/workflows/widget';
+import { app as widgetWorkflowApp } from '@/server/router-hono/workflows/widget';
 import { WidgetSandboxError } from '@/server/services/widget/sandbox/types';
 import { WIDGET_BUSY_DEFER_DEADLINE_MS } from '@/server/services/widget/sandboxBusy';
 
