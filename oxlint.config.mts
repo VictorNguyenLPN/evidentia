@@ -701,7 +701,7 @@ export default defineConfig(
       'nextjs/no-html-link-for-pages': 'off',
       'nextjs/no-img-element': 'off',
       'no-extra-boolean-cast': 'off',
-      // Default exports are allowed here; the preset bans them through this rule.
+      // Packages remain opt-out globally; src/ and apps/server/src/ enforce named exports below.
       'no-restricted-exports': 'off',
       'no-use-before-define': 'off',
       'no-useless-constructor': 'off',
@@ -709,6 +709,30 @@ export default defineConfig(
       'react/only-export-components': 'off',
       // conflicts with prettier, which lowercases hex literals
       'unicorn/number-literal-case': 'off',
+    },
+  },
+  // Group H: disallow default exports in application source; packages remain opt-out
+  {
+    files: ['src/**/*.{ts,tsx}', 'apps/server/src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-exports': ['error', { restrictDefaultExports: { direct: true } }],
+    },
+  },
+  {
+    files: [
+      'src/routes/**/*.{ts,tsx}',
+      'src/app/**/*.{ts,tsx}',
+      'src/proxy.ts',
+      'src/business/**/*.{ts,tsx}',
+      'src/locales/**/*.{ts,tsx}',
+      '**/*.config.{ts,tsx,mts,cts}',
+      '**/*.d.ts',
+      '**/*.test.{ts,tsx}',
+      '**/*.spec.{ts,tsx}',
+      '**/__tests__/**/*.{ts,tsx}',
+    ],
+    rules: {
+      'no-restricted-exports': 'off',
     },
   },
   // TypeScript files - enforce consistent type imports
