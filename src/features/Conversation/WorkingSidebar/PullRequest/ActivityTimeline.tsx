@@ -3,7 +3,6 @@ import type {
   DeviceGitPullRequestDetail,
   DeviceGitPullRequestReview,
 } from '@lobechat/types';
-// oxlint-disable-next-line stylex-migration/no-emotion-styles -- Markdown output gets no className
 import { Avatar, Button, createStaticStyles, Flexbox, Icon, Markdown, TextArea } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';

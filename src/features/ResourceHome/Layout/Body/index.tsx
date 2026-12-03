@@ -6,7 +6,6 @@ import {
   AccordionTrigger,
   ActionIcon,
   cx,
-  Text,
   Tooltip,
 } from '@lobehub/ui';
 import { PlusIcon } from 'lucide-react';

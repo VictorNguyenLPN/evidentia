@@ -129,10 +129,10 @@ const HtmlView = memo<HtmlViewProps>(({ html, output, framed }) => {
           aria-label={toggleLabel}
           icon={fullscreen.isFullscreen ? Minimize2Icon : Maximize2Icon}
           size={'small'}
+          title={toggleLabel}
           className={
             stylex.props(styles.toggle, fullscreen.isFullscreen && styles.toggleShown).className
           }
-          title={toggleLabel}
           // The card around the view opens the drill-down on click.
           onClick={(event) => {
             event.stopPropagation();

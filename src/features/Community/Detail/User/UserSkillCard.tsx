@@ -47,10 +47,8 @@ const UserSkillCard = memo<UserSkillCardProps>(
     identifier,
     category,
     updatedAt,
-    installCount,
     github,
     ratingAvg,
-    commentCount,
     resourcesCount = 0,
   }) => {
     const { t } = useTranslation('discover');

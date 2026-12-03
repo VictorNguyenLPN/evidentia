@@ -170,7 +170,6 @@ const DatasetCard = memo<DatasetCardProps>(
     pagination,
     onExpand,
     onEdit,
-    onDeleteCase,
     onRefresh,
     onSearchChange,
     onDiffFilterChange,

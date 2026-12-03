@@ -147,16 +147,6 @@ const AssistantMessage = memo<AssistantMessageProps>(
     return (
       <ChatItem
         showTitle
-        aboveMessage={
-          runningThreadId ? undefined : (
-            <>
-              <ThreadExecutionSummary messageId={id} />
-              {shouldShowReasoningAboveError({ hasEmptyErrorMessage, reasoning }) && (
-                <Reasoning {...reasoning} id={id} />
-              )}
-            </>
-          )
-        }
         // ChatItem renders this as the primary block when the message is empty,
         // or inside messageExtra (below the content) when the turn streamed
         // content before erroring — so don't gate it on empty content.
@@ -171,6 +161,16 @@ const AssistantMessage = memo<AssistantMessageProps>(
         message={message}
         placement={'left'}
         time={runningThreadId ? undefined : createdAt}
+        aboveMessage={
+          runningThreadId ? undefined : (
+            <>
+              <ThreadExecutionSummary messageId={id} />
+              {shouldShowReasoningAboveError({ hasEmptyErrorMessage, reasoning }) && (
+                <Reasoning {...reasoning} id={id} />
+              )}
+            </>
+          )
+        }
         actionAddon={
           reactions.length > 0 || (commentCount > 0 && commentTopicId) ? (
             <>

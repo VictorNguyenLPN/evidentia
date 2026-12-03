@@ -28,9 +28,14 @@ const buildState = () => ({
   world: { expertise: structuredClone(expertise) },
 });
 
+const jsonRoundTrip = <T>(value: T): T => {
+  const raw = JSON.stringify(value);
+  return JSON.parse(raw) as T;
+};
+
 /** What the persistence layer does: JSON round-trip, then restore. */
 const roundTrip = (state: object) => {
-  const loaded = JSON.parse(JSON.stringify(slimStateForPersist(state)));
+  const loaded = jsonRoundTrip(slimStateForPersist(state));
   restoreSlimState(loaded);
   return loaded;
 };
@@ -101,7 +106,7 @@ describe('restoreSlimState', () => {
   it('restores the state a reader saw before the save', () => {
     const state = buildState();
 
-    expect(roundTrip(state)).toEqual(JSON.parse(JSON.stringify(state)));
+    expect(roundTrip(state)).toEqual(jsonRoundTrip(state));
   });
 
   it('does not add a manifest an entry never had', () => {
@@ -123,7 +128,7 @@ describe('restoreSlimState', () => {
   });
 
   it('leaves a field absent when its source is gone', () => {
-    const loaded = JSON.parse(JSON.stringify(slimStateForPersist(buildState())));
+    const loaded = jsonRoundTrip(slimStateForPersist(buildState()));
     delete loaded.operationToolSet;
 
     restoreSlimState(loaded);
@@ -134,7 +139,7 @@ describe('restoreSlimState', () => {
   });
 
   it('is a no-op on a blob saved without slimming', () => {
-    const state = JSON.parse(JSON.stringify(buildState()));
+    const state = jsonRoundTrip(buildState());
     const before = JSON.stringify(state);
 
     restoreSlimState(state);

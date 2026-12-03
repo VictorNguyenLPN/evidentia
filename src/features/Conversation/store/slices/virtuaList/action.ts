@@ -153,8 +153,7 @@ export const virtuaListSlice: StateCreator<State & VirtuaListAction, [], [], Vir
 
   upsertVisibleItem: (index, metrics) => {
     const { visibleItems } = get();
-    const newVisibleItems = new Map(visibleItems);
-    newVisibleItems.set(index, metrics);
+    const newVisibleItems = new Map([...visibleItems, [index, metrics]]);
 
     const activeIndex = calculateActiveIndex(newVisibleItems);
     set({ activeIndex, visibleItems: newVisibleItems });

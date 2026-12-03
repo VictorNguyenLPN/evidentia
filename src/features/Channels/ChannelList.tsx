@@ -274,11 +274,11 @@ const ChannelRow = ({
   return (
     <Flexbox
       {...stylex.props(styles.channel)}
+      // Keyboard focus only: a click also focuses the row's link, which would pin the chevron.
+      onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
       }}
-      // Keyboard focus only: a click also focuses the row's link, which would pin the chevron.
-      onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
     >
       {unread && <span aria-hidden {...stylex.props(styles.unreadPill)} />}
       <NavItem

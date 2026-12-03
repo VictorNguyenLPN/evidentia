@@ -9,7 +9,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
@@ -111,7 +111,7 @@ describe('withEnvironmentVariables', () => {
   let work: string;
 
   beforeEach(() => {
-    work = mkdtempSync(join(tmpdir(), 'lobe-env-vars-'));
+    work = mkdtempSync(path.join(tmpdir(), 'lobe-env-vars-'));
     sandbox.home = work;
     sandbox.tmp = work;
   });
@@ -158,13 +158,13 @@ describe('buildSandboxEnvironmentInitCommand', () => {
   let work: string;
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), 'lobe-env-init-'));
-    repo = join(root, 'repo');
-    work = join(root, 'work');
+    root = mkdtempSync(path.join(tmpdir(), 'lobe-env-init-'));
+    repo = path.join(root, 'repo');
+    work = path.join(root, 'work');
     mkdirSync(repo);
     mkdirSync(work);
-    sandbox.home = join(root, 'home');
-    sandbox.tmp = join(root, 'tmp');
+    sandbox.home = path.join(root, 'home');
+    sandbox.tmp = path.join(root, 'tmp');
     mkdirSync(sandbox.home);
     mkdirSync(sandbox.tmp);
     const git = (...args: string[]) =>
@@ -179,7 +179,7 @@ describe('buildSandboxEnvironmentInitCommand', () => {
         },
       });
     git('init', '-q', '-b', 'main');
-    writeFileSync(join(repo, 'README.md'), 'hello');
+    writeFileSync(path.join(repo, 'README.md'), 'hello');
     git('add', '.');
     git('commit', '-qm', 'init');
   });
@@ -203,9 +203,9 @@ describe('buildSandboxEnvironmentInitCommand', () => {
     expect(environmentInitReport(result.stdout)).toBe(
       `Initialized from the environment Bob's tools.`,
     );
-    expect(readFileSync(join(work, 'README.md'), 'utf8')).toBe('hello');
-    expect(existsSync(join(work, '.git'))).toBe(true);
-    expect(readFileSync(join(work, 'setup.txt'), 'utf8').trim()).toBe('eu');
+    expect(readFileSync(path.join(work, 'README.md'), 'utf8')).toBe('hello');
+    expect(existsSync(path.join(work, '.git'))).toBe(true);
+    expect(readFileSync(path.join(work, 'setup.txt'), 'utf8').trim()).toBe('eu');
     // Only what the repository and setup put there: no marker beside them.
     expect(readdirSync(work).sort()).toEqual(['.git', 'README.md', 'setup.txt']);
     expect(execFileSync('git', ['status', '--porcelain'], { cwd: work, encoding: 'utf8' })).toBe(
@@ -216,12 +216,12 @@ describe('buildSandboxEnvironmentInitCommand', () => {
   it('does nothing and prints nothing once the folder holds the checkout', () => {
     const command = buildSandboxEnvironmentInitCommand(init());
     run(command, work);
-    rmSync(join(work, 'setup.txt'));
+    rmSync(path.join(work, 'setup.txt'));
 
     const again = run(command, work);
 
     expect(again).toEqual({ status: 0, stdout: '' });
-    expect(existsSync(join(work, 'setup.txt'))).toBe(false);
+    expect(existsSync(path.join(work, 'setup.txt'))).toBe(false);
   });
 
   // A project checkout removed while its sandbox lived on is made again empty;
@@ -235,7 +235,7 @@ describe('buildSandboxEnvironmentInitCommand', () => {
     const again = run(command, work);
 
     expect(environmentInitRan(again.stdout)).toBe(true);
-    expect(readFileSync(join(work, 'README.md'), 'utf8')).toBe('hello');
+    expect(readFileSync(path.join(work, 'README.md'), 'utf8')).toBe('hello');
   });
 
   it('does not retry a failed clone just because its folder is still empty', () => {
@@ -248,12 +248,12 @@ describe('buildSandboxEnvironmentInitCommand', () => {
   });
 
   it('leaves a folder that already holds files alone, silently', () => {
-    writeFileSync(join(work, 'mine.txt'), 'work');
+    writeFileSync(path.join(work, 'mine.txt'), 'work');
 
     const result = run(buildSandboxEnvironmentInitCommand(init()), work);
 
     expect(result).toEqual({ status: 0, stdout: '' });
-    expect(existsSync(join(work, 'README.md'))).toBe(false);
+    expect(existsSync(path.join(work, 'README.md'))).toBe(false);
   });
 
   it('runs a setup that writes nothing into the folder once, not on every call', () => {
@@ -265,7 +265,7 @@ describe('buildSandboxEnvironmentInitCommand', () => {
 
     expect(environmentInitRan(run(command, work).stdout)).toBe(true);
     expect(run(command, work).stdout).toBe('');
-    expect(readFileSync(join(sandbox.home, 'setup-runs'), 'utf8')).toBe('ran\n');
+    expect(readFileSync(path.join(sandbox.home, 'setup-runs'), 'utf8')).toBe('ran\n');
     expect(readdirSync(work)).toEqual([]);
   });
 
@@ -280,18 +280,18 @@ describe('buildSandboxEnvironmentInitCommand', () => {
 
   it('initializes another empty folder with the same environment on its own', () => {
     const command = buildSandboxEnvironmentInitCommand(init());
-    const other = join(root, 'other');
+    const other = path.join(root, 'other');
     mkdirSync(other);
 
     run(command, work);
 
     expect(environmentInitRan(run(command, other).stdout)).toBe(true);
-    expect(existsSync(join(other, 'README.md'))).toBe(true);
+    expect(existsSync(path.join(other, 'README.md'))).toBe(true);
   });
 
   it('leaves no staging copy of the repository behind, whether setup succeeds or fails', () => {
     run(buildSandboxEnvironmentInitCommand(init()), work);
-    const failing = join(root, 'failing');
+    const failing = path.join(root, 'failing');
     mkdirSync(failing);
     run(buildSandboxEnvironmentInitCommand(init({ bootstrapCommand: 'exit 3' })), failing);
 
@@ -314,8 +314,8 @@ describe('buildSandboxEnvironmentInitCommand', () => {
 
     expect(environmentInitReport(result.stdout)).toContain('Initialized');
     // Setup, which runs after the clones, cannot read it back.
-    expect(readFileSync(join(work, 'seen.txt'), 'utf8').trim()).toBe('[]');
-    expect(readFileSync(join(work, '.git', 'config'), 'utf8')).not.toContain('c2VjcmV0');
+    expect(readFileSync(path.join(work, 'seen.txt'), 'utf8').trim()).toBe('[]');
+    expect(readFileSync(path.join(work, '.git', 'config'), 'utf8')).not.toContain('c2VjcmV0');
     expect(result.stdout).not.toContain('c2VjcmV0');
   });
 
@@ -334,7 +334,7 @@ describe('buildSandboxEnvironmentInitCommand', () => {
     expect(command).toContain('http.https://github.com/acme/two.extraHeader');
     const result = run(command, work);
     expect(environmentInitReport(result.stdout)).toContain('Initialized');
-    expect(readFileSync(join(work, 'seen.txt'), 'utf8').trim()).toBe('[]');
+    expect(readFileSync(path.join(work, 'seen.txt'), 'utf8').trim()).toBe('[]');
   });
 
   it('keeps the variables out of the shell that runs afterwards', () => {
@@ -354,6 +354,6 @@ describe('buildSandboxEnvironmentInitCommand', () => {
     );
 
     expect(result.stdout).toContain('unusable path');
-    expect(existsSync(join(root, 'out'))).toBe(false);
+    expect(existsSync(path.join(root, 'out'))).toBe(false);
   });
 });

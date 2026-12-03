@@ -10,7 +10,6 @@ import {
   Flexbox,
   Icon,
   Spin,
-  Text,
 } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { HashIcon } from 'lucide-react';

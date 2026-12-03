@@ -213,12 +213,12 @@ const SubscriptionAccounts = () => {
             </>
           )}
           <ActionIcon
-            loading={isValidating || refreshing}
-            title={t('subscriptionAccounts.refresh')}
-            onClick={() => void refresh()}
             icon={RefreshCwIcon}
+            loading={isValidating || refreshing}
             // A row that runs short of width shrinks its children; the icon keeps its square.
             style={{ flex: 'none' }}
+            title={t('subscriptionAccounts.refresh')}
+            onClick={() => void refresh()}
           />
         </Flexbox>
       </Flexbox>

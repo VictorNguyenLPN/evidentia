@@ -78,12 +78,6 @@ const InterventionBar = memo<InterventionBarProps>(({ interventions }) => {
     <ChatInput
       data-pending-hotkey-scope
       className={stylex.props(styles.container).className}
-      footer={
-        <div
-          {...stylex.props(styles.actions, compact && styles.actionsCompact)}
-          ref={setActionsPortalTarget}
-        />
-      }
       // The card's action row — Stop sits beside Submit inside `ApprovalActions`
       // and the whole row portals in here.
       maxHeight={'50vh' as any}
@@ -93,6 +87,12 @@ const InterventionBar = memo<InterventionBarProps>(({ interventions }) => {
       // size to its content: a card taller than the old minimum is unaffected.
       minHeight={0}
       resize={false}
+      footer={
+        <div
+          {...stylex.props(styles.actions, compact && styles.actionsCompact)}
+          ref={setActionsPortalTarget}
+        />
+      }
     >
       {hasMultipleCards && (
         <InterventionTabBar

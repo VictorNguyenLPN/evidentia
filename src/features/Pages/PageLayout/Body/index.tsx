@@ -11,7 +11,6 @@ import {
   cx,
   Flexbox,
   Spin,
-  Text,
 } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';

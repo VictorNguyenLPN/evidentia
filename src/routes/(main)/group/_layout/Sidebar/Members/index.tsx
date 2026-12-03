@@ -9,7 +9,6 @@ import {
   ActionIcon,
   cx,
   Flexbox,
-  Text,
 } from '@lobehub/ui';
 import { ArrowUpDown, Loader2Icon, UserPlus } from 'lucide-react';
 import { type MouseEvent } from 'react';

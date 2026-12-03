@@ -46,6 +46,11 @@ const mockSlimFlag = (enabled: boolean) =>
     .mocked(getServerFeatureFlagsStateFromRuntimeConfig)
     .mockResolvedValue({ enableSlimAgentState: enabled } as any);
 
+const jsonRoundTrip = <T>(value: T): T => {
+  const raw = JSON.stringify(value);
+  return JSON.parse(raw) as T;
+};
+
 describe('AgentStateManager', () => {
   let stateManager: AgentStateManager;
 
@@ -440,7 +445,7 @@ describe('AgentStateManager', () => {
 
       const loaded = await stateManager.loadAgentState(op);
 
-      expect(loaded).toMatchObject(JSON.parse(JSON.stringify(buildState())));
+      expect(loaded).toMatchObject(jsonRoundTrip(buildState()));
       expect((loaded as any).__slim).toBeUndefined();
     });
 
@@ -455,7 +460,7 @@ describe('AgentStateManager', () => {
         stepIndex: 2,
       } as any);
 
-      expect(stepBlob(op)).toEqual(JSON.parse(JSON.stringify(expected)));
+      expect(stepBlob(op)).toEqual(jsonRoundTrip(expected));
     });
 
     it("AGENT_RUNTIME_SLIM_STATE='0' overrides an enabled flag", async () => {

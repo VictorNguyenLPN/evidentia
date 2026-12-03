@@ -19,7 +19,5 @@ export const setAggregateEntry = (
   const prev = map.get(key) ?? EMPTY_ID_SET;
   const next = typeof update === 'function' ? update(prev) : update;
   if (next === prev) return map;
-  const nextMap = new Map(map);
-  nextMap.set(key, next);
-  return nextMap;
+  return new Map([...map, [key, next]]);
 };

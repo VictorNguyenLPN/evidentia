@@ -5,12 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { settleScrollTarget } from './settleScrollTarget';
 
-const createScroller = () => {
-  const scroller = { scrollTop: 0 } as HTMLElement & { scrollTop: number };
-  scroller.addEventListener = vi.fn();
-  scroller.removeEventListener = vi.fn();
-  return scroller;
-};
+const createScroller = () =>
+  ({
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    scrollTop: 0,
+  }) as unknown as HTMLElement & { scrollTop: number };
 
 describe('settleScrollTarget', () => {
   beforeEach(() => {

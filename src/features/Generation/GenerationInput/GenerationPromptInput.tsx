@@ -50,7 +50,6 @@ const GenerationPromptInput = memo<GenerationPromptInputProps>(
     inlineContent,
     leftActions,
     rightActions,
-    isDarkMode,
     isCreating,
     value,
     onValueChange,

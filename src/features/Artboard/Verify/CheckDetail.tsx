@@ -136,7 +136,6 @@ const CheckDetail = ({ boardId }: { boardId: string }) => {
     ),
   ];
   const designUrl = boardFileUrl(board, item);
-  const designImage = item.type === 'image' ? designUrl : undefined;
   const openDesign = () => {
     if (designUrl) window.open(designUrl, '_blank', 'noopener');
   };

@@ -151,12 +151,12 @@ const EnvironmentManager = memo<EnvironmentManagerProps>(
         </Button>
         {/* Last and borderless, as on the subscription accounts page. */}
         <ActionIcon
-          loading={refreshing}
-          title={t('environments.refresh')}
-          onClick={refresh}
           icon={RefreshCwIcon}
+          loading={refreshing}
           // A row that runs short of width shrinks its children; the icon keeps its square.
           style={{ flex: 'none' }}
+          title={t('environments.refresh')}
+          onClick={refresh}
         />
       </Flexbox>
     );

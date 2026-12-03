@@ -84,14 +84,14 @@ const InlineTitleEditor = memo<InlineTitleEditorProps>(
           icon={Sparkles}
           size={'small'}
           title={t('actions.autoRename')}
+          // Keep focus in the input, so its blur doesn't save the typed title first.
+          onMouseDown={(event) => event.preventDefault()}
           onClick={() => {
             if (finishedRef.current) return;
             finishedRef.current = true;
             onClose();
             onAutoRename();
           }}
-          // Keep focus in the input, so its blur doesn't save the typed title first.
-          onMouseDown={(event) => event.preventDefault()}
         />
       </Flexbox>
     );

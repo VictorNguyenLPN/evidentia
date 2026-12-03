@@ -5,10 +5,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { getTestDB } from '@/database/core/getTestDB';
 import {
   AgentEvalBenchmarkModel,
-  AgentEvalDatasetModel,
   AgentEvalRunModel,
   AgentEvalRunTopicModel,
-  AgentEvalTestCaseModel,
 } from '@/database/models/agentEval';
 import {
   agentEvalBenchmarks,
@@ -61,7 +59,6 @@ async function setupEvalChain(opts: {
     rubrics: opts.benchmarkRubrics ?? [],
   });
 
-  const datasetModel = new AgentEvalDatasetModel(serverDB, userId);
   const [dataset] = await serverDB
     .insert(agentEvalDatasets)
     .values({
@@ -74,7 +71,6 @@ async function setupEvalChain(opts: {
     })
     .returning();
 
-  const testCaseModel = new AgentEvalTestCaseModel(serverDB, userId);
   const [testCase] = await serverDB
     .insert(agentEvalTestCases)
     .values({
@@ -116,7 +112,7 @@ async function setupEvalChain(opts: {
 
 describe('evaluateCase - evalMode resolution', () => {
   it('should use dataset evalMode when testCase has no evalMode', async () => {
-    const { run, testCase, topic } = await setupEvalChain({
+    const { run, testCase } = await setupEvalChain({
       datasetEvalMode: 'contains',
       expected: '42',
       output: 'The answer is 42.',

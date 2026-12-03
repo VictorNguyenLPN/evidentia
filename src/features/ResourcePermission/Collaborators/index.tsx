@@ -9,7 +9,6 @@ import { useTranslation } from 'react-i18next';
 import type { PermissionResourceType, ResourceAccessLevel } from '@/services/resourcePermission';
 
 import { AddCollaboratorsContent } from './AddCollaboratorsContent';
-import { CollaboratorList } from './CollaboratorList';
 
 /**
  * The level a newly added collaborator receives, per resource type. Grants are

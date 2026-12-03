@@ -24,13 +24,11 @@ const providerContentModerationErrorKeys = [
 const providerContentModerationKeyByDefaultMessage = new Map<
   string,
   (typeof providerContentModerationErrorKeys)[number]
->(providerContentModerationErrorKeys.map((key) => [defaultErrorLocale[key], key]));
-
-/** Older tasks persist this wording instead of a locale key. */
-providerContentModerationKeyByDefaultMessage.set(
-  'Content policy check failed. Please revise your prompt.',
-  'response.ProviderContentModeration',
-);
+>([
+  ...providerContentModerationErrorKeys.map((key) => [defaultErrorLocale[key], key] as const),
+  /** Older tasks persist this wording instead of a locale key. */
+  ['Content policy check failed. Please revise your prompt.', 'response.ProviderContentModeration'],
+]);
 
 // Error state component
 export const ErrorState = memo<ErrorStateProps>(

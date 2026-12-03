@@ -5,7 +5,7 @@ import { memo } from 'react';
 
 import { densityVars } from '@/styles/densityVars';
 
-const styles = createStaticStyles(({ css, cssVar }) => ({
+const styles = createStaticStyles(({ css }) => ({
   container: css`
     display: flex;
     gap: 6px;

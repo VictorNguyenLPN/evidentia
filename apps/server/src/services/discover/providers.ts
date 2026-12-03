@@ -8,7 +8,7 @@ import {
 } from '@lobechat/types';
 import { CacheTag, ProviderSorts } from '@lobechat/types';
 import dayjs from 'dayjs';
-import { cloneDeep, merge, uniq, uniqBy } from 'es-toolkit/compat';
+import { merge, uniq, uniqBy } from 'es-toolkit/compat';
 import matter from 'gray-matter';
 import { isAiModelVisible } from 'model-bank';
 import { DEFAULT_MODEL_PROVIDER_LIST } from 'model-bank/modelProviders';
@@ -34,7 +34,7 @@ export const listProviderItems = async (): Promise<DiscoverProviderItem[]> => {
       modelCount: models.length,
       models,
     };
-    return merge(cloneDeep(DEFAULT_DISCOVER_PROVIDER_ITEM), provider);
+    return merge(structuredClone(DEFAULT_DISCOVER_PROVIDER_ITEM), provider);
   });
   log('_getProviderList: returning %d providers', result.length);
   return result;

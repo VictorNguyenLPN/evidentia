@@ -9,9 +9,9 @@ const HomeSidebarContent = () => {
     <AgentModalProvider>
       <SideBarLayout
         body={<Body />}
-        header={<Header />}
         // Let ScrollArea observe accordion height changes and update its overflow fade.
         contentStyle={{ height: 'auto' }}
+        header={<Header />}
       />
     </AgentModalProvider>
   );

@@ -58,6 +58,7 @@ export class InMemoryAgentStateManager implements IAgentStateManager {
     // Save latest state
     // Use JSON round-trip instead of structuredClone to safely handle
     // non-cloneable objects (e.g. DOM ErrorEvent from Neon DB errors)
+    // oxlint-disable-next-line unicorn/prefer-structured-clone -- JSON round-trip strips non-cloneable fields (e.g. DOM ErrorEvent)
     this.states.set(operationId, JSON.parse(JSON.stringify(stepResult.newState)));
 
     // Save step history

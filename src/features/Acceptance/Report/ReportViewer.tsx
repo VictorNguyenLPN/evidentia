@@ -666,9 +666,9 @@ const CheckRow = memo<{ defaultOpen: boolean; row: CheckRowData }>(({ defaultOpe
     comparisonGroups.set(comparison.id, group);
   }
   const pairedEvidenceIds = new Set(
-    [...comparisonGroups.values()]
-      .filter((group) => group.before && group.after)
-      .flatMap((group) => [group.before!.id, group.after!.id]),
+    [...comparisonGroups.values()].flatMap((group) =>
+      group.before && group.after ? [group.before.id, group.after.id] : [],
+    ),
   );
 
   return (

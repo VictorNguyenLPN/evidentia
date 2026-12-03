@@ -7,7 +7,7 @@
 
 import { type ComponentType, lazy, type ReactNode, Suspense } from 'react';
 
-export interface DynamicOptions<P = NonNullable<unknown>> {
+export interface DynamicOptions<_P = NonNullable<unknown>> {
   loading?: ((...args: any[]) => ReactNode) | undefined;
   ssr?: boolean;
 }
