@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
   restartCli: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn() }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn() }));
 vi.mock('@/database/models/device', () => ({
   DeviceModel: class {
     findWorkspaceDeviceById = mocks.findWorkspaceDeviceById;

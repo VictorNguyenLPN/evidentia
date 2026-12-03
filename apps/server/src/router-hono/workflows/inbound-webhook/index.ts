@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { sweepInboundWebhooks } from '@/server/services/inboundWebhook/sweep';
 import { wakeInboundWebhook } from '@/server/services/inboundWebhook/waker';
 import { InboundWebhookWorkflow } from '@/server/workflows/inboundWebhook';

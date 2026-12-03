@@ -12,7 +12,7 @@ const mockIsBotFeatureAccessAllowed = vi.hoisted(() => vi.fn());
 const mockUpdateBotRuntimeStatus = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
 const mockIsBotAsleep = vi.hoisted(() => vi.fn());
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: mockGetServerDB,
 }));
 

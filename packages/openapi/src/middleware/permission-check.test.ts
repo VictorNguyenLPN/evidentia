@@ -14,7 +14,7 @@ const hasAnyPermissions = vi.hoisted(() => vi.fn().mockResolvedValue(true));
 
 // `requireApiKeyScope` never touches the database — stub the db imports pulled
 // in by the sibling `requirePermission` middleware to keep this test light
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn().mockResolvedValue({}) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn().mockResolvedValue({}) }));
 vi.mock('@/database/models/rbac', () => ({
   RbacModel: class {
     hasAnyPermission = hasAnyPermissions;

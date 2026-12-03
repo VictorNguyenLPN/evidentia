@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { DingTalkFormatConverter } from './format-converter';
+import { DingTalkFormatConverter } from './formatConverter';
 
 const converter = new DingTalkFormatConverter();
 

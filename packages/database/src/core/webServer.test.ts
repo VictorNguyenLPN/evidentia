@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildPoolOptions } from './web-server';
+import { buildPoolOptions } from './webServer';
 
 describe('buildPoolOptions', () => {
   it('bounds the wait for a pool connection by default', () => {

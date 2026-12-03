@@ -24,7 +24,7 @@ const {
 
 vi.mock('@/envs/gateway', () => ({ gatewayEnv: gatewayEnvState }));
 vi.mock('@/envs/redis', () => ({ redisEnv: redisEnvState }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: mockGetServerDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: mockGetServerDB }));
 vi.mock('@/database/models/systemBotProvider', () => ({
   SystemBotProviderModel: { findEnabledByPlatform: mockFindEnabledByPlatform },
 }));

@@ -31,7 +31,7 @@ const mocks = vi.hoisted(() => ({
   pluginUpdate: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
 
 vi.mock('@/config/composio', () => ({
   getServerComposioAuthConfigId: mocks.getServerComposioAuthConfigId,

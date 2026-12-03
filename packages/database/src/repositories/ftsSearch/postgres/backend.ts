@@ -12,7 +12,7 @@ import {
   searchKnowledgeBases,
   searchMessages,
   searchTopics,
-} from './command-menu';
+} from './commandMenu';
 import type { PostgresFtsSearchContext } from './context';
 import { createPostgresFtsSearchContext } from './context';
 import type { PostgresFtsSearchDialect } from './dialect';

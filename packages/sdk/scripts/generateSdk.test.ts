@@ -14,7 +14,7 @@ describe('generate-sdk', () => {
     // so this gates every PR: a route or schema change that regenerates
     // `openapi.yml` must commit the regenerated SDK in the same PR.
     try {
-      execSync('bun scripts/generate-sdk.ts --check', {
+      execSync('bun scripts/generateSdk.ts --check', {
         cwd: PKG_ROOT,
         encoding: 'utf8',
         stdio: 'pipe',

@@ -23,7 +23,7 @@ const mocks = vi.hoisted(() => ({
   upload: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => serverDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => serverDB }));
 vi.mock('@/libs/oidc-provider/jwt', () => ({
   verifyAcceptanceReviewJWT: async (token: string) => {
     const [userId, acceptanceId, acceptanceOrigin] = token.split('|');

@@ -3,7 +3,7 @@ import debug from 'debug';
 import { type NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { authEnv } from '@/envs/auth';
 import { isAcceptanceReviewClient } from '@/libs/oidc-provider/acceptanceReview';
 import { describeReviewTarget } from '@/server/services/acceptanceReview/reviewTarget';

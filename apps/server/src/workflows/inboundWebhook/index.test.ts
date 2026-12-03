@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 }));
 vi.mock('@/envs/app', () => ({ appEnv: mocks.appEnv }));
 vi.mock('@/libs/qstash', () => ({ qstashClient: { publishJSON: mocks.publish } }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: mocks.getServerDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: mocks.getServerDB }));
 vi.mock('@/server/services/inboundWebhook/waker', () => ({ wakeInboundWebhook: mocks.wake }));
 
 let workflow: typeof InboundWebhookWorkflow;

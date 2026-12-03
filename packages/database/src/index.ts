@@ -1,4 +1,4 @@
-export * from './core/db-adaptor';
+export * from './core/dbAdaptor';
 export * from './models/agentCopyJob';
 export * from './models/agentHistoryJob';
 export * from './models/agentTransferJob';

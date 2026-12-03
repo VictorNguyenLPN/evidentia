@@ -9,7 +9,7 @@ import { createContextInner } from '@/libs/trpc/lambda/context';
 const mockServerDB = {
   transaction: vi.fn(async (fn: (trx: unknown) => Promise<unknown>) => fn({ trx: true })),
 };
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return mockServerDB;
   }),

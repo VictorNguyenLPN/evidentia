@@ -22,7 +22,7 @@ import { GoalService } from './index';
 import { GoalManagerService } from './manager';
 import * as scheduler from './scheduler';
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => db }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: () => db }));
 
 const db = await getTestDB();
 const userId = 'goal-abandoned-turn-user';

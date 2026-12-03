@@ -16,7 +16,7 @@ import type {
 import { Message, parseMarkdown } from 'chat';
 
 import { BlueBubblesApiClient, resolveAttachmentName } from './api';
-import { ImessageFormatConverter } from './format-converter';
+import { ImessageFormatConverter } from './formatConverter';
 import type {
   BlueBubblesAttachment,
   BlueBubblesChat,

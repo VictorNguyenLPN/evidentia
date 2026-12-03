@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({
   pluginQuery: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
 vi.mock('@/database/models/plugin', () => ({
   PluginModel: vi.fn().mockImplementation(function () {
     return { create: mocks.pluginCreate, query: mocks.pluginQuery };

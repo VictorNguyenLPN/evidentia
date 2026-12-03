@@ -8,7 +8,7 @@ export {
   WechatApiClient,
 } from './api';
 export { WechatUploadMediaType } from './api';
-export { WechatFormatConverter } from './format-converter';
+export { WechatFormatConverter } from './formatConverter';
 export type {
   MessageItem,
   WechatAdapterConfig,

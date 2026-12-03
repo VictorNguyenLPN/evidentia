@@ -98,7 +98,7 @@ const gw = vi.hoisted(() => ({
 vi.mock('@/server/services/gateway/replyConnectionHost', () => ({
   resolveReplyConnectionHost: () => gw.host,
 }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => ({}) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => ({}) }));
 vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
   KeyVaultsGateKeeper: { initWithEnvKey: async () => ({}) },
 }));

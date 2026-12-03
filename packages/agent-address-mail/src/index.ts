@@ -23,7 +23,7 @@ export {
   type IgnoreDecision,
   type IgnoreReason,
   parseRawHeaders,
-} from './loop-guard';
+} from './loopGuard';
 export { markdownToHtml, markdownToPlainText } from './markdown';
 export { stripQuotedReply } from './quotes';
 export type {

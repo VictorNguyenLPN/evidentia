@@ -9,7 +9,7 @@ import { TaskModel } from '@/database/models/task';
 import { GoalRepository } from '@/database/repositories/goal';
 import { agents, tasks } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
-import { assertAgentUsableBy } from '@/database/utils/agent-access';
+import { assertAgentUsableBy } from '@/database/utils/agentAccess';
 
 import { isResourceAuthorOrAdmin } from '../resourcePermission';
 import { TaskService } from '../task';

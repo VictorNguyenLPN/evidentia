@@ -9,7 +9,7 @@ import { consumeOAuthState } from '@/server/services/messenger/oauth/stateStore'
 
 import { messengerOAuthCallback } from '../messengerOAuthCallback';
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn().mockResolvedValue({}),
 }));
 

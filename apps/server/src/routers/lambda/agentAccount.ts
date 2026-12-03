@@ -6,7 +6,7 @@ import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPer
 import { wsCompatProcedure } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { AgentInboxModel } from '@/database/models/agentInbox';
 import type { LobeChatDatabase } from '@/database/types';
-import { assertAgentUsableBy } from '@/database/utils/agent-access';
+import { assertAgentUsableBy } from '@/database/utils/agentAccess';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';

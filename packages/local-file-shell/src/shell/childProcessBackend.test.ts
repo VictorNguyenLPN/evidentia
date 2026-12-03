@@ -3,7 +3,7 @@ import { EventEmitter } from 'node:events';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { ChildProcessBackend } from './child-process-backend';
+import { ChildProcessBackend } from './childProcessBackend';
 
 const platform = Object.getOwnPropertyDescriptor(process, 'platform')!;
 

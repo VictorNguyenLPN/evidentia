@@ -9,7 +9,7 @@ import {
   getBotFeatureBlockedMessage,
   isBotFeatureAccessAllowed,
 } from '@/business/server/bot/featureAccess';
-import type { getServerDB } from '@/database/core/db-adaptor';
+import type { getServerDB } from '@/database/core/dbAdaptor';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
 import type { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 

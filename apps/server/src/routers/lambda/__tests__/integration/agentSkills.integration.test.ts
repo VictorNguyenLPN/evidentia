@@ -18,7 +18,7 @@ import { cleanupTestUser, createTestAgent, createTestContext, createTestUser } f
 
 // Mock getServerDB to return our test database instance
 let testDB: LobeChatDatabase;
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
   }),

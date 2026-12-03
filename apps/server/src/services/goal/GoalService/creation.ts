@@ -6,7 +6,7 @@ import { TRPCError } from '@trpc/server';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { ProjectModel } from '@/database/models/project';
 import { TopicModel } from '@/database/models/topic';
-import { assertAgentUsableBy } from '@/database/utils/agent-access';
+import { assertAgentUsableBy } from '@/database/utils/agentAccess';
 
 import { VerifyPlanGeneratorService } from '../../verify/planGenerator';
 import { GoalAssignmentService, staleModelSlots } from '../assignment';

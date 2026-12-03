@@ -16,7 +16,7 @@ export * from './goal';
 export { InspectError, type InspectOptions, inspectSnapshot } from './inspect/inspectSnapshot';
 export { appendStepToPartial, finalizeSnapshot } from './recorder';
 export * from './replay';
-export { FileSnapshotStore } from './store/file-store';
+export { FileSnapshotStore } from './store/fileStore';
 export {
   AmbiguousSnapshotIdError,
   loadSnapshot,
@@ -29,7 +29,7 @@ export {
   loadBaseUrl,
   parseOperationId,
   RemoteSnapshotStore,
-} from './store/remote-store';
+} from './store/remoteStore';
 export type { ISnapshotStore, PartialSaveOptions, PartialSaveResult } from './store/types';
 export type { ExecutionSnapshot, SnapshotSummary, StepSnapshot } from './types';
 export { resolveContextEngineSteps, type ResolvedContextEngine } from './utils/contextEngine';

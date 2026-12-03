@@ -6,7 +6,7 @@ import {
   parseAgentMailSignature,
   verifyAgentMailSignature,
 } from './api';
-import { checkInboundEmail, parseRawHeaders } from './loop-guard';
+import { checkInboundEmail, parseRawHeaders } from './loopGuard';
 import { markdownToHtml, markdownToPlainText } from './markdown';
 import { stripQuotedReply } from './quotes';
 

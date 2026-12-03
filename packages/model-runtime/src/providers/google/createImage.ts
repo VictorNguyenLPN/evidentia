@@ -6,7 +6,7 @@ import type {
   Part,
 } from '@google/genai';
 
-import { convertGoogleAIUsage } from '../../core/usageConverters/google-ai';
+import { convertGoogleAIUsage } from '../../core/usageConverters/googleAi';
 import { AgentRuntimeErrorType } from '../../types/error';
 import type {
   CreateImageMethodOptions,

@@ -5,7 +5,7 @@ import type { AgentModel } from '@/database/models/agent';
 import { ProjectModel } from '@/database/models/project';
 import type { TaskModel } from '@/database/models/task';
 import type { LobeChatDatabase } from '@/database/types';
-import { assertAgentUsableBy } from '@/database/utils/agent-access';
+import { assertAgentUsableBy } from '@/database/utils/agentAccess';
 import type { EditLockService } from '@/server/services/editLock';
 import type { TaskService } from '@/server/services/task';
 

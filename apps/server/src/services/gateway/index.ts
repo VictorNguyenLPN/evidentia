@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 
 import { assertBotFeatureAccess } from '@/business/server/bot/featureAccess';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import type { BotRuntimeStatusSnapshot } from '@/types/botRuntimeStatus';

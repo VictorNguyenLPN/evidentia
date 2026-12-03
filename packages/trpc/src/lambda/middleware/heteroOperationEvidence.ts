@@ -86,7 +86,7 @@ export const authorizeHeteroOperationEvidence = async (params: {
     { getServerDB },
     { HeteroOperationPrincipalError, resolveActiveHeteroOperationPrincipal },
   ] = await Promise.all([
-    import('@/database/core/db-adaptor'),
+    import('@/database/core/dbAdaptor'),
     import('@/server/services/heterogeneousAgent/operationPrincipal'),
   ]);
 

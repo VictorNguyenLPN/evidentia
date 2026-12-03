@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { markdownToPlainText } from './format-converter';
+import { markdownToPlainText } from './formatConverter';
 
 describe('markdownToPlainText', () => {
   it('strips markdown markers because Linq delivers text parts verbatim', () => {

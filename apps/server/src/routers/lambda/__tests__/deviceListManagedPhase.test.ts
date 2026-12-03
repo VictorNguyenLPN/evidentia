@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
   queryWorkspaceDevices: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn() }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn() }));
 vi.mock('@/database/models/device', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   DeviceModel: class {

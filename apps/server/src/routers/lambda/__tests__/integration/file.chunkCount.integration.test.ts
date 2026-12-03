@@ -15,7 +15,7 @@ import { getKnowledgeItemStatusMap } from '../../file/procedures';
 import { queriesRouter } from '../../file/queries';
 
 const boundary = vi.hoisted(() => ({ db: undefined as LobeChatDatabase | undefined }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => boundary.db }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: () => boundary.db }));
 vi.mock('@/server/services/file', () => ({
   FileService: vi.fn(function () {
     return { getFileAccessUrl: async () => 'https://storage.example/file' };

@@ -17,7 +17,7 @@ const holder = vi.hoisted(() => ({
   transcribe: undefined as undefined | ((input: any) => Promise<{ text: string }>),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: async () => holder.serverDB,
 }));
 vi.mock('@/server/routers/lambda/asr', () => ({

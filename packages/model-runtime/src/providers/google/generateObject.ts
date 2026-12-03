@@ -4,7 +4,7 @@ import Debug from 'debug';
 import type { Pricing } from 'model-bank';
 
 import { buildGoogleTool } from '../../core/contextBuilders/google';
-import { convertGoogleAIUsage } from '../../core/usageConverters/google-ai';
+import { convertGoogleAIUsage } from '../../core/usageConverters/googleAi';
 import type { ChatCompletionTool, GenerateObjectOptions, GenerateObjectSchema } from '../../types';
 
 const debug = Debug('lobe-mode-runtime:google:generateObject');

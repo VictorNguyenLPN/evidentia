@@ -22,7 +22,7 @@ const boundary = vi.hoisted(() => ({
   sign: vi.fn(async () => 'https://storage.example/temporary'),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => boundary.db }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: () => boundary.db }));
 vi.mock('@/database/server', () => ({ getServerDB: () => boundary.db }));
 vi.mock('@/libs/trpc/lambda/context', () => ({
   createLambdaContext: vi.fn(async () => ({ userId: boundary.identity, ...boundary.credential })),

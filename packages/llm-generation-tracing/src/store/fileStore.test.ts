@@ -5,7 +5,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import type { TracingPayload } from '../types';
-import { DEFAULT_DIR, FileTracingStore } from './file-store';
+import { DEFAULT_DIR, FileTracingStore } from './fileStore';
 
 let tmpRoot: string;
 

@@ -18,7 +18,7 @@ import { cleanupTestUser, createTestUser } from './setup';
 let testDB: LobeChatDatabase;
 const notifyDocumentLiked = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
 const revokeDocumentLikeNotification = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
   }),

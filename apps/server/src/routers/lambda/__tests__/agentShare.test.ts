@@ -9,7 +9,7 @@ import { createContextInner } from '@/libs/trpc/lambda/context';
 const mockAgentOwnerRows = vi.fn(async () => [{ userId: 'user-1' }]);
 /** Rows an unlimited `select … where` returns: the profiles of people approved by request. */
 const mockUserRows = vi.fn(async () => [] as unknown[]);
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return {
       select: () => ({

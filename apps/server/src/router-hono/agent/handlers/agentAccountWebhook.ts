@@ -2,7 +2,7 @@ import debug from 'debug';
 import type { Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { createAgentInboundService } from '@/server/services/agentIdentity/inbound';
 
 const log = debug('lobe-server:agent:account-webhook');

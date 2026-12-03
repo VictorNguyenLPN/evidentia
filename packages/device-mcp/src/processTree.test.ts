@@ -6,7 +6,7 @@ import {
   reapOrphanedProcessGroup,
   signalProcessTree,
   terminatePrecheckProcess,
-} from './process-tree';
+} from './processTree';
 
 describe('terminatePrecheckProcess', () => {
   const makeFakeChild = (pid?: number) => {
@@ -343,7 +343,7 @@ describe('windows launcher pre-exit recovery (P2 4307489808)', () => {
     });
 
     try {
-      const { signalProcessTree } = await import('./process-tree');
+      const { signalProcessTree } = await import('./processTree');
       const child = new EventEmitter() as EventEmitter & { kill: any; pid?: number };
       child.kill = vi.fn();
       child.pid = 4242;
@@ -385,7 +385,7 @@ describe('windows launcher pre-exit recovery (P2 4307489808)', () => {
     });
 
     try {
-      const { reapOrphanedProcessGroup } = await import('./process-tree');
+      const { reapOrphanedProcessGroup } = await import('./processTree');
       const aliveProbe = vi.spyOn(process, 'kill').mockImplementation(((pid: number) => {
         if (pid === 777) return true; // survivor
         const e = new Error('no such process') as NodeJS.ErrnoException;
@@ -417,7 +417,7 @@ describe('windows launcher pre-exit recovery (P2 4307489808)', () => {
     });
 
     try {
-      const { signalProcessTree } = await import('./process-tree');
+      const { signalProcessTree } = await import('./processTree');
       const child = new EventEmitter() as EventEmitter & { kill: any; pid?: number };
       child.kill = vi.fn();
       child.pid = 4242;

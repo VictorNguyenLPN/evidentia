@@ -2,7 +2,7 @@ import type { Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 
 import { RBAC_PERMISSIONS } from '@/const/rbac';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { RbacModel } from '@/database/models/rbac';
 import type { LobeChatDatabase } from '@/database/types';
 

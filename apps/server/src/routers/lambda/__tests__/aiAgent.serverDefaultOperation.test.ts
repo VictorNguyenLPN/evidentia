@@ -19,7 +19,7 @@ const { getSupportedModels, initRuntime, resolveModel, signOperationToken } = vi
   signOperationToken: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
   }),

@@ -2,7 +2,7 @@ import type { WeComOutbound, WeComThreadId } from '@lobechat/chat-adapter-wecom'
 import { createInProcessWeComOutbound } from '@lobechat/chat-adapter-wecom';
 import debug from 'debug';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
 import {
   getMessageGatewayClient,

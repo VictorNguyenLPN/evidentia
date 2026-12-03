@@ -12,7 +12,7 @@ import { taskRouter } from '../../task';
 import { cleanupTestUser, createTestContext, createTestUser } from './setup';
 
 let testDB: LobeChatDatabase;
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => testDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: () => testDB }));
 
 let userId: string;
 let model: TaskModel;

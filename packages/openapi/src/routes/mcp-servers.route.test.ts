@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { listServers } = vi.hoisted(() => ({ listServers: vi.fn() }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => ({}) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => ({}) }));
 vi.mock('@/database/models/rbac', () => ({
   RbacModel: class {
     hasAnyPermission = async () => true;

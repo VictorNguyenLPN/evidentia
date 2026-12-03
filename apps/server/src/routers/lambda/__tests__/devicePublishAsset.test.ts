@@ -37,7 +37,7 @@ vi.mock('@/business/server/trpc-middlewares/workspaceAuth', async (importOrigina
   };
 });
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn() }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn() }));
 vi.mock('@/database/models/device', () => ({
   DeviceModel: class {
     findByDeviceId = mocks.findByDeviceId;

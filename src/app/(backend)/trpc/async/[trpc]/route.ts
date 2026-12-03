@@ -2,7 +2,7 @@ import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
 import { type NextRequest } from 'next/server';
 
 import { createAsyncRouteContext } from '@/libs/trpc/async/context';
-import { prepareRequestForTRPC } from '@/libs/trpc/utils/request-adapter';
+import { prepareRequestForTRPC } from '@/libs/trpc/utils/requestAdapter';
 import { createResponseMeta } from '@/libs/trpc/utils/responseMeta';
 import { asyncRouter } from '@/server/routers/async';
 

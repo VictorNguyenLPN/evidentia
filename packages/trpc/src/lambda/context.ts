@@ -9,7 +9,7 @@ import { type NextRequest } from 'next/server';
 
 import { auth } from '@/auth';
 import { canUseWorkspaceApiKeys } from '@/business/server/workspaceApiKey';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { ApiKeyModel } from '@/database/models/apiKey';
 import type { WorkTypeOptIn } from '@/database/models/work/registry';
 import { hasActiveWorkspaceMembership } from '@/database/models/workspace';

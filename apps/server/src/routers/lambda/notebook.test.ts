@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({
   findVerbatimTwin: vi.fn(),
   registerDocument: vi.fn(),
 }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn().mockResolvedValue({}) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn().mockResolvedValue({}) }));
 vi.mock('@/database/models/document', () => ({
   DocumentModel: vi.fn().mockImplementation(function () {
     return { create: mocks.create, findById: mocks.findDocumentById, update: mocks.update };

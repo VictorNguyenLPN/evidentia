@@ -1,6 +1,6 @@
 import type { Command } from 'commander';
 
-import { FileSnapshotStore } from '../store/file-store';
+import { FileSnapshotStore } from '../store/fileStore';
 import { renderSummaryTable } from '../viewer';
 
 export function registerListCommand(program: Command) {

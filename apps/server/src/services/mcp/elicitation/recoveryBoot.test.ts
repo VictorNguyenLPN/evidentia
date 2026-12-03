@@ -5,7 +5,7 @@ const { getServerDB, startMcpRecoveryWorker } = vi.hoisted(() => ({
   getServerDB: vi.fn(async () => 'db'),
   startMcpRecoveryWorker: vi.fn(),
 }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB }));
 vi.mock('./recoveryWorker', () => ({ startMcpRecoveryWorker }));
 
 const createRuntime = vi.fn();

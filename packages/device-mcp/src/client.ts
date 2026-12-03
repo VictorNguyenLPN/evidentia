@@ -25,7 +25,7 @@ import {
 } from '@modelcontextprotocol/client';
 import { getDefaultEnvironment, StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 
-import { reapOrphanedProcessGroup, terminatePrecheckProcess } from './process-tree';
+import { reapOrphanedProcessGroup, terminatePrecheckProcess } from './processTree';
 import type { MCPClientParams, McpPrompt, McpResource, McpTool, ToolCallResult } from './types';
 
 // Process-tree teardown lives in ./process-tree; re-export so existing
@@ -34,7 +34,7 @@ export {
   reapOrphanedProcessGroup,
   signalProcessTree,
   terminatePrecheckProcess,
-} from './process-tree';
+} from './processTree';
 
 /**
  * The SDK surfaces a stdio process that died without completing the MCP

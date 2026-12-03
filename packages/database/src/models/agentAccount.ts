@@ -12,7 +12,7 @@ import { and, desc, eq, inArray, ne, sql } from 'drizzle-orm';
 import type { AgentAccountItem, NewAgentAccount } from '../schemas';
 import { agentAccounts } from '../schemas';
 import type { LobeChatDatabase } from '../types';
-import { agentUsableBy } from '../utils/agent-access';
+import { agentUsableBy } from '../utils/agentAccess';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 /**

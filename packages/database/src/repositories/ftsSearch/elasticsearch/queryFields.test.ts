@@ -9,7 +9,7 @@ import {
   ELASTICSEARCH_FTS_SEARCH_MEMORY_QUERY_FIELDS,
   ELASTICSEARCH_FTS_SEARCH_RESOURCE_QUERY_FIELDS,
   isElasticsearchFtsSearchEntity,
-} from './query-fields';
+} from './queryFields';
 
 /** Every query-field list paired with the index definition its field paths must resolve against. */
 const QUERY_FIELDS_BY_INDEX: Array<[FtsSearchDocumentEntity, readonly string[]]> = [

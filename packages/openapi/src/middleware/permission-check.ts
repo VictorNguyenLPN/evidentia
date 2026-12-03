@@ -10,7 +10,7 @@ import {
   isFullAccessApiKey,
   requiredApiKeyScopeForPermission,
 } from '@/const/apiKeyScope';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { RbacModel } from '@/database/models/rbac';
 
 import { SPEC_ERROR_EXTENSION } from '../common/openapi';

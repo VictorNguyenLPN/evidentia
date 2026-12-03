@@ -5,7 +5,7 @@ import path from 'node:path';
 
 import type { GetCommandOutputParams, GetCommandOutputResult, KillCommandResult } from '../types';
 import type { ShellBackend, ShellHandle, ShellOutputFile, ShellOutputFiles } from './backend';
-import { ChildProcessBackend } from './child-process-backend';
+import { ChildProcessBackend } from './childProcessBackend';
 import { decodeClixml } from './clixml';
 import { buildOutputPreview } from './utils';
 

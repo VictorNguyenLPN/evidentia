@@ -7,7 +7,7 @@ import {
 import { eq, sql } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { deleteTestUsers, getTestDB } from '../../../tests/test-utils';
+import { deleteTestUsers, getTestDB } from '../../../tests/testUtils';
 import { ProjectRepository } from '../../repositories/project';
 import {
   agents,

@@ -1,6 +1,6 @@
 import type { Command } from 'commander';
 
-import { FileSnapshotStore } from '../store/file-store';
+import { FileSnapshotStore } from '../store/fileStore';
 
 export function registerPartialCommand(program: Command) {
   const partial = program.command('partial').description('Manage in-progress (partial) snapshots');

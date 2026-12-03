@@ -18,7 +18,7 @@ vi.mock('@lobechat/utils/server', () => ({
   getUserAuth: mocks.getUserAuth,
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(async () => ({})),
 }));
 

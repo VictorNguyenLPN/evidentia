@@ -24,7 +24,7 @@ vi.mock('@/libs/trpc/utils/errorLogger', () => ({
   createTRPCErrorLogger: mocks.createTRPCErrorLogger,
 }));
 
-vi.mock('@/libs/trpc/utils/request-adapter', () => ({
+vi.mock('@/libs/trpc/utils/requestAdapter', () => ({
   prepareRequestForTRPC: mocks.prepareRequestForTRPC,
 }));
 

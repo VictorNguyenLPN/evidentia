@@ -15,7 +15,7 @@ import { groupBy } from 'es-toolkit';
 import pMap from 'p-map';
 
 import { checkAgentShareSpendAllowance } from '@/business/server/agent-share/spendGate';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import { AgentShareModel } from '@/database/models/agentShare';
 import { MessageModel } from '@/database/models/message';

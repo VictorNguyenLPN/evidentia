@@ -28,7 +28,7 @@ vi.mock('@/server/modules/AgentRuntime', () => ({
   }),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn().mockResolvedValue(mockServerDB),
 }));
 

@@ -5,7 +5,7 @@ import {
   getTemplatesByCategories,
   getTemplatesByCategoryPriority,
   normalizeAgentTemplate,
-} from './agent-templates';
+} from './agentTemplates';
 
 const fixture: AgentTemplate[] = [
   { category: MarketplaceCategory.PersonalLife, id: 'a', title: 'A' },

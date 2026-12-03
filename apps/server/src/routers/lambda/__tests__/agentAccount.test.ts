@@ -16,7 +16,7 @@ import type * as AgentIdentityErrors from '@/server/services/agentIdentity/error
  *    release that `revoke` performs.
  */
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
 
 vi.mock('@/business/server/trpc-middlewares/rbacPermission', () => ({
   withScopedPermission: vi.fn(() => (opts: any) => opts.next({ ctx: opts.ctx })),
@@ -27,7 +27,7 @@ vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
 }));
 
 const assertAgentUsableBy = vi.hoisted(() => vi.fn(async () => {}));
-vi.mock('@/database/utils/agent-access', () => ({ assertAgentUsableBy }));
+vi.mock('@/database/utils/agentAccess', () => ({ assertAgentUsableBy }));
 
 const assertCanEditResource = vi.hoisted(() => vi.fn(async () => {}));
 vi.mock('@/server/services/resourcePermission', () => ({ assertCanEditResource }));

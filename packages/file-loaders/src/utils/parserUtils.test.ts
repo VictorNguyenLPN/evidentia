@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { ExtractedFile } from './parser-utils';
-import { extractFiles, parseString } from './parser-utils';
+import type { ExtractedFile } from './parserUtils';
+import { extractFiles, parseString } from './parserUtils';
 
 type ZipEventHandler = (payload?: unknown) => void;
 
@@ -50,7 +50,7 @@ describe('parser-utils', () => {
         },
       }));
 
-      const { extractFiles: mockedExtractFiles } = await import('./parser-utils');
+      const { extractFiles: mockedExtractFiles } = await import('./parserUtils');
 
       await expect(mockedExtractFiles(Buffer.from('corrupted'), () => true)).rejects.toThrow();
     });
@@ -117,7 +117,7 @@ describe('parser-utils', () => {
       }));
 
       // Re-import module to use mocked yauzl
-      const { extractFiles: mockedExtractFiles } = await import('./parser-utils');
+      const { extractFiles: mockedExtractFiles } = await import('./parserUtils');
 
       const files: ExtractedFile[] = await mockedExtractFiles(Buffer.from('zip'), (name) =>
         name.endsWith('.txt'),
@@ -170,7 +170,7 @@ describe('parser-utils', () => {
         },
       }));
 
-      const { extractFiles: mockedExtractFiles } = await import('./parser-utils');
+      const { extractFiles: mockedExtractFiles } = await import('./parserUtils');
 
       const files = await mockedExtractFiles('/tmp/file.zip', (name) => name === 'keep.txt');
       expect(files).toEqual([{ path: 'keep.txt', content: 'A' }]);
@@ -197,7 +197,7 @@ describe('parser-utils', () => {
 
       vi.doMock('yauzl', () => zipModule(fakeZipfile));
 
-      const { extractFiles: mockedExtractFiles } = await import('./parser-utils');
+      const { extractFiles: mockedExtractFiles } = await import('./parserUtils');
 
       await expect(mockedExtractFiles(Buffer.from('zip'), () => true)).rejects.toThrow(
         'Failed to open stream',
@@ -225,7 +225,7 @@ describe('parser-utils', () => {
 
       vi.doMock('yauzl', () => zipModule(fakeZipfile));
 
-      const { extractFiles: mockedExtractFiles } = await import('./parser-utils');
+      const { extractFiles: mockedExtractFiles } = await import('./parserUtils');
 
       await expect(mockedExtractFiles(Buffer.from('zip'), () => true)).rejects.toThrow(
         'Could not open read stream',
@@ -265,7 +265,7 @@ describe('parser-utils', () => {
 
       vi.doMock('yauzl', () => zipModule(fakeZipfile));
 
-      const { extractFiles: mockedExtractFiles } = await import('./parser-utils');
+      const { extractFiles: mockedExtractFiles } = await import('./parserUtils');
 
       await expect(mockedExtractFiles(Buffer.from('zip'), () => true)).rejects.toThrow(
         'Stream error',
@@ -290,7 +290,7 @@ describe('parser-utils', () => {
 
       vi.doMock('yauzl', () => zipModule(fakeZipfile));
 
-      const { extractFiles: mockedExtractFiles } = await import('./parser-utils');
+      const { extractFiles: mockedExtractFiles } = await import('./parserUtils');
 
       await expect(mockedExtractFiles(Buffer.from('zip'), () => true)).rejects.toThrow(
         'Zipfile error',

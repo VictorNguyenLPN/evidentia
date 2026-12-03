@@ -5,7 +5,7 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ShellProcessManager } from '../process-manager';
+import { ShellProcessManager } from '../processManager';
 import { runCommand } from '../runner';
 
 const spawnSpy = vi.hoisted(() => vi.fn());

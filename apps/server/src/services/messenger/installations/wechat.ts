@@ -2,7 +2,7 @@ import type { WechatRawMessage } from '@lobechat/chat-adapter-wechat';
 import debug from 'debug';
 
 import { getMessengerWechatConfig } from '@/config/messenger';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import type { DecryptedMessengerAccountLink } from '@/database/models/messengerAccountLink';
 import { MessengerAccountLinkModel } from '@/database/models/messengerAccountLink';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';

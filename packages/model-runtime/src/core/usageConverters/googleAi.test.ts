@@ -3,7 +3,7 @@ import { MediaModality } from '@google/genai';
 import type { Pricing } from 'model-bank';
 import { describe, expect, it } from 'vitest';
 
-import { convertGoogleAIUsage } from './google-ai';
+import { convertGoogleAIUsage } from './googleAi';
 
 describe('convertGoogleAIUsage', () => {
   it('should convert usage details with text and image breakdown', () => {

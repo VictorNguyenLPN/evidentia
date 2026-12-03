@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 // the route module pulls in the db graph (via `requirePermission`) and the
 // better-auth graph (via `requireAuth`) at import time; this test is only
 // about which gates the route itself declares
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn() }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn() }));
 vi.mock('@/database/models/rbac', () => ({ RbacModel: class {} }));
 vi.mock('../middleware/auth', () => ({
   requireAuth: async (_c: any, next: any) => next(),

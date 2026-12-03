@@ -15,7 +15,7 @@ import type { PartialDeep } from 'type-fest';
 import type { ChannelItem, ChannelMemberItem } from '../../schemas';
 import { agents, agentShares, channelMembers, users, userSettings } from '../../schemas';
 import type { LobeChatDatabase, Transaction } from '../../types';
-import { agentUsableByWhere } from '../../utils/agent-access';
+import { agentUsableByWhere } from '../../utils/agentAccess';
 import { mergeAgentDefaultConfig } from '../../utils/agentConfig';
 import { agentShareAdmits } from '../../utils/agentShareAdmits';
 import { normalizeInboxAgentTitle } from '../../utils/inboxAgent';

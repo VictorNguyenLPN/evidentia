@@ -1,6 +1,6 @@
 import { and, eq, inArray, lt, or } from 'drizzle-orm';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { InboundWebhookModel } from '@/database/models/inboundWebhook';
 import { signals } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';

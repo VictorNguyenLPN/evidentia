@@ -40,7 +40,7 @@ vi.mock('@/config/messenger', () => ({
   getMessengerTelegramConfig: vi.fn(),
   isMessengerPlatformEnabled: vi.fn().mockResolvedValue(true),
 }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: mockGetServerDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: mockGetServerDB }));
 vi.mock('@/database/models/messengerInstallation', () => ({
   MessengerInstallationModel: {
     findById: vi.fn(),

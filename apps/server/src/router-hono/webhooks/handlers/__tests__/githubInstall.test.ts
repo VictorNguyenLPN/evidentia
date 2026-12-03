@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
   issueState: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => serverDB) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => serverDB) }));
 vi.mock('@/envs/scm', () => ({ scmEnv: { ENABLED_GITHUB_APP: true, GITHUB_APP_SLUG: 'dev' } }));
 vi.mock('@/auth', () => ({ auth: { api: { getSession: mocks.getSession } } }));
 vi.mock('@/server/services/scm/oauth/stateStore', () => ({

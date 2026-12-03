@@ -5,7 +5,7 @@ import { deviceRouter } from '../device';
 
 const mocks = vi.hoisted(() => ({ countInFlightInDirectory: vi.fn(), topicModelArgs: vi.fn() }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(() => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(() => ({})) }));
 vi.mock('@/database/models/device', () => ({ DeviceModel: class {} }));
 vi.mock('@/database/models/topic', () => ({
   TopicModel: class {

@@ -5,7 +5,7 @@ import {
   getBotFeatureBlockedMessage,
   isBotFeatureAccessAllowed,
 } from '@/business/server/bot/featureAccess';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';

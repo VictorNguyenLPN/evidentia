@@ -30,7 +30,7 @@ import { taskRouter } from '../task';
 import { cleanupTestUser, createTestContext, createTestUser } from './integration/setup';
 
 let serverDB: LobeChatDatabase;
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => serverDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: () => serverDB }));
 const execAgent = vi.fn();
 const faults = vi.hoisted(() => ({
   failRunningPatch: false,

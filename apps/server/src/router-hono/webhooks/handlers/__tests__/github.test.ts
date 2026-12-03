@@ -14,7 +14,7 @@ const serverDB = await getTestDB();
 const secret = 'webhook-secret';
 const userId = 'scm-webhook-user';
 
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(async () => serverDB),
 }));
 

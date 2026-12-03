@@ -9,7 +9,7 @@ import { cleanupTestUser, createTestUser } from '../__tests__/integration/setup'
 
 // Opened once: a first PGlite boot inside a hook can outlast the hook timeout.
 const testDB: LobeChatDatabase = await getTestDB();
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
   }),

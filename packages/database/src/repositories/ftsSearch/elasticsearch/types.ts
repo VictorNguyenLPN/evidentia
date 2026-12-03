@@ -12,7 +12,7 @@ import type {
   FtsSearchPageResult,
   FtsSearchTopicResult,
 } from '../types';
-import type { ElasticsearchFtsSearchEntity } from './query-fields';
+import type { ElasticsearchFtsSearchEntity } from './queryFields';
 
 export interface ElasticsearchFtsSearchInput {
   body: Record<string, unknown>;

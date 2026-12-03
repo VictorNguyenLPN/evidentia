@@ -8,11 +8,11 @@ export type {
   ShellOutputFiles,
   ShellSpawnOptions,
 } from './backend';
-export { ChildProcessBackend } from './child-process-backend';
+export { ChildProcessBackend } from './childProcessBackend';
 export { decodeClixml } from './clixml';
 export { executeDeviceOperation } from './deviceOperation';
-export type { ShellProcess } from './process-manager';
-export { ShellProcessManager } from './process-manager';
+export type { ShellProcess } from './processManager';
+export { ShellProcessManager } from './processManager';
 export type { RunCommandOptions } from './runner';
 export { runCommand } from './runner';
 export {

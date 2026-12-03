@@ -12,7 +12,7 @@ export {
   LineApiClient,
   verifySignature,
 } from './api';
-export { LineFormatConverter } from './format-converter';
+export { LineFormatConverter } from './formatConverter';
 export type {
   LineAdapterConfig,
   LineApiError,

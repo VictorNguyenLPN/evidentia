@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createMockResponse } from '../../test-utils';
+import { createMockResponse } from '../../testUtils';
 import { BlockedPageError } from '../../utils/errorType';
 import * as withTimeoutModule from '../../utils/withTimeout';
 import { jina } from '../jina';

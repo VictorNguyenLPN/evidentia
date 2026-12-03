@@ -1,6 +1,6 @@
 import type { Command } from 'commander';
 
-import { FileTracingStore } from '../store/file-store';
+import { FileTracingStore } from '../store/fileStore';
 import { renderSummaryTable } from '../viewer';
 
 export function registerListCommand(program: Command) {

@@ -1,6 +1,6 @@
 import type { Command } from 'commander';
 
-import { FileTracingStore } from '../store/file-store';
+import { FileTracingStore } from '../store/fileStore';
 import type { TracingPayload } from '../types';
 import { renderPayloadDetail } from '../viewer';
 

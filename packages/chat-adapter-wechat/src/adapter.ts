@@ -18,7 +18,7 @@ import { Message, parseMarkdown } from 'chat';
 import mime from 'mime';
 
 import { getWechatTextSendCount, WechatApiClient, WechatUploadMediaType } from './api';
-import { WechatFormatConverter } from './format-converter';
+import { WechatFormatConverter } from './formatConverter';
 import type { MessageItem, WechatAdapterConfig, WechatRawMessage, WechatThreadId } from './types';
 import { MessageItemType, MessageState, MessageType } from './types';
 import { decodeWechatVoice } from './voice';

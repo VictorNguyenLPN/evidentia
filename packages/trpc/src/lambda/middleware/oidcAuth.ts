@@ -23,7 +23,7 @@ const authorizeHeteroCaller = async (
   // evidence authorizer: `oidcAuth` sits in front of every authed router.
   const [{ getServerDB }, { authorizeHeteroCallerToken, HeteroCallerTokenError }] =
     await Promise.all([
-      import('@/database/core/db-adaptor'),
+      import('@/database/core/dbAdaptor'),
       import('@/server/services/heterogeneousAgent/callerToken'),
     ]);
 

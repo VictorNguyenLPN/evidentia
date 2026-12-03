@@ -7,7 +7,7 @@ export {
   resolveAttachmentGuid,
 } from './adapter';
 export { BlueBubblesApiClient, resolveAttachmentName } from './api';
-export { ImessageFormatConverter } from './format-converter';
+export { ImessageFormatConverter } from './formatConverter';
 export type {
   BlueBubblesApiConfig,
   BlueBubblesAttachment,

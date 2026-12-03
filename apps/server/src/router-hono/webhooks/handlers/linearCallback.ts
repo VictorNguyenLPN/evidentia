@@ -2,7 +2,7 @@ import debug from 'debug';
 import type { Context } from 'hono';
 
 import { auth } from '@/auth';
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { LinearConnectionModel } from '@/database/models/linear';
 import { linearEnv } from '@/envs/linear';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';

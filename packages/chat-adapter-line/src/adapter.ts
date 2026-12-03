@@ -16,7 +16,7 @@ import type {
 import { Message, parseMarkdown } from 'chat';
 
 import { LineApiClient, verifySignature } from './api';
-import { LineFormatConverter } from './format-converter';
+import { LineFormatConverter } from './formatConverter';
 import type {
   LineAdapterConfig,
   LineMessage,

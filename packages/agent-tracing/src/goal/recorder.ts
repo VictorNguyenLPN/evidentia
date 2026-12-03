@@ -1,5 +1,5 @@
 import { buildGraphShape, computeGraphDelta, reconstructFinalGraph } from './delta';
-import { partialToTrajectory } from './store/file-store';
+import { partialToTrajectory } from './store/fileStore';
 import type { IGoalTraceStore } from './store/types';
 import type {
   GoalAdvanceSnapshot,

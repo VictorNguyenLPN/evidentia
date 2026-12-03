@@ -1,5 +1,5 @@
 import type { LobeChatDatabase } from '../types';
-import { getDBInstance } from './web-server';
+import { getDBInstance } from './webServer';
 
 /**
  * Lazy-load database instance

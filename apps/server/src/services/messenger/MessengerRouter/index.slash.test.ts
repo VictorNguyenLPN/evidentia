@@ -19,7 +19,7 @@ import {
   slackCreds,
 } from './testUtils';
 
-vi.mock('@/database/core/db-adaptor', async () => (await import('./testUtils')).dbAdaptorModule());
+vi.mock('@/database/core/dbAdaptor', async () => (await import('./testUtils')).dbAdaptorModule());
 vi.mock('@/server/modules/AgentRuntime/redis', async () =>
   (await import('./testUtils')).agentRuntimeRedisModule(),
 );

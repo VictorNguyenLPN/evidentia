@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { createGitHubConnectorClient, MAX_REPOSITORY_BRANCHES } from './client';
-import { createGitHubOAuthConnectorClient } from './client-oauth';
+import { createGitHubOAuthConnectorClient } from './clientOauth';
 import type { GitHubConnectorTransport } from './graphql/client';
 
 const profileResult = {

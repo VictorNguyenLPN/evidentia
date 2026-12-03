@@ -1,6 +1,6 @@
 import debug from 'debug';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { recoverChannels } from '@/server/services/channel/recover';
 import { sweepStuckVerifyRuns } from '@/server/services/verify/sweep';

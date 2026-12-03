@@ -13,7 +13,7 @@ import { acceptanceRouter } from '../acceptance';
 import { cleanupTestUser, createTestContext, createTestUser } from './integration/setup';
 
 let serverDB: LobeChatDatabase;
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: () => serverDB }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: () => serverDB }));
 
 /** The acceptance a batch is held on, as its goal's rollout state names it. */
 const held = vi.hoisted(() => ({ acceptanceId: '' }));

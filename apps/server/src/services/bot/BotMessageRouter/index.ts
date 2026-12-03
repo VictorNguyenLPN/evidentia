@@ -4,7 +4,7 @@ import { Chat, ConsoleLogger } from 'chat';
 import debug from 'debug';
 import pMap from 'p-map';
 
-import { getServerDB } from '@/database/core/db-adaptor';
+import { getServerDB } from '@/database/core/dbAdaptor';
 import type { DecryptedBotProvider } from '@/database/models/agentBotProvider';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
 import type { LobeChatDatabase } from '@/database/types';

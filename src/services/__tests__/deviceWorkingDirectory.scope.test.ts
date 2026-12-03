@@ -19,7 +19,7 @@ vi.mock('@/services/_auth', () => ({ createHeaderWithAuth: async () => ({}) }));
 vi.mock('@/business/client/trpc-headers', () => ({
   getBusinessTrpcHeaders: async () => ({ 'X-Workspace-Id': 'workspace' }),
 }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn() }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn() }));
 vi.mock('@/database/models/device', () => ({
   DeviceModel: class {
     findByDeviceId = async () => ({ workingDirs: database.personalDirs });

@@ -4,8 +4,8 @@ import path from 'node:path';
 import type { Command } from 'commander';
 
 import { type ContextLintResult, type LintFinding, lintSnapshot } from '../analysis/contextLint';
-import { FileSnapshotStore } from '../store/file-store';
-import { isOperationId, RemoteSnapshotStore } from '../store/remote-store';
+import { FileSnapshotStore } from '../store/fileStore';
+import { isOperationId, RemoteSnapshotStore } from '../store/remoteStore';
 import type { ExecutionSnapshot } from '../types';
 
 const dim = (s: string) => `\x1B[2m${s}\x1B[22m`;

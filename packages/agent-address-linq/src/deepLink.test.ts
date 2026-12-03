@@ -11,7 +11,7 @@ import {
   LINQ_LINK_CODE_LENGTH,
   LINQ_LINK_CODE_PATTERN,
   normalizeLinqNumber,
-} from './deep-link';
+} from './deepLink';
 
 vi.mock('node:crypto', async (importOriginal) => {
   const actual = await importOriginal<typeof NodeCrypto>();

@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
   toolsExecute: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => ({})) }));
 
 // The cloud role gate, mirrored: the OSS stub lets every role through
 vi.mock('@/business/server/trpc-middlewares/workspaceAuth', async () => {

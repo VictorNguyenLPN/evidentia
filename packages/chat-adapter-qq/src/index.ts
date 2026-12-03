@@ -2,14 +2,9 @@ export { createQQAdapter, QQAdapter } from './adapter';
 export { QQApiClient } from './api';
 export { signWebhookResponse } from './crypto';
 export { isQQActiveRateLimited, isQQDuplicateReply, isQQPassiveExpired } from './errors';
-export { QQFormatConverter } from './format-converter';
+export { QQFormatConverter } from './formatConverter';
 export type { GatewayLogger, QQGatewayOptions } from './gateway';
 export { QQGatewayConnection } from './gateway';
-export {
-  createMemoryQQPassiveStore,
-  QQ_DEFERRED_PREFIX,
-  QQ_PASSIVE_LIMITS,
-} from './passive';
 export type {
   QQPassiveLimits,
   QQPassiveSlot,
@@ -17,6 +12,7 @@ export type {
   QQPassiveThreadType,
   QQPassiveToken,
 } from './passive';
+export { createMemoryQQPassiveStore, QQ_DEFERRED_PREFIX, QQ_PASSIVE_LIMITS } from './passive';
 export type {
   QQAccessTokenResponse,
   QQAdapterConfig,

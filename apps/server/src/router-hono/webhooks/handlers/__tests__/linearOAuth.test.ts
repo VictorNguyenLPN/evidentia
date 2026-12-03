@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => ({
   revokeLinearToken: vi.fn(),
 }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn(async () => serverDB) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn(async () => serverDB) }));
 vi.mock('@/envs/linear', () => ({ linearEnv: { ENABLED_LINEAR: true } }));
 vi.mock('@/auth', () => ({ auth: { api: { getSession: mocks.getSession } } }));
 vi.mock('@/server/services/redis', () => ({

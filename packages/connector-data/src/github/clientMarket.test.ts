@@ -5,7 +5,7 @@ import {
   createGitHubMarketConnectorClient,
   createGitHubMarketTransport,
   type GitHubMarketProxyRequest,
-} from './client-market';
+} from './clientMarket';
 
 const createProxy = () =>
   vi.fn(async (input: GitHubMarketProxyRequest): Promise<unknown> => {

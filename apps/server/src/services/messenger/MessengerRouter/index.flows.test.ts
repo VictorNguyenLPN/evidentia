@@ -39,7 +39,7 @@ const mockSubmitBotFeedback = vi.hoisted(() => vi.fn());
 const mockDrainDeferred = vi.hoisted(() => vi.fn());
 const mockBuildReplayMessages = vi.hoisted(() => vi.fn());
 
-vi.mock('@/database/core/db-adaptor', async () => (await import('./testUtils')).dbAdaptorModule());
+vi.mock('@/database/core/dbAdaptor', async () => (await import('./testUtils')).dbAdaptorModule());
 vi.mock('@/server/modules/AgentRuntime/redis', async () =>
   (await import('./testUtils')).agentRuntimeRedisModule(),
 );

@@ -44,8 +44,8 @@ export default defineConfig({
         'src/models/_template.ts',
         'src/models/__tests__/_test_template.ts',
         'src/models/web-server.ts',
-        'src/core/web-server.ts',
-        'src/core/db-adaptor.ts',
+        'src/core/webServer.ts',
+        'src/core/dbAdaptor.ts',
         'src/core/getTestDB.ts',
         'src/index.ts',
         'tests/**',
@@ -66,6 +66,6 @@ export default defineConfig({
     },
     // Migrates PGlite once per run so each DB test file restores a snapshot.
     globalSetup: './tests/pgliteSnapshot.globalSetup.ts',
-    setupFiles: './tests/setup-db.ts',
+    setupFiles: './tests/setupDb.ts',
   },
 });

@@ -27,7 +27,7 @@ process.env.OPENAI_API_KEY = 'sk-test-fake-api-key-for-testing';
 let testDB: LobeChatDatabase;
 
 // Setup mocks at module level (vi.mock is hoisted)
-vi.mock('@/database/core/db-adaptor', () => ({
+vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
     return testDB;
   }),

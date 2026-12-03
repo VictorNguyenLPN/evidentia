@@ -3,7 +3,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { bumpBetween, changelogSection, resolveRelease } from './release-version';
+import { bumpBetween, changelogSection, resolveRelease } from './releaseVersion';
 
 const changelog = (version: string, ...headings: string[]) =>
   `# Changelog\n\n## [${version}] - 2026-11-17\n\n${headings.map((heading) => `### ${heading}\n\n- entry\n`).join('\n')}\n## [0.9.0] - 2026-01-01\n\n### Fixed\n\n- old\n`;

@@ -13,7 +13,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
  */
 
 const assertAgentUsableBy = vi.hoisted(() => vi.fn(async () => {}));
-vi.mock('@/database/utils/agent-access', () => ({ assertAgentUsableBy }));
+vi.mock('@/database/utils/agentAccess', () => ({ assertAgentUsableBy }));
 
 const assertCanEditResource = vi.hoisted(() => vi.fn(async () => {}));
 vi.mock('@/server/services/resourcePermission', () => ({ assertCanEditResource }));

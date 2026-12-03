@@ -19,7 +19,7 @@ const { buildPageSeed, getPageRoomStatus, persistPageState, resolveRoomAccess } 
 
 vi.mock('@/server/services/pageCollab/seed', () => ({ buildPageSeed, getPageRoomStatus }));
 
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: async () => ({}) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => ({}) }));
 
 vi.mock('@/server/services/pageCollab', () => ({ persistPageState, resolveRoomAccess }));
 

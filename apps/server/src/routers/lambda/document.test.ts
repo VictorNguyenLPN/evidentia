@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
   registerDocument: vi.fn(),
   updateDocument: vi.fn(),
 }));
-vi.mock('@/database/core/db-adaptor', () => ({ getServerDB: vi.fn().mockResolvedValue({}) }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn().mockResolvedValue({}) }));
 vi.mock('@/database/models/agentOperation', () => ({
   AgentOperationModel: vi.fn().mockImplementation(function () {
     return { findOwnOperationById: mocks.findOwnOperationById };

@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/database/server', () => ({ getServerDB: vi.fn(async () => ({})) }));
-vi.mock('@/database/utils/agent-access', () => ({ assertAgentUsableBy: vi.fn() }));
+vi.mock('@/database/utils/agentAccess', () => ({ assertAgentUsableBy: vi.fn() }));
 vi.mock('@/database/models/user', () => ({
   UserModel: class {
     getUserPreference = mocks.getUserPreference;
