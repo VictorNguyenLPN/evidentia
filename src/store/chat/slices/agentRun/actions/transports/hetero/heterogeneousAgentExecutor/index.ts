@@ -73,41 +73,41 @@ import {
   setHeteroSessionIdForWorkingDirectory,
 } from '@/utils/heteroSessionByWorkingDirectory';
 
-import { dispatchInterventionState } from '../../entries/interventionProjection';
-import { buildRunLifecycle } from '../../lifecycle/buildRunLifecycle';
-import { drainQueuedTurn, sendQueuedTurn } from '../../lifecycle/queuedFollowUp';
-import type { RunScope } from '../../lifecycle/types';
-import { createGatewayEventHandler } from '../gateway/gatewayEventHandler';
-import { isCompletedRuntimeEnd } from '../gateway/runtimeEndReason';
-import { withHeteroContext } from '../viewedTaskPrompt';
-import { writeBackgroundTaskSnapshot } from './backgroundTasks';
-import { markUnfinishedToolsCancelled } from './cancelledTools';
+import { dispatchInterventionState } from '../../../entries/interventionProjection';
+import { buildRunLifecycle } from '../../../lifecycle/buildRunLifecycle';
+import { drainQueuedTurn, sendQueuedTurn } from '../../../lifecycle/queuedFollowUp';
+import type { RunScope } from '../../../lifecycle/types';
+import { createGatewayEventHandler } from '../../gateway/gatewayEventHandler';
+import { isCompletedRuntimeEnd } from '../../gateway/runtimeEndReason';
+import { withHeteroContext } from '../../viewedTaskPrompt';
+import { writeBackgroundTaskSnapshot } from '../backgroundTasks';
+import { markUnfinishedToolsCancelled } from '../cancelledTools';
 import {
   shouldSuppressTerminalErrorEcho,
   toHeterogeneousAgentMessageError,
-} from './heteroMessageError';
-import { getNativeHeteroSessionBindingKey, isRecoverableResumeError } from './heteroResume';
-import { preserveSkippedIntervention } from './interventionAck';
-import { applyLocalModeReport, registerLocalRunControls } from './localRunControls';
-import { claimLocalRunFee, type LocalRunFeeClaim, settleLocalRunFee } from './localRunFee';
-import { type LocalSteer, startLocalSteer } from './localSteer';
-import { buildLocalHeterogeneousSystemContext } from './localSystemContext';
-import { createMessageWriteBatcher, type ToolMessageUpdateOperation } from './messageWriteBatcher';
-import { createPendingCreateLedger } from './pendingCreateLedger';
-import { waitForPersistQueue } from './persistQueue';
-import { resolveQuotaAccountSpawnPlan } from './resolveQuotaAccountEnv';
+} from '../heteroMessageError';
+import { getNativeHeteroSessionBindingKey, isRecoverableResumeError } from '../heteroResume';
+import { preserveSkippedIntervention } from '../interventionAck';
+import { applyLocalModeReport, registerLocalRunControls } from '../localRunControls';
+import { claimLocalRunFee, type LocalRunFeeClaim, settleLocalRunFee } from '../localRunFee';
+import { type LocalSteer, startLocalSteer } from '../localSteer';
+import { buildLocalHeterogeneousSystemContext } from '../localSystemContext';
+import { createMessageWriteBatcher, type ToolMessageUpdateOperation } from '../messageWriteBatcher';
+import { createPendingCreateLedger } from '../pendingCreateLedger';
+import { waitForPersistQueue } from '../persistQueue';
+import { resolveQuotaAccountSpawnPlan } from '../resolveQuotaAccountEnv';
 import {
   buildEditedTopicPreviousConversation,
   buildResumeReplayMessages,
   shouldHydrateResumeReplay,
-} from './resumeReplay';
-import { buildLobeHubSessionEnv } from './sessionEnv';
-import { createShellWorkScan } from './shellWorkScan';
+} from '../resumeReplay';
+import { buildLobeHubSessionEnv } from '../sessionEnv';
+import { createShellWorkScan } from '../shellWorkScan';
 import {
   createSubagentStoreDispatcher,
   type SubagentStoreDispatcher,
-} from './subagentStoreDispatcher';
-import { createToolStateSnapshotClaimer } from './toolStateSnapshot';
+} from '../subagentStoreDispatcher';
+import { createToolStateSnapshotClaimer } from '../toolStateSnapshot';
 
 /** Mirrors `idGenerator('threads', 16)` on the server so sync-allocated ids have the same shape. */
 const generateThreadId = () => `thd_${createNanoId(16)()}`;
