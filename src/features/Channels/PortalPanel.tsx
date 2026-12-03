@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 
-import { PortalContent } from '@/features/Portal/router';
+import { PortalContent } from '@/features/Portal/PortalContent';
 import RightPanel from '@/features/RightPanel';
 
 import { styles } from './style';

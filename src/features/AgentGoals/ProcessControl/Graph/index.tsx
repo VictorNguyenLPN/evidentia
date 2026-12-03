@@ -17,7 +17,7 @@ import { ChevronRight, Maximize2, X } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { PortalContent } from '@/features/Portal/router';
+import { PortalContent } from '@/features/Portal/PortalContent';
 import { usePortalPanelWidth } from '@/features/Portal/usePortalPanelWidth';
 import RightPanel from '@/features/RightPanel';
 import { useChatStore } from '@/store/chat';

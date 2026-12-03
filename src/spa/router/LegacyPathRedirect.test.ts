@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { initServerConfigStore, Provider } from '@/store/serverConfig/store';
 
-import { buildLegacyCommunityRedirectPath, buildLegacyRedirectPath } from './legacyPathRedirect';
+import { buildLegacyCommunityRedirectPath, buildLegacyRedirectPath } from './LegacyPathRedirect';
 import {
   legacyCommunityRoutes,
   legacyConnectorCatalogRoute,

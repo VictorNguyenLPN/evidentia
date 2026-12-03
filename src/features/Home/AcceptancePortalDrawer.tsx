@@ -3,7 +3,7 @@
 import { Drawer, Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import { PortalContent } from '@/features/Portal/router';
+import { PortalContent } from '@/features/Portal/PortalContent';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 

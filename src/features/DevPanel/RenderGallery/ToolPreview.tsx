@@ -11,7 +11,7 @@ import {
   type LifecycleMode,
   type ToolRenderFixtureVariant,
 } from './lifecycleMode';
-import { ToolBodySlot, ToolInspectorSlot } from './toolSurfaces';
+import { ToolBodySlot, ToolInspectorSlot } from './ToolSurfaces';
 import type { ApiEntry } from './useDevtoolsEntries';
 import { toApiAnchor } from './useDevtoolsEntries';
 

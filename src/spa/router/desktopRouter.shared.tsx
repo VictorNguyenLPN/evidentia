@@ -41,6 +41,7 @@ import { agentChatTopicListLoader } from '@/spa/router/agentChatTopicListLoader'
 import { agentPageChildren } from '@/spa/router/agentPageRoutes';
 import { evalRoute } from '@/spa/router/evalRoutes';
 import { homeInboxLoader } from '@/spa/router/homeInboxLoader';
+import { LegacySandboxStorageRedirect } from '@/spa/router/LegacySandboxStorageRedirect';
 import {
   legacyCommunityRoutes,
   legacySettingsMarketplaceRedirects,
@@ -53,7 +54,6 @@ import { projectWorkspaceRoute } from '@/spa/router/projectWorkspaceRoutes';
 import { agentAccessLoader, agentGroupAccessLoader } from '@/spa/router/resourceAccessLoader';
 import { resourceRoute } from '@/spa/router/resourceRoutes';
 import { NoRouteSkeleton, routeMeta } from '@/spa/router/routeMeta';
-import { LegacySandboxStorageRedirect } from '@/spa/router/sandboxStorageRedirect';
 import { settingsTabLoader } from '@/spa/router/statsPageLoader';
 import { taskWorkspaceChildren } from '@/spa/router/taskWorkspaceRoutes';
 import { withSegmentFallback } from '@/spa/router/withSegmentFallback';

@@ -1,5 +1,5 @@
 import { useTopicDrawerPortalHostViewType } from '@/features/AgentTasks/hooks/useTopicDrawerArtifactPortal';
-import { PortalContent } from '@/features/Portal/router';
+import { PortalContent } from '@/features/Portal/PortalContent';
 
 import Body from '../features/Body';
 

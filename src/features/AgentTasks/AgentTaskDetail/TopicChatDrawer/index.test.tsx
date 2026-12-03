@@ -199,7 +199,7 @@ vi.mock('@/features/Conversation/Markdown/plugins/Task', () => ({
   TaskCardScopeProvider: ({ children }: { children?: ReactNode }) => <>{children}</>,
 }));
 
-vi.mock('@/features/Portal/router', () => ({
+vi.mock('@/features/Portal/PortalContent', () => ({
   PortalContent: ({ onClose }: { onClose?: () => void }) => (
     <button data-testid="artifact-portal" onClick={onClose}>
       artifact portal

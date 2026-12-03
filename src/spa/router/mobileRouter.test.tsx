@@ -5,7 +5,7 @@ import type { ReactElement } from 'react';
 import { matchRoutes } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
-import { LegacyCommunityRedirect, LegacyPathRedirect } from './legacyPathRedirect';
+import { LegacyCommunityRedirect, LegacyPathRedirect } from './LegacyPathRedirect';
 import { mobileRoutes } from './mobileRouter.config';
 import { getRouteMetaFromHandle } from './routeMeta';
 

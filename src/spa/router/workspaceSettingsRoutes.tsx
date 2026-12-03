@@ -6,7 +6,7 @@ import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import DevicesPageSkeleton from '@/features/DeviceManager/Skeleton';
 import { VAULT_TAB_SEARCH } from '@/features/EnvironmentsAndCreds/constants';
 import { createWorkspaceSettingsRouteMeta } from '@/features/WorkspaceSetting/routeMeta';
-import { LegacySandboxStorageRedirect } from '@/spa/router/sandboxStorageRedirect';
+import { LegacySandboxStorageRedirect } from '@/spa/router/LegacySandboxStorageRedirect';
 import { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
 import { dynamicElement, dynamicLayout, redirectElement } from '@/utils/router';
 

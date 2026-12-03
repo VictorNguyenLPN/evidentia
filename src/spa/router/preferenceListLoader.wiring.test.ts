@@ -3,7 +3,7 @@ import type { LoaderFunctionArgs, RouteObject } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
 import { desktopRoutes } from './desktopRouter.config';
-import { LegacyMemoryRedirect } from './legacyPathRedirect';
+import { LegacyMemoryRedirect } from './LegacyPathRedirect';
 import { preferenceListLoader } from './preferenceListLoader';
 
 const loaderModule = vi.hoisted(() => ({ evaluated: false }));

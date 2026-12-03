@@ -8,14 +8,14 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import MemoryEntities from '@/features/MemoryEntities';
-import { ErrorState, LoadingState } from '@/features/MemoryEntities/states';
+import { ErrorState, LoadingState } from '@/features/MemoryEntities/States';
 import { useUserMemoryStore } from '@/store/userMemory';
 
 import { groupStories } from './derive';
 import LegacyView from './LegacyView';
 import StoryList from './List';
 import StoryPage from './Page';
-import { PageSkeleton } from './states';
+import { PageSkeleton } from './States';
 import { useStoryView } from './useStoryView';
 
 const styles = stylex.create({
