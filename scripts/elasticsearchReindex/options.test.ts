@@ -9,7 +9,7 @@ import {
   resolveFtsSearchReindexEntities,
   resolveFtsSearchReindexRangeConcurrencyByEntity,
   resolveFtsSearchReindexTelemetryEnvironment,
-} from '../options';
+} from './options';
 
 describe('resolveFtsSearchReindexRangeConcurrencyByEntity', () => {
   it('accepts repeatable high-volume entity concurrency', () => {

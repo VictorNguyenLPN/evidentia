@@ -7,23 +7,23 @@ import type { FtsSearchDocumentEntity } from '@lobechat/types';
 import { FTS_SEARCH_DOCUMENT_ENTITIES } from '@lobechat/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type * as FtsSearchDocumentRepository from '../../../../packages/database/src/repositories/ftsSearchDocument';
+import type * as FtsSearchDocumentRepository from '../../../packages/database/src/repositories/ftsSearchDocument';
 import {
   buildFtsSearchIndexMeta,
   FTS_SEARCH_INDEX_ANALYSIS,
   FTS_SEARCH_INDEX_DEFINITIONS,
   getFtsSearchIndexSchemaFingerprint,
   getFtsSearchPhysicalIndexName,
-} from '../../../../packages/database/src/repositories/ftsSearchDocument';
-import type { FtsSearchReindexFailure, FtsSearchReindexRunState } from '../checkpointRepository';
-import { FtsSearchReindexFileRepository } from '../checkpointRepository';
-import type { FtsSearchReindexGenerationDescription } from '../elasticsearchClient';
+} from '../../../packages/database/src/repositories/ftsSearchDocument';
+import type { FtsSearchReindexFailure, FtsSearchReindexRunState } from './checkpointRepository';
+import { FtsSearchReindexFileRepository } from './checkpointRepository';
+import type { FtsSearchReindexGenerationDescription } from './elasticsearchClient';
 import type {
   FtsSearchReindexElasticsearchClient,
   FtsSearchReindexProgressEvent,
   FtsSearchReindexStateRepository,
-} from '../reindexService';
-import { FtsSearchReindexEntityError, FtsSearchReindexService } from '../reindexService';
+} from './reindexService';
+import { FtsSearchReindexEntityError, FtsSearchReindexService } from './reindexService';
 
 /**
  * Every real search entity currently declares schema version 1, so overriding one entity's declared
@@ -33,17 +33,14 @@ const { declaredSchemaVersions } = vi.hoisted(() => ({
   declaredSchemaVersions: new Map<string, number>(),
 }));
 
-vi.mock(
-  '../../../../packages/database/src/repositories/ftsSearchDocument',
-  async (importActual) => {
-    const actual = await importActual<typeof FtsSearchDocumentRepository>();
-    return {
-      ...actual,
-      getFtsSearchIndexSchemaVersion: (entity: FtsSearchDocumentEntity) =>
-        declaredSchemaVersions.get(entity) ?? actual.getFtsSearchIndexSchemaVersion(entity),
-    };
-  },
-);
+vi.mock('../../../packages/database/src/repositories/ftsSearchDocument', async (importActual) => {
+  const actual = await importActual<typeof FtsSearchDocumentRepository>();
+  return {
+    ...actual,
+    getFtsSearchIndexSchemaVersion: (entity: FtsSearchDocumentEntity) =>
+      declaredSchemaVersions.get(entity) ?? actual.getFtsSearchIndexSchemaVersion(entity),
+  };
+});
 
 const createState = (): FtsSearchReindexRunState => ({
   progress: FTS_SEARCH_DOCUMENT_ENTITIES.map((entity) => ({

@@ -1,7 +1,7 @@
 import { resolveRemotePlatformRuntime } from '@lobechat/heterogeneous-agents/scanHost';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getAgentProfile } from '../getAgentProfile';
+import { getAgentProfile } from './getAgentProfile';
 
 vi.mock('node:fs', () => ({
   default: {

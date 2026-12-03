@@ -2,8 +2,8 @@
 import type { FtsSearchDocumentEntity } from '@lobechat/types';
 import { describe, expect, it, vi } from 'vitest';
 
-import type { FtsSearchEntityGenerationStatus } from '../runtime/generationService';
-import { runFtsSearchStartupMigration } from '../startupCoordinator';
+import type { FtsSearchEntityGenerationStatus } from './runtime/generationService';
+import { runFtsSearchStartupMigration } from './startupCoordinator';
 
 const status = (
   entity: FtsSearchDocumentEntity,

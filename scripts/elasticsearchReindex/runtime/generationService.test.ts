@@ -10,18 +10,18 @@ import {
   getFtsSearchIndexSchemaFingerprint,
   getFtsSearchIndexSchemaVersion,
   getFtsSearchPhysicalIndexName,
-} from '../../../../packages/database/src/repositories/ftsSearchDocument';
+} from '../../../packages/database/src/repositories/ftsSearchDocument';
 import type {
   FtsSearchSyncOutboxEntityStats,
   FtsSearchSyncOutboxStats,
-} from '../../../../packages/database/src/repositories/ftsSearchSyncOutbox';
-import type { FtsSearchReindexRunState } from '../checkpointRepository';
-import type { FtsSearchReindexGenerationDescription } from '../elasticsearchClient';
-import { parseGenerationVersion } from '../elasticsearchClient';
+} from '../../../packages/database/src/repositories/ftsSearchSyncOutbox';
+import type { FtsSearchReindexRunState } from './checkpointRepository';
+import type { FtsSearchReindexGenerationDescription } from './elasticsearchClient';
+import { parseGenerationVersion } from './elasticsearchClient';
 import type {
   FtsSearchGenerationCheckpointReader,
   FtsSearchGenerationElasticsearchClient,
-} from '../generationService';
+} from './generationService';
 import {
   classifyMappingChange,
   describeEntityGeneration,
@@ -30,8 +30,8 @@ import {
   purgeRetiredGenerations,
   resolveInPlaceTarget,
   retireGenerations,
-} from '../generationService';
-import { diffFtsSearchMappings } from '../mappingDiff';
+} from './generationService';
+import { diffFtsSearchMappings } from './mappingDiff';
 
 const NAMESPACE = 'lobehub';
 const ENTITY: FtsSearchDocumentEntity = 'topics';

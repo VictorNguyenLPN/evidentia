@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { FtsSearchMigrationLockClient, FtsSearchMigrationLockError } from '../migrationLock';
+import { FtsSearchMigrationLockClient, FtsSearchMigrationLockError } from './migrationLock';
 
 interface StoredDocument {
   primaryTerm: number;

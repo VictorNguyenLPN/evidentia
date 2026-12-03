@@ -5,10 +5,10 @@ import {
   buildFtsSearchIndexMeta,
   FTS_SEARCH_INDEX_ANALYSIS,
   FTS_SEARCH_INDEX_DEFINITIONS,
-} from '../../../../packages/database/src/repositories/ftsSearchDocument';
-import { FtsSearchReindexHttpClient, parseGenerationVersion } from '../elasticsearchClient';
-import type { FtsSearchReindexIndexBody } from '../reindexService';
-import { getRetiredIndexProtectionTemplateName } from '../retiredIndexProtection';
+} from '../../../packages/database/src/repositories/ftsSearchDocument';
+import { FtsSearchReindexHttpClient, parseGenerationVersion } from './elasticsearchClient';
+import type { FtsSearchReindexIndexBody } from './reindexService';
+import { getRetiredIndexProtectionTemplateName } from './retiredIndexProtection';
 
 const response = (body: unknown, status = 200) =>
   new Response(body === undefined ? undefined : JSON.stringify(body), {

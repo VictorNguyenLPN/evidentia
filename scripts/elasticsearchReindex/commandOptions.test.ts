@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
-import { resolveFtsSearchMigrationCommand } from '../commandOptions';
+import { resolveFtsSearchMigrationCommand } from './commandOptions';
 
 describe('migration command intent', () => {
   it('defaults to read-only status', () => {

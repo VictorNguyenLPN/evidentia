@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getTrpcClient } from '../../api/client';
-import { removeTask, saveTask } from '../../daemon/taskRegistry';
-import { cancelHeteroTask, runHeteroTask } from '../heteroTask';
+import { getTrpcClient } from '../api/client';
+import { removeTask, saveTask } from '../daemon/taskRegistry';
+import { cancelHeteroTask, runHeteroTask } from './heteroTask';
 
 // ─── Mocks ───
 
@@ -37,7 +37,7 @@ vi.mock('node:fs', () => ({
 
 // task registry — use real implementation backed by a temporary in-memory map
 const taskStore: Record<string, any> = {};
-vi.mock('../../daemon/taskRegistry', () => ({
+vi.mock('../daemon/taskRegistry', () => ({
   getTask: vi.fn((id: string) => taskStore[id]),
   listTasks: vi.fn(() => Object.values(taskStore)),
   removeTask: vi.fn((id: string) => {
@@ -48,7 +48,7 @@ vi.mock('../../daemon/taskRegistry', () => ({
   }),
 }));
 
-vi.mock('../../api/client', () => ({
+vi.mock('../api/client', () => ({
   getTrpcClient: vi.fn().mockResolvedValue({
     agentNotify: {
       notify: { mutate: notifyMutateMock },
@@ -58,7 +58,7 @@ vi.mock('../../api/client', () => ({
 
 const getTrpcClientMock = vi.mocked(getTrpcClient);
 
-vi.mock('../../utils/logger', () => ({
+vi.mock('../utils/logger', () => ({
   log: { error: vi.fn(), info: vi.fn(), warn: vi.fn() },
 }));
 

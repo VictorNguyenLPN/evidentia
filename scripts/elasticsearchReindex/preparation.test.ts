@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { runFtsSearchReindexCommand } from '../preparation';
+import { runFtsSearchReindexCommand } from './preparation';
 
 describe('runFtsSearchReindexCommand', () => {
   it('does not install capture infrastructure for the status command', async () => {
