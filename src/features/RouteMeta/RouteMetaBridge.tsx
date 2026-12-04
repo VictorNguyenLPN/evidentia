@@ -28,19 +28,23 @@ interface DynamicRouteMetaState {
   routeId: string | null;
 }
 
+const resolveMatchedRouteMeta = (
+  matches: ReturnType<typeof useMatches>,
+): MatchedRouteMeta | null => {
+  for (let i = matches.length - 1; i >= 0; i -= 1) {
+    const match = matches[i];
+    const meta = getRouteMetaFromHandle(match.handle);
+    if (meta) {
+      return { meta, params: match.params, routeId: match.id };
+    }
+  }
+  return null;
+};
+
 const useMatchedRouteMeta = (): MatchedRouteMeta | null => {
   const matches = useMatches();
 
-  return useMemo(() => {
-    for (let i = matches.length - 1; i >= 0; i -= 1) {
-      const match = matches[i];
-      const meta = getRouteMetaFromHandle(match.handle);
-      if (meta) {
-        return { meta, params: match.params, routeId: match.id };
-      }
-    }
-    return null;
-  }, [matches]);
+  return useMemo(() => resolveMatchedRouteMeta(matches), [matches]);
 };
 
 type Translate = (key: string) => string;

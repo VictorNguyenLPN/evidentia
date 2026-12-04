@@ -505,7 +505,7 @@ export const CreateAgentModal = memo<CreateAgentModalProps>(
         installingSkillIdentifier,
         loading,
         refreshAgentSkills,
-        skillSuggestion?.items,
+        skillSuggestion,
         trackSkillSuggestionAction,
       ],
     );

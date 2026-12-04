@@ -8,6 +8,8 @@ import { useUserDetailContext } from './DetailProvider';
 import { StatusFilter, type StatusFilterValue } from './StatusFilter';
 import { UserGroupCard } from './UserGroupCard';
 
+const EMPTY_FAVORITE_AGENT_GROUPS: never[] = [];
+
 interface UserGroupListProps {
   pageSize?: number;
   rows?: number;
@@ -19,7 +21,7 @@ const UserGroupList = memo<UserGroupListProps>(({ rows = 4, pageSize = 8 }) => {
     agentGroups = [],
     groupCount,
     forkedAgentGroups = [],
-    favoriteAgentGroups = [],
+    favoriteAgentGroups = EMPTY_FAVORITE_AGENT_GROUPS,
     isOwner,
   } = useUserDetailContext();
   const [currentPage, setCurrentPage] = useState(1);
@@ -54,7 +56,7 @@ const UserGroupList = memo<UserGroupListProps>(({ rows = 4, pageSize = 8 }) => {
     }
 
     return allGroups;
-  }, [agentGroups, forkedAgentGroups, statusFilter, searchQuery]);
+  }, [agentGroups, favoriteAgentGroups, forkedAgentGroups, statusFilter, searchQuery]);
 
   const paginatedGroups = useMemo(() => {
     const startIndex = (currentPage - 1) * pageSize;

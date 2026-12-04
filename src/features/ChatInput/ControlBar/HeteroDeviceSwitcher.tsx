@@ -388,9 +388,9 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId }) => {
   });
   // An option picked while the conversation runs elsewhere moves it to the
   // cloud sandbox first; the menu stays open for the other option.
-  const ensureSandbox = useCallback(async () => {
+  const ensureSandbox = async () => {
     if (executionTarget !== 'sandbox') await selectTarget('sandbox');
-  }, [executionTarget, selectTarget]);
+  };
 
   // Setting up the backend raises an elevation prompt and creates a dedicated
   // OS account, so it only ever happens on this explicit click. The popover

@@ -106,7 +106,7 @@ const Content = memo<ContentProps>(({ open, searchKeyword }) => {
     }, 100);
 
     return () => clearTimeout(timer);
-  }, [open, count, hasMore, loadMoreTopics, isLoadingMore]);
+  }, [open, count, hasMore, loadMoreTopics, isLoadingMore, isSearching]);
 
   // Reset initialized flag when drawer closes
   useEffect(() => {

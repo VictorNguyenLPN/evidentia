@@ -76,7 +76,7 @@ const DocumentHistoryDiff = memo<DocumentHistoryDiffProps>(({ documentId, histor
     const newValue = normalizeEditorState(data?.to.editorData);
 
     return { newValue, oldValue };
-  }, [data?.from.editorData, data?.to.editorData]);
+  }, [data]);
 
   return (
     <Flexbox className={styles.container} flex={1} gap={0}>

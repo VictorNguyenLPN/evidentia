@@ -80,8 +80,8 @@ const RunEditContent: FC<RunEditContentProps> = ({ formId, onLoadingChange, run 
   const isFinished = run?.status === 'completed';
 
   const currentDataset = useMemo(
-    () => datasetList.find((ds) => ds.id === run?.datasetId),
-    [datasetList, run?.datasetId],
+    () => datasetList.find((ds) => ds.id === run.datasetId),
+    [datasetList, run.datasetId],
   );
 
   useEffect(() => {

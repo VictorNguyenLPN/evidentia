@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
 import { Layout as DesktopLayout } from '../_layout/Desktop';
@@ -10,17 +10,20 @@ import { ProviderDetailPage } from '../detail';
 const Page = (props: { mobile?: boolean }) => {
   const [SearchParams, setSearchParams] = useSearchParams();
   const [provider, setProviderState] = useState(SearchParams.get('provider') || 'all');
-  const setProvider = (provider: string) => {
-    setSearchParams({ active: 'provider', provider });
-    setProviderState(provider);
-  };
+  const setProvider = useCallback(
+    (provider: string) => {
+      setSearchParams({ active: 'provider', provider });
+      setProviderState(provider);
+    },
+    [setSearchParams],
+  );
 
   const { mobile } = props;
   const ProviderLayout = mobile ? MobileLayout : DesktopLayout;
 
   const ProviderListPage = useMemo(() => {
     return <ProviderDetailPage id={provider} onProviderSelect={setProvider} />;
-  }, [provider]);
+  }, [provider, setProvider]);
 
   return <ProviderLayout onProviderSelect={setProvider}>{ProviderListPage}</ProviderLayout>;
 };

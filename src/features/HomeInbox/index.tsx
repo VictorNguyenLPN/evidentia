@@ -204,10 +204,7 @@ const HomeInbox = memo<HomeInboxProps>((props) => {
   const goals = useGoalStore((s) => s.homeGoalsByScope[cacheScope]?.goals);
   // The goal rail reads the goal's own lifecycle state (`goals.status`), so it
   // no longer needs a separate acceptance read to decide each pile.
-  const goalEntries = useMemo(
-    () => (showGoals ? buildHomeGoalEntries(goals) : []),
-    [goals, showGoals],
-  );
+  const goalEntries = showGoals ? buildHomeGoalEntries(goals) : [];
 
   const goalsCollapsed = useGlobalStore(systemStatusSelectors.homeGoalsCollapsed);
   const updateSystemStatus = useGlobalStore((s) => s.updateSystemStatus);

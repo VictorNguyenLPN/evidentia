@@ -112,7 +112,7 @@ const WorkspaceDetailPage = memo<WorkspaceDetailPageProps>(({ mobile }) => {
       },
       user: profileData.user,
     });
-  }, [marketOrganizationProfile, mutate, navigate, profileData?.user, refreshWorkspaceProfile]);
+  }, [marketOrganizationProfile, mutate, navigate, profileData, refreshWorkspaceProfile]);
 
   const handleRefreshWorkspaceProfile = useCallback(async () => {
     await Promise.all([mutate(), refreshWorkspaceProfile()]);

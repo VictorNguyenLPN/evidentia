@@ -2,7 +2,7 @@
 
 import type { EvalThreadResult } from '@lobechat/types';
 import { cssVar, Flexbox, Tabs } from '@lobehub/ui';
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams, useSearchParams } from 'react-router';
 
@@ -75,12 +75,16 @@ const CaseDetail = memo(() => {
   const [activeThreadId, setActiveThreadId] = useState<string | null>(null);
 
   // Reset activeThreadId when caseResult changes
-  useEffect(() => {
+  const syncActiveThread = useEffectEvent(() => {
     if (hasMultipleThreads) {
       setActiveThreadId(threads[0].threadId);
     } else {
       setActiveThreadId(null);
     }
+  });
+
+  useEffect(() => {
+    syncActiveThread();
   }, [caseResult?.testCaseId]);
 
   const currentThread = useMemo(

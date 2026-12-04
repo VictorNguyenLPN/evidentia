@@ -67,7 +67,7 @@ const ScrollShadowWithButton = memo<FlexboxProps>(({ children, ...rest }) => {
 
   useEffect(() => {
     checkScrollability();
-  }, []);
+  }, [checkScrollability]);
 
   return (
     <Flexbox

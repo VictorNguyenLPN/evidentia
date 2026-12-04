@@ -427,7 +427,7 @@ const PlatformDetail = memo<PlatformDetailProps>(
         currentConfig?.enabled && runtimeSnapshot
           ? mapRuntimeStatusToResult(runtimeSnapshot, { showConnected })
           : undefined,
-      [currentConfig?.enabled, mapRuntimeStatusToResult, runtimeSnapshot, showConnected],
+      [currentConfig, mapRuntimeStatusToResult, runtimeSnapshot, showConnected],
     );
     const connectResult = connectNotice ?? (runtimeHidden ? undefined : runtimeResult);
 

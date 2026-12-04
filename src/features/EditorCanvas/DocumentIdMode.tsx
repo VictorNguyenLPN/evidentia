@@ -202,25 +202,22 @@ const DocumentIdMode = memo<DocumentIdModeProps>(
       [documentId],
     );
 
-    const handleEditorInit = useCallback(
-      (editorInstance: IEditor) => {
-        // A room fills the editor itself; loading the stored body would duplicate it.
-        if (collab) {
-          onInit?.(editorInstance);
-          return;
-        }
-        // This is the first hydration whenever the editor mounts after the document
-        // loaded. Record it, or the effect below — whose `isEditorInitialized` is
-        // only re-read on a later render (e.g. the version bump of our own autosave)
-        // — treats the document as never hydrated and `setDocument`s it again,
-        // resetting the caret and selection mid-edit.
-        initializedDocIdRef.current = documentId;
-        hydratedVersionRef.current = remoteDocumentVersion;
+    const handleEditorInit = (editorInstance: IEditor) => {
+      // A room fills the editor itself; loading the stored body would duplicate it.
+      if (collab) {
+        onInit?.(editorInstance);
+        return;
+      }
+      // This is the first hydration whenever the editor mounts after the document
+      // loaded. Record it, or the effect below — whose `isEditorInitialized` is
+      // only re-read on a later render (e.g. the version bump of our own autosave)
+      // — treats the document as never hydrated and `setDocument`s it again,
+      // resetting the caret and selection mid-edit.
+      initializedDocIdRef.current = documentId;
+      hydratedVersionRef.current = remoteDocumentVersion;
 
-        hydrate(editorInstance, isAwaitingBody);
-      },
-      [collab, documentId, hydrate, isAwaitingBody, onInit, remoteDocumentVersion],
-    );
+      hydrate(editorInstance, isAwaitingBody);
+    };
 
     // Critical fix: if the editor is already initialized, we need to manually call onEditorInit
     // because the onInit callback only fires on the first editor initialization

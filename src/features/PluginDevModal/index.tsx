@@ -96,7 +96,7 @@ const DevModal = memo<DevModalProps>(
         form.setValues(value);
         seededRef.current = true;
       }
-    }, [open, value]);
+    }, [form, open, value]);
 
     const doSave = async (values: LobeToolCustomPlugin, ctx?: { oauthPopup?: Window | null }) => {
       if (!onSave) {
@@ -157,7 +157,7 @@ const DevModal = memo<DevModalProps>(
 
     useEffect(() => {
       if (mode === 'create' && !open) form.reset(INITIAL_VALUES);
-    }, [open]);
+    }, [form, mode, open]);
 
     const footer = (
       <Flexbox flex={1} gap={8}>

@@ -194,7 +194,16 @@ const UserAgentCard = memo<UserAgentCardProps>(
       } finally {
         setIsEditLoading(false);
       }
-    }, [canCreate, canEdit, identifier, navigate, createAgent, refreshAgentList, t]);
+    }, [
+      canCreate,
+      canEdit,
+      identifier,
+      navigate,
+      createAgent,
+      refreshAgentList,
+      activeWorkspaceId,
+      t,
+    ]);
 
     const handleStatusAction = useCallback(
       (action: 'deprecate') => {

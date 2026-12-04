@@ -8,11 +8,9 @@ import { useTranslation } from 'react-i18next';
 
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
-import { usePageStore } from '@/store/page';
 
 export const useDropdownMenu = (): DropdownItem[] => {
   const { t } = useTranslation();
-  const showOnlyPagesNotInLibrary = usePageStore((s) => s.showOnlyPagesNotInLibrary);
 
   const [pagePageSize, updateSystemStatus] = useGlobalStore((s) => [
     systemStatusSelectors.pagePageSize(s),
@@ -39,5 +37,5 @@ export const useDropdownMenu = (): DropdownItem[] => {
         label: t('common:navPanel.displayItems'),
       },
     ];
-  }, [t, showOnlyPagesNotInLibrary, pagePageSize, updateSystemStatus]);
+  }, [t, pagePageSize, updateSystemStatus]);
 };

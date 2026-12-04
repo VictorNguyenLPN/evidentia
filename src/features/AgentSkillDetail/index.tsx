@@ -4,7 +4,7 @@ import { type SkillResourceTreeNode } from '@lobechat/types';
 import { Github } from '@lobehub/icons';
 import { ActionIcon, createStaticStyles, cssVar, Flexbox, Icon } from '@lobehub/ui';
 import { DotIcon, ExternalLinkIcon } from 'lucide-react';
-import { memo, useMemo, useState } from 'react';
+import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MarketSkillIcon } from '@/components/MarketSkillIcon';
@@ -94,7 +94,6 @@ const AgentSkillDetail = memo<AgentSkillDetailProps>(({ skillId }) => {
 
   const skillDetail = data?.skillDetail;
   const resourceTree = data?.resourceTree;
-  const contentMap = useMemo(() => buildContentMap(resourceTree), [resourceTree]);
 
   if (isLoading) {
     return (
@@ -119,6 +118,7 @@ const AgentSkillDetail = memo<AgentSkillDetailProps>(({ skillId }) => {
   const description = skillDetail?.description || skillDetail?.manifest?.description;
   const repository = skillDetail?.manifest?.repository;
   const sourceUrl = skillDetail?.manifest?.sourceUrl;
+  const contentMap = buildContentMap(resourceTree);
 
   return (
     <Flexbox style={{ height: '100%', overflow: 'hidden' }}>

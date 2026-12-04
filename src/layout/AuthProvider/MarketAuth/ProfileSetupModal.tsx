@@ -376,7 +376,7 @@ const ProfileSetupModal = memo<ProfileSetupModalProps>(
       } catch {
         // validateFields failed, form will show errors
       }
-    }, [doSubmit, form, isFirstTimeSetup, t, userProfile?.userName]);
+    }, [doSubmit, form, isFirstTimeSetup, t, userProfile]);
 
     const handleCancel = useCallback(() => {
       if (!isFirstTimeSetup) {

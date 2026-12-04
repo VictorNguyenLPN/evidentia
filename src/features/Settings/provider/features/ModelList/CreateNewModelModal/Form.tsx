@@ -1,7 +1,7 @@
 import { Checkbox, Input, Select } from '@lobehub/ui';
 import { Form, type FormInstance, type FormValues, useForm, useWatch } from '@lobehub/ui/form';
 import type { AiModelType, AiProviderModelListItem } from 'model-bank';
-import { memo, useEffect, useMemo } from 'react';
+import { memo, useEffect, useEffectEvent, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MaxTokenSlider } from '@/components/MaxTokenSlider';
@@ -52,8 +52,12 @@ const ModelConfigForm = memo<ModelConfigFormProps>(
       [t],
     );
 
-    useEffect(() => {
+    const notifyFormReady = useEffectEvent(() => {
       onFormInstanceReady(formInstance);
+    });
+
+    useEffect(() => {
+      notifyFormReady();
     }, []);
 
     return (

@@ -624,7 +624,7 @@ const CreateTaskInlineEntry = memo<CreateTaskInlineEntryProps>((props) => {
     } finally {
       setIsAnalyzing(false);
     }
-  }, [assigneeMeta?.title, canCreateTask, isMemberPending, readDraft, schedule, submitDraft]);
+  }, [assigneeMeta, canCreateTask, isMemberPending, readDraft, schedule, submitDraft]);
 
   /**
    * The escape hatch, one click away in the submit dropdown: create the task
@@ -706,7 +706,7 @@ const CreateTaskInlineEntry = memo<CreateTaskInlineEntryProps>((props) => {
         name: intentTitle.trim() || analysis.title,
       });
     },
-    [analysis, assigneeMeta?.title, intentTitle, readDraft, submitDraft, t],
+    [analysis, assigneeMeta, intentTitle, readDraft, submitDraft, t],
   );
 
   const handleConfirmIntent = useCallback(

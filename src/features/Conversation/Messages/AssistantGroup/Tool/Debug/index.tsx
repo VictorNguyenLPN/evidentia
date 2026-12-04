@@ -155,7 +155,7 @@ const Debug = memo<DebugProps>(
         isJsonResult,
         params,
         rawResult?.content,
-        result?.error,
+        result,
         rawResult?.state,
         intervention,
         t,

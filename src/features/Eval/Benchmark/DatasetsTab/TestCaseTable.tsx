@@ -154,6 +154,7 @@ const TestCaseTable = memo<TestCaseTableProps>(
     readOnly,
   }) => {
     const { t } = useTranslation('eval');
+    const { current: currentPage, pageSize } = pagination;
 
     // Difficulty mix across the loaded cases — fuels the summary strip's
     // proportional bar and labeled counts. Cases without a difficulty are ignored.
@@ -188,7 +189,7 @@ const TestCaseTable = memo<TestCaseTableProps>(
                 fontSize: 12,
               }}
             >
-              {(pagination.current - 1) * pagination.pageSize + index + 1}
+              {(currentPage - 1) * pageSize + index + 1}
             </span>
           ),
           title: '#',
@@ -299,7 +300,7 @@ const TestCaseTable = memo<TestCaseTableProps>(
       }
 
       return base;
-    }, [pagination, readOnly, onEdit, onOpen, onDelete, t, datasetEvalMode]);
+    }, [currentPage, pageSize, readOnly, onEdit, onOpen, onDelete, t, datasetEvalMode]);
 
     return (
       <>

@@ -61,7 +61,7 @@ export const GenerationItem = memo<GenerationItemProps>(
       const fileName = `${safePrompt}_${timestamp}.${fileExtension}`;
 
       await downloadImage(generation.asset.url, fileName);
-    }, [downloadImage, generation.asset?.url, generation.createdAt, prompt]);
+    }, [downloadImage, generation.asset, generation.createdAt, prompt]);
 
     const handleCopySeed = useCallback(async () => {
       if (!generation.seed) return;

@@ -257,7 +257,7 @@ export const useMenu = ({ share }: UseMenuOptions = {}): {
         updatedAtLabel={updatedAtLabel}
       />
     );
-  }, [activeTopic?.updatedAt, authorInfo?.fullName, topicId, t]);
+  }, [activeTopic?.updatedAt, authorInfo, topicId, t]);
 
   const menuItems = useCallback((): DropdownItem[] => {
     const items: DropdownItem[] = [];

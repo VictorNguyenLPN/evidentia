@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import { kebabCase } from 'es-toolkit/compat';
 import { Heading2, Heading3, Heading4, Heading5 } from 'lucide-react';
 import { type ComponentProps, type FC, type ReactNode } from 'react';
-import { isValidElement, useEffect, useMemo } from 'react';
+import { isValidElement, useEffect, useEffectEvent, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { sx } from '@/styles/sx';
@@ -51,7 +51,7 @@ const createHeading = (Tag: `h${1 | 2 | 3 | 4 | 5 | 6}`) => {
     const text = useMemo(() => extractTextChildren(children), [children]);
     const id = kebabCase(text);
 
-    useEffect(() => {
+    const registerHeading = useEffectEvent(() => {
       if (!setToc) return;
       if (Tag === 'h2' || Tag === 'h3') {
         setToc?.((prev = []) => [
@@ -64,6 +64,10 @@ const createHeading = (Tag: `h${1 | 2 | 3 | 4 | 5 | 6}`) => {
         ]);
       }
       setFinished();
+    });
+
+    useEffect(() => {
+      registerHeading();
     }, [id]);
 
     if (Tag === 'h1')

@@ -249,7 +249,7 @@ const QueueTray = memo(() => {
       if (withdrawn === false) toastAlreadyDelivered(msg.id);
       return !!withdrawn;
     },
-    [contextKey, toastAlreadyDelivered, withdrawQueuedMessage],
+    [contextKey, t, toastAlreadyDelivered, withdrawQueuedMessage],
   );
 
   const handleEdit = useCallback(

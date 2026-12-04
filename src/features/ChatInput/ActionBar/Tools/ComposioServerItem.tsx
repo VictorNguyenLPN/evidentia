@@ -135,7 +135,7 @@ const ComposioServerItem = memo<ComposioServerItemProps>(
           setIsWaitingAuth(false);
         }, POLL_TIMEOUT_MS);
       },
-      [refreshComposioConnectionStatus, t],
+      [refreshComposioConnectionStatus],
     );
 
     /**
@@ -169,7 +169,7 @@ const ComposioServerItem = memo<ComposioServerItemProps>(
           }
         }, 500);
       },
-      [refreshComposioConnectionStatus, startFallbackPolling],
+      [startFallbackPolling],
     );
 
     /**
@@ -191,7 +191,7 @@ const ComposioServerItem = memo<ComposioServerItemProps>(
           startFallbackPolling(serverName);
         }
       },
-      [cleanup, startWindowMonitor, startFallbackPolling, t],
+      [cleanup, startWindowMonitor, startFallbackPolling],
     );
 
     // Get plugin ID for this server (use identifier as pluginId)

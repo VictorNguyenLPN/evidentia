@@ -1,7 +1,7 @@
 'use client';
 
 import { AGENT_CHAT_TOPIC_URL, GROUP_CHAT_TOPIC_URL, GROUP_CHAT_URL } from '@lobechat/const';
-import { agentDisplayName } from '@lobechat/types';
+import { agentDisplayName, type UIChatMessage } from '@lobechat/types';
 import { ActionIcon } from '@lobehub/ui';
 import { ArrowUpRight, ChevronUp } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';
@@ -13,6 +13,7 @@ import { ConversationProvider } from '@/features/Conversation';
 import { InterventionContent } from '@/features/Conversation/InterventionBar/InterventionContent';
 import { InterventionTabBar } from '@/features/Conversation/InterventionBar/InterventionTabBar';
 import { MarkdownMessage } from '@/features/Conversation/Markdown';
+import { type PendingIntervention } from '@/features/Conversation/store/slices/data/pendingInterventions';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useOperationState } from '@/hooks/useOperationState';
@@ -24,6 +25,23 @@ import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
 import { styles } from './style';
 import { type GlobalApprovalGroup } from './useGlobalPendingApprovals';
+
+const findUserRequest = (
+  messages: UIChatMessage[] | undefined,
+  activeIntervention: PendingIntervention | undefined,
+): string => {
+  if (!messages?.length || !activeIntervention) return '';
+  const anchorId = activeIntervention.assistantGroupId ?? activeIntervention.toolMessageId;
+  let idx = messages.findIndex((m) => m.id === anchorId);
+  if (idx < 0) idx = messages.length - 1;
+  for (let i = idx; i >= 0; i -= 1) {
+    const m = messages[i];
+    if (m.role === 'user' && typeof m.content === 'string' && m.content.trim()) {
+      return m.content.trim();
+    }
+  }
+  return '';
+};
 
 interface ApprovalCardProps {
   group: GlobalApprovalGroup;
@@ -116,19 +134,10 @@ const ApprovalCard = memo<ApprovalCardProps>(({ group, onCollapse }) => {
   // The user request that led to this tool call — shown above the tool so it's
   // clear *what* is being approved. Walk back from the intervention's turn
   // anchor to the nearest user message.
-  const userRequest = useMemo(() => {
-    if (!messages?.length || !activeIntervention) return '';
-    const anchorId = activeIntervention.assistantGroupId ?? activeIntervention.toolMessageId;
-    let idx = messages.findIndex((m) => m.id === anchorId);
-    if (idx < 0) idx = messages.length - 1;
-    for (let i = idx; i >= 0; i -= 1) {
-      const m = messages[i];
-      if (m.role === 'user' && typeof m.content === 'string' && m.content.trim()) {
-        return m.content.trim();
-      }
-    }
-    return '';
-  }, [messages, activeIntervention]);
+  const userRequest = useMemo(
+    () => findUserRequest(messages, activeIntervention),
+    [messages, activeIntervention],
+  );
 
   if (!activeIntervention) return null;
 

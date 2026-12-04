@@ -79,7 +79,7 @@ const TopicSelector = memo<TopicSelectorProps>(({ agentId, disabled }) => {
           type: 'checkbox',
         };
       }),
-    [topics, switchTopic, activeTopicId],
+    [topics, switchTopic, activeTopicId, disabled],
   );
   const isEmpty = !topics || topics.length === 0;
 

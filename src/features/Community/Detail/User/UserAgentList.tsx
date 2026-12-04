@@ -10,6 +10,8 @@ import { useUserDetailContext } from './DetailProvider';
 import { StatusFilter, type StatusFilterValue } from './StatusFilter';
 import { UserAgentCard } from './UserAgentCard';
 
+const EMPTY_FAVORITE_AGENTS: never[] = [];
+
 interface UserAgentListProps {
   pageSize?: number;
   rows?: number;
@@ -21,7 +23,7 @@ const UserAgentList = memo<UserAgentListProps>(({ rows = 4, pageSize = 8 }) => {
     agents,
     agentCount,
     forkedAgents = [],
-    favoriteAgents = [],
+    favoriteAgents = EMPTY_FAVORITE_AGENTS,
     isOwner,
     user,
   } = useUserDetailContext();
@@ -58,7 +60,7 @@ const UserAgentList = memo<UserAgentListProps>(({ rows = 4, pageSize = 8 }) => {
     }
 
     return allAgents;
-  }, [agents, forkedAgents, statusFilter, searchQuery]);
+  }, [agents, favoriteAgents, forkedAgents, statusFilter, searchQuery]);
 
   const paginatedAgents = useMemo(() => {
     const startIndex = (currentPage - 1) * pageSize;

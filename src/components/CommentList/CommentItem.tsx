@@ -118,7 +118,7 @@ const CommentItem = memo<{ item: SkillCommentItem }>(({ item }) => {
     return (
       <Avatar avatar={author?.avatar || authorName} shape={'circle'} size={32} title={authorName} />
     );
-  }, [author?.avatar, author?.sourceType, author?.type, authorName]);
+  }, [author, authorName]);
 
   return (
     <Flexbox className={stylex.props(styles.card).className} gap={14}>

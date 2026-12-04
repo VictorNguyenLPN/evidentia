@@ -10,7 +10,7 @@ import {
   type TableColumn,
   Text,
 } from '@lobehub/ui';
-import { memo, type ReactNode, useMemo, useState } from 'react';
+import { memo, type ReactNode, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type DatasetPreset } from '@/routes/(main)/eval/config/datasetPresets';
@@ -150,6 +150,8 @@ const COL_WIDTHS: Record<MappingTarget, number> = {
 
 const WRAP_ROLES = new Set<MappingTarget>(['input', 'expected']);
 
+const getRoleDescColor = (role: MappingTarget) => ROLE_COLORS[role] || cssVar.colorTextTertiary;
+
 const MappingStep = memo<MappingStepProps>(
   ({ headers, mapping, onMappingChange, preview, delimiter, onDelimiterChange, totalCount }) => {
     const { t } = useTranslation('eval');
@@ -163,41 +165,46 @@ const MappingStep = memo<MappingStepProps>(
       [headers, mapping, hideSkipped],
     );
 
-    const roleDescColor = (role: MappingTarget) => ROLE_COLORS[role] || cssVar.colorTextTertiary;
+    const targetOptions = useMemo<{ label: ReactNode; value: MappingTarget }[]>(
+      () =>
+        [
+          { desc: 'inputDesc', label: 'input', value: 'input' },
+          { desc: 'expectedDesc', label: 'expected', value: 'expected' },
+          { desc: 'choicesDesc', label: 'choices', value: 'choices' },
+          { desc: 'categoryDesc', label: 'category', value: 'category' },
+          { desc: 'sortOrderDesc', label: 'sortOrder', value: 'sortOrder' },
+          { desc: 'metadataDesc', label: 'metadata', value: 'metadata' },
+          { desc: 'ignoreDesc', label: 'ignore', value: 'ignore' },
+        ].map(({ desc, label, value }) => ({
+          label: (
+            <Flexbox gap={2}>
+              <Text fontSize={12}>{t(`dataset.import.${label}` as any)}</Text>
+              <Text color={getRoleDescColor(value as MappingTarget)} fontSize={12}>
+                {t(`dataset.import.${desc}` as any)}
+              </Text>
+            </Flexbox>
+          ),
+          value: value as MappingTarget,
+        })),
+      [t],
+    );
 
-    const targetOptions: { label: ReactNode; value: MappingTarget }[] = [
-      { desc: 'inputDesc', label: 'input', value: 'input' },
-      { desc: 'expectedDesc', label: 'expected', value: 'expected' },
-      { desc: 'choicesDesc', label: 'choices', value: 'choices' },
-      { desc: 'categoryDesc', label: 'category', value: 'category' },
-      { desc: 'sortOrderDesc', label: 'sortOrder', value: 'sortOrder' },
-      { desc: 'metadataDesc', label: 'metadata', value: 'metadata' },
-      { desc: 'ignoreDesc', label: 'ignore', value: 'ignore' },
-    ].map(({ desc, label, value }) => ({
-      label: (
-        <Flexbox gap={2}>
-          <Text fontSize={12}>{t(`dataset.import.${label}` as any)}</Text>
-          <Text color={roleDescColor(value as MappingTarget)} fontSize={12}>
-            {t(`dataset.import.${desc}` as any)}
-          </Text>
-        </Flexbox>
-      ),
-      value: value as MappingTarget,
-    }));
+    const handleRoleChange = useCallback(
+      (h: string, val: MappingTarget) => {
+        const newMapping = { ...mapping };
 
-    const handleRoleChange = (h: string, val: MappingTarget) => {
-      const newMapping = { ...mapping };
-
-      // Ensure single assignment for input/expected/context/sortOrder
-      if (val !== 'metadata' && val !== 'ignore') {
-        for (const [k, v] of Object.entries(newMapping)) {
-          if (v === val) newMapping[k] = 'ignore';
+        // Ensure single assignment for input/expected/context/sortOrder
+        if (val !== 'metadata' && val !== 'ignore') {
+          for (const [k, v] of Object.entries(newMapping)) {
+            if (v === val) newMapping[k] = 'ignore';
+          }
         }
-      }
 
-      newMapping[h] = val;
-      onMappingChange(newMapping);
-    };
+        newMapping[h] = val;
+        onMappingChange(newMapping);
+      },
+      [mapping, onMappingChange],
+    );
 
     const columns = useMemo<TableColumn<Record<string, any>>[]>(
       () =>
@@ -243,7 +250,7 @@ const MappingStep = memo<MappingStepProps>(
             width: COL_WIDTHS[role],
           };
         }),
-      [visibleHeaders, mapping],
+      [visibleHeaders, mapping, targetOptions, handleRoleChange],
     );
 
     const scrollX = useMemo(

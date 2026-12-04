@@ -251,7 +251,7 @@ const TopicChatDrawer = memo<TopicChatDrawerProps>(({ defaultExpanded = false })
 
   const handleCopyOperationId = useCallback(() => {
     if (activity?.operationId) void copyToClipboard(activity.operationId);
-  }, [activity?.operationId]);
+  }, [activity]);
 
   const handleOpenAgentTopic = useCallback(() => {
     if (!agentId || !topicId) return;

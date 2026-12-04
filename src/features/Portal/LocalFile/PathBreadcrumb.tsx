@@ -188,10 +188,8 @@ interface PathBreadcrumbProps {
 const PathBreadcrumb = memo<PathBreadcrumbProps>(({ deviceId, path, rootPath }) => {
   const { data } = useProjectFiles(deviceId, rootPath);
   const segments = useMemo(() => toBreadcrumbSegments(path, rootPath), [path, rootPath]);
-  const byParent = useMemo(
-    () => (data?.entries ? groupChildrenByParent(data.entries) : undefined),
-    [data?.entries],
-  );
+  const entries = data?.entries;
+  const byParent = useMemo(() => (entries ? groupChildrenByParent(entries) : undefined), [entries]);
 
   return (
     <>

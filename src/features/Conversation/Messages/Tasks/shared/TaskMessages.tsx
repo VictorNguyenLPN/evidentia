@@ -30,12 +30,13 @@ const InstructionAccordion = memo<{ childrenCount: number; instruction: string }
 
     // Auto-collapse instruction when children count exceeds threshold
     const [expandedKeys, setExpandedKeys] = useState<string[]>(['instruction']);
+    const shouldAutoCollapse = childrenCount > 1;
 
     useEffect(() => {
-      if (childrenCount > 1) {
+      if (shouldAutoCollapse) {
         setExpandedKeys([]);
       }
-    }, [childrenCount > 1]);
+    }, [shouldAutoCollapse]);
 
     return (
       <Accordion

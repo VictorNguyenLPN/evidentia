@@ -235,16 +235,7 @@ const Header = memo<HeaderProps>(({ active = 'profile' }) => {
       console.error('Failed to export agent profile markdown:', error);
       toast.error(t('settingAgent.export.error', { ns: 'setting' }));
     }
-  }, [
-    config?.model,
-    config?.plugins,
-    config?.provider,
-    editor,
-    isHeterogeneous,
-    meta,
-    systemRole,
-    t,
-  ]);
+  }, [config, editor, isHeterogeneous, meta, systemRole, t]);
 
   const copyAgentIdItem = useCopyAgentIdMenuItem(activeAgentId);
   const importMenuItem = useBusinessAgentImportMenuItem(activeAgentId ?? undefined);
