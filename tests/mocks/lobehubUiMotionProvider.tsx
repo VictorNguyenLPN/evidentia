@@ -60,9 +60,11 @@ const motionStub = new Proxy(
   { get: (_target, prop) => (typeof prop === 'string' ? stubFor(prop) : undefined) },
 );
 
-export const MotionComponent = createContext<unknown>(motionStub);
+const MotionComponentContext = createContext<unknown>(motionStub);
+
+export { MotionComponentContext as MotionComponent };
 
 export const MotionProvider = ({ children, motion }: { children?: ReactNode; motion?: unknown }) =>
-  createElement(MotionComponent, { value: motion ?? motionStub }, children);
+  createElement(MotionComponentContext, { value: motion ?? motionStub }, children);
 
-export const useMotionComponent = () => use(MotionComponent) ?? motionStub;
+export const useMotionComponent = () => use(MotionComponentContext) ?? motionStub;

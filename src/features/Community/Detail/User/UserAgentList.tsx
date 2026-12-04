@@ -65,11 +65,6 @@ const UserAgentList = memo<UserAgentListProps>(({ rows = 4, pageSize = 8 }) => {
     return filteredAgents.slice(startIndex, startIndex + pageSize);
   }, [filteredAgents, currentPage, pageSize]);
 
-  // Reset to page 1 when filter or search changes
-  useMemo(() => {
-    setCurrentPage(1);
-  }, [statusFilter, searchQuery]);
-
   if (agents.length === 0 && forkedAgents.length === 0)
     return (
       <AssistantEmpty
@@ -102,9 +97,18 @@ const UserAgentList = memo<UserAgentListProps>(({ rows = 4, pageSize = 8 }) => {
               placeholder={t('user.searchPlaceholder')}
               styles={{ input: { height: 31, width: 320 } }}
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setCurrentPage(1);
+              }}
             />
-            <StatusFilter value={statusFilter} onChange={(value) => setStatusFilter(value)} />
+            <StatusFilter
+              value={statusFilter}
+              onChange={(value) => {
+                setStatusFilter(value);
+                setCurrentPage(1);
+              }}
+            />
           </Flexbox>
         )}
       </Flexbox>

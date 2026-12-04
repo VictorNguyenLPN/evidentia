@@ -1,7 +1,7 @@
 import type { RecentItem } from '@lobechat/types';
 import { ActionIcon, cssVar, DropdownMenu, Flexbox, Icon } from '@lobehub/ui';
 import { FileTextIcon, HashIcon, MoreHorizontalIcon } from 'lucide-react';
-import { memo, useCallback } from 'react';
+import { createElement, memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getPlatformIcon } from '@/features/AgentChannel/constants';
@@ -70,7 +70,10 @@ const RecentListItem = memo<RecentItem>((item) => {
           if (type === 'topic' && metadata?.bot?.platform) {
             const ProviderIcon = getPlatformIcon(metadata.bot.platform);
             if (ProviderIcon) {
-              return <ProviderIcon color={cssVar.colorTextDescription} size={ICON_SIZE} />;
+              return createElement(ProviderIcon, {
+                color: cssVar.colorTextDescription,
+                size: ICON_SIZE,
+              });
             }
           }
           return (

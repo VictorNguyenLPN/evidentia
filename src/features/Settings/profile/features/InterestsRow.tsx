@@ -24,13 +24,13 @@ const InterestsRow = () => {
   const normalizedInterests = useMemo(() => normalizeInterestsForStorage(interests), [interests]);
 
   const saveInterests = useCallback(
-    async (updated: string[]) => {
+    async function runSaveInterests(updated: string[]) {
       try {
         await updateInterests(updated);
       } catch (error) {
         console.error('Failed to update interests:', error);
         saveToast(error, {
-          retry: () => void saveInterests(updated),
+          retry: () => void runSaveInterests(updated),
           title: t('profile.saveError'),
         });
       }

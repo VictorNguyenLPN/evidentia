@@ -42,12 +42,12 @@ const credsApiWith = (rows: UserCredSummary[]) =>
     client: { delete: { mutate: vi.fn() } },
     query: {
       list: {
-        useQuery: () => ({
+        useQuery: vi.fn(() => ({
           data: { data: rows },
           error: null,
           isLoading: false,
           refetch: vi.fn(),
-        }),
+        })),
       },
     },
     setVisibility: vi.fn(),

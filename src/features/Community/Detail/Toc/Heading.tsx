@@ -6,25 +6,27 @@ import * as stylex from '@stylexjs/stylex';
 import { kebabCase } from 'es-toolkit/compat';
 import { Heading2, Heading3, Heading4, Heading5 } from 'lucide-react';
 import { type ComponentProps, type FC, type ReactNode } from 'react';
-import { Children, isValidElement, useEffect, useMemo } from 'react';
+import { isValidElement, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { sx } from '@/styles/sx';
 
 import { useToc } from './useToc';
 
-const extractTextChildren = (children: ReactNode) => {
-  let text = '';
+const extractTextChildren = (children: ReactNode): string => {
+  if (typeof children === 'string' || typeof children === 'number') {
+    return String(children);
+  }
 
-  Children.forEach(children, (child) => {
-    if (typeof child === 'string' || typeof child === 'number') {
-      text += child;
-    } else if (isValidElement(child) && (child as any).props.children) {
-      text += extractTextChildren((child as any).props.children);
-    }
-  });
+  if (Array.isArray(children)) {
+    return children.map((child) => extractTextChildren(child)).join('');
+  }
 
-  return text;
+  if (isValidElement<{ children?: ReactNode }>(children) && children.props.children) {
+    return extractTextChildren(children.props.children);
+  }
+
+  return '';
 };
 
 const HeadingIcon: any = {

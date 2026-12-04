@@ -1,7 +1,7 @@
 'use client';
 
 import { createStaticStyles } from '@lobehub/ui';
-import { memo } from 'react';
+import { createElement, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
@@ -63,7 +63,7 @@ const ComingSoonDetail = memo<ComingSoonDetailProps>(({ platformDef }) => {
   return (
     <main className={styles.main}>
       <div className={styles.placeholder}>
-        {ColorIcon && <ColorIcon size={64} />}
+        {ColorIcon && createElement(ColorIcon, { size: 64 })}
         <div className={styles.title}>
           {t('channel.comingSoonTitle', { name: platformDef.name })}
         </div>

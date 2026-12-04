@@ -52,7 +52,7 @@ const StatsSetting = memo<StatsSettingProps>(
     dayjs.locale(i18n.language);
 
     const [groupBy, setGroupBy] = useState<GroupBy>(GroupBy.Model);
-    const [dateRange, setDateRange] = useState<dayjs.Dayjs>(dayjs(new Date()));
+    const [dateRange, setDateRange] = useState<dayjs.Dayjs>(() => dayjs());
     const [dateStrings, setDateStrings] = useState<string>();
 
     // Keyed by month: each picked month keeps its own local copy.

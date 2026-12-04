@@ -207,8 +207,8 @@ const WorkGallery = memo<WorkGalleryProps>(({ galleryKey }) => {
     () => (activeAgentId ? items.filter((item) => item.originAgentId === activeAgentId) : items),
     [activeAgentId, items],
   );
+  const [today] = useState(() => new Date());
   const groups = useMemo(() => {
-    const today = new Date();
     const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
     const dateKey = (date: Date) =>
@@ -242,7 +242,7 @@ const WorkGallery = memo<WorkGalleryProps>(({ galleryKey }) => {
         group.items.reduce((total, item) => total + (item.totalCost || 0), 0),
       ),
     }));
-  }, [filteredItems, i18n.language, t]);
+  }, [filteredItems, i18n.language, t, today]);
 
   const handleOpen = useOpenWork();
 

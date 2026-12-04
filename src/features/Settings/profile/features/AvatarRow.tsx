@@ -47,7 +47,7 @@ const AvatarRow = () => {
   const [uploading, setUploading] = useState(false);
 
   const saveAvatar = useCallback(
-    async (avatar: string) => {
+    async function runSaveAvatar(avatar: string) {
       try {
         setUploading(true);
         const img = new Image();
@@ -63,7 +63,7 @@ const AvatarRow = () => {
       } catch (error) {
         console.error('Failed to upload avatar:', error);
         saveToast(error, {
-          retry: () => void saveAvatar(avatar),
+          retry: () => void runSaveAvatar(avatar),
           title: t('profile.avatarUploadError'),
         });
       } finally {

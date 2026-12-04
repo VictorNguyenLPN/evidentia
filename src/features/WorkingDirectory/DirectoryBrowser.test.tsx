@@ -8,7 +8,7 @@ const sourceWith = (listing: Partial<DirectoryListing>): DirectorySource => ({
   createFolder: vi.fn(),
   editablePath: false,
   rootLabel: 'Drive',
-  useListing: () => ({
+  useListing: vi.fn(() => ({
     directory: { parentPath: null, path: '' },
     entries: [{ name: 'held', path: 'held' }],
     hasMore: false,
@@ -19,7 +19,7 @@ const sourceWith = (listing: Partial<DirectoryListing>): DirectorySource => ({
     refresh: vi.fn(),
     retry: vi.fn(),
     ...listing,
-  }),
+  })),
 });
 
 const renderBrowser = (source: DirectorySource) =>

@@ -22,7 +22,16 @@ import dayjs from 'dayjs';
 import isEqual from 'fast-deep-equal';
 import { MessageSquareDashed, TargetIcon } from 'lucide-react';
 import type { CSSProperties, DragEvent, KeyboardEvent, MouseEvent, RefObject } from 'react';
-import { memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  createElement,
+  memo,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
@@ -574,7 +583,10 @@ const TopicItemRow = memo<TopicItemRowProps>(
       if (metadata?.bot?.platform) {
         const ProviderIcon = getPlatformIcon(metadata.bot!.platform);
         if (ProviderIcon) {
-          return <ProviderIcon color={cssVar.colorTextDescription} size={16} />;
+          return createElement(ProviderIcon, {
+            color: cssVar.colorTextDescription,
+            size: 16,
+          });
         }
       }
       return null;

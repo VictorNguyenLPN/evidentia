@@ -14,7 +14,7 @@ import {
   Text,
 } from '@lobehub/ui';
 import { FolderIcon, MoreHorizontal, Pin } from 'lucide-react';
-import { Fragment, memo, type MouseEvent, useCallback } from 'react';
+import { createElement, Fragment, memo, type MouseEvent, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getPlatformIcon } from '@/features/AgentChannel/constants';
@@ -210,13 +210,12 @@ const Row = memo<RowProps>(({ topic, agentId }) => {
           {topic.favorite && (
             <Icon icon={Pin} size={12} style={{ color: cssVar.colorTextTertiary, flexShrink: 0 }} />
           )}
-          {BotPlatformIcon && (
-            <BotPlatformIcon
-              color={cssVar.colorTextDescription}
-              size={13}
-              style={{ flexShrink: 0 }}
-            />
-          )}
+          {BotPlatformIcon &&
+            createElement(BotPlatformIcon, {
+              color: cssVar.colorTextDescription,
+              size: 13,
+              style: { flexShrink: 0 },
+            })}
           <Text className={styles.title} fontSize={13} weight={500}>
             {topic.title || t('defaultTitle')}
           </Text>

@@ -121,10 +121,10 @@ const renderFooter = async ({
     Billboard: () => null,
   }));
   vi.doMock('@/features/Billboard/MenuItems', () => ({
-    useBillboardMenuItems: () => billboardItems,
+    useBillboardMenuItems: vi.fn(() => billboardItems),
   }));
   vi.doMock('@/features/NavPanel', () => ({
-    useActiveNavKey: () => (homeSidebar ? 'home' : 'discover'),
+    useActiveNavKey: vi.fn(() => (homeSidebar ? 'home' : 'discover')),
   }));
   vi.doMock('@/features/User/UserPanel/ThemeButton', () => ({
     ThemeButton: () => null,

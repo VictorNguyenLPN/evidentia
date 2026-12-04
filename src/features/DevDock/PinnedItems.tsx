@@ -1,7 +1,14 @@
 'use client';
 
 import { type DropdownItem, DropdownMenu, Switch } from '@lobehub/ui';
-import { Component, memo, type PropsWithChildren, Suspense, useSyncExternalStore } from 'react';
+import {
+  Component,
+  createElement,
+  memo,
+  type PropsWithChildren,
+  Suspense,
+  useSyncExternalStore,
+} from 'react';
 
 import {
   type DevDockActionItem,
@@ -28,9 +35,7 @@ export const WidgetSlot = memo<{ item: DevDockLoadableItem }>(({ item }) => {
   const Widget = getItemComponent(item);
   return (
     <WidgetBoundary>
-      <Suspense fallback={null}>
-        <Widget />
-      </Suspense>
+      <Suspense fallback={null}>{createElement(Widget)}</Suspense>
     </WidgetBoundary>
   );
 });

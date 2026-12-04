@@ -214,8 +214,9 @@ const AccountRow = ({ account, active, onOpen }: AccountRowProps) => {
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
+  const [now] = useState(() => Date.now());
 
-  const view = deriveAccountView(account, readings, Date.now());
+  const view = deriveAccountView(account, readings, now);
   const meta = PROVIDER_META[account.provider];
   const name = accountDisplayName(account);
   const plan = displayPlanTier(account);

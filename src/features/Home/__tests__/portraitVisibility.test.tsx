@@ -86,7 +86,7 @@ const renderHome = async ({
     useHomePromoLine: vi.fn(() => promo),
   }));
   vi.doMock('@/features/HomeInbox', homeInbox);
-  vi.doMock('@/libs/swr/useCacheScope', () => ({ useCacheScope: () => CACHE_SCOPE }));
+  vi.doMock('@/libs/swr/useCacheScope', () => ({ useCacheScope: vi.fn(() => CACHE_SCOPE) }));
   function selectFromChatStore(selector: (state: unknown) => unknown) {
     return selector({ portalViewType });
   }

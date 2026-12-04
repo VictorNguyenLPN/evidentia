@@ -26,7 +26,7 @@ import {
   Volleyball,
   Zap,
 } from 'lucide-react';
-import { memo, useCallback, useMemo } from 'react';
+import { createElement, memo, useCallback, useMemo } from 'react';
 
 import { benchmarkHomePath } from '@/features/LobeBench/experimentNavigation';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -118,7 +118,7 @@ const BenchmarkHead = memo<{ id: string }>(({ id }) => {
       onClick={handleClick}
     >
       <Center style={{ minWidth: 32 }} width={32}>
-        <Icon size={18} />
+        {createElement(Icon, { size: 18 })}
       </Center>
       {!name ? (
         <Skeleton.Text width={80} />

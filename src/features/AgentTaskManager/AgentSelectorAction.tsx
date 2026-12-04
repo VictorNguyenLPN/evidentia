@@ -69,6 +69,8 @@ const AgentSelectorAction = memo<AgentSelectorActionProps>(({ onAgentChange }) =
 
   useFetchAgentList();
 
+  const [mountedAt] = useState(() => new Date());
+
   // Workspace bucket: pinned + grouped + ungrouped. In personal mode this is the entire
   // list (private buckets are empty). The builtin task agent is shared content, so it
   // is injected at the top of this bucket when missing — keeping the prior behavior.
@@ -87,14 +89,14 @@ const AgentSelectorAction = memo<AgentSelectorActionProps>(({ onAgentChange }) =
           pinned: false,
           title: t('taskManager.agent', { ns: 'topic' }),
           type: 'agent' as const,
-          updatedAt: new Date(),
+          updatedAt: mountedAt,
         },
         ...merged,
       ];
     }
 
     return merged;
-  }, [pinnedAgents, agentGroups, ungroupedAgents, taskAgentId, taskAgentData, t]);
+  }, [pinnedAgents, agentGroups, ungroupedAgents, taskAgentId, taskAgentData, t, mountedAt]);
 
   const privateAgents = useMemo<SidebarAgentItem[]>(() => {
     const groupedItems = privateAgentGroups.flatMap((group) => group.items);

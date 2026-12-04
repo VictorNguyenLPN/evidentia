@@ -2,6 +2,7 @@
  * @vitest-environment happy-dom
  */
 import { act, render } from '@testing-library/react';
+import { useEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DragUploadProvider, useDragUploadContext } from './DragUploadProvider';
@@ -10,8 +11,10 @@ const state = { dragging: false, kind: 'none' as string };
 
 const Probe = () => {
   const { isDraggingGlobally, dragContentKind } = useDragUploadContext();
-  state.dragging = isDraggingGlobally;
-  state.kind = dragContentKind;
+  useEffect(() => {
+    state.dragging = isDraggingGlobally;
+    state.kind = dragContentKind;
+  }, [isDraggingGlobally, dragContentKind]);
   return null;
 };
 

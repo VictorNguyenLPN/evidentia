@@ -4,7 +4,7 @@ import { AGENT_CHAT_TOPIC_URL } from '@lobechat/const';
 import { formatPrice, formatTokenNumber } from '@lobechat/utils/format';
 import { Block, Checkbox, createStaticStyles, cssVar, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
 import { CircleDollarSign, FolderIcon, GitBranchIcon, MessageSquare, Pin, Zap } from 'lucide-react';
-import { memo, type MouseEvent, useCallback } from 'react';
+import { createElement, memo, type MouseEvent, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getPlatformIcon } from '@/features/AgentChannel/constants';
@@ -170,13 +170,12 @@ const TopicCard = memo<TopicCardProps>(({ topic, agentId }) => {
         {topic.favorite && (
           <Icon icon={Pin} size={13} style={{ color: cssVar.colorTextTertiary, flexShrink: 0 }} />
         )}
-        {BotPlatformIcon && (
-          <BotPlatformIcon
-            color={cssVar.colorTextDescription}
-            size={14}
-            style={{ flexShrink: 0 }}
-          />
-        )}
+        {BotPlatformIcon &&
+          createElement(BotPlatformIcon, {
+            color: cssVar.colorTextDescription,
+            size: 14,
+            style: { flexShrink: 0 },
+          })}
         <Text className={styles.title} fontSize={14} weight={600}>
           {topic.title || t('defaultTitle')}
         </Text>

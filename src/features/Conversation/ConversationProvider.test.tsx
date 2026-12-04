@@ -3,7 +3,7 @@
  */
 import type { ConversationContext, UIChatMessage } from '@lobechat/types';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -280,14 +280,24 @@ describe('ConversationProvider', () => {
 
   it('resets conversation-ephemeral state in place while preserving infra fields', () => {
     let api: ReturnType<typeof useConversationStoreApi> | undefined;
-    const ApiCapture = () => {
-      api = useConversationStoreApi();
+    const handleCapture = (value: ReturnType<typeof useConversationStoreApi>) => {
+      api = value;
+    };
+    const ApiCapture = ({
+      onCapture,
+    }: {
+      onCapture: (value: ReturnType<typeof useConversationStoreApi>) => void;
+    }) => {
+      const storeApi = useConversationStoreApi();
+      useEffect(() => {
+        onCapture(storeApi);
+      }, [onCapture, storeApi]);
       return null;
     };
 
     const { rerender } = render(
       <ConversationProvider context={oldContext}>
-        <ApiCapture />
+        <ApiCapture onCapture={handleCapture} />
       </ConversationProvider>,
     );
 
@@ -330,7 +340,7 @@ describe('ConversationProvider', () => {
 
     rerender(
       <ConversationProvider context={nextContext}>
-        <ApiCapture />
+        <ApiCapture onCapture={handleCapture} />
       </ConversationProvider>,
     );
 

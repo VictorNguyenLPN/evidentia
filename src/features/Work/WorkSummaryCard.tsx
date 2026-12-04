@@ -4,7 +4,7 @@ import type { WorkSummaryItem } from '@lobechat/types';
 import { formatUsageValue } from '@lobechat/utils';
 import { Center, createStaticStyles, cx, Flexbox, Icon as LobeIcon, Text } from '@lobehub/ui';
 import { CircleDollarSignIcon, CoinsIcon, GitBranchIcon } from 'lucide-react';
-import { memo } from 'react';
+import { createElement, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import WorkCardActions from '@/business/client/features/WorkCardActions';
@@ -370,7 +370,7 @@ const WorkSummaryCard = memo<WorkSummaryCardProps>(
       coverUrl ? (
         <img alt="" className={styles.cover} height={size} src={coverUrl} width={size} />
       ) : (
-        <Icon size={size} />
+        createElement(Icon, { size })
       );
     const identifierIcon = descriptor.getIdentifierIcon?.(item) ?? null;
     const branch = descriptor.getBranch?.(item) ?? null;
@@ -522,7 +522,7 @@ const WorkSummaryCard = memo<WorkSummaryCardProps>(
             {coverUrl ? (
               <img alt="" className={styles.coverFill} src={coverUrl} />
             ) : (
-              <Icon size={18} />
+              createElement(Icon, { size: 18 })
             )}
           </Flexbox>
         )}

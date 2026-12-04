@@ -3,7 +3,7 @@
 import { LOADING_FLAT } from '@lobechat/const';
 import type { ChatToolPayload, UIChatMessage } from '@lobechat/types';
 import { createStaticStyles, Text } from '@lobehub/ui';
-import { memo, useMemo } from 'react';
+import { memo, useMemo, useState } from 'react';
 
 import {
   type ConversationContext,
@@ -158,8 +158,9 @@ interface MessageListProps {
  * thread about the renders.
  */
 const MessageList = memo<MessageListProps>(({ apis, mode }) => {
-  // One stable timestamp per (apis, mode) render so message identity is steady.
-  const messages = useMemo(() => buildMessages(apis, mode, Date.now()), [apis, mode]);
+  // One stable timestamp per component instance so message identity is steady.
+  const [now] = useState(() => Date.now());
+  const messages = useMemo(() => buildMessages(apis, mode, now), [apis, mode, now]);
   const context = useMemo<ConversationContext>(
     () => ({ agentId: DEVTOOLS_AGENT_ID, topicId: 'devtools-aggregate' }),
     [],

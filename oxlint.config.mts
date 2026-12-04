@@ -798,8 +798,12 @@ export default defineConfig(
   // even when the OSS fallback doesn't call any hooks
   {
     files: [
+      'src/business/client/features/ResourceCategories.tsx',
+      'src/business/client/features/User/useBusinessMeCells.tsx',
       'src/business/client/features/User/useBusinessMenuItems.tsx',
+      'src/business/client/features/WorkingSidebarTabs.tsx',
       'src/business/client/hooks/useBusinessChatInputSendAreaPrefix.tsx',
+      'src/business/client/hooks/useBusinessInputCompletionErrorAlert.tsx',
       'src/business/client/hooks/useBusinessSignup.tsx',
       'src/business/client/hooks/useRenderBusinessBatchItem.tsx',
       'src/business/client/hooks/useRenderBusinessChatErrorMessageExtra.tsx',

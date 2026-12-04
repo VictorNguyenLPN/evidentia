@@ -491,8 +491,9 @@ Budget.displayName = 'GoalMetricBudget';
 
 const Duration = memo<{ goalId: string; graph: GoalGraphView }>(({ goalId, graph }) => {
   const { t } = useTranslation('chat');
+  const [now] = useState(() => new Date());
   const { completedAt, startedAt } = graph.goal;
-  const end = completedAt ?? new Date();
+  const end = completedAt ?? now;
   const works = graph.nodes.filter((view) => view.node.kind === 'task' && view.attempts.length > 0);
 
   return (
@@ -517,7 +518,7 @@ const Duration = memo<{ goalId: string; graph: GoalGraphView }>(({ goalId, graph
           {works.map((view) => {
             const first = view.attempts[0];
             const last = view.attempts.at(-1)!;
-            const spanEnd = last.endedAt ?? new Date();
+            const spanEnd = last.endedAt ?? now;
             return (
               <NodeRow
                 goalId={goalId}

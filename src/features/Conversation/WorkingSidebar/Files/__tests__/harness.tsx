@@ -3,7 +3,7 @@
 
 import { fireEvent, screen } from '@testing-library/react';
 import type { ComponentProps, ReactNode as ReactNodeType, Ref } from 'react';
-import { useImperativeHandle } from 'react';
+import { useImperativeHandle, useLayoutEffect } from 'react';
 import { afterEach, beforeEach, vi } from 'vitest';
 
 import { useGlobalStore } from '@/store/global';
@@ -139,7 +139,9 @@ const projectFilesMock = vi.hoisted(() => {
 
 vi.mock('@/features/ExplorerTree', () => {
   const MockExplorerTree = ({ ref, ...props }: { ref?: Ref<unknown>; [key: string]: unknown }) => {
-    explorerTreeProps.current = props;
+    useLayoutEffect(() => {
+      explorerTreeProps.current = props;
+    });
     useImperativeHandle(ref, () => ({
       focus: handleSpies.focus,
       getFocusedId: vi.fn(() => null),

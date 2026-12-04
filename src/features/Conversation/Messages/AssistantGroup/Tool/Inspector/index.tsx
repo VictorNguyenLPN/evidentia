@@ -8,7 +8,7 @@ import type { ToolIntervention } from '@lobechat/types';
 import { safeParseJSON, safeParsePartialJSON } from '@lobechat/utils';
 import { Flexbox } from '@lobehub/ui';
 import { MessageCircleQuestion } from 'lucide-react';
-import { memo } from 'react';
+import { createElement, memo } from 'react';
 
 import { SafeBoundary } from '@/components/ErrorBoundary';
 
@@ -138,17 +138,17 @@ const Inspectors = memo<InspectorProps>(
         />
         {CustomInspector ? (
           <SafeBoundary minHeight={22} resetKeys={[argsStr, result]}>
-            <CustomInspector
-              apiName={apiName}
-              args={args || {}}
-              identifier={identifier}
-              isArgumentsStreaming={isArgumentsStreaming}
-              isLoading={isTitleLoading}
-              partialArgs={partialJson}
-              pluginState={result?.state}
-              result={result}
-              toolCallId={toolCallId}
-            />
+            {createElement(CustomInspector, {
+              apiName,
+              args: args || {},
+              identifier,
+              isArgumentsStreaming,
+              isLoading: isTitleLoading,
+              partialArgs: partialJson,
+              pluginState: result?.state,
+              result,
+              toolCallId,
+            })}
           </SafeBoundary>
         ) : (
           <ToolTitle

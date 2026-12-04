@@ -61,11 +61,6 @@ const UserGroupList = memo<UserGroupListProps>(({ rows = 4, pageSize = 8 }) => {
     return filteredGroups.slice(startIndex, startIndex + pageSize);
   }, [filteredGroups, currentPage, pageSize]);
 
-  // Reset to page 1 when filter or search changes
-  useMemo(() => {
-    setCurrentPage(1);
-  }, [statusFilter, searchQuery]);
-
   if (agentGroups.length === 0 && forkedAgentGroups.length === 0) return null;
 
   const showPagination = filteredGroups.length > pageSize;
@@ -86,9 +81,18 @@ const UserGroupList = memo<UserGroupListProps>(({ rows = 4, pageSize = 8 }) => {
               placeholder={t('user.searchPlaceholder')}
               styles={{ input: { height: 31, width: 320 } }}
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setCurrentPage(1);
+              }}
             />
-            <StatusFilter value={statusFilter} onChange={(value) => setStatusFilter(value)} />
+            <StatusFilter
+              value={statusFilter}
+              onChange={(value) => {
+                setStatusFilter(value);
+                setCurrentPage(1);
+              }}
+            />
           </Flexbox>
         )}
       </Flexbox>

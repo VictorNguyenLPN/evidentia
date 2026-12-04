@@ -23,7 +23,7 @@ import { useTranslation } from 'react-i18next';
 import { Avatar } from '@/components/Avatar';
 import { ImperativeModal } from '@/components/ImperativeModal';
 import { SocialShare } from '@/features/SocialShare';
-import { useShare } from '@/hooks/useShare';
+import { buildShareLinks } from '@/hooks/useShare';
 import CardBanner from '@/routes/(main)/community/components/CardBanner';
 
 const styles = stylex.create({
@@ -74,7 +74,7 @@ const fallback = createStaticStyles(({ css }) => ({
 
 const ShareButton = memo<ShareButtonProps>(({ meta, ...rest }) => {
   // X and Weibo go through the four-channel SocialShare above; these are the extras.
-  const { reddit, telegram, whatsapp, mastodon } = useShare({
+  const { reddit, telegram, whatsapp, mastodon } = buildShareLinks({
     avatar: '',
     desc: '',
     hashtags: [],

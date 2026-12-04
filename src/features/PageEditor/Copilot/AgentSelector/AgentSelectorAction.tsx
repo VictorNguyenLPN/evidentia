@@ -50,6 +50,8 @@ const AgentSelectorAction = memo<AgentSelectorActionProps>(({ onAgentChange }) =
 
   useFetchAgentList();
 
+  const [mountedAt] = useState(() => new Date());
+
   const agentsWithBuiltin = useMemo(() => {
     // Page Copilot only supports selecting agent sessions, not group sessions.
     const availableAgents = agents.filter((agent) => agent.type === 'agent');
@@ -64,14 +66,14 @@ const AgentSelectorAction = memo<AgentSelectorActionProps>(({ onAgentChange }) =
           pinned: false,
           title: t('builtinCopilot'),
           type: 'agent' as const,
-          updatedAt: new Date(),
+          updatedAt: mountedAt,
         },
         ...availableAgents,
       ];
     }
 
     return availableAgents;
-  }, [agents, pageAgentId, pageAgentData, t]);
+  }, [agents, mountedAt, pageAgentId, pageAgentData, t]);
 
   const activeAgent = useMemo(
     () => agentsWithBuiltin.find((agent) => agent.id === agentId),

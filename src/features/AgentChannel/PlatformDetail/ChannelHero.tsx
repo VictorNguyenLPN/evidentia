@@ -4,7 +4,7 @@ import { Button, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { ExternalLink } from 'lucide-react';
-import { memo, type ReactNode, useMemo } from 'react';
+import { createElement, memo, type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { SerializedPlatformDefinition } from '@/server/services/bot/platforms/types';
@@ -69,7 +69,7 @@ export const ChannelHero = memo<ChannelHeroProps>(
     return (
       <Flexbox horizontal align={'center'} data-testid={'channel-hero'} gap={12} wrap={'wrap'}>
         <div {...stylex.props(styles.logo)}>
-          {ColorIcon && <ColorIcon size={28} />}
+          {ColorIcon && createElement(ColorIcon, { size: 28 })}
           <ChannelStatusDot status={status} />
         </div>
         <Flexbox flex={1} gap={2} style={{ minWidth: 200 }}>

@@ -35,7 +35,7 @@ import {
   Webhook,
   X,
 } from 'lucide-react';
-import { memo, type ReactNode, useCallback, useMemo } from 'react';
+import { createElement, memo, type ReactNode, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getPlatformIcon } from '@/features/AgentChannel/constants';
@@ -432,7 +432,7 @@ const Toolbar = memo<ToolbarProps>(({ projects, statusCounts, botChannelOptions 
   const botChannelChipIcon = useMemo(() => {
     if (botChannels.length !== 1) return <Icon icon={Bot} size={12} />;
     const PlatformIcon = getPlatformIcon(botChannels[0]);
-    return PlatformIcon ? <PlatformIcon size={12} /> : <Icon icon={Bot} size={12} />;
+    return PlatformIcon ? createElement(PlatformIcon, { size: 12 }) : <Icon icon={Bot} size={12} />;
   }, [botChannels]);
 
   const handleArchiveStale = useCallback(() => {

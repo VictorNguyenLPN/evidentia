@@ -2,7 +2,7 @@ import { getBuiltinRender } from '@lobechat/builtin-tools/renders';
 import { type ChatPluginPayload } from '@lobechat/types';
 import { safeParseJSON } from '@lobechat/utils';
 import { Flexbox } from '@lobehub/ui';
-import { memo } from 'react';
+import { createElement, memo } from 'react';
 
 interface CustomRenderProps {
   content: string;
@@ -26,15 +26,15 @@ const CustomRender = memo<CustomRenderProps>(
 
     return (
       <Flexbox gap={12} id={toolCallId} width={'100%'}>
-        <Render
-          apiName={plugin?.apiName}
-          args={safeParseJSON(plugin?.arguments)}
-          content={content}
-          identifier={plugin?.identifier}
-          messageId={messageId!}
-          pluginState={pluginState}
-          toolCallId={toolCallId}
-        />
+        {createElement(Render, {
+          apiName: plugin?.apiName,
+          args: safeParseJSON(plugin?.arguments),
+          content,
+          identifier: plugin?.identifier,
+          messageId: messageId!,
+          pluginState,
+          toolCallId,
+        })}
       </Flexbox>
     );
   },

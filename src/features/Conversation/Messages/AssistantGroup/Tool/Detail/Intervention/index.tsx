@@ -1,8 +1,12 @@
 import { getBuiltinIntervention } from '@lobechat/builtin-tools/interventions';
-import type { BuiltinRememberApproval } from '@lobechat/types';
+import type {
+  BuiltinIntervention,
+  BuiltinInterventionProps,
+  BuiltinRememberApproval,
+} from '@lobechat/types';
 import { safeParseJSON } from '@lobechat/utils';
 import { Flexbox } from '@lobehub/ui';
-import { memo, Suspense, useCallback, useMemo, useRef, useState } from 'react';
+import { createElement, memo, Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { useSingleton } from '@/hooks/useSingleton';
@@ -28,6 +32,13 @@ import { KeyValueEditor } from './KeyValueEditor';
 import { SecurityBlacklistWarning } from './SecurityBlacklistWarning';
 
 export type { ApprovalMode } from '@/store/user/slices/settings/selectors';
+
+interface BuiltinInterventionHostProps extends BuiltinInterventionProps {
+  render: BuiltinIntervention;
+}
+
+const BuiltinInterventionHost = ({ render, ...props }: BuiltinInterventionHostProps) =>
+  createElement(render, props);
 
 interface InterventionProps {
   actionsPortalTarget?: HTMLDivElement | null;
@@ -301,7 +312,7 @@ const Intervention = memo<InterventionProps>(
       if (isCustomInteraction) {
         return (
           <Flexbox gap={12}>
-            <BuiltinToolInterventionRender
+            <BuiltinInterventionHost
               actionsPortalTarget={actionsPortalTarget}
               apiName={apiName}
               args={parsedArgs}
@@ -310,6 +321,7 @@ const Intervention = memo<InterventionProps>(
               interactionMode="custom"
               messageId={id}
               registerBeforeApprove={registerBeforeApprove}
+              render={BuiltinToolInterventionRender}
               onArgsChange={handleArgsChange}
               onInteractionAction={handleInteractionAction}
             />
@@ -337,13 +349,14 @@ const Intervention = memo<InterventionProps>(
       return (
         <Flexbox data-pending-hotkey-scope gap={12}>
           <SecurityBlacklistWarning args={parsedArgs} />
-          <BuiltinToolInterventionRender
+          <BuiltinInterventionHost
             apiName={apiName}
             args={parsedArgs}
             identifier={identifier}
             messageId={id}
             registerBeforeApprove={registerBeforeApprove}
             registerRememberApproval={registerRememberApproval}
+            render={BuiltinToolInterventionRender}
             onApprovalBlockedChange={setApprovalBlocked}
             onArgsChange={handleArgsChange}
           />

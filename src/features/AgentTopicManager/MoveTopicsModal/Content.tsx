@@ -99,6 +99,8 @@ const MoveTopicsContent = memo<MoveTopicsContentProps>(({ onMoved, sourceAgentId
 
   useFetchAgentList();
 
+  const [mountedAt] = useState(() => new Date());
+
   const count = topicIds.length;
 
   // Private agents get their own section on top — appended to the end of a
@@ -116,7 +118,7 @@ const MoveTopicsContent = memo<MoveTopicsContentProps>(({ onMoved, sourceAgentId
               pinned: false,
               title: agentDisplayName(inboxMeta, t('inbox.title', { ns: 'chat' })),
               type: 'agent',
-              updatedAt: new Date(),
+              updatedAt: mountedAt,
             }
           : undefined,
         pinnedAgents,
@@ -131,6 +133,7 @@ const MoveTopicsContent = memo<MoveTopicsContentProps>(({ onMoved, sourceAgentId
       agentGroups,
       inboxAgentId,
       inboxMeta,
+      mountedAt,
       pinnedAgents,
       privateAgentGroups,
       privatePinnedAgents,

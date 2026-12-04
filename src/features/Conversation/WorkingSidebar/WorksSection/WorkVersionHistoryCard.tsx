@@ -3,7 +3,7 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronDownIcon, ChevronRightIcon } from 'lucide-react';
-import { memo, useState } from 'react';
+import { createElement, memo, useState } from 'react';
 
 import { TaskPriorityTag } from '@/features/AgentTasks/features/TaskPriorityTag';
 import { TaskStatusTag } from '@/features/AgentTasks/features/TaskStatusTag';
@@ -147,7 +147,7 @@ const WorkVersionHistoryCard = memo<{ work: WorkListItem }>(({ work }) => {
           </>
         ) : (
           <span {...stylex.props(styles.icon)}>
-            <TypeIcon size={density.iconSize} />
+            {createElement(TypeIcon, { size: density.iconSize })}
           </span>
         )}
         <Text className={stylex.props(styles.context).className} style={{ flexShrink: 0 }}>

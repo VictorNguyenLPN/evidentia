@@ -69,18 +69,13 @@ const SkillEditForm = memo<SkillEditFormProps>(({ name, disabled, form, initialV
   }, [initialValues.content]);
 
   useEffect(() => {
-    if (!editor) return;
-    try {
-      setTimeout(() => {
-        if (initialValues.content) {
-          editor.setDocument('markdown', initialValues.content);
-        }
-      }, 100);
-    } catch {
-      setTimeout(() => {
-        editor.setDocument('markdown', initialValues.content);
-      }, 100);
-    }
+    if (!editor || !initialValues.content) return;
+
+    const timer = setTimeout(() => {
+      editor.setDocument('markdown', initialValues.content);
+    }, 100);
+
+    return () => clearTimeout(timer);
   }, [editor, initialValues.content]);
 
   const handleContentChange = useCallback(

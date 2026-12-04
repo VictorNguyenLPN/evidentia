@@ -4,7 +4,7 @@ import type { WorkSummaryItem } from '@lobechat/types';
 import { Github } from '@lobehub/icons';
 import { Center, createStaticStyles, cssVar, Flexbox, Tag, Text } from '@lobehub/ui';
 import { CheckCircle2Icon, GitPullRequestIcon } from 'lucide-react';
-import { memo } from 'react';
+import { createElement, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getCollectionCoverUrl, getWorkTypeDescriptor } from '@/features/Work/descriptors';
@@ -203,9 +203,7 @@ const WorkPreview = memo<WorkPreviewProps>(({ item, title }) => {
     return (
       <div className={styles.cover}>
         <img alt={title} className={styles.collectionImage} src={collectionCover} />
-        <div className={styles.coverBadge}>
-          <DescriptorIcon size={17} />
-        </div>
+        <div className={styles.coverBadge}>{createElement(DescriptorIcon, { size: 17 })}</div>
       </div>
     );
 
@@ -235,7 +233,7 @@ const WorkPreview = memo<WorkPreviewProps>(({ item, title }) => {
               {item.resourceType === 'github_pull_request' &&
                 (stateLabelKey ? (
                   <Center title={tTopic(stateLabelKey)}>
-                    <DescriptorIcon size={11} />
+                    {createElement(DescriptorIcon, { size: 11 })}
                   </Center>
                 ) : (
                   <GitPullRequestIcon color={cssVar.colorTextTertiary} size={11} />
@@ -255,7 +253,7 @@ const WorkPreview = memo<WorkPreviewProps>(({ item, title }) => {
         ) : isLinear ? (
           <LinearIcon size={18} />
         ) : (
-          <DescriptorIcon size={17} />
+          createElement(DescriptorIcon, { size: 17 })
         )}
       </div>
       {!isLinear && !isGithub && status && (

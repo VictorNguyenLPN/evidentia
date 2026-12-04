@@ -38,20 +38,17 @@ export const ErrorState = memo<ErrorStateProps>(
     const taskError = generation.task.error;
     const retryAt = typeof taskError?.body === 'object' ? taskError.body?.retryAt : undefined;
     const retryTime = retryAt ? Date.parse(retryAt) : NaN;
-    const [retryClock, setRetryClock] = useState(0);
-    const cooldownExpired = retryTime <= Date.now();
+    const [now, setNow] = useState(() => Date.now());
+    const cooldownExpired = retryTime <= now;
 
     useEffect(() => {
       const remaining = retryTime - Date.now();
       if (!Number.isFinite(remaining) || remaining <= 0) return;
 
       /** Recheck after background-tab suspension and avoid overflowing long timers. */
-      const timer = setTimeout(
-        () => setRetryClock((clock) => clock + 1),
-        Math.min(remaining, 60_000),
-      );
+      const timer = setTimeout(() => setNow(Date.now()), Math.min(remaining, 60_000));
       return () => clearTimeout(timer);
-    }, [retryTime, retryClock]);
+    }, [retryTime, now]);
 
     const errorMessage = useMemo(() => {
       if (!generation.task.error) return '';

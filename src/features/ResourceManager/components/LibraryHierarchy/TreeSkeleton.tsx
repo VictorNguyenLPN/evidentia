@@ -18,11 +18,14 @@ const styles = createStaticStyles(({ css }) => ({
   `,
 }));
 
+const SKELETON_WIDTHS = ['52%', '68%', '45%', '62%', '56%', '48%'] as const;
+
 interface TreeSkeletonItemProps {
   opacity?: number;
+  width: string;
 }
 
-const TreeSkeletonItem = memo<TreeSkeletonItemProps>(({ opacity = 1 }) => {
+const TreeSkeletonItem = memo<TreeSkeletonItemProps>(({ opacity = 1, width }) => {
   return (
     <Flexbox horizontal className={styles.container} style={{ opacity }}>
       <Skeleton
@@ -32,7 +35,7 @@ const TreeSkeletonItem = memo<TreeSkeletonItemProps>(({ opacity = 1 }) => {
           width: 16,
         }}
       />
-      <Skeleton height={16} width={`${Math.floor(Math.random() * 30 + 40)}%`} />
+      <Skeleton height={16} width={width} />
     </Flexbox>
   );
 });
@@ -51,7 +54,11 @@ const TreeSkeleton = ({ count = 6 }: TreeSkeletonProps) => {
   return (
     <Flexbox gap={2}>
       {Array.from({ length: count }).map((_, i) => (
-        <TreeSkeletonItem key={i} opacity={getOpacity(i)} />
+        <TreeSkeletonItem
+          key={i}
+          opacity={getOpacity(i)}
+          width={SKELETON_WIDTHS[i % SKELETON_WIDTHS.length]}
+        />
       ))}
     </Flexbox>
   );
