@@ -5,11 +5,11 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { lobehubPipelines } from './pipelines';
+import { evidentiaPipelines } from './pipelines';
 import { runSizeGate } from './sizeGate';
 
 runSizeGate({
-  repos: [{ dir: '', pipelines: lobehubPipelines }],
+  repos: [{ dir: '', pipelines: evidentiaPipelines }],
   rootDir: path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..'),
 }).catch((error) => {
   console.error(`✗ size gate crashed: ${error?.stack ?? error}`);

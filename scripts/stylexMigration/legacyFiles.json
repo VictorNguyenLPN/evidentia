@@ -1,11 +1,4 @@
 [
-  ".agents/skills/lobe-design/tests/fixtures/bad-composite.tsx",
-  ".agents/skills/lobe-design/tests/fixtures/bad-focus.tsx",
-  ".agents/skills/lobe-design/tests/fixtures/bad-visual.tsx",
-  ".agents/skills/lobe-design/tests/fixtures/good-composite.tsx",
-  ".agents/skills/lobe-design/tests/fixtures/good-outline.tsx",
-  ".agents/skills/lobe-design/tests/fixtures/good-visual.tsx",
-  ".agents/skills/lobe-design/tests/fixtures/good.tsx",
   "packages/alint/fixtures/ui-content-width/bad-full-width-settings.tsx",
   "packages/alint/fixtures/ui-no-decorative-chrome/bad-boxed-section.tsx",
   "packages/alint/fixtures/ui-restrained-color/bad-colored-type-and-link.tsx",

@@ -56,7 +56,7 @@ const realpathOrSelf = (abs: string): string => {
  * Resolve CLI file args to root-relative paths; exits on paths outside the repo.
  *
  * Paths are routed by where they really live: a host path that links into a
- * mounted sub-repo (Cloud's `.agents/skills/<name>` -> `lobehub/.agents/skills/<name>`)
+ * mounted repository through a relative skill-directory symlink
  * becomes the sub-repo path, so it gets that repo's pipeline and ignore files
  * instead of the host's fixers rewriting vendored sub-repo files. A link that
  * leaves the repo keeps its written path.

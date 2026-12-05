@@ -9,7 +9,7 @@ import { alintScopeArgs, keepSelectedFiles, parseAlintJson } from './alint';
 import { diffStat, renderDiffsForStdout } from './autofix';
 import { parseRenames } from './base';
 import { checkFileSizes, countLines } from './fileSize';
-import { lobehubPipelines } from './pipelines';
+import { evidentiaPipelines } from './pipelines';
 import {
   findVitestConfigDir,
   isTestFile,
@@ -25,7 +25,7 @@ import { compactVitestOutput } from './vitest';
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 
 describe('resolveMount', () => {
-  const root: RepoMount = { dir: '', pipelines: lobehubPipelines };
+  const root: RepoMount = { dir: '', pipelines: evidentiaPipelines };
   const sub: RepoMount = { dir: 'vendor/sub', pipelines: [] };
   const repos = [root, sub];
 
@@ -50,41 +50,42 @@ describe('resolveMount', () => {
 
 describe('pipelineFor', () => {
   it('maps ts/tsx to the oxlint+prettier pipeline and css to stylelint+prettier', () => {
-    const pipeline = pipelineFor(lobehubPipelines, 'src/auth.ts');
+    const pipeline = pipelineFor(evidentiaPipelines, 'src/auth.ts');
     expect(pipeline?.tools.map(([tool]) => tool)).toEqual(['oxlint', 'prettier']);
-    expect(pipelineFor(lobehubPipelines, 'src/a.module.css')?.tools.map(([tool]) => tool)).toEqual([
-      'stylelint',
-      'prettier',
-    ]);
+    expect(
+      pipelineFor(evidentiaPipelines, 'src/a.module.css')?.tools.map(([tool]) => tool),
+    ).toEqual(['stylelint', 'prettier']);
   });
 
   it('maps md to remark+prettier and json to prettier only', () => {
-    expect(pipelineFor(lobehubPipelines, 'AGENTS.md')?.tools.map(([tool]) => tool)).toEqual([
+    expect(pipelineFor(evidentiaPipelines, 'AGENTS.md')?.tools.map(([tool]) => tool)).toEqual([
       'remark',
       'prettier',
     ]);
-    expect(pipelineFor(lobehubPipelines, 'package.json')?.tools.map(([tool]) => tool)).toEqual([
+    expect(pipelineFor(evidentiaPipelines, 'package.json')?.tools.map(([tool]) => tool)).toEqual([
       'prettier',
     ]);
   });
 
   it('keeps oxlint from failing when every passed file is ignored', () => {
-    // Vendored skills such as `.agents/skills/lobe-design/scripts/*.mjs` are
-    // ignored by oxlint; without this flag it exits 1 with "No files found".
+    // Generated files can be ignored by oxlint; without this flag an entirely
+    // ignored selection exits 1 with "No files found".
     for (const file of ['a.mjs', 'a.js', 'a.ts']) {
-      const oxlint = pipelineFor(lobehubPipelines, file)?.tools.find(([tool]) => tool === 'oxlint');
+      const oxlint = pipelineFor(evidentiaPipelines, file)?.tools.find(
+        ([tool]) => tool === 'oxlint',
+      );
       expect(oxlint).toContain('--no-error-on-unmatched-pattern');
     }
   });
 
   it('returns null for extensions with no pipeline', () => {
-    expect(pipelineFor(lobehubPipelines, '.github/workflows/ci.yml')).toBeNull();
-    expect(pipelineFor(lobehubPipelines, 'image.png')).toBeNull();
+    expect(pipelineFor(evidentiaPipelines, '.github/workflows/ci.yml')).toBeNull();
+    expect(pipelineFor(evidentiaPipelines, 'image.png')).toBeNull();
     expect(pipelineFor([], 'a.ts')).toBeNull();
   });
 });
 
-describe('lobehubPipelines drift', () => {
+describe('evidentiaPipelines drift', () => {
   /**
    * Guards the handwritten mirror in pipelines.ts against drifting from the
    * real lint-staged config in package.json. Compares tool-name sequences
@@ -108,7 +109,7 @@ describe('lobehubPipelines drift', () => {
       const expected = commands.map((command) => command.split(' ')[0]);
       for (const ext of globExts(glob)) {
         expect(
-          pipelineFor(lobehubPipelines, `sample${ext}`)?.tools.map(([tool]) => tool),
+          pipelineFor(evidentiaPipelines, `sample${ext}`)?.tools.map(([tool]) => tool),
           `lint-staged "${glob}" (${ext})`,
         ).toEqual(expected);
       }

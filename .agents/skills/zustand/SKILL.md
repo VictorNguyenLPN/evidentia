@@ -1,49 +1,25 @@
 ---
 name: zustand
-description: 'Use for Zustand stores: state shapes and type sources, state-only stores with xActions classes, replica-backed list/detail data (local-replica), selectors, optimistic writes, and legacy slice/internal_* action composition.'
+description: Change Evidentia Zustand stores, action classes, selectors, replica views and optimistic state.
 ---
 
-# LobeHub Zustand State Management
+# Evidentia Zustand state
 
-## State Shapes and Types
+Inspect the owning store and its callers before changing its public API. Keep shared store types in `@lobechat/types`; avoid importing database types into client state.
 
-- Import shared store types from `@lobechat/types`, not `@lobechat/database`.
-- Keep lightweight list-item types separate from full detail types; list types must not extend heavy detail types.
-- Key cached details by id (`xxxDetailMap: Record<string, Detail>`); never hold a single `currentDetail` object.
-- Read through `xxxSelectors` aggregates (`selectors.ts`), not ad-hoc lambdas repeated across components.
-- Before choosing list/detail shapes or type sources, read [Data structures](references/data-structures.md).
+## Current layout
 
-## State-Only Stores (default for new and migrated stores)
+- `initialState.ts`: state values and defaults.
+- `store.ts`: state-only store; no action methods in its state.
+- `privateAction.ts`: private replica slices, linked entities and shared write helpers when needed.
+- `action.ts`: public action class and exported action singleton.
+- `selectors.ts`: domain selectors; components subscribe narrowly.
+- `projection.ts`: replica resource definitions when the domain has server data.
 
-Actions stay out of the Zustand state. Reference: `src/store/page`.
+Reuse existing constructors/helpers rather than generating unused files. Components read through `useXStore(selector)` and invoke `xActions.method()` directly. Public actions call each other through `this`; do not add `internal_*` methods to state for new code. Preserve an existing legacy slice organization in a focused fix unless migrating it is part of the task.
 
-| File               | Owns                                                                                                                     |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
-| `store.ts`         | `useXStore = createWithEqualityFn<XState>()(devtools(() => initialState), shallow)`: state only, no methods              |
-| `privateAction.ts` | `XPrivateAction`: replica slices, entity links, and write helpers shared by public actions. Not exported from `index.ts` |
-| `action.ts`        | `XActionImpl` (the public API) and the singleton `xActions = new XActionImpl(setState, getState, new XPrivateAction(…))` |
+Key list/detail views by identity, including parent/scope where required. Do not replace an ID-keyed cache with one global current-detail object. Keep list row types lightweight. Label writes with the existing action namespace and register resets with the existing user-data reset registry.
 
-- Components read state with `useXStore(selector)` and call `xActions.foo()` directly. Never select an action out of the store.
-- Sync hooks live on the public class and are called as `xActions.useFetchX(params)`.
-- Public actions call each other through `this.foo()`. Private helpers are reached through `this.#private`. Do not add `internal_*` methods to the store to share logic between classes.
-- Label every write: `this.#set(partial, false, n('actionName'))` with `const n = setNamespace('x')`.
-- Put `reset()` on the public class and register `xActions` in `resetableActions` in `src/store/utils/userDataStores.ts`.
-- Tests drive `xActions` and assert on `useXStore.getState()`. To mock in component tests: `vi.mock('@/store/x', () => ({ xActions: { foo: vi.fn() }, useXStore: … }))`.
+Replica data uses `createReplicaSlice`, `createReplicaState` and the existing view lens. Its slice owns persistence, optimistic rollback and bookkeeping. Link list/detail replicas for the same entity when required; do not seed or replace views through ad hoc service callbacks. Read sync flags from the slice and data through selectors. See `data-fetching-architecture` for request and refresh behavior.
 
-## Replica-Backed Server Data
-
-Server lists and details the UI paints go through `@/libs/replica`, not a hand-written SWR `onSuccess` + reducer. The engine owns hydration from IndexedDB, head revalidation, paging, optimistic overlays with rollback, and scope (user + workspace) isolation. API reference: the [`local-replica` README](https://github.com/lobehub/local-replica#readme). The engine is maintained in [lobehub/local-replica](https://github.com/lobehub/local-replica): fix it there, publish, then bump the dependency here.
-
-1. Define the resource (`defineReplica` / `definePagedReplica`) in the store's `projection.ts`, converting server rows at the boundary.
-2. Add two state fields per replica: the view (`xxxMap: Record<key, TData>`) and its bookkeeping (`xxxReplica: createReplicaState()`).
-3. Bind it in the private class: `createReplicaSlice(resource, { get, set, stateKey: 'xxxReplica', view: recordLens('xxxMap'), … })`. When the same entity lives in several replicas (list row + detail), link them with `linkReplicaEntity([list, detail])`.
-4. Read: `slice.useSync(params)` returns only fetch flags (`isHydrated`, `isValidating`, `error`, `revalidate`). Data comes from selectors over `xxxMap`. "Entry is `undefined`" is the loading signal — do not add `xxxInit` flags or `loadingXxxIds`.
-5. Read with no view mounted (hover prefetch, refresh after a mutation): `await slice.fetch(params)` (`{ fresh: true }` after a write). Never call the service and `slice.replace(...)` by hand, because that skips the scope, removal, clear and superseded-request guards. Side effects of every response (not-found maps, seeding another store) go in the slice `effects` (`onApplied` / `onMissing` / `onPurge` / `onError`) with `isMissing`, not in one hook's `onSuccess`.
-6. Cold start without a skeleton: `useSync` hydrates only after the component mounts. For a list that must paint from the local copy, add a `preHydrate` action (`ensureScope` + `hydrate`) and call it from the route's `loader` through a lazy wrapper (`src/spa/router/pageListLoader.ts`, `agentChatTopicListLoader.ts`) bounded by `settleWithin(…, PRE_PAINT_HYDRATE_TIMEOUT)` from `@/libs/replica/prePaint`. `@/libs/replica` presets the cache scope, IndexedDB / localStorage storage (`AppIndexedDBStorage` / `AppLocalStorage` in `@/libs/replica/storage`) and the app's SWR driver; the package README stays app-agnostic.
-7. Write: `slice.optimistic(key, apply, serverCall)` or `entity.optimistic(id, fn | 'remove', serverCall)`. A failed call rolls back to the confirmed value, so deletes are optimistic too. Rows that exist only on the client (temp ids) are declared with `isClientOnly` and seeded with `update(key, fn, { persist: false })`.
-
-Outside test seeding, write a replica's view only through its slice. A plain `set` bypasses the engine's bookkeeping (persistence, rollback base, entity links).
-
-## Legacy Stores
-
-Stores that still flatten action classes into state (`flattenActions`, `create*Slice`, `internal_*`, `internal_dispatch*` + reducers, SWR `onSuccess` syncing) follow [Legacy slices](references/legacy-slices.md). Use that layout only when editing one of those stores; migrate to the layouts above when moving its data onto a replica.
+Test actions by invoking the public action API and asserting observable store state, including rejected writes, ID switches and scope/reset behavior when affected. Do not subscribe a component to an entire store or duplicate the same selector logic across call sites.

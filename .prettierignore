@@ -1,4 +1,4 @@
-# Prettierignore for LobeHub
+# Prettierignore for Evidentia
 ################################################################
 
 # general
@@ -74,13 +74,6 @@ packages/sdk/src/generated/
 
 # generated files (regenerate with `codex app-server generate-ts`)
 packages/heterogeneous-agents/src/codex/protocol/generated.ts
-
-# Generated from lobehub/acceptance releases; preserve the upstream bytes.
-.agents/skills/acceptance/**
-
-# Vendored from lobehub/lobe-design-skill via its install.sh --copy; keep upstream formatting and send local fixes upstream.
-.agents/skills/lobe-design/**
-.agents/skills/lobe-design-cli/**
 
 # generated from src/styles/densityScale.ts (regenerate with `pnpm gen:density`)
 src/styles/density.stylex.ts

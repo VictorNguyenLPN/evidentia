@@ -1,32 +1,22 @@
 ---
 name: acceptance
-description: Verify changed Evidentia behavior on the real local app or a selected deployment, inspect evidence, and report outcomes locally.
+description: Verify changed Evidentia behavior in the real local app and report inspected evidence and untested paths.
 ---
 
-# Evidentia Acceptance
+# Evidentia local acceptance
 
-This entry is maintained for Evidentia. The inherited LobeHub publication workflow is not a requirement for this fork. Read [the project adapter](../../acceptance/PROJECT.md) and [the process](../../acceptance/PROCESS.md) before running product verification.
+First decide whether a product run is needed. Documentation/instruction-only changes, tooling-only changes and pure refactors without behavior changes do not require one. Reuse valid evidence; a new PR or rebase alone does not invalidate it.
 
-## Decide whether to run
+For changed behavior, use this checkout's Evidentia preset or an explicitly selected deployment containing the change. Follow `AGENTS.md` for startup and use the printed local URL. Authenticate through the actual app with a designated test account. Check required services for the path being tested; a login redirect, disabled route or different backend is not a successful reproduction.
 
-- Skip a fresh product run for documentation/instruction-only changes, tooling-only changes or pure refactors without behavior changes. Keep applicable quality checks and explain the exemption.
-- Reuse existing observations and evidence when they cover the delivered behavior and relevant changes have not invalidated them. A new PR, rebase or report request alone does not require another run.
-- For uncovered behavior changes, verify only affected outcomes on code from this checkout. Use the configured Evidentia deployment only when it actually contains the change.
+## Verify only affected outcomes
 
-## Verify observable outcomes
+1. State the expected result and triggering action. Use a small checklist proportional to the task.
+2. Run the scenario with the available browser, API or CLI tools. UI changes need rendered inspection: inspect copy, tool cards, parent replies and recoverable error states where relevant. An API response or unit test is not a UI result.
+3. Capture before/after evidence for changed existing UI when useful and available. Record a missing baseline instead of inventing one. Inspect saved images/recordings before using them as proof.
+4. Record pass/fail/blocked, what was observed, and relevant evidence paths. Missing tools, auth or services are blocked checks, never passes.
+5. Stop only processes/browser sessions started by this run and report remaining limitations.
 
-- UI behavior needs browser inspection. For changed text, layout, errors, agent tool cards or parent replies, capture the affected rendered state; a unit test or direct API probe is insufficient. Use before/after evidence for an existing visible behavior when feasible; disclose a missing baseline.
-- API/CLI-only behavior may use direct requests and terminal output. Verify user/workspace isolation when the change touches scoped data, using designated test fixtures.
-- Set up the local preset and authenticate through the real app. Do not weaken authentication or point the run at LobeHub production to bypass a local setup issue.
-- Use available browser tools or a supported local runner. Missing tools, credentials, services or inaccessible flows are blocked checks, never passes. Do not require macOS, Electron or native mobile tools for Evidentia Web.
-- Keep the plan proportional to the change. Use the current agent for ordinary verification; delegate only when explicitly authorized by the task or applicable instructions.
+Keep reports and captures under ignored `.local/acceptance/<task>/`. Record checkout revision/dirty state, preset, target URL, expected/observed results and the evidence that supports them. Avoid secrets and unrelated user data.
 
-## Evidence and report
-
-Store local artifacts under ignored `.local/acceptance/<task>/`. For each outcome record the action, expected result, observation, pass/fail/blocked status and an evidence path. Identify the checkout revision, dirty state, preset and URL; keep secrets and unrelated user data out of captures. Inspect images and recordings before claiming they prove a result.
-
-Report what passed, failed or remained untested, with links to the report/evidence. Stop only processes and browser sessions created by this run. Tests, lint and type checks remain separate gates.
-
-No LobeHub account, `lh acceptance` ingest, upstream URL, paid model, approval ritual or independent reviewer is required merely to verify a local change. External publication requires the user's request and a verified destination.
-
-Inherited helper scripts and reference documents remain for specialized use; inspect a helper's target, environment and prerequisites before invoking it. They do not override this entry or the local project adapter.
+Local reporting is sufficient; no account, paid model, independent reviewer, hosted upload or formal plan-approval stage is required merely to verify an authorized local task. External messages or publication need explicit authorization. Tests/lint/type checks remain separate quality gates.

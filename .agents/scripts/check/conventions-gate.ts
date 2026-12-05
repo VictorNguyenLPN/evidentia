@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { checkConventions } from './conventions';
 import { git } from './exec';
 import { setConfig } from './paths';
-import { lobehubPipelines } from './pipelines';
+import { evidentiaPipelines } from './pipelines';
 
 const USAGE = 'Usage: conventions-gate.ts --staged | --base <ref>';
 
@@ -26,7 +26,7 @@ const runConventionsGate = async () => {
   }
 
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-  setConfig({ repos: [{ baseRef, dir: '', pipelines: lobehubPipelines }], rootDir });
+  setConfig({ repos: [{ baseRef, dir: '', pipelines: evidentiaPipelines }], rootDir });
 
   const files = staged
     ? await git(['diff', '--cached', '--name-only', '--diff-filter=d'])

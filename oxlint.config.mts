@@ -311,8 +311,6 @@ const restrictSyntax = (
 export default defineConfig(
   {
     ignores: [
-      // Vendored skill releases; maintained in lobehub/acceptance and lobehub/lobe-design-skill.
-      '.agents/skills/{acceptance,lobe-design}/**',
       // Vendored unchanged from the Agent Secret Channel reference implementation.
       'packages/secret-channel/src/asc/**',
       'packages/secret-channel/test/vectors/**',
