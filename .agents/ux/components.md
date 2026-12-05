@@ -5,6 +5,10 @@
 > 由 lobe-design 05-init 生成。只写「哪个场景用哪个 + 注意点」，不写实现和 props。重跑 init 时整份更新。
 > 范围：`src/components`（跨业务的通用件）与 `src/features` 中被多处复用的件。原子层一律从 `@lobehub/ui` / `@lobehub/ui/base-ui` 取（C-01）；弹窗写法见 `modal` skill，组件选择与样式见 `react` skill。
 
+## Evidentia applicability
+
+The inventory below describes retained Web components. `apps/desktop` is removed; Electron bridges are legacy dependencies, not reusable atoms for new Web flows. Share/workbench and canvas are disabled in the Evidentia preset. Follow `react` for StyleX styling and component imports, and inspect actual exports before reusing an inherited inventory entry.
+
 ## 1. 薄包装：带项目默认值，用包装件
 
 几乎只是透传 lobe-ui，但统一了本项目的默认值。需要同类能力时用包装件；包装件不够时直接用对应的 lobe-ui 件，不要再包一层。
@@ -106,4 +110,3 @@ mobile 与 web 是同一套 DOM 组件；分类同 web（薄包装 / 重复 / �
 | `LobeIcons`、`LibIcon`、`SkillAvatar`、`KnowledgeIcon` | 模型厂商、库、技能、知识库图标                   | 厂商徽标走 `@lobehub/icons`（E-04）                |
 | `Branding`、`BrandWatermark`、`Loading`                | 品牌标识、水印、启动加载                         | 品牌元素只用这些，不直接放 logo 图片               |
 | `features/ShareModal`、`SharePopover`                  | 分享 Agent / 话题 / 页面                         | 分享入口统一                                       |
-| `features/Electron`、`Desktop*Bridge`                  | 仅 desktop 的窗口与系统集成                      | 只在 desktop 渲染；web 与 mobile 不得依赖          |

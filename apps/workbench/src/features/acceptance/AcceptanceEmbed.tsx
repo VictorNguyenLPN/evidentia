@@ -14,14 +14,15 @@ import {
 import { countDiscussionMessages } from '@/features/Acceptance/Viewer/Comments/discussionTimeline';
 import { groupCommentThreads } from '@/features/Acceptance/Viewer/Comments/threads';
 import { useAcceptanceCommentList } from '@/features/Acceptance/Viewer/Comments/useAcceptanceCommentList';
-import AcceptanceResources from '@/features/Acceptance/Viewer/Evidence/AcceptanceResources';
-import AcceptanceGoal from '@/features/Acceptance/Viewer/Header/AcceptanceGoal';
-import AcceptanceIdentity from '@/features/Acceptance/Viewer/Header/AcceptanceIdentity';
-import AcceptanceTabs, {
+import { AcceptanceResources } from '@/features/Acceptance/Viewer/Evidence/AcceptanceResources';
+import { AcceptanceGoal } from '@/features/Acceptance/Viewer/Header/AcceptanceGoal';
+import { AcceptanceIdentity } from '@/features/Acceptance/Viewer/Header/AcceptanceIdentity';
+import {
   type AcceptanceTabKey,
+  AcceptanceTabs,
 } from '@/features/Acceptance/Viewer/Header/AcceptanceTabs';
-import ReadChecks from '@/features/Acceptance/Viewer/ReadOnly/Checks';
-import ReadDiscussion from '@/features/Acceptance/Viewer/ReadOnly/Discussion';
+import { ReadChecks } from '@/features/Acceptance/Viewer/ReadOnly/Checks';
+import { ReadDiscussion } from '@/features/Acceptance/Viewer/ReadOnly/Discussion';
 import { useAcceptanceBundle } from '@/features/Acceptance/Viewer/useAcceptanceBundle';
 import { sx } from '@/styles/sx';
 

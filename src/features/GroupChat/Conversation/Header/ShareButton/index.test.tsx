@@ -6,7 +6,7 @@ import { render } from '@testing-library/react';
 import type { ComponentProps, ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ShareButton from './index';
+import { ShareButton } from './index';
 
 const mocks = vi.hoisted(() => ({
   activeTopicId: 'topic-1' as string | undefined,
@@ -31,7 +31,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
 });
 
 vi.mock('@/libs/next/dynamic', () => ({
-  default: () =>
+  dynamic: () =>
     function DynamicComponent({ children }: { children?: ReactNode }) {
       return <div data-testid="share-popover">{children}</div>;
     },

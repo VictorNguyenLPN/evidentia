@@ -5,8 +5,8 @@ import { ArrowUpRight, ChevronUp, Target } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GoalClarification from '@/features/AgentGoals/GoalClarification';
-import MarkdownMessage from '@/features/Conversation/Markdown';
+import { GoalClarification } from '@/features/AgentGoals/GoalClarification';
+import { MarkdownMessage } from '@/features/Conversation/Markdown';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
 import { styles } from './style';
@@ -99,4 +99,4 @@ const GoalClarificationCard = memo<GoalClarificationCardProps>(
 
 GoalClarificationCard.displayName = 'GoalClarificationCard';
 
-export default GoalClarificationCard;
+export { GoalClarificationCard };

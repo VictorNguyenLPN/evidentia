@@ -5,7 +5,7 @@ import { FileUp, FolderUp, ImageUp, type LucideIcon, Paperclip } from 'lucide-re
 import { memo, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TipGuide from '@/components/TipGuide';
+import { TipGuide } from '@/components/TipGuide';
 import { useMediaUploadAbility } from '@/hooks/useMediaUploadAbility';
 import { usePermission } from '@/hooks/usePermission';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
@@ -238,4 +238,4 @@ const FileUpload = memo<FileUploadProps>(({ icon = Paperclip, includeKnowledge =
   );
 });
 
-export default FileUpload;
+export { FileUpload };

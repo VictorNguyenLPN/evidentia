@@ -4,7 +4,7 @@ import { Center, cssVar, Flexbox } from '@lobehub/ui';
 
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 
 export interface AgentProfileNavSkeletonProps {
   /** Number of `ActionIcon` placeholders on the right (36px hit box, 20px glyph), e.g. Channel's docs / "…" menu. */
@@ -69,4 +69,4 @@ const AgentProfileNavSkeleton = ({
   </Flexbox>
 );
 
-export default AgentProfileNavSkeleton;
+export { AgentProfileNavSkeleton };

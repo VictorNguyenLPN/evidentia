@@ -5,15 +5,15 @@ import { FileTextIcon, GlobeIcon } from 'lucide-react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
-import Actions from '@/features/Pages/PageLayout/Body/List/Item/Actions';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { Actions } from '@/features/Pages/PageLayout/Body/List/Item/Actions';
 import { useDropdownMenu } from '@/features/Pages/PageLayout/Body/List/Item/useDropdownMenu';
 import { pageActions, usePageStore } from '@/store/page';
 import type { LobeDocument } from '@/types/document';
 
 import { docsPagePath } from '../../../paths';
 import { isArtifactPage } from './group';
-import RenameInput from './RenameInput';
+import { RenameInput } from './RenameInput';
 
 const INDENT_PER_LEVEL = 12;
 
@@ -84,4 +84,4 @@ const PageRow = memo<PageRowProps>(({ depth, doc, isOpen, onOpen }) => {
 
 PageRow.displayName = 'PageRow';
 
-export default PageRow;
+export { PageRow };

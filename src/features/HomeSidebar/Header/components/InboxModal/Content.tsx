@@ -11,15 +11,15 @@ import type { VListHandle } from 'virtua';
 import { VList } from 'virtua';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AsyncError from '@/components/AsyncError';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { AsyncError } from '@/components/AsyncError';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { TransferRequestItem } from '@/features/ResourceTransferRequest';
 import type { PendingTransferRequest } from '@/services/resourceTransferRequest';
 import { useHomeStore } from '@/store/home';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import NotificationItem from './NotificationItem';
+import { NotificationItem } from './NotificationItem';
 import { useNotificationList } from './useNotificationList';
 import { usePendingTransfers } from './usePendingTransfers';
 
@@ -274,4 +274,4 @@ const Content = memo<ContentProps>(
 
 Content.displayName = 'InboxNotificationList';
 
-export default Content;
+export { Content };

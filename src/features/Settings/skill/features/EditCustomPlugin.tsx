@@ -1,7 +1,7 @@
 import isEqual from 'fast-deep-equal';
 import { memo, type ReactNode } from 'react';
 
-import CustomConnectorModal from '@/features/Connectors/CustomConnectorModal';
+import { CustomConnectorModal } from '@/features/Connectors/CustomConnectorModal';
 import { useToolStore } from '@/store/tool';
 import { pluginSelectors } from '@/store/tool/slices/plugin/selectors';
 
@@ -45,4 +45,4 @@ const EditCustomPlugin = memo<EditCustomPluginProps>(
   },
 );
 
-export default EditCustomPlugin;
+export { EditCustomPlugin };

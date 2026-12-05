@@ -82,4 +82,4 @@ const DevicePresenceDot = memo<DevicePresenceDotProps>(({ agentId }) => {
 
 DevicePresenceDot.displayName = 'AgentDevicePresenceDot';
 
-export default DevicePresenceDot;
+export { DevicePresenceDot };

@@ -2,9 +2,9 @@ import { cssVar, Tooltip } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PriorityLowIcon from '@/features/AgentTasks/features/icons/PriorityLowIcon';
-import PriorityMediumIcon from '@/features/AgentTasks/features/icons/PriorityMediumIcon';
-import PriorityUrgentIcon from '@/features/AgentTasks/features/icons/PriorityUrgentIcon';
+import { Icon as PriorityLowIcon } from '@/features/AgentTasks/features/icons/PriorityLowIcon';
+import { Icon as PriorityMediumIcon } from '@/features/AgentTasks/features/icons/PriorityMediumIcon';
+import { Icon as PriorityUrgentIcon } from '@/features/AgentTasks/features/icons/PriorityUrgentIcon';
 
 import { type BriefPriority, resolveBriefPriority } from './briefPriority';
 
@@ -46,4 +46,4 @@ const BriefPriorityIcon = memo<BriefPriorityIconProps>(({ muted, priority, size 
   );
 });
 
-export default BriefPriorityIcon;
+export { BriefPriorityIcon };

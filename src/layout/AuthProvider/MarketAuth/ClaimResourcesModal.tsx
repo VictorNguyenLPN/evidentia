@@ -5,8 +5,8 @@ import { Package, Wrench } from 'lucide-react';
 import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
-import InlineErrorText from '@/components/InlineErrorText';
+import { ImperativeModal } from '@/components/ImperativeModal';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { usePermission } from '@/hooks/usePermission';
 import { lambdaClient } from '@/libs/trpc/client';
@@ -240,5 +240,3 @@ export const ClaimResourcesModal = memo<ClaimResourcesModalProps>(
 );
 
 ClaimResourcesModal.displayName = 'ClaimResourcesModal';
-
-export default ClaimResourcesModal;

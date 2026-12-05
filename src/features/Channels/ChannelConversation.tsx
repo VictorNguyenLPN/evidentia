@@ -5,12 +5,12 @@ import { MessageSquare } from 'lucide-react';
 import { Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import AsyncError from '@/components/AsyncError';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { AsyncError } from '@/components/AsyncError';
 import { ChannelConversationSkeleton } from '@/components/Skeleton/Channel';
 import { delayed } from '@/components/Skeleton/Delayed';
 import { createStore, Provider } from '@/features/Conversation/store';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { cacheScope } from '@/libs/replica';
 import { channelActions, channelSelectors, useChannelStore } from '@/store/channel';
 import { useUserStore } from '@/store/user';

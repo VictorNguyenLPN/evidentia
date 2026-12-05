@@ -6,16 +6,16 @@ import { type ReactNode } from 'react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { NavPanelDensityContext } from '@/features/NavPanel/density';
 import { useAiInfraStore } from '@/store/aiInfra/store';
 import { useInterfaceDensity } from '@/styles/density';
 
 import { PROVIDER_MENU_WIDTH } from '../constants';
-import AddNew from './AddNew';
-import ProviderList from './List';
-import SearchResult from './SearchResult';
+import { AddNewProvider as AddNew } from './AddNew';
+import { ProviderList } from './List';
+import { SearchResult } from './SearchResult';
 
 interface ProviderMenuProps {
   children: ReactNode;
@@ -124,4 +124,4 @@ const ProviderMenu = ({
   return <Layout mobile={mobile}>{Content}</Layout>;
 };
 
-export default ProviderMenu;
+export { ProviderMenu };

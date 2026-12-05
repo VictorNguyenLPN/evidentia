@@ -6,15 +6,15 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { buildAgentDocumentsPath } from '@/features/AgentDocumentPage/navigation';
-import PortalChromeHeader from '@/features/Portal/components/Header';
+import { Header as PortalChromeHeader } from '@/features/Portal/components/Header';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useAgentStore } from '@/store/agent';
 import { useChatStore } from '@/store/chat';
 import { useHeaderActionSize } from '@/styles/density';
 
-import AutoSaveHint from './AutoSaveHint';
+import { AutoSaveHint } from './AutoSaveHint';
 import { useResolvedAgentDocumentId } from './documentViewContext';
-import DocumentTitle from './Header';
+import { Header as DocumentTitle } from './Header';
 import { usePortalDocumentTitleState } from './titleContext';
 import { usePortalDocumentHeaderActions } from './usePortalDocumentHeader';
 
@@ -71,4 +71,4 @@ const PortalHeader = () => {
   );
 };
 
-export default PortalHeader;
+export { PortalHeader };

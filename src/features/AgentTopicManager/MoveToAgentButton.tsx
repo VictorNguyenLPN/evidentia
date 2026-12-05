@@ -36,4 +36,4 @@ const MoveToAgentButton = memo(() => {
 
 MoveToAgentButton.displayName = 'AgentTopicManagerMoveToAgentButton';
 
-export default MoveToAgentButton;
+export { MoveToAgentButton };

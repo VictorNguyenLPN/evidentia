@@ -5,9 +5,9 @@ import { createModal, Empty } from '@lobehub/ui';
 import { t } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 
-import CollectionGrid from './CollectionGrid';
+import { CollectionGrid } from './CollectionGrid';
 import { getCollectionModalWidth } from './layout';
 import { useCollectionItems } from './useCollectionItems';
 

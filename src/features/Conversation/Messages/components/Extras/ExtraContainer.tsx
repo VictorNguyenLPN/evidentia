@@ -11,4 +11,4 @@ const ExtraContainer = memo<PropsWithChildren>(({ children }) => {
   );
 });
 
-export default ExtraContainer;
+export { ExtraContainer };

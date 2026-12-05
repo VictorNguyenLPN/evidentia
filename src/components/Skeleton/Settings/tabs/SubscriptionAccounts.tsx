@@ -3,7 +3,7 @@
 import { Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import type { SettingsTabSkeleton } from './types';
 
 /**
@@ -31,4 +31,4 @@ const Body = () => (
 
 const SubscriptionAccountsSkeleton: SettingsTabSkeleton = { Body };
 
-export default SubscriptionAccountsSkeleton;
+export { SubscriptionAccountsSkeleton };

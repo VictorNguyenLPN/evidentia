@@ -6,10 +6,10 @@ import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ConnectorGate from '@/features/Integrations/ConnectorGate';
+import { ConnectorGate } from '@/features/Integrations/ConnectorGate';
 import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
 
-import SkillDetail from './index';
+import { SkillDetailEntry as SkillDetail } from './index';
 
 const mocks = vi.hoisted(() => {
   const toolState = {
@@ -125,12 +125,14 @@ vi.mock('@/features/Integrations/useConnectorConnection', () => ({
   useConnectorConnection: () => ({ available: false }),
 }));
 vi.mock('@/features/Integrations/Github/RepositoryAccess', () => ({
-  default: () => <div>Repository access</div>,
+  RepositoryAccess: () => <div>Repository access</div>,
 }));
-vi.mock('@/features/Settings/skill/features/LobehubSkillItem', () => ({ default: () => null }));
+vi.mock('@/features/Settings/skill/features/LobehubSkillItem', () => ({
+  LobehubSkillItem: () => null,
+}));
 
 vi.mock('@/features/AgentSkillDetail', () => ({
-  default: () => <div data-testid="agent-skill-detail" />,
+  AgentSkillDetail: () => <div data-testid="agent-skill-detail" />,
 }));
 
 vi.mock('@/features/Connectors', () => ({

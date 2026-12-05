@@ -6,10 +6,10 @@ import type { Dispatch, SetStateAction } from 'react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import AsyncBoundary from '@/components/AsyncBoundary';
-import AsyncError from '@/components/AsyncError';
-import AgentSelectionEmpty from '@/features/AgentSelectionEmpty';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { AsyncError } from '@/components/AsyncError';
+import { AgentSelectionEmpty } from '@/features/AgentSelectionEmpty';
 import { useDeviceList } from '@/store/device/useDeviceList';
 
 import type { ChannelAgentDraft } from './agentEnvironment';

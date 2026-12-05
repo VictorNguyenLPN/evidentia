@@ -4,12 +4,12 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { usePermission } from '@/hooks/usePermission';
 import { useAiInfraStore } from '@/store/aiInfra';
 import { type AiProviderListItem } from '@/types/aiProvider';
 
-import GroupItem from './GroupItem';
+import { GroupItem } from './GroupItem';
 
 const styles = stylex.create({
   container: {
@@ -91,4 +91,4 @@ const ConfigGroupModal = memo<ConfigGroupModalProps>(({ open, onCancel, defaultI
   );
 });
 
-export default ConfigGroupModal;
+export { ConfigGroupModal };

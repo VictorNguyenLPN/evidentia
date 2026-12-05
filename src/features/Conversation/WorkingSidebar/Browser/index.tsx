@@ -489,4 +489,4 @@ const BrowserPane = memo<BrowserPaneProps>((props) => {
 
 BrowserPane.displayName = 'BrowserPane';
 
-export default BrowserPane;
+export { BrowserPane };

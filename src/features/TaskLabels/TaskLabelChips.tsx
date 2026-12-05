@@ -4,7 +4,7 @@ import { cssVar as sxVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
-import TaskLabelDot from './TaskLabelDot';
+import { TaskLabelDot } from './TaskLabelDot';
 
 const styles = stylex.create({
   chip: {
@@ -82,4 +82,4 @@ const TaskLabelChips = memo<TaskLabelChipsProps>(({ labels, max = 3, wrap }) => 
 
 TaskLabelChips.displayName = 'TaskLabelChips';
 
-export default TaskLabelChips;
+export { TaskLabelChips };

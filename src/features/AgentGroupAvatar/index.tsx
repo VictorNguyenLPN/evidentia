@@ -3,7 +3,7 @@
 import { Avatar } from '@lobehub/ui';
 import { memo } from 'react';
 
-import GroupAvatar from '@/features/GroupAvatar';
+import { GroupAvatarComponent as GroupAvatar } from '@/features/GroupAvatar';
 
 export interface AgentGroupAvatarProps {
   /**
@@ -43,4 +43,4 @@ const AgentGroupAvatar = memo<AgentGroupAvatarProps>(
   },
 );
 
-export default AgentGroupAvatar;
+export { AgentGroupAvatar };

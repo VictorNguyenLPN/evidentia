@@ -64,4 +64,4 @@ const QuietState = ({
   </div>
 );
 
-export default QuietState;
+export { QuietState };

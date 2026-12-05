@@ -5,10 +5,10 @@ import { ActionIcon, createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/
 import { ChevronRight } from 'lucide-react';
 import { memo } from 'react';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
-import SegmentBar from '../SegmentBar';
-import StatusBadge from '../StatusBadge';
+import { SegmentBar } from '../SegmentBar';
+import { StatusBadge } from '../StatusBadge';
 
 const styles = createStaticStyles(({ css }) => ({
   passRate: css`
@@ -89,4 +89,4 @@ const RunRow = memo<RunRowProps>(({ run, benchmarkId }) => {
   );
 });
 
-export default RunRow;
+export { RunRow };

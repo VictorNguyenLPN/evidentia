@@ -28,4 +28,4 @@ const ManifestPreviewer = memo<PluginManifestPreviewerProps>(
   ),
 );
 
-export default ManifestPreviewer;
+export { ManifestPreviewer };

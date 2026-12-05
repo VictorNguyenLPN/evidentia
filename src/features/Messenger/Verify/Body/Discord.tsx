@@ -96,4 +96,4 @@ const DiscordBody = memo<DiscordBodyProps>(
 );
 DiscordBody.displayName = 'MessengerVerifyDiscordBody';
 
-export default DiscordBody;
+export { DiscordBody };

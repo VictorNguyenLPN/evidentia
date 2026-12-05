@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { sx } from '@/styles/sx';
 
-import BoardBody from './BoardBody';
+import { BoardBody } from './BoardBody';
 
 const styles = stylex.create({
   half: {
@@ -86,4 +86,4 @@ const CompareBody = ({ board, imageUrl, k, screenshotUrl }: CompareBodyProps) =>
   );
 };
 
-export default CompareBody;
+export { CompareBody };

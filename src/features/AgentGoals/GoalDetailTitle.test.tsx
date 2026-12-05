@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import GoalDetailTitle from './GoalDetailTitle';
+import { GoalDetailTitle } from './GoalDetailTitle';
 
 vi.mock('@/hooks/usePermission', () => ({ usePermission: () => ({ allowed: true }) }));
 vi.mock('@/hooks/useResourceManageable', () => ({ useResourceManageable: () => true }));

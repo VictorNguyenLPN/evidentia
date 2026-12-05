@@ -11,4 +11,4 @@ const Statistic = memo<{ title: ReactNode; value: ReactNode }>(({ value, title }
   );
 });
 
-export default Statistic;
+export { Statistic };

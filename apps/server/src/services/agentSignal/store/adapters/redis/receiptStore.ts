@@ -1,12 +1,14 @@
 import { LayersEnum } from '@lobechat/types';
 
+import { redisService } from '@/server/services/redis';
+
 import { AGENT_SIGNAL_DEFAULTS, AGENT_SIGNAL_KEYS } from '../../../constants';
 import type {
   AgentSignalReceipt,
   AgentSignalReceiptMetadata,
 } from '../../../services/receiptService';
 import type { AgentSignalReceiptStore } from '../../types';
-import { getRedisClient, readHash, trySetNx, writeHash } from './shared';
+import { readHash, trySetNx, writeHash } from './shared';
 
 const toReceiptHash = (receipt: AgentSignalReceipt): Record<string, string> => ({
   agentId: receipt.agentId,
@@ -145,8 +147,7 @@ export const appendReceipt: AgentSignalReceiptStore['appendReceipt'] = async (
   receipt,
   ttlSeconds,
 ) => {
-  const redis = getRedisClient();
-  if (!redis) return false;
+  if (!redisService.agentSignalStore.isAvailable()) return false;
 
   const accepted = await trySetNx(AGENT_SIGNAL_KEYS.receiptDedupe(receipt.id), ttlSeconds);
   if (!accepted) return false;
@@ -155,8 +156,12 @@ export const appendReceipt: AgentSignalReceiptStore['appendReceipt'] = async (
   const indexKey = AGENT_SIGNAL_KEYS.receiptIndex(receipt);
 
   await writeHash(receiptKey, toReceiptHash(receipt), ttlSeconds);
-  await redis.zadd(indexKey, receipt.createdAt, receipt.id);
-  await redis.expire(indexKey, ttlSeconds);
+  await redisService.agentSignalStore.indexReceipt(
+    indexKey,
+    receipt.id,
+    receipt.createdAt,
+    ttlSeconds,
+  );
 
   return true;
 };
@@ -194,8 +199,7 @@ export const getReceipt: NonNullable<AgentSignalReceiptStore['getReceipt']> = as
 export const updateReceiptMetadata: NonNullable<
   AgentSignalReceiptStore['updateReceiptMetadata']
 > = async (receiptId, metadata) => {
-  const redis = getRedisClient();
-  if (!redis) return undefined;
+  if (!redisService.agentSignalStore.isAvailable()) return undefined;
 
   const existing = await readReceipt(receiptId);
   if (!existing) return undefined;
@@ -218,25 +222,15 @@ export const updateReceiptMetadata: NonNullable<
  * Lists newest receipts from one scoped topic index and prunes expired payload references.
  */
 export const listReceipts: AgentSignalReceiptStore['listReceipts'] = async (input) => {
-  const redis = getRedisClient();
-  if (!redis) return { cursor: undefined, receipts: [] };
+  if (!redisService.agentSignalStore.isAvailable()) return { cursor: undefined, receipts: [] };
 
   const indexKey = AGENT_SIGNAL_KEYS.receiptIndex(input);
   const start = input.cursor ?? 0;
-  const stop = start + input.limit;
-  const ids =
-    input.sinceCreatedAt === undefined
-      ? await redis.zrevrange(indexKey, start, stop)
-      : await redis.zrange(
-          indexKey,
-          '+inf',
-          `(${input.sinceCreatedAt}`,
-          'BYSCORE',
-          'REV',
-          'LIMIT',
-          0,
-          input.limit + 1,
-        );
+  const ids = await redisService.agentSignalStore.listReceiptIds(indexKey, {
+    limit: input.limit,
+    sinceCreatedAt: input.sinceCreatedAt,
+    start,
+  });
   const receipts: AgentSignalReceipt[] = [];
   const missingIds: string[] = [];
 
@@ -259,7 +253,7 @@ export const listReceipts: AgentSignalReceiptStore['listReceipts'] = async (inpu
   }
 
   if (missingIds.length > 0) {
-    await redis.zrem(indexKey, ...missingIds);
+    await redisService.agentSignalStore.pruneReceiptIds(indexKey, missingIds);
   }
 
   return {

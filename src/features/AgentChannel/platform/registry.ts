@@ -2,15 +2,15 @@ import type { ComponentType } from 'react';
 
 import { FeishuUserIdExtras } from '@/features/AgentSetting/AgentChannel/feishu/UserIdExtras';
 
-import FeishuWakeNotice from './feishu/WakeNotice';
-import ImessageCredentialExtras from './imessage/CredentialExtras';
-import LineCredentialExtras from './line/CredentialExtras';
+import { FeishuWakeNotice } from './feishu/WakeNotice';
+import { CredentialExtras as ImessageCredentialExtras } from './imessage/CredentialExtras';
+import { CredentialExtras as LineCredentialExtras } from './line/CredentialExtras';
 import type {
   PlatformCredentialBodyProps,
   PlatformCredentialExtrasProps,
   PlatformSettingsFieldExtrasProps,
 } from './types';
-import WechatCredentialBody from './wechat/CredentialBody';
+import { CredentialBody as WechatCredentialBody } from './wechat/CredentialBody';
 
 export const platformCredentialBodyMap: Record<
   string,

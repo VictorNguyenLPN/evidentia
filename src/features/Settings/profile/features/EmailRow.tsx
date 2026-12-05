@@ -14,7 +14,7 @@ import { electronSystemService } from '@/services/electron/system';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import ProfileRow from './ProfileRow';
+import { ProfileRow } from './ProfileRow';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 
@@ -163,4 +163,4 @@ const EmailRow = () => {
   );
 };
 
-export default EmailRow;
+export { EmailRow };

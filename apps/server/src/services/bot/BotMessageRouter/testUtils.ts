@@ -62,7 +62,7 @@ export const keyVaultsEncryptModule = () => ({
   },
 });
 
-/** Factory for `vi.mock('@/server/modules/AgentRuntime/redis')`. */
+/** Factory for `vi.mock('@/server/modules/Redis/agentRuntime')`. */
 export const redisModule = () => ({
   getAgentRuntimeRedisClient: mockGetAgentRuntimeRedisClient,
 });

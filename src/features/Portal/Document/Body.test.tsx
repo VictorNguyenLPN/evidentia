@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import DocumentBody from './Body';
+import { DocumentBody } from './Body';
 
 vi.mock('@/features/FileViewer/FileDocumentPreview', () => ({
   FileDocumentPreview: ({ fileId }: { fileId?: string | null }) => (
@@ -27,7 +27,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
 });
 
 vi.mock('@/components/CodeEditorPane', () => ({
-  default: ({
+  CodeEditorPane: ({
     onChange,
     onSave,
     value,
@@ -75,17 +75,17 @@ vi.mock('@/services/document', () => ({
 }));
 
 vi.mock('./EditorCanvas', () => ({
-  default: () => <div data-testid="editor-canvas" />,
+  EditorCanvas: () => <div data-testid="editor-canvas" />,
 }));
 
 vi.mock('@/features/EditorCanvas/CharLimitBanner', () => ({
-  default: ({ documentId }: { documentId?: string }) => (
+  CharLimitBanner: ({ documentId }: { documentId?: string }) => (
     <div data-document-id={documentId} data-testid="char-limit-banner" />
   ),
 }));
 
 vi.mock('./TodoList', () => ({
-  default: () => <div data-testid="todo-list" />,
+  TodoList: () => <div data-testid="todo-list" />,
 }));
 
 const mockTocProps = vi.hoisted(() => ({
@@ -99,14 +99,14 @@ const mockTocProps = vi.hoisted(() => ({
 
 vi.mock('@/features/PageEditor/TableOfContents', () => ({
   TOC_RAIL_GUTTER: 32,
-  default: (props: NonNullable<typeof mockTocProps.current>) => {
+  TableOfContents: (props: NonNullable<typeof mockTocProps.current>) => {
     mockTocProps.current = props;
     return <div data-testid="table-of-contents" />;
   },
 }));
 
 vi.mock('@/features/FloatingChatPanel', () => ({
-  default: () => <div data-testid="floating-chat-panel" />,
+  FloatingChatPanel: () => <div data-testid="floating-chat-panel" />,
 }));
 
 const mockChatState = vi.hoisted(() => ({

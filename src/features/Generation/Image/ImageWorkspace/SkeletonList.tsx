@@ -3,7 +3,7 @@
 import { Block, Center, Flexbox, Grid, Skeleton } from '@lobehub/ui';
 import { memo } from 'react';
 
-import PromptInput from '@/features/Generation/Image/PromptInput';
+import { PromptInput } from '@/features/Generation/Image/PromptInput';
 
 interface SkeletonListProps {
   /** When false, rendered by the page-level input box; the input box is not rendered here (avoids double input flickering when switching topics) */
@@ -52,4 +52,4 @@ const SkeletonList = memo<SkeletonListProps>(({ embedInput = true }) => {
 
 SkeletonList.displayName = 'SkeletonList';
 
-export default SkeletonList;
+export { SkeletonList };

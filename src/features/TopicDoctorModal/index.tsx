@@ -3,7 +3,7 @@
 import { createModal, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import TopicDoctorContent, { type TopicDoctorContentProps } from './Content';
+import { TopicDoctorContent, type TopicDoctorContentProps } from './Content';
 
 export const openTopicDoctorModal = (props: TopicDoctorContentProps): ModalInstance =>
   createModal({

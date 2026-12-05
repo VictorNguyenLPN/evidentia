@@ -6,13 +6,13 @@ import { FolderOpen } from 'lucide-react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PortalHeader from '@/features/Portal/components/Header';
+import { Header as PortalHeader } from '@/features/Portal/components/Header';
 import { localFileService } from '@/services/electron/localFileService';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { useHeaderActionSize } from '@/styles/density';
 
-import TabStrip from './TabStrip';
+import { TabStrip } from './TabStrip';
 
 const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
   const headerActionSize = useHeaderActionSize(true);
@@ -57,4 +57,4 @@ const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
 
 Header.displayName = 'LocalFileHeader';
 
-export default Header;
+export { Header };

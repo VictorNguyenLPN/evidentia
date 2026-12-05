@@ -9,7 +9,7 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { formatIntergerNumber } from '@/utils/format';
 
-import TimeLabel from '../components/TimeLabel';
+import { TimeLabel } from '../components/TimeLabel';
 
 const formatEnglishNumber = (number: number) => {
   if (number === 1) return '1st';
@@ -67,4 +67,4 @@ const Welcome = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default Welcome;
+export { Welcome };

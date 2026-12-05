@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 
 import { ExperimentDetail } from '@/features/AgentGoals/Experiments/Detail';
 import { isExperiment } from '@/features/AgentGoals/Experiments/model';
-import GateDetail from '@/features/AgentGoals/ProcessControl/BatchGate/GateDetail';
-import PlanDetail from '@/features/AgentGoals/ProcessControl/BatchPlan/PlanDetail';
+import { GateDetail } from '@/features/AgentGoals/ProcessControl/BatchGate/GateDetail';
+import { PlanDetail } from '@/features/AgentGoals/ProcessControl/BatchPlan/PlanDetail';
 import {
   coordinatorGateReason,
   coordinatorReasonCopies,
@@ -292,4 +292,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

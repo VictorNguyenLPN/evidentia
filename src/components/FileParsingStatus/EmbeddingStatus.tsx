@@ -127,4 +127,4 @@ const EmbeddingStatus = memo<EmbeddingStatusProps>(
   },
 );
 
-export default EmbeddingStatus;
+export { EmbeddingStatus };

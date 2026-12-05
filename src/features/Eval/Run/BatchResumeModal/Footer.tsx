@@ -31,4 +31,4 @@ const BatchResumeFooter: FC<FooterProps> = ({ confirming, onConfirm, selectedCou
   );
 };
 
-export default BatchResumeFooter;
+export { BatchResumeFooter };

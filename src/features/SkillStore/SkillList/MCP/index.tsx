@@ -5,17 +5,17 @@ import { ServerCrash } from 'lucide-react';
 import { memo, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { useFetchInstalledPlugins } from '@/hooks/useFetchInstalledPlugins';
 import { useToolStore } from '@/store/tool';
 import { type DiscoverMcpItem } from '@/types/discover';
 
-import Item from '../Community/Item';
-import Empty from '../Empty';
-import Loading from '../Loading';
-import MasonicGrid from '../MasonicGrid';
-import VirtuosoLoading from '../VirtuosoLoading';
-import WantMoreSkills from '../WantMoreSkills';
+import { Item } from '../Community/Item';
+import { Empty } from '../Empty';
+import { Loading } from '../Loading';
+import { MasonicGridComponent as MasonicGrid } from '../MasonicGrid';
+import { VirtuosoLoading } from '../VirtuosoLoading';
+import { WantMoreSkills } from '../WantMoreSkills';
 import { canAutoLoadMore, resolveMCPListFooter } from './utils';
 
 const getPluginKey = (item: DiscoverMcpItem) => item.identifier;
@@ -108,5 +108,3 @@ export const MCPList = memo(() => {
 });
 
 MCPList.displayName = 'MCPList';
-
-export default MCPList;

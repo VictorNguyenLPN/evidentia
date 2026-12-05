@@ -60,4 +60,4 @@ const PublishedTime: FC<PublishedTimeProps> = ({ date, style, className, templat
   );
 };
 
-export default PublishedTime;
+export { PublishedTime };

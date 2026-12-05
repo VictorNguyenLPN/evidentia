@@ -25,4 +25,4 @@ const CommentContent = ({ comment }: { comment: AcceptanceCommentItem }) => {
   );
 };
 
-export default CommentContent;
+export { CommentContent };

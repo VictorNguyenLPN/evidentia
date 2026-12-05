@@ -100,4 +100,4 @@ const DigestBody = ({ graph }: { graph: GoalGraphView }) => {
   );
 };
 
-export default SignOffDigest;
+export { SignOffDigest };

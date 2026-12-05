@@ -13,7 +13,7 @@ import {
 } from '@/store/serverConfig/slices/featureFlagOverride/action';
 import { densityVars } from '@/styles/densityVars';
 
-import FlagRow from './FlagRow';
+import { FlagRow } from './FlagRow';
 
 const styles = createStaticStyles(({ css }) => ({
   body: css`
@@ -137,4 +137,4 @@ const Panel = memo(() => {
 
 Panel.displayName = 'DevFeatureFlagPanel/Panel';
 
-export default Panel;
+export { Panel };

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import SearchResult from './SearchResult';
+import { SearchResult } from './SearchResult';
 
 const mocks = vi.hoisted(() => ({
   batchToggleAiModels: vi.fn(),
@@ -38,7 +38,7 @@ vi.mock('@/store/aiInfra', () => ({
 }));
 
 vi.mock('./ModelItem', () => ({
-  default: ({ id }: { id: string }) => <div>{id}</div>,
+  ModelItem: ({ id }: { id: string }) => <div>{id}</div>,
 }));
 
 describe('SearchResult', () => {

@@ -8,4 +8,4 @@ const VirtuosoLoading = () => {
   );
 };
 
-export default VirtuosoLoading;
+export { VirtuosoLoading };

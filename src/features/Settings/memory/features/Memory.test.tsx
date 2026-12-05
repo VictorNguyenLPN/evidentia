@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import MemorySetting from './Memory';
+import { MemorySetting } from './Memory';
 
 const setSettingsMock = vi.hoisted(() => vi.fn());
 const memorySettingsMock = vi.hoisted(() => ({ value: {} as { enabled?: boolean } }));
@@ -28,10 +28,10 @@ vi.mock('@/store/user', () => ({
     }),
 }));
 
-vi.mock('@/components/Editor/AutoSaveHint', () => ({ default: () => null }));
+vi.mock('@/components/Editor/AutoSaveHint', () => ({ AutoSaveHint: () => null }));
 vi.mock('@/const/layoutTokens', () => ({ FORM_STYLE: {} }));
 vi.mock('@/features/ModelSwitchPanel/components/ControlsForm/LevelSlider', () => ({
-  default: () => null,
+  LevelSliderComponent: () => null,
 }));
 
 describe('MemorySetting', () => {

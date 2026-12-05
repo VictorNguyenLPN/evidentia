@@ -290,4 +290,4 @@ const TerminalPlayer = memo<{ url: string }>(({ url }) => {
 
 TerminalPlayer.displayName = 'TerminalPlayer';
 
-export default TerminalPlayer;
+export { TerminalPlayer };

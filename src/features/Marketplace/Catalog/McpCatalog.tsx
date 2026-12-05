@@ -8,13 +8,13 @@ import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { CatalogRowsSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
-import Pagination from '@/features/Community/List/Pagination';
-import McpEmpty from '@/features/Community/McpEmpty';
+import { Pagination } from '@/features/Community/List/Pagination';
+import { McpEmpty } from '@/features/Community/McpEmpty';
 import { matchesConnectorKeyword } from '@/features/Settings/skill/features/connectorSections';
 import { RowAddAction, RowMoreMenu } from '@/features/Settings/skill/features/RowActions';
-import SkillListRow from '@/features/Settings/skill/features/SkillListRow';
+import { SkillListRow } from '@/features/Settings/skill/features/SkillListRow';
 import { useCategory as useMcpCategory } from '@/hooks/useMCPCategory';
 import { usePermission } from '@/hooks/usePermission';
 import { useQuery } from '@/hooks/useQuery';
@@ -26,11 +26,11 @@ import { pluginSelectors } from '@/store/tool/selectors';
 import { connectorSelectors } from '@/store/tool/slices/connector';
 import { type DiscoverMcpItem, McpCategory, type McpQueryParams, McpSorts } from '@/types/discover';
 
-import CatalogViewTabs from '../CatalogViewTabs';
+import { CatalogViewTabs } from '../CatalogViewTabs';
 import { buildInstalledDetailPath, MARKETPLACE_MCP_PATH } from '../paths';
-import CatalogListView from './CatalogListView';
-import CatalogSection, { useSeenOnce } from './CatalogSection';
-import DiscoverCatalogHeader from './DiscoverCatalogHeader';
+import { CatalogListView } from './CatalogListView';
+import { CatalogSection, useSeenOnce } from './CatalogSection';
+import { DiscoverCatalogHeader } from './DiscoverCatalogHeader';
 import { getInstalledMcpItems } from './installedMcps';
 import { openMcpConnectModal } from './McpConnectModal';
 import {
@@ -344,4 +344,4 @@ const McpCatalog = () => {
   );
 };
 
-export default McpCatalog;
+export { McpCatalog };

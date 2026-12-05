@@ -31,7 +31,7 @@ vi.mock('@/features/ResourcePermission/useResourceAccess', () => ({
   useResourceAccess: () => ({ canEditResource: mocks.canEditResource, isAccessResolved: true }),
 }));
 
-vi.mock('@/features/VisibilityConfirmContent', () => ({ default: () => null }));
+vi.mock('@/features/VisibilityConfirmContent', () => ({ VisibilityConfirmContent: () => null }));
 
 vi.mock('@/hooks/usePermission', () => ({
   usePermission: () => ({ allowed: mocks.canEdit, reason: '' }),

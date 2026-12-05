@@ -7,16 +7,16 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ShareButton from '@/business/client/features/FileShare/ShareButton';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { PageAgentProvider } from '@/features/PageEditor/PageAgentProvider';
-import FileDetailComponent from '@/features/ResourceManager/FileDetail';
+import { FileDetail as FileDetailComponent } from '@/features/ResourceManager/FileDetail';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { fileManagerSelectors, useFileStore } from '@/store/file';
 import { useDensityTokens, useHeaderActionSize } from '@/styles/density';
 import { downloadFile } from '@/utils/client/downloadFile';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import FileContent from './FileContent';
+import { FilePreviewer as FileContent } from './FileContent';
 
 interface FileEditorProps {
   onBack?: () => void;
@@ -156,4 +156,4 @@ const FileEditor = memo<FileEditorProps>(({ onBack }) => {
 
 FileEditor.displayName = 'FileEditor';
 
-export default FileEditor;
+export { FileEditor };

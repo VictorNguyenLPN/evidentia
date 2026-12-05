@@ -4,7 +4,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ErrorContent from './ErrorContent';
+import { ErrorContent } from './ErrorContent';
 
 const deleteMessageMock = vi.fn();
 const updateMessageErrorMock = vi.fn();

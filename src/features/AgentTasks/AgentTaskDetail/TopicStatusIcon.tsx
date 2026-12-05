@@ -75,4 +75,4 @@ const TopicStatusIcon = memo<TopicStatusIconProps>(({ size = 16, status }) => {
   return <Icon color={meta.color} icon={meta.icon} size={size} style={NO_SHRINK} />;
 });
 
-export default TopicStatusIcon;
+export { TopicStatusIcon };

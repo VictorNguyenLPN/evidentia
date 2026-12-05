@@ -2,7 +2,7 @@
 
 import { NavPanelPortal } from '@/features/NavPanel/NavPanelPortal';
 
-import SidebarContent from './SidebarContent';
+import { ResourceSidebarContent as SidebarContent } from './SidebarContent';
 
 const Sidebar = () => (
   <NavPanelPortal navKey="resource">
@@ -10,4 +10,4 @@ const Sidebar = () => (
   </NavPanelPortal>
 );
 
-export default Sidebar;
+export { Sidebar };

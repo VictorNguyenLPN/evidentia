@@ -5,7 +5,7 @@ import { useCallback, useState } from 'react';
 
 import { type McpInstallRequest } from '@/features/ProtocolUrlHandler/InstallPlugin/types';
 
-import PluginInstallConfirmModal from './InstallPlugin';
+import { PluginInstallConfirmModal } from './InstallPlugin';
 
 const ProtocolUrlHandler = () => {
   const [installRequest, setInstallRequest] = useState<McpInstallRequest | null>(null);
@@ -27,4 +27,4 @@ const ProtocolUrlHandler = () => {
   return <PluginInstallConfirmModal installRequest={installRequest} onComplete={handleComplete} />;
 };
 
-export default ProtocolUrlHandler;
+export { ProtocolUrlHandler };

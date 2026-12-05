@@ -11,7 +11,7 @@ import { systemStatusSelectors } from '@/store/global/selectors';
 
 // Content pulls in @xterm/xterm — keep it out of the main bundle until the
 // panel is actually opened.
-const Content = lazy(() => import('./Content'));
+const Content = lazy(() => import('./Content').then((m) => ({ default: m.Content })));
 
 // Keep in sync with DraggablePanel's own collapse duration: the panel must
 // finish collapsing before the terminal is torn down.
@@ -87,4 +87,4 @@ const ChatTerminalPanel = memo(() => {
   );
 });
 
-export default ChatTerminalPanel;
+export { ChatTerminalPanel };

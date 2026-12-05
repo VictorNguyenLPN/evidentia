@@ -1,9 +1,28 @@
 import { randomInt } from 'node:crypto';
 
 import debug from 'debug';
-import type Redis from 'ioredis';
 
 import type { BotReplyLocale } from './platforms';
+
+export interface DmPairingRedisMulti {
+  del: (...args: any[]) => DmPairingRedisMulti;
+  exec: () => Promise<unknown>;
+  expire: (key: string, seconds: number) => DmPairingRedisMulti;
+  set: (...args: any[]) => DmPairingRedisMulti;
+  zadd: (...args: any[]) => DmPairingRedisMulti;
+  zrem: (...args: any[]) => DmPairingRedisMulti;
+}
+
+/** Structural Redis contract used by DM pairing bookkeeping. */
+export interface DmPairingRedis {
+  del: (...keys: string[]) => Promise<unknown>;
+  exists: (...keys: string[]) => Promise<number>;
+  get: (key: string) => Promise<string | null>;
+  multi: () => DmPairingRedisMulti;
+  set: (...args: any[]) => Promise<unknown>;
+  zcard: (key: string) => Promise<number>;
+  zremrangebyscore: (key: string, min: number | string, max: number | string) => Promise<unknown>;
+}
 
 const log = debug('lobe-server:bot:dm-pairing-store');
 
@@ -116,7 +135,7 @@ export async function createOrGetPairingRequest(params: {
   applicant: PairingApplicant;
   applicationId: string;
   platform: string;
-  redis: Redis | null;
+  redis: DmPairingRedis | null;
 }): Promise<CreatePairingResult> {
   const { applicant, applicationId, platform, redis } = params;
 
@@ -223,7 +242,7 @@ export async function peekPairingRequest(params: {
   applicationId: string;
   code: string;
   platform: string;
-  redis: Redis | null;
+  redis: DmPairingRedis | null;
 }): Promise<PairingEntry | null> {
   const { applicationId, code, platform, redis } = params;
   if (!redis) return null;
@@ -278,7 +297,7 @@ export async function releasePairingClaim(params: {
   applicationId: string;
   code: string;
   platform: string;
-  redis: Redis | null;
+  redis: DmPairingRedis | null;
 }): Promise<void> {
   const { applicationId, code, platform, redis } = params;
   if (!redis) return;
@@ -299,7 +318,7 @@ export async function deletePairingRequest(params: {
   applicantUserId: string;
   code: string;
   platform: string;
-  redis: Redis | null;
+  redis: DmPairingRedis | null;
 }): Promise<void> {
   const { applicationId, applicantUserId, code, platform, redis } = params;
   if (!redis) return;
@@ -341,7 +360,7 @@ export async function consumePairingRequest(params: {
   applicationId: string;
   code: string;
   platform: string;
-  redis: Redis | null;
+  redis: DmPairingRedis | null;
 }): Promise<PairingEntry | null> {
   const entry = await peekPairingRequest(params);
   if (!entry) return null;

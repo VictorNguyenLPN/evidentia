@@ -19,4 +19,4 @@ const DynamicFavicon = memo(() => {
 
 DynamicFavicon.displayName = 'DynamicFavicon';
 
-export default DynamicFavicon;
+export { DynamicFavicon };

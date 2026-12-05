@@ -232,4 +232,4 @@ const TaskFilterButton = memo<TaskFilterButtonProps>(({ fields, filter, setFilte
 
 TaskFilterButton.displayName = 'TaskFilterButton';
 
-export default TaskFilterButton;
+export { TaskFilterButton };

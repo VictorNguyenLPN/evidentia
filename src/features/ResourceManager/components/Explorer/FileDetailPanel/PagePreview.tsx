@@ -41,4 +41,4 @@ const PagePreview = memo<PagePreviewProps>(({ id }) => {
 
 PagePreview.displayName = 'PagePreview';
 
-export default PagePreview;
+export { PagePreview };

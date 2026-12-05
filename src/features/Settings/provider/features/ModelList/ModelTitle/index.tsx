@@ -22,7 +22,7 @@ import { useDensityTokens } from '@/styles/density';
 
 import { createCreateNewModelModal } from '../CreateNewModelModal';
 import { ProviderSettingsContext } from '../ProviderSettingsContext';
-import Search from './Search';
+import { Search } from './Search';
 
 interface ModelFetcherProps {
   provider: string;
@@ -210,4 +210,4 @@ const ModelTitle = memo<ModelFetcherProps>(
     );
   },
 );
-export default ModelTitle;
+export { ModelTitle };

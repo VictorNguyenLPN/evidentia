@@ -2,10 +2,10 @@ import { ActionIcon, Center, createStaticStyles, Flexbox } from '@lobehub/ui';
 import { ChevronDownIcon, Settings2Icon } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 
-import ActionPopover from '@/features/ChatInput/ActionBar/components/ActionPopover';
+import { ActionPopover } from '@/features/ChatInput/ActionBar/components/ActionPopover';
 import { conversationSelectors, useConversationStore } from '@/features/Conversation';
-import ModelSwitchPanel from '@/features/ModelSwitchPanel';
-import ControlsForm from '@/features/ModelSwitchPanel/components/ControlsForm';
+import { ModelSwitchPanel } from '@/features/ModelSwitchPanel';
+import { ControlsForm } from '@/features/ModelSwitchPanel/components/ControlsForm';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
@@ -119,4 +119,4 @@ const CopilotModelSelect = memo(() => {
 
 CopilotModelSelect.displayName = 'CopilotModelSelect';
 
-export default CopilotModelSelect;
+export { CopilotModelSelect };

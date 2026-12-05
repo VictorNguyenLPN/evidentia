@@ -17,7 +17,7 @@ import { calculateOperationUsageMetrics } from '@/utils/operationUsageMetrics';
 
 import { contextSelectors, dataSelectors, useConversationStore } from '../store';
 import { type ActivityKey, resolveOperationActivity } from '../utils/operationActivity';
-import AnimatedCount from './OpStatusTray/AnimatedCount';
+import { AnimatedCount } from './OpStatusTray/AnimatedCount';
 import { parseStatusPhrases, pickRotatingStatusPhrase } from './OpStatusTray/logic';
 import { isOpStatusRuntimeOperation } from './OpStatusTray/visibility';
 
@@ -416,4 +416,4 @@ const OpStatusTray = memo<OpStatusTrayProps>(({ seamless, topAttached }) => {
 
 OpStatusTray.displayName = 'OpStatusTray';
 
-export default OpStatusTray;
+export { OpStatusTray };

@@ -86,4 +86,4 @@ const HeaderActions = memo(() => {
 
 HeaderActions.displayName = 'HeaderActions';
 
-export default HeaderActions;
+export { HeaderActions };

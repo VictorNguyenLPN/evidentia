@@ -6,11 +6,11 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
-import InlineTable from '@/components/InlineTable';
+import { InlineTable } from '@/components/InlineTable';
 import { ProviderIcon } from '@/components/LobeIcons';
 import { ModelInfoTags } from '@/components/ModelSelect';
 import { BASE_PROVIDER_DOC_URL } from '@/const/url';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { formatPriceByCurrency, formatTokenNumber } from '@/utils/format';
 import { getTextInputUnitRate, getTextOutputUnitRate } from '@/utils/pricing';
 
@@ -187,4 +187,4 @@ const ProviderList = memo(() => {
   );
 });
 
-export default ProviderList;
+export { ProviderList };

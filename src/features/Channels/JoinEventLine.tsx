@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { Trans, useTranslation } from 'react-i18next';
 
-import AgentProfilePopup from '@/features/AgentProfileCard/AgentProfilePopup';
+import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 

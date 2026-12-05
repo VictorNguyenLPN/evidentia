@@ -196,7 +196,9 @@ export class SearchService {
           getMemorySnapshot(),
         );
       }
-    } catch {}
+    } catch {
+      // Best-effort diagnostics must not break crawlPages
+    }
 
     const { Crawler } = await import('@lobechat/web-crawler');
     const crawler = new Crawler(this.crawlerOptions);
@@ -228,7 +230,9 @@ export class SearchService {
           if (log.enabled) {
             log('crawlWithRetry:result crawler=%s mem=%s', result.crawler, getMemorySnapshot());
           }
-        } catch {}
+        } catch {
+          // Best-effort diagnostics must not break crawlWithRetry
+        }
         lastResult = result;
 
         if (!this.isFailedCrawlResult(result)) {
@@ -329,7 +333,9 @@ export class SearchService {
           getMemorySnapshot(),
         );
       }
-    } catch {}
+    } catch {
+      // Best-effort diagnostics must not break webSearch
+    }
 
     let lastSuccessfulEmpty: UniformSearchResponse | undefined;
 
@@ -342,7 +348,9 @@ export class SearchService {
             getMemorySnapshot(),
           );
         }
-      } catch {}
+      } catch {
+        // Best-effort diagnostics must not break provider loop
+      }
 
       let currentParams = buildSearchParams({
         searchCategories,

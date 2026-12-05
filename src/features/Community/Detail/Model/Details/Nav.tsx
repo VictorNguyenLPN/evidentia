@@ -95,4 +95,4 @@ const Nav = memo<NavProps>(({ mobile, setActiveTab, activeTab = ModelNavKey.Over
   );
 });
 
-export default Nav;
+export { Nav };

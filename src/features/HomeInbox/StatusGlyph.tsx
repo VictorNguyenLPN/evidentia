@@ -36,4 +36,4 @@ const StatusGlyph = memo<StatusGlyphProps>(({ status, variant, size = 14 }) => {
   );
 });
 
-export default StatusGlyph;
+export { StatusGlyph };

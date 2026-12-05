@@ -9,8 +9,8 @@ import { topicSelectors } from '@/store/chat/selectors';
 import { useSessionStore } from '@/store/session';
 import { sessionSelectors } from '@/store/session/selectors';
 
-import MemberCountTag from './MemberCountTag';
-import ThreadSwitcher from './ThreadSwitcher';
+import { MemberCountTag } from './MemberCountTag';
+import { ThreadSwitcher } from './ThreadSwitcher';
 
 const TitleTags = memo(() => {
   const { t } = useTranslation(['topic', 'chat']);
@@ -88,4 +88,4 @@ const TitleTags = memo(() => {
   );
 });
 
-export default TitleTags;
+export { TitleTags };

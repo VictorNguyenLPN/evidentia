@@ -4,7 +4,7 @@ import { type ReactNode } from 'react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FormAction from '@/components/FormAction';
+import { FormAction } from '@/components/FormAction';
 import { useActionSWR } from '@/libs/swr';
 import { ollamaKeys } from '@/libs/swr/keys';
 import { type ModelProgressInfo } from '@/services/models';
@@ -139,4 +139,4 @@ const OllamaModelDownloader = memo<OllamaModelDownloaderProps>(
   },
 );
 
-export default OllamaModelDownloader;
+export { OllamaModelDownloader };

@@ -4,7 +4,7 @@ import type { CSSProperties, PropsWithChildren } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useRouteError } from 'react-router';
 import { isRtlLang } from 'rtl-detect';
 
-import NextThemeProvider from '@/layout/GlobalProvider/NextThemeProvider';
+import { NextThemeProvider } from '@/layout/GlobalProvider/NextThemeProvider';
 import { isChunkLoadError, notifyChunkError } from '@/utils/chunkError';
 
 import { resolveAuthLocale } from './lib/locale';

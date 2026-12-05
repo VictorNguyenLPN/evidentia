@@ -66,20 +66,7 @@ export const LLM_RELAY_MAX_BATCH_BYTES = 256 * 1024;
 /** Everything uploaded for one call. */
 export const LLM_RELAY_MAX_CALL_BYTES = 16 * 1024 * 1024;
 
-/** Batches kept in the stream; far above what one attempt produces at 5 batches/s. */
-export const LLM_RELAY_STREAM_MAXLEN = 5000;
-
-/** Keys outlive the attempt by this much, so late uploads get a clean `410`. */
-export const LLM_RELAY_KEY_GRACE_MS = 60_000;
-
-export const llmRelayKeys = {
-  bytes: (callId: string) => `llm_relay:bytes:${callId}`,
-  cancel: (callId: string) => `llm_relay:cancel:${callId}`,
-  lease: (callId: string) => `llm_relay:lease:${callId}`,
-  open: (callId: string) => `llm_relay:open:${callId}`,
-  payload: (callId: string) => `llm_relay:payload:${callId}`,
-  stream: (callId: string) => `llm_relay:stream:${callId}`,
-};
+export { LLM_RELAY_KEY_GRACE_MS, LLM_RELAY_STREAM_MAXLEN, llmRelayKeys } from './storeOps';
 
 /**
  * `generation` is a nonce per step execution: a step the queue redrives after

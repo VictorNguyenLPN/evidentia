@@ -26,4 +26,4 @@ const GuideVideo = memo<GuideVideoProps>(({ height, width, src }) => {
   );
 });
 
-export default GuideVideo;
+export { GuideVideo };

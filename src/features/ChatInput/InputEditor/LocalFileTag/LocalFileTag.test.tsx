@@ -25,7 +25,7 @@ vi.mock('@lobechat/const', async (importOriginal) => ({
 }));
 
 vi.mock('@/components/FileIcon', () => ({
-  default: () => <span data-testid="file-icon" />,
+  FileIcon: () => <span data-testid="file-icon" />,
 }));
 
 const { getLocalFilePreview } = vi.hoisted(() => ({

@@ -366,4 +366,4 @@ const GoalAcceptanceHierarchy = memo<GoalAcceptanceHierarchyProps>(
 
 GoalAcceptanceHierarchy.displayName = 'GoalAcceptanceHierarchy';
 
-export default GoalAcceptanceHierarchy;
+export { GoalAcceptanceHierarchy };

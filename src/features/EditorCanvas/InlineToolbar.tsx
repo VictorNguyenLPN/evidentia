@@ -242,4 +242,4 @@ const InlineToolbar = memo<InlineToolbarProps>(
 
 InlineToolbar.displayName = 'InlineToolbar';
 
-export default InlineToolbar;
+export { InlineToolbar };

@@ -10,21 +10,20 @@ import {
   Flexbox,
   Icon,
   Spin,
-  Text,
 } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { HashIcon } from 'lucide-react';
 import React, { memo, useMemo, useState } from 'react';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import PrivateLockIcon from '@/components/PrivateLockIcon';
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { PrivateLockIcon } from '@/components/PrivateLockIcon';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { useHomeStore } from '@/store/home';
 
 import { useCreateMenuItems } from '../../../../hooks';
 import { useAgentModal } from '../../ModalProvider';
-import SessionList from '../List';
-import Actions from './Actions';
+import { List as SessionList } from '../List';
+import { Actions } from './Actions';
 import { useGroupDropdownMenu } from './useDropdownMenu';
 
 const styles = stylex.create({ item: { paddingInlineStart: '14px' } });
@@ -95,4 +94,4 @@ const GroupItem = memo<SidebarGroup>(({ items, id, name, visibility }) => {
   );
 });
 
-export default GroupItem;
+export { GroupItem };

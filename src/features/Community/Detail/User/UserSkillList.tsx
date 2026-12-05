@@ -6,8 +6,8 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useUserDetailContext } from './DetailProvider';
-import SubmitRepoModal from './SubmitRepoModal';
-import UserSkillCard from './UserSkillCard';
+import { SubmitRepoModal } from './SubmitRepoModal';
+import { UserSkillCard } from './UserSkillCard';
 
 interface UserSkillListProps {
   pageSize?: number;
@@ -107,4 +107,4 @@ const UserSkillList = memo<UserSkillListProps>(({ rows = 4, pageSize = 8 }) => {
   );
 });
 
-export default UserSkillList;
+export { UserSkillList };

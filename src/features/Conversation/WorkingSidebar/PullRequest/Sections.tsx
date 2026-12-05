@@ -3,7 +3,6 @@ import type {
   DeviceGitPullRequestActivity,
   DeviceGitPullRequestDetail,
 } from '@lobechat/types';
-// oxlint-disable-next-line stylex-migration/no-emotion-styles -- Markdown output gets no className
 import { createStaticStyles, Flexbox, Markdown } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
@@ -11,7 +10,7 @@ import { FolderOpenIcon, GitCommitHorizontalIcon } from 'lucide-react';
 import { memo, type ReactNode, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import type { GitReplicaReadResult } from '@/store/device';
 import { useDensityTokens } from '@/styles/density';
 import { sx } from '@/styles/sx';
@@ -20,8 +19,8 @@ import { SidebarRowSkeleton } from '../DeferredSkeleton';
 import { ChevronRight, OverviewRow, rowStyles } from '../Overview/OverviewRow';
 import { SectionHeader } from '../Overview/SectionHeader';
 import { sectionProps } from '../Overview/sectionStyles';
-import ActivityTimeline from './ActivityTimeline';
-import ChecksList from './ChecksList';
+import { ActivityTimeline } from './ActivityTimeline';
+import { ChecksList } from './ChecksList';
 import { timeAgo } from './prVisual';
 import type { PullRequestBusy } from './usePullRequestActions';
 
@@ -231,4 +230,4 @@ const Sections = memo<SectionsProps>(
 
 Sections.displayName = 'PullRequestSections';
 
-export default Sections;
+export { Sections };

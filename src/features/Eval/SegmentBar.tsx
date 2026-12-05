@@ -53,4 +53,4 @@ const SegmentBar = memo<SegmentBarProps>(({ segments, height = 8 }) => {
   );
 });
 
-export default SegmentBar;
+export { SegmentBar };

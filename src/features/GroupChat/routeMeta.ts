@@ -1,12 +1,14 @@
 import { FileUserIcon, Users, UsersIcon } from 'lucide-react';
 import { lazy } from 'react';
 
-import ConversationLayoutSkeleton from '@/components/Skeleton/Conversation/Layout';
+import { ConversationLayoutSkeleton } from '@/components/Skeleton/Conversation/Layout';
 import { GroupProfileRouteSkeleton } from '@/components/Skeleton/Profile';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { routeMeta } from '@/spa/router/routeMeta';
 
-const GroupDynamicMeta = lazy(() => import('@/features/RouteMeta/GroupDynamicMeta'));
+const GroupDynamicMeta = lazy(() =>
+  import('@/features/RouteMeta/GroupDynamicMeta').then((m) => ({ default: m.GroupDynamicMeta })),
+);
 const GroupProfileDynamicMeta = lazy(() =>
   import('@/features/RouteMeta/GroupDynamicMeta').then((module) => ({
     default: module.GroupProfileDynamicMeta,

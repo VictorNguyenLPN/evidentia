@@ -55,4 +55,4 @@ const SettingsSwitchCard = memo<SettingsSwitchCardProps>(({ avatar, href, title 
 
 SettingsSwitchCard.displayName = 'SettingsSwitchCard';
 
-export default SettingsSwitchCard;
+export { SettingsSwitchCard };

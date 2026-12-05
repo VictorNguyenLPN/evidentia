@@ -1,7 +1,7 @@
 'use client';
 
 import { BuiltinAgentSkillDetailProvider } from './BuiltinAgentSkillDetailProvider';
-import SkillDetailInner from './SkillDetailInner';
+import { SkillDetailInner } from './SkillDetailInner';
 
 export interface BuiltinAgentSkillDetailContentProps {
   identifier: string;

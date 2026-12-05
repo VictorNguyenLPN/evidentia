@@ -5,7 +5,7 @@ import type { ChatTopicMetadata } from '@lobechat/types';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import MetaHoverCard from './MetaHoverCard';
+import { MetaHoverCard } from './MetaHoverCard';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -17,7 +17,7 @@ vi.mock('react-i18next', () => ({
 vi.mock('@/const/version', () => ({ isDesktop: false }));
 
 vi.mock('@/features/ChatInput/ControlBar/DirIcon', () => ({
-  default: ({ size }: { size?: number }) => <span data-size={size} data-testid="dir-icon" />,
+  DirIcon: ({ size }: { size?: number }) => <span data-size={size} data-testid="dir-icon" />,
 }));
 
 describe('MetaHoverCard', () => {

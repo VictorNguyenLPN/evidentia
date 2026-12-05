@@ -145,4 +145,4 @@ const Item = memo<ItemProps>(
 
 Item.displayName = 'TaskDockItem';
 
-export default Item;
+export { Item };

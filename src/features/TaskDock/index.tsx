@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
 
-import Item from './Item';
+import { Item } from './Item';
 import {
   groupDockTasks,
   hasCancellableTask,
@@ -104,14 +104,15 @@ const useAutoDismiss = (tasks: DockTask[]) => {
   useEffect(() => {
     if (!ids) return;
 
-    const timers = ids.split('|').map((id) =>
-      setTimeout(() => {
+    const targetIds = ids.split('|');
+    const timer = setTimeout(() => {
+      for (const id of targetIds) {
         const task = tasksRef.current.find((candidate) => candidate.id === id);
         if (task && shouldAutoDismiss(task)) task.dismiss?.();
-      }, AUTO_DISMISS_DELAY),
-    );
+      }
+    }, AUTO_DISMISS_DELAY);
 
-    return () => timers.forEach((timer) => clearTimeout(timer));
+    return () => clearTimeout(timer);
   }, [ids]);
 };
 
@@ -274,4 +275,4 @@ const TaskDock = memo(() => {
 
 TaskDock.displayName = 'TaskDock';
 
-export default TaskDock;
+export { TaskDock };

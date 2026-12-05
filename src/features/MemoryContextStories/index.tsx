@@ -7,14 +7,14 @@ import { LayersIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MemoryEntities from '@/features/MemoryEntities';
+import { MemoryEntities } from '@/features/MemoryEntities';
 import { ErrorState, LoadingState } from '@/features/MemoryEntities/States';
 import { useUserMemoryStore } from '@/store/userMemory';
 
 import { groupStories } from './derive';
-import LegacyView from './LegacyView';
-import StoryList from './List';
-import StoryPage from './Page';
+import { LegacyView } from './LegacyView';
+import { StoryList } from './List';
+import { StoryPage } from './Page';
 import { PageSkeleton } from './States';
 import { useStoryView } from './useStoryView';
 
@@ -89,4 +89,4 @@ const MemoryContextStories = memo(() => {
 
 MemoryContextStories.displayName = 'MemoryContextStories';
 
-export default MemoryContextStories;
+export { MemoryContextStories };

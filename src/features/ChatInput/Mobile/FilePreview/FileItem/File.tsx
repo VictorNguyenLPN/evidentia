@@ -5,8 +5,8 @@ import { RotateCw, Trash } from 'lucide-react';
 import { memo } from 'react';
 
 import { FileUploadErrorActions } from '@/business/client/features/FileUploadErrorActions';
-import FileIcon from '@/components/FileIcon';
-import UploadDetail from '@/features/ChatInput/components/UploadDetail';
+import { FileIcon } from '@/components/FileIcon';
+import { UploadDetail } from '@/features/ChatInput/components/UploadDetail';
 import { type UploadFileItem } from '@/types/files';
 
 const styles = stylex.create({
@@ -90,4 +90,4 @@ const FileItem = memo<FileItemProps>(
     );
   },
 );
-export default FileItem;
+export { FileItem };

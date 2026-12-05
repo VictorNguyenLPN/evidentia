@@ -60,4 +60,4 @@ const Sidebar = memo<SidebarProps>(({ items, selectedKey, onSelect }) => {
   );
 });
 
-export default Sidebar;
+export { Sidebar };

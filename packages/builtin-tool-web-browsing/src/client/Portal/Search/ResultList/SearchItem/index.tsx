@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { MouseEvent } from 'react';
 import { memo } from 'react';
 
-import WebFavicon from '@/components/WebFavicon';
+import { WebFavicon } from '@/components/WebFavicon';
 import { useGlobalStore } from '@/store/global';
 
 import TitleExtra from './TitleExtra';

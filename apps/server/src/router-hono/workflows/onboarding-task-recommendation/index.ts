@@ -42,4 +42,4 @@ app.post(
   ),
 );
 
-export default app;
+export { app };

@@ -2,15 +2,15 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import NavPanel from './index';
+import { NavPanel } from './index';
 import { NavPanelPortal } from './NavPanelPortal';
 import {
   clearNavPanelRegistry,
   registerNavPanelContent,
   unregisterNavPanelContent,
 } from './registry';
-import NavPanelShell from './Shell';
-import SideBarLayout from './SideBarLayout';
+import { NavPanelShell } from './Shell';
+import { SideBarLayout } from './SideBarLayout';
 
 const panelRender = vi.fn();
 
@@ -56,7 +56,7 @@ vi.mock('./components/NavPanelDraggable', () => ({
 }));
 
 vi.mock('@/features/HomeSidebar/Content', () => ({
-  default: () => <div>Home sidebar</div>,
+  HomeSidebarContent: () => <div>Home sidebar</div>,
 }));
 
 describe('NavPanel', () => {

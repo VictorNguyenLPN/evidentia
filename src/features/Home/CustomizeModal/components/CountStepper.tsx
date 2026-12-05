@@ -53,4 +53,4 @@ const CountStepper = memo<CountStepperProps>(({ disabled, label, value, min, max
   );
 });
 
-export default CountStepper;
+export { CountStepper };

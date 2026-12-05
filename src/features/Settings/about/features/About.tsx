@@ -17,11 +17,11 @@ import { useTranslation } from 'react-i18next';
 import { ABOUT, mailTo, PRIVACY_URL, TERMS_URL } from '@/const/url';
 import { densityTokens } from '@/styles/density.stylex';
 
-import AboutList from './AboutList';
-import ItemCard from './ItemCard';
-import ItemLink from './ItemLink';
-import UpdateChannel from './UpdateChannel';
-import Version from './Version';
+import { AboutList } from './AboutList';
+import { ItemCard } from './ItemCard';
+import { ItemLink } from './ItemLink';
+import { UpdateChannel } from './UpdateChannel';
+import { Version } from './Version';
 
 const styles = stylex.create({
   title: {
@@ -129,4 +129,4 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default About;
+export { About };

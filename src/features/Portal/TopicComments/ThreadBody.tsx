@@ -3,8 +3,8 @@ import { MessageCircle } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
+import { AsyncError } from '@/components/AsyncError';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import {
   useTopicCommentDetail,
   useTopicCommentReplies,
@@ -14,8 +14,8 @@ import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { useTopicCommentStore } from '@/store/topicComment';
 
-import CommentCard from './CommentCard';
-import Composer from './Composer';
+import { CommentCard } from './CommentCard';
+import { Composer } from './Composer';
 import { styles } from './style';
 import { resolveTopicCommentThreadState } from './threadState';
 import { useTopicCommentEvents } from './useTopicCommentEvents';
@@ -201,4 +201,4 @@ const ThreadBody = memo(() => {
   );
 });
 
-export default ThreadBody;
+export { ThreadBody };

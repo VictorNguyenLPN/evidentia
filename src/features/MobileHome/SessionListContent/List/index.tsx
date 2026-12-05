@@ -3,14 +3,14 @@ import { type SidebarAgentItem } from '@lobechat/types';
 import { createStaticStyles } from '@lobehub/ui';
 import LazyLoad from 'react-lazy-load';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 
-import SkeletonList from '../../SkeletonList';
+import { SkeletonList } from '../../SkeletonList';
 import { useListNavigation } from '../useListNavigation';
-import AddButton from './AddButton';
-import AgentItem from './Item';
+import { AddButton } from './AddButton';
+import { AgentItem } from './Item';
 
 const styles = createStaticStyles(
   ({ css }) => css`
@@ -47,4 +47,4 @@ const AgentList = ({ dataSource, groupId, visibility, showAddButton = true }: Ag
     : showAddButton && <AddButton groupId={groupId ?? undefined} visibility={visibility} />;
 };
 
-export default AgentList;
+export { AgentList };

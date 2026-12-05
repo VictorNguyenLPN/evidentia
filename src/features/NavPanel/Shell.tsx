@@ -1,9 +1,9 @@
 'use client';
 
-import HomeNavPanelPortal from '@/features/HomeSidebar';
+import { HomeNavPanelPortal } from '@/features/HomeSidebar';
 
-import BackOriginTracker from './backOrigin/Tracker';
-import NavPanel from './index';
+import { BackOriginTracker } from './backOrigin/Tracker';
+import { NavPanel } from './index';
 
 // The Home portal is owned by the shell, not by the Home route layout: routes
 // without a dedicated sidebar (for example /tasks, /agents) resolve to the
@@ -19,4 +19,4 @@ const NavPanelShell = () => (
   </>
 );
 
-export default NavPanelShell;
+export { NavPanelShell };

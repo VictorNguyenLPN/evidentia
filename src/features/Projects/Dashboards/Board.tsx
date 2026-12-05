@@ -2,7 +2,7 @@
 
 import { Navigate, useParams } from 'react-router';
 
-import DashboardBoardPage from '@/features/Dashboard/BoardPage';
+import { DashboardBoardPage } from '@/features/Dashboard/BoardPage';
 import { dashboardSelectors, useDashboardStore } from '@/store/dashboard';
 
 import { getProjectDashboardPath } from '../Layout/navigation';
@@ -27,4 +27,4 @@ const ProjectDashboardBoard = () => {
   );
 };
 
-export default ProjectDashboardBoard;
+export { ProjectDashboardBoard };

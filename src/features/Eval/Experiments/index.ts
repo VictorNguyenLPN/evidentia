@@ -1,3 +1,3 @@
 export { createExperimentModal } from './ExperimentCreateModal';
-export { default as ExperimentDetailPage } from './ExperimentDetailPage';
-export { default as ExperimentSummaryCard } from './SummaryCard';
+export { ExperimentDetailPage } from './ExperimentDetailPage';
+export { SummaryCard as ExperimentSummaryCard } from './SummaryCard';

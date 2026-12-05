@@ -13,7 +13,7 @@ import { type ReactNode } from 'react';
 import { memo, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Avatar from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 import { densityVars } from '@/styles/densityVars';
 
 const styles = createStaticStyles(({ css, cssVar: cv }) => ({
@@ -169,11 +169,7 @@ const ChromeTabs = memo<ChromeTabsProps>(
               onClick={() => onChange(item.id)}
             >
               <Flexbox horizontal align="center" gap={6}>
-                {item.icon ? (
-                  item.icon
-                ) : item.avatar ? (
-                  <Avatar avatar={item.avatar} size={18} />
-                ) : null}
+                {item.icon || (item.avatar ? <Avatar avatar={item.avatar} size={18} /> : null)}
                 <span className={styles.tabTitle}>{item.title}</span>
                 {item.isExternal && (
                   <span className={styles.externalTag}>{t('group.profile.external')}</span>
@@ -216,4 +212,4 @@ const ChromeTabs = memo<ChromeTabsProps>(
   },
 );
 
-export default ChromeTabs;
+export { ChromeTabs };

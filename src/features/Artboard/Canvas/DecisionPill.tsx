@@ -83,4 +83,4 @@ const DecisionPill = ({ height, k, title, width }: DecisionPillProps) => {
   );
 };
 
-export default DecisionPill;
+export { DecisionPill };

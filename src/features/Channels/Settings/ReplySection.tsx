@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { ChoiceList } from '@/features/AgentChannel/PlatformDetail/ChoiceList';
 import { ModuleSaveBar } from '@/features/AgentChannel/PlatformDetail/ModuleSaveBar';
 import type { ChannelWakeConfig } from '@/services/channel';

@@ -251,4 +251,4 @@ const SheetGrid = memo<SheetGridProps>(({ sheet }) => {
 
 SheetGrid.displayName = 'SheetGrid';
 
-export default SheetGrid;
+export { SheetGrid };

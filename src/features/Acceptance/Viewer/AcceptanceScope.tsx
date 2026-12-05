@@ -7,8 +7,8 @@ import { useTranslation } from 'react-i18next';
 
 import { isTrpcErrorCode } from '@/utils/trpcError';
 
-import AcceptanceNotFound from './AcceptanceNotFound';
-import QuietState from './QuietState';
+import { AcceptanceNotFound } from './AcceptanceNotFound';
+import { QuietState } from './QuietState';
 import { useAcceptanceBundle } from './useAcceptanceBundle';
 
 type AcceptanceScopeValue = {

@@ -11,9 +11,9 @@ import { useTranslation } from 'react-i18next';
 import { isDesktop } from '@/const/version';
 import { usePermission } from '@/hooks/usePermission';
 
-import ApprovalCard from './ApprovalCard';
-import GoalClarificationCard from './GoalClarificationCard';
-import GoalDecisionCard from './GoalDecisionCard';
+import { ApprovalCard } from './ApprovalCard';
+import { GoalClarificationCard } from './GoalClarificationCard';
+import { GoalDecisionCard } from './GoalDecisionCard';
 import { styles } from './style';
 import { useApprovalIslandCollapse } from './useApprovalIslandCollapse';
 import { useGlobalPendingApprovals } from './useGlobalPendingApprovals';
@@ -162,4 +162,4 @@ const GlobalApprovalNotification = memo(() => {
 
 GlobalApprovalNotification.displayName = 'GlobalApprovalNotification';
 
-export default GlobalApprovalNotification;
+export { GlobalApprovalNotification };

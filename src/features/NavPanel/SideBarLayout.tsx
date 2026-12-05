@@ -3,7 +3,7 @@ import { type CSSProperties, type ReactNode, type UIEvent } from 'react';
 import { memo, Suspense, useCallback, useLayoutEffect, useRef } from 'react';
 
 import { SideBarHeaderSkeleton } from '@/features/NavPanel/components/SideBarSkeleton';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 
 import { useActiveNavKey } from './useActiveNavKey';
 
@@ -54,4 +54,4 @@ const SideBarLayout = memo<SidebarLayoutProps>(({ header, body, contentStyle, fo
   );
 });
 
-export default SideBarLayout;
+export { SideBarLayout };

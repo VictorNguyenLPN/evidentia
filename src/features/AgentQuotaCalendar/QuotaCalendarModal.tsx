@@ -1118,4 +1118,4 @@ export const openQuotaCalendarModal = (
   });
 };
 
-export default QuotaCalendar;
+export { QuotaCalendar };

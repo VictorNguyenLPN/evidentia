@@ -327,4 +327,4 @@ const TaskFilterBar = memo<TaskFilterBarProps>(
 
 TaskFilterBar.displayName = 'TaskFilterBar';
 
-export default TaskFilterBar;
+export { TaskFilterBar };

@@ -54,4 +54,4 @@ const LockStatusBanner = memo(() => {
 
 LockStatusBanner.displayName = 'LockStatusBanner';
 
-export default LockStatusBanner;
+export { LockStatusBanner };

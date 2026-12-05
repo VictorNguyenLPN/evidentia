@@ -132,4 +132,4 @@ const AvatarUpload = memo<AvatarUploadProps>(
 
 AvatarUpload.displayName = 'AvatarUpload';
 
-export default AvatarUpload;
+export { AvatarUpload };

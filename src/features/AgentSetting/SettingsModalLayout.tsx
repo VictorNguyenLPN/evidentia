@@ -7,7 +7,7 @@ import { type LucideIcon, XIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useHeaderActionSize, useInterfaceDensity } from '@/styles/density';
 import { densityTokens } from '@/styles/density.stylex';
 
@@ -117,4 +117,4 @@ const SettingsModalLayout = memo<SettingsModalLayoutProps>(
   },
 );
 
-export default SettingsModalLayout;
+export { SettingsModalLayout };

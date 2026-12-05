@@ -5,7 +5,7 @@ import * as stylex from '@stylexjs/stylex';
 import { InboxIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 
 import { openInboxModal } from './InboxModal';
 import { useInboxUnreadCount } from './useInboxUnreadCount';
@@ -44,4 +44,4 @@ const InboxRow = () => {
   );
 };
 
-export default InboxRow;
+export { InboxRow };

@@ -17,4 +17,4 @@ const TagList = memo<TagListProps>(({ tags = [] }) => {
   );
 });
 
-export default TagList;
+export { TagList };

@@ -193,4 +193,4 @@ const ModeSelect = memo<ModeSelectProps>(({ onChange, value }) => {
   );
 });
 
-export default ModeSelect;
+export { ModeSelect };

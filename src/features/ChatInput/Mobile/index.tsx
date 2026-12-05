@@ -6,18 +6,21 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
-import ChatInputNotice from '@/features/ChatInput/ChatInputNotice';
-import ComposerExpandButton from '@/features/ChatInput/components/ComposerExpandButton';
+import { ChatInputNotice } from '@/features/ChatInput/ChatInputNotice';
+import { ComposerExpandButton } from '@/features/ChatInput/components/ComposerExpandButton';
 import { useChatInputStore } from '@/features/ChatInput/store';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { densityTokens } from '@/styles/density.stylex';
 
-import ActionBar from '../ActionBar';
-import InputEditor from '../InputEditor';
+import { ActionToolbar as ActionBar } from '../ActionBar';
+import { InputEditor } from '../InputEditor';
 import { McpAppContextChips } from '../McpAppContextChips';
-import SendArea from '../SendArea';
+import { SendArea } from '../SendArea';
 
-const FilePreview = dynamic(() => import('./FilePreview'), { ssr: false });
+const FilePreview = dynamic(
+  () => import('./FilePreview').then((m) => ({ default: m.FilePreview })),
+  { ssr: false },
+);
 
 const styles = stylex.create({
   fullscreen: {
@@ -98,4 +101,4 @@ const DesktopChatInput = memo(() => {
 
 DesktopChatInput.displayName = 'DesktopChatInput';
 
-export default DesktopChatInput;
+export { DesktopChatInput };

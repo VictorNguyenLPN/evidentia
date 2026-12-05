@@ -198,4 +198,4 @@ const WorkspaceTab = memo<WorkspaceTabProps>(
 
 WorkspaceTab.displayName = 'WorkingSidebarTab';
 
-export default WorkspaceTab;
+export { WorkspaceTab };

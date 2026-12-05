@@ -8,14 +8,14 @@ import { useActivityTime } from '@/hooks/useActivityTime';
 import { sx } from '@/styles/sx';
 
 import { useAcceptanceScope } from '../AcceptanceScope';
-import AccessRequestEntry from '../Comments/AccessRequestEntry';
-import CommentContent from '../Comments/CommentContent';
+import { AccessRequestEntry } from '../Comments/AccessRequestEntry';
+import { CommentContent } from '../Comments/CommentContent';
 import { buildDiscussionTimeline } from '../Comments/discussionTimeline';
 import { styles } from '../Comments/style';
 import { groupCommentThreads } from '../Comments/threads';
-import TimelineEvent from '../Comments/TimelineEvent';
+import { TimelineEvent } from '../Comments/TimelineEvent';
 import { useAcceptanceCommentList } from '../Comments/useAcceptanceCommentList';
-import QuietState from '../QuietState';
+import { QuietState } from '../QuietState';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
 
 export const ReadComment = ({
@@ -173,4 +173,4 @@ const ReadDiscussion = () => {
   );
 };
 
-export default ReadDiscussion;
+export { ReadDiscussion };

@@ -6,10 +6,10 @@ import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
 import type { LobeChatDatabase } from '@/database/types';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { AiAgentService } from '@/server/services/aiAgent';
+import { redisService } from '@/server/services/redis';
 import { resolveToolMode } from '@/utils/executionTarget';
 
 import { AgentBridgeService } from '../AgentBridgeService';
-import { deletePairingRequest, peekPairingRequest, releasePairingClaim } from '../dmPairingStore';
 import { submitBotFeedback } from '../feedbackSubmit';
 import {
   type BotReplyLocale,
@@ -48,8 +48,6 @@ export function buildCommands(
      *  the applicant's notification has to land in the applicant's DM. */
     client: PlatformClient;
     dmSettings: DmSettings;
-    /** Reads the shared Redis client lazily, when `/approve` runs. */
-    getRedisClient: () => any;
     guestSettings: GuestSettings;
     /** Drop the router's cached bot so the next inbound rebuilds it. */
     invalidateBot: (platform: string, appId: string) => Promise<void>;
@@ -230,12 +228,10 @@ export function buildCommands(
           return;
         }
 
-        const redis = info.getRedisClient();
-        const entry = await peekPairingRequest({
+        const entry = await redisService.botPairing.peekRequest({
           applicationId,
           code,
           platform,
-          redis,
         });
         if (!entry) {
           await ctx.post(renderCommandReply('cmdApproveUnknownCode', ctx.replyLocale));
@@ -291,17 +287,16 @@ export function buildCommands(
           // /approve once the underlying issue clears, without forcing
           // the applicant to mint a new code. Release the peek claim
           // so the retry isn't blocked behind our own lock.
-          await releasePairingClaim({ applicationId, code, platform, redis });
+          await redisService.botPairing.releaseClaim({ applicationId, code, platform });
           await ctx.post(renderCommandReply('cmdApproveFailed', ctx.replyLocale));
           return;
         }
 
-        await deletePairingRequest({
+        await redisService.botPairing.deleteRequest({
           applicationId,
           applicantUserId: entry.applicantUserId,
           code,
           platform,
-          redis,
         });
 
         // Notify the applicant on the surface where they requested access,

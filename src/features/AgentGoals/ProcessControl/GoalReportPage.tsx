@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { HtmlDocumentFrame } from '@/components/HtmlPreview';
 import { useDocumentStore } from '@/store/document';
 
-import GoalReportFullscreen from './GoalReportFullscreen';
+import { GoalReportFullscreen } from './GoalReportFullscreen';
 
 /** How much of the report the result page shows before the reader expands it. */
 const PREVIEW_MAX_HEIGHT = 480;
@@ -111,4 +111,4 @@ const GoalReportPage = memo<{ documentId: string }>(({ documentId }) => {
 
 GoalReportPage.displayName = 'GoalReportPage';
 
-export default GoalReportPage;
+export { GoalReportPage };

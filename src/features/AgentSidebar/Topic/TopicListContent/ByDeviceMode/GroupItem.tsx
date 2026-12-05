@@ -20,7 +20,7 @@ import { MonitorIcon, PlusIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TailMarquee from '@/components/TailMarquee';
+import { TailMarquee } from '@/components/TailMarquee';
 import { getDeviceIcon } from '@/features/DeviceManager/getDeviceIcon';
 import { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { startProjectTopicDraft } from '@/features/Projects/WorkingDirectories/startProjectTopicDraft';
@@ -38,7 +38,7 @@ import { deviceCategoryKey } from '../ByProjectMode/deviceIdentity';
 import { type GroupItemComponentProps } from '../GroupedAccordion';
 import { renderSubGroupTopic } from '../TopicSubGroupItem';
 import { sectionsDeviceGroupByDirectory } from './directorySections';
-import DirectoryTopicList from './DirectoryTopicList';
+import { DirectoryTopicList } from './DirectoryTopicList';
 import {
   findDeviceTopicDirectory,
   hasNamesakeDevice,
@@ -174,4 +174,4 @@ const GroupItem = memo<GroupItemComponentProps>(({ group }) => {
 
 GroupItem.displayName = 'TopicByDeviceGroupItem';
 
-export default GroupItem;
+export { GroupItem };

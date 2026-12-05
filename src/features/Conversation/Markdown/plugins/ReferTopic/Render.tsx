@@ -21,4 +21,4 @@ const Render = memo<MarkdownElementProps<ReferTopicNodeProps>>(({ node }) => {
 
 Render.displayName = 'ReferTopicRender';
 
-export default Render;
+export { Render };

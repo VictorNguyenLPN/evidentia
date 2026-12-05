@@ -2,7 +2,7 @@ import { createStaticStyles, cssVar, Flexbox } from '@lobehub/ui';
 import path from 'path-browserify-esm';
 import React from 'react';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { localFileService } from '@/services/electron/localFileService';
 
 const styles = createStaticStyles(({ css }) => ({

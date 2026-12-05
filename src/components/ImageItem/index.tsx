@@ -118,4 +118,4 @@ const ImageItem = memo<ImageItemProps>(
   },
 );
 
-export default ImageItem;
+export { ImageItem };

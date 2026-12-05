@@ -139,4 +139,4 @@ const EntryDetails = ({ entry, onPin, row }: EntryDetailsProps) => {
   );
 };
 
-export default EntryDetails;
+export { EntryDetails };

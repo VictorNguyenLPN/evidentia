@@ -7,10 +7,10 @@ import React, { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
-import Avatar from '@/components/Avatar';
-import PublishedTime from '@/components/PublishedTime';
+import { Avatar } from '@/components/Avatar';
+import { PublishedTime } from '@/components/PublishedTime';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useQuery } from '@/hooks/useQuery';
 import { resolveCommunityProfileLink } from '@/routes/(main)/community/(detail)/utils/profileLink';
 import { discoverService } from '@/services/discover';
@@ -18,7 +18,7 @@ import { densityTokens } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
 import { type AssistantMarketSource, type DiscoverAssistantItem } from '@/types/discover';
 
-import TokenTag from './TokenTag';
+import { TokenTag } from './TokenTag';
 
 const styles = stylex.create({
   author: {
@@ -233,4 +233,4 @@ const AssistantItem = memo<DiscoverAssistantItem>(
   },
 );
 
-export default AssistantItem;
+export { AssistantItem };

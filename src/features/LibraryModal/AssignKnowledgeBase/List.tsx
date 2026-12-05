@@ -25,10 +25,10 @@ import {
   type PickerKind,
   type PickerSort,
 } from './filterPickerItems';
-import Item from './Item';
-import Loading from './Loading';
+import { PluginItem as Item } from './Item';
+import { Loading } from './Loading';
 import { resolvePickerScope } from './resolvePickerScope';
-import VisibilityTabs, { type PickerVisibility } from './VisibilityTabs';
+import { type PickerVisibility, VisibilityTabs } from './VisibilityTabs';
 
 /** Stable empty list so an un-loaded surface never hands Virtuoso a new array each render. */
 const EMPTY_KNOWLEDGE: KnowledgeItem[] = [];
@@ -192,5 +192,3 @@ export const List = memo<ListProps>(({ defaultKind }) => {
     </Flexbox>
   );
 });
-
-export default List;

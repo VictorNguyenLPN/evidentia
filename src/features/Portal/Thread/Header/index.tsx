@@ -3,11 +3,11 @@ import { ArrowLeftRight } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PortalHeader from '@/features/Portal/components/Header';
+import { Header as PortalHeader } from '@/features/Portal/components/Header';
 import { useChatStore } from '@/store/chat';
 import { useHeaderActionSize } from '@/styles/density';
 
-import Title from './Title';
+import { Header as Title } from './Title';
 
 const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
   const headerActionSize = useHeaderActionSize(true);
@@ -42,4 +42,4 @@ const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
 
 Header.displayName = 'PortalThreadHeader';
 
-export default Header;
+export { Header };

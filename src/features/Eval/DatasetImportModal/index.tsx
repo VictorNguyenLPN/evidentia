@@ -3,8 +3,8 @@
 import { createModal, type ImperativeModalProps, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import DatasetImportContent from './Content';
-import DatasetImportFooter from './Footer';
+import { DatasetImportContent } from './Content';
+import { DatasetImportFooter } from './Footer';
 
 interface CreateOptions {
   archiveOnly?: boolean;

@@ -3,7 +3,7 @@ import { BadgeCheck, CircleUser, Package } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MCPTag from './MCPTag';
+import { MCPTag } from './MCPTag';
 
 interface PluginTagProps {
   author?: string;
@@ -48,4 +48,4 @@ const PluginTag = memo<PluginTagProps>(
   },
 );
 
-export default PluginTag;
+export { PluginTag };

@@ -201,4 +201,4 @@ const TodoList = memo(() => {
 
 TodoList.displayName = 'TodoList';
 
-export default TodoList;
+export { TodoList };

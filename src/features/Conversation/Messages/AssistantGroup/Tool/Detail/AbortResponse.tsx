@@ -13,4 +13,4 @@ const AbortResponse = memo<{ sessionEnded?: boolean }>(({ sessionEnded }) => {
   );
 });
 
-export default AbortResponse;
+export { AbortResponse };

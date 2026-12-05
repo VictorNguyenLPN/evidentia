@@ -1,6 +1,6 @@
 import { memo } from 'react';
 
-import Thinking from '@/features/Conversation/components/Thinking';
+import { Thinking } from '@/features/Conversation/components/Thinking';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
@@ -40,4 +40,4 @@ const Render = memo<MarkdownElementProps>(({ children, id }) => {
   );
 });
 
-export default Render;
+export { Render };

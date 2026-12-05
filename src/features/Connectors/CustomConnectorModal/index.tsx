@@ -9,7 +9,8 @@ import { useTranslation } from 'react-i18next';
 
 import type { ConnectorCredentials, OIDCConfig } from '@/database/schemas';
 import { ConnectorSourceType } from '@/database/schemas';
-import DevModal, {
+import {
+  DevModal,
   type DevModalOAuthFields,
   type DevModalOAuthPlan,
 } from '@/features/PluginDevModal';
@@ -603,4 +604,4 @@ const CustomConnectorModal = memo<CustomConnectorModalProps>(
 
 CustomConnectorModal.displayName = 'CustomConnectorModal';
 
-export default CustomConnectorModal;
+export { CustomConnectorModal };

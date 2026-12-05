@@ -20,9 +20,9 @@ import { EyeOffIcon, GlobeIcon, MoreHorizontalIcon, Trash2Icon } from 'lucide-re
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PrivateLockIcon from '@/components/PrivateLockIcon';
-import UserAvatar from '@/components/UserAvatar';
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { PrivateLockIcon } from '@/components/PrivateLockIcon';
+import { UserAvatar } from '@/components/UserAvatar';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { useDensity } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 
@@ -345,4 +345,4 @@ const EnvironmentItem = memo<EnvironmentItemProps>((props) => {
 
 EnvironmentItem.displayName = 'EnvironmentItem';
 
-export default EnvironmentItem;
+export { EnvironmentItem };

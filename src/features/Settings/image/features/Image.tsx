@@ -94,4 +94,4 @@ const ImageSettings = memo(() => {
 
 ImageSettings.displayName = 'ImageSettings';
 
-export default ImageSettings;
+export { ImageSettings };

@@ -6,10 +6,10 @@ import isEqual from 'fast-deep-equal';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import AdvancedSkeleton from '@/components/Skeleton/Settings/tabs/Advanced';
+import { AsyncError } from '@/components/AsyncError';
+import { AdvancedSkeleton } from '@/components/Skeleton/Settings/tabs/Advanced';
 import { FORM_STYLE } from '@/const/layoutTokens';
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
@@ -124,4 +124,4 @@ const Page = memo<{ showSettingHeader?: boolean }>(({ showSettingHeader = true }
   );
 });
 
-export default Page;
+export { Page };

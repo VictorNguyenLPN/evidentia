@@ -8,9 +8,9 @@ import { ChevronDown, ChevronRight, PanelLeftCloseIcon, PanelLeftOpenIcon } from
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GateSection from './GateSection';
+import { GateSection } from './GateSection';
 import { planDigest } from './gateSummary';
-import SkillDirectory from './SkillDirectory';
+import { SkillDirectory } from './SkillDirectory';
 import { gateStyles } from './style';
 import { usePlanFiles } from './usePlanFiles';
 
@@ -146,4 +146,4 @@ const PlanSection = ({ plan }: { plan: GoalReleaseGateDossier['plan'] }) => {
   );
 };
 
-export default PlanSection;
+export { PlanSection };

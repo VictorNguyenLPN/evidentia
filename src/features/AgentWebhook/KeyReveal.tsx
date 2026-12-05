@@ -16,7 +16,7 @@ import { t as translate } from 'i18next';
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CopyableLabel from '@/components/CopyableLabel';
+import { CopyableLabel } from '@/components/CopyableLabel';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { curlExamples } from './endpoint';

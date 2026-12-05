@@ -6,10 +6,10 @@ import { ChevronDownIcon, ChevronRightIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import type { DashboardWidgetDetail } from '@/services/dashboard';
 
-import WidgetCard from '../WidgetCard';
+import { WidgetCard } from '../WidgetCard';
 import { toPreviewWidget, toSampleWidget } from './previewWidget';
 
 export const reviewStyles = createStaticStyles(({ css }) => ({

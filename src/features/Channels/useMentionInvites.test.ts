@@ -24,8 +24,8 @@ vi.mock('react-i18next', () => ({
       options ? `${key} ${JSON.stringify(options)}` : key,
   }),
 }));
-vi.mock('@/components/AgentAvatar', () => ({ default: () => null }));
-vi.mock('@/components/Avatar', () => ({ default: () => null }));
+vi.mock('@/components/AgentAvatar', () => ({ AgentAvatar: () => null }));
+vi.mock('@/components/Avatar', () => ({ Avatar: () => null }));
 vi.mock('@/store/device/useDeviceList', () => ({ useDeviceList: () => ({}) }));
 vi.mock('./CreateChannel/useChannelAgentOptions', () => ({
   useChannelAgentOptions: () => ({

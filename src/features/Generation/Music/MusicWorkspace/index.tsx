@@ -1,12 +1,12 @@
 'use client';
 
-import GenerationWorkspace from '@/features/Generation/GenerationWorkspace';
+import { GenerationWorkspace } from '@/features/Generation/GenerationWorkspace';
 import { useMusicStore } from '@/store/music';
 import { generationBatchSelectors, musicGenerationTopicSelectors } from '@/store/music/selectors';
 
-import GenerationFeed from '../GenerationFeed';
-import PromptInput from '../PromptInput';
-import SkeletonList from './SkeletonList';
+import { MusicGenerationFeed as GenerationFeed } from '../GenerationFeed';
+import { PromptInput } from '../PromptInput';
+import { SkeletonList } from './SkeletonList';
 
 interface MusicWorkspaceProps {
   embedInput?: boolean;
@@ -28,4 +28,4 @@ const MusicWorkspace = ({ embedInput = true }: MusicWorkspaceProps) => (
   />
 );
 
-export default MusicWorkspace;
+export { MusicWorkspace };

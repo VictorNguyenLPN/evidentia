@@ -4,7 +4,7 @@ import { Outlet } from 'react-router';
 
 import { isDesktop } from '@/const/version';
 import { GroupNotFoundGuard } from '@/features/GroupNotFound';
-import ProtocolUrlHandler from '@/features/ProtocolUrlHandler';
+import { ProtocolUrlHandler } from '@/features/ProtocolUrlHandler';
 import { useInitGroupConfig } from '@/hooks/useInitGroupConfig';
 
 import GroupIdSync from './GroupIdSync';

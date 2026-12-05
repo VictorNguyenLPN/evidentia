@@ -122,4 +122,4 @@ const UserAvatar = memo<UserAvatarProps>(({ avatarOverride }) => {
   return <Avatar avatar={avatarUrl} shape={'square'} size={28} onClick={handleAvatarClick} />;
 });
 
-export default UserAvatar;
+export { UserAvatar };

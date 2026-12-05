@@ -64,4 +64,4 @@ const CollectionFan = memo<CollectionFanProps>(({ urls }) => {
 
 CollectionFan.displayName = 'CollectionFan';
 
-export default CollectionFan;
+export { CollectionFan };

@@ -34,4 +34,4 @@ const OverviewSlot = memo<{ children: ReactNode }>(({ children }) => {
 
 OverviewSlot.displayName = 'OverviewSlot';
 
-export default Object.assign(OverviewSlot, { Outlet, Provider });
+export const OverviewSlotComponent = Object.assign(OverviewSlot, { Outlet, Provider });

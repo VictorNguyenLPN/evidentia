@@ -13,7 +13,7 @@ import { getMcpEventSource } from '@/features/Conversation/Markdown/plugins/McpE
 import { getScmEventSource } from '@/features/Conversation/Markdown/plugins/ScmEvent/parseScmEvent';
 import { getWebhookEventSource } from '@/features/Conversation/Markdown/plugins/WebhookEvent/parseWebhookEvent';
 import { useMessageCommentCount } from '@/features/TopicComment/hooks';
-import MessageCommentBadge from '@/features/TopicComment/MessageCommentBadge';
+import { MessageCommentBadge } from '@/features/TopicComment/MessageCommentBadge';
 import { useUserAvatar } from '@/hooks/useUserAvatar';
 import { useSessionStore } from '@/store/session';
 import { sessionSelectors } from '@/store/session/selectors';
@@ -26,16 +26,16 @@ import {
   useSetMessageItemActionElementPortialContext,
   useSetMessageItemActionTypeContext,
 } from '../Contexts/MessageActionContext';
-import Actions from './Actions';
-import AgentSenderSourceLink from './components/AgentSenderSourceLink';
+import { Actions } from './Actions';
+import { AgentSenderSourceLink } from './components/AgentSenderSourceLink';
 import { McpEventAvatar, McpEventSenderTitle } from './components/McpEventSender';
-import UserMessageContent from './components/MessageContent';
+import { UserMessageContent } from './components/MessageContent';
 import { ScmEventAvatar, ScmEventSenderTitle } from './components/ScmEventSender';
 import { WebhookEventAvatar, WebhookEventSenderTitle } from './components/WebhookEventSender';
 import { UserMessageExtra } from './Extra';
 import { McpAppSourceFooter } from './McpAppSourceFooter';
 import { getAgentSender, getBotSender, resolveSenderIdentity } from './resolveSenderIdentity';
-import ScheduledRunFooter from './ScheduledRunFooter';
+import { ScheduledRunFooter } from './ScheduledRunFooter';
 import {
   SubAgentSenderTags,
   SubAgentThreadLink,
@@ -224,4 +224,4 @@ const UserMessage = memo<UserMessageProps>(({ id, disableEditing, index }) => {
   );
 }, isEqual);
 
-export default UserMessage;
+export { UserMessage };

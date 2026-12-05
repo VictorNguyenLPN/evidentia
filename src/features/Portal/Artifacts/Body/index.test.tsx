@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ArtifactDisplayMode } from '@/store/chat/slices/portal/initialState';
 import { ArtifactType } from '@/types/artifact';
 
-import ArtifactsUI from './index';
+import { ArtifactsUI } from './index';
 
 const mockArtifactState = vi.hoisted(() => ({
   artifactCodeLanguage: undefined as string | undefined,
@@ -71,7 +71,7 @@ vi.mock('@/store/chat/selectors', () => ({
 }));
 
 vi.mock('./Renderer', () => ({
-  default: ({ animated, content }: { animated?: boolean; content: string; type?: string }) => (
+  Renderer: ({ animated, content }: { animated?: boolean; content: string; type?: string }) => (
     <div data-animated={String(Boolean(animated))} data-testid="artifact-preview">
       {content}
     </div>

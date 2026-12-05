@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useActivityTime } from '@/hooks/useActivityTime';
 
-import DecisionGraph from './DecisionGraph';
+import { DecisionGraph } from './DecisionGraph';
 import { buildDecisionGraph } from './decisionGraphModel';
 import { buildDecisionRows, type DecisionRow } from './decisionList';
 import { AgentActor, UserActor } from './GoalActors';
@@ -247,4 +247,4 @@ const Decisions = memo<{ graph: GoalGraphView; onSelect: (nodeId: string) => voi
 
 Decisions.displayName = 'GoalDecisions';
 
-export default Decisions;
+export { Decisions };

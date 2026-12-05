@@ -3,18 +3,18 @@ import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import CreateGenerationPage from './CreateGenerationPage';
+import { CreateGenerationPage } from './CreateGenerationPage';
 
 vi.mock('@/features/NavHeader', () => ({
-  default: () => <div data-testid="nav-header" />,
+  NavHeader: () => <div data-testid="nav-header" />,
 }));
 
 vi.mock('@/features/WideScreenContainer', () => ({
-  default: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+  WideScreenContainer: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
 }));
 
 vi.mock('@/features/WideScreenContainer/WideScreenButton', () => ({
-  default: () => <button type="button">wide</button>,
+  WideScreenButton: () => <button type="button">wide</button>,
 }));
 
 vi.mock('@/hooks/useQueryParam', () => ({

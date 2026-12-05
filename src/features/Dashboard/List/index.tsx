@@ -5,15 +5,15 @@ import { LayoutDashboardIcon, PlusIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import NavHeader from '@/features/NavHeader';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { NavHeader } from '@/features/NavHeader';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { dashboardSelectors, useDashboardStore } from '@/store/dashboard';
 
 import { openCreateDashboardModal } from '../DashboardFormModal';
 import { dashboardPageStyles as pageStyles } from '../pageStyles';
-import DashboardListCard, { dashboardListStyles } from './DashboardListCard';
+import { DashboardListCard, dashboardListStyles } from './DashboardListCard';
 
 /** Home: the personal boards (no workspace / project / agent) and creating one. */
 const DashboardListPage = memo(() => {
@@ -94,4 +94,4 @@ const DashboardListPage = memo(() => {
 
 DashboardListPage.displayName = 'DashboardListPage';
 
-export default DashboardListPage;
+export { DashboardListPage };

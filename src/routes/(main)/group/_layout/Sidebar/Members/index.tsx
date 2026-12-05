@@ -9,14 +9,13 @@ import {
   ActionIcon,
   cx,
   Flexbox,
-  Text,
 } from '@lobehub/ui';
 import { ArrowUpDown, Loader2Icon, UserPlus } from 'lucide-react';
 import { type MouseEvent } from 'react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import { useInitGroupConfig } from '@/hooks/useInitGroupConfig';
 import { usePermission } from '@/hooks/usePermission';

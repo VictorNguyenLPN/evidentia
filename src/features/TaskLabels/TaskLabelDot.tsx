@@ -32,4 +32,4 @@ const TaskLabelDot = memo<TaskLabelDotProps>(({ color, size }) => (
 
 TaskLabelDot.displayName = 'TaskLabelDot';
 
-export default TaskLabelDot;
+export { TaskLabelDot };

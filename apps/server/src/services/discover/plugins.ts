@@ -10,7 +10,7 @@ import {
 import { PluginSorts } from '@lobechat/types';
 import { type CategoryItem, type CategoryListQuery } from '@lobehub/market-sdk';
 import dayjs from 'dayjs';
-import { cloneDeep, countBy, isString, merge } from 'es-toolkit/compat';
+import { countBy, isString, merge } from 'es-toolkit/compat';
 
 import { normalizeLocale } from '@/locales/resources';
 
@@ -97,7 +97,7 @@ export const getPluginDetail = async (
   const raw = all.find((item) => item.identifier === identifier);
   if (raw) {
     log('getPluginDetail: found plugin in legacy list for identifier=%s', identifier);
-    const mergedRaw = merge(cloneDeep(DEFAULT_DISCOVER_PLUGIN_ITEM), raw);
+    const mergedRaw = merge(structuredClone(DEFAULT_DISCOVER_PLUGIN_ITEM), raw);
     const list = await service.getPluginList({
       category: mergedRaw.category,
       locale,
@@ -159,7 +159,7 @@ export const getPluginDetail = async (
       tags: (mcpDetail as any).tags || [],
       title: (mcpDetail as any).name || mcpDetail.identifier,
     };
-    const plugin = merge(cloneDeep(DEFAULT_DISCOVER_PLUGIN_ITEM), convertedMcp);
+    const plugin = merge(structuredClone(DEFAULT_DISCOVER_PLUGIN_ITEM), convertedMcp);
     log('getPluginDetail: returning converted MCP plugin');
     return plugin as DiscoverPluginDetail;
   } catch (error) {

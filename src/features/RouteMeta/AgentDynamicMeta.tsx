@@ -110,4 +110,4 @@ export const MailDynamicMeta = createAgentSectionDynamicMeta('navigation.mail');
 export const AutomationsDynamicMeta = createAgentSectionDynamicMeta('navigation.automations');
 export const WebhookDynamicMeta = createAgentSectionDynamicMeta('navigation.webhook');
 
-export default AgentDynamicMeta;
+export { AgentDynamicMeta };

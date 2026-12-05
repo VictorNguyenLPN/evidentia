@@ -4,8 +4,8 @@ import { Outlet } from 'react-router';
 
 import { isDesktop } from '@/const/version';
 import { AgentNotFoundGuard } from '@/features/AgentNotFound';
-import AgentSidebar from '@/features/AgentSidebar';
-import ProtocolUrlHandler from '@/features/ProtocolUrlHandler';
+import { Sidebar as AgentSidebar } from '@/features/AgentSidebar';
+import { ProtocolUrlHandler } from '@/features/ProtocolUrlHandler';
 import AgentIdSync from '@/routes/(main)/agent/_layout/AgentIdSync';
 
 import PortalAutoCollapse from './PortalAutoCollapse';

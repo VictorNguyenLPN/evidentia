@@ -4,7 +4,7 @@ import { Flexbox, SearchBar } from '@lobehub/ui';
 import { memo, type PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SearchResults from './SearchResults';
+import { SearchResults } from './SearchResults';
 import { useImeAwareQuery } from './useImeAwareQuery';
 import { type SettingsSearchScope, useSettingsSearch } from './useSettingsSearch';
 
@@ -48,4 +48,4 @@ const SearchSection = memo<PropsWithChildren<{ scope: SettingsSearchScope }>>(
 
 SearchSection.displayName = 'SettingsSearchSection';
 
-export default SearchSection;
+export { SearchSection };

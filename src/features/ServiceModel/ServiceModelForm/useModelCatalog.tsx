@@ -7,7 +7,7 @@ import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
 
 import { decisionModelProviders } from '../decisionModelProviders';
 import { type ModelRef } from '../serviceModelState';
-import ModelLabel from './ModelLabel';
+import { ModelLabel } from './ModelLabel';
 
 /** `vision` is the chat models that can read images. */
 export type ModelKind = 'asr' | 'chat' | 'decision' | 'embedding' | 'vision';

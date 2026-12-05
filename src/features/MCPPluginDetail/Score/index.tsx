@@ -2,7 +2,7 @@ import { Block, Flexbox, Grid } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Title from '@/features/Community/Title';
+import { Title } from '@/features/Community/Title';
 import {
   calculateScore,
   calculateScoreFlags,
@@ -12,9 +12,9 @@ import {
 import { useScoreList } from '@/features/MCP/useScoreList';
 
 import { useDetailContext } from '../DetailProvider';
-import GithubBadge from './GithubBadge';
-import ScoreList from './ScoreList';
-import TotalScore from './TotalScore';
+import { GithubBadge } from './GithubBadge';
+import { ScoreList } from './ScoreList';
+import { TotalScore } from './TotalScore';
 
 const Score = memo(() => {
   const { t } = useTranslation('discover');
@@ -84,4 +84,4 @@ const Score = memo(() => {
   );
 });
 
-export default Score;
+export { Score };

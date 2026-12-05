@@ -157,10 +157,11 @@ const SetupGuide = memo(() => {
                           showLanguage
                           fileName={'ollama.service'}
                           language={'bash'}
-                          children={`[Service]
+                        >
+                          {`[Service]
 
 Environment="OLLAMA_ORIGINS=*"`}
-                        />
+                        </Highlighter>
                         {t('OllamaSetupGuide.cors.linux.reboot')}
                       </Flexbox>
                     ),
@@ -225,4 +226,4 @@ Environment="OLLAMA_ORIGINS=*"`}
   );
 });
 
-export default SetupGuide;
+export { SetupGuide };

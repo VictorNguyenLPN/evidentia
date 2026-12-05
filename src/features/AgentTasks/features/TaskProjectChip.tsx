@@ -2,7 +2,7 @@ import { cssVar, Text } from '@lobehub/ui';
 import { cssVar as sxVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 
-import ProjectAvatar from '@/features/Projects/ProjectAvatar';
+import { ProjectAvatar } from '@/features/Projects/ProjectAvatar';
 import { projectListItemSelector, useProjectStore } from '@/store/project';
 import { useUserStore } from '@/store/user';
 import { labPreferSelectors } from '@/store/user/selectors';
@@ -60,4 +60,4 @@ const TaskProjectChip = ({ projectId }: TaskProjectChipProps) => {
   );
 };
 
-export default TaskProjectChip;
+export { TaskProjectChip };

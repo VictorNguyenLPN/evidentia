@@ -1,20 +1,20 @@
 import { Hono } from 'hono';
 
-import agentEvalRunApp from './agent-eval-run';
-import agentSignalApp from './agent-signal';
-import expertiseHistoryApp from './expertise-history';
-import expertiseRejectionApp from './expertise-rejection';
-import goalApp from './goal';
+import { app as agentEvalRunApp } from './agent-eval-run';
+import { app as agentSignalApp } from './agent-signal';
+import { app as expertiseHistoryApp } from './expertise-history';
+import { app as expertiseRejectionApp } from './expertise-rejection';
+import { app as goalApp } from './goal';
 import { inboundWebhookWorkflowApp } from './inbound-webhook';
-import memoryUserMemoryApp from './memory-user-memory';
+import { app as memoryUserMemoryApp } from './memory-user-memory';
 import { workflowAuth } from './middlewares/qstashAuth';
-import onboardingTaskRecommendationApp from './onboarding-task-recommendation';
-import onboardingUnderstandingApp from './onboarding-understanding';
-import taskApp from './task';
-import topicAutoSummaryApp from './topic-auto-summary';
-import trashApp from './trash';
-import verifyApp from './verify';
-import widgetApp from './widget';
+import { app as onboardingTaskRecommendationApp } from './onboarding-task-recommendation';
+import { app as onboardingUnderstandingApp } from './onboarding-understanding';
+import { app as taskApp } from './task';
+import { app as topicAutoSummaryApp } from './topic-auto-summary';
+import { app as trashApp } from './trash';
+import { app as verifyApp } from './verify';
+import { app as widgetApp } from './widget';
 
 const app = new Hono().basePath('/api/workflows');
 const disableExcludedWorkflows = process.env.DISABLE_EXCLUDED_WORKFLOWS === '1';
@@ -39,4 +39,4 @@ if (!disableExcludedWorkflows) {
   app.route('/widget', widgetApp);
 }
 
-export default app;
+export { app };

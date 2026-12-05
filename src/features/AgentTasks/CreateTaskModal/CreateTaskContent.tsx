@@ -19,7 +19,7 @@ import { type KeyboardEvent, memo, useCallback, useEffect, useRef, useState } fr
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { EditorCanvas } from '@/features/EditorCanvas';
 import {
@@ -28,8 +28,8 @@ import {
 } from '@/features/EditorCanvas/editorAttachments';
 import { releaseEditorSelection } from '@/features/EditorCanvas/releaseEditorSelection';
 import { pickedLabelIds, resolveTaskLabelRefs } from '@/features/TaskLabels/labelPickerModel';
-import TaskLabelChips from '@/features/TaskLabels/TaskLabelChips';
-import TaskLabelPicker from '@/features/TaskLabels/TaskLabelPicker';
+import { TaskLabelChips } from '@/features/TaskLabels/TaskLabelChips';
+import { TaskLabelPicker } from '@/features/TaskLabels/TaskLabelPicker';
 import { usePermission } from '@/hooks/usePermission';
 import { useGlobalStore } from '@/store/global';
 import { getTaskStoreState, useTaskStore } from '@/store/task';
@@ -37,15 +37,15 @@ import { taskLabelSelectors } from '@/store/task/selectors';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import AssigneeAgentSelector from '../features/AssigneeAgentSelector';
-import AssigneeAvatar from '../features/AssigneeAvatar';
-import AssigneeMemberSelector from '../features/AssigneeMemberSelector';
-import AssigneeUserAvatar from '../features/AssigneeUserAvatar';
-import TaskExecutionControls from '../features/TaskExecutionControls';
-import TaskPriorityTag from '../features/TaskPriorityTag';
-import TaskProjectPickerChip from '../features/TaskProjectPickerChip';
-import TaskVisibilityChipLabel from '../features/TaskVisibilityChipLabel';
-import TaskVisibilityTag from '../features/TaskVisibilityTag';
+import { AssigneeAgentSelector } from '../features/AssigneeAgentSelector';
+import { AssigneeAvatar } from '../features/AssigneeAvatar';
+import { AssigneeMemberSelector } from '../features/AssigneeMemberSelector';
+import { AssigneeUserAvatar } from '../features/AssigneeUserAvatar';
+import { TaskExecutionControls } from '../features/TaskExecutionControls';
+import { TaskPriorityTag } from '../features/TaskPriorityTag';
+import { TaskProjectPickerChip } from '../features/TaskProjectPickerChip';
+import { TaskVisibilityChipLabel } from '../features/TaskVisibilityChipLabel';
+import { TaskVisibilityTag } from '../features/TaskVisibilityTag';
 import { UnassignedAssigneeIcon } from '../features/UnassignedAssigneeIcon';
 import { useTaskProjectChoice } from '../features/useTaskProjectChoice';
 import { resolveMemberAssignee } from '../shared/memberAssigneeMode';
@@ -55,7 +55,7 @@ import { useDefaultMemberAssignee } from '../shared/useDefaultMemberAssignee';
 import { useEscapeDiscardGuard } from '../shared/useEscapeDiscardGuard';
 import { useUserDisplayMeta } from '../shared/useUserDisplayMeta';
 import { hasUnsavedTaskDraft } from './hasUnsavedTaskDraft';
-import ScheduleChip from './ScheduleChip';
+import { ScheduleChip } from './ScheduleChip';
 import {
   createDefaultScheduleDraft,
   type ScheduleDraft,
@@ -581,4 +581,4 @@ const CreateTaskContent = memo<CreateTaskContentProps>(
   },
 );
 
-export default CreateTaskContent;
+export { CreateTaskContent };

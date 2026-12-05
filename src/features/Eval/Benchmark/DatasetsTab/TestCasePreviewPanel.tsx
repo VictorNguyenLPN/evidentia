@@ -98,4 +98,4 @@ const TestCasePreviewPanel = memo<TestCasePreviewPanelProps>(({ testCase, onClos
   );
 });
 
-export default TestCasePreviewPanel;
+export { TestCasePreviewPanel };

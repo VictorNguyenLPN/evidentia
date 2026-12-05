@@ -25,7 +25,7 @@ import { useTranslation } from 'react-i18next';
 import { sx } from '@/styles/sx';
 
 import { floatingActionHostMarker, videoPlayerMarker } from '../../markers.stylex';
-import FloatingCommentAction from '../FloatingCommentAction';
+import { FloatingCommentAction } from '../FloatingCommentAction';
 import { noteKeyOf, toClaimMarkers, toNoteMarkers, toSections } from './chapters';
 import { readStoredRate, storeRate } from './playbackRate';
 import { styles } from './style';

@@ -9,8 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { densityTokens, sidebarRow } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
 
-import ChecksList from './ChecksList';
-import DockActionButton from './DockActionButton';
+import { ChecksList } from './ChecksList';
+import { DockActionButton } from './DockActionButton';
 import { failedChecksMarker } from './markers.stylex';
 import { type DockAction, type MergeDockInput, resolveMergeDock } from './mergeDockData';
 import { readMergeMethod, writeMergeMethod } from './mergeMethodStorage';
@@ -252,4 +252,4 @@ const MergeDock = memo<MergeDockProps>(
 
 MergeDock.displayName = 'PullRequestMergeDock';
 
-export default MergeDock;
+export { MergeDock };

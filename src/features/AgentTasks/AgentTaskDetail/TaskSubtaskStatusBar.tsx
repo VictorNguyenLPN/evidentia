@@ -107,4 +107,4 @@ const TaskSubtaskStatusBar = memo<{ subtasks: TaskDetailSubtask[] }>(({ subtasks
 
 TaskSubtaskStatusBar.displayName = 'TaskSubtaskStatusBar';
 
-export default TaskSubtaskStatusBar;
+export { TaskSubtaskStatusBar };

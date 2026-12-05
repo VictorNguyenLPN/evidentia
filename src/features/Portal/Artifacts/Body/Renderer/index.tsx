@@ -1,12 +1,14 @@
 import { Markdown, Mermaid } from '@lobehub/ui';
 import { memo } from 'react';
 
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 
-import HTMLRenderer from './HTML';
-import SVGRender from './SVG';
+import { HTMLRenderer } from './HTML';
+import { SVGRenderer as SVGRender } from './SVG';
 
-const ReactRenderer = dynamic(() => import('./React'), { ssr: false });
+const ReactRenderer = dynamic(() => import('./React').then((m) => ({ default: m.ReactRenderer })), {
+  ssr: false,
+});
 
 const Renderer = memo<{ animated?: boolean; content: string; type?: string }>(
   ({ animated, content, type }) => {
@@ -34,4 +36,4 @@ const Renderer = memo<{ animated?: boolean; content: string; type?: string }>(
   },
 );
 
-export default Renderer;
+export { Renderer };

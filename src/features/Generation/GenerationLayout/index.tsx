@@ -32,4 +32,4 @@ const GenerationLayout: FC<GenerationLayoutProps> = ({ extra, sidebar, useStore 
   </>
 );
 
-export default GenerationLayout;
+export { GenerationLayout };

@@ -29,4 +29,4 @@ const HomeAgentIdSync = () => {
   return null;
 };
 
-export default HomeAgentIdSync;
+export { HomeAgentIdSync };

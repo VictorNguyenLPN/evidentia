@@ -50,4 +50,4 @@ const ExperimentStats = memo<ExperimentStatsProps>(({ experiment, datasetCount }
   );
 });
 
-export default ExperimentStats;
+export { ExperimentStats };

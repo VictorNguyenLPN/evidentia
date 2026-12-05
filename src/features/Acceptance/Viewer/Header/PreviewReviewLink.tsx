@@ -47,4 +47,4 @@ const PreviewReviewLink = memo<PreviewReviewLinkProps>(({ acceptanceId, rounds }
 
 PreviewReviewLink.displayName = 'PreviewReviewLink';
 
-export default PreviewReviewLink;
+export { PreviewReviewLink };

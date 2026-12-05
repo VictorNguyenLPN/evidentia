@@ -31,4 +31,4 @@ const WideScreenButton = memo(() => {
   );
 });
 
-export default WideScreenButton;
+export { WideScreenButton };

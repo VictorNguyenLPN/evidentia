@@ -1,9 +1,9 @@
 'use client';
 
-import AppDetailSkeleton from '@/features/Settings/oauth-apps/features/AppDetailSkeleton';
-import AppListSkeleton from '@/features/Settings/oauth-apps/features/AppListSkeleton';
+import { AppDetailSkeleton } from '@/features/Settings/oauth-apps/features/AppDetailSkeleton';
+import { AppListSkeleton } from '@/features/Settings/oauth-apps/features/AppListSkeleton';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import type { SettingsTabSkeleton, SettingsTabSkeletonProps } from './types';
 
 /** The list is one bordered card of app rows; `/settings/oauth-apps/:id` is one app's page. */
@@ -16,4 +16,4 @@ const PageActions = ({ sub }: SettingsTabSkeletonProps) =>
 
 const OAuthAppsSkeleton: SettingsTabSkeleton = { Body, PageActions };
 
-export default OAuthAppsSkeleton;
+export { OAuthAppsSkeleton };

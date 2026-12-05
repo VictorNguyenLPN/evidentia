@@ -41,4 +41,4 @@ const BackLink = memo<{ onClick: () => void }>(({ onClick }) => {
 
 BackLink.displayName = 'MarketBackLink';
 
-export default BackLink;
+export { BackLink };

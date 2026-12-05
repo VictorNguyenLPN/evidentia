@@ -13,8 +13,8 @@ import {
   DEVTOOLS_GROUP_DETAIL,
   DEVTOOLS_GROUP_ID,
 } from './fixtures';
-import Sidebar from './Sidebar';
-import ToolPage from './ToolPage';
+import { Sidebar } from './Sidebar';
+import { DevtoolsToolPage as ToolPage } from './ToolPage';
 import { useDevtoolsEntries } from './useDevtoolsEntries';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -89,4 +89,4 @@ const RenderGallery = () => {
   );
 };
 
-export default RenderGallery;
+export { RenderGallery };

@@ -40,4 +40,4 @@ const FormInput = memo<FormInputProps>(({ onBlur, onChange, value: defaultValue,
 
 FormInput.displayName = 'FormInput';
 
-export default FormInput;
+export { FormInput };

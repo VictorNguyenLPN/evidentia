@@ -4,15 +4,14 @@ import {
   AccordionPanel,
   AccordionTrigger,
   Flexbox,
-  Text,
 } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 
-import TopicItem from '../../List/Item';
+import { TopicItem } from '../../List/Item';
 import { type GroupItemComponentProps } from '../GroupedAccordion';
 import { formatTimeGroupId } from './timeGroupTitle';
 
@@ -60,4 +59,4 @@ const GroupItem = memo<GroupItemComponentProps>(({ group }) => {
 
 GroupItem.displayName = 'TopicByTimeGroupItem';
 
-export default GroupItem;
+export { GroupItem };

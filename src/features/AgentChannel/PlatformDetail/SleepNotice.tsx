@@ -69,4 +69,4 @@ const SleepNotice = memo<SleepNoticeProps>(
 
 SleepNotice.displayName = 'SleepNotice';
 
-export default SleepNotice;
+export { SleepNotice };

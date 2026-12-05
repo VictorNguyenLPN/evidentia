@@ -5,11 +5,11 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useCallback } from 'react';
 import { useLocation, useParams, useSearchParams } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { SkillDetailView, SkillNavKey } from '@/features/CommunitySkillDetail';
 import { catalogStyles } from '@/features/Marketplace/Catalog/style';
-import MarketplaceSkillDetail from '@/features/Marketplace/Skills/SkillDetail';
+import { SkillDetail as MarketplaceSkillDetail } from '@/features/Marketplace/Skills/SkillDetail';
 import { useQuery } from '@/hooks/useQuery';
 import { useDiscoverStore } from '@/store/discover';
 import { skillSelectors } from '@/store/discover/selectors';

@@ -9,10 +9,10 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useIsWorkspaceOwner } from '@/business/client/hooks/useIsWorkspaceOwner';
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { createAgentSkillStoreModal } from '@/features/AgentSkillStore';
-import ActionDropdown from '@/features/ChatInput/ActionBar/components/ActionDropdown';
-import ToolItem from '@/features/ChatInput/ActionBar/Tools/ToolItem';
+import { ActionDropdown } from '@/features/ChatInput/ActionBar/components/ActionDropdown';
+import { ToolItem } from '@/features/ChatInput/ActionBar/Tools/ToolItem';
 import { useControls } from '@/features/ChatInput/ActionBar/Tools/useControls';
 import { createStore, Provider } from '@/features/ChatInput/store';
 import { createSkillStoreModal } from '@/features/SkillStore';
@@ -26,12 +26,12 @@ import { useUserStore } from '@/store/user';
 
 import type { AgentToolProps } from '../AgentTool';
 import type { ItemConnection } from '../ItemDetailPanel';
-import PluginTag from '../PluginTag';
-import ProfilePopoverContent from '../PopoverContent';
-import ToolListGroup, { type ToolGroupMeta } from '../ToolListGroup';
+import { PluginTag } from '../PluginTag';
+import { PopoverContent as ProfilePopoverContent } from '../PopoverContent';
+import { type ToolGroupMeta, ToolListGroup } from '../ToolListGroup';
 import { buildAgentToolRows, countAvailableTools } from './agentToolRows';
-import CapabilitySettingsButton, { isConfigurableCapability } from './CapabilitySettingsButton';
-import ConnectionMenu from './ConnectionMenu';
+import { CapabilitySettingsButton, isConfigurableCapability } from './CapabilitySettingsButton';
+import { ConnectionMenu } from './ConnectionMenu';
 import { isAvailableLibraryConnection, isComposioConnection } from './useOwnConnection';
 
 interface Props extends Pick<AgentToolProps, 'onOpenDetail'> {
@@ -260,4 +260,4 @@ const AgentToolList = ({ agentId, ...props }: Props) => (
   </Provider>
 );
 
-export default AgentToolList;
+export { AgentToolList };

@@ -75,4 +75,4 @@ MobileAgentProfileTabs.displayName = 'MobileAgentProfileTabs';
 const AgentProfileTabs = (props: AgentProfileTabsProps) =>
   isMobileSurface() ? <MobileAgentProfileTabs {...props} /> : null;
 
-export default AgentProfileTabs;
+export { AgentProfileTabs };

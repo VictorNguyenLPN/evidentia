@@ -2,7 +2,7 @@ import { Block, Button, Flexbox, Text } from '@lobehub/ui';
 import { RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 
 import { useVerifyEmail } from './useVerifyEmail';
 

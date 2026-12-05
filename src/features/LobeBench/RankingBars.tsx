@@ -271,4 +271,4 @@ const RankingBars = ({ legendRate, legendReach, onSelect, rows }: RankingBarsPro
   );
 };
 
-export default RankingBars;
+export { RankingBars };

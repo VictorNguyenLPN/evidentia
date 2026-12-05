@@ -5,12 +5,12 @@ import { Form, useForm, useWatch } from '@lobehub/ui/form';
 import { type FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AvatarUpload from '@/components/AvatarUpload';
+import { AvatarUpload } from '@/components/AvatarUpload';
 import { type OAuthAppItem, type UpdateOAuthAppParams } from '@/types/oauthApp';
 
 import { useLogoUpload } from '../../useLogoUpload';
 import { AppLogoPlaceholder } from '../AppLogo';
-import SectionCard from './SectionCard';
+import { SectionCard } from './SectionCard';
 
 const LOGO_SIZE = 64;
 
@@ -151,4 +151,4 @@ const BasicInfoCard: FC<BasicInfoCardProps> = ({ canEdit, detail, onSubmit }) =>
   );
 };
 
-export default BasicInfoCard;
+export { BasicInfoCard };

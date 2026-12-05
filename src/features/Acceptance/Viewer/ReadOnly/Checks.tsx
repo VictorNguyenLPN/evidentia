@@ -19,7 +19,7 @@ import {
   splitCheckReviews,
 } from '../Checks/readPresentation';
 import type { AcceptanceCheck } from '../Checks/types';
-import ThreadEvidence from '../Comments/ThreadEvidence';
+import { ThreadEvidence } from '../Comments/ThreadEvidence';
 import { groupCommentThreads, threadsForCheck } from '../Comments/threads';
 import { useAcceptanceCommentList } from '../Comments/useAcceptanceCommentList';
 import { EvidenceList } from '../Evidence/EvidenceList';
@@ -250,4 +250,4 @@ const ReadChecks = () => {
   );
 };
 
-export default ReadChecks;
+export { ReadChecks };

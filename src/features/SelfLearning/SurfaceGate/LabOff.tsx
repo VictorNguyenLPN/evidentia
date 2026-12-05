@@ -23,4 +23,4 @@ const LabOff = () => {
   );
 };
 
-export default LabOff;
+export { LabOff };

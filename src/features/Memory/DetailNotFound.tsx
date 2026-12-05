@@ -34,4 +34,4 @@ const DetailNotFound = memo(() => {
   );
 });
 
-export default DetailNotFound;
+export { DetailNotFound };

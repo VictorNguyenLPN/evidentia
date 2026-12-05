@@ -10,7 +10,7 @@ import type { ProjectListItem } from '@/store/project';
 
 import { FolderCard } from './FolderCard';
 import type { OverviewStatus } from './FolderCard/folderSheet';
-import SortableProjectRows from './SortableProjectRows';
+import { SortableProjectRows } from './SortableProjectRows';
 
 const styles = stylex.create({
   create: {

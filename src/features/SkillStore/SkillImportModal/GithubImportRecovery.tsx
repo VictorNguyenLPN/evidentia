@@ -4,14 +4,14 @@ import { ArrowUpRight, LockKeyhole } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import {
   ConnectorConnectionMarketAuthRequiredError,
   ConnectorConnectionPopupBlockedError,
   useConnectorConnection,
 } from '@/features/RecommendTaskTemplates/useConnectorConnection';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { usePermission } from '@/hooks/usePermission';
 
 const github: TaskTemplateConnectorReference[] = [{ identifier: 'github', source: 'lobehub' }];

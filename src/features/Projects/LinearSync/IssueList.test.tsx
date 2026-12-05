@@ -6,7 +6,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { SWRConfig } from 'swr';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import IssueList from './IssueList';
+import { IssueList } from './IssueList';
 
 const mocks = vi.hoisted(() => ({
   countIssues: vi.fn(),

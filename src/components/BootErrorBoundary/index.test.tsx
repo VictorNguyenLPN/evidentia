@@ -2,7 +2,7 @@ import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { useEffect, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import BootErrorBoundary from './index';
+import { BootErrorBoundary } from './index';
 
 const BOOT_RELOAD_SESSION_KEY = 'lobe:boot:hard-reload-attempts';
 

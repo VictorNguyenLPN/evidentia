@@ -75,4 +75,4 @@ const ModelSelect = memo<ModelSelectProps>(({ value, onChange, ...rest }) => {
   );
 });
 
-export default ModelSelect;
+export { ModelSelect };

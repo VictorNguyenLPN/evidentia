@@ -30,4 +30,4 @@ const GroupItem = memo<GroupItemProps>(({ id, name, source, logo, disabled }) =>
   );
 });
 
-export default GroupItem;
+export { GroupItem };

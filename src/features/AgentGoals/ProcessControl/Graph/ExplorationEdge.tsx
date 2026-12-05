@@ -54,4 +54,4 @@ const ExplorationEdge = (props: EdgeProps) => {
     />
   );
 };
-export default ExplorationEdge;
+export { ExplorationEdge };

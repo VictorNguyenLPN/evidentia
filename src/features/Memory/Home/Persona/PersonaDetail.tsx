@@ -56,4 +56,4 @@ const PersonaDetail = memo<PersonaDetailProps>(({ children }) => {
   );
 });
 
-export default PersonaDetail;
+export { PersonaDetail };

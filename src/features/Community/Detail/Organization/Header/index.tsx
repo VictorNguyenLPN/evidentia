@@ -7,11 +7,11 @@ import { Globe } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FollowButton from '@/features/Community/Detail/FollowButton';
+import { FollowButton } from '@/features/Community/Detail/FollowButton';
 
 import { useOrganizationDetailContext } from '../DetailProvider';
-import FollowStats from '../FollowStats';
-import Banner from './Banner';
+import { FollowStats } from '../FollowStats';
+import { Banner } from './Banner';
 
 const normalizeUrl = (input?: string | null) => {
   if (!input) return undefined;
@@ -95,4 +95,4 @@ const OrganizationHeader = memo(() => {
   );
 });
 
-export default OrganizationHeader;
+export { OrganizationHeader };

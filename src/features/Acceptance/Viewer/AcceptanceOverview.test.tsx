@@ -24,22 +24,28 @@ vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://app.lobehu
 
 // Everything else in the page is out of scope here: the test is about which
 // header controls the main SPA mounts, not how the record's body renders.
-vi.mock('./Checks/AcceptanceCheckInventory', () => ({ default: () => null }));
-vi.mock('./Checks/AcceptanceCheckOwnerToolbar', () => ({ default: () => null }));
-vi.mock('./Comments/AcceptanceDiscussion', () => ({ default: () => null }));
-vi.mock('./Comments/ReviewerApprovalBar', () => ({ default: () => null }));
-vi.mock('./Comments/CollaborationRequestBanner', () => ({ default: () => null }));
-vi.mock('./Conversation/AcceptanceOriginTopic', () => ({ default: () => null }));
-vi.mock('./Evidence/AcceptanceResources', () => ({ default: () => null }));
+vi.mock('./Checks/AcceptanceCheckInventory', () => ({ AcceptanceCheckInventory: () => null }));
+vi.mock('./Checks/AcceptanceCheckOwnerToolbar', () => ({
+  AcceptanceCheckOwnerToolbar: () => null,
+}));
+vi.mock('./Comments/AcceptanceDiscussion', () => ({ AcceptanceDiscussion: () => null }));
+vi.mock('./Comments/ReviewerApprovalBar', () => ({ ReviewerApprovalBar: () => null }));
+vi.mock('./Comments/CollaborationRequestBanner', () => ({
+  CollaborationRequestBanner: () => null,
+}));
+vi.mock('./Conversation/AcceptanceOriginTopic', () => ({ AcceptanceOriginTopic: () => null }));
+vi.mock('./Evidence/AcceptanceResources', () => ({ AcceptanceResources: () => null }));
 vi.mock('./Flow/AcceptanceFlow', () => ({ AcceptanceFlow: () => null }));
-vi.mock('./Focus/AcceptanceEnterFocus', () => ({ default: () => null }));
-vi.mock('./Gate/GateReview', () => ({ default: () => null }));
-vi.mock('./Header/AcceptanceGoal', () => ({ default: () => null }));
-vi.mock('./Header/AcceptanceGoalEdit', () => ({ default: () => null }));
-vi.mock('./Header/AcceptanceIdentity', () => ({ default: () => <div>identity-stub</div> }));
-vi.mock('./Header/AcceptanceStatusControl', () => ({ default: () => null }));
-vi.mock('./Header/AcceptanceTabs', () => ({ default: () => null }));
-vi.mock('./Review/AcceptanceDecision', () => ({ default: () => null }));
+vi.mock('./Focus/AcceptanceEnterFocus', () => ({ AcceptanceEnterFocus: () => null }));
+vi.mock('./Gate/GateReview', () => ({ GateReview: () => null }));
+vi.mock('./Header/AcceptanceGoal', () => ({ AcceptanceGoal: () => null }));
+vi.mock('./Header/AcceptanceGoalEdit', () => ({ AcceptanceGoalEdit: () => null }));
+vi.mock('./Header/AcceptanceIdentity', () => ({
+  AcceptanceIdentity: () => <div>identity-stub</div>,
+}));
+vi.mock('./Header/AcceptanceStatusControl', () => ({ AcceptanceStatusControl: () => null }));
+vi.mock('./Header/AcceptanceTabs', () => ({ AcceptanceTabs: () => null }));
+vi.mock('./Review/AcceptanceDecision', () => ({ AcceptanceDecision: () => null }));
 
 const buildBundle = (overrides: {
   canReview: boolean;

@@ -1,1 +1,1 @@
-export { default } from '@/features/Auth/OAuthDevice/DeviceConfirmPage';
+export { DeviceConfirmPage as default } from '@/features/Auth/OAuthDevice/DeviceConfirmPage';

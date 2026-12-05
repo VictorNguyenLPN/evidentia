@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import Avatar, { type AvatarProps } from '@/components/Avatar';
+import { Avatar, type AvatarProps } from '@/components/Avatar';
 
 export interface UserAvatarProps extends Omit<AvatarProps, 'avatar' | 'name'> {
   /** Profile image URL (or emoji). Empty draws the generated fallback. */
@@ -30,4 +30,4 @@ const UserAvatar = memo<UserAvatarProps>(
 
 UserAvatar.displayName = 'UserAvatar';
 
-export default UserAvatar;
+export { UserAvatar };

@@ -39,4 +39,4 @@ const WantMoreSkills = memo(() => {
 
 WantMoreSkills.displayName = 'WantMoreSkills';
 
-export default WantMoreSkills;
+export { WantMoreSkills };

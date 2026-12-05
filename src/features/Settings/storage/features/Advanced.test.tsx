@@ -8,7 +8,7 @@ import { initServerConfigStore, Provider } from '@/store/serverConfig/store';
 import { useUserStore } from '@/store/user';
 import { downloadFile } from '@/utils/client/downloadFile';
 
-import AdvancedActions from './Advanced';
+import { AdvancedActions } from './Advanced';
 
 vi.hoisted(() => {
   Object.defineProperty(globalThis, 'localStorage', {
@@ -26,7 +26,7 @@ vi.mock('@/business/client/features/AccountDeletion', () => ({
 }));
 
 vi.mock('@/features/DataImporter', () => ({
-  default: ({ children }: { children: ReactNode }) => <>{children}</>,
+  DataImporter: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
 
 vi.mock('@/services/export', () => ({

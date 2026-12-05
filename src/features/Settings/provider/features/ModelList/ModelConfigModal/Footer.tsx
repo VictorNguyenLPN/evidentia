@@ -5,7 +5,7 @@ import { type FormInstance } from '@lobehub/ui/form';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { useAiInfraStore } from '@/store/aiInfra';
 
@@ -69,4 +69,4 @@ const ModelConfigFooter = memo<ModelConfigFooterProps>(({ formRef, id, showDeplo
   );
 });
 
-export default ModelConfigFooter;
+export { ModelConfigFooter };

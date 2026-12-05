@@ -1,9 +1,9 @@
 import { type IdentityListItem } from '@lobechat/types';
 import { memo } from 'react';
 
-import TimeLineCard from '@/features/Memory/TimeLineView/TimeLineCard';
+import { TimeLineCard } from '@/features/Memory/TimeLineView/TimeLineCard';
 
-import IdentityDropdown from '../../IdentityDropdown';
+import { IdentityDropdown } from '../../IdentityDropdown';
 
 interface IdentityCardProps {
   identity: IdentityListItem;
@@ -26,4 +26,4 @@ const IdentityCard = memo<IdentityCardProps>(({ identity, onClick }) => {
   );
 });
 
-export default IdentityCard;
+export { IdentityCard };

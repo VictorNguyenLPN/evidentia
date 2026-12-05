@@ -4,7 +4,7 @@ import { ChartColumnBigIcon, LogOut, UserCircle } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Cell from '@/components/Cell';
+import { Cell } from '@/components/Cell';
 import { type CellProps } from '@/components/Cell';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { ProfileTabs } from '@/store/global/initialState';
@@ -45,4 +45,4 @@ const Category = memo(() => {
   return items?.map(({ key, ...item }, index) => <Cell key={key || index} {...item} />);
 });
 
-export default Category;
+export { Category };

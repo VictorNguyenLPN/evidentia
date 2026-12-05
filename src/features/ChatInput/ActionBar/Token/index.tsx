@@ -1,11 +1,13 @@
 import { type PropsWithChildren } from 'react';
 import { memo } from 'react';
 
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 
 import { useShowContextWindow } from './useShowContextWindow';
 
-const LargeTokenContent = dynamic(() => import('./TokenTag'), { ssr: false });
+const LargeTokenContent = dynamic(() => import('./TokenTag').then((m) => ({ default: m.Token })), {
+  ssr: false,
+});
 
 const Token = memo<PropsWithChildren>(({ children }) => {
   const showTag = useShowContextWindow();
@@ -21,4 +23,4 @@ const ContextWindow = () => {
   );
 };
 
-export default ContextWindow;
+export { ContextWindow };

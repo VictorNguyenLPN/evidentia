@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import HeterogeneousAgentStatusCard from './HeterogeneousAgentStatusCard';
+import { HeterogeneousAgentStatusCard } from './HeterogeneousAgentStatusCard';
 
 const { detectHeterogeneousAgentCommand, getClaudeAuthStatus } = vi.hoisted(() => ({
   detectHeterogeneousAgentCommand: vi.fn(),
@@ -218,7 +218,7 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@/features/Electron/HeterogeneousAgent/StatusGuide', () => ({
-  default: ({ agentType }: { agentType?: string }) => (
+  HeterogeneousAgentStatusGuide: ({ agentType }: { agentType?: string }) => (
     <div>{`${agentType ?? 'codex'} Install Guide`}</div>
   ),
 }));
@@ -233,7 +233,7 @@ vi.mock('@/features/HeterogeneousAgent/hooks/useProviderBinding', () => ({
 }));
 
 vi.mock('@/features/ModelSelect', () => ({
-  default: ({ allowClear, onClear }: { allowClear?: boolean; onClear?: () => void }) => (
+  ModelSelect: ({ allowClear, onClear }: { allowClear?: boolean; onClear?: () => void }) => (
     <div>
       Model Select
       {allowClear && (

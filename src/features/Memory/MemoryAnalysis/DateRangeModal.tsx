@@ -16,7 +16,7 @@ import { t as i18nT } from 'i18next';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { useMemoryAnalysisAsyncTask } from '@/features/Memory/MemoryAnalysis/useTask';
 import { memoryExtractionService } from '@/services/userMemory/extraction';

@@ -6,9 +6,9 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BackLink from '../BackLink';
-import MarketCard from '../MarketCard';
-import GithubAccessRecovery from './GithubAccessRecovery';
+import { BackLink } from '../BackLink';
+import { MarketCard } from '../MarketCard';
+import { GithubAccessRecovery } from './GithubAccessRecovery';
 import {
   canImportCandidate,
   type GithubSkillImportState,
@@ -271,4 +271,4 @@ const GithubImportPage = memo<{ initialUrl: string; onBack: () => void }>(
 
 GithubImportPage.displayName = 'MarketGithubImportPage';
 
-export default GithubImportPage;
+export { GithubImportPage };

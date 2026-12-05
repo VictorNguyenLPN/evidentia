@@ -1,7 +1,7 @@
 import { Children, type ReactElement, type ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
 
-import TabLocationReporter from '@/features/Electron/TabHost/TabLocationReporter';
+import { TabLocationReporter } from '@/features/Electron/TabHost/TabLocationReporter';
 
 import { createMainAreaChildren } from './desktopRouter.config';
 import { createTabRouter } from './tabRouter';

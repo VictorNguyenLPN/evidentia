@@ -3,7 +3,7 @@ import { Form } from '@lobehub/ui/form';
 import { Lock } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 
 import { useResetPassword } from './useResetPassword';
 

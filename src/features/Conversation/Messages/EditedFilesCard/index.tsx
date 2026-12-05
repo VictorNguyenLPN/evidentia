@@ -23,7 +23,7 @@ import {
 import { type KeyboardEvent, memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { summarizeEditedFilesTotals } from './deriveEditedFiles';
@@ -455,4 +455,4 @@ const EditedFilesCard = memo<EditedFilesCardProps>(({ entries }) => {
 
 EditedFilesCard.displayName = 'EditedFilesCard';
 
-export default EditedFilesCard;
+export { EditedFilesCard };

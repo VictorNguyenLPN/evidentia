@@ -3,10 +3,10 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import UserAgentList from './UserAgentList';
-import UserGroupList from './UserGroupList';
-import UserPluginList from './UserPluginList';
-import UserSkillList from './UserSkillList';
+import { UserAgentList } from './UserAgentList';
+import { UserGroupList } from './UserGroupList';
+import { UserPluginList } from './UserPluginList';
+import { UserSkillList } from './UserSkillList';
 
 const UserContent = memo(() => {
   return (
@@ -19,4 +19,4 @@ const UserContent = memo(() => {
   );
 });
 
-export default UserContent;
+export { UserContent };

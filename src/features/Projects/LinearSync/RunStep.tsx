@@ -155,4 +155,4 @@ const RunStep = memo<RunStepProps>(({ actions, job, pendingIssueCount }) => {
 
 RunStep.displayName = 'LinearImportRunStep';
 
-export default RunStep;
+export { RunStep };

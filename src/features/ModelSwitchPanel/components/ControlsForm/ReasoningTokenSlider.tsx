@@ -2,7 +2,7 @@ import { Flexbox, InputNumber } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 import useMergeState from 'use-merge-value';
 
-import DiscreteSlider from '@/components/DiscreteSlider';
+import { DiscreteSlider } from '@/components/DiscreteSlider';
 
 const Kibi = 1024;
 const MAX_VALUE = 64 * Kibi; // 65536
@@ -77,4 +77,4 @@ const ReasoningTokenSlider = memo<MaxTokenSliderProps>(({ value, onChange, defau
     </Flexbox>
   );
 });
-export default ReasoningTokenSlider;
+export { ReasoningTokenSlider };

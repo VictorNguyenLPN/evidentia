@@ -2,7 +2,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import InterestsStep from './InterestsStep';
+import { InterestsStep } from './InterestsStep';
 
 const mocks = vi.hoisted(() => ({
   interests: [] as string[],
@@ -42,7 +42,7 @@ vi.mock('@/store/user/selectors', () => ({
 }));
 
 vi.mock('../components/LobeMessage', () => ({
-  default: () => <div>Lobe Message</div>,
+  LobeMessage: () => <div>Lobe Message</div>,
 }));
 
 beforeEach(() => {

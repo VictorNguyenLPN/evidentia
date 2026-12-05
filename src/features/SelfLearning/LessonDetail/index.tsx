@@ -7,11 +7,11 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import urlJoin from 'url-join';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import Loading from '@/components/Loading/BrandTextLoading';
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
-import NavHeader from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
+import { NavHeader } from '@/features/NavHeader';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';
 import { densityVars } from '@/styles/densityVars';
 
@@ -216,4 +216,4 @@ const LessonDetail = memo(() => {
 
 LessonDetail.displayName = 'LessonDetail';
 
-export default LessonDetail;
+export { LessonDetail };

@@ -30,4 +30,4 @@ const provider: BuiltinProviderDefinition<
   type: 'builtin',
 };
 
-export default provider;
+export { provider };

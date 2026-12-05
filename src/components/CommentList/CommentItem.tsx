@@ -15,7 +15,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Rate from '@/components/RatingOverview/Rate';
+import { Rate } from '@/components/RatingOverview/Rate';
 import { type SkillCommentItem } from '@/types/discover';
 
 const styles = stylex.create({
@@ -118,7 +118,7 @@ const CommentItem = memo<{ item: SkillCommentItem }>(({ item }) => {
     return (
       <Avatar avatar={author?.avatar || authorName} shape={'circle'} size={32} title={authorName} />
     );
-  }, [author?.avatar, author?.sourceType, author?.type, authorName]);
+  }, [author, authorName]);
 
   return (
     <Flexbox className={stylex.props(styles.card).className} gap={14}>
@@ -146,4 +146,4 @@ const CommentItem = memo<{ item: SkillCommentItem }>(({ item }) => {
   );
 });
 
-export default CommentItem;
+export { CommentItem };

@@ -25,9 +25,9 @@ import {
   canReviewAcceptance,
   isReadOnlyAcceptanceDecider,
 } from '../visibility';
-import DecisionBar from './DecisionBar';
+import { DecisionBar } from './DecisionBar';
 import { resolveDecisionView } from './decisionView';
-import FeedbackDrawer from './FeedbackDrawer';
+import { FeedbackDrawer } from './FeedbackDrawer';
 import { draftRepairPromptInMobile } from './mobileBridge';
 import { openAcceptModal, openGroupFeedbackModal, openRejectModal } from './modals';
 import { rejectCopyOnly } from './rejectCopyOnly';
@@ -270,4 +270,4 @@ const AcceptanceDecision = ({ dockedMaxWidth, onDraftToComposer }: AcceptanceDec
   );
 };
 
-export default AcceptanceDecision;
+export { AcceptanceDecision };

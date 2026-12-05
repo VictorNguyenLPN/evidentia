@@ -17,14 +17,14 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import AsyncError from '@/components/AsyncError';
-import UserAvatar from '@/components/UserAvatar';
+import { AsyncError } from '@/components/AsyncError';
+import { UserAvatar } from '@/components/UserAvatar';
 import { buildAgentProfileTabPath } from '@/features/AgentProfileTabs/tabOptions';
-import Agent from '@/features/AgentSidebar/Header/Agent';
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
-import SideBarLayout from '@/features/NavPanel/SideBarLayout';
-import ToggleLeftPanelButton from '@/features/NavPanel/ToggleLeftPanelButton';
+import { Agent } from '@/features/AgentSidebar/Header/Agent';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
+import { ToggleLeftPanelButton } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
@@ -184,4 +184,4 @@ const ShareVisitorSidebarNav = () => {
   );
 };
 
-export default ShareVisitorSidebarNav;
+export { ShareVisitorSidebarNav };

@@ -7,7 +7,7 @@ import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { PendingAcceptanceCheckList } from './PendingAcceptanceCheckList';
-import TaskAcceptance from './TaskAcceptance';
+import { TaskAcceptance } from './TaskAcceptance';
 
 // The section links out to the acceptance report, so it needs router context.
 const render = (ui: ReactNode) => rtlRender(<MemoryRouter>{ui}</MemoryRouter>);
@@ -66,7 +66,13 @@ vi.mock('antd', async (importOriginal) => ({
 
 // The round timeline has its own data shape; here it only frames the checklist.
 vi.mock('./TaskAcceptanceRounds', () => ({
-  default: ({ children, latestExtra }: { children: ReactNode; latestExtra?: ReactNode }) => (
+  TaskAcceptanceRounds: ({
+    children,
+    latestExtra,
+  }: {
+    children: ReactNode;
+    latestExtra?: ReactNode;
+  }) => (
     <>
       {latestExtra}
       {children}
@@ -130,7 +136,13 @@ vi.mock('@/features/Acceptance/Viewer/AcceptanceScope', () => ({
 }));
 
 vi.mock('@/features/Acceptance/Viewer/Checks/AcceptanceCheckInventory', () => ({
-  default: ({ titleExtra, toolbar }: { titleExtra?: ReactNode; toolbar?: ReactNode }) => (
+  AcceptanceCheckInventory: ({
+    titleExtra,
+    toolbar,
+  }: {
+    titleExtra?: ReactNode;
+    toolbar?: ReactNode;
+  }) => (
     <div data-testid="acceptance-check-inventory">
       {titleExtra}
       {toolbar}
@@ -139,7 +151,7 @@ vi.mock('@/features/Acceptance/Viewer/Checks/AcceptanceCheckInventory', () => ({
 }));
 
 vi.mock('@/features/Acceptance/Viewer/Review/AcceptanceDecision', () => ({
-  default: () => <div data-testid="acceptance-decision" />,
+  AcceptanceDecision: () => <div data-testid="acceptance-decision" />,
 }));
 
 vi.mock('@/services/verify', () => ({
@@ -184,9 +196,9 @@ vi.mock('@/store/task', () => {
   return { useTaskStore };
 });
 
-vi.mock('../shared/AccordionArrowIcon', () => ({ default: () => <span>arrow</span> }));
+vi.mock('../shared/AccordionArrowIcon', () => ({ AccordionArrowIcon: () => <span>arrow</span> }));
 vi.mock('./TaskVerifyConfig', () => ({
-  default: () => <div data-testid="task-acceptance-criteria">criteria</div>,
+  TaskVerifyConfig: () => <div data-testid="task-acceptance-criteria">criteria</div>,
 }));
 
 describe('TaskAcceptance', () => {

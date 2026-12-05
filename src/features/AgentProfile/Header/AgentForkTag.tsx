@@ -44,4 +44,4 @@ const AgentForkTag = memo(() => {
 
 AgentForkTag.displayName = 'AgentForkTag';
 
-export default AgentForkTag;
+export { AgentForkTag };

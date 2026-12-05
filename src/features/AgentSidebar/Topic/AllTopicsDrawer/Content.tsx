@@ -6,14 +6,14 @@ import { memo, useCallback, useEffect, useRef } from 'react';
 import { type VListHandle } from 'virtua';
 import { VList } from 'virtua';
 
-import AsyncError from '@/components/AsyncError';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
-import TopicEmpty from '@/features/TopicEmpty';
+import { AsyncError } from '@/components/AsyncError';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { TopicEmpty } from '@/features/TopicEmpty';
 import { useSidebarTopicSearch } from '@/hooks/useSidebarTopicSearch';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 
-import TopicItem from '../List/Item';
+import { TopicItem } from '../List/Item';
 
 const ITEM_HEIGHT = 36; // Each topic item height (NavItem height, no vertical padding)
 
@@ -202,4 +202,4 @@ const Content = memo<ContentProps>(({ open, searchKeyword }) => {
 
 Content.displayName = 'AllTopicsDrawerContent';
 
-export default Content;
+export { Content };

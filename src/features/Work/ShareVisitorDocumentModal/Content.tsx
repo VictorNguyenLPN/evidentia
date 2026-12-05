@@ -36,4 +36,4 @@ const ShareVisitorDocumentContent = memo<ShareVisitorDocumentContentProps>(
 
 ShareVisitorDocumentContent.displayName = 'ShareVisitorDocumentContent';
 
-export default ShareVisitorDocumentContent;
+export { ShareVisitorDocumentContent };

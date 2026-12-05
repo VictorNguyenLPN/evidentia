@@ -1,8 +1,8 @@
 import { useBoard } from '../BoardContext';
 import { commentTargetAt } from '../data/commentActions';
 import { artboardActions, useArtboardStore } from '../store';
-import Viewport from '../Viewport';
-import CommentLayer from './CommentLayer';
+import { Viewport } from '../Viewport';
+import { CommentLayer } from './CommentLayer';
 import { CompareBar, SelectionBar } from './Overlays';
 
 const clearSelection = () => {
@@ -42,4 +42,4 @@ const Canvas = () => {
   );
 };
 
-export default Canvas;
+export { Canvas };

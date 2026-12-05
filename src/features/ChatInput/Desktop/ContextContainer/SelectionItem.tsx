@@ -145,4 +145,4 @@ const SelectionItem = memo<ChatContextContent>(
 
 SelectionItem.displayName = 'SelectionItem';
 
-export default SelectionItem;
+export { SelectionItem };

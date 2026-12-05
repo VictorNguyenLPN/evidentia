@@ -56,4 +56,4 @@ const ChunkItem = memo<ChunkItemProps>(({ text, type, id }) => {
   );
 });
 
-export default ChunkItem;
+export { ChunkItem };

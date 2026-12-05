@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { CHANGELOG_URL, PRIVACY_URL, TERMS_URL } from '@/const/url';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import { SettingsFormSkeleton, SWITCH_CONTROL } from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
@@ -152,4 +152,4 @@ const Body = () => {
 
 const AboutSkeleton: SettingsTabSkeleton = { Body };
 
-export default AboutSkeleton;
+export { AboutSkeleton };

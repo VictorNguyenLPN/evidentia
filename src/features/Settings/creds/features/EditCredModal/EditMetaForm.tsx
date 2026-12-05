@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { usePermission } from '@/hooks/usePermission';
 
-import CredFormFooter from '../CredFormFooter';
+import { CredFormFooter } from '../CredFormFooter';
 import { type CredsApi } from '../useCredsApi';
 
 interface EditMetaFormProps {
@@ -87,4 +87,4 @@ const EditMetaForm: FC<EditMetaFormProps> = ({ cred, credsApi, onCancel, onSucce
   );
 };
 
-export default EditMetaForm;
+export { EditMetaForm };

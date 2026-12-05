@@ -4,8 +4,8 @@ import { toast } from '@lobehub/ui';
 import { memo, type ReactNode, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 
@@ -103,4 +103,4 @@ const ResourceConfigAccessGate = memo<ResourceConfigAccessGateProps>(
 
 ResourceConfigAccessGate.displayName = 'ResourceConfigAccessGate';
 
-export default ResourceConfigAccessGate;
+export { ResourceConfigAccessGate };

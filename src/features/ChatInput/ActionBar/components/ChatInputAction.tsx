@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useChatInputResourceAccess } from '../../hooks/useChatInputResourceAccess';
 import type { ActionProps } from './Action';
-import Action from './Action';
+import { Action } from './Action';
 
 export const ChatInputAction = memo<ActionProps>(({ disabled, title, ...rest }) => {
   const { canUseResource, isGroupContext } = useChatInputResourceAccess();

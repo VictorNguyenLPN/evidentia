@@ -16,10 +16,10 @@ import { composioStoreSelectors, lobehubSkillStoreSelectors } from '@/store/tool
 import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
 import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
 
-import Empty from '../Empty';
+import { Empty } from '../Empty';
 import { gridStyles } from '../style';
-import WantMoreSkills from '../WantMoreSkills';
-import Item from './Item';
+import { WantMoreSkills } from '../WantMoreSkills';
+import { Item } from './Item';
 
 interface LobeHubListProps {
   keywords: string;
@@ -122,5 +122,3 @@ export const LobeHubList = memo<LobeHubListProps>(({ keywords }) => {
 });
 
 LobeHubList.displayName = 'LobeHubList';
-
-export default LobeHubList;

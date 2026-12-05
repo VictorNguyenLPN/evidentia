@@ -8,9 +8,9 @@ import { useToolStore } from '@/store/tool';
 import { mcpStoreSelectors } from '@/store/tool/selectors';
 import { MCPInstallStep } from '@/types/plugins';
 
-import InstallError from './InstallError';
-import MCPConfigForm from './MCPConfigForm';
-import MCPDependenciesGuide from './MCPDependenciesGuide';
+import { InstallError } from './InstallError';
+import { MCPConfigForm } from './MCPConfigForm';
+import { MCPDependenciesGuide } from './MCPDependenciesGuide';
 import { MCPOAuthAuthorization } from './MCPOAuthAuthorization';
 
 const MCPInstallProgress = memo<{ identifier: string }>(({ identifier }) => {
@@ -115,4 +115,4 @@ const MCPInstallProgress = memo<{ identifier: string }>(({ identifier }) => {
   );
 });
 
-export default MCPInstallProgress;
+export { MCPInstallProgress };

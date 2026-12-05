@@ -8,7 +8,7 @@ import {
   TopicMigrationPlaceholder,
   useTopicMigrationPending,
 } from '@/features/AgentTransferMigration';
-import ChatMiniMap from '@/features/ChatMiniMap';
+import { ChatMinimap as ChatMiniMap } from '@/features/ChatMiniMap';
 import { ChatList, ConversationProvider } from '@/features/Conversation';
 import { useMessageDeepLink } from '@/features/Conversation/ChatList/hooks/useMessageDeepLink';
 import {
@@ -17,11 +17,11 @@ import {
 } from '@/features/Conversation/MessageForward';
 import { useOperationState } from '@/hooks/useOperationState';
 
-import WelcomeChatItem from './AgentWelcome';
-import ChatHydration from './ChatHydration';
-import MainChatInput from './MainChatInput';
-import MessageFromUrl from './MainChatInput/MessageFromUrl';
-import ThreadHydration from './ThreadHydration';
+import { InboxWelcome as WelcomeChatItem } from './AgentWelcome';
+import { ChatHydration } from './ChatHydration';
+import { MainChatInput } from './MainChatInput';
+import { MessageFromUrl } from './MainChatInput/MessageFromUrl';
+import { ThreadHydration } from './ThreadHydration';
 import { useActionsBarConfig } from './useActionsBarConfig';
 import { useGroupContext } from './useGroupContext';
 
@@ -116,4 +116,4 @@ const Conversation = memo<ConversationAreaProps>(({ mobile = false }) => {
 
 Conversation.displayName = 'ConversationArea';
 
-export default Conversation;
+export { Conversation };

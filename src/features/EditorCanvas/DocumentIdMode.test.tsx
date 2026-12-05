@@ -5,12 +5,12 @@ import type { IEditor } from '@lobehub/editor';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { useDocumentStore } from '@/store/document';
 import { editorSelectors } from '@/store/document/slices/editor';
 
-import DocumentIdMode from './DocumentIdMode';
-import InternalEditor from './InternalEditor';
+import { DocumentIdMode } from './DocumentIdMode';
+import { InternalEditor } from './InternalEditor';
 
 const handleContentChangeStore = vi.fn();
 const performSave = vi.fn();
@@ -50,11 +50,11 @@ vi.mock('@/hooks/useHotkeys', () => ({
 }));
 
 vi.mock('@/components/404', () => ({
-  default: vi.fn(() => <div data-testid="not-found" />),
+  NotFound: vi.fn(() => <div data-testid="not-found" />),
 }));
 
 vi.mock('@/components/AsyncError', () => ({
-  default: vi.fn(() => <div data-testid="async-error" />),
+  AsyncError: vi.fn(() => <div data-testid="async-error" />),
 }));
 
 vi.mock('@/store/document', () => ({
@@ -75,11 +75,11 @@ vi.mock('@/store/document/slices/editor', () => ({
 }));
 
 vi.mock('./InternalEditor', () => ({
-  default: vi.fn(() => <div data-testid="internal-editor" />),
+  InternalEditor: vi.fn(() => <div data-testid="internal-editor" />),
 }));
 
 vi.mock('./UnsavedChangesGuard', () => ({
-  default: vi.fn(() => null),
+  UnsavedChangesGuard: vi.fn(() => null),
 }));
 
 describe('DocumentIdMode', () => {

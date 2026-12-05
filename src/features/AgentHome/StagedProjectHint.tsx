@@ -7,7 +7,7 @@ import { Trans } from 'react-i18next';
 
 import { projectDirectoryDeviceName } from '@/features/ChatInput/ControlBar/projectDeviceTargets';
 import { ExecutionTargetIcon } from '@/features/ExecutionTargetPicker';
-import ProjectAvatar from '@/features/Projects/ProjectAvatar';
+import { ProjectAvatar } from '@/features/Projects/ProjectAvatar';
 import { useDeviceList } from '@/store/device';
 import { densityVars } from '@/styles/densityVars';
 
@@ -88,4 +88,4 @@ const StagedProjectHint = memo(() => {
   );
 });
 
-export default StagedProjectHint;
+export { StagedProjectHint };

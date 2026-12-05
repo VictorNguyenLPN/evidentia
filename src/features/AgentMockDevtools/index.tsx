@@ -34,4 +34,4 @@ const AgentMockPanel = memo(() => {
 
 AgentMockPanel.displayName = 'AgentMockPanel';
 
-export default AgentMockPanel;
+export { AgentMockPanel };

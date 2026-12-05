@@ -96,4 +96,4 @@ const VsCodeIcon: IconType = memo(({ size = '1em', style, ...rest }) => {
   );
 });
 
-export default VsCodeIcon;
+export { VsCodeIcon };

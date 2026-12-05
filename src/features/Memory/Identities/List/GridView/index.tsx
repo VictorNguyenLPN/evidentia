@@ -4,7 +4,7 @@ import { memo } from 'react';
 import { GridView } from '@/features/Memory/GridView';
 import { identitySelectors, useUserMemoryStore } from '@/store/userMemory';
 
-import IdentityCard from './IdentityCard';
+import { IdentityCard } from './IdentityCard';
 
 interface GridViewProps {
   identities: IdentityListItem[];
@@ -32,4 +32,4 @@ const IdentityGridView = memo<GridViewProps>(({ identities, isLoading, onClick }
   );
 });
 
-export default IdentityGridView;
+export { IdentityGridView };

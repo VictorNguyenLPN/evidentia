@@ -1,7 +1,7 @@
 import isEqual from 'fast-deep-equal';
 import { memo, useCallback } from 'react';
 
-import ModelSelect from '@/features/ModelSelect';
+import { ModelSelect } from '@/features/ModelSelect';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors } from '@/store/agent/selectors';
@@ -80,4 +80,4 @@ const TaskModelConfig = memo(() => {
   );
 });
 
-export default TaskModelConfig;
+export { TaskModelConfig };

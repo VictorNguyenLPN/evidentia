@@ -86,4 +86,4 @@ const FloatingCommentAction = memo<{
 
 FloatingCommentAction.displayName = 'AcceptanceFloatingCommentAction';
 
-export default FloatingCommentAction;
+export { FloatingCommentAction };

@@ -3,7 +3,7 @@ import { BanIcon, CircleCheckBigIcon, CircleDashedIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { memo } from 'react';
 
-import Title from '@/features/Community/Title';
+import { Title } from '@/features/Community/Title';
 
 export interface ScoreItemProps {
   check: boolean;
@@ -31,4 +31,4 @@ const ScoreItem = memo<ScoreItemProps>(({ required, check, desc, title }) => {
   );
 });
 
-export default ScoreItem;
+export { ScoreItem };

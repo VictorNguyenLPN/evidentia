@@ -5,7 +5,7 @@ import { TimelineView as GenericTimelineView } from '@/features/Memory/TimeLineV
 import { PeriodHeader, TimelineItemWrapper } from '@/features/Memory/TimeLineView/PeriodGroup';
 import { identitySelectors, useUserMemoryStore } from '@/store/userMemory';
 
-import IdentityCard from './IdentityCard';
+import { IdentityCard } from './IdentityCard';
 
 interface TimelineViewProps {
   identities: IdentityListItem[];
@@ -40,4 +40,4 @@ const TimelineView = memo<TimelineViewProps>(({ identities, isLoading, onClick }
   );
 });
 
-export default TimelineView;
+export { TimelineView };

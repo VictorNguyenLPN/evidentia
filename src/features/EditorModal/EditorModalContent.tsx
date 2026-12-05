@@ -1,26 +1,25 @@
+import type { IEditor } from '@lobehub/editor';
 import { useEditor } from '@lobehub/editor/react';
 import { memo, useEffect } from 'react';
 
-import EditorCanvas from './EditorCanvas';
-import type { EditorBridge } from './types';
+import { EditorCanvas } from './EditorCanvas';
 
 interface EditorModalContentProps {
-  editorBridge: EditorBridge;
   editorData?: unknown;
+  onEditorReady: (editor: IEditor) => void;
   value?: string;
 }
 
-const EditorModalContent = memo<EditorModalContentProps>(({ editorBridge, editorData, value }) => {
+const EditorModalContent = memo<EditorModalContentProps>(({ editorData, onEditorReady, value }) => {
   const editor = useEditor();
 
   useEffect(() => {
-    editorBridge.current = editor;
-    editorBridge.notifyReady?.();
-  }, [editor, editorBridge]);
+    onEditorReady(editor);
+  }, [editor, onEditorReady]);
 
   return <EditorCanvas defaultValue={value} editor={editor} editorData={editorData} />;
 });
 
 EditorModalContent.displayName = 'EditorModalContent';
 
-export default EditorModalContent;
+export { EditorModalContent };

@@ -2,14 +2,14 @@
 
 import { useLocation } from 'react-router';
 
-import SettingContainer from '@/features/Setting/SettingContainer';
+import { SettingContainer } from '@/features/Setting/SettingContainer';
 import { OWN_FRAME_TABS } from '@/features/Settings/features/ownFrameTabs';
-import SettingsPageActions from '@/features/Settings/features/SettingsPageActions';
+import { SettingsPageActions } from '@/features/Settings/features/SettingsPageActions';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
 import { SettingsSkeletonFrame } from './Frame';
-import SettingsSectionSkeleton from './Section';
+import { SettingsSectionSkeleton } from './Section';
 import { getSettingsTabSkeleton, type SettingsTabSkeleton } from './tabs';
 
 const GENERIC: SettingsTabSkeleton = { Body: () => <SettingsSectionSkeleton /> };
@@ -82,4 +82,4 @@ const SettingsPageSkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => {
   );
 };
 
-export default SettingsPageSkeleton;
+export { SettingsPageSkeleton };

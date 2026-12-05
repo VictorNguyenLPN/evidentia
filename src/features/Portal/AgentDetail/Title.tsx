@@ -4,7 +4,7 @@ import { agentDisplayName } from '@lobechat/types';
 import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
@@ -32,4 +32,4 @@ const Title = memo(() => {
   );
 });
 
-export default Title;
+export { Title };

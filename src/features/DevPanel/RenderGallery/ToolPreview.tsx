@@ -169,4 +169,4 @@ const ToolPreview = ({ api, mode }: ToolPreviewProps) => {
   );
 };
 
-export default ToolPreview;
+export { ToolPreview };

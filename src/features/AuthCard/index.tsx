@@ -56,5 +56,3 @@ export const AuthCard = memo<AuthCardProps>(
     );
   },
 );
-
-export default AuthCard;

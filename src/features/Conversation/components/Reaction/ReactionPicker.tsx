@@ -129,4 +129,4 @@ const ReactionPicker: FC<ReactionPickerProps> = memo(({ messageId, trigger }) =>
 
 ReactionPicker.displayName = 'ReactionPicker';
 
-export default ReactionPicker;
+export { ReactionPicker };

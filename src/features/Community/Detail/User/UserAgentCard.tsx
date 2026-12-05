@@ -30,10 +30,10 @@ import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import Avatar from '@/components/Avatar';
-import PublishedTime from '@/components/PublishedTime';
+import { Avatar } from '@/components/Avatar';
+import { PublishedTime } from '@/components/PublishedTime';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { usePermission } from '@/hooks/usePermission';
 import { agentService } from '@/services/agent';
 import { discoverService } from '@/services/discover';
@@ -194,7 +194,16 @@ const UserAgentCard = memo<UserAgentCardProps>(
       } finally {
         setIsEditLoading(false);
       }
-    }, [canCreate, canEdit, identifier, navigate, createAgent, refreshAgentList, t]);
+    }, [
+      canCreate,
+      canEdit,
+      identifier,
+      navigate,
+      createAgent,
+      refreshAgentList,
+      activeWorkspaceId,
+      t,
+    ]);
 
     const handleStatusAction = useCallback(
       (action: 'deprecate') => {
@@ -382,4 +391,4 @@ const UserAgentCard = memo<UserAgentCardProps>(
   },
 );
 
-export default UserAgentCard;
+export { UserAgentCard };

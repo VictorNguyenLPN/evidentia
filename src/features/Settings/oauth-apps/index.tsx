@@ -3,17 +3,17 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import NotFound from '@/components/404';
-import SettingHeader from '@/features/Settings/features/SettingHeader';
-import SettingsPageActions from '@/features/Settings/features/SettingsPageActions';
+import { NotFound } from '@/components/404';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
+import { SettingsPageActions } from '@/features/Settings/features/SettingsPageActions';
 import { usePermission } from '@/hooks/usePermission';
 import { useUserStore } from '@/store/user';
 import { labPreferSelectors, preferenceSelectors } from '@/store/user/selectors';
 
 import { AppDetailSkeleton } from './features/AppDetail';
-import AppListSkeleton from './features/AppListSkeleton';
-import CreateAppButton from './features/CreateAppButton';
-import OAuthApps from './features/OAuthApps';
+import { AppListSkeleton } from './features/AppListSkeleton';
+import { CreateAppButton } from './features/CreateAppButton';
+import { OAuthApps } from './features/OAuthApps';
 import { useOAuthAppList } from './features/useOAuthAppList';
 
 const Page = ({ showSettingHeader = true }: { showSettingHeader?: boolean }) => {
@@ -69,4 +69,4 @@ const Page = ({ showSettingHeader = true }: { showSettingHeader?: boolean }) => 
   );
 };
 
-export default Page;
+export { Page };

@@ -3,12 +3,12 @@
 import { Flexbox } from '@lobehub/ui';
 import type { ReactNode } from 'react';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
 import { AgentSettingsProvider } from '@/features/AgentSetting/AgentSettingsProvider';
-import NavHeader from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { NavHeader } from '@/features/NavHeader';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 
@@ -72,4 +72,4 @@ const AgentSettingsPage = ({ children, title }: AgentSettingsPageProps) => {
   );
 };
 
-export default AgentSettingsPage;
+export { AgentSettingsPage };

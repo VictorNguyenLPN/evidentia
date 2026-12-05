@@ -2,8 +2,8 @@ import { createStaticStyles, cssVar, Flexbox, Markdown, Skeleton, Tag, Text } fr
 import { memo, type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import Graph from '@/features/AgentGoals/ProcessControl/Graph';
+import { AsyncError } from '@/components/AsyncError';
+import { Graph } from '@/features/AgentGoals/ProcessControl/Graph';
 import { chapterMap } from '@/features/AgentGoals/ProcessControl/Graph/chapterMap';
 import { useEntityMarkdown } from '@/features/EntityLink';
 import { useChatStore } from '@/store/chat';

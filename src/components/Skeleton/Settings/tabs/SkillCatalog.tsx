@@ -5,10 +5,10 @@ import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { useDensityTokens, useInterfaceDensity } from '@/styles/density';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 
 // No radius token reaches a pill (the Codex search field, Add and view tabs).
 const PILL = 999;

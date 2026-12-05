@@ -7,14 +7,14 @@ import { LibraryBig } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
-import RepoIcon from '@/components/LibIcon';
+import { FileIcon } from '@/components/FileIcon';
+import { LibIcon as RepoIcon } from '@/components/LibIcon';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { densityTokens, sidebarRow } from '@/styles/density.stylex';
 
 import { useAgentId } from '../../hooks/useAgentId';
-import CheckboxItem from '../components/CheckboxWithLoading';
+import { CheckboxItem } from '../components/CheckboxWithLoading';
 
 // Cap so the widest library/file row (icon + label + checkbox + paddings) stays within the
 // submenu's 320px footer-driven width, keeping it level with the skill submenu instead of

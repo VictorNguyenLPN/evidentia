@@ -10,7 +10,7 @@ import { useProviderName } from '@/hooks/useProviderName';
 import { type GlobalLLMProviderKey } from '@/types/user/settings/modelProvider';
 
 import { useConversationStore } from '../store';
-import BaseErrorForm from './BaseErrorForm';
+import { BaseErrorForm } from './BaseErrorForm';
 
 interface ChatInvalidAPIKeyProps {
   id: string;
@@ -49,4 +49,4 @@ const ChatInvalidAPIKey = memo<ChatInvalidAPIKeyProps>(({ id, provider }) => {
   );
 });
 
-export default ChatInvalidAPIKey;
+export { ChatInvalidAPIKey };

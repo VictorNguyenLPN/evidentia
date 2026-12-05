@@ -205,4 +205,4 @@ const Deliverables = memo<{ graph: GoalGraphView }>(({ graph }) => {
 
 Deliverables.displayName = 'GoalDeliverables';
 
-export default Deliverables;
+export { Deliverables };

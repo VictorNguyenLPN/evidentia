@@ -3,13 +3,13 @@
 import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 
-import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
-import ChatHydration from '@/features/AgentChat/Conversation/ChatHydration';
-import ConversationArea from '@/features/AgentChat/Conversation/ConversationArea';
-import PortalPanel from '@/features/AgentChat/Portal/features/PortalPanel';
-import NavHeader from '@/features/NavHeader';
+import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
+import { ChatHydration } from '@/features/AgentChat/Conversation/ChatHydration';
+import { Conversation as ConversationArea } from '@/features/AgentChat/Conversation/ConversationArea';
+import { PortalPanel } from '@/features/AgentChat/Portal/features/PortalPanel';
+import { NavHeader } from '@/features/NavHeader';
 
-import ProjectTopicActions from './ProjectTopicActions';
+import { ProjectTopicActions } from './ProjectTopicActions';
 import { useProjectConversation } from './useProjectConversation';
 
 /**
@@ -54,4 +54,4 @@ const MobileProjectConversation = memo(() => {
 
 MobileProjectConversation.displayName = 'MobileProjectConversation';
 
-export default MobileProjectConversation;
+export { MobileProjectConversation };

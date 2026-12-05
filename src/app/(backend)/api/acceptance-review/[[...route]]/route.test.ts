@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/server/router-hono/acceptance-review', () => ({
-  default: {
+  app: {
     fetch: mocks.appFetch,
   },
 }));

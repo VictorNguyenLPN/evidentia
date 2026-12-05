@@ -5,8 +5,8 @@ import { Command } from 'cmdk';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import Avatar from '@/components/Avatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { Avatar } from '@/components/Avatar';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { useHomeStore } from '@/store/home';
@@ -113,4 +113,4 @@ const AskAgentCommands = memo(() => {
 
 AskAgentCommands.displayName = 'AskAgentCommands';
 
-export default AskAgentCommands;
+export { AskAgentCommands };

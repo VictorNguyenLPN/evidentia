@@ -1,1 +1,1 @@
-export { default } from '@/features/Auth/AuthError';
+export { AuthErrorPage as default } from '@/features/Auth/AuthError';

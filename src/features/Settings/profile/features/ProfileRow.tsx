@@ -61,4 +61,4 @@ const ProfileRow = ({ anchor, label, labelSlot, children, action }: ProfileRowPr
   );
 };
 
-export default ProfileRow;
+export { ProfileRow };

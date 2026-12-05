@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MARKETPLACE_INSTALLED_CONNECTORS_PATH } from '@/features/Marketplace/paths';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 const styles = stylex.create({
   container: {
@@ -51,4 +51,4 @@ const LobeBenchSettings = memo(() => {
 
 LobeBenchSettings.displayName = 'LobeBenchSettings';
 
-export default LobeBenchSettings;
+export { LobeBenchSettings };

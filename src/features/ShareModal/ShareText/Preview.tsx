@@ -14,4 +14,4 @@ const Preview = memo<{ content: string }>(({ content }) => {
   );
 });
 
-export default Preview;
+export { Preview };

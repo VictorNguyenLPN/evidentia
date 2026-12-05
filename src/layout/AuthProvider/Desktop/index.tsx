@@ -22,4 +22,4 @@ const DesktopAuthProvider = memo<PropsWithChildren>(({ children }) => {
   return children;
 });
 
-export default DesktopAuthProvider;
+export { DesktopAuthProvider };

@@ -3,7 +3,7 @@
 import { Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 
-import LiteTable, { type LiteTableColumn } from '@/components/LiteTable';
+import { LiteTable, type LiteTableColumn } from '@/components/LiteTable';
 import { useSkeletonText } from '@/components/Skeleton/Settings/useSkeletonText';
 
 import { COLUMN_WIDTH } from './columnWidth';
@@ -71,4 +71,4 @@ const AutomationsSkeleton = () => {
   );
 };
 
-export default AutomationsSkeleton;
+export { AutomationsSkeleton };

@@ -24,4 +24,4 @@ const DatasetEditFooter: FC<FooterProps> = ({ formId, loading }) => {
   );
 };
 
-export default DatasetEditFooter;
+export { DatasetEditFooter };

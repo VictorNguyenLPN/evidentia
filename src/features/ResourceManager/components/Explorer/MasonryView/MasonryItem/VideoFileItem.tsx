@@ -91,4 +91,4 @@ const VideoFileItem = memo<VideoFileItemProps>(({ isInView, name, size, url }) =
 
 VideoFileItem.displayName = 'VideoFileItem';
 
-export default VideoFileItem;
+export { VideoFileItem };

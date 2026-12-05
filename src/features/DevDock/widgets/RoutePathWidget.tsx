@@ -42,4 +42,4 @@ const RoutePathWidget = memo(() => {
 
 RoutePathWidget.displayName = 'DevDockRoutePathWidget';
 
-export default RoutePathWidget;
+export { RoutePathWidget };

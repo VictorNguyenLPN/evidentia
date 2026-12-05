@@ -195,4 +195,4 @@ const ToolsList = memo<ToolsListProps>(({ detailPlacement, detailPopoverDisabled
   );
 });
 
-export default ToolsList;
+export { ToolsList };

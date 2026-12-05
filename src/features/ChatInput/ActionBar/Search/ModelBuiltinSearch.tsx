@@ -74,4 +74,4 @@ const ModelBuiltinSearch = memo<ModelBuiltinSearchProps>(({ disabled }) => {
     </Flexbox>
   );
 });
-export default ModelBuiltinSearch;
+export { ModelBuiltinSearch };

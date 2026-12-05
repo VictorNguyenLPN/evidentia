@@ -12,7 +12,7 @@ import {
   type AgentVisibilityOption,
   useAgentVisibilityControl,
 } from '@/features/AgentVisibility/useAgentVisibilityControl';
-import PolicySelect, { type PolicyOption } from '@/features/ResourcePermission/PolicySelect';
+import { type PolicyOption, PolicySelect } from '@/features/ResourcePermission/PolicySelect';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 

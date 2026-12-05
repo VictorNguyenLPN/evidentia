@@ -7,8 +7,9 @@ import { useTranslation } from 'react-i18next';
 import { VirtuosoGrid } from 'react-virtuoso';
 
 import { ArticleSkeleton } from '@/components/Skeleton';
-import AgentItem from '@/features/SkillStore/SkillDetail/AgentItem';
-import AgentsFooter, {
+import { AgentItem } from '@/features/SkillStore/SkillDetail/AgentItem';
+import {
+  AgentsFooter,
   type AgentsFooterContext,
 } from '@/features/SkillStore/SkillDetail/AgentsFooter';
 import { agentListStyles as styles } from '@/features/SkillStore/SkillDetail/style';
@@ -81,4 +82,4 @@ const Agents = memo<AgentsProps>(({ inModal }) => {
   );
 });
 
-export default Agents;
+export { Agents };

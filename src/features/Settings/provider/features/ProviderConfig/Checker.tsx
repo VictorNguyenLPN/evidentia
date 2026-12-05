@@ -294,4 +294,4 @@ const Checker = memo<ConnectionCheckerProps>(
   },
 );
 
-export default Checker;
+export { Checker };

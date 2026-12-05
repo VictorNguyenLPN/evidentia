@@ -10,7 +10,7 @@ import { cssVar, Icon, Image } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { memo, useCallback, useMemo } from 'react';
 
-import PluginAvatar from '@/components/Plugins/PluginAvatar';
+import { PluginAvatar } from '@/components/Plugins/PluginAvatar';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { pluginHelpers, useToolStore } from '@/store/tool';
@@ -19,7 +19,7 @@ import { applyToolNameMaxLength } from '@/utils/applyToolNameMaxLength';
 import { globalAgentContextManager } from '@/utils/GlobalAgentContextManager';
 import { hydrationPrompt } from '@/utils/promptTemplate';
 
-import MentionDropdown from './MentionDropdown';
+import { MentionDropdown } from './MentionDropdown';
 import { type MentionListOption, type MentionMetadata } from './types';
 
 // Get Composio server type config by identifier
@@ -237,4 +237,4 @@ const useMentionOptions = () => {
   );
 };
 
-export default useMentionOptions;
+export { useMentionOptions };

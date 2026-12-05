@@ -3,8 +3,8 @@
 import { OllamaProviderCard } from 'model-bank/modelProviders';
 import { useTranslation } from 'react-i18next';
 
-import ProviderDetail from '../default';
-import CheckError from './CheckError';
+import { ProviderDetail } from '../default';
+import { CheckError } from './CheckError';
 
 const Page = () => {
   const { t } = useTranslation('modelProvider');
@@ -25,4 +25,4 @@ const Page = () => {
   );
 };
 
-export default Page;
+export { Page };

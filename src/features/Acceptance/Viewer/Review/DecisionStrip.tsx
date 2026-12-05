@@ -52,4 +52,4 @@ const DecisionStrip = memo<DecisionStripProps>(
 
 DecisionStrip.displayName = 'AcceptanceDecisionStrip';
 
-export default DecisionStrip;
+export { DecisionStrip };

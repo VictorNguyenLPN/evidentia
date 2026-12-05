@@ -195,4 +195,4 @@ const FolderTree = memo<FolderTreeProps>(
 
 FolderTree.displayName = 'FolderTree';
 
-export default FolderTree;
+export { FolderTree };

@@ -12,4 +12,4 @@ const TypoBar = memo(() => {
 
 TypoBar.displayName = 'TypoBar';
 
-export default TypoBar;
+export { TypoBar };

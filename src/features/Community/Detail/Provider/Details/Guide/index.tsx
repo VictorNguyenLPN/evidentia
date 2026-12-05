@@ -29,4 +29,4 @@ const Guide = memo(() => {
   );
 });
 
-export default Guide;
+export { Guide };

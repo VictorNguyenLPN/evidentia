@@ -1,1 +1,1 @@
-export { default } from '@/features/AgentTasks/AgentTaskList/AgentTasksPage';
+export { AgentTasksPage as default } from '@/features/AgentTasks/AgentTaskList/AgentTasksPage';

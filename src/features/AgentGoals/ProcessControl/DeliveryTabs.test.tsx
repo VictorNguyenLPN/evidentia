@@ -4,15 +4,15 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import DeliveryTabs from './DeliveryTabs';
+import { DeliveryTabs } from './DeliveryTabs';
 import type { GoalGraphView } from './goalGraphViewModel';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-vi.mock('./Deliverables', () => ({ default: () => <div data-testid="deliverables" /> }));
-vi.mock('./Findings', () => ({ default: () => <div data-testid="findings" /> }));
+vi.mock('./Deliverables', () => ({ Deliverables: () => <div data-testid="deliverables" /> }));
+vi.mock('./Findings', () => ({ Findings: () => <div data-testid="findings" /> }));
 
 const graph = { artifacts: [], findings: [] } as unknown as GoalGraphView;
 

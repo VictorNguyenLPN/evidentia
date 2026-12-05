@@ -42,4 +42,4 @@ const ListViewDropZone = ({ children, currentFolderId, virtuosoRef }: ListViewDr
   );
 };
 
-export default ListViewDropZone;
+export { ListViewDropZone };

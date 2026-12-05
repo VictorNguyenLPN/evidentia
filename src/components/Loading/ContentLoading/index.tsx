@@ -44,4 +44,4 @@ const ContentLoading = () => (
   </div>
 );
 
-export default ContentLoading;
+export { ContentLoading };

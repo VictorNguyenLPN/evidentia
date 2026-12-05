@@ -18,7 +18,7 @@ import {
   useActivities,
 } from './state';
 
-export default function BackgroundActivityMonitor() {
+export function BackgroundActivityMonitor() {
   const state = useActivities();
   const { t } = useTranslation('chat');
   const router = useQueryRoute();

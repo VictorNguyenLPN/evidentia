@@ -109,4 +109,4 @@ const HotkeySetting = memo(() => {
   );
 });
 
-export default HotkeySetting;
+export { HotkeySetting };

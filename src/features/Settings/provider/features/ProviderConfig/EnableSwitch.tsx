@@ -2,7 +2,7 @@ import { Skeleton, Tooltip } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { type FC } from 'react';
 
-import InstantSwitch from '@/components/InstantSwitch';
+import { InstantSwitch } from '@/components/InstantSwitch';
 import { usePermission } from '@/hooks/usePermission';
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
 
@@ -48,4 +48,4 @@ const Switch = ({ id, Component }: SwitchProps) => {
   return canManageProvider ? switchNode : <Tooltip title={reason}>{switchNode}</Tooltip>;
 };
 
-export default Switch;
+export { Switch };

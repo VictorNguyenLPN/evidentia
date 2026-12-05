@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { mcpEntryInstanceId, parseMcpEntryTab } from '@/features/MCPApp/entrypoints';
-import McpAppView from '@/features/MCPApp/McpAppView';
+import { McpAppView } from '@/features/MCPApp/McpAppView';
 import { openMcpAppEntrypoint } from '@/features/MCPApp/openEntrypoint';
 import { useMcpAppIdentity } from '@/features/MCPApp/useMcpAppIdentity';
 import { getMcpAppFromState, unwrapMcpToolState } from '@/libs/mcp/mcpApp';

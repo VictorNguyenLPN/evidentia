@@ -9,4 +9,4 @@ const BubblesLoading = () => {
   );
 };
 
-export default BubblesLoading;
+export { BubblesLoading };

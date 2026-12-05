@@ -19,10 +19,10 @@ import { useInterfaceDensity } from '@/styles/density';
 import { densityTokens, sidebarRow } from '@/styles/density.stylex';
 import { densityVars } from '@/styles/densityVars';
 
-import CatalogPageHeader from './CatalogPageHeader';
-import ConnectorManagePolicy from './ConnectorManagePolicy';
+import { CatalogPageHeader } from './CatalogPageHeader';
+import { ConnectorManagePolicy } from './ConnectorManagePolicy';
 import { type ToolDetailType } from './SkillDetail';
-import SkillList, { type SkillListHeaderContext, type SkillViewMode } from './SkillList';
+import { SkillList, type SkillListHeaderContext, type SkillViewMode } from './SkillList';
 import { SkillListVariantProvider } from './SkillListRow';
 
 const styles = stylex.create({
@@ -259,4 +259,4 @@ const LeftPanel = memo<LeftPanelProps>(
 
 LeftPanel.displayName = 'SkillSettingsLeftPanel';
 
-export default LeftPanel;
+export { LeftPanel };

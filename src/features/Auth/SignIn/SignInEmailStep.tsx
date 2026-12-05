@@ -15,10 +15,10 @@ import { Mail } from 'lucide-react';
 import { type CSSProperties, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AuthIcons from '@/components/AuthIcons';
-import InlineErrorText from '@/components/InlineErrorText';
-import AuthCard from '@/features/AuthCard';
-import AuthAgreement from '@/features/AuthShell/AuthAgreement';
+import { AuthIcons } from '@/components/AuthIcons';
+import { InlineErrorText } from '@/components/InlineErrorText';
+import { AuthCard } from '@/features/AuthCard';
+import { AuthAgreement } from '@/features/AuthShell/AuthAgreement';
 import { isEmbeddedAuth } from '@/features/AuthShell/embedded';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({

@@ -62,4 +62,4 @@ const LibraryCover = memo<LibraryCoverProps>(({ children, cover, height = 120, s
 
 LibraryCover.displayName = 'LibraryCover';
 
-export default LibraryCover;
+export { LibraryCover };

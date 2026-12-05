@@ -53,4 +53,4 @@ const TopicSearchBar = memo<{ onClear?: () => void }>(({ onClear }) => {
   );
 });
 
-export default TopicSearchBar;
+export { TopicSearchBar };

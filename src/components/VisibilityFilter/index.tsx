@@ -52,4 +52,4 @@ const VisibilityFilter = memo<VisibilityFilterProps>(({ onChange, value }) => {
 
 VisibilityFilter.displayName = 'VisibilityFilter';
 
-export default VisibilityFilter;
+export { VisibilityFilter };

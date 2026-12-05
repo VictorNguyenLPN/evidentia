@@ -2,7 +2,7 @@
 
 import { defineFixtures, single } from './_helpers';
 
-export default defineFixtures({
+export const lobeGroupManagementFixtures = defineFixtures({
   identifier: 'lobe-group-management',
   fixtures: {
     broadcast: single({

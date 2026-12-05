@@ -8,17 +8,17 @@ import {
 import { cx, Flexbox, Markdown, Text } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { ProductLogo } from '@/components/Branding';
 import { ModelTag } from '@/components/LobeIcons';
-import PluginTag from '@/features/PluginTag';
+import { PluginTag } from '@/features/PluginTag';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { filterToolIds } from '@/utils/toolFilters';
 
 import pkg from '../../../../package.json';
 import { containerStyles } from '../style';
-import ChatList from './ChatList';
+import { ChatList } from './ChatList';
 import { resolveHeaderAvatar } from './resolveHeaderAvatar';
 import { styles } from './style';
 import { type FieldType } from './types';
@@ -157,4 +157,4 @@ const Preview = memo<PreviewProps>(
   },
 );
 
-export default Preview;
+export { Preview };

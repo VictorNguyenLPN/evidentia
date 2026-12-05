@@ -2,7 +2,7 @@ import { useLexicalComposerContext } from '@lobehub/editor';
 import { type FC, useLayoutEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ActionTag from './ActionTag';
+import { ActionTag } from './ActionTag';
 import { ActionTagPlugin } from './ActionTagPlugin';
 
 const ReactActionTagPlugin: FC = () => {
@@ -27,4 +27,4 @@ const ReactActionTagPlugin: FC = () => {
 
 ReactActionTagPlugin.displayName = 'ReactActionTagPlugin';
 
-export default ReactActionTagPlugin;
+export { ReactActionTagPlugin };

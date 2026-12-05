@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 
 import { TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';
 import { formatSpan, formatUsd } from '@/features/AgentGoals/goalPresentation';
-import AssigneeProfileAvatar from '@/features/AgentGoals/ProcessControl/AssigneeProfileAvatar';
+import { AssigneeProfileAvatar } from '@/features/AgentGoals/ProcessControl/AssigneeProfileAvatar';
 import {
   buildGoalGraphView,
   type GoalGraphView,
@@ -24,16 +24,16 @@ import {
 import { KindDot } from '@/features/AgentGoals/ProcessControl/shared';
 import { TASK_HOLD_VISUALS } from '@/features/AgentGoals/ProcessControl/taskHold';
 import { formatElapsed, useElapsed } from '@/features/AgentGoals/ProcessControl/useElapsed';
-import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
+import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
 import { formatTaskItemDate } from '@/features/AgentTasks/features/formatTaskItemDate';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
 import { usePermission } from '@/hooks/usePermission';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { goalSelectors, useGoalStore } from '@/store/goal';
 
 import { costBreakdownColumns, costBreakdownRows } from './costBreakdownRows';
-import Lifecycle from './Lifecycle';
+import { Lifecycle } from './Lifecycle';
 import {
   metricRowTaskId,
   taskRowSpan,
@@ -491,8 +491,9 @@ Budget.displayName = 'GoalMetricBudget';
 
 const Duration = memo<{ goalId: string; graph: GoalGraphView }>(({ goalId, graph }) => {
   const { t } = useTranslation('chat');
+  const [now] = useState(() => new Date());
   const { completedAt, startedAt } = graph.goal;
-  const end = completedAt ?? new Date();
+  const end = completedAt ?? now;
   const works = graph.nodes.filter((view) => view.node.kind === 'task' && view.attempts.length > 0);
 
   return (
@@ -517,7 +518,7 @@ const Duration = memo<{ goalId: string; graph: GoalGraphView }>(({ goalId, graph
           {works.map((view) => {
             const first = view.attempts[0];
             const last = view.attempts.at(-1)!;
-            const spanEnd = last.endedAt ?? new Date();
+            const spanEnd = last.endedAt ?? now;
             return (
               <NodeRow
                 goalId={goalId}
@@ -613,4 +614,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { EMPTY_EDITOR_STATE } from '@/libs/editor/constants';
 
 import { type EditorCanvasProps } from './EditorCanvas';
-import InternalEditor from './InternalEditor';
+import { InternalEditor } from './InternalEditor';
 
 export interface EditorDataModeProps extends EditorCanvasProps {
   editor: IEditor | undefined;
@@ -135,4 +135,4 @@ const EditorDataMode = memo<EditorDataModeProps>(
 
 EditorDataMode.displayName = 'EditorDataMode';
 
-export default EditorDataMode;
+export { EditorDataMode };

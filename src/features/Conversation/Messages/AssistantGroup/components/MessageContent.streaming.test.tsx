@@ -4,13 +4,13 @@
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import MessageContent from './MessageContent';
+import { MessageContent } from './MessageContent';
 
 let mockStoreContent = '';
 const markdownProps: { animated?: boolean; enableStream?: boolean }[] = [];
 
 vi.mock('@/features/Conversation/Markdown', () => ({
-  default: (props: { animated?: boolean; enableStream?: boolean }) => {
+  MarkdownMessage: (props: { animated?: boolean; enableStream?: boolean }) => {
     markdownProps.push(props);
     return null;
   },

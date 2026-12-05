@@ -43,4 +43,4 @@ const StopLoadingIcon: IconType = (({ ref, size = 16, className, style, ...rest 
     </svg>
   );
 }) as IconType;
-export default StopLoadingIcon;
+export { StopLoadingIcon };

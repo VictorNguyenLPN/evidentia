@@ -24,18 +24,18 @@ import { useTranslation } from 'react-i18next';
 import ShareButton from '@/business/client/features/PageShare/ShareButton';
 import { AutoSaveHint } from '@/features/EditorCanvas';
 import { FavoriteButton } from '@/features/Favorites';
-import NavHeader from '@/features/NavHeader';
-import ToggleRightPanelButton from '@/features/RightPanel/ToggleRightPanelButton';
+import { NavHeader } from '@/features/NavHeader';
+import { ToggleRightPanelButton } from '@/features/RightPanel/ToggleRightPanelButton';
 import { usePermission } from '@/hooks/usePermission';
 import { useHeaderActionSize } from '@/styles/density';
 
 import { useDocumentComments } from '../DocumentComments/context';
-import EditingIndicator from '../EditingIndicator';
+import { EditingIndicator } from '../EditingIndicator';
 import { useIsHtmlPage } from '../HtmlPageBody';
 import { usePageAgentPanelControl } from '../RightPanel/OverrideContext';
 import { selectors, usePageEditorStore } from '../store';
-import Breadcrumb from './Breadcrumb';
-import PresenceStack from './PresenceStack';
+import { Breadcrumb } from './Breadcrumb';
+import { PresenceStack } from './PresenceStack';
 import { useMenu } from './useMenu';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -170,4 +170,4 @@ const Header = memo(() => {
   );
 });
 
-export default Header;
+export { Header };

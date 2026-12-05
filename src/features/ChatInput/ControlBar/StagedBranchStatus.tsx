@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useFetchGitBranch } from '@/store/device';
 
-import BranchSwitcher from './BranchSwitcher';
+import { BranchSwitcher } from './BranchSwitcher';
 import { useDraftBranch } from './DraftGit/useDraftBranch';
 import { WorktreeToggle } from './DraftGit/WorktreeToggle';
 import { gitChipStyles } from './gitChipStyles';
@@ -115,4 +115,4 @@ const StagedBranchStatus = memo<StagedBranchStatusProps>(({ agentId }) => {
 
 StagedBranchStatus.displayName = 'StagedBranchStatus';
 
-export default StagedBranchStatus;
+export { StagedBranchStatus };

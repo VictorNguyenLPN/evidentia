@@ -2,7 +2,7 @@ import { type ChatFileItem } from '@lobechat/types';
 import { createStaticStyles, Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { useChatStore } from '@/store/chat';
 import { densityVars } from '@/styles/densityVars';
 import { formatSize } from '@/utils/format';
@@ -48,4 +48,4 @@ const FileItem = memo<ChatFileItem>(({ name, fileType, size, id }) => {
   );
 });
 
-export default FileItem;
+export { FileItem };

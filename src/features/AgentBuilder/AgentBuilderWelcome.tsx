@@ -4,14 +4,14 @@ import { Flexbox, Markdown, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Avatar from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 import { DEFAULT_INBOX_AVATAR } from '@/const/index';
 import { conversationSelectors, useConversationStore } from '@/features/Conversation';
 import { type SuggestMode } from '@/features/SuggestQuestions';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 
-import SuggestionChips from './SuggestionChips';
+import { SuggestionChips } from './SuggestionChips';
 
 interface AgentBuilderWelcomeProps {
   disabled?: boolean;
@@ -48,4 +48,4 @@ const AgentBuilderWelcome = memo<AgentBuilderWelcomeProps>(
   },
 );
 
-export default AgentBuilderWelcome;
+export { AgentBuilderWelcome };

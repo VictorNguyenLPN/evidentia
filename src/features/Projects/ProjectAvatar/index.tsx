@@ -17,7 +17,7 @@ const ProjectAvatar = memo<ProjectAvatarProps>(({ size = 20, ...source }) => (
 
 ProjectAvatar.displayName = 'ProjectAvatar';
 
-export default ProjectAvatar;
+export { ProjectAvatar };
 
 // `avatar` is an emoji or image URL, not a component: `Icon` would pass it to
 // createElement as a tag name and crash the whole page.

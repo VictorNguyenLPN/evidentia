@@ -2,7 +2,7 @@
 
 import { defineFixtures, single, variants } from './_helpers';
 
-export default defineFixtures({
+export const lobeWebBrowsingFixtures = defineFixtures({
   identifier: 'lobe-web-browsing',
   fixtures: {
     crawlMultiPages: single({

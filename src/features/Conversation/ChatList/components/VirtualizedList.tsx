@@ -17,7 +17,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useDevDockMounted } from '@/hooks/useDevDockMounted';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import WideScreenContainer from '../../../WideScreenContainer';
+import { WideScreenContainer } from '../../../WideScreenContainer';
 import { MessageForwardSelectToHere } from '../../MessageForward';
 import {
   dataSelectors,
@@ -39,15 +39,17 @@ import { useSelectionMessageIds } from '../hooks/useSelectionMessageIds';
 import { type InitialScrollPosition, useTopicScrollPersist } from '../hooks/useTopicScrollPersist';
 import { resolveAutoScrollDetached } from '../utils/autoScrollFollow';
 import type { ResolvedMessageDeepLink } from '../utils/messageDeepLink';
-import AutoScroll from './AutoScroll';
+import { AutoScroll } from './AutoScroll';
 import { AT_BOTTOM_THRESHOLD } from './AutoScroll/constants';
 import { useAutoScrollEnabled } from './AutoScroll/useAutoScrollEnabled';
-import BackBottom from './BackBottom';
-import HistoryPageError from './HistoryPageError';
-import HistoryPageSkeleton from './HistoryPageSkeleton';
-import PrintTranscript from './PrintTranscript';
+import { BackBottom } from './BackBottom';
+import { HistoryPageError } from './HistoryPageError';
+import { HistoryPageSkeleton } from './HistoryPageSkeleton';
+import { PrintTranscript } from './PrintTranscript';
 
-const DebugInspector = lazy(() => import('./AutoScroll/DebugInspector'));
+const DebugInspector = lazy(() =>
+  import('./AutoScroll/DebugInspector').then((m) => ({ default: m.DebugInspector })),
+);
 
 const CONVERSATION_FOOTER_ID = '__conversation_footer__';
 const CONVERSATION_HEADER_ID = '__conversation_header__';
@@ -357,12 +359,27 @@ const VirtualizedList = memo<VirtualizedListProps>(
       setScrollState({ isScrolling: false });
     }, [setScrollState]);
 
-    // Read by the scroll methods registered once on mount.
+    // A forward list always ends in the footer row: it hosts the later-page
+    // skeleton and retry row, kept before the footer slot.
+    const hasFooterRow = !!footerSlot || isForward;
+    const dataWithSlots = useMemo(
+      () => [
+        CONVERSATION_HEADER_ID,
+        ...listData,
+        ...(hasFooterRow ? [CONVERSATION_FOOTER_ID] : []),
+      ],
+      [hasFooterRow, listData],
+    );
+
+    // Read by the scroll methods registered once on mount. Mirror totalCountRef
+    // alongside them so the mount registration effect can close over it cleanly.
     const resolveMessageRowRef = useRef(resolveMessageRow);
     const dataSourceRef = useRef(dataSource);
+    const totalCountRef = useRef(dataWithSlots.length - LEADING_ROWS);
     useEffect(() => {
       resolveMessageRowRef.current = resolveMessageRow;
       dataSourceRef.current = dataSource;
+      totalCountRef.current = dataWithSlots.length - LEADING_ROWS;
     });
 
     // Register scroll methods to store on mount
@@ -462,18 +479,6 @@ const VirtualizedList = memo<VirtualizedListProps>(
     const overlayHeight = useConversationStore(inputSelectors.chatInputOverlayHeight);
     const paddingBottom = Math.max(24, overlayHeight + 12);
 
-    // A forward list always ends in the footer row: it hosts the later-page
-    // skeleton and retry row, kept before the footer slot.
-    const hasFooterRow = !!footerSlot || isForward;
-    const dataWithSlots = useMemo(
-      () => [
-        CONVERSATION_HEADER_ID,
-        ...listData,
-        ...(hasFooterRow ? [CONVERSATION_FOOTER_ID] : []),
-      ],
-      [hasFooterRow, listData],
-    );
-
     // Prepend detection for virtua: when pre-window history loads, the former
     // first message moves down the list. Passing `shift` for exactly that
     // render keeps the viewport anchored on the rows the user was reading
@@ -501,14 +506,6 @@ const VirtualizedList = memo<VirtualizedListProps>(
       ],
       [dataWithSlots.length, isForward, keepMountedIndices],
     );
-
-    // Mirror the latest data length into a ref so the scroll-methods registered
-    // once on mount can read the current total count (including spacer/footer,
-    // but excluding the leading header row — the count stays in the same
-    // message-index space as the registered scrollToIndex) without
-    // re-registering on every render.
-    const totalCountRef = useRef(dataWithSlots.length - LEADING_ROWS);
-    totalCountRef.current = dataWithSlots.length - LEADING_ROWS;
 
     return (
       <div
@@ -643,4 +640,4 @@ const VirtualizedList = memo<VirtualizedListProps>(
 
 VirtualizedList.displayName = 'ConversationVirtualizedList';
 
-export default VirtualizedList;
+export { VirtualizedList };

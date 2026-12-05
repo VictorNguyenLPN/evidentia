@@ -2,8 +2,8 @@ import { cssVar, Flexbox, Highlighter, Text } from '@lobehub/ui';
 import { ClockAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import GuideActions from '../GuideActions';
-import GuideShell from '../GuideShell';
+import { GuideActions } from '../GuideActions';
+import { GuideShell } from '../GuideShell';
 import type { HeterogeneousAgentGuideStateProps } from '../types';
 
 const CliDetectionTimeoutState = ({
@@ -61,4 +61,4 @@ const CliDetectionTimeoutState = ({
   );
 };
 
-export default CliDetectionTimeoutState;
+export { CliDetectionTimeoutState };

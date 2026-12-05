@@ -26,14 +26,14 @@ vi.mock('@/store/serverConfig', () => ({
       serverConfigLoaded: server.loaded,
     }),
 }));
-vi.mock('@/features/NavHeader', () => ({ default: () => null }));
-vi.mock('@/features/AgentBreadcrumb', () => ({ default: () => null }));
+vi.mock('@/features/NavHeader', () => ({ NavHeader: () => null }));
+vi.mock('@/features/AgentBreadcrumb', () => ({ AgentBreadcrumb: () => null }));
 vi.mock('@/features/AgentProfileTabs', () => ({
   AGENT_PROFILE_TABS_CENTER_STYLE: {},
-  default: () => null,
+  AgentProfileTabs: () => null,
 }));
 vi.mock('@/features/WideScreenContainer', () => ({
-  default: ({ children }: { children: React.ReactNode }) => children,
+  WideScreenContainer: ({ children }: { children: React.ReactNode }) => children,
 }));
 
 const ui = vi.hoisted(() => ({
@@ -64,8 +64,8 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
   ),
 }));
 
-const { default: AgentMail } = await import('./index');
-const { default: AddMailboxForm } = await import('./AddMailboxForm');
+const { AgentMail } = await import('./index');
+const { AddMailboxForm } = await import('./AddMailboxForm');
 const { IDENTITY_CHANNELS } = await import('./constants');
 
 const account = (id: string, identifier: string) => ({

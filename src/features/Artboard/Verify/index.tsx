@@ -7,11 +7,11 @@ import { useTranslation } from 'react-i18next';
 import { sidebarRow } from '@/styles/density.stylex';
 
 import { useBoard } from '../BoardContext';
-import StatusTag from '../StatusTag';
+import { StatusTag } from '../StatusTag';
 import { artboardActions, artboardSelectors, useArtboardStore } from '../store';
-import CheckDetail from './CheckDetail';
+import { CheckDetail } from './CheckDetail';
 import { isFlagged, nodeReview, nodeScreenshot, nodeState } from './flow';
-import Summary, { useCheckBoards } from './Summary';
+import { Summary, useCheckBoards } from './Summary';
 import { Thumb } from './Thumb';
 import { useAcceptAll } from './useCheckReview';
 import { useJourneyView } from './useJourneyView';
@@ -273,4 +273,4 @@ const VerifyPanel = ({ onClose }: { onClose?: () => void }) => {
   );
 };
 
-export default VerifyPanel;
+export { VerifyPanel };

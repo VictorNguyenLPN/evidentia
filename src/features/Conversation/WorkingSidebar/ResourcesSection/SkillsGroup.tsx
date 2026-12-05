@@ -115,4 +115,4 @@ const SkillsGroup = memo<SkillsGroupProps>(({ deviceId, workingDirectory }) => {
 
 SkillsGroup.displayName = 'SkillsGroup';
 
-export default SkillsGroup;
+export { SkillsGroup };

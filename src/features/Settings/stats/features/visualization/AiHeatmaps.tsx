@@ -5,13 +5,13 @@ import { CoinsIcon, FlameIcon, MessageSquareIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
 import { formatIntergerNumber, formatShortenNumber } from '@/utils/format';
 
 import { HeatmapType } from '../../types';
-import StatsFormGroup from '../components/StatsFormGroup';
-import HeatmapStats from './HeatmapStats';
+import { StatsFormGroup } from '../components/StatsFormGroup';
+import { HeatmapStats } from './HeatmapStats';
 
 const AiHeatmaps = memo<
   Omit<HeatmapsProps, 'data' | 'ref'> & { inShare?: boolean; mobile?: boolean }
@@ -141,4 +141,4 @@ const AiHeatmaps = memo<
   );
 });
 
-export default AiHeatmaps;
+export { AiHeatmaps };

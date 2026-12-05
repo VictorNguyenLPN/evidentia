@@ -5,9 +5,9 @@ import { Outlet, useLocation } from 'react-router';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useIsDark } from '@/hooks/useIsDark';
 
-import HomeAgentIdSync from './HomeAgentIdSync';
+import { HomeAgentIdSync } from './HomeAgentIdSync';
 import { isHomePathname } from './isHomePathname';
-import RecentSync from './RecentSync';
+import { RecentSync } from './RecentSync';
 import { styles } from './style';
 
 interface LayoutProps {
@@ -66,4 +66,4 @@ const Layout: FC<LayoutProps> = ({ children }) => {
   );
 };
 
-export default Layout;
+export { Layout };

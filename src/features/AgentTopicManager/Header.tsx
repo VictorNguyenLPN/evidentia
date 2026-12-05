@@ -5,8 +5,8 @@ import { Search } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
-import NavHeader from '@/features/NavHeader';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
+import { NavHeader } from '@/features/NavHeader';
 
 import { useTopicsViewStore } from './store';
 
@@ -42,4 +42,4 @@ const Header = memo<HeaderProps>(({ agentId }) => {
 
 Header.displayName = 'AgentTopicManagerHeader';
 
-export default Header;
+export { Header };

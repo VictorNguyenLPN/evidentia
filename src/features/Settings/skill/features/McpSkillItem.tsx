@@ -6,18 +6,18 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MCPTag from '@/components/Plugins/MCPTag';
-import PluginTag from '@/components/Plugins/PluginTag';
-import McpDetail from '@/features/MCP/MCPDetail';
-import McpDetailLoading from '@/features/MCP/MCPDetail/Loading';
+import { MCPTag } from '@/components/Plugins/MCPTag';
+import { PluginTag } from '@/components/Plugins/PluginTag';
+import { Detail as McpDetail } from '@/features/MCP/MCPDetail';
+import { DetailsLoading as McpDetailLoading } from '@/features/MCP/MCPDetail/Loading';
 import { createPluginDetailModal } from '@/features/PluginDetailModal';
 import { useToolStore } from '@/store/tool';
 import { pluginSelectors } from '@/store/tool/selectors';
 import { type LobeToolType } from '@/types/tool/tool';
 
-import Actions from './Actions';
+import { Actions } from './Actions';
 import { RowMoreMenu } from './RowActions';
-import SkillListRow, { useSkillListVariant } from './SkillListRow';
+import { SkillListRow, useSkillListVariant } from './SkillListRow';
 import { styles } from './style';
 
 interface McpSkillItemProps {
@@ -154,4 +154,4 @@ const McpSkillItem = memo<McpSkillItemProps>(
 
 McpSkillItem.displayName = 'McpSkillItem';
 
-export default McpSkillItem;
+export { McpSkillItem };

@@ -5,7 +5,7 @@ import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AutoSaveHint from '@/components/Editor/AutoSaveHint';
+import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { AppearanceSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Appearance';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
@@ -14,7 +14,7 @@ import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/slices/settings/selectors';
 import { type UserGeneralConfig } from '@/types/user/settings';
 
-import Preview from './Preview';
+import { Preview } from './Preview';
 import { ThemeSwatchesNeutral, ThemeSwatchesPrimary } from './ThemeSwatches';
 
 const Appearance = memo(() => {
@@ -74,4 +74,4 @@ const Appearance = memo(() => {
   );
 });
 
-export default Appearance;
+export { Appearance };

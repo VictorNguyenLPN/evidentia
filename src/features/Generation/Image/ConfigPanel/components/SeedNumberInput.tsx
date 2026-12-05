@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useGenerationConfigParam } from '@/store/image/slices/generationConfig/hooks';
 
-import InputNumber from './InputNumber';
+import { SeedNumberInput as InputNumber } from './InputNumber';
 
 const SeedNumberInput = memo(() => {
   const { t } = useTranslation('image');
@@ -12,4 +12,4 @@ const SeedNumberInput = memo(() => {
   return <InputNumber placeholder={t('config.seed.random')} value={value} onChange={setValue} />;
 });
 
-export default SeedNumberInput;
+export { SeedNumberInput };

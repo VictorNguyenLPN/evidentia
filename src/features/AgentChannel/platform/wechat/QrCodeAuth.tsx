@@ -203,4 +203,4 @@ const QrCodeAuth = memo<QrCodeAuthProps>(
 
 QrCodeAuth.displayName = 'QrCodeAuth';
 
-export default QrCodeAuth;
+export { QrCodeAuth };

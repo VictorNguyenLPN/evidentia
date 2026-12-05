@@ -30,4 +30,4 @@ const TaskStatusIcon = memo<TaskStatusIconProps>(({ color, size = 16, status }) 
   );
 });
 
-export default TaskStatusIcon;
+export { TaskStatusIcon };

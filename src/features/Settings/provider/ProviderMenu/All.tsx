@@ -3,7 +3,7 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 
 export const PROVIDER_ALL_PATH = 'all';
 
@@ -33,4 +33,4 @@ const All = memo((props: { onClick: (activeTab: string) => void }) => {
     />
   );
 });
-export default All;
+export { All };

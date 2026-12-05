@@ -175,4 +175,4 @@ const CaseHeader = memo<CaseHeaderProps>(
   },
 );
 
-export default CaseHeader;
+export { CaseHeader };

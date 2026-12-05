@@ -41,7 +41,7 @@ import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import Loading from '@/components/Loading/BrandTextLoading';
+import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import type { VerifyEvidenceWithUrl } from '@/services/verify';
 import { sx } from '@/styles/sx';
 
@@ -54,7 +54,7 @@ import {
   extractUuid,
   renderableSurfaces,
 } from '../utils';
-import InteractionCostPanel, { readInteractionCost } from './InteractionCost';
+import { InteractionCostPanel, readInteractionCost } from './InteractionCost';
 import { narrativeMarker } from './markers.stylex';
 import { originTopicHref } from './originLink';
 import { EvidenceComparisonView, EvidenceItem } from './ReportViewer/EvidenceItem';
@@ -666,9 +666,9 @@ const CheckRow = memo<{ defaultOpen: boolean; row: CheckRowData }>(({ defaultOpe
     comparisonGroups.set(comparison.id, group);
   }
   const pairedEvidenceIds = new Set(
-    [...comparisonGroups.values()]
-      .filter((group) => group.before && group.after)
-      .flatMap((group) => [group.before!.id, group.after!.id]),
+    [...comparisonGroups.values()].flatMap((group) =>
+      group.before && group.after ? [group.before.id, group.after.id] : [],
+    ),
   );
 
   return (
@@ -1157,4 +1157,4 @@ const ReportViewer = memo<ReportViewerProps>(({ runId: explicitRunId }) => {
   );
 });
 
-export default ReportViewer;
+export { ReportViewer };

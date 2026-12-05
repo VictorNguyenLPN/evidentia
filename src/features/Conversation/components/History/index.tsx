@@ -11,7 +11,7 @@ import { useAgentStore } from '@/store/agent/store';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { contextSelectors, dataSelectors, useConversationStore } from '../../store';
-import HistoryDivider from './HistoryDivider';
+import { HistoryDivider } from './HistoryDivider';
 
 const styles = stylex.create({
   container: { paddingInline: densityTokens['--lobe-density-content-gap'], borderRadius: '12px' },
@@ -66,4 +66,4 @@ const History = memo(() => {
   );
 });
 
-export default History;
+export { History };

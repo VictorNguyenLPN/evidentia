@@ -63,4 +63,4 @@ const HowItWorksContent = memo(() => {
 
 HowItWorksContent.displayName = 'GoalHowItWorksContent';
 
-export default HowItWorksContent;
+export { HowItWorksContent };

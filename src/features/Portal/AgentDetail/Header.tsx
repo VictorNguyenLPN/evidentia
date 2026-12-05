@@ -5,13 +5,13 @@ import { Maximize2Icon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PortalChromeHeader from '@/features/Portal/components/Header';
+import { Header as PortalChromeHeader } from '@/features/Portal/components/Header';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { useHeaderActionSize } from '@/styles/density';
 
-import Title from './Title';
+import { Title } from './Title';
 
 const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
   const headerActionSize = useHeaderActionSize(true);
@@ -41,4 +41,4 @@ const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
   );
 });
 
-export default Header;
+export { Header };

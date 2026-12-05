@@ -1,6 +1,6 @@
 import { type PortalImpl } from '../types';
-import Body from './Body';
-import Title from './Title';
+import { Body } from './Body';
+import { Title } from './Title';
 import { useVerifyResultMoreMenu } from './useMoreMenu';
 
 export const VerifyResult: PortalImpl = {

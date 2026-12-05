@@ -20,7 +20,7 @@ import {
   AttachmentUploadButton,
   useFeedbackAttachments,
 } from '../Evidence/attachments';
-import RejectFeedbackPreview from './RejectFeedbackPreview';
+import { RejectFeedbackPreview } from './RejectFeedbackPreview';
 
 const styles = stylex.create({
   warning: {

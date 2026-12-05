@@ -1,4 +1,4 @@
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 
 import type { TaskFilterValue } from './taskFilterState';
 

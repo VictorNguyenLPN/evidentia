@@ -7,8 +7,8 @@ import zhCn from 'dayjs/locale/zh-cn';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router';
 
-import BootErrorBoundary from '@/components/BootErrorBoundary';
-import NextThemeProvider from '@/layout/GlobalProvider/NextThemeProvider';
+import { BootErrorBoundary } from '@/components/BootErrorBoundary';
+import { NextThemeProvider } from '@/layout/GlobalProvider/NextThemeProvider';
 import { normalizeDayjsLocale } from '@/utils/dayjsLocale';
 
 import { loadWorkbenchResources } from '../shell/createWorkbenchI18n';

@@ -5,13 +5,13 @@ import { memo } from 'react';
 
 import type { DashboardTrendSeries } from '@/services/dashboard';
 
-import DataView from './DataView';
-import HtmlView from './HtmlView';
-import LayoutView from './LayoutView';
-import ListView from './ListView';
-import SeriesView from './SeriesView';
-import StatView from './StatView';
-import TableView from './TableView';
+import { DataView } from './DataView';
+import { HtmlView } from './HtmlView';
+import { LayoutView } from './LayoutView';
+import { ListView } from './ListView';
+import { SeriesView } from './SeriesView';
+import { StatView } from './StatView';
+import { TableView } from './TableView';
 
 export interface WidgetOutputViewProps {
   /** `compact` applies the view's row limit (cards); `full` shows everything (drill-down). */
@@ -72,4 +72,4 @@ const WidgetOutputView = memo<WidgetOutputViewProps>(
 
 WidgetOutputView.displayName = 'DashboardWidgetOutputView';
 
-export default WidgetOutputView;
+export { WidgetOutputView };

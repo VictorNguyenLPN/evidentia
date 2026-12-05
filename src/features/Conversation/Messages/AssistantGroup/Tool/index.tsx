@@ -3,9 +3,9 @@ import { getBuiltinStreaming } from '@lobechat/builtin-tools/streamings';
 import { Accordion, Divider, Flexbox, Skeleton } from '@lobehub/ui';
 import { memo, useState } from 'react';
 
-import SafeBoundary from '@/components/ErrorBoundary';
+import { SafeBoundary } from '@/components/ErrorBoundary';
 import { getMcpAppFromState } from '@/libs/mcp/mcpApp';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/slices/operation/selectors';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
@@ -18,14 +18,14 @@ import { useDensity } from '@/styles/density';
 import { STEP_TRIGGER_STYLES } from '../../../components/stepTriggerStyles';
 import { dataSelectors, useConversationStore } from '../../../store';
 import { isImageReadTool } from '../toolRenderRules';
-import Actions from './Actions';
-import Detail from './Detail';
-import Inspectors from './Inspector';
+import { Actions } from './Actions';
+import { Render as Detail } from './Detail';
+import { Inspectors } from './Inspector';
 import { hasToolResultBody } from './toolResultBody';
 import { useArmOnInteraction } from './useArmOnInteraction';
 import { useToolExpandState } from './useToolExpandState';
 
-const Debug = dynamic(() => import('./Debug'), {
+const Debug = dynamic(() => import('./Debug').then((m) => ({ default: m.Debug })), {
   loading: () => <Skeleton height={300} width={'100%'} />,
   ssr: false,
 });
@@ -213,4 +213,4 @@ const Tool = memo<GroupToolProps>(({ assistantMessageId, disableEditing, id }) =
 
 Tool.displayName = 'GroupTool';
 
-export default Tool;
+export { Tool };

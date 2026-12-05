@@ -1,9 +1,16 @@
+import type Redis from 'ioredis';
+
 import { getRedisConfig } from '@/envs/redis';
 import {
+  createDedicatedIoRedisClient,
+  initializeRedis,
+  initializeRedisWithPrefix,
+  isRedisEnabled,
   type RedisKeyScope,
   RedisKeyScopeNamespace,
   tryInitializeRedisWithPrefix,
 } from '@/server/modules/Redis';
+import { getAgentRuntimeRedisClient } from '@/server/modules/Redis/agentRuntime';
 import type { BaseRedisProvider } from '@/server/modules/Redis/types';
 
 // The send-path caches are an optimization layered on a hot path, so a send
@@ -99,3 +106,30 @@ export const getRedisServiceClient = async (
 
   return observeFailures(client, scope);
 };
+
+export const isDefaultRedisConfigEnabled = (): boolean => getRedisConfig().enabled;
+
+export const isDefaultRedisAvailable = (): boolean => isRedisEnabled(getRedisConfig());
+
+export const getDefaultRedisClient = async (): Promise<BaseRedisProvider | null> => {
+  const config = getRedisConfig();
+  if (!isRedisEnabled(config)) return null;
+
+  return initializeRedis(config);
+};
+
+export const getDefaultRedisPrefix = (): string => getRedisConfig().prefix;
+
+export const getLegacyPrefixedRedisClient = async (
+  namespace: string,
+): Promise<BaseRedisProvider | null> => {
+  const config = getRedisConfig();
+  if (!isRedisEnabled(config)) return null;
+
+  return initializeRedisWithPrefix(config, namespace);
+};
+
+export const createDedicatedRedisConnection = (): Redis | null =>
+  createDedicatedIoRedisClient(getRedisConfig());
+
+export const getRawRuntimeRedisClient = (): Redis | null => getAgentRuntimeRedisClient();

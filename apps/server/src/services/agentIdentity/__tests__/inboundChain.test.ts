@@ -99,7 +99,7 @@ vi.mock('../providers', async (importOriginal) => {
   };
 });
 
-const { default: agentApp } = await import('@/server/router-hono/agent');
+const { app: agentApp } = await import('@/server/router-hono/agent');
 
 const serverDB: LobeChatDatabase = await getTestDB();
 holder.db = serverDB;

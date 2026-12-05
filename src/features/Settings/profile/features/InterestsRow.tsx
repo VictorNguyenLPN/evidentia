@@ -12,7 +12,7 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { saveToast } from '@/store/utils/saveToast';
 
-import ProfileRow from './ProfileRow';
+import { ProfileRow } from './ProfileRow';
 
 const InterestsRow = () => {
   const { t } = useTranslation('auth');
@@ -24,13 +24,13 @@ const InterestsRow = () => {
   const normalizedInterests = useMemo(() => normalizeInterestsForStorage(interests), [interests]);
 
   const saveInterests = useCallback(
-    async (updated: string[]) => {
+    async function runSaveInterests(updated: string[]) {
       try {
         await updateInterests(updated);
       } catch (error) {
         console.error('Failed to update interests:', error);
         saveToast(error, {
-          retry: () => void saveInterests(updated),
+          retry: () => void runSaveInterests(updated),
           title: t('profile.saveError'),
         });
       }
@@ -161,4 +161,4 @@ const InterestsRow = () => {
   );
 };
 
-export default InterestsRow;
+export { InterestsRow };

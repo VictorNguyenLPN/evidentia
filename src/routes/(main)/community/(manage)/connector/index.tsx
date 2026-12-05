@@ -1,1 +1,1 @@
-export { default } from '@/features/Marketplace/Connectors';
+export { Connectors as default } from '@/features/Marketplace/Connectors';

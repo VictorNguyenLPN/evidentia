@@ -2,7 +2,7 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GoalStatusGlyph from '@/features/AgentGoals/GoalStatusGlyph';
+import { GoalStatusGlyph } from '@/features/AgentGoals/GoalStatusGlyph';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { goalSelectors, useGoalStore } from '@/store/goal';
@@ -25,4 +25,4 @@ const Title = memo(() => {
 
 Title.displayName = 'GoalPortalTitle';
 
-export default Title;
+export { Title };

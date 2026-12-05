@@ -27,19 +27,20 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ManagedDeviceCreateEntry from '@/business/client/features/ManagedDeviceCreateEntry';
-import AsyncBoundary from '@/components/AsyncBoundary';
-import VisibilityFilter, {
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import {
   matchesVisibilityFilter,
+  VisibilityFilter,
   type VisibilityFilterValue,
 } from '@/components/VisibilityFilter';
-import SettingsPageActions from '@/features/Settings/features/SettingsPageActions';
+import { SettingsPageActions } from '@/features/Settings/features/SettingsPageActions';
 import { useDeviceList } from '@/store/device';
 import { useElectronStore } from '@/store/electron';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { densityVars } from '@/styles/densityVars';
 
-import DeviceCard from './DeviceCard';
-import DeviceGrid from './DeviceGrid';
+import { DeviceCard } from './DeviceCard';
+import { DeviceGrid } from './DeviceGrid';
 import { getDeviceListBoundary } from './deviceListBoundary';
 import { DeviceGridSkeleton } from './Skeleton';
 
@@ -383,13 +384,13 @@ const DeviceManager = memo<DeviceManagerProps>((props) => {
       {/* Last, as on the subscription accounts page: refreshing is secondary to
           adding a device. */}
       <ActionIcon
+        icon={RefreshCwIcon}
         loading={isValidating}
         size={size}
-        title={t('devices.actions.refresh')}
-        onClick={() => mutate()}
-        icon={RefreshCwIcon}
         // A row that runs short of width shrinks its children; the icon keeps its square.
         style={{ flex: 'none' }}
+        title={t('devices.actions.refresh')}
+        onClick={() => mutate()}
       />
     </Flexbox>
   );
@@ -453,4 +454,4 @@ const DeviceManager = memo<DeviceManagerProps>((props) => {
 
 DeviceManager.displayName = 'DeviceManager';
 
-export default DeviceManager;
+export { DeviceManager };

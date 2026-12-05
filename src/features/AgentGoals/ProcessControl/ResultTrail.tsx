@@ -649,4 +649,4 @@ const ResultTrail = ({ documentId, graph, onSelect }: ResultTrailProps) => {
   );
 };
 
-export default ResultTrail;
+export { ResultTrail };

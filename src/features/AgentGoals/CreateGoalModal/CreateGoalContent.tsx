@@ -33,8 +33,8 @@ import {
 import { type KeyboardEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GeneratingBorder from '@/components/GeneratingBorder';
-import InlineErrorText from '@/components/InlineErrorText';
+import { GeneratingBorder } from '@/components/GeneratingBorder';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import {
   CriterionList,
@@ -51,7 +51,7 @@ import { useGoalStore } from '@/store/goal';
 import { shinyTextStyles } from '@/styles';
 import { densityVars } from '@/styles/densityVars';
 
-import GoalAgentPill from '../GoalAgentPill';
+import { GoalAgentPill } from '../GoalAgentPill';
 import { buildGoalAgents, buildGoalCreateInput, buildReviewedGoalContent } from './goalConfig';
 import { createFallbackGoalCriterion, generateGoalCriteria } from './goalCriteria';
 import { GOAL_INSTRUCTION_EDITOR_PROPS } from './goalEditor';
@@ -866,4 +866,4 @@ const CreateGoalContent = memo<CreateGoalContentProps>((props) => {
 
 CreateGoalContent.displayName = 'CreateGoalContent';
 
-export default CreateGoalContent;
+export { CreateGoalContent };

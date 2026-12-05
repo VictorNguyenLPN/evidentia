@@ -144,4 +144,4 @@ const SelectionToolbar = ({
   );
 };
 
-export default SelectionToolbar;
+export { SelectionToolbar };

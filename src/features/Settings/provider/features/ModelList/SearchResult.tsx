@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { usePermission } from '@/hooks/usePermission';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 
-import ModelItem from './ModelItem';
+import { ModelItem } from './ModelItem';
 
 const SearchResult = memo(() => {
   const { t } = useTranslation('modelProvider');
@@ -72,4 +72,4 @@ const SearchResult = memo(() => {
   );
 });
 
-export default SearchResult;
+export { SearchResult };

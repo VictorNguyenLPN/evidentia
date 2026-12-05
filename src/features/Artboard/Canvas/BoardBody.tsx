@@ -5,8 +5,8 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useBoardCapabilities } from '../Viewport/capabilities';
-import BoardPlaceholder from './BoardPlaceholder';
-import DecisionPill from './DecisionPill';
+import { BoardPlaceholder } from './BoardPlaceholder';
+import { DecisionPill } from './DecisionPill';
 import { canvasStyles } from './style';
 
 const styles = stylex.create({
@@ -91,4 +91,4 @@ const BoardBody = ({ board, imageUrl, k = 1, live, screenshotUrl }: BoardBodyPro
   return <LiveCanvas board={board} />;
 };
 
-export default BoardBody;
+export { BoardBody };

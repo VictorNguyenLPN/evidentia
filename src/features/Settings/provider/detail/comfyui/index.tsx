@@ -5,14 +5,14 @@ import { ComfyUIProviderCard } from 'model-bank/modelProviders';
 import { useTranslation } from 'react-i18next';
 
 import { FormInput, FormPassword } from '@/components/FormInput';
-import KeyValueEditor from '@/components/KeyValueEditor';
+import { KeyValueEditor } from '@/components/KeyValueEditor';
 import { SkeletonInput } from '@/components/Skeleton';
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
 import { type GlobalLLMProviderKey } from '@/types/user/settings';
 
 import { KeyVaultsConfigKey } from '../../constants';
 import { type ProviderItem } from '../../types';
-import ProviderDetail from '../default';
+import { ProviderDetail } from '../default';
 
 const providerKey: GlobalLLMProviderKey = 'comfyui';
 
@@ -135,4 +135,4 @@ const Page = () => {
   return <ProviderDetail {...card} />;
 };
 
-export default Page;
+export { Page };

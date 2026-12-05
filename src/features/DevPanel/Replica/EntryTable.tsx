@@ -138,4 +138,4 @@ const EntryTable = ({
   </main>
 );
 
-export default EntryTable;
+export { EntryTable };

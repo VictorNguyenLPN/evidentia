@@ -4,15 +4,15 @@ import { Badge, Center, cssVar, Flexbox, Text, Tooltip } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import CateTag from '@/features/Memory/CateTag';
-import DetailLoading from '@/features/Memory/DetailLoading';
-import DetailNotFound from '@/features/Memory/DetailNotFound';
-import HashTags from '@/features/Memory/HashTags';
-import HighlightedContent from '@/features/Memory/HighlightedContent';
-import ProgressIcon from '@/features/Memory/ProgressIcon';
-import SourceLink from '@/features/Memory/SourceLink';
-import Time from '@/features/Memory/Time';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { CateTag } from '@/features/Memory/CateTag';
+import { DetailLoading } from '@/features/Memory/DetailLoading';
+import { DetailNotFound } from '@/features/Memory/DetailNotFound';
+import { HashTags } from '@/features/Memory/HashTags';
+import { HighlightedContent } from '@/features/Memory/HighlightedContent';
+import { ProgressIcon } from '@/features/Memory/ProgressIcon';
+import { SourceLink } from '@/features/Memory/SourceLink';
+import { Time } from '@/features/Memory/Time';
 import { useUserMemoryStore } from '@/store/userMemory';
 import { LayersEnum } from '@/types/userMemory';
 
@@ -93,4 +93,4 @@ const ContextDetail = memo<ContextDetailProps>(({ id: contextId }) => {
 
 ContextDetail.displayName = 'ContextDetail';
 
-export default ContextDetail;
+export { ContextDetail };

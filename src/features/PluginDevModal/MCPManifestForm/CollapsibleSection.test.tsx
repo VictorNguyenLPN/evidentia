@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
-import CollapsibleSection from './CollapsibleSection';
+import { CollapsibleSection } from './CollapsibleSection';
 
 describe('CollapsibleSection', () => {
   it('is reachable and toggled from the keyboard, announcing its state', async () => {

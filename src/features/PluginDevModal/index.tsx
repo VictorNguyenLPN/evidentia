@@ -4,10 +4,10 @@ import { useForm, useWatch } from '@lobehub/ui/form';
 import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { openConnectorOAuthPopup } from '@/utils/connectorOAuth';
 
-import MCPManifestForm from './MCPManifestForm';
+import { MCPManifestForm } from './MCPManifestForm';
 import {
   AUTHORIZE_ALWAYS,
   type DevModalOAuthFields,
@@ -96,7 +96,7 @@ const DevModal = memo<DevModalProps>(
         form.setValues(value);
         seededRef.current = true;
       }
-    }, [open, value]);
+    }, [form, open, value]);
 
     const doSave = async (values: LobeToolCustomPlugin, ctx?: { oauthPopup?: Window | null }) => {
       if (!onSave) {
@@ -157,7 +157,7 @@ const DevModal = memo<DevModalProps>(
 
     useEffect(() => {
       if (mode === 'create' && !open) form.reset(INITIAL_VALUES);
-    }, [open]);
+    }, [form, mode, open]);
 
     const footer = (
       <Flexbox flex={1} gap={8}>
@@ -244,4 +244,4 @@ const DevModal = memo<DevModalProps>(
   },
 );
 
-export default DevModal;
+export { DevModal };

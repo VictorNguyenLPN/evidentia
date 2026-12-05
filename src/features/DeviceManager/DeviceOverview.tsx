@@ -38,16 +38,16 @@ import {
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
-import UserAvatar from '@/components/UserAvatar';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
+import { UserAvatar } from '@/components/UserAvatar';
 import { createWorkspaceLambdaClient } from '@/libs/trpc/client';
 import { densityVars } from '@/styles/densityVars';
 import { formatSize } from '@/utils/format';
 
-import Connections from './Connections';
+import { Connections } from './Connections';
 import { refreshDeviceList } from './constants';
 import { BoundAgentList, RunningTopicList } from './DeviceActivity';
-import DeviceHealth, { HealthLegend } from './DeviceHealth';
+import { DeviceHealth, HealthLegend } from './DeviceHealth';
 import {
   formatPercent,
   LOAD_THRESHOLDS,
@@ -501,4 +501,4 @@ const DeviceOverview = ({ canOperate, device }: DeviceOverviewProps) => {
   );
 };
 
-export default DeviceOverview;
+export { DeviceOverview };

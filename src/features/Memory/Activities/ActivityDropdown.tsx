@@ -63,4 +63,4 @@ const ActivityDropdown = memo<ActivityDropdownProps>(({ id, size = 'small' }) =>
   );
 });
 
-export default ActivityDropdown;
+export { ActivityDropdown };

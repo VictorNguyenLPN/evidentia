@@ -4,8 +4,8 @@ import { Accordion, Flexbox } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 import { Link } from 'react-router';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { useExpandedSettingsGroups } from '@/features/Settings/hooks/useExpandedSettingsGroups';
 import { SearchSection } from '@/features/SettingsSearch';
 import { useSettingsScopeTitle } from '@/features/SettingsSwitch/useSettingsScopeTitle';
@@ -87,4 +87,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

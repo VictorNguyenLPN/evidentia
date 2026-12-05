@@ -54,4 +54,4 @@ const Sparkline = memo<SparklineProps>(({ values, width = 132 }) => {
   );
 });
 
-export default Sparkline;
+export { Sparkline };

@@ -70,4 +70,4 @@ const AuthLangButton = memo(() => {
 
 AuthLangButton.displayName = 'AuthLangButton';
 
-export default AuthLangButton;
+export { AuthLangButton };

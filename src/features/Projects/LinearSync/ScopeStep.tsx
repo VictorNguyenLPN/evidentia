@@ -11,7 +11,7 @@ import useSWR from 'swr';
 import { linearKeys } from '@/features/Integrations/Linear/swrKeys';
 import { linearService } from '@/services/linear';
 
-import StateIcon from './StateIcon';
+import { StateIcon } from './StateIcon';
 import type { LinearImportFilter } from './types';
 import { linearSyncErrorMessage } from './utils';
 
@@ -139,4 +139,4 @@ const ScopeStep = memo<ScopeStepProps>(({ connectionId, onChange, value }) => {
 
 ScopeStep.displayName = 'LinearImportScopeStep';
 
-export default ScopeStep;
+export { ScopeStep };

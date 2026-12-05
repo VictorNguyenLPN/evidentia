@@ -21,7 +21,7 @@ const testState = vi.hoisted(() => ({
 }));
 
 vi.mock('@/features/ModelSelect', () => ({
-  default: () => <div data-testid="model-select" />,
+  ModelSelect: () => <div data-testid="model-select" />,
 }));
 
 vi.mock('./WorkspaceAgentPolicyCard', () => ({

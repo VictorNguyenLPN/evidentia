@@ -3,7 +3,7 @@
 import { createModal, Flexbox, useModalContext } from '@lobehub/ui';
 import { useEffect } from 'react';
 
-import BoardView from '../Board';
+import { BoardView } from '../Board';
 import { artboardActions } from '../store';
 import { useArtboardFeature } from '../useArtboardFeature';
 

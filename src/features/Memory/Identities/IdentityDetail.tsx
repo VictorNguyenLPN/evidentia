@@ -3,13 +3,13 @@
 import { Text } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import CateTag from '@/features/Memory/CateTag';
-import DetailLoading from '@/features/Memory/DetailLoading';
-import DetailNotFound from '@/features/Memory/DetailNotFound';
-import HashTags from '@/features/Memory/HashTags';
-import HighlightedContent from '@/features/Memory/HighlightedContent';
-import Time from '@/features/Memory/Time';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { CateTag } from '@/features/Memory/CateTag';
+import { DetailLoading } from '@/features/Memory/DetailLoading';
+import { DetailNotFound } from '@/features/Memory/DetailNotFound';
+import { HashTags } from '@/features/Memory/HashTags';
+import { HighlightedContent } from '@/features/Memory/HighlightedContent';
+import { Time } from '@/features/Memory/Time';
 import { useUserMemoryStore } from '@/store/userMemory';
 import { LayersEnum } from '@/types/userMemory';
 
@@ -69,4 +69,4 @@ const IdentityDetail = memo<IdentityDetailProps>(({ id: identityId }) => {
 
 IdentityDetail.displayName = 'IdentityDetail';
 
-export default IdentityDetail;
+export { IdentityDetail };

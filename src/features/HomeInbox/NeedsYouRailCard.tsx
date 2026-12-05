@@ -4,9 +4,9 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type BriefItem } from '@/features/DailyBrief/types';
-import RailCard from '@/features/Home/components/RailCard';
+import { RailCard } from '@/features/Home/components/RailCard';
 
-import InboxBriefCard from './InboxBriefCard';
+import { InboxBriefCard } from './InboxBriefCard';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   pager: css`
@@ -60,4 +60,4 @@ const NeedsYouRailCard = memo<{ briefs: BriefItem[] }>(({ briefs }) => {
   );
 });
 
-export default NeedsYouRailCard;
+export { NeedsYouRailCard };

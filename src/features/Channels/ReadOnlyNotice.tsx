@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 import { Eye } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 
 import { styles } from './style';
 

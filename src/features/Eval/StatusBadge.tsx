@@ -58,4 +58,4 @@ const StatusBadge = memo<StatusBadgeProps>(({ status }) => {
   );
 });
 
-export default StatusBadge;
+export { StatusBadge };

@@ -47,4 +47,4 @@ const TestCaseEmptyState = memo<TestCaseEmptyStateProps>(({ onAddCase, onImport 
   );
 });
 
-export default TestCaseEmptyState;
+export { TestCaseEmptyState };

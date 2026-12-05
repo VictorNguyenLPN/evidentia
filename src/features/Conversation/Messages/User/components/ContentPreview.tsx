@@ -1,7 +1,7 @@
 import { Button, Flexbox, MaskShadow } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import MarkdownMessage from '@/features/Conversation/Markdown';
+import { MarkdownMessage } from '@/features/Conversation/Markdown';
 import { useChatStore } from '@/store/chat';
 
 interface ContentPreviewProps {
@@ -34,4 +34,4 @@ const ContentPreview = ({ content, id }: ContentPreviewProps) => {
     </Flexbox>
   );
 };
-export default ContentPreview;
+export { ContentPreview };

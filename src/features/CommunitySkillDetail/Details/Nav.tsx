@@ -98,4 +98,4 @@ const Nav = memo<{
   );
 });
 
-export default Nav;
+export { Nav };

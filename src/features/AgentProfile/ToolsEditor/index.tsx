@@ -4,7 +4,7 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { memo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentUserTools from '@/features/ProfileEditor/AgentUserTools';
+import { AgentUserTools } from '@/features/ProfileEditor/AgentUserTools';
 import { useItemDetailStore } from '@/features/ProfileEditor/itemDetailStore';
 
 /**
@@ -41,4 +41,4 @@ const ToolsEditor = memo(() => {
 
 ToolsEditor.displayName = 'ToolsEditor';
 
-export default ToolsEditor;
+export { ToolsEditor };

@@ -13,4 +13,4 @@ const AnimatedCount = memo<AnimatedCountProps>(({ format, value }) => (
 
 AnimatedCount.displayName = 'AnimatedCount';
 
-export default AnimatedCount;
+export { AnimatedCount };

@@ -7,7 +7,7 @@ import { useMarkdown } from './useMarkdown';
 // The hook only wires plugins/components; stub the long-content preview so the
 // test does not pull the full store tree.
 vi.mock('./components/ContentPreview', () => ({
-  default: () => null,
+  ContentPreview: () => null,
 }));
 
 const remarkPluginFor = (tag: string) =>

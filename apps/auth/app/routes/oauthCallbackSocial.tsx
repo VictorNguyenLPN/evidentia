@@ -3,4 +3,4 @@ import { buildAuthMeta } from '../lib/seo';
 
 export const meta = () => buildAuthMeta(resolveAuthLocale(), '/oauth/callback/social');
 
-export { default } from '@/features/Auth/OAuthCallback/Social';
+export { SocialOAuthCallbackPage as default } from '@/features/Auth/OAuthCallback/Social';

@@ -1,12 +1,15 @@
 import { cssVar, Drawer, Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { fileManagerSelectors, useFileStore } from '@/store/file';
 
-import Content from './Content';
+import { Content } from './Content';
 
-const FileViewer = dynamic(() => import('@/features/FileViewer'), { ssr: false });
+const FileViewer = dynamic(
+  () => import('@/features/FileViewer').then((m) => ({ default: m.FileViewer })),
+  { ssr: false },
+);
 
 /**
  * Showing the chunk info of a file
@@ -45,4 +48,4 @@ const ChunkDrawer = memo(() => {
   );
 });
 
-export default ChunkDrawer;
+export { ChunkDrawer };

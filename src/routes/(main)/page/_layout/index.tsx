@@ -1,3 +1,3 @@
 'use client';
 
-export { default } from '@/features/Pages/PageLayout';
+export { DesktopPagesLayout as default } from '@/features/Pages/PageLayout';

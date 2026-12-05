@@ -152,4 +152,4 @@ const Edges = ({ k }: { k: number }) => {
   );
 };
 
-export default Edges;
+export { Edges };

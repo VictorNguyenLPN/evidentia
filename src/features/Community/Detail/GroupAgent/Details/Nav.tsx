@@ -86,4 +86,4 @@ const Nav = memo<NavProps>(({ mobile, setActiveTab, activeTab = GroupAgentNavKey
   );
 });
 
-export default Nav;
+export { Nav };

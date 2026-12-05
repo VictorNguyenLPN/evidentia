@@ -36,11 +36,11 @@ import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AsyncError from '@/components/AsyncError';
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { AsyncError } from '@/components/AsyncError';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { NavPanelDensityContext } from '@/features/NavPanel/density';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { mutate } from '@/libs/swr';
 import { inboxKeys } from '@/libs/swr/keys';
 import { useHomeStore } from '@/store/home';
@@ -51,7 +51,7 @@ import { densityTokens } from '@/styles/density.stylex';
 
 import { useNavigationCounts } from './useNavigationCounts';
 
-const Content = dynamic(() => import('./Content'), {
+const Content = dynamic(() => import('./Content').then((m) => ({ default: m.Content })), {
   loading: () => (
     <Flexbox gap={1} paddingBlock={1} paddingInline={4}>
       <SkeletonList rows={5} />

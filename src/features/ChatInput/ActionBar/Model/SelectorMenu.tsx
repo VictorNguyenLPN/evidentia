@@ -207,4 +207,4 @@ const SelectorMenu = memo<SelectorMenuProps>(
 
 SelectorMenu.displayName = 'ModelSelectorMenu';
 
-export default SelectorMenu;
+export { SelectorMenu };

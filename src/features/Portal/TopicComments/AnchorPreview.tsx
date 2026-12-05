@@ -70,4 +70,4 @@ const AnchorPreview = memo<{ comment: TopicCommentItem }>(({ comment }) => {
 
 AnchorPreview.displayName = 'TopicCommentAnchorPreview';
 
-export default AnchorPreview;
+export { AnchorPreview };

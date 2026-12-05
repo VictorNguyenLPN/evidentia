@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { type CredsApi } from '../useCredsApi';
-import KVCredForm from './KVCredForm';
+import { KVCredForm } from './KVCredForm';
 
 const renderForm = (props: Partial<Parameters<typeof KVCredForm>[0]>) => {
   const mutate = vi.fn().mockResolvedValue({});

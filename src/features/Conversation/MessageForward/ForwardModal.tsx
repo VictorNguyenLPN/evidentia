@@ -17,7 +17,7 @@ import { t as translate } from 'i18next';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { getForwardedMessageText } from '@/store/chat/slices/forward/utils';
 import { useHomeStore } from '@/store/home';
@@ -31,7 +31,7 @@ import {
   Provider,
   useConversationStore,
 } from '../store';
-import SelectCircle from './SelectCircle';
+import { SelectCircle } from './SelectCircle';
 import { useForwardMessages } from './useForwardMessages';
 import { useForwardTargets } from './useForwardTargets';
 

@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import Breadcrumb from './Breadcrumb';
+import { Breadcrumb } from './Breadcrumb';
 
 const mocks = vi.hoisted(() => ({
   activeWorkspaceId: null as string | null,
@@ -28,7 +28,9 @@ vi.mock('react-router', async (importOriginal) => ({
 // Render the workspace-aware link as a plain anchor so the asserted hrefs stay
 // the raw task paths (no workspace-slug prefix, no real router context).
 vi.mock('@/features/Workspace/WorkspaceLink', () => ({
-  default: ({ children, to }: { children: ReactNode; to: string }) => <a href={to}>{children}</a>,
+  WorkspaceLink: ({ children, to }: { children: ReactNode; to: string }) => (
+    <a href={to}>{children}</a>
+  ),
 }));
 
 vi.mock('@/business/client/hooks/useActiveWorkspaceId', () => ({

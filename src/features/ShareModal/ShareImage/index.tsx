@@ -8,10 +8,10 @@ import { ImageType, imageTypeOptions, useScreenshot } from '@/hooks/useScreensho
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 
-import ExportLayout, { ToolbarDivider } from '../components/ExportLayout';
+import { ExportLayout, ToolbarDivider } from '../components/ExportLayout';
 import { SelectChip, ToggleChip } from '../components/OptionChips';
 import { useShareData } from '../ShareDataProvider';
-import Preview from './Preview';
+import { Preview } from './Preview';
 import { type FieldType } from './types';
 import { WidthMode } from './types';
 
@@ -96,4 +96,4 @@ const ShareImage = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default ShareImage;
+export { ShareImage };

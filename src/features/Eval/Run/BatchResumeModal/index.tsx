@@ -3,8 +3,8 @@
 import { createModal, type ImperativeModalProps, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import BatchResumeContent from './Content';
-import BatchResumeFooter from './Footer';
+import { BatchResumeContent } from './Content';
+import { BatchResumeFooter } from './Footer';
 
 interface CreateOptions {
   onConfirm: (targets: Array<{ testCaseId: string; threadId?: string }>) => Promise<void>;

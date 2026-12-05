@@ -5,9 +5,9 @@ import { useModalContext } from '@lobehub/ui';
 import { type FC } from 'react';
 
 import { type CredsApi } from '../useCredsApi';
-import FileCredForm from './FileCredForm';
-import KVCredForm, { type KVCredPreset } from './KVCredForm';
-import OAuthCredForm from './OAuthCredForm';
+import { FileCredForm } from './FileCredForm';
+import { KVCredForm, type KVCredPreset } from './KVCredForm';
+import { OAuthCredForm } from './OAuthCredForm';
 
 export interface CreateCredModalContentProps {
   credsApi: CredsApi;
@@ -56,4 +56,4 @@ const CreateCredModalContent: FC<CreateCredModalContentProps> = ({
   }
 };
 
-export default CreateCredModalContent;
+export { CreateCredModalContent };

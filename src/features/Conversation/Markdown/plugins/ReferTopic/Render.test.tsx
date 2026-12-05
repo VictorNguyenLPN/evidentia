@@ -9,10 +9,10 @@ import { PinnedTopicContext } from '@/features/ChatInput/InputEditor/ReferTopic/
 import { useChatStore } from '@/store/chat';
 
 import { useMarkdown } from '../../../Messages/User/useMarkdown';
-import Render from './Render';
+import { Render } from './Render';
 
 vi.mock('../../../Messages/User/components/ContentPreview', () => ({
-  default: () => null,
+  ContentPreview: () => null,
 }));
 
 vi.mock('react-i18next', () => ({

@@ -26,7 +26,7 @@ import { useInterfaceDensity } from '@/styles/density';
 import { styles } from '../../style';
 import { type ListItem } from '../../types';
 import { menuKey, resolveModelDisabledReason } from '../../utils';
-import ModelDetailPanel from '../ModelDetailPanel';
+import { ModelDetailPanel } from '../ModelDetailPanel';
 import { DisabledModelReason } from './DisabledModelReason';
 import { ModelRowRender } from './ModelRowRender';
 import { MultipleProvidersModelItem } from './MultipleProvidersModelItem';

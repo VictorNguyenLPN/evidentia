@@ -29,7 +29,7 @@ import { densityVars } from '@/styles/densityVars';
 
 import { useDetailActionContext } from '../../DetailProvider';
 import { getSkillInstructionsUrl } from './getSkillInstructionsUrl';
-import VsCodeIcon from './VsCodeIcon';
+import { VsCodeIcon } from './VsCodeIcon';
 
 const fallback = createStaticStyles(({ css }) => ({
   lite: css`
@@ -362,4 +362,4 @@ const Platform = memo<PlatformProps>(
   },
 );
 
-export default Platform;
+export { Platform };

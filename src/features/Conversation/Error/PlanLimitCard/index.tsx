@@ -179,4 +179,4 @@ const PlanLimitCard = memo<PlanLimitCardProps>(({ errorBody, errorType, onRetry 
   );
 });
 
-export default PlanLimitCard;
+export { PlanLimitCard };

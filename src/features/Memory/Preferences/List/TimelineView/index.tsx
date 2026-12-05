@@ -7,7 +7,7 @@ import { TimelineView as GenericTimelineView } from '@/features/Memory/TimeLineV
 import { PeriodHeader, TimelineItemWrapper } from '@/features/Memory/TimeLineView/PeriodGroup';
 import { useUserMemoryStore } from '@/store/userMemory';
 
-import PreferenceCard from './PreferenceCard';
+import { PreferenceCard } from './PreferenceCard';
 
 interface PreferenceTimelineViewProps {
   isLoading?: boolean;
@@ -42,4 +42,4 @@ const PreferenceTimelineView = memo<PreferenceTimelineViewProps>(
   },
 );
 
-export default PreferenceTimelineView;
+export { PreferenceTimelineView };

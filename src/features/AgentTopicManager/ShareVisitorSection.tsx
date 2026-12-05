@@ -9,7 +9,7 @@ import { CircleDollarSign, Zap } from 'lucide-react';
 import { type KeyboardEvent, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import UserAvatar from '@/components/UserAvatar';
+import { UserAvatar } from '@/components/UserAvatar';
 import { useShareVisitorTopics } from '@/features/ShareVisitorTopics/useShareVisitorTopics';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useActivityTime } from '@/hooks/useActivityTime';
@@ -143,4 +143,4 @@ const ShareVisitorSection = memo<{ agentId: string; conversations: ShareVisitorC
 
 ShareVisitorSection.displayName = 'AgentTopicManagerShareVisitorSection';
 
-export default ShareVisitorSection;
+export { ShareVisitorSection };

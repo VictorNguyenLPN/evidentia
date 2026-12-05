@@ -10,7 +10,7 @@ import {
 import { AssistantSorts } from '@lobechat/types';
 import { type CategoryItem, type CategoryListQuery } from '@lobehub/market-sdk';
 import dayjs from 'dayjs';
-import { cloneDeep, countBy, merge } from 'es-toolkit/compat';
+import { countBy, merge } from 'es-toolkit/compat';
 
 import { normalizeLocale } from '@/locales/resources';
 
@@ -87,7 +87,7 @@ export const legacyGetAssistantDetail = async (
     return;
   }
   const { meta, ...item } = data;
-  const assistant = merge(cloneDeep(DEFAULT_DISCOVER_ASSISTANT_ITEM), { ...item, ...meta });
+  const assistant = merge(structuredClone(DEFAULT_DISCOVER_ASSISTANT_ITEM), { ...item, ...meta });
   const list = await service.getAssistantList({
     category: assistant.category,
     includeAgentGroup: true,

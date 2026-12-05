@@ -1,1 +1,1 @@
-export { default } from '@/features/Settings/Layout';
+export { Layout as default } from '@/features/Settings/Layout';

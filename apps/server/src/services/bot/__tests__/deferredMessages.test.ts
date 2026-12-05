@@ -2,12 +2,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mockGetAgentRuntimeRedisClient = vi.hoisted(() => vi.fn());
 
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: mockGetAgentRuntimeRedisClient,
 }));
 
 // No `redisService` connection: the replay budget fails open, as it does without Redis.
-vi.mock('@/server/services/redis/client', () => ({ getRedisServiceClient: async () => null }));
+vi.mock('@/server/services/redis/client', () => ({
+  getRawRuntimeRedisClient: mockGetAgentRuntimeRedisClient,
+  getRedisServiceClient: async () => null,
+}));
 
 const {
   buildDeferredMessagesKey,

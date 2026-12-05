@@ -3,10 +3,10 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarketAgentAction from './MarketAgentAction';
-import MarketAgentAvatar from './MarketAgentAvatar';
+import { MarketAgentAction } from './MarketAgentAction';
+import { MarketAgentAvatar } from './MarketAgentAvatar';
 import type { MarketAgentSummary } from './marketAgentCatalog';
-import MarketCard from './MarketCard';
+import { MarketCard } from './MarketCard';
 import { useOpenAgent } from './useOpenAgent';
 
 const styles = stylex.create({
@@ -65,4 +65,4 @@ const FeaturedAgentCard = memo<{ agent: MarketAgentSummary }>(({ agent }) => {
 
 FeaturedAgentCard.displayName = 'MarketplaceFeaturedAgentCard';
 
-export default FeaturedAgentCard;
+export { FeaturedAgentCard };

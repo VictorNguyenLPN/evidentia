@@ -2,8 +2,8 @@ import { Block, Button, Flexbox, Icon, Text } from '@lobehub/ui';
 import { MailCheck, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
-import AuthCard from '@/features/AuthCard';
+import { InlineErrorText } from '@/components/InlineErrorText';
+import { AuthCard } from '@/features/AuthCard';
 
 export type SentEmailType = 'magicLink' | 'resetPassword';
 

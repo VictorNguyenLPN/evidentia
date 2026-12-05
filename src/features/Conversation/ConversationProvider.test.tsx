@@ -3,13 +3,13 @@
  */
 import type { ConversationContext, UIChatMessage } from '@lobechat/types';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import ChatList from './ChatList';
+import { ChatList } from './ChatList';
 import { ConversationProvider } from './ConversationProvider';
 import { dataSelectors, useConversationStore, useConversationStoreApi } from './store';
 
@@ -29,11 +29,11 @@ const chatListMocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/features/Conversation/ChatList/components/AgentSignalReceiptList', () => ({
-  default: () => null,
+  AgentSignalReceiptList: () => null,
 }));
 
 vi.mock('@/features/Conversation/ChatList/components/VirtualizedList', () => ({
-  default: ({ dataSource }: { dataSource: string[] }) => (
+  VirtualizedList: ({ dataSource }: { dataSource: string[] }) => (
     <div data-testid={'virtualized-list'}>{dataSource.join(',')}</div>
   ),
 }));
@@ -47,11 +47,11 @@ vi.mock('@/features/Conversation/ChatList/hooks/useMessageRefreshError', () => (
 }));
 
 vi.mock('@/features/Conversation/components/SkeletonList', () => ({
-  default: () => <div data-testid={'skeleton-list'} />,
+  ConversationListSkeleton: () => <div data-testid={'skeleton-list'} />,
 }));
 
 vi.mock('@/features/Conversation/Messages', () => ({
-  default: ({ id }: { id: string }) => <div>{id}</div>,
+  MessageItem: ({ id }: { id: string }) => <div>{id}</div>,
 }));
 
 vi.mock('@/features/Conversation/Messages/Contexts/MessageActionProvider', () => ({
@@ -59,7 +59,13 @@ vi.mock('@/features/Conversation/Messages/Contexts/MessageActionProvider', () =>
 }));
 
 vi.mock('@/features/WideScreenContainer', () => ({
-  default: ({ children, style }: { children?: ReactNode; style?: React.CSSProperties }) => (
+  WideScreenContainer: ({
+    children,
+    style,
+  }: {
+    children?: ReactNode;
+    style?: React.CSSProperties;
+  }) => (
     <div data-testid={'welcome'} style={style}>
       {children}
     </div>
@@ -274,14 +280,24 @@ describe('ConversationProvider', () => {
 
   it('resets conversation-ephemeral state in place while preserving infra fields', () => {
     let api: ReturnType<typeof useConversationStoreApi> | undefined;
-    const ApiCapture = () => {
-      api = useConversationStoreApi();
+    const handleCapture = (value: ReturnType<typeof useConversationStoreApi>) => {
+      api = value;
+    };
+    const ApiCapture = ({
+      onCapture,
+    }: {
+      onCapture: (value: ReturnType<typeof useConversationStoreApi>) => void;
+    }) => {
+      const storeApi = useConversationStoreApi();
+      useEffect(() => {
+        onCapture(storeApi);
+      }, [onCapture, storeApi]);
       return null;
     };
 
     const { rerender } = render(
       <ConversationProvider context={oldContext}>
-        <ApiCapture />
+        <ApiCapture onCapture={handleCapture} />
       </ConversationProvider>,
     );
 
@@ -324,7 +340,7 @@ describe('ConversationProvider', () => {
 
     rerender(
       <ConversationProvider context={nextContext}>
-        <ApiCapture />
+        <ApiCapture onCapture={handleCapture} />
       </ConversationProvider>,
     );
 

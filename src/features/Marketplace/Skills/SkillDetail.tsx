@@ -6,20 +6,20 @@ import { ExternalLink, MoreHorizontalIcon, Trash2Icon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useDiscoverStore } from '@/store/discover';
 import { skillSelectors } from '@/store/discover/selectors';
 import { useToolStore } from '@/store/tool';
 import { agentSkillsSelectors } from '@/store/tool/selectors';
 
-import BackLink from './BackLink';
-import MarketCard from './MarketCard';
+import { BackLink } from './BackLink';
+import { MarketCard } from './MarketCard';
 import { DetailBodySkeleton } from './MarketSkeleton';
-import SkillAgentList from './SkillAgentList';
-import SkillIcon from './SkillIcon';
-import SkillPromptMock from './SkillPromptMock';
-import SkillReviews from './SkillReviews';
-import SkillStats from './SkillStats';
+import { SkillAgentList } from './SkillAgentList';
+import { SkillIcon } from './SkillIcon';
+import { SkillPromptMock } from './SkillPromptMock';
+import { SkillReviews } from './SkillReviews';
+import { SkillStats } from './SkillStats';
 import { useMarketSkillInstall } from './useMarketSkillInstall';
 import { useSkillAgents } from './useSkillAgents';
 
@@ -263,4 +263,4 @@ const SkillDetail = memo<{ identifier: string; onBack?: () => void }>(({ identif
 
 SkillDetail.displayName = 'MarketSkillDetail';
 
-export default SkillDetail;
+export { SkillDetail };

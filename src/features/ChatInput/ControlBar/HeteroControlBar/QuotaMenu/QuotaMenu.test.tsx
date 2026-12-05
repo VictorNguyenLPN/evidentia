@@ -11,9 +11,9 @@ import { openQuotaCalendarModal } from '@/features/AgentQuotaCalendar';
 import { cacheScope } from '@/libs/replica';
 import { hashQuotaSourceKey, quotaPanelResource } from '@/store/agentQuota/projection';
 
-import ClaudeCodeQuotaMenu from './ClaudeCodeQuotaMenu';
-import CodexQuotaMenu from './CodexQuotaMenu';
-import KimiCodeQuotaMenu from './KimiCodeQuotaMenu';
+import { ClaudeCodeQuotaMenu } from './ClaudeCodeQuotaMenu';
+import { CodexQuotaMenu } from './CodexQuotaMenu';
+import { KimiCodeQuotaMenu } from './KimiCodeQuotaMenu';
 import { createQuotaSourceKey } from './QuotaMenu';
 import { claudeSnapshot, codexSnapshot, isolateQuotaReplica, kimiCodeSnapshot } from './testUtils';
 

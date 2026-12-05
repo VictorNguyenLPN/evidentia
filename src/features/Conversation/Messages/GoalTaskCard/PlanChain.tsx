@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';
 import { TASK_HOLD_VISUALS } from '@/features/AgentGoals/ProcessControl/taskHold';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
 import { shinyTextStyles } from '@/styles';
 
 import type { GoalCardModel, PlanStep, PlanStepState } from './goalCardModel';
@@ -206,4 +206,4 @@ const PlanChain = memo<{
 
 PlanChain.displayName = 'GoalPlanChain';
 
-export default PlanChain;
+export { PlanChain };

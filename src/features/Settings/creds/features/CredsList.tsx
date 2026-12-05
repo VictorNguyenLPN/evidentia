@@ -9,15 +9,15 @@ import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspaces } from '@/business/client/hooks/useWorkspaces';
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { CredsListSkeleton } from '@/components/Skeleton/Settings/tabs/Creds';
 import { usePermission } from '@/hooks/usePermission';
 import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 
 import { type CredFilter, filterCreds } from './credFilter';
-import CredItem from './CredItem';
+import { CredItem } from './CredItem';
 import { createEditCredModal } from './EditCredModal';
-import MarketSignInGate from './MarketSignInGate';
+import { MarketSignInGate } from './MarketSignInGate';
 import { openShareCredModal } from './ShareCredModal';
 import { personalCredsApi as credsApi } from './useCredsApi';
 import { createViewCredModal } from './ViewCredModal';
@@ -130,4 +130,4 @@ const CredsList: FC<CredsListProps> = ({ filter = {} }) => {
   );
 };
 
-export default CredsList;
+export { CredsList };

@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router';
 
 import { useActiveWorkspace } from '@/business/client/hooks/useActiveWorkspace';
 import { useWorkspaces } from '@/business/client/hooks/useWorkspaces';
-import WorkspaceAvatar from '@/components/WorkspaceAvatar';
+import { WorkspaceAvatar } from '@/components/WorkspaceAvatar';
 
 import { acceptanceListPath } from '../Viewer/routes';
 
@@ -64,4 +64,4 @@ const AcceptanceScopeSwitcher = memo(() => {
 
 AcceptanceScopeSwitcher.displayName = 'AcceptanceScopeSwitcher';
 
-export default AcceptanceScopeSwitcher;
+export { AcceptanceScopeSwitcher };

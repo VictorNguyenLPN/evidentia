@@ -71,4 +71,4 @@ const AuthorChip = memo<AuthorChipProps>(({ avatarOnly, userId, trigger }) => {
   );
 });
 
-export default AuthorChip;
+export { AuthorChip };

@@ -50,7 +50,6 @@ const GenerationPromptInput = memo<GenerationPromptInputProps>(
     inlineContent,
     leftActions,
     rightActions,
-    isDarkMode,
     isCreating,
     value,
     onValueChange,
@@ -171,4 +170,4 @@ const GenerationPromptInput = memo<GenerationPromptInputProps>(
 
 GenerationPromptInput.displayName = 'GenerationPromptInput';
 
-export default GenerationPromptInput;
+export { GenerationPromptInput };

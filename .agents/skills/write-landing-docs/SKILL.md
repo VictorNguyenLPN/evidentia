@@ -1,18 +1,13 @@
 ---
 name: write-landing-docs
-description: 'Use for public LobeHub website documentation under docs/**, including self-hosting, deployment, migration, and configuration guides. Excludes product changelogs and source-code API docs.'
+description: Write or update Evidentia development, self-hosting, deployment and configuration documentation under docs/.
 ---
 
-# Write Landing Docs
+# Evidentia Documentation
 
-- Public website documentation is authored under `docs/**`.
-- Read the `Voice & Content` section of `../../../DESIGN.md` before drafting.
-- For `docs/self-hosting/**`, read [Default Audience](references/self-hosting.md).
-- Verify claims, defaults, commands, limitations, and rollback behavior from current code.
-- Prefer one canonical page, a recommended path, short executable steps, and a visible verification
-  result. Keep English and Simplified Chinese versions aligned.
-- If a published path changes, update internal links and add a tested permanent redirect in the
-  landing repository that preserves locale prefixes and query parameters.
-- Run the focused documentation check for every changed page.
-
-For `docs/changelog/**`, use `../docs-changelog/SKILL.md` instead.
+- Inspect the relevant implementation and `AGENTS.md` before documenting behavior. This fork retains upstream docs; their presence does not establish that a feature is enabled.
+- Use the existing page format and language conventions. Keep paired translations aligned when changing a paired guide, and disclose any deferred translation.
+- Verify commands, defaults, paths, configuration, limitations and rollback behavior from the current checkout. Use Evidentia scripts and local URLs for this fork.
+- Keep one canonical guide, a clear setup path and an observable verification step. Never include real credentials.
+- Check internal links and relevant Markdown/MDX formatting. Do not provision hosting, edit a separate LobeHub landing repository or assume a website changelog/release workflow exists.
+- For GitHub PR descriptions, use `pr`. Publishing documentation or creating releases is a separate authorized action.

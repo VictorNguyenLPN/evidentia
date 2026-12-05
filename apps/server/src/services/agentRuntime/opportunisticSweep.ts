@@ -1,8 +1,8 @@
 import debug from 'debug';
 
 import { getServerDB } from '@/database/core/dbAdaptor';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { recoverChannels } from '@/server/services/channel/recover';
+import { redisService } from '@/server/services/redis';
 import { sweepStuckVerifyRuns } from '@/server/services/verify/sweep';
 import { after } from '@/server/utils/scheduleAfterResponse';
 
@@ -104,16 +104,11 @@ const scheduleSlottedSweep = (
   intervalMs: number,
   sweep: () => Promise<void>,
 ): void => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return;
+  if (!redisService.agentRuntimeSweep.isAvailable()) return;
 
   after(() =>
     runOpportunisticSweep({
-      claim: async () => {
-        const claimed = await redis.set(slotKey, String(Date.now()), 'PX', intervalMs, 'NX');
-
-        return claimed === 'OK';
-      },
+      claim: () => redisService.agentRuntimeSweep.claimSlot(slotKey, intervalMs),
       onError: (error, phase) => {
         // A failed tick is invisible by design (the delivery that hosted it
         // succeeded), so log it loudly enough to be found from the timeline.

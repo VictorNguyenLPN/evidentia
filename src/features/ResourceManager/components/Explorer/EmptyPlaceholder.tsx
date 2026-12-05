@@ -183,4 +183,4 @@ const EmptyPlaceholder = () => {
   );
 };
 
-export default EmptyPlaceholder;
+export { EmptyPlaceholder };

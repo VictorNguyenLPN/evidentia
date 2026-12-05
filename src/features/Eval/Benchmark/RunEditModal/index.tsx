@@ -5,8 +5,8 @@ import { t } from 'i18next';
 
 import { createFormModal } from '@/utils/createFormModal';
 
-import RunEditContent, { type RunEditContentProps } from './Content';
-import RunEditFooter from './Footer';
+import { RunEditContent, type RunEditContentProps } from './Content';
+import { RunEditFooter } from './Footer';
 
 type Props = Omit<RunEditContentProps, 'formId' | 'onLoadingChange'>;
 

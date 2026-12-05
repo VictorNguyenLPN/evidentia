@@ -6,12 +6,12 @@ import { ChevronDownIcon, ChevronRightIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import type { DashboardWidgetRunItem } from '@/services/dashboard';
 import { dashboardSelectors, useDashboardStore } from '@/store/dashboard';
 
 import { formatDuration } from '../utils/format';
-import RunLogs from './RunLogs';
+import { RunLogs } from './RunLogs';
 
 const RUN_STATUS_COLOR: Record<string, string> = {
   failed: 'error',
@@ -125,4 +125,4 @@ const RunHistory = memo<{ widgetId: string }>(({ widgetId }) => {
 
 RunHistory.displayName = 'DashboardRunHistory';
 
-export default RunHistory;
+export { RunHistory };

@@ -13,9 +13,9 @@ import { Check, PaletteIcon } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import EmojiPicker from '@/components/EmojiPicker';
-import BackgroundSwatches from '@/features/AgentSetting/AgentMeta/BackgroundSwatches';
-import GroupAvatar from '@/features/GroupAvatar';
+import { EmojiPicker } from '@/components/EmojiPicker';
+import { BackgroundSwatches } from '@/features/AgentSetting/AgentMeta/BackgroundSwatches';
+import { GroupAvatarComponent as GroupAvatar } from '@/features/GroupAvatar';
 import { useIsDark } from '@/hooks/useIsDark';
 import { useFileStore } from '@/store/file';
 import { useGlobalStore } from '@/store/global';
@@ -207,4 +207,4 @@ const GroupContent = memo<GroupContentProps>(
   },
 );
 
-export default GroupContent;
+export { GroupContent };

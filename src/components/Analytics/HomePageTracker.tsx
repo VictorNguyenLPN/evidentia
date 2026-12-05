@@ -29,4 +29,4 @@ const HomePageTracker = memo(() => {
 
 HomePageTracker.displayName = 'HomePageTracker';
 
-export default HomePageTracker;
+export { HomePageTracker };

@@ -49,4 +49,4 @@ const Loading = memo<{ rows?: number; viewMode?: ViewMode }>(({ viewMode, rows =
   );
 });
 
-export default Loading;
+export { Loading };

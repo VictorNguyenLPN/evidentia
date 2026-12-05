@@ -1,8 +1,7 @@
 'use client';
 
-
 import { ComposioDetailProvider } from './ComposioDetailProvider';
-import SkillDetailInner from './SkillDetailInner';
+import { SkillDetailInner } from './SkillDetailInner';
 
 export interface ComposioSkillDetailContentProps {
   identifier: string;

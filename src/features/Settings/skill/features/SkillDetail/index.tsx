@@ -12,7 +12,7 @@ import { lazy, memo, Suspense, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { ConnectorDetail, CustomConnectorModal } from '@/features/Connectors';
 import { asLegacyMigrationPlugin } from '@/features/Connectors/legacyMigrationPlugin';
 import { type ConnectorPageId, hasConnectorPage } from '@/features/Integrations/connectorPage';
@@ -28,12 +28,22 @@ import { densityTokens } from '@/styles/density.stylex';
 
 import { getLocalizedBuiltinSkillDetail, getNoPermissionsTitle } from './localization';
 
-const AgentSkillDetail = lazy(() => import('@/features/AgentSkillDetail'));
+const AgentSkillDetail = lazy(() =>
+  import('@/features/AgentSkillDetail').then((m) => ({ default: m.AgentSkillDetail })),
+);
 // Lazy so `SkillDetail`'s static import graph stays free of the agent-navigation
 // chain (`useNavigateToAgent` → chat store); only agent connectors need it.
-const AgentConnectorUsage = lazy(() => import('../AgentConnectorUsage'));
-const ConnectorGate = lazy(() => import('@/features/Integrations/ConnectorGate'));
-const ConnectorPageContent = lazy(() => import('@/features/Integrations/ConnectorPageContent'));
+const AgentConnectorUsage = lazy(() =>
+  import('../AgentConnectorUsage').then((m) => ({ default: m.AgentConnectorUsage })),
+);
+const ConnectorGate = lazy(() =>
+  import('@/features/Integrations/ConnectorGate').then((m) => ({ default: m.ConnectorGate })),
+);
+const ConnectorPageContent = lazy(() =>
+  import('@/features/Integrations/ConnectorPageContent').then((m) => ({
+    default: m.ConnectorPageContent,
+  })),
+);
 
 export type ToolDetailType =
   | 'agent-connector'
@@ -574,4 +584,4 @@ const SkillDetailEntry = memo<SkillDetailProps>((props) =>
 
 SkillDetailEntry.displayName = 'SkillDetailEntry';
 
-export default SkillDetailEntry;
+export { SkillDetailEntry };

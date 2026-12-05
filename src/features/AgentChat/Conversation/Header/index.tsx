@@ -3,24 +3,24 @@
 import { createStaticStyles, cssVar, Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useAgentAvatarActivity } from '@/features/AgentAvatarActivity/useAgentAvatarActivity';
 import { AgentMigrationBadge, useAgentTransferJob } from '@/features/AgentTransferMigration';
 import { useAgentContext } from '@/features/Conversation/useAgentContext';
-import NavHeader from '@/features/NavHeader';
-import OpenInAppButton from '@/features/OpenInAppButton';
-import TopicCommentButton from '@/features/TopicComment/TopicCommentButton';
+import { NavHeader } from '@/features/NavHeader';
+import { OpenInAppButton } from '@/features/OpenInAppButton';
+import { TopicCommentButton } from '@/features/TopicComment/TopicCommentButton';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
 import { useElectronStore } from '@/store/electron';
 import { sidebarRow } from '@/styles/density.stylex';
 
-import HeaderActions from './HeaderActions';
-import ShareButton from './ShareButton';
-import Tags from './Tags';
-import TerminalPanelToggle from './TerminalPanelToggle';
-import WorkingPanelToggle from './WorkingPanelToggle';
+import { HeaderActions } from './HeaderActions';
+import { ShareButtonComponent as ShareButton } from './ShareButton';
+import { TitleTags as Tags } from './Tags';
+import { TerminalPanelToggle } from './TerminalPanelToggle';
+import { WorkingPanelToggle } from './WorkingPanelToggle';
 
 // Below this column width the header is a solid in-flow bar with a bottom
 // border; at or above it, the header floats above the full-bleed message
@@ -210,4 +210,4 @@ const Header = memo(() => {
   );
 });
 
-export default Header;
+export { Header };

@@ -105,4 +105,4 @@ const ListItem = memo<ListItemProps>(({ active, onSelect, story }) => {
 
 ListItem.displayName = 'StoryListItem';
 
-export default ListItem;
+export { ListItem };

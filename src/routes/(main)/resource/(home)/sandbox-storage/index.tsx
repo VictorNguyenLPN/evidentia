@@ -1,1 +1,1 @@
-export { default } from '@/features/SandboxDrive/SandboxStoragePage';
+export { SandboxStoragePage as default } from '@/features/SandboxDrive/SandboxStoragePage';

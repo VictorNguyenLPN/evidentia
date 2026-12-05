@@ -6,7 +6,11 @@ import { routeMeta } from '@/spa/router/routeMeta';
 import type { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
 
 // Route metas load with the router on first paint; keep the settings sidebar's stores out of that graph.
-const WorkspaceSettingsDynamicMeta = lazy(() => import('./WorkspaceSettingsDynamicMeta'));
+const WorkspaceSettingsDynamicMeta = lazy(() =>
+  import('./WorkspaceSettingsDynamicMeta').then((m) => ({
+    default: m.WorkspaceSettingsDynamicMeta,
+  })),
+);
 
 /** Workspace settings route meta, titled after the tab the route renders. */
 export const createWorkspaceSettingsRouteMeta = (

@@ -1,7 +1,7 @@
 import { Flexbox } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import GoalAgentPill from './GoalAgentPill';
+import { GoalAgentPill } from './GoalAgentPill';
 import { useGoalAgentModel } from './useGoalAgentModel';
 
 interface GoalAgentModelConfigProps {
@@ -81,4 +81,4 @@ const GoalAgentModelConfig = ({
   );
 };
 
-export default GoalAgentModelConfig;
+export { GoalAgentModelConfig };

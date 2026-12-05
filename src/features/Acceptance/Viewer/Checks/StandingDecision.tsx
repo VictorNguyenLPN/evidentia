@@ -132,4 +132,4 @@ const StandingDecision = memo<StandingDecisionProps>(
 
 StandingDecision.displayName = 'AcceptanceStandingDecision';
 
-export default StandingDecision;
+export { StandingDecision };

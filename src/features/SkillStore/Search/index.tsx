@@ -42,5 +42,3 @@ export const Search = memo<SearchProps>(({ activeTab, onLobeHubSearch, onSkillSe
     </Flexbox>
   );
 });
-
-export default Search;

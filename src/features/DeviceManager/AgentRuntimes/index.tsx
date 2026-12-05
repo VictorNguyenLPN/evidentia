@@ -8,7 +8,7 @@ import { CONNECTABLE_PROVIDERS } from '@/features/ConnectAgent/providers';
 import { useClientDataSWR } from '@/libs/swr';
 import { deviceService } from '@/services/device';
 
-import FieldLabel from '../FieldLabel';
+import { FieldLabel } from '../FieldLabel';
 import { partitionScan } from './partitionScan';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -94,4 +94,4 @@ const AgentRuntimes = ({ device }: { device: DeviceListItem }) => {
   );
 };
 
-export default AgentRuntimes;
+export { AgentRuntimes };

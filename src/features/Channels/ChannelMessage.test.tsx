@@ -11,7 +11,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { act, createElement, type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import EntityLinkElement from '@/features/EntityLink/element';
+import { EntityLinkElement } from '@/features/EntityLink/element';
 
 import { ChannelMessage } from './ChannelMessage';
 import { CHANNEL_MENTION_TAG } from './mentionMarkdown';
@@ -36,7 +36,7 @@ vi.mock('@/features/Conversation/ChatItem', () => ({
     ),
 }));
 vi.mock('@/features/AgentProfileCard/AgentProfilePopup', () => ({
-  default: ({
+  AgentProfilePopup: ({
     agentId,
     agent,
     children,
@@ -59,7 +59,7 @@ vi.mock('@/features/AgentProfileCard/AgentProfilePopup', () => ({
     ),
 }));
 vi.mock('@/components/AgentAvatar', () => ({
-  default: ({ agentId, size }: { agentId?: string; size?: number }) =>
+  AgentAvatar: ({ agentId, size }: { agentId?: string; size?: number }) =>
     createElement('span', {
       'data-agent-id': agentId,
       'data-size': size,
@@ -79,19 +79,19 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 }));
 const collapsibleProps = vi.hoisted(() => ({ current: undefined as any }));
 vi.mock('@/components/CollapsibleContent', () => ({
-  default: (props: { children: ReactNode }) => {
+  CollapsibleContent: (props: { children: ReactNode }) => {
     collapsibleProps.current = props;
     return props.children;
   },
 }));
 const markdownProps = vi.hoisted(() => ({ current: undefined as any }));
 vi.mock('@/features/Conversation/Markdown', () => ({
-  default: (props: unknown) => {
+  MarkdownMessage: (props: unknown) => {
     markdownProps.current = props;
     return null;
   },
 }));
-vi.mock('@/features/User/UserAvatar', () => ({ default: () => createElement('i', {}, 'me') }));
+vi.mock('@/features/User/UserAvatar', () => ({ UserAvatar: () => createElement('i', {}, 'me') }));
 vi.mock('@/store/user', () => ({
   useUserStore: (selector: (s: unknown) => unknown) => selector({}),
 }));

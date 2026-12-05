@@ -20,7 +20,7 @@ const linearIssueResult = {
   url: 'https://linear.app/lobehub/issue/TEST-0000',
 };
 
-export default defineFixtures({
+export const claudeCodeFixtures = defineFixtures({
   identifier: ClaudeCodeIdentifier,
   meta: {
     description: 'Anthropic Claude Code render previews.',

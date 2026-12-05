@@ -29,4 +29,4 @@ const Title = memo(() => {
 
 Title.displayName = 'MemoryDetailTitle';
 
-export default Title;
+export { Title };

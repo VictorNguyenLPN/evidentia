@@ -44,4 +44,4 @@ const DelayedFallback = ({ children, delay }: DelayedFallbackProps) =>
 /** Wraps a route fallback element so it inherits the same 200ms gate. */
 export const delayed = (fallback: ReactNode) => <DelayedFallback>{fallback}</DelayedFallback>;
 
-export default DelayedFallback;
+export { DelayedFallback };

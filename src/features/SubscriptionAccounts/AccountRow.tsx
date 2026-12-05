@@ -29,7 +29,7 @@ import {
 import { type CSSProperties, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PrivateLockIcon from '@/components/PrivateLockIcon';
+import { PrivateLockIcon } from '@/components/PrivateLockIcon';
 import { formatPercent, usageLevel } from '@/features/DeviceManager/DeviceHealth/format';
 import { usageTextColor } from '@/features/DeviceManager/DeviceHealth/shared';
 import { UsageBar } from '@/features/DeviceManager/DeviceHealth/UsageMeter';
@@ -214,8 +214,9 @@ const AccountRow = ({ account, active, onOpen }: AccountRowProps) => {
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
+  const [now] = useState(() => Date.now());
 
-  const view = deriveAccountView(account, readings, Date.now());
+  const view = deriveAccountView(account, readings, now);
   const meta = PROVIDER_META[account.provider];
   const name = accountDisplayName(account);
   const plan = displayPlanTier(account);
@@ -457,4 +458,4 @@ const AccountRow = ({ account, active, onOpen }: AccountRowProps) => {
   );
 };
 
-export default AccountRow;
+export { AccountRow };

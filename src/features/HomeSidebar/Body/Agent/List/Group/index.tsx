@@ -6,7 +6,7 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
-import Item from './Item';
+import { GroupItem as Item } from './Item';
 
 interface GroupProps {
   dataSource: SidebarGroup[];
@@ -32,4 +32,4 @@ const Group = memo<GroupProps>(({ dataSource }) => {
   );
 });
 
-export default Group;
+export { Group };

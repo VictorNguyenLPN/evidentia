@@ -12,7 +12,7 @@ import { memo } from 'react';
 
 import { densityTokens } from '@/styles/density.stylex';
 
-import KindIcon from '../components/KindIcon';
+import { KindIcon } from '../components/KindIcon';
 import { useEntityDataContext } from '../context';
 import { useEntityFormat } from '../format';
 import { type MemoryEntity } from '../types';
@@ -174,4 +174,4 @@ const Header = memo<HeaderProps>(({ entity }) => {
 
 Header.displayName = 'EntityHeader';
 
-export default Header;
+export { Header };

@@ -5,16 +5,18 @@ import { Suspense } from 'react';
 import { Outlet } from 'react-router';
 
 import WorkspaceContextSlot from '@/business/client/WorkspaceContextSlot';
-import Loading from '@/components/Loading/BrandTextLoading';
+import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import { RouteMetaBridge } from '@/features/RouteMeta';
 import { useMobileNavigation } from '@/hooks/useMobileNavigation';
-import CmdkLazy from '@/layout/GlobalProvider/CmdkLazy';
-import dynamic from '@/libs/next/dynamic';
+import { CmdkLazy } from '@/layout/GlobalProvider/CmdkLazy';
+import { dynamic } from '@/libs/next/dynamic';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import NavBar from './NavBar';
 
-const CloudBanner = dynamic(() => import('@/features/AlertBanner/CloudBanner'));
+const CloudBanner = dynamic(() =>
+  import('@/features/AlertBanner/CloudBanner').then((m) => ({ default: m.CloudBanner })),
+);
 
 const MobileMainLayout: FC = () => {
   const { showCloudPromotion } = useServerConfigStore(featureFlagsSelectors);

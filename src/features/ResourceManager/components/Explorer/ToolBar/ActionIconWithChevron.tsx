@@ -30,4 +30,4 @@ const ActionIconWithChevron = memo<ActionIconWithChevronProps>(
 
 ActionIconWithChevron.displayName = 'ActionIconWithChevron';
 
-export default ActionIconWithChevron;
+export { ActionIconWithChevron };

@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { EnvironmentFormValue } from './EnvironmentForm';
-import PanelSection from './PanelSection';
+import { PanelSection } from './PanelSection';
 
 /**
  * What someone who cannot change an environment reads: what it will do — the
@@ -65,4 +65,4 @@ const EnvironmentSummary = memo<{ environment: EnvironmentFormValue }>(({ enviro
 
 EnvironmentSummary.displayName = 'EnvironmentSummary';
 
-export default EnvironmentSummary;
+export { EnvironmentSummary };

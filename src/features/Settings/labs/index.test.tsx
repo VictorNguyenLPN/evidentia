@@ -6,7 +6,7 @@ import { initServerConfigStore, Provider } from '@/store/serverConfig/store';
 import { useUserStore } from '@/store/user';
 
 import { LAB_FEATURES } from './features';
-import Page from './index';
+import { Page } from './index';
 
 vi.hoisted(() => {
   Object.defineProperty(globalThis, 'localStorage', {
@@ -32,7 +32,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 }));
 
 vi.mock('@/features/Settings/features/SettingHeader', () => ({
-  default: ({ description, title }: { description?: string; title: string }) => (
+  SettingHeader: ({ description, title }: { description?: string; title: string }) => (
     <header>
       <h1>{title}</h1>
       {description}

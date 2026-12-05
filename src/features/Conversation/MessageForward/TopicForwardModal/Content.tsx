@@ -6,13 +6,13 @@ import * as stylex from '@stylexjs/stylex';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 import { densityTokens } from '@/styles/density.stylex';
 
-import SelectCircle from '../SelectCircle';
+import { SelectCircle } from '../SelectCircle';
 import { useForwardTargets } from '../useForwardTargets';
 import { useForwardTopic } from '../useForwardTopic';
 

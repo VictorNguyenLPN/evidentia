@@ -5,8 +5,8 @@ import { memo, Suspense } from 'react';
 
 import { usePermission } from '@/hooks/usePermission';
 
-import List from './List';
-import Skeleton from './Skeleton';
+import { List } from './List';
+import { Skeleton } from './Skeleton';
 import { type SuggestMode } from './useRandomQuestions';
 
 interface SuggestQuestionsProps {
@@ -28,6 +28,6 @@ const SuggestQuestions = memo<SuggestQuestionsProps>(({ mode, count = 3, disable
   );
 });
 
-export default SuggestQuestions;
+export { SuggestQuestions };
 
 export { type SuggestMode } from './useRandomQuestions';

@@ -89,4 +89,4 @@ const RowActions = memo<RowActionsProps>(({ item, onChecked, onRemoved }) => {
 
 RowActions.displayName = 'AutomationRowActions';
 
-export default RowActions;
+export { RowActions };

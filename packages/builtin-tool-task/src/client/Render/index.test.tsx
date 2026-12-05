@@ -36,13 +36,13 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 }));
 
 vi.mock('@/features/AgentTasks/features/AssigneeAvatar', () => ({
-  default: ({ agentId }: { agentId?: string | null }) => (
+  AssigneeAvatar: ({ agentId }: { agentId?: string | null }) => (
     <span data-agent-id={agentId || ''} data-testid="assignee-avatar" />
   ),
 }));
 
 vi.mock('@/features/AgentTasks/features/TaskPriorityTag', () => ({
-  default: ({ priority }: { priority?: number | null }) => (
+  TaskPriorityTag: ({ priority }: { priority?: number | null }) => (
     <span data-priority={String(priority)} data-testid="priority-tag" />
   ),
 }));

@@ -9,4 +9,4 @@ const app = new Hono();
 app.post('/advance', qstashAuth(), advance);
 app.post('/sweep', qstashAuth(), sweep);
 
-export default app;
+export { app };

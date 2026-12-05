@@ -13,7 +13,7 @@ import {
 import { ChevronRightIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { useProjectFiles } from '@/features/Conversation/WorkingSidebar/Files/useProjectFiles';
 import { useChatStore } from '@/store/chat';
 
@@ -188,10 +188,8 @@ interface PathBreadcrumbProps {
 const PathBreadcrumb = memo<PathBreadcrumbProps>(({ deviceId, path, rootPath }) => {
   const { data } = useProjectFiles(deviceId, rootPath);
   const segments = useMemo(() => toBreadcrumbSegments(path, rootPath), [path, rootPath]);
-  const byParent = useMemo(
-    () => (data?.entries ? groupChildrenByParent(data.entries) : undefined),
-    [data?.entries],
-  );
+  const entries = data?.entries;
+  const byParent = useMemo(() => (entries ? groupChildrenByParent(entries) : undefined), [entries]);
 
   return (
     <>
@@ -226,4 +224,4 @@ const PathBreadcrumb = memo<PathBreadcrumbProps>(({ deviceId, path, rootPath }) 
 
 PathBreadcrumb.displayName = 'PathBreadcrumb';
 
-export default PathBreadcrumb;
+export { PathBreadcrumb };

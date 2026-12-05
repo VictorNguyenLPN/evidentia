@@ -21,4 +21,4 @@ const ThinkingSlider = createLevelSliderComponent<ThinkingMode>({
   style: { minWidth: 200 },
 });
 
-export default ThinkingSlider;
+export { ThinkingSlider };

@@ -8,7 +8,7 @@ import { PanelRightClose } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Avatar from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 import {
   type ConversationContext,
   ConversationProvider,
@@ -245,4 +245,4 @@ const CollaboratorTopicPanel = ({ onCollapse }: { onCollapse: () => void }) => {
   );
 };
 
-export default CollaboratorTopicPanel;
+export { CollaboratorTopicPanel };

@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { ArticleSkeleton } from '@/components/Skeleton';
 import { type SkillCommentListResponse } from '@/types/discover';
 
-import CommentItem from './CommentItem';
+import { CommentItem } from './CommentItem';
 import { type FetchCommentPage, useCommentPages } from './useCommentPages';
 
 export interface CommentListProps {
@@ -51,4 +51,4 @@ const CommentList = memo<CommentListProps>(({ initialData, fetchMore }) => {
   return <Flexbox gap={24}>{content}</Flexbox>;
 });
 
-export default CommentList;
+export { CommentList };

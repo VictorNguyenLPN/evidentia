@@ -24,9 +24,9 @@ import { Check, ImageIcon, MoreHorizontal, Trash2, UploadIcon, WandSparkles } fr
 import { memo, useCallback, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { createAgentCharacterTab } from '@/components/AgentAvatar/pickerTab';
-import EmojiPicker from '@/components/EmojiPicker';
+import { EmojiPicker } from '@/components/EmojiPicker';
 import {
   openAgentArtworkStudio,
   styleReferencesForArtworkStyle,

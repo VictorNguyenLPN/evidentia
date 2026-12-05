@@ -4,8 +4,8 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { conversationSelectors, useConversationStore } from '@/features/Conversation';
-import NavHeader from '@/features/NavHeader';
-import TopicItem from '@/features/PageEditor/Copilot/TopicSelector/TopicItem';
+import { NavHeader } from '@/features/NavHeader';
+import { TopicItem } from '@/features/PageEditor/Copilot/TopicSelector/TopicItem';
 import { useFetchAgentChatTopics } from '@/hooks/useFetchChatTopics';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/slices/topic/selectors';
@@ -119,4 +119,4 @@ const Toolbar = memo(() => {
 
 Toolbar.displayName = 'Toolbar';
 
-export default Toolbar;
+export { Toolbar };

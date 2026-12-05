@@ -2,7 +2,7 @@
 
 import { useParams } from 'react-router';
 
-import AgentAutomations from '@/features/AgentAutomations';
+import { AgentAutomations } from '@/features/AgentAutomations';
 
 const AgentAutomationsPage = () => {
   const { aid } = useParams<{ aid?: string }>();

@@ -4,14 +4,14 @@ import { FileBoxIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { isChunkingSupported } from '@/libs/document-loaders/loaderType';
 import { fileManagerSelectors, useFileStore } from '@/store/file';
 import { densityVars } from '@/styles/densityVars';
 import { type AsyncTaskStatus, type IAsyncTaskError } from '@/types/asyncTask';
 import { formatSize } from '@/utils/format';
 
-import ChunksBadge from '../../ListView/ListItem/ChunkTag';
+import { ChunksBadge } from '../../ListView/ListItem/ChunkTag';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   floatingChunkBadge: css`
@@ -211,4 +211,4 @@ const MarkdownFileItem = memo<MarkdownFileItemProps>(
   },
 );
 
-export default MarkdownFileItem;
+export { MarkdownFileItem };

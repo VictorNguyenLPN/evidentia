@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useKnowledgeBaseStore } from '@/store/library';
 import { initialState } from '@/store/library/initialState';
 
-import Editing from './Editing';
+import { Editing } from './Editing';
 
 vi.mock('@/features/NavPanel/OverlayContainer', () => ({
   useOverlayPopoverPortalProps: () => undefined,

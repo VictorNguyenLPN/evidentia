@@ -6,18 +6,18 @@ import { memo, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { VList } from 'virtua';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { useFolderPath } from '@/features/ResourceManager/hooks/useFolderPath';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { useFileStore } from '@/store/file';
 import { useTreeStore } from '@/store/tree';
 
-import AddButton from '../Header/AddButton';
+import { AddButton } from '../Header/AddButton';
 import { KnowledgeBaseListProvider } from '../KnowledgeBaseListProvider';
 import { HierarchyNode } from './HierarchyNode';
-import SearchResults from './SearchResults';
+import { SearchResults } from './SearchResults';
 import { resolveHierarchySelectedKey } from './selection';
-import TreeSkeleton from './TreeSkeleton';
+import { TreeSkeleton } from './TreeSkeleton';
 import { useInitLibraryTree } from './useInitLibraryTree';
 import { buildVisibleNodes } from './visibleNodes';
 
@@ -126,4 +126,4 @@ const LibraryHierarchy = memo(() => {
 
 LibraryHierarchy.displayName = 'FileTree';
 
-export default LibraryHierarchy;
+export { LibraryHierarchy };

@@ -16,8 +16,8 @@ import { ListChecks } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import MetBadge from '@/features/AgentGoals/NorthStarMetrics/MetBadge';
+import { AsyncError } from '@/components/AsyncError';
+import { MetBadge } from '@/features/AgentGoals/NorthStarMetrics/MetBadge';
 import {
   buildNorthStarChartRows,
   buildObservationRows,
@@ -307,4 +307,4 @@ const Body = memo(() => {
 
 Body.displayName = 'GoalNorthStarBody';
 
-export default Body;
+export { Body };

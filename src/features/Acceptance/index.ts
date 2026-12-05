@@ -15,11 +15,11 @@ export {
   useVerifyResults,
   useVerifyState,
 } from './hooks';
-export { default as ReportViewer } from './Report/ReportViewer';
-export { default as CheckerDock } from './Run/CheckerDock';
-export { default as RunResult } from './Run/RunResult';
+export { ReportViewer } from './Report/ReportViewer';
+export { CheckerDock } from './Run/CheckerDock';
+export { RunResult } from './Run/RunResult';
 export { checkDisplayTitle, countResults, isDraftUnconfirmed, phaseFromStatus } from './utils';
-export { default as AcceptanceViewer } from './Viewer';
+export { AcceptancePage as AcceptanceViewer } from './Viewer';
 export { AcceptanceCheckRow } from './Viewer/Checks/CheckRow';
 export { groupChecks, shouldGroupChecks } from './Viewer/Checks/checkState';
 export { checkHeadMeta } from './Viewer/Checks/checkStatus';
@@ -36,7 +36,7 @@ export {
   AcceptanceRouteBaseContext,
   useAcceptanceRouteBase,
 } from './Viewer/routes';
-export { default as AcceptanceWorkspace } from './Workspace';
-export { default as AcceptanceListPanel } from './Workspace/AcceptanceListPanel';
+export { AcceptanceWorkspace } from './Workspace';
+export { AcceptanceListPanel } from './Workspace/AcceptanceListPanel';
 export { useAcceptanceProjectActionItems } from './Workspace/AcceptanceProjectActions';
-export { default as AcceptanceEmptyDetail } from './Workspace/EmptyDetail';
+export { AcceptanceEmptyDetail } from './Workspace/EmptyDetail';

@@ -7,7 +7,7 @@ import { useChatStore } from '@/store/chat';
 import type { TopicData } from '@/store/chat/slices/topic/initialState';
 import type { ChatTopic } from '@/types/topic';
 
-import AgentDynamicMeta, { ProfileDynamicMeta } from './AgentDynamicMeta';
+import { AgentDynamicMeta, ProfileDynamicMeta } from './AgentDynamicMeta';
 
 vi.mock('./workspaceScope', () => ({
   matchesRouteWorkspace: () => true,

@@ -28,8 +28,7 @@ export const registerNavPanelContent = (key: string, owner: NavPanelOwner, node:
   const current = snapshot.get(key);
   if (current?.owner === owner && current.node === node) return;
 
-  const nextSnapshot = new Map(snapshot);
-  nextSnapshot.set(key, { node, owner });
+  const nextSnapshot = new Map([...snapshot, [key, { node, owner }]]);
   publish(nextSnapshot);
 };
 

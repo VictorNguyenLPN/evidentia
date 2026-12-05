@@ -4,7 +4,7 @@ import { FilePenIcon, Image, Music, Video } from 'lucide-react';
 import { lazy } from 'react';
 import type { RouteObject } from 'react-router';
 
-import GenerationSkeleton from '@/components/Skeleton/Generation';
+import { GenerationSkeleton } from '@/components/Skeleton/Generation';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { taskRouteMeta } from '@/features/AgentTasks/routeMeta';
 import { dashboardRouteMeta, dashboardsRouteMeta } from '@/features/Dashboard/routeMeta';
@@ -28,7 +28,11 @@ import { dynamicElement, dynamicLayout, ErrorBoundary, redirectElement } from '@
  */
 
 // Reads the project store, so keep it out of the router's entry graph.
-const ProjectMobileShellTitle = lazy(() => import('@/features/Projects/MobileShellTitle'));
+const ProjectMobileShellTitle = lazy(() =>
+  import('@/features/Projects/MobileShellTitle').then((m) => ({
+    default: m.ProjectMobileShellTitle,
+  })),
+);
 
 const pageLayout = (name: string) =>
   dynamicLayout(() => import('@/routes/(mobile)/_page-layout'), name);

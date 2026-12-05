@@ -81,4 +81,4 @@ const RunReplyEditor = memo<RunReplyEditorProps>(({ onSubmit, onCancel, placehol
   );
 });
 
-export default RunReplyEditor;
+export { RunReplyEditor };

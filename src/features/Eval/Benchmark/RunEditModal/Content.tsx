@@ -21,8 +21,8 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import AgentAvatar from '@/components/AgentAvatar';
-import InlineErrorText from '@/components/InlineErrorText';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
@@ -80,8 +80,8 @@ const RunEditContent: FC<RunEditContentProps> = ({ formId, onLoadingChange, run 
   const isFinished = run?.status === 'completed';
 
   const currentDataset = useMemo(
-    () => datasetList.find((ds) => ds.id === run?.datasetId),
-    [datasetList, run?.datasetId],
+    () => datasetList.find((ds) => ds.id === run.datasetId),
+    [datasetList, run.datasetId],
   );
 
   useEffect(() => {
@@ -308,4 +308,4 @@ const RunEditContent: FC<RunEditContentProps> = ({ formId, onLoadingChange, run 
   );
 };
 
-export default RunEditContent;
+export { RunEditContent };

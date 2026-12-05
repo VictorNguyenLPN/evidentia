@@ -87,4 +87,4 @@ const DashboardActionsMenu = memo<DashboardActionsMenuProps>(({ dashboard, level
 
 DashboardActionsMenu.displayName = 'DashboardActionsMenu';
 
-export default DashboardActionsMenu;
+export { DashboardActionsMenu };

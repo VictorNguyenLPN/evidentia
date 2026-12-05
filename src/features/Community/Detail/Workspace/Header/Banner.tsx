@@ -74,4 +74,4 @@ const Banner = memo<BannerProps>(({ avatar, bannerUrl }) => {
   );
 });
 
-export default Banner;
+export { Banner };

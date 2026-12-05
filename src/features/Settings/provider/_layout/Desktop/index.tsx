@@ -2,8 +2,8 @@ import { Flexbox } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { type PropsWithChildren } from 'react';
 
-import ProviderMenu from '../../ProviderMenu';
-import Container from './Container';
+import { ProviderMenu } from '../../ProviderMenu';
+import { Container } from './Container';
 import { styles } from './style';
 
 const Layout = ({
@@ -19,4 +19,4 @@ const Layout = ({
     </Flexbox>
   );
 };
-export default Layout;
+export { Layout };

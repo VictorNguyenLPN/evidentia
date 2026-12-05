@@ -2,7 +2,7 @@ import type { ArtboardBoardView } from '@lobechat/types';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import BoardLabel from './BoardLabel';
+import { BoardLabel } from './BoardLabel';
 
 const board: ArtboardBoardView = {
   expected: null,

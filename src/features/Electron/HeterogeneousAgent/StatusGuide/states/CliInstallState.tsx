@@ -2,8 +2,8 @@ import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ip
 import { Flexbox, Snippet, Text } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import GuideActions from '../GuideActions';
-import GuideShell from '../GuideShell';
+import { GuideActions } from '../GuideActions';
+import { GuideShell } from '../GuideShell';
 import type { HeterogeneousAgentGuideStateProps } from '../types';
 
 const CliInstallState = ({
@@ -74,4 +74,4 @@ const CliInstallState = ({
   );
 };
 
-export default CliInstallState;
+export { CliInstallState };

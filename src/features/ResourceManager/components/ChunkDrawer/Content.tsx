@@ -4,8 +4,8 @@ import { memo } from 'react';
 import { useFileStore } from '@/store/file';
 import { fileChunkSelectors } from '@/store/file/slices/chunk';
 
-import ChunkList from './ChunkList';
-import SimilaritySearchList from './SimilaritySearchList';
+import { ChunkList } from './ChunkList';
+import { SimilaritySearchList } from './SimilaritySearchList';
 
 const Content = memo(() => {
   const [fileId, showSimilaritySearch, semanticSearch] = useFileStore((s) => [
@@ -35,4 +35,4 @@ const Content = memo(() => {
   );
 });
 
-export default Content;
+export { Content };

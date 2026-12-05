@@ -2,12 +2,12 @@ import { createStaticStyles, cx } from '@lobehub/ui';
 import { useHover } from 'ahooks';
 import { memo, useMemo, useRef } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import GroupAvatar from '@/features/GroupAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { GroupAvatarComponent as GroupAvatar } from '@/features/GroupAvatar';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { densityVars } from '@/styles/densityVars';
 
-import Item from './BaseListItem';
+import { BaseListItem as Item } from './BaseListItem';
 import type { ListItemProps } from './types';
 
 const styles = createStaticStyles(({ css, cssVar }) => {
@@ -77,4 +77,4 @@ const ListItem = memo<
   );
 });
 
-export default ListItem;
+export { ListItem };

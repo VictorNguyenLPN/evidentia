@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import CouncilList from '../../AgentCouncil/components/CouncilList';
+import { CouncilList } from '../../AgentCouncil/components/CouncilList';
 import type { GroupChainView } from './groupChain';
 import {
   hasPendingIntervention,
@@ -9,9 +9,9 @@ import {
   shouldInlineWorkflowSegment,
   withMarkdownStreamingState,
 } from './groupChain';
-import GroupItem from './GroupItem';
+import { GroupItem } from './GroupItem';
 import type { GroupRenderSegment } from './segments';
-import WorkflowCollapse, { type WorkflowExpandLevelDefault } from './WorkflowCollapse';
+import { WorkflowCollapse, type WorkflowExpandLevelDefault } from './WorkflowCollapse';
 
 export interface ChainSegmentRenderOptions {
   defaultWorkflowExpandLevel?: WorkflowExpandLevelDefault;

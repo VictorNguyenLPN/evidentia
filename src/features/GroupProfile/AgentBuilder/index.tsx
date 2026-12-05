@@ -1,16 +1,16 @@
 import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
 import { memo } from 'react';
 
-import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
-import RightPanel from '@/features/RightPanel';
+import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
+import { RightPanel } from '@/features/RightPanel';
 import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { useGroupProfileStore } from '@/store/groupProfile';
 
-import AgentBuilderConversation from './AgentBuilderConversation';
-import AgentBuilderProvider from './AgentBuilderProvider';
+import { AgentBuilderConversation } from './AgentBuilderConversation';
+import { AgentBuilderProvider } from './AgentBuilderProvider';
 
 const AgentBuilder = memo(() => {
   const chatPanelExpanded = useGroupProfileStore((s) => s.chatPanelExpanded);
@@ -52,4 +52,4 @@ const AgentBuilder = memo(() => {
   );
 });
 
-export default AgentBuilder;
+export { AgentBuilder };

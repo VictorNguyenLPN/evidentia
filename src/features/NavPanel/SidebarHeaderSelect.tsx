@@ -6,7 +6,7 @@ import { ChevronsUpDownIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
 
-import Avatar from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 
 import { useNavItemMetrics } from './density';
 

@@ -15,4 +15,4 @@ const SkeletonList = memo<{ count?: number }>(({ count = 6 }) => {
 
 SkeletonList.displayName = 'SkeletonList';
 
-export default SkeletonList;
+export { SkeletonList };

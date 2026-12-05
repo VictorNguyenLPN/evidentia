@@ -8,8 +8,8 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useFetchTaskLabels } from '@/hooks/useFetchTaskLabels';
 import { usePermission } from '@/hooks/usePermission';
 import { useTaskStore } from '@/store/task';
@@ -22,7 +22,7 @@ import {
   toggleTaskLabelSelection,
   toTaskLabelRef,
 } from './labelPickerModel';
-import TaskLabelDot from './TaskLabelDot';
+import { TaskLabelDot } from './TaskLabelDot';
 
 const styles = stylex.create({
   searchInput: {
@@ -287,4 +287,4 @@ const TaskLabelPicker = memo<TaskLabelPickerProps>(({ children, disabled, onChan
 
 TaskLabelPicker.displayName = 'TaskLabelPicker';
 
-export default TaskLabelPicker;
+export { TaskLabelPicker };

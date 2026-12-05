@@ -8,8 +8,8 @@ import { densityTokens } from '@/styles/density.stylex';
 import { groupByMonth } from '../derive';
 import { useEntityFormat } from '../format';
 import { type MemoryActivity } from '../types';
-import Section from './Section';
-import TimelineEntry from './TimelineEntry';
+import { Section } from './Section';
+import { TimelineEntry } from './TimelineEntry';
 
 const styles = stylex.create({
   list: { display: 'flex', flexDirection: 'column', gap: '20px' },
@@ -99,4 +99,4 @@ const Timeline = memo<TimelineProps>(({ entries }) => {
 
 Timeline.displayName = 'EntityTimeline';
 
-export default Timeline;
+export { Timeline };

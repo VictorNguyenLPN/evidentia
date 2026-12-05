@@ -3,12 +3,12 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import MarkdownRender from '@/features/Community/Detail/MakedownRender';
+import { MarkdownRender } from '@/features/Community/Detail/MakedownRender';
 
 import Header from './Header';
 
 vi.mock('@/features/NavHeader', () => ({
-  default: ({ left, right }: { left?: React.ReactNode; right?: React.ReactNode }) => (
+  NavHeader: ({ left, right }: { left?: React.ReactNode; right?: React.ReactNode }) => (
     <header>
       <div>{left}</div>
       <div>{right}</div>
@@ -21,11 +21,11 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
 }));
 
 vi.mock('@/features/Community/Search', () => ({
-  default: () => <div data-testid="community-search" />,
+  SearchComponent: () => <div data-testid="community-search" />,
 }));
 
 vi.mock('@/features/Community/UserAvatar', () => ({
-  default: ({ avatarOverride }: { avatarOverride?: string | null }) => (
+  UserAvatar: ({ avatarOverride }: { avatarOverride?: string | null }) => (
     <div data-avatar={avatarOverride ?? ''} data-testid="community-user-avatar" />
   ),
 }));

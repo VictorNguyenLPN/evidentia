@@ -6,9 +6,9 @@ import { memo } from 'react';
 
 import { getWorkingDirectoryName } from '@/utils/workingDirectoryPath';
 
-import TaskDeviceChip from './TaskDeviceChip';
-import TaskRepoChip from './TaskRepoChip';
-import TaskWorkingDirectoryChip from './TaskWorkingDirectoryChip';
+import { TaskDeviceChip } from './TaskDeviceChip';
+import { TaskRepoChip } from './TaskRepoChip';
+import { TaskWorkingDirectoryChip } from './TaskWorkingDirectoryChip';
 import { useTaskExecutionAvailability } from './useTaskExecutionAvailability';
 import { useTaskExecutionSelection } from './useTaskExecutionSelection';
 
@@ -120,4 +120,4 @@ const TaskExecutionControlsInner = memo<
 
 TaskExecutionControlsInner.displayName = 'TaskExecutionControls.Inner';
 
-export default TaskExecutionControls;
+export { TaskExecutionControls };

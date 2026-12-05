@@ -202,4 +202,4 @@ const DockActionButton = memo<DockActionButtonProps>(
 
 DockActionButton.displayName = 'PullRequestDockActionButton';
 
-export default DockActionButton;
+export { DockActionButton };

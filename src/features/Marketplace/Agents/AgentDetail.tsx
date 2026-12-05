@@ -18,9 +18,9 @@ import { catalogStyles } from '../Catalog/style';
 import { useCatalogDetailNavigate } from '../Catalog/useCatalogDetailNavigate';
 import { MARKETPLACE_SKILL_PATH } from '../paths';
 import { AgentRowSkeleton } from './AgentSkeleton';
-import IconTile from './IconTile';
-import MarketAgentAvatar from './MarketAgentAvatar';
-import MarketCard from './MarketCard';
+import { IconTile } from './IconTile';
+import { MarketAgentAvatar } from './MarketAgentAvatar';
+import { MarketCard } from './MarketCard';
 import { useMarketAgentInstall } from './useMarketAgentInstall';
 
 const styles = stylex.create({
@@ -349,4 +349,4 @@ const AgentDetail = memo<{ detail: Partial<DiscoverAssistantDetail>; mobile?: bo
 
 AgentDetail.displayName = 'MarketplaceAgentDetail';
 
-export default AgentDetail;
+export { AgentDetail };

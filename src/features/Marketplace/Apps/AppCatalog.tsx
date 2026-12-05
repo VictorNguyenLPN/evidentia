@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AsyncBoundary from '@/components/AsyncBoundary';
-import AsyncError from '@/components/AsyncError';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { AsyncError } from '@/components/AsyncError';
 import { CatalogRowsSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import {
   matchesConnectorKeyword,
@@ -17,13 +17,13 @@ import { RowAddAction } from '@/features/Settings/skill/features/RowActions';
 import { useToolStore } from '@/store/tool';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import CatalogSection from '../Catalog/CatalogSection';
-import DiscoverCatalogHeader from '../Catalog/DiscoverCatalogHeader';
+import { CatalogSection } from '../Catalog/CatalogSection';
+import { DiscoverCatalogHeader } from '../Catalog/DiscoverCatalogHeader';
 import { catalogStyles } from '../Catalog/style';
 import { useCatalogDetailNavigate } from '../Catalog/useCatalogDetailNavigate';
 import { MARKETPLACE_APPS_PATH } from '../paths';
-import AppRow from './AppRow';
-import AppRowMenu from './AppRowMenu';
+import { AppRow } from './AppRow';
+import { AppRowMenu } from './AppRowMenu';
 import {
   appCategories,
   appUrl,
@@ -33,7 +33,7 @@ import {
   hasAppConnection,
   isAppCategory,
 } from './catalog';
-import OfficialMcpItem from './OfficialMcpItem';
+import { OfficialMcpItem } from './OfficialMcpItem';
 import { useAppSummary } from './useAppSummary';
 import { useMarketplaceApps } from './useMarketplaceApps';
 
@@ -47,7 +47,7 @@ export const CONNECT_ON_OPEN_PARAM = 'connect';
  * and starts connecting there, so the page is already showing when the sign-in
  * lands. A connected row's `…` holds Details and Disconnect.
  */
-export default function AppCatalog() {
+export function AppCatalog() {
   const { t } = useTranslation('discover');
   const { t: ts } = useTranslation('setting');
   const { t: tm } = useTranslation('messenger');

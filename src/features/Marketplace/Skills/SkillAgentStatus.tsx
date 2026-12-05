@@ -4,7 +4,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 
 import type { SkillAgent } from './useSkillAgents';
 
@@ -60,4 +60,4 @@ const SkillAgentStatus = memo<{ agents: SkillAgent[] }>(({ agents }) => {
 
 SkillAgentStatus.displayName = 'MarketSkillAgentStatus';
 
-export default SkillAgentStatus;
+export { SkillAgentStatus };

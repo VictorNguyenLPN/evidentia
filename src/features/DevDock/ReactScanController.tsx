@@ -29,4 +29,4 @@ const ReactScanController = memo(() => {
 
 ReactScanController.displayName = 'DevDockReactScanController';
 
-export default ReactScanController;
+export { ReactScanController };

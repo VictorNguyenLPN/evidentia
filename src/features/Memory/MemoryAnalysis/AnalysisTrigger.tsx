@@ -49,4 +49,4 @@ const AnalysisTrigger = memo<Props>(({ iconOnly }) => {
 
 AnalysisTrigger.displayName = 'AnalysisTrigger';
 
-export default AnalysisTrigger;
+export { AnalysisTrigger };

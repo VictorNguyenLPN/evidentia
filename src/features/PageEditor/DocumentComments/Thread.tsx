@@ -3,11 +3,11 @@ import { Button, Center, cx, Flexbox, Skeleton } from '@lobehub/ui';
 import { Fragment, memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { documentCommentActions } from '@/store/documentComment';
 
-import CommentCard from './CommentCard';
-import Composer from './Composer';
+import { CommentCard } from './CommentCard';
+import { Composer } from './Composer';
 import {
   handleDocumentCommentUpdate,
   useDocumentCommentDetail,
@@ -253,4 +253,4 @@ const Thread = memo<ThreadProps>(
 
 Thread.displayName = 'DocumentCommentThread';
 
-export default Thread;
+export { Thread };

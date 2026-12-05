@@ -253,4 +253,4 @@ const AgentArtworkStudioContent = memo<AgentArtworkStudioContentProps>(({ agentI
 
 AgentArtworkStudioContent.displayName = 'AgentArtworkStudioContent';
 
-export default AgentArtworkStudioContent;
+export { AgentArtworkStudioContent };

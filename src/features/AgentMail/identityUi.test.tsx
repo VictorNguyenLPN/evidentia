@@ -26,15 +26,12 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
   createModal: ui.createModal,
 }));
 
-const { IDENTITY_CHANNELS } = await import('./constants');
-const { default: InboxMessageDetail } = await import('./InboxMessageDetail');
-const { default: InboxSection } = await import('./InboxSection');
-const { INBOX_REFRESH_INTERVAL_MS, useAgentAccounts } = await import('./useAgentIdentity');
+const { InboxMessageDetail } = await import('./InboxMessageDetail');
+const { InboxSection } = await import('./InboxSection');
+const { INBOX_REFRESH_INTERVAL_MS } = await import('./useAgentIdentity');
 
 const fresh = (node: React.ReactNode) =>
   render(<SWRConfig value={{ dedupingInterval: 0, provider: () => new Map() }}>{node}</SWRConfig>);
-
-const mailChannel = IDENTITY_CHANNELS.find((channel) => channel.kind === 'mail')!;
 
 beforeEach(() => {
   vi.clearAllMocks();

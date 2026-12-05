@@ -7,9 +7,9 @@ import { type FC, type PropsWithChildren } from 'react';
 import { ProductLogo } from '@/components/Branding';
 import { useIsDark } from '@/hooks/useIsDark';
 
-import AuthFooterLinks from './AuthFooterLinks';
-import AuthLangButton from './AuthLangButton';
-import AuthThemeButton from './AuthThemeButton';
+import { AuthFooterLinks } from './AuthFooterLinks';
+import { AuthLangButton } from './AuthLangButton';
+import { AuthThemeButton } from './AuthThemeButton';
 import { isEmbeddedAuth } from './embedded';
 import { styles } from './style';
 
@@ -57,4 +57,4 @@ const AuthContainer: FC<PropsWithChildren> = ({ children }) => {
   );
 };
 
-export default AuthContainer;
+export { AuthContainer };

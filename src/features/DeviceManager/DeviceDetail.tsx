@@ -33,19 +33,19 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
-import DirIcon from '@/features/ChatInput/ControlBar/DirIcon';
+import { DirIcon } from '@/features/ChatInput/ControlBar/DirIcon';
 import { openAddWorkingDirModal } from '@/features/WorkingDirectory';
 import { lambdaQuery } from '@/libs/trpc/client';
 import { deviceService } from '@/services/device';
 import { electronSystemService } from '@/services/electron/system';
 import { nextWorkingDirs } from '@/store/device';
 
-import AgentRuntimes from './AgentRuntimes';
+import { AgentRuntimes } from './AgentRuntimes';
 import { refreshDeviceList } from './constants';
-import DeviceOverview from './DeviceOverview';
-import FieldLabel from './FieldLabel';
+import { DeviceOverview } from './DeviceOverview';
+import { FieldLabel } from './FieldLabel';
 import { getDeviceIcon } from './getDeviceIcon';
-import ManagedDeviceBadge from './ManagedDeviceBadge';
+import { ManagedDeviceBadge } from './ManagedDeviceBadge';
 import {
   getManagedDeviceStatus,
   managedStatusLabelKey,
@@ -498,4 +498,4 @@ const DeviceDetail = memo<DeviceDetailProps>(({ device, isConfirmed, isCurrent, 
 
 DeviceDetail.displayName = 'DeviceDetail';
 
-export default DeviceDetail;
+export { DeviceDetail };

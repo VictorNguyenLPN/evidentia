@@ -245,4 +245,4 @@ const VirtualGrid = <T extends object>(props: VirtualGridProps<T>) => {
   );
 };
 
-export default memo(VirtualGrid) as typeof VirtualGrid;
+export const VirtualGridComponent = memo(VirtualGrid) as typeof VirtualGrid;

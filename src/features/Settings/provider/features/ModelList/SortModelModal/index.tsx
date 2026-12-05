@@ -5,11 +5,11 @@ import { type AiProviderModelListItem } from 'model-bank';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { usePermission } from '@/hooks/usePermission';
 import { useAiInfraStore } from '@/store/aiInfra';
 
-import ListItem from './ListItem';
+import { ListItem } from './ListItem';
 
 const styles = stylex.create({
   container: {
@@ -97,4 +97,4 @@ const SortModelModal = memo<SortModelModalProps>(({ open, onCancel, defaultItems
   );
 });
 
-export default SortModelModal;
+export { SortModelModal };

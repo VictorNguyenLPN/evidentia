@@ -11,7 +11,7 @@ import { agentByIdSelectors } from '@/store/agent/selectors';
 import { useAgentId } from '../../hooks/useAgentId';
 import { useUpdateAgentConfig } from '../../hooks/useUpdateAgentConfig';
 import { ChatInputAction } from '../components/ChatInputAction';
-import Controls from './Controls';
+import { Controls } from './Controls';
 import { useMemoryEnabled } from './useMemoryEnabled';
 
 const Memory = memo(() => {
@@ -59,4 +59,4 @@ const Memory = memo(() => {
 
 Memory.displayName = 'Memory';
 
-export default Memory;
+export { Memory };

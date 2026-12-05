@@ -71,4 +71,4 @@ const LinkIconPreview = memo(() => (
 
 LinkIconPreview.displayName = 'LinkIconPreview';
 
-export default LinkIconPreview;
+export { LinkIconPreview };

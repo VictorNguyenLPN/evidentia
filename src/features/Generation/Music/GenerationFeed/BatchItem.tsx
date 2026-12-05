@@ -15,7 +15,7 @@ import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
 import { useMusicStore } from '@/store/music';
 import type { GenerationBatch } from '@/types/generation';
 
-import SongItem from './SongItem';
+import { SongItem } from './SongItem';
 
 const HOVER = '@media (hover: hover)';
 

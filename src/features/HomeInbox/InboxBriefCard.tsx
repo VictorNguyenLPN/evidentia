@@ -5,24 +5,24 @@ import { Target } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { DEFAULT_INBOX_AVATAR } from '@/const/meta';
 import { openGateReportModal } from '@/features/Acceptance/Viewer/Gate';
 import { taskDetailPath } from '@/features/AgentTasks/shared/taskDetailPath';
-import BriefCardActions from '@/features/DailyBrief/BriefCardActions';
-import BriefCardArtifacts from '@/features/DailyBrief/BriefCardArtifacts';
-import BriefCardSummary from '@/features/DailyBrief/BriefCardSummary';
-import BriefPriorityIcon from '@/features/DailyBrief/BriefPriorityIcon';
-import SelfReviewBriefDetails from '@/features/DailyBrief/SelfReviewBriefDetails';
+import { BriefCardActions } from '@/features/DailyBrief/BriefCardActions';
+import { BriefCardArtifacts } from '@/features/DailyBrief/BriefCardArtifacts';
+import { BriefCardSummary } from '@/features/DailyBrief/BriefCardSummary';
+import { BriefPriorityIcon } from '@/features/DailyBrief/BriefPriorityIcon';
+import { SelfReviewBriefDetails } from '@/features/DailyBrief/SelfReviewBriefDetails';
 import { styles as briefStyles } from '@/features/DailyBrief/style';
 import { type BriefItem } from '@/features/DailyBrief/types';
 import { useSelfReviewBriefView } from '@/features/DailyBrief/useSelfReviewBriefView';
 import { homeType } from '@/features/Home/components/homeType';
-import Time from '@/features/Home/components/Time';
+import { Time } from '@/features/Home/components/Time';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useDensity } from '@/styles/density';
 
-import StatusGlyph from './StatusGlyph';
+import { StatusGlyph } from './StatusGlyph';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   meta: css`
@@ -216,4 +216,4 @@ const InboxBriefCard = memo<InboxBriefCardProps>(({ bare, brief }) => {
   );
 });
 
-export default InboxBriefCard;
+export { InboxBriefCard };

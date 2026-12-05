@@ -9,8 +9,8 @@ import { useTranslation } from 'react-i18next';
 
 import type { AgentSkillListItem } from '@/store/tool/slices/agentSkills/projection';
 
-import IconTile from '../IconTile';
-import SkillIcon from '../SkillIcon';
+import { IconTile } from '../IconTile';
+import { SkillIcon } from '../SkillIcon';
 import { useUninstallLibrarySkill } from '../useUninstallLibrarySkill';
 import { githubSkillRepo } from './githubInstalled';
 import type { GithubRepoHit } from './searchGithubRepos';

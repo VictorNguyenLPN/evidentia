@@ -8,4 +8,4 @@ const Page = () => {
   return <Navigate replace to="/settings/profile" />;
 };
 
-export default Page;
+export { Page };

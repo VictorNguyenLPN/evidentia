@@ -10,10 +10,10 @@ import { useTranslation } from 'react-i18next';
 import { ExecutionTargetDeviceStatus, ExecutionTargetIcon } from '@/features/ExecutionTargetPicker';
 import { isDevicePresenceUnknown } from '@/store/device';
 
-import DeviceDetailPopover from './DeviceDetailPopover';
+import { DeviceDetailPopover } from './DeviceDetailPopover';
 import { getDeviceOptionState } from './deviceOptionState';
 import { handleDeviceRowKeyDown } from './deviceRowKeyDown';
-import OptionRow from './OptionRow';
+import { OptionRow } from './OptionRow';
 
 const styles = stylex.create({
   reconnectButton: { minHeight: '18px', paddingBlock: '0', paddingInline: '2px', fontSize: '11px' },
@@ -108,4 +108,4 @@ const DeviceOptionRow = ({
   );
 };
 
-export default DeviceOptionRow;
+export { DeviceOptionRow };

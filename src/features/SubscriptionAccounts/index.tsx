@@ -6,16 +6,17 @@ import { RefreshCwIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
-import VisibilityFilter, {
+import { SkeletonBar } from '@/components/Skeleton/Bar';
+import {
   matchesVisibilityFilter,
+  VisibilityFilter,
   type VisibilityFilterValue,
 } from '@/components/VisibilityFilter';
 import { cacheScope } from '@/libs/replica';
 import { agentQuotaSelectors, type QuotaAccount, useAgentQuotaStore } from '@/store/agentQuota';
 
-import AccountDetailPanel from './AccountDetailPanel';
-import AccountRow, { AccountListHeader, LIST_MIN_WIDTH, PROVIDER_NAME } from './AccountRow';
+import { AccountDetailPanel } from './AccountDetailPanel';
+import { AccountListHeader, AccountRow, LIST_MIN_WIDTH, PROVIDER_NAME } from './AccountRow';
 import {
   isSubscriptionProvider,
   matchesKeyword,
@@ -23,7 +24,7 @@ import {
   SUBSCRIPTION_PROVIDERS,
   type SubscriptionProvider,
 } from './accountView';
-import QuotaCalendar from './QuotaCalendar';
+import { QuotaCalendar } from './QuotaCalendar';
 import { type PageTab, resolvePageBody, usePageTab } from './usePageTab';
 
 type ProviderAccount = QuotaAccount & { provider: SubscriptionProvider };
@@ -212,12 +213,12 @@ const SubscriptionAccounts = () => {
             </>
           )}
           <ActionIcon
-            loading={isValidating || refreshing}
-            title={t('subscriptionAccounts.refresh')}
-            onClick={() => void refresh()}
             icon={RefreshCwIcon}
+            loading={isValidating || refreshing}
             // A row that runs short of width shrinks its children; the icon keeps its square.
             style={{ flex: 'none' }}
+            title={t('subscriptionAccounts.refresh')}
+            onClick={() => void refresh()}
           />
         </Flexbox>
       </Flexbox>
@@ -237,4 +238,4 @@ const SubscriptionAccounts = () => {
   );
 };
 
-export default SubscriptionAccounts;
+export { SubscriptionAccounts };

@@ -15,4 +15,4 @@ const EditorCanvas = memo(() => {
   return <SharedEditorCanvas documentId={documentId} editor={editor} sourceType="notebook" />;
 });
 
-export default EditorCanvas;
+export { EditorCanvas };

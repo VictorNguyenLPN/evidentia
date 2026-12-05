@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useChatStore } from '@/store/chat';
 
-import ErrorMessageExtra, { useErrorContent } from './index';
+import { ErrorMessageExtra, useErrorContent } from './index';
 
 const navigateMock = vi.fn();
 const updateMessageErrorMock = vi.fn();
@@ -90,7 +90,7 @@ vi.mock('@/business/client/hooks/useRenderBusinessChatErrorMessageExtra', () => 
 }));
 
 vi.mock('@/features/Conversation/ChatItem/components/ErrorContent', () => ({
-  default: ({
+  ErrorContent: ({
     error,
     onRegenerate,
   }: {
@@ -106,7 +106,7 @@ vi.mock('@/features/Conversation/ChatItem/components/ErrorContent', () => ({
 }));
 
 vi.mock('@/features/Electron/HeterogeneousAgent/StatusGuide', () => ({
-  default: ({
+  HeterogeneousAgentStatusGuide: ({
     agentType,
     error,
     onDismiss,
@@ -158,7 +158,7 @@ vi.mock('@/hooks/useProviderName', () => ({
 }));
 
 vi.mock('@/libs/next/dynamic', () => ({
-  default: () => (props: { onRetry?: () => void }) => {
+  dynamic: () => (props: { onRetry?: () => void }) => {
     dynamicComponentPropsMock(props);
 
     return (

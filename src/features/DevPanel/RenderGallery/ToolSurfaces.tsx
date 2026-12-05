@@ -2,7 +2,7 @@
 
 import type { UIChatMessage } from '@lobechat/types';
 import { Block, createStaticStyles, Flexbox, Text } from '@lobehub/ui';
-import { Component, memo, type ReactNode, useMemo } from 'react';
+import { Component, memo, type ReactNode, useMemo, useState } from 'react';
 
 import { type ConversationContext, ConversationProvider } from '@/features/Conversation';
 import { densityVars } from '@/styles/densityVars';
@@ -127,13 +127,13 @@ interface InterventionConversationHostProps {
  */
 const InterventionConversationHost = memo<InterventionConversationHostProps>(
   ({ api, children, derived, messageId, toolCallId }) => {
+    const [now] = useState(() => Date.now());
     const context = useMemo<ConversationContext>(
       () => ({ agentId: DEVTOOLS_AGENT_ID, topicId: `devtools-intervention-${messageId}` }),
       [messageId],
     );
 
     const messages = useMemo<UIChatMessage[]>(() => {
-      const now = Date.now();
       const assistantId = `${messageId}-assistant`;
       return [
         {
@@ -164,7 +164,7 @@ const InterventionConversationHost = memo<InterventionConversationHostProps>(
           updatedAt: now,
         },
       ];
-    }, [api, derived.args, messageId, toolCallId]);
+    }, [api, derived.args, messageId, now, toolCallId]);
 
     return (
       <ConversationProvider context={context} messages={messages}>

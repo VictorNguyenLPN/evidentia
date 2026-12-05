@@ -2,8 +2,8 @@ import { Center, cssVar, Icon, Tooltip } from '@lobehub/ui';
 import { CircleUser } from 'lucide-react';
 import { memo } from 'react';
 
-import UserAvatar from '@/components/UserAvatar';
-import MemberProfilePopup from '@/features/MemberProfileCard/MemberProfilePopup';
+import { UserAvatar } from '@/components/UserAvatar';
+import { MemberProfilePopup } from '@/features/MemberProfileCard/MemberProfilePopup';
 
 import { useUserDisplayMeta } from '../shared/useUserDisplayMeta';
 
@@ -62,4 +62,4 @@ const AssigneeUserAvatar = memo<AssigneeUserAvatarProps>(
   },
 );
 
-export default AssigneeUserAvatar;
+export { AssigneeUserAvatar };

@@ -5,8 +5,8 @@ import isEqual from 'fast-deep-equal';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors, dbMessageSelectors } from '@/store/chat/selectors';
 
-import HeaderChrome from '../components/Header';
-import Title from './Title';
+import { Header as HeaderChrome } from '../components/Header';
+import { Title } from './Title';
 
 /**
  * ToolUI portal header: the generic back/close chrome plus the tool's title and,
@@ -40,4 +40,4 @@ const Header = ({ onClose }: { onClose?: () => void }) => {
   );
 };
 
-export default Header;
+export { Header };

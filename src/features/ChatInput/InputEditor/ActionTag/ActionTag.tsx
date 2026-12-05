@@ -56,4 +56,4 @@ const ActionTag = memo<ActionTagProps>(({ node, editor, label }) => {
 
 ActionTag.displayName = 'ActionTag';
 
-export default ActionTag;
+export { ActionTag };

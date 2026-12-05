@@ -6,7 +6,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { sx } from '@/styles/sx';
 
 import { useBoard } from '../BoardContext';
-import BoardBody from '../Canvas/BoardBody';
+import { BoardBody } from '../Canvas/BoardBody';
 import { boardFileUrl } from '../model';
 
 export const thumbStyles = stylex.create({
@@ -36,7 +36,6 @@ export const thumbStyles = stylex.create({
 export const Thumb = ({ board: item, tone }: { board: ArtboardBoardView; tone?: string }) => {
   const board = useBoard();
   const { h, w } = item.rect;
-  const { source } = item;
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.3);
   useEffect(() => {

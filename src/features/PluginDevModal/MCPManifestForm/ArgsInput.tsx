@@ -98,4 +98,4 @@ const ArgsInput = memo<ArgsInputProps>(({ value = [], onChange, ...res }) => {
   );
 });
 
-export default ArgsInput;
+export { ArgsInput };

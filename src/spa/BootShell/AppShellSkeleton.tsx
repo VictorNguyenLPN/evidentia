@@ -222,4 +222,4 @@ const AppShellSkeleton = memo<AppShellSkeletonProps>(({ id }) => {
 
 AppShellSkeleton.displayName = 'AppShellSkeleton';
 
-export default AppShellSkeleton;
+export { AppShellSkeleton };

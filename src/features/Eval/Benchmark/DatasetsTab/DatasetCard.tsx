@@ -17,13 +17,13 @@ import { useTranslation } from 'react-i18next';
 
 import { benchmarkDatasetPath } from '@/features/LobeBench/experimentNavigation';
 import { useIsLobeBenchBenchmark } from '@/features/LobeBench/useIsLobeBenchBenchmark';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { DATASET_PRESETS } from '@/routes/(main)/eval/config/datasetPresets';
 import { useEvalStore } from '@/store/eval';
 import { densityVars } from '@/styles/densityVars';
 
-import TestCaseEmptyState from './TestCaseEmptyState';
-import TestCaseTable from './TestCaseTable';
+import { TestCaseEmptyState } from './TestCaseEmptyState';
+import { TestCaseTable } from './TestCaseTable';
 
 const styles = createStaticStyles(({ css }) => ({
   card: css`
@@ -170,7 +170,6 @@ const DatasetCard = memo<DatasetCardProps>(
     pagination,
     onExpand,
     onEdit,
-    onDeleteCase,
     onRefresh,
     onSearchChange,
     onDiffFilterChange,
@@ -310,4 +309,4 @@ const DatasetCard = memo<DatasetCardProps>(
   },
 );
 
-export default DatasetCard;
+export { DatasetCard };

@@ -47,4 +47,4 @@ const ConnectorItem = memo<ConnectorItemProps>(({ connector, active, onClick }) 
 
 ConnectorItem.displayName = 'ConnectorItem';
 
-export default ConnectorItem;
+export { ConnectorItem };

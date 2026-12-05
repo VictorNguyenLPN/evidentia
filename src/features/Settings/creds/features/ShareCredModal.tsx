@@ -1,16 +1,7 @@
 'use client';
 
 import { type UserCredSummary } from '@lobechat/types';
-import {
-  Button,
-  createModal,
-  Flexbox,
-  Icon,
-  Select,
-  Tag,
-  Text,
-  toast,
-} from '@lobehub/ui';
+import { Button, createModal, Flexbox, Icon, Select, Tag, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { t } from 'i18next';
@@ -20,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useWorkspaceOptionLabel } from '@/business/client/hooks/useWorkspaceOptionLabel';
 import { useWorkspaces } from '@/business/client/hooks/useWorkspaces';
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { createWorkspaceLambdaClient, lambdaQuery } from '@/libs/trpc/client';
 import { densityTokens } from '@/styles/density.stylex';

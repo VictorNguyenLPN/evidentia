@@ -20,4 +20,4 @@ const QualitySelect = memo(() => {
   return <Select options={options} style={{ width: '100%' }} value={value} onChange={setValue} />;
 });
 
-export default QualitySelect;
+export { QualitySelect };

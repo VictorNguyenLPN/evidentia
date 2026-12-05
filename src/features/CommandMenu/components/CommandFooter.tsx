@@ -26,4 +26,4 @@ const CommandFooter = memo(() => {
 
 CommandFooter.displayName = 'CommandFooter';
 
-export default CommandFooter;
+export { CommandFooter };

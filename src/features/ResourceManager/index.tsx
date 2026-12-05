@@ -4,7 +4,7 @@ import { createStaticStyles, Flexbox, useTheme } from '@lobehub/ui';
 import { memo, type ReactNode, useCallback, useMemo } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
 
-import DragUploadZone from '@/components/DragUploadZone';
+import { DragUploadZone } from '@/components/DragUploadZone';
 import { PageEditor } from '@/features/PageEditor';
 import { RESOURCE_HOME_PATH } from '@/features/ResourceHome/paths';
 import { useLibraryItemBackPath } from '@/features/ResourceManager/hooks/useLibraryItemBackPath';
@@ -12,17 +12,20 @@ import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { LIBRARY_ITEM_PATH } from '@/features/ResourceManager/utils/resourcePath';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { invalidateDocumentMutation } from '@/services/document/invalidation';
 import { useFileStore } from '@/store/file';
 import { documentSelectors } from '@/store/file/slices/document/selectors';
 import { pageSelectors, usePageStore } from '@/store/page';
 
-import FileEditor from './components/Editor';
-import Explorer from './components/Explorer';
+import { FileEditor } from './components/Editor';
+import { ResourceExplorer as Explorer } from './components/Explorer';
 import { useTopLevelFileUpload } from './hooks/useTopLevelFileUpload';
 
-const ChunkDrawer = dynamic(() => import('./components/ChunkDrawer'), { ssr: false });
+const ChunkDrawer = dynamic(
+  () => import('./components/ChunkDrawer').then((m) => ({ default: m.ChunkDrawer })),
+  { ssr: false },
+);
 
 const styles = createStaticStyles(({ css, cssVar }) => {
   return {
@@ -197,4 +200,4 @@ const ResourceManager = memo<ResourceManagerProps>(({ content, explorerHero }) =
   );
 });
 
-export default ResourceManager;
+export { ResourceManager };

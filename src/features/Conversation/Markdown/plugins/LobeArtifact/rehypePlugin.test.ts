@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import rehypePlugin from './rehypePlugin';
+import { rehypeAntArtifact as rehypePlugin } from './rehypePlugin';
 
 describe('rehypePlugin', () => {
   it('should transform <lobeArtifact> tags with attributes', () => {

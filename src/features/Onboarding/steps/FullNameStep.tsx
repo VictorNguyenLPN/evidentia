@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import LobeMessage from '../components/LobeMessage';
+import { LobeMessage } from '../components/LobeMessage';
 
 interface FullNameStepProps {
   onBack: () => void;
@@ -102,4 +102,4 @@ const FullNameStep = memo<FullNameStepProps>(({ onBack, onNext }) => {
 
 FullNameStep.displayName = 'FullNameStep';
 
-export default FullNameStep;
+export { FullNameStep };

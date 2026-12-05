@@ -3,17 +3,17 @@ import { type ExtendParamsType } from 'model-bank';
 import { memo, type ReactNode, type SyntheticEvent, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import ImageAspectRatio2Select from '@/features/ModelSwitchPanel/components/ControlsForm/ImageAspectRatio2Select';
-import ImageAspectRatioSelect from '@/features/ModelSwitchPanel/components/ControlsForm/ImageAspectRatioSelect';
-import ImageResolution2Slider from '@/features/ModelSwitchPanel/components/ControlsForm/ImageResolution2Slider';
-import ImageResolutionSlider from '@/features/ModelSwitchPanel/components/ControlsForm/ImageResolutionSlider';
-import ReasoningModeSegmented from '@/features/ModelSwitchPanel/components/ControlsForm/ReasoningModeSegmented';
-import ReasoningTokenSlider from '@/features/ModelSwitchPanel/components/ControlsForm/ReasoningTokenSlider';
-import ReasoningTokenSlider32k from '@/features/ModelSwitchPanel/components/ControlsForm/ReasoningTokenSlider32k';
-import ReasoningTokenSlider80k from '@/features/ModelSwitchPanel/components/ControlsForm/ReasoningTokenSlider80k';
-import TextVerbositySlider from '@/features/ModelSwitchPanel/components/ControlsForm/TextVerbositySlider';
-import ThinkingBudgetSlider from '@/features/ModelSwitchPanel/components/ControlsForm/ThinkingBudgetSlider';
-import ThinkingSlider from '@/features/ModelSwitchPanel/components/ControlsForm/ThinkingSlider';
+import { ImageAspectRatio2Select } from '@/features/ModelSwitchPanel/components/ControlsForm/ImageAspectRatio2Select';
+import { ImageAspectRatioSelect } from '@/features/ModelSwitchPanel/components/ControlsForm/ImageAspectRatioSelect';
+import { ImageResolution2Slider } from '@/features/ModelSwitchPanel/components/ControlsForm/ImageResolution2Slider';
+import { ImageResolutionSlider } from '@/features/ModelSwitchPanel/components/ControlsForm/ImageResolutionSlider';
+import { ReasoningModeSegmented } from '@/features/ModelSwitchPanel/components/ControlsForm/ReasoningModeSegmented';
+import { ReasoningTokenSlider } from '@/features/ModelSwitchPanel/components/ControlsForm/ReasoningTokenSlider';
+import { ReasoningTokenSlider32k } from '@/features/ModelSwitchPanel/components/ControlsForm/ReasoningTokenSlider32k';
+import { ReasoningTokenSlider80k } from '@/features/ModelSwitchPanel/components/ControlsForm/ReasoningTokenSlider80k';
+import { TextVerbositySlider } from '@/features/ModelSwitchPanel/components/ControlsForm/TextVerbositySlider';
+import { ThinkingBudgetSlider } from '@/features/ModelSwitchPanel/components/ControlsForm/ThinkingBudgetSlider';
+import { ThinkingSlider } from '@/features/ModelSwitchPanel/components/ControlsForm/ThinkingSlider';
 
 type ExtendParamsOption = {
   hintKey: string;
@@ -421,4 +421,4 @@ const ExtendParamsSelect = memo<ExtendParamsSelectProps>(({ value, onChange }) =
   );
 });
 
-export default ExtendParamsSelect;
+export { ExtendParamsSelect };

@@ -211,4 +211,4 @@ const Actions = ({
     </div>
   );
 };
-export default Actions;
+export { Actions };

@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { useIsHydrated } from '@/hooks/useIsHydrated';
 
 import { useAcceptanceScope } from '../AcceptanceScope';
-import QuietState from '../QuietState';
+import { QuietState } from '../QuietState';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
 import { useAcceptanceTurn } from '../useAcceptanceTurn';
 import {
@@ -23,7 +23,7 @@ import {
   type ResourceFilter,
   type ResourceItem,
 } from './resources';
-import ResourceTile from './ResourceTile';
+import { ResourceTile } from './ResourceTile';
 
 const narrow = '@container (width < 720px)';
 const single = '@container (width < 440px)';
@@ -189,4 +189,4 @@ const AcceptanceResources = () => {
   );
 };
 
-export default AcceptanceResources;
+export { AcceptanceResources };

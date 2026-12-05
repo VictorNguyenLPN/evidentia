@@ -43,4 +43,4 @@ const UsageGuide = memo<{ endpoint: string }>(({ endpoint }) => {
 
 UsageGuide.displayName = 'AgentWebhookUsageGuide';
 
-export default UsageGuide;
+export { UsageGuide };

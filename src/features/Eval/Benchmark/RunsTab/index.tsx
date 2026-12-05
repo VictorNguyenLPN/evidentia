@@ -10,8 +10,8 @@ import { densityVars } from '@/styles/densityVars';
 
 import { useCreateRun } from '../RunCreateModal/useCreateRun';
 import { createRunEditModal } from '../RunEditModal';
-import EmptyState from './EmptyState';
-import RunCard from './RunCard';
+import { EmptyState } from './EmptyState';
+import { RunCard } from './RunCard';
 
 const styles = createStaticStyles(({ css }) => ({
   // Results-led run cards sit on a responsive grid; they collapse to a single
@@ -122,4 +122,4 @@ const RunsTab = memo<RunsTabProps>(({ benchmarkId }) => {
   );
 });
 
-export default RunsTab;
+export { RunsTab };

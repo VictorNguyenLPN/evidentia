@@ -1,1 +1,1 @@
-export { default } from '@/components/Skeleton/Conversation/List';
+export { ConversationListSkeleton } from '@/components/Skeleton/Conversation/List';

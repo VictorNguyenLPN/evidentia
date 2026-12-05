@@ -10,7 +10,7 @@ import { useParams } from 'react-router';
 import useSWR from 'swr';
 
 import { ShareHero } from '@/business/client/features/ShareShell';
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { shareKeys } from '@/libs/swr/keys';
 import { lambdaClient } from '@/libs/trpc/client';
 import { formatSize } from '@/utils/format';

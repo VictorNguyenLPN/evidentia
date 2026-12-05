@@ -4,10 +4,10 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 
-import Body from './PageLayout/Body';
-import AddButton from './PageLayout/Header/AddButton';
+import { Body } from './PageLayout/Body';
+import { AddButton } from './PageLayout/Header/AddButton';
 
 /**
  * Mobile `/page`: the desktop index is a "create a page" placeholder beside the
@@ -32,4 +32,4 @@ const MobilePageList = memo(() => {
 
 MobilePageList.displayName = 'MobilePageList';
 
-export default MobilePageList;
+export { MobilePageList };

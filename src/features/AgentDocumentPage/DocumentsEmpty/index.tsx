@@ -71,4 +71,4 @@ const AgentDocumentsEmpty = memo(() => {
 
 AgentDocumentsEmpty.displayName = 'AgentDocumentsEmpty';
 
-export default AgentDocumentsEmpty;
+export { AgentDocumentsEmpty };

@@ -1,1 +1,1 @@
-export { default } from '@/features/Auth/ResetPassword';
+export { ResetPasswordPage as default } from '@/features/Auth/ResetPassword';

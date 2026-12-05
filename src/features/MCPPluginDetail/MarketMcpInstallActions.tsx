@@ -5,7 +5,7 @@ import { Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MCPInstallProgress from '@/features/MCP/MCPInstallProgress';
+import { MCPInstallProgress } from '@/features/MCP/MCPInstallProgress';
 import { usePermission } from '@/hooks/usePermission';
 import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 import { useToolStore } from '@/store/tool';

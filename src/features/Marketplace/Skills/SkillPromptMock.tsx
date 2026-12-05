@@ -6,8 +6,8 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { DEFAULT_SKILL_GRADIENT, getSkillCategoryStyle } from './skillCategoryStyle';
-import SkillIcon from './SkillIcon';
-import SkillPromptSend from './SkillPromptSend';
+import { SkillIcon } from './SkillIcon';
+import { SkillPromptSend } from './SkillPromptSend';
 import type { SkillAgent } from './useSkillAgents';
 
 const styles = stylex.create({
@@ -109,4 +109,4 @@ const SkillPromptMock = memo<SkillPromptMockProps>(({ agents, category, identifi
 
 SkillPromptMock.displayName = 'MarketSkillPromptMock';
 
-export default SkillPromptMock;
+export { SkillPromptMock };

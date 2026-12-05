@@ -151,4 +151,4 @@ const SheetDocument = memo<SheetDocumentProps>(({ outline }) => (
 
 SheetDocument.displayName = 'SheetDocument';
 
-export default SheetDocument;
+export { SheetDocument };

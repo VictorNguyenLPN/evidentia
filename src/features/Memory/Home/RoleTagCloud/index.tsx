@@ -2,15 +2,18 @@ import { ActionIcon, Block, createStaticStyles, cx } from '@lobehub/ui';
 import { MaximizeIcon, MinimizeIcon } from 'lucide-react';
 import { memo, useEffect, useState } from 'react';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { type QueryTagsResult } from '@/database/models/userMemory';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { useHeaderActionSize } from '@/styles/density';
 
-const TagCloudCanvas = dynamic(() => import('./TagCloudCanvas'), {
-  loading: () => <SkeletonBar height={400} radius={12} />,
-  ssr: false,
-});
+const TagCloudCanvas = dynamic(
+  () => import('./TagCloudCanvas').then((m) => ({ default: m.TagCloudCanvas })),
+  {
+    loading: () => <SkeletonBar height={400} radius={12} />,
+    ssr: false,
+  },
+);
 
 const styles = createStaticStyles(({ css }) => ({
   fullscreen: css`
@@ -60,9 +63,11 @@ const RoleTagCloud = memo<RoleTagCloudProps>(({ tags }) => {
 
   useEffect(() => {
     setFullscreenAnimation(true);
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       setFullscreenAnimation(false);
     }, 500);
+
+    return () => clearTimeout(timer);
   }, [fullscreen]);
 
   if (!tags.length) return null;
@@ -88,4 +93,4 @@ const RoleTagCloud = memo<RoleTagCloudProps>(({ tags }) => {
   );
 });
 
-export default RoleTagCloud;
+export { RoleTagCloud };

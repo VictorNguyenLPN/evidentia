@@ -42,4 +42,4 @@ const SkillsSearchBar = ({ onSearch }: SkillsSearchBarProps) => {
   );
 };
 
-export default SkillsSearchBar;
+export { SkillsSearchBar };

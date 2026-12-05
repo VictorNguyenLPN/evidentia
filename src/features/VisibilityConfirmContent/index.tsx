@@ -227,4 +227,4 @@ const VisibilityConfirmContent = memo<VisibilityConfirmContentProps>(
 
 VisibilityConfirmContent.displayName = 'VisibilityConfirmContent';
 
-export default VisibilityConfirmContent;
+export { VisibilityConfirmContent };

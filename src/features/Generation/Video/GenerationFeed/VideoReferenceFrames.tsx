@@ -83,4 +83,4 @@ const VideoReferenceFrames = memo<VideoReferenceFramesProps>(
 
 VideoReferenceFrames.displayName = 'VideoReferenceFrames';
 
-export default VideoReferenceFrames;
+export { VideoReferenceFrames };

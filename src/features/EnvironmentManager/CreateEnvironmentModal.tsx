@@ -18,11 +18,12 @@ import { useTranslation } from 'react-i18next';
 
 import { buildConnectorPagePath } from '@/features/Integrations/connectorPage';
 import { parseGithubRepository } from '@/features/Projects/CreateFromGithub/githubRepository';
-import RepositoryField, {
+import {
   AdvancedRepositories,
   type PickedRepository,
+  RepositoryField,
 } from '@/features/Projects/CreateFromGithub/RepositoryField';
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useIMECompositionEvent } from '@/hooks/useIMECompositionEvent';
 

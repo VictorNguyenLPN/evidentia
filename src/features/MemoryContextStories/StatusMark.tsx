@@ -33,4 +33,4 @@ const StatusMark = memo<{ status: UserMemoryDossierStatus }>(({ status }) => {
 
 StatusMark.displayName = 'StoryStatusMark';
 
-export default StatusMark;
+export { StatusMark };

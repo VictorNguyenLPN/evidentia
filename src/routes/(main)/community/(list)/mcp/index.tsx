@@ -1,1 +1,1 @@
-export { default } from '@/features/Marketplace/Catalog/McpCatalog';
+export { McpCatalog as default } from '@/features/Marketplace/Catalog/McpCatalog';

@@ -5,12 +5,12 @@ import * as stylex from '@stylexjs/stylex';
 import { motion } from 'motion/react';
 import { useMemo } from 'react';
 
-import Outline from '@/features/Artboard/Board/Outline';
+import { Outline } from '@/features/Artboard/Board/Outline';
 import { BoardProvider } from '@/features/Artboard/BoardContext';
-import BoardFrame from '@/features/Artboard/Canvas/BoardFrame';
+import { BoardFrame } from '@/features/Artboard/Canvas/BoardFrame';
 import { boardFileUrl } from '@/features/Artboard/model';
 import { useArtboardStore } from '@/features/Artboard/store';
-import Viewport from '@/features/Artboard/Viewport';
+import { Viewport } from '@/features/Artboard/Viewport';
 import {
   type BoardCapabilities,
   BoardCapabilitiesProvider,

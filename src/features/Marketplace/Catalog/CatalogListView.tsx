@@ -4,7 +4,7 @@ import { Flexbox } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode } from 'react';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { CatalogRowsSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import { SkillListVariantProvider } from '@/features/Settings/skill/features/SkillListRow';
 
@@ -51,4 +51,4 @@ const CatalogListView = memo<CatalogListViewProps>(
 
 CatalogListView.displayName = 'MarketplaceCatalogListView';
 
-export default CatalogListView;
+export { CatalogListView };

@@ -12,7 +12,7 @@ import { operationSelectors } from '@/store/chat/slices/operation/selectors';
 import { shinyTextStyles } from '@/styles';
 import { useDensity } from '@/styles/density';
 
-import StepStatusBox from '../../../components/StepStatusBox';
+import { StepStatusBox } from '../../../components/StepStatusBox';
 import { STEP_ACTION_ICON_SIZE, STEP_TRIGGER_STYLES } from '../../../components/stepTriggerStyles';
 import { messageStateSelectors, useConversationStore } from '../../../store';
 import {
@@ -35,7 +35,7 @@ import {
 } from '../toolDisplayNames';
 import { getBlocksEndCreatedAt, getFirstBlockCreatedAt } from './groupChain';
 import type { RenderableAssistantContentBlock } from './types';
-import WorkflowExpandedList from './WorkflowExpandedList';
+import { WorkflowExpandedList } from './WorkflowExpandedList';
 
 const WORKFLOW_EXPAND_TOGGLE_ICON_SIZE = 12;
 const WORKFLOW_EXPAND_TOGGLE_TRANSITION = {
@@ -585,4 +585,4 @@ const WorkflowCollapse = memo<WorkflowCollapseProps>(
 
 WorkflowCollapse.displayName = 'WorkflowCollapse';
 
-export default WorkflowCollapse;
+export { WorkflowCollapse };

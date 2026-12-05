@@ -6,9 +6,9 @@ import { Form } from '@lobehub/ui/form';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
-import ProfileSkeleton from '@/components/Skeleton/Settings/tabs/Profile';
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
+import { ProfileSkeleton } from '@/components/Skeleton/Settings/tabs/Profile';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { useToolStore } from '@/store/tool';
@@ -16,15 +16,15 @@ import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
 import { useUserStore } from '@/store/user';
 import { authSelectors, userProfileSelectors } from '@/store/user/selectors';
 
-import AvatarRow from './features/AvatarRow';
-import ComposioAuthorizationList from './features/ComposioAuthorizationList';
-import EmailRow from './features/EmailRow';
-import FullNameRow from './features/FullNameRow';
-import InterestsRow from './features/InterestsRow';
-import PasswordRow from './features/PasswordRow';
-import ProfileRow from './features/ProfileRow';
-import SSOProvidersList from './features/SSOProvidersList';
-import UsernameRow from './features/UsernameRow';
+import { AvatarRow } from './features/AvatarRow';
+import { ComposioAuthorizationList } from './features/ComposioAuthorizationList';
+import { EmailRow } from './features/EmailRow';
+import { FullNameRow } from './features/FullNameRow';
+import { InterestsRow } from './features/InterestsRow';
+import { PasswordRow } from './features/PasswordRow';
+import { ProfileRow } from './features/ProfileRow';
+import { SSOProvidersList } from './features/SSOProvidersList';
+import { UsernameRow } from './features/UsernameRow';
 
 interface ProfileSettingProps {
   showSettingHeader?: boolean;
@@ -139,4 +139,4 @@ const ProfileSetting = ({ showSettingHeader = true }: ProfileSettingProps) => {
   );
 };
 
-export default ProfileSetting;
+export { ProfileSetting };

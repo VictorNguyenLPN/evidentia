@@ -1,6 +1,6 @@
 import { getBuiltinPortal } from '@lobechat/builtin-tools/portals';
 import isEqual from 'fast-deep-equal';
-import { memo } from 'react';
+import { createElement, memo } from 'react';
 
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors, dbMessageSelectors } from '@/store/chat/selectors';
@@ -27,16 +27,14 @@ const ToolRender = memo(() => {
 
   if (!Render) return null;
 
-  return (
-    <Render
-      apiName={plugin.apiName}
-      arguments={args}
-      identifier={plugin.identifier}
-      messageId={messageId}
-      params={params}
-      state={pluginState}
-    />
-  );
+  return createElement(Render, {
+    apiName: plugin.apiName,
+    arguments: args,
+    identifier: plugin.identifier,
+    messageId,
+    params,
+    state: pluginState,
+  });
 });
 
-export default ToolRender;
+export { ToolRender };

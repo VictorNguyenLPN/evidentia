@@ -1,7 +1,7 @@
 import { createModal } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import FinalizeContent from './FinalizeContent';
+import { FinalizeContent } from './FinalizeContent';
 
 export const createFinalizeModal = (artboardId: string) =>
   createModal({

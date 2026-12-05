@@ -2,7 +2,7 @@ import { isChatGroupSessionId } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
 import { memo, useCallback, useMemo } from 'react';
 
-import DragUploadZone, { useUploadFiles } from '@/components/DragUploadZone';
+import { DragUploadZone, useUploadFiles } from '@/components/DragUploadZone';
 import { actionMap } from '@/features/ChatInput/ActionBar/config';
 import { ActionBarContext } from '@/features/ChatInput/ActionBar/context';
 import {
@@ -20,11 +20,11 @@ import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 
 import { usePageLockedByOther } from '../usePageLockedByOther';
-import AgentSelectorAction from './AgentSelector/AgentSelectorAction';
-import CopilotModelSelect from './CopilotModelSelect';
-import PageAgentUnavailableAlert from './PageAgentUnavailableAlert';
-import CopilotToolbar from './Toolbar';
-import Welcome from './Welcome';
+import { AgentSelectorAction } from './AgentSelector/AgentSelectorAction';
+import { CopilotModelSelect } from './CopilotModelSelect';
+import { PageAgentUnavailableAlert } from './PageAgentUnavailableAlert';
+import { CopilotToolbar } from './Toolbar';
+import { AgentBuilderWelcome as Welcome } from './Welcome';
 
 const Search = actionMap['search'];
 
@@ -103,4 +103,4 @@ const Conversation = memo(() => {
   );
 });
 
-export default Conversation;
+export { Conversation };

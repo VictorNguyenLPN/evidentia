@@ -5,10 +5,10 @@ import * as stylex from '@stylexjs/stylex';
 import { useSize } from 'ahooks';
 import { type ReactNode, useRef } from 'react';
 
-import Portal from '@/features/AgentChat/Portal';
-import ChatTerminalPanel from '@/features/ChatTerminal';
-import AgentWorkingSidebar from '@/features/Conversation/WorkingSidebar';
-import OverviewSlot from '@/features/Conversation/WorkingSidebar/OverviewSlot';
+import { ChatPortal as Portal } from '@/features/AgentChat/Portal';
+import { ChatTerminalPanel } from '@/features/ChatTerminal';
+import { AgentWorkingSidebar } from '@/features/Conversation/WorkingSidebar';
+import { OverviewSlotComponent as OverviewSlot } from '@/features/Conversation/WorkingSidebar/OverviewSlot';
 import HeaderSlot from '@/routes/(main)/agent/(chat)/_layout/HeaderSlot';
 
 const styles = stylex.create({
@@ -70,4 +70,4 @@ const ConversationWorkspace = ({
   );
 };
 
-export default ConversationWorkspace;
+export { ConversationWorkspace };

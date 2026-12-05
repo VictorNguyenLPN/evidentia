@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ProjectCreator from './index';
+import { ProjectCreator } from './index';
 
 const mocks = vi.hoisted(() => ({
   hasActiveWorkspace: false,

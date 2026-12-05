@@ -15,7 +15,7 @@ import {
 import { densityTokens } from '@/styles/density.stylex';
 import { type ApiKeyItem, type UpdateApiKeyParams } from '@/types/apiKey';
 
-import ScopeSelector, { ScopeOverview } from './ApiKeyModal/ScopeSelector';
+import { ScopeOverview, ScopeSelector } from './ApiKeyModal/ScopeSelector';
 import { ApiKeyDisplay, EditableCell } from './index';
 
 const styles = stylex.create({
@@ -289,4 +289,4 @@ const ApiKeyDetail: FC<ApiKeyDetailProps> = ({
   );
 };
 
-export default ApiKeyDetail;
+export { ApiKeyDetail };

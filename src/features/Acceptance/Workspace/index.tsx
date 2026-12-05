@@ -16,10 +16,10 @@ import { authSelectors } from '@/store/user/selectors';
 
 import { useAcceptanceList } from '../hooks';
 import { acceptanceHomePath } from '../Viewer/routes';
-import AcceptanceListPanel from './AcceptanceListPanel';
-import AcceptanceOnboarding from './AcceptanceOnboarding';
+import { AcceptanceListPanel } from './AcceptanceListPanel';
+import { AcceptanceOnboarding } from './AcceptanceOnboarding';
 import { useAcceptanceProjectActionItems } from './AcceptanceProjectActions';
-import AcceptanceScopeSwitcher from './AcceptanceScopeSwitcher';
+import { AcceptanceScopeSwitcher } from './AcceptanceScopeSwitcher';
 import { useReportPanelExpand } from './useReportPanelExpand';
 
 const styles = stylex.create({
@@ -220,4 +220,4 @@ const AcceptanceWorkspace = memo<AcceptanceWorkspaceProps>(({ projectId }) => {
 
 AcceptanceWorkspace.displayName = 'AcceptanceWorkspace';
 
-export default AcceptanceWorkspace;
+export { AcceptanceWorkspace };

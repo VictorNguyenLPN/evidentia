@@ -72,4 +72,4 @@ const Message = ({ comment }: { comment: ArtboardCommentView }) => {
   );
 };
 
-export default Message;
+export { Message };

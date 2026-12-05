@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { CHANGE_EMAIL_IN_USE_CODE } from '@/libs/better-auth/constants';
 
-import EmailRow from './EmailRow';
+import { EmailRow } from './EmailRow';
 
 const mocks = vi.hoisted(() => ({
   changeEmail: vi.fn(),
@@ -48,7 +48,7 @@ vi.mock('@/store/user/selectors', () => ({
 }));
 
 vi.mock('./ProfileRow', () => ({
-  default: ({ action, children }: { action?: ReactNode; children?: ReactNode }) => (
+  ProfileRow: ({ action, children }: { action?: ReactNode; children?: ReactNode }) => (
     <div>
       {children}
       {action}

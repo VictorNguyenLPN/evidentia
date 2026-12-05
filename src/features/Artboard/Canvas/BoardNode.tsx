@@ -8,9 +8,9 @@ import { boardFileUrl, type BoardModel } from '../model';
 import { artboardActions, useArtboardStore } from '../store';
 import { isFlagged, nodeScreenshot, nodeState } from '../Verify/flow';
 import { useBoardCapabilities } from '../Viewport/capabilities';
-import BoardBody from './BoardBody';
-import BoardLabel from './BoardLabel';
-import CompareBody from './CompareBody';
+import { BoardBody } from './BoardBody';
+import { BoardLabel } from './BoardLabel';
+import { CompareBody } from './CompareBody';
 import { canvasStyles } from './style';
 
 const SELECTION_STROKE = 1.5;
@@ -124,4 +124,4 @@ const BoardNode = ({ board: item, k, live }: BoardNodeProps) => {
   );
 };
 
-export default BoardNode;
+export { BoardNode };

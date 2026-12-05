@@ -12,7 +12,7 @@ import { openSandboxDirectoryModal } from '@/features/WorkingDirectory';
 import { refreshProjectFiles } from '@/services/projectFile';
 import { sandboxStorageService } from '@/services/sandboxStorage';
 
-import SandboxDriveMenu, { type SandboxDriveFolderPick } from './SandboxDriveMenu';
+import { type SandboxDriveFolderPick, SandboxDriveMenu } from './SandboxDriveMenu';
 import { useSandboxFolder } from './useSandboxFolder';
 import type { useSandboxOptions } from './useSandboxOptions';
 import type { SandboxSelection } from './useSandboxPlacement';
@@ -153,4 +153,4 @@ const CloudSandboxOptions = memo<CloudSandboxOptionsProps>(
 
 CloudSandboxOptions.displayName = 'CloudSandboxOptions';
 
-export default CloudSandboxOptions;
+export { CloudSandboxOptions };

@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import TaskParentBar from './TaskParentBar';
+import { TaskParentBar } from './TaskParentBar';
 
 const mocks = vi.hoisted(() => ({
   getDetail: vi.fn(),
@@ -43,11 +43,11 @@ vi.mock('@/store/task', () => ({
 }));
 
 vi.mock('../features/TaskStatusIcon', () => ({
-  default: () => <span>status</span>,
+  TaskStatusIcon: () => <span>status</span>,
 }));
 
 vi.mock('../features/TaskSubtaskProgressTag', () => ({
-  default: ({
+  TaskSubtaskProgressTag: ({
     onSubtaskClick,
     subtasks,
   }: {

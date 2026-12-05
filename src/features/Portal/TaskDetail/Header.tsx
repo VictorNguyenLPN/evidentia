@@ -11,8 +11,8 @@ import { useTaskStore } from '@/store/task';
 import { useHeaderActionSize } from '@/styles/density';
 import { openTrustedExternalUrl } from '@/utils/openTrustedExternalUrl';
 
-import PortalHeader from '../components/Header';
-import Title from './Title';
+import { Header as PortalHeader } from '../components/Header';
+import { Title } from './Title';
 import { getTaskDetailPageUrl } from './url';
 import { useForeignTaskDetail } from './useForeignTaskDetail';
 
@@ -59,4 +59,4 @@ const TaskDetailHeader = memo<{ onClose?: () => void }>(({ onClose }) => {
   );
 });
 
-export default TaskDetailHeader;
+export { TaskDetailHeader };

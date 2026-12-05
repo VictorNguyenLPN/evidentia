@@ -63,9 +63,7 @@ around the domain methods.
 The former `src/libs/redis` directory is removed without forwarding exports.
 Do not export transport primitives from the business service barrel.
 
-Existing raw-client and client-lib consumers remain explicit migration debt in ESLint.
-Move them domain by domain; runtime state requires a deployment/keyspace compatibility plan.
-This foundation does not migrate existing runtime, bot or OAuth stores.
+Raw-client and client-lib consumers have all migrated into `@/server/services/redis` domain modules, enforced by `oxlint.config.mts`.
 
 - `botDeferred`: how many times each bot message parked behind a busy topic was replayed into a
   run, one key per origin message for 30 minutes. The deferred-message replay drops a message

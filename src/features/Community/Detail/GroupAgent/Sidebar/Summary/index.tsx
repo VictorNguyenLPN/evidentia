@@ -38,4 +38,4 @@ const Summary = memo(() => {
   );
 });
 
-export default Summary;
+export { Summary };

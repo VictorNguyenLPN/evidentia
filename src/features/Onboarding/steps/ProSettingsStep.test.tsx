@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import ProSettingsStep from './ProSettingsStep';
+import { ProSettingsStep } from './ProSettingsStep';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -17,11 +17,11 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@/features/Onboarding/components/LobeMessage', () => ({
-  default: ({ sentences }: { sentences: string[] }) => <div>{sentences.join(' / ')}</div>,
+  LobeMessage: ({ sentences }: { sentences: string[] }) => <div>{sentences.join(' / ')}</div>,
 }));
 
 vi.mock('../components/ComposioServerList', () => ({
-  default: () => <div>ComposioServerList</div>,
+  ComposioServerList: () => <div>ComposioServerList</div>,
 }));
 
 afterEach(() => {

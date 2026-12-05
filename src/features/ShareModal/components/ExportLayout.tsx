@@ -31,4 +31,4 @@ const ExportLayout = ({ actions, children, meta, overlay, toolbar }: ExportLayou
 
 export const ToolbarDivider = () => <span aria-hidden className={styles.toolbarDivider} />;
 
-export default ExportLayout;
+export { ExportLayout };

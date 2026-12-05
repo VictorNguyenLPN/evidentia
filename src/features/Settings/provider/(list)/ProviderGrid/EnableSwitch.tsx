@@ -1,6 +1,6 @@
 import { type FC } from 'react';
 
-import InstantSwitch from '@/components/InstantSwitch';
+import { InstantSwitch } from '@/components/InstantSwitch';
 import { usePermission } from '@/hooks/usePermission';
 import { useAiInfraStore } from '@/store/aiInfra';
 
@@ -30,4 +30,4 @@ const Switch = ({ id, Component, enabled }: SwitchProps) => {
   );
 };
 
-export default Switch;
+export { Switch };

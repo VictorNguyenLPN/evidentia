@@ -17,4 +17,4 @@ const ServerIcon = memo<ServerIconProps>(({ icon, label }) => {
 
 ServerIcon.displayName = 'ServerIcon';
 
-export default ServerIcon;
+export { ServerIcon };

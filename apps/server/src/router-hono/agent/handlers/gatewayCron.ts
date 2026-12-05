@@ -7,7 +7,6 @@ import {
 } from '@/business/server/bot/featureAccess';
 import { getServerDB } from '@/database/core/dbAdaptor';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import type { BotPlatformRuntimeContext } from '@/server/services/bot/platforms';
 import {
@@ -41,7 +40,6 @@ const waitUntil = (task: Promise<unknown>) => {
 function createRuntimeContext(): BotPlatformRuntimeContext {
   return {
     appUrl: process.env.APP_URL,
-    redisClient: getAgentRuntimeRedisClient() as any,
   };
 }
 

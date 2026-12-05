@@ -20,21 +20,21 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
 import OAuthAppStats from '@/business/client/OAuthAppStats';
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';
 import { oauthAppSelectors, useOAuthAppStore } from '@/store/oauthApp';
 import { densityTokens } from '@/styles/density.stylex';
 import { type UpdateOAuthAppParams } from '@/types/oauthApp';
 
-import AppDetailSkeleton from '../AppDetailSkeleton';
+import { AppDetailSkeleton } from '../AppDetailSkeleton';
 import { confirmDisableOAuthApp } from '../confirmDisable';
 import { showClientSecretModal } from '../SecretModal';
-import BasicInfoCard from './BasicInfoCard';
-import CredentialsCard from './CredentialsCard';
-import IntegrationCard from './IntegrationCard';
-import ManualSetupCard from './ManualSetupCard';
-import RedirectUrisCard from './RedirectUrisCard';
-import SectionCard from './SectionCard';
+import { BasicInfoCard } from './BasicInfoCard';
+import { CredentialsCard } from './CredentialsCard';
+import { IntegrationCard } from './IntegrationCard';
+import { ManualSetupCard } from './ManualSetupCard';
+import { RedirectUrisCard } from './RedirectUrisCard';
+import { SectionCard } from './SectionCard';
 
 const styles = stylex.create({
   dangerCard: {
@@ -68,7 +68,7 @@ const styles = stylex.create({
   meta: { fontSize: '12px', color: cssVar.colorTextTertiary },
 });
 
-export { default as AppDetailSkeleton } from '../AppDetailSkeleton';
+export { AppDetailSkeleton } from '../AppDetailSkeleton';
 
 const TAB_KEYS = ['overview', 'credentials', 'advanced'] as const;
 
@@ -341,4 +341,4 @@ const AppDetail: FC<AppDetailProps> = ({ canEdit, id, onBack }) => {
   );
 };
 
-export default AppDetail;
+export { AppDetail };

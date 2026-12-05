@@ -208,4 +208,4 @@ const KeyValueEditor = memo<KeyValueEditorProps>(
   },
 );
 
-export default KeyValueEditor;
+export { KeyValueEditor };

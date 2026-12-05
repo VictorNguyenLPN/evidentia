@@ -5,12 +5,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AGENT_SHARE_SETTINGS_WIDTH } from '@/const/layoutTokens';
 
-import AgentShareSkeleton from './AgentShare';
+import { AgentShareSkeleton } from './AgentShare';
 
 const containerWidths: (number | undefined)[] = [];
 
 vi.mock('@/features/WideScreenContainer', () => ({
-  default: ({ children, minWidth }: { children: ReactNode; minWidth?: number }) => {
+  WideScreenContainer: ({ children, minWidth }: { children: ReactNode; minWidth?: number }) => {
     containerWidths.push(minWidth);
     return children;
   },

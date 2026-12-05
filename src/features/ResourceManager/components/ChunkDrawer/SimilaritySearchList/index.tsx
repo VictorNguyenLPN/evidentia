@@ -5,8 +5,8 @@ import { Virtuoso } from 'react-virtuoso';
 
 import { useFileStore } from '@/store/file';
 
-import SkeletonLoading from '../Loading';
-import ChunkItem from './Item';
+import { SkeletonLoading } from '../Loading';
+import { SearchItem as ChunkItem } from './Item';
 
 const SimilaritySearchList = memo(() => {
   const isSimilaritySearching = useFileStore((s) => s.isSimilaritySearching);
@@ -28,4 +28,4 @@ const SimilaritySearchList = memo(() => {
   );
 });
 
-export default SimilaritySearchList;
+export { SimilaritySearchList };

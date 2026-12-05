@@ -4,7 +4,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import VisibilityConfirmContent from './index';
+import { VisibilityConfirmContent } from './index';
 
 describe('VisibilityConfirmContent', () => {
   it('renders 3 makePrivate items in escalation order with an irreversible suffix on the last', () => {

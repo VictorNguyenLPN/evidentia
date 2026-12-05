@@ -8,10 +8,11 @@ import { useTranslation } from 'react-i18next';
 import type { ExistingEditorAttachment } from '@/features/EditorCanvas/editorAttachments';
 import { openLibraryFilePicker } from '@/features/LibraryModal';
 
-import ActionDropdown, {
+import {
+  ActionDropdown,
   type ActionDropdownMenuItems,
 } from '../ChatInput/ActionBar/components/ActionDropdown';
-import SubmenuChevron from '../ChatInput/ActionBar/components/SubmenuChevron';
+import { SubmenuChevron } from '../ChatInput/ActionBar/components/SubmenuChevron';
 
 const hotArea = css`
   &::before {
@@ -104,4 +105,4 @@ const AttachmentMenu = memo<AttachmentMenuProps>(
 
 AttachmentMenu.displayName = 'AttachmentMenu';
 
-export default AttachmentMenu;
+export { AttachmentMenu };

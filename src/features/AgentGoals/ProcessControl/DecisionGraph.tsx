@@ -400,4 +400,4 @@ const DecisionGraph = memo<DecisionGraphProps>(({ model, result, root }) => {
 
 DecisionGraph.displayName = 'GoalDecisionGraph';
 
-export default DecisionGraph;
+export { DecisionGraph };

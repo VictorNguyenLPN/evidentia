@@ -6,10 +6,10 @@ import { useTranslation } from 'react-i18next';
 
 import { useBoard } from '../BoardContext';
 import { boardFileUrl } from '../model';
-import StatusTag from '../StatusTag';
+import { StatusTag } from '../StatusTag';
 import { artboardActions } from '../store';
 import { isFlagged, nodeAttempts, nodeScreenshot, nodeState } from './flow';
-import ReviewActions from './ReviewActions';
+import { ReviewActions } from './ReviewActions';
 import { useCheckBoards } from './Summary';
 import { EmptyThumb, Thumb, thumbStyles } from './Thumb';
 import { useCheckReview } from './useCheckReview';
@@ -136,7 +136,6 @@ const CheckDetail = ({ boardId }: { boardId: string }) => {
     ),
   ];
   const designUrl = boardFileUrl(board, item);
-  const designImage = item.type === 'image' ? designUrl : undefined;
   const openDesign = () => {
     if (designUrl) window.open(designUrl, '_blank', 'noopener');
   };
@@ -242,4 +241,4 @@ const CheckDetail = ({ boardId }: { boardId: string }) => {
   );
 };
 
-export default CheckDetail;
+export { CheckDetail };

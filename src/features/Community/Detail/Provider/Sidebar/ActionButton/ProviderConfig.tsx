@@ -7,7 +7,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 import { useDetailContext } from '../../DetailProvider';
 
@@ -66,4 +66,4 @@ const ProviderConfig = memo(() => {
   );
 });
 
-export default ProviderConfig;
+export { ProviderConfig };

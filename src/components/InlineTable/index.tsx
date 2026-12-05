@@ -70,4 +70,4 @@ const InlineTable = <T extends object>({
   />
 );
 
-export default InlineTable;
+export { InlineTable };

@@ -10,7 +10,7 @@ import { useIsDark } from '@/hooks/useIsDark';
 import { useDensityTokens } from '@/styles/density';
 import { type AiProviderListItem } from '@/types/aiProvider';
 
-import EnableSwitch from './EnableSwitch';
+import { Switch as EnableSwitch } from './EnableSwitch';
 import { styles } from './style';
 
 const isCodingPlanProvider = (id: string) => id.endsWith('codingplan');
@@ -132,4 +132,4 @@ const ProviderCard = memo<ProviderCardProps>(
   },
 );
 
-export default ProviderCard;
+export { ProviderCard };

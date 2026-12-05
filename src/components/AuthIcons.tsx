@@ -40,4 +40,4 @@ const AuthIcons = (id: string, size = 36) => {
   return <User size={size} />;
 };
 
-export default AuthIcons;
+export { AuthIcons };

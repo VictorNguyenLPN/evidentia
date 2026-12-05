@@ -5,19 +5,19 @@ import { Flexbox } from '@lobehub/ui';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { type ComposerTarget, createComposerTarget } from '@/features/Conversation/types';
 import { FileDocumentPreview } from '@/features/FileViewer/FileDocumentPreview';
-import FloatingChatPanel from '@/features/FloatingChatPanel';
+import { FloatingChatPanel } from '@/features/FloatingChatPanel';
 import { useDocumentChatTopic } from '@/features/FloatingChatPanel/useDocumentChatTopic';
 import { PageEditor } from '@/features/PageEditor';
-import RightPanel from '@/features/RightPanel';
+import { RightPanel } from '@/features/RightPanel';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { getDocumentRenderMode } from '@/utils/documentRenderMode';
 
-import Header from './Header';
+import { Header } from './Header';
 import { buildAgentDocumentsPath } from './navigation';
 import { useAgentDocumentItem } from './useAgentDocumentItem';
 
@@ -215,4 +215,4 @@ const AgentDocumentPage = memo<AgentDocumentPageProps>(({ documentId }) => {
 
 AgentDocumentPage.displayName = 'AgentDocumentPage';
 
-export default AgentDocumentPage;
+export { AgentDocumentPage };

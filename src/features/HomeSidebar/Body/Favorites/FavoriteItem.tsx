@@ -6,11 +6,11 @@ import { StarOffIcon, XIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useHomeStore } from '@/store/home';
 
-import FavoriteItemIcon from './FavoriteItemIcon';
+import { FavoriteItemIcon } from './FavoriteItemIcon';
 
 interface FavoriteItemProps {
   active?: boolean;
@@ -61,4 +61,4 @@ const FavoriteItem = memo<FavoriteItemProps>(({ active, item }) => {
 
 FavoriteItem.displayName = 'FavoriteItem';
 
-export default FavoriteItem;
+export { FavoriteItem };

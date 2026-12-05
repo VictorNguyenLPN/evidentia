@@ -133,4 +133,4 @@ const DayCalendar = ({ board }: { board: AgentRunBoardData }) => {
   );
 };
 
-export default DayCalendar;
+export { DayCalendar };

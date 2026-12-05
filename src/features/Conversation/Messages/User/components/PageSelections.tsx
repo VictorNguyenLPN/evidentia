@@ -194,4 +194,4 @@ const PageSelections = memo<PageSelectionsProps>(({ selections }) => {
   );
 });
 
-export default PageSelections;
+export { PageSelections };

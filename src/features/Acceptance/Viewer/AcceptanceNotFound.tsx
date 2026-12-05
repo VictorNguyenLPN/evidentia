@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 
-import QuietState from './QuietState';
+import { QuietState } from './QuietState';
 import { acceptanceListPath, useAcceptanceRouteBase } from './routes';
 
 const BackToAcceptances = () => {
@@ -42,4 +42,4 @@ const AcceptanceNotFound = ({ embedded }: { embedded: boolean }) => {
   );
 };
 
-export default AcceptanceNotFound;
+export { AcceptanceNotFound };

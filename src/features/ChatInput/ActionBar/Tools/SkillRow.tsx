@@ -84,4 +84,4 @@ const SkillRow = memo<SkillRowProps>(
 
 SkillRow.displayName = 'SkillRow';
 
-export default SkillRow;
+export { SkillRow };

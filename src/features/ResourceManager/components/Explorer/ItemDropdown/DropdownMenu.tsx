@@ -18,4 +18,4 @@ const DropdownMenu = memo<DropdownMenuProps>(({ items, className, defaultOpen })
   );
 });
 
-export default DropdownMenu;
+export { DropdownMenu };

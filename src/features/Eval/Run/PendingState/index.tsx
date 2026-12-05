@@ -119,4 +119,4 @@ const PendingState = memo(({ hint }: { hint?: string }) => {
   );
 });
 
-export default PendingState;
+export { PendingState };

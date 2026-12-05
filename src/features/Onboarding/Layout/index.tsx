@@ -5,8 +5,8 @@ import { type FC, type PropsWithChildren, useEffect } from 'react';
 import { useLocation } from 'react-router';
 
 import { ProductLogo } from '@/components/Branding';
-import LangButton from '@/features/User/UserPanel/LangButton';
-import ThemeButton from '@/features/User/UserPanel/ThemeButton';
+import { LangButton } from '@/features/User/UserPanel/LangButton';
+import { ThemeButton } from '@/features/User/UserPanel/ThemeButton';
 import { useIsDark } from '@/hooks/useIsDark';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { stashOnboardingCallbackUrl } from '@/utils/onboardingRedirect';
@@ -68,4 +68,4 @@ const OnBoardingContainer: FC<PropsWithChildren> = ({ children }) => {
   );
 };
 
-export default OnBoardingContainer;
+export { OnBoardingContainer };

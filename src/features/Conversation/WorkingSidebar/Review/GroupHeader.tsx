@@ -213,4 +213,4 @@ const GroupHeader = memo<GroupHeaderProps>(
 
 GroupHeader.displayName = 'AgentWorkingSidebarReviewGroupHeader';
 
-export default GroupHeader;
+export { GroupHeader };

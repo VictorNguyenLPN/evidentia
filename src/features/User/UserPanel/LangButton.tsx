@@ -138,4 +138,4 @@ const LangButton = memo<{ compact?: boolean; placement?: DropdownMenuProps['plac
   },
 );
 
-export default LangButton;
+export { LangButton };

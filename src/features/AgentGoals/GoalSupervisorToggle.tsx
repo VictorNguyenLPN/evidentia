@@ -57,4 +57,4 @@ const GoalSupervisorToggle = ({
 
 GoalSupervisorToggle.displayName = 'GoalSupervisorToggle';
 
-export default GoalSupervisorToggle;
+export { GoalSupervisorToggle };

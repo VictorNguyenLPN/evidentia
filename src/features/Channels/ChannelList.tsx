@@ -32,14 +32,15 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import AsyncError from '@/components/AsyncError';
-import EmptyNavItem from '@/features/NavPanel/components/EmptyNavItem';
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SectionTitle, {
+import { AsyncError } from '@/components/AsyncError';
+import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import {
   sectionItemClassName,
+  SectionTitle,
   useSectionTriggerStyle,
 } from '@/features/NavPanel/components/SectionTitle';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
@@ -273,11 +274,11 @@ const ChannelRow = ({
   return (
     <Flexbox
       {...stylex.props(styles.channel)}
+      // Keyboard focus only: a click also focuses the row's link, which would pin the chevron.
+      onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
       }}
-      // Keyboard focus only: a click also focuses the row's link, which would pin the chevron.
-      onFocus={(event) => setFocused(event.target.matches(':focus-visible'))}
     >
       {unread && <span aria-hidden {...stylex.props(styles.unreadPill)} />}
       <NavItem
@@ -560,4 +561,4 @@ const ChannelList = ({ layoutMenuItems }: Pick<ChannelSectionProps, 'layoutMenuI
     </AccordionRoot>
   ) : null;
 
-export default ChannelList;
+export { ChannelList };

@@ -76,4 +76,4 @@ const GroupBreadcrumb = memo<GroupBreadcrumbProps>(({ groupId, title }) => {
 
 GroupBreadcrumb.displayName = 'GroupBreadcrumb';
 
-export default GroupBreadcrumb;
+export { GroupBreadcrumb };

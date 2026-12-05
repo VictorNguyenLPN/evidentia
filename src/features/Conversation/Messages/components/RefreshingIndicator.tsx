@@ -32,4 +32,4 @@ const RefreshingIndicator = memo<{ messageId: string }>(({ messageId }) => {
 
 RefreshingIndicator.displayName = 'ConversationRefreshingIndicator';
 
-export default RefreshingIndicator;
+export { RefreshingIndicator };

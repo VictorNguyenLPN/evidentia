@@ -115,4 +115,4 @@ const ActivityPanel = ({ action, activity, summary }: ActivityPanelProps) => {
   );
 };
 
-export default ActivityPanel;
+export { ActivityPanel };

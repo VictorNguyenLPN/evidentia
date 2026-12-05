@@ -34,4 +34,4 @@ const StatsFormGroup = memo<StatsFormGroupProps>(
   },
 );
 
-export default StatsFormGroup;
+export { StatsFormGroup };

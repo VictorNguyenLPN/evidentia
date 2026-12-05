@@ -37,4 +37,4 @@ const GoalElapsedTime = memo<GoalElapsedTimeProps>(({ startedAt }) => {
 
 GoalElapsedTime.displayName = 'GoalElapsedTime';
 
-export default GoalElapsedTime;
+export { GoalElapsedTime };

@@ -7,7 +7,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SWRConfig } from 'swr';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
@@ -175,4 +175,4 @@ const CanvasFrame = (props: CanvasFrameProps) => (
   </SWRConfig>
 );
 
-export default CanvasFrame;
+export { CanvasFrame };

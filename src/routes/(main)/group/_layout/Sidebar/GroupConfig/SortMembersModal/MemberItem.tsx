@@ -4,7 +4,7 @@ import { createStaticStyles, SortableList, Tag } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 
 const styles = createStaticStyles(({ css }) => ({
   title: css`

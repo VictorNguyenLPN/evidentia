@@ -6,7 +6,7 @@ import { memo, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 import { type QueryTagsResult } from '@/database/models/userMemory';
-import UserAvatar from '@/features/User/UserAvatar';
+import { UserAvatar } from '@/features/User/UserAvatar';
 
 import { retainActiveConnections } from './retainActiveConnections';
 
@@ -100,7 +100,7 @@ const FlowingParticle = memo<ParticleProps>(
   ({ start, end, index }) => {
     const theme = useTheme();
     const ref = useRef<THREE.Mesh>(null);
-    const offset = useMemo(() => Math.random() * Math.PI * 2, []);
+    const [offset] = useState(() => Math.random() * Math.PI * 2);
 
     useFrame((state) => {
       if (ref.current) {
@@ -155,7 +155,7 @@ const ConnectionLine = memo<ConnectionLineProps>(
     const glowRef = useRef<THREE.Line>(null);
 
     // Generate unique phase offset for each line
-    const phaseOffset = useMemo(() => Math.random() * Math.PI * 2, []);
+    const [phaseOffset] = useState(() => Math.random() * Math.PI * 2);
 
     useFrame((state) => {
       const time = state.clock.getElapsedTime();
@@ -493,4 +493,4 @@ const TagCloudCanvas = memo<TagCloudCanvasProps>(({ tags }) => {
   );
 });
 
-export default TagCloudCanvas;
+export { TagCloudCanvas };

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useChatStore } from '@/store/chat';
 import { dbMessageSelectors, displayMessageSelectors } from '@/store/chat/selectors';
 
-import ArtifactItem from './Item';
+import { ArtifactItem } from './Item';
 
 /**
  * Native balancing instead of react-wrap-balancer: this empty state is pre-rendered
@@ -57,4 +57,4 @@ const ArtifactList = () => {
   );
 };
 
-export default ArtifactList;
+export { ArtifactList };

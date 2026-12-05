@@ -18,9 +18,9 @@ import { useTranslation } from 'react-i18next';
 
 import type { AgentAccountView } from '@/services/agentAccount';
 
-import AddMailboxForm from './AddMailboxForm';
+import { AddMailboxForm } from './AddMailboxForm';
 import { IDENTITY_CHANNELS, isChannelAccount, KIND_ICONS } from './constants';
-import InlineError from './InlineError';
+import { InlineError } from './InlineError';
 import { identityStyles } from './style';
 import { type Mailbox, useOpenableChannel } from './useAgentIdentity';
 import { useAccountActions } from './useIdentityActions';
@@ -181,4 +181,4 @@ const MailboxCard = memo<MailboxCardProps>(({ agentId, disabled, mailbox, onSwit
 
 MailboxCard.displayName = 'AgentMailboxCard';
 
-export default MailboxCard;
+export { MailboxCard };

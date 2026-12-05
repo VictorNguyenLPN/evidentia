@@ -172,4 +172,4 @@ const PaneFooter = ({
   );
 };
 
-export default PaneFooter;
+export { PaneFooter };

@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { FileListItem } from '@/types/files';
 
-import FileViewer from './index';
+import { FileViewer } from './index';
 import { useImageStage } from './Renderer/Image/context';
 
 const baseFile: FileListItem = {

@@ -2,7 +2,7 @@
 
 import { defineFixtures, single } from './_helpers';
 
-export default defineFixtures({
+export const githubFixtures = defineFixtures({
   identifier: 'github',
   fixtures: {
     create_pull_request: single({

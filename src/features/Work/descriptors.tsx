@@ -37,7 +37,7 @@ import {
   type PullRequestStateVisual,
 } from '@/features/AgentSidebar/Topic/List/Item/metaCardData';
 
-import LinearIcon from './icons/LinearIcon';
+import { Icon as LinearIcon } from './icons/LinearIcon';
 
 export type WorkIcon = ComponentType<{ className?: string; size?: number }>;
 

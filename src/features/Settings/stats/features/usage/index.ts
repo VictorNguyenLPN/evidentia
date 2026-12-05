@@ -1,3 +1,3 @@
-export { default as UsageCards } from './UsageCards';
-export { default as UsageTable } from './UsageTable';
-export { default as UsageTrends } from './UsageTrends';
+export { UsageCards } from './UsageCards';
+export { UsageTable } from './UsageTable';
+export { UsageTrends } from './UsageTrends';

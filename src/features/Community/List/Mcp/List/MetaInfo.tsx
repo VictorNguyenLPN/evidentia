@@ -31,4 +31,4 @@ const MetaInfo = memo<MetaInfoProps>(({ style, stars, installCount, className })
   );
 });
 
-export default MetaInfo;
+export { MetaInfo };

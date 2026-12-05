@@ -266,4 +266,4 @@ const GithubRepositoryPicker = memo<GithubRepositoryPickerProps>(({ onChange, on
 
 GithubRepositoryPicker.displayName = 'GithubRepositoryPicker';
 
-export default GithubRepositoryPicker;
+export { GithubRepositoryPicker };

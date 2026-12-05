@@ -1,1 +1,1 @@
-export { default } from '@/features/LibraryGallery';
+export { LibraryGallery as default } from '@/features/LibraryGallery';

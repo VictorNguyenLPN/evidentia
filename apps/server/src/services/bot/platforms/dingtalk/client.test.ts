@@ -36,7 +36,15 @@ vi.mock('chat', async (importOriginal) => {
   return { ...actual, Chat: FakeChat };
 });
 
-vi.mock('@/server/services/redis', () => ({ redisService: { botReply: mocks.botReply } }));
+vi.mock('@/server/services/redis', () => ({
+  redisService: {
+    botChatState: {
+      claimWebhookReconcileSlot: vi.fn().mockResolvedValue(null),
+      createStateAdapter: vi.fn().mockResolvedValue(undefined),
+    },
+    botReply: mocks.botReply,
+  },
+}));
 
 vi.mock('@/server/services/gateway/runtimeStatus', () => ({
   BOT_RUNTIME_STATUSES: {

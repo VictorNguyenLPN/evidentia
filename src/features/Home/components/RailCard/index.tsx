@@ -5,7 +5,7 @@ import { memo, type ReactNode } from 'react';
 import { useDensityTokens } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 
-import CountBadge from '../CountBadge';
+import { CountBadge } from '../CountBadge';
 import { homeType } from '../homeType';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -114,4 +114,4 @@ const RailCard = memo<RailCardProps>(
   },
 );
 
-export default RailCard;
+export { RailCard };

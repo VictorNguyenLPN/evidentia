@@ -16,9 +16,9 @@ import { useTranslation } from 'react-i18next';
 import { useDensityTokens } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 
-import CountStepper from './components/CountStepper';
-import PresetBar from './components/PresetBar';
-import SettingRow from './components/SettingRow';
+import { CountStepper } from './components/CountStepper';
+import { PresetBar } from './components/PresetBar';
+import { SettingRow } from './components/SettingRow';
 import { HOME_COUNT_MAX, HOME_COUNT_MIN, HOME_WIDGET_GROUPS } from './config';
 import { useHomeCustomization } from './useHomeCustomization';
 
@@ -168,4 +168,4 @@ const CustomizeModalContent = memo(() => {
   );
 });
 
-export default CustomizeModalContent;
+export { CustomizeModalContent };

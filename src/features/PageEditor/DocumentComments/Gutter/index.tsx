@@ -5,20 +5,20 @@ import { MessageSquareTextIcon } from 'lucide-react';
 import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
-import NavHeader from '@/features/NavHeader';
-import RightPanel from '@/features/RightPanel';
-import ToggleRightPanelButton from '@/features/RightPanel/ToggleRightPanelButton';
+import { AsyncError } from '@/components/AsyncError';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
+import { NavHeader } from '@/features/NavHeader';
+import { RightPanel } from '@/features/RightPanel';
+import { ToggleRightPanelButton } from '@/features/RightPanel/ToggleRightPanelButton';
 import { usePermission } from '@/hooks/usePermission';
 
 import { usePageAgentPanelControl } from '../../RightPanel/OverrideContext';
 import { usePageEditorStore } from '../../store';
 import { useCommentAnchors } from '../anchor/context';
-import Composer from '../Composer';
+import { Composer } from '../Composer';
 import { useDocumentComments } from '../context';
 import { styles } from '../style';
-import Thread from '../Thread';
+import { Thread } from '../Thread';
 import type { DocumentCommentsState } from '../useDocumentCommentsState';
 import { useForwardWheel } from './useForwardWheel';
 import { PENDING_CARD_ID, useGutterLayout } from './useGutterLayout';
@@ -246,4 +246,4 @@ const DocumentCommentsPanel = memo(() => {
 
 DocumentCommentsPanel.displayName = 'DocumentCommentsPanel';
 
-export default DocumentCommentsPanel;
+export { DocumentCommentsPanel };

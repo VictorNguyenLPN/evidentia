@@ -6,7 +6,7 @@ import { memo, Suspense, useState } from 'react';
 
 import { useDensityTokens } from '@/styles/density';
 
-import CountBadge from '../CountBadge';
+import { CountBadge } from '../CountBadge';
 import { homeType } from '../homeType';
 
 interface GroupBlockProps extends Omit<FlexboxProps, 'title'> {
@@ -118,4 +118,4 @@ const GroupBlock = memo<GroupBlockProps>(
   },
 );
 
-export default GroupBlock;
+export { GroupBlock };

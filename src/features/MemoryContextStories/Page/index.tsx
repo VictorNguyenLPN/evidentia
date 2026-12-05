@@ -3,14 +3,14 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 
-import Section from '@/features/MemoryEntities/EntityPage/Section';
+import { Section } from '@/features/MemoryEntities/EntityPage/Section';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { splitDossiers } from '../derive';
 import { useStoryFormat } from '../format';
-import StatusMark from '../StatusMark';
-import DossierBlock from './DossierBlock';
-import EvidenceRow from './EvidenceRow';
+import { StatusMark } from '../StatusMark';
+import { DossierBlock } from './DossierBlock';
+import { EvidenceRow } from './EvidenceRow';
 
 const styles = stylex.create({
   scroll: { flex: '1', height: '100%', minWidth: 0, overflowY: 'auto' },
@@ -179,4 +179,4 @@ const StoryPage = memo<StoryPageProps>(({ story }) => {
 
 StoryPage.displayName = 'StoryPage';
 
-export default StoryPage;
+export { StoryPage };

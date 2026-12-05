@@ -1,3 +1,3 @@
 'use client';
 
-export { default } from '@/features/LobeBench/Dataset';
+export { LobeBenchDataset as default } from '@/features/LobeBench/Dataset';

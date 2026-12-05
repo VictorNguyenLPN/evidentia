@@ -26,9 +26,9 @@ import {
 import { memo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PrivateLockIcon from '@/components/PrivateLockIcon';
-import UserAvatar from '@/components/UserAvatar';
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { PrivateLockIcon } from '@/components/PrivateLockIcon';
+import { UserAvatar } from '@/components/UserAvatar';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { densityVars } from '@/styles/densityVars';
@@ -36,10 +36,10 @@ import { densityVars } from '@/styles/densityVars';
 import { DeviceRunningSummaryValue } from './DeviceActivity/RunningUsers';
 import { canOfferDeviceShare, removeConfirmDescKey } from './deviceCardActions';
 import { useDeviceMetricSeries } from './DeviceHealth/shared';
-import UsageMeter, { UsageMeterGroup, UsageMeterSkeleton } from './DeviceHealth/UsageMeter';
+import { UsageMeter, UsageMeterGroup, UsageMeterSkeleton } from './DeviceHealth/UsageMeter';
 import { latestUsageView } from './DeviceHealth/viewState';
 import { getDeviceIcon, getPlatformLabel } from './getDeviceIcon';
-import ManagedDeviceBadge from './ManagedDeviceBadge';
+import { ManagedDeviceBadge } from './ManagedDeviceBadge';
 import { getManagedDeviceStatus, presenceDotColor } from './managedDeviceStatus';
 import { openShareDeviceModal } from './ShareDeviceModal';
 import { useCanEditDevice } from './useCanEditDevice';
@@ -394,4 +394,4 @@ const DeviceCard = memo<DeviceCardProps>(({ device, isCurrent, onOpen }) => {
 
 DeviceCard.displayName = 'DeviceCard';
 
-export default DeviceCard;
+export { DeviceCard };

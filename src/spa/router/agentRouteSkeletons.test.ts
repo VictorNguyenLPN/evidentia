@@ -6,8 +6,8 @@ import {
   AgentChannelDetailSkeleton,
   AgentChannelSkeleton,
 } from '@/components/Skeleton/AgentChannel';
-import AgentStatisticsSkeleton from '@/components/Skeleton/AgentStatistics';
-import AgentViewAllSkeleton from '@/components/Skeleton/AgentViewAll';
+import { AgentStatisticsSkeleton } from '@/components/Skeleton/AgentStatistics';
+import { AgentViewAllSkeleton } from '@/components/Skeleton/AgentViewAll';
 
 import { desktopRoutes } from './desktopRouter.config';
 import { getRouteMetaFromHandle } from './routeMeta';

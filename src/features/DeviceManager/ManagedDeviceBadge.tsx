@@ -17,4 +17,4 @@ const ManagedDeviceBadge = () => {
   );
 };
 
-export default ManagedDeviceBadge;
+export { ManagedDeviceBadge };

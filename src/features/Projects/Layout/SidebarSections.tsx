@@ -65,4 +65,4 @@ const SidebarSections = memo<SidebarSectionsProps>(
 
 SidebarSections.displayName = 'ProjectSidebarSections';
 
-export default SidebarSections;
+export { SidebarSections };

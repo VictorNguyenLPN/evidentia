@@ -6,7 +6,7 @@ import { memo, useState } from 'react';
 import { DOCK_Z_INDEX } from '../constants';
 import { barButtonStyles } from './BarButton';
 import { formatCompactSize } from './memoryFormat';
-import MemoryPopover from './MemoryPopover';
+import { MemoryPopover } from './MemoryPopover';
 import { isMemorySamplingSupported, useMemorySamples } from './memorySamples';
 import { isMemoryHigh } from './metricUtils';
 
@@ -74,4 +74,4 @@ const MemoryWidget = memo(() => {
 
 MemoryWidget.displayName = 'DevDockMemoryWidget';
 
-export default MemoryWidget;
+export { MemoryWidget };

@@ -6,7 +6,7 @@ import { useAnalytics } from '@/libs/analytics/client';
 import { useGlobalStore } from '@/store/global';
 import { useServerConfigStore } from '@/store/serverConfig';
 
-import BillboardCarousel from './Carousel';
+import { BillboardCarousel } from './Carousel';
 
 export const billboardDismissKey = (slug: string) => `billboard:${slug}`;
 export const BILLBOARD_ANCHOR_ATTR = 'data-billboard-anchor';
@@ -19,10 +19,10 @@ const Billboard = memo(() => {
   const { analytics } = useAnalytics();
   const [closing, setClosing] = useState(false);
   const [exitTarget, setExitTarget] = useState<{ x: number; y: number }>({ x: 0, y: 40 });
+  const [now] = useState(() => Date.now());
 
   const inWindow = billboard
     ? (() => {
-        const now = Date.now();
         const start = Date.parse(billboard.startAt);
         const end = Date.parse(billboard.endAt);
         return Number.isFinite(start) && Number.isFinite(end) && start <= now && now <= end;
@@ -83,4 +83,4 @@ const Billboard = memo(() => {
 
 Billboard.displayName = 'Billboard';
 
-export default Billboard;
+export { Billboard };

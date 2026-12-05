@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { useInterfaceDensity } from '@/styles/density';
 import { densityTokens, sidebarRow } from '@/styles/density.stylex';
 
-import KindIcon from '../components/KindIcon';
+import { KindIcon } from '../components/KindIcon';
 import { useEntityFormat } from '../format';
 import { type MemoryEntity } from '../types';
 
@@ -104,4 +104,4 @@ const ListItem = memo<ListItemProps>(({ active, entity, lastTouchedAt, muted, on
 
 ListItem.displayName = 'EntityListItem';
 
-export default ListItem;
+export { ListItem };

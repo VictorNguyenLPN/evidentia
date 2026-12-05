@@ -2,17 +2,10 @@ import { randomUUID } from 'node:crypto';
 
 import debug from 'debug';
 
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { redisService } from '@/server/services/redis';
 import type { ConnectorOAuthCompletion } from '@/server/services/redis/connectorOAuth';
 
 const log = debug('lobe-server:connector:oauth-state');
-
-const STATE_TTL_SECONDS = 600; // 10 minutes — interactive but quick
-
-const KEY_PREFIX = 'connector:oauth-state:';
-
-const stateKey = (state: string): string => `${KEY_PREFIX}${state}`;
 
 export interface ConnectorOAuthStatePayload {
   /** Authorization server resolved at start; reused at exchange to avoid drift. */
@@ -49,12 +42,9 @@ export const saveConnectorOAuthState = async (
   state: string,
   payload: Omit<ConnectorOAuthStatePayload, 'ts'>,
 ): Promise<void> => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) throw new Error('Redis is required for connector OAuth state storage');
-
   const value: ConnectorOAuthStatePayload = { ...payload, ts: Date.now() };
 
-  await redis.set(stateKey(state), JSON.stringify(value), 'EX', STATE_TTL_SECONDS);
+  await redisService.connectorOAuth.saveState(state, value);
   log(
     'saved connector OAuth state for user=%s connector=%s',
     payload.lobeUserId,
@@ -66,23 +56,10 @@ export const saveConnectorOAuthState = async (
  * Atomically read + delete the state. Replay is impossible after the first
  * consume. Returns null if invalid / expired / already consumed.
  */
-export const consumeConnectorOAuthState = async (
+export const consumeConnectorOAuthState = (
   state: string,
-): Promise<ConnectorOAuthStatePayload | null> => {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return null;
-
-  const raw = await redis.get(stateKey(state));
-  if (!raw) return null;
-
-  await redis.del(stateKey(state));
-
-  try {
-    return JSON.parse(raw) as ConnectorOAuthStatePayload;
-  } catch {
-    return null;
-  }
-};
+): Promise<ConnectorOAuthStatePayload | null> =>
+  redisService.connectorOAuth.consumeState<ConnectorOAuthStatePayload>(state);
 
 export type { ConnectorOAuthCompletion } from '@/server/services/redis/connectorOAuth';
 

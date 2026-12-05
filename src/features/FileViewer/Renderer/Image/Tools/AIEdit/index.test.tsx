@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ImageStageContext, type ImageStageValue } from '../../context';
 import { clientToImagePoint } from '../../geometry';
 import { createMockDeps, errorStatus, realProcessingStatus } from './fixtures';
-import AIEditMode from './index';
+import { AIEditMode } from './index';
 import { ERASE_MARK_COLOR } from './request';
 
 const aiInfra = vi.hoisted(() => ({

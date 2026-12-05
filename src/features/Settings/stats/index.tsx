@@ -8,8 +8,8 @@ import { Brain, UserIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
 
 import {
@@ -52,7 +52,7 @@ const StatsSetting = memo<StatsSettingProps>(
     dayjs.locale(i18n.language);
 
     const [groupBy, setGroupBy] = useState<GroupBy>(GroupBy.Model);
-    const [dateRange, setDateRange] = useState<dayjs.Dayjs>(dayjs(new Date()));
+    const [dateRange, setDateRange] = useState<dayjs.Dayjs>(() => dayjs());
     const [dateStrings, setDateStrings] = useState<string>();
 
     // Keyed by month: each picked month keeps its own local copy.
@@ -166,4 +166,4 @@ const StatsSetting = memo<StatsSettingProps>(
   },
 );
 
-export default StatsSetting;
+export { StatsSetting };

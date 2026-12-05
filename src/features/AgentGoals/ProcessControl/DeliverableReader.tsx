@@ -442,4 +442,4 @@ const DeliverableReader = ({ index, items, onClose, onIndexChange }: Deliverable
   );
 };
 
-export default DeliverableReader;
+export { DeliverableReader };

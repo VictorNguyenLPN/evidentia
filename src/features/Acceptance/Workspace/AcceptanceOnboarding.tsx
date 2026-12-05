@@ -16,7 +16,7 @@ import { ArrowLeft, Bot, ClipboardCheck, Terminal } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CommandLine from '@/components/CommandLine';
+import { CommandLine } from '@/components/CommandLine';
 import { CLI_INSTALL_COMMAND } from '@/features/Apps/constants';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { densityTokens } from '@/styles/density.stylex';
@@ -260,4 +260,4 @@ const AcceptanceOnboarding = () => {
   );
 };
 
-export default AcceptanceOnboarding;
+export { AcceptanceOnboarding };

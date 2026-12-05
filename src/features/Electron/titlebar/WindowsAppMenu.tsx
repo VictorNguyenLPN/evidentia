@@ -147,4 +147,4 @@ const WindowsAppMenu = memo(() => {
 
 WindowsAppMenu.displayName = 'WindowsAppMenu';
 
-export default WindowsAppMenu;
+export { WindowsAppMenu };

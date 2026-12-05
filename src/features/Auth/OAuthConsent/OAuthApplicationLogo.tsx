@@ -64,4 +64,4 @@ const OAuthApplicationLogo = memo<OAuthApplicationLogoProps>(
   },
 );
 
-export default OAuthApplicationLogo;
+export { OAuthApplicationLogo };

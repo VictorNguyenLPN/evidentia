@@ -4,8 +4,8 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useWorkspaces } from '@/business/client/hooks/useWorkspaces';
-import NotFound from '@/components/404';
-import AsyncError from '@/components/AsyncError';
+import { NotFound } from '@/components/404';
+import { AsyncError } from '@/components/AsyncError';
 import { TaskDetailSkeleton } from '@/features/AgentTasks';
 import { STATUS_META } from '@/features/AgentTasks/features/taskStatusMeta';
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';
@@ -88,4 +88,4 @@ const ForeignTaskDetail = memo(() => {
 
 ForeignTaskDetail.displayName = 'ForeignTaskDetail';
 
-export default ForeignTaskDetail;
+export { ForeignTaskDetail };

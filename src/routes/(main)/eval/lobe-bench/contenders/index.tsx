@@ -1,3 +1,3 @@
 'use client';
 
-export { default } from '@/features/LobeBench/Contenders';
+export { LobeBenchContenders as default } from '@/features/LobeBench/Contenders';

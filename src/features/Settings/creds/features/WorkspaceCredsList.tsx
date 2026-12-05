@@ -7,11 +7,11 @@ import { EyeOffIcon, GlobeIcon, LockIcon, UsersIcon } from 'lucide-react';
 import { type FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import Avatar from '@/components/Avatar';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { Avatar } from '@/components/Avatar';
 import { CredsListSkeleton } from '@/components/Skeleton/Settings/tabs/Creds';
 import { matchesVisibilityFilter, type VisibilityFilterValue } from '@/components/VisibilityFilter';
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { usePermission } from '@/hooks/usePermission';
 import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 import { lambdaClient } from '@/libs/trpc/client';
@@ -22,7 +22,7 @@ import { confirmCredModal } from './confirmCredModal';
 import { isOwnCredRow, isWriteOnlyCredRow, workspaceCredRowAccess } from './credAccess';
 import { credErrorKey } from './credError';
 import { type CredFilter, filterCreds } from './credFilter';
-import CredItem from './CredItem';
+import { CredItem } from './CredItem';
 import { createEditCredModal } from './EditCredModal';
 import { type CredsApi } from './useCredsApi';
 import { createViewCredModal } from './ViewCredModal';
@@ -275,4 +275,4 @@ const WorkspaceCredsList: FC<WorkspaceCredsListProps> = ({
   );
 };
 
-export default WorkspaceCredsList;
+export { WorkspaceCredsList };

@@ -34,4 +34,4 @@ const WorkspaceSettingsContainer = memo<PropsWithChildren<WorkspaceSettingsConta
   },
 );
 
-export default WorkspaceSettingsContainer;
+export { WorkspaceSettingsContainer };

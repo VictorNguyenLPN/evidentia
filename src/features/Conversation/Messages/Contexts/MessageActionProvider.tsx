@@ -1,6 +1,6 @@
 import { isEqual } from 'es-toolkit/compat';
 import { type FC, type PropsWithChildren } from 'react';
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { MESSAGE_ACTION_BAR_PORTAL_SELECTORS } from '@/const/messageActionPortal';
@@ -101,12 +101,16 @@ const SingletonMessageActionsBar = memo(() => {
     return () => observer.disconnect();
   }, []);
 
+  const syncCommitted = useEffectEvent(() => {
+    setCommittedPortalElement(livePortalElement);
+    setCommittedActionType(liveActionType);
+  });
+
   useEffect(() => {
     const hostEl = hostRef.current;
     if (!hostEl) return;
     if (hostEl.querySelector('[data-popup-open]')) return;
-    setCommittedPortalElement(livePortalElement);
-    setCommittedActionType(liveActionType);
+    syncCommitted();
   }, [
     livePortalElement,
     liveActionType?.id,
@@ -116,6 +120,7 @@ const SingletonMessageActionsBar = memo(() => {
   ]);
 
   // Keep the React tree mounted in a stable host element, and only move the host via DOM.
+  const committedType = committedActionType?.type;
   useEffect(() => {
     const hostEl = hostRef.current;
     if (!hostEl || typeof document === 'undefined') return;
@@ -123,8 +128,8 @@ const SingletonMessageActionsBar = memo(() => {
     // By default, keep it hidden but mounted.
     let placeholderEl: HTMLDivElement | null = null;
 
-    if (committedPortalElement && committedActionType) {
-      switch (committedActionType.type) {
+    if (committedPortalElement && committedType) {
+      switch (committedType) {
         case 'assistant': {
           placeholderEl = committedPortalElement.querySelector<HTMLDivElement>(
             MESSAGE_ACTION_BAR_PORTAL_SELECTORS.assistant,
@@ -155,12 +160,7 @@ const SingletonMessageActionsBar = memo(() => {
     // No valid placeholder: attach to body to keep DOM owned, but hidden.
     if (document.body && hostEl.parentElement !== document.body) document.body.append(hostEl);
     hostEl.style.display = 'none';
-  }, [
-    committedPortalElement,
-    committedActionType?.id,
-    committedActionType?.index,
-    committedActionType?.type,
-  ]);
+  }, [committedPortalElement, committedType]);
 
   useEffect(() => {
     const hostEl = hostRef.current;

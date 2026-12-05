@@ -37,7 +37,7 @@ import {
 import { memo, type MouseEvent, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { cacheScope } from '@/libs/replica';
 import {
@@ -681,4 +681,4 @@ export const openQuotaAccountManagerModal = (
     width: 460,
   });
 
-export default QuotaAccountManager;
+export { QuotaAccountManager };

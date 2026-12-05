@@ -27,4 +27,4 @@ const MobileRouteTitle = memo(() => {
 
 MobileRouteTitle.displayName = 'MobileRouteTitle';
 
-export default MobileRouteTitle;
+export { MobileRouteTitle };

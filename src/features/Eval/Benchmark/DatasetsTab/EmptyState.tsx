@@ -51,4 +51,4 @@ const EmptyState = memo<EmptyStateProps>(({ onAddDataset }) => {
   );
 });
 
-export default EmptyState;
+export { EmptyState };

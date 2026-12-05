@@ -29,7 +29,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { type SidebarAgentItem } from '@/database/repositories/home';
 import { styles } from '@/features/CommandMenu/style';
 import { usePermission } from '@/hooks/usePermission';
@@ -42,8 +42,8 @@ import { PRIORITY_META } from '../../features/TaskPriorityTag';
 import { STATUS_META } from '../../features/taskStatusMeta';
 import { useAssigneeAgentScopes } from '../../features/useAssigneeAgentScopes';
 import { hasWorkspaceMemberDirectory } from '../../shared/memberAssigneeMode';
-import BulkAssignPrivateConfirmContent from './BulkAssignPrivateConfirmContent';
-import BulkDeleteConfirmContent from './BulkDeleteConfirmContent';
+import { BulkAssignPrivateConfirmContent } from './BulkAssignPrivateConfirmContent';
+import { BulkDeleteConfirmContent } from './BulkDeleteConfirmContent';
 import { privatizeTasks } from './privatizeTasks';
 import { useTaskSelectionStore } from './store';
 import { countTasksCreatedByOthers, pickTasksToPrivatize } from './taskSelectionModel';
@@ -436,4 +436,4 @@ const TaskBulkActionsPanel = memo<TaskBulkActionsPanelProps>(({ onClose, tasks }
 
 TaskBulkActionsPanel.displayName = 'TaskBulkActionsPanel';
 
-export default TaskBulkActionsPanel;
+export { TaskBulkActionsPanel };

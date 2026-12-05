@@ -1,12 +1,12 @@
 import { memo } from 'react';
 
 import { taskDetailPath } from '@/features/AgentTasks/shared/taskDetailPath';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useHomeStore } from '@/store/home';
 import { homeRecentSelectors } from '@/store/home/selectors';
 import type { RecentEntityRef } from '@/store/home/slices/recent/initialState';
 
-import RecentListItem from './Item';
+import { RecentListItem } from './Item';
 
 interface ConnectedItemProps {
   itemRef: RecentEntityRef;
@@ -36,4 +36,4 @@ const ConnectedItem = memo<ConnectedItemProps>(({ itemRef, queryKey }) => {
 
 ConnectedItem.displayName = 'ConnectedRecentItem';
 
-export default ConnectedItem;
+export { ConnectedItem };

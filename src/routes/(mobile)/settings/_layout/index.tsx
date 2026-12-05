@@ -2,8 +2,8 @@
 
 import { Outlet } from 'react-router';
 
-import MobileContentLayout from '@/components/server/MobileNavLayout';
-import SettingsContextProvider from '@/features/Settings/Layout/ContextProvider';
+import { MobileContentLayout } from '@/components/server/MobileNavLayout';
+import { SettingsContextProvider } from '@/features/Settings/Layout/ContextProvider';
 
 import Header from './Header';
 

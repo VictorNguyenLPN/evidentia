@@ -15,10 +15,10 @@ import { AGENT_SHARE_ALLOWED_PROVIDERS } from '@/business/agent-share';
 import { useAgentShareSupported } from '@/business/client/useAgentShareSupported';
 import { ModelIcon } from '@/components/LobeIcons';
 import { FORM_STYLE } from '@/const/layoutTokens';
-import AgentDriverSelect from '@/features/AgentDriver';
+import { AgentDriverSelect } from '@/features/AgentDriver';
 import { buildAgentProfileTabPath } from '@/features/AgentProfileTabs/tabOptions';
-import ReasoningEffortSelect from '@/features/ModelSelect/ReasoningEffortSelect';
-import ModelSwitchPanel from '@/features/ModelSwitchPanel';
+import { ReasoningEffortSelect } from '@/features/ModelSelect/ReasoningEffortSelect';
+import { ModelSwitchPanel } from '@/features/ModelSwitchPanel';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useEnabledChatModels } from '@/hooks/useEnabledChatModels';
 import { usePermission } from '@/hooks/usePermission';
@@ -26,7 +26,7 @@ import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors } from '@/store/agent/selectors';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 
-import WorkspaceAgentDevicePolicy from '../ProfileEditor/WorkspaceAgentDevicePolicy';
+import { WorkspaceAgentDevicePolicy } from '../ProfileEditor/WorkspaceAgentDevicePolicy';
 import { WorkspaceAgentModelPolicy } from '../ProfileEditor/WorkspaceAgentModelPolicy';
 
 const EngineEditor = memo(() => {
@@ -203,4 +203,4 @@ const EngineEditor = memo(() => {
 
 EngineEditor.displayName = 'EngineEditor';
 
-export default EngineEditor;
+export { EngineEditor };

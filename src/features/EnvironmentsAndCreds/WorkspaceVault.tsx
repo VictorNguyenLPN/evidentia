@@ -7,17 +7,18 @@ import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useIsWorkspaceViewer } from '@/business/client/hooks/useIsWorkspaceViewer';
-import VisibilityFilter, {
+import {
   matchesVisibilityFilter,
+  VisibilityFilter,
   type VisibilityFilterValue,
 } from '@/components/VisibilityFilter';
-import CreateCredButton from '@/features/Settings/creds/features/CreateCredButton';
+import { CreateCredButton } from '@/features/Settings/creds/features/CreateCredButton';
 import { createCreateCredModal } from '@/features/Settings/creds/features/CreateCredModal';
 import { type CredFilter } from '@/features/Settings/creds/features/credFilter';
-import MarketSignInGate from '@/features/Settings/creds/features/MarketSignInGate';
+import { MarketSignInGate } from '@/features/Settings/creds/features/MarketSignInGate';
 import { type CredsApi } from '@/features/Settings/creds/features/useCredsApi';
-import VaultFilterBar from '@/features/Settings/creds/features/VaultFilterBar';
-import WorkspaceCredsList from '@/features/Settings/creds/features/WorkspaceCredsList';
+import { VaultFilterBar } from '@/features/Settings/creds/features/VaultFilterBar';
+import { WorkspaceCredsList } from '@/features/Settings/creds/features/WorkspaceCredsList';
 import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 import { lambdaClient, lambdaQuery } from '@/libs/trpc/client';
 
@@ -155,4 +156,4 @@ const WorkspaceVault = memo<WorkspaceVaultProps>(({ headerLeading }) => {
 
 WorkspaceVault.displayName = 'WorkspaceVault';
 
-export default WorkspaceVault;
+export { WorkspaceVault };

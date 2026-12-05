@@ -4,7 +4,7 @@ import numeral from 'numeral';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TokenProgress from './TokenProgress';
+import { TokenProgress } from './TokenProgress';
 import { type TokenBreakdown } from './useTokenBreakdown';
 
 interface TokenDetailsProps {
@@ -134,4 +134,4 @@ const TokenDetails = memo<TokenDetailsProps>(({ breakdown }) => {
 
 TokenDetails.displayName = 'ContextWindowTokenDetails';
 
-export default TokenDetails;
+export { TokenDetails };

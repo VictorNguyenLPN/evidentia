@@ -6,8 +6,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { SignInEmailStep } from '@/features/Auth/SignIn/SignInEmailStep';
 
-import AuthAgreement, { useAuthAgreement } from './AuthAgreement';
-import AuthFooterLinks from './AuthFooterLinks';
+import { AuthAgreement, useAuthAgreement } from './AuthAgreement';
+import { AuthFooterLinks } from './AuthFooterLinks';
 
 interface TransMockProps {
   components?: Record<string, ReactElement>;
@@ -50,8 +50,8 @@ const loadAgreementWithUrls = async (urls: { PRIVACY_URL: string; TERMS_URL: str
   }));
   await import('@/const/url');
   const [{ default: BrandedAgreement }, { default: BrandedFooterLinks }] = await Promise.all([
-    import('./AuthAgreement'),
-    import('./AuthFooterLinks'),
+    import('./AuthAgreement').then((m) => ({ default: m.AuthAgreement })),
+    import('./AuthFooterLinks').then((m) => ({ default: m.AuthFooterLinks })),
   ]);
   return { BrandedAgreement, BrandedFooterLinks };
 };

@@ -8,11 +8,11 @@ import { useChatInputStore } from '@/features/ChatInput/store';
 import { getChatInputImageKey, isImageUpload } from '@/features/ChatInput/utils/imageUploads';
 import { fileChatSelectors, useFileStore } from '@/store/file';
 
-import ContextItem from './ContextItem';
-import ImageCard from './ContextItem/ImageCard';
-import ContextMotionItem, { CONTEXT_ITEM_GAP } from './ContextMotionItem';
-import ElementItem from './ElementItem';
-import SelectionItem from './SelectionItem';
+import { ContextItem } from './ContextItem';
+import { ImageCard } from './ContextItem/ImageCard';
+import { CONTEXT_ITEM_GAP, ContextMotionItem } from './ContextMotionItem';
+import { ElementItem } from './ElementItem';
+import { SelectionItem } from './SelectionItem';
 
 const styles = stylex.create({ container: { width: '100%' } });
 
@@ -77,4 +77,4 @@ const ContextList = memo(() => {
   );
 });
 
-export default ContextList;
+export { ContextList };

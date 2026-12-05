@@ -23,4 +23,4 @@ const ProjectDisabled = () => {
   );
 };
 
-export default ProjectDisabled;
+export { ProjectDisabled };

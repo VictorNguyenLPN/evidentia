@@ -2,8 +2,8 @@ import { Button, Flexbox, Input, TextArea } from '@lobehub/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import EmojiPicker from '@/components/EmojiPicker';
-import SettingCard from '@/components/SettingCard';
+import { EmojiPicker } from '@/components/EmojiPicker';
+import { SettingCard } from '@/components/SettingCard';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import type { ProjectDetail } from '@/store/project';
 

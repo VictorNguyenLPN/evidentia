@@ -28,9 +28,10 @@ import { toConnectorActionError } from '@/utils/connectorActionError';
 import { renderConnectorRowDescription } from './ConnectorRowFeedback';
 import { isSettledByConnection } from './connectorRowState';
 import { RowAddAction, RowMoreMenu } from './RowActions';
-import SkillListRow, {
+import {
   type CatalogConnectRow,
   ConnectedStatus,
+  SkillListRow,
   useSkillListVariant,
 } from './SkillListRow';
 import { styles } from './style';
@@ -486,4 +487,4 @@ const LobehubSkillItem = memo<LobehubSkillItemProps>(
 
 LobehubSkillItem.displayName = 'LobehubSkillItem';
 
-export default LobehubSkillItem;
+export { LobehubSkillItem };

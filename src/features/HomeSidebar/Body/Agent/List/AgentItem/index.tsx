@@ -8,18 +8,18 @@ import { type CSSProperties, type DragEvent, type RefObject } from 'react';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar, { isGeneratedAgentAvatar } from '@/components/AgentAvatar';
-import PrivateLockIcon from '@/components/PrivateLockIcon';
+import { AgentAvatar, isGeneratedAgentAvatar } from '@/components/AgentAvatar';
+import { PrivateLockIcon } from '@/components/PrivateLockIcon';
 import { useAgentAvatarActivity } from '@/features/AgentAvatarActivity/useAgentAvatarActivity';
-import AgentProfilePopup from '@/features/AgentProfileCard/AgentProfilePopup';
+import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
 import { useAgentVisibilityControl } from '@/features/AgentVisibility/useAgentVisibilityControl';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import {
   type BuildMenuItems,
   useLazyMenuItems,
   usePublishMenuItems,
 } from '@/features/NavPanel/components/useLazyMenuItems';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { usePrefetchAgent } from '@/hooks/usePrefetchAgent';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/selectors';
@@ -28,10 +28,10 @@ import { useHomeStore } from '@/store/home';
 
 import { useAgentModal } from '../../ModalProvider';
 import { useSidebarPinState } from '../../useSidebarPinState';
-import Actions from '../Item/Actions';
+import { Actions } from '../Item/Actions';
 import { usePreservedAgentUrl } from '../usePreservedAgentUrl';
 import { useAgentDropdownMenu, type UseAgentDropdownMenuParams } from './useDropdownMenu';
-import VisibilityLockAction from './VisibilityLockAction';
+import { VisibilityLockAction } from './VisibilityLockAction';
 
 const styles = stylex.create({
   badge: {
@@ -348,4 +348,4 @@ const AgentItem = memo<AgentItemProps>((props) => {
 
 AgentItem.displayName = 'AgentItem';
 
-export default AgentItem;
+export { AgentItem };

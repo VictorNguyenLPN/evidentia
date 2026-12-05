@@ -77,4 +77,4 @@ const AppListSkeleton = ({ rows }: AppRowsSkeletonProps) => (
   </Flexbox>
 );
 
-export default AppListSkeleton;
+export { AppListSkeleton };

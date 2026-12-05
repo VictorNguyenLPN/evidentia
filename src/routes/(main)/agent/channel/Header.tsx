@@ -25,10 +25,10 @@ import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
-import AgentProfileTabs, { AGENT_PROFILE_TABS_CENTER_STYLE } from '@/features/AgentProfileTabs';
-import NavHeader from '@/features/NavHeader';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
+import { AGENT_PROFILE_TABS_CENTER_STYLE, AgentProfileTabs } from '@/features/AgentProfileTabs';
+import { NavHeader } from '@/features/NavHeader';
 import type { SerializedPlatformDefinition } from '@/server/services/bot/platforms/types';
 import { useAgentStore } from '@/store/agent';
 import type { BotProviderItem } from '@/store/agent/slices/bot/action';
@@ -263,7 +263,33 @@ const Header = memo<HeaderProps>(
           onChange={handleFileChange}
         />
         <NavHeader
+          // `relative` anchors the absolutely-centered switcher below.
           style={{ position: 'relative' }}
+          left={
+            // On the platform list the Segmented already names the section, so
+            // repeating it here would print the same word twice. A platform
+            // detail still needs it: the active segment is inert, so this link
+            // is the only way back to the list.
+            <AgentBreadcrumb
+              agentId={agentId}
+              extraItems={
+                view.detail
+                  ? [
+                      view.platformName ?? (
+                        <SkeletonBar height={14} key="platform-name" width={56} />
+                      ),
+                    ]
+                  : undefined
+              }
+              title={
+                view.detail ? (
+                  <Link relative="path" to="..">
+                    {t('tab.integration', { ns: 'chat' })}
+                  </Link>
+                ) : undefined
+              }
+            />
+          }
           right={
             <Flexbox horizontal align="center" gap={8}>
               {platformDef?.comingSoon && <Tag size={'small'}>{t('channel.comingSoon')}</Tag>}
@@ -309,32 +335,6 @@ const Header = memo<HeaderProps>(
                 />
               </DropdownMenu>
             </Flexbox>
-          }
-          // `relative` anchors the absolutely-centered switcher below.
-          left={
-            // On the platform list the Segmented already names the section, so
-            // repeating it here would print the same word twice. A platform
-            // detail still needs it: the active segment is inert, so this link
-            // is the only way back to the list.
-            <AgentBreadcrumb
-              agentId={agentId}
-              extraItems={
-                view.detail
-                  ? [
-                      view.platformName ?? (
-                        <SkeletonBar height={14} key="platform-name" width={56} />
-                      ),
-                    ]
-                  : undefined
-              }
-              title={
-                view.detail ? (
-                  <Link relative="path" to="..">
-                    {t('tab.integration', { ns: 'chat' })}
-                  </Link>
-                ) : undefined
-              }
-            />
           }
           styles={{
             // Center on the header midpoint (equal gaps), not the leftover track.

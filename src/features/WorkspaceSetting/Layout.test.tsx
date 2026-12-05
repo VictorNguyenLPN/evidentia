@@ -3,19 +3,24 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import WorkspaceSettingsLayout, { WorkspaceSettingsContentLayout } from './Layout';
+import { WorkspaceSettingsContentLayout, WorkspaceSettingsLayout } from './Layout';
 
 vi.mock('@/features/NavHeader', () => ({
-  default: ({ children }: { children?: React.ReactNode }) =>
+  NavHeader: ({ children }: { children?: React.ReactNode }) =>
     React.createElement('header', undefined, children),
 }));
 
 vi.mock('./Container', () => ({
-  default: ({ children, maxWidth }: { children?: React.ReactNode; maxWidth?: number | string }) =>
-    React.createElement('main', { 'data-max-width': maxWidth }, children),
+  WorkspaceSettingsContainer: ({
+    children,
+    maxWidth,
+  }: {
+    children?: React.ReactNode;
+    maxWidth?: number | string;
+  }) => React.createElement('main', { 'data-max-width': maxWidth }, children),
 }));
 
-vi.mock('./SideBar', () => ({ default: () => null }));
+vi.mock('./SideBar', () => ({ SideBar: () => null }));
 
 vi.mock('./hooks/useCategory', () => ({
   useWorkspaceSettingCategory: () => [

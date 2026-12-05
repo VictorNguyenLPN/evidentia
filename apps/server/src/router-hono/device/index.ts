@@ -23,4 +23,4 @@ app.use(
 // POST /api/device/managed/token — managed cloud device credential exchange
 app.post('/managed/token', managedDeviceToken);
 
-export default app;
+export { app };

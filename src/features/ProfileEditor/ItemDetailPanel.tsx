@@ -127,4 +127,4 @@ const ItemDetailDock = memo(() => {
 
 ItemDetailDock.displayName = 'ItemDetailDock';
 
-export default ItemDetailDock;
+export { ItemDetailDock };

@@ -145,7 +145,7 @@ const StatsCards = memo<StatsCardsProps>(({ k = 1, metrics }) => {
       subtitle:
         metrics?.perCaseCost !== undefined ? (
           <>
-            ~${formatCost(metrics.perCaseCost)}{' '}
+            {`~$${formatCost(metrics.perCaseCost)}`}{' '}
             <span className={styles.subtitleUnit}>{t('run.metrics.perCase')}</span>
           </>
         ) : undefined,
@@ -235,4 +235,4 @@ const StatsCards = memo<StatsCardsProps>(({ k = 1, metrics }) => {
   );
 });
 
-export default StatsCards;
+export { StatsCards };

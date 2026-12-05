@@ -1,1 +1,1 @@
-export { default } from '@/features/Onboarding/RouteLayout';
+export { OnboardingRouteLayout as default } from '@/features/Onboarding/RouteLayout';

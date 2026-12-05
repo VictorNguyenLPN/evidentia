@@ -18,7 +18,7 @@ import { EXECUTION_STATUS_VISUALS, type ExecutionStatusVisual } from '@/componen
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 import type { TaskGroupItem } from '@/store/task/slices/list/initialState';
 
-import TaskItem from './TaskItem';
+import { TaskItem } from './TaskItem';
 
 const STATUS_META: Record<string, ExecutionStatusVisual & { titleKey: string }> = {
   backlog: { ...EXECUTION_STATUS_VISUALS.backlog, titleKey: 'taskList.kanban.backlog' },
@@ -71,4 +71,4 @@ const StatusGroup = memo<StatusGroupProps>(({ group }) => {
   );
 });
 
-export default StatusGroup;
+export { StatusGroup };

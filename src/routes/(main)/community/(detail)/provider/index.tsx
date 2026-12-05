@@ -4,11 +4,11 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useParams } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { DetailProvider } from '@/features/Community/Detail/Provider/DetailProvider';
-import Details from '@/features/Community/Detail/Provider/Details';
-import Header from '@/features/Community/Detail/Provider/Header';
+import { Details } from '@/features/Community/Detail/Provider/Details';
+import { Header } from '@/features/Community/Detail/Provider/Header';
 import { useDiscoverStore } from '@/store/discover';
 import { providerSelectors } from '@/store/discover/selectors';
 

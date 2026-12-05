@@ -33,4 +33,4 @@ const WorkspaceLink = ({ ref, to, escape, ...rest }: WorkspaceLinkProps) => {
 
 WorkspaceLink.displayName = 'WorkspaceLink';
 
-export default WorkspaceLink;
+export { WorkspaceLink };

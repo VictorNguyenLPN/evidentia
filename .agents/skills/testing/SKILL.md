@@ -1,10 +1,9 @@
 ---
 name: testing
 description: 'Use for Vitest tests, mocks, coverage and failing-test diagnosis.'
-user-invocable: false
 ---
 
-# LobeHub Testing Guide
+# Evidentia Testing Guide
 
 ## Quick Reference
 
@@ -31,11 +30,10 @@ cd packages/database && TEST_SERVER_DB=1 bunx vitest run --silent='passed-only' 
 
 ## Test Categories
 
-| Category | Location                    | Config                          |
-| -------- | --------------------------- | ------------------------------- |
-| Webapp   | `src/**/*.test.ts(x)`       | `vitest.config.ts`              |
-| Packages | `packages/*/**/*.test.ts`   | `packages/*/vitest.config.ts`   |
-| Desktop  | `apps/desktop/**/*.test.ts` | `apps/desktop/vitest.config.ts` |
+| Category | Location                  | Config                        |
+| -------- | ------------------------- | ----------------------------- |
+| Webapp   | `src/**/*.test.ts(x)`     | `vitest.config.mts`           |
+| Packages | `packages/*/**/*.test.ts` | `packages/*/vitest.config.ts` |
 
 ## Core Principles
 
@@ -77,10 +75,8 @@ exports never go missing.
 See `references/` for specific testing scenarios:
 
 - **Database Model testing**: `references/db-model-test.md`
-- **Electron IPC testing**: `references/electron-ipc-test.md`
 - **Zustand Store Action testing**: `references/zustand-store-action-test.md`
 - **Agent Runtime E2E testing**: `references/agent-runtime-e2e.md`
-- **Desktop Controller testing**: `references/desktop-controller-test.md`
 
 ## Fixing Failing Tests — Optimize or Delete?
 

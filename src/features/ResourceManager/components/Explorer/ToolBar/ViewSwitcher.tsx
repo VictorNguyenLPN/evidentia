@@ -4,7 +4,7 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useViewMode } from '../hooks/useViewMode';
-import ActionIconWithChevron from './ActionIconWithChevron';
+import { ActionIconWithChevron } from './ActionIconWithChevron';
 
 /**
  * Self-contained view mode switcher with automatic URL sync
@@ -45,4 +45,4 @@ const ViewSwitcher = memo(() => {
   );
 });
 
-export default ViewSwitcher;
+export { ViewSwitcher };

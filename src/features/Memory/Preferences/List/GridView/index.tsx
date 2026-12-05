@@ -4,7 +4,7 @@ import { type DisplayPreferenceMemory } from '@/database/repositories/userMemory
 import { GridView } from '@/features/Memory/GridView';
 import { useUserMemoryStore } from '@/store/userMemory';
 
-import PreferenceCard from './PreferenceCard';
+import { PreferenceCard } from './PreferenceCard';
 
 interface GridViewProps {
   isLoading?: boolean;
@@ -33,4 +33,4 @@ const PreferenceGridView = memo<GridViewProps>(({ preferences, isLoading, onClic
   );
 });
 
-export default PreferenceGridView;
+export { PreferenceGridView };

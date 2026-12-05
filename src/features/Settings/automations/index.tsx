@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
-import Automations from '@/features/Automations';
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { Automations } from '@/features/Automations';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 
 interface PageProps {
   showSettingHeader?: boolean;
@@ -18,4 +18,4 @@ const Page = ({ showSettingHeader = true }: PageProps) => {
   );
 };
 
-export default Page;
+export { Page };

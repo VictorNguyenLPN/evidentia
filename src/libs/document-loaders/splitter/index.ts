@@ -23,7 +23,7 @@ function splitTextWithSeparators(
   separators: string[],
   config: SplitterConfig,
 ): string[] {
-  const { chunkSize, chunkOverlap } = config;
+  const { chunkSize } = config;
 
   // Find the appropriate separator
   let separator = separators.at(-1)!;

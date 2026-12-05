@@ -184,4 +184,4 @@ const GoalFollowUpComposer = memo<GoalFollowUpComposerProps>(({ hidden, onSend }
 
 GoalFollowUpComposer.displayName = 'GoalFollowUpComposer';
 
-export default GoalFollowUpComposer;
+export { GoalFollowUpComposer };

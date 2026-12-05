@@ -20,7 +20,7 @@ import { type AsyncTaskStatus, type IAsyncTaskError } from '@/types/asyncTask';
 import { thumbhashToDataUrl } from '@/utils/client/imageThumbhash';
 import { formatSize } from '@/utils/format';
 
-import ChunksBadge from '../../ListView/ListItem/ChunkTag';
+import { ChunksBadge } from '../../ListView/ListItem/ChunkTag';
 import { FALLBACK_ASPECT_RATIO, readAspectRatio } from './imageAspectRatio';
 import { readPlaceholderIcon } from './placeholderIcon';
 
@@ -334,4 +334,4 @@ const ImageFileItem = memo<ImageFileItemProps>(
   },
 );
 
-export default ImageFileItem;
+export { ImageFileItem };

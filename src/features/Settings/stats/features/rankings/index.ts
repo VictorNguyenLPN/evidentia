@@ -1,3 +1,3 @@
-export { default as AssistantsRank } from './AssistantsRank';
-export { default as ModelsRank } from './ModelsRank';
-export { default as TopicsRank } from './TopicsRank';
+export { AssistantsRank } from './AssistantsRank';
+export { TopicsRank as ModelsRank } from './ModelsRank';
+export { TopicsRank } from './TopicsRank';

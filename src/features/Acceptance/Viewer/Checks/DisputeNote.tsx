@@ -7,7 +7,7 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { tallyDisputeVotes } from './dispute';
-import FoldedText from './FoldedText';
+import { FoldedText } from './FoldedText';
 
 const OUTCOME_COLOR = {
   overruled: cssVar.colorTextSecondary,
@@ -134,4 +134,4 @@ const DisputeNote = memo<{ dispute: VerifyCheckDispute }>(({ dispute }) => {
 
 DisputeNote.displayName = 'AcceptanceDisputeNote';
 
-export default DisputeNote;
+export { DisputeNote };

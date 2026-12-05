@@ -2,7 +2,7 @@ import dayjs from 'dayjs';
 import type { PropsWithChildren } from 'react';
 import { memo, useEffect, useState } from 'react';
 
-import Editor from '@/layout/GlobalProvider/Editor';
+import { Editor } from '@/layout/GlobalProvider/Editor';
 import { createI18nNext } from '@/locales/create';
 import type { DayjsLocaleGlobEntry } from '@/utils/dayjsLocale';
 import { loadDayjsLocaleModule, normalizeDayjsLocale } from '@/utils/dayjsLocale';
@@ -75,4 +75,4 @@ const Locale = memo<LocaleLayoutProps>(({ children, defaultLang }) => {
 
 Locale.displayName = 'Locale';
 
-export default Locale;
+export { Locale };

@@ -4,7 +4,7 @@ import { AtSign } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Avatar from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 import { useMentionStore } from '@/store/mention';
 import { useSessionStore } from '@/store/session';
 import { sessionSelectors } from '@/store/session/selectors';
@@ -66,4 +66,4 @@ const Mention = memo(() => {
   );
 });
 
-export default Mention;
+export { Mention };

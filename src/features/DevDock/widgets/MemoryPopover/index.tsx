@@ -11,8 +11,8 @@ import { devDockPanelStyles } from '../../panelStyles';
 import { useAppProcessMetrics } from '../appProcessMetrics';
 import { formatCompactSize } from '../memoryFormat';
 import { type MemorySample, useMemorySamples } from '../memorySamples';
-import DumpTree from './DumpTree';
-import HistoryChart from './HistoryChart';
+import { DumpTree } from './DumpTree';
+import { HistoryChart } from './HistoryChart';
 import { styles } from './style';
 
 const MB = 1024 * 1024;
@@ -198,4 +198,4 @@ const MemoryPopover = memo(() => {
 
 MemoryPopover.displayName = 'DevDockMemoryPopover';
 
-export default MemoryPopover;
+export { MemoryPopover };

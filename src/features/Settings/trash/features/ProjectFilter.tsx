@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { FolderKanbanIcon, LockIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import type { ProjectListItem } from '@/store/project';
 import { densityVars } from '@/styles/densityVars';
 

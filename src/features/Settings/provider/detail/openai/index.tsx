@@ -2,7 +2,7 @@ import { OpenAIProviderCard } from 'model-bank/modelProviders';
 
 import { useSettingsContext } from '@/features/Settings/Layout/ContextProvider';
 
-import ProviderDetail from '../default';
+import { ProviderDetail } from '../default';
 
 const Page = () => {
   const { showOpenAIProxyUrl, showOpenAIApiKey } = useSettingsContext();
@@ -21,4 +21,4 @@ const Page = () => {
   );
 };
 
-export default Page;
+export { Page };

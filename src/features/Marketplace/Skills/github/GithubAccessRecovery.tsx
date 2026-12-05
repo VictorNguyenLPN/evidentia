@@ -105,4 +105,4 @@ const GithubAccessRecovery = memo<{ onResolved: () => void; recovery: 'access' |
 
 GithubAccessRecovery.displayName = 'MarketplaceGithubAccessRecovery';
 
-export default GithubAccessRecovery;
+export { GithubAccessRecovery };

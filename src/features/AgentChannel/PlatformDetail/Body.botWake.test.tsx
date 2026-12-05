@@ -13,7 +13,7 @@ import { flattenBotWakeSettings } from '@/server/services/conversationWake/confi
 
 import agentZh from '../../../../locales/zh-CN/agent.json';
 import agentEn from '../../../../packages/locales/src/default/agent';
-import Body, { type ModuleControls } from './Body';
+import { Body, type ModuleControls } from './Body';
 import { getChannelFormValues, mergeSettingsWithDefaults } from './formState';
 import type { ChannelFormValues } from './index';
 
@@ -42,7 +42,7 @@ vi.mock('@/components/FormInput', () => ({
 }));
 
 vi.mock('@/components/InfoTooltip', () => ({
-  default: ({ title }: { title?: string }) => <span aria-hidden="true" title={title} />,
+  InfoTooltip: ({ title }: { title?: string }) => <span aria-hidden="true" title={title} />,
 }));
 
 vi.mock('@/features/AgentChannel/constants', () => ({ getPlatformIcon: () => null }));

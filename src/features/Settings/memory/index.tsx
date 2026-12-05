@@ -3,11 +3,11 @@
 import { Flexbox } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
 import { ManageMemoryButton } from './features/ManageMemoryButton';
-import Memory from './features/Memory';
+import { MemorySetting as Memory } from './features/Memory';
 
 interface PageProps {
   showSettingHeader?: boolean;
@@ -28,4 +28,4 @@ const Page = ({ showSettingHeader = true }: PageProps) => {
   );
 };
 
-export default Page;
+export { Page };

@@ -1,14 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import About from './About';
+import { About } from './About';
 
 vi.mock('./Version', () => ({
-  default: () => null,
+  Version: () => null,
 }));
 
 vi.mock('./UpdateChannel', () => ({
-  default: () => null,
+  UpdateChannel: () => null,
 }));
 
 describe('About', () => {

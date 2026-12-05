@@ -1,8 +1,4 @@
-import debug from 'debug';
-
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
-
-const log = debug('lobe-server:bot:reaction-state');
+import { redisService } from '@/server/services/redis';
 
 /**
  * Cross-process state for the step-aware reaction feature used by the queue
@@ -26,57 +22,37 @@ export interface ReactionState {
 
 const TTL_SECONDS = 30 * 60;
 
-function buildKey(platform: string, applicationId: string, userMessageId: string): string {
-  return `bot:reaction:${platform}:${applicationId}:${userMessageId}`;
-}
-
-export async function saveReactionState(
+export function saveReactionState(
   platform: string,
   applicationId: string,
   userMessageId: string,
   state: ReactionState,
 ): Promise<void> {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return;
-  try {
-    await redis.set(
-      buildKey(platform, applicationId, userMessageId),
-      JSON.stringify(state),
-      'EX',
-      TTL_SECONDS,
-    );
-  } catch (error) {
-    log('saveReactionState failed: %O', error);
-  }
+  return redisService.botReaction.saveReaction(
+    platform,
+    applicationId,
+    userMessageId,
+    state,
+    TTL_SECONDS,
+  );
 }
 
-export async function getReactionState(
+export function getReactionState(
   platform: string,
   applicationId: string,
   userMessageId: string,
 ): Promise<ReactionState | null> {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return null;
-  try {
-    const raw = await redis.get(buildKey(platform, applicationId, userMessageId));
-    if (!raw) return null;
-    return JSON.parse(raw) as ReactionState;
-  } catch (error) {
-    log('getReactionState failed: %O', error);
-    return null;
-  }
+  return redisService.botReaction.getReaction<ReactionState>(
+    platform,
+    applicationId,
+    userMessageId,
+  );
 }
 
-export async function clearReactionState(
+export function clearReactionState(
   platform: string,
   applicationId: string,
   userMessageId: string,
 ): Promise<void> {
-  const redis = getAgentRuntimeRedisClient();
-  if (!redis) return;
-  try {
-    await redis.del(buildKey(platform, applicationId, userMessageId));
-  } catch (error) {
-    log('clearReactionState failed: %O', error);
-  }
+  return redisService.botReaction.clearReaction(platform, applicationId, userMessageId);
 }

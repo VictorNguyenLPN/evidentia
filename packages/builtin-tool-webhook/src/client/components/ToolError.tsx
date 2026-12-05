@@ -2,7 +2,7 @@
 
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 
 import { toolErrorDetails, toolErrorTitleKey, type WebhookToolError } from '../toolError';
 

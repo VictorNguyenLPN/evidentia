@@ -63,4 +63,4 @@ export const ProjectSectionDynamicMeta = ({ onResolve, params }: DynamicRouteMet
   return null;
 };
 
-export default ProjectConversationDynamicMeta;
+export { ProjectConversationDynamicMeta };

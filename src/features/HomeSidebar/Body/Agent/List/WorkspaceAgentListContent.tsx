@@ -5,8 +5,8 @@ import { MoreHorizontal } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
@@ -15,13 +15,13 @@ import { homeAgentListSelectors } from '@/store/home/selectors';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 
-import CreateAgentButton from '../CreateAgentButton';
+import { CreateAgentButton } from '../CreateAgentButton';
 import { resolveAgentListContentState } from './agentListContentState';
-import Group from './Group';
-import InboxItem from './InboxItem';
+import { Group } from './Group';
+import { InboxItem } from './InboxItem';
 import { liftInboxRow, withoutInboxInGroups } from './inboxRow';
-import SessionList from './List';
-import SortableList from './SortableList';
+import { List as SessionList } from './List';
+import { SortableList } from './SortableList';
 import { useWorkspaceAgentSections } from './useWorkspaceAgentSections';
 
 /**
@@ -121,4 +121,4 @@ const WorkspaceAgentListContent = memo<{ hideInbox?: boolean }>(({ hideInbox }) 
 
 WorkspaceAgentListContent.displayName = 'WorkspaceAgentListContent';
 
-export default WorkspaceAgentListContent;
+export { WorkspaceAgentListContent };

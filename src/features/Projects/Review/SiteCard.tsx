@@ -21,7 +21,7 @@ import { ExternalLinkIcon, MoreHorizontalIcon, PencilIcon, TrashIcon } from 'luc
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { projectReviewService, type ProjectSiteItem } from '@/services/projectReview';
 
 import { getSiteDetection } from './siteDetection';

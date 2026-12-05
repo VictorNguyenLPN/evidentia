@@ -17,4 +17,4 @@ const MermaidPreview = ({ theme }: { theme?: MermaidProps['theme'] }) => {
   );
 };
 
-export default MermaidPreview;
+export { MermaidPreview };

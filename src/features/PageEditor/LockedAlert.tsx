@@ -97,4 +97,4 @@ const LockedAlert = memo(() => {
 
 LockedAlert.displayName = 'LockedAlert';
 
-export default LockedAlert;
+export { LockedAlert };

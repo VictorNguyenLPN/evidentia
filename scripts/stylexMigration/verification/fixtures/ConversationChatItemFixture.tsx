@@ -1,6 +1,6 @@
 import { ConversationChatItem } from 'verification:component';
 
-import MessageSelectionWrapper from '@/features/Conversation/MessageForward/MessageSelectionWrapper';
+import { MessageSelectionWrapper } from '@/features/Conversation/MessageForward/MessageSelectionWrapper';
 
 const actions = (popupOpen: boolean) => (
   <>

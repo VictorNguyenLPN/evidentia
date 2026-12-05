@@ -2,7 +2,7 @@
 
 import { memo, useMemo } from 'react';
 
-import ContenderRanking from '@/features/LobeBench/ContenderRanking';
+import { ContenderRanking } from '@/features/LobeBench/ContenderRanking';
 import {
   benchmarkDatasetsOf,
   rankableSetsOf,
@@ -46,4 +46,4 @@ const BenchmarkLeaderboard = memo<{ benchmarkId: string }>(({ benchmarkId }) => 
 
 BenchmarkLeaderboard.displayName = 'BenchmarkLeaderboard';
 
-export default BenchmarkLeaderboard;
+export { BenchmarkLeaderboard };

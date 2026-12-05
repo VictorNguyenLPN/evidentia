@@ -7,4 +7,4 @@
  */
 const ElectronAppStateSync = () => null;
 
-export default ElectronAppStateSync;
+export { ElectronAppStateSync };

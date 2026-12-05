@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-import FormTextArea from './FormTextArea';
+import { FormTextArea } from './FormTextArea';
 
 describe('FormTextArea', () => {
   const user = userEvent.setup();

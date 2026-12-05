@@ -5,7 +5,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import FeedbackInput from './FeedbackInput';
+import { FeedbackInput } from './FeedbackInput';
 
 const UPLOADING_DOC = {
   root: {
@@ -74,8 +74,8 @@ vi.mock('@/features/EditorCanvas', () => ({
 }));
 
 vi.mock('@/features/AttachmentInput', () => ({ AttachmentUploadButton: () => null }));
-vi.mock('@/features/Conversation/ChatInput/OpStatusTray', () => ({ default: () => null }));
-vi.mock('@/features/Conversation/ChatInput/QueueTray', () => ({ default: () => null }));
+vi.mock('@/features/Conversation/ChatInput/OpStatusTray', () => ({ OpStatusTray: () => null }));
+vi.mock('@/features/Conversation/ChatInput/QueueTray', () => ({ QueueTray: () => null }));
 vi.mock('@/features/Conversation/ChatInput/useConversationChatInputUiState', () => ({
   useConversationChatInputUiState: () => ({
     placeholderVariant: 'default',

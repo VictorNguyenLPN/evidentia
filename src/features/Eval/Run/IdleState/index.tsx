@@ -158,4 +158,4 @@ const IdleState = memo<IdleStateProps>(({ run }) => {
   );
 });
 
-export default IdleState;
+export { IdleState };

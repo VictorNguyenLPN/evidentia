@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
 
 import { isDesktop } from '@/const/version';
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 
-import AppMenu from './features/AppMenu';
-import Conversation from './features/Conversation';
-import Desktop from './features/Desktop';
-import Essential from './features/Essential';
+import { AppMenuHotkeys as AppMenu } from './features/AppMenu';
+import { HotkeySetting as Conversation } from './features/Conversation';
+import { HotkeySetting as Desktop } from './features/Desktop';
+import { HotkeySetting as Essential } from './features/Essential';
 
 interface PageProps {
   showSettingHeader?: boolean;
@@ -25,4 +25,4 @@ const Page = ({ showSettingHeader = true }: PageProps) => {
   );
 };
 
-export default Page;
+export { Page };

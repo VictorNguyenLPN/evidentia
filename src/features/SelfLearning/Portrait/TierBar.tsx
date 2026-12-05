@@ -21,4 +21,4 @@ const TierBar = memo<{ counts: TierCounts; total: number }>(({ counts, total }) 
 
 TierBar.displayName = 'ExpertiseTierBar';
 
-export default TierBar;
+export { TierBar };

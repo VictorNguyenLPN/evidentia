@@ -28,10 +28,10 @@ import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
-import Avatar from '@/components/Avatar';
-import PublishedTime from '@/components/PublishedTime';
+import { Avatar } from '@/components/Avatar';
+import { PublishedTime } from '@/components/PublishedTime';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { densityTokens } from '@/styles/density.stylex';
 import { type DiscoverGroupAgentItem, type GroupAgentStatus } from '@/types/discover';
 import { formatIntergerNumber } from '@/utils/format';
@@ -319,4 +319,4 @@ const UserGroupCard = memo<UserGroupCardProps>(
   },
 );
 
-export default UserGroupCard;
+export { UserGroupCard };

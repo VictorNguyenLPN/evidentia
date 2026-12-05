@@ -4,11 +4,13 @@ import { Flexbox, Grid, Pagination, SearchBar, Tag, Text } from '@lobehub/ui';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AssistantEmpty from '@/features/Community/AssistantEmpty';
+import { AssistantEmpty } from '@/features/Community/AssistantEmpty';
 
 import { useUserDetailContext } from './DetailProvider';
-import StatusFilter, { type StatusFilterValue } from './StatusFilter';
-import UserAgentCard from './UserAgentCard';
+import { StatusFilter, type StatusFilterValue } from './StatusFilter';
+import { UserAgentCard } from './UserAgentCard';
+
+const EMPTY_FAVORITE_AGENTS: never[] = [];
 
 interface UserAgentListProps {
   pageSize?: number;
@@ -21,7 +23,7 @@ const UserAgentList = memo<UserAgentListProps>(({ rows = 4, pageSize = 8 }) => {
     agents,
     agentCount,
     forkedAgents = [],
-    favoriteAgents = [],
+    favoriteAgents = EMPTY_FAVORITE_AGENTS,
     isOwner,
     user,
   } = useUserDetailContext();
@@ -58,17 +60,12 @@ const UserAgentList = memo<UserAgentListProps>(({ rows = 4, pageSize = 8 }) => {
     }
 
     return allAgents;
-  }, [agents, forkedAgents, statusFilter, searchQuery]);
+  }, [agents, favoriteAgents, forkedAgents, statusFilter, searchQuery]);
 
   const paginatedAgents = useMemo(() => {
     const startIndex = (currentPage - 1) * pageSize;
     return filteredAgents.slice(startIndex, startIndex + pageSize);
   }, [filteredAgents, currentPage, pageSize]);
-
-  // Reset to page 1 when filter or search changes
-  useMemo(() => {
-    setCurrentPage(1);
-  }, [statusFilter, searchQuery]);
 
   if (agents.length === 0 && forkedAgents.length === 0)
     return (
@@ -102,9 +99,18 @@ const UserAgentList = memo<UserAgentListProps>(({ rows = 4, pageSize = 8 }) => {
               placeholder={t('user.searchPlaceholder')}
               styles={{ input: { height: 31, width: 320 } }}
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setCurrentPage(1);
+              }}
             />
-            <StatusFilter value={statusFilter} onChange={(value) => setStatusFilter(value)} />
+            <StatusFilter
+              value={statusFilter}
+              onChange={(value) => {
+                setStatusFilter(value);
+                setCurrentPage(1);
+              }}
+            />
           </Flexbox>
         )}
       </Flexbox>
@@ -128,4 +134,4 @@ const UserAgentList = memo<UserAgentListProps>(({ rows = 4, pageSize = 8 }) => {
   );
 });
 
-export default UserAgentList;
+export { UserAgentList };

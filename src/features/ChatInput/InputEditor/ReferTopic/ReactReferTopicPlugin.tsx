@@ -1,7 +1,7 @@
 import { useLexicalComposerContext } from '@lobehub/editor';
 import { type FC, useLayoutEffect } from 'react';
 
-import ReferTopic from './ReferTopic';
+import { ReferTopic } from './ReferTopic';
 import { ReferTopicPlugin } from './ReferTopicPlugin';
 
 const ReactReferTopicPlugin: FC = () => {
@@ -20,4 +20,4 @@ const ReactReferTopicPlugin: FC = () => {
 
 ReactReferTopicPlugin.displayName = 'ReactReferTopicPlugin';
 
-export default ReactReferTopicPlugin;
+export { ReactReferTopicPlugin };

@@ -47,4 +47,4 @@ const StateIcon = memo<StateIconProps>(({ decorative, name, type }) => {
 
 StateIcon.displayName = 'LinearStateIcon';
 
-export default StateIcon;
+export { StateIcon };

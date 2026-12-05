@@ -5,8 +5,8 @@ import { memo, useCallback, useLayoutEffect } from 'react';
 
 import { DashboardFeatureGate } from '@/features/Dashboard/FeatureGate';
 import { useDashboardFeature } from '@/features/Dashboard/hooks/useDashboardFeature';
-import WidgetDryRunReview from '@/features/Dashboard/WidgetPreview/DryRunReview';
-import WidgetPublishReview from '@/features/Dashboard/WidgetPreview/PublishReview';
+import { DryRunReview as WidgetDryRunReview } from '@/features/Dashboard/WidgetPreview/DryRunReview';
+import { PublishReview as WidgetPublishReview } from '@/features/Dashboard/WidgetPreview/PublishReview';
 
 import type { DryRunWidgetParams, RequestPublishParams } from '../../types';
 import { DashboardApiName } from '../../types';

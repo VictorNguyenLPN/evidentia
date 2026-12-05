@@ -1,10 +1,10 @@
 import { isDesktop } from '@lobechat/const';
 import { memo } from 'react';
 
-import OllamaSetupGuide from '@/components/OllamaSetupGuide';
+import { SetupGuide as OllamaSetupGuide } from '@/components/OllamaSetupGuide';
 import { ErrorActionContainer } from '@/features/Conversation/Error/style';
 
-import OllamaDesktopSetupGuide from './Desktop';
+import { OllamaDesktopSetupGuide } from './Desktop';
 
 const SetupGuide = memo<{ container?: boolean }>(({ container = true }) => {
   const content = isDesktop ? <OllamaDesktopSetupGuide /> : <OllamaSetupGuide />;
@@ -14,4 +14,4 @@ const SetupGuide = memo<{ container?: boolean }>(({ container = true }) => {
   return <ErrorActionContainer style={{ paddingBlock: 0 }}>{content}</ErrorActionContainer>;
 });
 
-export default SetupGuide;
+export { SetupGuide };

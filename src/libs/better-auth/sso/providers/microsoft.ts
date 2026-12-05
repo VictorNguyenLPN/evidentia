@@ -34,4 +34,4 @@ const provider: BuiltinProviderDefinition<MicrosoftEnv, 'microsoft'> = {
   type: 'builtin',
 };
 
-export default provider;
+export { provider };

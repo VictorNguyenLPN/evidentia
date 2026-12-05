@@ -4,8 +4,8 @@ import { Accordion, Flexbox } from '@lobehub/ui';
 import { Fragment, memo, useCallback, useMemo } from 'react';
 import { Link } from 'react-router';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { getTabUrl, SearchSection } from '@/features/SettingsSearch';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
@@ -15,7 +15,7 @@ import { isModifierClick } from '@/utils/navigation';
 import { SettingsGroupKey, useCategory } from '../../hooks/useCategory';
 import { useExpandedSettingsGroups } from '../../hooks/useExpandedSettingsGroups';
 import { usePersonalSettingsSearchScope } from '../../hooks/useSettingsSearchScope';
-import MemorySubNav from '../../memory/MemorySubNav';
+import { MemorySubNav } from '../../memory/MemorySubNav';
 
 const Body = memo(() => {
   const sectionTriggerStyle = useSectionTriggerStyle();
@@ -95,4 +95,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

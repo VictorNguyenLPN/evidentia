@@ -7,7 +7,7 @@ import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import TopicCard from './TopicCard';
+import { TopicCard } from './TopicCard';
 
 vi.mock('@lobehub/ui', async (importOriginal) => ({
   ...(await importOriginal<object>()),
@@ -31,9 +31,9 @@ vi.mock('@/hooks/useActivityTime', () => ({
 
 // None of these render for this activity; they are stubbed only to keep the
 // reply editor's upload stack and the verify feature out of the module graph.
-vi.mock('./RunReplyEditor', () => ({ default: () => null }));
-vi.mock('./RunVerifyDetail', () => ({ default: () => null }));
-vi.mock('./RunVerifyTag', () => ({ default: () => null }));
+vi.mock('./RunReplyEditor', () => ({ RunReplyEditor: () => null }));
+vi.mock('./RunVerifyDetail', () => ({ RunVerifyDetail: () => null }));
+vi.mock('./RunVerifyTag', () => ({ RunVerifyTag: () => null }));
 
 // The follow-up's own behaviour lives in useRunFollowUp.test.ts; this file only
 // covers the card's wiring to it.
@@ -43,7 +43,7 @@ vi.mock('./useRunFollowUp', () => ({
 }));
 
 vi.mock('@/features/AgentProfileCard/AgentProfilePopup', () => ({
-  default: ({ children }: { children: ReactNode }) => <>{children}</>,
+  AgentProfilePopup: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
 
 const activity = {

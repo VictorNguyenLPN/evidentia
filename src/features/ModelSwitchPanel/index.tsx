@@ -69,7 +69,7 @@ const ModelSwitchPanel = memo<ModelSwitchPanelProps>(
 
 ModelSwitchPanel.displayName = 'ModelSwitchPanel';
 
-export default ModelSwitchPanel;
+export { ModelSwitchPanel };
 
 export { ModelSwitchSubmenuPopup } from './SubmenuPopup';
 export { type ModelSwitchPanelProps } from './types';

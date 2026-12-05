@@ -17,10 +17,10 @@ import { CircleCheck } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
-import AgentItem from '@/features/PageEditor/Copilot/AgentSelector/AgentItem';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { AgentItem } from '@/features/PageEditor/Copilot/AgentSelector/AgentItem';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { useAgentStore } from '@/store/agent';
@@ -99,6 +99,8 @@ const MoveTopicsContent = memo<MoveTopicsContentProps>(({ onMoved, sourceAgentId
 
   useFetchAgentList();
 
+  const [mountedAt] = useState(() => new Date());
+
   const count = topicIds.length;
 
   // Private agents get their own section on top — appended to the end of a
@@ -116,7 +118,7 @@ const MoveTopicsContent = memo<MoveTopicsContentProps>(({ onMoved, sourceAgentId
               pinned: false,
               title: agentDisplayName(inboxMeta, t('inbox.title', { ns: 'chat' })),
               type: 'agent',
-              updatedAt: new Date(),
+              updatedAt: mountedAt,
             }
           : undefined,
         pinnedAgents,
@@ -131,6 +133,7 @@ const MoveTopicsContent = memo<MoveTopicsContentProps>(({ onMoved, sourceAgentId
       agentGroups,
       inboxAgentId,
       inboxMeta,
+      mountedAt,
       pinnedAgents,
       privateAgentGroups,
       privatePinnedAgents,
@@ -281,4 +284,4 @@ const MoveTopicsContent = memo<MoveTopicsContentProps>(({ onMoved, sourceAgentId
 
 MoveTopicsContent.displayName = 'MoveTopicsContent';
 
-export default MoveTopicsContent;
+export { MoveTopicsContent };

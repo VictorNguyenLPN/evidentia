@@ -51,4 +51,4 @@ const AgentStatusTag = memo(() => {
 
 AgentStatusTag.displayName = 'AgentStatusTag';
 
-export default AgentStatusTag;
+export { AgentStatusTag };

@@ -308,6 +308,22 @@ export const styles = createStaticStyles(({ css, cssVar }) => ({
       animation: ${fadeOut} 0.15s ease-out forwards;
     }
   `,
+  simpleIcon: css`
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: ${densityVars.iconSize};
+    height: ${densityVars.iconSize};
+
+    color: ${cssVar.colorTextSecondary};
+
+    & > svg {
+      width: 100%;
+      height: 100%;
+    }
+  `,
   skeleton: css`
     height: 16px;
     border-radius: ${cssVar.borderRadiusSM};

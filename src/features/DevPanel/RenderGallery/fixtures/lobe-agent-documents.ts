@@ -2,7 +2,7 @@
 
 import { defineFixtures, single } from './_helpers';
 
-export default defineFixtures({
+export const lobeAgentDocumentsFixtures = defineFixtures({
   identifier: 'lobe-agent-documents',
   fixtures: {
     createDocument: single({

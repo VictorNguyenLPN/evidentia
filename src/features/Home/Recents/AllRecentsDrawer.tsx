@@ -5,14 +5,14 @@ import { SearchIcon } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
-import SideBarDrawer from '@/features/NavPanel/SideBarDrawer';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { SideBarDrawer } from '@/features/NavPanel/SideBarDrawer';
 import { useHomeStore } from '@/store/home';
 import { homeRecentSelectors } from '@/store/home/selectors';
 import { createRecentQueryKey } from '@/store/home/slices/recent/initialState';
 import { useDensityTokens } from '@/styles/density';
 
-import ConnectedItem from './ConnectedItem';
+import { ConnectedItem } from './ConnectedItem';
 
 interface AllRecentsDrawerProps {
   onClose: () => void;
@@ -77,4 +77,4 @@ const AllRecentsDrawer = memo<AllRecentsDrawerProps>(({ open, onClose }) => {
 
 AllRecentsDrawer.displayName = 'AllRecentsDrawer';
 
-export default AllRecentsDrawer;
+export { AllRecentsDrawer };

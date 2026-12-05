@@ -6,7 +6,7 @@ import * as m from 'motion/react-m';
 import { type ReactNode } from 'react';
 import { memo, useMemo, useRef } from 'react';
 
-import RightPanel from '@/features/RightPanel';
+import { RightPanel } from '@/features/RightPanel';
 import { usePermission } from '@/hooks/usePermission';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
@@ -18,8 +18,8 @@ import {
   panelSlideMotionVariantsLeft,
 } from '@/utils/motion/panelSlideMotion';
 
-import Conversation from '../Copilot/Conversation';
-import HistoryPanel from '../History';
+import { Conversation } from '../Copilot/Conversation';
+import { HistoryPanel } from '../History';
 import { selectors, usePageEditorStore } from '../store';
 import { usePageAgentPanelControl } from './OverrideContext';
 
@@ -142,4 +142,4 @@ const PageEditorRightPanel = memo(() => {
 
 PageEditorRightPanel.displayName = 'PageEditorRightPanel';
 
-export default PageEditorRightPanel;
+export { PageEditorRightPanel };

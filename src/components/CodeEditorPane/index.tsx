@@ -14,7 +14,7 @@ import { useIsDark } from '@/hooks/useIsDark';
 
 import { detectIndentStyle } from './indent';
 import { getEditorLanguage } from './language';
-import StatusBar, { type CursorPosition } from './StatusBar';
+import { type CursorPosition, StatusBar } from './StatusBar';
 
 const fallback = createStaticStyles(({ css, cssVar }) => ({
   container: css`
@@ -339,7 +339,6 @@ const CodeEditorPane = memo<CodeEditorPaneProps>(
         const events = ['keyup', 'mouseup', 'focusin'] as const;
         // Removed by `detachCursorListeners` in this effect's cleanup, which the
         // lint rule cannot follow across the loader promise.
-        // eslint-disable-next-line @eslint-react/web-api-no-leaked-event-listener
         for (const event of events) view.dom.addEventListener(event, syncCursor);
         detachCursorListeners = () => {
           for (const event of events) view.dom.removeEventListener(event, syncCursor);
@@ -411,4 +410,4 @@ const CodeEditorPane = memo<CodeEditorPaneProps>(
 
 CodeEditorPane.displayName = 'CodeEditorPane';
 
-export default CodeEditorPane;
+export { CodeEditorPane };

@@ -5,7 +5,7 @@ import { getAppPainted, setAppPainted } from '@/spa/atoms/app';
 import { useUserStore } from '@/store/user';
 import { writeUserDisplaySnapshot } from '@/store/user/displaySnapshot';
 
-import UserUpdater from './UserUpdater';
+import { UserUpdater } from './UserUpdater';
 
 const useSessionMock = vi.hoisted(() => vi.fn());
 

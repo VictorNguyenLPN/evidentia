@@ -3,7 +3,7 @@
 import { createModal, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import CompareContent, { type CompareContentProps } from './CompareContent';
+import { CompareContent, type CompareContentProps } from './CompareContent';
 
 export type OpenDocumentCompareModalProps = CompareContentProps;
 

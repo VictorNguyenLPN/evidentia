@@ -40,4 +40,4 @@ const Section = memo<SectionProps>(({ children, extra, title }) => (
 
 Section.displayName = 'EntitySection';
 
-export default Section;
+export { Section };

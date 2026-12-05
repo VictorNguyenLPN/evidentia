@@ -1,7 +1,7 @@
 import { type ConversationContext, type UIChatMessage } from '@lobechat/types';
 import { memo } from 'react';
 
-import ShareTopicPreview from '@/features/ShareModal/ShareImage/Preview';
+import { Preview as ShareTopicPreview } from '@/features/ShareModal/ShareImage/Preview';
 
 import { type FieldType } from './types';
 
@@ -29,4 +29,4 @@ const Preview = memo<PreviewProps>(
   },
 );
 
-export default Preview;
+export { Preview };

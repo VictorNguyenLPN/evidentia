@@ -2,7 +2,7 @@
 
 import { type PropsWithChildren, useEffect, useState } from 'react';
 
-import NextThemeProvider from '@/layout/GlobalProvider/NextThemeProvider';
+import { NextThemeProvider } from '@/layout/GlobalProvider/NextThemeProvider';
 
 import {
   type AcceptanceEmbedTheme,

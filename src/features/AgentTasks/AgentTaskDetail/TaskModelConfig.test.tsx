@@ -7,7 +7,7 @@ import { initialState as initialAgentState } from '@/store/agent/initialState';
 import type { TaskStoreState } from '@/store/task/initialState';
 import { initialState as initialTaskState } from '@/store/task/initialState';
 
-import TaskModelConfig from './TaskModelConfig';
+import { TaskModelConfig } from './TaskModelConfig';
 
 const fixture = vi.hoisted(() => ({
   agent: {} as AgentStoreState,
@@ -27,7 +27,7 @@ vi.mock('@/store/task', () => ({
   ) => selector({ ...fixture.task, updateTaskModelConfig: fixture.updateTaskModelConfig }),
 }));
 vi.mock('@/features/ModelSelect', () => ({
-  default: ({ value }: { value: { model: string; provider: string } }) => (
+  ModelSelect: ({ value }: { value: { model: string; provider: string } }) => (
     <button>
       {value.provider} / {value.model}
     </button>

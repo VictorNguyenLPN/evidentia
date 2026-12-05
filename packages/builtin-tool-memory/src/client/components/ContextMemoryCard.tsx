@@ -1,12 +1,10 @@
 'use client';
 
-import { Flexbox } from '@lobehub/ui';
-import { Progress, Spin, Tag, Text } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui';
+import { cssVar, Flexbox, Progress, Spin, Tag, Text } from '@lobehub/ui';
 import { memo } from 'react';
 
-import BubblesLoading from '@/components/BubblesLoading';
-import StreamingMarkdown from '@/components/StreamingMarkdown';
+import { BubblesLoading } from '@/components/BubblesLoading';
+import { StreamingMarkdown } from '@/components/StreamingMarkdown';
 
 import type { AddContextMemoryParams } from '../../types';
 import { getContextMemoryViewModel } from './contextMemoryViewModel';

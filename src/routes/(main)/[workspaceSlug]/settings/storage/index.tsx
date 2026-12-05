@@ -1,7 +1,7 @@
 'use client';
 
 import { WorkspaceAdminOnly } from '@/features/WorkspaceSetting';
-import WorkspaceStorageContent from '@/features/WorkspaceSetting/Storage';
+import { WorkspaceStorageContent } from '@/features/WorkspaceSetting/Storage';
 
 const WorkspaceStorageSetting = () => (
   <WorkspaceAdminOnly>

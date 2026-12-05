@@ -15,12 +15,12 @@ import { ChevronDownIcon, ChevronRightIcon, MessageSquarePlus } from 'lucide-rea
 import { lazy, memo, Suspense, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import UnreadDot from '@/components/UnreadDot';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { UnreadDot } from '@/components/UnreadDot';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
 import { useEntityMarkdown } from '@/features/EntityLink';
 import { homeType } from '@/features/Home/components/homeType';
-import Time from '@/features/Home/components/Time';
+import { Time } from '@/features/Home/components/Time';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useChatStore } from '@/store/chat';
 import { densityVars } from '@/styles/densityVars';
@@ -28,14 +28,19 @@ import { densityVars } from '@/styles/densityVars';
 import { sanitizeInboxPreview } from './sanitizeInboxPreview';
 import { type InboxTopic } from './useHomeInboxTopics';
 
-const MarkdownMessage = lazy(() => import('@/features/Conversation/Markdown'));
+const MarkdownMessage = lazy(() =>
+  import('@/features/Conversation/Markdown').then((m) => ({ default: m.MarkdownMessage })),
+);
 
 const DOT_WIDTH = 14;
 const ROW_GAP = 8;
 const ROW_PADDING_INLINE = 14;
 const AVATAR_SIZE = 20;
 
-const loadRunReplyEditor = () => import('@/features/AgentTasks/AgentTaskDetail/RunReplyEditor');
+const loadRunReplyEditor = () =>
+  import('@/features/AgentTasks/AgentTaskDetail/RunReplyEditor').then((m) => ({
+    default: m.RunReplyEditor,
+  }));
 const RunReplyEditor = lazy(loadRunReplyEditor);
 
 const preloadRunReplyEditor = () => {
@@ -279,4 +284,4 @@ const UnreadTopicList = memo<UnreadTopicListProps>(({ bare, topics, onFollowUpSe
   </Flexbox>
 ));
 
-export default UnreadTopicList;
+export { UnreadTopicList };

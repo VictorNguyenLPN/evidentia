@@ -3,14 +3,14 @@ import { Flexbox, Tabs } from '@lobehub/ui';
 import { memo, useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ShareDataProvider from '@/features/ShareModal/ShareDataProvider';
-import SharePdf from '@/features/ShareModal/SharePdf';
+import { ShareDataProvider } from '@/features/ShareModal/ShareDataProvider';
+import { SharePdf } from '@/features/ShareModal/SharePdf';
 import { useIsMobile } from '@/hooks/useIsMobile';
 
 import type { createStore } from '../../store';
 import { Provider, useConversationStore } from '../../store';
-import ShareImage from './ShareImage';
-import ShareText from './ShareText';
+import { ShareImage } from './ShareImage';
+import { ShareText } from './ShareText';
 
 enum Tab {
   PDF = 'pdf',
@@ -84,4 +84,4 @@ const ShareMessageModal = ({ createConversationStore, message }: ShareMessageMod
   </Provider>
 );
 
-export default ShareMessageModal;
+export { ShareMessageModal };

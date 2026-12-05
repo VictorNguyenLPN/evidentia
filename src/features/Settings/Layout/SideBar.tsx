@@ -2,7 +2,7 @@
 
 import { NavPanelPortal } from '@/features/NavPanel/NavPanelPortal';
 
-import SidebarContent from './SidebarContent';
+import { SidebarContent } from './SidebarContent';
 
 const Sidebar = () => {
   return (
@@ -12,4 +12,4 @@ const Sidebar = () => {
   );
 };
 
-export default Sidebar;
+export { Sidebar };

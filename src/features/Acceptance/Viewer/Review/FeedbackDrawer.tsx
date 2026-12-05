@@ -183,4 +183,4 @@ const FeedbackDrawer = memo<FeedbackDrawerProps>(({ entries, onClose, onJumpToCh
 
 FeedbackDrawer.displayName = 'AcceptanceFeedbackDrawer';
 
-export default FeedbackDrawer;
+export { FeedbackDrawer };

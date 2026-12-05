@@ -35,4 +35,4 @@ const GoalPrivateMark = memo<GoalPrivateMarkProps>(({ goal }) => {
 
 GoalPrivateMark.displayName = 'GoalPrivateMark';
 
-export default GoalPrivateMark;
+export { GoalPrivateMark };

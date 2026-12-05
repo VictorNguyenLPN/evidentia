@@ -6,11 +6,11 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { densityTokens } from '@/styles/density.stylex';
 
-import AvailableAgentList from './AvailableAgentList';
-import SelectedAgentList from './SelectedAgentList';
+import { AvailableAgentList } from './AvailableAgentList';
+import { SelectedAgentList } from './SelectedAgentList';
 import { useAgentSelectionStore } from './store';
 import { useAddableGroupMembers } from './useAddableGroupMembers';
 
@@ -104,4 +104,4 @@ const AddGroupMemberModal = memo<AddGroupMemberModalProps>(
   },
 );
 
-export default AddGroupMemberModal;
+export { AddGroupMemberModal };

@@ -29,6 +29,16 @@ vi.mock('@/server/services/agentSignal/persistence/recordDecision', () => ({
 }));
 vi.mock('@/server/services/redis', () => ({
   redisService: {
+    botChatState: {
+      claimWebhookReconcileSlot: async () => null,
+      createStateAdapter: async () => undefined,
+    },
+    botPairing: {
+      createOrGetRequest: async () => ({ status: 'redis-unavailable' }),
+      deleteRequest: async () => {},
+      peekRequest: async () => null,
+      releaseClaim: async () => {},
+    },
     botWake: {
       countClassifierCall: async () => 1,
       readChannel: async () => mocks.channel.current,
@@ -67,7 +77,7 @@ vi.mock('../dmPairingStore', async () => (await import('./testUtils')).dmPairing
 vi.mock('@/server/modules/KeyVaultsEncrypt', async () =>
   (await import('./testUtils')).keyVaultsEncryptModule(),
 );
-vi.mock('@/server/modules/AgentRuntime/redis', async () =>
+vi.mock('@/server/modules/Redis/agentRuntime', async () =>
   (await import('./testUtils')).redisModule(),
 );
 vi.mock('@/business/server/bot/featureAccess', async () =>

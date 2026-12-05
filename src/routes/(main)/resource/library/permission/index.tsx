@@ -1,1 +1,1 @@
-export { default } from '@/features/ResourceLibrary/Permission';
+export { LibraryPermission as default } from '@/features/ResourceLibrary/Permission';

@@ -6,7 +6,7 @@ import { memo } from 'react';
 
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 
-import ModelConfigForm from '../CreateNewModelModal/Form';
+import { ModelConfigForm } from '../CreateNewModelModal/Form';
 
 interface ModelConfigContentProps {
   id: string;
@@ -28,4 +28,4 @@ const ModelConfigContent = memo<ModelConfigContentProps>(({ id, showDeployName, 
   );
 });
 
-export default ModelConfigContent;
+export { ModelConfigContent };

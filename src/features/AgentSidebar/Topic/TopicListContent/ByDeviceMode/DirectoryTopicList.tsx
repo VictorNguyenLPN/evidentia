@@ -4,13 +4,13 @@ import { FolderClosedIcon, FolderXIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ProjectAvatar from '@/features/Projects/ProjectAvatar';
+import { ProjectAvatar } from '@/features/Projects/ProjectAvatar';
 import { canStageDraftOn } from '@/features/Projects/WorkingDirectories/startProjectTopicDraft';
 import { useAgentFixedDeviceId } from '@/features/Projects/WorkingDirectories/useAgentFixedDeviceId';
 import { useProjectDirectories } from '@/store/projectWorkingDirectory';
 import { type ChatTopic } from '@/types/topic';
 
-import TopicSubGroupItem, { renderSubGroupTopic, useSubGroupExpansion } from '../TopicSubGroupItem';
+import { renderSubGroupTopic, TopicSubGroupItem, useSubGroupExpansion } from '../TopicSubGroupItem';
 import { useStartTopicInDirectory } from '../useStartTopicInDirectory';
 import {
   directorySectionTag,
@@ -100,4 +100,4 @@ const DirectoryTopicList = memo<DirectoryTopicListProps>(({ topics }) => {
 
 DirectoryTopicList.displayName = 'DeviceDirectoryTopicList';
 
-export default DirectoryTopicList;
+export { DirectoryTopicList };

@@ -5,7 +5,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode } from 'react';
 
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import type { RouteSkeletonChrome, RouteSkeletonProps } from '@/spa/router/routeMeta';
 
 const COMMUNITY_MAX_WIDTH = 1440;
@@ -111,4 +111,4 @@ const CommunityListSkeleton = memo<CommunityListSkeletonProps>(
 
 CommunityListSkeleton.displayName = 'CommunityListSkeleton';
 
-export default CommunityListSkeleton;
+export { CommunityListSkeleton };

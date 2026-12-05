@@ -9,7 +9,7 @@ import { fileManagerSelectors, useFileStore } from '@/store/file';
 import { densityVars } from '@/styles/densityVars';
 import { type AsyncTaskStatus, type IAsyncTaskError } from '@/types/asyncTask';
 
-import ChunksBadge from '../../ListView/ListItem/ChunkTag';
+import { ChunksBadge } from '../../ListView/ListItem/ChunkTag';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   floatingChunkBadge: css`
@@ -173,4 +173,4 @@ const NoteFileItem = memo<NoteFileItemProps>(
   },
 );
 
-export default NoteFileItem;
+export { NoteFileItem };

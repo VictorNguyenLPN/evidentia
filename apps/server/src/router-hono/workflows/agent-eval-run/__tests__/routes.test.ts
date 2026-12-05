@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { signInternalCallback } from '@/libs/qstash/internalSignature';
 import { WORKFLOW_PATHS } from '@/server/workflows/agentEvalRun';
 
-import workflowsApp from '../../index';
+import { app as workflowsApp } from '../../index';
 
 /**
  * The agent-eval-run pipeline dispatches to itself by absolute URL

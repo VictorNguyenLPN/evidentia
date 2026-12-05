@@ -1,1 +1,1 @@
-export { default } from '@/features/Projects/Conversation/Mobile';
+export { MobileProjectConversation as default } from '@/features/Projects/Conversation/Mobile';

@@ -19,7 +19,7 @@ import { ChevronDown, ChevronUp, History, Sparkles, Undo2 } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import StreamingMarkdown from '@/components/StreamingMarkdown';
+import { StreamingMarkdown } from '@/components/StreamingMarkdown';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/selectors';
 import { shinyTextStyles } from '@/styles/loading';
@@ -27,7 +27,7 @@ import { shinyTextStyles } from '@/styles/loading';
 import { dataSelectors, useConversationStore, useConversationStoreApi } from '../../store';
 import { useCompressedHistoryInline } from '../Contexts/CompressedHistoryInlineContext';
 import { CompactIcon } from './CompactIcon';
-import CompressedMessageItem from './CompressedMessageItem';
+import { CompressedMessageItem } from './CompressedMessageItem';
 import {
   getCompressedTurnCount,
   isCompressionSummaryGenerating,
@@ -274,4 +274,4 @@ const CompressedGroupMessage = memo<CompressedGroupMessageProps>(({ id }) => {
 
 CompressedGroupMessage.displayName = 'CompressedGroupMessage';
 
-export default CompressedGroupMessage;
+export { CompressedGroupMessage };

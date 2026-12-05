@@ -12,7 +12,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ExplorerTreeNode } from '@/features/ExplorerTree';
 import type * as EventPathModule from '@/features/ExplorerTree/view/eventPath';
 
-import DocumentExplorerTree from './DocumentExplorerTree';
+import { DocumentExplorerTree } from './DocumentExplorerTree';
 import type { AgentDocumentItem } from './types';
 
 const navigateMock = vi.hoisted(() => vi.fn());

@@ -79,4 +79,4 @@ const HighlightLayer = memo<HighlightLayerProps>(({ dataSource, pageNumber, widt
   );
 });
 
-export default HighlightLayer;
+export { HighlightLayer };

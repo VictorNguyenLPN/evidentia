@@ -15,4 +15,4 @@
 export * from './navigation';
 
 // Component exports
-export { default as Link } from './Link';
+export { Link } from './Link';

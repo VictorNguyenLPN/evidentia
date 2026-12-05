@@ -26,7 +26,7 @@ import { useTaskStore } from '@/store/task';
 import { taskDetailSelectors } from '@/store/task/selectors';
 import { densityVars } from '@/styles/densityVars';
 
-import SchedulerForm, { type SchedulerFormChange } from './scheduler/SchedulerForm';
+import { SchedulerForm, type SchedulerFormChange } from './scheduler/SchedulerForm';
 import {
   formatIntervalLabel,
   formatScheduleDescription,
@@ -425,4 +425,4 @@ const TaskScheduleConfig = memo(function TaskScheduleConfig({
   );
 });
 
-export default TaskScheduleConfig;
+export { TaskScheduleConfig };

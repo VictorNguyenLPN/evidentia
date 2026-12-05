@@ -13,7 +13,7 @@ import {
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import StepStatusBox from '@/features/Conversation/components/StepStatusBox';
+import { StepStatusBox } from '@/features/Conversation/components/StepStatusBox';
 
 import { hasToolResultBody, isPendingMcpToolResult } from '../toolResultBody';
 
@@ -85,4 +85,4 @@ const StatusIndicator = memo<StatusIndicatorProps>(
   },
 );
 
-export default StatusIndicator;
+export { StatusIndicator };

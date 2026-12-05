@@ -75,4 +75,4 @@ const ToolItemDetailPopover = memo<ToolItemDetailPopoverProps>(
 
 ToolItemDetailPopover.displayName = 'ToolItemDetailPopover';
 
-export default ToolItemDetailPopover;
+export { ToolItemDetailPopover };

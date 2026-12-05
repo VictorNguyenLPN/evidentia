@@ -90,4 +90,4 @@ const TaskListVisibilityFilter = memo(() => {
 
 TaskListVisibilityFilter.displayName = 'TaskListVisibilityFilter';
 
-export default TaskListVisibilityFilter;
+export { TaskListVisibilityFilter };

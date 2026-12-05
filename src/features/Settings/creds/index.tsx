@@ -6,10 +6,10 @@ import { useState } from 'react';
 
 import { usePermission } from '@/hooks/usePermission';
 
-import SettingsPageActions from '../features/SettingsPageActions';
-import CreateCredButton from './features/CreateCredButton';
+import { SettingsPageActions } from '../features/SettingsPageActions';
+import { CreateCredButton } from './features/CreateCredButton';
 import { createCreateCredModal } from './features/CreateCredModal';
-import CredsList from './features/CredsList';
+import { CredsList } from './features/CredsList';
 import { personalCredsApi } from './features/useCredsApi';
 
 interface PageProps {
@@ -63,4 +63,4 @@ const Page = ({ mobile }: PageProps) => {
 
 Page.displayName = 'CredsSetting';
 
-export default Page;
+export { Page };

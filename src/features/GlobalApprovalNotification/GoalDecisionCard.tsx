@@ -6,8 +6,9 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { openGateReportModal } from '@/features/Acceptance/Viewer/Gate';
-import GoalDecisionCase, {
+import {
   GoalDecisionAsker,
+  GoalDecisionCase,
   type GoalGateCategory,
   goalGateCategory,
   useGateSummary,
@@ -17,7 +18,7 @@ import {
   localizedCoordinatorReason,
 } from '@/features/AgentGoals/ProcessControl/coordinatorCopy';
 import { openGoalSignOffModal } from '@/features/AgentGoals/SignOffReport';
-import SignOffDigest from '@/features/AgentGoals/SignOffReport/SignOffDigest';
+import { SignOffDigest } from '@/features/AgentGoals/SignOffReport/SignOffDigest';
 import { useGoalSignOff } from '@/features/AgentGoals/SignOffReport/useGoalSignOff';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useGoalStore } from '@/store/goal';
@@ -208,4 +209,4 @@ const GoalDecisionCard = ({ item, onCollapse, onDismiss }: GoalDecisionCardProps
   );
 };
 
-export default GoalDecisionCard;
+export { GoalDecisionCard };

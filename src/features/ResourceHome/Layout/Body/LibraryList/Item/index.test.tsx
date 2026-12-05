@@ -5,7 +5,7 @@ import { render, screen, within } from '@testing-library/react';
 import { type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import KnowledgeBaseItem from './index';
+import { KnowledgeBaseItem } from './index';
 
 const knowledgeBaseState = vi.hoisted(() => ({
   knowledgeBaseLoadingIds: [] as string[],
@@ -14,11 +14,11 @@ const knowledgeBaseState = vi.hoisted(() => ({
 }));
 
 vi.mock('@/components/LibIcon', () => ({
-  default: () => <span data-testid="repo-icon" />,
+  LibIcon: () => <span data-testid="repo-icon" />,
 }));
 
 vi.mock('@/features/NavPanel/components/NavItem', () => ({
-  default: ({ actions, title }: { actions?: ReactNode; title: ReactNode }) => (
+  NavItem: ({ actions, title }: { actions?: ReactNode; title: ReactNode }) => (
     <div data-testid="nav-item">
       <span data-testid="nav-title">{title}</span>
       {actions}
@@ -45,7 +45,7 @@ vi.mock('@/store/library', () => ({
 }));
 
 vi.mock('./Actions', () => ({
-  default: () => <div data-testid="actions" />,
+  Actions: () => <div data-testid="actions" />,
 }));
 
 vi.mock('./useDropdownMenu', () => ({

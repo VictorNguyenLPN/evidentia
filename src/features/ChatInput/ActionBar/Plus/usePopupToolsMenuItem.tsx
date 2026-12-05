@@ -4,7 +4,7 @@ import { memo, type ReactNode, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type ActionDropdownMenuItems } from '../components/ActionDropdown';
-import SubmenuChevron from '../components/SubmenuChevron';
+import { SubmenuChevron } from '../components/SubmenuChevron';
 import { useDetailPopoverState } from '../components/useDetailPopoverState';
 import { useControls as useToolsControls } from '../Tools/useControls';
 

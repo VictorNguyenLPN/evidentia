@@ -126,4 +126,4 @@ const DataStatistics = memo<Omit<FlexboxProps, 'children'>>(({ style, ...rest })
   );
 });
 
-export default DataStatistics;
+export { DataStatistics };

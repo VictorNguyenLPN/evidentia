@@ -3,8 +3,8 @@
 import { createModal, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import CredModalTitle from '../CredModalTitle';
-import CreateCredModalContent, { type CreateCredModalContentProps } from './Content';
+import { CredModalTitle } from '../CredModalTitle';
+import { CreateCredModalContent, type CreateCredModalContentProps } from './Content';
 
 export const createCreateCredModal = (props: CreateCredModalContentProps): ModalInstance =>
   createModal({

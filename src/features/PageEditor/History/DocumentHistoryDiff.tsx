@@ -8,7 +8,7 @@ import { GitCompareArrowsIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CircleLoading from '@/components/Loading/CircleLoading';
+import { CircleLoading } from '@/components/Loading/CircleLoading';
 import { useDocumentStore } from '@/store/document';
 import { editorSelectors } from '@/store/document/slices/editor';
 
@@ -76,7 +76,7 @@ const DocumentHistoryDiff = memo<DocumentHistoryDiffProps>(({ documentId, histor
     const newValue = normalizeEditorState(data?.to.editorData);
 
     return { newValue, oldValue };
-  }, [data?.from.editorData, data?.to.editorData]);
+  }, [data]);
 
   return (
     <Flexbox className={styles.container} flex={1} gap={0}>
@@ -105,4 +105,4 @@ const DocumentHistoryDiff = memo<DocumentHistoryDiffProps>(({ documentId, histor
 
 DocumentHistoryDiff.displayName = 'DocumentHistoryDiff';
 
-export default DocumentHistoryDiff;
+export { DocumentHistoryDiff };

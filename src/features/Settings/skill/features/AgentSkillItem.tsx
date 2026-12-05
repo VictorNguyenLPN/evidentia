@@ -16,13 +16,13 @@ import { DownloadIcon, MoreHorizontalIcon, Trash2 } from 'lucide-react';
 import { lazy, memo, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarketSkillIcon from '@/components/MarketSkillIcon';
+import { MarketSkillIcon } from '@/components/MarketSkillIcon';
 import {
   GitHubSkillUpdate,
   GitHubSkillUpdateIndicator,
   hasGitHubSource,
 } from '@/features/AgentSkillDetail/GitHubSkillUpdate';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { usePermission } from '@/hooks/usePermission';
 import { useResourceManageable } from '@/hooks/useResourceManageable';
 import { agentSkillService } from '@/services/skill';
@@ -30,10 +30,12 @@ import { useToolStore } from '@/store/tool';
 import { downloadFile } from '@/utils/client/downloadFile';
 
 import { RowMoreMenu } from './RowActions';
-import SkillListRow, { useSkillListVariant } from './SkillListRow';
+import { SkillListRow, useSkillListVariant } from './SkillListRow';
 import { styles } from './style';
 
-const AgentSkillDetail = lazy(() => import('@/features/AgentSkillDetail'));
+const AgentSkillDetail = lazy(() =>
+  import('@/features/AgentSkillDetail').then((m) => ({ default: m.AgentSkillDetail })),
+);
 
 interface AgentSkillItemProps {
   isSelected?: boolean;
@@ -256,4 +258,4 @@ const AgentSkillItem = memo<AgentSkillItemProps>(({ skill, isSelected, onSelect 
 
 AgentSkillItem.displayName = 'AgentSkillItem';
 
-export default AgentSkillItem;
+export { AgentSkillItem };

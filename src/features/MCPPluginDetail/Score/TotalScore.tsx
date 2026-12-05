@@ -302,4 +302,4 @@ const TotalScore = memo<TotalScoreProps>(({ scoreResult, scoreItems = [], isVali
   );
 });
 
-export default TotalScore;
+export { TotalScore };

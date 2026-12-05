@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { localFileKeys } from '@/libs/swr/keys';
 
-import MarkdownImage from './MarkdownImage';
+import { MarkdownImage } from './MarkdownImage';
 
 const mockImage = vi.hoisted(() => vi.fn());
 const mockUseClientDataSWR = vi.hoisted(() => vi.fn());

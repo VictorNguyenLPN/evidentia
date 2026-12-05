@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import Render from './Render';
+import { Render } from './Render';
 
 const mocks = vi.hoisted(() => ({
   copyToClipboard: vi.fn(async () => {}),

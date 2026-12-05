@@ -18,4 +18,4 @@ const Filter = memo(() => {
   );
 });
 
-export default Filter;
+export { Filter };

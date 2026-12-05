@@ -2,7 +2,7 @@ import { Alert } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 
 interface BulkAssignPrivateConfirmContentProps {
   /** Public tasks in the selection that go private first. */
@@ -41,4 +41,4 @@ const BulkAssignPrivateConfirmContent = memo<BulkAssignPrivateConfirmContentProp
 
 BulkAssignPrivateConfirmContent.displayName = 'BulkAssignPrivateConfirmContent';
 
-export default BulkAssignPrivateConfirmContent;
+export { BulkAssignPrivateConfirmContent };

@@ -4,7 +4,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import DecisionGraph from './DecisionGraph';
+import { DecisionGraph } from './DecisionGraph';
 import type { DecisionGraphModel } from './decisionGraphModel';
 
 vi.mock('react-i18next', () => ({

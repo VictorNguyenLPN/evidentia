@@ -6,7 +6,7 @@ import { Form, type FormFieldProps, type FormGroupItem, useForm } from '@lobehub
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import AutoSaveHint from '@/components/Editor/AutoSaveHint';
+import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { SendingSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
@@ -172,4 +172,4 @@ const Sending = memo(() => {
 
 Sending.displayName = 'ConversationSending';
 
-export default Sending;
+export { Sending };

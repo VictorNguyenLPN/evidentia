@@ -63,4 +63,4 @@ const ShareButton = memo<ShareButtonProps>(({ mobile, setOpen, open }) => {
   );
 });
 
-export default ShareButton;
+export { ShareButton };

@@ -5,11 +5,11 @@ import type { ChatInputActionsProps, Editor, EditorProps } from '@lobehub/editor
 import { type CSSProperties, type ReactNode } from 'react';
 import { memo } from 'react';
 
-import SafeBoundary from '@/components/ErrorBoundary';
+import { SafeBoundary } from '@/components/ErrorBoundary';
 
-import DocumentIdMode from './DocumentIdMode';
-import EditorDataMode from './EditorDataMode';
-import InternalEditor from './InternalEditor';
+import { DocumentIdMode } from './DocumentIdMode';
+import { EditorDataMode } from './EditorDataMode';
+import { InternalEditor } from './InternalEditor';
 
 /**
  * Plugin type for the editor
@@ -262,5 +262,3 @@ export const EditorCanvas = memo<EditorCanvasWithEditorProps>(
 );
 
 EditorCanvas.displayName = 'EditorCanvas';
-
-export default EditorCanvas;

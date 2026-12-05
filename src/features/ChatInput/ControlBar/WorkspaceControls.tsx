@@ -6,11 +6,11 @@ import { useTranslation } from 'react-i18next';
 
 import { useChatInputResourceAccess } from '@/features/ChatInput/hooks/useChatInputResourceAccess';
 
-import CloudRepoSwitcher from './CloudRepoSwitcher';
-import DeviceSwitcher from './DeviceSwitcher';
-import SandboxStorageSection from './SandboxStorageSection';
+import { CloudRepoSwitcher } from './CloudRepoSwitcher';
+import { DeviceSwitcher } from './DeviceSwitcher';
+import { SandboxStorageSection } from './SandboxStorageSection';
 import { useWorkspaceSurface, type WorkspaceSurface } from './useWorkspaceSurface';
-import WorkingDirectorySection from './WorkingDirectorySection';
+import { WorkingDirectorySection } from './WorkingDirectorySection';
 
 interface WorkspaceControlsProps {
   agentId: string;
@@ -105,4 +105,4 @@ const WorkspaceControls = memo<WorkspaceControlsProps>(
 
 WorkspaceControls.displayName = 'WorkspaceControls';
 
-export default WorkspaceControls;
+export { WorkspaceControls };

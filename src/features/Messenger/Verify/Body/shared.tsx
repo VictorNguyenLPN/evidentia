@@ -6,7 +6,7 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ProductLogo } from '@/components/Branding';
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { marketplaceAppPath } from '@/features/Marketplace/paths';
 import { messengerService } from '@/services/messenger';
 import { messengerActions, messengerSelectors, useMessengerStore } from '@/store/messenger';
@@ -15,7 +15,7 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { densityVars } from '@/styles/densityVars';
 
-import AgentSelect from '../../AgentSelect';
+import { AgentSelect } from '../../AgentSelect';
 import { type MessengerPlatform, PlatformBrandIcon } from '../../constants';
 import { getMessengerErrorMessage } from '../../i18n';
 import {

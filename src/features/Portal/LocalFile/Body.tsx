@@ -15,9 +15,9 @@ import { CodeIcon, ExternalLinkIcon, EyeIcon, RefreshCwIcon } from 'lucide-react
 import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import CodeEditorPane from '@/components/CodeEditorPane';
+import { CodeEditorPane } from '@/components/CodeEditorPane';
 import { applyHtmlPreviewBaseUrl, InlineHtmlPreview, isHtmlFile } from '@/components/HtmlPreview';
-import Loading from '@/components/Loading/CircleLoading';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 import {
   PublishHtmlArtifactLiveBar,
   PublishHtmlArtifactProvider,
@@ -36,13 +36,15 @@ import {
 } from '@/utils/skillMarkdown';
 
 import { getFileExtension } from './Body.helpers';
-import MarkdownImage from './MarkdownImage';
-import PreviewToolbar, { ToolbarActionButton } from './PreviewToolbar';
-import UnsupportedPreview from './UnsupportedPreview';
-import VideoPreview from './VideoPreview';
+import { MarkdownImage } from './MarkdownImage';
+import { PreviewToolbar, ToolbarActionButton } from './PreviewToolbar';
+import { UnsupportedPreview } from './UnsupportedPreview';
+import { VideoPreview } from './VideoPreview';
 
 // Deferred: pulls in react-pdf, only needed once a binary document is opened.
-const DocumentPreview = lazy(() => import('@/features/FileViewer/Renderer/Document'));
+const DocumentPreview = lazy(() =>
+  import('@/features/FileViewer/Renderer/Document').then((m) => ({ default: m.DocumentPreview })),
+);
 
 interface ImagePreviewProps {
   blob: Blob;
@@ -573,4 +575,4 @@ const Body = memo(() => {
 
 Body.displayName = 'LocalFileBody';
 
-export default Body;
+export { Body };

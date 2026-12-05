@@ -93,4 +93,4 @@ const OpeningQuestions = memo<OpeningQuestionsProps>(({ mobile, questions }) => 
   );
 });
 
-export default OpeningQuestions;
+export { OpeningQuestions };

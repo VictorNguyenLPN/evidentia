@@ -2,8 +2,8 @@ import type { Chat } from 'chat';
 import debug from 'debug';
 
 import { getBotFeatureAccessState } from '@/business/server/bot/featureAccess';
+import { redisService } from '@/server/services/redis';
 
-import { createOrGetPairingRequest } from '../dmPairingStore';
 import {
   type BotReplyLocale,
   type DmDecision,
@@ -41,8 +41,6 @@ export interface AccessGateParams {
   bot: Chat<any>;
   client: PlatformClient;
   dmSettings: DmSettings;
-  /** Reads the shared Redis client lazily, at pairing time. */
-  getRedisClient: () => any;
   groupSettings: GroupSettings;
   guestSettings: GuestSettings;
   operatorUserId?: string;
@@ -62,7 +60,6 @@ export const createAccessGate = ({
   bot,
   client,
   dmSettings,
-  getRedisClient,
   groupSettings,
   guestSettings,
   operatorUserId,
@@ -252,7 +249,7 @@ export const createAccessGate = ({
       );
       return;
     }
-    const result = await createOrGetPairingRequest({
+    const result = await redisService.botPairing.createOrGetRequest({
       applicant: {
         applicantUserId: author.userId,
         applicantUserName: author.userName,
@@ -261,7 +258,6 @@ export const createAccessGate = ({
       },
       applicationId,
       platform,
-      redis: getRedisClient(),
     });
     let text: string;
     if (result.status === 'created' || result.status === 'reused') {

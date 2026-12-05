@@ -6,7 +6,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { type FC } from 'react';
 
-import CredIcon from './CredIcon';
+import { CredIcon } from './CredIcon';
 import { CRED_TYPE_ICONS } from './credTypes';
 
 const styles = stylex.create({
@@ -55,4 +55,4 @@ const CredModalTitle: FC<CredModalTitleProps> = ({ cred, title, type }) => (
   </Flexbox>
 );
 
-export default CredModalTitle;
+export { CredModalTitle };

@@ -53,4 +53,4 @@ const GenerationModelNotice = memo<GenerationModelNoticeProps>(({ notice, ns }) 
 
 GenerationModelNotice.displayName = 'GenerationModelNotice';
 
-export default GenerationModelNotice;
+export { GenerationModelNotice };

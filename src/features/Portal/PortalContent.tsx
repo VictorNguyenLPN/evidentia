@@ -11,7 +11,7 @@ import { AcceptanceCheck } from './AcceptanceCheck';
 import { AgentDetail } from './AgentDetail';
 import { Artifacts } from './Artifacts';
 import { Browser } from './Browser';
-import Header from './components/Header';
+import { Header } from './components/Header';
 import { PortalMoreMenuProvider } from './components/PortalMoreMenu/context';
 import { DashboardWidget } from './DashboardWidget';
 import { Document } from './Document';

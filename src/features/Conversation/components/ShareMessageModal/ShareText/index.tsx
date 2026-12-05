@@ -12,7 +12,7 @@ import { topicSelectors } from '@/store/chat/selectors';
 import { exportFile } from '@/utils/client';
 
 import { styles } from '../style';
-import Preview from './Preview';
+import { Preview } from './Preview';
 import { generateMarkdown } from './template';
 
 interface ShareTextProps {
@@ -75,4 +75,4 @@ const ShareText = memo<ShareTextProps>(({ item }) => {
   );
 });
 
-export default ShareText;
+export { ShareText };

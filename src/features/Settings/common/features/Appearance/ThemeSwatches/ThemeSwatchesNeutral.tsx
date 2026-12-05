@@ -50,4 +50,4 @@ const ThemeSwatchesNeutral = memo<IProps>(({ value, onChange }) => {
   );
 });
 
-export default ThemeSwatchesNeutral;
+export { ThemeSwatchesNeutral };

@@ -2,9 +2,9 @@ import type { ChatTopicStatus } from '@lobechat/types';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 
-import Actions from './Actions';
+import { Actions } from './Actions';
 import { useDropdownMenu } from './useDropdownMenu';
 
 interface TopicItemProps {
@@ -49,4 +49,4 @@ const TopicItem = memo<TopicItemProps>(
   },
 );
 
-export default TopicItem;
+export { TopicItem };

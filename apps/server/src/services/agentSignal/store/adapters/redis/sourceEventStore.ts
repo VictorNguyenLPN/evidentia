@@ -1,6 +1,8 @@
+import { redisService } from '@/server/services/redis';
+
 import { AGENT_SIGNAL_KEYS } from '../../../constants';
 import type { AgentSignalSourceEventStore } from '../../types';
-import { getRedisClient, readHash, trySetNx, writeHash } from './shared';
+import { readHash, trySetNx, writeHash } from './shared';
 
 /** Accepts one source-event id once within the configured TTL window. */
 export const tryDedupe = async (eventId: string, ttlSeconds: number) => {
@@ -28,10 +30,7 @@ export const acquireScopeLock = async (scopeKey: string, ttlSeconds: number) => 
 
 /** Releases the short-lived source-generation lock for one scope. */
 export const releaseScopeLock = async (scopeKey: string) => {
-  const redis = getRedisClient();
-  if (!redis) return;
-
-  await redis.del(AGENT_SIGNAL_KEYS.lock(scopeKey));
+  await redisService.agentSignalStore.deleteKey(AGENT_SIGNAL_KEYS.lock(scopeKey));
 };
 
 /** Redis-backed source-event store used by generation. */

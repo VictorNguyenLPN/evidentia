@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import type { SheetModel } from './model';
-import SheetGrid from './SheetGrid';
+import { SheetGrid } from './SheetGrid';
 
 describe('SheetGrid', () => {
   it('keeps frozen columns sticky with resolved inline offsets', () => {

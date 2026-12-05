@@ -1,6 +1,6 @@
 'use client';
 
-import SettingsSectionSkeleton from '../Section';
+import { SettingsSectionSkeleton } from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
@@ -52,4 +52,4 @@ const Body = () => {
 
 const ProxySkeleton: SettingsTabSkeleton = { Body };
 
-export default ProxySkeleton;
+export { ProxySkeleton };

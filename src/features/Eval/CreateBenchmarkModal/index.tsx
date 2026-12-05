@@ -5,8 +5,8 @@ import { t } from 'i18next';
 
 import { createFormModal } from '@/utils/createFormModal';
 
-import CreateBenchmarkContent from './Content';
-import CreateBenchmarkFooter from './Footer';
+import { CreateBenchmarkContent } from './Content';
+import { CreateBenchmarkFooter } from './Footer';
 
 export const createCreateBenchmarkModal = (): ModalInstance =>
   createFormModal({

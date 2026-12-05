@@ -100,4 +100,4 @@ const HoverExpandBar = memo<HoverExpandBarProps>(({ bottomOffset = 0, visible, o
 
 HoverExpandBar.displayName = 'FloatingChatPanelHoverExpandBar';
 
-export default HoverExpandBar;
+export { HoverExpandBar };

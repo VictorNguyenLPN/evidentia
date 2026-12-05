@@ -2,21 +2,28 @@ import { type ChatMessageError } from '@lobechat/types';
 import { Skeleton } from '@lobehub/ui';
 import { type ReactNode } from 'react';
 
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 
-import Container from './Container';
+import { Container } from './Container';
 
 const loading = () => <Skeleton style={{ width: 400 }} />;
 
-const OllamaSetupGuide = dynamic(() => import('@/features/OllamaSetupGuide'), {
-  loading,
-  ssr: false,
-});
+const OllamaSetupGuide = dynamic(
+  () => import('@/features/OllamaSetupGuide').then((m) => ({ default: m.SetupGuide })),
+  {
+    loading,
+    ssr: false,
+  },
+);
 
-const InvalidModel = dynamic(() => import('@/features/OllamaModelDownloader'), {
-  loading,
-  ssr: false,
-});
+const InvalidModel = dynamic(
+  () =>
+    import('@/features/OllamaModelDownloader').then((m) => ({ default: m.OllamaModelDownloader })),
+  {
+    loading,
+    ssr: false,
+  },
+);
 
 interface OllamaError {
   code: string | null;
@@ -69,4 +76,4 @@ const CheckError = ({
   return defaultError;
 };
 
-export default CheckError;
+export { CheckError };

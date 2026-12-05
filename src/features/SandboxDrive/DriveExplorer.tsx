@@ -30,7 +30,7 @@ import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { describeError } from '@/features/EnvironmentManager/errorMessage';
 import {
   DriveBreadcrumb,
@@ -466,4 +466,4 @@ const DriveExplorer = memo<DriveExplorerProps>(({ drive, isWorkspace, toolbarExt
 
 DriveExplorer.displayName = 'DriveExplorer';
 
-export default DriveExplorer;
+export { DriveExplorer };

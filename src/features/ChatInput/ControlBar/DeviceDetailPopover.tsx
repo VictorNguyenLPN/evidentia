@@ -4,7 +4,7 @@ import type { DeviceListItem } from '@lobechat/types';
 import { Popover } from '@lobehub/ui';
 import type { ReactElement } from 'react';
 
-import DeviceHoverPanel from '@/features/DeviceManager/DeviceHoverPanel';
+import { DeviceHoverPanel } from '@/features/DeviceManager/DeviceHoverPanel';
 
 /** Long enough that sweeping the pointer down the list doesn't flash a panel per row. */
 const DETAIL_OPEN_DELAY_MS = 300;
@@ -39,4 +39,4 @@ const DeviceDetailPopover = ({ children, device }: DeviceDetailPopoverProps) => 
   </Popover>
 );
 
-export default DeviceDetailPopover;
+export { DeviceDetailPopover };

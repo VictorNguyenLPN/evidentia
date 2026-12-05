@@ -1,7 +1,6 @@
 ---
 name: db-migrations
 description: 'Use for Drizzle migration rollout, online indexes, backfills, idempotent SQL and migration regeneration or rebase conflicts.'
-user-invocable: false
 ---
 
 # Database Migrations Guide

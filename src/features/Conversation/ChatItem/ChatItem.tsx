@@ -9,14 +9,14 @@ import { memo } from 'react';
 import { useDensity } from '@/styles/density';
 import { sx } from '@/styles/sx';
 
-import FollowUpChips from '../FollowUp/FollowUpChips';
+import { FollowUpChips } from '../FollowUp/FollowUpChips';
 import { selectionStyles } from '../MessageForward/selectionStyles';
 import { contextSelectors, useConversationStore } from '../store';
-import Actions from './components/Actions';
-import Avatar from './components/Avatar';
-import ErrorContent from './components/ErrorContent';
-import MessageContent from './components/MessageContent';
-import Title from './components/Title';
+import { Actions } from './components/Actions';
+import { Avatar } from './components/Avatar';
+import { ErrorContent } from './components/ErrorContent';
+import { MessageContent } from './components/MessageContent';
+import { Title } from './components/Title';
 import { chatItemMarker } from './markers.stylex';
 import { shouldInlineTimeInActions } from './timePlacement';
 import type { ChatItemProps } from './types';
@@ -247,4 +247,4 @@ const ChatItem = memo<ChatItemProps>(
   },
 );
 
-export default ChatItem;
+export { ChatItem };

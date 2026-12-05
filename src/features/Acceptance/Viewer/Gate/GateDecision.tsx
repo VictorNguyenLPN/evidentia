@@ -197,4 +197,4 @@ const GateDecision = ({ dossier, inModal, onDecided }: GateDecisionProps) => {
   );
 };
 
-export default GateDecision;
+export { GateDecision };

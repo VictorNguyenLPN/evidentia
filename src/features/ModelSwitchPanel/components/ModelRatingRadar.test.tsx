@@ -5,7 +5,7 @@ import { render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { RadarDimensionDatum } from './ModelRatingRadar';
-import ModelRatingRadar, { RATING_DIMENSION_ORDER } from './ModelRatingRadar';
+import { ModelRatingRadar, RATING_DIMENSION_ORDER } from './ModelRatingRadar';
 
 const { radarChartProps } = vi.hoisted(() => ({ radarChartProps: vi.fn() }));
 

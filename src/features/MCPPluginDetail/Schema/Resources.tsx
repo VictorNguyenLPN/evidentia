@@ -2,7 +2,7 @@ import { Block, cssVar, Highlighter, Tag } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineTable from '@/components/InlineTable';
+import { InlineTable } from '@/components/InlineTable';
 
 import { useDetailContext } from '../DetailProvider';
 import { SchemaEmpty } from './SchemaList';
@@ -59,4 +59,4 @@ const Resources = memo<{ mode?: ModeType }>(({ mode }) => {
   );
 });
 
-export default Resources;
+export { Resources };

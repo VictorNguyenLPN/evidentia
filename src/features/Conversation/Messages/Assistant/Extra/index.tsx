@@ -9,9 +9,9 @@ import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 
 import { messageStateSelectors, useConversationStore } from '../../../store';
-import ExtraContainer from '../../components/Extras/ExtraContainer';
-import Translate from '../../components/Extras/Translate';
-import Usage from '../../components/Extras/Usage';
+import { ExtraContainer } from '../../components/Extras/ExtraContainer';
+import { Translate } from '../../components/Extras/Translate';
+import { Usage } from '../../components/Extras/Usage';
 
 interface AssistantMessageExtraProps {
   content: string;

@@ -20,18 +20,18 @@ import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
-import InstallationIcon from '@/components/MCPDepsIcon';
-import OfficialIcon from '@/components/OfficialIcon';
-import PublishedTime from '@/components/PublishedTime';
-import Scores from '@/features/MCP/Scores';
+import { InstallationIcon } from '@/components/MCPDepsIcon';
+import { OfficialIcon } from '@/components/OfficialIcon';
+import { PublishedTime } from '@/components/PublishedTime';
+import { Scores } from '@/features/MCP/Scores';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { discoverService } from '@/services/discover';
 import { densityTokens } from '@/styles/density.stylex';
 import { type DiscoverMcpItem } from '@/types/discover';
 
-import ConnectionTypeTag from './ConnectionTypeTag';
-import MetaInfo from './MetaInfo';
+import { ConnectionTypeTag } from './ConnectionTypeTag';
+import { MetaInfo } from './MetaInfo';
 
 const styles = stylex.create({
   author: { color: cssVar.colorTextDescription },
@@ -232,4 +232,4 @@ const McpItem = memo<DiscoverMcpItem>(
   },
 );
 
-export default McpItem;
+export { McpItem };

@@ -50,7 +50,7 @@ import { cleanup, render } from '@testing-library/react';
 import { createElement } from 'react';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 
-import ToolInspector from '@/features/Conversation/Messages/AssistantGroup/Tool/Inspector';
+import { Inspectors as ToolInspector } from '@/features/Conversation/Messages/AssistantGroup/Tool/Inspector';
 
 describe('builtin tool registry', () => {
   afterEach(cleanup);

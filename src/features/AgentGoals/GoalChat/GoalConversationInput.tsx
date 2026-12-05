@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useRef } from 'react';
 
-import HeterogeneousChatInput from '@/features/AgentChat/Conversation/HeterogeneousChatInput';
+import { HeterogeneousChatInput } from '@/features/AgentChat/Conversation/HeterogeneousChatInput';
 import { type ActionKeys } from '@/features/ChatInput';
 import { ChatInput, conversationSelectors, useConversationStore } from '@/features/Conversation';
 import { useAgentStore } from '@/store/agent';
@@ -90,4 +90,4 @@ const GoalConversationInput = memo<GoalConversationInputProps>(
 
 GoalConversationInput.displayName = 'GoalConversationInput';
 
-export default GoalConversationInput;
+export { GoalConversationInput };

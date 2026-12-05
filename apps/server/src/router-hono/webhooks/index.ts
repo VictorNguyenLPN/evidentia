@@ -66,4 +66,4 @@ if (!disableExcludedWebhooks) {
   app.get('/linear/oauth/callback', linearCallback);
 }
 
-export default app;
+export { app };

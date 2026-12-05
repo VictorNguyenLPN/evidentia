@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 
-import ProxyForm from './features/ProxyForm';
+import { ProxyForm } from './features/ProxyForm';
 
 const Page = ({ showSettingHeader = true }: { showSettingHeader?: boolean }) => {
   const { t } = useTranslation('setting');
@@ -14,4 +14,4 @@ const Page = ({ showSettingHeader = true }: { showSettingHeader?: boolean }) => 
   );
 };
 
-export default Page;
+export { Page };

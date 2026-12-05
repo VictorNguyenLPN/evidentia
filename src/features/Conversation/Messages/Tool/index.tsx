@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { usePermission } from '@/hooks/usePermission';
 
 import { dataSelectors, useConversationStore } from '../../store';
-import Tool from './Tool';
+import { Tool } from './Tool';
 
 interface ToolMessageProps {
   disableEditing?: boolean;
@@ -57,4 +57,4 @@ const ToolMessage = memo<ToolMessageProps>(({ disableEditing, id, index }) => {
   );
 }, isEqual);
 
-export default ToolMessage;
+export { ToolMessage };

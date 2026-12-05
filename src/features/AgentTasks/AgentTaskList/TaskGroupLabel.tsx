@@ -2,18 +2,18 @@ import { cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
 import { CalendarClock, FolderXIcon, HeartPulse, TagIcon, UserRound } from 'lucide-react';
 import { memo } from 'react';
 
-import TaskLabelDot from '@/features/TaskLabels/TaskLabelDot';
+import { TaskLabelDot } from '@/features/TaskLabels/TaskLabelDot';
 import { useDensityTokens } from '@/styles/density';
 
-import AssigneeAvatar from '../features/AssigneeAvatar';
-import AssigneeUserAvatar from '../features/AssigneeUserAvatar';
-import PriorityHighIcon from '../features/icons/PriorityHighIcon';
-import PriorityLowIcon from '../features/icons/PriorityLowIcon';
-import PriorityMediumIcon from '../features/icons/PriorityMediumIcon';
-import PriorityNoneIcon from '../features/icons/PriorityNoneIcon';
-import PriorityUrgentIcon from '../features/icons/PriorityUrgentIcon';
-import TaskProjectChip from '../features/TaskProjectChip';
-import TaskStatusIcon from '../features/TaskStatusIcon';
+import { AssigneeAvatar } from '../features/AssigneeAvatar';
+import { AssigneeUserAvatar } from '../features/AssigneeUserAvatar';
+import { Icon as PriorityHighIcon } from '../features/icons/PriorityHighIcon';
+import { Icon as PriorityLowIcon } from '../features/icons/PriorityLowIcon';
+import { Icon as PriorityMediumIcon } from '../features/icons/PriorityMediumIcon';
+import { Icon as PriorityNoneIcon } from '../features/icons/PriorityNoneIcon';
+import { Icon as PriorityUrgentIcon } from '../features/icons/PriorityUrgentIcon';
+import { TaskProjectChip } from '../features/TaskProjectChip';
+import { TaskStatusIcon } from '../features/TaskStatusIcon';
 import { useAgentDisplayMeta } from '../shared/useAgentDisplayMeta';
 import { useUserDisplayMeta } from '../shared/useUserDisplayMeta';
 import type { TaskGroupMeta } from './listViewOptions';
@@ -141,4 +141,4 @@ const TaskGroupLabel = memo<TaskGroupLabelProps>(({ group, listHeader }) => {
   );
 });
 
-export default TaskGroupLabel;
+export { TaskGroupLabel };

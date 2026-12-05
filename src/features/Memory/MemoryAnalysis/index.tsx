@@ -4,7 +4,7 @@ import { AsyncTaskStatus } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 
-import AnalysisAction from './Action';
+import { AnalysisAction } from './Action';
 import { MemoryAnalysisStatus } from './Status';
 import { useMemoryAnalysisAsyncTask } from './useTask';
 
@@ -43,4 +43,4 @@ const MemoryAnalysis = memo<Props>(({ iconOnly }) => {
 
 MemoryAnalysis.displayName = 'MemoryAnalysis';
 
-export default MemoryAnalysis;
+export { MemoryAnalysis };

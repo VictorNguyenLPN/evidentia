@@ -60,4 +60,4 @@ const BasicRow = ({ actions, done, title }: BasicRowProps) => (
   </Flexbox>
 );
 
-export default BasicRow;
+export { BasicRow };

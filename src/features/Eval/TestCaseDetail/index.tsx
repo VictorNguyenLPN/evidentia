@@ -15,11 +15,11 @@ import { FileText, Pencil } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useEvalStore } from '@/store/eval';
 import { densityVars } from '@/styles/densityVars';
 
-import Transcript from './Transcript';
+import { Transcript } from './Transcript';
 import { useCaseDraft } from './useCaseDraft';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -276,4 +276,4 @@ const TestCaseDetail = memo<TestCaseDetailProps>(({ datasetName, testCase }) => 
 
 TestCaseDetail.displayName = 'TestCaseDetail';
 
-export default TestCaseDetail;
+export { TestCaseDetail };

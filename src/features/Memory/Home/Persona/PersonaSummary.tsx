@@ -42,4 +42,4 @@ const PersonaSummary = memo<PersonaSummaryProps>(({ children }) => {
   return <div className={styles.summary}>{children}</div>;
 });
 
-export default PersonaSummary;
+export { PersonaSummary };

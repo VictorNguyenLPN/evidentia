@@ -1,9 +1,9 @@
 import { Flexbox } from '@lobehub/ui';
 
-import TopicListContent from '@/features/AgentSidebar/Topic/TopicListContent';
-import TopicSearchBar from '@/features/AgentSidebar/Topic/TopicSearchBar';
+import { TopicListContent } from '@/features/AgentSidebar/Topic/TopicListContent';
+import { TopicSearchBar } from '@/features/AgentSidebar/Topic/TopicSearchBar';
 
-import TopicModal from './features/TopicModal';
+import { Topics as TopicModal } from './features/TopicModal';
 
 const Topic = () => {
   return (
@@ -23,4 +23,4 @@ const Topic = () => {
   );
 };
 
-export default Topic;
+export { Topic };

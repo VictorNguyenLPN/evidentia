@@ -72,4 +72,4 @@ const SuccessPage = memo(() => {
 
 SuccessPage.displayName = 'SuccessPage';
 
-export default SuccessPage;
+export { SuccessPage };

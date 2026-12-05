@@ -188,4 +188,4 @@ const ToolTitle = memo<ToolTitleProps>(
   },
 );
 
-export default ToolTitle;
+export { ToolTitle };

@@ -5,7 +5,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import Arguments from './index';
+import { Arguments } from './index';
 
 const accountNames: Record<string, string> = { lnk_work: 'work@acme.com' };
 
@@ -46,7 +46,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 }));
 
 vi.mock('@/components/Descriptions', () => ({
-  default: ({
+  Descriptions: ({
     items,
     wrap,
   }: {

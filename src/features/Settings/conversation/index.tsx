@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
 
 import { ChatAssistForm } from '@/features/ServiceModel';
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 
-import Display from './features/Display';
-import Reply from './features/Reply';
-import Sending from './features/Sending';
-import Themes from './features/Themes';
+import { Display } from './features/Display';
+import { Reply } from './features/Reply';
+import { Sending } from './features/Sending';
+import { Themes } from './features/Themes';
 
 interface PageProps {
   showSettingHeader?: boolean;
@@ -31,4 +31,4 @@ const Page = ({ showSettingHeader = true }: PageProps) => {
   );
 };
 
-export default Page;
+export { Page };

@@ -1,6 +1,6 @@
 'use client';
 
-import SubscriptionAccounts from '@/features/SubscriptionAccounts';
+import { SubscriptionAccounts } from '@/features/SubscriptionAccounts';
 import { WorkspaceAdminOnly } from '@/features/WorkspaceSetting';
 
 const WorkspaceSubscriptionAccountsSetting = () => (

@@ -192,4 +192,4 @@ const DeviceHealth = ({ deviceId, scope }: { deviceId: string; scope: DeviceScop
   );
 };
 
-export default DeviceHealth;
+export { DeviceHealth };

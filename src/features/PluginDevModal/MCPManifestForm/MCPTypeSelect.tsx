@@ -168,4 +168,4 @@ const MCPTypeSelect = ({ value, onChange }: MCPTypeSelectProps) => {
   );
 };
 
-export default MCPTypeSelect;
+export { MCPTypeSelect };

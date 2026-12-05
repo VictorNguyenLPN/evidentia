@@ -49,4 +49,4 @@ const DocumentCommentHighlightStyle = createGlobalStyle`
   }
 `;
 
-export default DocumentCommentHighlightStyle;
+export { DocumentCommentHighlightStyle };

@@ -8,7 +8,7 @@ import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import GenerationShareContent, { type GenerationShareContentProps } from './GenerationShareContent';
+import { GenerationShareContent, type GenerationShareContentProps } from './GenerationShareContent';
 
 export type { GenerationShareType } from './GenerationShareContent';
 

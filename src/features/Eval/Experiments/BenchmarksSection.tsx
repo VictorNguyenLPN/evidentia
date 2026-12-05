@@ -6,10 +6,10 @@ import { ChevronRight, Database } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { densityVars } from '@/styles/densityVars';
 
-import DatasetRow from './DatasetRow';
+import { DatasetRow } from './DatasetRow';
 import type { useExperimentActions } from './useExperimentActions';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -88,4 +88,4 @@ const BenchmarksSection = memo<BenchmarksSectionProps>(({ actions, experiment })
   );
 });
 
-export default BenchmarksSection;
+export { BenchmarksSection };

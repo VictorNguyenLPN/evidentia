@@ -9,4 +9,4 @@ const app = new Hono();
 app.post('/tick', qstashAuth(), tick);
 app.post('/run-widget', qstashAuth(), runWidget);
 
-export default app;
+export { app };

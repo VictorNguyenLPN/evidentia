@@ -12,11 +12,11 @@ import { useAutoScroll } from '@/hooks/useAutoScroll';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
-import ContentBlock from '../../AssistantGroup/components/ContentBlock';
-import ContentBlocksScroll from '../../AssistantGroup/components/ContentBlocksScroll';
+import { ContentBlock } from '../../AssistantGroup/components/ContentBlock';
+import { ContentBlocksScroll } from '../../AssistantGroup/components/ContentBlocksScroll';
 import { resolveAssistantGroupFromMessages } from '../../AssistantGroup/utils/resolveAssistantGroupFromMessages';
-import Usage from '../../components/Extras/Usage';
-import AnimatedNumber from '../../components/Extras/Usage/UsageDetail/AnimatedNumber';
+import { Usage } from '../../components/Extras/Usage';
+import { AnimatedNumber } from '../../components/Extras/Usage/UsageDetail/AnimatedNumber';
 import { accumulateUsage, formatDuration, formatElapsedTime } from './utils';
 
 const styles = stylex.create({ instructionContent: { overflow: 'auto', maxHeight: '300px' } });
@@ -30,12 +30,13 @@ const InstructionAccordion = memo<{ childrenCount: number; instruction: string }
 
     // Auto-collapse instruction when children count exceeds threshold
     const [expandedKeys, setExpandedKeys] = useState<string[]>(['instruction']);
+    const shouldAutoCollapse = childrenCount > 1;
 
     useEffect(() => {
-      if (childrenCount > 1) {
+      if (shouldAutoCollapse) {
         setExpandedKeys([]);
       }
-    }, [childrenCount > 1]);
+    }, [shouldAutoCollapse]);
 
     return (
       <Accordion
@@ -371,4 +372,4 @@ const TaskMessages = memo<TaskMessagesProps>(
 
 TaskMessages.displayName = 'TaskMessages';
 
-export default TaskMessages;
+export { TaskMessages };

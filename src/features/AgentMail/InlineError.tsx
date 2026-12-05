@@ -55,4 +55,4 @@ const InlineError = memo<InlineErrorProps>(({ summary, detail, onRetry }) => {
 
 InlineError.displayName = 'AgentIdentityInlineError';
 
-export default InlineError;
+export { InlineError };

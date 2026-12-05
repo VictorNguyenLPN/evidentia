@@ -2,7 +2,7 @@
 
 import { useTranslation } from 'react-i18next';
 
-import TopicActions from '@/features/AgentSidebar/Topic/List/Item/Actions';
+import { Actions as TopicActions } from '@/features/AgentSidebar/Topic/List/Item/Actions';
 
 import type { useProjectConversation } from './useProjectConversation';
 
@@ -21,4 +21,4 @@ const ProjectTopicActions = ({ topic }: { topic: ProjectConversationTopic }) => 
   );
 };
 
-export default ProjectTopicActions;
+export { ProjectTopicActions };

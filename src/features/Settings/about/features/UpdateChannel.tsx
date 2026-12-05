@@ -61,4 +61,4 @@ const UpdateChannel = memo<{ mobile?: boolean }>(({ mobile }) => {
 
 UpdateChannel.displayName = 'UpdateChannel';
 
-export default UpdateChannel;
+export { UpdateChannel };

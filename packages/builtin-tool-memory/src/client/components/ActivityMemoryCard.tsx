@@ -1,11 +1,10 @@
 'use client';
 
-import { Flexbox } from '@lobehub/ui';
-import { Spin, Tag, Text } from '@lobehub/ui';
+import { Flexbox, Spin, Tag, Text } from '@lobehub/ui';
 import { memo } from 'react';
 
-import BubblesLoading from '@/components/BubblesLoading';
-import StreamingMarkdown from '@/components/StreamingMarkdown';
+import { BubblesLoading } from '@/components/BubblesLoading';
+import { StreamingMarkdown } from '@/components/StreamingMarkdown';
 
 import type { AddActivityMemoryParams } from '../../types';
 import { getActivityMemoryViewModel } from './activityMemoryViewModel';

@@ -47,4 +47,4 @@ const Analytics = memo(() => {
   );
 });
 
-export default Analytics;
+export { Analytics };

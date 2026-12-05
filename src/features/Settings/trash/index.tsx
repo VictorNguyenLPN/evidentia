@@ -4,9 +4,9 @@ import { TRASH_RETENTION_DAYS } from '@lobechat/const';
 import { Flexbox, Text } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 
-import TrashList from './features/TrashList';
+import { TrashList } from './features/TrashList';
 
 interface PageProps {
   /** Workspace bin: a public side shared by every member and a private side of one's own. */
@@ -32,4 +32,4 @@ const Page = ({ isWorkspace, showSettingHeader = true }: PageProps) => {
 
 Page.displayName = 'TrashSettings';
 
-export default Page;
+export { Page };

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
 import { useBackButtonProps } from '@/features/NavPanel/backOrigin';
-import SideBarHeaderLayout from '@/features/NavPanel/SideBarHeaderLayout';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { isMacDesktop } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
@@ -19,8 +19,8 @@ import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfi
 import { useHeaderActionSize } from '@/styles/density';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import Agent from './Agent';
-import Nav from './Nav';
+import { Agent } from './Agent';
+import { Nav } from './Nav';
 
 const HeaderInfo = (_props: PropsWithChildren) => {
   const back = useBackButtonProps();
@@ -78,4 +78,4 @@ const HeaderInfo = (_props: PropsWithChildren) => {
   );
 };
 
-export default HeaderInfo;
+export { HeaderInfo };

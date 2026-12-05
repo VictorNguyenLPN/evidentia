@@ -8,7 +8,7 @@ import { Pencil } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TaskPriorityTag from '@/features/AgentTasks/features/TaskPriorityTag';
+import { TaskPriorityTag } from '@/features/AgentTasks/features/TaskPriorityTag';
 
 import { resolveTaskOpenTarget } from '../../../taskRef';
 import type { EditTaskParams, EditTaskState } from '../../../types';

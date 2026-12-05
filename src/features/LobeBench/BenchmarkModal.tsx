@@ -14,10 +14,11 @@ import { t as translate } from 'i18next';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
-import BenchmarkStandardFields, {
+import {
   type BenchmarkStandard,
+  BenchmarkStandardFields,
   isCompleteStandard,
 } from '@/features/LobeBench/BenchmarkStandardFields';
 import { moveDatasets } from '@/features/LobeBench/datasetCases';

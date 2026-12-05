@@ -1,16 +1,18 @@
 import { ScrollArea } from '@lobehub/ui';
 import { type FC, lazy, Suspense } from 'react';
 
-import HomePageTracker from '@/components/Analytics/HomePageTracker';
-import HomeContent from '@/features/Home';
+import { HomePageTracker } from '@/components/Analytics/HomePageTracker';
+import { Home as HomeContent } from '@/features/Home';
 import { useHomeMinimalLayout } from '@/features/Home/CustomizeModal/useHomeCustomization';
-import HomeNavHeader from '@/features/Home/HomeNavHeader';
-import HomeViewTabs from '@/features/Home/HomeViewTabs';
+import { HomeNavHeader } from '@/features/Home/HomeNavHeader';
+import { HomeViewTabs } from '@/features/Home/HomeViewTabs';
 import { useHomeView } from '@/features/Home/useHomeView';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useDensityTokens } from '@/styles/density';
 
-const HomeTeamBoard = lazy(() => import('@/features/HomeTeamBoard'));
+const HomeTeamBoard = lazy(() =>
+  import('@/features/HomeTeamBoard').then((m) => ({ default: m.HomeTeamBoard })),
+);
 
 const Home: FC = () => {
   // Auto margins are what center a flex item inside the scroll lane, and they

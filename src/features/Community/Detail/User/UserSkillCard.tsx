@@ -9,9 +9,9 @@ import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
-import PublishedTime from '@/components/PublishedTime';
+import { PublishedTime } from '@/components/PublishedTime';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { discoverService } from '@/services/discover';
 import { densityTokens } from '@/styles/density.stylex';
 import { type DiscoverSkillItem } from '@/types/discover';
@@ -47,10 +47,8 @@ const UserSkillCard = memo<UserSkillCardProps>(
     identifier,
     category,
     updatedAt,
-    installCount,
     github,
     ratingAvg,
-    commentCount,
     resourcesCount = 0,
   }) => {
     const { t } = useTranslation('discover');
@@ -208,4 +206,4 @@ const UserSkillCard = memo<UserSkillCardProps>(
   },
 );
 
-export default UserSkillCard;
+export { UserSkillCard };

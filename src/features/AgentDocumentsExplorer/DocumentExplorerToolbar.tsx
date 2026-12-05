@@ -176,4 +176,4 @@ const DocumentExplorerToolbar = memo<Props>(
 
 DocumentExplorerToolbar.displayName = 'DocumentExplorerToolbar';
 
-export default DocumentExplorerToolbar;
+export { DocumentExplorerToolbar };

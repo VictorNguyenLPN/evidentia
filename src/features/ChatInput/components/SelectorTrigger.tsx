@@ -133,4 +133,4 @@ const SelectorTrigger = memo<TriggerProps>(
 
 SelectorTrigger.displayName = 'SelectorTrigger';
 
-export default SelectorTrigger;
+export { SelectorTrigger };

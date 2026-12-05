@@ -4,11 +4,11 @@ import { Block, Flexbox, Segmented, Text } from '@lobehub/ui';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
-import AgentProfileTabs, { AGENT_PROFILE_TABS_CENTER_STYLE } from '@/features/AgentProfileTabs';
-import NavHeader from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { AsyncError } from '@/components/AsyncError';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
+import { AGENT_PROFILE_TABS_CENTER_STYLE, AgentProfileTabs } from '@/features/AgentProfileTabs';
+import { NavHeader } from '@/features/NavHeader';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useAgentStore } from '@/store/agent';
 import { type AgentUsageGranularity } from '@/types/usage/usageRecord';
 import { StyleSheet } from '@/utils/style';
@@ -20,9 +20,9 @@ import {
   type TimeRange,
   useAgentUsageStats,
 } from './hooks';
-import ModelBreakdown from './ModelBreakdown';
-import StatCards from './StatCards';
-import UsageTrendChart from './UsageTrendChart';
+import { ModelBreakdown } from './ModelBreakdown';
+import { StatCards } from './StatCards';
+import { UsageTrendChart } from './UsageTrendChart';
 
 const styles = StyleSheet.create({
   body: {
@@ -156,4 +156,4 @@ const AgentUsage = memo(() => {
   );
 });
 
-export default AgentUsage;
+export { AgentUsage };

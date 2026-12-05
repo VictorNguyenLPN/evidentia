@@ -3,8 +3,8 @@
 import { ErrorBoundary } from '@lobehub/ui';
 import { type ComponentType, memo, type ReactNode, useCallback } from 'react';
 
-import AlertFallback from './AlertFallback';
-import SilentFallback from './SilentFallback';
+import { AlertFallback } from './AlertFallback';
+import { SilentFallback } from './SilentFallback';
 
 export type ErrorBoundaryVariant = 'alert' | 'silent';
 
@@ -70,4 +70,3 @@ export function withErrorBoundary<P extends object>(
 }
 
 export { AlertFallback, SafeBoundary, SilentFallback };
-export default SafeBoundary;

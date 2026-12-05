@@ -1,3 +1,4 @@
+import type { IEditor } from '@lobehub/editor';
 import { Button, createModal, ModalFooter, Text, useModalContext } from '@lobehub/ui';
 import { lazy, memo, type ReactNode, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +8,9 @@ import { useEditorBridgeReady } from './useEditorBridgeReady';
 
 // The editor package is heavy and this module is imported statically by hot
 // paths (every chat message row), so the half that pulls it in stays lazy.
-const EditorModalContent = lazy(() => import('./EditorModalContent'));
+const EditorModalContent = lazy(() =>
+  import('./EditorModalContent').then((m) => ({ default: m.EditorModalContent })),
+);
 
 interface EditorModalFooterProps {
   editorBridge: EditorBridge;
@@ -78,11 +81,19 @@ export const openEditorModal = ({
   value,
 }: OpenEditorModalOptions) => {
   const editorBridge: EditorBridge = {};
+  const handleEditorReady = (editor: IEditor) => {
+    editorBridge.current = editor;
+    editorBridge.notifyReady?.();
+  };
 
   return createModal({
     content: (
       <Suspense fallback={<div style={{ minHeight: '50vh' }} />}>
-        <EditorModalContent editorBridge={editorBridge} editorData={editorData} value={value} />
+        <EditorModalContent
+          editorData={editorData}
+          value={value}
+          onEditorReady={handleEditorReady}
+        />
       </Suspense>
     ),
     footer: (

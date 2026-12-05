@@ -4,11 +4,11 @@ import { Flexbox } from '@lobehub/ui';
 import { useEffect } from 'react';
 import urlJoin from 'url-join';
 
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
-import AgentProfileTabs, { AGENT_PROFILE_TABS_CENTER_STYLE } from '@/features/AgentProfileTabs';
-import AutomationList from '@/features/Automations/AutomationList';
-import NavHeader from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
+import { AGENT_PROFILE_TABS_CENTER_STYLE, AgentProfileTabs } from '@/features/AgentProfileTabs';
+import { AutomationList } from '@/features/Automations/AutomationList';
+import { NavHeader } from '@/features/NavHeader';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
@@ -53,4 +53,4 @@ const AgentAutomations = ({ agentId }: { agentId: string }) => {
   );
 };
 
-export default AgentAutomations;
+export { AgentAutomations };

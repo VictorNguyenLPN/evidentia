@@ -19,4 +19,4 @@ const NProgress = () => {
   );
 };
 
-export default NProgress;
+export { NProgress };

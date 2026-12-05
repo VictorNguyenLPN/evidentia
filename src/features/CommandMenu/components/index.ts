@@ -1,4 +1,4 @@
-export { default as CommandFooter } from './CommandFooter';
-export { default as CommandInput } from './CommandInput';
-export { default as CommandItem } from './CommandItem';
-export { default as HighlightedText } from './HighlightedText';
+export { CommandFooter } from './CommandFooter';
+export { CommandInput } from './CommandInput';
+export { CommandItem } from './CommandItem';
+export { HighlightedText } from './HighlightedText';

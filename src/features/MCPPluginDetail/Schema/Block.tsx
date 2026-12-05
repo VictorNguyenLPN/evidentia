@@ -51,4 +51,4 @@ const Block = memo<BlockProps>(({ title, count, desc, children, mode, setMode, i
   );
 });
 
-export default Block;
+export { Block };

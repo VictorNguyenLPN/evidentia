@@ -19,7 +19,7 @@ import type { MouseEvent } from 'react';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { ProductLogo } from '@/components/Branding';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useAppOrigin } from '@/hooks/useAppOrigin';
@@ -245,4 +245,4 @@ const NotificationItem = memo<NotificationItemProps>(
 
 NotificationItem.displayName = 'NotificationItem';
 
-export default NotificationItem;
+export { NotificationItem };

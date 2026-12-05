@@ -9,7 +9,7 @@ import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ContentLoading from '@/components/Loading/ContentLoading';
+import { ContentLoading } from '@/components/Loading/ContentLoading';
 import {
   agentDocumentActions,
   agentDocumentSelectors,
@@ -109,4 +109,4 @@ const AgentDocumentReader = memo<AgentDocumentReaderProps>(({ agentId, documentI
 
 AgentDocumentReader.displayName = 'AgentDocumentReader';
 
-export default AgentDocumentReader;
+export { AgentDocumentReader };

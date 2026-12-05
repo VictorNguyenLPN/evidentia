@@ -1,7 +1,7 @@
 'use client';
 
 import { Block, createStaticStyles, Flexbox, Tag, Text, useTheme } from '@lobehub/ui';
-import { memo } from 'react';
+import { createElement, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
@@ -183,7 +183,7 @@ const PlatformCard = memo<PlatformCardProps>(({ onSelect, platform, status }) =>
       onClick={() => onSelect(platform.id)}
     >
       <Flexbox horizontal align={'center'} className={styles.titleRow} gap={8}>
-        {ColorIcon && <ColorIcon size={24} />}
+        {ColorIcon && createElement(ColorIcon, { size: 24 })}
         <Text ellipsis style={{ flex: 1, minWidth: 0 }} weight={600}>
           {platform.name}
         </Text>
@@ -218,4 +218,4 @@ const PlatformCard = memo<PlatformCardProps>(({ onSelect, platform, status }) =>
 
 PlatformCard.displayName = 'PlatformCard';
 
-export default PlatformCard;
+export { PlatformCard };

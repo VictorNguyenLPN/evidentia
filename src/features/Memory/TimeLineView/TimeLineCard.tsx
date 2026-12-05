@@ -2,9 +2,9 @@ import { Block, createStaticStyles, cssVar, cx, Flexbox, Tag, Text } from '@lobe
 import { type ReactNode } from 'react';
 import { memo } from 'react';
 
-import CateTag from '../CateTag';
-import HashTags from '../HashTags';
-import Time from '../Time';
+import { CateTag } from '../CateTag';
+import { HashTags } from '../HashTags';
+import { Time } from '../Time';
 
 const ACTION_CLASSNAME = 'memory-actions';
 
@@ -100,4 +100,4 @@ const TimeLineCard = memo<TimeLineCardProps>(
   },
 );
 
-export default TimeLineCard;
+export { TimeLineCard };

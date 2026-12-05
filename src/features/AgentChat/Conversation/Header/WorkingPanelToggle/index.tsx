@@ -68,4 +68,4 @@ const WorkingPanelToggle = memo(() => {
   );
 });
 
-export default WorkingPanelToggle;
+export { WorkingPanelToggle };

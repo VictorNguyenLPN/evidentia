@@ -3,10 +3,10 @@
 import { useTranslation } from 'react-i18next';
 
 import { ServiceModelForm } from '@/features/ServiceModel';
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 
-import Image from '../image/features/Image';
+import { ImageSettings as Image } from '../image/features/Image';
 
 interface PageProps {
   scope?: 'personal' | 'workspace';
@@ -25,4 +25,4 @@ const Page = ({ scope, showSettingHeader = true }: PageProps) => {
   );
 };
 
-export default Page;
+export { Page };

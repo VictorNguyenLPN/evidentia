@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLocalFileScopeKey, createLocalFileTabId } from '@/store/chat/slices/portal/utils';
 import { topicMapKey } from '@/store/chat/utils/topicMapKey';
 
-import Body from './Body';
+import { Body } from './Body';
 
 vi.mock('@lobechat/const', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
@@ -63,7 +63,7 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@/components/CodeEditorPane', () => ({
-  default: () => <textarea data-testid="code-editor" />,
+  CodeEditorPane: () => <textarea data-testid="code-editor" />,
 }));
 
 const mockIsHtmlFile = vi.hoisted(() => vi.fn(() => false));
@@ -76,7 +76,7 @@ vi.mock('@/components/HtmlPreview', () => ({
 }));
 
 vi.mock('@/components/Loading/CircleLoading', () => ({
-  default: () => <div data-testid="loading" />,
+  CircleLoading: () => <div data-testid="loading" />,
 }));
 
 const mockUseClientDataSWR = vi.hoisted(() => vi.fn());
@@ -122,7 +122,7 @@ vi.mock('@/utils/skillMarkdown', () => ({
 }));
 
 vi.mock('./MarkdownImage', () => ({
-  default: () => null,
+  MarkdownImage: () => null,
 }));
 
 vi.mock('./PublishHtmlArtifactButton', () => ({

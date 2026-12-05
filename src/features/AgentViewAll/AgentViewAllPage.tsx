@@ -37,8 +37,8 @@ import { useWorkspaceSidebarItemIds } from '@/features/HomeSidebar/Body/Agent/Li
 import { AgentModalProvider } from '@/features/HomeSidebar/Body/Agent/ModalProvider';
 import { useSidebarItemVisibility } from '@/features/HomeSidebar/Body/Agent/useSidebarItemVisibility';
 import { useCreateMenuItems } from '@/features/HomeSidebar/hooks';
-import NavHeader from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { NavHeader } from '@/features/NavHeader';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useFetchAgentLabels } from '@/hooks/useFetchAgentLabels';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { usePermission } from '@/hooks/usePermission';
@@ -51,14 +51,14 @@ import { useInterfaceDensity } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 import { getWorkspaceMemberNickname } from '@/utils/workspaceMemberName';
 
-import AgentCard, { AgentCardGrid } from './AgentCard';
-import AgentRow, { type AgentRowAuthor } from './AgentRow';
+import { AgentCard, AgentCardGrid } from './AgentCard';
+import { AgentRow, type AgentRowAuthor } from './AgentRow';
 import { flattenAgentBuckets } from './flattenBuckets';
 import { groupItemsByFolder } from './groupByFolder';
-import ListConfig from './ListConfig';
+import { ListConfig } from './ListConfig';
 import { type AgentListViewOptions, normalizeAgentListViewOptions } from './listViewOptions';
-import RecommendedAgentsSection from './RecommendedAgentsSection';
-import SidebarAgentsSection from './SidebarAgentsSection';
+import { RecommendedAgentsSection } from './RecommendedAgentsSection';
+import { SidebarAgentsSection } from './SidebarAgentsSection';
 
 type SegmentValue = 'private' | 'workspace';
 type ViewMode = 'card' | 'list';
@@ -770,4 +770,4 @@ const AgentViewAllPageWithModals = () => (
   </AgentModalProvider>
 );
 
-export default AgentViewAllPageWithModals;
+export { AgentViewAllPageWithModals };

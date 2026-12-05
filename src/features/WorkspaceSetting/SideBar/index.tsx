@@ -2,7 +2,7 @@
 
 import { NavPanelPortal } from '@/features/NavPanel/NavPanelPortal';
 
-import WorkspaceSettingsSideBarContent from './Content';
+import { WorkspaceSettingsSideBarContent } from './Content';
 
 const SideBar = () => {
   return (
@@ -12,4 +12,4 @@ const SideBar = () => {
   );
 };
 
-export default SideBar;
+export { SideBar };

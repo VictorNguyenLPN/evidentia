@@ -121,4 +121,4 @@ const EditingIndicator = memo(() => {
   );
 });
 
-export default EditingIndicator;
+export { EditingIndicator };

@@ -12,7 +12,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import NavItem, { type NavItemProps } from '@/features/NavPanel/components/NavItem';
+import { NavItem, type NavItemProps } from '@/features/NavPanel/components/NavItem';
 import { useSelfLearningSurface } from '@/features/SelfLearning/SurfaceGate/useSelfLearningSurface';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { isModifierClick } from '@/utils/navigation';
@@ -76,4 +76,4 @@ const MemorySubNav = ({ activeSection }: MemorySubNavProps) => {
   );
 };
 
-export default MemorySubNav;
+export { MemorySubNav };

@@ -6,10 +6,10 @@ import { getConversationSendButtonProps } from '@/features/Conversation/ChatInpu
 import { useSingleton } from '@/hooks/useSingleton';
 import { useUserStore } from '@/store/user';
 
-import SendButton from './SendArea/SendButton';
+import { SendButton } from './SendArea/SendButton';
 import { createStore, Provider, useChatInputStore } from './store';
-import StoreUpdater from './StoreUpdater';
-import VoiceMessage from './VoiceMessage';
+import { StoreUpdater } from './StoreUpdater';
+import { VoiceMessage } from './VoiceMessage';
 
 const voiceCapability = vi.hoisted(() => ({ fallback: false }));
 const voiceRecorder = vi.hoisted(() => ({

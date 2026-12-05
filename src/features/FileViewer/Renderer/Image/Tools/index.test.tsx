@@ -10,7 +10,7 @@ import { useComposerDraftBus } from '@/features/Conversation/composerDraftBus';
 
 import { ImageStageContext, type ImageStageValue } from '../context';
 import { clientToImagePoint, type Point } from '../geometry';
-import ImageEditTools from './index';
+import { ImageEditTools } from './index';
 import { EMPTY_MARKUP, type ImageMarkup } from './markup';
 
 const fileStore = vi.hoisted(() => ({

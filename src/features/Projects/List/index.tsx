@@ -35,21 +35,21 @@ import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AgentAvatar from '@/components/AgentAvatar';
-import AsyncError from '@/components/AsyncError';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { AsyncError } from '@/components/AsyncError';
 import { PROJECT_STATUS_VISUALS, resolveProjectStatus } from '@/components/ExecutionStatus';
-import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
+import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
 import { useFavoriteToggle } from '@/features/Favorites';
-import NavHeader from '@/features/NavHeader';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { NavHeader } from '@/features/NavHeader';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { openCreateProjectFromGithubModal } from '@/features/Projects/CreateFromGithub';
 import { openCreateProjectModal } from '@/features/Projects/CreateProjectModal';
-import ProjectDisabled from '@/features/Projects/ProjectDisabled';
+import { ProjectDisabled } from '@/features/Projects/ProjectDisabled';
 import { useCanManageProject } from '@/features/Projects/useCanManageProject';
-import TopicCreatorAvatar from '@/features/TopicCreatorAvatar';
-import UserAvatar from '@/features/User/UserAvatar';
-import WideScreenContainer from '@/features/WideScreenContainer';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { TopicCreatorAvatar } from '@/features/TopicCreatorAvatar';
+import { UserAvatar } from '@/features/User/UserAvatar';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useGlobalStore } from '@/store/global';
 import type { ProjectListSortBy, ProjectListViewMode } from '@/store/global/initialState';
 import { systemStatusSelectors } from '@/store/global/selectors';
@@ -62,7 +62,7 @@ import { projectFavoriteTarget } from '../projectFavorite';
 import { resolveProjectListState } from '../projectListState';
 import { resolveOverviewStatus } from './FolderCard/folderSheet';
 import { FolderGrid, FolderGridSkeleton } from './FolderGrid';
-import SortableProjectRows from './SortableProjectRows';
+import { SortableProjectRows } from './SortableProjectRows';
 import { sortProjects } from './sortProjects';
 import { useProjectMenuItems } from './useProjectMenuItems';
 
@@ -436,4 +436,4 @@ const ProjectListPage = memo(() => {
 
 ProjectListPage.displayName = 'ProjectListPage';
 
-export default ProjectListPage;
+export { ProjectListPage };

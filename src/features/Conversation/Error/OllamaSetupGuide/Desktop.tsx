@@ -5,7 +5,7 @@ import { Trans, useTranslation } from 'react-i18next';
 
 import { useConversationStore } from '@/features/Conversation/store';
 
-import BaseErrorForm from '../BaseErrorForm';
+import { BaseErrorForm } from '../BaseErrorForm';
 
 // TODO: Optimize the Ollama setup flow - in isDesktop mode, end-to-end detection can be done directly
 const OllamaDesktopSetupGuide = memo<{ id?: string }>(({ id }) => {
@@ -41,4 +41,4 @@ const OllamaDesktopSetupGuide = memo<{ id?: string }>(({ id }) => {
   );
 });
 
-export default OllamaDesktopSetupGuide;
+export { OllamaDesktopSetupGuide };

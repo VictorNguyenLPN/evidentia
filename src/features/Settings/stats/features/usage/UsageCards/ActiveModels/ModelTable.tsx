@@ -3,7 +3,7 @@ import { Accordion, Avatar, cssVar, Flexbox, Skeleton, Tag } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineTable from '@/components/InlineTable';
+import { InlineTable } from '@/components/InlineTable';
 import { ModelIcon, ProviderIcon } from '@/components/LobeIcons';
 import { type UsageLog, type UsageRecordItem } from '@/types/usage/usageRecord';
 import { formatPrice } from '@/utils/format';
@@ -198,4 +198,4 @@ const ModelTable = memo<UsageChartProps>(({ data, isLoading, groupBy, resolveUse
   );
 });
 
-export default ModelTable;
+export { ModelTable };

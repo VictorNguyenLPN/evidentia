@@ -34,4 +34,4 @@ const ArtifactIcon = memo<ArtifactProps>(({ type }) => {
   }
 });
 
-export default ArtifactIcon;
+export { ArtifactIcon };

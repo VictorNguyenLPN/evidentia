@@ -28,4 +28,4 @@ const AgentPickerSkeleton = memo(() => (
 
 AgentPickerSkeleton.displayName = 'AgentPickerSkeleton';
 
-export default AgentPickerSkeleton;
+export { AgentPickerSkeleton };

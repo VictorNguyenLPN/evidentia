@@ -5,15 +5,15 @@ import BusinessPanelContent from '@/business/client/features/User/BusinessPanelC
 import UserPanelAccountSection from '@/business/client/features/User/UserPanelAccountSection';
 import UserPanelStatistics from '@/business/client/features/User/UserPanelStatistics';
 import UserPanelWorkspaceSection from '@/business/client/features/User/UserPanelWorkspaceSection';
-import Menu, { type MenuProps } from '@/components/Menu';
+import { Menu, type MenuProps } from '@/components/Menu';
 import { isDesktop } from '@/const/version';
-import UserInfo from '@/features/User/UserInfo';
+import { UserInfo } from '@/features/User/UserInfo';
 import { useSignOut } from '@/hooks/useSignOut';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
 
-import UserLoginOrSignup from '../UserLoginOrSignup';
+import { UserLoginOrSignup } from '../UserLoginOrSignup';
 import { useMenu } from './useMenu';
 
 const PanelContent: FC<{ closePopover: () => void }> = ({ closePopover }) => {
@@ -58,4 +58,4 @@ const PanelContent: FC<{ closePopover: () => void }> = ({ closePopover }) => {
   );
 };
 
-export default PanelContent;
+export { PanelContent };

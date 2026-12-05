@@ -37,10 +37,14 @@ vi.mock('@/envs/redis', () => ({
   getRedisConfig: redisMocks.getRedisConfig,
 }));
 
-vi.mock('@/server/modules/Redis', () => ({
-  initializeRedis: redisMocks.initializeRedis,
-  isRedisEnabled: redisMocks.isRedisEnabled,
-}));
+vi.mock('@/server/modules/Redis', async (importOriginal) => {
+  const original = await importOriginal<Record<string, unknown>>();
+  return {
+    ...original,
+    initializeRedis: redisMocks.initializeRedis,
+    isRedisEnabled: redisMocks.isRedisEnabled,
+  };
+});
 
 // 模拟 S3 类
 vi.mock('@/server/modules/S3', () => ({

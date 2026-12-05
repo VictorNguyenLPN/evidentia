@@ -6,10 +6,10 @@ import { ClipboardListIcon, HistoryIcon, ListIcon } from 'lucide-react';
 import { memo, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { SkeletonList } from '@/components/Skeleton/NavPanel/List';
 import { getAllWorkSummaries } from '@/features/Conversation/store/slices/data/workSummaries';
-import WorkSummaryCard from '@/features/Work/WorkSummaryCard';
+import { WorkSummaryCard } from '@/features/Work/WorkSummaryCard';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
 import { workService } from '@/services/work';
 import { useChatStore } from '@/store/chat';
@@ -17,7 +17,7 @@ import { dbMessageSelectors, operationSelectors } from '@/store/chat/selectors';
 import { useWorkStore, workActions, workSelectors } from '@/store/work';
 import { sidebarRow } from '@/styles/density.stylex';
 
-import WorkVersionHistoryCard from './WorkVersionHistoryCard';
+import { WorkVersionHistoryCard } from './WorkVersionHistoryCard';
 
 type WorksViewMode = 'history' | 'summary';
 
@@ -204,4 +204,4 @@ const WorksSection = memo<WorksSectionProps>(({ active = true }) => {
 
 WorksSection.displayName = 'WorksSection';
 
-export default WorksSection;
+export { WorksSection };

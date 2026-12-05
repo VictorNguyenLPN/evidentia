@@ -2,7 +2,7 @@ import { SKILL_TAG } from '@lobechat/const';
 
 import { createRemarkSelfClosingTagPlugin } from '../remarkPlugins/createRemarkSelfClosingTagPlugin';
 import { type MarkdownElement } from '../types';
-import Render from './Render';
+import { Render } from './Render';
 
 const Skill: MarkdownElement = {
   Component: Render,
@@ -11,4 +11,4 @@ const Skill: MarkdownElement = {
   tag: SKILL_TAG,
 };
 
-export default Skill;
+export { Skill };

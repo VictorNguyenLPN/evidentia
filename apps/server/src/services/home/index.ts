@@ -1,15 +1,4 @@
-import debug from 'debug';
-
-import { getRedisConfig } from '@/envs/redis';
-import {
-  getJSONFromRedis,
-  initializeRedisWithPrefix,
-  isRedisEnabled,
-  RedisKeyNamespace,
-  RedisKeys,
-} from '@/server/modules/Redis';
-
-const log = debug('lobe-server:home-service');
+import { redisService } from '@/server/services/redis';
 
 export interface HomeBriefPair {
   hint: string;
@@ -49,25 +38,8 @@ export class HomeService {
   async getDailyBrief(): Promise<HomeBriefData> {
     if (this.workspaceId) return { pairs: [] };
 
-    const data = await this.readDailyBriefFromRedis();
-    return data ?? { pairs: [] };
-  }
-
-  private async readDailyBriefFromRedis(): Promise<HomeBriefData | null> {
-    try {
-      const redisConfig = getRedisConfig();
-      if (!isRedisEnabled(redisConfig)) return null;
-
-      const redis = await initializeRedisWithPrefix(redisConfig, RedisKeyNamespace.AI_GENERATION);
-      const data = await getJSONFromRedis<HomeBriefData>(
-        redis,
-        RedisKeys.aiGeneration.homeBrief(this.userId),
-      );
-      if (!data || !Array.isArray(data.pairs)) return null;
-      return data;
-    } catch (error) {
-      log('Failed to read daily brief from Redis for user %s: %O', this.userId, error);
-      return null;
-    }
+    const data = await redisService.aiGeneration.getHomeBrief<HomeBriefData>(this.userId);
+    if (!data || !Array.isArray(data.pairs)) return { pairs: [] };
+    return data;
   }
 }

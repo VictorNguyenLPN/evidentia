@@ -3,20 +3,20 @@ import { Boxes } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Agents from '@/features/MCPPluginDetail/Agents';
-import Deployment from '@/features/MCPPluginDetail/Deployment';
+import { Agents } from '@/features/MCPPluginDetail/Agents';
+import { Deployment } from '@/features/MCPPluginDetail/Deployment';
 import { DetailProvider } from '@/features/MCPPluginDetail/DetailProvider';
-import Header from '@/features/MCPPluginDetail/Header';
-import Nav from '@/features/MCPPluginDetail/Nav';
-import Overview from '@/features/MCPPluginDetail/Overview';
-import Schema from '@/features/MCPPluginDetail/Schema';
-import Score from '@/features/MCPPluginDetail/Score';
+import { Header } from '@/features/MCPPluginDetail/Header';
+import { Nav } from '@/features/MCPPluginDetail/Nav';
+import { Overview } from '@/features/MCPPluginDetail/Overview';
+import { Schema } from '@/features/MCPPluginDetail/Schema';
+import { Score } from '@/features/MCPPluginDetail/Score';
 import { useDiscoverStore } from '@/store/discover';
 import { mcpSelectors } from '@/store/discover/selectors';
 import { useToolStore } from '@/store/tool';
 import { McpNavKey } from '@/types/discover';
 
-import Loading from './Loading';
+import { DetailsLoading as Loading } from './Loading';
 
 interface DetailProps {
   defaultTab?: McpNavKey;
@@ -81,4 +81,4 @@ const Detail = memo<DetailProps>(({ identifier: defaultIdentifier, defaultTab, n
   );
 });
 
-export default Detail;
+export { Detail };

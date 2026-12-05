@@ -7,7 +7,7 @@ import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from '
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { PAGE_FILE_TYPE } from '@/features/ResourceManager/constants';
 import {
@@ -30,9 +30,9 @@ import { isExpandable, useTreeStore } from '@/store/tree';
 
 import { useFileItemClick } from '../Explorer/hooks/useFileItemClick';
 import { useFileItemDropdown } from '../Explorer/ItemDropdown/useFileItemDropdown';
-import FolderAddButton from './FolderAddButton';
-import HierarchyNodeMenuButton from './HierarchyNodeMenuButton';
-import HierarchyNodeToggle from './HierarchyNodeToggle';
+import { FolderAddButton } from './FolderAddButton';
+import { HierarchyNodeMenuButton } from './HierarchyNodeMenuButton';
+import { HierarchyNodeToggle } from './HierarchyNodeToggle';
 import { isRowOwnClick, resolveFolderRowClick } from './rowClick';
 import { isHierarchyNodeActive, resolveDeletedFolderRedirect } from './selection';
 import { styles } from './style';

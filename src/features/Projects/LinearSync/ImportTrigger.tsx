@@ -6,7 +6,7 @@ import { DownloadIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import LinearIcon from '@/features/Integrations/Linear/LinearIcon';
+import { LinearIcon } from '@/features/Integrations/Linear/LinearIcon';
 import { useHeaderActionSize } from '@/styles/density';
 
 import { openLinearIssueImportModal } from './openImportModal';
@@ -68,4 +68,4 @@ const ImportTrigger = memo<ImportTriggerProps>(
 
 ImportTrigger.displayName = 'LinearImportTrigger';
 
-export default ImportTrigger;
+export { ImportTrigger };

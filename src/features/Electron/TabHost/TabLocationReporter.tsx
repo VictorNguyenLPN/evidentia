@@ -44,4 +44,4 @@ const TabLocationReporter = () => {
   return null;
 };
 
-export default TabLocationReporter;
+export { TabLocationReporter };

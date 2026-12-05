@@ -18,7 +18,7 @@ import {
 } from '@/store/agentQuota/projection';
 import { useElectronStore } from '@/store/electron';
 
-import QuotaAccountManager from './QuotaAccountManagerModal';
+import { QuotaAccountManager } from './QuotaAccountManagerModal';
 import { isolateQuotaReplica } from './testUtils';
 
 const desktop = vi.hoisted(() => ({ value: false }));

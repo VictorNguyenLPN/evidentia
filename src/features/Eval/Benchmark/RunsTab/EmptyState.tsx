@@ -58,4 +58,4 @@ const EmptyState = memo<EmptyStateProps>(({ createLabel, onCreate }) => {
   );
 });
 
-export default EmptyState;
+export { EmptyState };

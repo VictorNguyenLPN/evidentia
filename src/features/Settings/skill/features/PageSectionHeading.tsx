@@ -92,4 +92,4 @@ const PageSectionHeading = memo<PageSectionHeadingProps>(
 
 PageSectionHeading.displayName = 'PageSectionHeading';
 
-export default PageSectionHeading;
+export { PageSectionHeading };

@@ -1,19 +1,19 @@
 'use client';
 
-import { Accordion, Flexbox, Icon, Tabs, Text } from '@lobehub/ui';
+import { Accordion, Flexbox, Icon, Tabs } from '@lobehub/ui';
 import { LayoutGrid, ListIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 
 import type { GenerationLayoutCommonProps } from '../types';
-import List from './List';
+import { List } from './List';
 
 enum GroupKey {
   PrivateTopics = 'private-topics',
@@ -145,4 +145,4 @@ const Body = memo<GenerationLayoutCommonProps>((props) => {
 
 Body.displayName = 'GenerationLayoutBody';
 
-export default Body;
+export { Body };

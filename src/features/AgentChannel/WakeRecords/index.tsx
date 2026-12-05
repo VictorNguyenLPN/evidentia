@@ -8,8 +8,8 @@ import { History, RotateCw } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import AsyncError from '@/components/AsyncError';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { AsyncError } from '@/components/AsyncError';
 import { mutate as mutateGlobal } from '@/libs/swr';
 import { botWakeKeys } from '@/libs/swr/keys';
 

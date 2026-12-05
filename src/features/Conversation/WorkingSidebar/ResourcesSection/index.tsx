@@ -8,8 +8,11 @@ import { agentSelectors } from '@/store/agent/selectors';
 import { useDensityTokens } from '@/styles/density';
 import { sidebarRow } from '@/styles/density.stylex';
 
-import AgentDocumentsGroup, { type ResourceFilter } from './AgentDocumentsGroup';
-import SkillsGroup from './SkillsGroup';
+import {
+  AgentDocumentsGroupComponent as AgentDocumentsGroup,
+  type ResourceFilter,
+} from './AgentDocumentsGroup';
+import { SkillsGroup } from './SkillsGroup';
 
 const styles = stylex.create({
   pane: {
@@ -73,4 +76,4 @@ const ResourcesSection = memo<ResourcesSectionProps>(({ deviceId, enabled = true
 
 ResourcesSection.displayName = 'ResourcesSection';
 
-export default ResourcesSection;
+export { ResourcesSection };

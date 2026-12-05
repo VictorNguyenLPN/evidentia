@@ -5,17 +5,17 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import Avatar from '@/components/Avatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { Avatar } from '@/components/Avatar';
 import { useUserAvatar } from '@/hooks/useUserAvatar';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
 import { useAgentMeta } from '../../hooks';
 import { contextSelectors, useConversationStore } from '../../store';
-import ContentBlock from '../AssistantGroup/components/ContentBlock';
-import Group from '../AssistantGroup/components/Group';
-import UserMessageContent from '../User/components/MessageContent';
+import { ContentBlock } from '../AssistantGroup/components/ContentBlock';
+import { Group } from '../AssistantGroup/components/Group';
+import { UserMessageContent } from '../User/components/MessageContent';
 import { resolveSenderIdentity } from '../User/resolveSenderIdentity';
 import { resolveCompressedMessageView } from './resolveCompressedMessageView';
 
@@ -120,4 +120,4 @@ const CompressedMessageItem = memo<CompressedMessageItemProps>(({ message }) => 
 
 CompressedMessageItem.displayName = 'CompressedMessageItem';
 
-export default CompressedMessageItem;
+export { CompressedMessageItem };

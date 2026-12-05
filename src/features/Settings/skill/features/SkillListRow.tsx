@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import { CircleCheck } from 'lucide-react';
 import { createContext, memo, type ReactNode, use } from 'react';
 
-import NavItem, { type NavItemProps } from '@/features/NavPanel/components/NavItem';
+import { NavItem, type NavItemProps } from '@/features/NavPanel/components/NavItem';
 import { useInterfaceDensity } from '@/styles/density';
 
 /**
@@ -177,4 +177,4 @@ export const ConnectedStatus = memo<{ label: string }>(({ label }) => (
 
 ConnectedStatus.displayName = 'ConnectedStatus';
 
-export default SkillListRow;
+export { SkillListRow };

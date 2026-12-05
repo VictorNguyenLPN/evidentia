@@ -15,17 +15,17 @@ import { useTranslation } from 'react-i18next';
 import { usePermission } from '@/hooks/usePermission';
 
 import { useImageStage } from '../context';
-import AnnotateMode from './Annotate';
-import BarButton from './BarButton';
-import CommentMode from './Comment';
+import { AnnotateMode } from './Annotate';
+import { BarButton } from './BarButton';
+import { CommentMode } from './Comment';
 import { EMPTY_MARKUP, type ImageMarkup, isMarkupEmpty } from './markup';
-import MarkupPreview from './MarkupPreview';
-import ResizeMode from './Resize';
-import SendToChatButton from './SendToChatButton';
+import { MarkupPreview } from './MarkupPreview';
+import { ResizeMode } from './Resize';
+import { SendToChatButton } from './SendToChatButton';
 import { toolStyles as styles } from './style';
 
 // AI editing pulls in the model and generation services; load it only when used.
-const AIEditMode = lazy(() => import('./AIEdit'));
+const AIEditMode = lazy(() => import('./AIEdit').then((m) => ({ default: m.AIEditMode })));
 
 type ToolMode = 'annotate' | 'comment' | 'erase' | 'removeBackground' | 'resize';
 
@@ -150,4 +150,4 @@ const ImageEditTools = () => {
   );
 };
 
-export default ImageEditTools;
+export { ImageEditTools };

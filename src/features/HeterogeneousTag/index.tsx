@@ -27,4 +27,4 @@ const HeterogeneousTag = memo<HeterogeneousTagProps>(({ type, style }) => {
   );
 });
 
-export default HeterogeneousTag;
+export { HeterogeneousTag };

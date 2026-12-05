@@ -10,11 +10,11 @@ import { useEffect } from 'react';
  *   the function in component body, make sure to memoize it.
  * @returns {void}
  */
-export default function useResizeObserver(
+export function useResizeObserver(
   element: Element | null,
-   
+
   observerCallback: ResizeObserverCallback,
-   
+
   options?: ResizeObserverOptions,
 ): void {
   useEffect(() => {

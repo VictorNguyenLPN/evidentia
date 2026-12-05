@@ -101,4 +101,4 @@ const QuotaAccountSwitcher = memo<{
 
 QuotaAccountSwitcher.displayName = 'QuotaAccountSwitcher';
 
-export default QuotaAccountSwitcher;
+export { QuotaAccountSwitcher };

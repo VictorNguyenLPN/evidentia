@@ -4,11 +4,11 @@ import { cssVar, Tabs } from '@lobehub/ui';
 import { memo, useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import MobileContentLayout from '@/components/server/MobileNavLayout';
+import { MobileContentLayout } from '@/components/server/MobileNavLayout';
 import { useCategory } from '@/features/AgentSetting/AgentCategory/useCategory';
-import AgentSettings from '@/features/AgentSetting/AgentSettings';
+import { AgentSettings } from '@/features/AgentSetting/AgentSettings';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
-import Footer from '@/features/Setting/Footer';
+import { Footer } from '@/features/Setting/Footer';
 import { usePermission } from '@/hooks/usePermission';
 import MobileHeader from '@/routes/(mobile)/chat/settings/_layout/Header';
 import { useAgentStore } from '@/store/agent';

@@ -88,4 +88,4 @@ const ExperimentHeader = memo<ExperimentHeaderProps>(({ experiment }) => {
   );
 });
 
-export default ExperimentHeader;
+export { ExperimentHeader };

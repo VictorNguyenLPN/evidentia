@@ -4,13 +4,13 @@ import { Block, Center, Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { useDensity, useDensityTokens } from '@/styles/density';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 
 /** Match `ACTION_COL_WIDTH` / `NAME_COL_WIDTH` / `ROLE_COL_WIDTH` in `features/AgentViewAll/AgentRow.tsx`. */
 const ACTION_COL_WIDTH = 64;
@@ -165,4 +165,4 @@ const AgentViewAllSkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => {
   );
 };
 
-export default AgentViewAllSkeleton;
+export { AgentViewAllSkeleton };

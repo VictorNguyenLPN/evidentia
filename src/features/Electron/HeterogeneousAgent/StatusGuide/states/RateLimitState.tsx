@@ -4,8 +4,8 @@ import { CalendarClock, Forward, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GuideActions from '../GuideActions';
-import GuideShell from '../GuideShell';
+import { GuideActions } from '../GuideActions';
+import { GuideShell } from '../GuideShell';
 import type { HeterogeneousAgentGuideStateProps } from '../types';
 
 const extractTimezoneLabel = (value?: string) => {
@@ -26,6 +26,7 @@ const RateLimitState = ({
 }: HeterogeneousAgentGuideStateProps) => {
   const { t, i18n } = useTranslation('chat');
   const [collapsed, setCollapsed] = useState(false);
+  const [now] = useState(() => Date.now());
   const quotaContext = readHeterogeneousErrorContext({ type: 'AgentRuntimeError', body: error });
   const rawErrorDetails = error?.stderr || error?.message;
   const dateLocale = i18n.resolvedLanguage || i18n.language || undefined;
@@ -76,7 +77,7 @@ const RateLimitState = ({
   const relativeDuration = useMemo(() => {
     if (!effectiveResetsAt) return;
 
-    const diffMs = Math.max(0, effectiveResetsAt * 1000 - Date.now());
+    const diffMs = Math.max(0, effectiveResetsAt * 1000 - now);
     const totalMinutes = Math.floor(diffMs / 60_000);
     if (totalMinutes <= 0) return;
 
@@ -92,7 +93,7 @@ const RateLimitState = ({
     }
 
     return parts.length > 0 ? parts.slice(0, 2).join(' ') : undefined;
-  }, [effectiveResetsAt, t]);
+  }, [effectiveResetsAt, now, t]);
   const relativeResetText = useMemo(() => {
     if (!effectiveResetsAt) return;
     if (!relativeDuration) return t('cliRateLimitGuide.relative.soon');
@@ -234,4 +235,4 @@ const RateLimitState = ({
   );
 };
 
-export default RateLimitState;
+export { RateLimitState };

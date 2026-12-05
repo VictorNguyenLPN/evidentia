@@ -19,18 +19,18 @@ import { ListFilter, MoreHorizontal, PanelRightOpenIcon, SquarePenIcon } from 'l
 import { Fragment, memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import EmptyNavItem from '@/features/NavPanel/components/EmptyNavItem';
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { usePermission } from '@/hooks/usePermission';
 import { pageActions, pageSelectors, usePageStore } from '@/store/page';
 import type { PageSectionScope } from '@/store/page/projection';
 
 import { groupPageRows } from './group';
-import GroupTitle from './GroupTitle';
-import PageRow from './PageRow';
+import { GroupTitle } from './GroupTitle';
+import { PageRow } from './PageRow';
 import { buildPageTree } from './tree';
 import { useOpenPage } from './useOpenPage';
 import { isSectionNarrowed, useSectionView, useSectionViewMenu } from './useSectionView';
@@ -205,4 +205,4 @@ const PageSection = memo<PageSectionProps>(({ itemKey, scope }) => {
 
 PageSection.displayName = 'PageSection';
 
-export default PageSection;
+export { PageSection };

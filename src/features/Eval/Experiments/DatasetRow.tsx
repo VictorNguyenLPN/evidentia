@@ -6,7 +6,7 @@ import { ChevronRight, Database, Play } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 const styles = createStaticStyles(({ css }) => ({
   iconBox: css`
@@ -77,4 +77,4 @@ const DatasetRow = memo<DatasetRowProps>(({ dataset, onAddRun }) => {
   );
 });
 
-export default DatasetRow;
+export { DatasetRow };

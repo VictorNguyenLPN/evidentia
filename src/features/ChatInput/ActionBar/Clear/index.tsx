@@ -61,4 +61,4 @@ const Clear = memo(() => {
   );
 });
 
-export default Clear;
+export { Clear };

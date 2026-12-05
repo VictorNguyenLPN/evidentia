@@ -8,8 +8,8 @@ import { chatPortalSelectors } from '@/store/chat/selectors';
 import { PortalViewType } from '@/store/chat/slices/portal/initialState';
 import { useHeaderActionSize } from '@/styles/density';
 
-import Body from './Body';
-import ThreadBody from './ThreadBody';
+import { Body } from './Body';
+import { ThreadBody } from './ThreadBody';
 
 const styles = createStaticStyles(({ css }) => ({
   container: css`
@@ -63,4 +63,4 @@ const TopicCommentsSidebar = memo(() => {
 
 TopicCommentsSidebar.displayName = 'TopicCommentsSidebar';
 
-export default TopicCommentsSidebar;
+export { TopicCommentsSidebar };

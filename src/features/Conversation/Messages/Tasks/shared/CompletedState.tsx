@@ -9,7 +9,7 @@ import { BrainCircuit, Timer, Wrench } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Markdown from '../../../Markdown';
+import { MarkdownMessage as Markdown } from '../../../Markdown';
 import { formatCost, formatDuration } from './utils';
 
 const styles = stylex.create({
@@ -193,4 +193,4 @@ const CompletedState = memo<CompletedStateProps>(
 
 CompletedState.displayName = 'CompletedState';
 
-export default CompletedState;
+export { CompletedState };

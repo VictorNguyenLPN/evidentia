@@ -20,8 +20,8 @@ import { type ChangeEvent } from 'react';
 import { memo, useCallback, useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import useNotionImport from '@/features/ResourceManager/components/Header/hooks/useNotionImport';
-import useUploadFolder from '@/features/ResourceManager/components/Header/hooks/useUploadFolder';
+import { useNotionImport } from '@/features/ResourceManager/components/Header/hooks/useNotionImport';
+import { useUploadFolder } from '@/features/ResourceManager/components/Header/hooks/useUploadFolder';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { usePermission } from '@/hooks/usePermission';
 import { useFileStore } from '@/store/file';
@@ -267,4 +267,4 @@ const FolderAddButton = memo<FolderAddButtonProps>(({ folderId }) => {
 
 FolderAddButton.displayName = 'FolderAddButton';
 
-export default FolderAddButton;
+export { FolderAddButton };

@@ -6,7 +6,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TaskListOriginContext } from '../shared/taskListOrigin';
-import CreateTaskInlineEntry from './CreateTaskInlineEntry';
+import { CreateTaskInlineEntry } from './CreateTaskInlineEntry';
 
 const locationMock = vi.hoisted(() => ({ state: undefined as unknown }));
 
@@ -180,11 +180,13 @@ vi.mock('@/store/user', () => ({
 // The label picker reads the label registry; its own behavior is covered by
 // `labelPickerModel.test.ts`.
 vi.mock('@/features/TaskLabels/TaskLabelPicker', () => ({
-  default: ({ children }: { children?: ReactNode }) => <div data-testid="labels">{children}</div>,
+  TaskLabelPicker: ({ children }: { children?: ReactNode }) => (
+    <div data-testid="labels">{children}</div>
+  ),
 }));
 
 vi.mock('../features/TaskPriorityTag', () => ({
-  default: ({ children }: { children?: ReactNode }) => (
+  TaskPriorityTag: ({ children }: { children?: ReactNode }) => (
     <div data-testid="priority">{children ?? 'priority'}</div>
   ),
 }));
@@ -201,7 +203,7 @@ const executionControlsMock = vi.hoisted(() => ({
 }));
 
 vi.mock('../features/TaskExecutionControls', () => ({
-  default: ({
+  TaskExecutionControls: ({
     onChange,
     value,
   }: {
@@ -219,7 +221,7 @@ vi.mock('../features/TaskExecutionControls', () => ({
 }));
 
 vi.mock('../features/AssigneeAgentSelector', () => ({
-  default: ({
+  AssigneeAgentSelector: ({
     children,
     currentAgentId,
     onChange,
@@ -236,7 +238,7 @@ vi.mock('../features/AssigneeAgentSelector', () => ({
 }));
 
 vi.mock('../features/AssigneeMemberSelector', () => ({
-  default: ({
+  AssigneeMemberSelector: ({
     children,
     currentUserId,
     onChange,
@@ -254,11 +256,11 @@ vi.mock('../features/AssigneeMemberSelector', () => ({
 }));
 
 vi.mock('../features/AssigneeAvatar', () => ({
-  default: () => <div />,
+  AssigneeAvatar: () => <div />,
 }));
 
 vi.mock('../features/AssigneeUserAvatar', () => ({
-  default: () => <div />,
+  AssigneeUserAvatar: () => <div />,
 }));
 
 vi.mock('../shared/useUserDisplayMeta', () => ({
@@ -266,7 +268,7 @@ vi.mock('../shared/useUserDisplayMeta', () => ({
 }));
 
 vi.mock('../features/TaskVisibilityTag', () => ({
-  default: ({
+  TaskVisibilityTag: ({
     children,
     lockedReason,
     visibility,

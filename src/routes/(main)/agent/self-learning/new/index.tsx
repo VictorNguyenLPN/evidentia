@@ -2,8 +2,8 @@
 
 import { memo } from 'react';
 
-import CreateDomainPage from '@/features/SelfLearning/CreateDomainPage';
-import SelfLearningSurfaceGate from '@/features/SelfLearning/SurfaceGate';
+import { CreateDomainPage } from '@/features/SelfLearning/CreateDomainPage';
+import { SelfLearningSurfaceGate } from '@/features/SelfLearning/SurfaceGate';
 
 const AgentSelfLearningCreatePage = memo(() => (
   <SelfLearningSurfaceGate>

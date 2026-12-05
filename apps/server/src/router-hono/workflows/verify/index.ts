@@ -13,4 +13,4 @@ app.post('/on-operation-complete', qstashAuth(), onOperationComplete);
 app.post('/on-verifier-complete', qstashAuth(), onVerifierComplete);
 app.post('/sweep', qstashAuth(), sweep);
 
-export default app;
+export { app };

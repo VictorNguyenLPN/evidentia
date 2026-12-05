@@ -1,7 +1,7 @@
 import type { DropdownItem } from '@lobehub/ui';
 import { Icon } from '@lobehub/ui';
 import { Megaphone } from 'lucide-react';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useGlobalStore } from '@/store/global';
@@ -14,10 +14,10 @@ export const useBillboardMenuItems = (): DropdownItem[] => {
   const billboard = useServerConfigStore((s) => s.billboard);
   const updateSystemStatus = useGlobalStore((s) => s.updateSystemStatus);
   const { i18n } = useTranslation();
+  const [now] = useState(() => Date.now());
 
   return useMemo(() => {
     if (!billboard || billboard.items.length === 0) return [];
-    const now = Date.now();
     const start = Date.parse(billboard.startAt);
     const end = Date.parse(billboard.endAt);
     const inWindow = Number.isFinite(start) && Number.isFinite(end) && start <= now && now <= end;
@@ -53,5 +53,5 @@ export const useBillboardMenuItems = (): DropdownItem[] => {
         },
       },
     ];
-  }, [billboard, i18n.language, updateSystemStatus]);
+  }, [billboard, i18n.language, now, updateSystemStatus]);
 };

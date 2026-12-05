@@ -32,7 +32,7 @@ const goalArgs = {
   name: '官网首页改版并上线，LCP < 2s',
 };
 
-export default defineFixtures({
+export const lobeTaskFixtures = defineFixtures({
   identifier: 'builtin-goal',
   fixtures: {
     createGoal: variants([

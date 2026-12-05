@@ -9,4 +9,4 @@ const DesktopHomeRoute = () => (
   </DesktopHomeLayout>
 );
 
-export default DesktopHomeRoute;
+export { DesktopHomeRoute };

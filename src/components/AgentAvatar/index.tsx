@@ -3,7 +3,7 @@
 import { AgentAvatar as GeneratedAgentAvatar, type AgentAvatarState } from '@lobehub/ui';
 import { memo, type MouseEventHandler, type Ref } from 'react';
 
-import Avatar, { type AvatarProps } from '@/components/Avatar';
+import { Avatar, type AvatarProps } from '@/components/Avatar';
 
 import { pickDomProps, resolveAgentAvatar } from './resolve';
 
@@ -104,4 +104,4 @@ const AgentAvatar = memo<AgentAvatarProps>(
 
 AgentAvatar.displayName = 'AgentAvatar';
 
-export default AgentAvatar;
+export { AgentAvatar };

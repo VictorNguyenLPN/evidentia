@@ -241,4 +241,4 @@ const GoalEmptyState = memo<GoalEmptyStateProps>(({ onCreate }) => {
 
 GoalEmptyState.displayName = 'GoalEmptyState';
 
-export default GoalEmptyState;
+export { GoalEmptyState };

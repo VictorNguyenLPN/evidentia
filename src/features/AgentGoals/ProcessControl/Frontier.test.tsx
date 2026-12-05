@@ -5,7 +5,7 @@ import type { GoalGraphNode, GoalGraphSnapshot, GoalItem } from '@lobechat/types
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import Frontier from './Frontier';
+import { Frontier } from './Frontier';
 import { buildGoalGraphView } from './goalGraphViewModel';
 
 vi.mock('@/store/chat', () => ({

@@ -1,1 +1,1 @@
-export { default } from '@/features/Projects/Dashboards/Board';
+export { ProjectDashboardBoard as default } from '@/features/Projects/Dashboards/Board';

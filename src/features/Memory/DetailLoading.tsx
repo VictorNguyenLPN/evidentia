@@ -19,4 +19,4 @@ const DetailLoading = memo(() => {
   );
 });
 
-export default DetailLoading;
+export { DetailLoading };

@@ -50,4 +50,4 @@ const UploadIndicator = ({ label, size }: UploadIndicatorProps) => (
   </span>
 );
 
-export default UploadIndicator;
+export { UploadIndicator };

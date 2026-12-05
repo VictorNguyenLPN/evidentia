@@ -7,8 +7,8 @@ import type { Dispatch, SetStateAction } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import Avatar from '@/components/Avatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { Avatar } from '@/components/Avatar';
 import { useSingleton } from '@/hooks/useSingleton';
 import type { ChannelAgentSelection, ChannelPersonOption } from '@/services/channel';
 import { channelService } from '@/services/channel';

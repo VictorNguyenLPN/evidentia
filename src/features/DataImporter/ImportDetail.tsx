@@ -13,7 +13,7 @@ import { Info } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { type ImportPgDataStructure } from '@/types/export';
 
 const getNonEmptyTables = (data: ImportPgDataStructure) => {
@@ -184,4 +184,4 @@ const ImportPreviewModal = ({
   );
 };
 
-export default ImportPreviewModal;
+export { ImportPreviewModal };

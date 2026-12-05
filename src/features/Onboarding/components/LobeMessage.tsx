@@ -73,4 +73,4 @@ const LobeMessage = memo<LobeMessageProps>(
   },
 );
 
-export default LobeMessage;
+export { LobeMessage };

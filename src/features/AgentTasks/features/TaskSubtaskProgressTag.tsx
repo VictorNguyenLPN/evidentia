@@ -5,7 +5,7 @@ import type { MouseEvent } from 'react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TaskStatusIcon from './TaskStatusIcon';
+import { TaskStatusIcon } from './TaskStatusIcon';
 
 type TaskStatus = 'backlog' | 'canceled' | 'completed' | 'failed' | 'paused' | 'running';
 
@@ -239,4 +239,4 @@ const TaskSubtaskProgressTag = memo<TaskSubtaskProgressTagProps>(
   },
 );
 
-export default TaskSubtaskProgressTag;
+export { TaskSubtaskProgressTag };

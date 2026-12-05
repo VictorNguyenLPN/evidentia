@@ -2,7 +2,7 @@ import type { AcceptanceCommentItem } from '@lobechat/types';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import CommentCard from './CommentCard';
+import { CommentCard } from './CommentCard';
 
 vi.mock('@/hooks/useActivityTime', () => ({
   useActivityTime: () => ({ text: 'just now', title: 'just now' }),
@@ -13,8 +13,8 @@ vi.mock('@/store/user', () => ({
   useUserStore: (selector: (state: Record<string, unknown>) => unknown) => selector({}),
 }));
 vi.mock('@/store/user/selectors', () => ({ userProfileSelectors: { userId: () => 'user-1' } }));
-vi.mock('./CommentContent', () => ({ default: () => null }));
-vi.mock('./CommentReactions', () => ({ default: () => null }));
+vi.mock('./CommentContent', () => ({ CommentContent: () => null }));
+vi.mock('./CommentReactions', () => ({ CommentReactions: () => null }));
 
 const comment = {
   author: { fullName: 'Reviewer', status: 'active', type: 'user' },

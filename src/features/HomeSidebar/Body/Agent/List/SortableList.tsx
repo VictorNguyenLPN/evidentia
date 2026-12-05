@@ -33,8 +33,8 @@ import {
   sortableRowDropAnimation,
   suppressNextClick,
 } from '../../sortableRow';
-import GroupItem from './AgentGroupItem';
-import AgentItem from './AgentItem';
+import { GroupItem } from './AgentGroupItem';
+import { AgentItem } from './AgentItem';
 import { applyPendingOrder, resolveSortableDrop } from './dropOutsideWindow';
 
 const styles = stylex.create({
@@ -172,4 +172,4 @@ const SortableList = memo<SortableListProps>(({ dataSource, onReorder }) => {
 
 SortableList.displayName = 'SortableAgentList';
 
-export default SortableList;
+export { SortableList };

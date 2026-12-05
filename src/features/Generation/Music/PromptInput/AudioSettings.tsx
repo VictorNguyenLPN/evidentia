@@ -123,4 +123,4 @@ const AudioSettings = memo(() => {
 
 AudioSettings.displayName = 'MusicAudioSettings';
 
-export default AudioSettings;
+export { AudioSettings };

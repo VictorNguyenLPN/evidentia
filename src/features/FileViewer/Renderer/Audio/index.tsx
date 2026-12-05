@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { downloadFile } from '@/utils/client/downloadFile';
 
 const styles = stylex.create({
@@ -90,4 +90,4 @@ const AudioViewer = memo<AudioViewerProps>(({ url, fileName }) => {
   );
 });
 
-export default AudioViewer;
+export { AudioViewer };

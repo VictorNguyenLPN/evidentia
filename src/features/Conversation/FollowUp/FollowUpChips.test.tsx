@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useFollowUpActionStore } from '@/store/followUpAction';
 
-import FollowUpChips from './FollowUpChips';
+import { FollowUpChips } from './FollowUpChips';
 
 vi.hoisted(() => {
   const storage = new Map<string, string>();

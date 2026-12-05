@@ -3,11 +3,11 @@ import { BoltIcon, FileIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import Loading from '@/components/Loading/CircleLoading';
-import FileNotFound from '@/features/FileNotFound';
-import FileViewer from '@/features/FileViewer';
-import ImageEditTools from '@/features/FileViewer/ImageEditTools';
+import { AsyncError } from '@/components/AsyncError';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
+import { FileNotFound } from '@/features/FileNotFound';
+import { FileViewer } from '@/features/FileViewer';
+import { ImageEditTools } from '@/features/FileViewer/ImageEditTools';
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
@@ -97,4 +97,4 @@ const FilePreview = () => {
   );
 };
 
-export default FilePreview;
+export { FilePreview };

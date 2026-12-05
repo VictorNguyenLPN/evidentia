@@ -3,7 +3,7 @@
 import { Center, createStaticStyles, cssVar, Flexbox, Skeleton, Text, Tooltip } from '@lobehub/ui';
 import { memo, type ReactNode } from 'react';
 
-import AgentAvatar, { isGeneratedAgentAvatar } from '@/components/AgentAvatar';
+import { AgentAvatar, isGeneratedAgentAvatar } from '@/components/AgentAvatar';
 import { densityVars } from '@/styles/densityVars';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -139,4 +139,4 @@ const AgentProfileCard = memo<AgentProfileCardProps>(
   },
 );
 
-export default AgentProfileCard;
+export { AgentProfileCard };

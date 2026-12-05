@@ -44,4 +44,4 @@ const MarketSkillIcon = memo<MarketSkillIconProps>(
 
 MarketSkillIcon.displayName = 'MarketSkillIcon';
 
-export default MarketSkillIcon;
+export { MarketSkillIcon };

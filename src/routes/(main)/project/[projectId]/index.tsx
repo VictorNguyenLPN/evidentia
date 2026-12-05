@@ -1,1 +1,1 @@
-export { default } from '@/features/Projects/Workspace';
+export { ProjectWorkspace as default } from '@/features/Projects/Workspace';

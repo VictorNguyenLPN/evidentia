@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { memoryUserMemoryBenchmarkLocomo } from '../handlers/memoryUserMemoryBenchmarkLocomo';
-import app from '../index';
+import { app } from '../index';
 
 vi.mock('../handlers/agentTracing', () => ({ agentTracing: vi.fn() }));
 vi.mock('../handlers/testPush', () => ({ testPush: vi.fn() }));

@@ -4,7 +4,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import Item from './Item';
+import { Item } from './Item';
 
 const setDocument = vi.fn();
 const focus = vi.fn();

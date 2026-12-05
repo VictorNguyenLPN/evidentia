@@ -73,5 +73,3 @@ export const ComposioAuthorizationList = memo<ComposioAuthorizationListProps>(({
     </Flexbox>
   );
 });
-
-export default ComposioAuthorizationList;

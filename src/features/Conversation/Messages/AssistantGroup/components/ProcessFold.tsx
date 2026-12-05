@@ -100,4 +100,4 @@ const ProcessFold = memo<ProcessFoldProps>(
 
 ProcessFold.displayName = 'ProcessFold';
 
-export default ProcessFold;
+export { ProcessFold };

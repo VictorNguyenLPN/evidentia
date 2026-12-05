@@ -383,4 +383,4 @@ const LobehubSkillServerItem = memo<LobehubSkillServerItemProps>(
   },
 );
 
-export default LobehubSkillServerItem;
+export { LobehubSkillServerItem };

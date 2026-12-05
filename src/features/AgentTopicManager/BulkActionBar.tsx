@@ -12,7 +12,7 @@ import { useChatStore } from '@/store/chat';
 import { densityVars } from '@/styles/densityVars';
 import type { ChatTopic } from '@/types/topic';
 
-import MoveToAgentButton from './MoveToAgentButton';
+import { MoveToAgentButton } from './MoveToAgentButton';
 import { useTopicsViewStore } from './store';
 import { areAllTopicsArchived } from './utils';
 
@@ -165,4 +165,4 @@ const BulkActionBar = memo<BulkActionBarProps>(({ topics }) => {
 
 BulkActionBar.displayName = 'AgentTopicManagerBulkActionBar';
 
-export default BulkActionBar;
+export { BulkActionBar };

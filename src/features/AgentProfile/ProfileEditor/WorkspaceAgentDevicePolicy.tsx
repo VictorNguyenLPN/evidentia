@@ -8,7 +8,7 @@ import { MonitorSmartphone } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import {
   ExecutionTargetLabel,
   executionTargetSelectClassNames,
@@ -286,4 +286,4 @@ const WorkspaceAgentDevicePolicy = memo<WorkspaceAgentDevicePolicyProps>(
 
 WorkspaceAgentDevicePolicy.displayName = 'WorkspaceAgentDevicePolicy';
 
-export default WorkspaceAgentDevicePolicy;
+export { WorkspaceAgentDevicePolicy };

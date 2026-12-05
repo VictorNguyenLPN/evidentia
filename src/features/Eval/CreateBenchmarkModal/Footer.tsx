@@ -24,4 +24,4 @@ const CreateBenchmarkFooter: FC<FooterProps> = ({ formId, loading }) => {
   );
 };
 
-export default CreateBenchmarkFooter;
+export { CreateBenchmarkFooter };

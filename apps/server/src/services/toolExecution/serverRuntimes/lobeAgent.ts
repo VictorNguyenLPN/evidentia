@@ -33,11 +33,10 @@ import { parseDataUri } from '@lobechat/utils/uriParser';
 
 import { MessageModel } from '@/database/models/message';
 import { toolsEnv } from '@/envs/tools';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { FileService } from '@/server/services/file';
+import { redisService } from '@/server/services/redis';
 import {
-  createRedisVentLedger,
   createVentService,
   formatVentResultContent,
   type VentRuntimeService,
@@ -57,9 +56,8 @@ import type { ServerRuntimeRegistration } from './types';
 let sharedVentService: VentRuntimeService | undefined;
 const getVentService = () => {
   if (!sharedVentService) {
-    const redis = getAgentRuntimeRedisClient();
     sharedVentService = createVentService({
-      ledger: redis ? createRedisVentLedger(redis) : undefined,
+      ledger: redisService.vent.createLedger(),
       nextToolCallId: () => nanoid(),
     });
   }

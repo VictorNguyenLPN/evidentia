@@ -47,4 +47,4 @@ const MobilePageHeader = memo(() => {
 
 MobilePageHeader.displayName = 'MobilePageHeader';
 
-export default MobilePageHeader;
+export { MobilePageHeader };

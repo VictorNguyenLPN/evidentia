@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { memo, useEffect, useMemo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import InfoTooltip from '@/components/InfoTooltip';
+import { InfoTooltip } from '@/components/InfoTooltip';
 import { useAgentId } from '@/features/ChatInput/hooks/useAgentId';
 import { useUpdateAgentConfig } from '@/features/ChatInput/hooks/useUpdateAgentConfig';
 import { resolveDefaultEnableAdaptiveThinkingForModel } from '@/services/chat/mecha/modelParamsResolver';
@@ -14,19 +14,19 @@ import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 
-import ContextCachingSwitch from './ContextCachingSwitch';
-import ImageAspectRatio2Select from './ImageAspectRatio2Select';
-import ImageAspectRatioSelect from './ImageAspectRatioSelect';
-import ImageResolution2Slider from './ImageResolution2Slider';
-import ImageResolutionSlider from './ImageResolutionSlider';
-import ReasoningEffortSlider from './ReasoningEffortSlider';
-import ReasoningModeSegmented from './ReasoningModeSegmented';
-import ReasoningTokenSlider from './ReasoningTokenSlider';
-import ReasoningTokenSlider32k from './ReasoningTokenSlider32k';
-import ReasoningTokenSlider80k from './ReasoningTokenSlider80k';
-import TextVerbositySlider from './TextVerbositySlider';
-import ThinkingBudgetSlider from './ThinkingBudgetSlider';
-import ThinkingSlider from './ThinkingSlider';
+import { ContextCachingSwitch } from './ContextCachingSwitch';
+import { ImageAspectRatio2Select } from './ImageAspectRatio2Select';
+import { ImageAspectRatioSelect } from './ImageAspectRatioSelect';
+import { ImageResolution2Slider } from './ImageResolution2Slider';
+import { ImageResolutionSlider } from './ImageResolutionSlider';
+import { ReasoningEffortSlider } from './ReasoningEffortSlider';
+import { ReasoningModeSegmented } from './ReasoningModeSegmented';
+import { ReasoningTokenSlider } from './ReasoningTokenSlider';
+import { ReasoningTokenSlider32k } from './ReasoningTokenSlider32k';
+import { ReasoningTokenSlider80k } from './ReasoningTokenSlider80k';
+import { TextVerbositySlider } from './TextVerbositySlider';
+import { ThinkingBudgetSlider } from './ThinkingBudgetSlider';
+import { ThinkingSlider } from './ThinkingSlider';
 
 interface ControlsFormProps {
   /**
@@ -375,4 +375,4 @@ const ControlsForm = memo<ControlsFormProps>(
   },
 );
 
-export default ControlsForm;
+export { ControlsForm };

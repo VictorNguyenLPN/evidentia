@@ -1,3 +1,3 @@
-import MemoryContextStories from '@/features/MemoryContextStories';
+import { MemoryContextStories } from '@/features/MemoryContextStories';
 
 export default MemoryContextStories;

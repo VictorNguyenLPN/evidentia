@@ -25,4 +25,4 @@ const ReactScan = memo(({ apiKey }: ReactScanProps) => {
   return null;
 });
 
-export default ReactScan;
+export { ReactScan };

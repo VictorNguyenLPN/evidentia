@@ -57,4 +57,4 @@ const BoardFilters = ({
   );
 };
 
-export default BoardFilters;
+export { BoardFilters };

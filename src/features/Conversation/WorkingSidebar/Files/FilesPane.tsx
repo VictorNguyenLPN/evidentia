@@ -1,8 +1,8 @@
 import { Flexbox } from '@lobehub/ui';
 import { Activity, memo } from 'react';
 
-import FilesPrefetch from './FilesPrefetch';
-import Files from './index';
+import { FilesPrefetch } from './FilesPrefetch';
+import { Files } from './index';
 
 interface FilesPaneProps {
   active: boolean;
@@ -68,4 +68,4 @@ const FilesPane = memo<FilesPaneProps>(
 
 FilesPane.displayName = 'AgentWorkingSidebarFilesPane';
 
-export default FilesPane;
+export { FilesPane };

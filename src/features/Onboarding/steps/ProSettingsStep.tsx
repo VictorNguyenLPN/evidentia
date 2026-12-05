@@ -5,9 +5,9 @@ import { Undo2Icon } from 'lucide-react';
 import { memo, useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import LobeMessage from '@/features/Onboarding/components/LobeMessage';
+import { LobeMessage } from '@/features/Onboarding/components/LobeMessage';
 
-import ComposioServerList from '../components/ComposioServerList';
+import { ComposioServerList } from '../components/ComposioServerList';
 
 interface ProSettingsStepProps {
   onBack: () => void;
@@ -67,4 +67,4 @@ const ProSettingsStep = memo<ProSettingsStepProps>(({ onBack, onNext }) => {
 
 ProSettingsStep.displayName = 'ProSettingsStep';
 
-export default ProSettingsStep;
+export { ProSettingsStep };

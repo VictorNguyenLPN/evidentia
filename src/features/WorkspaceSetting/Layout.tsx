@@ -5,14 +5,14 @@ import { type CSSProperties, type FC, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useMatch } from 'react-router';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { useSettingsAnchorScroll } from '@/features/SettingsSearch/anchor';
 import { RouteSkeletonChromeProvider } from '@/spa/router/routeSkeletonChrome';
 import { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
 
-import Container from './Container';
+import { WorkspaceSettingsContainer as Container } from './Container';
 import { useWorkspaceSettingCategory } from './hooks/useCategory';
-import SideBar from './SideBar';
+import { SideBar } from './SideBar';
 
 const COMPACT_HEADER_TABS = new Set<string>([
   WorkspaceSettingsTabs.About,
@@ -121,4 +121,4 @@ WorkspaceSettingsContentLayout.displayName = 'WorkspaceSettingsContentLayout';
 
 export { WorkspaceSettingsContentLayout };
 
-export default WorkspaceSettingsLayout;
+export { WorkspaceSettingsLayout };

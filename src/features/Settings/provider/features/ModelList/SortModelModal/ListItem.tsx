@@ -20,4 +20,4 @@ const ListItem = memo<ListItemProps>(({ id, displayName, disabled }) => {
   );
 });
 
-export default ListItem;
+export { ListItem };

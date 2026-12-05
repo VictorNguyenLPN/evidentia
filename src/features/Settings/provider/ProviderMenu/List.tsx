@@ -12,23 +12,22 @@ import {
   cx,
   type DropdownItem,
   Flexbox,
-  Text,
 } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { ArrowDownUpIcon } from 'lucide-react';
 import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { aiProviderSelectors } from '@/store/aiInfra';
 import { useAiInfraStore } from '@/store/aiInfra/store';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
-import Actions from './Actions';
-import All from './All';
-import ProviderItem from './Item';
-import SortProviderModal from './SortProviderModal';
+import { Actions } from './Actions';
+import { All } from './All';
+import { ProviderItem } from './Item';
+import { ConfigGroupModal as SortProviderModal } from './SortProviderModal';
 import { SortType, useProviderDropdownMenu } from './useDropdownMenu';
 
 interface ProviderSectionProps {
@@ -205,4 +204,4 @@ const ProviderList = (props: {
   );
 };
 
-export default ProviderList;
+export { ProviderList };

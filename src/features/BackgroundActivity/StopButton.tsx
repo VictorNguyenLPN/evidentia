@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { stopActivity } from './state';
 
-export default function StopButton({ rootId }: { rootId: string }) {
+export function StopButton({ rootId }: { rootId: string }) {
   const { t } = useTranslation('chat');
   const [stopping, setStopping] = useState(false);
   return (

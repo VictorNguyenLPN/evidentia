@@ -77,4 +77,4 @@ const SourceFilter = memo(() => {
 
 SourceFilter.displayName = 'SourceFilter';
 
-export default SourceFilter;
+export { SourceFilter };

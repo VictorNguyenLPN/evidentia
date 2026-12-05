@@ -10,8 +10,8 @@ import { useParams } from 'react-router';
 
 import { DatasetConnections } from '@/features/AgentEval/ConnectorBindings/DatasetConnections';
 import { createRunEditModal } from '@/features/Eval/Benchmark/RunEditModal';
-import RunCard from '@/features/Eval/Benchmark/RunsTab/RunCard';
-import CaseTable from '@/features/LobeBench/CaseTable';
+import { RunCard } from '@/features/Eval/Benchmark/RunsTab/RunCard';
+import { CaseTable } from '@/features/LobeBench/CaseTable';
 import { refreshLobeBenchDatasets } from '@/features/LobeBench/datasetCases';
 import {
   caseCountOf,
@@ -31,7 +31,7 @@ import {
   useLobeBenchRuns,
 } from '@/features/LobeBench/useLobeBench';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { agentEvalService } from '@/services/agentEval';
 import { densityTokens } from '@/styles/density.stylex';
 
@@ -234,4 +234,4 @@ const LobeBenchDataset = memo(() => {
 
 LobeBenchDataset.displayName = 'LobeBenchDataset';
 
-export default LobeBenchDataset;
+export { LobeBenchDataset };

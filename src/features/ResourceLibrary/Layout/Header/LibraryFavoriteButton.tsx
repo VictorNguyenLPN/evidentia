@@ -22,4 +22,4 @@ const LibraryFavoriteButton = memo<{ id: string }>(({ id }) => {
 
 LibraryFavoriteButton.displayName = 'LibraryFavoriteButton';
 
-export default LibraryFavoriteButton;
+export { LibraryFavoriteButton };

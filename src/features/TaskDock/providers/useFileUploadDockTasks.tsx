@@ -4,7 +4,7 @@ import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FileUploadErrorActions } from '@/business/client/features/FileUploadErrorActions';
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { fileManagerSelectors, useFileStore } from '@/store/file';
 import type { UploadFileItem } from '@/types/files/upload';
 import { formatSize, formatSpeed, formatTime } from '@/utils/format';
@@ -121,6 +121,14 @@ export const useFileUploadDockTasks = (): DockTask[] => {
           title: file.name,
         };
       }),
-    [cancelActiveUploads, cancelUpload, describe, dispatchDockFileList, fileList, retryDockUpload],
+    [
+      cancelActiveUploads,
+      cancelUpload,
+      describe,
+      dispatchDockFileList,
+      fileList,
+      retryDockUpload,
+      t,
+    ],
   );
 };

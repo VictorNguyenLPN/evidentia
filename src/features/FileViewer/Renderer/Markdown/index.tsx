@@ -15,10 +15,10 @@ import { CodeIcon, EyeIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 
 import { useTextFileLoader } from '../../hooks/useTextFileLoader';
-import NotSupport from '../../NotSupport';
+import { NotSupport } from '../../NotSupport';
 
 const styles = createStaticStyles(({ css }) => ({
   // Same floating-controls treatment as the LocalFile portal's text preview, so
@@ -120,4 +120,4 @@ const MarkdownViewer = memo<MarkdownViewerProps>(({ url }) => {
   );
 });
 
-export default MarkdownViewer;
+export { MarkdownViewer };

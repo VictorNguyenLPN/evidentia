@@ -1,2 +1,2 @@
-export { default as AgentTool, type AgentToolProps } from './AgentTool';
-export { default as PluginTag, type PluginTagProps } from './PluginTag';
+export { AgentTool, type AgentToolProps } from './AgentTool';
+export { PluginTag, type PluginTagProps } from './PluginTag';

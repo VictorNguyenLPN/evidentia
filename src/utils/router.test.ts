@@ -1,7 +1,7 @@
 import { createElement, type ReactElement } from 'react';
 import { describe, expect, it } from 'vitest';
 
-import BrandTextLoading from '@/components/Loading/BrandTextLoading';
+import { BrandTextLoading } from '@/components/Loading/BrandTextLoading';
 
 import { dynamicElement, dynamicLayout } from './router';
 

@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
-import WideScreenContainer from '../../../WideScreenContainer';
+import { WideScreenContainer } from '../../../WideScreenContainer';
 import { PrintModeContext } from '../../components/PrintModeContext';
 import { CONVERSATION_PRINT_ROOT_CLASS } from '../constants';
 import { useIsPrinting } from '../hooks/useIsPrinting';
@@ -44,4 +44,4 @@ const PrintTranscript = ({ dataSource, itemContent }: PrintTranscriptProps) => {
   );
 };
 
-export default PrintTranscript;
+export { PrintTranscript };

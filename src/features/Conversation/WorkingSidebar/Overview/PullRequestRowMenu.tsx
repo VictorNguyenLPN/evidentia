@@ -76,4 +76,4 @@ const PullRequestRowMenu = ({ onDismiss, topicId, view }: PullRequestRowMenuProp
   );
 };
 
-export default PullRequestRowMenu;
+export { PullRequestRowMenu };

@@ -1,1 +1,1 @@
-export { default } from '@/features/AgentDocumentPage/Layout';
+export { AgentDocumentLayout as default } from '@/features/AgentDocumentPage/Layout';

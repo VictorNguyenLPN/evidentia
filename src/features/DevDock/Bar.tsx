@@ -5,7 +5,7 @@ import { ChevronDown, Wrench } from 'lucide-react';
 import { Fragment, memo } from 'react';
 
 import { BAR_HEIGHT, BAR_OVERLAP, DOCK_Z_INDEX } from './constants';
-import OverflowMenu from './OverflowMenu';
+import { OverflowMenu } from './OverflowMenu';
 import { PinnedAction, PinnedSelect, PinnedToggle, WidgetSlot } from './PinnedItems';
 import {
   type DevDockItem,
@@ -220,4 +220,4 @@ const Bar = memo(() => {
 
 Bar.displayName = 'DevDockBar';
 
-export default Bar;
+export { Bar };

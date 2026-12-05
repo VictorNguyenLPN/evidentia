@@ -33,7 +33,7 @@ import { BOT_RUNTIME_STATUSES, type BotRuntimeStatusSnapshot } from '@/types/bot
 import { platformCredentialBodyMap } from '../platform/registry';
 import { getSetupGuide } from '../quickSetup/guides';
 import { keepPendingConnectResult, toTestResult } from './actionResults';
-import Body, { type ModuleControls } from './Body';
+import { Body, type ModuleControls } from './Body';
 import { ChannelHero } from './ChannelHero';
 import { ChannelTabBar } from './ChannelTabBar';
 import {
@@ -70,7 +70,7 @@ import {
   tabOfModule,
 } from './saveModules';
 import { getSchemaFields, groupSettingsFields, REPLY_KEYS } from './settingsGroups';
-import SleepNotice from './SleepNotice';
+import { SleepNotice } from './SleepNotice';
 import { useFoldPreviewOnRecords } from './useFoldPreviewOnRecords';
 import { useNarrowLayout } from './useNarrowLayout';
 
@@ -427,7 +427,7 @@ const PlatformDetail = memo<PlatformDetailProps>(
         currentConfig?.enabled && runtimeSnapshot
           ? mapRuntimeStatusToResult(runtimeSnapshot, { showConnected })
           : undefined,
-      [currentConfig?.enabled, mapRuntimeStatusToResult, runtimeSnapshot, showConnected],
+      [currentConfig, mapRuntimeStatusToResult, runtimeSnapshot, showConnected],
     );
     const connectResult = connectNotice ?? (runtimeHidden ? undefined : runtimeResult);
 
@@ -1193,4 +1193,4 @@ const PlatformDetail = memo<PlatformDetailProps>(
   },
 );
 
-export default PlatformDetail;
+export { PlatformDetail };

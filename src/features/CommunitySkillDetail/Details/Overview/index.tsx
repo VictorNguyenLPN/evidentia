@@ -21,7 +21,7 @@ import qs from 'query-string';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PublishedTime from '@/components/PublishedTime';
+import { PublishedTime } from '@/components/PublishedTime';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useDiscoverStore } from '@/store/discover';
 import { skillSelectors } from '@/store/discover/selectors';
@@ -29,7 +29,7 @@ import { densityTokens } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
 
 import { useDetailActionContext, useDetailContext } from '../../DetailProvider';
-import RelatedSkillCard from './RelatedSkillCard';
+import { RelatedSkillCard } from './RelatedSkillCard';
 
 const styles = stylex.create({
   relatedGrid: {
@@ -196,4 +196,4 @@ const Overview = memo(() => {
   );
 });
 
-export default Overview;
+export { Overview };

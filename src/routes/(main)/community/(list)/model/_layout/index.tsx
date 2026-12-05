@@ -2,7 +2,7 @@ import { Flexbox } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { Outlet } from 'react-router';
 
-import Category from '@/features/Community/List/Model/Category';
+import { CategoryComponent as Category } from '@/features/Community/List/Model/Category';
 
 import CategoryContainer from '../../../components/CategoryContainer';
 import { styles } from './style';

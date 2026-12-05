@@ -10,7 +10,7 @@ import { useMusicStore } from '@/store/music';
 import { musicGenerationConfigSelectors } from '@/store/music/selectors';
 import { useMusicGenerationConfigParam } from '@/store/music/slices/generationConfig/hooks';
 
-import ReferenceAudio from './ReferenceAudio';
+import { ReferenceAudio } from './ReferenceAudio';
 
 const styles = stylex.create({
   container: {
@@ -196,4 +196,4 @@ const MusicParams = memo<MusicParamsProps>(({ disabled }) => {
 
 MusicParams.displayName = 'MusicParams';
 
-export default MusicParams;
+export { MusicParams };

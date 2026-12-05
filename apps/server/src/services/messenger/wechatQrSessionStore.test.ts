@@ -30,7 +30,7 @@ const redis = {
   }),
 };
 
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => redis,
 }));
 

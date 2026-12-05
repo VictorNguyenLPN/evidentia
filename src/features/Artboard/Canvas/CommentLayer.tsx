@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef } from 'react';
 
 import { useBoard } from '../BoardContext';
-import CommentPopover from '../Comments/CommentPopover';
-import DraftCard from '../Comments/DraftCard';
+import { CommentPopover } from '../Comments/CommentPopover';
+import { DraftCard } from '../Comments/DraftCard';
 import { pinTone, threadNumbers } from '../Comments/layout';
-import Pin from '../Comments/Pin';
-import ThreadCard from '../Comments/ThreadCard';
+import { Pin } from '../Comments/Pin';
+import { ThreadCard } from '../Comments/ThreadCard';
 import { pagePins } from '../data/commentModel';
 import { useArtboardComments } from '../data/useArtboardComments';
 import { artboardActions, useArtboardStore } from '../store';
@@ -82,4 +82,4 @@ const CommentLayer = ({ size, view }: CommentLayerProps) => {
   );
 };
 
-export default CommentLayer;
+export { CommentLayer };

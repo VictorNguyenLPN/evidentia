@@ -160,4 +160,4 @@ const CategorySection = memo<CategorySectionProps>(
 
 CategorySection.displayName = 'StorageCleanupCategorySection';
 
-export default CategorySection;
+export { CategorySection };

@@ -7,7 +7,7 @@ import { usePermission } from '@/hooks/usePermission';
 
 import { useChatInputResourceAccess } from '../../hooks/useChatInputResourceAccess';
 import { ModelCatalogSelector } from './ModelCatalogSelector';
-import SelectorMenu from './SelectorMenu';
+import { SelectorMenu } from './SelectorMenu';
 import { resolveSelectorShape } from './selectorView';
 import { useEffectiveHeteroProvider } from './useEffectiveHeteroProvider';
 import { useHeteroProviderPatch } from './useHeteroProviderPatch';
@@ -53,4 +53,4 @@ const HeteroModel = memo(() => {
 
 HeteroModel.displayName = 'HeteroModel';
 
-export default HeteroModel;
+export { HeteroModel };

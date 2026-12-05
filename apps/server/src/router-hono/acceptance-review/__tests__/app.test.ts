@@ -55,7 +55,7 @@ vi.mock('@/server/workflows/expertiseRejection', () => ({
   ExpertiseRejectionWorkflow: { trigger: vi.fn() },
 }));
 
-const { default: app } = await import('../index');
+const { app } = await import('../index');
 
 const BASE = 'http://localhost/api/acceptance-review/v1';
 const JPEG = `data:image/jpeg;base64,${Buffer.from('jpeg-bytes').toString('base64')}`;

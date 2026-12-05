@@ -78,4 +78,4 @@ const GateChecksHint = memo<{ checks: GateCheckLike[] }>(({ checks }) => {
 
 GateChecksHint.displayName = 'GoalGateChecksHint';
 
-export default GateChecksHint;
+export { GateChecksHint };

@@ -50,4 +50,4 @@ const AuthThemeButton = memo<{ size?: number }>((props) => {
 
 AuthThemeButton.displayName = 'AuthThemeButton';
 
-export default AuthThemeButton;
+export { AuthThemeButton };

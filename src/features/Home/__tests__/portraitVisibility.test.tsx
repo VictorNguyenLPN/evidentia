@@ -7,7 +7,7 @@ import { PortalViewType } from '@/store/chat/slices/portal/initialState';
 interface RenderHomeOptions {
   hiddenWidgets?: string[];
   /** Module factory for the rail inbox. */
-  homeInbox?: () => { default: ComponentType<any> };
+  homeInbox?: () => { HomeInbox: ComponentType<any> };
   /** Persisted "rail settled empty" answers, keyed by cache scope. */
   homeRailEmptyByScope?: Record<string, boolean>;
   isLogin?: boolean;
@@ -18,12 +18,12 @@ interface RenderHomeOptions {
   showHomeRail?: boolean;
 }
 
-const stub = (testId: string) => ({ default: () => <div data-testid={testId} /> });
-const modeStub = (testId: string) => ({
-  default: ({ mode }: { mode?: string }) => <div data-mode={mode} data-testid={testId} />,
-});
+const stub = (testId: string) => () => <div data-testid={testId} />;
+const modeStub =
+  (testId: string) =>
+  ({ mode }: { mode?: string }) => <div data-mode={mode} data-testid={testId} />;
 const inputAreaStub = {
-  default: ({
+  InputArea: ({
     mode,
     showNewModelShortcuts,
   }: {
@@ -35,16 +35,18 @@ const inputAreaStub = {
     </div>
   ),
 };
-const homeHeaderStub = stub('home-header');
+const homeHeaderStub = { HomeHeader: stub('home-header') };
 const portraitBubbleStub = {
-  default: ({ promo }: { promo?: ReactNode }) => <div data-testid={'portrait-bubble'}>{promo}</div>,
+  PortraitBubble: ({ promo }: { promo?: ReactNode }) => (
+    <div data-testid={'portrait-bubble'}>{promo}</div>
+  ),
 };
 
 type RailContentState = 'empty' | 'filled' | 'pending';
 
 /** Rail inbox stub that hands its state callback to the test. */
 const capturingInbox = (capture: (report: (state: RailContentState) => void) => void) => () => ({
-  default: ({ onRailStateChange }: { onRailStateChange: (state: RailContentState) => void }) => {
+  HomeInbox: ({ onRailStateChange }: { onRailStateChange: (state: RailContentState) => void }) => {
     capture(onRailStateChange);
     return <div data-testid={'home-inbox'} />;
   },
@@ -60,7 +62,7 @@ const updateSystemStatus = vi.fn();
 const renderHome = async ({
   hiddenWidgets = [],
   homeRailEmptyByScope,
-  homeInbox = () => stub('home-inbox'),
+  homeInbox = () => ({ HomeInbox: stub('home-inbox') }),
   isLogin = true,
   portalViewType,
   promo,
@@ -73,16 +75,18 @@ const renderHome = async ({
 
   vi.doMock('react-i18next', () => ({ useTranslation: translate }));
   vi.doMock('../HomeHeader', () => homeHeaderStub);
-  vi.doMock('../HomeModeContent', () => modeStub('home-mode-content'));
-  vi.doMock('../HomePortrait', () => stub('home-portrait'));
+  vi.doMock('../HomeModeContent', () => ({ HomeModeContent: modeStub('home-mode-content') }));
+  vi.doMock('../HomePortrait', () => ({ HomePortrait: stub('home-portrait') }));
   vi.doMock('../InputArea', () => inputAreaStub);
   vi.doMock('../PortraitBubble', () => portraitBubbleStub);
-  vi.doMock('../AcceptancePortalDrawer', () => stub('acceptance-portal-drawer'));
+  vi.doMock('../AcceptancePortalDrawer', () => ({
+    AcceptancePortalDrawer: stub('acceptance-portal-drawer'),
+  }));
   vi.doMock('@/business/client/features/useHomePromoLine', () => ({
     useHomePromoLine: vi.fn(() => promo),
   }));
   vi.doMock('@/features/HomeInbox', homeInbox);
-  vi.doMock('@/libs/swr/useCacheScope', () => ({ useCacheScope: () => CACHE_SCOPE }));
+  vi.doMock('@/libs/swr/useCacheScope', () => ({ useCacheScope: vi.fn(() => CACHE_SCOPE) }));
   function selectFromChatStore(selector: (state: unknown) => unknown) {
     return selector({ portalViewType });
   }
@@ -111,7 +115,7 @@ const renderHome = async ({
   }
   vi.doMock('@/store/user', () => ({ useUserStore: selectFromUserStore }));
 
-  const { default: Home } = await import('../index');
+  const { Home } = await import('../index');
 
   render(<Home />);
 };

@@ -1,7 +1,7 @@
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { type ReactNode, Suspense } from 'react';
 
-import Analytics from '@/components/Analytics';
+import { Analytics } from '@/components/Analytics';
 
 const inVercel = process.env.VERCEL === '1';
 

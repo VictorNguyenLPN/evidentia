@@ -1,7 +1,6 @@
 ---
 name: chat-sdk
 description: 'Use for multi-platform bots built with chat SDK: webhooks, mentions, slash commands, cards, modals and streaming.'
-user-invocable: false
 ---
 
 # Chat SDK

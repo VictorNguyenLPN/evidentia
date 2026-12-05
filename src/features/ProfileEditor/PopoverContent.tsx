@@ -5,11 +5,11 @@ import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ScrollSignalProvider } from '@/features/ChatInput/ActionBar/Tools/ScrollSignalContext';
-import ToolsList, { toolsListStyles } from '@/features/ChatInput/ActionBar/Tools/ToolsList';
+import { ToolsList, toolsListStyles } from '@/features/ChatInput/ActionBar/Tools/ToolsList';
 import { MARKETPLACE_INSTALLED_CONNECTORS_PATH } from '@/features/Marketplace/paths';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
-import Empty from './Empty';
+import { Empty } from './Empty';
 
 const SKILL_ICON_SIZE = 20;
 
@@ -147,4 +147,4 @@ const PopoverContent = memo<PopoverContentProps>((props) => {
 
 PopoverContent.displayName = 'PopoverContent';
 
-export default PopoverContent;
+export { PopoverContent };

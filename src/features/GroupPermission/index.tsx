@@ -4,16 +4,16 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
-import NavHeader from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
+import { NavHeader } from '@/features/NavHeader';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useAgentGroupStore } from '@/store/agentGroup';
 import { agentGroupSelectors } from '@/store/agentGroup/selectors';
 import { StyleSheet } from '@/utils/style';
 
-import GroupBreadcrumb from './GroupBreadcrumb';
-import PermissionForm from './PermissionForm';
+import { GroupBreadcrumb } from './GroupBreadcrumb';
+import { PermissionForm } from './PermissionForm';
 
 const styles = StyleSheet.create({
   body: {
@@ -60,4 +60,4 @@ const GroupPermission = memo(() => {
 
 GroupPermission.displayName = 'GroupPermission';
 
-export default GroupPermission;
+export { GroupPermission };

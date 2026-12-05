@@ -3,7 +3,7 @@
 import { createModal, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import AddTaskContent, { type AddTaskContentProps } from './AddTaskContent';
+import { AddTaskContent, type AddTaskContentProps } from './AddTaskContent';
 
 export type { AddTaskContentProps };
 

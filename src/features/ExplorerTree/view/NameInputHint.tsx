@@ -40,4 +40,4 @@ const NameInputHint = ({ hint }: { hint: NameInputHintState }) => (
   </div>
 );
 
-export default NameInputHint;
+export { NameInputHint };

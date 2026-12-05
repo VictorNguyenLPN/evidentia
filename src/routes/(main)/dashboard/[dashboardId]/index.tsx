@@ -2,7 +2,7 @@
 
 import { Navigate, useParams } from 'react-router';
 
-import DashboardBoardPage from '@/features/Dashboard/BoardPage';
+import { DashboardBoardPage } from '@/features/Dashboard/BoardPage';
 import { getHomeDashboardRedirect } from '@/features/Dashboard/utils/path';
 import { dashboardSelectors, useDashboardStore } from '@/store/dashboard';
 

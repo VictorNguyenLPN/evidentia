@@ -1,20 +1,19 @@
 ---
 name: spa-routes
-description: 'Use for SPA routes and page segments: Web/desktop/mobile/popup routers, redirects and src/routes-to-features boundaries.'
-user-invocable: false
+description: 'Use for SPA routes and page segments: Web/mobile/popup routers, redirects and src/routes-to-features boundaries.'
 ---
 
 # SPA Routes and Features Guide
 
 SPA structure:
 
-- **`src/spa/`** – Entry points (`entry.web.tsx`, `entry.mobile.tsx`, `entry.desktop.tsx`) and router config (`router/`). Router lives here to avoid confusion with `src/routes/`.
+- **`src/spa/`** – Entry points (`entry.web.tsx`, `entry.mobile.tsx`; inherited Desktop entries are not a delivery target) and router config (`router/`). Router lives here to avoid confusion with `src/routes/`.
 - **`src/routes/`** – Page segments only (roots).
 - **`src/features/`** – Business logic and UI by domain.
 
 This project uses a **roots vs features** split: `src/routes/` only holds page segments; business logic and UI live in `src/features/` by domain.
 
-**Agent constraint — shared desktop router:** Common Web/Electron paths, nesting, metadata, lazy loaders, and preload groups belong in `src/spa/router/desktopRouter.shared.tsx`. The two `desktopRouter.config*` files are thin platform adapters; change them only for genuine runtime differences. Do not duplicate a common route in both adapters.
+**Evidentia scope:** `apps/desktop` is removed. The `desktopRouter.*` filenames describe the retained wide-screen Web route tree. Put content paths, nesting, metadata, lazy loaders and preload groups in `desktopRouter.shared.tsx` or its subtree modules; keep `desktopRouter.config.tsx` a thin Web adapter. Preserve existing router/mobile parity tests. Do not recreate an Electron adapter or require mirrored Electron UI changes.
 
 ## When to Use This Skill
 
@@ -62,7 +61,6 @@ Each feature should:
 1. **Choose the route group**
    - `(main)/` – desktop main app
    - `(mobile)/` – mobile
-   - `(desktop)/` – Electron-specific
    - `onboarding/`, `share/` – special flows
 
 2. **Create only segment files under `src/routes/`**
@@ -77,8 +75,8 @@ Each feature should:
    - Page: import from `@/features/MyFeature` (or a specific subpath) and render; no business logic in the route file.
 
 5. **Register the route in the correct definition layer**
-   - **Shared Web/Electron route:** add the segment once in `desktopRouter.shared.tsx` with `dynamicElement` / `dynamicLayout`. Put its `preloadId` there as part of the shared lazy-loader definition.
-   - **Web-only or Electron-only route:** add it to the corresponding thin `desktopRouter.config.tsx` adapter. Keep platform-only differences explicit and small.
+   - **Web content route:** add the segment once in `desktopRouter.shared.tsx` with `dynamicElement` / `dynamicLayout`. Put its `preloadId` there as part of the shared lazy-loader definition.
+   - **Web shell-specific route:** use the thin `desktopRouter.config.tsx` adapter only for shell behavior outside the shared content tree.
    - **Mobile counterpart (required for every desktop main-area route):** see §3c. `mobileRouter.parity.test.ts` fails until the mobile router resolves the new URL to the same pattern, or the route is listed in `MOBILE_UNSUPPORTED` with a reason.
    - **Mobile-only flow:** use `mobileRouter.config.tsx`.
 
@@ -96,36 +94,15 @@ Each feature should:
 
 ---
 
-## 3a. Shared desktop route definition and platform adapters
+## 3a. Wide-screen Web route definitions
 
-| File                               | Role                                                                                                                               |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `desktopRouter.shared.tsx`         | Single source of truth for common paths, nesting, metadata, lazy imports, and prioritized route preload groups.                    |
-| `desktopRouter.config.tsx`         | Thin Web adapter: mounts the common content tree at `/` and adds Web-only routes.                                                  |
-| `desktopRouter.config.desktop.tsx` | Thin Electron adapter: injects per-tab Home behavior, TabHost root stubs, and the Electron-only `/desktop-onboarding` local setup. |
+`desktopRouter.shared.tsx` owns common content routes; `desktopRouter.config.tsx` mounts them in the Web shell. Existing subtree modules such as `taskWorkspaceRoutes.tsx`, `projectWorkspaceRoutes.tsx`, `agentPageRoutes.tsx`, `resourceRoutes.tsx` and `workspaceSettingsRoutes.tsx` keep the shared entry small. Do not grow an oversized file; follow `source-layout`.
 
-Add or remove common routes only in `desktopRouter.shared.tsx`, or in a subtree module it imports (`taskWorkspaceRoutes.tsx`, `projectWorkspaceRoutes.tsx`, `agentPageRoutes.tsx`, `memoryRoutes.tsx`, `resourceRoutes.tsx`, `workspaceSettingsRoutes.tsx` for the padded `/:slug/settings/*` tabs) — the shared file is over the 1200-line limit, so large subtrees move out instead of growing it. Add any new subtree module to `readRouterSources` in `desktopRouter.sync.test.tsx`. Keep `desktopRouter.sync.test.tsx` passing so path behavior, lazy boundaries, preload ownership, and the intentional platform differences remain verified.
+Inspect `desktopRouter.sync.test.tsx` and the relevant subtree tests when route ownership changes. The sync test name is inherited; do not create a missing Electron config just to satisfy old documentation.
 
----
+## 3b. Inherited Desktop variants
 
-## 3b. Other `.desktop.{ts,tsx}` variants inside `src/routes/`
-
-The thin router adapters are not duplicated trees. Other route modules may still colocate a `<name>.desktop.{ts,tsx}` next to a base `<name>.{ts,tsx}`; Vite's resolver swaps in the `.desktop` file for Electron builds. Those paired module implementations still carry a drift risk.
-
-Known variants today:
-
-| Base file (web)                                  | Desktop file (Electron)                                  | Purpose                                                                                                                                    |
-| ------------------------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/features/Settings/features/componentMap.ts` | `src/features/Settings/features/componentMap.desktop.ts` | Settings tab → component map. Web uses dynamic `import()`; desktop uses sync imports. `componentMap.sync.test.ts` enforces identical keys. |
-| `src/routes/(main)/agent/index.tsx`              | `src/routes/(main)/agent/index.desktop.tsx`              | Page entry. Desktop variant overrides the web page wholesale (e.g. extra popup guards).                                                    |
-| `src/routes/(main)/group/index.tsx`              | `src/routes/(main)/group/index.desktop.tsx`              | Same pattern as agent.                                                                                                                     |
-
-**Rules:**
-
-1. After editing **any** `.ts`/`.tsx` under `src/routes/`, glob the same directory for a `<filename>.desktop.{ts,tsx}` sibling. If one exists, apply the equivalent change there in the same commit.
-2. When adding a new SettingsTab, register it in **both** `componentMap.ts` (with `dynamic(...)`) and `componentMap.desktop.ts` (with a sync `import`). `componentMap.sync.test.ts` will fail the build otherwise.
-3. When adding a new desktop-only page wholesale-override, prefer a single base file with platform-aware code over introducing a new `.desktop.tsx` variant — only add a new variant when the two trees genuinely diverge (different store wiring, different popup guards, etc.).
-4. When deleting, remove **both** files together.
+Some `.desktop.tsx` modules and bridge packages remain. Inspect imports and current synchronization tests before changing a shared contract. Do not add an Electron-only route, mirror every Web edit into an unused variant, or remove shared dependencies as an incidental route change. Keep the intended Web build working with the Evidentia exclusions.
 
 ---
 

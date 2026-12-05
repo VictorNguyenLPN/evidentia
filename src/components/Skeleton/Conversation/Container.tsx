@@ -38,4 +38,4 @@ const ConversationSkeletonContainer = ({
   );
 };
 
-export default ConversationSkeletonContainer;
+export { ConversationSkeletonContainer };

@@ -2,13 +2,14 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NotFound from '@/components/404';
-import AsyncError from '@/components/AsyncError';
-import TaskAcceptance from '@/features/AgentTasks/AgentTaskDetail/TaskAcceptance';
-import TaskActivities from '@/features/AgentTasks/AgentTaskDetail/TaskActivities';
-import TaskArtifacts from '@/features/AgentTasks/AgentTaskDetail/TaskArtifacts';
-import TaskDetailSkeleton from '@/features/AgentTasks/AgentTaskDetail/TaskDetailSkeleton';
-import TopicChatDrawer, {
+import { NotFound } from '@/components/404';
+import { AsyncError } from '@/components/AsyncError';
+import { TaskAcceptance } from '@/features/AgentTasks/AgentTaskDetail/TaskAcceptance';
+import { TaskActivities } from '@/features/AgentTasks/AgentTaskDetail/TaskActivities';
+import { TaskArtifacts } from '@/features/AgentTasks/AgentTaskDetail/TaskArtifacts';
+import { TaskDetailSkeleton } from '@/features/AgentTasks/AgentTaskDetail/TaskDetailSkeleton';
+import {
+  TopicChatDrawer,
   TopicChatDrawerBody,
 } from '@/features/AgentTasks/AgentTaskDetail/TopicChatDrawer';
 import { useActiveTaskResult } from '@/features/AgentTasks/AgentTaskDetail/useActiveTaskResult';
@@ -80,4 +81,4 @@ const Body = memo(() => {
 });
 
 Body.displayName = 'TaskResultPortalBody';
-export default Body;
+export { Body };

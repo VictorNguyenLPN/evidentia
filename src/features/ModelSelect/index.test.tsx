@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ModelSelect from './index';
+import { ModelSelect } from './index';
 
 const { guardState, selectState, storeState } = vi.hoisted(() => ({
   guardState: {} as { isModelHidden?: (modelId: string, providerId: string) => boolean },

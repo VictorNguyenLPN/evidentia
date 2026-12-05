@@ -6,7 +6,7 @@ import { render } from '@testing-library/react';
 import type { ComponentProps, ComponentType, ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ShareButton from './index';
+import { ShareButtonComponent as ShareButton } from './index';
 
 const mocks = vi.hoisted(() => ({
   activeTopicId: 'topic-1' as string | undefined,

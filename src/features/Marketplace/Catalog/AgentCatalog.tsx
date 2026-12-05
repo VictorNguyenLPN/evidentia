@@ -6,8 +6,8 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
-import Pagination from '@/features/Community/List/Pagination';
+import { AsyncError } from '@/components/AsyncError';
+import { Pagination } from '@/features/Community/List/Pagination';
 import { buildAssistantListQuery } from '@/features/CommunityAgentList/assistantListQuery';
 import { CATEGORY_LABEL_KEYS } from '@/features/Onboarding/steps/AgentPickerStep/categoryLabels';
 import { useOnboardingAgentTemplates } from '@/hooks/useOnboardingAgentTemplates';
@@ -23,7 +23,7 @@ import {
 
 import { AgentGrid, agentGridStyles, AgentSection } from '../Agents/AgentSection';
 import { AgentGridSkeleton, AgentSectionSkeleton, FeaturedSkeleton } from '../Agents/AgentSkeleton';
-import FeaturedAgentCard from '../Agents/FeaturedAgentCard';
+import { FeaturedAgentCard } from '../Agents/FeaturedAgentCard';
 import {
   AGENT_PREVIEW_COUNT,
   fromCommunity,
@@ -35,7 +35,7 @@ import {
 } from '../Agents/marketAgentCatalog';
 import { MARKETPLACE_AGENT_PATH } from '../paths';
 import { useSeenOnce } from './CatalogSection';
-import DiscoverCatalogHeader from './DiscoverCatalogHeader';
+import { DiscoverCatalogHeader } from './DiscoverCatalogHeader';
 import {
   buildCatalogListUrl,
   CATALOG_LIST_PAGE_SIZE,

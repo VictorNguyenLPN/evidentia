@@ -38,4 +38,4 @@ const FormSliderWithInput = memo<FormSliderWithInputProps>(
 
 FormSliderWithInput.displayName = 'FormSliderWithInput';
 
-export default FormSliderWithInput;
+export { FormSliderWithInput };

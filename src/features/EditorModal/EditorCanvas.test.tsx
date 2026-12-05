@@ -8,7 +8,7 @@ import { act, cleanup, render, screen } from '@testing-library/react';
 import { memo, useEffect, useRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import EditorCanvas from './EditorCanvas';
+import { EditorCanvas } from './EditorCanvas';
 
 vi.mock('@/features/EditorCanvas/TypoBar', () => ({
   TypoBar: () => null,

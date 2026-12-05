@@ -6,14 +6,14 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { useAppOrigin } from '@/hooks/useAppOrigin';
 import { usePermission } from '@/hooks/usePermission';
 
 import { IntegrationConnectionsSkeleton } from '../Skeleton';
 import { useInstallResult } from '../useInstallResult';
 import { useLinearIntegration } from '../useLinearIntegration';
-import Connections from './Connections';
+import { Connections } from './Connections';
 import { buildLinearInstallHref } from './installHref';
 
 const KNOWN_ERRORS = new Set([
@@ -73,4 +73,4 @@ const WorkspaceAccess = memo(() => {
 
 WorkspaceAccess.displayName = 'LinearWorkspaceAccess';
 
-export default WorkspaceAccess;
+export { WorkspaceAccess };

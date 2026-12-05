@@ -5,11 +5,11 @@ import { Loader2Icon, PanelsTopLeftIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PortalMoreMenu from '@/features/Portal/components/PortalMoreMenu';
+import { PortalMoreMenu } from '@/features/Portal/components/PortalMoreMenu';
 import { densityTokens, sidebarRow } from '@/styles/density.stylex';
 
-import CanvasFrame from './CanvasFrame';
-import CanvasShareButton from './CanvasShareButton';
+import { CanvasFrame } from './CanvasFrame';
+import { CanvasShareButton } from './CanvasShareButton';
 import { useCanvasMoreMenu } from './useCanvasMoreMenu';
 import { useAwaitingCanvasSave, useCanvasTabView, useCanvasVersion } from './useCanvasVersion';
 import { usePendingCanvasUpdate } from './usePendingCanvasUpdate';
@@ -137,4 +137,4 @@ const CanvasPane = memo<CanvasPaneProps>(({ canvasId }) => {
 
 CanvasPane.displayName = 'WorkingSidebarCanvasPane';
 
-export default CanvasPane;
+export { CanvasPane };

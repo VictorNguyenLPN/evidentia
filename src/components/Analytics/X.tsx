@@ -50,4 +50,4 @@ const XAds = memo<XAdsProps>(({ eventIds, pixelId, purchaseEventId }) => {
   return null;
 });
 
-export default XAds;
+export { XAds };

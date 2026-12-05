@@ -4,11 +4,11 @@ import { type FlexboxProps } from '@lobehub/ui';
 import { cssVar, Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 
-import ThemeButton from '@/features/User/UserPanel/ThemeButton';
+import { ThemeButton } from '@/features/User/UserPanel/ThemeButton';
 import { useUserStore } from '@/store/user';
 import { authSelectors, userProfileSelectors } from '@/store/user/selectors';
 
-import UserAvatar from './UserAvatar';
+import { UserAvatar } from './UserAvatar';
 import { type UserAvatarProps } from './UserAvatar';
 
 export interface UserInfoProps extends FlexboxProps {
@@ -51,4 +51,4 @@ const UserInfo = memo<UserInfoProps>(({ avatarProps, onClick, ...rest }) => {
   );
 });
 
-export default UserInfo;
+export { UserInfo };

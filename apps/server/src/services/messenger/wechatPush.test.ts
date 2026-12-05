@@ -40,7 +40,7 @@ vi.mock('@/database/models/messengerAccountLink', () => ({
   },
 }));
 
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => redisHolder.current,
 }));
 

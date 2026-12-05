@@ -58,4 +58,4 @@ const MobilePortal = () => {
   );
 };
 
-export default MobilePortal;
+export { MobilePortal };

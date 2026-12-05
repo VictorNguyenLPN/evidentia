@@ -81,4 +81,4 @@ const ErrorDetails = memo<{
   );
 });
 
-export default ErrorDetails;
+export { ErrorDetails };

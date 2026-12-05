@@ -1,7 +1,7 @@
 import { BrainCircuit, Scale } from 'lucide-react';
 import type { RouteObject } from 'react-router';
 
-import MemorySkeleton from '@/components/Skeleton/Memory';
+import { MemorySkeleton } from '@/components/Skeleton/Memory';
 import { activityListLoader } from '@/spa/router/activityListLoader';
 import { memoryRulesLoader } from '@/spa/router/expertiseLoaders';
 import { identitiesListLoader } from '@/spa/router/identitiesListLoader';

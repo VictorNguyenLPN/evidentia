@@ -92,4 +92,4 @@ const collapseSections = (tree: MdastNode) => {
 
 const remarkCollapsibleSections = () => collapseSections;
 
-export default remarkCollapsibleSections;
+export { remarkCollapsibleSections };

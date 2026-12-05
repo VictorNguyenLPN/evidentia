@@ -17,7 +17,7 @@ vi.mock('react-i18next', () => ({
 // hosts the left panel toggle; the toggle itself is covered by the NavHeader
 // tests (`getNavHeaderLeading`), so the page only has to keep it mounted.
 vi.mock('@/features/NavHeader', () => ({
-  default: () => <div data-testid={'works-nav-header'} />,
+  NavHeader: () => <div data-testid={'works-nav-header'} />,
 }));
 
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
@@ -53,7 +53,7 @@ vi.mock('./hooks', () => ({
 
 vi.mock('./useOpenWork', () => ({ useOpenWork: () => vi.fn() }));
 
-const { default: WorkGallery } = await import('./index');
+const { WorkGallery } = await import('./index');
 
 describe('WorkGallery page chrome', () => {
   beforeEach(() => {

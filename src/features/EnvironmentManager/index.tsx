@@ -16,14 +16,15 @@ import { ContainerIcon, PlusIcon, RefreshCwIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import VisibilityFilter, {
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import {
   matchesVisibilityFilter,
+  VisibilityFilter,
   type VisibilityFilterValue,
 } from '@/components/VisibilityFilter';
 
 import { openCreateEnvironmentModal } from './CreateEnvironmentModal';
-import EnvironmentItem from './EnvironmentItem';
+import { EnvironmentItem } from './EnvironmentItem';
 import { EnvironmentListSkeleton } from './Skeleton';
 import { type CreatedEnvironment, useEnvironments } from './useEnvironmentData';
 
@@ -150,12 +151,12 @@ const EnvironmentManager = memo<EnvironmentManagerProps>(
         </Button>
         {/* Last and borderless, as on the subscription accounts page. */}
         <ActionIcon
-          loading={refreshing}
-          title={t('environments.refresh')}
-          onClick={refresh}
           icon={RefreshCwIcon}
+          loading={refreshing}
           // A row that runs short of width shrinks its children; the icon keeps its square.
           style={{ flex: 'none' }}
+          title={t('environments.refresh')}
+          onClick={refresh}
         />
       </Flexbox>
     );
@@ -238,4 +239,4 @@ const EnvironmentManager = memo<EnvironmentManagerProps>(
 
 EnvironmentManager.displayName = 'EnvironmentManager';
 
-export default EnvironmentManager;
+export { EnvironmentManager };

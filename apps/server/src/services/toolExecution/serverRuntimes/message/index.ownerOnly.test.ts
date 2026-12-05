@@ -35,7 +35,7 @@ vi.mock('@/server/services/gateway/MessageGatewayClient', () => ({
 vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
   KeyVaultsGateKeeper: { initWithEnvKey: vi.fn().mockResolvedValue({}) },
 }));
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({ getAgentRuntimeRedisClient: () => null }));
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({ getAgentRuntimeRedisClient: () => null }));
 vi.mock('@/server/services/messenger', () => ({
   getMessengerRouter: () => ({ invalidateBot: vi.fn() }),
   messengerPlatformRegistry: { listSerializedPlatforms: vi.fn(() => []) },

@@ -2,8 +2,8 @@
 
 import { memo } from 'react';
 
-import AgentProfilePopup from '@/features/AgentProfileCard/AgentProfilePopup';
-import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
+import { AgentProfilePopup } from '@/features/AgentProfileCard/AgentProfilePopup';
+import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
 
 interface AssigneeProfileAvatarProps {
@@ -43,4 +43,4 @@ const AssigneeProfileAvatar = memo<AssigneeProfileAvatarProps>(({ agentId, size 
 
 AssigneeProfileAvatar.displayName = 'GoalAssigneeProfileAvatar';
 
-export default AssigneeProfileAvatar;
+export { AssigneeProfileAvatar };

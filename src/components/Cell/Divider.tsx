@@ -29,4 +29,4 @@ const Divider = memo(() => {
   return <div {...stylex.props(isDarkMode ? styles.dividerDark : styles.dividerLight)} />;
 });
 
-export default Divider;
+export { Divider };

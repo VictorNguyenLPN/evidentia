@@ -161,4 +161,4 @@ const BriefCardArtifacts = memo<BriefCardArtifactsProps>(({ agentId, artifacts }
   );
 });
 
-export default BriefCardArtifacts;
+export { BriefCardArtifacts };

@@ -12,7 +12,7 @@ import { cacheScope } from '@/libs/replica';
 import { hashQuotaSourceKey, quotaPanelResource } from '@/store/agentQuota/projection';
 import { useElectronStore } from '@/store/electron';
 
-import ClaudeCodeQuotaMenu from './ClaudeCodeQuotaMenu';
+import { ClaudeCodeQuotaMenu } from './ClaudeCodeQuotaMenu';
 import { createQuotaSourceKey } from './QuotaMenu';
 import {
   claudeSnapshot,

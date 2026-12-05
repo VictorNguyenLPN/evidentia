@@ -19,5 +19,3 @@ export const EmojiPicker = memo<EmojiPickerProps>(({ shape = 'square', ...rest }
     </Suspense>
   );
 });
-
-export default EmojiPicker;

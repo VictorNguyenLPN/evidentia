@@ -1,11 +1,13 @@
 'use client';
 
 import { createModal } from '@lobehub/ui';
+import { useState } from 'react';
 
-import FileViewer from '@/features/FileViewer';
+import { FileViewer } from '@/features/FileViewer';
 import { type UploadFileItem } from '@/types/files/upload';
 
 const FilePreviewModalContent = ({ file }: { file: UploadFileItem }) => {
+  const [openedAt] = useState(() => new Date());
   // Get the best available URL for preview
   const previewUrl = file.previewUrl || file.fileUrl || file.base64Url || '';
 
@@ -13,7 +15,7 @@ const FilePreviewModalContent = ({ file }: { file: UploadFileItem }) => {
     <FileViewer
       chunkCount={null}
       chunkingError={null}
-      createdAt={new Date()}
+      createdAt={openedAt}
       embeddingError={null}
       fileType={file.file.type}
       finishEmbedding={false}
@@ -21,7 +23,7 @@ const FilePreviewModalContent = ({ file }: { file: UploadFileItem }) => {
       name={file.file.name}
       size={file.file.size}
       sourceType="upload"
-      updatedAt={new Date()}
+      updatedAt={openedAt}
       url={previewUrl}
     />
   );

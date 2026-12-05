@@ -19,7 +19,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FormInput, FormPassword, FormTextArea } from '@/components/FormInput';
-import InfoTooltip from '@/components/InfoTooltip';
+import { InfoTooltip } from '@/components/InfoTooltip';
 import type { FieldSchema } from '@/server/services/bot/platforms/types';
 
 import { ChoiceList, type ChoiceOption } from './ChoiceList';

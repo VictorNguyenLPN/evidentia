@@ -10,10 +10,12 @@ import type { AgentSkillListItem } from '@/store/tool/slices/agentSkills/project
 
 import { customSkillsOf } from './customSkillFilter';
 import { Row } from './github/GithubRows';
-import SkillIcon from './SkillIcon';
+import { SkillIcon } from './SkillIcon';
 import { useUninstallLibrarySkill } from './useUninstallLibrarySkill';
 
-const AgentSkillDetail = lazy(() => import('@/features/AgentSkillDetail'));
+const AgentSkillDetail = lazy(() =>
+  import('@/features/AgentSkillDetail').then((m) => ({ default: m.AgentSkillDetail })),
+);
 
 const styles = stylex.create({
   grid: {

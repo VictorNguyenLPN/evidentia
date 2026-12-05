@@ -24,4 +24,4 @@ const TestCaseCreateFooter: FC<FooterProps> = ({ formId, loading }) => {
   );
 };
 
-export default TestCaseCreateFooter;
+export { TestCaseCreateFooter };

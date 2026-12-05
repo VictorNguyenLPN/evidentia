@@ -48,4 +48,4 @@ const CreateCredButton: FC<CreateCredButtonProps> = ({ disabled, onCreate, size 
   );
 };
 
-export default CreateCredButton;
+export { CreateCredButton };

@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { useUserStore } from '@/store/user';
 import { toolInterventionSelectors } from '@/store/user/selectors';
 
-import ApprovalActions from '../Messages/AssistantGroup/Tool/Detail/Intervention/ApprovalActions';
+import { ApprovalActions } from '../Messages/AssistantGroup/Tool/Detail/Intervention/ApprovalActions';
 
 const styles = stylex.create({
   description: {
@@ -151,4 +151,4 @@ class UserInterventionErrorBoundary extends Component<
   }
 }
 
-export default UserInterventionErrorBoundary;
+export { UserInterventionErrorBoundary };

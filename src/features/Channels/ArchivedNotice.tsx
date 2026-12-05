@@ -5,7 +5,7 @@ import { Archive } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 
 import { styles } from './style';
 import { useChannelArchive } from './useChannelArchive';

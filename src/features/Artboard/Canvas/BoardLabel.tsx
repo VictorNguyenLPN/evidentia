@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { flowStateColor } from '@/features/Acceptance/Viewer/Flow/flowStateColor';
 import { sx } from '@/styles/sx';
 
-import StatusTag, { stateIcon } from '../StatusTag';
+import { stateIcon, StatusTag } from '../StatusTag';
 import { artboardTokens } from '../tokens.stylex';
 import { type FlowNodeState, isFlagged } from '../Verify/flow';
 import {
@@ -18,8 +18,8 @@ import {
   tagWidth,
   textWidth,
 } from './boardLabelLayout';
-import ChoiceRadio, { type BoardChoice, RADIO_WIDTH } from './ChoiceRadio';
-import RecommendBadge from './RecommendBadge';
+import { type BoardChoice, ChoiceRadio, RADIO_WIDTH } from './ChoiceRadio';
+import { RecommendBadge } from './RecommendBadge';
 
 const ICON_WIDTH = 16;
 const LOCK_WIDTH = 18;
@@ -191,4 +191,4 @@ const BoardLabel = ({
   );
 };
 
-export default BoardLabel;
+export { BoardLabel };

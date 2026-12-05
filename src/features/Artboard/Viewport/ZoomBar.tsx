@@ -90,4 +90,4 @@ const ZoomBar = ({ k, onFit, onZoom }: ZoomBarProps) => {
   );
 };
 
-export default ZoomBar;
+export { ZoomBar };

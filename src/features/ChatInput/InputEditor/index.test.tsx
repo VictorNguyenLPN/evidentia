@@ -2,7 +2,7 @@ import { RequestTrigger } from '@lobechat/types';
 import { act, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import InputEditor from './index';
+import { InputEditor } from './index';
 
 const permission = vi.hoisted(() => ({
   allowed: false,
@@ -250,7 +250,7 @@ vi.mock('./ActionTag', () => ({
 vi.mock('./ImageRefTag', () => ({ useImageRefTagSync: vi.fn() }));
 vi.mock('./MentionMenu', () => ({ createMentionMenu: vi.fn(() => vi.fn(() => null)) }));
 vi.mock('./Placeholder', () => ({
-  default: () => <span>placeholder</span>,
+  Placeholder: () => <span>placeholder</span>,
 }));
 vi.mock('./plugins', () => ({
   createChatInputRichPlugins: () => ['rich-plugins'],

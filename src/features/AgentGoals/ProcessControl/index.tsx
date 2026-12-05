@@ -4,20 +4,20 @@ import { Accordion, type AccordionItemType, Flexbox, Tag, Text } from '@lobehub/
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Lifecycle from '@/features/Portal/GoalMetric/Lifecycle';
+import { Lifecycle } from '@/features/Portal/GoalMetric/Lifecycle';
 import { usePermission } from '@/hooks/usePermission';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { goalSelectors, useGoalStore } from '@/store/goal';
 
-import GoalAcceptanceCriteria from '../GoalAcceptanceCriteria';
+import { GoalAcceptanceCriteria } from '../GoalAcceptanceCriteria';
 import { buildDecisionRows } from './decisionList';
-import Decisions from './Decisions';
-import DeliveryTabs from './DeliveryTabs';
-import Frontier from './Frontier';
+import { Decisions } from './Decisions';
+import { DeliveryTabs } from './DeliveryTabs';
+import { Frontier } from './Frontier';
 import { buildGoalGraphView } from './goalGraphViewModel';
-import GoalResultTabs from './GoalResultTabs';
-import Graph from './Graph';
+import { GoalResultTabs } from './GoalResultTabs';
+import { Graph } from './Graph';
 import {
   isGoalClosed,
   isGoalPlanning,
@@ -215,4 +215,4 @@ const ProcessControl = memo<ProcessControlProps>(
 
 ProcessControl.displayName = 'GoalProcessControl';
 
-export default ProcessControl;
+export { ProcessControl };

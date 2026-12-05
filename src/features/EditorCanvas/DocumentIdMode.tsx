@@ -6,8 +6,8 @@ import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createStoreUpdater } from 'zustand-utils';
 
-import NotFound from '@/components/404';
-import AsyncError from '@/components/AsyncError';
+import { NotFound } from '@/components/404';
+import { AsyncError } from '@/components/AsyncError';
 import { ArticleSkeleton } from '@/components/Skeleton';
 import { useSaveDocumentHotkey } from '@/hooks/useHotkeys';
 import { useDocumentStore } from '@/store/document';
@@ -15,8 +15,8 @@ import { editorSelectors } from '@/store/document/slices/editor';
 import { isTrpcErrorCode } from '@/utils/trpcError';
 
 import { type EditorCanvasProps } from './EditorCanvas';
-import InternalEditor from './InternalEditor';
-import UnsavedChangesGuard from './UnsavedChangesGuard';
+import { InternalEditor } from './InternalEditor';
+import { UnsavedChangesGuard } from './UnsavedChangesGuard';
 
 /**
  * Loading skeleton for the editor
@@ -202,25 +202,22 @@ const DocumentIdMode = memo<DocumentIdModeProps>(
       [documentId],
     );
 
-    const handleEditorInit = useCallback(
-      (editorInstance: IEditor) => {
-        // A room fills the editor itself; loading the stored body would duplicate it.
-        if (collab) {
-          onInit?.(editorInstance);
-          return;
-        }
-        // This is the first hydration whenever the editor mounts after the document
-        // loaded. Record it, or the effect below — whose `isEditorInitialized` is
-        // only re-read on a later render (e.g. the version bump of our own autosave)
-        // — treats the document as never hydrated and `setDocument`s it again,
-        // resetting the caret and selection mid-edit.
-        initializedDocIdRef.current = documentId;
-        hydratedVersionRef.current = remoteDocumentVersion;
+    const handleEditorInit = (editorInstance: IEditor) => {
+      // A room fills the editor itself; loading the stored body would duplicate it.
+      if (collab) {
+        onInit?.(editorInstance);
+        return;
+      }
+      // This is the first hydration whenever the editor mounts after the document
+      // loaded. Record it, or the effect below — whose `isEditorInitialized` is
+      // only re-read on a later render (e.g. the version bump of our own autosave)
+      // — treats the document as never hydrated and `setDocument`s it again,
+      // resetting the caret and selection mid-edit.
+      initializedDocIdRef.current = documentId;
+      hydratedVersionRef.current = remoteDocumentVersion;
 
-        hydrate(editorInstance, isAwaitingBody);
-      },
-      [collab, documentId, hydrate, isAwaitingBody, onInit, remoteDocumentVersion],
-    );
+      hydrate(editorInstance, isAwaitingBody);
+    };
 
     // Critical fix: if the editor is already initialized, we need to manually call onEditorInit
     // because the onInit callback only fires on the first editor initialization
@@ -354,4 +351,4 @@ const DocumentIdMode = memo<DocumentIdModeProps>(
 
 DocumentIdMode.displayName = 'DocumentIdMode';
 
-export default DocumentIdMode;
+export { DocumentIdMode };

@@ -64,4 +64,4 @@ const DiagnosticsField = memo(() => {
 
 DiagnosticsField.displayName = 'DiagnosticsField';
 
-export default DiagnosticsField;
+export { DiagnosticsField };

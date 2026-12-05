@@ -8,14 +8,14 @@ import { SkeletonBar } from '@/components/Skeleton';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 
-import ContextWindow from '../ActionBar/Token';
+import { ContextWindow } from '../ActionBar/Token';
 import { useAgentId } from '../hooks/useAgentId';
 import { useChatInputResourceAccess } from '../hooks/useChatInputResourceAccess';
 import { useEffectiveAgentMode } from '../hooks/useEffectiveAgentMode';
 import { useChatInputStore } from '../store';
-import ApprovalMode from './ApprovalMode';
+import { ModeSelector as ApprovalMode } from './ApprovalMode';
 import { resolveControlBarView } from './resolveControlBarView';
-import WorkspaceControls from './WorkspaceControls';
+import { WorkspaceControls } from './WorkspaceControls';
 
 const styles = stylex.create({
   // `flex: none` keeps the row at 28px inside the column-flex composer; without
@@ -118,4 +118,4 @@ const ControlBar = memo(() => {
 
 ControlBar.displayName = 'ControlBar';
 
-export default ControlBar;
+export { ControlBar };

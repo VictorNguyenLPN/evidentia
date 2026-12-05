@@ -90,4 +90,4 @@ const ModelRatingRadar: FC<ModelRatingRadarProps> = memo(({ dimensions }) => {
 
 ModelRatingRadar.displayName = 'ModelRatingRadar';
 
-export default ModelRatingRadar;
+export { ModelRatingRadar };

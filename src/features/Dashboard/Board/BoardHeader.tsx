@@ -124,4 +124,4 @@ const BoardHeader = memo<BoardHeaderProps>(
 
 BoardHeader.displayName = 'DashboardBoardHeader';
 
-export default BoardHeader;
+export { BoardHeader };

@@ -15,7 +15,7 @@ const stringifyHashtags = (hashtags: string[], joinfix: string = ',', prefix?: s
  * (Reddit, Telegram, WhatsApp, Mastodon). X and Weibo live in
  * `@/features/SocialShare` so every entry posts the same copy.
  */
-export const useShare = ({
+export const buildShareLinks = ({
   url,
   title,
   desc,

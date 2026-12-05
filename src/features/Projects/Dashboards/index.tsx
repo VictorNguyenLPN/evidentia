@@ -5,17 +5,18 @@ import { BlocksIcon, LayoutDashboardIcon, PlusIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import AsyncError from '@/components/AsyncError';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { openCreateDashboardModal } from '@/features/Dashboard/DashboardFormModal';
-import DashboardListCard, {
+import {
+  DashboardListCard,
   dashboardListStyles,
 } from '@/features/Dashboard/List/DashboardListCard';
 import { dashboardPageStyles as pageStyles } from '@/features/Dashboard/pageStyles';
-import DashboardWidgetGrid from '@/features/Dashboard/WidgetGrid';
-import NavHeader from '@/features/NavHeader';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { DashboardWidgetGrid } from '@/features/Dashboard/WidgetGrid';
+import { NavHeader } from '@/features/NavHeader';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 import { usePermission } from '@/hooks/usePermission';
@@ -180,4 +181,4 @@ const ProjectDashboards = () => {
   return <ProjectDashboardsPage projectId={detail.project.id} />;
 };
 
-export default ProjectDashboards;
+export { ProjectDashboards };

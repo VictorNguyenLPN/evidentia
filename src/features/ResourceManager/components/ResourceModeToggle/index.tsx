@@ -104,4 +104,4 @@ const ResourceModeToggle = memo(() => {
 
 ResourceModeToggle.displayName = 'ResourceModeToggle';
 
-export default ResourceModeToggle;
+export { ResourceModeToggle };

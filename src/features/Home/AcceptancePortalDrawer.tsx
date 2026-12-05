@@ -45,4 +45,4 @@ const AcceptancePortalDrawer = memo(() => {
 
 AcceptancePortalDrawer.displayName = 'AcceptancePortalDrawer';
 
-export default AcceptancePortalDrawer;
+export { AcceptancePortalDrawer };

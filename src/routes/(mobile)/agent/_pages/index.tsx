@@ -1,1 +1,1 @@
-export { default } from '@/features/MobileShell/AgentPagesLayout';
+export { MobileAgentPagesLayout as default } from '@/features/MobileShell/AgentPagesLayout';

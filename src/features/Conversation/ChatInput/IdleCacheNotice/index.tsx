@@ -134,7 +134,7 @@ const IdleCacheNotice = memo(() => {
 
 IdleCacheNotice.displayName = 'IdleCacheNotice';
 
-export default IdleCacheNotice;
+export { IdleCacheNotice };
 
 export { toTTLLookup } from './promptCacheState';
 export { useIdleCacheNotice, usePromptCacheState } from './useIdleCacheNotice';

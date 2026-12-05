@@ -1,7 +1,7 @@
 import { useTopicDrawerPortalHostViewType } from '@/features/AgentTasks/hooks/useTopicDrawerArtifactPortal';
 import { PortalContent } from '@/features/Portal/PortalContent';
 
-import Body from '../features/Body';
+import { Body } from '../features/Body';
 
 const Layout = () => {
   const viewType = useTopicDrawerPortalHostViewType();
@@ -9,4 +9,4 @@ const Layout = () => {
   return <PortalContent renderBody={(body) => <Body>{body}</Body>} viewType={viewType} />;
 };
 
-export default Layout;
+export { Layout };

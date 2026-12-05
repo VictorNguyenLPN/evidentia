@@ -3,7 +3,7 @@
 import type { FormInstance } from '@lobehub/ui/form';
 import { memo } from 'react';
 
-import ModelConfigForm from './Form';
+import { ModelConfigForm } from './Form';
 
 interface CreateNewModelContentProps {
   existingModelIds?: string[];
@@ -21,4 +21,4 @@ const CreateNewModelContent = memo<CreateNewModelContentProps>(
   ),
 );
 
-export default CreateNewModelContent;
+export { CreateNewModelContent };

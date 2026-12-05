@@ -4,8 +4,8 @@ import { Text } from '@lobehub/ui';
 import { Fragment, useEffect, useState } from 'react';
 
 import { useCodingPlansTab } from '@/business/client/hooks/useCodingPlansTab';
-import NavHeader from '@/features/NavHeader';
-import SettingContainer from '@/features/Setting/SettingContainer';
+import { NavHeader } from '@/features/NavHeader';
+import { SettingContainer } from '@/features/Setting/SettingContainer';
 import { useSettingsAnchorScroll } from '@/features/SettingsSearch/anchor';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { SettingsTabs } from '@/store/global/initialState';
@@ -115,4 +115,4 @@ const SettingsContent = ({ mobile, activeTab }: SettingsContentProps) => {
   );
 };
 
-export default SettingsContent;
+export { SettingsContent };

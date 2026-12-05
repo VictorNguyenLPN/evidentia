@@ -5,7 +5,7 @@ import { Form } from '@lobehub/ui/form';
 
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import { SettingsFormSkeleton, SWITCH_CONTROL } from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
@@ -218,4 +218,4 @@ const Body = () => (
 
 const ConversationSkeleton: SettingsTabSkeleton = { Body };
 
-export default ConversationSkeleton;
+export { ConversationSkeleton };

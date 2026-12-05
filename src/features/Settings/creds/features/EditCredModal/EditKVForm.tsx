@@ -9,8 +9,8 @@ import { useTranslation } from 'react-i18next';
 
 import { usePermission } from '@/hooks/usePermission';
 
-import CredFormFooter from '../CredFormFooter';
-import KVPairsField from '../KVPairsField';
+import { CredFormFooter } from '../CredFormFooter';
+import { KVPairsField } from '../KVPairsField';
 import { type CredsApi } from '../useCredsApi';
 import { buildKVUpdateInput } from './kvUpdateInput';
 
@@ -151,4 +151,4 @@ const EditKVForm: FC<EditKVFormProps> = ({ cred, credsApi, onCancel, onSuccess, 
   );
 };
 
-export default EditKVForm;
+export { EditKVForm };

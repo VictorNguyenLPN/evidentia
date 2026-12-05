@@ -125,4 +125,4 @@ const SkillFrontmatterCard = memo<SkillFrontmatterCardProps>(
 
 SkillFrontmatterCard.displayName = 'SkillFrontmatterCard';
 
-export default SkillFrontmatterCard;
+export { SkillFrontmatterCard };

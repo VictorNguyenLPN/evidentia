@@ -19,4 +19,4 @@ const Render = memo<MarkdownElementProps<ReferDocumentNodeProps>>(({ node }) => 
 
 Render.displayName = 'ReferDocumentRender';
 
-export default Render;
+export { Render };

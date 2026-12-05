@@ -21,7 +21,7 @@ import { DashboardModel } from '@/database/models/dashboard';
 import { WidgetModel } from '@/database/models/widget';
 import { qstashClient } from '@/libs/qstash';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
-import widgetWorkflowApp from '@/server/router-hono/workflows/widget';
+import { app as widgetWorkflowApp } from '@/server/router-hono/workflows/widget';
 import { executeWidgetRun } from '@/server/services/widget/executeRun';
 import { recordWidgetMetrics } from '@/server/services/widget/metrics';
 import { runWidgetSchedulerTick } from '@/server/services/widget/scheduler';

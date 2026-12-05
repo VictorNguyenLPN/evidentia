@@ -4,13 +4,13 @@ import { SearchIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NotFound from '@/components/404';
-import AsyncError from '@/components/AsyncError';
-import AutoSaveHint from '@/components/Editor/AutoSaveHint';
-import NavHeader from '@/features/NavHeader';
-import ToggleRightPanelButton from '@/features/RightPanel/ToggleRightPanelButton';
-import WideScreenContainer from '@/features/WideScreenContainer';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { NotFound } from '@/components/404';
+import { AsyncError } from '@/components/AsyncError';
+import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
+import { NavHeader } from '@/features/NavHeader';
+import { ToggleRightPanelButton } from '@/features/RightPanel/ToggleRightPanelButton';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { useTaskStore } from '@/store/task';
@@ -19,15 +19,15 @@ import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
 import { useHeaderActionSize } from '@/styles/density';
 
-import Breadcrumb from '../shared/Breadcrumb';
+import { Breadcrumb } from '../shared/Breadcrumb';
 import { useTaskListRootCrumb } from '../shared/taskListOrigin';
-import TaskDetailCopyActions from './TaskDetailCopyActions';
-import TaskDetailHeaderActions from './TaskDetailHeaderActions';
+import { TaskDetailCopyActions } from './TaskDetailCopyActions';
+import { TaskDetailHeaderActions } from './TaskDetailHeaderActions';
 import { TASK_DETAIL_PAGE_WIDTH } from './taskDetailLayoutStyles';
-import TaskDetailSections from './TaskDetailSections';
-import TaskDetailSkeleton from './TaskDetailSkeleton';
+import { TaskDetailSections } from './TaskDetailSections';
+import { TaskDetailSkeleton } from './TaskDetailSkeleton';
 import { useTaskFindBar } from './TaskFind';
-import TopicChatDrawer from './TopicChatDrawer';
+import { TopicChatDrawer } from './TopicChatDrawer';
 import { useActiveTaskDetail } from './useActiveTaskDetail';
 
 interface TaskDetailPageProps {
@@ -146,4 +146,4 @@ const TaskDetailPage = memo<TaskDetailPageProps>(({ taskId, showTaskAgentPanelTo
   );
 });
 
-export default TaskDetailPage;
+export { TaskDetailPage };

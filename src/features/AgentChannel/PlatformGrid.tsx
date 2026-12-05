@@ -6,14 +6,14 @@ import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { densityVars } from '@/styles/densityVars';
 import { type BotRuntimeStatus } from '@/types/botRuntimeStatus';
 
 import { type ChannelPlatformDefinition } from './constants';
-import PlatformCard from './PlatformCard';
+import { PlatformCard } from './PlatformCard';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   grid: css`
@@ -119,4 +119,4 @@ const PlatformGrid = memo<PlatformGridProps>(
 
 PlatformGrid.displayName = 'PlatformGrid';
 
-export default PlatformGrid;
+export { PlatformGrid };

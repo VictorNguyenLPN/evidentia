@@ -66,4 +66,4 @@ const TopicInPopupGuard = memo<TopicInPopupGuardProps>(({ popup }) => {
 
 TopicInPopupGuard.displayName = 'TopicInPopupGuard';
 
-export default TopicInPopupGuard;
+export { TopicInPopupGuard };

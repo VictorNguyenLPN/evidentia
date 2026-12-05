@@ -28,8 +28,8 @@ import {
   setupCommunityWorkspaceProfile,
   updateCommunityWorkspaceProfile,
 } from '@/business/client/services/communityWorkspaceProfile';
-import AvatarUpload from '@/components/AvatarUpload';
-import InlineErrorText from '@/components/InlineErrorText';
+import { AvatarUpload } from '@/components/AvatarUpload';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { useFileStore } from '@/store/file';
 import type { DiscoverUserInfo } from '@/types/discover';

@@ -2,7 +2,7 @@ import { Button, Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import UserInfo from '../UserInfo';
+import { UserInfo } from '../UserInfo';
 import { trackLoginOrSignupClicked } from './trackLoginOrSignupClicked';
 
 const UserLoginOrSignup = memo<{ onClick: () => void }>(({ onClick }) => {
@@ -25,4 +25,4 @@ const UserLoginOrSignup = memo<{ onClick: () => void }>(({ onClick }) => {
   );
 });
 
-export default UserLoginOrSignup;
+export { UserLoginOrSignup };

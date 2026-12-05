@@ -2,7 +2,7 @@
 
 import { defineFixtures, single, variants } from './_helpers';
 
-export default defineFixtures({
+export const lobeAgentFixtures = defineFixtures({
   identifier: 'lobe-agent',
   fixtures: {
     analyzeMedia: single({

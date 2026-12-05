@@ -4,15 +4,15 @@ import { Center } from '@lobehub/ui';
 import { memo, useCallback, useMemo } from 'react';
 
 import { useCommunityWorkspaceProfile } from '@/business/client/hooks/useCommunityWorkspaceProfile';
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { WorkspaceDetailProvider } from '@/features/Community/Detail/Workspace/DetailProvider';
-import WorkspaceHeader from '@/features/Community/Detail/Workspace/Header';
+import { WorkspaceHeader } from '@/features/Community/Detail/Workspace/Header';
 import {
   resolveWorkspaceCommunityProfile,
   shouldShowWorkspaceProfileEdit,
 } from '@/features/Community/Detail/Workspace/resolveWorkspaceProfileEdit';
-import WorkspaceContent from '@/features/Community/Detail/Workspace/WorkspaceContent';
+import { WorkspaceContent } from '@/features/Community/Detail/Workspace/WorkspaceContent';
 import { openWorkspaceProfileModal } from '@/features/Community/Detail/Workspace/WorkspaceProfileModal';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useDiscoverStore } from '@/store/discover';
@@ -112,7 +112,7 @@ const WorkspaceDetailPage = memo<WorkspaceDetailPageProps>(({ mobile }) => {
       },
       user: profileData.user,
     });
-  }, [marketOrganizationProfile, mutate, navigate, profileData?.user, refreshWorkspaceProfile]);
+  }, [marketOrganizationProfile, mutate, navigate, profileData, refreshWorkspaceProfile]);
 
   const handleRefreshWorkspaceProfile = useCallback(async () => {
     await Promise.all([mutate(), refreshWorkspaceProfile()]);

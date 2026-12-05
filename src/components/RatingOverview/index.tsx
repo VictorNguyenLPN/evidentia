@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { type SkillRatingDistribution } from '@/types/discover';
 import { formatShortenNumber } from '@/utils/format';
 
-import Rate from './Rate';
+import { Rate } from './Rate';
 
 interface RatingOverviewProps {
   average?: number;
@@ -63,4 +63,4 @@ const RatingOverview = memo<RatingOverviewProps>(
   },
 );
 
-export default RatingOverview;
+export { RatingOverview };

@@ -5,7 +5,7 @@ import { TRPCClientError } from '@trpc/client';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NotFound from '@/components/404';
+import { NotFound } from '@/components/404';
 import { trackLoginOrSignupClicked } from '@/features/User/UserLoginOrSignup/trackLoginOrSignupClicked';
 
 import { resolveShareNotFoundCopy, type ShareNotFoundCopy } from './notFoundCopy';
@@ -80,4 +80,4 @@ const ShareErrorView = memo<ShareErrorViewProps>(({ error, notFound }) => {
 
 ShareErrorView.displayName = 'ShareErrorView';
 
-export default ShareErrorView;
+export { ShareErrorView };

@@ -4,16 +4,16 @@ import { ChevronsUpDownIcon } from 'lucide-react';
 import { memo, Suspense, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { conversationSelectors, useConversationStore } from '@/features/Conversation';
 import { AgentModalProvider } from '@/features/HomeSidebar/Body/Agent/ModalProvider';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { useAgentStore } from '@/store/agent';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 
-import AgentItem from './AgentItem';
+import { AgentItem } from './AgentItem';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   chevron: css`
@@ -50,6 +50,8 @@ const AgentSelectorAction = memo<AgentSelectorActionProps>(({ onAgentChange }) =
 
   useFetchAgentList();
 
+  const [mountedAt] = useState(() => new Date());
+
   const agentsWithBuiltin = useMemo(() => {
     // Page Copilot only supports selecting agent sessions, not group sessions.
     const availableAgents = agents.filter((agent) => agent.type === 'agent');
@@ -64,14 +66,14 @@ const AgentSelectorAction = memo<AgentSelectorActionProps>(({ onAgentChange }) =
           pinned: false,
           title: t('builtinCopilot'),
           type: 'agent' as const,
-          updatedAt: new Date(),
+          updatedAt: mountedAt,
         },
         ...availableAgents,
       ];
     }
 
     return availableAgents;
-  }, [agents, pageAgentId, pageAgentData, t]);
+  }, [agents, mountedAt, pageAgentId, pageAgentData, t]);
 
   const activeAgent = useMemo(
     () => agentsWithBuiltin.find((agent) => agent.id === agentId),
@@ -146,4 +148,4 @@ const AgentSelectorAction = memo<AgentSelectorActionProps>(({ onAgentChange }) =
 
 AgentSelectorAction.displayName = 'AgentSelectorAction';
 
-export default AgentSelectorAction;
+export { AgentSelectorAction };

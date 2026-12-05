@@ -7,7 +7,7 @@ import { CheckIcon, ChevronDownIcon, FolderPlusIcon } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import DirIcon from '@/features/ChatInput/ControlBar/DirIcon';
+import { DirIcon } from '@/features/ChatInput/ControlBar/DirIcon';
 import { formatLockedControlTooltip } from '@/features/ChatInput/utils/lockedControlTooltip';
 import { openAddWorkingDirModal } from '@/features/WorkingDirectory';
 import { deviceService } from '@/services/device';
@@ -18,7 +18,7 @@ import {
 } from '@/utils/workingDirectoryPath';
 
 import { taskExecutionStyles as styles } from './taskExecutionStyles';
-import TaskPickerOption from './TaskPickerOption';
+import { TaskPickerOption } from './TaskPickerOption';
 
 interface TaskWorkingDirectoryChipProps {
   /** Row class for the trigger. Omitted → the composer's compact chip. */
@@ -219,4 +219,4 @@ const TaskWorkingDirectoryChip = memo<TaskWorkingDirectoryChipProps>(
 
 TaskWorkingDirectoryChip.displayName = 'TaskWorkingDirectoryChip';
 
-export default TaskWorkingDirectoryChip;
+export { TaskWorkingDirectoryChip };

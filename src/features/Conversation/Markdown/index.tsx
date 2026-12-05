@@ -30,4 +30,4 @@ const MarkdownMessage = memo<MarkdownProps>(({ children, componentProps, ...rest
   );
 });
 
-export default MarkdownMessage;
+export { MarkdownMessage };

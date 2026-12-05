@@ -7,18 +7,18 @@ import qs from 'query-string';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import AsyncBoundary from '@/components/AsyncBoundary';
-import ImperativeModal from '@/components/ImperativeModal';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { DEFAULT_INBOX_AVATAR } from '@/const/meta';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import Link from '@/libs/router/Link';
+import { Link } from '@/libs/router/Link';
 import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
 import { type AgentRankItem } from '@/types/agent';
 
-import StatsFormGroup from '../components/StatsFormGroup';
+import { StatsFormGroup } from '../components/StatsFormGroup';
 
 export const AssistantsRank = memo<{ mobile?: boolean }>(({ mobile }) => {
   const [open, setOpen] = useState(false);
@@ -116,5 +116,3 @@ export const AssistantsRank = memo<{ mobile?: boolean }>(({ mobile }) => {
     </>
   );
 });
-
-export default AssistantsRank;

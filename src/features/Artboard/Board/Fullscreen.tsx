@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
-import BoardView from '.';
+import { BoardView } from '.';
 
 const styles = stylex.create({
   overlay: {

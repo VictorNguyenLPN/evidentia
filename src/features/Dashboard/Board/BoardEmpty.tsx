@@ -89,4 +89,4 @@ const BoardEmpty = ({ title }: BoardEmptyProps) => {
   );
 };
 
-export default BoardEmpty;
+export { BoardEmpty };

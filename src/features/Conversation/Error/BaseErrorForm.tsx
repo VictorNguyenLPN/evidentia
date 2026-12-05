@@ -37,4 +37,4 @@ const BaseErrorForm = memo<BaseErrorFormProps>(({ title, desc, action, avatar })
   );
 });
 
-export default BaseErrorForm;
+export { BaseErrorForm };

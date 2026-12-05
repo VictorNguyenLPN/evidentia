@@ -8,10 +8,10 @@ import * as stylex from '@stylexjs/stylex';
 import { type CSSProperties } from 'react';
 import { memo } from 'react';
 
-import Avatar from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 import { resolveInboxAgentRouteId } from '@/features/AgentRoute/useResolvedAgentRouteId';
-import NavItem from '@/features/NavPanel/components/NavItem';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { usePrefetchAgent } from '@/hooks/usePrefetchAgent';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
@@ -90,4 +90,4 @@ const InboxItem = memo<InboxItemProps>(({ className, style }) => {
   );
 });
 
-export default InboxItem;
+export { InboxItem };

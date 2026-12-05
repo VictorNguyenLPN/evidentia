@@ -419,12 +419,12 @@ export class ElasticsearchFtsSearchHttpClient implements ElasticsearchFtsSearchC
     const targets: Record<string, string[]> = {};
     for (const alias of [...aliases].sort()) {
       const writeIndex = this.selectWriteTarget(aliasTable, alias);
-      const generations = new Set(
-        Object.keys(generationTable).filter(
+      const generations = new Set([
+        ...Object.keys(generationTable).filter(
           (index) => parseFtsSearchPhysicalIndexName(alias, index) !== undefined,
         ),
-      );
-      generations.add(writeIndex);
+        writeIndex,
+      ]);
       targets[alias] = [...generations].sort();
     }
     return targets;

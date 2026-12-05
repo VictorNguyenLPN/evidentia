@@ -4,9 +4,9 @@ import { Flexbox } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import DiscreteSlider from '@/components/DiscreteSlider';
+import { DiscreteSlider } from '@/components/DiscreteSlider';
 
-import ChatPreview from './ChatPreview';
+import { ChatPreview } from './ChatPreview';
 
 interface FontSizeControlProps {
   onChange: (value: number) => void;

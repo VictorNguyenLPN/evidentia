@@ -5,11 +5,11 @@ import { CloudOffIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MemoryAnalysis from '@/features/Memory/MemoryAnalysis';
+import { MemoryAnalysis } from '@/features/Memory/MemoryAnalysis';
 import { useInterfaceDensity } from '@/styles/density';
 import { densityTokens } from '@/styles/density.stylex';
 
-import KindIcon from './components/KindIcon';
+import { KindIcon } from './components/KindIcon';
 import { useEntityFormat } from './format';
 import { CONTEXT_KINDS } from './kinds';
 

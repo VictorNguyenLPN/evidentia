@@ -76,4 +76,4 @@ const WorkspaceStorageContent = memo(() => {
 
 WorkspaceStorageContent.displayName = 'WorkspaceStorageContent';
 
-export default WorkspaceStorageContent;
+export { WorkspaceStorageContent };

@@ -7,7 +7,7 @@ import urlJoin from 'url-join';
 
 import { ProviderIcon } from '@/components/LobeIcons';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 import { useDetailContext } from '../../DetailProvider';
 
@@ -60,4 +60,4 @@ const ChatWithModel = memo(() => {
   );
 });
 
-export default ChatWithModel;
+export { ChatWithModel };

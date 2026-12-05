@@ -9,7 +9,7 @@ import { agentByIdSelectors, chatConfigByIdSelectors } from '@/store/agent/selec
 import { useAgentId } from '../../hooks/useAgentId';
 import { useUpdateAgentConfig } from '../../hooks/useUpdateAgentConfig';
 import { ChatInputAction } from '../components/ChatInputAction';
-import Controls from './Controls';
+import { Controls } from './Controls';
 
 const History = memo(() => {
   const agentId = useAgentId();
@@ -61,4 +61,4 @@ const History = memo(() => {
   );
 });
 
-export default History;
+export { History };

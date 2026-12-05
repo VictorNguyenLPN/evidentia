@@ -4,8 +4,8 @@ import { Center } from '@lobehub/ui';
 import type { ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NotFound from '@/components/404';
-import AsyncError from '@/components/AsyncError';
+import { NotFound } from '@/components/404';
+import { AsyncError } from '@/components/AsyncError';
 import type { GenerationBatch, ImageGenerationTopic } from '@/types/generation';
 
 export interface GenerationWorkspaceContentSelectors {
@@ -97,4 +97,4 @@ const Content = ({
   );
 };
 
-export default Content;
+export { Content };

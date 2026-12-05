@@ -32,4 +32,4 @@ const ModelEmpty = memo<ModelEmptyProps>(({ search, ...rest }) => {
 
 ModelEmpty.displayName = 'ModelEmpty';
 
-export default ModelEmpty;
+export { ModelEmpty };

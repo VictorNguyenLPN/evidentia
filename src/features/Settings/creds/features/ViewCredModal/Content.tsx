@@ -18,7 +18,7 @@ import { Eye, EyeOff, type LucideIcon } from 'lucide-react';
 import { type FC, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 
 import { confirmCredModal } from '../confirmCredModal';
 import { type CredsApi } from '../useCredsApi';
@@ -321,4 +321,4 @@ const ViewCredModalContent: FC<ViewCredModalContentProps> = ({
   );
 };
 
-export default ViewCredModalContent;
+export { ViewCredModalContent };

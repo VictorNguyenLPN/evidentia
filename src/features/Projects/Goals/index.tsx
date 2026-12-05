@@ -1,6 +1,6 @@
 'use client';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { AgentGoalsPage } from '@/features/AgentGoals';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
@@ -22,4 +22,4 @@ const ProjectGoals = () => {
   return <AgentGoalsPage projectId={detail.project.id} />;
 };
 
-export default ProjectGoals;
+export { ProjectGoals };

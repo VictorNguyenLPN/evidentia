@@ -26,4 +26,4 @@ const TaskAvatar: FC<PropsWithChildren> = ({ children }) => {
   );
 };
 
-export default TaskAvatar;
+export { TaskAvatar };

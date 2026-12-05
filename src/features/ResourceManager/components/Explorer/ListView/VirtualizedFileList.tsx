@@ -9,7 +9,7 @@ import { useDensityTokens } from '@/styles/density';
 import type { FileListItem } from '@/types/files';
 
 import { useExplorerSelectionActions } from '../hooks/useExplorerSelection';
-import FileListItemComponent from './ListItem';
+import { ListItem as FileListItemComponent } from './ListItem';
 import {
   ExplorerListFooter,
   type ExplorerListFooterContext,
@@ -221,4 +221,4 @@ const VirtualizedFileList = ({
   );
 };
 
-export default VirtualizedFileList;
+export { VirtualizedFileList };

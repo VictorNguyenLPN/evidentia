@@ -4,7 +4,7 @@
 import { render, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import UnsavedChangesGuard from './UnsavedChangesGuard';
+import { UnsavedChangesGuard } from './UnsavedChangesGuard';
 
 const useBlockerMock = vi.hoisted(() => vi.fn());
 const messageLoadingMock = vi.hoisted(() => vi.fn());

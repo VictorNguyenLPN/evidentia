@@ -12,7 +12,7 @@ import {
   type RouteMeta,
 } from '@/spa/router/routeMeta';
 
-import TabCacheBridges from './TabCacheBridges';
+import { TabCacheBridges } from './TabCacheBridges';
 import type { TabItem } from './types';
 
 const mocks = vi.hoisted(() => {

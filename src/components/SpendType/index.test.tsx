@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import SpendType from './index';
+import { SpendType } from './index';
 
 const renderIconClass = (type: Parameters<typeof SpendType>[0]['type']) =>
   render(<SpendType type={type} />)

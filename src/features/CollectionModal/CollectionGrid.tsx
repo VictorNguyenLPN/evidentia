@@ -60,4 +60,4 @@ const CollectionGrid = ({ items }: CollectionGridProps) => (
   </PreviewGroup>
 );
 
-export default CollectionGrid;
+export { CollectionGrid };

@@ -13,11 +13,11 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { useDashboardFeature } from '@/features/Dashboard/hooks/useDashboardFeature';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { NavPanelPortal } from '@/features/NavPanel/NavPanelPortal';
-import SideBarLayout from '@/features/NavPanel/SideBarLayout';
+import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 import { useCurrentProjectDetail, useProjectByRef, useProjectStore } from '@/store/project';
@@ -32,8 +32,8 @@ import {
   isProjectSectionActive,
   toProjectPathname,
 } from './navigation';
-import ProjectHeader from './ProjectHeader';
-import SidebarSections from './SidebarSections';
+import { ProjectHeader } from './ProjectHeader';
+import { SidebarSections } from './SidebarSections';
 
 const ProjectSidebarContent = memo(() => {
   const { t } = useTranslation('project');
@@ -133,4 +133,4 @@ const ProjectSidebar = memo(() => (
 
 ProjectSidebar.displayName = 'ProjectSidebar';
 
-export default ProjectSidebar;
+export { ProjectSidebar };

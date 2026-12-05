@@ -6,12 +6,15 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { getManageLibraryPath } from '@/features/Marketplace/paths';
-import SharedAgentTool, { type AgentToolProps } from '@/features/ProfileEditor/AgentTool';
+import {
+  AgentTool as SharedAgentTool,
+  type AgentToolProps,
+} from '@/features/ProfileEditor/AgentTool';
 import { type ToolGroupMeta } from '@/features/ProfileEditor/ToolListGroup';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useAgentStore } from '@/store/agent';
 
-import AgentToolList from './AgentToolList';
+import { AgentToolList } from './AgentToolList';
 
 /**
  * What the agent can act with, as one list per page: its tools and connectors, or its skills.
@@ -63,4 +66,4 @@ const AgentUserTools = memo<AgentToolProps>((props) => {
 
 AgentUserTools.displayName = 'AgentUserTools';
 
-export default AgentUserTools;
+export { AgentUserTools };

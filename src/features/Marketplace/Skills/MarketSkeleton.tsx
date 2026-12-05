@@ -5,7 +5,7 @@ import { memo } from 'react';
 
 import { SkeletonBar } from '@/components/Skeleton';
 
-import MarketCard from './MarketCard';
+import { MarketCard } from './MarketCard';
 
 const styles = stylex.create({
   cards: {

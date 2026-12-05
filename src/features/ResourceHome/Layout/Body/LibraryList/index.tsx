@@ -5,11 +5,11 @@ import { ArrowRightIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { useCreateNewModal } from '@/features/LibraryModal';
-import EmptyNavItem from '@/features/NavPanel/components/EmptyNavItem';
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
@@ -17,7 +17,7 @@ import { knowledgeBaseSelectors, useKnowledgeBaseStore } from '@/store/library';
 
 import { LIBRARY_INDEX_PATH } from '../../../paths';
 import { pickRecentLibraries, useLibraryVisits } from '../../../recentLibraries';
-import Item from './Item';
+import { KnowledgeBaseItem as Item } from './Item';
 import { getLibraryListAsyncState } from './state';
 
 /**
@@ -108,4 +108,4 @@ const LibraryList = memo(() => {
   );
 });
 
-export default LibraryList;
+export { LibraryList };

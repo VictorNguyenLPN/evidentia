@@ -4,7 +4,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import TaskVisibilityChipLabel from './TaskVisibilityChipLabel';
+import { TaskVisibilityChipLabel } from './TaskVisibilityChipLabel';
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({

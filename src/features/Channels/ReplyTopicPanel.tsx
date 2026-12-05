@@ -6,12 +6,12 @@ import { ExternalLink, X } from 'lucide-react';
 import { Activity, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import ChatList from '@/features/Conversation/ChatList';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { ChatList } from '@/features/Conversation/ChatList';
 import { ConversationProvider } from '@/features/Conversation/ConversationProvider';
-import MessageItem from '@/features/Conversation/Messages';
-import NavHeader from '@/features/NavHeader';
-import RightPanel from '@/features/RightPanel';
+import { MessageItem } from '@/features/Conversation/Messages';
+import { NavHeader } from '@/features/NavHeader';
+import { RightPanel } from '@/features/RightPanel';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useOperationState } from '@/hooks/useOperationState';
 import { useAgentStore } from '@/store/agent';

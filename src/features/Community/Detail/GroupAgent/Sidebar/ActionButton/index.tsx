@@ -5,10 +5,10 @@ import { memo } from 'react';
 import urlJoin from 'url-join';
 
 import { OFFICIAL_URL } from '@/const/url';
-import ShareButton from '@/features/Community/Detail/ShareButton';
+import { ShareButton } from '@/features/Community/Detail/ShareButton';
 
 import { useDetailContext } from '../../DetailProvider';
-import ForkGroupAndChat from './ForkGroupAndChat';
+import { ForkGroupAndChat } from './ForkGroupAndChat';
 
 const ActionButton = memo<{ mobile?: boolean }>(({ mobile }) => {
   const { avatar, title, description, tags, identifier } = useDetailContext();
@@ -31,4 +31,4 @@ const ActionButton = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default ActionButton;
+export { ActionButton };

@@ -13,4 +13,4 @@ const PlausibleAnalytics = memo<PlausibleAnalyticsProps>(
     domain && <Script defer data-domain={domain} src={`${scriptBaseUrl}/js/script.js`} />,
 );
 
-export default PlausibleAnalytics;
+export { PlausibleAnalytics };

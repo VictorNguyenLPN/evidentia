@@ -5,8 +5,8 @@ import type { ReactNode } from 'react';
 
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
-import SkeletonBar from '../Bar';
-import ConversationSegmentSkeleton from './Segment';
+import { SkeletonBar } from '../Bar';
+import { ConversationSegmentSkeleton } from './Segment';
 
 interface ConversationLayoutSkeletonProps extends RouteSkeletonProps {
   aside?: ReactNode;
@@ -38,4 +38,4 @@ const ConversationLayoutSkeleton = ({ aside }: ConversationLayoutSkeletonProps) 
   </Flexbox>
 );
 
-export default ConversationLayoutSkeleton;
+export { ConversationLayoutSkeleton };

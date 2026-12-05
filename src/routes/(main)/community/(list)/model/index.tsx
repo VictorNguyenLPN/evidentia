@@ -3,11 +3,11 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
-import List from '@/features/Community/List/Model/List';
-import Pagination from '@/features/Community/List/Pagination';
-import ModelEmpty from '@/features/Community/ModelEmpty';
+import { ModelList as List } from '@/features/Community/List/Model/List';
+import { Pagination } from '@/features/Community/List/Pagination';
+import { ModelEmpty } from '@/features/Community/ModelEmpty';
 import { useQuery } from '@/hooks/useQuery';
 import { useDiscoverStore } from '@/store/discover';
 import { modelSelectors } from '@/store/discover/selectors';

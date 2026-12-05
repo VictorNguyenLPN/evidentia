@@ -5,11 +5,11 @@ import { memo } from 'react';
 import { useParams } from 'react-router';
 
 import { MAX_WIDTH } from '@/const/layoutTokens';
-import EnvironmentManager from '@/features/EnvironmentManager';
-import EnvironmentDetailPage from '@/features/EnvironmentManager/EnvironmentDetailPage';
-import PageTabs from '@/features/EnvironmentsAndCreds/PageTabs';
+import { EnvironmentManager } from '@/features/EnvironmentManager';
+import { EnvironmentDetailPage } from '@/features/EnvironmentManager/EnvironmentDetailPage';
+import { PageTabs } from '@/features/EnvironmentsAndCreds/PageTabs';
 import { usePageTab } from '@/features/EnvironmentsAndCreds/usePageTab';
-import WorkspaceVault from '@/features/EnvironmentsAndCreds/WorkspaceVault';
+import { WorkspaceVault } from '@/features/EnvironmentsAndCreds/WorkspaceVault';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
 /**

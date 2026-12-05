@@ -5,14 +5,14 @@ import { memo, type MouseEvent, type ReactNode, useMemo, useRef } from 'react';
 import { sx } from '@/styles/sx';
 
 import { useBoard } from '../BoardContext';
-import BoardNode from '../Canvas/BoardNode';
-import Edges from '../Canvas/Edges';
-import Groups from '../Canvas/Groups';
+import { BoardNode } from '../Canvas/BoardNode';
+import { Edges } from '../Canvas/Edges';
+import { Groups } from '../Canvas/Groups';
 import { canvasStyles } from '../Canvas/style';
 import { useViewport, type ViewState } from '../Canvas/useViewport';
 import { nextLiveBoards } from '../Canvas/visibleBoards';
 import type { BoardModel } from '../model';
-import ZoomBar from './ZoomBar';
+import { ZoomBar } from './ZoomBar';
 
 const noop = () => {};
 
@@ -101,4 +101,4 @@ const Viewport = ({ children, commenting, onBackground, onCanvasClick }: Viewpor
   );
 };
 
-export default Viewport;
+export { Viewport };

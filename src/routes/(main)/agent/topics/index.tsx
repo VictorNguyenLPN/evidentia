@@ -1,6 +1,6 @@
 'use client';
 
-import AgentTopicManager from '@/features/AgentTopicManager';
+import { AgentTopicManager } from '@/features/AgentTopicManager';
 
 const AgentTopicsPage = () => <AgentTopicManager />;
 

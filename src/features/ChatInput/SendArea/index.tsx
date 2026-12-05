@@ -11,8 +11,8 @@ import { useChatInputResourceAccess } from '../hooks/useChatInputResourceAccess'
 import { useChatInputStore } from '../store';
 import { resolveRightActionsForVoicePlacement } from '../utils/resolveVoiceActionPlacement';
 import { resolveSendAreaActionKeys } from './resolveActionKeys';
-import RunningIndicator from './RunningIndicator';
-import SendButton from './SendButton';
+import { RunningIndicator } from './RunningIndicator';
+import { SendButton } from './SendButton';
 
 const mapActionsToItems = (keys: ActionKey[]) =>
   keys.map((actionKey) => {
@@ -81,4 +81,4 @@ const SendArea = memo<SendAreaProps>(({ hideContextWindow = true, prefix }) => {
 
 SendArea.displayName = 'SendArea';
 
-export default SendArea;
+export { SendArea };

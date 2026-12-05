@@ -77,4 +77,4 @@ const CommentInput = memo<CommentInputProps>(({ onSubmit, onCancel }) => {
   );
 });
 
-export default CommentInput;
+export { CommentInput };

@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { CSSProperties, MouseEvent } from 'react';
 import { memo } from 'react';
 
-import WebFavicon from '@/components/WebFavicon';
+import { WebFavicon } from '@/components/WebFavicon';
 import { useGlobalStore } from '@/store/global';
 
 const styles = stylex.create({

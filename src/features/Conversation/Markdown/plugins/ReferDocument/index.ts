@@ -2,7 +2,7 @@ import { REFER_DOCUMENT_TAG } from '@/features/ChatInput/InputEditor/ReferDocume
 
 import { createRemarkSelfClosingTagPlugin } from '../remarkPlugins/createRemarkSelfClosingTagPlugin';
 import { type MarkdownElement } from '../types';
-import Render from './Render';
+import { Render } from './Render';
 
 const ReferDocument: MarkdownElement = {
   Component: Render,
@@ -11,4 +11,4 @@ const ReferDocument: MarkdownElement = {
   tag: REFER_DOCUMENT_TAG,
 };
 
-export default ReferDocument;
+export { ReferDocument };

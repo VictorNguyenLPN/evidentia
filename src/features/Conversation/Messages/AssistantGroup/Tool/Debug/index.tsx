@@ -155,7 +155,7 @@ const Debug = memo<DebugProps>(
         isJsonResult,
         params,
         rawResult?.content,
-        result?.error,
+        result,
         rawResult?.state,
         intervention,
         t,
@@ -190,4 +190,4 @@ const Debug = memo<DebugProps>(
   },
 );
 
-export default Debug;
+export { Debug };

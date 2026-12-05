@@ -122,4 +122,4 @@ const TableView = memo<TableViewProps>(({ output, columns, limit, incremental })
 
 TableView.displayName = 'DashboardTableView';
 
-export default TableView;
+export { TableView };

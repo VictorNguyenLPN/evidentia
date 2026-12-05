@@ -54,4 +54,4 @@ const CollabBlockedBanner = memo(() => {
 
 CollabBlockedBanner.displayName = 'CollabBlockedBanner';
 
-export default CollabBlockedBanner;
+export { CollabBlockedBanner };

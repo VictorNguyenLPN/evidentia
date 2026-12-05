@@ -110,7 +110,7 @@ vi.mock('@/store/messenger', () => ({
   useMessengerStore: (selector: (state: object) => unknown) => selector({}),
 }));
 
-vi.mock('@/components/AsyncError', () => ({ default: () => null }));
+vi.mock('@/components/AsyncError', () => ({ AsyncError: () => null }));
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
   useWorkspaceAwareNavigate: () => vi.fn(),
 }));

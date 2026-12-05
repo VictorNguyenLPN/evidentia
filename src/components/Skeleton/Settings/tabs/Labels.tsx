@@ -5,7 +5,7 @@ import { Flexbox, Tabs, Text } from '@lobehub/ui';
 import { LABEL_COLUMN_WIDTHS } from '@/features/WorkspaceSetting/Labels/constants';
 import { useDensityTokens, useInterfaceDensity } from '@/styles/density';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
@@ -117,4 +117,4 @@ const Body = () => {
 
 const LabelsSkeleton: SettingsTabSkeleton = { Body };
 
-export default LabelsSkeleton;
+export { LabelsSkeleton };

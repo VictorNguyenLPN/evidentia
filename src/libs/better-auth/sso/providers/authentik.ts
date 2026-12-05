@@ -32,4 +32,4 @@ const provider: GenericProviderDefinition<{
   type: 'generic',
 };
 
-export default provider;
+export { provider };

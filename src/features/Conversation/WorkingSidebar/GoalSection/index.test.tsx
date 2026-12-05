@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import GoalSection from './index';
+import { GoalSection } from './index';
 
 vi.mock('./GoalWorkflowCard', () => ({
-  default: ({ initialCollapsed }: { initialCollapsed?: boolean }) => (
+  GoalWorkflowCardContainer: ({ initialCollapsed }: { initialCollapsed?: boolean }) => (
     <div data-collapsed={initialCollapsed ? 'true' : 'false'} data-testid={'goal-card'} />
   ),
 }));

@@ -2,7 +2,7 @@
 
 import { useParams } from 'react-router';
 
-import AgentDocumentPage from '@/features/AgentDocumentPage';
+import { AgentDocumentPage } from '@/features/AgentDocumentPage';
 import { getIdFromIdentifier } from '@/utils/identifier';
 
 const AgentDocumentRoute = () => {

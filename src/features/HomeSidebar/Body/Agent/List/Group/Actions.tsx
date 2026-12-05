@@ -23,4 +23,4 @@ const Actions = memo<ActionsProps>(({ dropdownMenu, isLoading }) => {
   );
 });
 
-export default Actions;
+export { Actions };

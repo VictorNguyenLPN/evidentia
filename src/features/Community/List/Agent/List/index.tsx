@@ -3,10 +3,10 @@
 import { Grid } from '@lobehub/ui';
 import { memo } from 'react';
 
-import AssistantEmpty from '@/features/Community/AssistantEmpty';
+import { AssistantEmpty } from '@/features/Community/AssistantEmpty';
 import { type DiscoverAssistantItem } from '@/types/discover';
 
-import Item from './Item';
+import { AssistantItem as Item } from './Item';
 
 export interface AssistantListProps {
   data?: DiscoverAssistantItem[];
@@ -25,4 +25,4 @@ const AssistantList = memo<AssistantListProps>(({ data = [], rows = 3 }) => {
   );
 });
 
-export default AssistantList;
+export { AssistantList };

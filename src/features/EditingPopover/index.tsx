@@ -2,7 +2,7 @@
 
 import { PopoverPopup, PopoverPortal, PopoverPositioner, PopoverRoot } from '@lobehub/ui';
 
-import GroupContent from './GroupContent';
+import { GroupContent } from './GroupContent';
 import { useEditingPopoverStore } from './store';
 
 const EditingPopover = () => {
@@ -37,4 +37,4 @@ const EditingPopover = () => {
   );
 };
 
-export default EditingPopover;
+export { EditingPopover };

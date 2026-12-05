@@ -19,7 +19,7 @@ import { t as translate } from 'i18next';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { isDuplicateLabelNameError } from '@/features/WorkspaceSetting/Labels/errors';
 import { useTaskStore } from '@/store/task';

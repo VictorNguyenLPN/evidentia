@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import MessageContent from './MessageContent';
+import { UserMessageContent as MessageContent } from './MessageContent';
 
 vi.mock('@/features/Conversation/Markdown', () => ({
-  default: ({ children }: any) => <div data-testid="markdown-message">{children}</div>,
+  MarkdownMessage: ({ children }: any) => <div data-testid="markdown-message">{children}</div>,
 }));
 
 vi.mock('../../../hooks/useStartTopicConversation', () => ({
@@ -16,22 +16,22 @@ vi.mock('../useMarkdown', () => ({
 }));
 
 vi.mock('./RichTextMessage', () => ({
-  default: ({ editorState }: any) => (
+  RichTextMessage: ({ editorState }: any) => (
     <div data-testid="rich-message">{JSON.stringify(editorState)}</div>
   ),
 }));
 
 vi.mock('./FileListViewer', () => ({
-  default: () => null,
+  FileListViewer: () => null,
 }));
 vi.mock('./ImageFileListViewer', () => ({
-  default: () => null,
+  ImageFileListViewer: () => null,
 }));
 vi.mock('./VideoFileListViewer', () => ({
-  default: () => null,
+  VideoFileListViewer: () => null,
 }));
 vi.mock('./AudioFileListViewer', () => ({
-  default: ({ items, messageId }: any) => (
+  AudioFileListViewer: ({ items, messageId }: any) => (
     <div data-message-id={messageId} data-testid="audio-viewer">
       {items.length}
     </div>

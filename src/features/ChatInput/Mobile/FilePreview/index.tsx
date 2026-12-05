@@ -7,7 +7,7 @@ import { useChatInputUploadKey } from '@/features/ChatInput/hooks/useChatInputUp
 import { useChatInputStore } from '@/features/ChatInput/store';
 import { fileChatSelectors, useFileStore } from '@/store/file';
 
-import FileItem from './FileItem';
+import { FileItem } from './FileItem';
 
 const styles = stylex.create({ container: { overflowX: 'scroll', width: '100%' } });
 
@@ -36,4 +36,4 @@ const FilePreview = memo(() => {
   );
 });
 
-export default FilePreview;
+export { FilePreview };

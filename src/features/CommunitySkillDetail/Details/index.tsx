@@ -4,11 +4,11 @@ import { Flexbox } from '@lobehub/ui';
 import { memo, useState } from 'react';
 
 import { SkillNavKey } from '../types';
-import Info from './Info';
-import Install from './Install';
-import Nav from './Nav';
-import Overview from './Overview';
-import Reviews from './Reviews';
+import { Info } from './Info';
+import { Install } from './Install';
+import { Nav } from './Nav';
+import { Overview } from './Overview';
+import { Reviews } from './Reviews';
 
 interface DetailsProps {
   /** Controlled active tab; leave undefined for internal state (modal usage) */
@@ -39,4 +39,4 @@ const Details = memo<DetailsProps>(({ activeTab: controlledTab, mobile, onTabCha
   );
 });
 
-export default Details;
+export { Details };

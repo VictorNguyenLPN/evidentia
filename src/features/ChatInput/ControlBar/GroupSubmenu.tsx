@@ -4,8 +4,8 @@ import { Flexbox, Popover } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode } from 'react';
 
-import OptionRow from './OptionRow';
-import SubmenuHeader from './SubmenuHeader';
+import { OptionRow } from './OptionRow';
+import { SubmenuHeader } from './SubmenuHeader';
 
 const styles = stylex.create({
   list: {
@@ -77,4 +77,4 @@ const GroupSubmenu = memo<GroupSubmenuProps>(
 
 GroupSubmenu.displayName = 'GroupSubmenu';
 
-export default GroupSubmenu;
+export { GroupSubmenu };

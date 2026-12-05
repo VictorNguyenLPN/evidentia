@@ -157,4 +157,4 @@ const SyncJobs = memo<SyncJobsProps>(({ canStop, jobs, onChanged, projectId, rul
 
 SyncJobs.displayName = 'LinearSyncJobs';
 
-export default SyncJobs;
+export { SyncJobs };

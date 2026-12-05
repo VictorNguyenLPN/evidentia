@@ -120,4 +120,4 @@ const EditingVideoHeader = memo<EditingVideoHeaderProps>(
 
 EditingVideoHeader.displayName = 'EditingVideoHeader';
 
-export default EditingVideoHeader;
+export { EditingVideoHeader };

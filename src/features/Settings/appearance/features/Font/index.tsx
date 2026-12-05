@@ -6,7 +6,7 @@ import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AutoSaveHint from '@/components/Editor/AutoSaveHint';
+import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { FontSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Appearance';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
@@ -15,7 +15,7 @@ import { useUserStore } from '@/store/user';
 import { preferenceSelectors, userGeneralSettingsSelectors } from '@/store/user/selectors';
 
 import { APPLICATION_DEFAULT_FONT, useSystemFontOptions } from '../useSystemFontOptions';
-import FallbackFontList from './FallbackFontList';
+import { FallbackFontList } from './FallbackFontList';
 import { joinFontStack, parseFontStack } from './fontStack';
 
 const FontSettings = memo(() => {
@@ -185,4 +185,4 @@ const FontSettings = memo(() => {
   );
 });
 
-export default FontSettings;
+export { FontSettings };

@@ -1,18 +1,18 @@
 import { AGENT_DOCUMENT_CATEGORY, CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
 import { act, fireEvent, render, waitFor } from '@testing-library/react';
 import type { RefObject } from 'react';
-import { Activity, useRef } from 'react';
+import { Activity, createRef } from 'react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import DocumentExplorerTree from '@/features/AgentDocumentsExplorer/DocumentExplorerTree';
+import { DocumentExplorerTree } from '@/features/AgentDocumentsExplorer/DocumentExplorerTree';
 import type { AgentDocumentItem } from '@/features/AgentDocumentsExplorer/types';
 import { canGoNative } from '@/libs/contextMenu/canGoNative';
 import { toNativeTemplate } from '@/libs/contextMenu/toNativeTemplate';
 
 import type { ExplorerTreeHandle, ExplorerTreeNode, ExplorerTreeNodeComparator } from '../types';
 import { isItemToggleEventPath } from './eventPath';
-import ExplorerTree, { buildFileAppearanceCSS, getItemPathFromEventPath } from './ExplorerTree';
+import { buildFileAppearanceCSS, ExplorerTree, getItemPathFromEventPath } from './ExplorerTree';
 
 const showContextMenu = vi.hoisted(() => vi.fn());
 
@@ -98,21 +98,16 @@ const createFolderDocument = (overrides: Partial<AgentDocumentItem>): AgentDocum
 
 describe('ExplorerTree', () => {
   it('commits folder renames through the canonical adapter path', async () => {
-    let handleRef: React.RefObject<ExplorerTreeHandle | null>;
+    const handleRef = createRef<ExplorerTreeHandle>();
     const onCommitRename = vi.fn();
 
-    function TestWrapper() {
-      handleRef = useRef<ExplorerTreeHandle>(null);
-      return (
-        <ExplorerTree
-          nodes={[{ id: 'folder', isFolder: true, name: 'Notes', parentId: null }]}
-          ref={handleRef}
-          onCommitRename={onCommitRename}
-        />
-      );
-    }
-
-    const { container } = render(<TestWrapper />);
+    const { container } = render(
+      <ExplorerTree
+        nodes={[{ id: 'folder', isFolder: true, name: 'Notes', parentId: null }]}
+        ref={handleRef}
+        onCommitRename={onCommitRename}
+      />,
+    );
 
     act(() => {
       handleRef.current?.startRenaming('folder');

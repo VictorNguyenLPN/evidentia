@@ -16,8 +16,8 @@ import {
   describeSettings,
   type LobeBenchContender,
 } from '@/features/LobeBench/lobeBench';
-import ModelSelect from '@/features/ModelSelect';
-import ControlsForm from '@/features/ModelSwitchPanel/components/ControlsForm/ControlsForm';
+import { ModelSelect } from '@/features/ModelSelect';
+import { ControlsForm } from '@/features/ModelSwitchPanel/components/ControlsForm/ControlsForm';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 
 interface ContenderFormProps {
@@ -203,4 +203,4 @@ export const openContenderModal = (
     width: 520,
   });
 
-export default ContenderForm;
+export { ContenderForm };

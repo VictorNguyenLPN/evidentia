@@ -57,4 +57,4 @@ const LibrarySearchBar = memo(() => {
 
 LibrarySearchBar.displayName = 'LibrarySearchBar';
 
-export default LibrarySearchBar;
+export { LibrarySearchBar };

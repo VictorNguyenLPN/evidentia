@@ -19,9 +19,9 @@ import qs from 'query-string';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Avatar from '@/components/Avatar';
-import PublishedTime from '@/components/PublishedTime';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { Avatar } from '@/components/Avatar';
+import { PublishedTime } from '@/components/PublishedTime';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 import { resolveCommunityProfileLink } from '@/routes/(main)/community/(detail)/utils/profileLink';
 import { socialService } from '@/services/social';
@@ -29,7 +29,7 @@ import { useDiscoverStore } from '@/store/discover';
 import { socialSelectors } from '@/store/discover/selectors';
 
 import { useDetailContext } from './DetailProvider';
-import GroupAgentForkTag from './GroupAgentForkTag';
+import { GroupAgentForkTag } from './GroupAgentForkTag';
 
 const styles = stylex.create({ time: { fontSize: '12px', color: cssVar.colorTextDescription } });
 
@@ -204,4 +204,4 @@ const Header = memo<{ mobile?: boolean }>(({ mobile: isMobile }) => {
   );
 });
 
-export default Header;
+export { Header };

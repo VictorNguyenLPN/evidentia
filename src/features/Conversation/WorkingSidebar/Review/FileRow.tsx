@@ -12,7 +12,7 @@ import { useDensityTokens } from '@/styles/density';
 import { sidebarRow } from '@/styles/density.stylex';
 
 import type { ComposerTarget } from '../../types';
-import FileItemBody, { FileItemHeader } from './FileItem';
+import { FileItemBody, FileItemHeader } from './FileItem';
 import { reviewFileRowMarker } from './markers.stylex';
 import type { ReviewMode } from './useReviewPatches';
 
@@ -199,4 +199,4 @@ const FileRow = memo<FileRowProps>(
 
 FileRow.displayName = 'AgentWorkingSidebarReviewFileRow';
 
-export default FileRow;
+export { FileRow };

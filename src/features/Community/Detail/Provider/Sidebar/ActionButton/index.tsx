@@ -7,10 +7,10 @@ import urlJoin from 'url-join';
 
 import { ModelTag, ProviderIcon } from '@/components/LobeIcons';
 import { OFFICIAL_URL } from '@/const/url';
-import ShareButton from '@/features/Community/Detail/ShareButton';
+import { ShareButton } from '@/features/Community/Detail/ShareButton';
 
 import { useDetailContext } from '../../DetailProvider';
-import ProviderConfig from './ProviderConfig';
+import { ProviderConfig } from './ProviderConfig';
 
 const ActionButton = memo(() => {
   const { description, models = [], identifier, name } = useDetailContext();
@@ -43,4 +43,4 @@ const ActionButton = memo(() => {
   );
 });
 
-export default ActionButton;
+export { ActionButton };

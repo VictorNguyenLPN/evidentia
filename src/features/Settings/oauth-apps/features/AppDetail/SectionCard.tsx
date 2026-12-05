@@ -34,4 +34,4 @@ const SectionCard: FC<PropsWithChildren<SectionCardProps>> = ({ children, extra,
   </Flexbox>
 );
 
-export default SectionCard;
+export { SectionCard };

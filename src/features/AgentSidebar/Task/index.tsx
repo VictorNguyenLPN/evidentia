@@ -16,12 +16,12 @@ import { ArrowRight } from 'lucide-react';
 import { memo, type MouseEvent, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useAgentStore } from '@/store/agent';
 
-import StatusGroup from './StatusGroup';
+import { StatusGroup } from './StatusGroup';
 import { useSidebarTaskGroups } from './useSidebarTaskGroups';
 
 interface TaskListProps {
@@ -116,4 +116,4 @@ const TaskList = memo<TaskListProps>(({ itemKey }) => {
   );
 });
 
-export default TaskList;
+export { TaskList };

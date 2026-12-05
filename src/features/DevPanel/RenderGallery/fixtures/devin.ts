@@ -16,7 +16,7 @@ const acpToolState = (kind: string, text: string) => ({
   status: 'completed',
 });
 
-export default defineFixtures({
+export const devinFixtures = defineFixtures({
   identifier: 'devin',
   meta: {
     description:

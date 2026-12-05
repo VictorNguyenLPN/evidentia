@@ -4,7 +4,7 @@ import { ArchiveIcon, LockIcon } from 'lucide-react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import TaskLabelChips from '@/features/TaskLabels/TaskLabelChips';
+import { TaskLabelChips } from '@/features/TaskLabels/TaskLabelChips';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useTaskStore } from '@/store/task';
 import type { TaskListItem } from '@/store/task/slices/list/initialState';
@@ -14,11 +14,11 @@ import { taskDetailPath } from '../shared/taskDetailPath';
 import { useTaskListOriginState } from '../shared/taskListOrigin';
 import { formatTaskItemDate } from './formatTaskItemDate';
 import { TaskAssigneeCell } from './TaskAssigneeCell';
-import TaskPriorityTag from './TaskPriorityTag';
-import TaskProjectChip from './TaskProjectChip';
-import TaskStatusTag from './TaskStatusTag';
-import TaskSubtaskProgressTag from './TaskSubtaskProgressTag';
-import TaskTriggerTag from './TaskTriggerTag';
+import { TaskPriorityTag } from './TaskPriorityTag';
+import { TaskProjectChip } from './TaskProjectChip';
+import { TaskStatusTag } from './TaskStatusTag';
+import { TaskSubtaskProgressTag } from './TaskSubtaskProgressTag';
+import { TaskTriggerTag } from './TaskTriggerTag';
 import { useTaskItemContextMenu } from './useTaskItemContextMenu';
 
 export type TaskItemRouteScope = 'agent' | 'global';
@@ -253,4 +253,4 @@ const AgentTaskItem = memo<TaskItemProps>((props) => {
   );
 });
 
-export default AgentTaskItem;
+export { AgentTaskItem };

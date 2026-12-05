@@ -5,7 +5,7 @@ import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MentionProfileTrigger from '@/features/MemberProfileCard/MentionProfileTrigger';
+import { MentionProfileTrigger } from '@/features/MemberProfileCard/MentionProfileTrigger';
 import { useSessionStore } from '@/store/session';
 import { sessionSelectors } from '@/store/session/selectors';
 import { mentionTokens } from '@/styles/mention.stylex';
@@ -81,4 +81,4 @@ const Render = memo<MarkdownElementProps<MentionProps>>(({ children, node }) => 
 
 Render.displayName = 'MentionRender';
 
-export default Render;
+export { Render };

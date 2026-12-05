@@ -23,4 +23,4 @@ const VersionTag = memo<{ range: string[] }>(({ range }) => {
   );
 });
 
-export default VersionTag;
+export { VersionTag };

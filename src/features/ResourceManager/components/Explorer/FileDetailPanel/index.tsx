@@ -5,13 +5,13 @@ import { t as i18nT } from 'i18next';
 import { DownloadIcon, InfoIcon, PanelRightCloseIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 
-import FileDetail from '@/features/ResourceManager/FileDetail';
+import { FileDetail } from '@/features/ResourceManager/FileDetail';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { useDensityTokens, useHeaderActionSize } from '@/styles/density';
 import { downloadFile } from '@/utils/client/downloadFile';
 
-import FilePreview from './FilePreview';
-import PagePreview from './PagePreview';
+import { FilePreview } from './FilePreview';
+import { PagePreview } from './PagePreview';
 import { useDetailPanelFile } from './useDetailPanelFile';
 import { DETAIL_PANEL_MIN_WIDTH, useDetailPanelWidth } from './useDetailPanelWidth';
 
@@ -134,4 +134,4 @@ const FileDetailPanel = memo(() => {
 
 FileDetailPanel.displayName = 'FileDetailPanel';
 
-export default FileDetailPanel;
+export { FileDetailPanel };

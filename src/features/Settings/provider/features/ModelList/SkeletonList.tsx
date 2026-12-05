@@ -62,5 +62,3 @@ export const SkeletonList = () => (
     ))}
   </Flexbox>
 );
-
-export default SkeletonList;

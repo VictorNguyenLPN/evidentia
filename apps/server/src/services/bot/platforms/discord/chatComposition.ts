@@ -1,6 +1,6 @@
 import debug from 'debug';
 
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
+import { redisService } from '@/server/services/redis';
 
 import { createBoundedMemoryCache } from '../feishu/boundedMemoryCache';
 import type { DiscordApi } from './api';
@@ -36,16 +36,14 @@ export async function isSoloDiscordBotThread(
   applicationId: string,
   threadId: string,
 ): Promise<boolean> {
-  const redis = getAgentRuntimeRedisClient();
   const key = buildKey(applicationId, threadId);
-  if (redis) {
-    try {
-      const cached = await redis.get(key);
-      if (cached === '1') return true;
-      if (cached === '0') return false;
-    } catch (error) {
-      log('isSoloDiscordBotThread: cache read failed: %O', error);
-    }
+  const cachedVerdict = await redisService.botChatComposition.readSoloVerdict(
+    'discord',
+    applicationId,
+    threadId,
+  );
+  if (cachedVerdict.available) {
+    if (cachedVerdict.solo !== undefined) return cachedVerdict.solo;
   } else {
     const cached = memoryCache.get(key);
     if (cached !== undefined) return cached;
@@ -81,13 +79,14 @@ export async function isSoloDiscordBotThread(
   }
 
   const ttlSeconds = solo ? SOLO_TTL_SECONDS : SHARED_TTL_SECONDS;
-  if (redis) {
-    try {
-      await redis.set(key, solo ? '1' : '0', 'EX', ttlSeconds);
-    } catch (error) {
-      log('isSoloDiscordBotThread: cache write failed: %O', error);
-    }
-  } else {
+  const cachedInRedis = await redisService.botChatComposition.writeSoloVerdict(
+    'discord',
+    applicationId,
+    threadId,
+    solo,
+    ttlSeconds,
+  );
+  if (!cachedInRedis) {
     memoryCache.set(key, solo, ttlSeconds);
   }
   return solo;

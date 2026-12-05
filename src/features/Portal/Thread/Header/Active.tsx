@@ -4,8 +4,8 @@ import { cssVar, Flexbox, Icon, Tag, Text } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import BubblesLoading from '@/components/BubblesLoading';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { BubblesLoading } from '@/components/BubblesLoading';
 import { LOADING_FLAT } from '@/const/message';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
@@ -64,4 +64,4 @@ const Active = memo(() => {
   );
 });
 
-export default Active;
+export { Active };

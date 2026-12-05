@@ -243,4 +243,4 @@ const SocialShare = memo<SocialShareProps>(
 
 SocialShare.displayName = 'SocialShare';
 
-export default SocialShare;
+export { SocialShare };

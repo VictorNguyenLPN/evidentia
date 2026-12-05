@@ -3,15 +3,15 @@
 import { Flexbox } from '@lobehub/ui';
 import { useLocation, useSearchParams } from 'react-router';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import {
   RESOURCE_HOME_SECTIONS,
   ResourceSectionSkeleton,
 } from '@/components/Skeleton/ResourceHome';
-import ListViewSkeleton from '@/features/ResourceManager/components/Explorer/ListView/Skeleton';
-import MasonryViewSkeleton from '@/features/ResourceManager/components/Explorer/MasonryView/Skeleton';
+import { ListViewSkeleton } from '@/features/ResourceManager/components/Explorer/ListView/Skeleton';
+import { MasonryViewSkeleton } from '@/features/ResourceManager/components/Explorer/MasonryView/Skeleton';
 import { useMasonryColumnCount } from '@/features/ResourceManager/components/Explorer/useMasonryColumnCount';
-import WorkGallerySkeleton from '@/features/WorkGallery/Skeleton';
+import { WorkGallerySkeleton } from '@/features/WorkGallery/Skeleton';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { useDensityTokens } from '@/styles/density';
 
@@ -58,4 +58,4 @@ const ResourceCategorySkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => {
   );
 };
 
-export default ResourceCategorySkeleton;
+export { ResourceCategorySkeleton };

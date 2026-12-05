@@ -14,21 +14,21 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { DatasetConnections } from '@/features/AgentEval/ConnectorBindings/DatasetConnections';
-import TestCasePreviewPanel from '@/features/Eval/Benchmark/DatasetsTab/TestCasePreviewPanel';
-import TestCaseTable from '@/features/Eval/Benchmark/DatasetsTab/TestCaseTable';
+import { TestCasePreviewPanel } from '@/features/Eval/Benchmark/DatasetsTab/TestCasePreviewPanel';
+import { TestCaseTable } from '@/features/Eval/Benchmark/DatasetsTab/TestCaseTable';
 import { useCreateRun } from '@/features/Eval/Benchmark/RunCreateModal/useCreateRun';
-import EmptyState from '@/features/Eval/Benchmark/RunsTab/EmptyState';
-import RunCard from '@/features/Eval/Benchmark/RunsTab/RunCard';
+import { EmptyState } from '@/features/Eval/Benchmark/RunsTab/EmptyState';
+import { RunCard } from '@/features/Eval/Benchmark/RunsTab/RunCard';
 import { createDatasetEditModal } from '@/features/Eval/DatasetEditModal';
 import { createDatasetImportModal } from '@/features/Eval/DatasetImportModal';
-import SegmentBar from '@/features/Eval/SegmentBar';
+import { SegmentBar } from '@/features/Eval/SegmentBar';
 import { createTestCaseCreateModal } from '@/features/Eval/TestCaseCreateModal';
 import { createTestCaseEditModal } from '@/features/Eval/TestCaseEditModal';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { agentEvalService } from '@/services/agentEval';
 import { runSelectors, testCaseSelectors, useEvalStore } from '@/store/eval';
 

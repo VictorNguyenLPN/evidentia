@@ -5,7 +5,7 @@ import { Flexbox } from '@lobehub/ui';
 
 import { useDensityTokens, usePanelDensityTokens } from '@/styles/density';
 
-import SkeletonBar from '../Bar';
+import { SkeletonBar } from '../Bar';
 
 export const SkeletonItem = ({
   padding,
@@ -65,5 +65,3 @@ export const SkeletonList = ({
     </Flexbox>
   );
 };
-
-export default SkeletonList;

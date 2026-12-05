@@ -9,7 +9,7 @@ import { memo, useMemo } from 'react';
 import { useDensity } from '@/styles/density';
 
 import { resolveAssistantGroupFromMessages } from '../utils/resolveAssistantGroupFromMessages';
-import ContentBlock from './ContentBlock';
+import { ContentBlock } from './ContentBlock';
 import type { RenderableAssistantContentBlock } from './types';
 
 const styles = stylex.create({
@@ -125,4 +125,4 @@ const ContentBlocksScroll = memo<ContentBlocksScrollProps>((props) => {
 
 ContentBlocksScroll.displayName = 'ContentBlocksScroll';
 
-export default ContentBlocksScroll;
+export { ContentBlocksScroll };

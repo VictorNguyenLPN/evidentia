@@ -150,4 +150,4 @@ class BootErrorBoundary extends Component<BootErrorBoundaryProps, BootErrorBound
   }
 }
 
-export default BootErrorBoundary;
+export { BootErrorBoundary };

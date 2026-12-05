@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { loginRequired } from '@/components/Error/loginRequiredNotification';
 import { ModelIcon } from '@/components/LobeIcons';
-import Action from '@/features/ChatInput/ActionBar/components/Action';
+import { Action } from '@/features/ChatInput/ActionBar/components/Action';
 import {
   ConfigAction,
   GenerationMediaModeSegment,
@@ -31,9 +31,9 @@ import {
   SizeSelect,
   StepsSliderInput,
 } from '@/features/Generation/Image/ConfigPanel';
-import ImageModelItem from '@/features/Generation/Image/ConfigPanel/components/ModelSelect/ImageModelItem';
-import ModelSwitchPanel from '@/features/ModelSwitchPanel';
-import PromptTransformAction from '@/features/PromptTransform/PromptTransformAction';
+import { ImageModelItem } from '@/features/Generation/Image/ConfigPanel/components/ModelSelect/ImageModelItem';
+import { ModelSwitchPanel } from '@/features/ModelSwitchPanel';
+import { PromptTransformAction } from '@/features/PromptTransform/PromptTransformAction';
 import { useFetchAiImageConfig } from '@/hooks/useFetchAiImageConfig';
 import { useIsDark } from '@/hooks/useIsDark';
 import { usePermission } from '@/hooks/usePermission';
@@ -52,7 +52,7 @@ import {
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 
-import PromptTitle from './Title';
+import { ImagePromptTitle as PromptTitle } from './Title';
 import { useImageReferenceUpload } from './useImageReferenceUpload';
 
 interface PromptInputProps {
@@ -463,4 +463,4 @@ const PromptInput = ({ showTitle = false }: PromptInputProps) => {
   );
 };
 
-export default PromptInput;
+export { PromptInput };

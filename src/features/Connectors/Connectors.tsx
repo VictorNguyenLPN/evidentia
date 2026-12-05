@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 
 import { useToolStore } from '@/store/tool';
 
-import ConnectorDetail from './ConnectorDetail';
-import ConnectorList from './ConnectorList';
+import { ConnectorDetail } from './ConnectorDetail';
+import { ConnectorList } from './ConnectorList';
 
 const Connectors = () => {
   const [selectedId, setSelectedId] = useState<string | undefined>();
@@ -44,4 +44,4 @@ const Connectors = () => {
   );
 };
 
-export default Connectors;
+export { Connectors };

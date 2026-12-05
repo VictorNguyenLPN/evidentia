@@ -61,4 +61,4 @@ const ChoiceRadio = ({ checked, disabled, onPick }: BoardChoice) => (
   />
 );
 
-export default ChoiceRadio;
+export { ChoiceRadio };

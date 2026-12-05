@@ -1,11 +1,11 @@
 'use client';
 
-import NotFound from '@/components/404';
+import { NotFound } from '@/components/404';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
-import AutomationList from './AutomationList';
+import { AutomationList } from './AutomationList';
 import { resolveAutomationsGate } from './gate';
-import AutomationsSkeleton from './Skeleton';
+import { AutomationsSkeleton } from './Skeleton';
 
 /**
  * The automations page body, shared by personal (`/settings/automations`) and
@@ -26,4 +26,4 @@ const Automations = () => {
   return <AutomationList />;
 };
 
-export default Automations;
+export { Automations };

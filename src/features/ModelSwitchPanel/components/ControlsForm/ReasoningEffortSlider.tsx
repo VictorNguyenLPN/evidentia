@@ -5,7 +5,7 @@ import { resolveReasoningEffortLevel } from 'model-bank/aiModel';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import LevelSlider from './LevelSlider';
+import { LevelSliderComponent as LevelSlider } from './LevelSlider';
 
 export interface ReasoningEffortSliderProps {
   disabled?: boolean;
@@ -44,4 +44,4 @@ const ReasoningEffortSlider = memo<ReasoningEffortSliderProps>(
   },
 );
 
-export default ReasoningEffortSlider;
+export { ReasoningEffortSlider };

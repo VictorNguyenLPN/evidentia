@@ -5,8 +5,8 @@ import { createModal } from '@lobehub/ui';
 import type { FormInstance } from '@lobehub/ui/form';
 import { t } from 'i18next';
 
-import CreateNewModelContent from './Content';
-import CreateNewModelFooter from './Footer';
+import { CreateNewModelContent } from './Content';
+import { CreateNewModelFooter } from './Footer';
 
 interface CreateNewModelModalOptions {
   existingModelIds?: string[];

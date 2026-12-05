@@ -2,7 +2,7 @@
 
 import { defineFixtures, single, variants } from './_helpers';
 
-export default defineFixtures({
+export const lobeCloudSandboxFixtures = defineFixtures({
   identifier: 'lobe-cloud-sandbox',
   fixtures: {
     editLocalFile: single({

@@ -24,8 +24,8 @@ import { ListFilter, LucideCheck, PlusIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import EmptyNavItem from '@/features/NavPanel/components/EmptyNavItem';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
 import { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { canStageDraftOn } from '@/features/Projects/WorkingDirectories/startProjectTopicDraft';
 import { useAgentFixedDeviceId } from '@/features/Projects/WorkingDirectories/useAgentFixedDeviceId';
@@ -38,9 +38,9 @@ import { systemStatusSelectors } from '@/store/global/selectors';
 import { useProjectDirectories } from '@/store/projectWorkingDirectory';
 
 import { useTopicListScope } from '../../TopicListScope';
-import ProjectTopicList from '../ByProjectMode/ProjectTopicList';
+import { ProjectTopicList } from '../ByProjectMode/ProjectTopicList';
 import { type GroupItemComponentProps } from '../GroupedAccordion';
-import DevicePresenceDot from './DevicePresenceDot';
+import { DevicePresenceDot } from './DevicePresenceDot';
 
 const AGENT_GROUP_PREFIX = 'agent:';
 const SUB_GROUP_MODES: ProjectTopicSubGroupMode[] = ['none', 'byDevice', 'byTime', 'byStatus'];
@@ -226,4 +226,4 @@ const GroupItem = memo<GroupItemComponentProps>(({ group }) => {
 
 GroupItem.displayName = 'TopicByAgentGroupItem';
 
-export default GroupItem;
+export { GroupItem };

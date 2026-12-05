@@ -5,18 +5,18 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { DiscoverAssistantItem } from '@/types/discover';
 
-import AssistantItem from './Item';
+import { AssistantItem } from './Item';
 
 const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),
 }));
 
 vi.mock('@/components/PublishedTime', () => ({
-  default: ({ date }: { date?: string }) => <span>{date}</span>,
+  PublishedTime: ({ date }: { date?: string }) => <span>{date}</span>,
 }));
 
 vi.mock('@/features/Workspace/WorkspaceLink', () => ({
-  default: ({ children }: { children?: ReactNode }) => <>{children}</>,
+  WorkspaceLink: ({ children }: { children?: ReactNode }) => <>{children}</>,
 }));
 
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({

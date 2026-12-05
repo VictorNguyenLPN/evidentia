@@ -15,7 +15,7 @@ import { ChevronsUpDownIcon } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE } from '@/const/meta';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { agentService } from '@/services/agent';
@@ -26,7 +26,7 @@ import { homeAgentListSelectors } from '@/store/home/selectors';
 import { useDensity } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 
-import AgentList from './AgentList';
+import { AgentList } from './AgentList';
 import { useResolvedHomeAgentId, useSelectHomeAgent } from './useResolvedHomeAgentId';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -155,4 +155,4 @@ const AgentSelect = memo(() => {
   );
 });
 
-export default AgentSelect;
+export { AgentSelect };

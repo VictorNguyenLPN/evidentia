@@ -44,4 +44,4 @@ const Actions = memo<ActionsProps>(({ actionAddon, leading, placement, actions }
   );
 });
 
-export default Actions;
+export { Actions };

@@ -14,11 +14,11 @@ import type { ResourceQueryParams } from '@/types/resource';
 
 import { useExplorerSelectionActions } from '../hooks/useExplorerSelection';
 import { isQueryNavigation } from '../isQueryNavigation';
-import SourceFilter from '../ToolBar/SourceFilter';
+import { SourceFilter } from '../ToolBar/SourceFilter';
 import { useContainerMasonryColumnCount } from '../useMasonryColumnCount';
-import MasonryItemWrapper from './MasonryItem/MasonryItemWrapper';
-import SelectionToolbar from './SelectionToolbar';
-import MasonryViewSkeleton from './Skeleton';
+import { MasonryItemWrapper } from './MasonryItem/MasonryItemWrapper';
+import { SelectionToolbar } from './SelectionToolbar';
+import { MasonryViewSkeleton } from './Skeleton';
 import { useMasonryViewState } from './useMasonryViewState';
 
 interface MasonryViewProps {
@@ -190,4 +190,4 @@ const MasonryView = memo(function MasonryView({
   );
 });
 
-export default MasonryView;
+export { MasonryView };

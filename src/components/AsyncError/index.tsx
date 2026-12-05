@@ -257,4 +257,4 @@ const AsyncError = memo<AsyncErrorProps>(
 
 AsyncError.displayName = 'AsyncError';
 
-export default AsyncError;
+export { AsyncError };

@@ -8,8 +8,8 @@ import { taskService } from '@/services/task';
 import { useTaskStore } from '@/store/task';
 import { taskDetailSelectors } from '@/store/task/selectors';
 
-import TaskStatusIcon from '../features/TaskStatusIcon';
-import TaskSubtaskProgressTag from '../features/TaskSubtaskProgressTag';
+import { TaskStatusIcon } from '../features/TaskStatusIcon';
+import { TaskSubtaskProgressTag } from '../features/TaskSubtaskProgressTag';
 import { taskDetailPath } from '../shared/taskDetailPath';
 import { useTaskListOriginState } from '../shared/taskListOrigin';
 
@@ -112,4 +112,4 @@ const TaskParentBar = memo(() => {
   );
 });
 
-export default TaskParentBar;
+export { TaskParentBar };

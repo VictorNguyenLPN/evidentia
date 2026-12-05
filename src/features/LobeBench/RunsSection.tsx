@@ -8,7 +8,7 @@ import { memo, type ReactNode, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { createRunEditModal } from '@/features/Eval/Benchmark/RunEditModal';
-import RunCard from '@/features/Eval/Benchmark/RunsTab/RunCard';
+import { RunCard } from '@/features/Eval/Benchmark/RunsTab/RunCard';
 import {
   isFullRun,
   isRunOnCaseVersion,
@@ -160,4 +160,4 @@ const RunsSection = memo<RunsSectionProps>(
 
 RunsSection.displayName = 'RunsSection';
 
-export default RunsSection;
+export { RunsSection };

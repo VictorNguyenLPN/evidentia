@@ -104,4 +104,4 @@ const ConnectorOverviewInfo = memo<ConnectorOverviewInfoProps>(({ connector }) =
 
 ConnectorOverviewInfo.displayName = 'ConnectorOverviewInfo';
 
-export default ConnectorOverviewInfo;
+export { ConnectorOverviewInfo };

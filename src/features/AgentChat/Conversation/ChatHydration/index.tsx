@@ -25,4 +25,4 @@ const ChatHydration: FC<ChatHydrationProps> = memo(({ getConversationPath, getTo
   return null;
 });
 
-export default ChatHydration;
+export { ChatHydration };

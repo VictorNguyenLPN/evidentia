@@ -3,15 +3,15 @@ import { Flexbox, TooltipGroup } from '@lobehub/ui';
 import { type CSSProperties, type ReactNode } from 'react';
 import { memo } from 'react';
 
-import ToggleLeftPanelButton, { isMacDesktop } from '@/features/NavPanel/ToggleLeftPanelButton';
+import { isMacDesktop, ToggleLeftPanelButton } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { DENSITY_TOKENS, useDensityTokens } from '@/styles/density';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
 import { getNavHeaderLeading } from './leading';
-import MobileHeaderNav from './MobileHeaderNav';
-import MobileRouteTitle from './MobileRouteTitle';
+import { MobileHeaderNav } from './MobileHeaderNav';
+import { MobileRouteTitle } from './MobileRouteTitle';
 
 export interface NavHeaderProps extends Omit<FlexboxProps, 'children'> {
   children?: ReactNode;
@@ -106,4 +106,4 @@ const NavHeader = memo<NavHeaderProps>(
   },
 );
 
-export default NavHeader;
+export { NavHeader };

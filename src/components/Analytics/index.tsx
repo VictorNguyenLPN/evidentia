@@ -1,16 +1,18 @@
 import { isDesktop } from '@/const/version';
 import { analyticsEnv } from '@/envs/analytics';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 
-import Desktop from './Desktop';
-import Google from './Google';
-import Vercel from './Vercel';
-import X from './X';
+import { DesktopAnalytics as Desktop } from './Desktop';
+import { GoogleAnalytics as Google } from './Google';
+import { VercelAnalytics as Vercel } from './Vercel';
+import { XAds as X } from './X';
 
-const Plausible = dynamic(() => import('./Plausible'));
-const Umami = dynamic(() => import('./Umami'));
-const Clarity = dynamic(() => import('./Clarity'));
-const ReactScan = dynamic(() => import('./ReactScan'));
+const Plausible = dynamic(() =>
+  import('./Plausible').then((m) => ({ default: m.PlausibleAnalytics })),
+);
+const Umami = dynamic(() => import('./Umami').then((m) => ({ default: m.UmamiAnalytics })));
+const Clarity = dynamic(() => import('./Clarity').then((m) => ({ default: m.Clarity })));
+const ReactScan = dynamic(() => import('./ReactScan').then((m) => ({ default: m.ReactScan })));
 
 const Analytics = () => {
   return (
@@ -54,4 +56,4 @@ const Analytics = () => {
   );
 };
 
-export default Analytics;
+export { Analytics };

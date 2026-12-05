@@ -96,4 +96,4 @@ const AutoSaveHint = memo<AutoSaveHintProps>(({ style, saveStatus, lastUpdatedTi
   );
 });
 
-export default AutoSaveHint;
+export { AutoSaveHint };

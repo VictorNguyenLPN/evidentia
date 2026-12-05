@@ -331,4 +331,4 @@ const ScopeSelector: FC<ScopeSelectorProps> = ({
   );
 };
 
-export default ScopeSelector;
+export { ScopeSelector };

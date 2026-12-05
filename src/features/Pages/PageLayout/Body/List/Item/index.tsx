@@ -8,14 +8,14 @@ import { useTranslation } from 'react-i18next';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { isDesktop } from '@/const/version';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { docsPagePath } from '@/features/ResourceHome/paths';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useElectronStore } from '@/store/electron';
 import { pageActions, pageSelectors, usePageStore } from '@/store/page';
 
-import Actions from './Actions';
-import Editing from './Editing';
+import { Actions } from './Actions';
+import { Editing } from './Editing';
 import { useDropdownMenu } from './useDropdownMenu';
 
 // The lock sits right after the title instead of at the row's end: the end is
@@ -156,4 +156,4 @@ const PageListItem = memo<DocumentItemProps>(({ pageId, className }) => {
   );
 });
 
-export default PageListItem;
+export { PageListItem };

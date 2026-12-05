@@ -5,9 +5,9 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import GoalFollowUpComposer from './GoalFollowUpComposer';
+import { GoalFollowUpComposer } from './GoalFollowUpComposer';
 import type { GoalGraphView } from './goalGraphViewModel';
-import GoalResult from './GoalResult';
+import { GoalResult } from './GoalResult';
 import { hasGoalResult } from './goalResultState';
 
 /**
@@ -57,4 +57,4 @@ const GoalResultTabs = ({ graph, onFollowUp, onSelect, process }: GoalResultTabs
   );
 };
 
-export default GoalResultTabs;
+export { GoalResultTabs };

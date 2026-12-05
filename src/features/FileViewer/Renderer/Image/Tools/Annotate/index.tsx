@@ -9,10 +9,10 @@ import { useTranslation } from 'react-i18next';
 
 import { useImageStage } from '../../context';
 import type { Point } from '../../geometry';
-import BarButton from '../BarButton';
+import { BarButton } from '../BarButton';
 import type { ImageMarkup } from '../markup';
-import MarkupPreview from '../MarkupPreview';
-import SendToChatButton from '../SendToChatButton';
+import { MarkupPreview } from '../MarkupPreview';
+import { SendToChatButton } from '../SendToChatButton';
 import { toolStyles as styles } from '../style';
 import { useToolKeys } from '../useToolKeys';
 import {
@@ -270,4 +270,4 @@ const AnnotateMode = ({ markup, onChange, onExit, onSent }: AnnotateModeProps) =
   );
 };
 
-export default AnnotateMode;
+export { AnnotateMode };

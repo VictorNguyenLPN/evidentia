@@ -1,1 +1,1 @@
-export { default } from '@/features/ResourceHome';
+export { ResourceHomePage as default } from '@/features/ResourceHome';

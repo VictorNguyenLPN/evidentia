@@ -112,4 +112,4 @@ const GoalRoundPopover = memo<GoalRoundPopoverProps>(
 
 GoalRoundPopover.displayName = 'GoalRoundPopover';
 
-export default GoalRoundPopover;
+export { GoalRoundPopover };

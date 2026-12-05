@@ -3,7 +3,7 @@
 import { Block, Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import Avatar from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 
 import { itemStyles } from './style';
 
@@ -56,4 +56,4 @@ const AgentItem = memo<AgentItemProps>(
   },
 );
 
-export default AgentItem;
+export { AgentItem };

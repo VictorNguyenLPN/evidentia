@@ -12,7 +12,6 @@ import {
   type LobeAgentConfig,
 } from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
-import debug from 'debug';
 import { type PartialDeep } from 'type-fest';
 
 import { AGENT_SHARE_ALLOWED_PROVIDERS } from '@/business/agent-share';
@@ -28,15 +27,8 @@ import { UserModel } from '@/database/models/user';
 import { DEFAULT_RESOURCE_ACCESS_LEVELS } from '@/database/schemas';
 import { mergeAgentDefaultConfig } from '@/database/utils/agentConfig';
 import { normalizeInboxAgentAvatar, normalizeInboxAgentTitle } from '@/database/utils/inboxAgent';
-import { getRedisConfig } from '@/envs/redis';
 import { getServerDefaultAgentConfig } from '@/server/globalConfig';
-import {
-  getJSONFromRedis,
-  initializeRedisWithPrefix,
-  isRedisEnabled,
-  RedisKeyNamespace,
-  RedisKeys,
-} from '@/server/modules/Redis';
+import { redisService } from '@/server/services/redis';
 import { assertCanPerformResourceAction } from '@/server/services/resourcePermission';
 import { merge } from '@/utils/merge';
 
@@ -46,8 +38,6 @@ interface DefaultAgentConfigLayers {
   accountDefault?: PersonalAgentDefaults;
   userDefault?: Awaited<ReturnType<UserModel['getUserSettingsDefaultAgentConfig']>>;
 }
-
-const log = debug('lobe-agent:service');
 
 /**
  * Whether a config patch can change what a shared agent's model restriction sees: the model
@@ -374,20 +364,7 @@ export class AgentService {
    * Returns null if Redis is disabled or data doesn't exist
    */
   private async getAgentWelcomeFromRedis(agentId: string): Promise<AgentWelcomeData | null> {
-    try {
-      const redisConfig = getRedisConfig();
-      if (!isRedisEnabled(redisConfig)) return null;
-
-      const redis = await initializeRedisWithPrefix(redisConfig, RedisKeyNamespace.AI_GENERATION);
-      return getJSONFromRedis<AgentWelcomeData>(
-        redis,
-        RedisKeys.aiGeneration.agentWelcome(agentId),
-      );
-    } catch (error) {
-      // Log error for observability but don't break agent retrieval
-      log('Failed to get agent welcome from Redis for agent %s: %O', agentId, error);
-      return null;
-    }
+    return redisService.aiGeneration.getAgentWelcome<AgentWelcomeData>(agentId);
   }
 
   /**

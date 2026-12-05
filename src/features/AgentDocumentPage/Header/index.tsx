@@ -8,8 +8,8 @@ import { useTranslation } from 'react-i18next';
 
 import ShareButton from '@/business/client/features/PageShare/ShareButton';
 import { AutoSaveHint } from '@/features/EditorCanvas';
-import NavHeader from '@/features/NavHeader';
-import ToggleRightPanelButton from '@/features/RightPanel/ToggleRightPanelButton';
+import { NavHeader } from '@/features/NavHeader';
+import { ToggleRightPanelButton } from '@/features/RightPanel/ToggleRightPanelButton';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { oneLineEllipsis } from '@/styles';
@@ -117,4 +117,4 @@ const Header = memo<HeaderProps>(
 
 Header.displayName = 'AgentDocumentPageHeader';
 
-export default Header;
+export { Header };

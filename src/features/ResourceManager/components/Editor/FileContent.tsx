@@ -3,8 +3,8 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import FileViewer from '@/features/FileViewer';
-import ImageEditTools from '@/features/FileViewer/ImageEditTools';
+import { FileViewer } from '@/features/FileViewer';
+import { ImageEditTools } from '@/features/FileViewer/ImageEditTools';
 import { fileManagerSelectors, useFileStore } from '@/store/file';
 
 interface FilePreviewerProps {
@@ -32,4 +32,4 @@ const FilePreviewer = memo<FilePreviewerProps>(({ fileId, onClose }) => {
 
 FilePreviewer.displayName = 'FilePreviewer';
 
-export default FilePreviewer;
+export { FilePreviewer };

@@ -1,6 +1,6 @@
 'use client';
 
-import ProfileSetting from '@/features/Settings/profile';
+import { ProfileSetting } from '@/features/Settings/profile';
 
 /**
  * Account profile mirrored under `/:workspaceSlug/settings/profile`.

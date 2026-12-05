@@ -33,4 +33,4 @@ const BulkDeleteConfirmContent = memo<BulkDeleteConfirmContentProps>(({ count, o
 
 BulkDeleteConfirmContent.displayName = 'BulkDeleteConfirmContent';
 
-export default BulkDeleteConfirmContent;
+export { BulkDeleteConfirmContent };

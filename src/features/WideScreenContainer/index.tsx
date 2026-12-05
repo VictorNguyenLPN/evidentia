@@ -4,7 +4,7 @@ import { type FlexboxProps } from '@lobehub/ui';
 import { createStaticStyles, cssVar, cx, Flexbox } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { type CSSProperties } from 'react';
-import { memo, useEffect } from 'react';
+import { memo, useEffect, useEffectEvent } from 'react';
 
 import { CONVERSATION_MIN_WIDTH } from '@/const/layoutTokens';
 import { useGlobalStore } from '@/store/global';
@@ -34,8 +34,12 @@ const WideScreenContainer = memo<WideScreenContainerProps>(
   ({ children, className, onChange, wrapperStyle, onClick, minWidth, fullWidth, ...rest }) => {
     const wideScreen = useGlobalStore(systemStatusSelectors.wideScreen);
 
-    useEffect(() => {
+    const handleWideScreenChange = useEffectEvent(() => {
       onChange?.();
+    });
+
+    useEffect(() => {
+      handleWideScreenChange();
     }, [wideScreen]);
 
     return (
@@ -56,4 +60,4 @@ const WideScreenContainer = memo<WideScreenContainerProps>(
   isEqual,
 );
 
-export default WideScreenContainer;
+export { WideScreenContainer };

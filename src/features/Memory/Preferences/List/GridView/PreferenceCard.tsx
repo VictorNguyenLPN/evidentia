@@ -2,10 +2,10 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type DisplayPreferenceMemory } from '@/database/repositories/userMemory';
-import GridCard from '@/features/Memory/GridView/GridCard';
-import ProgressIcon from '@/features/Memory/ProgressIcon';
+import { GridCard } from '@/features/Memory/GridView/GridCard';
+import { ProgressIcon } from '@/features/Memory/ProgressIcon';
 
-import PreferenceDropdown from '../../PreferenceDropdown';
+import { PreferenceDropdown } from '../../PreferenceDropdown';
 
 interface PreferenceCardProps {
   onClick?: () => void;
@@ -34,4 +34,4 @@ const PreferenceCard = memo<PreferenceCardProps>(({ preference, onClick }) => {
   );
 });
 
-export default PreferenceCard;
+export { PreferenceCard };

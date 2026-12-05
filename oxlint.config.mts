@@ -144,7 +144,6 @@ const browserRuntimeRestrictedImportPatterns = [
 ];
 
 // Business code uses domain methods in services/redis. The client lib is infrastructure.
-// Existing consumers are migration debt; this list only shrinks.
 const redisAccessRestrictedImportPaths = [
   {
     message:
@@ -162,11 +161,6 @@ const redisAccessRestrictedImportPaths = [
     message:
       'Server code must not open its own ioredis client. Use domain methods in "@/server/services/redis"; add missing business capabilities there.',
     name: 'ioredis',
-  },
-  {
-    message:
-      'The raw agent-runtime Redis client is legacy. New code uses domain methods in "@/server/services/redis".',
-    name: '@/server/modules/AgentRuntime/redis',
   },
 ];
 const redisAccessRestrictedSyntax = [
@@ -201,59 +195,6 @@ const serverI18nRestrictedImportPatterns = [
     ],
     message: serverI18nMessage,
   },
-];
-
-const legacyRawRedisClientConsumers = [
-  'apps/server/src/services/home/index.ts',
-  'apps/server/src/services/agent/index.ts',
-  'apps/server/src/services/file/impls/s3.ts',
-  'apps/server/src/services/generation/latency.ts',
-  'apps/server/src/workflows/runGuard/store.ts',
-  'apps/server/src/runtimeConfig/providers/RedisRuntimeConfigProvider.ts',
-  'apps/server/src/router-hono/workflows/memory-user-memory/workflows/runGuard.ts',
-  'apps/server/src/modules/AgentRuntime/redis.ts',
-  'apps/server/src/modules/AgentRuntime/AgentStateManager.ts',
-  'apps/server/src/modules/AgentRuntime/StreamEventManager.ts',
-  'apps/server/src/modules/AgentRuntime/adapters/ServerLLMTransport.ts',
-  'apps/server/src/modules/AgentRuntime/dispatchClientTool.ts',
-  'apps/server/src/modules/AgentRuntime/factory.ts',
-  'apps/server/src/router-hono/agent/handlers/gatewayCron.ts',
-  'apps/server/src/router-hono/agent/handlers/llmRelay.ts',
-  'apps/server/src/router-hono/agent/handlers/toolResult.ts',
-  'apps/server/src/router-hono/webhooks/handlers/github.ts',
-  'apps/server/src/routers/lambda/messenger/wechat.ts',
-  'apps/server/src/services/agentRuntime/opportunisticSweep.ts',
-  'apps/server/src/services/agentSignal/store/adapters/redis/shared.ts',
-  'apps/server/src/services/bot/BotCallbackService.ts',
-  'apps/server/src/services/bot/BotMessageRouter/index.ts',
-  'apps/server/src/services/bot/deferredMessages.ts',
-  'apps/server/src/services/bot/platforms/discord/chatComposition.ts',
-  'apps/server/src/services/bot/platforms/feishu/chatComposition.ts',
-  'apps/server/src/services/bot/platforms/feishu/reactionTracker.ts',
-  'apps/server/src/services/bot/platforms/telegram/guestSession.ts',
-  'apps/server/src/services/bot/platforms/wechat/service.ts',
-  'apps/server/src/services/bot/reactionState.ts',
-  'apps/server/src/services/connector/stateStore.ts',
-  'apps/server/src/services/editLock/index.ts',
-  'apps/server/src/services/gateway/GatewayManager.ts',
-  'apps/server/src/services/gateway/botConnectQueue.ts',
-  'apps/server/src/services/gateway/runtimeStatus.ts',
-  'apps/server/src/services/messenger/MessengerRouter/index.ts',
-  'apps/server/src/services/messenger/installations/wechat.ts',
-  'apps/server/src/services/messenger/linkTokenStore.ts',
-  'apps/server/src/services/messenger/oauth/stateStore.ts',
-  'apps/server/src/services/messenger/platforms/linq/webhook.ts',
-  'apps/server/src/services/messenger/platforms/wechat/binder.ts',
-  'apps/server/src/services/messenger/wechatPush.ts',
-  'apps/server/src/services/messenger/wechatQrSessionStore.ts',
-  'apps/server/src/services/onboardingProgress/index.ts',
-  'apps/server/src/services/resourceEvents/index.ts',
-  'apps/server/src/services/scm/ScmControlService.ts',
-  'apps/server/src/services/scm/oauth/stateStore.ts',
-  'apps/server/src/services/taskResultBridge/redisStore.ts',
-  'apps/server/src/services/toolExecution/serverRuntimes/lobeAgent.ts',
-  'apps/server/src/services/toolExecution/serverRuntimes/message/index.ts',
-  'apps/server/src/services/understanding/sourceStore.ts',
 ];
 
 interface RestrictedImportRuleOptions {
@@ -701,7 +642,7 @@ export default defineConfig(
       'nextjs/no-html-link-for-pages': 'off',
       'nextjs/no-img-element': 'off',
       'no-extra-boolean-cast': 'off',
-      // Default exports are allowed here; the preset bans them through this rule.
+      // Packages remain opt-out globally; src/ and apps/server/src/ enforce named exports below.
       'no-restricted-exports': 'off',
       'no-use-before-define': 'off',
       'no-useless-constructor': 'off',
@@ -709,6 +650,30 @@ export default defineConfig(
       'react/only-export-components': 'off',
       // conflicts with prettier, which lowercases hex literals
       'unicorn/number-literal-case': 'off',
+    },
+  },
+  // Group H: disallow default exports in application source; packages remain opt-out
+  {
+    files: ['src/**/*.{ts,tsx}', 'apps/server/src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-exports': ['error', { restrictDefaultExports: { direct: true } }],
+    },
+  },
+  {
+    files: [
+      'src/routes/**/*.{ts,tsx}',
+      'src/app/**/*.{ts,tsx}',
+      'src/proxy.ts',
+      'src/business/**/*.{ts,tsx}',
+      'src/locales/**/*.{ts,tsx}',
+      '**/*.config.{ts,tsx,mts,cts}',
+      '**/*.d.ts',
+      '**/*.test.{ts,tsx}',
+      '**/*.spec.{ts,tsx}',
+      '**/__tests__/**/*.{ts,tsx}',
+    ],
+    rules: {
+      'no-restricted-exports': 'off',
     },
   },
   // TypeScript files - enforce consistent type imports
@@ -741,12 +706,10 @@ export default defineConfig(
     ],
   ),
   // Redis access boundary for server code (see `redisAccessRestrictedImportPaths`).
-  // Tests of the legacy consumers import the raw module to mock or seed it;
-  // the boundary is about production code paths.
+  // Tests mock the raw runtime client module; the boundary is about production code paths.
   ...(() => {
     const files = ['apps/server/src/**/*.{ts,tsx}'];
     const excludeFiles = [
-      ...legacyRawRedisClientConsumers,
       'apps/server/src/services/redis/**',
       'apps/server/src/modules/Redis/**',
       '**/*.test.{ts,tsx}',
@@ -835,8 +798,12 @@ export default defineConfig(
   // even when the OSS fallback doesn't call any hooks
   {
     files: [
+      'src/business/client/features/ResourceCategories.tsx',
+      'src/business/client/features/User/useBusinessMeCells.tsx',
       'src/business/client/features/User/useBusinessMenuItems.tsx',
+      'src/business/client/features/WorkingSidebarTabs.tsx',
       'src/business/client/hooks/useBusinessChatInputSendAreaPrefix.tsx',
+      'src/business/client/hooks/useBusinessInputCompletionErrorAlert.tsx',
       'src/business/client/hooks/useBusinessSignup.tsx',
       'src/business/client/hooks/useRenderBusinessBatchItem.tsx',
       'src/business/client/hooks/useRenderBusinessChatErrorMessageExtra.tsx',

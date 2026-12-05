@@ -25,4 +25,4 @@ const LobehubSkillIcon = memo<Pick<LobehubSkillProviderType, 'icon' | 'label'> &
 
 LobehubSkillIcon.displayName = 'LobehubSkillIcon';
 
-export default LobehubSkillIcon;
+export { LobehubSkillIcon };

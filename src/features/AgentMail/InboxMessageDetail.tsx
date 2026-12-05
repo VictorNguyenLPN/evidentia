@@ -6,7 +6,7 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineError from './InlineError';
+import { InlineError } from './InlineError';
 import { useInboxMessage } from './useAgentIdentity';
 
 dayjs.extend(relativeTime);
@@ -122,4 +122,4 @@ const InboxMessageDetail = memo<InboxMessageDetailProps>(({ id }) => {
 
 InboxMessageDetail.displayName = 'AgentInboxMessageDetail';
 
-export default InboxMessageDetail;
+export { InboxMessageDetail };

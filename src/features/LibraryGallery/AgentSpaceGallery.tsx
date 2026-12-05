@@ -5,8 +5,8 @@ import * as stylex from '@stylexjs/stylex';
 import { BotIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import {
   RESOURCE_HOME_SECTIONS,
   ResourceSectionSkeleton,
@@ -74,4 +74,4 @@ const AgentSpaceGallery = ({ onOpen }: AgentSpaceGalleryProps) => {
   );
 };
 
-export default AgentSpaceGallery;
+export { AgentSpaceGallery };

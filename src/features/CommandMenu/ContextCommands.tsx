@@ -141,4 +141,4 @@ const ContextCommands = memo(() => {
 
 ContextCommands.displayName = 'ContextCommands';
 
-export default ContextCommands;
+export { ContextCommands };

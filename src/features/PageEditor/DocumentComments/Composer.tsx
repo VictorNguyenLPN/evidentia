@@ -19,10 +19,10 @@ import { usePermission } from '@/hooks/usePermission';
 import { useUserAvatar } from '@/hooks/useUserAvatar';
 
 import { usePageEditorStore, useStoreApi } from '../store';
-import AnchorQuote from './anchor/AnchorQuote';
+import { AnchorQuote } from './anchor/AnchorQuote';
 import { prefersReducedMotion } from './anchor/commentLocator';
 import { useCommentAnchors } from './anchor/context';
-import DocumentCommentEditor, { type DocumentCommentEditorRef } from './DocumentCommentEditor';
+import { DocumentCommentEditor, type DocumentCommentEditorRef } from './DocumentCommentEditor';
 import type { DocumentCommentSubmitInput } from './optimistic';
 import { COMMENT_INPUT_MAX_HEIGHT, styles } from './style';
 import { useGutterComposerFocus } from './useGutterComposerFocus';
@@ -810,4 +810,4 @@ const Composer = memo<ComposerProps>(
 
 Composer.displayName = 'DocumentCommentComposer';
 
-export default Composer;
+export { Composer };

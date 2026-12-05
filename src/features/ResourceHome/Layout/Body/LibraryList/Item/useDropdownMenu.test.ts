@@ -45,7 +45,7 @@ vi.mock('@/features/LibraryModal', () => ({
 }));
 
 vi.mock('@/features/VisibilityConfirmContent', () => ({
-  default: () => null,
+  VisibilityConfirmContent: () => null,
 }));
 
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({

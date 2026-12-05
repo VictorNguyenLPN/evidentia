@@ -5,11 +5,11 @@ import { ArrowDownIcon, ArrowUpIcon, FileSearchIcon, PencilIcon, PlusIcon } from
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import Loading from '@/components/Loading/BrandTextLoading';
-import NavHeader from '@/features/NavHeader';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
+import { NavHeader } from '@/features/NavHeader';
 import { SelfLearningLabOff, useSelfLearningSurface } from '@/features/SelfLearning/SurfaceGate';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import {
   expertiseService,
   type RuleItem,
@@ -19,10 +19,10 @@ import {
 import { expertiseActions } from '@/store/expertise';
 
 import { createComposeRuleModal } from './ComposeModal';
-import DetailPanel from './DetailPanel';
+import { DetailPanel } from './DetailPanel';
 import { createDistillModal } from './DistillModal';
 import { createGroupModal } from './GroupModal';
-import GroupSection from './GroupSection';
+import { GroupSection } from './GroupSection';
 import { useRules } from './hooks';
 import {
   findMove,
@@ -32,10 +32,10 @@ import {
   sectionsByOwner,
   sortByRuns,
 } from './labels';
-import PartSwitcher from './PartSwitcher';
+import { PartSwitcher } from './PartSwitcher';
 import { buildRuleMenu } from './ruleMenu';
-import RuleRow from './RuleRow';
-import RulesOnboarding, { type RulesOnboardingAgents } from './RulesOnboarding';
+import { RuleRow } from './RuleRow';
+import { RulesOnboarding, type RulesOnboardingAgents } from './RulesOnboarding';
 import { styles } from './style';
 import { useJudgeDirections } from './useJudgeDirections';
 
@@ -523,4 +523,4 @@ const MemoryRules = () => {
   );
 };
 
-export default MemoryRules;
+export { MemoryRules };

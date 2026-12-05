@@ -3,8 +3,8 @@
 import { createModal } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import AgentIdentityContent from './Content';
-import CreateAgentIdentityContent, { type CreateAgentIdentityContentProps } from './CreateContent';
+import { AgentIdentityContent } from './Content';
+import { CreateAgentIdentityContent, type CreateAgentIdentityContentProps } from './CreateContent';
 
 const MODAL_WIDTH = 'min(90%, 460px)';
 

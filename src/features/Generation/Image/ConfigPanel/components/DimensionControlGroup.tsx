@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useDimensionControl } from '@/store/image/slices/generationConfig/hooks';
 
-import AspectRatioSelect from './AspectRatioSelect';
+import { AspectRatioSelect } from './AspectRatioSelect';
 
 const styles = {
   aspectRatioSelect: {
@@ -101,4 +101,4 @@ const DimensionControlGroup = memo(() => {
 
 DimensionControlGroup.displayName = 'DimensionControlGroup';
 
-export default DimensionControlGroup;
+export { DimensionControlGroup };

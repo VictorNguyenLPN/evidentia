@@ -4,8 +4,8 @@ import { Virtuoso } from 'react-virtuoso';
 
 import { lambdaQuery } from '@/libs/trpc/client';
 
-import SkeletonLoading from '../Loading';
-import ChunkItem from './ChunkItem';
+import { SkeletonLoading } from '../Loading';
+import { ChunkItem } from './ChunkItem';
 
 interface ChunkListProps {
   fileId: string;
@@ -39,4 +39,4 @@ const ChunkList = memo<ChunkListProps>(({ fileId }) => {
   );
 });
 
-export default ChunkList;
+export { ChunkList };

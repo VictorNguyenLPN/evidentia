@@ -5,12 +5,12 @@ import { ChevronsUpDownIcon } from 'lucide-react';
 import { memo, Suspense, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { type SidebarAgentItem } from '@/database/repositories/home';
 import { conversationSelectors, useConversationStore } from '@/features/Conversation';
 import { AgentModalProvider } from '@/features/HomeSidebar/Body/Agent/ModalProvider';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
-import AgentItem from '@/features/PageEditor/Copilot/AgentSelector/AgentItem';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { AgentItem } from '@/features/PageEditor/Copilot/AgentSelector/AgentItem';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';
@@ -69,6 +69,8 @@ const AgentSelectorAction = memo<AgentSelectorActionProps>(({ onAgentChange }) =
 
   useFetchAgentList();
 
+  const [mountedAt] = useState(() => new Date());
+
   // Workspace bucket: pinned + grouped + ungrouped. In personal mode this is the entire
   // list (private buckets are empty). The builtin task agent is shared content, so it
   // is injected at the top of this bucket when missing — keeping the prior behavior.
@@ -87,14 +89,14 @@ const AgentSelectorAction = memo<AgentSelectorActionProps>(({ onAgentChange }) =
           pinned: false,
           title: t('taskManager.agent', { ns: 'topic' }),
           type: 'agent' as const,
-          updatedAt: new Date(),
+          updatedAt: mountedAt,
         },
         ...merged,
       ];
     }
 
     return merged;
-  }, [pinnedAgents, agentGroups, ungroupedAgents, taskAgentId, taskAgentData, t]);
+  }, [pinnedAgents, agentGroups, ungroupedAgents, taskAgentId, taskAgentData, t, mountedAt]);
 
   const privateAgents = useMemo<SidebarAgentItem[]>(() => {
     const groupedItems = privateAgentGroups.flatMap((group) => group.items);
@@ -202,4 +204,4 @@ const AgentSelectorAction = memo<AgentSelectorActionProps>(({ onAgentChange }) =
 
 AgentSelectorAction.displayName = 'AgentSelectorAction';
 
-export default AgentSelectorAction;
+export { AgentSelectorAction };

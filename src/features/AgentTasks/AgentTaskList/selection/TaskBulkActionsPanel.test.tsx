@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useTaskSelectionStore } from './store';
-import TaskBulkActionsPanel from './TaskBulkActionsPanel';
+import { TaskBulkActionsPanel } from './TaskBulkActionsPanel';
 
 const run = vi.fn();
 const confirmModal = vi.fn();
@@ -32,7 +32,7 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceId', () => ({
   useActiveWorkspaceId: () => 'ws_1',
 }));
 vi.mock('@/hooks/usePermission', () => ({ usePermission: () => ({ allowed: true }) }));
-vi.mock('@/components/AgentAvatar', () => ({ default: () => null }));
+vi.mock('@/components/AgentAvatar', () => ({ AgentAvatar: () => null }));
 vi.mock('@/store/user', () => ({
   useUserStore: (selector: (s: unknown) => unknown) => selector({}),
 }));

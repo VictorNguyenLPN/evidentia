@@ -5,8 +5,8 @@ import type { BuiltinInterventionProps } from '@lobechat/types';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import FallbackIntervention from './Fallback';
-import Intervention from './index';
+import { FallbackIntervention } from './Fallback';
+import { Intervention } from './index';
 
 const { submitHeteroIntervention } = vi.hoisted(() => ({
   submitHeteroIntervention: vi.fn(),
@@ -136,11 +136,11 @@ vi.mock('../../../../../store', () => ({
 }));
 
 vi.mock('../Arguments', () => ({
-  default: ({ arguments: args }: { arguments?: string }) => <pre>{args}</pre>,
+  Arguments: ({ arguments: args }: { arguments?: string }) => <pre>{args}</pre>,
 }));
 
 vi.mock('./ApprovalActions', () => ({
-  default: ({ approveDisabled }: { approveDisabled?: boolean }) => (
+  ApprovalActions: ({ approveDisabled }: { approveDisabled?: boolean }) => (
     <div data-approve-disabled={String(!!approveDisabled)} data-testid="approval-actions">
       approval-actions
     </div>
@@ -148,7 +148,7 @@ vi.mock('./ApprovalActions', () => ({
 }));
 
 vi.mock('./KeyValueEditor', () => ({
-  default: () => <div>editor</div>,
+  KeyValueEditor: () => <div>editor</div>,
 }));
 
 describe('FallbackIntervention', () => {

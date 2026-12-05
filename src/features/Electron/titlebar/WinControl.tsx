@@ -104,4 +104,4 @@ const WinControl = memo(() => {
   );
 });
 
-export default WinControl;
+export { WinControl };

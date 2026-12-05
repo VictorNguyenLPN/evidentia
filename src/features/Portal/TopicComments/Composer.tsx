@@ -14,7 +14,7 @@ import {
 } from '@/store/topicComment';
 
 import { styles } from './style';
-import TopicCommentEditor, { type TopicCommentEditorRef } from './TopicCommentEditor';
+import { TopicCommentEditor, type TopicCommentEditorRef } from './TopicCommentEditor';
 import { useComposerSubmit } from './useComposerSubmit';
 
 interface ComposerProps {
@@ -117,4 +117,4 @@ const Composer = memo<ComposerProps>(
 
 Composer.displayName = 'TopicCommentComposer';
 
-export default Composer;
+export { Composer };

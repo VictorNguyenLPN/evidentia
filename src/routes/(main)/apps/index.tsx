@@ -1,3 +1,3 @@
-import AppsPage from '@/features/Apps';
+import { AppsPage } from '@/features/Apps';
 
 export default AppsPage;

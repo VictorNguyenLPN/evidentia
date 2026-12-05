@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 import useSWR from 'swr';
 
-import Loading from '@/components/Loading/BrandTextLoading';
+import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
 import { useSession } from '@/libs/better-auth/authClient';
 import { messengerKeys } from '@/libs/swr/keys';
 import { messengerService } from '@/services/messenger';
@@ -14,7 +14,7 @@ import { messengerActions, messengerSelectors, useMessengerStore } from '@/store
 
 import { type MessengerPlatform } from '../constants';
 import { getMessengerErrorMessage } from '../i18n';
-import Body from './Body';
+import { Body } from './Body';
 import { Heading, IconRow, styles } from './Body/shared';
 
 const isSupportedPlatform = (value: string): value is MessengerPlatform =>
@@ -175,4 +175,4 @@ const MessengerVerifyPage = memo(() => {
 
 MessengerVerifyPage.displayName = 'MessengerVerifyPage';
 
-export default MessengerVerifyPage;
+export { MessengerVerifyPage };

@@ -172,4 +172,4 @@ const GoalAcceptanceCriteria = memo<{ criteriaIds: string[]; goalId: string }>(
 
 GoalAcceptanceCriteria.displayName = 'GoalAcceptanceCriteria';
 
-export default GoalAcceptanceCriteria;
+export { GoalAcceptanceCriteria };

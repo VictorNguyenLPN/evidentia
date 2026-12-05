@@ -240,4 +240,4 @@ const RepositoryList = ({
   );
 };
 
-export default RepositoryList;
+export { RepositoryList };

@@ -4,7 +4,7 @@ import { SlidersHorizontal } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { memo } from 'react';
 
-import Action from '@/features/ChatInput/ActionBar/components/Action';
+import { Action } from '@/features/ChatInput/ActionBar/components/Action';
 
 interface ConfigActionProps {
   content: ReactNode;
@@ -24,4 +24,4 @@ const ConfigAction = memo<ConfigActionProps>(({ title, content }) => {
 
 ConfigAction.displayName = 'ConfigAction';
 
-export default ConfigAction;
+export { ConfigAction };

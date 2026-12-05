@@ -1,11 +1,11 @@
 'use client';
 
-import { useLayoutEffect } from 'react';
+import { createElement, useLayoutEffect } from 'react';
 
 import { useRouteSkeletonChrome } from '@/spa/router/routeSkeletonChrome';
 import { useRouteSkeleton } from '@/spa/router/useRouteSkeleton';
 
-import DelayedFallback from './Delayed';
+import { DelayedFallback } from './Delayed';
 import { retainSkeleton } from './skeletonHandover';
 
 // Same component the route Suspense fallback renders, so a page's data wait
@@ -20,7 +20,7 @@ export const RouteLoading = () => {
   }, [Skeleton]);
 
   if (!Skeleton) return null;
-  return <Skeleton chrome={chrome} />;
+  return createElement(Skeleton, { chrome });
 };
 
 const RouteSegmentSkeleton = () => (
@@ -29,4 +29,4 @@ const RouteSegmentSkeleton = () => (
   </DelayedFallback>
 );
 
-export default RouteSegmentSkeleton;
+export { RouteSegmentSkeleton };

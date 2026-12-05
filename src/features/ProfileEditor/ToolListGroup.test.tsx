@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import ToolListGroup, { TOOL_ROWS_VISIBLE } from './ToolListGroup';
+import { TOOL_ROWS_VISIBLE, ToolListGroup } from './ToolListGroup';
 
 const rows = (n: number) => Array.from({ length: n }, (_, i) => <div key={i}>row-{i}</div>);
 

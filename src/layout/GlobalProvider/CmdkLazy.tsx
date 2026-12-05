@@ -4,7 +4,9 @@ import { lazy, Suspense } from 'react';
 
 // Lazy load the CommandMenu component with React lazy
 // This splits the CommandMenu code into a separate chunk that only loads when needed
-const CmdkComponent = lazy(() => import('@/features/CommandMenu'));
+const CmdkComponent = lazy(() =>
+  import('@/features/CommandMenu').then((m) => ({ default: m.CommandMenu })),
+);
 
 const CmdkLazy = () => (
   <Suspense fallback={null}>
@@ -12,4 +14,4 @@ const CmdkLazy = () => (
   </Suspense>
 );
 
-export default CmdkLazy;
+export { CmdkLazy };

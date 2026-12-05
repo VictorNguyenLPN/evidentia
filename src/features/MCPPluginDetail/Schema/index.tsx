@@ -3,10 +3,10 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useDetailContext } from '../DetailProvider';
-import Block from './Block';
-import Prompts from './Prompts';
-import Resources from './Resources';
-import Tools from './Tools';
+import { Block } from './Block';
+import { Prompts } from './Prompts';
+import { Resources } from './Resources';
+import { Tools } from './Tools';
 import { ModeType } from './types';
 
 const Schema = memo(() => {
@@ -60,4 +60,4 @@ const Schema = memo(() => {
   );
 });
 
-export default Schema;
+export { Schema };

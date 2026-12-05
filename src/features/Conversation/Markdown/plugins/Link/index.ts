@@ -16,4 +16,4 @@ const LinkElement: MarkdownElement = {
   tag: EntityLinkElement.tag,
 };
 
-export default LinkElement;
+export { LinkElement };

@@ -6,7 +6,7 @@ import type { ModelRating } from 'model-bank';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import BenchmarkModalContent from './index';
+import { BenchmarkModalContent } from './index';
 
 vi.mock('@lobehub/ui', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();

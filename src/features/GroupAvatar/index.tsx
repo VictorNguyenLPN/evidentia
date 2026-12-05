@@ -57,4 +57,4 @@ const GroupAvatarComponent = memo<GroupAvatarComponentProps>(
   },
 );
 
-export default GroupAvatarComponent;
+export { GroupAvatarComponent };

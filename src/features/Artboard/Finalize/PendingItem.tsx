@@ -70,4 +70,4 @@ const PendingItem = ({ blocker, onDiscuss }: PendingItemProps) => {
   );
 };
 
-export default PendingItem;
+export { PendingItem };

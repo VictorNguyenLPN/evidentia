@@ -3,7 +3,7 @@ import { memo } from 'react';
 import { isExplorerItemSelected } from '@/features/ResourceManager/store/selectors';
 import { type FileListItem } from '@/types/files';
 
-import MasonryFileItem from '.';
+import { MasonryFileItem } from '.';
 
 interface MasonryItemWrapperProps {
   context: {
@@ -47,4 +47,4 @@ const MasonryItemWrapper = memo<MasonryItemWrapperProps>(({ data: item, context 
 
 MasonryItemWrapper.displayName = 'MasonryItemWrapper';
 
-export default MasonryItemWrapper;
+export { MasonryItemWrapper };

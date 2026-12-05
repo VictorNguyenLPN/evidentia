@@ -6,12 +6,12 @@ import { useMutation } from '@tanstack/react-query';
 import { type FC, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 
 import { credErrorKey } from '../credError';
-import CredFormFooter from '../CredFormFooter';
-import KVPairsField from '../KVPairsField';
+import { CredFormFooter } from '../CredFormFooter';
+import { KVPairsField } from '../KVPairsField';
 import { createExtras, type CredsApi } from '../useCredsApi';
 
 /** Fields a caller can fill in ahead, e.g. a GitHub token's key and variable name. */
@@ -146,4 +146,4 @@ const KVCredForm: FC<KVCredFormProps> = ({
   );
 };
 
-export default KVCredForm;
+export { KVCredForm };

@@ -334,4 +334,4 @@ const OAuthDeviceFlowAuth = memo<OAuthDeviceFlowAuthProps>(
 
 OAuthDeviceFlowAuth.displayName = 'OAuthDeviceFlowAuth';
 
-export default OAuthDeviceFlowAuth;
+export { OAuthDeviceFlowAuth };

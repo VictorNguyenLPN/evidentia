@@ -6,7 +6,7 @@ import { BrainCircuit, ListChecksIcon, Wrench, XIcon } from 'lucide-react';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 
 import { formatDuration, formatElapsedTime, isProcessingStatus } from '../../Tasks/shared';
 
@@ -174,4 +174,4 @@ const TaskTitle = memo<TaskTitleProps>(({ title, status, metrics, agent }) => {
 
 TaskTitle.displayName = 'TaskTitle';
 
-export default TaskTitle;
+export { TaskTitle };

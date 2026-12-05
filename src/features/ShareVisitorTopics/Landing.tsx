@@ -6,8 +6,8 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
-import ReadOnlyConversationSkeleton from '@/components/Skeleton/Conversation/ReadOnly';
+import { AsyncError } from '@/components/AsyncError';
+import { ReadOnlyConversationSkeleton } from '@/components/Skeleton/Conversation/ReadOnly';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
 import { getLatestVisitorTopicId } from './latestVisitorTopic';
@@ -40,4 +40,4 @@ const ShareVisitorsLanding = () => {
   );
 };
 
-export default ShareVisitorsLanding;
+export { ShareVisitorsLanding };

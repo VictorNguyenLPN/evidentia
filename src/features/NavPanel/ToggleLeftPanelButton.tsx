@@ -85,4 +85,4 @@ const ToggleLeftPanelButton = memo<ToggleLeftPanelButtonProps>(
   },
 );
 
-export default ToggleLeftPanelButton;
+export { ToggleLeftPanelButton };

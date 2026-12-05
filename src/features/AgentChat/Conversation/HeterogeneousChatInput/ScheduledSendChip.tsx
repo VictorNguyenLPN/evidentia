@@ -58,4 +58,4 @@ const ScheduledSendChip = memo(() => {
 
 ScheduledSendChip.displayName = 'ScheduledSendChip';
 
-export default ScheduledSendChip;
+export { ScheduledSendChip };

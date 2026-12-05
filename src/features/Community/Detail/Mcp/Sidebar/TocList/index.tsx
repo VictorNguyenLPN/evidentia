@@ -6,9 +6,9 @@ import { startCase } from 'es-toolkit/compat';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Toc from '@/features/Community/Detail/Toc';
+import { Toc } from '@/features/Community/Detail/Toc';
 import { useToc } from '@/features/Community/Detail/Toc/useToc';
-import Title from '@/features/Community/Title';
+import { Title } from '@/features/Community/Title';
 import { useDetailContext } from '@/features/MCPPluginDetail/DetailProvider';
 import { useQuery } from '@/hooks/useQuery';
 import { McpNavKey } from '@/types/discover';
@@ -94,4 +94,4 @@ const TocList = memo(() => {
   );
 });
 
-export default TocList;
+export { TocList };

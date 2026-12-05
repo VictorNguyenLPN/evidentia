@@ -38,7 +38,7 @@ vi.mock('../llmRelay/RelayModelRuntime', () => ({
     };
   }),
 }));
-vi.mock('../redis', () => ({ getAgentRuntimeRedisClient: () => ({}) }));
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({ getAgentRuntimeRedisClient: () => ({}) }));
 vi.mock('@/business/server/recordModelCompletionFailure', () => ({
   recordModelCompletionFailure: vi.fn(),
 }));

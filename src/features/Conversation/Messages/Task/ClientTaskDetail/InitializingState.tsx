@@ -29,4 +29,4 @@ const InitializingState = memo(() => {
 
 InitializingState.displayName = 'InitializingState';
 
-export default InitializingState;
+export { InitializingState };

@@ -3,4 +3,4 @@ import { buildAuthMeta } from '../lib/seo';
 
 export const meta = () => buildAuthMeta(resolveAuthLocale(), '/market-auth-callback');
 
-export { default } from '@/features/Auth/MarketAuthCallback';
+export { MarketAuthCallbackPage as default } from '@/features/Auth/MarketAuthCallback';

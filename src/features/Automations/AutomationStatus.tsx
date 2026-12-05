@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 import { type ConnectorRef, connectorSettingsPath } from './connectorSettingsPath';
 import { type AutomationTone, resolveAutomationStatus } from './status';
@@ -109,4 +109,4 @@ const AutomationStatus = memo<{ item: InboundWebhookItem }>(({ item }) => (
 
 AutomationStatus.displayName = 'AutomationStatus';
 
-export default AutomationStatus;
+export { AutomationStatus };

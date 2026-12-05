@@ -13,7 +13,7 @@ import { t } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useChatStore } from '@/store/chat';
 import { useCurrentProjectList, useProjectStore } from '@/store/project';
@@ -21,7 +21,7 @@ import { useProjectDirectories, useProjectDirectoryStore } from '@/store/project
 
 import { openCreateProjectModal } from '../CreateProjectModal';
 import { getProjectTopicPath } from '../Layout/navigation';
-import ProjectAvatar from '../ProjectAvatar';
+import { ProjectAvatar } from '../ProjectAvatar';
 import { openBindDirectoryModal } from './BindDirectoryModal';
 
 function AssociateTopicContent({ topicId, agentId }: { topicId: string; agentId?: string }) {

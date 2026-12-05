@@ -28,5 +28,3 @@ export const Time = memo<TimeProps>(({ date, minWidth }) => {
     </Text>
   );
 });
-
-export default Time;

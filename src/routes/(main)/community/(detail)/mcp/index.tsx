@@ -4,12 +4,12 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useParams } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
-import Details from '@/features/Community/Detail/Mcp/Details';
+import { Details } from '@/features/Community/Detail/Mcp/Details';
 import { TocProvider } from '@/features/Community/Detail/Toc/useToc';
 import { DetailProvider } from '@/features/MCPPluginDetail/DetailProvider';
-import Header from '@/features/MCPPluginDetail/Header';
+import { Header } from '@/features/MCPPluginDetail/Header';
 import { useFetchInstalledPlugins } from '@/hooks/useFetchInstalledPlugins';
 import { useQuery } from '@/hooks/useQuery';
 import { useDiscoverStore } from '@/store/discover';

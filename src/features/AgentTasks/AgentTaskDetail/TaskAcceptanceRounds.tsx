@@ -169,4 +169,4 @@ const TaskAcceptanceRounds = memo<TaskAcceptanceRoundsProps>(
 
 TaskAcceptanceRounds.displayName = 'TaskAcceptanceRounds';
 
-export default TaskAcceptanceRounds;
+export { TaskAcceptanceRounds };

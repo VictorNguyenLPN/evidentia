@@ -4,7 +4,7 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import Avatar from './index';
+import { Avatar } from './index';
 
 describe('Avatar', () => {
   // A character picked for an Agent (`agent-avatar:<shape>:<color>`) is no emoji or image: the

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { mcpAppActions } from '@/store/mcpApp/action';
 
-import McpAppView, { type McpAppViewProps } from './McpAppView';
+import { McpAppView, type McpAppViewProps } from './McpAppView';
 import { useMcpAppPresentation } from './useMcpAppPresentation';
 
 export interface ManagedMcpAppViewProps extends McpAppViewProps {

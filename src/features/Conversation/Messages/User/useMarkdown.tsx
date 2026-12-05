@@ -3,7 +3,7 @@ import { type ReactNode } from 'react';
 import { useMemo } from 'react';
 
 import { markdownElements } from '../../Markdown/plugins';
-import ContentPreview from './components/ContentPreview';
+import { ContentPreview } from './components/ContentPreview';
 import { shouldPreviewLongMessage } from './longMessage';
 
 const rehypePlugins = markdownElements
@@ -31,12 +31,7 @@ export const useMarkdown = (id: string): Partial<MarkdownProps> => {
   return useMemo(
     () =>
       ({
-        components: Object.fromEntries(
-          markdownElements.map((element) => {
-            const Component = element.Component;
-            return [element.tag, (props: any) => <Component {...props} id={id} />];
-          }),
-        ) as any,
+        components,
         customRender: (dom: ReactNode, { text }: { text: string }) => {
           if (shouldPreviewLongMessage(text)) return <ContentPreview content={text} id={id} />;
           return dom;
@@ -45,6 +40,6 @@ export const useMarkdown = (id: string): Partial<MarkdownProps> => {
         rehypePlugins,
         remarkPlugins,
       }) satisfies Partial<MarkdownProps>,
-    [components],
+    [components, id],
   );
 };

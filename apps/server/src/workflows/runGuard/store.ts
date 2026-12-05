@@ -1,7 +1,5 @@
 import debug from 'debug';
 
-import type { BaseRedisProvider } from '@/server/modules/Redis/types';
-
 import { WorkflowRunGuardError } from './errors';
 import { buildWorkflowRunGuardKeys, buildWorkflowRunGuardRedisKey } from './keys';
 import type {
@@ -17,6 +15,18 @@ import {
 } from './types';
 
 const log = debug('lobe-server:workflows:run-guard');
+
+export interface WorkflowRunGuardRedis {
+  del: (...keys: string[]) => Promise<number>;
+  get: (key: string) => Promise<string | null>;
+  mget: (...keys: string[]) => Promise<(string | null)[]>;
+  scan: (
+    cursor: string,
+    ...args: ['MATCH', string, 'COUNT', number]
+  ) => Promise<[string, string[]]>;
+  set: (key: string, value: string, options?: { ex?: number }) => Promise<unknown>;
+  ttl: (key: string) => Promise<number>;
+}
 
 /**
  * Normalizes workflow run guard TTL seconds into the supported Redis range.
@@ -70,7 +80,7 @@ const parseGuardValue = (raw: string | null): WorkflowRunGuardValue | undefined 
  * - Rejects with {@link WorkflowRunGuardError} when the first matching guard blocks execution.
  */
 export const assertWorkflowRunAllowed = async (
-  redis: Pick<BaseRedisProvider, 'mget'> | null,
+  redis: Pick<WorkflowRunGuardRedis, 'mget'> | null,
   scope: WorkflowRunGuardCheckScope,
 ): Promise<void> => {
   if (!redis) return;
@@ -113,7 +123,7 @@ export const assertWorkflowRunAllowed = async (
  * - The Redis key, normalized TTL, and stored guard value.
  */
 export const setWorkflowRunGuard = async (
-  redis: Pick<BaseRedisProvider, 'set'>,
+  redis: Pick<WorkflowRunGuardRedis, 'set'>,
   input: {
     scope: WorkflowRunGuardMutationScope;
     ttlSeconds?: number;
@@ -147,7 +157,7 @@ export const setWorkflowRunGuard = async (
  * - The Redis key and Redis deletion count.
  */
 export const clearWorkflowRunGuard = async (
-  redis: Pick<BaseRedisProvider, 'del'>,
+  redis: Pick<WorkflowRunGuardRedis, 'del'>,
   scope: WorkflowRunGuardMutationScope,
 ) => {
   const key = buildWorkflowRunGuardRedisKey(scope);
@@ -169,7 +179,7 @@ export const clearWorkflowRunGuard = async (
  * - Guard entries with their key, remaining TTL seconds, and parsed value when valid.
  */
 export const listWorkflowRunGuards = async (
-  redis: Pick<BaseRedisProvider, 'get' | 'scan' | 'ttl'>,
+  redis: Pick<WorkflowRunGuardRedis, 'get' | 'scan' | 'ttl'>,
 ) => {
   const items: Array<{ key: string; ttlSeconds: number; value?: WorkflowRunGuardValue }> = [];
   let cursor = '0';

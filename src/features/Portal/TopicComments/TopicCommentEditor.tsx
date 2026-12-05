@@ -97,4 +97,4 @@ const TopicCommentEditor = memo(
 
 TopicCommentEditor.displayName = 'TopicCommentEditor';
 
-export default TopicCommentEditor;
+export { TopicCommentEditor };

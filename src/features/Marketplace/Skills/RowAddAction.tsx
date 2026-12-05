@@ -17,4 +17,4 @@ const RowAddAction = memo<{ loading?: boolean; onClick: () => void; title: strin
 
 RowAddAction.displayName = 'MarketRowAddAction';
 
-export default RowAddAction;
+export { RowAddAction };

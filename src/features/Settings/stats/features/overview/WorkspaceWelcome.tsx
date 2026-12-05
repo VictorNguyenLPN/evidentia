@@ -8,7 +8,7 @@ import { useActiveWorkspace } from '@/business/client/hooks/useActiveWorkspace';
 import { useWorkspaceMembers } from '@/business/client/hooks/useWorkspaceMembers';
 import { formatIntergerNumber } from '@/utils/format';
 
-import TimeLabel from '../components/TimeLabel';
+import { TimeLabel } from '../components/TimeLabel';
 
 const formatEnglishNumber = (number: number) => {
   if (number === 1) return '1st';
@@ -66,4 +66,4 @@ const WorkspaceWelcome = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default WorkspaceWelcome;
+export { WorkspaceWelcome };

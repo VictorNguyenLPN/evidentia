@@ -41,4 +41,4 @@ const FollowStats = memo(() => {
   );
 });
 
-export default FollowStats;
+export { FollowStats };

@@ -9,7 +9,7 @@ import type { ExpertiseDomainItem } from '@/services/expertise';
 
 import { countTiers } from '../utils';
 import { portraitStyles as styles } from './style';
-import TierBar from './TierBar';
+import { TierBar } from './TierBar';
 
 interface DomainListProps {
   domains: ExpertiseDomainItem[];
@@ -76,4 +76,4 @@ const DomainList = memo<DomainListProps>(({ domains, onOpen }) => {
 
 DomainList.displayName = 'ExpertiseDomainList';
 
-export default DomainList;
+export { DomainList };

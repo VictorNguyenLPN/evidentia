@@ -4,7 +4,7 @@ import { memo } from 'react';
 import { useDiscoverStore } from '@/store/discover';
 import { skillSelectors } from '@/store/discover/selectors';
 
-import ToolItemDetailPopover from './ToolItemDetailPopover';
+import { ToolItemDetailPopover } from './ToolItemDetailPopover';
 
 interface MarketAgentSkillPopoverContentProps {
   description?: string | null;
@@ -49,4 +49,4 @@ const MarketAgentSkillPopoverContent = memo<MarketAgentSkillPopoverContentProps>
 
 MarketAgentSkillPopoverContent.displayName = 'MarketAgentSkillPopoverContent';
 
-export default MarketAgentSkillPopoverContent;
+export { MarketAgentSkillPopoverContent };

@@ -4,15 +4,15 @@ import { createStaticStyles, Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useParams } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { experimentSelectors, useEvalStore } from '@/store/eval';
 
-import BenchmarksSection from './BenchmarksSection';
-import ExperimentHeader from './ExperimentHeader';
-import ExperimentStats from './ExperimentStats';
-import RunsSection from './RunsSection';
-import ScopedDatasetsSection from './ScopedDatasetsSection';
+import { BenchmarksSection } from './BenchmarksSection';
+import { ExperimentHeader } from './ExperimentHeader';
+import { ExperimentStats } from './ExperimentStats';
+import { RunsSection } from './RunsSection';
+import { ScopedDatasetsSection } from './ScopedDatasetsSection';
 import { useExperimentActions } from './useExperimentActions';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -53,4 +53,4 @@ const ExperimentDetailPage = memo(() => {
   );
 });
 
-export default ExperimentDetailPage;
+export { ExperimentDetailPage };

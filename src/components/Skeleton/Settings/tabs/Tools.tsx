@@ -3,7 +3,7 @@
 import { Block, Flexbox, Text } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import type { SettingsTabSkeleton } from './types';
 
 const SECTIONS = [
@@ -66,4 +66,4 @@ export const ToolsChannelsSkeleton = () => {
 
 const ToolsSkeleton: SettingsTabSkeleton = { Body: ToolsChannelsSkeleton };
 
-export default ToolsSkeleton;
+export { ToolsSkeleton };

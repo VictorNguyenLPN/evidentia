@@ -335,4 +335,4 @@ const McpAppView = memo<McpAppViewProps>(
 
 McpAppView.displayName = 'McpAppView';
 
-export default McpAppView;
+export { McpAppView };

@@ -261,4 +261,4 @@ const SchedulerForm = memo<SchedulerFormProps>(({ maxExecutions, onChange, patte
   );
 });
 
-export default SchedulerForm;
+export { SchedulerForm };

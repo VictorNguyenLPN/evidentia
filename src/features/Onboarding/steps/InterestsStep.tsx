@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import LobeMessage from '../components/LobeMessage';
+import { LobeMessage } from '../components/LobeMessage';
 import type { InterestAreaKey } from '../config';
 import { INTEREST_AREAS } from '../config';
 
@@ -169,4 +169,4 @@ const InterestsStep = memo<InterestsStepProps>(({ onBack, onNext }) => {
 
 InterestsStep.displayName = 'InterestsStep';
 
-export default InterestsStep;
+export { InterestsStep };

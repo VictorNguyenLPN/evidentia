@@ -11,10 +11,10 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { MAX_WIDTH } from '@/const/layoutTokens';
 import { useSandboxDriveEntitlement } from '@/hooks/useSandboxDriveEntitlement';
 
-import StorageCleanup from './Cleanup';
-import DriveExplorer from './DriveExplorer';
-import DriveUsage from './DriveUsage';
-import OverQuotaBanner from './OverQuotaBanner';
+import { StorageCleanup } from './Cleanup';
+import { DriveExplorer } from './DriveExplorer';
+import { DriveUsage } from './DriveUsage';
+import { OverQuotaBanner } from './OverQuotaBanner';
 import { useDriveTab, useDriveView } from './useDriveTab';
 
 /**
@@ -116,4 +116,4 @@ const DriveSettings = memo(() => {
 
 DriveSettings.displayName = 'DriveSettings';
 
-export default DriveSettings;
+export { DriveSettings };

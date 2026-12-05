@@ -31,10 +31,10 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import TailMarquee from '@/components/TailMarquee';
+import { TailMarquee } from '@/components/TailMarquee';
 import { useCommitWorkingDirectory } from '@/features/ChatInput/ControlBar/useCommitWorkingDirectory';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
-import ProjectAvatar from '@/features/Projects/ProjectAvatar';
+import { ProjectAvatar } from '@/features/Projects/ProjectAvatar';
 import { AgentDirectoryActions } from '@/features/Projects/WorkingDirectories/AgentDirectoryActions';
 import { canStageDraftOn } from '@/features/Projects/WorkingDirectories/startProjectTopicDraft';
 import { useAgentFixedDeviceId } from '@/features/Projects/WorkingDirectories/useAgentFixedDeviceId';
@@ -68,7 +68,7 @@ import { type GroupItemComponentProps } from '../GroupedAccordion';
 import { useStartTopicInDirectory } from '../useStartTopicInDirectory';
 import { indicatorStyles, useCollapsedIndicators } from './CollapsedIndicators';
 import { deviceCategoryKey, deviceDisplayName } from './deviceIdentity';
-import ProjectTopicList from './ProjectTopicList';
+import { ProjectTopicList } from './ProjectTopicList';
 
 const PROJECT_GROUP_PREFIX = 'project:';
 const PROJECT_ID_GROUP_PREFIX = 'project-id:';
@@ -507,4 +507,4 @@ const GroupItem = memo<GroupItemComponentProps>(({ group, expanded }) => {
 
 GroupItem.displayName = 'TopicByProjectGroupItem';
 
-export default GroupItem;
+export { GroupItem };

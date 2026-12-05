@@ -18,8 +18,9 @@ import {
   ChatInputProvider,
   DesktopChatInput,
 } from '@/features/ChatInput';
-import CreateVisibilityField, {
+import {
   type CreateVisibility,
+  CreateVisibilityField,
   type CreateVisibilityOptions,
   useCreateVisibility,
 } from '@/features/CreateVisibilityField';
@@ -504,7 +505,7 @@ export const CreateAgentModal = memo<CreateAgentModalProps>(
         installingSkillIdentifier,
         loading,
         refreshAgentSkills,
-        skillSuggestion?.items,
+        skillSuggestion,
         trackSkillSuggestionAction,
       ],
     );

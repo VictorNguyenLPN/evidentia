@@ -9,7 +9,7 @@ import { DocumentService } from '../index';
 
 const lock = vi.hoisted(() => ({ canWrite: vi.fn() }));
 
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({ getAgentRuntimeRedisClient: () => null }));
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({ getAgentRuntimeRedisClient: () => null }));
 vi.mock('@/database/models/document');
 vi.mock('@/database/models/file');
 vi.mock('@/database/models/knowledgeBase');

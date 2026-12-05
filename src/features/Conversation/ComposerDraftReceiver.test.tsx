@@ -6,7 +6,7 @@ import {
   queueDraftForMainComposer,
   useComposerDraftBus,
 } from './composerDraftBus';
-import ComposerDraftReceiver from './ComposerDraftReceiver';
+import { ComposerDraftReceiver } from './ComposerDraftReceiver';
 
 const mocks = vi.hoisted(() => ({
   editor: null as null | {

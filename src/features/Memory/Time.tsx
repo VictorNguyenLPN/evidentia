@@ -24,4 +24,4 @@ const Time = memo<TimeProps>(({ capturedAt }) => {
   );
 });
 
-export default Time;
+export { Time };

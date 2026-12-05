@@ -4,17 +4,17 @@ import { Flexbox, Tag } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { type NavItemProps } from '@/features/NavPanel/components/NavItem';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useActiveTabKey } from '@/hooks/useActiveTabKey';
 import { useNavLayout } from '@/hooks/useNavLayout';
 import { isModifierClick } from '@/utils/navigation';
 
 import { resolveHeaderItems } from '../headerItems';
-import InboxRow from './InboxRow';
+import { InboxRow } from './InboxRow';
 
 const Nav = memo(() => {
   const tab = useActiveTabKey();
@@ -69,4 +69,4 @@ const Nav = memo(() => {
   );
 });
 
-export default Nav;
+export { Nav };

@@ -83,4 +83,4 @@ const CatalogViewTabs = memo<CatalogViewTabsProps>(({ active, inset, kind }) => 
 
 CatalogViewTabs.displayName = 'MarketplaceCatalogViewTabs';
 
-export default CatalogViewTabs;
+export { CatalogViewTabs };

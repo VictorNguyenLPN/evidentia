@@ -8,8 +8,10 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { getAppPainted, setAppPainted, setPostRenderReady } from '@/spa/atoms/app';
 import { setDevDockUnlocked } from '@/utils/devDockUnlock';
 
-import type SPAGlobalProviderComponent from './index';
-import { type DevDockLayout as DevDockLayoutComponent } from './index';
+import {
+  type DevDockLayout as DevDockLayoutComponent,
+  type SPAGlobalProvider as SPAGlobalProviderComponent,
+} from './index';
 
 let SPAGlobalProvider: typeof SPAGlobalProviderComponent;
 let DevDockLayout: typeof DevDockLayoutComponent;
@@ -57,7 +59,7 @@ vi.mock('@/features/DevDock', async () => {
   const React = await import('react');
 
   return {
-    default: () => {
+    DevDock: () => {
       if (devDockRenderError.current) throw devDockRenderError.current;
       return React.createElement('div', { 'data-testid': 'dev-dock' });
     },
@@ -68,7 +70,7 @@ vi.mock('@/layout/AuthProvider', async () => {
   const React = await import('react');
 
   return {
-    default: ({ children }: { children?: ReactNode }) =>
+    AuthProvider: ({ children }: { children?: ReactNode }) =>
       React.createElement(React.Fragment, null, children),
   };
 });
@@ -86,13 +88,13 @@ vi.mock('@/layout/GlobalProvider/AppTheme', async () => {
   const React = await import('react');
 
   return {
-    default: ({ children }: { children?: ReactNode }) =>
+    AppTheme: ({ children }: { children?: ReactNode }) =>
       React.createElement(React.Fragment, null, children),
   };
 });
 
 vi.mock('@/layout/GlobalProvider/DynamicFavicon', () => ({
-  default: () => <div data-testid="dynamic-favicon" />,
+  DynamicFavicon: () => <div data-testid="dynamic-favicon" />,
 }));
 
 vi.mock('@/layout/GlobalProvider/FaviconProvider', async () => {
@@ -117,18 +119,18 @@ vi.mock('@/layout/GlobalProvider/Query', async () => {
   const React = await import('react');
 
   return {
-    default: ({ children }: { children?: ReactNode }) =>
+    QueryProvider: ({ children }: { children?: ReactNode }) =>
       React.createElement(React.Fragment, null, children),
   };
 });
 
 vi.mock('@/layout/GlobalProvider/ServerVersionOutdatedAlert', () => ({
-  default: () => null,
+  ServerVersionOutdatedAlert: () => null,
 }));
 
 vi.mock('@/layout/GlobalProvider/StoreInitialization', () => ({
   BuiltinAgentInitialization: initializeBuiltin,
-  default: () => null,
+  StoreInitialization: () => null,
 }));
 
 vi.mock('@/store/serverConfig/Provider', async () => {
@@ -149,7 +151,7 @@ vi.mock('./Locale', async () => {
   const React = await import('react');
 
   return {
-    default: ({ children }: { children?: ReactNode }) =>
+    Locale: ({ children }: { children?: ReactNode }) =>
       React.createElement(React.Fragment, null, children),
   };
 });
@@ -157,7 +159,7 @@ vi.mock('./Locale', async () => {
 describe('SPAGlobalProvider', () => {
   beforeAll(async () => {
     const loadedModule = await import('./index');
-    SPAGlobalProvider = loadedModule.default;
+    SPAGlobalProvider = loadedModule.SPAGlobalProvider;
     DevDockLayout = loadedModule.DevDockLayout;
   }, 30_000);
 

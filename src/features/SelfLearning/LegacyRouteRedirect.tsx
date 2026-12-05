@@ -14,4 +14,4 @@ const LegacyRouteRedirect = memo(() => {
 
 LegacyRouteRedirect.displayName = 'LegacyRouteRedirect';
 
-export default LegacyRouteRedirect;
+export { LegacyRouteRedirect };

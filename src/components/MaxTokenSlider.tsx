@@ -5,7 +5,7 @@ import useMergeState from 'use-merge-value';
 
 import { useIsMobile } from '@/hooks/useIsMobile';
 
-import DiscreteSlider from './DiscreteSlider';
+import { DiscreteSlider } from './DiscreteSlider';
 
 const Kibi = 1024;
 
@@ -96,4 +96,4 @@ const MaxTokenSlider = memo<MaxTokenSliderProps>(({ value, onChange, defaultValu
     </Flexbox>
   );
 });
-export default MaxTokenSlider;
+export { MaxTokenSlider };

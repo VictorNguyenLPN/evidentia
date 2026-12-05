@@ -18,8 +18,8 @@ import { useTranslation } from 'react-i18next';
 
 import { levelLabelKey, resolveCaseDifficulty } from '@/features/Eval/caseDifficulty';
 import { getJudgeFailure } from '@/features/Eval/judgeError';
-import SegmentBar from '@/features/Eval/SegmentBar';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { SegmentBar } from '@/features/Eval/SegmentBar';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { densityVars } from '@/styles/densityVars';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -440,4 +440,4 @@ const InfoSidebar = memo<InfoSidebarProps>((props) => {
   );
 });
 
-export default InfoSidebar;
+export { InfoSidebar };

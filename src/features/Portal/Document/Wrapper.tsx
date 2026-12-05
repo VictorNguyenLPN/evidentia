@@ -19,4 +19,4 @@ const Wrapper = memo<PropsWithChildren>(({ children }) => {
   );
 });
 
-export default Wrapper;
+export { Wrapper };

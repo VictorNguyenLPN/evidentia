@@ -18,8 +18,8 @@ import { useTranslation } from 'react-i18next';
 import type { RuleItem } from '@/services/expertise';
 import { useInterfaceDensity } from '@/styles/density';
 
-import DirectionToggle from './DirectionToggle';
-import EnforcementToggle from './EnforcementToggle';
+import { DirectionToggle } from './DirectionToggle';
+import { EnforcementToggle } from './EnforcementToggle';
 import { styles } from './style';
 
 interface RuleRowProps {
@@ -129,4 +129,4 @@ const RuleRow = ({
   );
 };
 
-export default RuleRow;
+export { RuleRow };

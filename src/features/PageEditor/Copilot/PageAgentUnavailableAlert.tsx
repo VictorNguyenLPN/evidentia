@@ -75,4 +75,4 @@ const PageAgentUnavailableAlert = () => {
   );
 };
 
-export default PageAgentUnavailableAlert;
+export { PageAgentUnavailableAlert };

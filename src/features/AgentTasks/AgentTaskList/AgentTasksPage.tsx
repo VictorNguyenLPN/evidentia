@@ -14,9 +14,9 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useSearchParams } from 'react-router';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import NavHeader from '@/features/NavHeader';
-import ToggleRightPanelButton from '@/features/RightPanel/ToggleRightPanelButton';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { NavHeader } from '@/features/NavHeader';
+import { ToggleRightPanelButton } from '@/features/RightPanel/ToggleRightPanelButton';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { usePermission } from '@/hooks/usePermission';
@@ -36,7 +36,7 @@ import { AgentGoalsAndTasksTabs } from '../AgentGoalsAndTasksTabs';
 import { createTaskModal } from '../CreateTaskModal';
 import { useTaskProjectList } from '../features/useTaskProjectList';
 import { ScheduledTaskTable } from '../ScheduledTaskTable';
-import Breadcrumb from '../shared/Breadcrumb';
+import { Breadcrumb } from '../shared/Breadcrumb';
 import {
   resolveMyTaskScope,
   resolveTaskCollection,
@@ -45,8 +45,8 @@ import {
 } from '../shared/taskCollection';
 import { taskDetailPath } from '../shared/taskDetailPath';
 import { TaskListOriginContext } from '../shared/taskListOrigin';
-import CreateTaskInlineEntry from './CreateTaskInlineEntry';
-import EmptyState from './EmptyState';
+import { CreateTaskInlineEntry } from './CreateTaskInlineEntry';
+import { EmptyState } from './EmptyState';
 import {
   pickOfferedTaskFilter,
   setTaskFilterContent,
@@ -57,7 +57,7 @@ import {
   useTaskFilterFields,
   useTaskListFilter,
 } from './filter';
-import KanbanBoard from './KanbanBoard';
+import { KanbanBoard } from './KanbanBoard';
 import type { TaskListViewOptions } from './listViewOptions';
 import {
   dropMissingLabelGroupings,
@@ -68,9 +68,9 @@ import {
   toStoredTaskListViewOptions,
 } from './listViewOptions';
 import { shouldRenderTaskAgentPanelToggle } from './taskAgentPanelToggle';
-import TaskList from './TaskList';
-import TaskListVisibilityFilter from './TaskListVisibilityFilter';
-import TasksGroupConfig from './TasksGroupConfig';
+import { TaskList } from './TaskList';
+import { TaskListVisibilityFilter } from './TaskListVisibilityFilter';
+import { TasksGroupConfig } from './TasksGroupConfig';
 import { taskListCollapseScopeKey } from './useTaskListGroupCollapse';
 
 interface TaskCreateActionBehaviorParams {
@@ -798,4 +798,4 @@ const AgentTasksPage = memo<AgentTasksPageProps>(({ agentId, headerActions, proj
   );
 });
 
-export default AgentTasksPage;
+export { AgentTasksPage };

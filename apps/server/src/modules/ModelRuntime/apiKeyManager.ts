@@ -47,4 +47,4 @@ export class ApiKeyManager {
   }
 }
 
-export default new ApiKeyManager();
+export const apiKeyManager = new ApiKeyManager();

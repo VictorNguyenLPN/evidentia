@@ -37,4 +37,4 @@ const TotalCard = memo<TotalCardProps>(({ title, count }) => {
   );
 });
 
-export default TotalCard;
+export { TotalCard };

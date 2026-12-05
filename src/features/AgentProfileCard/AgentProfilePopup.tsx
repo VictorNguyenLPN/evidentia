@@ -18,10 +18,10 @@ import { useTranslation } from 'react-i18next';
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
 import { ModelIcon } from '@/components/LobeIcons';
 import { ArticleSkeleton } from '@/components/Skeleton';
-import UserAvatar from '@/components/UserAvatar';
+import { UserAvatar } from '@/components/UserAvatar';
 import { stopCardClick } from '@/features/MemberProfileCard/stopCardClick';
 import { useWorkspaceMemberProfile } from '@/features/MemberProfileCard/useWorkspaceMemberProfile';
-import ModelSelect from '@/features/ModelSelect';
+import { ModelSelect } from '@/features/ModelSelect';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
@@ -30,7 +30,7 @@ import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 import { densityVars } from '@/styles/densityVars';
 
-import AgentProfileCard from '.';
+import { AgentProfileCard } from '.';
 import { resolveAgentRuntimeLabel } from './runtime';
 import {
   type AgentProfilePreview as AgentPreview,
@@ -341,4 +341,4 @@ const AgentProfilePopup = memo<AgentProfilePopupProps>(
   },
 );
 
-export default AgentProfilePopup;
+export { AgentProfilePopup };

@@ -116,4 +116,4 @@ const AcceptanceBatchBar = memo<AcceptanceBatchBarProps>(
 
 AcceptanceBatchBar.displayName = 'AcceptanceBatchBar';
 
-export default AcceptanceBatchBar;
+export { AcceptanceBatchBar };

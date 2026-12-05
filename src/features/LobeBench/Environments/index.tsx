@@ -587,4 +587,4 @@ const LobeBenchEnvironments = memo(() => {
 
 LobeBenchEnvironments.displayName = 'LobeBenchEnvironments';
 
-export default LobeBenchEnvironments;
+export { LobeBenchEnvironments };

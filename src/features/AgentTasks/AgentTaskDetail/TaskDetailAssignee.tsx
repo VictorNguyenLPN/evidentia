@@ -3,14 +3,14 @@ import { Block, cssVar, Text, Tooltip } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import HeterogeneousTag from '@/features/HeterogeneousTag';
+import { HeterogeneousTag } from '@/features/HeterogeneousTag';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 import { useTaskStore } from '@/store/task';
 import { taskDetailSelectors } from '@/store/task/selectors';
 
-import AssigneeAgentSelector from '../features/AssigneeAgentSelector';
-import AssigneeAvatar from '../features/AssigneeAvatar';
+import { AssigneeAgentSelector } from '../features/AssigneeAgentSelector';
+import { AssigneeAvatar } from '../features/AssigneeAvatar';
 import { UnassignedAssigneeIcon } from '../features/UnassignedAssigneeIcon';
 import { useAgentDisplayMeta } from '../shared/useAgentDisplayMeta';
 import { taskDetailLayoutStyles as styles } from './taskDetailLayoutStyles';
@@ -69,4 +69,4 @@ const TaskDetailAssignee = memo(() => {
   );
 });
 
-export default TaskDetailAssignee;
+export { TaskDetailAssignee };

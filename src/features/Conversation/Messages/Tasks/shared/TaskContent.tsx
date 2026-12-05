@@ -5,11 +5,11 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BubblesLoading from '@/components/BubblesLoading';
+import { BubblesLoading } from '@/components/BubblesLoading';
 
-import ErrorState from './ErrorState';
-import InitializingState from './InitializingState';
-import TaskMessages from './TaskMessages';
+import { ErrorState } from './ErrorState';
+import { InitializingState } from './InitializingState';
+import { TaskMessages } from './TaskMessages';
 import { useTaskPolling } from './useTaskPolling';
 
 export interface TaskContentProps {
@@ -64,4 +64,4 @@ const TaskContent = memo<TaskContentProps>(
 
 TaskContent.displayName = 'TaskContent';
 
-export default TaskContent;
+export { TaskContent };

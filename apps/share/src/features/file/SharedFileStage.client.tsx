@@ -7,8 +7,8 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
-import FileViewer from '@/features/FileViewer';
+import { FileIcon } from '@/components/FileIcon';
+import { FileViewer } from '@/features/FileViewer';
 import { type FileListItem } from '@/types/files';
 
 import type { SharedFileKind } from './fileKind';

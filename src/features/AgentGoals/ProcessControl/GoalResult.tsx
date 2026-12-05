@@ -4,20 +4,20 @@ import { Divider, Flexbox } from '@lobehub/ui';
 import { useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FinalDocument from './FinalDocument';
-import GoalAcceptanceHierarchy from './GoalAcceptanceHierarchy';
+import { FinalDocument } from './FinalDocument';
+import { GoalAcceptanceHierarchy } from './GoalAcceptanceHierarchy';
 import { pickFinalDeliverable } from './goalAcceptanceReport';
 import { buildAcceptanceTree } from './goalAcceptanceTree';
-import GoalCriteriaResults from './GoalCriteriaResults';
+import { GoalCriteriaResults } from './GoalCriteriaResults';
 import type { GoalGraphView } from './goalGraphViewModel';
-import GoalReportPage from './GoalReportPage';
+import { GoalReportPage } from './GoalReportPage';
 import { GoalDecisionsMade, GoalUnfinished, useContinueFromResult } from './GoalResultFollowUps';
-import GoalResultHeader from './GoalResultHeader';
+import { GoalResultHeader } from './GoalResultHeader';
 import { findFinalAcceptanceView, goalReportPageId } from './goalResultState';
-import ResultAnchorRail from './ResultAnchorRail';
+import { ResultAnchorRail } from './ResultAnchorRail';
 import { anchorProps } from './resultAnchors';
-import ResultDeliverables from './ResultDeliverables';
-import ResultTrail from './ResultTrail';
+import { ResultDeliverables } from './ResultDeliverables';
+import { ResultTrail } from './ResultTrail';
 import { useGoalResultData } from './useGoalResultData';
 
 /**
@@ -124,4 +124,4 @@ const GoalResult = ({ graph, onSelect }: GoalResultProps) => {
   );
 };
 
-export default GoalResult;
+export { GoalResult };

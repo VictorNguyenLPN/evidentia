@@ -13,7 +13,7 @@ import { announceFinalized } from '../data/announceFinalized';
 import { finalizeBoard } from '../data/finalizeBoard';
 import { useBoardModel } from '../data/useBoardModel';
 import type { BoardModel } from '../model';
-import PendingItem from './PendingItem';
+import { PendingItem } from './PendingItem';
 
 const BODY_MAX_HEIGHT = 'min(60vh, 520px)';
 
@@ -179,4 +179,4 @@ const FinalizeContent = ({ artboardId }: { artboardId: string }) => {
   );
 };
 
-export default FinalizeContent;
+export { FinalizeContent };

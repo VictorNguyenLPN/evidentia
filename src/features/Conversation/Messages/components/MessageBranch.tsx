@@ -98,4 +98,4 @@ const MessageBranch = memo<MessageBranchProps>(({ activeBranchIndex, count, mess
   );
 });
 
-export default MessageBranch;
+export { MessageBranch };

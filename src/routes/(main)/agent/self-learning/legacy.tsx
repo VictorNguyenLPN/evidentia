@@ -1,1 +1,1 @@
-export { default } from '@/features/SelfLearning/LegacyRouteRedirect';
+export { LegacyRouteRedirect as default } from '@/features/SelfLearning/LegacyRouteRedirect';

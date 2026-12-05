@@ -5,15 +5,15 @@ import { SearchIcon } from 'lucide-react';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AssistantEmpty from '@/features/Community/AssistantEmpty';
-import UserGroupCard from '@/features/Community/Detail/User/UserGroupCard';
+import { AssistantEmpty } from '@/features/Community/AssistantEmpty';
+import { UserGroupCard } from '@/features/Community/Detail/User/UserGroupCard';
 
 import { useWorkspaceDetailContext } from './DetailProvider';
 import {
   filterWorkspaceMarketItems,
   type WorkspaceMarketStatusFilterValue,
 } from './filterWorkspaceMarketItems';
-import WorkspaceStatusFilter from './WorkspaceStatusFilter';
+import { WorkspaceStatusFilter } from './WorkspaceStatusFilter';
 
 interface WorkspaceGroupListProps {
   pageSize?: number;
@@ -104,4 +104,4 @@ const WorkspaceGroupList = memo<WorkspaceGroupListProps>(({ rows = 4, pageSize =
   );
 });
 
-export default WorkspaceGroupList;
+export { WorkspaceGroupList };

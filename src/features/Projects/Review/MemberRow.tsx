@@ -2,7 +2,7 @@ import { PROJECT_MEMBER_ROLES, type ProjectMemberRole } from '@lobechat/types';
 import { Flexbox, Select, Tag, Text } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import UserAvatar from '@/components/UserAvatar';
+import { UserAvatar } from '@/components/UserAvatar';
 import type { ProjectMemberItem } from '@/services/projectReview';
 import { useInterfaceDensity } from '@/styles/density';
 

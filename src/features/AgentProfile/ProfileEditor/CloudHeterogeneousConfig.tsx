@@ -503,4 +503,4 @@ const CloudHeterogeneousConfig = memo<CloudHeterogeneousConfigProps>(
   },
 );
 
-export default CloudHeterogeneousConfig;
+export { CloudHeterogeneousConfig };

@@ -9,7 +9,7 @@ import { useElectronStore } from '@/store/electron';
 import { initialState } from '@/store/electron/initialState';
 
 import { TabIdContext } from './TabIdContext';
-import TabLocationReporter from './TabLocationReporter';
+import { TabLocationReporter } from './TabLocationReporter';
 
 const Root = () =>
   React.createElement(

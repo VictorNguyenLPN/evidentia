@@ -6,7 +6,7 @@ import { useImageStore } from '@/store/image';
 import { useGenerationConfigParam } from '@/store/image/slices/generationConfig/hooks';
 import { imageGenerationConfigSelectors } from '@/store/image/slices/generationConfig/selectors';
 
-import Select from './Select';
+import { SizeSelect as Select } from './Select';
 
 const SizeSelect = memo(() => {
   const { t } = useTranslation('image');
@@ -23,4 +23,4 @@ const SizeSelect = memo(() => {
   return <Select options={options} value={value} onChange={setValue} />;
 });
 
-export default SizeSelect;
+export { SizeSelect };

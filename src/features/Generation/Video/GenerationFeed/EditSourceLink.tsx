@@ -107,4 +107,4 @@ const EditSourceLink = memo<EditSourceLinkProps>(({ source, sourceVersion }) => 
 
 EditSourceLink.displayName = 'EditSourceLink';
 
-export default EditSourceLink;
+export { EditSourceLink };

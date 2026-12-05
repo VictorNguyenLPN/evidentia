@@ -59,4 +59,4 @@ const ThreadExecutionSummary = memo<ThreadExecutionSummaryProps>(({ messageId })
 
 ThreadExecutionSummary.displayName = 'ThreadExecutionSummary';
 
-export default ThreadExecutionSummary;
+export { ThreadExecutionSummary };

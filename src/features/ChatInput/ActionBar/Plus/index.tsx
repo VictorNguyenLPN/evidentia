@@ -37,7 +37,7 @@ import { insertGoalTag } from '../../InputEditor/ActionTag/goalTag';
 import { useChatInputStore } from '../../store';
 import { type ActionDropdownMenuItems } from '../components/ActionDropdown';
 import { ChatInputAction } from '../components/ChatInputAction';
-import SubmenuChevron from '../components/SubmenuChevron';
+import { SubmenuChevron } from '../components/SubmenuChevron';
 import { useControls as useKnowledgeControls } from '../Knowledge/useControls';
 import { usePopupToolsMenuItem } from './usePopupToolsMenuItem';
 import { useSkillsMenuItem } from './useSkillsMenuItem';
@@ -405,4 +405,4 @@ const Plus = () => {
   );
 };
 
-export default Plus;
+export { Plus };

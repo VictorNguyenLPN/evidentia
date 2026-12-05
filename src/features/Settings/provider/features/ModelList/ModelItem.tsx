@@ -19,8 +19,8 @@ import { useTranslation } from 'react-i18next';
 
 import { ModelIcon } from '@/components/LobeIcons';
 import { ModelInfoTags } from '@/components/ModelSelect';
-import NewModelBadge from '@/components/ModelSelect/NewModelBadge';
-import RoutingBadge from '@/components/ModelSelect/RoutingBadge';
+import { NewModelBadgeI18n as NewModelBadge } from '@/components/ModelSelect/NewModelBadge';
+import { RoutingBadge } from '@/components/ModelSelect/RoutingBadge';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { usePermission } from '@/hooks/usePermission';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
@@ -262,4 +262,4 @@ const ModelItem = memo<ModelItemProps>(
   },
 );
 
-export default ModelItem;
+export { ModelItem };

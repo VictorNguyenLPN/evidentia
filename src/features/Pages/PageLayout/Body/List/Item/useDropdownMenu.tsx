@@ -10,7 +10,7 @@ import { useDocumentTransferMenuItem } from '@/business/client/hooks/useDocument
 import { isDesktop } from '@/const/version';
 import { useFavoriteMenuItem } from '@/features/Favorites';
 import { docsPagePath } from '@/features/ResourceHome/paths';
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { usePermission } from '@/hooks/usePermission';

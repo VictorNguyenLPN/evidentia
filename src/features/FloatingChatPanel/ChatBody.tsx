@@ -2,7 +2,7 @@
 
 import { Flexbox } from '@lobehub/ui';
 
-import AgentHome from '@/features/AgentHome';
+import { AgentHome } from '@/features/AgentHome';
 import { ChatList } from '@/features/Conversation';
 
 const ChatBody = () => {
@@ -19,4 +19,4 @@ const ChatBody = () => {
   );
 };
 
-export default ChatBody;
+export { ChatBody };

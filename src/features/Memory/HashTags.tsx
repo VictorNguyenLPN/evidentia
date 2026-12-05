@@ -32,4 +32,4 @@ const HashTags = memo<HashTagsProps>(({ hashTags }) => {
   );
 });
 
-export default HashTags;
+export { HashTags };

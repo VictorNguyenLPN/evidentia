@@ -92,4 +92,4 @@ const Header = memo<HeaderProps>(({ onOpenDocumentsIndex }) => {
 
 Header.displayName = 'PortalDocumentHeader';
 
-export default Header;
+export { Header };

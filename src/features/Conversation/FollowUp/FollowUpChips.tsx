@@ -65,4 +65,4 @@ const FollowUpChips = memo<FollowUpChipsProps>(({ conversationKey, messageId }) 
 
 FollowUpChips.displayName = 'FollowUpChips';
 
-export default FollowUpChips;
+export { FollowUpChips };

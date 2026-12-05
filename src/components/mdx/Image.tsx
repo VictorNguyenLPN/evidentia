@@ -21,26 +21,28 @@ const fetchImage = async (url: string) => {
 };
 
 const ImageWrapper: FC<{ alt: string; src: string }> = async ({ alt, src, ...rest }) => {
+  let plaiceholder: { base64: string; height: number };
   try {
-    const { base64, height } = await fetchImage(src);
-    return (
-      <Image
-        alt={alt}
-        height={height}
-        src={src}
-        width={DEFAULT_WIDTH}
-        styles={{
-          wrapper: {
-            backgroundImage: `url(${base64})`,
-            backgroundPosition: 'center',
-            backgroundSize: 'cover',
-          },
-        }}
-      />
-    );
+    plaiceholder = await fetchImage(src);
   } catch {
     return <Image alt={alt} src={src} {...rest} />;
   }
+
+  return (
+    <Image
+      alt={alt}
+      height={plaiceholder.height}
+      src={src}
+      width={DEFAULT_WIDTH}
+      styles={{
+        wrapper: {
+          backgroundImage: `url(${plaiceholder.base64})`,
+          backgroundPosition: 'center',
+          backgroundSize: 'cover',
+        },
+      }}
+    />
+  );
 };
 
-export default ImageWrapper;
+export { ImageWrapper };

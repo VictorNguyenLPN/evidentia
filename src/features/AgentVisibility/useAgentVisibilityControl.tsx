@@ -8,7 +8,7 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { getAgentPublishErrorKey } from '@/features/AgentVisibility/publishError';
 import { useRevealSidebarSection } from '@/features/HomeSidebar/hooks/useRevealSidebarSection';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
-import VisibilityConfirmContent from '@/features/VisibilityConfirmContent';
+import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { usePermission } from '@/hooks/usePermission';
 import { agentService } from '@/services/agent';
 import { useAgentStore } from '@/store/agent';

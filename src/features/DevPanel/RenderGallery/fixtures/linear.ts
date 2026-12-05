@@ -4,7 +4,7 @@ import { defineFixtures, single } from './_helpers';
 
 // list_teams returns a flat collection of entities whose only metadata is
 // createdAt / updatedAt — the canonical case for the compact inline meta row.
-export default defineFixtures({
+export const linearFixtures = defineFixtures({
   identifier: 'linear',
   apiList: [{ description: 'List all teams in the workspace', name: 'list_teams' }],
   fixtures: {

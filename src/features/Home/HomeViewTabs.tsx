@@ -63,4 +63,4 @@ const HomeViewTabs = ({ onChange, value }: HomeViewTabsProps) => {
   );
 };
 
-export default HomeViewTabs;
+export { HomeViewTabs };

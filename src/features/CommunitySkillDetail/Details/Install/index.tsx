@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { formatSize } from '@/utils/format';
 
 import { useDetailContext } from '../../DetailProvider';
-import Platform from './Platform';
+import { Platform } from './Platform';
 
 const styles = stylex.create({
   filesCard: {
@@ -89,4 +89,4 @@ const Install = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default Install;
+export { Install };

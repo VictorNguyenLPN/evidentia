@@ -567,4 +567,4 @@ const Lifecycle = memo<LifecycleProps>(({ goalId, graph, stickyDays = true, onSe
 
 Lifecycle.displayName = 'GoalMetricLifecycle';
 
-export default Lifecycle;
+export { Lifecycle };

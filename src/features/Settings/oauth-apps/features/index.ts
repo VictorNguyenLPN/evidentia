@@ -1,3 +1,3 @@
-export { default as AppDetail } from './AppDetail';
-export { default as ClientIdDisplay } from './ClientIdDisplay';
+export { AppDetail } from './AppDetail';
+export { ClientIdDisplay } from './ClientIdDisplay';
 export { createOAuthAppModal } from './CreateAppModal';

@@ -9,7 +9,7 @@ import { schema as discordSchema } from '@/server/services/bot/platforms/discord
 import type { SerializedPlatformDefinition } from '@/server/services/bot/platforms/types';
 
 import agentEn from '../../../../packages/locales/src/default/agent';
-import PlatformDetail, { type CurrentConfig } from './index';
+import { type CurrentConfig, PlatformDetail } from './index';
 
 const mocks = vi.hoisted(() => ({
   connectBot: vi.fn(),
@@ -59,7 +59,7 @@ vi.mock('@/store/serverConfig', () => ({
   useServerConfigStore: (selector: (s: { featureFlags: Record<string, unknown> }) => unknown) =>
     selector({ featureFlags: {} }),
 }));
-vi.mock('@/components/InfoTooltip', () => ({ default: () => null }));
+vi.mock('@/components/InfoTooltip', () => ({ InfoTooltip: () => null }));
 vi.mock('@/features/AgentChannel/constants', () => ({ getPlatformIcon: () => null }));
 // A narrow window keeps the chat preview in a drawer, out of the way.
 vi.mock('./useNarrowLayout', () => ({ useNarrowLayout: () => true }));

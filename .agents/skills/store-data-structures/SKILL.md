@@ -1,8 +1,6 @@
 ---
 name: store-data-structures
 description: 'Explicit compatibility entry for Zustand data-shape guidance.'
-disable-model-invocation: true
-user-invocable: true
 ---
 
 # Store Data Structures

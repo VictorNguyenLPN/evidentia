@@ -3,10 +3,10 @@
 import { Grid } from '@lobehub/ui';
 import { memo } from 'react';
 
-import ModelEmpty from '@/features/Community/ModelEmpty';
+import { ModelEmpty } from '@/features/Community/ModelEmpty';
 import { type DiscoverModelItem } from '@/types/discover';
 
-import Item from './Item';
+import { ModelItem as Item } from './Item';
 
 interface ModelListProps {
   data?: DiscoverModelItem[];
@@ -25,4 +25,4 @@ const ModelList = memo<ModelListProps>(({ data = [], rows = 3 }) => {
   );
 });
 
-export default ModelList;
+export { ModelList };

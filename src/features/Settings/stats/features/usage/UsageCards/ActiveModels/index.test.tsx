@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { UsageLog } from '@/types/usage/usageRecord';
 
 import { GroupBy } from '../../../../types';
-import ActiveModels from './index';
+import { ActiveModels } from './index';
 
 vi.mock('@/components/LobeIcons', () => ({
   ModelIcon: ({ model }: { model: string }) => <span>{model}</span>,
@@ -29,7 +29,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => {
 });
 
 vi.mock('@/components/StatisticCard', () => ({
-  default: ({ statistic }: { statistic: { description?: ReactNode; value?: ReactNode } }) => (
+  StatisticCard: ({ statistic }: { statistic: { description?: ReactNode; value?: ReactNode } }) => (
     <div>
       <span>{statistic.value}</span>
       {statistic.description}
@@ -38,7 +38,7 @@ vi.mock('@/components/StatisticCard', () => ({
 }));
 
 vi.mock('@/components/StatisticCard/TitleWithPercentage', () => ({
-  default: ({ title }: { title: string }) => <span>{title}</span>,
+  TitleWithPercentage: ({ title }: { title: string }) => <span>{title}</span>,
 }));
 
 const usageLog: UsageLog[] = [

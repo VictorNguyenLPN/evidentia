@@ -2,7 +2,7 @@
 
 import { defineFixtures, single } from './_helpers';
 
-export default defineFixtures({
+export const lobeKnowledgeBaseFixtures = defineFixtures({
   identifier: 'lobe-knowledge-base',
   fixtures: {
     readKnowledge: single({

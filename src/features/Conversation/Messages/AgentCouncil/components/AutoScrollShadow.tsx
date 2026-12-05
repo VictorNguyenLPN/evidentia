@@ -43,4 +43,4 @@ const AutoScrollShadow = memo<AutoScrollShadowProps>(({ children, content, strea
   );
 });
 
-export default AutoScrollShadow;
+export { AutoScrollShadow };

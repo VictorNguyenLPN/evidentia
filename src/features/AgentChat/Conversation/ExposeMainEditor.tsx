@@ -31,4 +31,4 @@ const ExposeMainEditor = memo(() => {
 
 ExposeMainEditor.displayName = 'ExposeMainEditor';
 
-export default ExposeMainEditor;
+export { ExposeMainEditor };

@@ -7,9 +7,9 @@ import { ArrowUpRightIcon, LockIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Avatar from '@/components/Avatar';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
-import TopicRow, { getTopicChatUrl } from '@/features/HomeInbox/TopicRow';
+import { Avatar } from '@/components/Avatar';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
+import { getTopicChatUrl, TopicRow } from '@/features/HomeInbox/TopicRow';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useClientDataSWR } from '@/libs/swr';
 import { type DeviceRunningTopic, deviceService } from '@/services/device';

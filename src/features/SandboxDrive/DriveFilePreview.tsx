@@ -8,7 +8,7 @@ import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { describeError } from '@/features/EnvironmentManager/errorMessage';
-import FileViewer from '@/features/FileViewer';
+import { FileViewer } from '@/features/FileViewer';
 import { sandboxStorageService } from '@/services/sandboxStorage';
 
 export interface DriveFileEntry {

@@ -5,12 +5,12 @@ import { memo, useCallback, useMemo, useRef } from 'react';
 import { type VListHandle } from 'virtua';
 import { VList } from 'virtua';
 
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
-import PageEmpty from '@/features/PageEmpty';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { PageEmpty } from '@/features/PageEmpty';
 import { pageActions, pageSelectors, usePageStore } from '@/store/page';
 import { type LobeDocument } from '@/types/document';
 
-import Item from '../List/Item';
+import { PageListItem as Item } from '../List/Item';
 
 interface ContentProps {
   searchKeyword: string;
@@ -90,4 +90,4 @@ const Content = memo<ContentProps>(({ searchKeyword }) => {
 
 Content.displayName = 'AllPagesDrawerContent';
 
-export default Content;
+export { Content };

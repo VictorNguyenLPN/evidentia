@@ -5,7 +5,7 @@ import { Block, Button, Flexbox, Tag, Text, toast } from '@lobehub/ui';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Avatar from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 import { formatNotificationRelativeTime } from '@/features/HomeSidebar/Header/components/InboxModal/formatNotificationRelativeTime';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import type {
@@ -20,7 +20,7 @@ import { TransferErrorCode } from '@/types/transferError';
 
 import { isTransferManifestAcceptable } from './manifestState';
 import { refreshCachesAfterOwnershipChange } from './refreshAfterOwnershipChange';
-import TransferManifestList from './TransferManifestList';
+import { TransferManifestList } from './TransferManifestList';
 
 const partyLabel = (party: TransferRequestParty | null, fallback: string) =>
   party?.fullName?.trim() || party?.username?.trim() || fallback;
@@ -331,4 +331,4 @@ const TransferRequestItem = memo<TransferRequestItemProps>(
 
 TransferRequestItem.displayName = 'TransferRequestItem';
 
-export default TransferRequestItem;
+export { TransferRequestItem };

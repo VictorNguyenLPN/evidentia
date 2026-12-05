@@ -5,7 +5,7 @@ import { Hash } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import type { ChannelPersonOption } from '@/services/channel';
 import { channelActions } from '@/store/channel';
 

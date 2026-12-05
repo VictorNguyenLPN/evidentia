@@ -84,4 +84,4 @@ const ReasoningEffortSelect = memo<ReasoningEffortSelectProps>(({ disabled, mode
 
 ReasoningEffortSelect.displayName = 'ReasoningEffortSelect';
 
-export default ReasoningEffortSelect;
+export { ReasoningEffortSelect };

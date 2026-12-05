@@ -49,4 +49,4 @@ const RejectedResponse = memo<RejectedResponseProps>(({ apiName, reason, skipped
   );
 });
 
-export default RejectedResponse;
+export { RejectedResponse };

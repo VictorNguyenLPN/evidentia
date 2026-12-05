@@ -24,7 +24,7 @@ import {
   type RankableSet,
 } from '@/features/LobeBench/lobeBench';
 import { adaptBrandColor, findBrandColor } from '@/features/LobeBench/modelBrand';
-import RankingBars, { type RankingBarRow } from '@/features/LobeBench/RankingBars';
+import { type RankingBarRow, RankingBars } from '@/features/LobeBench/RankingBars';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { densityTokens } from '@/styles/density.stylex';
 
@@ -251,4 +251,4 @@ const ContenderRanking = ({ benchmarkId, runs, sets }: ContenderRankingProps) =>
   );
 };
 
-export default ContenderRanking;
+export { ContenderRanking };

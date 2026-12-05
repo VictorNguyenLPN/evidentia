@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import AnalysisTrigger from './AnalysisTrigger';
+import { AnalysisTrigger } from './AnalysisTrigger';
 
 interface Props {
   iconOnly?: boolean;
@@ -14,4 +14,4 @@ const AnalysisAction = memo<Props>(({ iconOnly }) => {
 
 AnalysisAction.displayName = 'AnalysisAction';
 
-export default AnalysisAction;
+export { AnalysisAction };

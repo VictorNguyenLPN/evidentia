@@ -1,4 +1,4 @@
-const importPDFRenderer = () => import('.');
+const importPDFRenderer = () => import('.').then((m) => ({ default: m.PDFViewer }));
 
 let pdfRendererPromise: ReturnType<typeof importPDFRenderer> | undefined;
 

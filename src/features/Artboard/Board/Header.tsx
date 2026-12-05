@@ -23,13 +23,13 @@ import { useBoard } from '../BoardContext';
 import { nextQuestion, waitingQuestions } from '../data/commentModel';
 import { useArtboardComments } from '../data/useArtboardComments';
 import { createFinalizeModal } from '../Finalize';
-import OpenConversation from '../Gallery/OpenConversation';
+import { OpenConversation } from '../Gallery/OpenConversation';
 import { artboardActions, useArtboardStore } from '../store';
 import type { BoardMode, VerifyView } from '../types';
 import { floatStyles } from '../Viewport/floatStyles';
 import { headerChrome } from './headerChrome';
-import PageMenu from './PageMenu';
-import ShareButton from './ShareButton';
+import { PageMenu } from './PageMenu';
+import { ShareButton } from './ShareButton';
 import { useTitleBarInset } from './useTitleBarInset';
 
 const BAR_PADDING = 10;
@@ -279,4 +279,4 @@ const Header = ({ narrow, onClose, onExitFullscreen }: HeaderProps) => {
   );
 };
 
-export default Header;
+export { Header };

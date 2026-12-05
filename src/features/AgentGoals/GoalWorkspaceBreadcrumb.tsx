@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { styles } from '@/features/AgentTasks/shared/style';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 interface GoalWorkspaceBreadcrumbProps {
   title: string;
@@ -52,4 +52,4 @@ const GoalWorkspaceBreadcrumb = memo<GoalWorkspaceBreadcrumbProps>(({ title }) =
 
 GoalWorkspaceBreadcrumb.displayName = 'GoalWorkspaceBreadcrumb';
 
-export default GoalWorkspaceBreadcrumb;
+export { GoalWorkspaceBreadcrumb };

@@ -7,7 +7,7 @@ import { MenuIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Menu from '@/components/Menu';
+import { Menu } from '@/components/Menu';
 import { useNav } from '@/features/Community/useNav';
 import { MARKETPLACE_PATH } from '@/features/Marketplace/paths';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';

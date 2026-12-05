@@ -31,4 +31,4 @@ const ViewAllAction = memo(() => {
 
 ViewAllAction.displayName = 'TopicViewAllAction';
 
-export default ViewAllAction;
+export { ViewAllAction };

@@ -8,7 +8,7 @@ import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { useElectronStore } from '@/store/electron';
 
 import { useResolvedPages } from './hooks/useResolvedPages';
-import Section from './Section';
+import { Section } from './Section';
 import { useStyles } from './style';
 
 interface RecentlyViewedProps {
@@ -54,4 +54,4 @@ const RecentlyViewed = memo<RecentlyViewedProps>(({ onClose }) => {
 
 RecentlyViewed.displayName = 'RecentlyViewed';
 
-export default RecentlyViewed;
+export { RecentlyViewed };

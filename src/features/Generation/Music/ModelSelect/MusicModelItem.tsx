@@ -10,4 +10,4 @@ type MusicModelItemProps = AiModelForSelect & {
 
 const MusicModelItem = (props: MusicModelItemProps) => <GenerationModelItem {...props} />;
 
-export default MusicModelItem;
+export { MusicModelItem };

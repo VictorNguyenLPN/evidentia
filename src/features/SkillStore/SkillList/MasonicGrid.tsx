@@ -218,4 +218,4 @@ const MasonicGrid = <T extends object>({ footer, ...props }: MasonicGridProps<T>
   );
 };
 
-export default memo(MasonicGrid) as typeof MasonicGrid;
+export const MasonicGridComponent = memo(MasonicGrid) as typeof MasonicGrid;

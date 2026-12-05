@@ -3,7 +3,7 @@ import { type FC } from 'react';
 import { type MarkdownElement, type MarkdownElementProps } from '../types';
 import { LOBE_FILE_LINK_TAG } from './parse';
 import { rehypeFileLink } from './rehypePlugin';
-import Render from './Render';
+import { Render } from './Render';
 
 const FileLinkElement: MarkdownElement = {
   Component: Render as FC<MarkdownElementProps>,
@@ -12,4 +12,4 @@ const FileLinkElement: MarkdownElement = {
   tag: LOBE_FILE_LINK_TAG,
 };
 
-export default FileLinkElement;
+export { FileLinkElement };

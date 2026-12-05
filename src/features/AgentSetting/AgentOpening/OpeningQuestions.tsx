@@ -141,4 +141,4 @@ const OpeningQuestions = memo(() => {
   );
 });
 
-export default OpeningQuestions;
+export { OpeningQuestions };

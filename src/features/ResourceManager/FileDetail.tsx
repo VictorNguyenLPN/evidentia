@@ -102,4 +102,4 @@ const FileDetail = memo<FileDetailProps>((props) => {
   );
 });
 
-export default FileDetail;
+export { FileDetail };

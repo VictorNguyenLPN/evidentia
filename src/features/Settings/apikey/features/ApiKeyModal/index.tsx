@@ -3,7 +3,7 @@
 import { createModal, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import ApiKeyModalContent, { type ApiKeyModalContentProps } from './Content';
+import { ApiKeyModalContent, type ApiKeyModalContentProps } from './Content';
 
 export const createApiKeyModal = (props: ApiKeyModalContentProps): ModalInstance =>
   createModal({

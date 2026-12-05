@@ -3,7 +3,7 @@
 import { memo } from 'react';
 
 import { useChatInputResourceAccess } from '../hooks/useChatInputResourceAccess';
-import ExpandButton from '../SendArea/ExpandButton';
+import { ExpandButton } from '../SendArea/ExpandButton';
 import { useChatInputStore } from '../store';
 
 /**
@@ -23,4 +23,4 @@ const ComposerExpandButton = memo(() => {
 
 ComposerExpandButton.displayName = 'ComposerExpandButton';
 
-export default ComposerExpandButton;
+export { ComposerExpandButton };

@@ -1,8 +1,8 @@
 import { Flexbox, TooltipGroup } from '@lobehub/ui';
 import React, { memo, Suspense } from 'react';
 
-import DragUploadZone, { useUploadFiles } from '@/components/DragUploadZone';
-import ConversationSegmentSkeleton from '@/components/Skeleton/Conversation/Segment';
+import { DragUploadZone, useUploadFiles } from '@/components/DragUploadZone';
+import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
 import { delayed } from '@/components/Skeleton/Delayed';
 import { useAgentContext } from '@/features/Conversation/useAgentContext';
 import { useLocalPathReference } from '@/features/Conversation/useLocalPathReference';
@@ -11,7 +11,7 @@ import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import ConversationArea from './ConversationArea';
+import { Conversation as ConversationArea } from './ConversationArea';
 
 const wrapperStyle: React.CSSProperties = {
   flex: 1,
@@ -73,4 +73,4 @@ const ChatConversation = memo(() => {
 
 ChatConversation.displayName = 'ChatConversation';
 
-export default ChatConversation;
+export { ChatConversation };

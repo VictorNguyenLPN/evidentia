@@ -51,4 +51,4 @@ const RepositoryAvatar = ({ size = 16, url }: RepositoryAvatarProps) => {
   );
 };
 
-export default RepositoryAvatar;
+export { RepositoryAvatar };

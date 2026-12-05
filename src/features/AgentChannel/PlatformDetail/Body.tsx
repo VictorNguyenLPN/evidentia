@@ -28,7 +28,7 @@ import {
   platformWakeNoticeMap,
 } from '../platform/registry';
 import { getInlineFieldKeys } from '../quickSetup/guides';
-import QuickSetupSection from '../quickSetup/QuickSetupSection';
+import { QuickSetupSection } from '../quickSetup/QuickSetupSection';
 import { WakeRecords } from '../WakeRecords';
 import { AccessSection } from './AccessSection';
 import type { ChannelTab } from './channelTabs';
@@ -546,4 +546,4 @@ const Body = memo<BodyProps>(
   },
 );
 
-export default Body;
+export { Body };

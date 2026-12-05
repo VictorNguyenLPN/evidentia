@@ -41,4 +41,4 @@ const ConnectorConfigureButton = memo<{ canEdit: boolean; connector: ConnectorWi
 
 ConnectorConfigureButton.displayName = 'ConnectorConfigureButton';
 
-export default ConnectorConfigureButton;
+export { ConnectorConfigureButton };

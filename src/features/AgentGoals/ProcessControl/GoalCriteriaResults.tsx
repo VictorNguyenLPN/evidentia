@@ -5,7 +5,7 @@ import { ChevronRight, CircleCheck, CircleDashed, CircleX } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 
@@ -230,4 +230,4 @@ const GoalCriteriaResults = ({
   );
 };
 
-export default GoalCriteriaResults;
+export { GoalCriteriaResults };

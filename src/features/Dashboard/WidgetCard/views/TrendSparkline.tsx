@@ -72,4 +72,4 @@ const TrendSparkline = memo<{ values: number[] }>(({ values }) => {
 
 TrendSparkline.displayName = 'DashboardTrendSparkline';
 
-export default TrendSparkline;
+export { TrendSparkline };

@@ -6,9 +6,9 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ImageType, imageTypeOptions, useScreenshot } from '@/hooks/useScreenshot';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 
-const Preview = dynamic(() => import('./Preview'), {
+const Preview = dynamic(() => import('./Preview').then((m) => ({ default: m.Preview })), {
   loading: () => <Skeleton height={400} width={'100%'} />,
 });
 
@@ -68,4 +68,4 @@ const ShareModal = memo<ShareModalProps>(({ open, onCancel, mobile }) => {
   );
 });
 
-export default ShareModal;
+export { ShareModal };

@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import ChatBody from './ChatBody';
+import { ChatBody } from './ChatBody';
 
 vi.mock('@/features/Conversation', () => ({
   ChatList: ({ welcome }: { welcome?: ReactNode }) => (
@@ -16,7 +16,7 @@ vi.mock('@/features/Conversation', () => ({
   ),
 }));
 vi.mock('@/features/AgentHome', () => ({
-  default: () => <div data-testid="agent-welcome">agent welcome</div>,
+  AgentHome: () => <div data-testid="agent-welcome">agent welcome</div>,
 }));
 
 describe('FloatingChatPanel ChatBody', () => {

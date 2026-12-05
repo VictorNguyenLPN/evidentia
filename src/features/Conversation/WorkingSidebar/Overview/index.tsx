@@ -19,15 +19,15 @@ import {
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import RingLoadingIcon from '@/components/RingLoading';
-import ThreadListSection from '@/features/AgentSidebar/Topic/TopicListContent/ThreadList/ThreadListSection';
+import { AsyncError } from '@/components/AsyncError';
+import { RingLoadingIcon } from '@/components/RingLoading';
+import { ThreadListSection } from '@/features/AgentSidebar/Topic/TopicListContent/ThreadList/ThreadListSection';
 import { TopicBackgroundActivity } from '@/features/BackgroundActivity/TopicSection';
-import BranchSwitcher from '@/features/ChatInput/ControlBar/BranchSwitcher';
-import WorktreeSwitcher from '@/features/ChatInput/ControlBar/WorktreeSwitcher';
+import { BranchSwitcher } from '@/features/ChatInput/ControlBar/BranchSwitcher';
+import { WorktreeSwitcher } from '@/features/ChatInput/ControlBar/WorktreeSwitcher';
 import { getAllWorkSummaries } from '@/features/Conversation/store/slices/data/workSummaries';
 import type { TopicPullRequestView } from '@/features/TopicPullRequests/pullRequestView';
-import WorkSummaryCard from '@/features/Work/WorkSummaryCard';
+import { WorkSummaryCard } from '@/features/Work/WorkSummaryCard';
 import { gitService } from '@/services/git';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
@@ -44,23 +44,23 @@ import { labPreferSelectors } from '@/store/user/selectors';
 import { sidebarRow } from '@/styles/density.stylex';
 
 import { SidebarRowSkeleton } from '../DeferredSkeleton';
-import GoalSection from '../GoalSection';
-import ProgressSection from '../ProgressSection';
+import { GoalSection } from '../GoalSection';
+import { ProgressSection } from '../ProgressSection';
 import { toLinkedPullRequest } from '../PullRequest/useSidebarPullRequests';
 import { BackgroundTasksSection } from './BackgroundTasks';
-import DeviceStatusSection from './DeviceStatusSection';
-import KeptWorktreeRows, { RemovedWorktreeRow, useTopicWorktrees } from './KeptWorktreeRows';
+import { DeviceStatusSection } from './DeviceStatusSection';
+import { KeptWorktreeRows, RemovedWorktreeRow, useTopicWorktrees } from './KeptWorktreeRows';
 import { LinkPullRequestRow } from './LinkPullRequestRow';
 import {
   collectChangeStats,
   isLinkedWorktreeCheckout,
   shouldShowGitSkeleton,
 } from './overviewData';
-import OverviewHeader from './OverviewHeader';
+import { OverviewHeader } from './OverviewHeader';
 import { ChevronRight, OverviewRow, PickerGlyph, rowStyles } from './OverviewRow';
-import PortSwitcher from './PortSwitcher';
-import PullRequestRow from './PullRequestRow';
-import PullRequestRowMenu from './PullRequestRowMenu';
+import { PortSwitcher } from './PortSwitcher';
+import { PullRequestRow } from './PullRequestRow';
+import { PullRequestRowMenu } from './PullRequestRowMenu';
 import { SectionHeader } from './SectionHeader';
 import { sectionProps } from './sectionStyles';
 import { TerminalRow } from './TerminalRow';
@@ -586,4 +586,4 @@ const Overview = memo<OverviewProps>(
 
 Overview.displayName = 'WorkingSidebarOverview';
 
-export default Overview;
+export { Overview };

@@ -3,8 +3,8 @@ import { type FC } from 'react';
 import { ARTIFACT_TAG } from '@/const/plugin';
 
 import { type MarkdownElement, type MarkdownElementProps } from '../types';
-import rehypePlugin from './rehypePlugin';
-import Component from './Render';
+import { rehypeAntArtifact as rehypePlugin } from './rehypePlugin';
+import { Render as Component } from './Render';
 
 const AntArtifactElement: MarkdownElement = {
   Component: Component as unknown as FC<MarkdownElementProps>,
@@ -13,4 +13,4 @@ const AntArtifactElement: MarkdownElement = {
   tag: ARTIFACT_TAG,
 };
 
-export default AntArtifactElement;
+export { AntArtifactElement };

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useAuthorInfo } from '@/business/client/hooks/useAuthorInfo';
 import { useHasActiveWorkspace } from '@/business/client/hooks/useHasActiveWorkspace';
-import UserAvatar from '@/components/UserAvatar';
+import { UserAvatar } from '@/components/UserAvatar';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { useInterfaceDensity } from '@/styles/density';
@@ -53,4 +53,4 @@ const ProjectCreator = memo<ProjectCreatorProps>(({ createdAt, userId }) => {
 
 ProjectCreator.displayName = 'ProjectCreator';
 
-export default ProjectCreator;
+export { ProjectCreator };

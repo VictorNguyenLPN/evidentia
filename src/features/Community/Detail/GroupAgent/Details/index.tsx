@@ -3,11 +3,11 @@ import { memo } from 'react';
 
 import { useQueryState } from '@/hooks/useQueryParam';
 
-import Sidebar from '../Sidebar';
-import Nav, { GroupAgentNavKey } from './Nav';
-import Overview from './Overview';
-import SystemRole from './SystemRole';
-import Versions from './Versions';
+import { Sidebar } from '../Sidebar';
+import { GroupAgentNavKey, Nav } from './Nav';
+import { Overview } from './Overview';
+import { SystemRole } from './SystemRole';
+import { Versions } from './Versions';
 
 const Details = memo<{ mobile?: boolean }>(({ mobile: isMobile }) => {
   const { mobile = isMobile } = useResponsive();
@@ -40,4 +40,4 @@ const Details = memo<{ mobile?: boolean }>(({ mobile: isMobile }) => {
   );
 });
 
-export default Details;
+export { Details };

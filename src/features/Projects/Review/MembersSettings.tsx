@@ -4,15 +4,15 @@ import { UserPlusIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { AsyncError } from '@/components/AsyncError';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { projectReviewService } from '@/services/projectReview';
 import type { ProjectDetail } from '@/store/project';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { useDensityTokens, useInterfaceDensity } from '@/styles/density';
 
-import ProjectCreator from '../ProjectCreator';
+import { ProjectCreator } from '../ProjectCreator';
 import { openAddMemberModal } from './AddMemberModal';
 import { MemberRow } from './MemberRow';
 import { actorLast } from './memberSearch';

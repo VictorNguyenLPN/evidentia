@@ -10,7 +10,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { createGuideModal } from '@/components/GuideModal';
-import GuideVideo from '@/components/GuideVideo';
+import { GuideVideo } from '@/components/GuideVideo';
 import { GITHUB, GITHUB_ISSUES } from '@/const/url';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { isOnServerSide } from '@/utils/env';
@@ -111,4 +111,4 @@ const Footer = memo<PropsWithChildren>(() => {
 
 Footer.displayName = 'SettingFooter';
 
-export default Footer;
+export { Footer };

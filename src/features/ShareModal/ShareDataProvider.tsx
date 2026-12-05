@@ -126,4 +126,4 @@ export const useShareData = () => {
   return context;
 };
 
-export default ShareDataProvider;
+export { ShareDataProvider };

@@ -6,8 +6,8 @@ import { MoreHorizontal } from 'lucide-react';
 import React, { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { useGlobalStore } from '@/store/global';
@@ -17,7 +17,7 @@ import { preferenceSelectors } from '@/store/user/selectors';
 
 import { useScrollActiveTopicIntoView } from '../../hooks/useScrollActiveTopicIntoView';
 import { useNavigateToAgentTopics } from '../../hooks/useTopicNavigation';
-import TopicItem from '../../List/Item';
+import { TopicItem } from '../../List/Item';
 import { useScopedSidebarTopics } from '../../useScopedTopics';
 
 const FlatMode = memo(() => {
@@ -79,4 +79,4 @@ const FlatMode = memo(() => {
 
 FlatMode.displayName = 'FlatMode';
 
-export default FlatMode;
+export { FlatMode };

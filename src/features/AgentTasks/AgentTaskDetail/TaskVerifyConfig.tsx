@@ -49,7 +49,7 @@ import { taskDetailSelectors } from '@/store/task/selectors';
 import { densityVars } from '@/styles/densityVars';
 
 import { resolveTaskAcceptanceGoal } from './resolveTaskAcceptanceGoal';
-import TaskSectionHeader from './TaskSectionHeader';
+import { TaskSectionHeader } from './TaskSectionHeader';
 
 const SAVE_DEBOUNCE_MS = 600;
 
@@ -822,4 +822,4 @@ const TaskVerifyConfig = memo(() => {
   );
 });
 
-export default TaskVerifyConfig;
+export { TaskVerifyConfig };

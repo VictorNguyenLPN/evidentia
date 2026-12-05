@@ -124,7 +124,7 @@ const DriveUsage = memo(() => {
 
 DriveUsage.displayName = 'DriveUsage';
 
-export default DriveUsage;
+export { DriveUsage };
 
 /**
  * The breakdown on its own, for a page that shows usage as a section of its

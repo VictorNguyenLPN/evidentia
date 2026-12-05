@@ -8,10 +8,10 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { isDesktop } from '@/const/version';
-import AgentDocumentsGroup from '@/features/Conversation/WorkingSidebar/ResourcesSection/AgentDocumentsGroup';
+import { AgentDocumentsGroupComponent as AgentDocumentsGroup } from '@/features/Conversation/WorkingSidebar/ResourcesSection/AgentDocumentsGroup';
 import { appNavigate } from '@/features/Electron/navigation/appNavigate';
-import SideBarLayout from '@/features/NavPanel/SideBarLayout';
-import ToggleLeftPanelButton from '@/features/NavPanel/ToggleLeftPanelButton';
+import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
+import { ToggleLeftPanelButton } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
@@ -124,4 +124,4 @@ const AgentDocumentSidebarContent = memo(() => {
 
 AgentDocumentSidebarContent.displayName = 'AgentDocumentSidebarContent';
 
-export default AgentDocumentSidebarContent;
+export { AgentDocumentSidebarContent };

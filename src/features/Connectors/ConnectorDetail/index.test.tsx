@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ConnectorSourceType } from '@/database/schemas';
 
-import ConnectorDetail from './index';
+import { ConnectorDetail } from './index';
 
 const mocks = vi.hoisted(() => ({
   toolState: {
@@ -102,17 +102,19 @@ vi.mock('@/store/tool/slices/connector', () => ({
 }));
 
 vi.mock('../CustomConnectorModal', () => ({
-  default: () => <div data-testid="custom-connector-modal" />,
+  CustomConnectorModal: () => <div data-testid="custom-connector-modal" />,
 }));
 
 vi.mock('./ConnectorAccounts', () => ({
-  default: ({ connector }: { connector: { links?: unknown[] } }) => (
+  ConnectorAccounts: ({ connector }: { connector: { links?: unknown[] } }) => (
     <div data-testid="connector-accounts">{connector.links?.length ?? 0}</div>
   ),
 }));
 
 vi.mock('./ToolPermissionGroup', () => ({
-  default: ({ label }: { label: string }) => <div data-testid="permission-group">{label}</div>,
+  ToolPermissionGroup: ({ label }: { label: string }) => (
+    <div data-testid="permission-group">{label}</div>
+  ),
 }));
 
 describe('ConnectorDetail', () => {

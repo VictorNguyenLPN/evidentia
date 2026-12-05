@@ -6,7 +6,6 @@ import {
   AccordionTrigger,
   ActionIcon,
   cx,
-  Text,
   Tooltip,
 } from '@lobehub/ui';
 import { PlusIcon } from 'lucide-react';
@@ -14,11 +13,11 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useCreateNewModal } from '@/features/LibraryModal';
-import SectionTitle, { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 
-import LibraryList from './LibraryList';
+import { LibraryList } from './LibraryList';
 
 const SidebarBody = memo<{ itemKey: string }>(({ itemKey }) => {
   const sectionTriggerStyle = useSectionTriggerStyle();
@@ -70,4 +69,4 @@ const SidebarBody = memo<{ itemKey: string }>(({ itemKey }) => {
   );
 });
 
-export default SidebarBody;
+export { SidebarBody };

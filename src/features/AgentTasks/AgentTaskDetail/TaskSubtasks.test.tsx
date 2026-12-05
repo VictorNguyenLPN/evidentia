@@ -5,7 +5,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import TaskSubtasks from './TaskSubtasks';
+import { TaskSubtasks } from './TaskSubtasks';
 
 const mocks = vi.hoisted(() => ({
   activeWorkspaceId: 'workspace-1' as string | undefined,
@@ -125,41 +125,41 @@ vi.mock('@/store/task', () => ({
 }));
 
 vi.mock('../AgentTaskList/CreateTaskInlineEntry', () => ({
-  default: () => <div>create task</div>,
+  CreateTaskInlineEntry: () => <div>create task</div>,
 }));
 
 vi.mock('../features/AssigneeAgentSelector', () => ({
-  default: ({ children }: { children: ReactNode }) => <>{children}</>,
+  AssigneeAgentSelector: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
 
 vi.mock('../features/AssigneeMemberSelector', () => ({
-  default: ({ children }: { children: ReactNode }) => <>{children}</>,
+  AssigneeMemberSelector: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
 
 vi.mock('../features/AssigneeAvatar', () => ({
-  default: () => <span>assignee</span>,
+  AssigneeAvatar: () => <span>assignee</span>,
 }));
 
 vi.mock('../features/AssigneeUserAvatar', () => ({
-  default: () => <span>member assignee</span>,
+  AssigneeUserAvatar: () => <span>member assignee</span>,
 }));
 
 vi.mock('../features/TaskPriorityTag', () => ({
-  default: () => <span>priority</span>,
+  TaskPriorityTag: () => <span>priority</span>,
 }));
 
 vi.mock('../features/TaskStatusTag', () => ({
-  default: ({ children }: { children?: ReactNode }) => (
+  TaskStatusTag: ({ children }: { children?: ReactNode }) => (
     <span data-testid="task-status-tag">{children ?? 'status'}</span>
   ),
 }));
 
 vi.mock('../features/TaskSubtaskProgressTag', () => ({
-  default: () => <span>progress</span>,
+  TaskSubtaskProgressTag: () => <span>progress</span>,
 }));
 
 vi.mock('../features/TaskTriggerTag', () => ({
-  default: () => <span>trigger</span>,
+  TaskTriggerTag: () => <span>trigger</span>,
 }));
 
 vi.mock('../features/useTaskItemContextMenu', () => ({
@@ -170,7 +170,7 @@ vi.mock('../features/useTaskItemContextMenu', () => ({
 }));
 
 vi.mock('../shared/AccordionArrowIcon', () => ({
-  default: () => <span>arrow</span>,
+  AccordionArrowIcon: () => <span>arrow</span>,
 }));
 
 vi.mock('../shared/style', () => ({
@@ -178,11 +178,11 @@ vi.mock('../shared/style', () => ({
 }));
 
 vi.mock('./RunSubtasksPreview', () => ({
-  default: () => <div>preview</div>,
+  RunSubtasksPreview: () => <div>preview</div>,
 }));
 
 vi.mock('./TopicStatusIcon', () => ({
-  default: () => <span data-testid="topic-status-icon">topic running</span>,
+  TopicStatusIcon: () => <span data-testid="topic-status-icon">topic running</span>,
 }));
 
 describe('TaskSubtasks', () => {

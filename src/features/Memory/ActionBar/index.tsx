@@ -4,8 +4,8 @@ import { Flexbox } from '@lobehub/ui';
 import { type PropsWithChildren } from 'react';
 import { memo } from 'react';
 
-import MemoryAnalysis from '../MemoryAnalysis';
-import PurgeButton from './PurgeButton';
+import { MemoryAnalysis } from '../MemoryAnalysis';
+import { PurgeButton } from './PurgeButton';
 
 interface Props extends PropsWithChildren {
   gap?: number;
@@ -25,5 +25,5 @@ const ActionBar = memo<Props>(({ children, gap = 8, showAnalysis, showPurge }) =
 
 ActionBar.displayName = 'MemoryActionBar';
 
-export default ActionBar;
-export { default as PurgeButton } from './PurgeButton';
+export { ActionBar };
+export { PurgeButton } from './PurgeButton';

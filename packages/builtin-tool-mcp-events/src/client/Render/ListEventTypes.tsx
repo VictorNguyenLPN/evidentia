@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 
 import type { ListEventTypesArgs, ListEventTypesState, McpEventTypeItem } from '../../types';
 import ConnectorEventLabel from '../components/ConnectorEventLabel';

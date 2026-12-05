@@ -16,7 +16,7 @@ import {
 } from 'react';
 
 import type { OpenCreateAgentIdentityModalOptions } from '@/features/AgentIdentityModal';
-import EditingPopover from '@/features/EditingPopover';
+import { EditingPopover } from '@/features/EditingPopover';
 import type {
   CreateAgentModalSubmitOptions,
   OpenCreateAgentModalOptions,
@@ -27,7 +27,7 @@ import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { useHomeStore } from '@/store/home';
 
-import ConfigGroupModal from './Modals/ConfigGroupModal';
+import { ConfigGroupModal } from './Modals/ConfigGroupModal';
 import { openCreateGroupModal } from './Modals/CreateGroupModal';
 
 const ChatGroupWizard = lazy(() =>

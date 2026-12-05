@@ -151,4 +151,4 @@ const OpenInAppButton = memo<OpenInAppButtonProps>(({ workingDirectory, classNam
 
 OpenInAppButton.displayName = 'OpenInAppButton';
 
-export default OpenInAppButton;
+export { OpenInAppButton };

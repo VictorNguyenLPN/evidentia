@@ -152,4 +152,4 @@ const Body = memo(() => {
 
 Body.displayName = 'AcceptanceCheckPortalBody';
 
-export default Body;
+export { Body };

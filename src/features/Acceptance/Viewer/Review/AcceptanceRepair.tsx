@@ -4,16 +4,16 @@ import { Button, createModal, Flexbox, Text, TextArea, useModalContext } from '@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { taskDetailPath } from '@/features/AgentTasks/shared/taskDetailPath';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { verifyService } from '@/services/verify';
 
 import { useAcceptanceScope } from '../AcceptanceScope';
 import { commentAnchorId } from '../Comments/anchor';
 import { acceptanceOverviewPath, useAcceptanceRouteBase } from '../routes';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
-import RejectFeedbackPreview from './RejectFeedbackPreview';
+import { RejectFeedbackPreview } from './RejectFeedbackPreview';
 import { repairPresentation } from './repairPresentation';
 
 const RepairRequestContent = ({

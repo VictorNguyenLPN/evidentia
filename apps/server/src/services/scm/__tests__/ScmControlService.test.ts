@@ -39,7 +39,7 @@ vi.mock('@/server/services/aiAgent', () => ({
     return { execAgent: mocks.execAgent };
   }),
 }));
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => ({ set: mocks.redisSet }),
 }));
 vi.mock('../github/app', () => ({

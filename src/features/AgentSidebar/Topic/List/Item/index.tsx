@@ -22,24 +22,33 @@ import dayjs from 'dayjs';
 import isEqual from 'fast-deep-equal';
 import { MessageSquareDashed, TargetIcon } from 'lucide-react';
 import type { CSSProperties, DragEvent, KeyboardEvent, MouseEvent, RefObject } from 'react';
-import { memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  createElement,
+  memo,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import AgentAvatar from '@/components/AgentAvatar';
-import DotsLoading from '@/components/DotsLoading';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { DotsLoading } from '@/components/DotsLoading';
 import { TOPIC_STATUS_VISUALS } from '@/components/ExecutionStatus';
-import RingLoadingIcon from '@/components/RingLoading';
-import UnreadDot from '@/components/UnreadDot';
+import { RingLoadingIcon } from '@/components/RingLoading';
+import { UnreadDot } from '@/components/UnreadDot';
 import { isDesktop } from '@/const/version';
 import { getPlatformIcon } from '@/features/AgentChannel/constants';
 import { TopicMigrationIndicator } from '@/features/AgentTransferMigration';
-import DirIcon from '@/features/ChatInput/ControlBar/DirIcon';
+import { DirIcon } from '@/features/ChatInput/ControlBar/DirIcon';
 import { useHasDraft } from '@/features/ChatInput/draftStorage';
 import { startTopicDrag } from '@/features/ChatInput/InputEditor/ReferTopic/topicDragData';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { getProjectTopicPath } from '@/features/Projects/Layout/navigation';
-import TopicCreatorAvatar, { useTopicCreator } from '@/features/TopicCreatorAvatar';
+import { TopicCreatorAvatar, useTopicCreator } from '@/features/TopicCreatorAvatar';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useTopicOnlyMine } from '@/hooks/useTopicOnlyMine';
 import { useAgentStore } from '@/store/agent';
@@ -54,14 +63,14 @@ import { getWorkingDirectoryName } from '@/utils/workingDirectoryPath';
 import { useTopicHoverPrefetch } from '../../hooks/topicHoverPrefetch/useTopicHoverPrefetch';
 import { markSidebarTopicActivation } from '../../hooks/useScrollActiveTopicIntoView';
 import { useTopicNavigation } from '../../hooks/useTopicNavigation';
-import ThreadList from '../../TopicListContent/ThreadList';
+import { ThreadList } from '../../TopicListContent/ThreadList';
 import { useTopicListScope } from '../../TopicListScope';
 import { useScopedTopic } from '../../useScopedTopics';
-import Actions from './Actions';
-import TopicItemContextMenu from './ContextMenu';
-import InlineTitleEditor from './InlineTitleEditor';
+import { Actions } from './Actions';
+import { TopicItemContextMenu } from './ContextMenu';
+import { InlineTitleEditor } from './InlineTitleEditor';
 import { getTopicMetaCard } from './metaCardData';
-import MetaHoverCard from './MetaHoverCard';
+import { MetaHoverCard } from './MetaHoverCard';
 import { focusTopicRow, handleTopicRowKeyDown, TOPIC_ROW_ATTR } from './topicRowKeyboard';
 import { useRenameTopic } from './useRenameTopic';
 
@@ -574,7 +583,10 @@ const TopicItemRow = memo<TopicItemRowProps>(
       if (metadata?.bot?.platform) {
         const ProviderIcon = getPlatformIcon(metadata.bot!.platform);
         if (ProviderIcon) {
-          return <ProviderIcon color={cssVar.colorTextDescription} size={16} />;
+          return createElement(ProviderIcon, {
+            color: cssVar.colorTextDescription,
+            size: 16,
+          });
         }
       }
       return null;
@@ -773,4 +785,4 @@ const TopicItem = memo<TopicItemProps>((props) => {
 
 TopicItem.displayName = 'TopicItem';
 
-export default TopicItem;
+export { TopicItem };

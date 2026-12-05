@@ -243,4 +243,4 @@ const Body = () => {
   );
 };
 
-export default Body;
+export { Body };

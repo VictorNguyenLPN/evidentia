@@ -3,7 +3,7 @@
 import { type CSSProperties } from 'react';
 import { memo } from 'react';
 
-import AutoSaveHintBase from '@/components/Editor/AutoSaveHint';
+import { AutoSaveHint as AutoSaveHintBase } from '@/components/Editor/AutoSaveHint';
 import { useDocumentStore } from '@/store/document';
 import { editorSelectors } from '@/store/document/slices/editor';
 
@@ -35,4 +35,4 @@ const AutoSaveHint = memo<AutoSaveHintProps>(({ documentId, style }) => {
 
 AutoSaveHint.displayName = 'AutoSaveHint';
 
-export default AutoSaveHint;
+export { AutoSaveHint };

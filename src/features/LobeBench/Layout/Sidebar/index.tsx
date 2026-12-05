@@ -2,8 +2,8 @@
 
 import { memo } from 'react';
 
-import Content from '@/features/LobeBench/Layout/Sidebar/Content';
-import NavPanelPortal from '@/features/NavPanel/NavPanelPortal';
+import { Content } from '@/features/LobeBench/Layout/Sidebar/Content';
+import { NavPanelPortal } from '@/features/NavPanel/NavPanelPortal';
 
 const Sidebar = memo(() => (
   <NavPanelPortal navKey="eval">
@@ -11,4 +11,4 @@ const Sidebar = memo(() => (
   </NavPanelPortal>
 ));
 
-export default Sidebar;
+export { Sidebar };

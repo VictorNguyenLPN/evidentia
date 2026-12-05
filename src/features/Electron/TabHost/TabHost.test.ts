@@ -11,8 +11,8 @@ import { useUserStore } from '@/store/user';
 import { useDisplayedTabStore } from './displayedTab';
 import { restoreTabWhenHidden } from './hiddenTabRestore';
 import { useLiveTabRouterCap } from './liveTabRouterCap';
-import TabHost from './TabHost';
-import TabLocationReporter from './TabLocationReporter';
+import { TabHost } from './TabHost';
+import { TabLocationReporter } from './TabLocationReporter';
 import {
   getTabHistorySnapshot,
   getTabRouter,

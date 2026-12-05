@@ -7,7 +7,7 @@ import { mountImperative } from '@/components/ImperativeMount';
 import { useToolStore } from '@/store/tool';
 import { pluginSelectors } from '@/store/tool/slices/plugin/selectors';
 
-import CustomConnectorModal from '.';
+import { CustomConnectorModal } from '.';
 
 export const openConnectorEditModal = (connectorId: string) =>
   mountImperative(({ close, open }) => (

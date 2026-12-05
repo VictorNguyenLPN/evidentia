@@ -1,14 +1,14 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MemoryEmpty from '@/features/Memory/MemoryEmpty';
+import { MemoryEmpty } from '@/features/Memory/MemoryEmpty';
 import { type ViewMode } from '@/features/Memory/ViewModeSwitcher';
 import { useQueryState } from '@/hooks/useQueryParam';
 import { useGlobalStore } from '@/store/global';
 import { useUserMemoryStore } from '@/store/userMemory';
 
-import GridView from './GridView';
-import TimelineView from './TimelineView';
+import { ActivitiesGridView as GridView } from './GridView';
+import { ActivityTimelineView as TimelineView } from './TimelineView';
 
 interface ActivitiesListProps {
   isLoading?: boolean;
@@ -40,4 +40,4 @@ const ActivitiesList = memo<ActivitiesListProps>(({ isLoading, searchValue, view
   );
 });
 
-export default ActivitiesList;
+export { ActivitiesList };

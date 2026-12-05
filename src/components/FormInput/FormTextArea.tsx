@@ -38,4 +38,4 @@ const FormTextArea = memo<FormTextAreaProps>(
 
 FormTextArea.displayName = 'FormTextArea';
 
-export default FormTextArea;
+export { FormTextArea };

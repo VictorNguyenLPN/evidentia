@@ -8,7 +8,7 @@ import { memo } from 'react';
 import type { AgentBoundConnector } from '@/store/tool/slices/connector/types';
 
 import { RowMoreMenu } from './RowActions';
-import SkillListRow, { useSkillListVariant } from './SkillListRow';
+import { SkillListRow, useSkillListVariant } from './SkillListRow';
 
 /**
  * A row in the unified settings' "Agent Connectors" section.
@@ -66,4 +66,4 @@ const AgentConnectorItem = memo<{
 
 AgentConnectorItem.displayName = 'AgentConnectorItem';
 
-export default AgentConnectorItem;
+export { AgentConnectorItem };

@@ -12,10 +12,10 @@ import { useTranslation } from 'react-i18next';
 import RetainedMemberDrives from '@/business/client/features/RetainedMemberDrives';
 import SandboxStorageOverQuotaAction from '@/business/client/features/SandboxStorageOverQuotaAction';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import UserAvatar from '@/components/UserAvatar';
+import { UserAvatar } from '@/components/UserAvatar';
 import { formatSize } from '@/utils/format';
 
-import CleanupEntryButton from './Cleanup/CleanupEntryButton';
+import { CleanupEntryButton } from './Cleanup/CleanupEntryButton';
 import {
   type DriveUsageRefreshResult,
   MAX_MEASURE_CALLS,

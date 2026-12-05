@@ -3,12 +3,12 @@
 import { Flexbox } from '@lobehub/ui';
 import type { ReactNode } from 'react';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 
-import LabOff from './LabOff';
+import { LabOff } from './LabOff';
 import { useSelfLearningSurface } from './useSelfLearningSurface';
 
-export { default as SelfLearningLabOff } from './LabOff';
+export { LabOff as SelfLearningLabOff } from './LabOff';
 export { useSelfLearningSurface } from './useSelfLearningSurface';
 
 /**
@@ -30,4 +30,4 @@ const SelfLearningSurfaceGate = ({ children }: { children: ReactNode }) => {
   );
 };
 
-export default SelfLearningSurfaceGate;
+export { SelfLearningSurfaceGate };

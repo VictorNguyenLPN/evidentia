@@ -1,7 +1,7 @@
 import { Center, cx, Flexbox, Spin } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { memo, useEffect } from 'react';
+import { memo, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useIsDark } from '@/hooks/useIsDark';
@@ -10,7 +10,7 @@ import { chatPortalSelectors, messageStateSelectors } from '@/store/chat/selecto
 import { dotLoading } from '@/styles/loading';
 
 import { type MarkdownElementProps } from '../../types';
-import ArtifactIcon from './Icon';
+import { ArtifactIcon } from './Icon';
 import { useArtifactCodeLength } from './useArtifactCodeLength';
 
 const styles = stylex.create({
@@ -68,15 +68,15 @@ const Render = memo<ArtifactProps>(({ identifier, title, type, language, childre
     ];
   });
 
-  const openArtifactUI = () => {
+  const openArtifactUI = useCallback(() => {
     openArtifact({ id, identifier, language, title, type });
-  };
+  }, [openArtifact, id, identifier, language, title, type]);
 
   useEffect(() => {
     if (!hasChildren || !isGenerating) return;
 
     openArtifactUI();
-  }, [isGenerating, hasChildren, codeLength, identifier, title, type, id, language]);
+  }, [isGenerating, hasChildren, codeLength, openArtifactUI]);
 
   return (
     <Flexbox
@@ -123,4 +123,4 @@ const Render = memo<ArtifactProps>(({ identifier, title, type, language, childre
   );
 });
 
-export default Render;
+export { Render };

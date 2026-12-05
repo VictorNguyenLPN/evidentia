@@ -2,7 +2,7 @@
 
 import { createModal, type ModalInstance } from '@lobehub/ui';
 
-import CreateTaskContent, { type CreateTaskContentProps } from './CreateTaskContent';
+import { CreateTaskContent, type CreateTaskContentProps } from './CreateTaskContent';
 
 export const createTaskModal = (props?: CreateTaskContentProps): ModalInstance =>
   createModal({

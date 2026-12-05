@@ -11,29 +11,29 @@ import { MESSAGE_ACTION_BAR_PORTAL_ATTRIBUTES } from '@/const/messageActionPorta
 import { ChatItem } from '@/features/Conversation/ChatItem';
 import { selectionStyles } from '@/features/Conversation/MessageForward/selectionStyles';
 import { useMessageCommentCount } from '@/features/TopicComment/hooks';
-import MessageCommentBadge from '@/features/TopicComment/MessageCommentBadge';
+import { MessageCommentBadge } from '@/features/TopicComment/MessageCommentBadge';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { sx } from '@/styles/sx';
 
 import { ReactionDisplay } from '../../components/Reaction';
-import ErrorMessageExtra, { useErrorContent } from '../../Error';
+import { ErrorMessageExtra, useErrorContent } from '../../Error';
 import { useAgentMeta, useDoubleClickEdit } from '../../hooks';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../store';
 import { normalizeThinkTags, processWithArtifact } from '../../utils/markdown';
-import ActionRowSpacer from '../components/ActionRowSpacer';
-import MessageBranch from '../components/MessageBranch';
-import Reasoning from '../components/Reasoning';
-import RefreshingIndicator from '../components/RefreshingIndicator';
+import { ActionRowSpacer } from '../components/ActionRowSpacer';
+import { MessageBranch } from '../components/MessageBranch';
+import { Reasoning } from '../components/Reasoning';
+import { RefreshingIndicator } from '../components/RefreshingIndicator';
 import {
   useSetMessageItemActionElementPortialContext,
   useSetMessageItemActionTypeContext,
 } from '../Contexts/MessageActionContext';
-import MessageWorks from '../MessageWorks';
-import DirectMentionProgress, { DirectMentionStatus } from './components/DirectMentionProgress';
-import InterruptedHint from './components/InterruptedHint';
-import MessageContent from './components/MessageContent';
-import ThreadExecutionSummary from './components/ThreadExecutionSummary';
+import { MessageWorks } from '../MessageWorks';
+import { DirectMentionProgress, DirectMentionStatus } from './components/DirectMentionProgress';
+import { InterruptedHint } from './components/InterruptedHint';
+import { MessageContent } from './components/MessageContent';
+import { ThreadExecutionSummary } from './components/ThreadExecutionSummary';
 import { AssistantMessageExtra } from './Extra';
 import { shouldShowReasoningAboveError } from './reasoningAboveError';
 
@@ -147,16 +147,6 @@ const AssistantMessage = memo<AssistantMessageProps>(
     return (
       <ChatItem
         showTitle
-        aboveMessage={
-          runningThreadId ? undefined : (
-            <>
-              <ThreadExecutionSummary messageId={id} />
-              {shouldShowReasoningAboveError({ hasEmptyErrorMessage, reasoning }) && (
-                <Reasoning {...reasoning} id={id} />
-              )}
-            </>
-          )
-        }
         // ChatItem renders this as the primary block when the message is empty,
         // or inside messageExtra (below the content) when the turn streamed
         // content before erroring — so don't gate it on empty content.
@@ -171,6 +161,16 @@ const AssistantMessage = memo<AssistantMessageProps>(
         message={message}
         placement={'left'}
         time={runningThreadId ? undefined : createdAt}
+        aboveMessage={
+          runningThreadId ? undefined : (
+            <>
+              <ThreadExecutionSummary messageId={id} />
+              {shouldShowReasoningAboveError({ hasEmptyErrorMessage, reasoning }) && (
+                <Reasoning {...reasoning} id={id} />
+              )}
+            </>
+          )
+        }
         actionAddon={
           reactions.length > 0 || (commentCount > 0 && commentTopicId) ? (
             <>
@@ -248,4 +248,4 @@ const AssistantMessage = memo<AssistantMessageProps>(
 
 AssistantMessage.displayName = 'AssistantMessage';
 
-export default AssistantMessage;
+export { AssistantMessage };

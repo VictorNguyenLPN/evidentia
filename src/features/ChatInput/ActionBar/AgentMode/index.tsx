@@ -271,4 +271,4 @@ const AgentMode = memo(() => {
 
 AgentMode.displayName = 'AgentMode';
 
-export default AgentMode;
+export { AgentMode };

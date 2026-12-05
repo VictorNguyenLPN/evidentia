@@ -30,4 +30,4 @@ const DeviceSuccess = memo(() => {
 
 DeviceSuccess.displayName = 'DeviceSuccess';
 
-export default DeviceSuccess;
+export { DeviceSuccess };

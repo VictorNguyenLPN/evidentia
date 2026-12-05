@@ -7,7 +7,7 @@ import type { KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type ExecutionStatusVisual, TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';
-import TaskLabelChips from '@/features/TaskLabels/TaskLabelChips';
+import { TaskLabelChips } from '@/features/TaskLabels/TaskLabelChips';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import type { TaskListItem } from '@/store/task/slices/list/initialState';
 import { useDensityTokens } from '@/styles/density';
@@ -20,7 +20,7 @@ import {
 } from '../AgentTaskDetail/scheduler/utils';
 import type { TaskItemRouteScope } from '../features/AgentTaskItem';
 import { TaskAssigneeCell } from '../features/TaskAssigneeCell';
-import TaskProjectChip from '../features/TaskProjectChip';
+import { TaskProjectChip } from '../features/TaskProjectChip';
 import { useTaskItemContextMenu } from '../features/useTaskItemContextMenu';
 import { taskDetailPath } from '../shared/taskDetailPath';
 import { useTaskListOriginState } from '../shared/taskListOrigin';

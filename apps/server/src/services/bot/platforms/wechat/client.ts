@@ -17,6 +17,7 @@ import {
   getRuntimeStatusErrorMessage,
   updateBotRuntimeStatus,
 } from '@/server/services/gateway/runtimeStatus';
+import { redisService } from '@/server/services/redis';
 
 import { warnAttachmentFailures } from '../attachmentDelivery';
 import {
@@ -306,16 +307,19 @@ class WechatGatewayClient implements PlatformClient {
   }
 
   private async persistContextToken(userId: string, token: string): Promise<void> {
-    if (!this.context.redisClient) return;
     // Refresh the send window (token + outbound quota + 24h TTL); also mirrors
     // the legacy `wechat:ctx-token:*` key for older readers.
     try {
-      await recordInboundToken(
-        this.context.redisClient as unknown as WechatWindowRedis,
-        this.applicationId,
-        userId,
-        token,
-      );
+      if (this.context.redisClient) {
+        await recordInboundToken(
+          this.context.redisClient as unknown as WechatWindowRedis,
+          this.applicationId,
+          userId,
+          token,
+        );
+      } else {
+        await redisService.wechatWindow.recordInboundToken(this.applicationId, userId, token);
+      }
     } catch (err) {
       log('WechatBot appId=%s failed to persist context token: %s', this.applicationId, err);
     }
@@ -328,15 +332,21 @@ class WechatGatewayClient implements PlatformClient {
    * the 10-send window is actually left.
    */
   private async trackOutboundSends(userId: string, count: number): Promise<void> {
-    if (!this.context.redisClient || count <= 0) return;
+    if (count <= 0) return;
     try {
-      await consumeSendCredits(
-        this.context.redisClient as unknown as WechatWindowRedis,
-        this.applicationId,
-        userId,
-        count,
-        { allowOverdraft: true },
-      );
+      if (this.context.redisClient) {
+        await consumeSendCredits(
+          this.context.redisClient as unknown as WechatWindowRedis,
+          this.applicationId,
+          userId,
+          count,
+          { allowOverdraft: true },
+        );
+      } else {
+        await redisService.wechatWindow.consumeSendCredits(this.applicationId, userId, count, {
+          allowOverdraft: true,
+        });
+      }
     } catch (err) {
       log('WechatBot appId=%s failed to track outbound sends: %s', this.applicationId, err);
     }
@@ -455,13 +465,12 @@ class WechatGatewayClient implements PlatformClient {
       const cached = this.contextTokens.get(targetId);
       if (cached) return cached;
 
-      if (this.context.redisClient) {
-        const redisKey = this.contextTokenRedisKey(targetId);
-        const token = await this.context.redisClient.get(redisKey);
-        if (token) {
-          this.contextTokens.set(targetId, token);
-          return token;
-        }
+      const token = this.context.redisClient
+        ? await this.context.redisClient.get(this.contextTokenRedisKey(targetId))
+        : await redisService.wechatWindow.getLegacyContextToken(this.applicationId, targetId);
+      if (token) {
+        this.contextTokens.set(targetId, token);
+        return token;
       }
 
       return '';

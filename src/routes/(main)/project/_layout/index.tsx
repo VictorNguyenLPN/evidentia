@@ -1,1 +1,1 @@
-export { default } from '@/features/Projects/Layout';
+export { ProjectLayout as default } from '@/features/Projects/Layout';

@@ -45,4 +45,4 @@ const ArticleSkeleton = memo<ArticleSkeletonProps>(
 
 ArticleSkeleton.displayName = 'ArticleSkeleton';
 
-export default ArticleSkeleton;
+export { ArticleSkeleton };

@@ -3,7 +3,7 @@
 import { createStaticStyles, Flexbox } from '@lobehub/ui';
 import { memo, useState } from 'react';
 
-import UploadCard, { UPLOAD_CARD_SIZE, type UploadData } from './UploadCard';
+import { UPLOAD_CARD_SIZE, UploadCard, type UploadData } from './UploadCard';
 
 const STACK_OFFSET = -(UPLOAD_CARD_SIZE - 8);
 const EXPAND_OFFSET = 4;
@@ -130,4 +130,4 @@ const InlineImageReference = memo<InlineImageReferenceProps>(
 
 InlineImageReference.displayName = 'InlineImageReference';
 
-export default InlineImageReference;
+export { InlineImageReference };

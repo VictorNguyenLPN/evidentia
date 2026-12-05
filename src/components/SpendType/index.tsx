@@ -79,4 +79,4 @@ const SpendType = memo<SpendTypeProps>(({ type, children }) => (
   </Tooltip>
 ));
 
-export default SpendType;
+export { SpendType };

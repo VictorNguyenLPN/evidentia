@@ -4,7 +4,7 @@ import { Link2 } from 'lucide-react';
 import { memo } from 'react';
 
 import { type MemorySource } from '@/database/repositories/userMemory';
-import Link from '@/libs/router/Link';
+import { Link } from '@/libs/router/Link';
 
 const SourceLink = memo<{ source?: MemorySource | null }>(({ source }) => {
   if (!source?.agentId || !source.id) return;
@@ -39,4 +39,4 @@ const SourceLink = memo<{ source?: MemorySource | null }>(({ source }) => {
   );
 });
 
-export default SourceLink;
+export { SourceLink };

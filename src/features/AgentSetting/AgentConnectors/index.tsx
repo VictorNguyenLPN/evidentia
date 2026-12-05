@@ -81,4 +81,4 @@ const AgentConnectors = memo(() => {
 
 AgentConnectors.displayName = 'AgentConnectors';
 
-export default AgentConnectors;
+export { AgentConnectors };

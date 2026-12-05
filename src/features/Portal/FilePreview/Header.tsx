@@ -2,8 +2,8 @@ import { memo } from 'react';
 
 import ShareButton from '@/business/client/features/FileShare/ShareButton';
 
-import PortalHeader from '../components/Header';
-import Title from './Title';
+import { Header as PortalHeader } from '../components/Header';
+import { Title } from './Title';
 import { usePreviewFileItem } from './usePreviewFileItem';
 
 const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
@@ -22,4 +22,4 @@ const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
 
 Header.displayName = 'FilePreviewHeader';
 
-export default Header;
+export { Header };

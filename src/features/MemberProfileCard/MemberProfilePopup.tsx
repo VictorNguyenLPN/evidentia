@@ -3,7 +3,7 @@
 import { Popover } from '@lobehub/ui';
 import { memo, type PropsWithChildren, type ReactNode } from 'react';
 
-import MemberProfileCard from '.';
+import { MemberProfileCard } from '.';
 import { stopCardClick } from './stopCardClick';
 import { useWorkspaceMemberProfile } from './useWorkspaceMemberProfile';
 
@@ -51,4 +51,4 @@ const MemberProfilePopup = memo<MemberProfilePopupProps>(
 
 MemberProfilePopup.displayName = 'MemberProfilePopup';
 
-export default MemberProfilePopup;
+export { MemberProfilePopup };

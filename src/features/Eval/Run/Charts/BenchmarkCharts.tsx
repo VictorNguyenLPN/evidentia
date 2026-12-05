@@ -7,8 +7,8 @@ import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
 
-import ScatterPlot from './ScatterPlot';
-import StatusDonut from './StatusDonut';
+import { ScatterPlot } from './ScatterPlot';
+import { StatusDonut } from './StatusDonut';
 
 const styles = createStaticStyles(({ css }) => ({
   chartCard: css`
@@ -174,4 +174,4 @@ const BenchmarkCharts = memo<BenchmarkChartsProps>(({ results, benchmarkId, runI
   );
 });
 
-export default BenchmarkCharts;
+export { BenchmarkCharts };

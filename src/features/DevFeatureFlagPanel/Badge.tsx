@@ -33,4 +33,4 @@ const FlagOverrideBadge = memo(() => {
 
 FlagOverrideBadge.displayName = 'DevFeatureFlagPanel/Badge';
 
-export default FlagOverrideBadge;
+export { FlagOverrideBadge };

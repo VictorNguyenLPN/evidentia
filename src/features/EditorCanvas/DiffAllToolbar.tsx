@@ -163,4 +163,4 @@ const DiffAllToolbar = memo<DiffAllToolbarProps>(({ documentId, editor }) => {
 
 DiffAllToolbar.displayName = 'DiffAllToolbar';
 
-export default DiffAllToolbar;
+export { DiffAllToolbar };

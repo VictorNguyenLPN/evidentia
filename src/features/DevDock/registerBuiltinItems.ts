@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 
 import { isDesktop } from '@/const/version';
-import FlagOverrideBadge from '@/features/DevFeatureFlagPanel/Badge';
+import { FlagOverrideBadge } from '@/features/DevFeatureFlagPanel/Badge';
 import { localeOptions } from '@/locales/resources';
 import { useGlobalStore } from '@/store/global';
 import { globalGeneralSelectors } from '@/store/global/selectors';
@@ -41,7 +41,8 @@ export const registerBuiltinDevDockItems = () => {
       icon: Bot,
       id: 'agent-mock',
       label: 'Agent Mock',
-      load: () => import('@/features/AgentMockDevtools'),
+      load: () =>
+        import('@/features/AgentMockDevtools').then((m) => ({ default: m.AgentMockPanel })),
       type: 'panel',
     },
     {
@@ -50,7 +51,7 @@ export const registerBuiltinDevDockItems = () => {
       icon: Flag,
       id: 'feature-flags',
       label: 'Feature Flags',
-      load: () => import('@/features/DevFeatureFlagPanel'),
+      load: () => import('@/features/DevFeatureFlagPanel').then((m) => ({ default: m.Panel })),
       type: 'panel',
     },
     {
@@ -58,7 +59,8 @@ export const registerBuiltinDevDockItems = () => {
       icon: LayoutGrid,
       id: 'render-gallery',
       label: 'Render Gallery',
-      load: () => import('@/features/DevPanel/RenderGallery'),
+      load: () =>
+        import('@/features/DevPanel/RenderGallery').then((m) => ({ default: m.RenderGallery })),
       type: 'panel',
     },
     {
@@ -66,7 +68,10 @@ export const registerBuiltinDevDockItems = () => {
       icon: Database,
       id: 'local-database',
       label: 'Local Database',
-      load: () => import('@/features/DevPanel/LocalDatabase'),
+      load: () =>
+        import('@/features/DevPanel/LocalDatabase').then((m) => ({
+          default: m.LocalDatabasePanel,
+        })),
       type: 'panel',
     },
     {
@@ -74,7 +79,7 @@ export const registerBuiltinDevDockItems = () => {
       icon: Layers3,
       id: 'replica',
       label: 'Replica',
-      load: () => import('@/features/DevPanel/Replica'),
+      load: () => import('@/features/DevPanel/Replica').then((m) => ({ default: m.ReplicaPanel })),
       type: 'panel',
     },
     {
@@ -82,7 +87,7 @@ export const registerBuiltinDevDockItems = () => {
       icon: Route,
       id: 'route-path',
       label: 'Route Path',
-      load: () => import('./widgets/RoutePathWidget'),
+      load: () => import('./widgets/RoutePathWidget').then((m) => ({ default: m.RoutePathWidget })),
       slot: 'center',
       type: 'readout',
     },
@@ -91,7 +96,7 @@ export const registerBuiltinDevDockItems = () => {
       icon: Gauge,
       id: 'fps',
       label: 'FPS',
-      load: () => import('./widgets/FpsWidget'),
+      load: () => import('./widgets/FpsWidget').then((m) => ({ default: m.FpsWidget })),
       slot: 'right',
       type: 'readout',
     },
@@ -100,7 +105,7 @@ export const registerBuiltinDevDockItems = () => {
       icon: Activity,
       id: 'cls',
       label: 'CLS',
-      load: () => import('./widgets/ClsWidget'),
+      load: () => import('./widgets/ClsWidget').then((m) => ({ default: m.ClsWidget })),
       slot: 'right',
       type: 'readout',
     },
@@ -109,7 +114,7 @@ export const registerBuiltinDevDockItems = () => {
       icon: MemoryStick,
       id: 'memory',
       label: 'Memory',
-      load: () => import('./widgets/MemoryWidget'),
+      load: () => import('./widgets/MemoryWidget').then((m) => ({ default: m.MemoryWidget })),
       slot: 'right',
       type: 'readout',
     },
@@ -119,7 +124,8 @@ export const registerBuiltinDevDockItems = () => {
           icon: Cpu,
           id: 'cpu-usage',
           label: 'CPU',
-          load: () => import('./widgets/CpuUsageWidget'),
+          load: () =>
+            import('./widgets/CpuUsageWidget').then((m) => ({ default: m.CpuUsageWidget })),
           slot: 'right',
           type: 'readout',
         }
@@ -128,7 +134,8 @@ export const registerBuiltinDevDockItems = () => {
           icon: Cpu,
           id: 'cpu-pressure',
           label: 'CPU',
-          load: () => import('./widgets/CpuPressureWidget'),
+          load: () =>
+            import('./widgets/CpuPressureWidget').then((m) => ({ default: m.CpuPressureWidget })),
           slot: 'right',
           type: 'readout',
         },
@@ -200,14 +207,18 @@ export const registerBuiltinDevDockItems = () => {
         id: 'background-processes',
         label: 'Background Processes',
         type: 'panel',
-        load: () => import('@/features/BackgroundActivity'),
+        load: () =>
+          import('@/features/BackgroundActivity').then((m) => ({
+            default: m.BackgroundActivityPanel,
+          })),
       },
       {
         defaultPinned: true,
         icon: Gpu,
         id: 'gpu-process',
         label: 'GPU proc',
-        load: () => import('./widgets/GpuProcessWidget'),
+        load: () =>
+          import('./widgets/GpuProcessWidget').then((m) => ({ default: m.GpuProcessWidget })),
         slot: 'right',
         type: 'readout',
       },
@@ -215,7 +226,8 @@ export const registerBuiltinDevDockItems = () => {
         icon: Gpu,
         id: 'gpu-status',
         label: 'GPU Status',
-        load: () => import('@/features/DevPanel/GpuStatus'),
+        load: () =>
+          import('@/features/DevPanel/GpuStatus').then((m) => ({ default: m.GpuStatusPanel })),
         type: 'panel',
       },
       {
@@ -223,7 +235,8 @@ export const registerBuiltinDevDockItems = () => {
         icon: AppWindow,
         id: 'tab-routers-count',
         label: 'Live Tab Routers',
-        load: () => import('./widgets/TabRoutersWidget'),
+        load: () =>
+          import('./widgets/TabRoutersWidget').then((m) => ({ default: m.TabRoutersWidget })),
         slot: 'right',
         type: 'readout',
       },
@@ -232,7 +245,8 @@ export const registerBuiltinDevDockItems = () => {
         icon: AppWindow,
         id: 'tab-routers',
         label: 'Tab Routers',
-        load: () => import('@/features/DevPanel/TabRouters'),
+        load: () =>
+          import('@/features/DevPanel/TabRouters').then((m) => ({ default: m.TabRouters })),
         type: 'panel',
       },
       {

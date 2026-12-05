@@ -6,7 +6,7 @@ import { Flexbox, Image, useResponsive } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode } from 'react';
 
-import AudioPlayer from '@/features/AudioPlayer';
+import { AudioPlayer } from '@/features/AudioPlayer';
 import { sx } from '@/styles/sx';
 
 import {
@@ -29,7 +29,7 @@ import { floatingActionHostMarker } from '../markers.stylex';
 import { IMAGE_EVIDENCE, imageRatio, isAnnotatable, isVisual } from './evidence';
 import { EvidenceGallery } from './EvidenceGallery';
 import type { EvidenceStageSize } from './EvidenceImageStage';
-import FloatingCommentAction from './FloatingCommentAction';
+import { FloatingCommentAction } from './FloatingCommentAction';
 import type { EvidenceOverlayMap } from './overlay';
 import { styles } from './style';
 import { TapToReviewImage } from './TapToReviewImage';

@@ -1,1 +1,1 @@
-export { default } from '@/features/Pages/MobilePageLayout';
+export { MobilePagesLayout as default } from '@/features/Pages/MobilePageLayout';

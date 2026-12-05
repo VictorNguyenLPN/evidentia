@@ -6,7 +6,7 @@ import { ArrowDownIcon, ArrowUpIcon, TriangleAlertIcon } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import RingLoadingIcon from '@/components/RingLoading';
+import { RingLoadingIcon } from '@/components/RingLoading';
 import { gitService, isDeviceGitOutdated } from '@/services/git';
 import {
   deviceSelectors,
@@ -20,13 +20,13 @@ import {
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
-import BranchSwitcher from './BranchSwitcher';
+import { BranchSwitcher } from './BranchSwitcher';
 import { describeGitFailure } from './DraftGit/gitErrors';
 import { useDraftBranch } from './DraftGit/useDraftBranch';
 import { WorktreeToggle } from './DraftGit/WorktreeToggle';
 import { gitChipStyles } from './gitChipStyles';
-import StaleGitSnapshot from './StaleGitSnapshot';
-import TopicPullRequestChip from './TopicPullRequestChip';
+import { StaleGitSnapshot } from './StaleGitSnapshot';
+import { TopicPullRequestChip } from './TopicPullRequestChip';
 
 const styles = stylex.create({
   aheadBehindStat: {
@@ -533,4 +533,4 @@ const GitStatus = memo<GitStatusProps>(
 
 GitStatus.displayName = 'GitStatus';
 
-export default GitStatus;
+export { GitStatus };

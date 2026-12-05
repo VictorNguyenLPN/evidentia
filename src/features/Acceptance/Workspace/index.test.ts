@@ -6,8 +6,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { useUserStore } from '@/store/user';
 
-import AcceptanceEmptyDetail from './EmptyDetail';
-import AcceptanceWorkspace, { shouldShowAcceptanceOnboarding } from './index';
+import { AcceptanceEmptyDetail } from './EmptyDetail';
+import { AcceptanceWorkspace, shouldShowAcceptanceOnboarding } from './index';
 
 const { panel, listRead } = vi.hoisted(() => ({
   listRead: vi.fn<(enabled: boolean, options: unknown) => object>(() => ({})),
@@ -17,7 +17,7 @@ const { panel, listRead } = vi.hoisted(() => ({
 vi.mock('../hooks', () => ({ useAcceptanceList: listRead }));
 vi.mock('./useReportPanelExpand', () => ({ useReportPanelExpand: () => panel }));
 vi.mock('./AcceptanceListPanel', () => ({
-  default: () => createElement('div', { 'data-testid': 'private-list' }),
+  AcceptanceListPanel: () => createElement('div', { 'data-testid': 'private-list' }),
 }));
 vi.mock('./AcceptanceProjectActions', () => ({ useAcceptanceProjectActionItems: () => vi.fn() }));
 vi.mock('@/features/RouteMeta', () => ({ RouteMetaBridge: () => null }));

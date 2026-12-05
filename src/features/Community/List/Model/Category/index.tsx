@@ -7,7 +7,7 @@ import { memo, useMemo } from 'react';
 import { withSuspense } from '@/components/withSuspense';
 import { SCROLL_PARENT_ID } from '@/features/Community/constants';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useQuery } from '@/hooks/useQuery';
 import CategoryMenu from '@/routes/(main)/community/components/CategoryMenu';
 import { useDiscoverStore } from '@/store/discover';
@@ -81,4 +81,4 @@ const Category = memo(() => {
   );
 });
 
-export default withSuspense(Category);
+export const CategoryComponent = withSuspense(Category);

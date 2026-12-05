@@ -32,4 +32,4 @@ const MemoryEmpty = memo<EmptyProps & { children?: ReactNode | ReactNode[]; sear
   },
 );
 
-export default MemoryEmpty;
+export { MemoryEmpty };

@@ -4,11 +4,11 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import ContentBlocksScroll from './ContentBlocksScroll';
+import { ContentBlocksScroll } from './ContentBlocksScroll';
 import type { RenderableAssistantContentBlock } from './types';
 
 vi.mock('./ContentBlock', () => ({
-  default: ({ disableMarkdownStreaming, id }: RenderableAssistantContentBlock) => (
+  ContentBlock: ({ disableMarkdownStreaming, id }: RenderableAssistantContentBlock) => (
     <div
       data-block-id={id}
       data-disable-markdown-streaming={String(!!disableMarkdownStreaming)}

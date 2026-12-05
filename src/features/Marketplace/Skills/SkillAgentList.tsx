@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { SkeletonBar } from '@/components/Skeleton';
 
 import type { SkillAgent } from './useSkillAgents';
@@ -122,4 +122,4 @@ const SkillAgentList = memo<SkillAgentListProps>(
 
 SkillAgentList.displayName = 'MarketSkillAgentList';
 
-export default SkillAgentList;
+export { SkillAgentList };

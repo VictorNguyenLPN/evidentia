@@ -4,13 +4,13 @@ import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ChatList } from '@/features/Conversation';
-import MessageItem from '@/features/Conversation/Messages';
+import { MessageItem } from '@/features/Conversation/Messages';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 
 import { GoalChatProvider } from './GoalChat/GoalChatProvider';
-import GoalConversationInput from './GoalChat/GoalConversationInput';
-import Toolbar from './GoalChat/Toolbar';
+import { GoalConversationInput } from './GoalChat/GoalConversationInput';
+import { Toolbar } from './GoalChat/Toolbar';
 
 interface GoalSupervisionProps {
   agentId: string;

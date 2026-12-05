@@ -6,7 +6,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
-import ToolTag from '@/features/ToolTag';
+import { ToolTag } from '@/features/ToolTag';
 
 import type { BatchCreateAgentsParams } from '../../../types';
 

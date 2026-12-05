@@ -68,4 +68,4 @@ const SkeletonList = memo<SkeletonListProps>(({ count = 4 }) => {
   );
 });
 
-export default SkeletonList;
+export { SkeletonList };

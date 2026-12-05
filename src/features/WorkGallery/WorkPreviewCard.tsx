@@ -15,7 +15,7 @@ import { MoreHorizontalIcon } from 'lucide-react';
 import { memo, type MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { formatTaskItemDate } from '@/features/AgentTasks/features/formatTaskItemDate';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
 import { useCanvasCardMenu } from '@/features/CanvasStorage/useCanvasCardMenu';
@@ -24,7 +24,7 @@ import { densityVars } from '@/styles/densityVars';
 import { getWorkVersionTotalTokens } from '@/utils/workCumulativeUsage';
 import { formatWorkVersionCost } from '@/utils/workVersionCost';
 
-import WorkPreview from './WorkPreview';
+import { WorkPreview } from './WorkPreview';
 
 const styles = createStaticStyles(({ css }) => ({
   agentAvatar: css`
@@ -302,4 +302,4 @@ const WorkPreviewCard = memo<WorkPreviewCardProps>(({ item, onOpen, storage }) =
 
 WorkPreviewCard.displayName = 'WorkPreviewCard';
 
-export default WorkPreviewCard;
+export { WorkPreviewCard };

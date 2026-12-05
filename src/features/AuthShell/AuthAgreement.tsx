@@ -170,4 +170,4 @@ const AuthAgreement = memo<AuthAgreementProps>(({ checked, onChange }) => {
   );
 });
 
-export default AuthAgreement;
+export { AuthAgreement };

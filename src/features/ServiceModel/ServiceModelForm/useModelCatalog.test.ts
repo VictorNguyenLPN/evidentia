@@ -31,7 +31,7 @@ vi.mock('@/business/client/hooks/useBusinessModelListGuard', () => ({
   useBusinessModelListGuard: () => guard.current,
 }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock('./ModelLabel', () => ({ default: () => null }));
+vi.mock('./ModelLabel', () => ({ ModelLabel: () => null }));
 
 const values = (kind: 'chat' | 'vision') => {
   const { result } = renderHook(() => useModelOptions(kind));

@@ -5,8 +5,8 @@ import { act, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import ConfigAction from './ConfigAction';
-import GenerationMediaModeSegment from './GenerationMediaModeSegment';
+import { ConfigAction } from './ConfigAction';
+import { GenerationMediaModeSegment } from './GenerationMediaModeSegment';
 
 interface SegmentedCapture {
   classNames?: { item?: string; itemLabel?: string };
@@ -63,11 +63,11 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
 }));
 
 vi.mock('@/features/ChatInput/ActionBar/components/ActionDropdown', () => ({
-  default: ({ children }: { children: ReactNode }) => <>{children}</>,
+  ActionDropdown: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
 
 vi.mock('@/features/ChatInput/ActionBar/components/ActionPopover', () => ({
-  default: ({ children, content }: { children: ReactNode; content?: ReactNode }) => (
+  ActionPopover: ({ children, content }: { children: ReactNode; content?: ReactNode }) => (
     <div>
       {children}
       {content}

@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { ConnectorToolPermission } from '@/database/schemas';
 import type { ConnectorTool } from '@/store/tool/slices/connector';
 
-import ToolPermissionRow from './ToolPermissionRow';
+import { ToolPermissionRow } from './ToolPermissionRow';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   badge: css`
@@ -129,4 +129,4 @@ const ToolPermissionGroup = memo<ToolPermissionGroupProps>(
 
 ToolPermissionGroup.displayName = 'ToolPermissionGroup';
 
-export default ToolPermissionGroup;
+export { ToolPermissionGroup };

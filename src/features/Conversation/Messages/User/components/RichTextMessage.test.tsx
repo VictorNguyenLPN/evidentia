@@ -5,10 +5,18 @@ import { moment } from '@lobehub/editor';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import RichTextMessage from './RichTextMessage';
+import { RichTextMessage } from './RichTextMessage';
 
 vi.mock('@/features/MemberProfileCard/MentionProfileTrigger', () => ({
-  default: ({ children, id, type }: { children: React.ReactNode; id?: string; type?: string }) => (
+  MentionProfileTrigger: ({
+    children,
+    id,
+    type,
+  }: {
+    children: React.ReactNode;
+    id?: string;
+    type?: string;
+  }) => (
     <span data-mention-profile={id} data-mention-type={type}>
       {children}
     </span>

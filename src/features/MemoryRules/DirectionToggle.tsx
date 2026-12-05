@@ -52,4 +52,4 @@ const DirectionToggle = ({ disabled, onChange, value }: DirectionToggleProps) =>
   );
 };
 
-export default DirectionToggle;
+export { DirectionToggle };

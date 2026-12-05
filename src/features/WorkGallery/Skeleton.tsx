@@ -1,7 +1,7 @@
 import { createStaticStyles, cssVar, Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import ArticleSkeleton from '@/components/Skeleton/Article';
+import { ArticleSkeleton } from '@/components/Skeleton/Article';
 import { densityVars } from '@/styles/densityVars';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -61,4 +61,4 @@ const WorkGallerySkeleton = () => (
   </Flexbox>
 );
 
-export default WorkGallerySkeleton;
+export { WorkGallerySkeleton };

@@ -6,11 +6,11 @@ import { PlusIcon, XIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
-import RepoIcon from '@/components/LibIcon';
+import { FileIcon } from '@/components/FileIcon';
+import { LibIcon as RepoIcon } from '@/components/LibIcon';
 import { openAttachKnowledgeModal, type PickerKind } from '@/features/LibraryModal';
-import ItemRow from '@/features/ProfileEditor/ItemRow';
-import ToolListGroup from '@/features/ProfileEditor/ToolListGroup';
+import { ItemRow } from '@/features/ProfileEditor/ItemRow';
+import { ToolListGroup } from '@/features/ProfileEditor/ToolListGroup';
 import { usePermission } from '@/hooks/usePermission';
 import { useClientDataSWR } from '@/libs/swr';
 import { resourceService } from '@/services/resource';
@@ -151,4 +151,4 @@ const KnowledgeEditor = memo(() => {
 
 KnowledgeEditor.displayName = 'KnowledgeEditor';
 
-export default KnowledgeEditor;
+export { KnowledgeEditor };

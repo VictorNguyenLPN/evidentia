@@ -90,4 +90,4 @@ const ItemRow = memo<ItemRowProps>(
 
 ItemRow.displayName = 'ItemRow';
 
-export default ItemRow;
+export { ItemRow };

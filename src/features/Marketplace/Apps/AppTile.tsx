@@ -24,4 +24,4 @@ const AppTile = memo<{ app: MarketplaceApp; size: number }>(({ app, size }) => (
 
 AppTile.displayName = 'MarketplaceAppTile';
 
-export default AppTile;
+export { AppTile };

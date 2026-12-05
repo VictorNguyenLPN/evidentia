@@ -30,11 +30,11 @@ import { AsyncTaskErrorType, AsyncTaskStatus } from '@/types/asyncTask';
 import type { GenerationBatch, VideoGenerationAsset } from '@/types/generation';
 import { downloadFile } from '@/utils/client/downloadFile';
 
-import EditSourceLink from './EditSourceLink';
-import VideoErrorItem from './VideoErrorItem';
-import VideoLoadingItem from './VideoLoadingItem';
-import VideoReferenceFrames from './VideoReferenceFrames';
-import VideoSuccessItem from './VideoSuccessItem';
+import { EditSourceLink } from './EditSourceLink';
+import { VideoErrorItem } from './VideoErrorItem';
+import { VideoLoadingItem } from './VideoLoadingItem';
+import { VideoReferenceFrames } from './VideoReferenceFrames';
+import { VideoSuccessItem } from './VideoSuccessItem';
 import { type VideoVersionNode } from './videoVersion';
 
 const styles = createStaticStyles(({ css, cssVar, cx }) => ({
@@ -126,7 +126,7 @@ export const VideoGenerationBatchItem = memo<VideoGenerationBatchItemProps>(
       } catch (error) {
         console.error('Failed to delete generation:', error);
       }
-    }, [removeGeneration, generation?.id]);
+    }, [generation, removeGeneration]);
 
     const handleCopyPrompt = useCallback(async () => {
       try {
@@ -191,7 +191,7 @@ export const VideoGenerationBatchItem = memo<VideoGenerationBatchItemProps>(
       } catch (error) {
         console.error('Failed to download video:', error);
       }
-    }, [generation?.asset?.url, generation?.createdAt, batch.prompt]);
+    }, [generation, batch.prompt]);
 
     const canShare = useCanShareGeneration(generation?.fileId, batch.creator?.id);
     const handleShare = useCallback(() => {
@@ -218,7 +218,7 @@ export const VideoGenerationBatchItem = memo<VideoGenerationBatchItemProps>(
         console.error('Failed to copy error message:', error);
         toast.error(t('generation.actions.errorCopyFailed'));
       }
-    }, [generation?.task.error, t]);
+    }, [generation, t]);
 
     const displayAspectRatio = useMemo(() => {
       const ratio = batch.config?.aspectRatio;

@@ -6,14 +6,14 @@ import { PackageOpenIcon, TriangleAlertIcon } from 'lucide-react';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
-import CanvasStorageSummary from '@/features/CanvasStorage/Summary';
+import { CanvasStorageSummary } from '@/features/CanvasStorage/Summary';
 import {
   summarizeCanvasStorage,
   useFetchCanvasStorage,
 } from '@/features/CanvasStorage/useCanvasStorage';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
 import { densityVars } from '@/styles/densityVars';
 import { isMobileSurface } from '@/utils/mobileSurface';
@@ -21,10 +21,10 @@ import { formatWorkVersionCost } from '@/utils/workVersionCost';
 
 import type { WorkGalleryKey } from './constants';
 import { useWorkspaceWorksInfinite } from './hooks';
-import WorkGallerySkeleton, { WorkGalleryCardsSkeleton } from './Skeleton';
+import { WorkGalleryCardsSkeleton, WorkGallerySkeleton } from './Skeleton';
 import { useOpenWork } from './useOpenWork';
-import WorkPreviewCard from './WorkPreviewCard';
-import WorksTypeTabs from './WorksTypeTabs';
+import { WorkPreviewCard } from './WorkPreviewCard';
+import { WorksTypeTabs } from './WorksTypeTabs';
 
 const styles = createStaticStyles(({ css }) => ({
   agentFilter: css`
@@ -207,8 +207,8 @@ const WorkGallery = memo<WorkGalleryProps>(({ galleryKey }) => {
     () => (activeAgentId ? items.filter((item) => item.originAgentId === activeAgentId) : items),
     [activeAgentId, items],
   );
+  const [today] = useState(() => new Date());
   const groups = useMemo(() => {
-    const today = new Date();
     const yesterday = new Date(today);
     yesterday.setDate(today.getDate() - 1);
     const dateKey = (date: Date) =>
@@ -242,7 +242,7 @@ const WorkGallery = memo<WorkGalleryProps>(({ galleryKey }) => {
         group.items.reduce((total, item) => total + (item.totalCost || 0), 0),
       ),
     }));
-  }, [filteredItems, i18n.language, t]);
+  }, [filteredItems, i18n.language, t, today]);
 
   const handleOpen = useOpenWork();
 
@@ -403,4 +403,4 @@ const WorkGallery = memo<WorkGalleryProps>(({ galleryKey }) => {
 
 WorkGallery.displayName = 'WorkGallery';
 
-export default WorkGallery;
+export { WorkGallery };

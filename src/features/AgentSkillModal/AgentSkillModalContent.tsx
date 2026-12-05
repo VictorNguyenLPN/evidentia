@@ -5,8 +5,8 @@ import { SkillsIcon } from '@lobehub/ui/icons';
 import { FileWarningIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import Loading from '@/components/Loading/CircleLoading';
-import SkillViewer from '@/features/SkillViewer';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
+import { SkillViewer } from '@/features/SkillViewer';
 
 import { useAgentSkill } from './useAgentSkill';
 
@@ -63,4 +63,4 @@ const AgentSkillModalContent = ({ agentDocumentId, agentId }: AgentSkillModalCon
   );
 };
 
-export default AgentSkillModalContent;
+export { AgentSkillModalContent };

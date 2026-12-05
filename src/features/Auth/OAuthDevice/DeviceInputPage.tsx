@@ -3,8 +3,8 @@
 import { memo } from 'react';
 import { useSearchParams } from 'react-router';
 
-import OAuthGuard from '../OAuthGuard';
-import DeviceCodeInput from './DeviceCodeInput';
+import { OAuthGuard } from '../OAuthGuard';
+import { DeviceCodeInput } from './DeviceCodeInput';
 
 export const getDeviceErrorKey = (error?: string | null): string | undefined => {
   if (!error) return undefined;
@@ -40,4 +40,4 @@ const DeviceInputPage = memo(() => {
 
 DeviceInputPage.displayName = 'DeviceInputPage';
 
-export default DeviceInputPage;
+export { DeviceInputPage };

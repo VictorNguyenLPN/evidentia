@@ -12,4 +12,4 @@ const DataSync = () => {
   return null;
 };
 
-export default DataSync;
+export { DataSync };

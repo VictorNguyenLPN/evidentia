@@ -16,7 +16,7 @@ import { InfoIcon, MessageCircleIcon, RefreshCwIcon } from 'lucide-react';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { usePermission } from '@/hooks/usePermission';
 import { messengerService } from '@/services/messenger';
 import { messengerActions } from '@/store/messenger';
@@ -325,4 +325,4 @@ const LinqDetail = memo<LinqDetailProps>(({ name, onBack }) => {
 
 LinqDetail.displayName = 'MessengerLinqDetail';
 
-export default LinqDetail;
+export { LinqDetail };

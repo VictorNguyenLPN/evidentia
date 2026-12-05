@@ -86,4 +86,4 @@ const PullRequestRow = memo<PullRequestRowProps>(
 
 PullRequestRow.displayName = 'OverviewPullRequestRow';
 
-export default PullRequestRow;
+export { PullRequestRow };

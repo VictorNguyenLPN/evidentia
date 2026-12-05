@@ -60,4 +60,4 @@ const AcceptanceStatusPill = ({ menu, pending, size = 13, status }: AcceptanceSt
   return menu ? <DropdownMenu items={menu}>{pill}</DropdownMenu> : pill;
 };
 
-export default AcceptanceStatusPill;
+export { AcceptanceStatusPill };

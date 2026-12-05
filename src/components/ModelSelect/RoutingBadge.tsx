@@ -31,5 +31,3 @@ export const RoutingBadge = memo<RoutingBadgeProps>(({ id, provider }) => {
     </Tooltip>
   );
 });
-
-export default RoutingBadge;

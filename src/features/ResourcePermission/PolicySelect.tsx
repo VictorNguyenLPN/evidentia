@@ -145,4 +145,4 @@ const PolicySelectInner = <Value extends string>({
 
 const PolicySelect = memo(PolicySelectInner) as typeof PolicySelectInner;
 
-export default PolicySelect;
+export { PolicySelect };

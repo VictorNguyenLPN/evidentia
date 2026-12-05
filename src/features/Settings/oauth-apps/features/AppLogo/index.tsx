@@ -57,4 +57,4 @@ const AppLogo = memo<AppLogoProps>(({ logoUri, name, size }) =>
 
 AppLogo.displayName = 'AppLogo';
 
-export default AppLogo;
+export { AppLogo };

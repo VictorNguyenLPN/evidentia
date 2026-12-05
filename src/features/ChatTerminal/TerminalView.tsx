@@ -57,4 +57,4 @@ const TerminalView = memo<{ sessionId: string }>(({ sessionId }) => {
   );
 });
 
-export default TerminalView;
+export { TerminalView };

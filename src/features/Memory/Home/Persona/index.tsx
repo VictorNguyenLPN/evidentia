@@ -4,8 +4,8 @@ import { memo } from 'react';
 import { openEditorModal } from '@/features/EditorModal';
 import { useUserMemoryStore } from '@/store/userMemory';
 
-import PersonaDetail from './PersonaDetail';
-import PersonaSummary from './PersonaSummary';
+import { PersonaDetail } from './PersonaDetail';
+import { PersonaSummary } from './PersonaSummary';
 
 interface PersonaProps {
   className?: string;
@@ -39,4 +39,4 @@ const Persona = memo<PersonaProps>(({ className }) => {
   );
 });
 
-export default Persona;
+export { Persona };

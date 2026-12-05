@@ -21,7 +21,7 @@ import { useAgentGroupTransferToMemberMenuItem } from '@/business/client/hooks/u
 import { useHasActiveWorkspace } from '@/business/client/hooks/useHasActiveWorkspace';
 import { EditingIndicator, type EditLockClient, useEditLock } from '@/features/EditLock';
 import { EditorCanvas } from '@/features/EditorCanvas';
-import AccessLevelTag from '@/features/ResourcePermission/AccessLevelTag';
+import { AccessLevelTag } from '@/features/ResourcePermission/AccessLevelTag';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
@@ -32,11 +32,11 @@ import { agentGroupSelectors } from '@/store/agentGroup/selectors';
 import { useGroupProfileStore } from '@/store/groupProfile';
 
 import { openGroupAgentSettingsModal } from '../AgentSettings';
-import AutoSaveHint from '../Header/AutoSaveHint';
-import GroupForkTag from './GroupForkTag';
-import GroupHeader from './GroupHeader';
-import GroupStatusTag from './GroupStatusTag';
-import GroupVersionReviewTag from './GroupVersionReviewTag';
+import { AutoSaveHint } from '../Header/AutoSaveHint';
+import { GroupForkTag } from './GroupForkTag';
+import { GroupHeader } from './GroupHeader';
+import { GroupStatusTag } from './GroupStatusTag';
+import { GroupVersionReviewTag } from './GroupVersionReviewTag';
 
 // Stable lock RPC binding for the chatGroup resource.
 const groupLockClient: EditLockClient = {
@@ -274,4 +274,4 @@ const GroupProfile = memo(() => {
   );
 });
 
-export default GroupProfile;
+export { GroupProfile };

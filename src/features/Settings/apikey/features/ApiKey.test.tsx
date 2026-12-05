@@ -6,8 +6,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { type ApiKeyItem, type CreateApiKeyParams } from '@/types/apiKey';
 
 import { WorkspaceApiKeyPolicyContext } from '../WorkspaceApiKeyPolicyContext';
-import ApiKey from './ApiKey';
-import ScopeSelector from './ApiKeyModal/ScopeSelector';
+import { ApiKey } from './ApiKey';
+import { ScopeSelector } from './ApiKeyModal/ScopeSelector';
 
 const hoisted = vi.hoisted(() => ({
   confirmModal: vi.fn((opts: { onOk?: () => void }) => opts.onOk?.()),

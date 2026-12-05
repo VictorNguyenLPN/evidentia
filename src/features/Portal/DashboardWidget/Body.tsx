@@ -4,9 +4,9 @@ import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { WidgetDetailPanel } from '@/features/Dashboard/WidgetDetail';
-import WidgetRunPreview from '@/features/Dashboard/WidgetDetail/RunPreview';
+import { WidgetRunPreview } from '@/features/Dashboard/WidgetDetail/RunPreview';
 import { canCreateDashboardFromPreview } from '@/features/Dashboard/WidgetPreview/previewWidget';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
@@ -176,4 +176,4 @@ const Body = memo(() => {
 
 Body.displayName = 'DashboardWidgetPortalBody';
 
-export default Body;
+export { Body };

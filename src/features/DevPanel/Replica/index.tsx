@@ -3,9 +3,9 @@
 import { devDockPanelStyles } from '@/features/DevDock/panelStyles';
 
 import { inspectorStyles as styles } from '../inspectorStyles';
-import EntryDetails from './EntryDetails';
-import EntryTable from './EntryTable';
-import ResourceList from './ResourceList';
+import { EntryDetails } from './EntryDetails';
+import { EntryTable } from './EntryTable';
+import { ResourceList } from './ResourceList';
 import { useReplicaInspector } from './useReplicaInspector';
 
 const ReplicaPanel = () => {
@@ -57,4 +57,4 @@ const ReplicaPanel = () => {
   );
 };
 
-export default ReplicaPanel;
+export { ReplicaPanel };

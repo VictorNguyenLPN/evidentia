@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PublishedTime from '@/components/PublishedTime';
+import { PublishedTime } from '@/components/PublishedTime';
 import { useSkillCategoryItem } from '@/hooks/useSkillCategory';
 import { densityTokens } from '@/styles/density.stylex';
 import { formatNumber } from '@/utils/format';
@@ -196,4 +196,4 @@ const Info = memo(() => {
   );
 });
 
-export default Info;
+export { Info };

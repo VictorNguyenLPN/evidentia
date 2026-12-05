@@ -20,4 +20,4 @@ const ContextCachingSwitch = memo<ContextCachingSwitchProps>(({ disabled, value,
   );
 });
 
-export default ContextCachingSwitch;
+export { ContextCachingSwitch };

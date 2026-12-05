@@ -46,4 +46,4 @@ const CommentPopover = ({ anchor, children, size }: CommentPopoverProps) => {
   );
 };
 
-export default CommentPopover;
+export { CommentPopover };

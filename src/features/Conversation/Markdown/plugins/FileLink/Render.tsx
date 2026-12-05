@@ -10,7 +10,7 @@ import type { MouseEvent } from 'react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { EntityLinkRender, parseLobeLink } from '@/features/EntityLink';
 import { useElectronStore } from '@/store/electron';
 import { electronSyncSelectors } from '@/store/electron/selectors';
@@ -232,4 +232,4 @@ const Render = memo<MarkdownElementProps<FileLinkProperties>>(({ node }) => {
 
 Render.displayName = 'FileLinkRender';
 
-export default Render;
+export { Render };

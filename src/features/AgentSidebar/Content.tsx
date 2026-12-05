@@ -1,13 +1,13 @@
 import { getAgentProfileTab } from '@/features/AgentProfileTabs/tabOptions';
-import SideBarLayout from '@/features/NavPanel/SideBarLayout';
+import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
 import { isShareVisitorRoute } from '@/features/ShareVisitorTopics/latestVisitorTopic';
-import ShareVisitorSidebarNav from '@/features/ShareVisitorTopics/SidebarNav';
+import { ShareVisitorSidebarNav } from '@/features/ShareVisitorTopics/SidebarNav';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import Body from './Body';
-import Header from './Header';
-import ProfileNav from './ProfileNav';
+import { Body } from './Body';
+import { HeaderInfo as Header } from './Header';
+import { ProfileNav } from './ProfileNav';
 
 const AgentSidebarContent = () => {
   const { pathname } = useActiveLocation();
@@ -23,4 +23,4 @@ const AgentSidebarContent = () => {
   return <SideBarLayout body={<Body />} header={<Header />} />;
 };
 
-export default AgentSidebarContent;
+export { AgentSidebarContent };

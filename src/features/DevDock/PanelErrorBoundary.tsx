@@ -29,4 +29,4 @@ class PanelErrorBoundary extends Component<PropsWithChildren, PanelErrorBoundary
   }
 }
 
-export default PanelErrorBoundary;
+export { PanelErrorBoundary };

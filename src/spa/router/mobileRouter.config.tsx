@@ -7,8 +7,8 @@ import {
   BusinessMobileRoutesWithMainLayout,
   BusinessMobileRoutesWithoutMainLayout,
 } from '@/business/client/BusinessMobileRoutes';
-import AppsSkeleton from '@/components/Skeleton/Apps';
-import CommunityListSkeleton from '@/components/Skeleton/CommunityList';
+import { AppsSkeleton } from '@/components/Skeleton/Apps';
+import { CommunityListSkeleton } from '@/components/Skeleton/CommunityList';
 import { delayed } from '@/components/Skeleton/Delayed';
 import { MarketplaceCatalogSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
@@ -182,7 +182,10 @@ export const sharedMainAreaChildren: RouteObject[] = [
           {
             element: dynamicElement(
               // Mobile keeps the one-column catalog; the desktop route has the two-column Skills page.
-              () => import('@/features/Marketplace/Catalog/SkillCatalog'),
+              () =>
+                import('@/features/Marketplace/Catalog/SkillCatalog').then((m) => ({
+                  default: m.SkillCatalog,
+                })),
               'Mobile > Discover > List > Skill',
             ),
             handle: {

@@ -12,7 +12,7 @@ import {
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import DecisionStrip from '../Review/DecisionStrip';
+import { DecisionStrip } from '../Review/DecisionStrip';
 import { decisionSegments } from './checkDecision';
 import { isException, isGroupFullyAccepted, userReviewState } from './checkState';
 import type { AcceptanceCheck } from './types';
@@ -228,4 +228,4 @@ const CheckGroupHeader = memo<CheckGroupHeaderProps>(
 
 CheckGroupHeader.displayName = 'AcceptanceCheckGroupHeader';
 
-export default CheckGroupHeader;
+export { CheckGroupHeader };

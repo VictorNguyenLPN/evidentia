@@ -33,4 +33,4 @@ const BackOriginTracker = () => {
   return null;
 };
 
-export default BackOriginTracker;
+export { BackOriginTracker };

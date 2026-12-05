@@ -18,4 +18,4 @@ const Title = memo(() => {
   );
 });
 
-export default Title;
+export { Title };

@@ -20,13 +20,13 @@ import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import { memo, type MouseEvent, useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useDensity } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 
-import ItemActions from './ItemActions';
-import LabelTags from './LabelTags';
-import SidebarItemAvatar from './SidebarItemAvatar';
+import { ItemActions } from './ItemActions';
+import { LabelTags } from './LabelTags';
+import { SidebarItemAvatar } from './SidebarItemAvatar';
 
 /** Fixed action-column width (sidebar-eye toggle + "…" menu) so rows stay aligned. */
 export const ACTION_COL_WIDTH = 64;
@@ -289,4 +289,4 @@ const AgentRow = memo<AgentRowProps>(
 
 AgentRow.displayName = 'AgentRow';
 
-export default AgentRow;
+export { AgentRow };

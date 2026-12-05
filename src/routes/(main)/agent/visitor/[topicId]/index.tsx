@@ -1,6 +1,6 @@
 'use client';
 
-import ShareVisitorTopicView from '@/features/ShareVisitorTopics/TopicView';
+import { ShareVisitorTopicView } from '@/features/ShareVisitorTopics/TopicView';
 
 const ShareVisitorTopicPage = () => <ShareVisitorTopicView />;
 

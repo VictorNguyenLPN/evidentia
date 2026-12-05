@@ -120,4 +120,4 @@ const Composer = ({ action, autoFocus, hint, nowAction, onSend, placeholder }: C
   );
 };
 
-export default Composer;
+export { Composer };

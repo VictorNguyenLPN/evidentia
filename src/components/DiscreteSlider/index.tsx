@@ -140,4 +140,4 @@ const DiscreteSlider = memo<DiscreteSliderProps>(
 
 DiscreteSlider.displayName = 'DiscreteSlider';
 
-export default DiscreteSlider;
+export { DiscreteSlider };

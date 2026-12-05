@@ -50,5 +50,3 @@ export const TaskPickerOption = ({
     </Flexbox>
   </button>
 );
-
-export default TaskPickerOption;

@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 
 import { shouldShowMemberAssignee } from '../shared/memberAssigneeMode';
-import AssigneeAgentSelector from './AssigneeAgentSelector';
-import AssigneeAvatar from './AssigneeAvatar';
-import AssigneeMemberSelector from './AssigneeMemberSelector';
-import AssigneeUserAvatar from './AssigneeUserAvatar';
+import { AssigneeAgentSelector } from './AssigneeAgentSelector';
+import { AssigneeAvatar } from './AssigneeAvatar';
+import { AssigneeMemberSelector } from './AssigneeMemberSelector';
+import { AssigneeUserAvatar } from './AssigneeUserAvatar';
 import { UnassignedAssigneeIcon } from './UnassignedAssigneeIcon';
 
 interface TaskAssigneeCellProps {

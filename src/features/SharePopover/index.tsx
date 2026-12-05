@@ -33,7 +33,7 @@ import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ArticleSkeleton } from '@/components/Skeleton';
-import SocialShare from '@/features/SocialShare';
+import { SocialShare } from '@/features/SocialShare';
 import { useAppOrigin } from '@/hooks/useAppOrigin';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { usePermission } from '@/hooks/usePermission';
@@ -346,4 +346,4 @@ const SharePopover = memo<SharePopoverProps>(
 
 export { SharePopoverContent };
 
-export default SharePopover;
+export { SharePopover };

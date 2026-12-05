@@ -1,3 +1,3 @@
 'use client';
 
-export { default } from '@/features/LobeBench/Overview';
+export { LobeBenchDashboard as default } from '@/features/LobeBench/Overview';

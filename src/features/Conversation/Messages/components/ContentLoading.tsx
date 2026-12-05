@@ -3,7 +3,7 @@ import { Flexbox, Spin } from '@lobehub/ui';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BubblesLoading from '@/components/BubblesLoading';
+import { BubblesLoading } from '@/components/BubblesLoading';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/selectors';
 import { type OperationType, type StreamRetryMetadata } from '@/store/chat/slices/operation/types';
@@ -172,4 +172,4 @@ const ContentLoading = memo<ContentLoadingProps>(({ id, startTime: startTimeOver
   );
 });
 
-export default ContentLoading;
+export { ContentLoading };

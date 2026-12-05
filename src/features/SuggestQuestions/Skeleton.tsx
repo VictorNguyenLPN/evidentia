@@ -17,4 +17,4 @@ const Skeleton = memo<SkeletonProps>(({ count = 3 }) => {
   );
 });
 
-export default Skeleton;
+export { Skeleton };

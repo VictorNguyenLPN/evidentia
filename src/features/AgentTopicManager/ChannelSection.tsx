@@ -133,4 +133,4 @@ const ChannelSection = memo<{ channels: ChannelListItem[] }>(({ channels }) => {
 
 ChannelSection.displayName = 'AgentTopicManagerChannelSection';
 
-export default ChannelSection;
+export { ChannelSection };

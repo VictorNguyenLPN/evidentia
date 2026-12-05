@@ -6,9 +6,9 @@ import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import AddGroupMemberModal from '@/features/AddAgentMemberModal';
-import MobileHeaderNav from '@/features/NavHeader/MobileHeaderNav';
-import ToggleLeftPanelButton from '@/features/NavPanel/ToggleLeftPanelButton';
+import { AddGroupMemberModal } from '@/features/AddAgentMemberModal';
+import { MobileHeaderNav } from '@/features/NavHeader/MobileHeaderNav';
+import { ToggleLeftPanelButton } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { usePermission } from '@/hooks/usePermission';
 import { parseAsString, useQueryState } from '@/hooks/useQueryParam';
 import { useAgentGroupStore } from '@/store/agentGroup';
@@ -18,8 +18,8 @@ import { systemStatusSelectors } from '@/store/global/selectors';
 import { densityVars } from '@/styles/densityVars';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
-import AgentBuilderToggle from './AgentBuilderToggle';
-import ChromeTabs from './ChromeTabs';
+import { AgentBuilderToggle } from './AgentBuilderToggle';
+import { ChromeTabs } from './ChromeTabs';
 import { type ChromeTabItem } from './ChromeTabs';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -159,4 +159,4 @@ const Header = memo(() => {
   );
 });
 
-export default Header;
+export { Header };

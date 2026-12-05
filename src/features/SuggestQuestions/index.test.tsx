@@ -4,7 +4,7 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import SuggestQuestions from './index';
+import { SuggestQuestions } from './index';
 
 const permissionMock = vi.hoisted(() => ({
   allowed: true,
@@ -18,13 +18,13 @@ vi.mock('@/hooks/usePermission', () => ({
 }));
 
 vi.mock('./List', () => ({
-  default: ({ disabled }: { disabled?: boolean }) => (
+  List: ({ disabled }: { disabled?: boolean }) => (
     <div data-disabled={String(!!disabled)}>suggest list</div>
   ),
 }));
 
 vi.mock('./Skeleton', () => ({
-  default: () => <div>loading</div>,
+  Skeleton: () => <div>loading</div>,
 }));
 
 describe('SuggestQuestions', () => {

@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { type CredsApi } from './useCredsApi';
-import WorkspaceCredsList from './WorkspaceCredsList';
+import { WorkspaceCredsList } from './WorkspaceCredsList';
 
 vi.mock('@/layout/AuthProvider/MarketAuth', () => ({
   useMarketAuth: () => ({ session: { userInfo: { accountId: 1 } } }),
@@ -42,12 +42,12 @@ const credsApiWith = (rows: UserCredSummary[]) =>
     client: { delete: { mutate: vi.fn() } },
     query: {
       list: {
-        useQuery: () => ({
+        useQuery: vi.fn(() => ({
           data: { data: rows },
           error: null,
           isLoading: false,
           refetch: vi.fn(),
-        }),
+        })),
       },
     },
     setVisibility: vi.fn(),

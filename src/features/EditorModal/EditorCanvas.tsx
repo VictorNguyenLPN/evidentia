@@ -53,4 +53,4 @@ const EditorCanvas: FC<EditorCanvasProps> = ({ defaultValue, editor, editorData 
   );
 };
 
-export default EditorCanvas;
+export { EditorCanvas };

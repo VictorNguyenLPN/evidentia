@@ -38,4 +38,4 @@ const PageSizeSelect = memo<PageSizeSelectProps>(
 
 PageSizeSelect.displayName = 'TablePageSizeSelect';
 
-export default PageSizeSelect;
+export { PageSizeSelect };

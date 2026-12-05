@@ -41,11 +41,12 @@ import { memo, type ReactNode, useCallback, useEffect, useMemo, useState } from 
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import AsyncError from '@/components/AsyncError';
-import CommandLine from '@/components/CommandLine';
+import { AsyncError } from '@/components/AsyncError';
+import { CommandLine } from '@/components/CommandLine';
 import { DOWNLOAD_URL } from '@/const/url';
-import CreateVisibilityField, {
+import {
   type CreateVisibility,
+  CreateVisibilityField,
   useCreateVisibility,
 } from '@/features/CreateVisibilityField';
 import {
@@ -1145,16 +1146,15 @@ export interface OpenConnectAgentModalOptions {
 export const openConnectAgentModal = (options?: OpenConnectAgentModalOptions): ModalInstance => {
   // The done view promotes the result into the modal title ("N agents
   // connected") — content updates it through the instance, which only exists
-  // after createModal returns, hence the holder indirection.
-  const holder: { instance?: ModalInstance } = {};
-  holder.instance = createModal({
+  // after createModal returns, hence the late-bound reference.
+  const modalInstance: ModalInstance = createModal({
     content: (
       <ConnectAgentContent
         groupId={options?.groupId}
         initialDevice={options?.initialDevice}
         showOpenChat={options?.showOpenChat}
         visibility={options?.visibility}
-        onTitleChange={(title) => holder.instance?.update({ title })}
+        onTitleChange={(title) => modalInstance?.update({ title })}
       />
     ),
     footer: null,
@@ -1163,5 +1163,5 @@ export const openConnectAgentModal = (options?: OpenConnectAgentModalOptions): M
     title: i18nT('connectAgent.create.title', { ns: 'chat' }),
     width: 520,
   });
-  return holder.instance;
+  return modalInstance;
 };

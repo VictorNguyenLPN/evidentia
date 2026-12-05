@@ -2,7 +2,7 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
 import { dataSelectors, useConversationStore } from '../../../store';
-import UserMessage from '../../User';
+import { UserMessage } from '../../User';
 
 /**
  * Extra space around a steer bubble so it sits as far from the surrounding
@@ -36,4 +36,4 @@ const SteerMessage = memo<SteerMessageProps>(({ id }) => {
 
 SteerMessage.displayName = 'SteerMessage';
 
-export default SteerMessage;
+export { SteerMessage };

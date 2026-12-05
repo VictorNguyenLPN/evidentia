@@ -2,10 +2,10 @@
 
 import { ActionIcon, createStaticStyles, cssVar, Flexbox } from '@lobehub/ui';
 import { Maximize2, Minimize2, XIcon } from 'lucide-react';
-import { memo, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { createElement, memo, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 
 import { BAR_HEIGHT, BAR_OVERLAP } from './constants';
-import PanelErrorBoundary from './PanelErrorBoundary';
+import { PanelErrorBoundary } from './PanelErrorBoundary';
 import { type DevDockPanelItem, getItemComponent, useDevDockItems } from './registry';
 import { MIN_PANEL_HEIGHT, useDevDockStore } from './store';
 
@@ -138,9 +138,7 @@ const PanelHost = memo(() => {
       </Flexbox>
       <div className={styles.content}>
         <PanelErrorBoundary key={item.id}>
-          <Suspense fallback={null}>
-            <Content />
-          </Suspense>
+          <Suspense fallback={null}>{createElement(Content)}</Suspense>
         </PanelErrorBoundary>
       </div>
     </section>
@@ -149,4 +147,4 @@ const PanelHost = memo(() => {
 
 PanelHost.displayName = 'DevDockPanelHost';
 
-export default PanelHost;
+export { PanelHost };

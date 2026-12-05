@@ -24,4 +24,4 @@ const GoalItemMoreButton = memo<{ items: DropdownItem[] }>(({ items }) => {
 
 GoalItemMoreButton.displayName = 'GoalItemMoreButton';
 
-export default GoalItemMoreButton;
+export { GoalItemMoreButton };

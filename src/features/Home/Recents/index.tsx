@@ -18,11 +18,12 @@ import { memo, Suspense, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useSidebarSectionMenuItems } from '@/features/HomeSidebar/Body/useSidebarSectionMenuItems';
-import SectionTitle, {
+import {
   sectionItemClassName,
+  SectionTitle,
   useSectionTriggerStyle,
 } from '@/features/NavPanel/components/SectionTitle';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { useHomeStore } from '@/store/home';
@@ -31,7 +32,7 @@ import { createRecentQueryKey } from '@/store/home/slices/recent/initialState';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/slices/auth/selectors';
 
-import RecentsList from './List';
+import { RecentsList } from './List';
 
 interface RecentsProps {
   itemKey: string;
@@ -114,4 +115,4 @@ const Recents = memo<RecentsProps>(({ itemKey }) => {
   );
 });
 
-export default Recents;
+export { Recents };

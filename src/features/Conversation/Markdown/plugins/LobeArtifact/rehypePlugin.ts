@@ -71,4 +71,4 @@ function rehypeAntArtifact() {
   };
 }
 
-export default rehypeAntArtifact;
+export { rehypeAntArtifact };

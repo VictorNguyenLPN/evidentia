@@ -13,7 +13,7 @@ import {
   type CheckReviewInput,
   type ProposalDismissInput,
 } from '../Checks/types';
-import AcceptanceStatusPill from '../Header/AcceptanceStatusPill';
+import { AcceptanceStatusPill } from '../Header/AcceptanceStatusPill';
 import { FocusCheckHeading } from './FocusCheckHeading';
 import { FocusedCheckDetails } from './FocusedCheckDetails';
 import { FocusOutline } from './FocusOutline';
@@ -254,4 +254,4 @@ const AcceptanceFocusReview = ({
   );
 };
 
-export default AcceptanceFocusReview;
+export { AcceptanceFocusReview };

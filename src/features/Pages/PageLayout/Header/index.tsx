@@ -5,11 +5,11 @@ import { SearchIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SideBarHeaderLayout from '@/features/NavPanel/SideBarHeaderLayout';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { useGlobalStore } from '@/store/global';
 
-import AddButton from './AddButton';
+import { AddButton } from './AddButton';
 
 const Header = memo(() => {
   const { t } = useTranslation('common');
@@ -38,4 +38,4 @@ const Header = memo(() => {
   );
 });
 
-export default Header;
+export { Header };

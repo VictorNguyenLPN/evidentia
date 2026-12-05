@@ -26,7 +26,7 @@ import { formatSize } from '@/utils/format';
 import { DeviceRunningSummaryValue } from './DeviceActivity/RunningUsers';
 import { LOAD_THRESHOLDS } from './DeviceHealth/format';
 import { useDeviceMetricSeries } from './DeviceHealth/shared';
-import UsageMeter, { UsageMeterGroup, UsageMeterSkeleton } from './DeviceHealth/UsageMeter';
+import { UsageMeter, UsageMeterGroup, UsageMeterSkeleton } from './DeviceHealth/UsageMeter';
 import { latestUsageView } from './DeviceHealth/viewState';
 import { buildDeviceHoverSummary } from './deviceHoverSummary';
 import { getDeviceIcon } from './getDeviceIcon';
@@ -252,4 +252,4 @@ const DeviceHoverPanel = ({ device }: DeviceHoverPanelProps) => {
   );
 };
 
-export default DeviceHoverPanel;
+export { DeviceHoverPanel };

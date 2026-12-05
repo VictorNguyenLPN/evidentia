@@ -8,9 +8,9 @@ import { usePermission } from '@/hooks/usePermission';
 import { useAiInfraStore } from '@/store/aiInfra';
 import { aiModelSelectors } from '@/store/aiInfra/selectors';
 
-import ModelItem from '../ModelItem';
+import { ModelItem } from '../ModelItem';
 import { ProviderSettingsContext } from '../ProviderSettingsContext';
-import SortModelModal from '../SortModelModal';
+import { SortModelModal } from '../SortModelModal';
 
 interface EnabledModelListProps {
   activeTab: string;
@@ -123,4 +123,4 @@ const EnabledModelList = ({ activeTab }: EnabledModelListProps) => {
     </>
   );
 };
-export default EnabledModelList;
+export { EnabledModelList };

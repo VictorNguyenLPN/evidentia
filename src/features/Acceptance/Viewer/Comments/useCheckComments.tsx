@@ -12,7 +12,7 @@ import { useAcceptanceBundle, useEvidenceUrlRefresh } from '../useAcceptanceBund
 import { canCommentOnAcceptanceEvidence } from '../visibility';
 import { useAcceptanceAuthorColor } from './authorColor';
 import { commentAuthorName } from './CommentCard';
-import CommentThread from './CommentThread';
+import { CommentThread } from './CommentThread';
 import { openEvidenceCommentModal } from './EvidenceCommentModal';
 import { useAcceptanceComments } from './hooks';
 import { threadsForCheck } from './threads';

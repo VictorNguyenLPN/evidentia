@@ -16,8 +16,8 @@ import { agentEvalService } from '@/services/agentEval';
 import { uploadService } from '@/services/upload';
 import { type FileUploadState } from '@/types/files/upload';
 
-import MappingStep, { autoInferMapping, type FieldMappingValue } from './MappingStep';
-import UploadStep from './UploadStep';
+import { autoInferMapping, type FieldMappingValue, MappingStep } from './MappingStep';
+import { UploadStep } from './UploadStep';
 
 type MappingTarget =
   'choices' | 'category' | 'expected' | 'ignore' | 'input' | 'metadata' | 'sortOrder';
@@ -277,4 +277,4 @@ const DatasetImportContent: FC<DatasetImportContentProps> = ({
   );
 };
 
-export default DatasetImportContent;
+export { DatasetImportContent };

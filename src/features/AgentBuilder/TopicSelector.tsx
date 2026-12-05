@@ -5,7 +5,7 @@ import { Clock3Icon, PlusIcon } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { useFetchAgentChatTopics } from '@/hooks/useFetchChatTopics';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/slices/topic/selectors';
@@ -79,7 +79,7 @@ const TopicSelector = memo<TopicSelectorProps>(({ agentId, disabled }) => {
           type: 'checkbox',
         };
       }),
-    [topics, switchTopic, activeTopicId],
+    [topics, switchTopic, activeTopicId, disabled],
   );
   const isEmpty = !topics || topics.length === 0;
 
@@ -127,4 +127,4 @@ const TopicSelector = memo<TopicSelectorProps>(({ agentId, disabled }) => {
 
 TopicSelector.displayName = 'TopicSelector';
 
-export default TopicSelector;
+export { TopicSelector };

@@ -3,7 +3,7 @@
 import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 
-import AgentGroupAvatar from '@/features/AgentGroupAvatar';
+import { AgentGroupAvatar } from '@/features/AgentGroupAvatar';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 import { useAgentGroupStore } from '@/store/agentGroup';
 import { agentGroupSelectors } from '@/store/agentGroup/selectors';
@@ -32,4 +32,4 @@ const CurrentAgentGroupAvatar = memo<{ size?: number }>(({ size = 28 }) => {
   );
 });
 
-export default CurrentAgentGroupAvatar;
+export { CurrentAgentGroupAvatar };

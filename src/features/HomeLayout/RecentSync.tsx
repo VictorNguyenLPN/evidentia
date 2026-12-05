@@ -6,4 +6,4 @@ const RecentSync = () => {
   return null;
 };
 
-export default RecentSync;
+export { RecentSync };

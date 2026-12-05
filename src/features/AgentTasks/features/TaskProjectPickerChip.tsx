@@ -2,8 +2,8 @@ import { Block } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ProjectSelector from './ProjectSelector';
-import TaskProjectValue from './TaskProjectValue';
+import { ProjectSelector } from './ProjectSelector';
+import { TaskProjectValue } from './TaskProjectValue';
 
 interface TaskProjectPickerChipProps {
   onChange: (projectId: string | null) => void;
@@ -42,4 +42,4 @@ const TaskProjectPickerChip = memo<TaskProjectPickerChipProps>(({ onChange, valu
 
 TaskProjectPickerChip.displayName = 'TaskProjectPickerChip';
 
-export default TaskProjectPickerChip;
+export { TaskProjectPickerChip };

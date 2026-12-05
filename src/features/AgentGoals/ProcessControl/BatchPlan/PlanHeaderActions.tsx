@@ -68,4 +68,4 @@ const PlanHeaderActions = memo<PlanHeaderActionsProps>(({ graph, model, round })
 
 PlanHeaderActions.displayName = 'GoalPlanHeaderActions';
 
-export default PlanHeaderActions;
+export { PlanHeaderActions };

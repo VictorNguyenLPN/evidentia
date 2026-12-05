@@ -3,9 +3,9 @@
 import { agentDisplayName, type SidebarAgentItem } from '@lobechat/types';
 import { memo } from 'react';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { useAgentAvatarActivity } from '@/features/AgentAvatarActivity/useAgentAvatarActivity';
-import AgentGroupAvatar from '@/features/AgentGroupAvatar';
+import { AgentGroupAvatar } from '@/features/AgentGroupAvatar';
 
 interface SidebarItemAvatarProps {
   item: SidebarAgentItem;
@@ -42,4 +42,4 @@ const SidebarItemAvatar = memo<SidebarItemAvatarProps>(({ item, shape, size }) =
 
 SidebarItemAvatar.displayName = 'SidebarItemAvatar';
 
-export default SidebarItemAvatar;
+export { SidebarItemAvatar };

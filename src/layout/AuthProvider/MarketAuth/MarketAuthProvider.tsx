@@ -13,10 +13,10 @@ import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/slices/settings/selectors/settings';
 
-import ClaimResourcesModal from './ClaimResourcesModal';
+import { ClaimResourcesModal } from './ClaimResourcesModal';
 import { MarketAuthError } from './errors';
 import { marketAuthEvents } from './events';
-import MarketAuthConfirmModal from './MarketAuthConfirmModal';
+import { MarketAuthConfirmModal } from './MarketAuthConfirmModal';
 import { MarketOIDC } from './oidc';
 import type { MarketAuthScene } from './scenes';
 import { createSingleFlight } from './singleFlight';
@@ -30,7 +30,9 @@ import {
 import { useMarketUserProfile } from './useMarketUserProfile';
 import { type ClaimableResources } from './useSocialConnect';
 
-const ProfileSetupModal = lazy(() => import('./ProfileSetupModal'));
+const ProfileSetupModal = lazy(() =>
+  import('./ProfileSetupModal').then((m) => ({ default: m.ProfileSetupModal })),
+);
 
 const MarketAuthContext = createContext<MarketAuthContextType | null>(null);
 

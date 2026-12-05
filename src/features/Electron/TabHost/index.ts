@@ -1,5 +1,5 @@
 export { type HistorySnapshot } from './tabHistoryTracker';
-export { default as TabHost } from './TabHost';
+export { TabHost } from './TabHost';
 export { TabIdContext } from './TabIdContext';
 export {
   getOrCreateTabRouter,

@@ -15,4 +15,4 @@ const UpgradeBadge = memo(({ children, showBadge }: PropsWithChildren<{ showBadg
   );
 });
 
-export default UpgradeBadge;
+export { UpgradeBadge };

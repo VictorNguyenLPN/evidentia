@@ -1,7 +1,6 @@
 ---
 name: agent-tracing
 description: 'Use for agent traces by operation ID (拉线上 tracing): failed tools, arguments/results, available tools, execution location, LLM calls and context.'
-user-invocable: false
 ---
 
 # Agent Tracing CLI Guide
@@ -272,7 +271,7 @@ says which basis is in use. Analysis lives in `analysis/contextMap.ts` and is ex
 | `--step <n>`      | `-s`  | Target a specific step                                                                            | —            |
 | `--messages`      | `-m`  | Messages context (CE input → params → LLM payload)                                                | —            |
 | `--tools`         | `-t`  | Tool calls & results (what agent invoked)                                                         | —            |
-| `--events`        | `-e`  | Raw events (llm_start, llm_result, etc.)                                                          | —            |
+| `--events`        | `-e`  | Raw events (llm\_start, llm\_result, etc.)                                                        | —            |
 | `--context`       | `-c`  | Runtime context & payload (raw)                                                                   | —            |
 | `--system-role`   | `-r`  | Full system role content                                                                          | 0            |
 | `--env`           |       | Environment context                                                                               | 0            |

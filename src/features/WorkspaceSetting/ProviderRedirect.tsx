@@ -29,4 +29,4 @@ const WorkspaceProviderRedirect = () => {
 
 WorkspaceProviderRedirect.displayName = 'WorkspaceProviderRedirect';
 
-export default WorkspaceProviderRedirect;
+export { WorkspaceProviderRedirect };

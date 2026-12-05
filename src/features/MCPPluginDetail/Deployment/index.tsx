@@ -29,16 +29,16 @@ import {
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Descriptions from '@/components/Descriptions';
-import InlineTable from '@/components/InlineTable';
-import Title from '@/features/Community/Title';
+import { Descriptions } from '@/components/Descriptions';
+import { InlineTable } from '@/components/InlineTable';
+import { Title } from '@/features/Community/Title';
 import { markdownToTxt } from '@/utils/markdownToTxt';
 
-import InstallationIcon from '../../../components/MCPDepsIcon';
-import CollapseDesc from '../CollapseDesc';
-import CollapseLayout from '../CollapseLayout';
+import { InstallationIcon } from '../../../components/MCPDepsIcon';
+import { CollapseDesc } from '../CollapseDesc';
+import { CollapseLayout } from '../CollapseLayout';
 import { useDetailContext } from '../DetailProvider';
-import Platform from './Platform';
+import { Platform } from './Platform';
 
 const styles = createStaticStyles(({ css }) => {
   return {
@@ -333,4 +333,4 @@ const Deployment = memo<{ mobile?: boolean }>(({ mobile }) => {
   );
 });
 
-export default Deployment;
+export { Deployment };

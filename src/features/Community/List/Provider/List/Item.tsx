@@ -10,7 +10,7 @@ import urlJoin from 'url-join';
 import { ModelTag, ProviderCombine } from '@/components/LobeIcons';
 import { GITHUB } from '@/const/url';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { type DiscoverProviderItem } from '@/types/discover';
 
 const styles = stylex.create({
@@ -115,4 +115,4 @@ const ProviderItem = memo<DiscoverProviderItem>(
   },
 );
 
-export default ProviderItem;
+export { ProviderItem };

@@ -25,12 +25,10 @@ const { openChangelogModal, openFeedbackModal, resetOnboarding, openExternalLink
   }));
 
 vi.mock('@/components/ChangelogModal', () => ({
-  default: openChangelogModal,
   openChangelogModal,
 }));
 
 vi.mock('@/components/FeedbackModal', () => ({
-  default: openFeedbackModal,
   openFeedbackModal,
 }));
 

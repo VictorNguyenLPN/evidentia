@@ -2,15 +2,15 @@ import { Button, Flexbox, Text } from '@lobehub/ui';
 import { DownloadIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
-import Loading from '@/components/Loading/CircleLoading';
-import FileNotFound from '@/features/FileNotFound';
+import { AsyncError } from '@/components/AsyncError';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
+import { FileNotFound } from '@/features/FileNotFound';
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';
 import { useFileStore } from '@/store/file';
 import { downloadFile } from '@/utils/client/downloadFile';
 import { formatSize } from '@/utils/format';
 
-import FileViewer from './index';
+import { FileViewer } from './index';
 
 /** Reference to the original upload; null means the backing file has been deleted. */
 interface FileDocumentPreviewProps {

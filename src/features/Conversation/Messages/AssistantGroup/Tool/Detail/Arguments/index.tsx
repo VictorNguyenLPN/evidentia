@@ -6,7 +6,7 @@ import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { DescriptionItem } from '@/components/Descriptions';
-import Descriptions from '@/components/Descriptions';
+import { Descriptions } from '@/components/Descriptions';
 import { useYamlArguments } from '@/hooks/useYamlArguments';
 import { shinyTextStyles } from '@/styles';
 
@@ -126,4 +126,4 @@ const Arguments = memo<ArgumentsProps>(
   },
 );
 
-export default Arguments;
+export { Arguments };

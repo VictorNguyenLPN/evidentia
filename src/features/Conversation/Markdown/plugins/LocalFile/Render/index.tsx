@@ -53,4 +53,4 @@ const Render = memo<MarkdownElementProps<LocalFileProps>>(({ node }) => {
   );
 }, isEqual);
 
-export default Render;
+export { Render };

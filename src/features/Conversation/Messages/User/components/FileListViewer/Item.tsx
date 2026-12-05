@@ -3,7 +3,7 @@ import { FileLock2Icon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { useChatStore } from '@/store/chat';
 import { type ChatFileItem } from '@/types/index';
 import { formatSize } from '@/utils/format';
@@ -70,4 +70,4 @@ const FileItem = memo<ChatFileItem & { onClick?: () => void }>(
     );
   },
 );
-export default FileItem;
+export { FileItem };

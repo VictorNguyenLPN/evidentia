@@ -4,7 +4,7 @@ import { memo } from 'react';
 import { useDensity } from '@/styles/density';
 
 import { dataSelectors, useConversationStore } from '../../store';
-import Tool from './Tool';
+import { Tool } from './Tool';
 import { shouldRenderToolCall } from './toolRenderRules';
 
 interface ToolsRendererProps {

@@ -7,10 +7,10 @@ import type { ComponentType, CSSProperties } from 'react';
 import { memo } from 'react';
 import { useMatch } from 'react-router';
 
-import DragUploadZone from '@/components/DragUploadZone';
-import NavHeader from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
-import WideScreenButton from '@/features/WideScreenContainer/WideScreenButton';
+import { DragUploadZone } from '@/components/DragUploadZone';
+import { NavHeader } from '@/features/NavHeader';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
+import { WideScreenButton } from '@/features/WideScreenContainer/WideScreenButton';
 import { useQueryState } from '@/hooks/useQueryParam';
 
 // The drop zone is a sibling of NavHeader inside a column flex container.
@@ -142,4 +142,4 @@ const CreateGenerationPage = memo<CreateGenerationPageProps>(
 
 CreateGenerationPage.displayName = 'CreateGenerationPage';
 
-export default CreateGenerationPage;
+export { CreateGenerationPage };

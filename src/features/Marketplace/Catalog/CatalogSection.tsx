@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { CatalogRowsSkeleton } from '@/components/Skeleton/MarketplaceCatalog';
 import { SkillListVariantProvider } from '@/features/Settings/skill/features/SkillListRow';
 
-import SectionHeading from './SectionHeading';
+import { SectionHeading } from './SectionHeading';
 import { CATALOG_SECTION_SIZE } from './sections';
 import { catalogStyles } from './style';
 
@@ -79,4 +79,4 @@ const CatalogSection = memo<CatalogSectionProps>(
 
 CatalogSection.displayName = 'MarketplaceCatalogSection';
 
-export default CatalogSection;
+export { CatalogSection };

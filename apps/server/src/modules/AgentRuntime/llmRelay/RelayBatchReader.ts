@@ -1,5 +1,6 @@
 import type { LlmRelayBatch, LlmRelayDeadlines } from '@lobechat/agent-gateway-client';
-import type Redis from 'ioredis';
+
+import type { LlmRelayStreamReader } from './storeOps';
 
 /** What the server keeps of an uploaded batch (the uploader is settled by the lease). */
 export type StoredRelayBatch = Pick<LlmRelayBatch, 'chunks' | 'final' | 'seq'>;
@@ -40,8 +41,7 @@ export class RelayBatchReader {
   private readonly pending = new Map<number, StoredRelayBatch>();
 
   constructor(
-    private readonly redis: Redis,
-    private readonly streamKey: string,
+    private readonly reader: LlmRelayStreamReader,
     private readonly deadlines: LlmRelayDeadlines,
     private readonly dispatchedAt: number,
     private readonly now: () => number = Date.now,
@@ -54,7 +54,7 @@ export class RelayBatchReader {
 
   /** Release the dedicated connection. */
   close() {
-    this.redis.disconnect();
+    this.reader.close();
   }
 
   async next(signal?: AbortSignal): Promise<RelayReadResult> {
@@ -105,15 +105,7 @@ export class RelayBatchReader {
   }
 
   private async read(blockMs: number) {
-    const result = (await this.redis.xread(
-      'COUNT',
-      READ_COUNT,
-      'BLOCK',
-      blockMs,
-      'STREAMS',
-      this.streamKey,
-      this.lastStreamId,
-    )) as [string, [string, string[]][]][] | null;
+    const result = await this.reader.read(this.lastStreamId, blockMs, READ_COUNT);
 
     for (const [, entries] of result ?? []) {
       for (const [id, fields] of entries) {

@@ -86,4 +86,4 @@ const OpeningQuestions = memo<OpeningQuestionsProps>(({ questions }) => {
   );
 });
 
-export default OpeningQuestions;
+export { OpeningQuestions };

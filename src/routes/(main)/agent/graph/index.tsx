@@ -3,9 +3,9 @@
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import AgentSettingsPage from '@/features/AgentSettingsPage';
-import GraphSettings from '@/features/AgentSettingsPage/GraphSettings';
-import ResourceConfigAccessGate from '@/features/ResourcePermission/ResourceConfigAccessGate';
+import { AgentSettingsPage } from '@/features/AgentSettingsPage';
+import { GraphSettings } from '@/features/AgentSettingsPage/GraphSettings';
+import { ResourceConfigAccessGate } from '@/features/ResourcePermission/ResourceConfigAccessGate';
 
 const AgentGraphPage = () => {
   const { t } = useTranslation('setting');

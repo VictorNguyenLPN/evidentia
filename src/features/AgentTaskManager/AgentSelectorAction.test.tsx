@@ -5,7 +5,7 @@ import { fireEvent, render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import AgentSelectorAction from './AgentSelectorAction';
+import { AgentSelectorAction } from './AgentSelectorAction';
 
 const mocks = vi.hoisted(() => ({
   agentState: {
@@ -76,11 +76,11 @@ vi.mock('@/features/Conversation', () => ({
 }));
 
 vi.mock('@/features/NavPanel/components/SkeletonList', () => ({
-  default: () => <div data-testid="skeleton" />,
+  SkeletonList: () => <div data-testid="skeleton" />,
 }));
 
 vi.mock('@/features/PageEditor/Copilot/AgentSelector/AgentItem', () => ({
-  default: ({
+  AgentItem: ({
     agentId,
     agentTitle,
     onAgentChange,
@@ -100,7 +100,9 @@ vi.mock('@/hooks/useFetchAgentList', () => ({
 }));
 
 vi.mock('@/components/AgentAvatar', () => ({
-  default: ({ avatar }: { avatar?: string }) => <span data-avatar={avatar} data-testid="avatar" />,
+  AgentAvatar: ({ avatar }: { avatar?: string }) => (
+    <span data-avatar={avatar} data-testid="avatar" />
+  ),
 }));
 
 vi.mock('@/features/HomeSidebar/Body/Agent/ModalProvider', () => ({

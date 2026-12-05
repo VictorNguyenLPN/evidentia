@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { agentSignalService } from '@/services/agentSignal';
 
 import type { AgentSignalReceiptView } from '../hooks/useAgentSignalReceipts';
-import AgentSignalReceiptList from './AgentSignalReceiptList';
+import { AgentSignalReceiptList } from './AgentSignalReceiptList';
 
 const mocks = vi.hoisted(() => ({
   mutate: vi.fn(),

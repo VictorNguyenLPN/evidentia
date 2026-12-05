@@ -8,13 +8,13 @@ import {
   useHomeUsageWidget,
   useHomeUsageWidgetActive,
 } from '@/business/client/features/HomeUsageWidget';
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { BriefCardSkeleton } from '@/features/DailyBrief/BriefCardSkeleton';
-import GroupBlock from '@/features/Home/components/GroupBlock';
+import { GroupBlock } from '@/features/Home/components/GroupBlock';
 import { homeType } from '@/features/Home/components/homeType';
-import RailCard from '@/features/Home/components/RailCard';
+import { RailCard } from '@/features/Home/components/RailCard';
 import { useHomeSpacing } from '@/features/Home/homeDensity';
-import Recommendations, { useRecommendationsVisible } from '@/features/Recommendations';
+import { Recommendations, useRecommendationsVisible } from '@/features/Recommendations';
 // Direct module import, not the feature barrel: home must not pull the whole
 // acceptance workspace into its chunk for one hook.
 import { useCacheScope } from '@/libs/swr/useCacheScope';
@@ -27,21 +27,21 @@ import { useUserStore } from '@/store/user';
 import { authSelectors, userProfileSelectors } from '@/store/user/slices/auth/selectors';
 import { useDensityTokens } from '@/styles/density';
 
-import GoalsRailCard from './GoalsRailCard';
+import { GoalsRailCard } from './GoalsRailCard';
 import { filterHiddenWidgetSections } from './hiddenWidgets';
 import { buildHomeGoalEntries } from './homeGoals';
 import { resolveInboxBlockState } from './inboxBlockState';
-import InboxBriefCard from './InboxBriefCard';
-import MarkAllReadButton from './MarkAllReadButton';
-import NeedsYouRailCard from './NeedsYouRailCard';
+import { InboxBriefCard } from './InboxBriefCard';
+import { MarkAllReadButton } from './MarkAllReadButton';
+import { NeedsYouRailCard } from './NeedsYouRailCard';
 import { resolveShownNewsOffset, shouldShowNewsItemTime } from './newsDayOffset';
-import NewsList from './NewsList';
+import { NewsList } from './NewsList';
 import { type RailContentState, resolveRailContentState } from './railContentState';
 import { ownsRailSections } from './railSectionPlacement';
-import RunningTasksCard from './RunningTasksCard';
+import { RunningTasksCard } from './RunningTasksCard';
 import { filterMyInboxTopics } from './scopeTogglePlacement';
 import { arrangeDayNews, splitBriefs } from './splitBriefs';
-import UnreadTopicList from './UnreadTopicList';
+import { UnreadTopicList } from './UnreadTopicList';
 import { useHomeInboxTopics } from './useHomeInboxTopics';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -204,10 +204,7 @@ const HomeInbox = memo<HomeInboxProps>((props) => {
   const goals = useGoalStore((s) => s.homeGoalsByScope[cacheScope]?.goals);
   // The goal rail reads the goal's own lifecycle state (`goals.status`), so it
   // no longer needs a separate acceptance read to decide each pile.
-  const goalEntries = useMemo(
-    () => (showGoals ? buildHomeGoalEntries(goals) : []),
-    [goals, showGoals],
-  );
+  const goalEntries = showGoals ? buildHomeGoalEntries(goals) : [];
 
   const goalsCollapsed = useGlobalStore(systemStatusSelectors.homeGoalsCollapsed);
   const updateSystemStatus = useGlobalStore((s) => s.updateSystemStatus);
@@ -623,4 +620,4 @@ const HomeInbox = memo<HomeInboxProps>((props) => {
   );
 });
 
-export default HomeInbox;
+export { HomeInbox };

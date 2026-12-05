@@ -232,4 +232,4 @@ const UploadStep = memo<UploadStepProps>(
   },
 );
 
-export default UploadStep;
+export { UploadStep };

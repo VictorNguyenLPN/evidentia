@@ -6,10 +6,10 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 import { memo, type ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FeishuQuickCreate, { type FeishuCreatedApp } from './FeishuQuickCreate';
+import { type FeishuCreatedApp, FeishuQuickCreate } from './FeishuQuickCreate';
 import { getSetupGuide } from './guides';
 import { toRegistrationName } from './links';
-import SetupGuide from './SetupGuide';
+import { SetupGuide } from './SetupGuide';
 
 interface QuickSetupSectionProps {
   /** Name the created app / Slack manifest starts with (the agent's name). */
@@ -139,4 +139,4 @@ const QuickSetupSection = memo<QuickSetupSectionProps>(
 
 QuickSetupSection.displayName = 'ChannelQuickSetupSection';
 
-export default QuickSetupSection;
+export { QuickSetupSection };

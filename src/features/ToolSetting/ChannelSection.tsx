@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { SaveStateHandle } from '@/hooks/useSaveState';
 
-import ChannelItem from './ChannelItem';
+import { ChannelItem } from './ChannelItem';
 import { type ChannelKey, type ChannelRow, useChannelRows } from './useChannelRows';
 
 interface ChannelSectionProps {
@@ -55,4 +55,4 @@ const ChannelSection = memo<ChannelSectionProps>((props) => {
   );
 });
 
-export default ChannelSection;
+export { ChannelSection };

@@ -49,4 +49,4 @@ const FilterBar = memo<FilterBarProps>(
   },
 );
 
-export default FilterBar;
+export { FilterBar };

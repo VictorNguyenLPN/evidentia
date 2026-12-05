@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 const styles = stylex.create({
   link: {
@@ -61,4 +61,4 @@ const ChannelTarget = memo<{ item: InboundWebhookItem }>(({ item }) => {
 
 ChannelTarget.displayName = 'AutomationChannelTarget';
 
-export default ChannelTarget;
+export { ChannelTarget };

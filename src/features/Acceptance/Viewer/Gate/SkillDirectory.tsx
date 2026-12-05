@@ -5,15 +5,15 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useMemo, useState } from 'react';
 
-import AsyncError from '@/components/AsyncError';
-import Loading from '@/components/Loading/CircleLoading';
+import { AsyncError } from '@/components/AsyncError';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 import {
   unreadableVersions,
   usePlanSkill,
   useSkillVersion,
 } from '@/features/AgentGoals/ProcessControl/BatchPlan/skillVersions';
 import { getLanguage } from '@/features/AgentSkillDetail/ContentViewer';
-import FileTree from '@/features/FileTree';
+import { FileTree } from '@/features/FileTree';
 import { skillFileTree } from '@/features/SkillViewer/skillFileTree';
 import { parseSkillMarkdownFrontmatter } from '@/utils/skillMarkdown';
 
@@ -121,4 +121,4 @@ const SkillDirectory = memo<SkillDirectoryProps>(
 
 SkillDirectory.displayName = 'GateSkillDirectory';
 
-export default SkillDirectory;
+export { SkillDirectory };

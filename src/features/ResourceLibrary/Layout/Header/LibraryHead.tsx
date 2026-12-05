@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 
 import BusinessKnowledgeBaseImportAction from '@/business/client/BusinessKnowledgeBaseImportAction';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import LibraryStatusIcon from '@/components/LibIcon/StatusIcon';
+import { LibraryStatusIcon } from '@/components/LibIcon/StatusIcon';
 import { useDragActive } from '@/features/ResourceManager/DndContextWrapper';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -183,4 +183,4 @@ const Head = memo<{ id: string }>(({ id }) => {
 
 Head.displayName = 'Head';
 
-export default Head;
+export { Head };

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { formatSpeed, formatTime } from '@/utils/format';
 
-import DataLoading from './Loading';
+import { DataLoading } from './Loading';
 
 interface FileUploadingProps {
   progress?: number;

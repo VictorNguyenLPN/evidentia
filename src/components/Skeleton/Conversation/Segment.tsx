@@ -4,9 +4,9 @@ import { Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 
-import SkeletonBar from '../Bar';
-import ConversationSkeletonContainer from './Container';
-import ConversationListSkeleton from './List';
+import { SkeletonBar } from '../Bar';
+import { ConversationSkeletonContainer } from './Container';
+import { ConversationListSkeleton } from './List';
 
 const styles = stylex.create({
   composer: {
@@ -54,4 +54,4 @@ const ConversationSegmentSkeleton = () => (
   </Flexbox>
 );
 
-export default ConversationSegmentSkeleton;
+export { ConversationSegmentSkeleton };

@@ -5,7 +5,7 @@ import { Outlet } from 'react-router';
 
 import { NavPanelPortal } from '@/features/NavPanel/NavPanelPortal';
 
-import AgentDocumentSidebarContent from '../RightPanel';
+import { AgentDocumentSidebarContent } from '../RightPanel';
 
 const AgentDocumentLayout = () => (
   <>
@@ -26,4 +26,4 @@ const AgentDocumentLayout = () => (
   </>
 );
 
-export default AgentDocumentLayout;
+export { AgentDocumentLayout };

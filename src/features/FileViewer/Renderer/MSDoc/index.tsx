@@ -3,14 +3,16 @@
 import { Center, Flexbox, Spin } from '@lobehub/ui';
 import { lazy, memo, Suspense } from 'react';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 
 import { useBlobFileLoader } from '../../hooks/useBlobFileLoader';
-import NotSupport from '../../NotSupport';
-import OfficeOnlinePane from '../Document/OfficeOnlinePane';
+import { NotSupport } from '../../NotSupport';
+import { OfficeOnlinePane } from '../Document/OfficeOnlinePane';
 
 // Deferred: pulls in react-pdf and the office renderers.
-const DocumentPreview = lazy(() => import('../Document'));
+const DocumentPreview = lazy(() =>
+  import('../Document').then((m) => ({ default: m.DocumentPreview })),
+);
 
 const OFFICE_MIME_TYPES: Record<string, string> = {
   doc: 'application/msword',
@@ -88,4 +90,4 @@ const MSDocViewer = memo<MSDocViewerProps>(({ fileName, fileType, url }) => {
 
 MSDocViewer.displayName = 'MSDocViewer';
 
-export default MSDocViewer;
+export { MSDocViewer };

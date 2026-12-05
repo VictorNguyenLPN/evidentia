@@ -40,4 +40,4 @@ const TerminalPanelToggle = memo(() => {
   );
 });
 
-export default TerminalPanelToggle;
+export { TerminalPanelToggle };

@@ -5,13 +5,13 @@ import { LockIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import KnowledgeIcon from '@/components/KnowledgeIcon';
+import { KnowledgeIcon } from '@/components/KnowledgeIcon';
 import { buildFilePath, buildLibraryPath } from '@/features/ResourceManager/utils/resourcePath';
 import { useInterfaceDensity } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 import { type KnowledgeItem, KnowledgeType } from '@/types/knowledgeBase';
 
-import Actions from './Action';
+import { Actions } from './Action';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   desc: css`
@@ -127,4 +127,4 @@ const PluginItem = memo<PluginItemProps>(
   },
 );
 
-export default PluginItem;
+export { PluginItem };

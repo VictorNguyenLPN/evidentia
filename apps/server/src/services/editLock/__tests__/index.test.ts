@@ -19,7 +19,9 @@ const makeFakeRedis = () => {
         try {
           const parsed = JSON.parse(raw);
           matches = matches || (parsed.userId === userArg && parsed.ownerId === ownerArg);
-        } catch {}
+        } catch {
+          // Legacy raw string payloads are not valid JSON; keep userId match result
+        }
         if (matches) {
           store.delete(key);
           return 1;

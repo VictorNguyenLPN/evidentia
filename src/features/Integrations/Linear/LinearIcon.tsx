@@ -23,4 +23,4 @@ const LinearIcon = memo<LinearIconProps>(({ size = 24, style }) => (
 
 LinearIcon.displayName = 'LinearIcon';
 
-export default LinearIcon;
+export { LinearIcon };

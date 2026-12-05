@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { DynamicRouteMeta, DynamicRouteMetaProps } from '@/spa/router/routeMeta';
 
-import RouteMetaBridge from './RouteMetaBridge';
+import { RouteMetaBridge } from './RouteMetaBridge';
 import { usePublishDynamicRouteMeta } from './usePublishDynamicRouteMeta';
 
 const mocks = vi.hoisted(() => {

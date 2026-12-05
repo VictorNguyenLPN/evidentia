@@ -52,4 +52,4 @@ const LabelTags = memo<{ labels?: SidebarAgentLabel[] }>(({ labels }) => {
 
 LabelTags.displayName = 'AgentLabelTags';
 
-export default LabelTags;
+export { LabelTags };

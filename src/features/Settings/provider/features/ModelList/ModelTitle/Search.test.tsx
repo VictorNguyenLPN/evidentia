@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import Search from './Search';
+import { Search } from './Search';
 
 describe('ModelList Search', () => {
   beforeEach(() => {

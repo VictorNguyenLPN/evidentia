@@ -22,7 +22,7 @@ import { useGitRemoteBranches } from '@/store/device';
 import { openTrustedExternalUrl } from '@/utils/openTrustedExternalUrl';
 
 import { rowStyles } from '../Overview/OverviewRow';
-import PrHead, { headStyles, PrStatePill, PrTitle } from './Head';
+import { headStyles, PrHead, PrStatePill, PrTitle } from './Head';
 
 interface HeaderProps {
   /** Mutations (close / reopen / change base) wait for the live PR reads. */
@@ -152,4 +152,4 @@ const Header = memo<HeaderProps>(
 
 Header.displayName = 'PullRequestHeader';
 
-export default Header;
+export { Header };

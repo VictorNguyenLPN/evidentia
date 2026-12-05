@@ -3,7 +3,7 @@ import { CheckIcon, MinusIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineTable from '@/components/InlineTable';
+import { InlineTable } from '@/components/InlineTable';
 import { markdownToTxt } from '@/utils/markdownToTxt';
 
 import { useDetailContext } from '../DetailProvider';
@@ -80,4 +80,4 @@ const Prompts = memo<PromptsProps>(({ mode, activeKey = [], setActiveKey }) => {
   );
 });
 
-export default Prompts;
+export { Prompts };

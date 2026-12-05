@@ -54,4 +54,4 @@ const CreateNewModelFooter = memo<CreateNewModelFooterProps>(({ formRef }) => {
   );
 });
 
-export default CreateNewModelFooter;
+export { CreateNewModelFooter };

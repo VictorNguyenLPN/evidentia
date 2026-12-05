@@ -30,4 +30,4 @@ const Header = memo(() => {
   );
 });
 
-export default Header;
+export { Header };

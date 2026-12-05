@@ -10,7 +10,7 @@ interface NextThemeProviderProps {
   forcedTheme?: 'dark' | 'light';
 }
 
-export default function NextThemeProvider({ children, forcedTheme }: NextThemeProviderProps) {
+export function NextThemeProvider({ children, forcedTheme }: NextThemeProviderProps) {
   useEffect(installFormAutocompleteDefaults, []);
 
   return (

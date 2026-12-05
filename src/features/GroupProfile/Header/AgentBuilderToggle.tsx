@@ -24,4 +24,4 @@ const AgentBuilderToggle = memo(() => {
   );
 });
 
-export default AgentBuilderToggle;
+export { AgentBuilderToggle };

@@ -24,4 +24,4 @@ const RunEditFooter: FC<FooterProps> = ({ formId, loading }) => {
   );
 };
 
-export default RunEditFooter;
+export { RunEditFooter };

@@ -5,7 +5,7 @@ import type { FavoriteItem } from '@lobechat/types';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import FavoriteItemIcon from './FavoriteItemIcon';
+import { FavoriteItemIcon } from './FavoriteItemIcon';
 
 const state = vi.hoisted(() => ({
   activeDetail: undefined as { id: string; status: string } | undefined,
@@ -18,10 +18,10 @@ vi.mock('@/store/task/selectors', () => ({
   taskDetailSelectors: { activeTaskDetail: () => state.activeDetail },
 }));
 vi.mock('@/features/AgentTasks/features/TaskStatusIcon', () => ({
-  default: ({ status }: { status: string }) => <span data-testid="status">{status}</span>,
+  TaskStatusIcon: ({ status }: { status: string }) => <span data-testid="status">{status}</span>,
 }));
 vi.mock('@/features/Home/components/RunningGlyph', () => ({
-  default: () => <span data-testid="running" />,
+  RunningGlyph: () => <span data-testid="running" />,
 }));
 vi.mock('@/features/Favorites', () => ({
   FavoriteIcon: ({ type }: { type: string }) => <span data-testid="type">{type}</span>,

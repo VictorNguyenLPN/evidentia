@@ -1,7 +1,8 @@
 ---
 name: skills-audit
 description: 'Audit .agents/skills SKILL.md files. Use for recurring checks of duplicate, overlapping, stale, inconsistent, or broken skills and merge/delete candidates.'
-argument-hint: '[--verbose | --apply]'
+metadata:
+  usage_hint: '[--verbose | --apply]'
 ---
 
 # Skills Audit
@@ -44,7 +45,7 @@ Check whether the description makes the skill's purpose and selection boundary c
 
 Do not require literal phrases such as `Use when` or `Triggers on`, a fixed sentence structure, or a description length proportional to the body. These are writing choices, not runtime routing controls. Treat script wording heuristics as review hints, not proof of a defect.
 
-Verify explicit-only invocation settings against the active harness's supported metadata, such as frontmatter `disable-model-invocation` or `policy.allow_implicit_invocation` in `agents/openai.yaml`. Do not assume different harnesses recognize the same fields. Preserve the intended policy; do not infer runtime behavior from description wording alone.
+For Codex, verify explicit-only invocation through `policy.allow_implicit_invocation` in `agents/openai.yaml`. Keep standard skill identity in frontmatter and optional hints in `metadata`; do not rely on another harness's invocation fields. Preserve existing policies. The vendored `lobe-design` and `lobe-design-cli` skills retain top-level `version` metadata used by upstream tooling; the generic validator flags this extension, so inspect their version consumers before normalizing it.
 
 ### 4 — Stale-skill check
 

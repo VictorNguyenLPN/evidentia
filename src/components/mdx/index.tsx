@@ -5,9 +5,9 @@ import { type FC } from 'react';
 import Markdown, { type Components, type Options } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
-import CodeBlock from './CodeBlock';
-import Image from './Image';
-import Link from './Link';
+import { CodeBlock } from './CodeBlock';
+import { ImageWrapper as Image } from './Image';
+import { A as Link } from './Link';
 
 export const Typography = ({
   children,

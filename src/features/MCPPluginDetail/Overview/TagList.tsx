@@ -44,4 +44,4 @@ const TagList = memo<{ tags: string[] }>(({ tags }) => {
   );
 });
 
-export default TagList;
+export { TagList };

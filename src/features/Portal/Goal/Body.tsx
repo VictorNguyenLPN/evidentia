@@ -11,16 +11,16 @@ import { Maximize2 } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NotFound from '@/components/404';
-import AsyncError from '@/components/AsyncError';
-import GoalHeaderMetrics from '@/features/AgentGoals/GoalHeaderMetrics';
-import Activity from '@/features/AgentGoals/ProcessControl/Activity';
-import Deliverables from '@/features/AgentGoals/ProcessControl/Deliverables';
-import Findings from '@/features/AgentGoals/ProcessControl/Findings';
-import Frontier from '@/features/AgentGoals/ProcessControl/Frontier';
+import { NotFound } from '@/components/404';
+import { AsyncError } from '@/components/AsyncError';
+import { GoalHeaderMetrics } from '@/features/AgentGoals/GoalHeaderMetrics';
+import { Activity } from '@/features/AgentGoals/ProcessControl/Activity';
+import { Deliverables } from '@/features/AgentGoals/ProcessControl/Deliverables';
+import { Findings } from '@/features/AgentGoals/ProcessControl/Findings';
+import { Frontier } from '@/features/AgentGoals/ProcessControl/Frontier';
 import { buildGoalGraphView } from '@/features/AgentGoals/ProcessControl/goalGraphViewModel';
-import GoalResultTabs from '@/features/AgentGoals/ProcessControl/GoalResultTabs';
-import Graph from '@/features/AgentGoals/ProcessControl/Graph';
+import { GoalResultTabs } from '@/features/AgentGoals/ProcessControl/GoalResultTabs';
+import { Graph } from '@/features/AgentGoals/ProcessControl/Graph';
 import {
   isGoalClosed,
   isGoalPlanning,
@@ -192,4 +192,4 @@ const Body = memo(() => {
 
 Body.displayName = 'GoalPortalBody';
 
-export default Body;
+export { Body };

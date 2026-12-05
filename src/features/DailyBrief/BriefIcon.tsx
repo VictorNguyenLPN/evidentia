@@ -43,4 +43,4 @@ const BriefIcon = memo<BriefIconProps>(({ size = 28, type, muted = false }) => {
   );
 });
 
-export default BriefIcon;
+export { BriefIcon };

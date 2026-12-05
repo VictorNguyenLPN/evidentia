@@ -6,7 +6,7 @@ import { useHomeAgentRows } from '@/features/Home/AgentSelect/useHomeAgentRows';
 import { resolvePreservedAgentUrl } from '@/features/HomeSidebar/Body/Agent/List/usePreservedAgentUrl';
 import { SidebarHeaderSelectPopover } from '@/features/NavPanel/SidebarHeaderSelect';
 import type { SwitcherItem } from '@/features/NavPanel/switcher/switcherItems';
-import SwitcherMenu from '@/features/NavPanel/switcher/SwitcherMenu';
+import { SwitcherMenu } from '@/features/NavPanel/switcher/SwitcherMenu';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { useFetchAgentList } from '@/hooks/useFetchAgentList';
@@ -73,4 +73,4 @@ const SwitchPanel = memo<PropsWithChildren>(({ children }) => {
 
 SwitchPanel.displayName = 'SwitchPanel';
 
-export default SwitchPanel;
+export { SwitchPanel };

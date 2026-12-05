@@ -5,7 +5,7 @@ import { Flexbox, Select, type SelectProps, Text } from '@lobehub/ui';
 import { memo, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import { messengerActions, messengerSelectors, useMessengerStore } from '@/store/messenger';
 
 interface AgentSelectProps extends Omit<SelectProps<string>, 'options' | 'value' | 'onChange'> {
@@ -92,4 +92,4 @@ const AgentSelect = memo<AgentSelectProps>(
 
 AgentSelect.displayName = 'MessengerAgentSelect';
 
-export default AgentSelect;
+export { AgentSelect };

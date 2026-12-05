@@ -11,26 +11,26 @@ import type { EditorDataModeProps } from './EditorDataMode';
 
 // Mock DocumentIdMode
 vi.mock('./DocumentIdMode', () => ({
-  default: vi.fn(({ documentId }) => (
+  DocumentIdMode: vi.fn(({ documentId }) => (
     <div data-testid="document-id-mode">DocumentIdMode: {documentId}</div>
   )),
 }));
 
 // Mock EditorDataMode
 vi.mock('./EditorDataMode', () => ({
-  default: vi.fn(({ editorData }) => (
+  EditorDataMode: vi.fn(({ editorData }) => (
     <div data-testid="editor-data-mode">EditorDataMode: {editorData?.content}</div>
   )),
 }));
 
 // Mock InternalEditor
 vi.mock('./InternalEditor', () => ({
-  default: vi.fn(() => <div data-testid="internal-editor">InternalEditor</div>),
+  InternalEditor: vi.fn(() => <div data-testid="internal-editor">InternalEditor</div>),
 }));
 
 // Mock SafeBoundary to pass through children
 vi.mock('@/components/ErrorBoundary', () => ({
-  default: vi.fn(({ children }) => <>{children}</>),
+  SafeBoundary: vi.fn(({ children }) => <>{children}</>),
 }));
 
 describe('EditorCanvas', () => {

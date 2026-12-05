@@ -24,4 +24,4 @@ const CountBadge = memo<{ count: number }>(({ count }) => (
   <span className={cx(styles.badge, homeType.badge)}>{count}</span>
 ));
 
-export default CountBadge;
+export { CountBadge };

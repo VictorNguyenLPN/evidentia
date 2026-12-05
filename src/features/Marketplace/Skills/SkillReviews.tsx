@@ -8,9 +8,9 @@ import { useTranslation } from 'react-i18next';
 import { useDiscoverStore } from '@/store/discover';
 import { skillSelectors } from '@/store/discover/selectors';
 
-import MarketCard from './MarketCard';
+import { MarketCard } from './MarketCard';
 import { useCompactNumber } from './SkillStats';
-import Stars from './Stars';
+import { Stars } from './Stars';
 
 const REVIEW_COUNT = 6;
 
@@ -161,4 +161,4 @@ const SkillReviews = memo<{ identifier: string; ratingAverage?: number; ratingCo
 
 SkillReviews.displayName = 'MarketSkillReviews';
 
-export default SkillReviews;
+export { SkillReviews };

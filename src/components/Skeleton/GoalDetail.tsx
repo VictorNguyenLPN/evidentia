@@ -2,11 +2,11 @@
 
 import { cssVar, Flexbox } from '@lobehub/ui';
 
-import NavHeader from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { NavHeader } from '@/features/NavHeader';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 
 const GoalDetailContentSkeleton = () => (
   <Flexbox aria-busy gap={20} paddingBlock={8}>
@@ -43,4 +43,4 @@ const GoalDetailSkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => (
   </Flexbox>
 );
 
-export default GoalDetailSkeleton;
+export { GoalDetailSkeleton };

@@ -4,17 +4,17 @@ import { createStaticStyles, Flexbox } from '@lobehub/ui';
 import { memo, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
-import NotFound from '@/components/404';
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { NotFound } from '@/components/404';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import {
   AgentChannelDetailBodySkeleton,
   AgentChannelListBodySkeleton,
 } from '@/components/Skeleton/AgentChannel';
-import PlatformDetail from '@/features/AgentChannel/PlatformDetail';
-import ComingSoonDetail from '@/features/AgentChannel/PlatformDetail/ComingSoon';
-import PlatformGrid from '@/features/AgentChannel/PlatformGrid';
+import { PlatformDetail } from '@/features/AgentChannel/PlatformDetail';
+import { ComingSoonDetail } from '@/features/AgentChannel/PlatformDetail/ComingSoon';
+import { PlatformGrid } from '@/features/AgentChannel/PlatformGrid';
 import { useAgentChannels } from '@/features/AgentChannel/useAgentChannels';
-import ResourceConfigAccessGate from '@/features/ResourcePermission/ResourceConfigAccessGate';
+import { ResourceConfigAccessGate } from '@/features/ResourcePermission/ResourceConfigAccessGate';
 import { usePermission } from '@/hooks/usePermission';
 
 import Header from './Header';

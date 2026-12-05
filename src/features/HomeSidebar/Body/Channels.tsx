@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import ChannelList from '@/features/Channels/ChannelList';
+import { ChannelList } from '@/features/Channels/ChannelList';
 
 import { useSidebarSectionMenuItems } from './useSidebarSectionMenuItems';
 
@@ -19,4 +19,4 @@ const Channels = memo<ChannelsProps>(({ itemKey }) => {
 
 Channels.displayName = 'HomeSidebarChannels';
 
-export default Channels;
+export { Channels };

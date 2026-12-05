@@ -48,4 +48,4 @@ const AcceptanceEnterFocus = () => {
   );
 };
 
-export default AcceptanceEnterFocus;
+export { AcceptanceEnterFocus };

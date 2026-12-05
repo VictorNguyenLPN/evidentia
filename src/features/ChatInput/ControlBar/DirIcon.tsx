@@ -27,4 +27,4 @@ const DirIcon = memo<DirIconProps>(({ repoType, size = 16 }) => {
 
 DirIcon.displayName = 'DirIcon';
 
-export default DirIcon;
+export { DirIcon };

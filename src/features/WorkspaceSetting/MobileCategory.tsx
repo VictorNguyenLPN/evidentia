@@ -6,8 +6,8 @@ import { UserCircle } from 'lucide-react';
 import { Fragment, memo } from 'react';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import Cell from '@/components/Cell';
-import Divider from '@/components/Cell/Divider';
+import { Cell } from '@/components/Cell';
+import { Divider } from '@/components/Cell/Divider';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { densityTokens } from '@/styles/density.stylex';
 import { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
@@ -69,4 +69,4 @@ const MobileWorkspaceSettingCategory = memo(() => {
 
 MobileWorkspaceSettingCategory.displayName = 'MobileWorkspaceSettingCategory';
 
-export default MobileWorkspaceSettingCategory;
+export { MobileWorkspaceSettingCategory };

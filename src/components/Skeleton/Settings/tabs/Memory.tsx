@@ -37,4 +37,4 @@ const Body = () => {
 
 const MemorySkeleton: SettingsTabSkeleton = { Body };
 
-export default MemorySkeleton;
+export { MemorySkeleton };

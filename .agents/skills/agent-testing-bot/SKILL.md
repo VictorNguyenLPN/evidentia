@@ -1,49 +1,29 @@
 ---
 name: agent-testing-bot
-description: 'Use for real bot-channel acceptance in Discord, Slack, Telegram, WeChat/Weixin, Lark/Feishu, QQ or iMessage on macOS. Extends acceptance with native chat apps.'
+description: 'Use for real bot-channel acceptance in Discord, Slack, Telegram, WeChat/Weixin, Lark/Feishu, QQ on macOS. Extends acceptance with native chat apps.'
 ---
 
-# Agent Testing — Bot Channels (LobeHub project skill)
+# Evidentia Bot-Channel Verification
 
-This skill **extends** the generic `acceptance` skill (installed alongside at
-`../acceptance/`) to the bot-channel surfaces. It does NOT replace the core
-process: the same three phases apply —
+Use this only for a retained bot adapter or channel behavior explicitly targeted by the task. Read `../acceptance/SKILL.md` and `.agents/acceptance/PROJECT.md` for local targets, evidence and teardown. The Evidentia preset excludes some webhook routes; confirm the requested channel is enabled before running it. Do not enable all excluded channels for a smoke test.
 
-```text
-PLAN (Steps 0–2) → EXECUTE (Steps 3–6) → FINISH (Step 7)
-```
+Verify on a designated test account/channel with the intended Evidentia backend. Sending a real external message needs explicit authorization. Use a configured connector or supported API when available; the native guides below are optional macOS recipes, not Linux prerequisites. Missing channel tools or credentials leave that check blocked.
 
-— and the same report + publish pipeline (`result.json` → `report-init.sh` →
-`lh acceptance run ingest … --source agent-testing`). Read the acceptance skill's
-`SKILL.md` for target grounding, the living logs, the Phase-1 approval gate, the
-report format, and teardown. This file only adds the bot-channel surface.
-
-For LobeHub environment/auth/probe specifics (dev server, seeded account, ports),
-the adapter is `.agents/acceptance/PROJECT.md`.
-
-## When this surface applies
-
-| Change scope                                   | Surface                           | Why                                              |
-| ---------------------------------------------- | --------------------------------- | ------------------------------------------------ |
-| **Bot channels** (Discord / WeChat / Lark / …) | Native app via osascript / bridge | Only way to exercise the real channel end-to-end |
-
-Route here only when the behavior under test is a bot channel. For CLI / Web /
-Electron changes, use the generic skill's surfaces.
+Record the sent input, observed reply and required rendered evidence in a local acceptance report. Upstream `lh acceptance` publication, an Electron install and a separate plan-approval gate are not required.
 
 ## Platforms
 
 Each platform folder has an `index.md` (activation, navigation, send-message,
 verification snippets) and a `test-<platform>-bot.sh` driver.
 
-| Platform      | Guide                                    | Quick switcher        |
-| ------------- | ---------------------------------------- | --------------------- |
-| Discord       | [discord/index.md](./discord/index.md)   | `Cmd+K`               |
-| Slack         | [slack/index.md](./slack/index.md)       | `Cmd+K`               |
-| Telegram      | [telegram/index.md](./telegram/index.md) | `Cmd+F`               |
-| WeChat / 微信 | [wechat/index.md](./wechat/index.md)     | `Cmd+F`               |
-| Lark / 飞书   | [lark/index.md](./lark/index.md)         | `Cmd+K`               |
-| QQ            | [qq/index.md](./qq/index.md)             | `Cmd+F`               |
-| iMessage      | [imessage/index.md](./imessage/index.md) | bridge (no osascript) |
+| Platform      | Guide                                    | Quick switcher |
+| ------------- | ---------------------------------------- | -------------- |
+| Discord       | [discord/index.md](./discord/index.md)   | `Cmd+K`        |
+| Slack         | [slack/index.md](./slack/index.md)       | `Cmd+K`        |
+| Telegram      | [telegram/index.md](./telegram/index.md) | `Cmd+F`        |
+| WeChat / 微信 | [wechat/index.md](./wechat/index.md)     | `Cmd+F`        |
+| Lark / 飞书   | [lark/index.md](./lark/index.md)         | `Cmd+K`        |
+| QQ            | [qq/index.md](./qq/index.md)             | `Cmd+F`        |
 
 ## Shared driver contract
 
@@ -53,11 +33,7 @@ Every osascript platform script shares one interface:
 ./$PLATFORM/test-$PLATFORM-bot.sh $CHANNEL_OR_CONTACT $MESSAGE [$WAIT_SECONDS] [$SCREENSHOT_PATH]
 ```
 
-The script activates the app, navigates to the channel/contact, sends the
-message, waits, and screenshots the result window (via the project adapter's
-`../../acceptance/scripts/capture-app-window.sh`, which runs the installed
-acceptance skill's screen-recording preflight). iMessage is the exception: it
-uses a BlueBubbles bridge, not osascript — see [imessage/index.md](./imessage/index.md).
+The script activates the app, navigates to the channel/contact, sends the authorized test message, waits, and captures the result window through the inherited capture helper. Inspect the script and its target before use. The former iMessage Electron bridge guide is archived on `legacy` because its runtime was removed.
 
 ## osascript prerequisites
 

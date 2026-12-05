@@ -56,4 +56,4 @@ const AdminOnly = memo<{ children: ReactNode }>(({ children }) => {
 
 AdminOnly.displayName = 'WorkspaceAdminOnly';
 
-export default AdminOnly;
+export { AdminOnly };

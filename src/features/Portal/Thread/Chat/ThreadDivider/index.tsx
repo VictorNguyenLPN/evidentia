@@ -36,4 +36,4 @@ const ThreadDivider = memo<ThreadDividerProps>(({ threadType }) => {
   );
 });
 
-export default ThreadDivider;
+export { ThreadDivider };

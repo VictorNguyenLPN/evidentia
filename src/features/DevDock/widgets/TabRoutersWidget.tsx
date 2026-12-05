@@ -7,7 +7,7 @@ import { getTabRouterIds } from '@/features/Electron/TabHost/tabRouterManager';
 import { useElectronStore } from '@/store/electron';
 
 import { useDevDockStore } from '../store';
-import BarButton from './BarButton';
+import { BarButton } from './BarButton';
 
 const TabRoutersWidget = memo(() => {
   const tabCount = useElectronStore((s) => s.tabs.length);
@@ -31,4 +31,4 @@ const TabRoutersWidget = memo(() => {
 
 TabRoutersWidget.displayName = 'DevDockTabRoutersWidget';
 
-export default TabRoutersWidget;
+export { TabRoutersWidget };

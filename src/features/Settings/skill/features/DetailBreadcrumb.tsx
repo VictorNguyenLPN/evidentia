@@ -71,4 +71,4 @@ const DetailBreadcrumb = memo<DetailBreadcrumbProps>(
 
 DetailBreadcrumb.displayName = 'DetailBreadcrumb';
 
-export default DetailBreadcrumb;
+export { DetailBreadcrumb };

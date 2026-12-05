@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import Casdoor from '../providers/casdoor';
-import CloudflareZeroTrust from '../providers/cloudflareZeroTrust';
-import GenericOIDC from '../providers/genericOidc';
-import Logto from '../providers/logto';
-import Okta from '../providers/okta';
+import { provider as Casdoor } from '../providers/casdoor';
+import { provider as CloudflareZeroTrust } from '../providers/cloudflareZeroTrust';
+import { provider as GenericOIDC } from '../providers/genericOidc';
+import { provider as Logto } from '../providers/logto';
+import { provider as Okta } from '../providers/okta';
 
 vi.mock('@/envs/auth', () => ({ authEnv: {} }));
 

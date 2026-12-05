@@ -5,9 +5,9 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
-import AgentLabelsSettings from '@/features/WorkspaceSetting/Labels';
+import { WorkspaceLabelsContent as AgentLabelsSettings } from '@/features/WorkspaceSetting/Labels';
 
-import TaskLabelsSettings from '.';
+import { TaskLabelsSettings } from '.';
 
 type LabelKind = 'agent' | 'task';
 
@@ -42,4 +42,4 @@ const LabelsSettingsTabs = memo(() => {
 
 LabelsSettingsTabs.displayName = 'LabelsSettingsTabs';
 
-export default LabelsSettingsTabs;
+export { LabelsSettingsTabs };

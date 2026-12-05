@@ -18,12 +18,12 @@ import {
 import { memo, type ReactNode, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InstantSwitch from '@/components/InstantSwitch';
+import { InstantSwitch } from '@/components/InstantSwitch';
 import { DOWNLOAD_URL } from '@/const/url';
 import { useChatInputResourceAccess } from '@/features/ChatInput/hooks/useChatInputResourceAccess';
 import { useLocalSandboxCapability } from '@/features/ChatInput/hooks/useLocalSandboxCapability';
 import { useSelectExecutionTarget } from '@/features/ChatInput/hooks/useSelectExecutionTarget';
-import DeviceLoadMeter, { useDeviceLoad } from '@/features/DeviceManager/DeviceLoadMeter';
+import { DeviceLoadMeter, useDeviceLoad } from '@/features/DeviceManager/DeviceLoadMeter';
 import {
   devicePoolForAgent,
   ExecutionTargetIcon,
@@ -51,13 +51,13 @@ import { useIsGatewayModeEnabled } from '@/utils/gatewayMode';
 import { useTopicId } from '../hooks/useTopicId';
 import { formatLockedControlTooltip } from '../utils/lockedControlTooltip';
 import { autoDispatchPool, summarizeAutoTarget } from './autoTargetSummary';
-import CloudSandboxOptions from './CloudSandboxOptions';
-import DeviceGroupSubmenu from './DeviceGroupSubmenu';
-import DeviceOptionRow from './DeviceOptionRow';
+import { CloudSandboxOptions } from './CloudSandboxOptions';
+import { DeviceGroupSubmenu } from './DeviceGroupSubmenu';
+import { DeviceOptionRow } from './DeviceOptionRow';
 import { getDevicePoolStatus } from './devicePoolStatus';
-import GroupSubmenu from './GroupSubmenu';
+import { GroupSubmenu } from './GroupSubmenu';
 import { LOCAL_SANDBOX_ENTRY_ENABLED } from './localSandboxEntry';
-import OptionRow from './OptionRow';
+import { OptionRow } from './OptionRow';
 import { reconnectDevice } from './reconnectDevice';
 import { isThisComputerDevice, splitThisComputerDevices } from './thisComputerDevices';
 import { useSandboxNetworkToggle } from './useSandboxNetworkToggle';
@@ -388,9 +388,9 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId }) => {
   });
   // An option picked while the conversation runs elsewhere moves it to the
   // cloud sandbox first; the menu stays open for the other option.
-  const ensureSandbox = useCallback(async () => {
+  const ensureSandbox = async () => {
     if (executionTarget !== 'sandbox') await selectTarget('sandbox');
-  }, [executionTarget, selectTarget]);
+  };
 
   // Setting up the backend raises an elevation prompt and creates a dedicated
   // OS account, so it only ever happens on this explicit click. The popover
@@ -923,4 +923,4 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId }) => {
 
 HeteroDeviceSwitcher.displayName = 'HeteroDeviceSwitcher';
 
-export default HeteroDeviceSwitcher;
+export { HeteroDeviceSwitcher };

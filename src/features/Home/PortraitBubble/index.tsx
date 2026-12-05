@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useHomeDailyBrief } from '@/hooks/useHomeDailyBrief';
 import { densityVars } from '@/styles/densityVars';
 
-import GreetingLine from '../GreetingLine';
+import { GreetingLine } from '../GreetingLine';
 import { parseGreetingLine } from '../welcomeText';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -68,4 +68,4 @@ const PortraitBubble = memo<PortraitBubbleProps>(({ promo }) => {
   );
 });
 
-export default PortraitBubble;
+export { PortraitBubble };

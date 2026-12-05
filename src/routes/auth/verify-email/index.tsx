@@ -1,1 +1,1 @@
-export { default } from '@/features/Auth/VerifyEmail';
+export { VerifyEmailPage as default } from '@/features/Auth/VerifyEmail';

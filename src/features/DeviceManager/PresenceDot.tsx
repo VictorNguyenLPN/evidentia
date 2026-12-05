@@ -31,4 +31,4 @@ const PresenceDot = ({ live, title }: PresenceDotProps) => (
   />
 );
 
-export default PresenceDot;
+export { PresenceDot };

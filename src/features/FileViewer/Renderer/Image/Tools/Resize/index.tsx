@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useImageStage } from '../../context';
 import type { NormalizedRect, Point, Size } from '../../geometry';
-import BarButton from '../BarButton';
+import { BarButton } from '../BarButton';
 import { renderImageToBlob } from '../exportImage';
 import { toolStyles } from '../style';
 import { useSaveDerivedImage } from '../useSaveDerivedImage';
@@ -295,4 +295,4 @@ const ResizeMode = ({ onExit }: ResizeModeProps) => {
   );
 };
 
-export default ResizeMode;
+export { ResizeMode };

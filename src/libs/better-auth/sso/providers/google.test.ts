@@ -9,7 +9,7 @@ vi.mock('@/envs/auth', () => ({
 
 describe('Google SSO provider', () => {
   it('should prompt account selection during OAuth sign in', async () => {
-    const { default: provider } = await import('./google');
+    const { provider } = await import('./google');
 
     const env = provider.checkEnvs();
 

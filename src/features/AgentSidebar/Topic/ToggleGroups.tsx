@@ -29,4 +29,4 @@ const ToggleGroups = memo(() => {
   );
 });
 
-export default ToggleGroups;
+export { ToggleGroups };

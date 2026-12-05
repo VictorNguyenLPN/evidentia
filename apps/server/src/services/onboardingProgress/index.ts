@@ -5,15 +5,12 @@ import type {
 } from '@lobechat/types';
 
 import { getServerDB } from '@/database/server';
-import { getRedisConfig } from '@/envs/redis';
-import { isRedisEnabled } from '@/server/modules/Redis';
+import { redisService } from '@/server/services/redis';
 import {
   createTaskRecommendationService,
   TaskRecommendationNotFoundError,
 } from '@/server/services/taskRecommendation/service';
 import { createUnderstandingService } from '@/server/services/understanding/service';
-
-const PROGRESS_CHANNEL_PREFIX = 'onboarding-generation-progress';
 
 interface ProgressEnvelope {
   eventId: string;
@@ -110,30 +107,10 @@ export const onboardingProgressEventId = (
     taskRecommendations?.updatedAt ?? '',
   ].join('|');
 
-const progressChannel = (prefix: string, topicId: string) =>
-  `${prefix}:${PROGRESS_CHANNEL_PREFIX}:${topicId}`;
-
 const isProgressEnvelope = (value: unknown): value is ProgressEnvelope => {
   if (!value || typeof value !== 'object') return false;
   const envelope = value as Record<string, unknown>;
   return typeof envelope.eventId === 'string' && Boolean(envelope.progress);
-};
-
-const createRedisClient = async () => {
-  const config = getRedisConfig();
-  if (!isRedisEnabled(config)) return;
-
-  const Redis = (await import('ioredis')).default;
-  return new Redis(config.url, {
-    commandTimeout: 10_000,
-    connectTimeout: 10_000,
-    db: config.database,
-    lazyConnect: true,
-    maxRetriesPerRequest: 2,
-    password: config.password,
-    tls: config.tls ? {} : undefined,
-    username: config.username,
-  });
 };
 
 /**
@@ -143,15 +120,9 @@ const createRedisClient = async () => {
  * disabled or a Pub/Sub message is missed.
  */
 export const publishOnboardingGenerationProgress = async (userId: string, topicId: string) => {
-  const config = getRedisConfig();
-  if (!isRedisEnabled(config)) return;
+  if (!redisService.onboardingProgress.isAvailable()) return;
 
-  let redis: Awaited<ReturnType<typeof createRedisClient>>;
   try {
-    redis = await createRedisClient();
-    if (!redis) return;
-    await redis.connect();
-
     const db = await getServerDB();
     const [understandingService, taskRecommendationService] = await Promise.all([
       createUnderstandingService({ db, userId }),
@@ -167,17 +138,12 @@ export const publishOnboardingGenerationProgress = async (userId: string, topicI
     const progress = projectOnboardingGenerationProgress(understanding, taskRecommendations);
     const eventId = onboardingProgressEventId(understanding, taskRecommendations);
 
-    await redis.publish(
-      progressChannel(config.prefix, topicId),
-      JSON.stringify({ eventId, progress }),
-    );
+    await redisService.onboardingProgress.publish(topicId, JSON.stringify({ eventId, progress }));
   } catch (error) {
     // NOTICE:
     // Progress notifications are an acceleration path and must never fail the durable workflow.
     // The client polls persisted state after missed Redis events or unavailable Redis.
     console.error('[onboardingProgress] Failed to publish workflow progress', error);
-  } finally {
-    if (redis) await redis.quit().catch(() => undefined);
   }
 };
 
@@ -190,17 +156,10 @@ export const publishOnboardingGenerationProgress = async (userId: string, topicI
 export const subscribeToOnboardingGenerationProgress = async (
   topicId: string,
 ): Promise<ProgressSubscription | undefined> => {
-  const config = getRedisConfig();
-  if (!isRedisEnabled(config)) return;
-
-  const redis = await createRedisClient();
-  if (!redis) return;
-  const channel = progressChannel(config.prefix, topicId);
   const queued: ProgressEnvelope[] = [];
   let resolveNext: ((value: ProgressEnvelope | undefined) => void) | undefined;
 
-  const onMessage = (receivedChannel: string, message: string) => {
-    if (receivedChannel !== channel) return;
+  const channelSub = await redisService.onboardingProgress.subscribe(topicId, (message) => {
     try {
       const parsed: unknown = JSON.parse(message);
       if (!isProgressEnvelope(parsed)) return;
@@ -214,17 +173,8 @@ export const subscribeToOnboardingGenerationProgress = async (
     } catch {
       // Redis channels are an internal boundary; ignore malformed best-effort notifications.
     }
-  };
-
-  try {
-    await redis.connect();
-    redis.on('message', onMessage);
-    await redis.subscribe(channel);
-  } catch (error) {
-    await redis.quit().catch(() => undefined);
-    console.error('[onboardingProgress] Failed to subscribe to workflow progress', error);
-    return;
-  }
+  });
+  if (!channelSub) return undefined;
 
   return {
     next: (signal) => {
@@ -248,9 +198,7 @@ export const subscribeToOnboardingGenerationProgress = async (
     unsubscribe: async () => {
       resolveNext?.(undefined);
       resolveNext = undefined;
-      redis.removeListener('message', onMessage);
-      await redis.unsubscribe(channel).catch(() => undefined);
-      await redis.quit().catch(() => undefined);
+      await channelSub.unsubscribe();
     },
   };
 };

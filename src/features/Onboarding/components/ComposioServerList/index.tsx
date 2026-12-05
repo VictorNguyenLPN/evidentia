@@ -8,7 +8,7 @@ import { COMPOSIO_APP_TYPES } from '@/const/index';
 import { useToolStore } from '@/store/tool';
 import { composioStoreSelectors } from '@/store/tool/slices/composioStore';
 
-import ComposioServerItem from './components/ComposioServerItem';
+import { ComposioServerItem } from './components/ComposioServerItem';
 
 const ComposioServerList = memo(() => {
   const allComposioServers = useToolStore(composioStoreSelectors.getServers, isEqual);
@@ -40,4 +40,4 @@ const ComposioServerList = memo(() => {
 
 ComposioServerList.displayName = 'ComposioServerList';
 
-export default ComposioServerList;
+export { ComposioServerList };

@@ -13,7 +13,7 @@ import { describe, expect, it, vi } from 'vitest';
 import spend from '@/locales/default/spend';
 
 import zhSpend from '../../../../../../locales/zh-CN/spend.json';
-import UsageTable from './UsageTable';
+import { UsageTable } from './UsageTable';
 
 vi.unmock('react-i18next');
 
@@ -43,7 +43,7 @@ vi.mock('@/store/stats', () => ({
 
 // Keep pagination lightweight while exercising the actual type column renderer.
 vi.mock('@/components/InlineTable', () => ({
-  default: ({
+  InlineTable: ({
     columns,
     dataSource,
   }: {
@@ -64,7 +64,7 @@ vi.mock('@/components/InlineTable', () => ({
 // Stands in for the real footer, whose `onChange` likewise reports the page and
 // the page size together on every interaction.
 vi.mock('@/components/TablePagination', () => ({
-  default: ({
+  TablePagination: ({
     current,
     onChange,
     pageSize,

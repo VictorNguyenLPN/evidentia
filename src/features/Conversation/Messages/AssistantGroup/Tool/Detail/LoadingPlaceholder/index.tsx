@@ -1,9 +1,9 @@
 import { getBuiltinPlaceholder } from '@lobechat/builtin-tools/placeholders';
 import { getBuiltinStreaming } from '@lobechat/builtin-tools/streamings';
 import { safeParseJSON } from '@lobechat/utils';
-import { memo } from 'react';
+import { createElement, memo } from 'react';
 
-import Arguments from '../Arguments';
+import { Arguments } from '../Arguments';
 
 interface LoadingPlaceholderProps {
   apiName: string;
@@ -20,15 +20,13 @@ const LoadingPlaceholder = memo<LoadingPlaceholderProps>(
       getBuiltinPlaceholder(identifier, apiName) || getBuiltinStreaming(identifier, apiName);
 
     if (Render) {
-      return (
-        <Render
-          apiName={apiName}
-          args={safeParseJSON(requestArgs) || {}}
-          identifier={identifier}
-          messageId={messageId}
-          toolCallId={toolCallId}
-        />
-      );
+      return createElement(Render, {
+        apiName,
+        args: safeParseJSON(requestArgs) || {},
+        identifier,
+        messageId,
+        toolCallId,
+      });
     }
 
     return (
@@ -42,4 +40,4 @@ const LoadingPlaceholder = memo<LoadingPlaceholderProps>(
   },
 );
 
-export default LoadingPlaceholder;
+export { LoadingPlaceholder };

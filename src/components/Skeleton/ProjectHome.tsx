@@ -4,7 +4,7 @@ import { Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 
 /**
  * Mirrors the project home (`features/Projects/Workspace`): a vertically
@@ -115,4 +115,4 @@ const ProjectHomeSkeleton = () => (
   </Flexbox>
 );
 
-export default ProjectHomeSkeleton;
+export { ProjectHomeSkeleton };

@@ -2,7 +2,7 @@ import { Button, cssVar, Flexbox, Input, ModalFooter, Text, useModalContext } fr
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineErrorText from '@/components/InlineErrorText';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { buildConnectorPagePath } from '@/features/Integrations/connectorPage';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -19,10 +19,10 @@ import {
   type MainAgentMode,
   reserveProjectIds,
 } from '../createProjectForm';
-import MainAgentSection from '../MainAgentSection';
+import { MainAgentSection } from '../MainAgentSection';
 import { useDefaultMainAgent } from '../useDefaultMainAgent';
 import { parseGithubRepository } from './githubRepository';
-import RepositoryField, { AdvancedRepositories, type PickedRepository } from './RepositoryField';
+import { AdvancedRepositories, type PickedRepository, RepositoryField } from './RepositoryField';
 
 interface FormState {
   /** The field another project already holds, as the last create reported it. */
@@ -237,4 +237,4 @@ const CreateFromGithubContent = () => {
   );
 };
 
-export default CreateFromGithubContent;
+export { CreateFromGithubContent };

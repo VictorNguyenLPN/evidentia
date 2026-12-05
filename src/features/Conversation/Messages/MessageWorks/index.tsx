@@ -7,7 +7,7 @@ import isEqual from 'fast-deep-equal';
 import type { ComponentProps } from 'react';
 import { memo } from 'react';
 
-import WorkSummaryCard from '@/features/Work/WorkSummaryCard';
+import { WorkSummaryCard } from '@/features/Work/WorkSummaryCard';
 
 import { dataSelectors, useConversationStore } from '../../store';
 import { useVisitorWorkOpen } from './useVisitorWorkOpen';
@@ -63,4 +63,4 @@ const MessageWorks = memo<MessageWorksProps>(({ rootOperationId }) => {
 
 MessageWorks.displayName = 'MessageWorks';
 
-export default MessageWorks;
+export { MessageWorks };

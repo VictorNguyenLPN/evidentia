@@ -7,10 +7,11 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { DeviceRunningSummaryValue } from '@/features/DeviceManager/DeviceActivity/RunningUsers';
 import { useDeviceMetricSeries } from '@/features/DeviceManager/DeviceHealth/shared';
-import UsageMeter, {
+import {
+  UsageMeter,
   UsageMeterGroup,
   UsageMeterSkeleton,
 } from '@/features/DeviceManager/DeviceHealth/UsageMeter';
@@ -189,4 +190,4 @@ const DeviceStatusContent = ({ data, device, error }: DeviceStatusContentProps) 
   );
 };
 
-export default DeviceStatusSection;
+export { DeviceStatusSection };

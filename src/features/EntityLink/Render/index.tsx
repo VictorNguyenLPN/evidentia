@@ -11,10 +11,10 @@ import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
 import { parseInternalLink } from '../internalLink';
 import { type EntityLinkElementProps, type EntityLinkProperties } from '../types';
-import FaviconIcon from './FaviconIcon';
+import { FaviconIcon } from './FaviconIcon';
 import { InternalEntityLink } from './InternalEntityLink';
-import LinearIcon from './LinearIcon';
-import LinkChip from './LinkChip';
+import { LinearIcon } from './LinearIcon';
+import { LinkChip } from './LinkChip';
 
 const ICON_SIZE = 15;
 
@@ -64,4 +64,4 @@ const Render = memo<EntityLinkElementProps>(({ node }) => {
 
 Render.displayName = 'LobeLinkRender';
 
-export default Render;
+export { Render };

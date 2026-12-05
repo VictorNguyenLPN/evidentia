@@ -15,4 +15,4 @@ const ManageTooltip = ({ children, title }: { children: ReactNode; title?: strin
     children
   );
 
-export default ManageTooltip;
+export { ManageTooltip };

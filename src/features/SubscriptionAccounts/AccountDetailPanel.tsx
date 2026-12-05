@@ -6,10 +6,10 @@ import * as stylex from '@stylexjs/stylex';
 import { XIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import SkeletonBar from '@/components/Skeleton/Bar';
-import QuotaCalendar from '@/features/AgentQuotaCalendar/QuotaCalendarModal';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
+import { QuotaCalendar } from '@/features/AgentQuotaCalendar/QuotaCalendarModal';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useClientDataSWR } from '@/libs/swr';
 import { agentQuotaService } from '@/services/agentQuota';
@@ -190,4 +190,4 @@ const AccountDetailPanel = ({ account, onClose }: AccountDetailPanelProps) => {
   );
 };
 
-export default AccountDetailPanel;
+export { AccountDetailPanel };

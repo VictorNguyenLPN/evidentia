@@ -155,4 +155,4 @@ const QuickImportSection = ({
   );
 };
 
-export default QuickImportSection;
+export { QuickImportSection };

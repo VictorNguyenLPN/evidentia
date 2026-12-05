@@ -14,4 +14,4 @@ const GraphTitle = () => {
   );
 };
 
-export default GraphTitle;
+export { GraphTitle };

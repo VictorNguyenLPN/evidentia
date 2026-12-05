@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router';
 
-import MobileContentLayout from '@/components/server/MobileNavLayout';
-import Header from '@/features/MobileMe/Profile/Header';
+import { MobileContentLayout } from '@/components/server/MobileNavLayout';
+import { Header } from '@/features/MobileMe/Profile/Header';
 
 const Layout = () => {
   return (

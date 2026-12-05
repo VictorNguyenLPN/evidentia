@@ -3,9 +3,9 @@
 import { Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 
-import LiteTable, { type LiteTableColumn } from '@/components/LiteTable';
+import { LiteTable, type LiteTableColumn } from '@/components/LiteTable';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
@@ -71,4 +71,4 @@ const Body = () => {
 
 const APIKeySkeleton: SettingsTabSkeleton = { Body };
 
-export default APIKeySkeleton;
+export { APIKeySkeleton };

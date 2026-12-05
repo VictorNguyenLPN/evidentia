@@ -52,11 +52,11 @@ import { AiProviderSourceEnum } from '@/types/aiProvider';
 
 import { KeyVaultsConfigKey, LLMProviderApiTokenKey, LLMProviderBaseUrlKey } from '../../constants';
 import { isResponsesApiSupportedSdkType } from '../providerSettings';
-import Checker from './Checker';
+import { Checker } from './Checker';
 import { type CheckErrorRender } from './Checker';
-import EnableSwitch from './EnableSwitch';
-import OAuthDeviceFlowAuth from './OAuthDeviceFlowAuth';
-import UpdateProviderInfo from './UpdateProviderInfo';
+import { Switch as EnableSwitch } from './EnableSwitch';
+import { OAuthDeviceFlowAuth } from './OAuthDeviceFlowAuth';
+import { UpdateProviderInfo } from './UpdateProviderInfo';
 
 const styles = stylex.create({
   aceGcm: {
@@ -378,7 +378,7 @@ const ProviderConfig = memo<ProviderConfigProps>(
     const showResponsesApiSwitch =
       !!supportResponsesApi || (isCustom && isResponsesApiSupportedSdkType(settings?.sdkType));
 
-    const configItems = [
+    const fieldItems = [
       ...apiKeyItem,
       endpointItem,
       showResponsesApiSwitch
@@ -395,6 +395,16 @@ const ProviderConfig = memo<ProviderConfigProps>(
           }
         : undefined,
       clientFetchItem,
+    ].filter(Boolean) as FormFieldProps[];
+
+    const pickFieldValues = (values: FormValues): UpdateAiProviderConfigParams =>
+      fieldItems.reduce<UpdateAiProviderConfigParams>((acc, item) => {
+        if (item.name && !item.hidden) set(acc, item.name, get(values, item.name));
+        return acc;
+      }, {});
+
+    const configItems = [
+      ...fieldItems,
       showChecker
         ? {
             children: isLoading ? (
@@ -431,12 +441,6 @@ const ProviderConfig = memo<ProviderConfigProps>(
         : undefined,
       showAceGcm && aceGcmItem,
     ].filter(Boolean) as FormFieldProps[];
-
-    const pickFieldValues = (values: FormValues): UpdateAiProviderConfigParams =>
-      configItems.reduce<UpdateAiProviderConfigParams>((acc, item) => {
-        if (item.name && !item.hidden) set(acc, item.name, get(values, item.name));
-        return acc;
-      }, {});
 
     const handleFormValuesChange = (values: FormValues) => {
       if (!canManageProvider) return;
@@ -573,4 +577,4 @@ const ProviderConfig = memo<ProviderConfigProps>(
   },
 );
 
-export default ProviderConfig;
+export { ProviderConfig };

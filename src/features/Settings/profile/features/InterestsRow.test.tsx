@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import InterestsRow from './InterestsRow';
+import { InterestsRow } from './InterestsRow';
 
 const mocks = vi.hoisted(() => ({
   interests: [] as string[],
@@ -57,7 +57,7 @@ vi.mock('@/store/user/selectors', () => ({
 }));
 
 vi.mock('./ProfileRow', () => ({
-  default: ({ children, label }: { children: ReactNode; label: string }) => (
+  ProfileRow: ({ children, label }: { children: ReactNode; label: string }) => (
     <section aria-label={label}>{children}</section>
   ),
 }));

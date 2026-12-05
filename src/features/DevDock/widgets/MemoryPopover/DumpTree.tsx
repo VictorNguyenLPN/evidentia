@@ -121,4 +121,4 @@ const DumpTree = memo<{ process: MemoryDumpProcess }>(({ process }) => {
 
 DumpTree.displayName = 'DevMemoryDumpTree';
 
-export default DumpTree;
+export { DumpTree };

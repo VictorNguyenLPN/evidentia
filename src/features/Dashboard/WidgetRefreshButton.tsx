@@ -57,4 +57,4 @@ const WidgetRefreshButton = memo<{ widget: DashboardWidgetItem }>(({ widget }) =
 
 WidgetRefreshButton.displayName = 'DashboardWidgetRefreshButton';
 
-export default WidgetRefreshButton;
+export { WidgetRefreshButton };

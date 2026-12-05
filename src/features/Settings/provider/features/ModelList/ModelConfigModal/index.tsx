@@ -4,8 +4,8 @@ import { createModal, type ModalInstance } from '@lobehub/ui';
 import { type FormInstance } from '@lobehub/ui/form';
 import { t } from 'i18next';
 
-import ModelConfigContent from './Content';
-import ModelConfigFooter from './Footer';
+import { ModelConfigContent } from './Content';
+import { ModelConfigFooter } from './Footer';
 
 interface ModelConfigModalOptions {
   id: string;

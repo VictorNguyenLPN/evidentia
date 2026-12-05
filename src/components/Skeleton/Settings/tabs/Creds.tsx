@@ -4,7 +4,7 @@ import { cssVar, Flexbox } from '@lobehub/ui';
 
 import { useDensity } from '@/styles/density';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import type { SettingsTabSkeleton } from './types';
 
 const ROW_WIDTHS = [
@@ -64,4 +64,4 @@ const PageActions = () => <SkeletonBar height={32} width={72} />;
 
 const CredsSkeleton: SettingsTabSkeleton = { Body: () => <CredsListSkeleton />, PageActions };
 
-export default CredsSkeleton;
+export { CredsSkeleton };

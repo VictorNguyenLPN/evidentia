@@ -33,4 +33,4 @@ const OpenConversation = ({ onLeave }: { onLeave?: () => void }) => {
   );
 };
 
-export default OpenConversation;
+export { OpenConversation };

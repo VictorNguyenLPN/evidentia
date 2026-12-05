@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { SUPPORTED_MESSENGER_PLATFORMS } from '@/features/Messenger/platforms';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import { SettingsFormSkeleton, SWITCH_CONTROL } from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton, SettingsTabSkeletonProps } from './types';
@@ -161,4 +161,4 @@ const Body = ({ sub, typeLabels }: NotificationSkeletonProps) =>
 
 const NotificationSkeleton = { Body } satisfies SettingsTabSkeleton;
 
-export default NotificationSkeleton;
+export { NotificationSkeleton };

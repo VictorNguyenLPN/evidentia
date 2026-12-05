@@ -34,7 +34,7 @@ import {
   useState,
 } from 'react';
 
-import DebugNode from '@/components/DebugNode';
+import { DebugNode } from '@/components/DebugNode';
 import { useIsMobile } from '@/hooks/useIsMobile';
 
 import { type MenuOpenChangeDetails, shouldVetoMenuClose } from './menuCloseVeto';
@@ -243,7 +243,7 @@ const ActionDropdown = memo<ActionDropdownProps>(
     }, [openOnHover, triggerProps]);
 
     const decorateMenuItems = useCallback(
-      (items: ActionDropdownMenuItems): ActionDropdownMenuItems => {
+      function decorate(items: ActionDropdownMenuItems): ActionDropdownMenuItems {
         if (!items) return items;
 
         return items.map((item) => {
@@ -252,7 +252,7 @@ const ActionDropdown = memo<ActionDropdownProps>(
           if ('type' in item && item.type === 'group') {
             return {
               ...item,
-              children: item.children ? decorateMenuItems(item.children) : item.children,
+              children: item.children ? decorate(item.children) : item.children,
             };
           }
           // Switch / checkbox items are self-contained: they toggle via `onCheckedChange`,
@@ -270,7 +270,7 @@ const ActionDropdown = memo<ActionDropdownProps>(
             ).onOpenChange;
             return {
               ...item,
-              children: item.children ? decorateMenuItems(item.children) : item.children,
+              children: item.children ? decorate(item.children) : item.children,
               onOpenChange: (open: boolean, details?: MenuOpenChangeDetails) => {
                 if (!open && shouldVetoMenuClose(details)) {
                   details?.cancel?.();
@@ -446,4 +446,4 @@ const ActionDropdown = memo<ActionDropdownProps>(
   },
 );
 
-export default ActionDropdown;
+export { ActionDropdown };

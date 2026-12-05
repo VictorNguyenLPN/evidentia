@@ -5,8 +5,8 @@ import { MoreHorizontal } from 'lucide-react';
 import { type ComponentType, memo, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useTopicGroupCollapse } from '@/hooks/useTopicGroupCollapse';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
@@ -97,4 +97,4 @@ const GroupedAccordion = memo<GroupedAccordionProps>(({ GroupItem }) => {
 
 GroupedAccordion.displayName = 'GroupedAccordion';
 
-export default GroupedAccordion;
+export { GroupedAccordion };

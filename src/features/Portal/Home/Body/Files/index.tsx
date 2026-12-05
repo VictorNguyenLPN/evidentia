@@ -2,7 +2,7 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileList from './FileList';
+import { FileList } from './FileList';
 
 export const Files = memo(() => {
   const { t } = useTranslation('portal');
@@ -16,5 +16,3 @@ export const Files = memo(() => {
     </Flexbox>
   );
 });
-
-export default Files;

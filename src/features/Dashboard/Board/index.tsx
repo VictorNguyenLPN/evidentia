@@ -4,7 +4,7 @@ import { Flexbox, toast } from '@lobehub/ui';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { usePermission } from '@/hooks/usePermission';
 import { dashboardSelectors, useDashboardStore } from '@/store/dashboard';
 import { useUserStore } from '@/store/user';
@@ -12,11 +12,11 @@ import { userProfileSelectors } from '@/store/user/selectors';
 
 import { resolveLayouts, sortByPosition } from '../utils/layout';
 import { isUsableRunStatus } from '../utils/widgetHealth';
-import WidgetDetailDrawer from '../WidgetDetail';
-import BoardEmpty from './BoardEmpty';
-import BoardHeader from './BoardHeader';
-import BoardWidgetCard from './BoardWidgetCard';
-import LayoutEditor from './LayoutEditor';
+import { WidgetDetailDrawer } from '../WidgetDetail';
+import { BoardEmpty } from './BoardEmpty';
+import { BoardHeader } from './BoardHeader';
+import { BoardWidgetCard } from './BoardWidgetCard';
+import { LayoutEditor } from './LayoutEditor';
 import { cellStyle, gridStyles } from './style';
 
 export interface DashboardBoardProps {
@@ -134,4 +134,4 @@ const DashboardBoard = memo<DashboardBoardProps>(({ dashboardId, empty }) => {
 
 DashboardBoard.displayName = 'DashboardBoard';
 
-export default DashboardBoard;
+export { DashboardBoard };

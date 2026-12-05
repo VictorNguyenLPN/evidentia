@@ -5,7 +5,7 @@ import { SearchIcon } from 'lucide-react';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import UserPluginCard from '@/features/Community/Detail/User/UserPluginCard';
+import { UserPluginCard } from '@/features/Community/Detail/User/UserPluginCard';
 
 import { useWorkspaceDetailContext } from './DetailProvider';
 
@@ -86,4 +86,4 @@ const WorkspacePluginList = memo<WorkspacePluginListProps>(({ rows = 4, pageSize
   );
 });
 
-export default WorkspacePluginList;
+export { WorkspacePluginList };

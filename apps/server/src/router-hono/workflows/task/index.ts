@@ -19,4 +19,4 @@ app.post('/schedule-execute', qstashAuth(), scheduleExecute);
 app.post('/scheduled-topic-dispatch', qstashAuth(), scheduledTopicDispatch);
 app.post('/watchdog', qstashAuth(), watchdog);
 
-export default app;
+export { app };

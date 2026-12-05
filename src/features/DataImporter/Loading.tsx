@@ -119,4 +119,4 @@ const DataLoading = () => {
   );
 };
 
-export default DataLoading;
+export { DataLoading };

@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import AutoSaveHintBase from '@/components/Editor/AutoSaveHint';
+import { AutoSaveHint as AutoSaveHintBase } from '@/components/Editor/AutoSaveHint';
 import { useGroupProfileStore } from '@/store/groupProfile';
 import { selectors } from '@/store/groupProfile/selectors';
 
@@ -18,4 +18,4 @@ const AutoSaveHint = memo(() => {
   );
 });
 
-export default AutoSaveHint;
+export { AutoSaveHint };

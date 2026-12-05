@@ -12,4 +12,4 @@ const SkeletonLoading = memo(() => (
   </Flexbox>
 ));
 
-export default SkeletonLoading;
+export { SkeletonLoading };

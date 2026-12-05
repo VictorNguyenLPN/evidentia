@@ -29,7 +29,7 @@ import { useChatStore } from '@/store/chat';
 import { densityVars } from '@/styles/densityVars';
 
 import { SessionRow } from './SessionList';
-import SidebarTree, { type TreeScope } from './SidebarTree';
+import { SidebarTree, type TreeScope } from './SidebarTree';
 import { deriveSessionStatus, dirKeyOf, fmtTokens, type ImportRowState, selectable } from './utils';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -401,4 +401,4 @@ const Content = memo<ContentProps>(({ agentId }) => {
   );
 });
 
-export default Content;
+export { Content };

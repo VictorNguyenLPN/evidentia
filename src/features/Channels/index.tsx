@@ -7,10 +7,10 @@ import { useTranslation } from 'react-i18next';
 import { Navigate, useParams } from 'react-router';
 
 import { useFetchWorkspaceMembers } from '@/business/client/hooks/useFetchWorkspaceMembers';
-import NotFound from '@/components/404';
+import { NotFound } from '@/components/404';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { EntityLinkHostProvider } from '@/features/EntityLink/host';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { channelActions, channelSelectors, useChannelStore } from '@/store/channel';
 import { useChatStore } from '@/store/chat';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
@@ -225,7 +225,7 @@ function EnabledChannelPage() {
 }
 
 /** Do not mount subscriptions or conversations unless the `channel` flag is on for the user. */
-export default function ChannelPage() {
+export function ChannelPage() {
   const ready = useServerConfigStore((s) => s.serverConfigInit);
   const enabled = useServerConfigStore(serverConfigSelectors.enableChannels);
   // Continue the route skeleton while the flag resolves instead of swapping to a spinner.

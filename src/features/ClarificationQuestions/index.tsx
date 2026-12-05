@@ -160,4 +160,4 @@ const ClarificationQuestions = memo<ClarificationQuestionsProps>(
 
 ClarificationQuestions.displayName = 'ClarificationQuestions';
 
-export default ClarificationQuestions;
+export { ClarificationQuestions };

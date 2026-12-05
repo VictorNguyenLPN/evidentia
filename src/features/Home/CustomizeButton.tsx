@@ -21,4 +21,4 @@ const CustomizeButton = memo(() => {
   );
 });
 
-export default CustomizeButton;
+export { CustomizeButton };

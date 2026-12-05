@@ -40,5 +40,3 @@ export const DashboardFeatureGate = memo<{ children: ReactNode }>(({ children })
 });
 
 DashboardFeatureGate.displayName = 'DashboardFeatureGate';
-
-export default DashboardRouteGate;

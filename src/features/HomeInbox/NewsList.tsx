@@ -4,20 +4,20 @@ import { ChevronDownIcon, ChevronRightIcon } from 'lucide-react';
 import { lazy, memo, Suspense, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Avatar from '@/components/Avatar';
-import BriefCardArtifacts from '@/features/DailyBrief/BriefCardArtifacts';
-import BriefIcon from '@/features/DailyBrief/BriefIcon';
-import BriefPriorityIcon from '@/features/DailyBrief/BriefPriorityIcon';
-import SelfReviewBriefDetails from '@/features/DailyBrief/SelfReviewBriefDetails';
+import { Avatar } from '@/components/Avatar';
+import { BriefCardArtifacts } from '@/features/DailyBrief/BriefCardArtifacts';
+import { BriefIcon } from '@/features/DailyBrief/BriefIcon';
+import { BriefPriorityIcon } from '@/features/DailyBrief/BriefPriorityIcon';
+import { SelfReviewBriefDetails } from '@/features/DailyBrief/SelfReviewBriefDetails';
 import { type BriefItem } from '@/features/DailyBrief/types';
 import { useSelfReviewBriefView } from '@/features/DailyBrief/useSelfReviewBriefView';
 import { homeType } from '@/features/Home/components/homeType';
-import Time from '@/features/Home/components/Time';
+import { Time } from '@/features/Home/components/Time';
 import { useBriefStore } from '@/store/brief';
 import { useInterfaceDensity } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 
-import NewsChatActions from './NewsChatActions';
+import { NewsChatActions } from './NewsChatActions';
 
 const Markdown = lazy(() => import('@lobehub/ui/es/Markdown/index'));
 
@@ -259,4 +259,4 @@ const NewsList = memo<NewsListProps>(({ bare, news, showTime }) => {
   );
 });
 
-export default NewsList;
+export { NewsList };

@@ -6,8 +6,8 @@ import { memo, useCallback, useEffect, useRef } from 'react';
 import { type VListHandle } from 'virtua';
 import { VList } from 'virtua';
 
-import SkeletonList from '@/features/NavPanel/components/SkeletonList';
-import TopicEmpty from '@/features/TopicEmpty';
+import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { TopicEmpty } from '@/features/TopicEmpty';
 import { useSidebarTopicSearch } from '@/hooks/useSidebarTopicSearch';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
@@ -106,7 +106,7 @@ const Content = memo<ContentProps>(({ open, searchKeyword }) => {
     }, 100);
 
     return () => clearTimeout(timer);
-  }, [open, count, hasMore, loadMoreTopics, isLoadingMore]);
+  }, [open, count, hasMore, loadMoreTopics, isLoadingMore, isSearching]);
 
   // Reset initialized flag when drawer closes
   useEffect(() => {

@@ -1,8 +1,8 @@
 ---
 name: add-setting-env
 description: Add server-side environment variables that control default values for user settings.
-disable-model-invocation: true
-argument-hint: '[setting-name]'
+metadata:
+  usage_hint: '[setting-name]'
 ---
 
 # Adding Environment Variable for User Settings

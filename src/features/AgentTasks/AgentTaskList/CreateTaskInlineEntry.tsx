@@ -20,8 +20,8 @@ import { type KeyboardEvent, memo, useCallback, useEffect, useMemo, useRef, useS
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import GeneratingBorder from '@/components/GeneratingBorder';
-import InlineErrorText from '@/components/InlineErrorText';
+import { GeneratingBorder } from '@/components/GeneratingBorder';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { createGoalModal } from '@/features/AgentGoals/CreateGoalModal';
 import { EditorCanvas } from '@/features/EditorCanvas';
@@ -30,8 +30,8 @@ import {
   pickAndInsertAttachments,
 } from '@/features/EditorCanvas/editorAttachments';
 import { pickedLabelIds, resolveTaskLabelRefs } from '@/features/TaskLabels/labelPickerModel';
-import TaskLabelChips from '@/features/TaskLabels/TaskLabelChips';
-import TaskLabelPicker from '@/features/TaskLabels/TaskLabelPicker';
+import { TaskLabelChips } from '@/features/TaskLabels/TaskLabelChips';
+import { TaskLabelPicker } from '@/features/TaskLabels/TaskLabelPicker';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import { taskService } from '@/services/task';
@@ -42,21 +42,21 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { shinyTextStyles } from '@/styles';
 
-import ScheduleChip from '../CreateTaskModal/ScheduleChip';
+import { ScheduleChip } from '../CreateTaskModal/ScheduleChip';
 import {
   createDefaultScheduleDraft,
   type ScheduleDraft,
   toScheduledCreateParams,
 } from '../CreateTaskModal/scheduleDraft';
-import AssigneeAgentSelector from '../features/AssigneeAgentSelector';
-import AssigneeAvatar from '../features/AssigneeAvatar';
-import AssigneeMemberSelector from '../features/AssigneeMemberSelector';
-import AssigneeUserAvatar from '../features/AssigneeUserAvatar';
-import TaskExecutionControls from '../features/TaskExecutionControls';
-import TaskPriorityTag from '../features/TaskPriorityTag';
-import TaskProjectPickerChip from '../features/TaskProjectPickerChip';
-import TaskVisibilityChipLabel from '../features/TaskVisibilityChipLabel';
-import TaskVisibilityTag from '../features/TaskVisibilityTag';
+import { AssigneeAgentSelector } from '../features/AssigneeAgentSelector';
+import { AssigneeAvatar } from '../features/AssigneeAvatar';
+import { AssigneeMemberSelector } from '../features/AssigneeMemberSelector';
+import { AssigneeUserAvatar } from '../features/AssigneeUserAvatar';
+import { TaskExecutionControls } from '../features/TaskExecutionControls';
+import { TaskPriorityTag } from '../features/TaskPriorityTag';
+import { TaskProjectPickerChip } from '../features/TaskProjectPickerChip';
+import { TaskVisibilityChipLabel } from '../features/TaskVisibilityChipLabel';
+import { TaskVisibilityTag } from '../features/TaskVisibilityTag';
 import { UnassignedAssigneeIcon } from '../features/UnassignedAssigneeIcon';
 import { useTaskProjectChoice } from '../features/useTaskProjectChoice';
 import { resolveMemberAssignee } from '../shared/memberAssigneeMode';
@@ -78,7 +78,7 @@ import {
   type ClarificationAnswers,
   shouldConfirmIntent,
 } from './taskIntent';
-import TaskIntentReview from './TaskIntentReview';
+import { TaskIntentReview } from './TaskIntentReview';
 
 interface CreateTaskInlineEntryProps {
   agentId?: string;
@@ -624,7 +624,7 @@ const CreateTaskInlineEntry = memo<CreateTaskInlineEntryProps>((props) => {
     } finally {
       setIsAnalyzing(false);
     }
-  }, [assigneeMeta?.title, canCreateTask, isMemberPending, readDraft, schedule, submitDraft]);
+  }, [assigneeMeta, canCreateTask, isMemberPending, readDraft, schedule, submitDraft]);
 
   /**
    * The escape hatch, one click away in the submit dropdown: create the task
@@ -706,7 +706,7 @@ const CreateTaskInlineEntry = memo<CreateTaskInlineEntryProps>((props) => {
         name: intentTitle.trim() || analysis.title,
       });
     },
-    [analysis, assigneeMeta?.title, intentTitle, readDraft, submitDraft, t],
+    [analysis, assigneeMeta, intentTitle, readDraft, submitDraft, t],
   );
 
   const handleConfirmIntent = useCallback(
@@ -1090,4 +1090,4 @@ const CreateTaskInlineEntry = memo<CreateTaskInlineEntryProps>((props) => {
   );
 });
 
-export default CreateTaskInlineEntry;
+export { CreateTaskInlineEntry };

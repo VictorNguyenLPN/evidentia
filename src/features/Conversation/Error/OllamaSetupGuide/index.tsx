@@ -1,10 +1,10 @@
 import { Block } from '@lobehub/ui';
 import { memo } from 'react';
 
-import OllamaSetupGuide from '@/components/OllamaSetupGuide';
+import { SetupGuide as OllamaSetupGuide } from '@/components/OllamaSetupGuide';
 import { isDesktop } from '@/const/version';
 
-import OllamaDesktopSetupGuide from './Desktop';
+import { OllamaDesktopSetupGuide } from './Desktop';
 
 const SetupGuide = memo<{ id?: string }>(({ id }) => {
   return (
@@ -24,4 +24,4 @@ const SetupGuide = memo<{ id?: string }>(({ id }) => {
   );
 });
 
-export default SetupGuide;
+export { SetupGuide };

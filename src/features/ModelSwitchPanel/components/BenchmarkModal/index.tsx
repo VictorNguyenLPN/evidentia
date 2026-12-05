@@ -13,7 +13,7 @@ import { densityVars } from '@/styles/densityVars';
 import type { RatingDimensionKey } from '../ModelRatingRadar';
 import { RATING_DIMENSION_ORDER, RATING_SOURCE_NAMES } from '../ModelRatingRadar';
 import type { CompareRadarSeries } from './CompareRadar';
-import CompareRadar, { COMPARE_SERIES_COLORS, MAX_COMPARE_MODELS } from './CompareRadar';
+import { COMPARE_SERIES_COLORS, CompareRadar, MAX_COMPARE_MODELS } from './CompareRadar';
 
 const RULE_KEYS = ['relative', 'sources', 'speed', 'price', 'missing'] as const;
 
@@ -460,4 +460,4 @@ export const openBenchmarkModal = (props: BenchmarkModalContentProps) =>
     width: 560,
   });
 
-export default BenchmarkModalContent;
+export { BenchmarkModalContent };

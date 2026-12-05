@@ -4,7 +4,7 @@ import type * as LucideReact from 'lucide-react';
 import type { CSSProperties, PropsWithChildren, ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import Header from './index';
+import { Header } from './index';
 
 const mocks = vi.hoisted(() => ({
   copyToClipboard: vi.fn(),
@@ -156,7 +156,7 @@ vi.mock('@/const/layoutTokens', () => ({
 }));
 
 vi.mock('@/features/AgentBreadcrumb', () => ({
-  default: () => null,
+  AgentBreadcrumb: () => null,
 }));
 
 vi.mock('@/features/AgentMarketSubmission/useAgentMarketSubmission', () => ({
@@ -168,7 +168,7 @@ vi.mock('@/business/client/hooks/useHasActiveWorkspace', () => ({
 }));
 
 vi.mock('@/features/ResourcePermission/AccessLevelTag', () => ({
-  default: ({ resourceId }: { resourceId?: string }) => (
+  AccessLevelTag: ({ resourceId }: { resourceId?: string }) => (
     <span data-testid="access-level-resource-id">{resourceId}</span>
   ),
 }));
@@ -182,7 +182,7 @@ vi.mock('@/features/ResourcePermission/useResourceAccess', () => ({
 }));
 
 vi.mock('@/features/NavHeader', () => ({
-  default: ({
+  NavHeader: ({
     left,
     right,
     styles,
@@ -201,7 +201,7 @@ vi.mock('@/features/NavHeader', () => ({
 }));
 
 vi.mock('@/features/RightPanel/ToggleRightPanelButton', () => ({
-  default: () => <button type="button">agentBuilder</button>,
+  ToggleRightPanelButton: () => <button type="button">agentBuilder</button>,
 }));
 
 vi.mock('@/store/agent', () => ({
@@ -267,11 +267,11 @@ vi.mock('../store', () => ({
 }));
 
 vi.mock('./AgentForkTag', () => ({
-  default: () => null,
+  AgentForkTag: () => null,
 }));
 
 vi.mock('./AgentStatusTag', () => ({
-  default: () => <span>Unpublished</span>,
+  AgentStatusTag: () => <span>Unpublished</span>,
 }));
 
 vi.mock('@/services/marketApi', () => ({

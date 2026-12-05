@@ -4,13 +4,13 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ConnectorBrandIcon from '@/features/Connectors/ConnectorBrandIcon';
+import { ConnectorBrandIcon } from '@/features/Connectors/ConnectorBrandIcon';
 import { useConnectorDisplay } from '@/features/Connectors/useConnectorDisplay';
 import {
   type McpEventAttributes,
   mcpEventSenderName,
 } from '@/features/Conversation/Markdown/plugins/McpEvent/parseMcpEvent';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
 // Same frame and type sizes as the SCM sender, so a wake-up message from any
 // integration sits the same way in the conversation.

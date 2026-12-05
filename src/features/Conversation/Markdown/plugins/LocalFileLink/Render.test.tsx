@@ -13,7 +13,7 @@ import { useDeviceStore } from '@/store/device';
 import { DEVICE_LIST_KEY } from '@/store/device/projection';
 
 import type { MarkdownElementProps } from '../types';
-import Render from './Render';
+import { Render } from './Render';
 
 interface LocalFileLinkProperties {
   linkHref?: string;
@@ -42,7 +42,7 @@ vi.mock('@lobechat/const', async (importOriginal) => ({
 }));
 
 vi.mock('@/components/FileIcon', () => ({
-  default: ({ fileName, size }: { fileName: string; size?: number }) => (
+  FileIcon: ({ fileName, size }: { fileName: string; size?: number }) => (
     <span data-file-name={fileName} data-size={size} data-testid="file-icon" />
   ),
 }));

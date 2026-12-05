@@ -8,11 +8,11 @@ import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import Recents from '@/features/Home/Recents';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { Recents } from '@/features/Home/Recents';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useActiveTabKey } from '@/hooks/useActiveTabKey';
 import type { NavItem as NavItemType } from '@/hooks/useNavLayout';
 import { useNavLayout } from '@/hooks/useNavLayout';
@@ -23,10 +23,10 @@ import { setSidebarSectionHidden, SIDEBAR_SPACER_ID } from '@/store/global/selec
 import { useUserStore } from '@/store/user';
 import { isModifierClick } from '@/utils/navigation';
 
-import Agent from './Agent';
-import Channels from './Channels';
+import { Agent } from './Agent';
+import { Channels } from './Channels';
 import { openCustomizeSidebarModal } from './CustomizeSidebarModal';
-import Favorites from './Favorites';
+import { Favorites } from './Favorites';
 import { useSyncWorkspaceSidebarPreference } from './useSyncWorkspaceSidebarPreference';
 
 export enum GroupKey {
@@ -260,4 +260,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

@@ -173,4 +173,4 @@ const PermissionModeSelector = memo<PermissionModeSelectorProps>(({ agentId, top
 
 PermissionModeSelector.displayName = 'PermissionModeSelector';
 
-export default PermissionModeSelector;
+export { PermissionModeSelector };

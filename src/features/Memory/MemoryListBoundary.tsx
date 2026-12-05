@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 
 import { isMemoryListPending } from './isMemoryListPending';
 

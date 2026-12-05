@@ -26,8 +26,8 @@ import {
   zoomOut,
 } from './geometry';
 import { EMPTY_MARKUP, type ImageMarkup, isMarkupEmpty } from './Tools/markup';
-import TopBar from './TopBar';
-import VersionSwitcher from './VersionSwitcher';
+import { TopBar } from './TopBar';
+import { VersionSwitcher } from './VersionSwitcher';
 
 /** Room kept around the fitted image so the floating bars do not cover it. */
 const STAGE_PADDING = { block: 56, inline: 16 };
@@ -468,4 +468,4 @@ const ImageViewer = ({
   );
 };
 
-export default ImageViewer;
+export { ImageViewer };

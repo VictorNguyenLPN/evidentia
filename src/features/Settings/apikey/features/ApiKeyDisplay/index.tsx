@@ -62,4 +62,4 @@ const ApiKeyDisplay: FC<ApiKeyDisplayProps> = ({ apiKey }) => {
   );
 };
 
-export default ApiKeyDisplay;
+export { ApiKeyDisplay };

@@ -73,4 +73,4 @@ const RunLogs = memo<{ run: DashboardWidgetRunItem }>(({ run }) => {
 
 RunLogs.displayName = 'DashboardRunLogs';
 
-export default RunLogs;
+export { RunLogs };

@@ -16,7 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { localDatabase } from '@/libs/localDatabase';
 
-import QueryProvider from './Query';
+import { QueryProvider } from './Query';
 
 const scopeStore = vi.hoisted(() => {
   const listeners = new Set<() => void>();

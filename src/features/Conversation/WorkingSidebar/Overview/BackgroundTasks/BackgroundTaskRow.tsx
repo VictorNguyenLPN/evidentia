@@ -17,7 +17,7 @@ import {
 import { type MouseEvent, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import RingLoadingIcon from '@/components/RingLoading';
+import { RingLoadingIcon } from '@/components/RingLoading';
 
 import { OverviewRow } from '../OverviewRow';
 import type { BackgroundTaskItem, BackgroundTaskStopRoute } from './backgroundTaskList';

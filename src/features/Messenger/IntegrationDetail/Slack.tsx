@@ -5,7 +5,7 @@ import { BriefcaseIcon, LinkIcon, Trash2Icon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { usePermission } from '@/hooks/usePermission';
 
 import { createMessengerLinkModal } from '../LinkModal';
@@ -139,4 +139,4 @@ const SlackDetail = memo<SlackDetailProps>(({ appId, botUsername, name, onBack }
 
 SlackDetail.displayName = 'MessengerSlackDetail';
 
-export default SlackDetail;
+export { SlackDetail };

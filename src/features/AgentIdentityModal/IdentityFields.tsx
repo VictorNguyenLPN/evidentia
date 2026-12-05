@@ -158,4 +158,4 @@ const IdentityFields = memo<IdentityFieldsProps>(
   },
 );
 
-export default IdentityFields;
+export { IdentityFields };

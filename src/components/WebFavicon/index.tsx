@@ -1,4 +1,4 @@
-import Image from '@/libs/next/Image';
+import { Image } from '@/libs/next/Image';
 
 interface WebFaviconProps {
   alt?: string;
@@ -23,4 +23,4 @@ const WebFavicon = ({ url, title, alt, size = 14 }: WebFaviconProps) => {
   );
 };
 
-export default WebFavicon;
+export { WebFavicon };

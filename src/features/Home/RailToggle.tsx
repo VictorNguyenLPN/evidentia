@@ -38,4 +38,4 @@ const RailToggle = memo<RailToggleProps>(({ onToggle, railVisible }) => {
 
 RailToggle.displayName = 'RailToggle';
 
-export default RailToggle;
+export { RailToggle };

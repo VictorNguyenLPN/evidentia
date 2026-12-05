@@ -1,8 +1,8 @@
 import { Suspense } from 'react';
 
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
-import Portal from '@/features/AgentChat/Portal/features/Portal';
-import PortalPanel from '@/features/AgentChat/Portal/features/PortalPanel';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
+import { PortalPanel as Portal } from '@/features/AgentChat/Portal/features/Portal';
+import { PortalPanel } from '@/features/AgentChat/Portal/features/PortalPanel';
 
 const ChatPortal = () => {
   return (
@@ -14,4 +14,4 @@ const ChatPortal = () => {
   );
 };
 
-export default ChatPortal;
+export { ChatPortal };

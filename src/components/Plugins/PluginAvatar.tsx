@@ -29,4 +29,4 @@ const PluginAvatar = memo<PluginAvatarProps>(({ avatar, style, size = 40, alt })
   );
 });
 
-export default PluginAvatar;
+export { PluginAvatar };

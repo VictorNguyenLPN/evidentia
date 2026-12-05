@@ -35,4 +35,4 @@ const StoreUpdater = memo<StoreUpdaterProps>(
   },
 );
 
-export default StoreUpdater;
+export { StoreUpdater };

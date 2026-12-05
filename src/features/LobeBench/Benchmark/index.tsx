@@ -8,9 +8,9 @@ import { memo, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import BenchmarkTitleBar from '@/features/Eval/Benchmark/BenchmarkHeader/TitleBar';
+import { BenchmarkTitleBar } from '@/features/Eval/Benchmark/BenchmarkHeader/TitleBar';
 import { getBenchmarkIcon } from '@/features/LobeBench/benchmarkIcon';
-import ContenderRanking from '@/features/LobeBench/ContenderRanking';
+import { ContenderRanking } from '@/features/LobeBench/ContenderRanking';
 import {
   benchmarkDatasetsOf,
   caseCountOf,
@@ -21,7 +21,7 @@ import {
   rankableSetsOf,
   sortBenchmarks,
 } from '@/features/LobeBench/lobeBench';
-import RunsSection from '@/features/LobeBench/RunsSection';
+import { RunsSection } from '@/features/LobeBench/RunsSection';
 import {
   useLobeBenchBenchmarks,
   useLobeBenchDatasets,
@@ -29,7 +29,7 @@ import {
   useLobeBenchRuns,
 } from '@/features/LobeBench/useLobeBench';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useEvalStore } from '@/store/eval';
 import { densityTokens } from '@/styles/density.stylex';
 
@@ -241,4 +241,4 @@ const LobeBenchBenchmark = memo(() => {
 
 LobeBenchBenchmark.displayName = 'LobeBenchBenchmark';
 
-export default LobeBenchBenchmark;
+export { LobeBenchBenchmark };

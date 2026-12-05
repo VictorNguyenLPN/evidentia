@@ -21,4 +21,4 @@ app.post(
   memoryUserMemoryBenchmarkLocomo,
 );
 
-export default app;
+export { app };

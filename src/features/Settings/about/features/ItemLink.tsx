@@ -21,4 +21,4 @@ const ItemLink = memo<ItemLinkProps>(({ label, href }) => {
   );
 });
 
-export default ItemLink;
+export { ItemLink };

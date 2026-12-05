@@ -5,22 +5,23 @@
 > 由 lobe-design 05-init 生成。任何 UI 任务先读本文件与 [components.md](components.md)，再进 stage。重跑 init 时整份更新，不追加。
 > 视觉 token 与品牌语气以仓库根的 `DESIGN.md` 为准；用户流程的设计价值（自然 / 意义感 / 确定性 / 成长）见 `ux` skill。三者冲突时：token 听 `DESIGN.md`，流程听 `ux`，其余按 lobe-design 的 stage。
 
-## 一句话
+## Product and delivery scope
 
-LobeHub 是开源的 AI Agent 工作空间：用户创建和组织 Agent，与 Agent / Agent 群组对话，让 Agent 跑任务、产出文档与作品，并管理模型、插件、技能、知识库与记忆。
+Evidentia is a trimmed LobeHub fork for an AI workspace. Use the implemented routes and `DISABLE_*` gates as the source of product scope; do not assume upstream hosted services are available.
 
-## 平台
+| Surface           | Current scope                                                                                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web               | Primary target; `src/spa/router/desktopRouter.config.tsx` and `desktopRouter.shared.tsx` describe the wide-screen Web layout.                                 |
+| Mobile web        | DOM SPA source remains. The Evidentia preset disables mobile auth/TRPC; inspect the affected gate before promising mobile behavior. This is not React Native. |
+| Popup             | Retained Web route source; inspect current entry and target before changing.                                                                                  |
+| Electron          | Removed app; inherited bridge/components/variants are not a supported build target.                                                                           |
+| Share / workbench | Source remains, SPA delivery disabled in the Evidentia preset.                                                                                                |
 
-| 平台    | 主次                  | 入口                                                                                          | 交互前提                                                 |
-| ------- | --------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| web     | 主                    | `src/spa/router/desktopRouter.*`，路由段在 `src/routes/(main)`                                | 鼠标 + 键盘，宽屏，多面板（侧栏 / 主区 / 右侧面板）      |
-| desktop | 主（与 web 共用页面） | `apps/desktop`（Electron），`src/routes/(desktop)`、`src/features/Electron`、`Desktop*Bridge` | 同 web，另有窗口标题栏、系统菜单、本地文件与设备、快捷键 |
-| mobile  | 次                    | `src/spa/router/mobileRouter.config.tsx`，路由段在 `src/routes/(mobile)`                      | **触控为主**，窄屏单栏，以点按为主，不依赖悬停           |
-| popup   | 辅                    | `src/routes/(popup)`                                                                          | 独立小窗：单个 Agent / 群组 / 进程，信息只保留当前任务   |
+平台：web
 
-平台：web, desktop, mobile
+Project applicability overrides generic skill assumptions: do not introduce Electron/RN work, restore disabled surfaces, or provision LobeHub Cloud/CDN/gateway services during an Evidentia UI task. Preserve shared mobile contracts when touched; verify only the intended enabled surface.
 
-`project-scan` 只识别到 web；desktop 与 mobile 来自上表的目录，判断时以本表为准。**mobile 是同一套 DOM SPA 的移动入口**（`src/spa/entry.mobile.tsx`，原子层同样取自 `@lobehub/ui`），不是 React Native：RN 专属规则不适用，web 的组件与 lint 规则照常适用；C-20 这类「仅 mobile」的规则指的就是这个入口。web 与 desktop 共用 `desktopRouter.shared.tsx`，平台差异只放在 `desktopRouter.config*.tsx`（见 `spa-routes` skill）。
+New production SPA styles use StyleX and existing theme tokens per `react`; generic examples using `createStaticStyles` are not permission to add legacy Emotion styles. Keep the inherited design system while changing product branding only within task scope.
 
 ## 产品类型
 

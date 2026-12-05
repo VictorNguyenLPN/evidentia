@@ -13,9 +13,14 @@ vi.mock('@/envs/redis', () => ({
   getRedisConfig: getRedisConfigMock,
 }));
 
-vi.mock('@/server/modules/Redis', () => ({
-  initializeRedis: initializeRedisMock,
-}));
+vi.mock('@/server/modules/Redis', async (importOriginal) => {
+  const original = await importOriginal<Record<string, unknown>>();
+  return {
+    ...original,
+    initializeRedis: initializeRedisMock,
+    isRedisEnabled: vi.fn((config?: { enabled?: boolean }) => Boolean(config?.enabled)),
+  };
+});
 
 const testDomain = {
   cacheTtlMs: 5000,

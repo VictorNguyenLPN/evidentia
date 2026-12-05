@@ -3,11 +3,11 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
 
-import ModelList from '../../features/ModelList';
-import ProviderConfig from '../../features/ProviderConfig';
+import { ModelList } from '../../features/ModelList';
+import { ProviderConfig } from '../../features/ProviderConfig';
 
 const CustomProviderDetail = memo<{ id: string }>(({ id }) => {
   const useFetchAiProviderItem = useAiInfraStore((s) => s.useFetchAiProviderItem);
@@ -28,4 +28,4 @@ const CustomProviderDetail = memo<{ id: string }>(({ id }) => {
   );
 });
 
-export default CustomProviderDetail;
+export { CustomProviderDetail };

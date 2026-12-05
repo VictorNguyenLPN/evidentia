@@ -5,16 +5,16 @@ import { BadgeCent, CoinsIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InfoTooltip from '@/components/InfoTooltip';
+import { InfoTooltip } from '@/components/InfoTooltip';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { formatNumber, formatShortenNumber } from '@/utils/format';
 
-import AnimatedNumber from './AnimatedNumber';
-import ModelCard from './ModelCard';
+import { AnimatedNumber } from './AnimatedNumber';
+import { ModelCard } from './ModelCard';
 import type { TokenProgressItem } from './TokenProgress';
-import TokenProgress from './TokenProgress';
+import { TokenProgress } from './TokenProgress';
 import { getDetailsToken } from './tokens';
 import { createUsdFormatter } from './usd';
 
@@ -279,4 +279,4 @@ const TokenDetail = memo<TokenDetailProps>(({ usage, performance, model, provide
   );
 });
 
-export default TokenDetail;
+export { TokenDetail };

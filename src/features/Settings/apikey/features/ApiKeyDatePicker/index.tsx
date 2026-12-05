@@ -73,4 +73,4 @@ const ApiKeyDatePicker: FC<ApiKeyDatePickerProps> = ({
   );
 };
 
-export default ApiKeyDatePicker;
+export { ApiKeyDatePicker };

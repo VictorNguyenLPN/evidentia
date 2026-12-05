@@ -172,4 +172,4 @@ const Findings = memo<{ graph: GoalGraphView; onSelect: (nodeId: string) => void
 
 Findings.displayName = 'GoalFindings';
 
-export default Findings;
+export { Findings };

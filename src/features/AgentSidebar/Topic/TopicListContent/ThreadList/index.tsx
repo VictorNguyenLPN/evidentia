@@ -7,7 +7,7 @@ import { useChatStore } from '@/store/chat';
 import { portalThreadSelectors, threadSelectors } from '@/store/chat/selectors';
 
 import { isSubagentThread } from './subagent';
-import ThreadItem from './ThreadItem';
+import { ThreadItem } from './ThreadItem';
 
 // Cap the thread list so a topic with many threads doesn't push the rest of the
 // list off-screen; the overflow scrolls within the list itself.
@@ -55,4 +55,4 @@ const ThreadList = memo(({ topicId }: { topicId: string }) => {
 
 ThreadList.displayName = 'ThreadList';
 
-export default ThreadList;
+export { ThreadList };

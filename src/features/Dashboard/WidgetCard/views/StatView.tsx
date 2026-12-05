@@ -9,7 +9,7 @@ import type { DashboardTrendSeries } from '@/services/dashboard';
 import { densityVars } from '@/styles/densityVars';
 
 import { formatDelta, formatWidgetValue } from '../../utils/format';
-import TrendSparkline from './TrendSparkline';
+import { TrendSparkline } from './TrendSparkline';
 
 const styles = createStaticStyles(({ css }) => ({
   delta: css`
@@ -140,4 +140,4 @@ const StatView = memo<StatViewProps>(({ output, trend }) => {
 
 StatView.displayName = 'DashboardStatView';
 
-export default StatView;
+export { StatView };

@@ -3,7 +3,7 @@
 import { createModal } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import AgentSkillStoreContent from './Content';
+import { AgentSkillStoreContent } from './Content';
 
 /** Open the agent-scoped "connect new tool" store for a specific agent. */
 export const createAgentSkillStoreModal = (agentId: string) =>

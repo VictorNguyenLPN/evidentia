@@ -225,4 +225,4 @@ const ScatterPlot = memo<ScatterPlotProps>(({ results, benchmarkId, runId }) => 
   );
 });
 
-export default ScatterPlot;
+export { ScatterPlot };

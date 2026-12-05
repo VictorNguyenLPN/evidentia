@@ -6,8 +6,7 @@ import { Avatar, createStaticStyles, cssVar, Icon, Tag } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { memo, useMemo } from 'react';
 
-import PluginAvatar from '@/components/Plugins/PluginAvatar';
-import { useIsDark } from '@/hooks/useIsDark';
+import { PluginAvatar } from '@/components/Plugins/PluginAvatar';
 import { useDiscoverStore } from '@/store/discover';
 import { pluginSelectors as discoverPluginSelectors } from '@/store/discover/selectors';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
@@ -61,7 +60,6 @@ export interface ToolTagProps {
  * Unlike PluginTag, this component is not closable and is designed for display-only purposes.
  */
 const ToolTag = memo<ToolTagProps>(({ identifier, variant = 'default' }) => {
-  const isDarkMode = useIsDark();
   const isCompact = variant === 'compact';
 
   // Get local plugin lists
@@ -167,4 +165,4 @@ const ToolTag = memo<ToolTagProps>(({ identifier, variant = 'default' }) => {
 
 ToolTag.displayName = 'ToolTag';
 
-export default ToolTag;
+export { ToolTag };

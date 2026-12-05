@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import HeaderActions from './index';
+import { HeaderActions } from './index';
 
 const mocks = vi.hoisted(() => ({
   canShare: true,

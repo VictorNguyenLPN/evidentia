@@ -106,4 +106,4 @@ const Notification = memo<NotificationProps>(
   },
 );
 
-export default Notification;
+export { Notification };

@@ -52,4 +52,4 @@ const RelatedItem = memo<DiscoverProviderItem>(({ description, identifier, name 
   );
 });
 
-export default RelatedItem;
+export { RelatedItem };

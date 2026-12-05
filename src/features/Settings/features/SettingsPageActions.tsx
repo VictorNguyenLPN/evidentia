@@ -55,4 +55,4 @@ const SettingsPageActions = ({
   return createPortal(children, node);
 };
 
-export default SettingsPageActions;
+export { SettingsPageActions };

@@ -16,7 +16,7 @@ export const dbAdaptorModule = () => ({
   getServerDB: vi.fn().mockResolvedValue({}),
 });
 
-/** Factory for `vi.mock('@/server/modules/AgentRuntime/redis')`. */
+/** Factory for `vi.mock('@/server/modules/Redis/agentRuntime')`. */
 export const agentRuntimeRedisModule = () => ({
   getAgentRuntimeRedisClient: vi.fn().mockReturnValue(null),
 });

@@ -6,7 +6,7 @@ import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import ContentBlock from './ContentBlock';
+import { ContentBlock } from './ContentBlock';
 import { isEmptyBlock } from './groupChain';
 
 const continueGenerationMock = vi.fn();
@@ -49,7 +49,7 @@ vi.mock('@/business/client/components/AssistantMessageNotice', () => ({
 }));
 
 vi.mock('@/features/Electron/HeterogeneousAgent/StatusGuide', () => ({
-  default: ({
+  HeterogeneousAgentStatusGuide: ({
     agentType,
     error,
     onRetry,
@@ -72,7 +72,7 @@ vi.mock('@/hooks/useProviderName', () => ({
 }));
 
 vi.mock('@/libs/next/dynamic', () => ({
-  default: () => () => <div>dynamic</div>,
+  dynamic: () => () => <div>dynamic</div>,
 }));
 
 vi.mock('@/store/serverConfig', () => ({
@@ -83,11 +83,11 @@ vi.mock('@/store/serverConfig', () => ({
 }));
 
 vi.mock('@/components/ErrorBoundary', () => ({
-  default: ({ children }: { children?: ReactNode }) => <>{children}</>,
+  SafeBoundary: ({ children }: { children?: ReactNode }) => <>{children}</>,
 }));
 
 vi.mock('../../../ChatItem/components/ErrorContent', () => ({
-  default: ({
+  ErrorContent: ({
     customErrorRender,
     error,
   }: {
@@ -97,13 +97,13 @@ vi.mock('../../../ChatItem/components/ErrorContent', () => ({
 }));
 
 vi.mock('../../components/ImageFileListViewer', () => ({
-  default: () => <div>images</div>,
+  ImageFileListViewer: () => <div>images</div>,
 }));
 
 vi.mock('../../components/Reasoning', async (importOriginal) => ({
   // keep the real hasRenderableReasoning predicate — these tests exercise it
   ...(await importOriginal<Record<string, unknown>>()),
-  default: () => <div>reasoning</div>,
+  Reasoning: () => <div>reasoning</div>,
 }));
 
 vi.mock('../Tools', () => ({
@@ -111,7 +111,7 @@ vi.mock('../Tools', () => ({
 }));
 
 vi.mock('./MessageContent', () => ({
-  default: () => <div>message content</div>,
+  MessageContent: () => <div>message content</div>,
 }));
 
 vi.mock('../../../store', () => ({

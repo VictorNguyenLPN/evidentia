@@ -43,4 +43,4 @@ const Platform = memo<PlatformProps>(({ lite, identifier, connection }) => {
   );
 });
 
-export default Platform;
+export { Platform };

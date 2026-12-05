@@ -5,8 +5,8 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
-import BubblesLoading from '@/components/BubblesLoading';
-import StreamingMarkdown from '@/components/StreamingMarkdown';
+import { BubblesLoading } from '@/components/BubblesLoading';
+import { StreamingMarkdown } from '@/components/StreamingMarkdown';
 import { highlightTextStyles } from '@/styles';
 
 import type { AddPreferenceMemoryParams } from '../../types';

@@ -11,7 +11,7 @@ import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 
 import { taskExecutionStyles as styles } from './taskExecutionStyles';
-import TaskPickerOption from './TaskPickerOption';
+import { TaskPickerOption } from './TaskPickerOption';
 
 interface TaskRepoChipProps {
   /** The assignee whose configured repos are offered. */
@@ -166,4 +166,4 @@ const TaskRepoChip = memo<TaskRepoChipProps>(
 
 TaskRepoChip.displayName = 'TaskRepoChip';
 
-export default TaskRepoChip;
+export { TaskRepoChip };

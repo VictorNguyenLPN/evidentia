@@ -88,4 +88,4 @@ const ReviewTarget = memo<{ review: ReviewTargetInput }>(({ review }) => {
 
 ReviewTarget.displayName = 'ReviewTarget';
 
-export default ReviewTarget;
+export { ReviewTarget };

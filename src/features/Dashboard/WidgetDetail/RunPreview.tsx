@@ -9,8 +9,8 @@ import { useTranslation } from 'react-i18next';
 import type { DashboardWidgetRunItem } from '@/services/dashboard';
 
 import { formatDuration } from '../utils/format';
-import WidgetOutputView from '../WidgetCard/views';
-import RunLogs from './RunLogs';
+import { WidgetOutputView } from '../WidgetCard/views';
+import { RunLogs } from './RunLogs';
 
 const RUN_STATUS_COLOR: Record<string, string> = {
   failed: 'error',
@@ -56,4 +56,4 @@ const WidgetRunPreview = memo<WidgetRunPreviewProps>(({ run, view }) => {
 
 WidgetRunPreview.displayName = 'DashboardWidgetRunPreview';
 
-export default WidgetRunPreview;
+export { WidgetRunPreview };

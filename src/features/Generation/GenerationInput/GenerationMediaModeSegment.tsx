@@ -166,4 +166,4 @@ const GenerationMediaModeSegment = memo<GenerationMediaModeSegmentProps>(
 
 GenerationMediaModeSegment.displayName = 'GenerationMediaModeSegment';
 
-export default GenerationMediaModeSegment;
+export { GenerationMediaModeSegment };

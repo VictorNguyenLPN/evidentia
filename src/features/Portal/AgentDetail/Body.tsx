@@ -5,9 +5,9 @@ import { Flexbox, Markdown, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import AsyncError from '@/components/AsyncError';
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { AsyncError } from '@/components/AsyncError';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { AgentNotFound } from '@/features/AgentNotFound';
 import { useCacheScope } from '@/libs/swr/useCacheScope';
 import { useAgentStore } from '@/store/agent';
@@ -79,4 +79,4 @@ const Body = memo(() => {
   );
 });
 
-export default Body;
+export { Body };

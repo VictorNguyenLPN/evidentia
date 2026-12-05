@@ -2,13 +2,13 @@ import { getBuiltinStreaming } from '@lobechat/builtin-tools/streamings';
 import { type ChatToolResult, type ToolIntervention } from '@lobechat/types';
 import { safeParsePartialJSON } from '@lobechat/utils';
 import { Flexbox } from '@lobehub/ui';
-import { memo, Suspense } from 'react';
+import { createElement, memo, Suspense } from 'react';
 
 import { useIsTimedOutUnanswered } from '../../../../hooks/useDeadlineClock';
-import AbortResponse from './AbortResponse';
-import LoadingPlaceholder from './LoadingPlaceholder';
-import RejectedResponse from './RejectedResponse';
-import ToolRender from './Render';
+import { AbortResponse } from './AbortResponse';
+import { LoadingPlaceholder } from './LoadingPlaceholder';
+import { RejectedResponse } from './RejectedResponse';
+import { ToolRender } from './Render';
 import { shouldShowCustomToolRender } from './shouldShowCustomToolRender';
 
 interface RenderProps {
@@ -94,15 +94,13 @@ const Render = memo<RenderProps>(
       if (StreamingRenderer) {
         const args = safeParsePartialJSON(requestArgs);
 
-        return (
-          <StreamingRenderer
-            apiName={apiName}
-            args={args}
-            identifier={identifier}
-            messageId={messageId}
-            toolCallId={toolCallId}
-          />
-        );
+        return createElement(StreamingRenderer, {
+          apiName,
+          args,
+          identifier,
+          messageId,
+          toolCallId,
+        });
       }
 
       // No custom streaming renderer, return null
@@ -151,4 +149,4 @@ const Render = memo<RenderProps>(
 
 Render.displayName = 'GroupToolRender';
 
-export default Render;
+export { Render };

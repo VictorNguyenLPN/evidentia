@@ -9,7 +9,7 @@ import type { ComponentPropsWithRef, MouseEvent as ReactMouseEvent, ReactNode } 
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { useTopicRemoteDeviceId } from '@/features/LocalFile/useTopicRemoteDeviceId';
 import { localFileService } from '@/services/electron/localFileService';
 import { useChatStore } from '@/store/chat';

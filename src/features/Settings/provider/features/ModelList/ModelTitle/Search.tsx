@@ -50,4 +50,4 @@ const Search = memo<SearchProps>(({ value, onChange, variant }) => {
     />
   );
 });
-export default Search;
+export { Search };

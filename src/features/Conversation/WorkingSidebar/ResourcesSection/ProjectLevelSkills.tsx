@@ -92,4 +92,4 @@ const ProjectLevelSkills = memo<ProjectLevelSkillsProps>(
 
 ProjectLevelSkills.displayName = 'ProjectLevelSkills';
 
-export default ProjectLevelSkills;
+export { ProjectLevelSkills };

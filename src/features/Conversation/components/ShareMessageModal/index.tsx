@@ -3,8 +3,8 @@ import { createModal } from '@lobehub/ui';
 import { t } from 'i18next';
 import { lazy, Suspense } from 'react';
 
-import SafeBoundary from '@/components/ErrorBoundary';
-import ContentLoading from '@/components/Loading/ContentLoading';
+import { SafeBoundary } from '@/components/ErrorBoundary';
+import { ContentLoading } from '@/components/Loading/ContentLoading';
 import { isChunkLoadError, notifyChunkError } from '@/utils/chunkError';
 
 import type { createStore } from '../../store';
@@ -13,7 +13,9 @@ import type { createStore } from '../../store';
 // library and pdf.js come with it. Every surface that lists messages reaches
 // this entry through its action bar; the modal opens on click and its content
 // loads inside it.
-const ShareMessageModal = lazy(() => import('./Content'));
+const ShareMessageModal = lazy(() =>
+  import('./Content').then((m) => ({ default: m.ShareMessageModal })),
+);
 
 const handleContentError = (error: unknown) => {
   if (isChunkLoadError(error)) notifyChunkError(error);

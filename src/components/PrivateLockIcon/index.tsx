@@ -36,4 +36,4 @@ const PrivateLockIcon = memo(() => {
 
 PrivateLockIcon.displayName = 'PrivateLockIcon';
 
-export default PrivateLockIcon;
+export { PrivateLockIcon };

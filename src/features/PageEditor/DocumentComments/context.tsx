@@ -8,7 +8,7 @@ import { usePermission } from '@/hooks/usePermission';
 import { isDocumentCommentsUnavailable } from '../isDocumentUnavailableError';
 import { usePageEditorStore } from '../store';
 import { DocumentCommentAnchorsProvider } from './anchor/context';
-import DocumentCommentHighlightStyle from './anchor/HighlightStyle';
+import { DocumentCommentHighlightStyle } from './anchor/HighlightStyle';
 import { readAnchoredDraftAnchor, restoreFailedAnchoredDraft } from './Composer';
 import type { DocumentCommentsState } from './useDocumentCommentsState';
 import { useDocumentCommentsState } from './useDocumentCommentsState';

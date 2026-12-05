@@ -101,4 +101,4 @@ const EmptySuggestions = memo<EmptySuggestionsProps>(({ onSelect }) => {
 
 EmptySuggestions.displayName = 'EmptySuggestions';
 
-export default EmptySuggestions;
+export { EmptySuggestions };

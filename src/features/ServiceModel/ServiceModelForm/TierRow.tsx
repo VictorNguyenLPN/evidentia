@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 
 import { type ModelRef } from '../serviceModelState';
-import ModelLabel from './ModelLabel';
+import { ModelLabel } from './ModelLabel';
 import { styles } from './style';
 import { type ModelKind, toOptionValue, useModelName, useModelOptions } from './useModelCatalog';
 
@@ -80,4 +80,4 @@ const TierRow = ({ disabled, modelKind, onChange, recommended, title, value }: T
   );
 };
 
-export default TierRow;
+export { TierRow };

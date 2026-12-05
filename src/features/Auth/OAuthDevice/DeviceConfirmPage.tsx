@@ -3,11 +3,11 @@
 import { memo } from 'react';
 import { useSearchParams } from 'react-router';
 
-import NotFound from '@/components/404';
+import { NotFound } from '@/components/404';
 
 import { useClientMetadata } from '../OAuthConsent/useClientMetadata';
-import OAuthGuard from '../OAuthGuard';
-import DeviceCodeConfirm from './DeviceCodeConfirm';
+import { OAuthGuard } from '../OAuthGuard';
+import { DeviceCodeConfirm } from './DeviceCodeConfirm';
 
 const DeviceConfirmPage = memo(() => {
   const [searchParams] = useSearchParams();
@@ -42,4 +42,4 @@ const DeviceConfirmPage = memo(() => {
 
 DeviceConfirmPage.displayName = 'DeviceConfirmPage';
 
-export default DeviceConfirmPage;
+export { DeviceConfirmPage };

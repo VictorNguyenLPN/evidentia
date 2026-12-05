@@ -85,13 +85,11 @@ describe('Cancel send message functionality tests', () => {
       });
 
       // Create operation with editor state
-      let operationId: string;
       act(() => {
         const res = result.current.startOperation({
           type: 'sendMessage',
           context: { agentId, topicId },
         });
-        operationId = res.operationId;
 
         result.current.updateOperationMetadata(res.operationId, {
           inputEditorTempState: mockEditorState,

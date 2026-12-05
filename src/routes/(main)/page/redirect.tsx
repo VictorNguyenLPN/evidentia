@@ -1,1 +1,1 @@
-export { default } from '@/features/Pages/PagesToDocsRedirect';
+export { PagesToDocsRedirect as default } from '@/features/Pages/PagesToDocsRedirect';

@@ -56,7 +56,7 @@ vi.mock('@/envs/app', async (importOriginal) => {
   return { ...original, appEnv: { ...original.appEnv, APP_URL: 'https://app.lobehub.test/' } };
 });
 
-const { default: app } = await import('../index');
+const { app } = await import('../index');
 
 const BASE = 'http://localhost/api/acceptance-review/v1';
 const ORIGIN = 'https://fieldnotes.app';

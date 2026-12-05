@@ -17,4 +17,4 @@ const Actions = memo(() => {
   );
 });
 
-export default Actions;
+export { Actions };

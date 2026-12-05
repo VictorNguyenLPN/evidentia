@@ -5,8 +5,10 @@ import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useUserDetailContext } from './DetailProvider';
-import StatusFilter, { type StatusFilterValue } from './StatusFilter';
-import UserGroupCard from './UserGroupCard';
+import { StatusFilter, type StatusFilterValue } from './StatusFilter';
+import { UserGroupCard } from './UserGroupCard';
+
+const EMPTY_FAVORITE_AGENT_GROUPS: never[] = [];
 
 interface UserGroupListProps {
   pageSize?: number;
@@ -19,7 +21,7 @@ const UserGroupList = memo<UserGroupListProps>(({ rows = 4, pageSize = 8 }) => {
     agentGroups = [],
     groupCount,
     forkedAgentGroups = [],
-    favoriteAgentGroups = [],
+    favoriteAgentGroups = EMPTY_FAVORITE_AGENT_GROUPS,
     isOwner,
   } = useUserDetailContext();
   const [currentPage, setCurrentPage] = useState(1);
@@ -54,17 +56,12 @@ const UserGroupList = memo<UserGroupListProps>(({ rows = 4, pageSize = 8 }) => {
     }
 
     return allGroups;
-  }, [agentGroups, forkedAgentGroups, statusFilter, searchQuery]);
+  }, [agentGroups, favoriteAgentGroups, forkedAgentGroups, statusFilter, searchQuery]);
 
   const paginatedGroups = useMemo(() => {
     const startIndex = (currentPage - 1) * pageSize;
     return filteredGroups.slice(startIndex, startIndex + pageSize);
   }, [filteredGroups, currentPage, pageSize]);
-
-  // Reset to page 1 when filter or search changes
-  useMemo(() => {
-    setCurrentPage(1);
-  }, [statusFilter, searchQuery]);
 
   if (agentGroups.length === 0 && forkedAgentGroups.length === 0) return null;
 
@@ -86,9 +83,18 @@ const UserGroupList = memo<UserGroupListProps>(({ rows = 4, pageSize = 8 }) => {
               placeholder={t('user.searchPlaceholder')}
               styles={{ input: { height: 31, width: 320 } }}
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setCurrentPage(1);
+              }}
             />
-            <StatusFilter value={statusFilter} onChange={(value) => setStatusFilter(value)} />
+            <StatusFilter
+              value={statusFilter}
+              onChange={(value) => {
+                setStatusFilter(value);
+                setCurrentPage(1);
+              }}
+            />
           </Flexbox>
         )}
       </Flexbox>
@@ -112,4 +118,4 @@ const UserGroupList = memo<UserGroupListProps>(({ rows = 4, pageSize = 8 }) => {
   );
 });
 
-export default UserGroupList;
+export { UserGroupList };

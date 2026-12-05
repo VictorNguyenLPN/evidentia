@@ -6,18 +6,18 @@ import {
   type OrganizationDetailContextConfig,
   OrganizationDetailProvider,
 } from '../DetailProvider';
-import OrganizationHeader from './index';
+import { OrganizationHeader } from './index';
 
 vi.mock('@/features/Community/Detail/FollowButton', () => ({
-  default: ({ userId }: { userId: number }) => <button>follow-{userId}</button>,
+  FollowButton: ({ userId }: { userId: number }) => <button>follow-{userId}</button>,
 }));
 
 vi.mock('../FollowStats', () => ({
-  default: () => <div>organization-follow-stats</div>,
+  FollowStats: () => <div>organization-follow-stats</div>,
 }));
 
 vi.mock('./Banner', () => ({
-  default: () => <div data-testid="organization-banner" />,
+  Banner: () => <div data-testid="organization-banner" />,
 }));
 
 const createConfig = (

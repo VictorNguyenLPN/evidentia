@@ -42,4 +42,4 @@ const ItemCard = memo<ItemCardProps>(({ disabled, label, icon, iconFill = true, 
   );
 });
 
-export default ItemCard;
+export { ItemCard };

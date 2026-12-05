@@ -263,4 +263,4 @@ const InlineField = memo<InlineFieldProps>(
 
 InlineField.displayName = 'InlineField';
 
-export default InlineField;
+export { InlineField };

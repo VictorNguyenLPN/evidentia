@@ -106,11 +106,9 @@ const renderFooter = async ({
     useAnalytics: createAnalyticsApi,
   }));
   vi.doMock('@/components/ChangelogModal', () => ({
-    default: vi.fn(),
     openChangelogModal: vi.fn(),
   }));
   vi.doMock('@/components/FeedbackModal', () => ({
-    default: vi.fn(),
     openFeedbackModal: vi.fn(),
   }));
   function provideBugReportItem() {
@@ -120,19 +118,19 @@ const renderFooter = async ({
     useHelpMenuBugReportItem: provideBugReportItem,
   }));
   vi.doMock('@/features/Billboard', () => ({
-    default: () => null,
+    Billboard: () => null,
   }));
   vi.doMock('@/features/Billboard/MenuItems', () => ({
-    useBillboardMenuItems: () => billboardItems,
+    useBillboardMenuItems: vi.fn(() => billboardItems),
   }));
   vi.doMock('@/features/NavPanel', () => ({
-    useActiveNavKey: () => (homeSidebar ? 'home' : 'discover'),
+    useActiveNavKey: vi.fn(() => (homeSidebar ? 'home' : 'discover')),
   }));
   vi.doMock('@/features/User/UserPanel/ThemeButton', () => ({
-    default: () => null,
+    ThemeButton: () => null,
   }));
   vi.doMock('@/features/Workspace/WorkspaceLink', () => ({
-    default: ({ children, to }: { children: React.ReactNode; to: string }) => (
+    WorkspaceLink: ({ children, to }: { children: React.ReactNode; to: string }) => (
       <a href={to}>{children}</a>
     ),
   }));
@@ -171,7 +169,7 @@ const renderFooter = async ({
     useUserStore: selectFromUserStore,
   }));
 
-  const { default: Footer } = await import('./index');
+  const { Footer } = await import('./index');
 
   render(
     <MemoryRouter initialEntries={['/']}>

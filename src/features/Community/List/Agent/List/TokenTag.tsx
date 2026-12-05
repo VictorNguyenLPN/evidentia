@@ -78,4 +78,4 @@ const TokenTag = memo<TokenTagProps>(
   },
 );
 
-export default TokenTag;
+export { TokenTag };

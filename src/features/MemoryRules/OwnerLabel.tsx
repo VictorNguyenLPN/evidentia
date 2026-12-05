@@ -3,7 +3,7 @@
 import { cssVar, Flexbox } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 
 import type { OwnerSection } from './labels';
 import { styles } from './style';
@@ -44,4 +44,4 @@ const OwnerLabel = ({ count, owner }: OwnerLabelProps) => {
   );
 };
 
-export default OwnerLabel;
+export { OwnerLabel };

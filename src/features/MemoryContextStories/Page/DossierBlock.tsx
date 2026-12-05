@@ -7,8 +7,8 @@ import { memo, useState } from 'react';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { useStoryFormat } from '../format';
-import StatusMark from '../StatusMark';
-import EvidenceRow from './EvidenceRow';
+import { StatusMark } from '../StatusMark';
+import { EvidenceRow } from './EvidenceRow';
 
 /** Newest records shown before "show more"; enough to tell the latest turns. */
 const PREVIEW = 3;
@@ -105,4 +105,4 @@ const DossierBlock = memo<{ dossier: MemoryContextStoryDossier }>(({ dossier }) 
 
 DossierBlock.displayName = 'StoryDossierBlock';
 
-export default DossierBlock;
+export { DossierBlock };

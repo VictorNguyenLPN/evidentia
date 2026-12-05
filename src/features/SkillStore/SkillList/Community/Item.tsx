@@ -18,11 +18,11 @@ import { MoreHorizontalIcon, Plus, Trash2 } from 'lucide-react';
 import React, { memo, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MCPTag from '@/components/Plugins/MCPTag';
-import PluginAvatar from '@/components/Plugins/PluginAvatar';
-import McpDetail from '@/features/MCP/MCPDetail';
-import McpDetailLoading from '@/features/MCP/MCPDetail/Loading';
-import MCPInstallProgress from '@/features/MCP/MCPInstallProgress';
+import { MCPTag } from '@/components/Plugins/MCPTag';
+import { PluginAvatar } from '@/components/Plugins/PluginAvatar';
+import { Detail as McpDetail } from '@/features/MCP/MCPDetail';
+import { DetailsLoading as McpDetailLoading } from '@/features/MCP/MCPDetail/Loading';
+import { MCPInstallProgress } from '@/features/MCP/MCPInstallProgress';
 import { usePermission } from '@/hooks/usePermission';
 import { useMarketAuth } from '@/layout/AuthProvider/MarketAuth';
 import { useAgentStore } from '@/store/agent';
@@ -190,4 +190,4 @@ const Item = memo<DiscoverMcpItem>(({ name, description, icon, identifier }) => 
 
 Item.displayName = 'CommunityListItem';
 
-export default Item;
+export { Item };

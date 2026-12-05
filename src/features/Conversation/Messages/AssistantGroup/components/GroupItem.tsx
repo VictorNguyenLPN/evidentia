@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { usePermission } from '@/hooks/usePermission';
 
 import { useConversationStore } from '../../../store';
-import ContentBlock from './ContentBlock';
+import { ContentBlock } from './ContentBlock';
 import type { RenderableAssistantContentBlock } from './types';
 
 interface GroupItemProps extends RenderableAssistantContentBlock {
@@ -46,4 +46,4 @@ const GroupItem = memo<GroupItemProps>(
   isEqual,
 );
 
-export default GroupItem;
+export { GroupItem };

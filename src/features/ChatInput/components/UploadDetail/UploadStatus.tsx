@@ -86,4 +86,4 @@ const UploadStatus = memo<UploadStateProps>(({ error, status, size, uploadState 
   }
 });
 
-export default UploadStatus;
+export { UploadStatus };

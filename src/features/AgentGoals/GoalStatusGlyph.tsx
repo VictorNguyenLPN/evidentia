@@ -3,7 +3,7 @@ import { Icon } from '@lobehub/ui';
 import { memo } from 'react';
 
 import { TASK_STATUS_VISUALS } from '@/components/ExecutionStatus';
-import RunningGlyph from '@/features/Home/components/RunningGlyph';
+import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
 
 import { goalStatusToTaskStatus } from './goalPresentation';
 
@@ -21,4 +21,4 @@ const GoalStatusGlyph = memo<{ size?: number; status: GoalStatus }>(({ status, s
   return <Icon color={visual.color} icon={visual.icon} size={size} style={{ flexShrink: 0 }} />;
 });
 
-export default GoalStatusGlyph;
+export { GoalStatusGlyph };

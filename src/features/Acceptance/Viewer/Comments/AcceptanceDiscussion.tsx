@@ -15,13 +15,13 @@ import { useVerifyStore } from '@/store/verify';
 import { buildAuthReturnUrl, currentReturnPath } from '@/utils/authReturnUrl';
 
 import { useAcceptanceScope } from '../AcceptanceScope';
-import QuietState from '../QuietState';
+import { QuietState } from '../QuietState';
 import { useAcceptanceBundle } from '../useAcceptanceBundle';
-import AccessRequestEntry from './AccessRequestEntry';
+import { AccessRequestEntry } from './AccessRequestEntry';
 import { commentAnchorId, useCommentAnchor } from './anchor';
 import { commentAuthorName } from './CommentCard';
-import CommentComposer from './CommentComposer';
-import DiscussionAside from './DiscussionAside';
+import { CommentComposer } from './CommentComposer';
+import { DiscussionAside } from './DiscussionAside';
 import {
   CheckReference,
   entryStyles,
@@ -33,9 +33,9 @@ import { type DiscussionSection, groupDiscussionByRound } from './discussionRoun
 import type { DiscussionEntry } from './discussionTimeline';
 import { buildDiscussionTimeline } from './discussionTimeline';
 import { useAcceptanceComments } from './hooks';
-import RoundSection from './RoundSection';
+import { RoundSection } from './RoundSection';
 import { styles } from './style';
-import TimelineEvent from './TimelineEvent';
+import { TimelineEvent } from './TimelineEvent';
 
 /** Enough room to start writing without the box dominating the column. */
 const COMPOSER_MIN_HEIGHT = 80;
@@ -393,4 +393,4 @@ const AcceptanceDiscussion = memo<{ onOpenChecks?: () => void }>(({ onOpenChecks
 
 AcceptanceDiscussion.displayName = 'AcceptanceDiscussion';
 
-export default AcceptanceDiscussion;
+export { AcceptanceDiscussion };

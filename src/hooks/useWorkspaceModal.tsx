@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 import useMergeState from 'use-merge-value';
 
 import { useShowMobileWorkspace } from '@/hooks/useShowMobileWorkspace';
@@ -16,10 +16,14 @@ export const useWorkspaceModal = (
     value,
   });
 
+  const closeModal = useEffectEvent(() => {
+    setIsModalOpen(false);
+  });
+
   useEffect(() => {
     if (!mobile) return;
     if (!showMobileWorkspace) {
-      setIsModalOpen(false);
+      closeModal();
     }
   }, [mobile, showMobileWorkspace]);
 

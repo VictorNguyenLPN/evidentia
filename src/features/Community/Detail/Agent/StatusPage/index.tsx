@@ -111,4 +111,4 @@ const StatusPage = memo<StatusPageProps>(({ status }) => {
   );
 });
 
-export default StatusPage;
+export { StatusPage };

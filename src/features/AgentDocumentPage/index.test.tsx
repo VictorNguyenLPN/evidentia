@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
-import AgentDocumentPage from './index';
+import { AgentDocumentPage } from './index';
 
 vi.mock('@/features/FileViewer/FileDocumentPreview', () => ({
   FileDocumentPreview: ({ fileId }: { fileId?: string | null }) => (
@@ -35,7 +35,7 @@ vi.mock('@/features/PageEditor', () => ({
 }));
 
 vi.mock('@/features/RightPanel', () => ({
-  default: ({ children, expand }: { children?: ReactNode; expand?: boolean }) => (
+  RightPanel: ({ children, expand }: { children?: ReactNode; expand?: boolean }) => (
     <aside data-expand={String(expand)} data-testid="right-panel">
       {children}
     </aside>
@@ -47,7 +47,7 @@ const headerProps = vi.hoisted(() => ({
 }));
 
 vi.mock('./Header', () => ({
-  default: (props: Record<string, unknown>) => {
+  Header: (props: Record<string, unknown>) => {
     headerProps.current = props;
     return (
       <div data-document-id={props.documentId as string | undefined} data-testid="header">
@@ -106,7 +106,7 @@ const panelProps = vi.hoisted(() => ({
 }));
 
 vi.mock('@/features/FloatingChatPanel', () => ({
-  default: (props: Record<string, unknown>) => {
+  FloatingChatPanel: (props: Record<string, unknown>) => {
     panelProps.current = props;
     return (
       <div data-testid="floating-chat-panel">

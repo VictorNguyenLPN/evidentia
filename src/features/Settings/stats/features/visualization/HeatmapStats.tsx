@@ -94,4 +94,4 @@ const HeatmapStats = memo(() => {
   );
 });
 
-export default HeatmapStats;
+export { HeatmapStats };

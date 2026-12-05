@@ -1,3 +1,3 @@
 'use client';
 
-export { default } from '@/features/AgentDocumentPage/DocumentsEmpty';
+export { AgentDocumentsEmpty as default } from '@/features/AgentDocumentPage/DocumentsEmpty';

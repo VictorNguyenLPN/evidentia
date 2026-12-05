@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import EntityLinkElement from './element';
+import { EntityLinkElement } from './element';
 import { useEntityMarkdown } from './useEntityMarkdown';
 
 describe('useEntityMarkdown', () => {

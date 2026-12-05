@@ -5,9 +5,9 @@ import { Mail } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 
-import InboxMessageDetail from './InboxMessageDetail';
+import { InboxMessageDetail } from './InboxMessageDetail';
 import { identityStyles } from './style';
 
 interface MailSplitViewProps {
@@ -75,4 +75,4 @@ const MailSplitView = ({ inbox, mailbox, messageId }: MailSplitViewProps) => {
   );
 };
 
-export default MailSplitView;
+export { MailSplitView };

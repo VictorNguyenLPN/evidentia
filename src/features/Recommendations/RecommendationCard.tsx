@@ -2,7 +2,7 @@ import { Block, Button, cssVar, cx, Divider, Flexbox, Tag, Text, toast } from '@
 import { memo, type ReactNode, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import BriefCardSummary from '@/features/DailyBrief/BriefCardSummary';
+import { BriefCardSummary } from '@/features/DailyBrief/BriefCardSummary';
 import { styles as briefStyles } from '@/features/DailyBrief/style';
 import { homeType } from '@/features/Home/components/homeType';
 

@@ -9,16 +9,16 @@ import { HotkeysProvider } from 'react-hotkeys-hook';
 import { Outlet } from 'react-router';
 
 import WorkspaceContextSlot from '@/business/client/WorkspaceContextSlot';
-import RouteSegmentSkeleton from '@/components/Skeleton/RouteSegment';
+import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { BANNER_HEIGHT } from '@/features/AlertBanner/CloudBanner';
-import DesktopLayoutContainer from '@/features/DesktopLayoutContainer';
-import HotkeyHelperPanel from '@/features/HotkeyHelperPanel';
-import NavPanelShell from '@/features/NavPanel/Shell';
+import { DesktopLayoutContainer } from '@/features/DesktopLayoutContainer';
+import { HotkeyHelperPanel } from '@/features/HotkeyHelperPanel';
+import { NavPanelShell } from '@/features/NavPanel/Shell';
 import { DndContextWrapper } from '@/features/ResourceManager/DndContextWrapper';
 import { RouteMetaBridge } from '@/features/RouteMeta';
 import { usePlatform } from '@/hooks/usePlatform';
-import CmdkLazy from '@/layout/GlobalProvider/CmdkLazy';
-import dynamic from '@/libs/next/dynamic';
+import { CmdkLazy } from '@/layout/GlobalProvider/CmdkLazy';
+import { dynamic } from '@/libs/next/dynamic';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import DesktopHome from '../home';
@@ -28,8 +28,14 @@ import GatewayMuxWarmup from './GatewayMuxWarmup';
 import RegisterHotkeys from './RegisterHotkeys';
 import { styles } from './style';
 
-const CloudBanner = dynamic(() => import('@/features/AlertBanner/CloudBanner'));
-const GlobalApprovalNotification = dynamic(() => import('@/features/GlobalApprovalNotification'));
+const CloudBanner = dynamic(() =>
+  import('@/features/AlertBanner/CloudBanner').then((m) => ({ default: m.CloudBanner })),
+);
+const GlobalApprovalNotification = dynamic(() =>
+  import('@/features/GlobalApprovalNotification').then((m) => ({
+    default: m.GlobalApprovalNotification,
+  })),
+);
 
 const Layout: FC = () => {
   const { isPWA } = usePlatform();

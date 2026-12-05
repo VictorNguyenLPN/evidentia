@@ -5,7 +5,7 @@ import { memo } from 'react';
 
 import { densityVars } from '@/styles/densityVars';
 
-import PathBreadcrumb from './PathBreadcrumb';
+import { PathBreadcrumb } from './PathBreadcrumb';
 
 const styles = createStaticStyles(({ css }) => ({
   action: css`
@@ -171,4 +171,4 @@ const PreviewToolbar = memo<PreviewToolbarProps>(({ actions, deviceId, path, roo
 
 PreviewToolbar.displayName = 'PreviewToolbar';
 
-export default PreviewToolbar;
+export { PreviewToolbar };

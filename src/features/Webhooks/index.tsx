@@ -4,11 +4,11 @@ import { Center, Empty, Flexbox, Text } from '@lobehub/ui';
 import { WebhookIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import NotFound from '@/components/404';
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { NotFound } from '@/components/404';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { useAgentWebhooks } from '@/features/AgentWebhook/useAgentWebhooks';
-import WebhookItem from '@/features/AgentWebhook/WebhookItem';
+import { WebhookItem } from '@/features/AgentWebhook/WebhookItem';
 import { resolveAutomationsGate } from '@/features/Automations/gate';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
@@ -74,4 +74,4 @@ const Webhooks = () => {
   );
 };
 
-export default Webhooks;
+export { Webhooks };

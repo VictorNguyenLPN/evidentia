@@ -2,11 +2,11 @@ import { createStaticStyles, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
 import { LockIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 
-import KnowledgeIcon from '@/components/KnowledgeIcon';
+import { KnowledgeIcon } from '@/components/KnowledgeIcon';
 import { densityVars } from '@/styles/densityVars';
 import { type KnowledgeItem } from '@/types/knowledgeBase';
 
-import Actions from './Action';
+import { Actions } from './Action';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   card: css`
@@ -87,4 +87,4 @@ const MasonryItem = memo<MasonryItemProps>(
 
 MasonryItem.displayName = 'MasonryItem';
 
-export default MasonryItem;
+export { MasonryItem };

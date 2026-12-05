@@ -8,11 +8,11 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { GoalDecisionAsker } from '@/features/AgentGoals/GoalDecision';
-import FinalDocument from '@/features/AgentGoals/ProcessControl/FinalDocument';
+import { FinalDocument } from '@/features/AgentGoals/ProcessControl/FinalDocument';
 import { pickFinalDeliverable } from '@/features/AgentGoals/ProcessControl/goalAcceptanceReport';
-import GoalCriteriaResults from '@/features/AgentGoals/ProcessControl/GoalCriteriaResults';
+import { GoalCriteriaResults } from '@/features/AgentGoals/ProcessControl/GoalCriteriaResults';
 import { buildGoalGraphView } from '@/features/AgentGoals/ProcessControl/goalGraphViewModel';
-import GoalReportPage from '@/features/AgentGoals/ProcessControl/GoalReportPage';
+import { GoalReportPage } from '@/features/AgentGoals/ProcessControl/GoalReportPage';
 import {
   findFinalAcceptanceView,
   goalReportPageId,
@@ -211,4 +211,4 @@ const DeliveryBody = ({ graph }: { graph: NonNullable<ReturnType<typeof buildGoa
   );
 };
 
-export default GoalSignOffReport;
+export { GoalSignOffReport };

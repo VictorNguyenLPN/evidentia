@@ -13,4 +13,4 @@ const ReferTopic = memo<ReferTopicProps>(({ node }) => {
 
 ReferTopic.displayName = 'ReferTopic';
 
-export default ReferTopic;
+export { ReferTopic };

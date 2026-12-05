@@ -6,15 +6,15 @@ import { type CSSProperties, type DragEvent } from 'react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PrivateLockIcon from '@/components/PrivateLockIcon';
-import AgentGroupAvatar from '@/features/AgentGroupAvatar';
-import NavItem from '@/features/NavPanel/components/NavItem';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { PrivateLockIcon } from '@/components/PrivateLockIcon';
+import { AgentGroupAvatar } from '@/features/AgentGroupAvatar';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useGlobalStore } from '@/store/global';
 import { useHomeStore } from '@/store/home';
 
 import { useSidebarPinState } from '../../useSidebarPinState';
-import Actions from '../Item/Actions';
+import { Actions } from '../Item/Actions';
 import { useGroupDropdownMenu } from './useDropdownMenu';
 
 interface GroupItemProps {
@@ -145,4 +145,4 @@ const GroupItem = memo<GroupItemProps>(({ item, style, className, onNavigate }) 
   );
 });
 
-export default GroupItem;
+export { GroupItem };

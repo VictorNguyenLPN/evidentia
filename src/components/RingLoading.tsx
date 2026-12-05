@@ -49,4 +49,4 @@ const RingLoadingIcon = ({
   );
 };
 
-export default RingLoadingIcon;
+export { RingLoadingIcon };

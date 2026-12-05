@@ -13,4 +13,4 @@ const DashboardDynamicMeta = ({ onResolve, params }: DynamicRouteMetaProps) => {
   return null;
 };
 
-export default DashboardDynamicMeta;
+export { DashboardDynamicMeta };

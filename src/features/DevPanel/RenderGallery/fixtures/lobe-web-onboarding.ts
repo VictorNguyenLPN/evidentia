@@ -2,7 +2,7 @@
 
 import { defineFixtures, single } from './_helpers';
 
-export default defineFixtures({
+export const lobeWebOnboardingFixtures = defineFixtures({
   identifier: 'lobe-web-onboarding',
   meta: {
     description: 'Web onboarding intervention previews.',

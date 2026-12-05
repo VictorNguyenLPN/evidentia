@@ -1,7 +1,7 @@
 import type { PortalImpl } from '../types';
-import Body from './Body';
-import Header from './Header';
-import Title from './Title';
+import { Body } from './Body';
+import { VerifyReportHeader as Header } from './Header';
+import { Title } from './Title';
 import { useVerifyReportMoreMenu } from './useMoreMenu';
 
 export const VerifyReport: PortalImpl = {

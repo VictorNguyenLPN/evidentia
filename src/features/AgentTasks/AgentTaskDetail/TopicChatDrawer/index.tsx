@@ -29,10 +29,10 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import ChatList from '@/features/Conversation/ChatList';
+import { ChatList } from '@/features/Conversation/ChatList';
 import { ConversationProvider } from '@/features/Conversation/ConversationProvider';
 import { TaskCardScopeProvider } from '@/features/Conversation/Markdown/plugins/Task';
-import MessageItem from '@/features/Conversation/Messages';
+import { MessageItem } from '@/features/Conversation/Messages';
 import { PortalContent } from '@/features/Portal/PortalContent';
 import { useShareModal } from '@/features/ShareModal';
 import { LazySharePopover as SharePopover } from '@/features/SharePopover/lazy';
@@ -55,10 +55,10 @@ import { electronStylish } from '@/styles/electron';
 import { isForbiddenError } from '@/utils/forbiddenError';
 import { openTrustedExternalUrl } from '@/utils/openTrustedExternalUrl';
 
-import AssigneeAvatar from '../../features/AssigneeAvatar';
+import { AssigneeAvatar } from '../../features/AssigneeAvatar';
 import { useTopicDrawerArtifactPortal } from '../../hooks/useTopicDrawerArtifactPortal';
-import TaskAcceptanceWaitNotice from '../TaskAcceptanceWaitNotice';
-import FeedbackInput from './FeedbackInput';
+import { TaskAcceptanceWaitNotice } from '../TaskAcceptanceWaitNotice';
+import { FeedbackInput } from './FeedbackInput';
 
 const SHARE_ICON_SIZE = { blockSize: 32, size: 16 } as const;
 const DEFAULT_PANEL_HEIGHT = 'min(640px, calc(100dvh - 16px))';
@@ -251,7 +251,7 @@ const TopicChatDrawer = memo<TopicChatDrawerProps>(({ defaultExpanded = false })
 
   const handleCopyOperationId = useCallback(() => {
     if (activity?.operationId) void copyToClipboard(activity.operationId);
-  }, [activity?.operationId]);
+  }, [activity]);
 
   const handleOpenAgentTopic = useCallback(() => {
     if (!agentId || !topicId) return;
@@ -475,4 +475,4 @@ const TopicChatDrawer = memo<TopicChatDrawerProps>(({ defaultExpanded = false })
 
 TopicChatDrawer.displayName = 'TopicChatDrawer';
 
-export default TopicChatDrawer;
+export { TopicChatDrawer };

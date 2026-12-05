@@ -26,7 +26,7 @@ import { TAB_SPRING } from './motion';
 import { resolveCloseShortcut } from './resolveCloseShortcut';
 import { resolveNewTabUrl, tabScopeKey } from './scope';
 import { useStyles } from './style';
-import TabItem from './TabItem';
+import { TabItem } from './TabItem';
 import {
   layoutStrip,
   OVERFLOW_CONTROL_WIDTH,
@@ -341,4 +341,4 @@ const TabBar = () => {
   );
 };
 
-export default TabBar;
+export { TabBar };

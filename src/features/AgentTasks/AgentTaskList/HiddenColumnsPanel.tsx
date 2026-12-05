@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
 
-import TaskStatusIcon from '../features/TaskStatusIcon';
+import { TaskStatusIcon } from '../features/TaskStatusIcon';
 
 export const HIDDEN_PANEL_WIDTH = {
   collapsed: 36,
@@ -164,4 +164,4 @@ const HiddenColumnsPanel = memo<HiddenColumnsPanelProps>(
   },
 );
 
-export default HiddenColumnsPanel;
+export { HiddenColumnsPanel };

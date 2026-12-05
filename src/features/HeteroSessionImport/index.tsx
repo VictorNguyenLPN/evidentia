@@ -1,7 +1,7 @@
 import { createModal } from '@lobehub/ui';
 import { t } from 'i18next';
 
-import Content from './Content';
+import { Content } from './Content';
 
 /**
  * Import local CLI agent sessions (Claude Code / Codex) into the given agent.

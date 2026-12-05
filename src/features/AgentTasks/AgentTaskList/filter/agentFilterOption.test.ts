@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 
 import { toAgentFilterOption } from './agentFilterOption';
 

@@ -6,13 +6,13 @@ import { CopyIcon, DownloadIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ExportLayout, { ToolbarDivider } from '../components/ExportLayout';
+import { ExportLayout, ToolbarDivider } from '../components/ExportLayout';
 import { SelectChip, ToggleChip } from '../components/OptionChips';
 import { useShareData } from '../ShareDataProvider';
 import { useExportMessages } from '../useExportMessages';
 import { generateFullExport } from './generateFullExport';
 import { generateMessages } from './generateMessages';
-import Preview from './Preview';
+import { Preview } from './Preview';
 import { type FieldType } from './types';
 
 const DEFAULT_FIELD_VALUE: FieldType = {
@@ -106,4 +106,4 @@ const ShareJSON = memo(() => {
   );
 });
 
-export default ShareJSON;
+export { ShareJSON };

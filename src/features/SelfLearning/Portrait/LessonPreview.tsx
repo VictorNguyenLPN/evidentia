@@ -195,4 +195,4 @@ const LessonPreview = memo<LessonPreviewProps>(({ code, layer, lessonId, lessonP
 
 LessonPreview.displayName = 'ExpertiseLessonPreview';
 
-export default LessonPreview;
+export { LessonPreview };

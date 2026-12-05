@@ -4,10 +4,10 @@ import { createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SkeletonBar from '@/components/Skeleton/Bar';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { densityVars } from '@/styles/densityVars';
 
-import DeviceGrid from './DeviceGrid';
+import { DeviceGrid } from './DeviceGrid';
 import { UsageMeterSkeleton } from './DeviceHealth/UsageMeter';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -300,4 +300,4 @@ DeviceDetailSkeleton.displayName = 'DeviceDetailSkeleton';
 /** Route fallback for the workspace devices page (visibility tabs + toolbar + grid). */
 const DevicesPageSkeleton = () => <DevicesListSkeleton />;
 
-export default DevicesPageSkeleton;
+export { DevicesPageSkeleton };

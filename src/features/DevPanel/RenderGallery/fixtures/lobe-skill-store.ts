@@ -2,7 +2,7 @@
 
 import { defineFixtures, single } from './_helpers';
 
-export default defineFixtures({
+export const lobeSkillStoreFixtures = defineFixtures({
   identifier: 'lobe-skill-store',
   fixtures: {
     importFromMarket: single({

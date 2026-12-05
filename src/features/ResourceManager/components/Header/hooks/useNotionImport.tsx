@@ -6,7 +6,7 @@ import { type ChangeEvent } from 'react';
 import { useCallback, useRef } from 'react';
 
 import { createGuideModal } from '@/components/GuideModal';
-import GuideVideo from '@/components/GuideVideo';
+import { GuideVideo } from '@/components/GuideVideo';
 import { type DocumentAction } from '@/store/file/slices/document/action';
 import { unzipFile } from '@/utils/unzipFile';
 
@@ -175,4 +175,4 @@ const useNotionImport = ({
   };
 };
 
-export default useNotionImport;
+export { useNotionImport };

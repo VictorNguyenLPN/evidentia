@@ -28,17 +28,18 @@ import { PlusIcon } from 'lucide-react';
 import React, { memo, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarketSkillIcon from '@/components/MarketSkillIcon';
-import ActionDropdown from '@/features/ChatInput/ActionBar/components/ActionDropdown';
-import ComposioServerItem from '@/features/ChatInput/ActionBar/Tools/ComposioServerItem';
-import ComposioSkillIcon, {
+import { MarketSkillIcon } from '@/components/MarketSkillIcon';
+import { ActionDropdown } from '@/features/ChatInput/ActionBar/components/ActionDropdown';
+import { ComposioServerItem } from '@/features/ChatInput/ActionBar/Tools/ComposioServerItem';
+import {
+  ComposioSkillIcon,
   SKILL_ICON_SIZE,
 } from '@/features/ChatInput/ActionBar/Tools/ComposioSkillIcon';
-import LobehubSkillIcon from '@/features/ChatInput/ActionBar/Tools/LobehubSkillIcon';
-import LobehubSkillServerItem from '@/features/ChatInput/ActionBar/Tools/LobehubSkillServerItem';
-import MarketAgentSkillPopoverContent from '@/features/ChatInput/ActionBar/Tools/MarketAgentSkillPopoverContent';
-import ToolItem from '@/features/ChatInput/ActionBar/Tools/ToolItem';
-import ToolItemDetailPopover from '@/features/ChatInput/ActionBar/Tools/ToolItemDetailPopover';
+import { LobehubSkillIcon } from '@/features/ChatInput/ActionBar/Tools/LobehubSkillIcon';
+import { LobehubSkillServerItem } from '@/features/ChatInput/ActionBar/Tools/LobehubSkillServerItem';
+import { MarketAgentSkillPopoverContent } from '@/features/ChatInput/ActionBar/Tools/MarketAgentSkillPopoverContent';
+import { ToolItem } from '@/features/ChatInput/ActionBar/Tools/ToolItem';
+import { ToolItemDetailPopover } from '@/features/ChatInput/ActionBar/Tools/ToolItemDetailPopover';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
 import { createSkillStoreModal } from '@/features/SkillStore';
 import { useFetchInstalledPlugins } from '@/hooks/useFetchInstalledPlugins';
@@ -66,11 +67,11 @@ import {
 } from '@/utils/toolEngineering/connectorActivation';
 
 import { type ItemDetail } from './ItemDetailPanel';
-import PluginTag from './PluginTag';
-import PopoverContent from './PopoverContent';
+import { PluginTag } from './PluginTag';
+import { PopoverContent } from './PopoverContent';
 import { getVisibleProfileToolIds } from './profileToolVisibility';
 import { selectProfileToolCatalogsSynced, useStalePluginAutoResolve } from './staleProfilePlugins';
-import ToolListGroup, { type ToolGroupMeta } from './ToolListGroup';
+import { type ToolGroupMeta, ToolListGroup } from './ToolListGroup';
 
 export interface AgentToolProps {
   /**
@@ -1129,4 +1130,4 @@ const AgentTool = memo<AgentToolProps>(
 
 AgentTool.displayName = 'AgentTool';
 
-export default AgentTool;
+export { AgentTool };

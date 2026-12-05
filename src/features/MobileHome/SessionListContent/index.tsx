@@ -3,8 +3,8 @@
 import { memo } from 'react';
 
 import { useAgentSearch } from '../Layout/AgentSearchContext';
-import DefaultMode from './DefaultMode';
-import SearchMode from './SearchMode';
+import { DefaultMode } from './DefaultMode';
+import { SearchMode } from './SearchMode';
 
 const SessionListContent = memo(() => {
   const { keywords } = useAgentSearch();
@@ -15,4 +15,4 @@ const SessionListContent = memo(() => {
 
 SessionListContent.displayName = 'SessionListContent';
 
-export default SessionListContent;
+export { SessionListContent };

@@ -3,13 +3,13 @@
 import { cssVar, Flexbox } from '@lobehub/ui';
 import { useLocation } from 'react-router';
 
-import NavHeader from '@/features/NavHeader';
-import SettingContainer from '@/features/Setting/SettingContainer';
+import { NavHeader } from '@/features/NavHeader';
+import { SettingContainer } from '@/features/Setting/SettingContainer';
 import { PROVIDER_MENU_WIDTH } from '@/features/Settings/provider/constants';
 
-import SkeletonBar from '../Bar';
-import SkeletonList from '../NavPanel/List';
-import SurfaceSkeleton from '../Surface';
+import { SkeletonBar } from '../Bar';
+import { SkeletonList } from '../NavPanel/List';
+import { SurfaceSkeleton } from '../Surface';
 
 const isProviderGridPath = (pathname: string) => /\/provider(?:\/all)?\/?$/.test(pathname);
 
@@ -54,4 +54,4 @@ const ProviderSettingsSkeleton = () => (
   </Flexbox>
 );
 
-export default ProviderSettingsSkeleton;
+export { ProviderSettingsSkeleton };

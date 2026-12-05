@@ -1,119 +1,101 @@
-# LobeHub Development Guidelines
+# Evidentia Development Guidelines
 
-Guidelines for using AI coding agents in this opensource LobeHub repository.
+Evidentia is a trimmed fork of LobeHub. Work against this checkout, not assumptions about upstream LobeHub or its private Cloud deployment. Upstream history is preserved on branch `legacy`.
 
-## Tech Stack
+## Codex and skills
 
-- Next.js 16 + React 19 + TypeScript
-- SPA inside Next.js with `react-router-dom`
-- `@lobehub/ui` for UI implementation (components plus `createStaticStyles` / `cssVar` for styles)
-- react-i18next for i18n; zustand for state management
-- SWR for data fetching; TRPC for type-safe backend
-- Drizzle ORM with PostgreSQL; Vitest for testing
+- `AGENTS.md` owns repository-wide architecture and workflow. Task-specific instructions live in `.agents/skills/<name>/SKILL.md`; read the relevant skill before editing that domain.
+- Codex discovers repository skills directly from `.agents/skills`. Keep one canonical copy here; a `.codex/skills` symlink or global skill installation is unnecessary. Invoke a skill explicitly with `$skill-name` when needed.
+- `agents/openai.yaml` holds Codex metadata and invocation policy. Preserve explicit-only policies; do not translate another agent's metadata into different behavior.
+- Use the user's language for discussion. Keep code identifiers and shared technical documentation in English.
+- Inspect `git status` before editing. Preserve unrelated uncommitted changes. Do not switch branches, reset, or overwrite them to perform setup.
+- Keep credentials in ignored environment files; never copy local secrets into instructions or reports. Repository setup must not change global Codex permissions, model settings, or MCP connections.
 
-## Agent Skills
+## Current scope
 
-`AGENTS.md` owns repository-wide architecture and workflow. Keep detailed implementation rules in skills so they have one source of truth.
+- Primary delivery: Evidentia Web, using `dev:evidentia` and `build:evidentia`.
+- `apps/desktop` and upstream Desktop release/security workflows have been removed. Electron-named components, bridge packages and `.desktop` variants remain as inherited code; their presence does not make Electron a supported build target.
+- Mobile web, auth, share, workbench, CLI, bot adapters, agent runtimes and database packages still exist. Keep their shared contracts intact when touched. Existence does not mean they are enabled in the Evidentia preset.
+- The Evidentia scripts disable canvas, mobile auth/TRPC, excluded webhooks/workflows/device routes, share SPA and workbench SPA through `DISABLE_*` flags. Check `package.json`, `.env.example`, and the actual route/build gates before changing these boundaries. Do not restore excluded features as a side effect of a fix.
+- Only `.github/workflows/ci.yml` is currently installed. Do not assume upstream translation, release, deployment, or Cloud workflows exist.
+- Keep inherited `@lobechat/*`, `@lobehub/*`, `LOBE*` names where code or configuration still uses them. Do not rename runtime contracts merely to match branding.
 
-The `acceptance` skill is generated from the default branch of [lobehub/acceptance](https://github.com/lobehub/acceptance). Maintain its source there; update the committed `.agents/skills/acceptance/` copy using `bun apps/cli/src/index.ts acceptance update`. Repository-specific acceptance setup stays in `.agents/acceptance/`.
+## Tech stack
 
-- **React and TSX**: Before editing components, component state, render boundaries, or memoization, read the `react` skill. It owns component selection, styling, state locality, and render-performance rules.
-- **Heavy domain features**: When splitting a fat Viewer/Page into reusable pieces (page vs portal vs share vs micro-app), read the `compose-atoms` skill. Split on mountable capabilities, not visual sections, and do not hide unused work behind `readOnly` / `mode` flags.
+- Next.js 16, React 19, TypeScript; SPA routing uses `react-router`.
+- UI atoms come from `@lobehub/ui`; new SPA styles use StyleX and the existing theme tokens. Read `react` before editing TSX, component state or render boundaries. Follow the existing migration rules for legacy styles.
+- react-i18next for text, Zustand for state, `local-replica` for new server-backed UI data; SWR remains in legacy fetch paths. Read `data-fetching-architecture` and `zustand` for data work.
+- tRPC, Drizzle/PostgreSQL and Vitest. Exact versions live in `package.json`.
 
-## Code Ownership
+## Code ownership
 
-For the full repository map or help locating a code layer, read the `project-overview` skill.
+Read `project-overview` when locating a code layer, and `source-layout` before adding, moving or splitting files.
 
-- `apps/server/src`: backend runtime, routers, and services, imported through `@/server/*`. `src/app/(backend)` contains Next.js route shells only; do not put backend business logic there.
-- Server business code reaches Redis through domain methods in `apps/server/src/services/redis` (`redisService.deviceSystemInfo`, `skillTools`, `workspaceRescan`). The service aggregates domains and owns connections, keys, TTL and consistency policy. `apps/server/src/modules/Redis` is only the client/provider layer, not the business service. Add missing business methods to the service and missing transport primitives to the client. Generic cache/claim helpers stay internal to the service boundary. Oxlint prevents new direct client access; its explicit legacy migration list only shrinks.
-- `src/app`: Next.js HTML/auth shells. Web shell helpers belong under `src/libs` or the relevant app segment, not `src/server`.
-- `src/spa`: SPA entry points and React Router configuration. `src/routes` holds thin page segments that compose `src/features`; business UI and logic belong in features by domain.
-- `src/services` and `src/store`: client API services and Zustand state. Keep fetch/cache guidance in `data-fetching-architecture` and store conventions in `zustand`.
-- `apps/cli`: CLI application. `packages` holds shared code, including `database`, `agent-runtime`, `env`, and `locales`.
-- `e2e`: end-to-end tests using Cucumber and Playwright.
-
-Before changing SPA routes, read the `spa-routes` skill. Register common Web/Electron paths, metadata, lazy loaders and `preloadId` values once in `src/spa/router/desktopRouter.shared.tsx`; keep `desktopRouter.config*.tsx` limited to platform differences and `desktopRouter.sync.test.tsx` passing. Do not create `features` directories inside `src/routes`.
+- `apps/server/src`: backend services, routers and runtime, imported as `@/server/*`. `src/app/(backend)` contains Next.js route shells, not backend business logic.
+- Business Redis access goes through domain methods in `apps/server/src/services/redis`. `modules/Redis` owns transport and connections; generic cache/claim helpers stay inside the service boundary.
+- `src/app`: Next.js HTML/auth shells. Web shell helpers belong under `src/libs` or the relevant app segment.
+- `src/spa`: SPA entries and router configuration. `src/routes` contains thin segments composing `src/features`; never create a `features` directory inside `src/routes`.
+- Read `spa-routes` before route changes. Web content routes live in `desktopRouter.shared.tsx` and its subtree modules; the historical filename refers to the wide-screen Web layout. Check mobile parity and existing router tests for affected paths.
+- `src/services`, `src/store`: client API services and Zustand state.
+- `apps/auth`, `apps/share`, `apps/workbench`: retained micro apps. Read `split-micro-app` only when touching those surfaces.
+- `apps/cli`: separately installed CLI, excluded from the root pnpm workspace. Do not assume its default server is Evidentia.
+- `packages`: shared runtime, database, model, locale and tool code. `e2e`: Cucumber/Playwright tests.
+- Read `compose-atoms` when splitting a heavy domain across multiple hosts; ordinary component splits use `react`.
 
 ## Development
 
-### Starting the Dev Environment
+Use `pnpm` to manage dependencies, `bun run` for package scripts and `bunx` for executables. Match CI's Node version in `.github/actions/setup-env/action.yml` and the pnpm version in `package.json`.
 
 ```bash
-# SPA dev mode (frontend only, proxies API to localhost:3010)
-bun run dev:spa
-
-# Full-stack dev (Next.js + Vite SPA concurrently)
-bun run dev
-
-# Standalone Hono backend service
-pnpm --filter @lobechat/server dev
+pnpm install
+# Configure ignored .env files from the applicable examples before starting services.
+bun run dev:docker
+pnpm db:migrate
+bun run dev:evidentia
 ```
 
-The file-parse worker is a prebuilt file the server starts by absolute path. `bun run dev`, `dev:next` and `dev:bun` build it before starting (`bun run build:file-parse-worker`). The standalone Hono `pnpm --filter @lobechat/server dev` does not build it and runs with `apps/server` as the working directory, so build it from the repo root first and point `FILE_PARSE_WORKER_PATH` at the absolute path of `<repo root>/dist/file-parse-worker/fileParseWorker.mjs` (for example `FILE_PARSE_WORKER_PATH="$(git rev-parse --show-toplevel)/dist/file-parse-worker/fileParseWorker.mjs"`). Known baseline limitation: that Hono `dev` script calls `vite-node`, which is not declared as a dependency, and it was not verified against a real server.
+- `dev:docker` starts PostgreSQL, Redis, RustFS and SearXNG from `docker-compose/dev/docker-compose.yml`; that stack has its own `.env` example. Reuse existing configuration without overwriting it.
+- `dev:evidentia` starts Next.js and Vite, builds the file-parse worker first, and prints the selected ports. Next.js starts scanning at 3010 and Vite at 9876 unless ports are supplied; use the printed local Next.js URL.
+- For frontend-only work against an already configured local backend, use `bun run dev:spa:evidentia`. Keep backend target and preset flags consistent.
+- `bun run dev` is the broader inherited preset. Prefer the Evidentia preset for this product. Do not use the LobeHub production debug proxy as a verification surface.
+- The standalone Hono server does not build the parse worker. Before using it, build `bun run build:file-parse-worker`, set `FILE_PARSE_WORKER_PATH` to the absolute `dist/file-parse-worker/fileParseWorker.mjs`, and inspect `apps/server/package.json` for its current runner requirements.
+- `dev:docker:reset` deletes PostgreSQL data. Use it only when the user explicitly authorizes that reset.
 
-After `dev:spa` starts, the terminal prints a **Debug Proxy** URL:
+## Git workflow
 
-```plaintext
-Debug Proxy: https://app.lobehub.com/_dangerous_local_dev_proxy?debug-host=http%3A%2F%2Flocalhost%3A9876
-```
+- Evidentia's integration and PR target is `main` (as configured in CI), not upstream `canary`. `legacy` is a historical reference, not a merge source for restoring whole configurations.
+- For new work, branch from current `main` when the task calls for a branch; preserve an in-progress checkout. Use `codex/<type>-<feature>` for Codex-created branches unless the user specifies another name.
+- Use rebase for pulls. Commit messages use a gitmoji prefix. Do not commit, push, publish or merge unless requested or already authorized.
+- New PRs default to draft. Read `pr` for PR creation and `deep-review` for code reviews. Full multi-agent deep review requires an explicit request; ordinary editing does not trigger it.
 
-Open this URL to develop locally against the production backend (app.lobehub.com). The proxy page loads your local Vite dev server's SPA into the online environment, enabling HMR with real server config.
+## Quality checks
 
-This proxy is a **development convenience, not a verification surface**: it runs your local frontend against production's backend, origin, and data. Acceptance must exercise the delivered branch in an environment that runs it — for which surface to use, see `.agents/acceptance/PROJECT.md` §4.
+Use `bun run check [changed-files...]` with explicit paths when unrelated changes already exist.
 
-### Git Workflow
+- Default: lint plus related tests. `--lint`, `--test`, `--type` compose. `--type` checks the full repo using `tsrs` over `tsconfig.type-check.json`.
+- Lint autofixes files; inspect its resulting diff. Tests use the nearest owning Vitest config. Never run `bun run test` for a focused change: it runs the full suite.
+- Bug fixes need a regression test that fails before the fix and passes after it. Pure style fixes may skip tests that would only assert stylesheet source strings.
+- Read `testing` for tests and mocks. Run package tests from their owning package. Keep source/test files at or below 1200 lines; an already oversized file must not grow.
+- `--alint` is optional and needs a configured provider. Do not provision one or incur model costs just for instruction changes.
+- CI checks lint, types, circular imports and PR conventions; the Web build runs on manual dispatch. Do not claim a build or tests passed from reading CI configuration.
 
-- **Branch strategy**: `canary` is the development branch (cloud production); `main` is the release branch (periodically cherry-picks from canary)
-- New branches should be created from `canary`; PRs should target `canary`
-- Use rebase for `git pull`
-- Commit messages: prefix with gitmoji
-- Branch format: `<type>/<feature-name>`
+## Product verification
 
-### Package Management
+Read `acceptance` to decide whether product verification is needed. Instruction-only changes, tooling changes and pure refactors without behavior changes do not need a new product run.
 
-- `pnpm` for dependency management
-- `bun` to run npm scripts
-- `bunx` for executable npm packages
+For behavior changes, verify the affected outcome on this checkout's local Evidentia app or an explicitly selected Evidentia deployment. Reuse evidence that still covers it. Rendered copy and tool-card/reply changes are UI behavior: inspect them in the browser, not only through API calls or unit tests. Record failures, missing credentials and untested paths accurately.
 
-### Quality Check
+Local reports and evidence are sufficient. Publishing to LobeHub Cloud, signing in to upstream services or provisioning upstream acceptance infrastructure is not part of Evidentia's default workflow. See `.agents/acceptance/PROJECT.md` for the local adapter.
 
-Use `bun run check [changed-files...]`.
+## Internationalization
 
-- Every bug fix needs a regression test that fails before the fix and passes after it. Skip pure style/CSS fixes when the only practical assertion would match stylesheet source strings.
-- Run once with the selectors needed: no selector means lint + related tests; `--lint`, `--test`, and `--type` compose. Default scope is all staged, unstaged and untracked changes; explicit paths override it.
-- Lint autofixes files: review the emitted diff. Tests use the nearest owning Vitest config. `--type` checks the full repo (`bun run type-check`). Never run `bun run test`, which runs the full suite.
-- `bun run type-check` runs `tsrs` (the Rust port of the TypeScript 7 compiler) over `tsconfig.type-check.json`. The package.json `check` script is the agent CLI (`bun run check`).
-- `--alint` is opt-in: model-backed rules in `packages/alint/` for judgement calls a linter cannot express. It needs a provider (`bun run alint:setup`); findings are warnings to fix or justify in the PR.
-- For a manual package test, run from the owning package: `cd packages/database && bunx vitest run --silent='passed-only' '[file-path]'`.
+Read `i18n` for user-facing text. Add English keys in `packages/locales/src/default/`, mirror them to `locales/en-US/` and hand-translate the matching `locales/zh-CN/` keys. Preserve existing locale coverage; do not infer a Vietnamese-only product policy from the discussion language.
 
-### Acceptance
+There is no automatic translation workflow in this fork. Other locales fall back to English for missing keys; disclose deferred translations. `bun run i18n` is an optional, slow, credentialed bulk operation, not a prerequisite for every text change.
 
-Use the `acceptance` skill to decide whether the delivery needs product verification and whether existing evidence already covers it. Opening or marking a PR ready is a checkpoint for that decision, not a trigger to rerun verification.
+## UI design
 
-- Documentation/instruction-only changes, pure refactors or tooling changes with no product behavior change, and gitlink-only syncs do not require a new acceptance run. State the reason in the PR; for a gitlink sync, link the upstream change and its existing acceptance when available.
-- Changes to rendered UI text, including locale keys and translations, change product behavior and are not exempt. A test that only asserts key presence does not show that the page renders the text.
-- Reuse a completed acceptance that covers the delivered behavior. If its report and evidence exist only locally, inspect and upload them with `lh acceptance run ingest`; if already published, reuse the link. Do not rerun the product merely to open a PR or obtain a report URL.
-- For new or changed product behavior not covered by valid evidence, verify the affected outcomes on the real product, capture the required evidence, and publish the result. The skill owns reuse criteria and the execution workflow.
-- Agent tool results and model replies shown in chat are Web UI outcomes even when the implementation is server-side. Verify the rendered tool card and parent reply, including the failure state when recovery is the goal. A provider request-payload fix that stops a chat error (for example, an upstream 400 on a model switch) needs a before/after chat run; unit tests and a direct upstream probe do not replace it.
-
-When acceptance is required, put its published `https://app.lobehub.com/acceptance/<id>` link in the PR body. Tests, lint, and type-check remain separate quality gates; they do not replace product acceptance.
-
-### i18n
-
-- Add keys to a namespace file under `packages/locales/src/default/` (e.g. `agent.ts`, `auth.ts`)
-- Ship en-US and zh-CN by hand in the same PR: author the English source in `packages/locales/src/default/*.ts`, mirror it to `locales/en-US/`, and hand-translate `locales/zh-CN/`.
-- Leave all other locales to the daily CI workflow (`.github/workflows/auto-i18n.yml`), which runs `bun run i18n` and opens an automated translation PR. Missing locale keys fall back to English until that PR is merged.
-- Run `bun run i18n` manually only when the translated locales are needed immediately instead of waiting for the daily workflow. It is slow and requires `OPENAI_API_KEY`; don't hand-translate the generated locales.
-
-### Code Style
-
-- Source and test files stay at or below 1200 lines; a file already over the limit must not grow. Before adding, moving, or splitting files, read the `source-layout` skill for placement, naming, test location, and how a large file becomes a directory.
-
-### Code Review
-
-Before reviewing a PR / diff / branch change, read the **deep-review** skill. Ordinary review requests use its light mode (one independent reviewer against the dimension quick checklists); the full multi-subagent deep mode runs only on explicit invocation.
-
-When designing or reviewing user-facing flows (empty/loading/error states, confirmations, async feedback, button hierarchy, lists at scale, pickers), follow LobeHub's design values — Natural / Meaningful / Certainty / Growth (自然 / 意义感 / 确定性 / 成长) — in the `ux` skill; [`DESIGN.md`](./DESIGN.md) covers visual tokens and voice.
+Use `lobe-design` as the design entry and read `.agents/ux/product.md` and `.agents/ux/components.md` for Evidentia-specific scope before its stage rules. Follow `react` for production component/styling implementation, `ux` for flows, and `DESIGN.md` for tokens and voice. The project applicability rules exclude removed targets and override generic upstream deployment assumptions.
 
 <!-- lobe-design:begin · managed by scripts/bootstrap.mjs · 不要手动编辑本块 -->
 

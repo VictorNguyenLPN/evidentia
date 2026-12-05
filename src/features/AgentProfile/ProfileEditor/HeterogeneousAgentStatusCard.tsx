@@ -34,7 +34,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ProviderItemRender } from '@/components/ModelSelect';
-import HeterogeneousAgentStatusGuide from '@/features/Electron/HeterogeneousAgent/StatusGuide';
+import { HeterogeneousAgentStatusGuide } from '@/features/Electron/HeterogeneousAgent/StatusGuide';
 import { supportsHeterogeneousApiMode } from '@/features/HeterogeneousAgent/apiMode';
 import { useProviderBindingCompatibleProviders } from '@/features/HeterogeneousAgent/hooks/useProviderBinding';
 import {
@@ -42,7 +42,7 @@ import {
   MODEL_PICKER_STYLE,
   modelPickerStyles,
 } from '@/features/HeterogeneousAgent/modelPicker';
-import ModelSelect from '@/features/ModelSelect';
+import { ModelSelect } from '@/features/ModelSelect';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import { binaryService } from '@/services/electron/binary';
@@ -977,4 +977,4 @@ const HeterogeneousAgentStatusCard = memo<HeterogeneousAgentStatusCardProps>((pr
 
 HeterogeneousAgentStatusCard.displayName = 'HeterogeneousAgentStatusCard';
 
-export default HeterogeneousAgentStatusCard;
+export { HeterogeneousAgentStatusCard };

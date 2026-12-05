@@ -4,7 +4,7 @@ import { CodeDiff, Flexbox, Select, Text } from '@lobehub/ui';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import type { DashboardWidgetVersionItem } from '@/services/dashboard';
 import { dashboardSelectors, useDashboardStore } from '@/store/dashboard';
 
@@ -137,4 +137,4 @@ const VersionDiff = memo<VersionDiffProps>(({ widgetId, targetVersionId }) => {
 
 VersionDiff.displayName = 'DashboardVersionDiff';
 
-export default VersionDiff;
+export { VersionDiff };

@@ -2,7 +2,7 @@ import { Settings } from 'lucide-react';
 import { type ComponentType, lazy } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SettingsPageSkeleton from '@/components/Skeleton/Settings/Page';
+import { SettingsPageSkeleton } from '@/components/Skeleton/Settings/Page';
 import { usePublishDynamicRouteMeta } from '@/features/RouteMeta/usePublishDynamicRouteMeta';
 import type { DynamicRouteMetaProps } from '@/spa/router/routeMeta';
 import { routeMeta } from '@/spa/router/routeMeta';
@@ -58,7 +58,9 @@ export const createSettingsRouteMeta = ({ Skeleton, tab }: SettingsRouteMetaOpti
 export const settingsRouteMeta = createSettingsRouteMeta();
 
 // Route metas load with the router on first paint; keep the AI infra store out of that graph.
-const ProviderDynamicMeta = lazy(() => import('./ProviderDynamicMeta'));
+const ProviderDynamicMeta = lazy(() =>
+  import('./ProviderDynamicMeta').then((m) => ({ default: m.ProviderDynamicMeta })),
+);
 
 /** A provider's detail (`/settings/provider/:providerId`), titled after the provider. */
 export const providerDetailRouteMeta = routeMeta({

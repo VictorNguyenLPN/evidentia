@@ -26,7 +26,7 @@ vi.mock('../dmPairingStore', async () => (await import('./testUtils')).dmPairing
 vi.mock('@/server/modules/KeyVaultsEncrypt', async () =>
   (await import('./testUtils')).keyVaultsEncryptModule(),
 );
-vi.mock('@/server/modules/AgentRuntime/redis', async () =>
+vi.mock('@/server/modules/Redis/agentRuntime', async () =>
   (await import('./testUtils')).redisModule(),
 );
 vi.mock('@/business/server/bot/featureAccess', async () =>

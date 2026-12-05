@@ -15,11 +15,11 @@ import { useTranslation } from 'react-i18next';
 import { usePermission } from '@/hooks/usePermission';
 import { useTaskStore } from '@/store/task';
 
-import PriorityHighIcon from './icons/PriorityHighIcon';
-import PriorityLowIcon from './icons/PriorityLowIcon';
-import PriorityMediumIcon from './icons/PriorityMediumIcon';
-import PriorityNoneIcon from './icons/PriorityNoneIcon';
-import PriorityUrgentIcon from './icons/PriorityUrgentIcon';
+import { Icon as PriorityHighIcon } from './icons/PriorityHighIcon';
+import { Icon as PriorityLowIcon } from './icons/PriorityLowIcon';
+import { Icon as PriorityMediumIcon } from './icons/PriorityMediumIcon';
+import { Icon as PriorityNoneIcon } from './icons/PriorityNoneIcon';
+import { Icon as PriorityUrgentIcon } from './icons/PriorityUrgentIcon';
 import { renderMenuExtra } from './menuExtra';
 
 interface PriorityMeta {
@@ -157,20 +157,20 @@ const TaskPriorityTag = memo<TaskPriorityTagProps>(
     const IconRender = meta.icon;
     const isUrgent = currentLevel === 1;
 
-    const triggerNode = children ? (
-      children
-    ) : loading ? (
-      <Spin size={size} style={{ color: cssVar.colorTextDescription }} />
-    ) : (
-      <Tooltip title={t(`taskDetail.${meta.labelKey}` as never, { defaultValue: meta.label })}>
-        <span
-          className={isUrgent ? styles.triggerUrgent : styles.trigger}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <IconRender size={size} />
-        </span>
-      </Tooltip>
-    );
+    const triggerNode =
+      children ||
+      (loading ? (
+        <Spin size={size} style={{ color: cssVar.colorTextDescription }} />
+      ) : (
+        <Tooltip title={t(`taskDetail.${meta.labelKey}` as never, { defaultValue: meta.label })}>
+          <span
+            className={isUrgent ? styles.triggerUrgent : styles.trigger}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <IconRender size={size} />
+          </span>
+        </Tooltip>
+      ));
 
     if (disableDropdown) return <>{triggerNode}</>;
 
@@ -195,4 +195,4 @@ const TaskPriorityTag = memo<TaskPriorityTagProps>(
   },
 );
 
-export default TaskPriorityTag;
+export { TaskPriorityTag };

@@ -2,16 +2,16 @@ import dayjs from 'dayjs';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import Statistic from '@/components/Statistic';
-import StatisticCard from '@/components/StatisticCard';
-import TitleWithPercentage from '@/components/StatisticCard/TitleWithPercentage';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { Statistic } from '@/components/Statistic';
+import { StatisticCard } from '@/components/StatisticCard';
+import { TitleWithPercentage } from '@/components/StatisticCard/TitleWithPercentage';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
 import { formatShortenNumber } from '@/utils/format';
 import { lastMonth } from '@/utils/time';
 
 import { HeatmapType } from '../../types';
-import TotalCard from './ShareButton/TotalCard';
+import { TotalCard } from './ShareButton/TotalCard';
 
 /**
  * Cumulative token count. Derived from the daily token-heatmap series (same replica
@@ -75,4 +75,4 @@ const TotalTokens = memo<{ inShare?: boolean }>(({ inShare }) => {
   );
 });
 
-export default TotalTokens;
+export { TotalTokens };

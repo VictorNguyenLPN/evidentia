@@ -1,6 +1,6 @@
 import { Command } from 'cmdk';
 import { type ComponentProps, type ReactNode } from 'react';
-import { cloneElement, isValidElement, memo } from 'react';
+import { memo } from 'react';
 
 import { useCommandMenuContext } from '../CommandMenuContext';
 import { styles } from '../style';
@@ -63,15 +63,9 @@ const CommandItem = memo<CommandItemProps>((props) => {
 
   const { icon, children, unpinned: _unpinned, ...itemProps } = props;
 
-  // Clone the icon element and add the icon className if it's a valid React element
-  const iconWithClass =
-    isValidElement(icon) && typeof icon.type !== 'string'
-      ? cloneElement(icon, { className: styles.icon } as never)
-      : icon;
-
   return (
     <Command.Item {...itemProps}>
-      {iconWithClass}
+      {icon && <span className={styles.simpleIcon}>{icon}</span>}
       <div className={styles.itemContent}>
         <div className={styles.itemLabel}>{children}</div>
       </div>
@@ -81,4 +75,4 @@ const CommandItem = memo<CommandItemProps>((props) => {
 
 CommandItem.displayName = 'CommandItem';
 
-export default CommandItem;
+export { CommandItem };

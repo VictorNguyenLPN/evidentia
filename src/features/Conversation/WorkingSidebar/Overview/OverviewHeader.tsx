@@ -141,4 +141,4 @@ const OverviewHeader = memo<OverviewHeaderProps>(
 
 OverviewHeader.displayName = 'OverviewHeader';
 
-export default OverviewHeader;
+export { OverviewHeader };

@@ -25,7 +25,7 @@ import { BotIcon, CheckCircle2, MonitorSmartphone, RefreshCw, XCircle } from 'lu
 import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import {
   getBoundDevicePresence,
   getDeviceSelectState,
@@ -468,4 +468,4 @@ const RemoteAgentConfigCard = memo<RemoteAgentConfigCardProps>(
 
 RemoteAgentConfigCard.displayName = 'RemoteAgentConfigCard';
 
-export default RemoteAgentConfigCard;
+export { RemoteAgentConfigCard };

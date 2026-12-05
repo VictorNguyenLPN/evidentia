@@ -7,8 +7,8 @@ import type { ReactNode } from 'react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
-import AssigneeUserAvatar from '@/features/AgentTasks/features/AssigneeUserAvatar';
+import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
+import { AssigneeUserAvatar } from '@/features/AgentTasks/features/AssigneeUserAvatar';
 import { useAgentDisplayMeta } from '@/features/AgentTasks/shared/useAgentDisplayMeta';
 import { useUserDisplayMeta } from '@/features/AgentTasks/shared/useUserDisplayMeta';
 import { useChatStore } from '@/store/chat';

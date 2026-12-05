@@ -134,4 +134,4 @@ const TaskFindBar = memo<TaskFindBarProps>(
 
 TaskFindBar.displayName = 'TaskFindBar';
 
-export default TaskFindBar;
+export { TaskFindBar };

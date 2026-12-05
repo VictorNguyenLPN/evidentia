@@ -6,7 +6,7 @@ import { createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { filterChatOnlyActions } from './filterChatOnlyActions';
-import Token from './Token/TokenTag';
+import { Token } from './Token/TokenTag';
 
 const tokenMocks = vi.hoisted(() => ({
   useTokenBreakdown: vi.fn(),
@@ -18,12 +18,12 @@ vi.mock('@lobehub/ui/chat', () => ({
 }));
 
 vi.mock('./components/ActionPopover', () => ({
-  default: ({ children, content }: { children?: ReactNode; content?: ReactNode }) =>
+  ActionPopover: ({ children, content }: { children?: ReactNode; content?: ReactNode }) =>
     createElement('div', {}, children, content),
 }));
 
 vi.mock('./Token/TokenProgress', () => ({
-  default: ({ data }: { data: { id: string; value: number }[] }) =>
+  TokenProgress: ({ data }: { data: { id: string; value: number }[] }) =>
     createElement(
       'div',
       { 'data-testid': `token-progress-${data[0].id}` },

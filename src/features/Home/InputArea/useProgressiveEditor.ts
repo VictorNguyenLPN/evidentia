@@ -5,7 +5,8 @@ import { type HomeEditorInputProps } from './EditorInput';
 export type HomeEditorInputComponent = ComponentType<HomeEditorInputProps>;
 export type HomeEditorInputLoader = () => Promise<{ default: HomeEditorInputComponent }>;
 
-export const loadHomeEditorInput: HomeEditorInputLoader = () => import('./EditorInput');
+export const loadHomeEditorInput: HomeEditorInputLoader = () =>
+  import('./EditorInput').then((m) => ({ default: m.HomeEditorInput }));
 
 export const useProgressiveEditor = (
   loadEditorInput: HomeEditorInputLoader = loadHomeEditorInput,

@@ -7,7 +7,7 @@ import { dispatchClientTool } from '@/server/modules/AgentRuntime/dispatchClient
 import { agentToolResults } from './agentToolResults';
 
 const state = vi.hoisted(() => ({ redis: undefined as any }));
-vi.mock('@/server/modules/AgentRuntime/redis', () => ({
+vi.mock('@/server/modules/Redis/agentRuntime', () => ({
   getAgentRuntimeRedisClient: () => state.redis,
 }));
 it('waits and first-delivers independently for reused ids across assistant steps and actors', async () => {

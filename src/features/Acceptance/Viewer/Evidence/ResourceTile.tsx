@@ -204,4 +204,4 @@ const ResourceTile = memo<ResourceTileProps>(({ detail, item }) => {
 
 ResourceTile.displayName = 'AcceptanceResourceTile';
 
-export default ResourceTile;
+export { ResourceTile };

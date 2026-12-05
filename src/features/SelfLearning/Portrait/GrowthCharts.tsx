@@ -236,4 +236,4 @@ const GrowthCharts = memo<GrowthChartsProps>(({ domains }) => {
 
 GrowthCharts.displayName = 'ExpertiseGrowthCharts';
 
-export default GrowthCharts;
+export { GrowthCharts };

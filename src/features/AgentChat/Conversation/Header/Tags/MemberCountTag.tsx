@@ -27,4 +27,4 @@ const MemberCountTag = memo(() => {
   );
 });
 
-export default MemberCountTag;
+export { MemberCountTag };

@@ -12,8 +12,8 @@ import { useFileStore } from '@/store/file';
 import { type UploadFileItem } from '@/types/files/upload';
 
 import { openFilePreviewModal } from './FilePreviewModal.loader';
-import UploadIndicator from './UploadIndicator';
-import UploadTooltipContent from './UploadTooltipContent';
+import { UploadIndicator } from './UploadIndicator';
+import { UploadTooltipContent } from './UploadTooltipContent';
 import { useRepastePulse } from './useRepastePulse';
 import { getUploadChipState } from './utils';
 
@@ -162,4 +162,4 @@ const ImageCard = memo<UploadFileItem>((item) => {
 
 ImageCard.displayName = 'ImageCard';
 
-export default ImageCard;
+export { ImageCard };

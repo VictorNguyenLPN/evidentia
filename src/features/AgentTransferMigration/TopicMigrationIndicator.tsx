@@ -27,4 +27,4 @@ const TopicMigrationIndicator = memo<TopicMigrationIndicatorProps>(
 
 TopicMigrationIndicator.displayName = 'TopicMigrationIndicator';
 
-export default TopicMigrationIndicator;
+export { TopicMigrationIndicator };

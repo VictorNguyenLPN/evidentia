@@ -51,4 +51,4 @@ const BarButton = memo<BarButtonProps>(({ icon: Icon, label, onClick, title }) =
 
 BarButton.displayName = 'DevDockBarButton';
 
-export default BarButton;
+export { BarButton };

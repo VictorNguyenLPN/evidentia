@@ -2,7 +2,7 @@ import { Block, Flexbox, Text } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 
-import PluginAvatar from '@/features/PluginAvatar';
+import { PluginAvatar } from '@/features/PluginAvatar';
 import { pluginHelpers, useToolStore } from '@/store/tool';
 import { pluginSelectors } from '@/store/tool/selectors';
 
@@ -24,4 +24,4 @@ const Meta = memo<{
   );
 });
 
-export default Meta;
+export { Meta };

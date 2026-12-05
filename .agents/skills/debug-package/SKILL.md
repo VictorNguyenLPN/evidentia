@@ -1,7 +1,6 @@
 ---
 name: debug-package
 description: 'Use for debug() logging, lobe-* namespaces, DEBUG/localStorage.debug configuration and log formatting.'
-user-invocable: false
 ---
 
 # Debug Package Usage Guide
@@ -21,7 +20,6 @@ log('Formatted number: %d', number);
 
 ## Namespace Conventions
 
-- Desktop: `lobe-desktop:[module]`
 - Server: `lobe-server:[module]`
 - Client: `lobe-client:[module]`
 - Router: `lobe-[type]-router:[module]`
@@ -46,12 +44,6 @@ localStorage.debug = 'lobe-*';
 ```bash
 DEBUG=lobe-* bun run dev
 DEBUG=lobe-* pnpm dev
-```
-
-### Electron
-
-```typescript
-process.env.DEBUG = 'lobe-*';
 ```
 
 ## Example

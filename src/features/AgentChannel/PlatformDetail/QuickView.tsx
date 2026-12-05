@@ -7,7 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
 import type { SerializedPlatformDefinition } from '@/server/services/bot/platforms/types';
 import { densityTokens } from '@/styles/density.stylex';
 

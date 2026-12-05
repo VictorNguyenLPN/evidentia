@@ -46,4 +46,4 @@ const ExpandButton = memo(() => {
 
 ExpandButton.displayName = 'ExpandButton';
 
-export default ExpandButton;
+export { ExpandButton };

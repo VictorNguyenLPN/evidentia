@@ -11,4 +11,4 @@ const FieldLabel = ({ children, extra }: { children: ReactNode; extra?: ReactNod
   </Flexbox>
 );
 
-export default FieldLabel;
+export { FieldLabel };

@@ -4,7 +4,7 @@ import { Blocks, LayoutGridPlus } from 'lucide-react';
 import { lazy } from 'react';
 import { type RouteObject, useParams, useSearchParams } from 'react-router';
 
-import CommunityListSkeleton from '@/components/Skeleton/CommunityList';
+import { CommunityListSkeleton } from '@/components/Skeleton/CommunityList';
 import {
   MarketplaceCatalogSkeleton,
   MarketplaceDetailSkeleton,
@@ -130,7 +130,11 @@ export const marketplaceAppAndMcpRoutes: RouteObject[] = [
     ),
     handle: {
       meta: routeMeta({
-        DynamicMeta: lazy(() => import('@/features/Marketplace/Apps/AppDynamicMeta')),
+        DynamicMeta: lazy(() =>
+          import('@/features/Marketplace/Apps/AppDynamicMeta').then((m) => ({
+            default: m.AppDynamicMeta,
+          })),
+        ),
         icon: Blocks,
         Skeleton: MarketplaceDetailSkeleton,
         titleKey: 'navigation.marketplaceApps',

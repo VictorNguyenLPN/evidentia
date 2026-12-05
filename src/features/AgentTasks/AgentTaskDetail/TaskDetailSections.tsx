@@ -1,17 +1,17 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
-import TaskAcceptance from './TaskAcceptance';
-import TaskActivities from './TaskActivities';
-import TaskArtifacts from './TaskArtifacts';
+import { TaskAcceptance } from './TaskAcceptance';
+import { TaskActivities } from './TaskActivities';
+import { TaskArtifacts } from './TaskArtifacts';
 import { taskDetailLayoutStyles as styles } from './taskDetailLayoutStyles';
-import TaskDetailTitleInput from './TaskDetailTitleInput';
-import TaskGoalBar from './TaskGoalBar';
-import TaskInstruction from './TaskInstruction';
-import TaskParentBar from './TaskParentBar';
-import TaskProperties from './TaskProperties';
-import TaskStatusStrip from './TaskStatusStrip';
-import TaskSubtasks from './TaskSubtasks';
+import { TaskDetailTitleInput } from './TaskDetailTitleInput';
+import { TaskGoalBar } from './TaskGoalBar';
+import { TaskInstruction } from './TaskInstruction';
+import { TaskParentBar } from './TaskParentBar';
+import { TaskProperties } from './TaskProperties';
+import { TaskStatusStrip } from './TaskStatusStrip';
+import { TaskSubtasks } from './TaskSubtasks';
 
 /**
  * The scrollable body sections of a task detail, shared by the full-page
@@ -46,4 +46,4 @@ const TaskDetailSections = memo(() => {
   );
 });
 
-export default TaskDetailSections;
+export { TaskDetailSections };

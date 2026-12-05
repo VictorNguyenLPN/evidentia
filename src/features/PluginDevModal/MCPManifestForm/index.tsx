@@ -15,20 +15,20 @@ import isEqual from 'fast-deep-equal';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import KeyValueEditor from '@/components/KeyValueEditor';
-import MCPStdioCommandInput from '@/components/MCPStdioCommandInput';
-import ErrorDetails from '@/features/MCP/MCPInstallProgress/InstallError/ErrorDetails';
+import { KeyValueEditor } from '@/components/KeyValueEditor';
+import { MCPStdioCommandInput } from '@/components/MCPStdioCommandInput';
+import { ErrorDetails } from '@/features/MCP/MCPInstallProgress/InstallError/ErrorDetails';
 import { lambdaClient } from '@/libs/trpc/client';
 import { useToolStore } from '@/store/tool';
 import { mcpStoreSelectors, pluginSelectors } from '@/store/tool/selectors';
 import { type McpConnectionParams, type MCPErrorInfoMetadata } from '@/types/plugins';
 
-import ArgsInput from './ArgsInput';
-import BoundDeviceSelect from './BoundDeviceSelect';
-import CollapsibleSection from './CollapsibleSection';
+import { ArgsInput } from './ArgsInput';
+import { BoundDeviceSelect } from './BoundDeviceSelect';
+import { CollapsibleSection } from './CollapsibleSection';
 import { getMcpManifestSummary } from './mcpManifestSummary';
-import MCPTypeSelect from './MCPTypeSelect';
-import QuickImportSection from './QuickImportSection';
+import { MCPTypeSelect } from './MCPTypeSelect';
+import { QuickImportSection } from './QuickImportSection';
 import { hasAdvancedValue, useAdvancedSectionExpanded } from './useAdvancedSection';
 
 interface MCPManifestFormProps {
@@ -511,4 +511,4 @@ const MCPManifestForm = ({
   );
 };
 
-export default MCPManifestForm;
+export { MCPManifestForm };

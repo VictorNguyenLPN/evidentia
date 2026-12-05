@@ -5,7 +5,7 @@ import { memo } from 'react';
 import { SkeletonBar } from '@/components/Skeleton';
 
 import { agentGridStyles } from './AgentSection';
-import MarketCard from './MarketCard';
+import { MarketCard } from './MarketCard';
 
 const styles = stylex.create({
   row: {

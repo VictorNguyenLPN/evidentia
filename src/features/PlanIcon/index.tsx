@@ -131,4 +131,4 @@ const PlanIcon = ({ plan, ...rest }: PlanIconProps) => {
   return <PlanTag {...rest} label={t(`plans.plan.${plan}.title`)} theme={themes[plan].theme} />;
 };
 
-export default PlanIcon;
+export { PlanIcon };

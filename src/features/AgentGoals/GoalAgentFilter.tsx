@@ -18,7 +18,7 @@ import type { KeyboardEvent } from 'react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AssigneeAvatar from '@/features/AgentTasks/features/AssigneeAvatar';
+import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
 import { isInboxAgentId } from '@/features/AgentTasks/shared/isInboxAgent';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
@@ -230,4 +230,4 @@ const GoalAgentFilter = memo<GoalAgentFilterProps>(({ onChange, options, value }
 
 GoalAgentFilter.displayName = 'GoalAgentFilter';
 
-export default GoalAgentFilter;
+export { GoalAgentFilter };

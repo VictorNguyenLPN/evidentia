@@ -9,7 +9,7 @@ import { getLlmExecutorDeclarationFor } from '@/services/llmRelay';
 import { useChatStore } from '@/store/chat';
 
 import { dataSelectors, useConversationStore } from '../store';
-import BaseErrorForm from './BaseErrorForm';
+import { BaseErrorForm } from './BaseErrorForm';
 
 /**
  * Parks this client already tried to pick up on its own, so a pick-up that
@@ -108,4 +108,4 @@ const ClientLlmWaitingCard = memo<ClientLlmWaitingCardProps>(({ expiresAt, id, p
 
 ClientLlmWaitingCard.displayName = 'ClientLlmWaitingCard';
 
-export default ClientLlmWaitingCard;
+export { ClientLlmWaitingCard };

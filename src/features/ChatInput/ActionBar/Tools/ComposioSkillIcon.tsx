@@ -25,4 +25,4 @@ const ComposioSkillIcon = memo<Pick<ComposioAppType, 'icon' | 'label'> & { size:
 
 ComposioSkillIcon.displayName = 'ComposioSkillIcon';
 
-export default ComposioSkillIcon;
+export { ComposioSkillIcon };

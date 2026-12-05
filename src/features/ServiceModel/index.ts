@@ -1,2 +1,2 @@
-export { default as ChatAssistForm } from './ChatAssistForm';
-export { default as ServiceModelForm } from './ServiceModelForm';
+export { ChatAssistForm } from './ChatAssistForm';
+export { ServiceModelForm } from './ServiceModelForm';

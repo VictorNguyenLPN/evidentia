@@ -191,4 +191,4 @@ const PortalResourceCard = memo<PortalResourceCardProps>(
 
 PortalResourceCard.displayName = 'PortalResourceCard';
 
-export default PortalResourceCard;
+export { PortalResourceCard };

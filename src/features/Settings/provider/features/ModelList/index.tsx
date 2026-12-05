@@ -16,18 +16,18 @@ import {
 import { memo, Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 
-import DisabledModels from './DisabledModels';
-import EmptyModels from './EmptyModels';
-import EnabledModelList from './EnabledModelList';
-import ModelTitle from './ModelTitle';
+import { DisabledModels } from './DisabledModels';
+import { EmptyState as EmptyModels } from './EmptyModels';
+import { EnabledModelList } from './EnabledModelList';
+import { ModelTitle } from './ModelTitle';
 import { type ProviderSettingsContextValue } from './ProviderSettingsContext';
 import { ProviderSettingsContext } from './ProviderSettingsContext';
-import SearchResult from './SearchResult';
-import SkeletonList from './SkeletonList';
+import { SearchResult } from './SearchResult';
+import { SkeletonList } from './SkeletonList';
 
 interface ContentProps {
   id: string;
@@ -136,7 +136,7 @@ const Content = memo<ContentProps>(({ id }) => {
 
     // Only show tabs that have models (count > 0), but always show 'all' tab
     return allTabs.filter((tab) => tab.key === 'all' || tab.count > 0);
-  }, [modelCounts]);
+  }, [modelCounts, t]);
 
   // Ensure active tab is available, fallback to 'all' if current tab is hidden
   const availableTabKeys = tabs.map((tab) => tab.key);
@@ -204,4 +204,4 @@ const ModelList = memo<ModelListProps>(
   },
 );
 
-export default ModelList;
+export { ModelList };

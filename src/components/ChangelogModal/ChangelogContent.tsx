@@ -6,14 +6,14 @@ import { type Components } from 'react-markdown';
 import urlJoin from 'url-join';
 
 import { CustomMDX } from '@/components/mdx';
-import CollapsibleSection from '@/components/mdx/CollapsibleSection';
-import remarkCollapsibleSections from '@/components/mdx/remarkCollapsibleSections';
+import { CollapsibleSection } from '@/components/mdx/CollapsibleSection';
+import { remarkCollapsibleSections } from '@/components/mdx/remarkCollapsibleSections';
 import { CHANGELOG_URL } from '@/const/url';
 import { type Locales } from '@/locales/resources';
 import { type ChangelogIndexItem } from '@/types/changelog';
 
 import { useChangelogModalPost } from './useChangelog';
-import VersionTag from './VersionTag';
+import { VersionTag } from './VersionTag';
 
 interface ChangelogContentProps {
   data: ChangelogIndexItem[];
@@ -83,4 +83,4 @@ const ChangelogContent = ({ data }: ChangelogContentProps) => {
   );
 };
 
-export default ChangelogContent;
+export { ChangelogContent };

@@ -82,4 +82,4 @@ const FileItem = memo<FileItemProps>(
   },
 );
 
-export default FileItem;
+export { FileItem };

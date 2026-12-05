@@ -484,4 +484,4 @@ const EnvironmentVariables = memo<EnvironmentVariablesProps>(({ entries, onSave 
 
 EnvironmentVariables.displayName = 'EnvironmentVariables';
 
-export default EnvironmentVariables;
+export { EnvironmentVariables };

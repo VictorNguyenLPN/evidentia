@@ -5,8 +5,8 @@ import { useChatInputUploadKey } from '@/features/ChatInput/hooks/useChatInputUp
 import { useFileStore } from '@/store/file';
 import { type UploadFileItem } from '@/types/files';
 
-import File from './File';
-import Image from './Image';
+import { FileItem as File } from './File';
+import { FileItem as Image } from './Image';
 
 interface FileItemProps extends UploadFileItem {
   alt?: string;
@@ -61,4 +61,4 @@ const FileItem = memo<FileItemProps>((props) => {
   );
 });
 
-export default FileItem;
+export { FileItem };

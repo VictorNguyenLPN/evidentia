@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 import { DraftingCompassIcon, Globe2Icon, PanelsTopLeftIcon } from 'lucide-react';
 import { Activity, lazy, memo, Suspense, useEffect } from 'react';
 
-import BoardTabLabel from '@/features/Artboard/Conversation/BoardTabLabel';
+import { BoardTabLabel } from '@/features/Artboard/Conversation/BoardTabLabel';
 import { mcpEntryInstanceId } from '@/features/MCPApp/entrypoints';
 import { artboardIdOfTab, canvasIdOfTab } from '@/store/global/initialState';
 import { mcpAppActions } from '@/store/mcpApp/action';
@@ -11,8 +11,8 @@ import { useMcpAppStore } from '@/store/mcpApp/store';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import type { ComposerTarget } from '../types';
-import CanvasPane from './Canvas/CanvasPane';
-import CanvasTabLabel from './Canvas/CanvasTabLabel';
+import { CanvasPane } from './Canvas/CanvasPane';
+import { CanvasTabLabel } from './Canvas/CanvasTabLabel';
 import {
   browserSessionIdOfTab,
   type BrowserTabMetadata,
@@ -28,8 +28,10 @@ const McpAppPane = lazy(() => import('./McpAppPane').then((m) => ({ default: m.M
 const McpEntryPane = lazy(() =>
   import('./McpEntryPane').then((m) => ({ default: m.McpEntryPane })),
 );
-const BrowserPane = lazy(() => import('./Browser'));
-const BoardPane = lazy(() => import('@/features/Artboard/Conversation/BoardPane'));
+const BrowserPane = lazy(() => import('./Browser').then((m) => ({ default: m.BrowserPane })));
+const BoardPane = lazy(() =>
+  import('@/features/Artboard/Conversation/BoardPane').then((m) => ({ default: m.BoardPane })),
+);
 
 // Inline, because StyleX layout rules can lose to the `.lobe-flex` class of
 // Flexbox depending on stylesheet order.
@@ -212,4 +214,4 @@ const DynamicTabPanes = memo<DynamicTabPanesProps>(
 
 DynamicTabPanes.displayName = 'WorkingSidebarDynamicTabPanes';
 
-export default DynamicTabPanes;
+export { DynamicTabPanes };

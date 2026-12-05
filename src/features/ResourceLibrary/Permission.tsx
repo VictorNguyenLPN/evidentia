@@ -6,7 +6,7 @@ import { useParams } from 'react-router';
 
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
 import { useKnowledgeBaseItem } from '@/features/ResourceManager/hooks/useKnowledgeItem';
-import ResourceAccessPage from '@/features/ResourcePermission/ResourceAccessPage';
+import { ResourceAccessPage } from '@/features/ResourcePermission/ResourceAccessPage';
 
 /**
  * Member Permissions for one knowledge base — the Agent-style standalone page.
@@ -44,4 +44,4 @@ const LibraryPermission = memo(() => {
 
 LibraryPermission.displayName = 'LibraryPermission';
 
-export default LibraryPermission;
+export { LibraryPermission };

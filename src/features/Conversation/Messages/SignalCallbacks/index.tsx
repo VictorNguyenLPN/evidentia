@@ -101,4 +101,4 @@ const SignalCallbacks = memo<{ block: UISignalCallbacksBlock }>(({ block }) => {
 
 SignalCallbacks.displayName = 'SignalCallbacks';
 
-export default SignalCallbacks;
+export { SignalCallbacks };

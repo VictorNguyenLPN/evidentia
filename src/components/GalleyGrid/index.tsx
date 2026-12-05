@@ -2,7 +2,7 @@ import { Flexbox, useResponsive } from '@lobehub/ui';
 import { type ReactNode } from 'react';
 import { memo, useMemo } from 'react';
 
-import Grid from './Grid';
+import { Grid } from './Grid';
 import { MAX_SIZE_DESKTOP, MAX_SIZE_MOBILE } from './style';
 
 interface GalleyGridProps<T = any> {
@@ -38,7 +38,7 @@ const GalleyGrid = memo<GalleyGridProps>(({ items, renderItem: Render }) => {
       gap: mobile ? 4 : 6,
       max: (mobile ? MAX_SIZE_MOBILE : MAX_SIZE_DESKTOP) * scale,
     };
-  }, [mobile, items]);
+  }, [firstRow.length, items.length, mobile]);
 
   return (
     <Flexbox gap={gap}>
@@ -58,4 +58,4 @@ const GalleyGrid = memo<GalleyGridProps>(({ items, renderItem: Render }) => {
   );
 });
 
-export default GalleyGrid;
+export { GalleyGrid };

@@ -65,4 +65,4 @@ const MasonryViewSkeleton = memo<MasonrySkeletonProps>(({ columnCount }) => {
 
 MasonryViewSkeleton.displayName = 'MasonryViewSkeleton';
 
-export default MasonryViewSkeleton;
+export { MasonryViewSkeleton };

@@ -17,4 +17,4 @@ const Page = () => <SkillCatalogPageSkeleton viewMode={'connector'} />;
 
 const ConnectorSkeleton: SettingsTabSkeleton = { Body, Page };
 
-export default ConnectorSkeleton;
+export { ConnectorSkeleton };

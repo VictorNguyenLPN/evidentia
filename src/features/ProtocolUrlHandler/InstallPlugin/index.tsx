@@ -2,8 +2,8 @@
 
 import { memo } from 'react';
 
-import CustomPluginInstallModal from './CustomPluginInstallModal';
-import OfficialPluginInstallModal from './OfficialPluginInstallModal';
+import { CustomPluginInstallModal } from './CustomPluginInstallModal';
+import { OfficialPluginInstallModal } from './OfficialPluginInstallModal';
 import { type McpInstallRequest } from './types';
 import { PluginSource } from './types';
 
@@ -59,4 +59,4 @@ const PluginInstallConfirmModal = memo<PluginInstallConfirmModalProps>(
 
 PluginInstallConfirmModal.displayName = 'PluginInstallConfirmModal';
 
-export default PluginInstallConfirmModal;
+export { PluginInstallConfirmModal };

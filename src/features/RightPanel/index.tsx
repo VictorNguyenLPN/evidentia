@@ -1,7 +1,7 @@
 import { cssVar, DraggablePanel, type DraggablePanelProps, Drawer } from '@lobehub/ui';
 import { memo, Suspense, useState } from 'react';
 
-import SurfaceSkeleton from '@/components/Skeleton/Surface';
+import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { isMobileSurface } from '@/utils/mobileSurface';
@@ -117,4 +117,4 @@ const RightPanel = memo<RightPanelProps>(
   },
 );
 
-export default RightPanel;
+export { RightPanel };

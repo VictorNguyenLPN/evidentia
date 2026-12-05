@@ -2,10 +2,10 @@
 
 import { Icon } from '@lobehub/ui';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import Avatar from '@/components/Avatar';
-import WorkspaceAvatar from '@/components/WorkspaceAvatar';
-import ProjectAvatar from '@/features/Projects/ProjectAvatar';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { Avatar } from '@/components/Avatar';
+import { WorkspaceAvatar } from '@/components/WorkspaceAvatar';
+import { ProjectAvatar } from '@/features/Projects/ProjectAvatar';
 import { type ResolvedRouteMeta } from '@/spa/router/routeMeta';
 
 import { resolveTabVisual } from './resolveTabVisual';
@@ -66,4 +66,4 @@ const TabMetaIcon = ({ iconClassName, meta }: TabMetaIconProps) => {
   }
 };
 
-export default TabMetaIcon;
+export { TabMetaIcon };

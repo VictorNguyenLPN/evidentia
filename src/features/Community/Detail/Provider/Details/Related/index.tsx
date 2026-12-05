@@ -2,8 +2,8 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import List from '@/features/Community/List/Provider/List';
-import Title from '@/features/Community/Title';
+import { ProvoderList as List } from '@/features/Community/List/Provider/List';
+import { Title } from '@/features/Community/Title';
 
 import { useDetailContext } from '../../DetailProvider';
 
@@ -20,4 +20,4 @@ const Related = memo(() => {
   );
 });
 
-export default Related;
+export { Related };

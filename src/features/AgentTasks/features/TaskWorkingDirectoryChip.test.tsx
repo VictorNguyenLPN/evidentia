@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import TaskWorkingDirectoryChip from './TaskWorkingDirectoryChip';
+import { TaskWorkingDirectoryChip } from './TaskWorkingDirectoryChip';
 
 vi.mock('@lobehub/ui', async (importOriginal) => ({
   ...(await importOriginal<object>()),

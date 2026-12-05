@@ -7,7 +7,7 @@ import { Loader2Icon, PencilIcon } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import UserAvatar from '@/features/User/UserAvatar';
+import { UserAvatar } from '@/features/User/UserAvatar';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
 import { saveToast } from '@/store/utils/saveToast';
@@ -15,7 +15,7 @@ import { sx } from '@/styles/sx';
 import { imageToBase64 } from '@/utils/imageToBase64';
 import { createUploadImageHandler } from '@/utils/uploadFIle';
 
-import ProfileRow from './ProfileRow';
+import { ProfileRow } from './ProfileRow';
 
 const styles = stylex.create({
   overlay: {
@@ -47,7 +47,7 @@ const AvatarRow = () => {
   const [uploading, setUploading] = useState(false);
 
   const saveAvatar = useCallback(
-    async (avatar: string) => {
+    async function runSaveAvatar(avatar: string) {
       try {
         setUploading(true);
         const img = new Image();
@@ -63,7 +63,7 @@ const AvatarRow = () => {
       } catch (error) {
         console.error('Failed to upload avatar:', error);
         saveToast(error, {
-          retry: () => void saveAvatar(avatar),
+          retry: () => void runSaveAvatar(avatar),
           title: t('profile.avatarUploadError'),
         });
       } finally {
@@ -100,4 +100,4 @@ const AvatarRow = () => {
   );
 };
 
-export default AvatarRow;
+export { AvatarRow };

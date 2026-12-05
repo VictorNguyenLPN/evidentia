@@ -77,4 +77,4 @@ const StatusContent = memo<StatusContentProps>(({ taskDetail, messageId }) => {
 
 StatusContent.displayName = 'StatusContent';
 
-export default StatusContent;
+export { StatusContent };

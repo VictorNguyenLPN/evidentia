@@ -6,20 +6,20 @@ import { AGENT_SHARE_ALLOWED_PROVIDERS } from '@/business/agent-share';
 import { useBusinessModelListGuard } from '@/business/client/hooks/useBusinessModelListGuard';
 import { useAgentShareSupported } from '@/business/client/useAgentShareSupported';
 import { SkeletonBar } from '@/components/Skeleton';
-import ModelSwitchPanel from '@/features/ModelSwitchPanel';
+import { ModelSwitchPanel } from '@/features/ModelSwitchPanel';
 import { resolveModelDisabledReason } from '@/features/ModelSwitchPanel/utils';
 import { useEnabledChatModels } from '@/hooks/useEnabledChatModels';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 
-import SelectorTrigger from '../../components/SelectorTrigger';
+import { SelectorTrigger } from '../../components/SelectorTrigger';
 import { useAgentId } from '../../hooks/useAgentId';
 import { useAgentModelSelection } from '../../hooks/useAgentModelSelection';
 import { useModelLockTooltip } from '../../hooks/useModelLockTooltip';
 import { useReasoningEffortControl } from '../../hooks/useReasoningEffortControl';
 import { useActionBarContext } from '../context';
-import SelectorMenu from './SelectorMenu';
+import { SelectorMenu } from './SelectorMenu';
 import { useTopicModelSwitch } from './useTopicModelSwitch';
 
 const ModelSwitch = memo(() => {
@@ -149,4 +149,4 @@ const ModelSwitch = memo(() => {
 
 ModelSwitch.displayName = 'ModelSwitch';
 
-export default ModelSwitch;
+export { ModelSwitch };

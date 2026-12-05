@@ -107,4 +107,4 @@ const MessengerBanner = memo(() => {
 
 MessengerBanner.displayName = 'MessengerBanner';
 
-export default MessengerBanner;
+export { MessengerBanner };

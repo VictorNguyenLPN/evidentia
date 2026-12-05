@@ -95,4 +95,4 @@ const TaskCallbackMessage = memo<TaskCallbackMessageProps>(({ id }) => {
 
 TaskCallbackMessage.displayName = 'TaskCallbackMessage';
 
-export default TaskCallbackMessage;
+export { TaskCallbackMessage };

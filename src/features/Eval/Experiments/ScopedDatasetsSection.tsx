@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
 
-import DatasetRow from './DatasetRow';
+import { DatasetRow } from './DatasetRow';
 import type { useExperimentActions } from './useExperimentActions';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -50,4 +50,4 @@ const ScopedDatasetsSection = memo<ScopedDatasetsSectionProps>(({ actions }) => 
   );
 });
 
-export default ScopedDatasetsSection;
+export { ScopedDatasetsSection };

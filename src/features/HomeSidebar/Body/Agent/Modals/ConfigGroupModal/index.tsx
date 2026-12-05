@@ -7,13 +7,13 @@ import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import ImperativeModal from '@/components/ImperativeModal';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { usePermission } from '@/hooks/usePermission';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
 import type { SessionGroupItemBase } from '@/types/session';
 
-import GroupItem from './GroupItem';
+import { GroupItem } from './GroupItem';
 import { resolveConfigGroupList } from './sections';
 
 const styles = stylex.create({
@@ -99,4 +99,4 @@ const ConfigGroupModal = memo<ConfigGroupModalProps>(({ open, onCancel }) => {
   );
 });
 
-export default ConfigGroupModal;
+export { ConfigGroupModal };

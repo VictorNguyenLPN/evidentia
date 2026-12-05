@@ -4,13 +4,13 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import SideBarHeaderLayout from '@/features/NavPanel/SideBarHeaderLayout';
-import SortDropdown from '@/features/ResourceManager/components/Explorer/ToolBar/SortDropdown';
-import AddButton from '@/features/ResourceManager/components/Header/AddButton';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
+import { SortDropdown } from '@/features/ResourceManager/components/Explorer/ToolBar/SortDropdown';
+import { AddButton } from '@/features/ResourceManager/components/Header/AddButton';
 
-import LibraryFavoriteButton from './LibraryFavoriteButton';
-import LibraryHead from './LibraryHead';
-import LibrarySearchBar from './LibrarySearchBar';
+import { LibraryFavoriteButton } from './LibraryFavoriteButton';
+import { Head as LibraryHead } from './LibraryHead';
+import { LibrarySearchBar } from './LibrarySearchBar';
 import { useActiveLibraryId } from './useActiveLibraryId';
 
 const Header = memo(() => {
@@ -48,4 +48,4 @@ const Header = memo(() => {
   );
 });
 
-export default Header;
+export { Header };

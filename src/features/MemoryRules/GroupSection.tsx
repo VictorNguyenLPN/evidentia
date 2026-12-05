@@ -79,4 +79,4 @@ const GroupSection = ({ collapsed, count, group, menu, onToggle, onWrite }: Grou
   );
 };
 
-export default GroupSection;
+export { GroupSection };

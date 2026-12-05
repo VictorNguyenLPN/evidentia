@@ -26,25 +26,25 @@ import { taskService } from '@/services/task';
 import { useTaskStore } from '@/store/task';
 import { taskDetailSelectors } from '@/store/task/selectors';
 
-import CreateTaskInlineEntry from '../AgentTaskList/CreateTaskInlineEntry';
-import AssigneeAgentSelector from '../features/AssigneeAgentSelector';
-import AssigneeAvatar from '../features/AssigneeAvatar';
-import AssigneeMemberSelector from '../features/AssigneeMemberSelector';
-import AssigneeUserAvatar from '../features/AssigneeUserAvatar';
-import TaskPriorityTag from '../features/TaskPriorityTag';
-import TaskStatusTag from '../features/TaskStatusTag';
-import TaskSubtaskProgressTag from '../features/TaskSubtaskProgressTag';
-import TaskTriggerTag from '../features/TaskTriggerTag';
+import { CreateTaskInlineEntry } from '../AgentTaskList/CreateTaskInlineEntry';
+import { AssigneeAgentSelector } from '../features/AssigneeAgentSelector';
+import { AssigneeAvatar } from '../features/AssigneeAvatar';
+import { AssigneeMemberSelector } from '../features/AssigneeMemberSelector';
+import { AssigneeUserAvatar } from '../features/AssigneeUserAvatar';
+import { TaskPriorityTag } from '../features/TaskPriorityTag';
+import { TaskStatusTag } from '../features/TaskStatusTag';
+import { TaskSubtaskProgressTag } from '../features/TaskSubtaskProgressTag';
+import { TaskTriggerTag } from '../features/TaskTriggerTag';
 import { UnassignedAssigneeIcon } from '../features/UnassignedAssigneeIcon';
 import { useTaskContextMenuActions } from '../features/useTaskItemContextMenu';
 import { shouldShowMemberAssignee } from '../shared/memberAssigneeMode';
 import { styles } from '../shared/style';
 import { taskDetailPath } from '../shared/taskDetailPath';
 import { useTaskListOriginState } from '../shared/taskListOrigin';
-import RunSubtasksPreview from './RunSubtasksPreview';
-import TaskSectionHeader from './TaskSectionHeader';
-import TaskSubtaskStatusBar from './TaskSubtaskStatusBar';
-import TopicStatusIcon from './TopicStatusIcon';
+import { RunSubtasksPreview } from './RunSubtasksPreview';
+import { TaskSectionHeader } from './TaskSectionHeader';
+import { TaskSubtaskStatusBar } from './TaskSubtaskStatusBar';
+import { TopicStatusIcon } from './TopicStatusIcon';
 
 type TaskStatus = 'backlog' | 'canceled' | 'completed' | 'failed' | 'paused' | 'running';
 
@@ -464,4 +464,4 @@ const TaskSubtasks = memo(() => {
   );
 });
 
-export default TaskSubtasks;
+export { TaskSubtasks };

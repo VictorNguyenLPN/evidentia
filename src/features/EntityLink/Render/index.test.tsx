@@ -6,7 +6,7 @@ import { fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { EntityLinkHostProvider, type EntityLinkPortalScope } from '../host';
-import Render from './index';
+import { Render } from './index';
 import { InternalEntityPreview } from './InternalEntityPreview';
 
 const mockConst = vi.hoisted(() => ({

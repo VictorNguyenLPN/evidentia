@@ -52,4 +52,4 @@ const RelatedItem = memo<DiscoverModelDetailProviderItem>(({ description, id, na
   );
 });
 
-export default RelatedItem;
+export { RelatedItem };

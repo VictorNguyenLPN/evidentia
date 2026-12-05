@@ -12,4 +12,4 @@ const CanvasTabLabel = memo<{ canvasId: string }>(({ canvasId }) => {
 
 CanvasTabLabel.displayName = 'WorkingSidebarCanvasTabLabel';
 
-export default CanvasTabLabel;
+export { CanvasTabLabel };

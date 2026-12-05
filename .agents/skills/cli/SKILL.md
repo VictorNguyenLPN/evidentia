@@ -1,10 +1,13 @@
 ---
 name: cli
 description: LobeHub CLI (@lobehub/cli) development guide — commands, subcommands, architecture.
-disable-model-invocation: true
 ---
 
 # LobeHub CLI Development Guide
+
+## Evidentia target
+
+This CLI is retained upstream code and keeps its actual `@lobehub/cli` package name. It is excluded from the root pnpm workspace and needs its own install. Before authenticated commands, configure a separate dev profile and the intended Evidentia server/gateway explicitly. Inherited production defaults target LobeHub, not this fork. Use the actual port printed by `dev:evidentia`; ports in older examples below are illustrative.
 
 ## Overview
 
@@ -332,17 +335,17 @@ cd apps/cli && bun run dev -- agent list
 - If you get `UNAUTHORIZED` on API calls, your token may have expired — run `bun run dev -- login --server http://localhost:3011` again
 - Dev credentials are stored in `apps/cli/.lobehub-dev/` (gitignored), not in `~/.lobehub/`
 
-### Switching Between Local and Production
+### Separate CLI profiles
 
 ```bash
 # Dev mode (local server) — uses .lobehub-dev/
 cd apps/cli && bun run dev -- <command>
 
-# Production (app.lobehub.com) — uses ~/.lobehub/
+# Global profile — inspect its configured server before any command
 lh <command>
 ```
 
-The two environments are completely isolated by different credential directories.
+Credential directories isolate profiles; they do not prove that either profile targets Evidentia. Confirm its configured server before a mutation.
 
 ### Build & Test
 

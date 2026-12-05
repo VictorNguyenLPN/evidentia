@@ -30,4 +30,4 @@ const AddNewProvider = () => {
   return canManageProvider ? button : <Tooltip title={reason}>{button}</Tooltip>;
 };
 
-export default AddNewProvider;
+export { AddNewProvider };

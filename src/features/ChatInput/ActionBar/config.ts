@@ -1,19 +1,19 @@
-import VoiceDictation from '../Dictation';
-import VoiceMessage from '../VoiceMessage';
-import AgentMode from './AgentMode';
-import Clear from './Clear';
-import History from './History';
-import Memory from './Memory';
-import Mention from './Mention';
-import Model from './Model';
-import Params from './Params';
-import Plus from './Plus';
-import PromptTransform from './PromptTransform';
-import Search from './Search';
-import ContextWindow from './Token';
-import Tools from './Tools';
-import Typo from './Typo';
-import Upload from './Upload';
+import { Dictation as VoiceDictation } from '../Dictation';
+import { VoiceMessage } from '../VoiceMessage';
+import { AgentMode } from './AgentMode';
+import { Clear } from './Clear';
+import { History } from './History';
+import { Memory } from './Memory';
+import { Mention } from './Mention';
+import { ModelSwitch as Model } from './Model';
+import { Params } from './Params';
+import { Plus } from './Plus';
+import { PromptTransform } from './PromptTransform';
+import { Search } from './Search';
+import { ContextWindow } from './Token';
+import { Tools } from './Tools';
+import { Typo } from './Typo';
+import { FileUpload as Upload } from './Upload';
 
 export const actionMap = {
   agentMode: AgentMode,

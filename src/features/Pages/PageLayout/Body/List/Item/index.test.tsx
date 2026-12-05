@@ -4,7 +4,7 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import PageListItem from './index';
+import { PageListItem } from './index';
 
 const state = vi.hoisted(() => ({
   activeWorkspaceId: undefined as string | undefined,
@@ -44,8 +44,8 @@ vi.mock('@/store/page', () => ({
     selector({ renamingPageId: null, selectedPageId: null }),
 }));
 
-vi.mock('./Actions', () => ({ default: () => null }));
-vi.mock('./Editing', () => ({ default: () => null }));
+vi.mock('./Actions', () => ({ Actions: () => null }));
+vi.mock('./Editing', () => ({ Editing: () => null }));
 vi.mock('./useDropdownMenu', () => ({ useDropdownMenu: () => [] }));
 
 describe('PageListItem visibility lock', () => {

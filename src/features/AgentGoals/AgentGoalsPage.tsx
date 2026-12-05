@@ -18,10 +18,10 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import GoalSkeleton, { GoalListRowsSkeleton } from '@/components/Skeleton/Goal';
+import { GoalListRowsSkeleton, GoalSkeleton } from '@/components/Skeleton/Goal';
 import { AgentGoalsAndTasksTabs } from '@/features/AgentTasks/AgentGoalsAndTasksTabs';
-import NavHeader from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { NavHeader } from '@/features/NavHeader';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useCacheScope } from '@/libs/swr/useCacheScope';
 import type { GoalListFilter } from '@/store/goal';
@@ -31,10 +31,10 @@ import { useDensityTokens } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 
 import { createGoalModal } from './CreateGoalModal';
-import GoalAgentFilter from './GoalAgentFilter';
+import { GoalAgentFilter } from './GoalAgentFilter';
 import { goalAgentFilterOptions } from './goalAgentFilterOptions';
 import { GoalCardItem } from './GoalCardItem';
-import GoalEmptyState from './GoalEmptyState';
+import { GoalEmptyState } from './GoalEmptyState';
 import type { GoalExampleSeed } from './goalExamples';
 import { filterGoalsByKeyword, normalizeGoalKeyword } from './goalKeywordFilter';
 import { GoalListItem } from './GoalListItem';
@@ -515,4 +515,4 @@ const AgentGoalsPage = memo<AgentGoalsPageProps>(({ agentId, projectId }) => {
 
 AgentGoalsPage.displayName = 'AgentGoalsPage';
 
-export default AgentGoalsPage;
+export { AgentGoalsPage };

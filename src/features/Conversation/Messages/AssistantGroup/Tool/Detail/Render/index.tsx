@@ -6,13 +6,13 @@ import { memo } from 'react';
 
 import { useToolResultPayload } from '@/hooks/useToolResultPayload';
 import { canServeMcpAppHere, getMcpAppFromState, unwrapMcpToolState } from '@/libs/mcp/mcpApp';
-import dynamic from '@/libs/next/dynamic';
+import { dynamic } from '@/libs/next/dynamic';
 import { useElectronStore } from '@/store/electron';
 import { electronGatewaySelectors } from '@/store/electron/selectors/gateway';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import { dataSelectors, useConversationStore } from '../../../../../store';
-import CustomRender from './CustomRender';
+import { CustomRender } from './CustomRender';
 import { FallbackArgumentRender } from './FallbacktArgumentRender';
 
 const McpAppView = dynamic(() => import('./InlineMcpAppView').then((m) => m.InlineMcpAppView), {
@@ -113,4 +113,4 @@ const ToolRender = memo<ToolRenderProps>(
 
 ToolRender.displayName = 'ToolResultRender';
 
-export default ToolRender;
+export { ToolRender };

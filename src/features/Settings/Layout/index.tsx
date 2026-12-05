@@ -5,9 +5,9 @@ import * as stylex from '@stylexjs/stylex';
 import { type FC } from 'react';
 import { Outlet } from 'react-router';
 
-import SideBar from '@/features/Settings/Layout/SideBar';
+import { Sidebar as SideBar } from '@/features/Settings/Layout/SideBar';
 
-import SettingsContextProvider from './ContextProvider';
+import { SettingsContextProvider } from './ContextProvider';
 import { styles } from './style';
 
 const Layout: FC = () => {
@@ -28,4 +28,4 @@ const Layout: FC = () => {
   );
 };
 
-export default Layout;
+export { Layout };

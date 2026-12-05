@@ -5,7 +5,7 @@ import { usePublishDynamicRouteMeta } from '@/features/RouteMeta/usePublishDynam
 import type { DynamicRouteMetaProps } from '@/spa/router/routeMeta';
 import { messengerSelectors, useMessengerStore } from '@/store/messenger';
 
-export default function AppDynamicMeta({ onResolve, params }: DynamicRouteMetaProps) {
+export function AppDynamicMeta({ onResolve, params }: DynamicRouteMetaProps) {
   const id = params.appId ?? '';
   const channelName = useMessengerStore(
     (state) => messengerSelectors.platforms(state)?.find((channel) => channel.id === id)?.name,

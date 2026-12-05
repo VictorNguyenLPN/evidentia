@@ -25,4 +25,4 @@ const Body = ({ children }: PropsWithChildren) => {
   );
 };
 
-export default Body;
+export { Body };

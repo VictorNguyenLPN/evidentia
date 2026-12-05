@@ -8,7 +8,7 @@ import * as stylex from '@stylexjs/stylex';
 import { type ReactNode } from 'react';
 import { memo } from 'react';
 
-import Image from '@/libs/next/Image';
+import { Image } from '@/libs/next/Image';
 import { type ImageProps } from '@/libs/next/Image';
 
 const styles = stylex.create({ extraTitle: { fontWeight: 300, whiteSpace: 'nowrap' } });
@@ -120,4 +120,4 @@ const CustomLogo = memo<LobeChatProps>(({ extra, size = 32, className, style, ty
   );
 });
 
-export default CustomLogo;
+export { CustomLogo };

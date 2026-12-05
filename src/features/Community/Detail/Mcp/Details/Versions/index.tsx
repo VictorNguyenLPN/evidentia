@@ -4,11 +4,11 @@ import qs from 'query-string';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import InlineTable from '@/components/InlineTable';
-import PublishedTime from '@/components/PublishedTime';
-import Title from '@/features/Community/Title';
+import { InlineTable } from '@/components/InlineTable';
+import { PublishedTime } from '@/components/PublishedTime';
+import { Title } from '@/features/Community/Title';
 import { useDetailContext } from '@/features/MCPPluginDetail/DetailProvider';
-import Link from '@/libs/router/Link';
+import { Link } from '@/libs/router/Link';
 import { usePathname } from '@/libs/router/navigation';
 
 const Versions = memo(() => {
@@ -69,4 +69,4 @@ const Versions = memo(() => {
   );
 });
 
-export default Versions;
+export { Versions };

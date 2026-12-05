@@ -5,10 +5,10 @@ import { memo } from 'react';
 import { useNavigate, useParams } from 'react-router';
 
 import { MAX_WIDTH } from '@/const/layoutTokens';
-import EnvironmentManager from '@/features/EnvironmentManager';
-import EnvironmentDetailPage from '@/features/EnvironmentManager/EnvironmentDetailPage';
-import PageTabs from '@/features/EnvironmentsAndCreds/PageTabs';
-import PersonalVault from '@/features/EnvironmentsAndCreds/PersonalVault';
+import { EnvironmentManager } from '@/features/EnvironmentManager';
+import { EnvironmentDetailPage } from '@/features/EnvironmentManager/EnvironmentDetailPage';
+import { PageTabs } from '@/features/EnvironmentsAndCreds/PageTabs';
+import { PersonalVault } from '@/features/EnvironmentsAndCreds/PersonalVault';
 import { usePageTab } from '@/features/EnvironmentsAndCreds/usePageTab';
 
 /**
@@ -56,4 +56,4 @@ const Page = memo(() => {
 
 Page.displayName = 'EnvironmentsSetting';
 
-export default Page;
+export { Page };

@@ -92,4 +92,4 @@ const VideoErrorItem = memo<VideoErrorItemProps>(
 
 VideoErrorItem.displayName = 'VideoErrorItem';
 
-export default VideoErrorItem;
+export { VideoErrorItem };

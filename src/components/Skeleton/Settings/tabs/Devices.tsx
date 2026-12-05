@@ -4,7 +4,7 @@ import { Flexbox } from '@lobehub/ui';
 
 import { DeviceDetailSkeleton, DeviceGridSkeleton } from '@/features/DeviceManager/Skeleton';
 
-import SkeletonBar from '../../Bar';
+import { SkeletonBar } from '../../Bar';
 import type { SettingsTabSkeleton, SettingsTabSkeletonProps } from './types';
 
 /**
@@ -27,4 +27,4 @@ const PageActions = ({ sub }: SettingsTabSkeletonProps) =>
 
 const DevicesSkeleton: SettingsTabSkeleton = { Body, PageActions };
 
-export default DevicesSkeleton;
+export { DevicesSkeleton };

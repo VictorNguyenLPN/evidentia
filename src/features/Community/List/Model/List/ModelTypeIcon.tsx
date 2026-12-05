@@ -35,4 +35,4 @@ const ModelTypeIcon = memo<{ size?: number; type: AiModelType }>(({ type, size =
   );
 });
 
-export default ModelTypeIcon;
+export { ModelTypeIcon };

@@ -1,1 +1,1 @@
-export { default } from '@/features/MemoryRules';
+export { MemoryRules as default } from '@/features/MemoryRules';

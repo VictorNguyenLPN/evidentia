@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
 
-import GuideActions from '../GuideActions';
-import GuideShell from '../GuideShell';
+import { GuideActions } from '../GuideActions';
+import { GuideShell } from '../GuideShell';
 import type { HeterogeneousAgentGuideStateProps } from '../types';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -97,4 +97,4 @@ const OverloadedState = ({
   );
 };
 
-export default OverloadedState;
+export { OverloadedState };

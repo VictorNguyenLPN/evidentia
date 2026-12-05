@@ -22,4 +22,4 @@ const DashboardAvatar = ({ icon, size = 20, title }: DashboardAvatarProps) => (
   />
 );
 
-export default DashboardAvatar;
+export { DashboardAvatar };

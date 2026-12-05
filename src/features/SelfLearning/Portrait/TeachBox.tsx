@@ -51,4 +51,4 @@ const TeachBox = memo<TeachBoxProps>(({ autoFocus, onSubmit, placeholder }) => {
 
 TeachBox.displayName = 'ExpertiseTeachBox';
 
-export default TeachBox;
+export { TeachBox };

@@ -17,7 +17,7 @@ import { Plus, Target } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { useChatStore } from '@/store/chat';
 import { PortalViewType } from '@/store/chat/slices/portal/initialState';
 import { goalSelectors, useGoalStore } from '@/store/goal';
@@ -25,7 +25,7 @@ import { densityVars } from '@/styles/densityVars';
 
 import { handleCardKeyDown } from './cardKeyboard';
 import { openDeclareMetricModal } from './DeclareMetricModal';
-import MetBadge from './MetBadge';
+import { MetBadge } from './MetBadge';
 import { buildNorthStarCards, formatMetricValue, type NorthStarCard } from './northStar';
 import { openRecordObservationModal } from './RecordObservationModal';
 
@@ -261,4 +261,4 @@ const NorthStarMetrics = memo<NorthStarMetricsProps>(({ canEdit, goalId }) => {
 
 NorthStarMetrics.displayName = 'NorthStarMetrics';
 
-export default NorthStarMetrics;
+export { NorthStarMetrics };

@@ -30,4 +30,4 @@ const Link = memo<LinkProps>(({ href, children, ...props }) => {
   );
 });
 
-export default Link;
+export { Link };

@@ -11,9 +11,9 @@ import { RotateCwIcon } from 'lucide-react';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import LiteTable, { type LiteTableColumn } from '@/components/LiteTable';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { LiteTable, type LiteTableColumn } from '@/components/LiteTable';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useClientDataSWR } from '@/libs/swr';
 import { inboundWebhookService } from '@/services/inboundWebhook';
 
@@ -216,4 +216,4 @@ const DeliveryLog = memo<{ agentId: string; webhookId: string }>(({ agentId, web
 
 DeliveryLog.displayName = 'AgentWebhookDeliveryLog';
 
-export default DeliveryLog;
+export { DeliveryLog };

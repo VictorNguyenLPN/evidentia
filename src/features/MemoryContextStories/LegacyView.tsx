@@ -5,7 +5,7 @@ import { ArrowLeftIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MemoryEntities from '@/features/MemoryEntities';
+import { MemoryEntities } from '@/features/MemoryEntities';
 import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({
@@ -47,4 +47,4 @@ const LegacyView = memo<{ onBack: () => void }>(({ onBack }) => {
 
 LegacyView.displayName = 'StoryLegacyView';
 
-export default LegacyView;
+export { LegacyView };

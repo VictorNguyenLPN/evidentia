@@ -1,10 +1,10 @@
 import { type PropsWithChildren } from 'react';
 
-import MobileContentLayout from '@/components/server/MobileNavLayout';
+import { MobileContentLayout } from '@/components/server/MobileNavLayout';
 
 import { styles } from './MobileLayout/style';
-import SessionHeader from './SessionHeader';
-import SessionSearchBar from './SessionSearchBar';
+import { Header as SessionHeader } from './SessionHeader';
+import { SessionSearchBar } from './SessionSearchBar';
 
 const MobileLayout = ({ children }: PropsWithChildren) => {
   return (
@@ -17,4 +17,4 @@ const MobileLayout = ({ children }: PropsWithChildren) => {
   );
 };
 
-export default MobileLayout;
+export { MobileLayout };

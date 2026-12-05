@@ -2,7 +2,7 @@
 
 import { memo } from 'react';
 
-import GenerationFeed from '@/features/Generation/GenerationFeed';
+import { GenerationFeed } from '@/features/Generation/GenerationFeed';
 import { useImageStore } from '@/store/image';
 import { generationBatchSelectors } from '@/store/image/selectors';
 
@@ -21,4 +21,4 @@ const ImageGenerationFeed = memo(() => {
 
 ImageGenerationFeed.displayName = 'ImageGenerationFeed';
 
-export default ImageGenerationFeed;
+export { ImageGenerationFeed };

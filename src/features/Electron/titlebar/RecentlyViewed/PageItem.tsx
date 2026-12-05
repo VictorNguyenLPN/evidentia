@@ -11,7 +11,7 @@ import { useElectronStore } from '@/store/electron';
 
 import { type ResolvedTab } from '../TabBar/hooks/useResolvedTabs';
 import { isSameTabTarget } from '../TabBar/scope';
-import TabMetaIcon from '../TabBar/TabMetaIcon';
+import { TabMetaIcon } from '../TabBar/TabMetaIcon';
 import { useStyles } from './style';
 
 interface PageItemProps {
@@ -70,4 +70,4 @@ const PageItem = memo<PageItemProps>(({ item, isPinned, onClose }) => {
 
 PageItem.displayName = 'PageItem';
 
-export default PageItem;
+export { PageItem };

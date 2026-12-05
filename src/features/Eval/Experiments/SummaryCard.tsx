@@ -6,9 +6,9 @@ import { ArrowRight, Beaker } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
-import RunRow from './RunRow';
+import { RunRow } from './RunRow';
 
 const styles = createStaticStyles(({ css }) => ({
   card: css`
@@ -115,4 +115,4 @@ const SummaryCard = memo<SummaryCardProps>(({ experiment }) => {
   );
 });
 
-export default SummaryCard;
+export { SummaryCard };

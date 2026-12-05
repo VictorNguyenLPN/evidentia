@@ -27,4 +27,4 @@ const DynamicMetaRunner = memo<DynamicMetaRunnerProps>(({ DynamicMeta, onResolve
 
 DynamicMetaRunner.displayName = 'DynamicMetaRunner';
 
-export default DynamicMetaRunner;
+export { DynamicMetaRunner };

@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ProviderItemRender } from '@/components/ModelSelect';
 import type { PricingMode } from '@/features/ModelSwitchPanel/components/ModelDetailPanel';
-import ModelDetailPanel from '@/features/ModelSwitchPanel/components/ModelDetailPanel';
+import { ModelDetailPanel } from '@/features/ModelSwitchPanel/components/ModelDetailPanel';
 import { styles as modelSwitchPanelStyles } from '@/features/ModelSwitchPanel/style';
 import type { ListItem } from '@/features/ModelSwitchPanel/types';
 import { menuKey } from '@/features/ModelSwitchPanel/utils';
@@ -117,4 +117,4 @@ const GenerationMultipleProvidersItem = memo<GenerationMultipleProvidersItemProp
 
 GenerationMultipleProvidersItem.displayName = 'GenerationMultipleProvidersItem';
 
-export default GenerationMultipleProvidersItem;
+export { GenerationMultipleProvidersItem };

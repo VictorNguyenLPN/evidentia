@@ -4,7 +4,7 @@ import { Block, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
 import type { LucideIcon } from 'lucide-react';
 import { memo, type ReactNode } from 'react';
 
-import AccordionArrowIcon from '../shared/AccordionArrowIcon';
+import { AccordionArrowIcon } from '../shared/AccordionArrowIcon';
 
 interface TaskSectionHeaderProps {
   /** A number or short string renders as muted text; any other node renders as is. */
@@ -95,4 +95,4 @@ const TaskSectionHeader = memo<TaskSectionHeaderProps>(
 
 TaskSectionHeader.displayName = 'TaskSectionHeader';
 
-export default TaskSectionHeader;
+export { TaskSectionHeader };

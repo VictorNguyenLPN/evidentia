@@ -5,12 +5,12 @@ import { memo } from 'react';
 
 import { messageStateSelectors, useConversationStore } from '../../../store';
 import { CollapsedMessage } from '../../AssistantGroup/components/CollapsedMessage';
-import DisplayContent from '../../components/DisplayContent';
-import FileChunks from '../../components/FileChunks';
-import ImageFileListViewer from '../../components/ImageFileListViewer';
+import { DisplayContent } from '../../components/DisplayContent';
+import { FileChunks } from '../../components/FileChunks';
+import { ImageFileListViewer } from '../../components/ImageFileListViewer';
 import { NoReplyNotice, resolveNoReplyReason } from '../../components/NoReplyNotice';
-import Reasoning, { hasRenderableReasoning } from '../../components/Reasoning';
-import SearchGrounding from '../../components/SearchGrounding';
+import { hasRenderableReasoning, Reasoning } from '../../components/Reasoning';
+import { SearchGrounding } from '../../components/SearchGrounding';
 import { useMarkdown } from '../useMarkdown';
 
 const MessageContent = memo<UIChatMessage>(
@@ -76,4 +76,4 @@ const MessageContent = memo<UIChatMessage>(
   },
 );
 
-export default MessageContent;
+export { MessageContent };

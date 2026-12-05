@@ -105,4 +105,4 @@ const AppDetailSkeleton = () => {
   );
 };
 
-export default AppDetailSkeleton;
+export { AppDetailSkeleton };

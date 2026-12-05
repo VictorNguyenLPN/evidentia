@@ -103,4 +103,4 @@ const BackgroundSwatches = memo<BackgroundSwatchesProps>(
   },
 );
 
-export default BackgroundSwatches;
+export { BackgroundSwatches };

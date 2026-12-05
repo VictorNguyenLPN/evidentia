@@ -22,7 +22,7 @@ import urlJoin from 'url-join';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { ProviderItemRender } from '@/components/ModelSelect';
 import type { PricingMode } from '@/features/ModelSwitchPanel/components/ModelDetailPanel';
-import ModelDetailPanel from '@/features/ModelSwitchPanel/components/ModelDetailPanel';
+import { ModelDetailPanel } from '@/features/ModelSwitchPanel/components/ModelDetailPanel';
 import { styles as modelSwitchPanelStyles } from '@/features/ModelSwitchPanel/style';
 import type { ListItem } from '@/features/ModelSwitchPanel/types';
 import { menuKey } from '@/features/ModelSwitchPanel/utils';
@@ -31,7 +31,7 @@ import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath
 import { useInterfaceDensity } from '@/styles/density';
 import type { EnabledProviderWithModels } from '@/types/index';
 
-import GenerationMultipleProvidersItem from './GenerationMultipleProvidersItem';
+import { GenerationMultipleProvidersItem } from './GenerationMultipleProvidersItem';
 
 export interface GenerationListItemRendererProps {
   activeKey: string;
@@ -230,4 +230,4 @@ const GenerationListItemRenderer = memo<GenerationListItemRendererProps>(
 
 GenerationListItemRenderer.displayName = 'GenerationListItemRenderer';
 
-export default GenerationListItemRenderer;
+export { GenerationListItemRenderer };

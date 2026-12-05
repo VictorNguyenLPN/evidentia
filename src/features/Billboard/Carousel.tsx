@@ -340,4 +340,4 @@ const BillboardCarousel = memo<BillboardCarouselProps>(
 
 BillboardCarousel.displayName = 'BillboardCarousel';
 
-export default BillboardCarousel;
+export { BillboardCarousel };

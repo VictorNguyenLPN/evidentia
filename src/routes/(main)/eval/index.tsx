@@ -5,11 +5,11 @@ import { Database, FlaskConical, Plus } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import BenchmarkCard from '@/features/Eval/BenchmarkCard';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { BenchmarkCard } from '@/features/Eval/BenchmarkCard';
 import { createCreateBenchmarkModal } from '@/features/Eval/CreateBenchmarkModal';
 import { createExperimentModal, ExperimentSummaryCard } from '@/features/Eval/Experiments';
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import {
   benchmarkSelectors,
   datasetSelectors,

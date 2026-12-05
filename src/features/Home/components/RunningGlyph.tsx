@@ -1,7 +1,7 @@
 import { cssVar } from '@lobehub/ui';
 import { memo } from 'react';
 
-import RingLoadingIcon from '@/components/RingLoading';
+import { RingLoadingIcon } from '@/components/RingLoading';
 
 /**
  * The ring track is a translucent wash of the same warning color, so the
@@ -14,4 +14,4 @@ const RunningGlyph = memo<{ size?: number }>(({ size = 16 }) => (
   <RingLoadingIcon ringColor={RING_COLOR} size={size} style={{ color: cssVar.colorWarning }} />
 ));
 
-export default RunningGlyph;
+export { RunningGlyph };

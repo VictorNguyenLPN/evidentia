@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { useShare } from './useShare';
+import { buildShareLinks } from './useShare';
 
 const url = 'https://lobehub.com/community/agent/abc';
 
-describe('useShare', () => {
-  const links = useShare({ desc: 'Writes code', title: 'Coder', url });
+describe('buildShareLinks', () => {
+  const links = buildShareLinks({ desc: 'Writes code', title: 'Coder', url });
 
   it('opens the Telegram share page with the link and text', () => {
     const parsed = new URL(links.telegram.link);

@@ -4,7 +4,7 @@ import { BlocksIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AddSkillButton from './AddSkillButton';
+import { AddSkillButton } from './AddSkillButton';
 
 interface SkillEmptyProps extends Omit<EmptyProps, 'icon'> {
   search?: boolean;
@@ -33,4 +33,4 @@ const Empty = memo<SkillEmptyProps>(({ search, ...rest }) => {
 
 Empty.displayName = 'SkillEmpty';
 
-export default Empty;
+export { Empty };

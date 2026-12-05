@@ -57,4 +57,4 @@ const HomePortrait = memo(() => {
   );
 });
 
-export default HomePortrait;
+export { HomePortrait };

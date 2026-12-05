@@ -52,4 +52,4 @@ const Pagination = memo<PaginationProps>(({ path, tab, currentPage, total, pageS
   );
 });
 
-export default Pagination;
+export { Pagination };

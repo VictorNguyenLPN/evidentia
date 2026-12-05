@@ -19,9 +19,9 @@ import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 
-import EmojiPicker from '@/components/EmojiPicker';
-import ImperativeModal from '@/components/ImperativeModal';
-import InlineErrorText from '@/components/InlineErrorText';
+import { EmojiPicker } from '@/components/EmojiPicker';
+import { ImperativeModal } from '@/components/ImperativeModal';
+import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
 import { lambdaClient } from '@/libs/trpc/client';
 import { useFileStore } from '@/store/file';
@@ -32,9 +32,9 @@ import { serverConfigSelectors } from '@/store/serverConfig/selectors';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 
-import SocialConnectButton from './SocialConnectButton';
+import { SocialConnectButton } from './SocialConnectButton';
 import { type MarketUserProfile } from './types';
-import useSocialConnect, { type ClaimableResources } from './useSocialConnect';
+import { type ClaimableResources, useSocialConnect } from './useSocialConnect';
 
 const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB limit
 
@@ -376,7 +376,7 @@ const ProfileSetupModal = memo<ProfileSetupModalProps>(
       } catch {
         // validateFields failed, form will show errors
       }
-    }, [doSubmit, form, isFirstTimeSetup, t, userProfile?.userName]);
+    }, [doSubmit, form, isFirstTimeSetup, t, userProfile]);
 
     const handleCancel = useCallback(() => {
       if (!isFirstTimeSetup) {
@@ -656,4 +656,4 @@ const ProfileSetupModal = memo<ProfileSetupModalProps>(
 
 ProfileSetupModal.displayName = 'ProfileSetupModal';
 
-export default ProfileSetupModal;
+export { ProfileSetupModal };

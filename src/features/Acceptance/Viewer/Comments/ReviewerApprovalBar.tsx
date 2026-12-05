@@ -151,4 +151,4 @@ const ReviewerApprovalBar = memo(() => {
 
 ReviewerApprovalBar.displayName = 'AcceptanceReviewerApprovalBar';
 
-export default ReviewerApprovalBar;
+export { ReviewerApprovalBar };

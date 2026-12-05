@@ -2,13 +2,13 @@ import { createStaticStyles, cssVar } from '@lobehub/ui';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Loading from '@/components/Loading/CircleLoading';
+import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 
-import PaneFooter from '../PaneFooter';
+import { PaneFooter } from '../PaneFooter';
 import { classifySheet } from './classifySheet';
 import { MAX_PREVIEW_ROWS, readWorkbook, type SheetModel } from './model';
-import SheetDocument from './SheetDocument';
-import SheetGrid from './SheetGrid';
+import { SheetDocument } from './SheetDocument';
+import { SheetGrid } from './SheetGrid';
 
 const styles = createStaticStyles(({ css }) => ({
   container: css`
@@ -85,4 +85,4 @@ const XlsxPane = memo<XlsxPaneProps>(({ blob, onError }) => {
 
 XlsxPane.displayName = 'XlsxPane';
 
-export default XlsxPane;
+export { XlsxPane };

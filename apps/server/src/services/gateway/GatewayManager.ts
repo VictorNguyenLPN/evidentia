@@ -7,7 +7,6 @@ import {
 import { getServerDB } from '@/database/core/dbAdaptor';
 import type { DecryptedBotProvider } from '@/database/models/agentBotProvider';
 import { AgentBotProviderModel } from '@/database/models/agentBotProvider';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import {
   type BotPlatformRuntimeContext,
@@ -292,7 +291,6 @@ export class GatewayManager {
 
     const context: BotPlatformRuntimeContext = {
       appUrl: process.env.APP_URL,
-      redisClient: getAgentRuntimeRedisClient() as any,
       userId: provider.userId,
     };
 

@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 
 import type { AssistantMarketSource } from '@/types/discover';
 
-import MarketAgentAction from './MarketAgentAction';
-import MarketAgentAvatar from './MarketAgentAvatar';
+import { MarketAgentAction } from './MarketAgentAction';
+import { MarketAgentAvatar } from './MarketAgentAvatar';
 import type { MarketAgentSummary } from './marketAgentCatalog';
 import { useOpenAgent } from './useOpenAgent';
 
@@ -95,4 +95,4 @@ const MarketAgentRow = memo<{ agent: MarketAgentSummary; source?: AssistantMarke
 
 MarketAgentRow.displayName = 'MarketplaceAgentRow';
 
-export default MarketAgentRow;
+export { MarketAgentRow };

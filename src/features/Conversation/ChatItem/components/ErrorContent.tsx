@@ -118,4 +118,4 @@ const ErrorContent = memo<ErrorContentProps>(({ customErrorRender, error, id, on
   );
 });
 
-export default ErrorContent;
+export { ErrorContent };

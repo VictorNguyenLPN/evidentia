@@ -85,4 +85,4 @@ const Status = memo(() => {
 
 Status.displayName = 'MemoryAnalysisStatusWithData';
 
-export default Status;
+export { Status };

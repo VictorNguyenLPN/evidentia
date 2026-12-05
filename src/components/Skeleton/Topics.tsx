@@ -5,11 +5,11 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { useDensityTokens } from '@/styles/density';
 
-import SkeletonBar from './Bar';
+import { SkeletonBar } from './Bar';
 
 const styles = stylex.create({
   card: {
@@ -97,4 +97,4 @@ const TopicsSkeleton = ({ chrome = 'page' }: RouteSkeletonProps) => {
   );
 };
 
-export default TopicsSkeleton;
+export { TopicsSkeleton };

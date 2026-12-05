@@ -4,8 +4,8 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { Fragment, memo } from 'react';
 
-import Cell from '@/components/Cell';
-import Divider from '@/components/Cell/Divider';
+import { Cell } from '@/components/Cell';
+import { Divider } from '@/components/Cell/Divider';
 
 import { useCategory } from './useCategory';
 
@@ -38,4 +38,4 @@ const Category = memo(() => {
   );
 });
 
-export default Category;
+export { Category };

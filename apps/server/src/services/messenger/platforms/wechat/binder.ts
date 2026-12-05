@@ -1,5 +1,4 @@
 import { appEnv } from '@/envs/app';
-import { getAgentRuntimeRedisClient } from '@/server/modules/AgentRuntime/redis';
 import type { PlatformClient } from '@/server/services/bot/platforms';
 import { WechatClientFactory } from '@/server/services/bot/platforms/wechat/client';
 
@@ -25,7 +24,6 @@ export class MessengerWechatBinder implements MessengerPlatformBinder {
       },
       {
         appUrl: appEnv.APP_URL,
-        redisClient: getAgentRuntimeRedisClient() as any,
       },
     );
   }

@@ -31,13 +31,13 @@ import {
   groupAgentProfileTabOptions,
 } from '@/features/AgentProfileTabs/tabOptions';
 import { useAgentProfileTabOptions } from '@/features/AgentProfileTabs/useAgentProfileTabOptions';
-import NavItem from '@/features/NavPanel/components/NavItem';
-import SideBarLayout from '@/features/NavPanel/SideBarLayout';
-import ToggleLeftPanelButton from '@/features/NavPanel/ToggleLeftPanelButton';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
+import { ToggleLeftPanelButton } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 
-import Agent from './Header/Agent';
+import { Agent } from './Header/Agent';
 
 const TAB_ICONS: Record<AgentProfileTab, LucideIcon> = {
   'automations': ZapIcon,
@@ -122,4 +122,4 @@ const ProfileNav = ({ active }: ProfileNavProps) => {
   );
 };
 
-export default ProfileNav;
+export { ProfileNav };

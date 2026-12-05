@@ -18,14 +18,14 @@ import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 import { memo, type ReactNode, useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { densityVars } from '@/styles/densityVars';
 
 import { AGENT_GRID_MIN_COLUMN } from './AgentCard';
-import ItemActions from './ItemActions';
-import SidebarItemAvatar from './SidebarItemAvatar';
+import { ItemActions } from './ItemActions';
+import { SidebarItemAvatar } from './SidebarItemAvatar';
 
 // "In sidebar" overview: a collapsible card grid pinned above the main list
 // so the user can see at a glance which agents currently show in the sidebar
@@ -241,4 +241,4 @@ const SidebarAgentsSection = memo<SidebarAgentsSectionProps>(({ items, onToggleS
 
 SidebarAgentsSection.displayName = 'SidebarAgentsSection';
 
-export default SidebarAgentsSection;
+export { SidebarAgentsSection };

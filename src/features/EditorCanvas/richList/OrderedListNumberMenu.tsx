@@ -300,4 +300,4 @@ const OrderedListNumberMenu = memo<{ editor: IEditor }>(({ editor }) => {
 
 OrderedListNumberMenu.displayName = 'OrderedListNumberMenu';
 
-export default OrderedListNumberMenu;
+export { OrderedListNumberMenu };

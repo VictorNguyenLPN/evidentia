@@ -24,4 +24,4 @@ const EmptyState = memo<EmptyStateProps>(({ embedInput = true, PromptInput }) =>
 
 EmptyState.displayName = 'GenerationWorkspaceEmptyState';
 
-export default EmptyState;
+export { EmptyState };

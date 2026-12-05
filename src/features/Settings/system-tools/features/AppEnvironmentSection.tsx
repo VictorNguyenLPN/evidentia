@@ -67,4 +67,4 @@ const AppEnvironmentSection = memo(() => {
   );
 });
 
-export default AppEnvironmentSection;
+export { AppEnvironmentSection };

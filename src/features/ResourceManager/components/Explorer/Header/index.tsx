@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useFileBatchTransferActions } from '@/business/client/hooks/useFileBatchTransferActions';
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { getExplorerSelectedCount } from '@/features/ResourceManager/store/selectors';
 import { openWorkspaceDeleteAllModal } from '@/features/WorkspaceDeleteAllModal';
@@ -16,14 +16,14 @@ import { usePermission } from '@/hooks/usePermission';
 import { useFileStore } from '@/store/file';
 import { useHeaderActionSize } from '@/styles/density';
 
-import AddButton from '../../Header/AddButton';
-import BatchActionsDropdown from '../ToolBar/BatchActionsDropdown';
-import SortDropdown from '../ToolBar/SortDropdown';
-import SourceFilter from '../ToolBar/SourceFilter';
-import ViewSwitcher from '../ToolBar/ViewSwitcher';
-import Breadcrumb from './Breadcrumb';
-import DriveCategoryTabs from './DriveCategoryTabs';
-import SearchInput from './SearchInput';
+import { AddButton } from '../../Header/AddButton';
+import { BatchActionsDropdown } from '../ToolBar/BatchActionsDropdown';
+import { SortDropdown } from '../ToolBar/SortDropdown';
+import { SourceFilter } from '../ToolBar/SourceFilter';
+import { ViewSwitcher } from '../ToolBar/ViewSwitcher';
+import { Breadcrumb } from './Breadcrumb';
+import { DriveCategoryTabs } from './DriveCategoryTabs';
+import { SearchInput } from './SearchInput';
 
 /**
  * Toolbar for the resource explorer
@@ -210,4 +210,4 @@ const Header = memo(() => {
   );
 });
 
-export default Header;
+export { Header };

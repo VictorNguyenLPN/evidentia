@@ -5,10 +5,10 @@ import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
 
-import Card from './Card';
+import { ProviderCard as Card } from './Card';
 
 const loadingArr = Array.from({ length: 12 })
   .fill('-')
@@ -110,4 +110,4 @@ const List = memo((props: ListProps) => {
   );
 });
 
-export default List;
+export { List };

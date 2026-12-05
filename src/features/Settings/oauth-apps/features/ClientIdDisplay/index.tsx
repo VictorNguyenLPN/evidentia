@@ -46,4 +46,4 @@ const ClientIdDisplay: FC<ClientIdDisplayProps> = ({ clientId }) => {
   );
 };
 
-export default ClientIdDisplay;
+export { ClientIdDisplay };

@@ -4,18 +4,18 @@ import { type SkillResourceTreeNode } from '@lobechat/types';
 import { Github } from '@lobehub/icons';
 import { ActionIcon, createStaticStyles, cssVar, Flexbox, Icon } from '@lobehub/ui';
 import { DotIcon, ExternalLinkIcon } from 'lucide-react';
-import { memo, useMemo, useState } from 'react';
+import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarketSkillIcon from '@/components/MarketSkillIcon';
-import PublishedTime from '@/components/PublishedTime';
+import { MarketSkillIcon } from '@/components/MarketSkillIcon';
+import { PublishedTime } from '@/components/PublishedTime';
 import { ArticleSkeleton } from '@/components/Skeleton';
-import SkillAvatar from '@/components/SkillAvatar';
-import FileTree, { FileTreeSkeleton } from '@/features/FileTree';
+import { SkillAvatar } from '@/components/SkillAvatar';
+import { FileTree, FileTreeSkeleton } from '@/features/FileTree';
 import { useToolStore } from '@/store/tool';
 import { densityVars } from '@/styles/densityVars';
 
-import ContentViewer from './ContentViewer';
+import { ContentViewer } from './ContentViewer';
 import { GitHubSkillSource, GitHubSkillUpdate, hasGitHubSource } from './GitHubSkillUpdate';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
@@ -94,7 +94,6 @@ const AgentSkillDetail = memo<AgentSkillDetailProps>(({ skillId }) => {
 
   const skillDetail = data?.skillDetail;
   const resourceTree = data?.resourceTree;
-  const contentMap = useMemo(() => buildContentMap(resourceTree), [resourceTree]);
 
   if (isLoading) {
     return (
@@ -119,6 +118,7 @@ const AgentSkillDetail = memo<AgentSkillDetailProps>(({ skillId }) => {
   const description = skillDetail?.description || skillDetail?.manifest?.description;
   const repository = skillDetail?.manifest?.repository;
   const sourceUrl = skillDetail?.manifest?.sourceUrl;
+  const contentMap = buildContentMap(resourceTree);
 
   return (
     <Flexbox style={{ height: '100%', overflow: 'hidden' }}>
@@ -209,4 +209,4 @@ const AgentSkillDetail = memo<AgentSkillDetailProps>(({ skillId }) => {
 
 AgentSkillDetail.displayName = 'AgentSkillDetail';
 
-export default AgentSkillDetail;
+export { AgentSkillDetail };

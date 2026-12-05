@@ -14,7 +14,7 @@ vi.mock('@/business/client/hooks/useFetchWorkspaceMembers', () => ({
 }));
 
 vi.mock('@/features/Settings/stats/features/overview/WorkspaceWelcome', () => ({
-  default: () => <div>Workspace Welcome</div>,
+  WorkspaceWelcome: () => <div>Workspace Welcome</div>,
 }));
 
 vi.mock('react-i18next', () => ({
@@ -25,7 +25,7 @@ vi.mock('react-i18next', () => ({
 }));
 
 vi.mock('@/features/Settings/stats', () => ({
-  default: (props: {
+  StatsSetting: (props: {
     resolveUser: (userId: string) => { avatar?: string | null; name: string };
     showSettingHeader?: boolean;
   }) => {

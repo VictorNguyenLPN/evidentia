@@ -98,4 +98,4 @@ const RunSubtasksPreview = memo<Props>(({ plan }) => {
 
 RunSubtasksPreview.displayName = 'RunSubtasksPreview';
 
-export default RunSubtasksPreview;
+export { RunSubtasksPreview };

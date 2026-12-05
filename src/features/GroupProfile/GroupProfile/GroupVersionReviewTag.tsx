@@ -25,4 +25,4 @@ const GroupVersionReviewTag = memo(() => {
 
 GroupVersionReviewTag.displayName = 'GroupVersionReviewTag';
 
-export default GroupVersionReviewTag;
+export { GroupVersionReviewTag };

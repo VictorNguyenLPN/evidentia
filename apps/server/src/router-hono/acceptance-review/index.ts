@@ -85,4 +85,4 @@ app.post('/reviews/:id/marks/:markId/verdict', setMarkVerdict);
 app.get('/reviews/:id/marks/:markId/replies', listMarkReplies);
 app.post('/reviews/:id/marks/:markId/replies', addMarkReply);
 
-export default app;
+export { app };

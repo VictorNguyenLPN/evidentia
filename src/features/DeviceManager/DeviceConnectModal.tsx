@@ -8,8 +8,8 @@ import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import CommandLine from '@/components/CommandLine';
-import ImperativeModal from '@/components/ImperativeModal';
+import { CommandLine } from '@/components/CommandLine';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { densityVars } from '@/styles/densityVars';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -221,4 +221,4 @@ const DeviceConnectModal = memo<DeviceConnectModalProps>(
 
 DeviceConnectModal.displayName = 'DeviceConnectModal';
 
-export default DeviceConnectModal;
+export { DeviceConnectModal };

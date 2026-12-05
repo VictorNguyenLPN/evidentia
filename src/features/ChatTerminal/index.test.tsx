@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useGlobalStore } from '@/store/global';
 import { initialState } from '@/store/global/initialState';
 
-import ChatTerminalPanel from './index';
+import { ChatTerminalPanel } from './index';
 
 vi.mock('@lobechat/const', async (importOriginal) => ({
   ...(await importOriginal()),
@@ -26,7 +26,7 @@ vi.mock('@/hooks/useHotkeys', () => ({
 }));
 
 vi.mock('./Content', () => ({
-  default: () => <div data-testid="terminal-content" />,
+  Content: () => <div data-testid="terminal-content" />,
 }));
 
 const setShow = (showTerminalPanel: boolean) =>

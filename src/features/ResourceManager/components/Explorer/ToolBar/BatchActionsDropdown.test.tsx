@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import BatchActionsDropdown from './BatchActionsDropdown';
+import { BatchActionsDropdown } from './BatchActionsDropdown';
 
 const permission = vi.hoisted(() => ({ allowed: true, reason: 'No permission' }));
 

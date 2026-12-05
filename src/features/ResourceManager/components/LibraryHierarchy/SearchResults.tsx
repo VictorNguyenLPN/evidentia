@@ -7,8 +7,8 @@ import { memo, useCallback, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { VList, type VListHandle } from 'virtua';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import AsyncError from '@/components/AsyncError';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { AsyncError } from '@/components/AsyncError';
 import { useFolderPath } from '@/features/ResourceManager/hooks/useFolderPath';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import {
@@ -21,7 +21,7 @@ import { toTreeItem } from '@/store/tree';
 import { HierarchyNode } from './HierarchyNode';
 import { resolveSearchViewState } from './searchViewState';
 import { resolveHierarchySelectedKey } from './selection';
-import TreeSkeleton from './TreeSkeleton';
+import { TreeSkeleton } from './TreeSkeleton';
 
 const noop = () => {};
 
@@ -165,4 +165,4 @@ const SearchResults = memo<SearchResultsProps>(({ libraryId, query }) => {
 
 SearchResults.displayName = 'LibraryHierarchySearchResults';
 
-export default SearchResults;
+export { SearchResults };

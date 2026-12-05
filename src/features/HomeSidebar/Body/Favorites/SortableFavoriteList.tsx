@@ -27,7 +27,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { toFavoritePath } from '@/features/Favorites/path';
-import NavItem from '@/features/NavPanel/components/NavItem';
+import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { useHomeStore } from '@/store/home';
 import { isOptimisticId } from '@/store/home/slices/favorite/action';
@@ -39,8 +39,8 @@ import {
   sortableRowDropAnimation,
   suppressNextClick,
 } from '../sortableRow';
-import FavoriteItem from './FavoriteItem';
-import FavoriteItemIcon from './FavoriteItemIcon';
+import { FavoriteItem } from './FavoriteItem';
+import { FavoriteItemIcon } from './FavoriteItemIcon';
 import { useTaskFavoritesRefresh } from './useTaskFavoritesRefresh';
 
 const styles = stylex.create({
@@ -156,4 +156,4 @@ const SortableFavoriteList = memo<{ items: FavoriteItemType[] }>(({ items }) => 
 
 SortableFavoriteList.displayName = 'SortableFavoriteList';
 
-export default SortableFavoriteList;
+export { SortableFavoriteList };

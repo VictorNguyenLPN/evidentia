@@ -10,10 +10,10 @@ import {
   AcceptanceBundleGate,
   AcceptanceScope,
 } from '@/features/Acceptance/Viewer/AcceptanceScope';
-import AcceptanceCheckInventory from '@/features/Acceptance/Viewer/Checks/AcceptanceCheckInventory';
-import AcceptanceGoal from '@/features/Acceptance/Viewer/Header/AcceptanceGoal';
-import AcceptanceIdentity from '@/features/Acceptance/Viewer/Header/AcceptanceIdentity';
-import ReadDiscussion from '@/features/Acceptance/Viewer/ReadOnly/Discussion';
+import { AcceptanceCheckInventory } from '@/features/Acceptance/Viewer/Checks/AcceptanceCheckInventory';
+import { AcceptanceGoal } from '@/features/Acceptance/Viewer/Header/AcceptanceGoal';
+import { AcceptanceIdentity } from '@/features/Acceptance/Viewer/Header/AcceptanceIdentity';
+import { ReadDiscussion } from '@/features/Acceptance/Viewer/ReadOnly/Discussion';
 
 import { LocalDecision } from './LocalDecision';
 import { LocalReviewBar } from './LocalReviewBar';

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import urlJoin from 'url-join';
 
 import { ProviderIcon } from '@/components/LobeIcons';
-import BaseErrorForm from '@/features/Conversation/Error/BaseErrorForm';
+import { BaseErrorForm } from '@/features/Conversation/Error/BaseErrorForm';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useProviderName } from '@/hooks/useProviderName';
 import { type GlobalLLMProviderKey } from '@/types/user/settings/modelProvider';
@@ -51,4 +51,4 @@ const GenerationInvalidAPIKey = memo<GenerationInvalidAPIKeyProps>(({ provider, 
 
 GenerationInvalidAPIKey.displayName = 'GenerationInvalidAPIKey';
 
-export default GenerationInvalidAPIKey;
+export { GenerationInvalidAPIKey };

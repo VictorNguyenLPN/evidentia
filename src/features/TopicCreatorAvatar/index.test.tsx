@@ -4,7 +4,7 @@
 import { render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import TopicCreatorAvatar from './index';
+import { TopicCreatorAvatar } from './index';
 
 const useAuthorInfoMock = vi.hoisted(() => vi.fn());
 const hasActiveWorkspaceMock = vi.hoisted(() => ({ value: true }));
@@ -19,7 +19,7 @@ vi.mock('@/business/client/hooks/useHasActiveWorkspace', () => ({
 // The identity-preserving wrapper owns the initials/background fallback; this
 // component's contract is only what it hands over.
 vi.mock('@/components/Avatar', () => ({
-  default: ({
+  Avatar: ({
     avatar,
     name,
     shape,

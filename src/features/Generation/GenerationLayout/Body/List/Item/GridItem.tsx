@@ -94,4 +94,4 @@ const GridItem = memo<TopicItemProps>(
   },
 );
 
-export default GridItem;
+export { GridItem };

@@ -201,4 +201,4 @@ const Connections = memo<ConnectionsProps>(
 
 Connections.displayName = 'LinearIntegrationConnections';
 
-export default Connections;
+export { Connections };

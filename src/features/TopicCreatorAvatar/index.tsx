@@ -6,7 +6,7 @@ import { memo, type ReactNode } from 'react';
 
 import { useAuthorInfo } from '@/business/client/hooks/useAuthorInfo';
 import { useHasActiveWorkspace } from '@/business/client/hooks/useHasActiveWorkspace';
-import UserAvatar from '@/components/UserAvatar';
+import { UserAvatar } from '@/components/UserAvatar';
 
 /**
  * Prefer the bot-channel initiator over the account that owns the bot.
@@ -105,4 +105,4 @@ const TopicCreatorAvatar = memo<TopicCreatorAvatarProps>(
 
 TopicCreatorAvatar.displayName = 'TopicCreatorAvatar';
 
-export default TopicCreatorAvatar;
+export { TopicCreatorAvatar };

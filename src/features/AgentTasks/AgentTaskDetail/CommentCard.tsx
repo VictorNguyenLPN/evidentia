@@ -18,7 +18,7 @@ import { MessageCircle, MoreHorizontal, Pencil, Trash } from 'lucide-react';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import Avatar from '@/components/Avatar';
+import { Avatar } from '@/components/Avatar';
 import { AttachmentUploadButton } from '@/features/AttachmentInput';
 import { mentionPlainClassName } from '@/features/ChatInput/InputEditor/mentionStyle';
 import { richTextImageRenderers } from '@/features/Conversation/Messages/User/components/richTextImageRenderers';
@@ -36,7 +36,7 @@ import { useTaskStore } from '@/store/task';
 import { isOptimisticActivityId } from '@/store/task/slices/detail/optimisticActivity';
 
 import { styles } from '../shared/style';
-import ActivityAuthorProfile from './ActivityAuthorProfile';
+import { ActivityAuthorProfile } from './ActivityAuthorProfile';
 import { commentMarkdownProps } from './commentMarkdown';
 import { resolveMarkdownSnapshotContent } from './commentRenderSource';
 
@@ -250,4 +250,4 @@ const CommentCard = memo<CommentCardProps>(({ activity }) => {
   );
 });
 
-export default CommentCard;
+export { CommentCard };

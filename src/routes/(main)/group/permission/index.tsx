@@ -3,8 +3,8 @@
 import { memo } from 'react';
 import { useParams } from 'react-router';
 
-import GroupPermission from '@/features/GroupPermission';
-import ResourceConfigAccessGate from '@/features/ResourcePermission/ResourceConfigAccessGate';
+import { GroupPermission } from '@/features/GroupPermission';
+import { ResourceConfigAccessGate } from '@/features/ResourcePermission/ResourceConfigAccessGate';
 
 const GroupPermissionPage = memo(() => {
   const { gid } = useParams<{ gid: string }>();

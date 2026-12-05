@@ -19,9 +19,9 @@ export type {
 } from './types';
 
 // Components
-export { default as ChatInput, type ChatInputProps } from './ChatInput';
-export { default as ChatList, type ChatListProps } from './ChatList';
+export { ChatInput, type ChatInputProps } from './ChatInput';
+export { ChatList, type ChatListProps } from './ChatList';
 export { usePendingInterventions } from './hooks/usePendingInterventions';
-export { default as PendingInterventionBar } from './InterventionBar/PendingInterventionBar';
-export { default as MessageItem, type MessageItemProps } from './Messages';
-export { default as TodoProgress } from './TodoProgress';
+export { PendingInterventionBar } from './InterventionBar/PendingInterventionBar';
+export { MessageItem, type MessageItemProps } from './Messages';
+export { TodoProgress } from './TodoProgress';

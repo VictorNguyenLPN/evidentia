@@ -34,4 +34,4 @@ const Menu = memo<MenuProps>(
   ),
 );
 
-export default Menu;
+export { Menu };

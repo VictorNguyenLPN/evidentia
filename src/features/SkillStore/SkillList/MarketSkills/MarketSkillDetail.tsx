@@ -7,10 +7,10 @@ import { DotIcon, ExternalLinkIcon } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import PublishedTime from '@/components/PublishedTime';
+import { PublishedTime } from '@/components/PublishedTime';
 import { ArticleSkeleton } from '@/components/Skeleton';
-import ContentViewer from '@/features/AgentSkillDetail/ContentViewer';
-import FileTree from '@/features/FileTree';
+import { ContentViewer } from '@/features/AgentSkillDetail/ContentViewer';
+import { FileTree } from '@/features/FileTree';
 import { useDiscoverStore } from '@/store/discover';
 import { marketSelectors, skillSelectors } from '@/store/discover/selectors';
 import { useToolStore } from '@/store/tool';
@@ -225,4 +225,4 @@ const MarketSkillDetail = memo<MarketSkillDetailProps>(({ identifier }) => {
 
 MarketSkillDetail.displayName = 'MarketSkillDetail';
 
-export default MarketSkillDetail;
+export { MarketSkillDetail };

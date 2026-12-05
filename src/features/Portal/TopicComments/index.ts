@@ -1,6 +1,6 @@
 import type { PortalImpl } from '../types';
-import Body from './Body';
-import ThreadBody from './ThreadBody';
+import { Body } from './Body';
+import { ThreadBody } from './ThreadBody';
 import { TopicCommentsTitle, TopicCommentThreadTitle } from './Title';
 
 export const TopicComments: PortalImpl = {

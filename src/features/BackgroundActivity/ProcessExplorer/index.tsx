@@ -28,7 +28,7 @@ import { useAppProcessMetrics } from '@/features/DevDock/widgets/appProcessMetri
 
 import { topicName, TopicTitle } from '../ActivityTable';
 import { formatCpu, formatMemory, stopActivity, useActivities } from '../state';
-import StopButton from '../StopButton';
+import { StopButton } from '../StopButton';
 import {
   buildProcessTree,
   type RowModel,
@@ -92,7 +92,7 @@ const collectExpandable = (nodes: TreeDataNode[], out: string[] = []) => {
 const openByDefault = (key: string) =>
   key === SECTION_APP || key === SECTION_BACKGROUND || key.startsWith('conversation:');
 
-export default function ProcessExplorer() {
+export function ProcessExplorer() {
   const { t } = useTranslation('chat');
   const metrics = useAppProcessMetrics();
   const { activities, sampledAt, selected: selectedActivity, totalMemoryMB } = useActivities();

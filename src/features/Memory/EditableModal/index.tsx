@@ -42,4 +42,4 @@ const EditableModal = memo(() => {
   return null;
 });
 
-export default EditableModal;
+export { EditableModal };

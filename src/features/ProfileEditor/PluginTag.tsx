@@ -20,8 +20,8 @@ import { AlertCircle, Loader2, Square, SquareCheckBig, SquareMinus, X } from 'lu
 import React, { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import MarketSkillIcon from '@/components/MarketSkillIcon';
-import PluginAvatar from '@/components/Plugins/PluginAvatar';
+import { MarketSkillIcon } from '@/components/MarketSkillIcon';
+import { PluginAvatar } from '@/components/Plugins/PluginAvatar';
 import { useIsDark } from '@/hooks/useIsDark';
 import { useDiscoverStore } from '@/store/discover';
 import { pluginSelectors as discoverPluginSelectors } from '@/store/discover/selectors';
@@ -38,7 +38,7 @@ import { type LobeToolMetaWithAvailability } from '@/store/tool/slices/builtin/s
 import { connectorSelectors } from '@/store/tool/slices/connector/selectors';
 
 import { type ItemConnection, type ItemDetail } from './ItemDetailPanel';
-import ItemRow from './ItemRow';
+import { ItemRow } from './ItemRow';
 
 /**
  * Composio server icon component
@@ -639,4 +639,4 @@ const PluginTag = memo<PluginTagProps>(
 
 PluginTag.displayName = 'PluginTag';
 
-export default PluginTag;
+export { PluginTag };

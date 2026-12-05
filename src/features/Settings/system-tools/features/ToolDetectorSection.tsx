@@ -7,7 +7,7 @@ import { CheckCircle2, RefreshCw, XCircle } from 'lucide-react';
 import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { binaryService } from '@/services/electron/binary';
 
@@ -216,4 +216,4 @@ const ToolDetectorSection = memo(() => {
   );
 });
 
-export default ToolDetectorSection;
+export { ToolDetectorSection };

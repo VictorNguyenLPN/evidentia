@@ -19,11 +19,11 @@ import type { AcceptanceCheck } from '../Checks/types';
 import { timelineEntryMarker } from '../markers.stylex';
 import { acceptanceCheckPath, useAcceptanceRouteBase } from '../routes';
 import { commentAnchorId } from './anchor';
-import CommentCard, { commentAuthorName, CommentAvatar } from './CommentCard';
-import CommentThread from './CommentThread';
+import { commentAuthorName, CommentAvatar, CommentCard } from './CommentCard';
+import { CommentThread } from './CommentThread';
 import { NODE_GUTTER, styles, TIMELINE_NODE } from './style';
-import ThreadEvidence from './ThreadEvidence';
-import TimelineEvent from './TimelineEvent';
+import { ThreadEvidence } from './ThreadEvidence';
+import { TimelineEvent } from './TimelineEvent';
 
 export const entryStyles = stylex.create({
   checkLink: {

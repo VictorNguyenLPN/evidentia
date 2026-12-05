@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { DIVIDER_WIDTH, paneTrackWidth, resizePanes } from './paneLayout';
 import type { TerminalPane } from './store';
-import TerminalView from './TerminalView';
+import { TerminalView } from './TerminalView';
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   close: css`
@@ -148,4 +148,4 @@ const SplitView = ({
   );
 };
 
-export default SplitView;
+export { SplitView };

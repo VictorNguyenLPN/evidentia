@@ -1,11 +1,11 @@
 import { Center, Flexbox, Icon, Input, stopPropagation, Tooltip } from '@lobehub/ui';
 import { FileText, FolderIcon, LockIcon } from 'lucide-react';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 
-import LibraryTags from '../../LibraryTags';
+import { LibraryTags } from '../../LibraryTags';
 import { styles } from './style';
-import TruncatedFileName from './TruncatedFileName';
+import { TruncatedFileName } from './TruncatedFileName';
 
 interface FileListItemNameProps {
   emoji?: string | null;
@@ -103,4 +103,4 @@ const FileListItemName = ({
   </Flexbox>
 );
 
-export default FileListItemName;
+export { FileListItemName };

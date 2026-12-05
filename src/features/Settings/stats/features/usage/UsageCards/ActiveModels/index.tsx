@@ -3,16 +3,16 @@ import { MaximizeIcon } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ImperativeModal from '@/components/ImperativeModal';
+import { ImperativeModal } from '@/components/ImperativeModal';
 import { ModelIcon, ProviderIcon } from '@/components/LobeIcons';
-import StatisticCard from '@/components/StatisticCard';
-import TitleWithPercentage from '@/components/StatisticCard/TitleWithPercentage';
+import { StatisticCard } from '@/components/StatisticCard';
+import { TitleWithPercentage } from '@/components/StatisticCard/TitleWithPercentage';
 import { type UsageLog } from '@/types/usage/usageRecord';
 import { formatNumber } from '@/utils/format';
 
 import { type UsageChartProps } from '../../../../types';
 import { GroupBy } from '../../../../types';
-import ModelTable from './ModelTable';
+import { ModelTable } from './ModelTable';
 
 const computeList = (data: UsageLog[], groupBy: GroupBy): string[] => {
   if (!data || data?.length === 0) return [];
@@ -133,4 +133,4 @@ const ActiveModels = memo<UsageChartProps>(({ data, isLoading, groupBy, resolveU
   );
 });
 
-export default ActiveModels;
+export { ActiveModels };

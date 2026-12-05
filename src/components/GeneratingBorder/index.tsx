@@ -110,4 +110,4 @@ const GeneratingBorder = memo<GeneratingBorderProps>(
   ),
 );
 
-export default GeneratingBorder;
+export { GeneratingBorder };

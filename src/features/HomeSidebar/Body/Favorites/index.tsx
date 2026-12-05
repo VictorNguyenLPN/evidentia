@@ -15,17 +15,18 @@ import { MoreHorizontalIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { useFetchFavorites } from '@/features/Favorites';
-import SectionTitle, {
+import {
   sectionItemClassName,
+  SectionTitle,
   useSectionTriggerStyle,
 } from '@/features/NavPanel/components/SectionTitle';
 import { useHomeStore } from '@/store/home';
 import { favoriteSelectors } from '@/store/home/selectors';
 
 import { useSidebarSectionMenuItems } from '../useSidebarSectionMenuItems';
-import SortableFavoriteList from './SortableFavoriteList';
+import { SortableFavoriteList } from './SortableFavoriteList';
 
 interface FavoritesProps {
   itemKey: string;
@@ -87,4 +88,4 @@ const Favorites = memo<FavoritesProps>(({ itemKey }) => {
 
 Favorites.displayName = 'Favorites';
 
-export default Favorites;
+export { Favorites };

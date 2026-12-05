@@ -38,10 +38,10 @@ import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { fileChatSelectors, useFileStore } from '@/store/file';
 
 import { buildMessageContextSelections } from '../../ChatInput/utils/contextSelections';
-import WideScreenContainer from '../../WideScreenContainer';
+import { WideScreenContainer } from '../../WideScreenContainer';
 import { usePendingInterventions } from '../hooks/usePendingInterventions';
 import { useRecoverClientMcpSteps } from '../hooks/useRecoverClientMcpSteps';
-import InterventionBar from '../InterventionBar';
+import { InterventionBar } from '../InterventionBar';
 import { McpElicitationConnectionError } from '../InterventionBar/McpElicitationForm';
 import {
   dataSelectors,
@@ -49,14 +49,14 @@ import {
   useConversationStore,
   useConversationStoreApi,
 } from '../store';
-import TodoProgress from '../TodoProgress';
-import IdleCacheNotice from './IdleCacheNotice';
-import InputCompletionErrorAlert from './InputCompletionErrorAlert';
-import LinkedGoalTray from './LinkedGoalTray';
-import OpStatusTray from './OpStatusTray';
+import { TodoProgress } from '../TodoProgress';
+import { IdleCacheNotice } from './IdleCacheNotice';
+import { InputCompletionErrorAlert } from './InputCompletionErrorAlert';
+import { LinkedGoalTray } from './LinkedGoalTray';
+import { OpStatusTray } from './OpStatusTray';
 import { isOpStatusVisible } from './OpStatusTray/visibility';
-import QueueTray from './QueueTray';
-import SendErrorAlert from './SendErrorAlert';
+import { QueueTray } from './QueueTray';
+import { SendErrorAlert } from './SendErrorAlert';
 import { sendVoiceMessage } from './sendVoiceMessage';
 import { transcribeVoiceMessage } from './transcribeVoiceMessage';
 import { useConversationChatInputUiState } from './useConversationChatInputUiState';
@@ -648,4 +648,4 @@ const ChatInput = memo<ChatInputProps>(
 
 ChatInput.displayName = 'ConversationChatInput';
 
-export default ChatInput;
+export { ChatInput };

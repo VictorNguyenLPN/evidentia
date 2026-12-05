@@ -36,4 +36,4 @@ const RoomBodyPreview = memo<RoomBodyPreviewProps>(({ documentId, ...canvasProps
 
 RoomBodyPreview.displayName = 'RoomBodyPreview';
 
-export default RoomBodyPreview;
+export { RoomBodyPreview };

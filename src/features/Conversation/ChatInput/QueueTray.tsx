@@ -7,7 +7,7 @@ import { ArrowUp, Info, ListEnd, Pencil, Trash2 } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import FileIcon from '@/components/FileIcon';
+import { FileIcon } from '@/components/FileIcon';
 import { useSingleton } from '@/hooks/useSingleton';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/selectors';
@@ -249,7 +249,7 @@ const QueueTray = memo(() => {
       if (withdrawn === false) toastAlreadyDelivered(msg.id);
       return !!withdrawn;
     },
-    [contextKey, toastAlreadyDelivered, withdrawQueuedMessage],
+    [contextKey, t, toastAlreadyDelivered, withdrawQueuedMessage],
   );
 
   const handleEdit = useCallback(
@@ -422,4 +422,4 @@ const QueueTray = memo(() => {
 
 QueueTray.displayName = 'QueueTray';
 
-export default QueueTray;
+export { QueueTray };

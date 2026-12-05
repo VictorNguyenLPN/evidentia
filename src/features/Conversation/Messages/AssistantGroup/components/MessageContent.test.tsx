@@ -5,7 +5,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import MessageContent from './MessageContent';
+import { MessageContent } from './MessageContent';
 
 let mockStoreContent = 'original full content';
 let mockStoreHasTools = true;
@@ -15,7 +15,7 @@ let mockStoreMessage:
   | undefined = { createdAt: 1000 };
 
 vi.mock('@/features/Conversation/Markdown', () => ({
-  default: ({ children, className }: { children?: ReactNode; className?: string }) => (
+  MarkdownMessage: ({ children, className }: { children?: ReactNode; className?: string }) => (
     <div className={className} data-testid="markdown">
       {children}
     </div>
@@ -23,7 +23,7 @@ vi.mock('@/features/Conversation/Markdown', () => ({
 }));
 
 vi.mock('@/features/Conversation/Messages/components/ContentLoading', () => ({
-  default: ({ id }: { id: string }) => <div data-testid="loading">{id}</div>,
+  ContentLoading: ({ id }: { id: string }) => <div data-testid="loading">{id}</div>,
 }));
 
 vi.mock('@/features/Conversation/Messages/components/RichContentRenderer', () => ({

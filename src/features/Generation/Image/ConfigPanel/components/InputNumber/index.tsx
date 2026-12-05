@@ -46,4 +46,4 @@ const SeedNumberInput = memo<SeedNumberInputProps>(
   },
 );
 
-export default SeedNumberInput;
+export { SeedNumberInput };

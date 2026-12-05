@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { draftToMainComposer, useComposerDraftBus } from '@/features/Conversation/composerDraftBus';
 
-import Body from './Body';
+import { Body } from './Body';
 
 const mocks = vi.hoisted(() => ({
   captured: { onDraftToComposer: undefined as undefined | ((text: string) => boolean) },
@@ -40,7 +40,7 @@ vi.mock('@/features/Acceptance', () => ({
   OriginConversationProvider: ({ children }: { children?: React.ReactNode }) => children,
 }));
 
-vi.mock('@/features/Acceptance/Viewer/Conversation/TopicPanel', () => ({ default: () => null }));
+vi.mock('@/features/Acceptance/Viewer/Conversation/TopicPanel', () => ({ TopicPanel: () => null }));
 
 describe('Portal Acceptance Body — draftToComposer via the global bus', () => {
   beforeEach(() => {

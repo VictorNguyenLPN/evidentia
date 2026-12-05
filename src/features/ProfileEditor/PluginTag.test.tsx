@@ -5,7 +5,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import PluginTag from './PluginTag';
+import { PluginTag } from './PluginTag';
 
 // Provenance display: when `showAuthor` is set, the chip must attribute the tool
 // to the member who authorized the connector — resolving the agent-scoped row
@@ -75,7 +75,7 @@ vi.mock('@lobehub/ui/icons', () => ({
   McpIcon: () => null,
   SkillsIcon: () => <svg data-testid="default-skill-icon" />,
 }));
-vi.mock('@/components/Plugins/PluginAvatar', () => ({ default: () => null }));
+vi.mock('@/components/Plugins/PluginAvatar', () => ({ PluginAvatar: () => null }));
 
 // Run selectors against controlled state (the mocked selectors ignore state).
 vi.mock('@/store/tool', () => ({

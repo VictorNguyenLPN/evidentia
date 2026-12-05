@@ -78,4 +78,4 @@ const GroupStatusTag = memo(() => {
 
 GroupStatusTag.displayName = 'GroupStatusTag';
 
-export default GroupStatusTag;
+export { GroupStatusTag };

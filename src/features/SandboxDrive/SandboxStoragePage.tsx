@@ -5,9 +5,9 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NavHeader from '@/features/NavHeader';
+import { NavHeader } from '@/features/NavHeader';
 
-import SandboxDrive from './index';
+import { DriveSettings as SandboxDrive } from './index';
 
 const styles = stylex.create({
   content: {
@@ -49,4 +49,4 @@ const SandboxStoragePage = memo(() => {
 
 SandboxStoragePage.displayName = 'SandboxStoragePage';
 
-export default SandboxStoragePage;
+export { SandboxStoragePage };

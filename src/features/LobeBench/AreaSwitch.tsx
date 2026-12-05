@@ -33,4 +33,4 @@ const AreaSwitch = memo<{ active: EvalArea }>(({ active }) => {
 
 AreaSwitch.displayName = 'EvalAreaSwitch';
 
-export default AreaSwitch;
+export { AreaSwitch };

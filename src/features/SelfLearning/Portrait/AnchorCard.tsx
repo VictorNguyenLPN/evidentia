@@ -209,4 +209,4 @@ const AnchorCard = memo<{ domain: ExpertiseDomainItem }>(({ domain }) => {
 
 AnchorCard.displayName = 'ExpertiseAnchorCard';
 
-export default AnchorCard;
+export { AnchorCard };

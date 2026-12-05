@@ -26,4 +26,4 @@ const GoalArchivedMark = memo<GoalArchivedMarkProps>(({ goal }) => {
 
 GoalArchivedMark.displayName = 'GoalArchivedMark';
 
-export default GoalArchivedMark;
+export { GoalArchivedMark };

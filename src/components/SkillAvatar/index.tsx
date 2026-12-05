@@ -31,4 +31,4 @@ const SkillAvatar = memo<SkillAvatarProps>(({ size = 40, className, style }) => 
 
 SkillAvatar.displayName = 'SkillAvatar';
 
-export default SkillAvatar;
+export { SkillAvatar };

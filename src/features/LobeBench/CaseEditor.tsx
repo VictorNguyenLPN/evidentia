@@ -369,4 +369,4 @@ const CaseEditor = memo<CaseEditorProps>(
 
 CaseEditor.displayName = 'LobeBenchCaseEditor';
 
-export default CaseEditor;
+export { CaseEditor };

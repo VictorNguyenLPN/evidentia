@@ -2,7 +2,7 @@ import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ArtifactList from './ArtifactList';
+import { ArtifactList } from './ArtifactList';
 
 export const Artifacts = memo(() => {
   const { t } = useTranslation('portal');
@@ -16,5 +16,3 @@ export const Artifacts = memo(() => {
     </Flexbox>
   );
 });
-
-export default Artifacts;

@@ -24,7 +24,7 @@ import { useDensityTokens } from '@/styles/density';
 import { styles } from '../../style';
 import { type ModelWithProviders } from '../../types';
 import { menuKey, resolveModelDisabledReason } from '../../utils';
-import ModelDetailPanel from '../ModelDetailPanel';
+import { ModelDetailPanel } from '../ModelDetailPanel';
 import { DisabledModelReason } from './DisabledModelReason';
 import { ModelRowRender } from './ModelRowRender';
 

@@ -8,7 +8,7 @@ import { ChevronRight } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { memo } from 'react';
 
-import WorkspaceLink from '@/features/Workspace/WorkspaceLink';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({
@@ -93,4 +93,4 @@ const Title = memo<TitleProps>(
   },
 );
 
-export default Title;
+export { Title };

@@ -17,8 +17,8 @@ import { type SearchMode } from '@/types/search';
 import { useAgentId } from '../../hooks/useAgentId';
 import { useEffectiveModel } from '../../hooks/useEffectiveModel';
 import { useUpdateAgentConfig } from '../../hooks/useUpdateAgentConfig';
-import FCSearchModel from './FCSearchModel';
-import ModelBuiltinSearch from './ModelBuiltinSearch';
+import { FCSearchModel } from './FCSearchModel';
+import { ModelBuiltinSearch } from './ModelBuiltinSearch';
 
 const styles = stylex.create({
   active: { backgroundColor: cssVar.colorFillTertiary, backgroundImage: 'none' },
@@ -209,4 +209,4 @@ const Controls = memo(() => {
   );
 });
 
-export default Controls;
+export { Controls };

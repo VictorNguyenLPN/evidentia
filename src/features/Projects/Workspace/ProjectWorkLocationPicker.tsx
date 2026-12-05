@@ -8,8 +8,8 @@ import { ChevronDownIcon, FolderIcon, PlusIcon, SettingsIcon } from 'lucide-reac
 import { Fragment, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import RepositoryAvatar from '@/components/RepositoryAvatar';
-import OptionRow from '@/features/ChatInput/ControlBar/OptionRow';
+import { RepositoryAvatar } from '@/components/RepositoryAvatar';
+import { OptionRow } from '@/features/ChatInput/ControlBar/OptionRow';
 import {
   repositoriesLabel,
   repositorySlug,
@@ -467,4 +467,4 @@ const ProjectWorkLocationPicker = ({
   );
 };
 
-export default ProjectWorkLocationPicker;
+export { ProjectWorkLocationPicker };

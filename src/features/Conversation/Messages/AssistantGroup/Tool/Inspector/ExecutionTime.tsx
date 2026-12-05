@@ -79,4 +79,4 @@ const ExecutionTime = memo<ExecutionTimeProps>(({ isExecuting, startTime, timerK
   );
 });
 
-export default ExecutionTime;
+export { ExecutionTime };

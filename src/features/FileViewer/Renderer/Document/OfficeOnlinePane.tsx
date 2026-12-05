@@ -44,4 +44,4 @@ const OfficeOnlinePane = memo<OfficeOnlinePaneProps>(({ url }) => (
 
 OfficeOnlinePane.displayName = 'OfficeOnlinePane';
 
-export default OfficeOnlinePane;
+export { OfficeOnlinePane };

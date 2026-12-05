@@ -6,8 +6,8 @@ import { ChevronDownIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AgentAvatar from '@/components/AgentAvatar';
-import AssigneeAgentSelector from '@/features/AgentTasks/features/AssigneeAgentSelector';
+import { AgentAvatar } from '@/components/AgentAvatar';
+import { AssigneeAgentSelector } from '@/features/AgentTasks/features/AssigneeAgentSelector';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { useHomeStore } from '@/store/home';
@@ -80,4 +80,4 @@ const MainAgentField = memo<MainAgentFieldProps>(({ agentId, disabled, onChange 
 
 MainAgentField.displayName = 'MainAgentField';
 
-export default MainAgentField;
+export { MainAgentField };

@@ -55,4 +55,4 @@ const SubmenuHeader = memo<SubmenuHeaderProps>(({ action, title }) => (
 
 SubmenuHeader.displayName = 'SubmenuHeader';
 
-export default SubmenuHeader;
+export { SubmenuHeader };

@@ -28,8 +28,8 @@ import {
 } from './BatchGroups';
 import type { BatchModel } from './batchModel';
 import { layoutBatchScope } from './batchScopeLayout';
-import ExperimentGroup from './ExperimentGroup';
-import ExplorationEdge from './ExplorationEdge';
+import { ExperimentGroup } from './ExperimentGroup';
+import { ExplorationEdge } from './ExplorationEdge';
 import { explorationMap } from './explorationMap';
 import {
   buildBatchEntries,
@@ -47,7 +47,7 @@ import {
   edgeLabelText,
   nodeSubtitle,
 } from './flowGraph';
-import GraphNodeView, { GhostNodeView } from './GraphNode';
+import { GhostNodeView, GraphNodeView } from './GraphNode';
 import { hideKinds, layoutGraph } from './layout';
 import { shownMainline } from './mainline';
 import { type MeasuredSizes, mergeMeasuredSizes } from './measuredSizes';

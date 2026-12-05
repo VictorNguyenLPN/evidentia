@@ -3,7 +3,7 @@ import { SkillsIcon } from '@lobehub/ui/icons';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { memo } from 'react';
 
-import IconTile from './IconTile';
+import { IconTile } from './IconTile';
 import { getSkillCategoryStyle } from './skillCategoryStyle';
 
 /**
@@ -36,4 +36,4 @@ const SkillIcon = memo<{ category?: string | null; size: number }>(({ category, 
 
 SkillIcon.displayName = 'MarketSkillIcon';
 
-export default SkillIcon;
+export { SkillIcon };

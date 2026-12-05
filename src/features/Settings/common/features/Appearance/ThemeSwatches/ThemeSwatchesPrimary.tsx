@@ -91,4 +91,4 @@ const ThemeSwatchesPrimary = memo<IProps>(({ onChange, value }) => {
   );
 });
 
-export default ThemeSwatchesPrimary;
+export { ThemeSwatchesPrimary };

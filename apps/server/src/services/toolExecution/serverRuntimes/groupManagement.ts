@@ -212,7 +212,7 @@ class GroupManagementExecutionRuntime {
     success: true,
   });
 
-  vote = async (params: VoteParams): Promise<BuiltinServerRuntimeOutput> =>
+  vote = async (_params: VoteParams): Promise<BuiltinServerRuntimeOutput> =>
     buildError(
       "Voting is not yet implemented. Collect members' opinions with `broadcast` instead, " +
         'then tally the responses yourself.',

@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ViewMode } from '@/features/ResourceManager/store/initialState';
 import { FilesTabs, ResourceSourceFilter, SortType } from '@/types/files';
 
-import ResourceExplorer from './index';
+import { ResourceExplorer } from './index';
 
 const mocks = vi.hoisted(() => ({
   resourceManagerState: {
@@ -52,11 +52,11 @@ vi.mock('../KnowledgeBaseListProvider', () => ({
 }));
 
 vi.mock('./EmptyPlaceholder', () => ({
-  default: () => <div data-testid="empty" />,
+  EmptyPlaceholder: () => <div data-testid="empty" />,
 }));
 
 vi.mock('./Header', () => ({
-  default: () => <div data-testid="header" />,
+  Header: () => <div data-testid="header" />,
 }));
 
 vi.mock('./hooks/useResetSelectionOnQueryChange', () => ({
@@ -64,15 +64,15 @@ vi.mock('./hooks/useResetSelectionOnQueryChange', () => ({
 }));
 
 vi.mock('./ListView', () => ({
-  default: () => <div data-testid="list" />,
+  ListView: () => <div data-testid="list" />,
 }));
 
 vi.mock('./MasonryView', () => ({
-  default: () => <div data-testid="masonry" />,
+  MasonryView: () => <div data-testid="masonry" />,
 }));
 
 vi.mock('./SearchResultsOverlay', () => ({
-  default: () => null,
+  SearchResultsOverlay: () => null,
 }));
 
 vi.mock('./useCheckTaskStatus', () => ({

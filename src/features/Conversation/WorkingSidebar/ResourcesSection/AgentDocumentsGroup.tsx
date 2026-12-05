@@ -17,7 +17,7 @@ import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import AsyncError from '@/components/AsyncError';
+import { AsyncError } from '@/components/AsyncError';
 import { withErrorBoundary } from '@/components/ErrorBoundary';
 import { SkeletonList } from '@/components/Skeleton/NavPanel/List';
 import { buildAgentDocumentPath } from '@/features/AgentDocumentPage/navigation';
@@ -50,11 +50,11 @@ import { useDensityTokens } from '@/styles/density';
 import { densityTokens, sidebarRow } from '@/styles/density.stylex';
 import { standardizeIdentifier } from '@/utils/identifier';
 
-import DeviceLevelSkills from './DeviceLevelSkills';
+import { DeviceLevelSkills } from './DeviceLevelSkills';
 import { webDocumentRowMarker } from './markers.stylex';
-import ProjectLevelSkills from './ProjectLevelSkills';
+import { ProjectLevelSkills } from './ProjectLevelSkills';
 import { useCanManageUserSkills } from './useCanManageUserSkills';
-import UserLevelSkills, { useUserSkills } from './UserLevelSkills';
+import { UserLevelSkills, useUserSkills } from './UserLevelSkills';
 import { useSelectSkill } from './useSelectSkill';
 
 dayjs.extend(relativeTime);
@@ -729,4 +729,6 @@ const AgentDocumentsGroup = memo<AgentDocumentsGroupProps>(
 
 AgentDocumentsGroup.displayName = 'AgentDocumentsGroup';
 
-export default withErrorBoundary(AgentDocumentsGroup, { variant: 'alert' });
+export const AgentDocumentsGroupComponent = withErrorBoundary(AgentDocumentsGroup, {
+  variant: 'alert',
+});

@@ -1,14 +1,14 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import Statistic from '@/components/Statistic';
-import StatisticCard from '@/components/StatisticCard';
-import TitleWithPercentage from '@/components/StatisticCard/TitleWithPercentage';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { Statistic } from '@/components/Statistic';
+import { StatisticCard } from '@/components/StatisticCard';
+import { TitleWithPercentage } from '@/components/StatisticCard/TitleWithPercentage';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
 import { formatIntergerNumber } from '@/utils/format';
 
-import TotalCard from './ShareButton/TotalCard';
+import { TotalCard } from './ShareButton/TotalCard';
 
 const TotalMessages = memo<{ inShare?: boolean; mobile?: boolean }>(({ inShare }) => {
   const { t } = useTranslation('auth');
@@ -46,4 +46,4 @@ const TotalMessages = memo<{ inShare?: boolean; mobile?: boolean }>(({ inShare }
   );
 });
 
-export default TotalMessages;
+export { TotalMessages };

@@ -10,7 +10,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { openQuotaCalendarModal } from '@/features/AgentQuotaCalendar';
 
-import HeteroControlBar from '.';
+import { HeteroControlBar } from '.';
 import { codexSnapshot, kimiCodeSnapshot } from './QuotaMenu/testUtils';
 
 const mockService = vi.hoisted(() => ({
@@ -47,19 +47,19 @@ vi.mock('@/business/client/features/ChatInputCredits', () => ({
 }));
 
 vi.mock('@/features/ChatInput/ControlBar/WorkspaceControls', () => ({
-  default: () => <div data-testid="workspace-controls" />,
+  WorkspaceControls: () => <div data-testid="workspace-controls" />,
 }));
 
 vi.mock('@/features/ChatInput/ControlBar/HeteroDeviceSwitcher', () => ({
-  default: () => <div data-testid="hetero-device-switcher" />,
+  HeteroDeviceSwitcher: () => <div data-testid="hetero-device-switcher" />,
 }));
 
 // The per-agent mode controls have their own tests; here they only take their slot.
 vi.mock('./PermissionMode', () => ({
-  default: () => <div data-testid="hetero-permission-mode" />,
+  PermissionModeSelector: () => <div data-testid="hetero-permission-mode" />,
 }));
 vi.mock('./PlanMode', () => ({
-  default: () => <div data-testid="hetero-plan-mode" />,
+  PlanModeSwitch: () => <div data-testid="hetero-plan-mode" />,
 }));
 vi.mock('@/features/AgentQuotaCalendar', () => ({
   openQuotaCalendarModal: vi.fn(),

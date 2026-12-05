@@ -6,7 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import LibraryStatusIcon from '@/components/LibIcon/StatusIcon';
+import { LibraryStatusIcon } from '@/components/LibIcon/StatusIcon';
 import type { KnowledgeBaseItem } from '@/types/knowledgeBase';
 
 const styles = stylex.create({
@@ -62,4 +62,4 @@ const LibraryHero = memo<LibraryHeroProps>(({ library }) => {
 
 LibraryHero.displayName = 'LibraryHero';
 
-export default LibraryHero;
+export { LibraryHero };

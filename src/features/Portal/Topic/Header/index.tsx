@@ -1,9 +1,9 @@
 import { memo } from 'react';
 
-import PortalHeader from '@/features/Portal/components/Header';
+import { Header as PortalHeader } from '@/features/Portal/components/Header';
 import { useChatStore } from '@/store/chat';
 
-import Title from './Title';
+import { Title } from './Title';
 
 const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
   const closeTopicPortal = useChatStore((s) => s.closeTopicPortal);
@@ -15,4 +15,4 @@ const Header = memo<{ onClose?: () => void }>(({ onClose }) => {
 
 Header.displayName = 'PortalTopicHeader';
 
-export default Header;
+export { Header };

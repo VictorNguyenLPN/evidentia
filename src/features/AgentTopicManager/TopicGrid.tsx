@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
 
-import TopicCard from './TopicCard';
+import { TopicCard } from './TopicCard';
 import type { GroupBy } from './types';
 import { getProjectGroupTitle, getTimeGroupTitle } from './utils';
 
@@ -79,4 +79,4 @@ const TopicGrid = memo<TopicGridProps>(({ groups, agentId, showGroupTitles, grou
 
 TopicGrid.displayName = 'AgentTopicManagerGrid';
 
-export default TopicGrid;
+export { TopicGrid };

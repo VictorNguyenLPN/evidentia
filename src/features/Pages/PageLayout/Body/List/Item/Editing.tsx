@@ -2,7 +2,7 @@ import { Block, Flexbox, Input, Popover, stopPropagation } from '@lobehub/ui';
 import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import EmojiPicker from '@/components/EmojiPicker';
+import { EmojiPicker } from '@/components/EmojiPicker';
 import { useIsDark } from '@/hooks/useIsDark';
 import { useGlobalStore } from '@/store/global';
 import { globalGeneralSelectors } from '@/store/global/selectors';
@@ -104,4 +104,4 @@ const Editing = memo<EditingProps>(({ documentId, title, currentEmoji, toggleEdi
   );
 });
 
-export default Editing;
+export { Editing };

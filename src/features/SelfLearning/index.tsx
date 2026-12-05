@@ -21,10 +21,10 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import urlJoin from 'url-join';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
-import AgentBreadcrumb from '@/features/AgentBreadcrumb';
-import NavHeader from '@/features/NavHeader';
-import WideScreenContainer from '@/features/WideScreenContainer';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { AgentBreadcrumb } from '@/features/AgentBreadcrumb';
+import { NavHeader } from '@/features/NavHeader';
+import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import type { ExpertiseDomainItem } from '@/services/expertise';
 import { expertiseService } from '@/services/expertise';
@@ -33,16 +33,16 @@ import { expertiseActions, useExpertiseStore } from '@/store/expertise';
 import { useHeaderActionSize } from '@/styles/density';
 
 import { useExpertiseOverview, useHistoryCount } from './hooks';
-import AnchorCard from './Portrait/AnchorCard';
-import DomainList from './Portrait/DomainList';
-import GrowthCharts from './Portrait/GrowthCharts';
-import HabitList from './Portrait/HabitList';
-import LayerProfile from './Portrait/LayerProfile';
+import { AnchorCard } from './Portrait/AnchorCard';
+import { DomainList } from './Portrait/DomainList';
+import { GrowthCharts } from './Portrait/GrowthCharts';
+import { HabitList } from './Portrait/HabitList';
+import { LayerProfile } from './Portrait/LayerProfile';
 import { portraitStyles } from './Portrait/style';
-import TaughtList from './Portrait/TaughtList';
-import TeachBox from './Portrait/TeachBox';
+import { TaughtList } from './Portrait/TaughtList';
+import { TeachBox } from './Portrait/TeachBox';
 import { useHistoryWarmup } from './Portrait/useHistoryWarmup';
-import WarmupCard from './Portrait/WarmupCard';
+import { WarmupCard } from './Portrait/WarmupCard';
 import { countTiers, habitTier } from './utils';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -397,4 +397,4 @@ const SelfLearning = memo(() => {
 
 SelfLearning.displayName = 'SelfLearning';
 
-export default SelfLearning;
+export { SelfLearning };

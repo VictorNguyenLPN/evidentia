@@ -4,7 +4,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import WorkspaceAvatar from './index';
+import { WorkspaceAvatar } from './index';
 
 // boring-avatars' bauhaus draws a circle and a line over two rects; the other
 // variants never combine both, so this pair identifies the workspace look.

@@ -9,7 +9,7 @@ import type { ComponentProps } from 'react';
 import type * as ReactRouterDom from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import AgentDocumentsGroup from './AgentDocumentsGroup';
+import { AgentDocumentsGroupComponent as AgentDocumentsGroup } from './AgentDocumentsGroup';
 
 // What the agent's document-list replica holds for this render
 // (`data` undefined = no entry yet) and its sync flags.
@@ -43,7 +43,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 }));
 
 vi.mock('@/components/AsyncError', () => ({
-  default: ({ onRetry }: { onRetry?: () => void }) => (
+  AsyncError: ({ onRetry }: { onRetry?: () => void }) => (
     <button data-testid="async-error" onClick={onRetry}>
       async-error
     </button>
@@ -115,14 +115,14 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
 
 vi.mock('@/features/SkillsList', async () => {
   const { filterSkillItems } = await import('@/features/SkillsList/filterSkillItems');
-  const { default: SkillsSearchBar } = await import('@/features/SkillsList/SkillsSearchBar');
-  const { default: ActualSkillsList } = await import('@/features/SkillsList/SkillsList');
+  const { SkillsSearchBar } = await import('@/features/SkillsList/SkillsSearchBar');
+  const { SkillsList: ActualSkillsList } = await import('@/features/SkillsList/SkillsList');
   const SkillsList = (props: ComponentProps<typeof ActualSkillsList>) => (
     <div data-testid="skills-list">
       <ActualSkillsList {...props} />
     </div>
   );
-  const { default: ActualSkillSection } = await import('@/features/SkillsList/SkillSection');
+  const { SkillSection: ActualSkillSection } = await import('@/features/SkillsList/SkillSection');
   const SkillSection = (props: ComponentProps<typeof ActualSkillSection>) => (
     <div
       data-testid={

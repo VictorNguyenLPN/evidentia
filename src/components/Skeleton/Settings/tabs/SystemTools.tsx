@@ -1,6 +1,6 @@
 'use client';
 
-import SettingsSectionSkeleton from '../Section';
+import { SettingsSectionSkeleton } from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
@@ -55,4 +55,4 @@ const Body = () => {
 
 const SystemToolsSkeleton: SettingsTabSkeleton = { Body };
 
-export default SystemToolsSkeleton;
+export { SystemToolsSkeleton };

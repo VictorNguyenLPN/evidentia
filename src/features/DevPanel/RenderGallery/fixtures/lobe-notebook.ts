@@ -2,7 +2,7 @@
 
 import { defineFixtures, single } from './_helpers';
 
-export default defineFixtures({
+export const lobeNotebookFixtures = defineFixtures({
   identifier: 'lobe-notebook',
   fixtures: {
     createDocument: single({

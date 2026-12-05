@@ -15,7 +15,7 @@ import { BotIcon, ChevronDownIcon, ChevronRightIcon, UserIcon } from 'lucide-rea
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import AsyncBoundary from '@/components/AsyncBoundary';
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import type { DashboardWidgetVersionItem } from '@/services/dashboard';
 import { dashboardSelectors, useDashboardStore } from '@/store/dashboard';
 
@@ -138,4 +138,4 @@ const VersionList = memo<{ widgetId: string }>(({ widgetId }) => {
 
 VersionList.displayName = 'DashboardVersionList';
 
-export default VersionList;
+export { VersionList };

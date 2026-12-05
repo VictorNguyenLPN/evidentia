@@ -32,4 +32,4 @@ const AssistantEmpty = memo<AssistantEmptyProps>(({ search, ...rest }) => {
 
 AssistantEmpty.displayName = 'AssistantEmpty';
 
-export default AssistantEmpty;
+export { AssistantEmpty };

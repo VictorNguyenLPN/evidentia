@@ -1,9 +1,9 @@
 import { Center } from '@lobehub/ui';
 import { memo } from 'react';
 
-import FileIcon from '@/components/FileIcon';
-import RepoIcon from '@/components/LibIcon';
-import LockedLibIcon from '@/components/LibIcon/Locked';
+import { FileIcon } from '@/components/FileIcon';
+import { LibIcon as RepoIcon } from '@/components/LibIcon';
+import { LockedLibIcon } from '@/components/LibIcon/Locked';
 import { KnowledgeType } from '@/types/knowledgeBase';
 
 interface KnowledgeIconProps {
@@ -28,4 +28,4 @@ const KnowledgeIcon = memo<KnowledgeIconProps>(({ type, size, fileType, locked, 
   );
 });
 
-export default KnowledgeIcon;
+export { KnowledgeIcon };

@@ -3,13 +3,13 @@
 import { Flexbox } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
-import StorageSkeleton from '@/components/Skeleton/Settings/tabs/Storage';
-import SettingHeader from '@/features/Settings/features/SettingHeader';
+import { StorageSkeleton } from '@/components/Skeleton/Settings/tabs/Storage';
+import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { authSelectors } from '@/store/user/selectors';
 
-import Advanced from './features/Advanced';
+import { AdvancedActions as Advanced } from './features/Advanced';
 
 interface PageProps {
   showSettingHeader?: boolean;
@@ -38,4 +38,4 @@ const Page = ({ showSettingHeader = true }: PageProps) => {
   );
 };
 
-export default Page;
+export { Page };

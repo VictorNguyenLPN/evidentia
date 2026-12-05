@@ -7,4 +7,4 @@ const Title = memo(() => {
   return <span>DM</span>;
 });
 
-export default Title;
+export { Title };

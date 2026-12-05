@@ -13,7 +13,7 @@ import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath
 import { acceptanceOverviewPath } from '../routes';
 import { splitUnitTitle } from './gateSummary';
 import { gateStyles } from './style';
-import UnitArtifacts from './UnitArtifacts';
+import { UnitArtifacts } from './UnitArtifacts';
 import { useUnitMeta } from './useUnitMeta';
 
 const PANEL_WIDTH = { default: 360, max: 720, min: 280 };
@@ -143,4 +143,4 @@ const UnitPanel = ({ docked, onClose, selection }: UnitPanelProps) => {
   );
 };
 
-export default UnitPanel;
+export { UnitPanel };
