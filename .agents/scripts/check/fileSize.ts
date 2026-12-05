@@ -17,7 +17,7 @@ const EXEMPT_PATTERN =
   /\.d\.[cm]?ts$|\.gen\.[cm]?[jt]sx?$|(?:^|\/)generated\/|(?:^|\/)locales\/(?:src\/)?default\//;
 const MODEL_BANK_DATA_PATTERN = /(?:^|\/)model-bank\/src\/aiModels\//;
 const TEST_FILE_PATTERN = /\.(?:test|spec)\.[cm]?[jt]sx?$|\/__tests__\//;
-const RULE_REFERENCE = '.agents/skills/source-layout/SKILL.md §3';
+const RULE_REFERENCE = 'AGENTS.md (File layout)';
 
 const isExemptFile = (file: string) =>
   EXEMPT_PATTERN.test(file) ||

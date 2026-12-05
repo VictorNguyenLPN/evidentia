@@ -51,14 +51,14 @@ export const findConventionRuleViolations = (file: string): ConventionViolation[
     : undefined;
   if (replacement) {
     violations.push({
-      message: `${normalized}: disallowed shared filename "${base}"; use "${replacement}" instead (.agents/skills/source-layout/SKILL.md §1).`,
+      message: `${normalized}: disallowed shared filename "${base}"; use "${replacement}" instead (AGENTS.md (File layout)).`,
       rule: 'disallowed-shared-filename',
     });
   }
 
   if (HELPERS_DIR_PATTERN.test(normalized)) {
     violations.push({
-      message: `${normalized}: disallowed "helpers/" directory; name by domain or use "utils/" (or "testUtils.ts" for test helpers) (.agents/skills/source-layout/SKILL.md §4).`,
+      message: `${normalized}: disallowed "helpers/" directory; name by domain or use "utils/" (or "testUtils.ts" for test helpers) (AGENTS.md (File layout)).`,
       rule: 'helpers-dir',
     });
   }

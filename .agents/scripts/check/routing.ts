@@ -56,7 +56,7 @@ export const relatedTestCandidates = (relPath: string): string[] => {
 
 /**
  * Scenario suites split from a large test (`<base>.<scenario>.test.*`, see
- * `source-layout` §2): the directories to list and a matcher for their
+ * `AGENTS.md` (File layout)): the directories to list and a matcher for their
  * entries. Pure — the caller lists the directories.
  */
 export const scenarioTestLookup = (relPath: string) => {

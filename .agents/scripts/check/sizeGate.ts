@@ -6,7 +6,7 @@
  *
  * Unlike `bun run check`, it only inspects the host repo's own files: a
  * mounted sub-repo commits through its own hook and runs its own CI. Rules
- * live in `fileSize.ts` and `.agents/skills/source-layout/SKILL.md` §3.
+ * live in `fileSize.ts` and `AGENTS.md` (File layout).
  */
 import { git } from './exec';
 import { checkFileSizes } from './fileSize';
