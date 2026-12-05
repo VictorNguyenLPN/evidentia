@@ -1,7 +1,6 @@
 ---
 name: source-layout
 description: 'Use for where a file lives, how it is named, where its tests go, and how to split a source or test file over 1200 lines (拆分大文件, 目录结构, 文件命名).'
-user-invocable: false
 ---
 
 # Source Layout
@@ -22,7 +21,7 @@ Top-level ownership (`src/features`, `src/routes`, `apps/server/src`, `packages`
 
 A package whose files are already kebab-case (`alint`, `openapi`, `builtin-skills`) keeps kebab-case internally. Shared per-directory modules are `constants.ts`, `types.ts`, `style.ts`, and `utils.ts`, not `const.ts`, `type.ts`, `styles.ts`, or `helpers.ts`. Create one only when two or more modules in that directory use it; a constant or type used by one module stays in that module.
 
-New files use named exports (`export const PlanCard = …`), even when the neighboring files default-export; do not copy the older default-export habit. The exceptions are modules a framework, tool, or loader imports by their default export: route segments under `src/routes` (see `spa-routes`), Next.js special files (`page.tsx`, `layout.tsx`, `not-found.tsx`), `*.config.ts` files, desktop controllers and services (`*Ctr.ts`, `*Srv.ts`, globbed by `apps/desktop/src/main/core/App.ts`), and locale resource files. Lint does not enforce this: this repository's `oxlint.config.mts` turns off `no-restricted-exports`, the shared `@lobehub/oxlint-config` warning on `export default`. When moving an existing file, keep its exports unchanged so its callers do not change.
+New files use named exports (`export const PlanCard = …`), even when the neighboring files default-export; do not copy the older default-export habit. The exceptions are modules a framework, tool, or loader imports by their default export: route segments under `src/routes` (see `spa-routes`), Next.js special files (`page.tsx`, `layout.tsx`, `not-found.tsx`), `*.config.ts` files, and locale resource files. Lint does not enforce this: this repository's `oxlint.config.mts` turns off `no-restricted-exports`, the shared `@lobehub/oxlint-config` warning on `export default`. When moving an existing file, keep its exports unchanged so its callers do not change.
 
 ## 2. Tests
 

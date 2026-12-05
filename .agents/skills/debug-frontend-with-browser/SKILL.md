@@ -10,17 +10,16 @@ Find the first boundary where correct data becomes incorrect. This skill extends
 
 ## Mandatory foundation
 
-Before any browser, Electron, network, cache, or application interaction:
+Before browser, network, cache or application interaction:
 
 1. Read [`../acceptance/SKILL.md`](../acceptance/SKILL.md) and the project's
    [`PROCESS.md`](../../acceptance/PROCESS.md) in full.
-2. Follow its target grounding, living logs, project adapter, environment and auth
-   checks, approval gate, evidence rules, publication, and teardown.
+2. Follow its local project adapter, environment/auth checks, evidence rules and teardown. Local reports are sufficient; upstream publication and plan-approval gates do not apply.
 3. Enter this diagnostic workflow only after `acceptance` has established the
-   approved execution surface. If its environment or auth gate is blocked, stop
+   selected execution surface. If its environment or auth gate is blocked, stop
    there instead of inventing another execution path.
 4. Use the isolated environment and fixture strategy selected by the project
-   adapter. Never use the user's signed-in production browser or Electron client
+   adapter. Never use the user's signed-in production browser
    as a fixture container or test sandbox.
 5. Treat an explicit production investigation as read-only unless the user
    separately authorizes an exact live mutation and the project adapter permits
@@ -36,9 +35,9 @@ If `acceptance` is unavailable, say so and stop before touching a live surface.
 | ------------------------------------------- | -------------------------------------- |
 | Environment isolation and service lifecycle | Falsifiable symptom and event timeline |
 | Authentication and fixture seeding          | Boundary-by-boundary state comparison  |
-| Browser/Electron driver setup               | Safe minimal fixture extraction        |
+| Browser driver setup                        | Safe minimal fixture extraction        |
 | Approval and mutation authority             | Pure-function replay and commit A/B    |
-| Evidence, report, publication, teardown     | Earliest-boundary fix guidance         |
+| Evidence, local report, teardown            | Earliest-boundary fix guidance         |
 
 Do not duplicate or weaken `acceptance` rules here. When the two skills appear
 to conflict, `acceptance` and the project layer control execution.
@@ -129,7 +128,7 @@ Do not infer causality from PR timing or filenames.
 
 After diagnosis or a fix, resume the parent `acceptance` workflow. It owns the
 focused checks, isolated visual replay, evidence inspection, structured report,
-publication, and cleanup. Do not publish a separate browser-debugging verdict.
+local reporting and cleanup. Keep diagnosis evidence in the same local report.
 
 ## Diagnostic supplements
 

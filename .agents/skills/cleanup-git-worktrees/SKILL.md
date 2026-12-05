@@ -12,12 +12,12 @@ Use the bundled script to make classification deterministic. Treat cleanup as a 
 1. Run the audit from any worktree in the repository:
 
    ```bash
-   bash .agents/skills/cleanup-git-worktrees/scripts/cleanup.sh audit --fetch --gh --stale-days 15 --base origin/canary
+   bash .agents/skills/cleanup-git-worktrees/scripts/cleanup.sh audit --fetch --gh --stale-days 15 --base origin/main
    ```
 
    - `--fetch`: prune the remote first. Omit only when offline and say so.
-   - `--gh`: look up each branch's PR (number, state, head SHA, `mergedAt`) with the `gh` CLI. This is what turns `[gone]` into a verified merge; use it whenever `gh` is authenticated. The script prefetches the latest 3000 PRs in one call and only queries older branches one by one; a full audit of ~300 entries still takes minutes, so run it in the background.
-   - `--stale-days N`: mark clean branches idle longer than N days with nothing unpushed as `candidate-stale`. The repository default the user has approved is 15 days.
+   - `--gh`: look up each branch's PR (number, state, head SHA, `mergedAt`) with the `gh` CLI. This is what turns `[gone]` into a verified merge; use it whenever `gh` is authenticated. The script prefetches the latest 3000 PRs in one call and only queries older branches one by one; a full audit of \~300 entries still takes minutes, so run it in the background.
+   - `--stale-days N`: mark clean branches idle longer than N days with nothing unpushed as `candidate-stale`. 15 days is an example audit threshold, not standing authorization to delete.
    - `--noise REGEX`: untracked paths that never count as dirt (default `node_modules|\.goal-tracing/`).
    - `--scratch REGEX`: untracked local scratch that never counts as dirt (default: `*.probe.test.ts(x)`, `*.png`, `pr-body*.md`, `.records*`). Tracked files whose content equals the base are also not dirt. All three count in the `noise` column and are removed with `--force`.
 
@@ -52,7 +52,7 @@ Use the bundled script to make classification deterministic. Treat cleanup as a 
 
    ```bash
    bash .agents/skills/cleanup-git-worktrees/scripts/cleanup.sh clean \
-     --gh --stale-days 15 --base origin/canary \
+     --gh --stale-days 15 --base origin/main \
      --branch feat/example \
      --branch fix/example \
      --apply
@@ -66,7 +66,7 @@ Use the bundled script to make classification deterministic. Treat cleanup as a 
 
    ```bash
    nohup bash .agents/skills/cleanup-git-worktrees/scripts/cleanup.sh clean \
-     --gh --stale-days 15 --base origin/canary --branches-file /tmp/<unique>-targets.txt --apply \
+     --gh --stale-days 15 --base origin/main --branches-file /tmp/<unique>-targets.txt --apply \
      > /tmp/<unique>-clean.log 2>&1 < /dev/null & disown
    ```
 
@@ -82,9 +82,9 @@ Use the bundled script to make classification deterministic. Treat cleanup as a 
 Squash and rebase merges leave no ancestry, so `git merge-base --is-ancestor` and `git cherry` say "not merged" for branches whose PR landed. Use this ladder instead:
 
 1. `--gh` reports `pr_state=MERGED` and `tip_eq_pr=eq`: the local tip is exactly what GitHub merged. Done.
-2. `review-pr-merged-ahead` (tip moved past the PR head): list the extra commits with `git log <pr-head>..<branch>` and search the base for each subject: `git log origin/canary --oneline -F --grep="<subject>"`. A hit on the PR's squash commit means the commit was part of the PR. A miss means the commit is unmerged; check which live branch still contains it with `git branch --contains <sha>` before deleting.
+2. `review-pr-merged-ahead` (tip moved past the PR head): list the extra commits with `git log <pr-head>..<branch>` and search the base for each subject: `git log origin/main --oneline -F --grep="<subject>"`. A hit on the PR's squash commit means the commit was part of the PR. A miss means the commit is unmerged; check which live branch still contains it with `git branch --contains <sha>` before deleting.
 3. Branches named after a PR (`pr-18412`, `codex/pr-18497-fix`) are local review copies; verify the PR by number with `gh pr view N --json state,headRefOid` and compare subjects as above.
-4. Do not judge by `git diff origin/canary <branch> -- <files>`: on an old branch the diff is dominated by later changes on the base.
+4. Do not judge by `git diff origin/main <branch> -- <files>`: on an old branch the diff is dominated by later changes on the base.
 
 Zero `unpushed` means every local commit is reachable from some remote ref, so deleting the local branch loses nothing even when the PR is still OPEN; the user has approved deleting such branches once they pass the stale threshold.
 
@@ -99,9 +99,9 @@ The repository owner has approved the following for this repo, so a cleanup run 
 
 **Proving a merge when the repo squash-merges.** This repo squash-merges, so a landed PR leaves the squash commit on the base but none of the branch's own commits. Searching the base for an individual commit subject therefore fails for every squashed branch; do not read that as "unmerged". The script decides by commit dates instead: commits off the base that are not newer than `mergedAt` are pre-merge history the squash already carries (`candidate-pr-merged-history`). Post-merge commits that a remote ref still holds lose nothing locally (`candidate-pr-merged-pushed`), but say in the report that they never reached the base.
 
-`review-pr-merged-ahead` is left for local-only commits newer than the merge. List them with `git log --format='%h %cI %s' <branch> --not origin/canary --remotes=origin` and judge each:
+`review-pr-merged-ahead` is left for local-only commits newer than the merge. List them with `git log --format='%h %cI %s' <branch> --not origin/main --remotes=origin` and judge each:
 
-- a follow-up that landed through a later PR shows up on the base under the same subject plus `(#N)`: `git log origin/canary --oneline -F --grep="<subject>"`. Disposable.
+- a follow-up that landed through a later PR shows up on the base under the same subject plus `(#N)`: `git log origin/main --oneline -F --grep="<subject>"`. Disposable.
 - a follow-up nobody opened a PR for, made obsolete by later work on the base, is disposable under the policy above.
 - anything still relevant is kept and reported.
 

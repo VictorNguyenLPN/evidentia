@@ -1,7 +1,6 @@
 ---
 name: trpc-router
 description: 'Use for server TRPC routers, procedures and API endpoints in apps/server/src/routers.'
-user-invocable: false
 ---
 
 # TRPC Router Guide

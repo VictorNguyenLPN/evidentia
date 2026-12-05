@@ -5,9 +5,7 @@ description: 'Run and diagnose existing Harbor or FrontierHarness evaluations ag
 
 # Run Eval Harbor
 
-Run existing Harbor evaluations against either this checkout's isolated local
-production harness or a remote LobeHub target. Use `create-task` to author or
-grade tasks and `acceptance` for product acceptance.
+Run existing Harbor evaluations only when requested, against this checkout's isolated local production harness or an explicitly selected remote target. Use `acceptance` for product acceptance. Evidentia does not assume an upstream Cloud account, official model relay, or a separately installed task-authoring skill. Inspect the retained harness and its target/preset before setup; do not silently replace `build:evidentia` exclusions with an upstream build.
 
 ## Ask First
 

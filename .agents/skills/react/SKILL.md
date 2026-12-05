@@ -1,7 +1,6 @@
 ---
 name: react
 description: 'Use for TSX components, UI libraries, styling, state locality, layout, render performance and memoization.'
-user-invocable: false
 ---
 
 # React Component Writing Guide
