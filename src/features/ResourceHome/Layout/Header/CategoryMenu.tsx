@@ -6,6 +6,7 @@ import {
   LayoutDashboardIcon,
   LibraryBigIcon,
   type LucideIcon,
+  ScaleIcon,
   ServerIcon,
 } from 'lucide-react';
 import { memo, useMemo } from 'react';
@@ -29,6 +30,7 @@ import {
   resolveDocsSection,
   RESOURCE_HOME_PATH,
   SANDBOX_STORAGE_PATH,
+  SHARED_LEGAL_PATH,
 } from '../../paths';
 
 interface SectionItem {
@@ -69,6 +71,12 @@ const CategoryMenu = memo(() => {
         url: RESOURCE_HOME_PATH,
       },
       { icon: HardDriveIcon, key: 'drive', title: t('docs.section.drive'), url: DRIVE_PATH },
+      {
+        icon: ScaleIcon,
+        key: 'laws',
+        title: t('docs.section.sharedLegal'),
+        url: SHARED_LEGAL_PATH,
+      },
       ...(showSandboxStorage
         ? [
             {

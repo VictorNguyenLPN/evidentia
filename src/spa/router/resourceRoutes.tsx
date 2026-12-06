@@ -74,6 +74,15 @@ export const resourceRoute: RouteObject = {
         },
         ...BusinessResourceRoutes,
         ...resourceDriveRoutes,
+        {
+          element: dynamicElement(
+            () => import('@/routes/(main)/resource/(home)/laws'),
+            'Desktop > Resource > Shared Laws',
+            { preloadId: 'resource' },
+          ),
+          handle: { meta: routeMeta({ icon: LibraryBigIcon, titleKey: 'navigation.sharedLegal' }) },
+          path: 'laws/:lawId?',
+        },
         // The cloud sandbox's drives, beside the file drive (moved out of settings).
         {
           element: dynamicElement(
