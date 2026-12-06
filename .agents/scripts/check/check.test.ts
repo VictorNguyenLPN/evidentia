@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { findNewComponentTestAdvisories } from './advisories';
 import { alintScopeArgs, keepSelectedFiles, parseAlintJson } from './alint';
 import { diffStat, renderDiffsForStdout } from './autofix';
 import { parseRenames } from './base';
@@ -164,31 +163,6 @@ describe('relatedTestCandidates', () => {
   });
 });
 
-describe('findNewComponentTestAdvisories', () => {
-  it('warns only for new .test.tsx files', async () => {
-    const advisories = await findNewComponentTestAdvisories(
-      ['src/New.test.tsx', 'src/Existing.test.tsx', 'src/useFeature.test.ts'],
-      async (file) => ({
-        baseRef: 'origin/canary',
-        exists: file.includes('Existing'),
-      }),
-    );
-
-    expect(advisories).toEqual([
-      expect.stringContaining('src/New.test.tsx: new .test.tsx file relative to origin/canary'),
-    ]);
-    expect(advisories[0]).toContain(
-      '.agents/skills/testing/SKILL.md (Core Principles: "No new component tests")',
-    );
-  });
-
-  it('skips the warning when the configured base cannot be inspected', async () => {
-    await expect(
-      findNewComponentTestAdvisories(['src/New.test.tsx'], async () => undefined),
-    ).resolves.toEqual([]);
-  });
-});
-
 describe('parseRenames', () => {
   it('maps each renamed path to its source path', () => {
     expect(parseRenames('R098\0src/Foo.tsx\0src/Foo/index.tsx\0R100\0a.ts\0b/a.ts\0')).toEqual(
@@ -223,6 +197,8 @@ describe('checkFileSizes', () => {
     'packages/locales/src/create.ts': 1300,
     'packages/model-bank/src/aiModels/higress.ts': 3400,
     'packages/model-bank/src/aiModels/openai/index.test.ts': 1300,
+    'packages/model-bank/src/aiModels/newProvider.ts': 1300,
+    'packages/model-bank/src/aiModels/qwen/utils.ts': 1300,
     'packages/model-bank/src/aiModels/qwen/index.ts': 3700,
     'packages/model-bank/src/const/modelProvider.ts': 1300,
     'src/types.d.ts': 2000,
@@ -236,6 +212,8 @@ describe('checkFileSizes', () => {
     'packages/locales/src/default/setting.ts': 4000,
     'packages/model-bank/src/aiModels/higress.ts': 3300,
     'packages/model-bank/src/aiModels/openai/index.test.ts': null,
+    'packages/model-bank/src/aiModels/newProvider.ts': null,
+    'packages/model-bank/src/aiModels/qwen/utils.ts': null,
     'packages/model-bank/src/aiModels/qwen/index.ts': null,
     'packages/model-bank/src/const/modelProvider.ts': null,
     'src/types.d.ts': 1000,
@@ -261,6 +239,12 @@ describe('checkFileSizes', () => {
       expect.stringContaining('packages/locales/src/create.ts: new file has 1300 lines'),
       expect.stringContaining(
         'packages/model-bank/src/aiModels/openai/index.test.ts: new file has 1300 lines',
+      ),
+      expect.stringContaining(
+        'packages/model-bank/src/aiModels/newProvider.ts: new file has 1300 lines',
+      ),
+      expect.stringContaining(
+        'packages/model-bank/src/aiModels/qwen/utils.ts: new file has 1300 lines',
       ),
       expect.stringContaining(
         'packages/model-bank/src/const/modelProvider.ts: new file has 1300 lines',

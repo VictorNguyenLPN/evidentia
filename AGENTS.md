@@ -64,7 +64,7 @@ Read the relevant skill, not the entire catalog:
 
 Use PascalCase for components, `useXxx` for hooks, camelCase for other modules and kebab-case for packages. Prefer named exports; preserve framework-required defaults and existing exports when moving a module. Shared siblings are `constants.ts`, `types.ts`, `style.ts` and `utils.ts`; keep single-use values with their owner. Use `testUtils.ts` for shared test helpers, not a generic `helpers/` folder.
 
-Tests for one module belong beside it; integration tests and shared infrastructure can use `__tests__`. Keep source and test files at or below 1200 lines; an oversized file must not grow. Split at a meaningful boundary and preserve its public import path, exports, validation and error handling. Do not refactor neighboring code merely to match these conventions.
+Tests for one module belong beside it; integration tests and shared infrastructure can use `__tests__`. Keep source and test files at or below 1200 lines; an oversized file must not grow. Split at a meaningful boundary and preserve its public import path, exports, validation and error handling. Do not refactor neighboring code merely to match these conventions. The file-size gate exempts declarations, generated code, default locale tables and the six reviewed model metadata tables listed in `.agents/scripts/check/fileSize.ts`; other modules under `aiModels/` remain subject to the limit.
 
 ## Checks and delivery
 
