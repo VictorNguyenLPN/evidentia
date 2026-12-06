@@ -72,6 +72,7 @@ import {
   scheduleConnectorRefresh,
 } from './connectors';
 import { resolveDevicePlan } from './devicePlan';
+import { applyLegalDemoToolSet } from './legalDemo';
 import { resolveModelContext, startModelMetadataRead } from './modelFacts';
 import { readCredentialFacts, startToolReads } from './reads';
 import {
@@ -128,7 +129,7 @@ export const discoverTools = async (
     disabledPluginIds: requestedDisabledPluginIds,
     discordContext,
     evalConnectorSnapshots,
-    exclusivePluginIds,
+    exclusivePluginIds: requestedExclusivePluginIds,
     externalFileTypes: rawExternalFileTypes,
     functionTools,
     globalMemoryEnabled,
@@ -145,6 +146,9 @@ export const discoverTools = async (
   const featureFlags = await getServerFeatureFlagsStateFromRuntimeConfig(deps.userId).catch(
     () => undefined,
   );
+  const exclusivePluginIds = featureFlags?.isLegalDemo
+    ? ['lobe-knowledge-base']
+    : requestedExclusivePluginIds;
   const disabledPluginIds = [
     ...requestedDisabledPluginIds,
     ...getFeatureDisabledToolIds(featureFlags),
@@ -830,6 +834,7 @@ export const discoverTools = async (
     //
     // There is no per-agent switch: Labs → Self-evolving covers every agent.
     if (
+      !featureFlags?.isLegalDemo &&
       !shareGate &&
       !disableSelfFeedbackIntentTool &&
       (!exclusivePluginIds || exclusivePluginIds.includes(SELF_FEEDBACK_INTENT_IDENTIFIER))
@@ -921,6 +926,21 @@ export const discoverTools = async (
     tools = frozenToolSet.tools;
   }
 
+  if (featureFlags?.isLegalDemo) {
+    const toolSet = {
+      activatableToolIds: [],
+      enabledToolIds: toolsResult.enabledToolIds,
+      executorMap: toolExecutorMap,
+      manifestMap: toolManifestMap,
+      sourceMap: toolSourceMap,
+      tools,
+    };
+    applyLegalDemoToolSet(toolSet);
+    tools = toolSet.tools;
+    toolsResult.tools = tools;
+    agentPlugins = agentPlugins.filter((id) => id === 'lobe-knowledge-base');
+  }
+
   return {
     activeDeviceId,
     activeDeviceScope,
@@ -933,7 +953,12 @@ export const discoverTools = async (
     hasAgentDocuments,
     credentialFactsPromise,
     implicitBuiltinSkillIds:
-      !disableTools && !exclusivePluginIds && !isGoalTurn && !evalConnectorSnapshots && !shareGate
+      !featureFlags?.isLegalDemo &&
+      !disableTools &&
+      !exclusivePluginIds &&
+      !isGoalTurn &&
+      !evalConnectorSnapshots &&
+      !shareGate
         ? getImplicitBuiltinSkillIds(agentConfig.createdAt, agentConfig.chatConfig)
         : [],
     hasEnabledKnowledgeBases,

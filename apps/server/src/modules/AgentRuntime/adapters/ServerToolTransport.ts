@@ -23,8 +23,10 @@ import {
 import type { ChatToolPayload } from '@lobechat/types';
 import { RequestTrigger } from '@lobechat/types';
 
+import { isLegalDemoToolAllowed } from '@/const/legalDemo';
 import { AgentModel } from '@/database/models/agent';
 import { AgentOperationModel } from '@/database/models/agentOperation';
+import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 import {
   controlDeferredToolResult,
   loadDurableToolResultHooks,
@@ -155,6 +157,17 @@ export class ServerToolTransport implements ToolTransport {
   }
 
   async run(chatToolPayload: ChatToolPayload, context: ToolRunContext): Promise<ToolRunExecution> {
+    const flags = await getServerFeatureFlagsStateFromRuntimeConfig(this.ctx.userId);
+    if (
+      flags.isLegalDemo &&
+      !isLegalDemoToolAllowed(
+        chatToolPayload.identifier,
+        chatToolPayload.apiName,
+        chatToolPayload.type,
+      )
+    ) {
+      throw new Error('This tool is unavailable in the Evidentia legal demo.');
+    }
     const { operationId, serverDB, stepIndex, streamManager, toolExecutionService, userId } =
       this.ctx;
     const operationLogId = `${operationId}:${stepIndex}`;

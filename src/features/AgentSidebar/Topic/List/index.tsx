@@ -11,6 +11,7 @@ import { usePermission } from '@/hooks/usePermission';
 import { useQueryRoute } from '@/hooks/useQueryRoute';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
+import { useServerConfigStore } from '@/store/serverConfig';
 
 import { AllTopicsDrawer } from '../AllTopicsDrawer';
 import { useAgentTopicGroupMode } from '../hooks/useAgentTopicGroupMode';
@@ -24,6 +25,7 @@ import { TopicListSkeleton } from './TopicListSkeleton';
 
 const TopicList = memo(() => {
   const { t } = useTranslation('topic');
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const router = useQueryRoute();
   const { allowed: canCreateTopic } = usePermission('create_content');
   const topicLength = useChatStore((s) => topicSelectors.currentTopicLength(s));
@@ -48,13 +50,13 @@ const TopicList = memo(() => {
 
   return (
     <>
-      {topicLength === 0 && (
+      {topicLength === 0 && !legalDemo && (
         <EmptyNavItem
           disabled={!canCreateTopic}
           title={t('actions.addNewTopic')}
           onClick={() => {
             if (!canCreateTopic) return;
-            router.push(urlJoin('/agent', agentId));
+            router.push(legalDemo ? '/' : urlJoin('/agent', agentId));
           }}
         />
       )}

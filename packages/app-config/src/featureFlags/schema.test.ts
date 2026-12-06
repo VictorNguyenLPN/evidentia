@@ -599,3 +599,12 @@ describe('webhook flag', () => {
     expect(mapFeatureFlagsEnvToState({ webhook: ['u1'] }, 'u2').enableWebhook).toBe(false);
   });
 });
+
+describe('legal_demo', () => {
+  it('is opt-in and maps the same policy to the client', () => {
+    expect(mapFeatureFlagsEnvToState(DEFAULT_FEATURE_FLAGS).isLegalDemo).toBe(false);
+    expect(
+      mapFeatureFlagsEnvToState({ ...DEFAULT_FEATURE_FLAGS, legal_demo: true }).isLegalDemo,
+    ).toBe(true);
+  });
+});

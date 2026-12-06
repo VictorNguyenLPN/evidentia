@@ -7,7 +7,9 @@ import { useHomeMinimalLayout } from '@/features/Home/CustomizeModal/useHomeCust
 import { HomeNavHeader } from '@/features/Home/HomeNavHeader';
 import { HomeViewTabs } from '@/features/Home/HomeViewTabs';
 import { useHomeView } from '@/features/Home/useHomeView';
+import { LegalChat } from '@/features/LegalChat';
 import { WideScreenContainer } from '@/features/WideScreenContainer';
+import { useServerConfigStore } from '@/store/serverConfig';
 import { useDensityTokens } from '@/styles/density';
 
 const HomeTeamBoard = lazy(() =>
@@ -72,4 +74,9 @@ const Home: FC = () => {
   );
 };
 
-export default Home;
+const HomePage = () => {
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
+  return legalDemo ? <LegalChat /> : <Home />;
+};
+
+export default HomePage;

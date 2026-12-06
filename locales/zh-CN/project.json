@@ -346,6 +346,7 @@
   "knowledgeBases.removeFailed": "取消关联失败",
   "knowledgeBases.searchPlaceholder": "搜索知识库",
   "knowledgeBases.updateFailed": "更新知识库失败",
+  "legalDemo.sidebarTitle": "项目",
   "list.deleteAction": "删除项目",
   "list.deleteError": "无法删除项目。",
   "list.deleteSuccess": "已删除“{{name}}”",

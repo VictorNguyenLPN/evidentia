@@ -132,6 +132,7 @@ export default {
   'dashboard.mode.chat': 'Agent',
   'dashboard.mode.task': 'Task',
   'dashboard.modeDesc.task': 'Create a task and start it when you are ready',
+  'legalDemo.placeholder': 'Ask a question about Vietnamese criminal law',
   'dashboard.placeholder.chat': 'Ask, create, or start a task',
   'dashboard.placeholder.task': 'Describe a task to create',
   'dashboard.rail.hide': 'Hide activity',

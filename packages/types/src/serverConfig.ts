@@ -18,6 +18,8 @@ import type {
  * existing `as Record<string, unknown>` conversions keep compiling.
  */
 export type IFeatureFlagsState = {
+  /** Evidentia: reduced navigation and read-only legal research tools. */
+  isLegalDemo: boolean | undefined;
   enableAgentOnboarding: boolean | undefined;
   /**
    * Agent Share capability: may this user publish an Agent as a shared link AND

@@ -11,6 +11,12 @@ import {
   useTopicNavigation,
 } from './useTopicNavigation';
 
+const demo = vi.hoisted(() => ({ enabled: false }));
+vi.mock('@/store/serverConfig', () => ({
+  useServerConfigStore: (selector: (s: unknown) => unknown) =>
+    selector({ featureFlags: { isLegalDemo: demo.enabled } }),
+}));
+
 const switchTopicMock = vi.hoisted(() => vi.fn());
 const toggleMobileTopicMock = vi.hoisted(() => vi.fn());
 const pushMock = vi.hoisted(() => vi.fn());
@@ -60,7 +66,31 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
 }));
 
 describe('useTopicNavigation', () => {
+  it('keeps a legal project conversation in its project when selected', async () => {
+    demo.enabled = true;
+    pathnameMock.mockReturnValue('/');
+    const { result } = renderHook(() => useTopicNavigation(), {
+      wrapper: ({ children }) => (
+        <TopicListScopeContext value={{ projectId: 'project-a' }}>{children}</TopicListScopeContext>
+      ),
+    });
+    await act(async () => result.current.navigateToTopic('chat-a'));
+    expect(pushMock).toHaveBeenCalledWith('/?project=project-a&topic=chat-a', { replace: true });
+    expect(switchTopicMock).not.toHaveBeenCalled();
+  });
+
+  it('opens legal conversations at the workspace root from the library', async () => {
+    demo.enabled = true;
+    pathnameMock.mockReturnValue('/team/resource');
+    workspaceStoreStateMock.activeWorkspaceId = 'workspace-1';
+    const { result } = renderHook(() => useTopicNavigation());
+    await act(async () => result.current.navigateToTopic('saved-topic'));
+    expect(pushMock).toHaveBeenCalledWith('/team/?topic=saved-topic', { replace: true });
+    expect(switchTopicMock).not.toHaveBeenCalled();
+  });
+
   beforeEach(() => {
+    demo.enabled = false;
     pathnameMock.mockReset();
     focusTopicPopupMock.mockReset();
     pushMock.mockReset();

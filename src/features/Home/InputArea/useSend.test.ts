@@ -11,6 +11,11 @@ import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
 import { useSend } from './useSend';
 
+vi.mock('@/store/serverConfig', () => ({
+  useServerConfigStore: (selector: (s: unknown) => unknown) =>
+    selector({ featureFlags: { isLegalDemo: false } }),
+}));
+
 const routerMock = vi.hoisted(() => ({
   push: vi.fn(),
   replace: vi.fn(),

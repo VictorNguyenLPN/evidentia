@@ -3,6 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Body } from './index';
 
+vi.mock('@/store/serverConfig', () => ({
+  useServerConfigStore: (selector: (s: unknown) => unknown) =>
+    selector({ featureFlags: { isLegalDemo: false } }),
+}));
+
 interface MockGlobalState {
   status: {
     hiddenSidebarSections?: string[];

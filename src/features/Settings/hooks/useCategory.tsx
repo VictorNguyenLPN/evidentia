@@ -36,6 +36,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useCodingPlansTab } from '@/business/client/hooks/useCodingPlansTab';
+import { LEGAL_DEMO_SETTINGS } from '@/const/legalDemo';
 import { SettingsTabs } from '@/store/global/initialState';
 import {
   featureFlagsSelectors,
@@ -75,7 +76,8 @@ export const useCategory = () => {
   const { t: tLabs } = useTranslation('labs');
   const { t: tSubscription } = useTranslation('subscription');
   const mobile = useServerConfigStore((s) => s.isMobile);
-  const { hideDocs, showApiKeyManage, showProvider } = useServerConfigStore(featureFlagsSelectors);
+  const { hideDocs, showApiKeyManage, showProvider, isLegalDemo } =
+    useServerConfigStore(featureFlagsSelectors);
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
   const enableWebhook = useServerConfigStore(serverConfigSelectors.enableWebhook);
   // Advanced holds gateway mode and desktop diagnostics; on the web without
@@ -316,7 +318,14 @@ export const useCategory = () => {
       title: t('group.systemDeveloper'),
     });
 
-    return groups;
+    return isLegalDemo
+      ? groups
+          .map((group) => ({
+            ...group,
+            items: group.items.filter((item) => LEGAL_DEMO_SETTINGS.has(item.key)),
+          }))
+          .filter((group) => group.items.length > 0)
+      : groups;
   }, [
     t,
     tAuth,
@@ -331,6 +340,7 @@ export const useCategory = () => {
     enableOAuthApps,
     enableWebhook,
     showAdvanced,
+    isLegalDemo,
   ]);
 
   return categoryGroups;

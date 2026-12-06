@@ -528,6 +528,16 @@ describe('useTopicItemDropdownMenu', () => {
     });
   });
 
+  it.each([false, true])('persists pin changes when currently pinned=%s', async (fav) => {
+    const { result } = renderHook(() =>
+      useTopicItemDropdownMenu({ id: 'topic-1', title: 'Topic 1', fav }),
+    );
+    const item = getMenuItem(result.current.dropdownMenu(), 'favorite');
+    if (!item || !('onClick' in item)) throw new Error('Expected pin action');
+    await item.onClick?.({} as never);
+    expect(favoriteMock).toHaveBeenCalledWith('topic-1', !fav);
+  });
+
   it('offers Favorites beside Pin, linking the row topic under its agent', () => {
     const { result } = renderHook(() =>
       useTopicItemDropdownMenu({ fav: true, id: 'topic-1', title: 'Topic 1' }),

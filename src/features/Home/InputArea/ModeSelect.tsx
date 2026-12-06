@@ -4,6 +4,7 @@ import { memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { usePermission } from '@/hooks/usePermission';
+import { useServerConfigStore } from '@/store/serverConfig';
 import { densityVars } from '@/styles/densityVars';
 
 import type { HomeMode } from '../types';
@@ -109,6 +110,7 @@ interface ModeSelectProps {
 
 const ModeSelect = memo<ModeSelectProps>(({ onChange, value }) => {
   const { t } = useTranslation('home');
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const { t: tChat } = useTranslation('chat');
   const { allowed: canCreateContent, reason: createContentReason } =
     usePermission('create_content');
@@ -167,6 +169,8 @@ const ModeSelect = memo<ModeSelectProps>(({ onChange, value }) => {
       })}
     </Flexbox>
   );
+
+  if (legalDemo) return null;
 
   return (
     <Popover

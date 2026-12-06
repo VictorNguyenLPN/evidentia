@@ -20,6 +20,7 @@ import { useChatStore } from '@/store/chat';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { fileChatSelectors, useFileStore } from '@/store/file';
 import { useHomeStore } from '@/store/home';
+import { useServerConfigStore } from '@/store/serverConfig';
 import { useTaskStore } from '@/store/task';
 import { appendEditorDocument } from '@/utils/appendEditorDocument';
 
@@ -135,6 +136,7 @@ export const useSend = (mode: HomeMode = 'chat') => {
   // Daily-brief hint paired with the fixed Home greeting. Pressing Enter on an
   // empty input accepts that hint without changing the visible pair.
   const { currentPair } = useHomeDailyBrief();
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
 
   const send = useCallback<SendButtonHandler>(
     async ({ getEditorData, getMarkdownContent }) => {
@@ -157,7 +159,10 @@ export const useSend = (mode: HomeMode = 'chat') => {
       // currently displayed daily-brief hint (with cosmetic ellipsis stripped)
       // and rotate the carousel so the next press shows / sends a different
       // pair.
-      const hint = mode === 'chat' && currentPair?.hint ? stripHintEllipsis(currentPair.hint) : '';
+      const hint =
+        !legalDemo && mode === 'chat' && currentPair?.hint
+          ? stripHintEllipsis(currentPair.hint)
+          : '';
       const usedHint = !typed && !!hint;
       const message = typed || hint;
 
@@ -235,7 +240,7 @@ export const useSend = (mode: HomeMode = 'chat') => {
           return;
         }
 
-        switch (inputActiveMode) {
+        switch (legalDemo ? undefined : inputActiveMode) {
           case 'agent': {
             await sendAsAgent({
               contextSelections,
@@ -340,6 +345,7 @@ export const useSend = (mode: HomeMode = 'chat') => {
       router,
       currentPair,
       mode,
+      legalDemo,
       createTask,
       inboxAgentId,
       selectedAgentId,

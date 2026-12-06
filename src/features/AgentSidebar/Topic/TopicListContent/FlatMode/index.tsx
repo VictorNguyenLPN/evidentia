@@ -6,12 +6,14 @@ import { MoreHorizontal } from 'lucide-react';
 import React, { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ChatSections } from '@/features/LegalChat/ChatSections';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
+import { useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { preferenceSelectors } from '@/store/user/selectors';
 
@@ -22,6 +24,7 @@ import { useScopedSidebarTopics } from '../../useScopedTopics';
 
 const FlatMode = memo(() => {
   const { t } = useTranslation('chat');
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const navigateToAgentTopics = useNavigateToAgentTopics();
   const topicPageSize = useGlobalStore(systemStatusSelectors.topicPageSize);
   const topicSortBy = useUserStore(preferenceSelectors.topicSortBy);
@@ -49,19 +52,23 @@ const FlatMode = memo(() => {
 
   return (
     <Flexbox gap={1} ref={listRef}>
-      {activeTopicList?.map((topic) => (
-        <TopicItem
-          fav={topic.favorite}
-          hasGoal={topic.hasGoal}
-          id={topic.id}
-          key={topic.id}
-          metadata={topic.metadata}
-          runStartedAt={topic.runStartedAt}
-          status={topic.status}
-          title={topic.title}
-          userId={topic.userId}
-        />
-      ))}
+      {legalDemo ? (
+        <ChatSections topics={activeTopicList ?? []} />
+      ) : (
+        activeTopicList?.map((topic) => (
+          <TopicItem
+            fav={topic.favorite}
+            hasGoal={topic.hasGoal}
+            id={topic.id}
+            key={topic.id}
+            metadata={topic.metadata}
+            runStartedAt={topic.runStartedAt}
+            status={topic.status}
+            title={topic.title}
+            userId={topic.userId}
+          />
+        ))
+      )}
       {scoped.scope && scoped.hasMore && (
         <NavItem icon={MoreHorizontal} title={t('topic.viewAll')} onClick={scoped.loadMore} />
       )}

@@ -6,6 +6,11 @@ import { describe, expect, it, vi } from 'vitest';
 
 import Layout from './index';
 
+vi.mock('@/store/serverConfig', () => ({
+  useServerConfigStore: (selector: (s: unknown) => unknown) =>
+    selector({ featureFlags: { isLegalDemo: false } }),
+}));
+
 vi.mock('react-router', async () => {
   // eslint-disable-next-line @typescript-eslint/consistent-type-imports
   const actual = (await vi.importActual('react-router')) as typeof import('react-router');

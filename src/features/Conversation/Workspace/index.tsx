@@ -10,6 +10,7 @@ import { ChatTerminalPanel } from '@/features/ChatTerminal';
 import { AgentWorkingSidebar } from '@/features/Conversation/WorkingSidebar';
 import { OverviewSlotComponent as OverviewSlot } from '@/features/Conversation/WorkingSidebar/OverviewSlot';
 import HeaderSlot from '@/routes/(main)/agent/(chat)/_layout/HeaderSlot';
+import { useServerConfigStore } from '@/store/serverConfig';
 
 const styles = stylex.create({
   conversationColumn: {
@@ -28,6 +29,7 @@ const ConversationWorkspace = ({
 }) => {
   // The working sidebar needs the row width to know whether it still fits next
   // to an open portal — a wide portal otherwise squeezes the conversation out.
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const rowRef = useRef<HTMLDivElement>(null);
   const rowSize = useSize(rowRef);
 
@@ -57,13 +59,13 @@ const ConversationWorkspace = ({
                 <Flexbox flex={1} style={{ minHeight: 0, minWidth: 0 }}>
                   {children}
                 </Flexbox>
-                <OverviewSlot.Outlet />
+                {!legalDemo && <OverviewSlot.Outlet />}
               </Flexbox>
             </Flexbox>
             <Portal />
-            <AgentWorkingSidebar availableWidth={rowSize?.width} />
+            {!legalDemo && <AgentWorkingSidebar availableWidth={rowSize?.width} />}
           </Flexbox>
-          <ChatTerminalPanel />
+          {!legalDemo && <ChatTerminalPanel />}
         </Flexbox>
       </OverviewSlot.Provider>
     </HeaderSlot.Provider>

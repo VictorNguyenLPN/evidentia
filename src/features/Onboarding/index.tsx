@@ -15,6 +15,7 @@ import {
   trackOnboardingStepCompleted,
   trackOnboardingStepViewed,
 } from '@/services/onboardingMetrics';
+import { useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { onboardingSelectors } from '@/store/user/selectors';
 import { clearStaleOnboardingCallbackUrl } from '@/utils/onboardingRedirect';
@@ -25,6 +26,7 @@ const COMMON_STEP_TRACKING = {
 } as const;
 
 const OnboardingPage = memo(() => {
+  const isLegalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const isUserStateInit = useUserStore((s) => s.isUserStateInit);
   const commonStepsCompleted = useUserStore(onboardingSelectors.commonStepsCompleted);
 
@@ -33,7 +35,9 @@ const OnboardingPage = memo(() => {
   const hasStepParam = searchParams.has('step');
   const viewedStepKeys = useSingleton(() => new Set<string>());
 
-  useOnboardingAgentTemplates(isUserStateInit && (!commonStepsCompleted || hasStepParam));
+  useOnboardingAgentTemplates(
+    !isLegalDemo && isUserStateInit && (!commonStepsCompleted || hasStepParam),
+  );
 
   // This component only mounts on top-level entries to `/onboarding` (fresh
   // signup landings and `?step` re-entries from the classic back button), so

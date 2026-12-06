@@ -5,8 +5,10 @@ import { Outlet } from 'react-router';
 import { isDesktop } from '@/const/version';
 import { AgentNotFoundGuard } from '@/features/AgentNotFound';
 import { Sidebar as AgentSidebar } from '@/features/AgentSidebar';
+import { LegacyLegalChatRedirect } from '@/features/LegalChat/LegacyRedirect';
 import { ProtocolUrlHandler } from '@/features/ProtocolUrlHandler';
 import AgentIdSync from '@/routes/(main)/agent/_layout/AgentIdSync';
+import { useServerConfigStore } from '@/store/serverConfig';
 
 import PortalAutoCollapse from './PortalAutoCollapse';
 import RegisterHotkeys from './RegisterHotkeys';
@@ -31,4 +33,9 @@ const Layout: FC = () => {
   );
 };
 
-export default Layout;
+const AgentLayout = () => {
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
+  return legalDemo ? <LegacyLegalChatRedirect /> : <Layout />;
+};
+
+export default AgentLayout;

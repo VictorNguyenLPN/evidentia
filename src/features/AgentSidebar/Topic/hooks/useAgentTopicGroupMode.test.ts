@@ -6,6 +6,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useAgentTopicGroupMode } from './useAgentTopicGroupMode';
 
+vi.mock('@/store/serverConfig', () => ({
+  useServerConfigStore: (selector: (s: unknown) => unknown) =>
+    selector({ featureFlags: { isLegalDemo: false } }),
+}));
+
 const scopeMock = vi.hoisted(() => ({ scope: null as null | { projectId: string } }));
 const preferenceMock = vi.hoisted(() => ({
   globalMode: 'byTime' as string,

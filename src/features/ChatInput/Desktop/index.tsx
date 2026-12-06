@@ -18,6 +18,7 @@ import { useChatStore } from '@/store/chat';
 import { chatSelectors } from '@/store/chat/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
+import { useServerConfigStore } from '@/store/serverConfig';
 
 import { ActionToolbar as ActionBar } from '../ActionBar';
 import { type ActionToolbarProps } from '../ActionBar';
@@ -120,6 +121,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
     sendAreaPrefix,
   }) => {
     const { t } = useTranslation('chat');
+    const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
     const layoutContainerRef = use(LayoutContainerContext);
     const [chatInputHeight, updateSystemStatus] = useGlobalStore((s) => [
       systemStatusSelectors.chatInputHeight(s),
@@ -272,7 +274,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
             placeholderVariant={placeholderVariant}
           />
         </ChatInput>
-        {controlBarSlot ?? (showControlBar && <ControlBar />)}
+        {!legalDemo && (controlBarSlot ?? (showControlBar && <ControlBar />))}
         {showFootnote && !expand && (
           <Center style={{ pointerEvents: 'none', zIndex: 100 }}>
             <Text className={stylex.props(styles.footnote).className} type={'secondary'}>
