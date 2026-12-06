@@ -1605,13 +1605,13 @@ export default {
   'settingAppearance.appTray.title': 'Show App Tray',
   'settingAppearance.animationMode.agile': 'Agile',
   'settingAppearance.animationMode.desc':
-    'Select the animation speed for application response actions',
+    'Choose the pace of interface animations. Off disables motion; your system’s reduced-motion preference is always respected.',
   'settingAppearance.animationMode.disabled': 'Off',
   'settingAppearance.animationMode.elegant': 'Elegant',
-  'settingAppearance.animationMode.title': 'Response Animation',
+  'settingAppearance.animationMode.title': 'Interface animations',
   'settingAppearance.density.compact': 'Compact',
   'settingAppearance.density.desc':
-    'Row height and spacing in the sidebars. Compact fits more on screen; Loose gives each row more room.',
+    'Adjust spacing and control sizes throughout the workspace. Compact fits more on screen; Loose gives content more room.',
   'settingAppearance.density.loose': 'Loose',
   'settingAppearance.density.title': 'Interface Density',
   'settingAppearance.desktop.title': 'Desktop',

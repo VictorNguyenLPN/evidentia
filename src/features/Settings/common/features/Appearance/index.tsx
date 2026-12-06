@@ -68,8 +68,10 @@ const Appearance = memo(() => {
       form={form}
       items={[theme]}
       itemsType={'group'}
+      layout={'vertical'}
       variant={'filled'}
       {...FORM_STYLE}
+      itemMinWidth={0}
     />
   );
 });

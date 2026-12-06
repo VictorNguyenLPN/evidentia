@@ -144,6 +144,7 @@ const Common = memo(() => {
             ]}
           />
         ),
+        desc: t('settingAppearance.animationMode.desc'),
         label: (
           <SettingsSearchAnchor id={'appearance-animation'}>
             {t('settingAppearance.animationMode.title')}
