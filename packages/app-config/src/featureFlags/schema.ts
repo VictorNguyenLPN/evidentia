@@ -7,7 +7,6 @@ const FeatureFlagValue = z.union([z.boolean(), z.array(z.string())]);
 const isDev = process.env.NODE_ENV === 'development';
 
 export const FeatureFlagsSchema = z.object({
-  legal_demo: FeatureFlagValue.optional(),
   check_updates: FeatureFlagValue.optional(),
 
   // settings
@@ -213,7 +212,6 @@ export const evaluateFeatureFlag = (
 };
 
 export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
-  legal_demo: false,
   provider_settings: true,
 
   openai_api_key: true,
@@ -297,7 +295,6 @@ export const mapFeatureFlagsEnvToState = (
   userId?: string,
 ): IFeatureFlagsState => {
   return {
-    isLegalDemo: evaluateFeatureFlag(config.legal_demo, userId, 'legal_demo'),
     isAgentEditable: evaluateFeatureFlag(config.edit_agent, userId, 'edit_agent'),
 
     enableAgentShare: evaluateFeatureFlag(config.agent_share, userId, 'agent_share'),

@@ -9,7 +9,7 @@ import { ToolExecutionService } from './index';
 
 vi.mock('@/server/featureFlags', async (importOriginal) => ({
   ...(await importOriginal<typeof ServerFeatureFlags>()),
-  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({ isLegalDemo: false }),
+  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({}),
 }));
 
 const mocks = vi.hoisted(() => ({
@@ -336,3 +336,9 @@ describe('connector row revalidation at dispatch', () => {
     expect(mocks.call).toHaveBeenCalledTimes(1);
   });
 });
+
+// Exercise shared transport internals; the fixed product gate has separate policy regressions.
+vi.mock('@/const/legalPolicy', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  isLegalToolAllowed: () => true,
+}));

@@ -10,7 +10,7 @@ vi.mock('./CreateProjectModal', () => ({ openCreateLegalProjectModal: create }))
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string) =>
-      key === 'legalDemo.sidebarTitle' ? 'Project' : key === 'create.title' ? 'New project' : key,
+      key === 'legal.sidebarTitle' ? 'Project' : key === 'create.title' ? 'New project' : key,
   }),
 }));
 vi.mock('@/hooks/usePermission', () => ({ usePermission: () => ({ allowed: true }) }));

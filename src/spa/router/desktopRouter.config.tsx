@@ -7,7 +7,7 @@ import { StaticLoadingHold } from '@/spa/StaticLoadingHold';
 import { dynamicElement, dynamicLayout, ErrorBoundary } from '@/utils/router';
 
 import { createMainAreaRouteFactory, createSharedDesktopRoutes } from './desktopRouter.shared';
-import { LegalDemoRouteGuard } from './LegalDemoRouteGuard';
+import { LegalRouteGuard } from './LegalRouteGuard';
 
 export { sharedMainAreaChildren } from './desktopRouter.shared';
 
@@ -87,5 +87,5 @@ export const desktopRoutes: RouteObject[] = createSharedDesktopRoutes({
   rootFallback: <StaticLoadingHold />,
 }).map((route) => ({
   ...route,
-  element: <LegalDemoRouteGuard>{route.element}</LegalDemoRouteGuard>,
+  element: <LegalRouteGuard>{route.element}</LegalRouteGuard>,
 }));

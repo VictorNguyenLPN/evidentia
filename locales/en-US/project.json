@@ -346,7 +346,7 @@
   "knowledgeBases.removeFailed": "Could not unlink the knowledge base",
   "knowledgeBases.searchPlaceholder": "Search knowledge bases",
   "knowledgeBases.updateFailed": "Could not update the knowledge base",
-  "legalDemo.sidebarTitle": "Project",
+  "legal.sidebarTitle": "Project",
   "list.deleteAction": "Delete project",
   "list.deleteError": "Could not delete the project.",
   "list.deleteSuccess": "“{{name}}” deleted",

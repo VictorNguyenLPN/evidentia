@@ -12,8 +12,7 @@ import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { useSend } from './useSend';
 
 vi.mock('@/store/serverConfig', () => ({
-  useServerConfigStore: (selector: (s: unknown) => unknown) =>
-    selector({ featureFlags: { isLegalDemo: false } }),
+  useServerConfigStore: (selector: (s: unknown) => unknown) => selector({ featureFlags: {} }),
 }));
 
 const routerMock = vi.hoisted(() => ({
@@ -247,7 +246,7 @@ describe('Home InputArea useSend', () => {
     homeState.ungroupedAgents = [{ id: 'agt_custom', type: 'agent' }];
     agentState.agentMap.agt_custom = {};
     createTaskMock.mockResolvedValue({
-      assigneeAgentId: 'agt_custom',
+      assigneeAgentId: 'agt_inbox',
       id: 'task_26',
       identifier: 'T-26',
     });
@@ -259,7 +258,7 @@ describe('Home InputArea useSend', () => {
     });
 
     expect(createTaskMock).toHaveBeenCalledWith({
-      assigneeAgentId: 'agt_custom',
+      assigneeAgentId: 'agt_inbox',
       editorData: { type: 'doc' },
       instruction: 'Prepare the weekly report',
       name: 'Prepare the weekly report',
@@ -283,7 +282,7 @@ describe('Home InputArea useSend', () => {
     expect(actions[0].label).toBe('taskIntent.openCreated');
     actions[0].onClick();
     expect(routerMock.push).toHaveBeenCalledWith(
-      taskDetailPath('T-26', 'agt_custom', 'Prepare the weekly report'),
+      taskDetailPath('T-26', 'agt_inbox', 'Prepare the weekly report'),
     );
     expect(clearContentMock).toHaveBeenCalledTimes(1);
   });
@@ -602,7 +601,7 @@ describe('Home InputArea useSend', () => {
     });
   });
 
-  it('sends chat-mode messages to the Agent selected on Home', async () => {
+  it('uses the legal agent despite a saved Home selection', async () => {
     globalState.systemStatus.homeSelectedAgentIdByScope = { [CACHE_SCOPE]: 'agt_custom' };
     homeState.ungroupedAgents = [{ id: 'agt_custom', type: 'agent' }];
     agentState.agentMap.agt_custom = {};
@@ -619,14 +618,14 @@ describe('Home InputArea useSend', () => {
       await result.current.send(params);
     });
 
-    expect(result.current.agentId).toBe('agt_custom');
+    expect(result.current.agentId).toBe('agt_inbox');
     expect(sendMessageMock).toHaveBeenCalledWith(
       expect.objectContaining({
-        context: { agentId: 'agt_custom', isolatedTopic: true },
+        context: { agentId: 'agt_inbox', isolatedTopic: true },
         message: 'hello custom agent',
       }),
     );
-    expect(routerMock.push).toHaveBeenCalledWith('/agent/agt_custom');
+    expect(routerMock.push).toHaveBeenCalledWith('/agent/agt_inbox');
   });
 
   it('captures the active workspace slug in default homepage sends', async () => {
@@ -650,7 +649,7 @@ describe('Home InputArea useSend', () => {
     );
   });
 
-  it('sends the fixed placeholder hint without advancing the Home greeting', async () => {
+  it('does not send an empty legal question using a platform hint', async () => {
     homeDailyBriefState.currentPair = {
       hint: '看下 Bug #14153 + #14112 Agent 手机端不同步/不显示...',
       welcome: 'welcome',
@@ -672,14 +671,11 @@ describe('Home InputArea useSend', () => {
       await result.current.send(params);
     });
 
-    expect(sendMessageMock).toHaveBeenCalledTimes(1);
-    const sentPayload = sendMessageMock.mock.calls[0][0];
-    expect(sentPayload.message).toBe('看下 Bug #14153 + #14112 Agent 手机端不同步/不显示');
-    expect(sentPayload.editorData).toBeUndefined();
+    expect(sendMessageMock).not.toHaveBeenCalled();
     expect(homeDailyBriefState.advance).not.toHaveBeenCalled();
   });
 
-  it('passes context selections through starter agent mode sends', async () => {
+  it('preserves context while ignoring a saved platform agent mode', async () => {
     homeState.inputActiveMode = 'agent';
     activeWorkspaceSlugMock.value = 'team';
     fileState.chatContextSelectionsByContext = {
@@ -709,7 +705,7 @@ describe('Home InputArea useSend', () => {
       await result.current.send(params);
     });
 
-    expect(homeState.sendAsAgent).toHaveBeenCalledWith(
+    expect(sendMessageMock).toHaveBeenCalledWith(
       expect.objectContaining({
         contextSelections: [
           expect.objectContaining({
@@ -720,7 +716,7 @@ describe('Home InputArea useSend', () => {
           }),
         ],
         message: 'use this selection',
-        workspaceSlug: 'team',
+        context: { agentId: 'agt_inbox', isolatedTopic: true, workspaceSlug: 'team' },
       }),
     );
     expect(clearChatContextSelectionsMock).toHaveBeenCalledWith('home:chat:agt_inbox');

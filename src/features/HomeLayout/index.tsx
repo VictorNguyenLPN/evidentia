@@ -4,11 +4,8 @@ import { Outlet, useLocation } from 'react-router';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useIsDark } from '@/hooks/useIsDark';
-import { useServerConfigStore } from '@/store/serverConfig';
 
-import { HomeAgentIdSync } from './HomeAgentIdSync';
 import { isHomePathname } from './isHomePathname';
-import { RecentSync } from './RecentSync';
 import { styles } from './style';
 
 interface LayoutProps {
@@ -16,7 +13,6 @@ interface LayoutProps {
 }
 
 const Layout: FC<LayoutProps> = ({ children }) => {
-  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const isDarkMode = useIsDark();
   const theme = useTheme(); // Keep for colorBgContainerSecondary (not in cssVar)
   const { pathname } = useLocation();
@@ -60,9 +56,6 @@ const Layout: FC<LayoutProps> = ({ children }) => {
         >
           {content}
         </Flexbox>
-
-        {!legalDemo && <HomeAgentIdSync />}
-        {!legalDemo && <RecentSync />}
       </Flexbox>
     </Activity>
   );

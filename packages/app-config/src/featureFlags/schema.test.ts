@@ -600,11 +600,9 @@ describe('webhook flag', () => {
   });
 });
 
-describe('legal_demo', () => {
-  it('is opt-in and maps the same policy to the client', () => {
-    expect(mapFeatureFlagsEnvToState(DEFAULT_FEATURE_FLAGS).isLegalDemo).toBe(false);
-    expect(
-      mapFeatureFlagsEnvToState({ ...DEFAULT_FEATURE_FLAGS, legal_demo: true }).isLegalDemo,
-    ).toBe(true);
+describe('legal product policy', () => {
+  it('does not expose a switch for returning to the platform profile', () => {
+    expect(FeatureFlagsSchema.parse({ legal_demo: false })).not.toHaveProperty('legal_demo');
+    expect(mapFeatureFlagsEnvToState(DEFAULT_FEATURE_FLAGS)).not.toHaveProperty('isLegalDemo');
   });
 });

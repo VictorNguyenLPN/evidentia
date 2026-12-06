@@ -2,15 +2,14 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
-import { LegalDemoRouteGuard } from './LegalDemoRouteGuard';
+import { LegalRouteGuard } from './LegalRouteGuard';
 
-const state = vi.hoisted(() => ({ loaded: true, initialized: false, legalDemo: true }));
+const state = vi.hoisted(() => ({ loaded: true, initialized: false }));
 vi.mock('@/store/serverConfig', () => ({
   useServerConfigStore: (selector: (s: unknown) => unknown) =>
     selector({
       serverConfigLoaded: state.loaded,
       serverConfigInit: state.initialized,
-      featureFlags: { isLegalDemo: state.legalDemo },
     }),
 }));
 vi.mock('@/spa/StaticLoadingHold', () => ({
@@ -29,9 +28,9 @@ it.each(['/image', '/team/group/group-1', '/settings/devices', '/agent/a/engine'
           <Route
             path="*"
             element={
-              <LegalDemoRouteGuard>
+              <LegalRouteGuard>
                 <Retired />
-              </LegalDemoRouteGuard>
+              </LegalRouteGuard>
             }
           />
         </Routes>
@@ -47,18 +46,18 @@ describe('configuration hydration', () => {
     state.loaded = false;
     const { rerender } = render(
       <MemoryRouter>
-        <LegalDemoRouteGuard>
+        <LegalRouteGuard>
           <div>Ready</div>
-        </LegalDemoRouteGuard>
+        </LegalRouteGuard>
       </MemoryRouter>,
     );
     expect(screen.queryByText('Ready')).toBeNull();
     state.loaded = true;
     rerender(
       <MemoryRouter>
-        <LegalDemoRouteGuard>
+        <LegalRouteGuard>
           <div>Ready</div>
-        </LegalDemoRouteGuard>
+        </LegalRouteGuard>
       </MemoryRouter>,
     );
     expect(screen.getByText('Ready')).toBeTruthy();
@@ -70,9 +69,9 @@ it('shows a retry action when deployment configuration fails to load', () => {
   state.initialized = true;
   render(
     <MemoryRouter>
-      <LegalDemoRouteGuard>
+      <LegalRouteGuard>
         <div>Ready</div>
-      </LegalDemoRouteGuard>
+      </LegalRouteGuard>
     </MemoryRouter>,
   );
   expect(screen.queryByText('Ready')).toBeNull();

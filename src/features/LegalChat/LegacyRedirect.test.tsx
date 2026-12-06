@@ -19,7 +19,7 @@ const Target = () => {
   );
 };
 
-describe('legacy Legal Demo chat URLs', () => {
+describe('legacy Evidentia chat URLs', () => {
   it.each([
     ['/agent/inbox-agent/saved?thread=thread-1', '/?thread=thread-1&topic=saved'],
     ['/agent/inbox-agent?message=hello', '/?message=hello'],

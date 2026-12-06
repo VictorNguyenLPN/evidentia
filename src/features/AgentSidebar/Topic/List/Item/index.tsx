@@ -1,4 +1,4 @@
-import { AGENT_CHAT_TOPIC_URL, DEFAULT_INBOX_AVATAR } from '@lobechat/const';
+import { DEFAULT_INBOX_AVATAR } from '@lobechat/const';
 import type { ChatTopicMetadata, ChatTopicStatus } from '@lobechat/types';
 import { formatElapsedClockTime } from '@lobechat/utils';
 import {
@@ -48,7 +48,6 @@ import { useHasDraft } from '@/features/ChatInput/draftStorage';
 import { startTopicDrag } from '@/features/ChatInput/InputEditor/ReferTopic/topicDragData';
 import { legalChatPath } from '@/features/LegalChat/navigation';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
-import { getProjectTopicPath } from '@/features/Projects/Layout/navigation';
 import { TopicCreatorAvatar, useTopicCreator } from '@/features/TopicCreatorAvatar';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useTopicOnlyMine } from '@/hooks/useTopicOnlyMine';
@@ -57,7 +56,6 @@ import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
-import { useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import { getWorkingDirectoryName } from '@/utils/workingDirectoryPath';
@@ -300,20 +298,14 @@ const TopicItemRow = memo<TopicItemRowProps>(
       ? cssVar.colorWarningBorder
       : `color-mix(in srgb, ${cssVar.colorWarning} 45%, transparent)`;
 
-    const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
-
     // Construct href for cmd+click support
     const href = useMemo(() => {
       if (!activeAgentId || !id) return undefined;
       return buildWorkspaceAwarePath(
-        legalDemo
-          ? legalChatPath({ topicId: id, projectId: scope?.projectId })
-          : scope
-            ? getProjectTopicPath(scope.projectId, id)
-            : AGENT_CHAT_TOPIC_URL(activeAgentId, id),
+        legalChatPath({ topicId: id, projectId: scope?.projectId }),
         activeWorkspaceSlug,
       );
-    }, [activeAgentId, activeWorkspaceSlug, id, legalDemo, scope]);
+    }, [activeAgentId, activeWorkspaceSlug, id, scope]);
 
     const [isLoading, isUnreadCompleted, hasLocalRunningRuntime, isRuntimeVisiblyRunning] =
       useChatStore((s) => [

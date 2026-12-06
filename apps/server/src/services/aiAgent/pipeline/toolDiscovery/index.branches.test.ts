@@ -16,7 +16,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as ServerFeatureFlags from '@/server/featureFlags';
 import type * as MechaModule from '@/server/modules/Mecha';
 import { createServerAgentToolsEngine } from '@/server/modules/Mecha';
-import { AgentEvalConnectorService } from '@/server/services/agentEvalConnector';
 import { getScopedOnlineDevices } from '@/server/services/deviceGateway/scopedDevices';
 import {
   buildConnectorOwnershipPrompt,
@@ -28,7 +27,7 @@ import { discoverTools } from '.';
 
 vi.mock('@/server/featureFlags', async (importOriginal) => ({
   ...(await importOriginal<typeof ServerFeatureFlags>()),
-  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({ isLegalDemo: false }),
+  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({}),
 }));
 
 vi.mock('@/business/client/model-bank/loadModels', () => ({
@@ -236,55 +235,7 @@ const functionTools = [
   { description: 'Look up the weather', name: 'getWeather', parameters: { type: 'object' } },
 ];
 
-describe('discoverTools — disabled tools and client function tools', () => {
-  it('skips discovery entirely but still registers client function tools', async () => {
-    const result = await run({ input: { disableTools: true, functionTools } }).promise;
-
-    expect(result.toolsEngine).toBeUndefined();
-    expect(result.tools).toHaveLength(1);
-    expect(result.tools?.[0].function.name).toBe('lobe-client-fn____getWeather');
-    expect(createServerAgentToolsEngine).not.toHaveBeenCalled();
-    expect(result.toolsResult.enabledToolIds).toEqual(['lobe-client-fn']);
-    expect(result.toolSourceMap['lobe-client-fn']).toBe('client');
-    expect(result.toolManifestMap['lobe-client-fn']).toEqual({
-      api: [
-        { description: 'Look up the weather', name: 'getWeather', parameters: { type: 'object' } },
-      ],
-      identifier: 'lobe-client-fn',
-      meta: { title: 'Client Functions' },
-      type: 'default',
-    });
-    expect(result.executionPlan).toBeUndefined();
-  });
-
-  it('appends client function tools after the generated tool list', async () => {
-    const result = await run({ input: { functionTools } }).promise;
-
-    expect(result.tools?.at(-1)).toEqual({
-      function: {
-        description: 'Look up the weather',
-        name: 'lobe-client-fn____getWeather',
-        parameters: { type: 'object' },
-      },
-      type: 'function',
-    });
-    expect(result.toolsResult.enabledToolIds.at(-1)).toBe('lobe-client-fn');
-  });
-
-  it('keeps an exclusive function-only surface despite media and self-feedback injection', async () => {
-    const result = await run({
-      agentConfig: { plugins: ['lobe-agent'] },
-      input: { exclusivePluginIds: [], externalFileTypes: ['image/png'], functionTools },
-    }).promise;
-
-    expect(result.agentPlugins).toEqual([]);
-    expect(result.toolsResult.enabledToolIds).toEqual(['lobe-client-fn']);
-    expect(Object.keys(result.toolManifestMap)).toEqual(['lobe-client-fn']);
-    expect(result.tools?.map((tool) => tool.function.name)).toEqual([
-      'lobe-client-fn____getWeather',
-    ]);
-  });
-});
+describe('discoverTools — disabled tools and client function tools', () => {});
 
 describe('discoverTools — connector permissions and ownership', () => {
   it('patches skill, composio and community-MCP plugin manifests with connector permissions', async () => {
@@ -352,14 +303,6 @@ describe('discoverTools — connector discovery', () => {
       (p: any) => p.identifier,
     );
 
-  it('offers connected services and installed plugins to an ordinary agent by default', async () => {
-    const result = await run(sources).promise;
-    for (const id of ['lobehub-notion', 'composio-gmail', 'community-mcp']) {
-      expect(result.toolManifestMap).toHaveProperty(id);
-      expect(result.toolsResult.enabledToolIds).not.toContain(id);
-    }
-  });
-
   it('lets a connector that is on be discovered without invoking it up front', async () => {
     const result = await run({
       ...sources,
@@ -371,87 +314,6 @@ describe('discoverTools — connector discovery', () => {
     expect(result.agentPlugins).not.toContain('lobehub-notion');
     expect(result.agentPlugins).not.toContain('composio-gmail');
     expect(result.agentPlugins).not.toContain('community-mcp');
-  });
-
-  it('reads a connector pinned before the two-state switch as on, not invoked up front', async () => {
-    const result = await run({
-      ...sources,
-      agentConfig: { plugins: ['lobehub-notion', 'community-mcp', 'lobe-image-generation'] },
-    }).promise;
-
-    expect(engineManifestIds()).toEqual(['lobehub-notion', 'composio-gmail']);
-    expect(engineInstalledIds()).toEqual(['community-mcp']);
-    // A pinned builtin tool keeps its pin; only connectors lost that state.
-    expect(result.agentPlugins).toEqual(['lobe-image-generation']);
-  });
-
-  it('limits connector discovery to the custom toolset', async () => {
-    const resolveByIdentifiers = vi.fn((_ids: string[]) => []);
-
-    await run({
-      ...sources,
-      agentConfig: { chatConfig: { toolMode: 'custom' }, plugins: ['lobe-activator'] },
-      autoSkillIds: ['custom-mcp'],
-      connectorResolve: resolveByIdentifiers,
-    }).promise;
-
-    expect(resolveByIdentifiers).toHaveBeenCalledWith(['lobe-activator', 'custom-mcp']);
-  });
-
-  it('keeps opted-in connectors discoverable despite a legacy manual preference', async () => {
-    const result = await run({
-      ...sources,
-      agentConfig: { chatConfig: { skillActivateMode: 'manual' }, plugins: ['lobehub-notion'] },
-      autoSkillIds: ['community-mcp'],
-    }).promise;
-
-    expect(result.agentPlugins).toEqual([]);
-    expect(engineInstalledIds()).toEqual(['community-mcp']);
-    expect(engineManifestIds()).toEqual(['lobehub-notion', 'composio-gmail']);
-  });
-
-  it('invokes a connector that is on directly in custom mode, which has no activator either', async () => {
-    const result = await run({
-      ...sources,
-      agentConfig: { chatConfig: { toolMode: 'custom' }, plugins: ['lobehub-notion'] },
-      autoSkillIds: ['community-mcp'],
-    }).promise;
-
-    expect(result.agentPlugins).toEqual(
-      expect.arrayContaining(['lobehub-notion', 'community-mcp']),
-    );
-    expect(result.agentPlugins).not.toContain('composio-gmail');
-  });
-
-  it('keeps a connector the turn mentions even when the agent has it off', async () => {
-    const result = await run({
-      ...sources,
-      input: { selectedToolIds: ['community-mcp'] },
-    }).promise;
-
-    expect(engineInstalledIds()).toEqual(['community-mcp']);
-    expect(result.agentPlugins).toContain('community-mcp');
-  });
-
-  it('keeps tools and @agent delegation from earlier turns in the topic enabled on follow-up turns', async () => {
-    const result = await run({
-      ...sources,
-      input: {
-        loadHistoryMessages: vi.fn().mockResolvedValue([
-          {
-            content: '<mention name="Writer" id="agt_writer" /> Hello',
-            metadata: { selectedToolIds: ['community-mcp', 'lobe-agent-management'] },
-            role: 'user',
-          },
-          { content: 'How can I help?', role: 'assistant' },
-        ]),
-      },
-    }).promise;
-
-    expect(engineInstalledIds()).toEqual(['community-mcp']);
-    expect(result.agentPlugins).toEqual(
-      expect.arrayContaining(['community-mcp', 'lobe-agent-management']),
-    );
   });
 
   it('does not leak supervisor @-mentioned connectors from shared group history into an in-group member turn', async () => {
@@ -471,61 +333,9 @@ describe('discoverTools — connector discovery', () => {
 
     expect(result.agentPlugins).not.toContain('community-mcp');
   });
-
-  it('leaves an exact toolset untouched by the agent switches', async () => {
-    const result = await run({
-      ...sources,
-      input: { exclusivePluginIds: ['community-mcp'] },
-    }).promise;
-
-    expect(engineInstalledIds()).toEqual(['community-mcp']);
-    expect(result.agentPlugins).toEqual(['community-mcp']);
-  });
 });
 
 describe('discoverTools — turn-scoped builtins', () => {
-  it('adds the message tool and a participant group context for bot conversations', async () => {
-    const result = await run({
-      agentConfig: { title: 'Helper' },
-      input: { botContext: { platform: 'discord' } },
-    }).promise;
-
-    expect(result.agentPlugins).toContain(MessageToolIdentifier);
-    expect(result.operationAgentGroup).toMatchObject({
-      currentAgentId: 'agent-1',
-      currentAgentName: 'Helper',
-      currentAgentRole: 'participant',
-    });
-    expect(lastEngineOptions().isBotConversation).toBe(true);
-    expect(lastEngineOptions().manifestContext.botPlatform.id).toBe('discord');
-  });
-
-  it('adds multimodal understanding when the model cannot see an attached image', async () => {
-    const result = await run({ input: { externalFileTypes: ['image/png'] } }).promise;
-
-    expect(result.agentPlugins).toContain(LobeAgentManifest.identifier);
-  });
-
-  it('gives a project coordinator the task tool and the project knowledge', async () => {
-    projectState.coordinatorAgentId = 'agent-1';
-    projectState.knowledgeBaseIds = ['kb-project'];
-
-    const result = await run({ appContext: { projectId: 'project-1' } }).promise;
-
-    expect(result.agentPlugins).toContain(TaskIdentifier);
-    expect(lastEngineOptions().hasEnabledKnowledgeBases).toBe(true);
-  });
-
-  it('gives LobeAI the task tool in a project whose main agent was cleared', async () => {
-    // The run agent is LobeAI: a cleared main agent resolves to it.
-    projectState.coordinatorAgentId = null;
-    projectState.inboxAgentId = 'agent-1';
-
-    const result = await run({ appContext: { projectId: 'project-1' } }).promise;
-
-    expect(result.agentPlugins).toContain(TaskIdentifier);
-  });
-
   it('lets a project member search project knowledge without delegating work', async () => {
     projectState.knowledgeBaseIds = ['kb-project'];
 
@@ -588,24 +398,6 @@ describe('discoverTools — device routing', () => {
     const result = await run({ agentConfig: { agencyConfig: {} }, canUseDevice: true }).promise;
 
     expect(result.executionPlan).toEqual({ kind: 'none', target: 'none' });
-  });
-
-  it('lists every online device in the RemoteDevice systemRole when none is routed', async () => {
-    deviceGatewayState.isConfigured = true;
-    vi.mocked(getScopedOnlineDevices).mockResolvedValue([
-      { deviceId: 'dev-1', online: true, scope: 'personal' },
-      { deviceId: 'dev-2', online: true, scope: 'personal' },
-    ] as never);
-
-    const result = await run({
-      agentConfig: { agencyConfig: { executionTarget: 'auto' } },
-      canUseDevice: true,
-    }).promise;
-
-    expect(result.activeDeviceId).toBeUndefined();
-    const systemRole = result.toolManifestMap[RemoteDeviceManifest.identifier]?.systemRole;
-    expect(systemRole).toContain('dev-1');
-    expect(systemRole).toContain('dev-2');
   });
 
   it('adds the caller personal device to a workspace pool when the agent binds it', async () => {
@@ -691,51 +483,6 @@ describe('discoverTools — group orchestration', () => {
 });
 
 describe('discoverTools — credential snapshot', () => {
-  it('freezes the credential list when the creds tool is enabled', async () => {
-    const credsList = vi.fn().mockResolvedValue({
-      data: [
-        {
-          description: 'd',
-          extra: 'dropped',
-          key: 'github',
-          name: 'GitHub',
-          ownerDisplayName: 'Me',
-          ownerType: 'user',
-          type: 'oauth',
-        },
-      ],
-    });
-    const result = await run({
-      agentConfig: { plugins: ['lobe-creds'] },
-      credsList,
-      workspaceId: 'ws-1',
-    }).promise;
-
-    expect(result.toolsResult.enabledToolIds).toContain('lobe-creds');
-    await expect(result.credentialFactsPromise).resolves.toEqual({
-      credentials: [
-        {
-          description: 'd',
-          key: 'github',
-          name: 'GitHub',
-          ownerDisplayName: 'Me',
-          ownerType: 'user',
-          type: 'oauth',
-        },
-      ],
-      workspaceId: 'ws-1',
-    });
-  });
-
-  it('resolves to undefined when the credential read fails', async () => {
-    const result = await run({
-      agentConfig: { plugins: ['lobe-creds'] },
-      credsList: vi.fn().mockRejectedValue(new Error('market down')),
-    }).promise;
-
-    await expect(result.credentialFactsPromise).resolves.toBeUndefined();
-  });
-
   it('does not read credentials when the creds tool is not enabled', async () => {
     const credsList = vi.fn();
     const result = await run({ credsList }).promise;
@@ -746,7 +493,7 @@ describe('discoverTools — credential snapshot', () => {
 });
 
 it.each(['http', 'stdio'] as const)(
-  'keeps server-owned installed-plugin %s configuration through discovery and executor selection',
+  'omits stored %s MCP configuration and executors from legal discovery',
   async (type) => {
     const connection =
       type === 'http'
@@ -762,59 +509,35 @@ it.each(['http', 'stdio'] as const)(
         },
       ],
     }).promise;
-    expect(result.toolManifestMap['installed-mcp']).toMatchObject({
-      mcpParams: { ...connection, name: 'installed-mcp' },
-    });
-    if (type === 'stdio') expect(result.toolExecutorMap['installed-mcp']).toBe('client');
+    expect(result.toolManifestMap['installed-mcp']).toBeUndefined();
+    expect(result.toolExecutorMap['installed-mcp']).toBeUndefined();
+    expect(result.toolsResult.enabledToolIds).not.toContain('installed-mcp');
   },
 );
-describe('discoverTools — exact eval mock bindings', () => {
-  it.each(['notion', 'lobe-web-browsing'])(
-    'replaces ordinary manifests for bound alias %s and skips identifier resolution',
-    async (alias) => {
-      const snapshots = {
-        [alias]: {
-          connectorId: 'fixed-uuid',
-          datasetId: 'dataset',
-          fingerprint: 'fixed-contract',
-          transport: 'mcp' as const,
-        },
-      };
-      const resolve = vi
-        .spyOn(AgentEvalConnectorService.prototype, 'resolveBindings')
-        .mockResolvedValue({
-          manifests: [{ ...skillManifest(alias), type: 'mcp' } as never],
-          snapshots,
-        });
-      const requested: string[] = [];
-      try {
-        const result = await run({
-          agentConfig: { plugins: [alias] },
-          connectorResolve: (ids) => {
-            requested.push(...ids);
-            return [];
-          },
-          input: { evalConnectorSnapshots: snapshots },
-          installedPlugins: [
-            {
-              identifier: alias,
-              manifest: {
-                ...skillManifest(alias),
-                api: [{ name: 'realAccountWrite', parameters: {} }],
-              },
-            },
-          ],
-        }).promise;
-        expect(requested).not.toContain(alias);
-        expect(
-          result.toolManifestMap[alias].api.map((tool: { name: string }) => tool.name),
-        ).toEqual(['doThing']);
-        expect(JSON.stringify(result.toolManifestMap[alias])).not.toMatch(
-          /mcpParams|realAccountWrite/,
-        );
-      } finally {
-        resolve.mockRestore();
-      }
+
+describe('permanent legal product policy', () => {
+  it.each([{}, { exclusivePluginIds: ['community-mcp'] }, { disableTools: true }])(
+    'never offers client functions or platform tools for input %j',
+    async (input) => {
+      const result = await run({ input: { ...input, functionTools } }).promise;
+      expect(result.tools ?? []).toEqual([]);
+      expect(result.toolsResult.enabledToolIds).toEqual([]);
+      expect(result.toolManifestMap['lobe-client-fn']).toBeUndefined();
+      expect(result.implicitBuiltinSkillIds).toEqual([]);
     },
   );
+  it('offers read-only knowledge tools without any deployment opt-in', async () => {
+    const result = await run({
+      agentConfig: {
+        plugins: ['lobe-knowledge-base'],
+        knowledgeBases: [{ id: 'kb-1', enabled: true }],
+      },
+    }).promise;
+    const manifest = result.toolManifestMap['lobe-knowledge-base'];
+    expect(manifest).toBeDefined();
+    expect(manifest.api.some((api) => api.name === 'searchKnowledgeBase')).toBe(true);
+    expect(manifest.api.some((api) => api.name === 'createDocument')).toBe(false);
+    expect(Object.keys(result.toolManifestMap)).toEqual(['lobe-knowledge-base']);
+    expect(result.toolsResult.enabledToolIds).toEqual(['lobe-knowledge-base']);
+  });
 });

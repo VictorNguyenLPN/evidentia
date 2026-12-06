@@ -1,5 +1,5 @@
-/** First-stage Evidentia surface policy; data and shared runtime services stay intact. */
-export const LEGAL_DEMO_SETTINGS = new Set([
+/** Evidentia product surface policy; data and shared runtime services stay intact. */
+export const LEGAL_SETTINGS = new Set([
   'about',
   'appearance',
   'conversation',
@@ -61,7 +61,7 @@ const AGENT_SETTINGS = new Set([
 ]);
 
 /** Strip only a workspace slug; retired root paths must never become workspace home. */
-export const isLegalDemoPathAllowed = (pathname: string): boolean => {
+export const isLegalPathAllowed = (pathname: string): boolean => {
   const parts = pathname.split('/').filter(Boolean);
   if (!parts.length) return true;
   if (RETIRED_ROOTS.has(parts[0])) return false;
@@ -70,12 +70,12 @@ export const isLegalDemoPathAllowed = (pathname: string): boolean => {
   if (!parts.length) return true;
   const [root, ...rest] = parts;
   if (root === 'agent') return rest.length >= 1 && rest.length <= 2 && !AGENT_SETTINGS.has(rest[1]);
-  if (root === 'settings') return !rest.length || LEGAL_DEMO_SETTINGS.has(rest[0]);
+  if (root === 'settings') return !rest.length || LEGAL_SETTINGS.has(rest[0]);
   if (root === 'resource') return !['sandbox-storage', 'works'].includes(rest[0]);
   return ['eval', 'onboarding', 'page'].includes(root);
 };
 
-export const LEGAL_DEMO_KNOWLEDGE_APIS = new Set([
+export const LEGAL_KNOWLEDGE_APIS = new Set([
   'listFiles',
   'getFileDetail',
   'listKnowledgeBases',
@@ -85,7 +85,7 @@ export const LEGAL_DEMO_KNOWLEDGE_APIS = new Set([
 ]);
 
 /** Unknown tools, external connectors and knowledge mutations are excluded by default. */
-export const isLegalDemoToolAllowed = (identifier: string, apiName: string, type?: string) =>
+export const isLegalToolAllowed = (identifier: string, apiName: string, type?: string) =>
   (!type || type === 'builtin' || type === 'default') &&
   identifier === 'lobe-knowledge-base' &&
-  LEGAL_DEMO_KNOWLEDGE_APIS.has(apiName);
+  LEGAL_KNOWLEDGE_APIS.has(apiName);

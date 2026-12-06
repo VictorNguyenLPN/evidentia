@@ -19,7 +19,6 @@ const mocks = vi.hoisted(() => ({
   },
   homeState: { agentIds: [] as string[], isAgentListInit: false },
   scope: 'user-1:personal',
-  legalDemo: false,
 }));
 mocks.globalState.updateSystemStatus = (patch) => {
   mocks.globalState.status = merge(mocks.globalState.status, patch);
@@ -27,11 +26,6 @@ mocks.globalState.updateSystemStatus = (patch) => {
 
 vi.mock('@/libs/swr/useCacheScope', () => ({
   useCacheScope: () => mocks.scope,
-}));
-
-vi.mock('@/store/serverConfig', () => ({
-  useServerConfigStore: (selector: (s: unknown) => unknown) =>
-    selector({ featureFlags: { isLegalDemo: mocks.legalDemo } }),
 }));
 
 vi.mock('@/store/agent', () => ({
@@ -64,7 +58,6 @@ const enterScope = (scope: string, inboxAgentId: string | undefined, agentIds: s
 
 describe('useResolvedHomeAgentId', () => {
   beforeEach(() => {
-    mocks.legalDemo = false;
     mocks.globalState.status = {};
     mocks.homeState.isAgentListInit = false;
     enterScope(PERSONAL_SCOPE, 'agt_personal_inbox');
@@ -90,42 +83,10 @@ describe('useResolvedHomeAgentId', () => {
 
     expect(result.current.agentId).toBeUndefined();
   });
-
-  it('keeps each scope’s own selection across switches', () => {
-    const personal = renderHook(() => useSelectHomeAgent());
-    act(() => personal.result.current('agt_personal_agent'));
-
-    enterScope(WORKSPACE_SCOPE, 'agt_workspace_inbox', ['agt_workspace_agent']);
-    const workspace = renderHook(() => useSelectHomeAgent());
-    act(() => workspace.result.current('agt_workspace_agent'));
-    expect(renderHook(() => useResolvedHomeAgentId()).result.current.agentId).toBe(
-      'agt_workspace_agent',
-    );
-
-    enterScope(PERSONAL_SCOPE, 'agt_personal_inbox', ['agt_personal_agent']);
-    expect(renderHook(() => useResolvedHomeAgentId()).result.current).toEqual({
-      agentId: 'agt_personal_agent',
-      isInbox: false,
-    });
-  });
-
-  it('resets a selection the loaded agent list no longer contains to the inbox', () => {
-    const select = renderHook(() => useSelectHomeAgent());
-    act(() => select.result.current('agt_deleted'));
-    mocks.homeState.isAgentListInit = true;
-
-    const { result } = renderHook(() => useResolvedHomeAgentId());
-
-    expect(result.current.agentId).toBe('agt_personal_inbox');
-    expect(mocks.globalState.status.homeSelectedAgentIdByScope).toEqual({
-      [PERSONAL_SCOPE]: 'agt_personal_inbox',
-    });
-  });
 });
 
 describe('Evidentia home agent', () => {
   it('ignores a previously selected agent without erasing that preference', () => {
-    mocks.legalDemo = true;
     enterScope(PERSONAL_SCOPE, 'inbox', ['custom']);
     mocks.globalState.status = { homeSelectedAgentIdByScope: { [PERSONAL_SCOPE]: 'custom' } };
     expect(renderHook(() => useResolvedHomeAgentId()).result.current.agentId).toBe('inbox');

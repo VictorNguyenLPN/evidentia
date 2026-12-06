@@ -11,14 +11,11 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useActiveTabKey } from '@/hooks/useActiveTabKey';
 import { useNavLayout } from '@/hooks/useNavLayout';
-import { useServerConfigStore } from '@/store/serverConfig';
 import { isModifierClick } from '@/utils/navigation';
 
 import { resolveHeaderItems } from '../headerItems';
-import { InboxRow } from './InboxRow';
 
 const Nav = memo(() => {
-  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const tab = useActiveTabKey();
   const navigate = useWorkspaceAwareNavigate();
   const { t } = useTranslation('common');
@@ -33,7 +30,6 @@ const Nav = memo(() => {
 
   return (
     <Flexbox gap={1} paddingInline={panelPaddingInline}>
-      {!legalDemo && <InboxRow />}
       {resolveHeaderItems(items).rows.map((item) => {
         const extra = item.isNew ? newBadge : undefined;
 

@@ -1,11 +1,9 @@
-import { AGENT_CHAT_TOPIC_URL, AGENT_CHAT_URL } from '@lobechat/const';
 import { useLayoutEffect, useRef } from 'react';
 import { useLocation, useParams, useSearchParams } from 'react-router';
 
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useQueryState } from '@/hooks/useQueryParam';
 import { useChatStore } from '@/store/chat';
-import { useServerConfigStore } from '@/store/serverConfig';
 
 const getSearchSuffix = (searchParams: URLSearchParams) => {
   const search = searchParams.toString();
@@ -13,19 +11,13 @@ const getSearchSuffix = (searchParams: URLSearchParams) => {
   return search ? `?${search}` : '';
 };
 
-interface ChatRouteSyncOptions {
-  getConversationPath?: (agentId: string) => string;
-  getTopicPath?: (agentId: string, topicId: string) => string;
-}
-
-export const useChatRouteSync = (options: ChatRouteSyncOptions = {}) => {
-  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
+export const useChatRouteSync = () => {
   const location = useLocation();
   const navigate = useWorkspaceAwareNavigate();
   const params = useParams<{ aid?: string; topicId?: string }>();
   const [searchParams] = useSearchParams();
   const [thread, setThread] = useQueryState('thread', { history: 'replace', throttleMs: 500 });
-  const routeTopicId = legalDemo ? (searchParams.get('topic') ?? undefined) : params.topicId;
+  const routeTopicId = searchParams.get('topic') ?? undefined;
 
   useLayoutEffect(() => {
     const target = routeTopicId ?? null;
@@ -54,9 +46,7 @@ export const useChatRouteSync = (options: ChatRouteSyncOptions = {}) => {
       (state) => state.activeTopicId,
       (state) => {
         const { aid } = paramsRef.current;
-        const topicId = legalDemo
-          ? (searchParamsRef.current.get('topic') ?? undefined)
-          : paramsRef.current.topicId;
+        const topicId = searchParamsRef.current.get('topic') ?? undefined;
         const routeAgentId = aid || useChatStore.getState().activeAgentId;
 
         if (!routeAgentId || state === topicId) return;
@@ -72,17 +62,12 @@ export const useChatRouteSync = (options: ChatRouteSyncOptions = {}) => {
 
         const nextSearchParams = new URLSearchParams(searchParamsRef.current);
         nextSearchParams.delete('topic');
-        if (legalDemo && state) nextSearchParams.set('topic', state);
+        if (state) nextSearchParams.set('topic', state);
         // `?message=` is a one-shot send for the conversation the link opened.
         // Carried onto the topic that send created, a reload would send it again.
         nextSearchParams.delete('message');
 
-        const nextPath = legalDemo
-          ? '/'
-          : state
-            ? options.getTopicPath?.(routeAgentId, state) ||
-              AGENT_CHAT_TOPIC_URL(routeAgentId, state)
-            : options.getConversationPath?.(routeAgentId) || AGENT_CHAT_URL(routeAgentId);
+        const nextPath = '/';
         const nextUrl = `${nextPath}${getSearchSuffix(nextSearchParams)}${locationRef.current.hash}`;
         const currentUrl = `${locationRef.current.pathname}${locationRef.current.search}${locationRef.current.hash}`;
 
@@ -103,5 +88,5 @@ export const useChatRouteSync = (options: ChatRouteSyncOptions = {}) => {
       unsubscribeTopic();
       unsubscribeThread();
     };
-  }, [legalDemo, navigate, options.getConversationPath, options.getTopicPath, setThread]);
+  }, [navigate, setThread]);
 };

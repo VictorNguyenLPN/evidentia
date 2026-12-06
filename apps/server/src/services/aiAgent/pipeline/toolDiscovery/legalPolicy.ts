@@ -1,4 +1,4 @@
-import { isLegalDemoToolAllowed } from '@/const/legalDemo';
+import { isLegalToolAllowed } from '@/const/legalPolicy';
 
 import {
   dropToolFromSet,
@@ -8,11 +8,11 @@ import {
 import type { ShareGateToolSet } from '../../shareGate/types';
 
 /** Restrict both discovery manifests and the schemas actually offered to the model. */
-export const applyLegalDemoToolSet = (toolSet: ShareGateToolSet): void => {
+export const applyLegalToolPolicy = (toolSet: ShareGateToolSet): void => {
   for (const [identifier, manifest] of Object.entries(toolSet.manifestMap)) {
     const blocked = new Set(
       manifest.api
-        .filter((api) => !isLegalDemoToolAllowed(identifier, api.name, manifest.type))
+        .filter((api) => !isLegalToolAllowed(identifier, api.name, manifest.type))
         .map((api) => api.name),
     );
     if (blocked.size === manifest.api.length) dropToolFromSet(toolSet, identifier);

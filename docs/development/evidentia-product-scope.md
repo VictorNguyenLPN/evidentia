@@ -293,9 +293,10 @@ the published shared corpus regardless of the physical database layout.
 
 ## 10. First implementation stage (2026-12-05)
 
-The `legal_demo` feature flag is opt-in and enabled in `.env.example` and the
-local Evidentia environment. Deployments must include `+legal_demo` in
-`FEATURE_FLAGS` (and retain it in any runtime flag override).
+The legal research experience is the permanent Evidentia product default. It does
+not depend on `FEATURE_FLAGS` or runtime overrides. The former `legal_demo` flag
+has been removed; existing deployment values no longer select a product profile.
+No database migration or stored-data rewrite is required.
 
 Implemented in this stage:
 
@@ -327,7 +328,7 @@ fallback until a dedicated translation pass.
 
 ### Unified chat surface (2026-12-06)
 
-Legal Demo now uses the conversation workspace directly at `/` (or the active
+Evidentia now uses the conversation workspace directly at `/` (or the active
 workspace root). `/?topic=<id>` identifies an existing conversation, and `/`
 starts a new one. The main sidebar contains the existing conversation list,
 including its rename, archive, search, and additional-history behavior. There is
@@ -336,11 +337,11 @@ no separate home composer or agent sidebar in this journey.
 Old inbox-agent chat links redirect to the root while retaining their topic and
 thread. Links for other stored agents return to the root without moving their
 conversation or pending message into the inbox agent. Stored data is unchanged.
-The non-demo platform profile retains its existing routes and layouts.
+The former platform-profile route branch has been removed.
 
 ### Lightweight chat projects
 
-Legal Demo supports optional projects as conversation containers at the root
+Evidentia supports optional projects as conversation containers at the root
 URL (`/?project=<id>` and `/?project=<id>&topic=<id>`). The existing project and
 topic models persist membership; creating a demo project uses the inbox Legal
 Agent rather than creating another agent. Advanced project routes stay disabled.

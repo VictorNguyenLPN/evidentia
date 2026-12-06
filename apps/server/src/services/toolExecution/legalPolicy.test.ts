@@ -6,7 +6,7 @@ const flags = vi.hoisted(() => vi.fn());
 vi.mock('@/server/featureFlags', () => ({ getServerFeatureFlagsStateFromRuntimeConfig: flags }));
 
 beforeEach(() => {
-  flags.mockReset().mockResolvedValue({ isLegalDemo: true });
+  flags.mockReset().mockResolvedValue({});
 });
 
 describe('Evidentia execution policy', () => {
@@ -32,35 +32,21 @@ describe('Evidentia execution policy', () => {
     expect(result.success).toBe(false);
     expect(execute).not.toHaveBeenCalled();
   });
-  it('preserves read access and the normal profile behavior', async () => {
+  it('preserves read access regardless of runtime configuration', async () => {
+    flags.mockRejectedValue(new Error('Configuration unavailable'));
     const { service, execute } = makeService();
-    const call = {
-      identifier: 'lobe-knowledge-base',
-      apiName: 'readKnowledge',
-      type: 'builtin',
-      arguments: '{}',
-      id: 'call-1',
-    } as const;
-    expect((await service.executeTool(call, { toolManifestMap: {} })).success).toBe(true);
-    flags.mockResolvedValue({ isLegalDemo: false });
-    await service.executeTool({ ...call, apiName: 'createDocument' }, { toolManifestMap: {} });
-    expect(execute).toHaveBeenCalledTimes(2);
-  });
-  it('does not execute when policy loading fails', async () => {
-    flags.mockRejectedValue(new Error('Policy unavailable'));
-    const { service, execute } = makeService();
-    await expect(
-      service.executeTool(
-        {
-          identifier: 'lobe-knowledge-base',
-          apiName: 'readKnowledge',
-          type: 'builtin',
-          arguments: '{}',
-          id: 'call-1',
-        },
-        { toolManifestMap: {} },
-      ),
-    ).rejects.toThrow('Policy unavailable');
-    expect(execute).not.toHaveBeenCalled();
+    const result = await service.executeTool(
+      {
+        identifier: 'lobe-knowledge-base',
+        apiName: 'readKnowledge',
+        type: 'builtin',
+        arguments: '{}',
+        id: 'read',
+      },
+      { toolManifestMap: {} },
+    );
+    expect(result.success).toBe(true);
+    expect(execute).toHaveBeenCalledOnce();
+    expect(flags).not.toHaveBeenCalled();
   });
 });

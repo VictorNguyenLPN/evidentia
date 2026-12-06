@@ -3,7 +3,7 @@
 import { Flexbox } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { MoreHorizontal } from 'lucide-react';
-import React, { memo, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ChatSections } from '@/features/LegalChat/ChatSections';
@@ -13,18 +13,16 @@ import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
-import { useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { preferenceSelectors } from '@/store/user/selectors';
 
 import { useScrollActiveTopicIntoView } from '../../hooks/useScrollActiveTopicIntoView';
 import { useNavigateToAgentTopics } from '../../hooks/useTopicNavigation';
-import { TopicItem } from '../../List/Item';
 import { useScopedSidebarTopics } from '../../useScopedTopics';
 
 const FlatMode = memo(() => {
   const { t } = useTranslation('chat');
-  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
+
   const navigateToAgentTopics = useNavigateToAgentTopics();
   const topicPageSize = useGlobalStore(systemStatusSelectors.topicPageSize);
   const topicSortBy = useUserStore(preferenceSelectors.topicSortBy);
@@ -52,23 +50,7 @@ const FlatMode = memo(() => {
 
   return (
     <Flexbox gap={1} ref={listRef}>
-      {legalDemo ? (
-        <ChatSections topics={activeTopicList ?? []} />
-      ) : (
-        activeTopicList?.map((topic) => (
-          <TopicItem
-            fav={topic.favorite}
-            hasGoal={topic.hasGoal}
-            id={topic.id}
-            key={topic.id}
-            metadata={topic.metadata}
-            runStartedAt={topic.runStartedAt}
-            status={topic.status}
-            title={topic.title}
-            userId={topic.userId}
-          />
-        ))
-      )}
+      <ChatSections topics={activeTopicList ?? []} />
       {scoped.scope && scoped.hasMore && (
         <NavItem icon={MoreHorizontal} title={t('topic.viewAll')} onClick={scoped.loadMore} />
       )}

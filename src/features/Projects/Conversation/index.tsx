@@ -16,8 +16,7 @@ import { ProjectTopicActions } from './ProjectTopicActions';
 import { useProjectConversation } from './useProjectConversation';
 
 const ProjectConversation = memo(() => {
-  const { fallback, getConversationPath, getTopicPath, restageDraft, stage, title, topic } =
-    useProjectConversation();
+  const { fallback, restageDraft, stage, title, topic } = useProjectConversation();
   useRegisterArtboardTool();
 
   if (fallback) return fallback;
@@ -43,7 +42,7 @@ const ProjectConversation = memo(() => {
     >
       {stage === 'ready' ? (
         <>
-          <ChatHydration getConversationPath={getConversationPath} getTopicPath={getTopicPath} />
+          <ChatHydration />
           <Flexbox
             flex={1}
             style={{ minHeight: 0, minWidth: 0 }}

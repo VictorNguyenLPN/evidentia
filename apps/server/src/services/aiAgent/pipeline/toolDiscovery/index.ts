@@ -5,11 +5,6 @@ import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
 import type { DeviceAttachment } from '@lobechat/builtin-tool-remote-device';
 import { generateSystemPrompt, RemoteDeviceManifest } from '@lobechat/builtin-tool-remote-device';
 import {
-  injectSelfFeedbackIntentTool,
-  SELF_FEEDBACK_INTENT_IDENTIFIER,
-  shouldExposeSelfFeedbackIntentTool,
-} from '@lobechat/builtin-tool-self-iteration';
-import {
   AGENT_SHARE_IMPLIED_BUILTIN_IDENTIFIERS,
   getUnavailableBuiltinToolIds,
   runtimeManagedToolIds,
@@ -25,7 +20,6 @@ import type {
 import {
   applyConnectorActivation,
   dropInvalidManifests,
-  getImplicitBuiltinSkillIds,
   hasConnectorActivator,
   initialToolSelection,
   resolveClientExecutors,
@@ -51,7 +45,6 @@ import {
   AgentEvalConnectorService,
   getEvalConnectorDatasetId,
 } from '@/server/services/agentEvalConnector';
-import { isAgentSignalEnabledForUser } from '@/server/services/agentSignal/featureGate';
 import { resolveUnsupportedMessageApis } from '@/server/services/bot/platforms/messageCapabilities';
 import { deviceGateway } from '@/server/services/deviceGateway';
 import { isMcpAppsEnabled } from '@/server/services/mcp/featureGate';
@@ -72,7 +65,7 @@ import {
   scheduleConnectorRefresh,
 } from './connectors';
 import { resolveDevicePlan } from './devicePlan';
-import { applyLegalDemoToolSet } from './legalDemo';
+import { applyLegalToolPolicy } from './legalPolicy';
 import { resolveModelContext, startModelMetadataRead } from './modelFacts';
 import { readCredentialFacts, startToolReads } from './reads';
 import {
@@ -124,12 +117,10 @@ export const discoverTools = async (
     attachedFileIds,
     botContext,
     disableLocalSystem,
-    disableSelfFeedbackIntentTool,
     disableTools,
     disabledPluginIds: requestedDisabledPluginIds,
     discordContext,
     evalConnectorSnapshots,
-    exclusivePluginIds: requestedExclusivePluginIds,
     externalFileTypes: rawExternalFileTypes,
     functionTools,
     globalMemoryEnabled,
@@ -146,9 +137,7 @@ export const discoverTools = async (
   const featureFlags = await getServerFeatureFlagsStateFromRuntimeConfig(deps.userId).catch(
     () => undefined,
   );
-  const exclusivePluginIds = featureFlags?.isLegalDemo
-    ? ['lobe-knowledge-base']
-    : requestedExclusivePluginIds;
+  const exclusivePluginIds = ['lobe-knowledge-base'];
   const disabledPluginIds = [
     ...requestedDisabledPluginIds,
     ...getFeatureDisabledToolIds(featureFlags),
@@ -819,49 +808,6 @@ export const discoverTools = async (
       lobehubSkillManifests.length,
       composioManifests.length,
     );
-
-    // Share-visitor fail-closed gate — never expose the
-    // `declareSelfFeedbackIntent` tool to a share-visitor turn. This tool sits
-    // outside the normal `toolManifestMap` / `applyShareGateToToolSet`
-    // allowlist (it's injected directly into `tools` below), so the visitor's
-    // own model call can reach it even with an empty `enabledToolIds`. Its
-    // execution context is stamped with the share CREATOR's user id, and the
-    // resulting `agent.self_feedback_intent.declared` event dispatches a full
-    // autonomous background run under the creator's account, which can write
-    // to the creator's memory. Same root cause as the `agent.user.message`
-    // gate in `turnSetup`; `allowReadMemory` is a read-only grant so this must
-    // not be conditional on it either.
-    //
-    // There is no per-agent switch: Labs → Self-evolving covers every agent.
-    if (
-      !featureFlags?.isLegalDemo &&
-      !shareGate &&
-      !disableSelfFeedbackIntentTool &&
-      (!exclusivePluginIds || exclusivePluginIds.includes(SELF_FEEDBACK_INTENT_IDENTIFIER))
-    ) {
-      // The run already reads `users.preference` for expertise injection; reuse that row.
-      // A failed read leaves the tool off (fail closed).
-      const featureUserEnabled = await isAgentSignalEnabledForUser(deps.db, deps.userId, {
-        preference: await ctx.runFacts.userPreference().catch(() => undefined),
-      });
-
-      if (
-        shouldExposeSelfFeedbackIntentTool({
-          agentSelfIterationEnabled: featureUserEnabled,
-          disableSelfFeedbackIntentTool,
-          featureUserEnabled,
-        })
-      ) {
-        tools = tools ?? [];
-        injectSelfFeedbackIntentTool({
-          enabledToolIds: toolsResult.enabledToolIds,
-          manifestMap: toolManifestMap,
-          sourceMap: toolSourceMap,
-          tools,
-        });
-        log('execAgent: injected self-feedback intent declaration tool');
-      }
-    }
   }
 
   // Inject client function tools from Response API
@@ -926,7 +872,7 @@ export const discoverTools = async (
     tools = frozenToolSet.tools;
   }
 
-  if (featureFlags?.isLegalDemo) {
+  {
     const toolSet = {
       activatableToolIds: [],
       enabledToolIds: toolsResult.enabledToolIds,
@@ -935,7 +881,7 @@ export const discoverTools = async (
       sourceMap: toolSourceMap,
       tools,
     };
-    applyLegalDemoToolSet(toolSet);
+    applyLegalToolPolicy(toolSet);
     tools = toolSet.tools;
     toolsResult.tools = tools;
     agentPlugins = agentPlugins.filter((id) => id === 'lobe-knowledge-base');
@@ -952,15 +898,7 @@ export const discoverTools = async (
     executionPlan,
     hasAgentDocuments,
     credentialFactsPromise,
-    implicitBuiltinSkillIds:
-      !featureFlags?.isLegalDemo &&
-      !disableTools &&
-      !exclusivePluginIds &&
-      !isGoalTurn &&
-      !evalConnectorSnapshots &&
-      !shareGate
-        ? getImplicitBuiltinSkillIds(agentConfig.createdAt, agentConfig.chatConfig)
-        : [],
+    implicitBuiltinSkillIds: [],
     hasEnabledKnowledgeBases,
     lobehubSkillManifests,
     modelFacts,

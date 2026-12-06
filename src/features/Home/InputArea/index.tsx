@@ -3,23 +3,15 @@ import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useUploadFiles } from '@/components/DragUploadZone';
-import { useHomeDailyBrief } from '@/hooks/useHomeDailyBrief';
 import { useInitAgentConfig } from '@/hooks/useInitAgentConfig';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
-import { useGlobalStore } from '@/store/global';
-import { systemStatusSelectors } from '@/store/global/selectors';
-import { useServerConfigStore } from '@/store/serverConfig';
 import { useDensity } from '@/styles/density';
 
-import { HOME_NEW_MODELS_BANNER_ID, NewModelShortcuts } from '../NewModelShortcuts';
 import type { HomeMode } from '../types';
 import { HOME_INPUT_METRICS, HOME_UPLOAD_CONTEXT_KEY } from './constants';
 import { EditorSlot } from './EditorSlot';
-import { stripMarkdownLinks } from './hintFormat';
-import { InputBannerQueue, InputBannerSegment } from './InputBanner';
 import { InputDragUpload } from './InputDragUpload';
-import { MESSENGER_BANNER_ID, MessengerBanner } from './MessengerBanner';
 import { useSend } from './useSend';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -41,15 +33,9 @@ interface InputAreaProps {
   showNewModelShortcuts?: boolean;
 }
 
-const InputArea = ({
-  inputValue,
-  mode,
-  onInputValueChange,
-  onModeChange,
-  showNewModelShortcuts,
-}: InputAreaProps) => {
+const InputArea = ({ inputValue, mode, onInputValueChange, onModeChange }: InputAreaProps) => {
   const { t } = useTranslation('home');
-  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
+
   const { density } = useDensity();
   const { agentId, contextSelectionKey, loading, send } = useSend(mode);
   // Mount the config sync so `internal_refreshAgentConfig`'s revalidation has
@@ -63,12 +49,7 @@ const InputArea = ({
   const isAgentConfigLoading = useAgentStore((s) =>
     agentByIdSelectors.isAgentConfigLoadingById(agentId ?? '')(s),
   );
-  // Wait for the persisted status to hydrate so users who already dismissed
-  // the banner never see it flash on mount.
-  const isStatusInit = useGlobalStore(systemStatusSelectors.isStatusInit);
   const chatInputRef = useRef<HTMLDivElement>(null);
-
-  const showInputBanners = !legalDemo && mode === 'chat' && isStatusInit;
 
   // Get agent's model info for vision support check. Falls back to an empty
   // id while the agent id resolves; the selectors return DEFAULT_MODEL /
@@ -85,14 +66,7 @@ const InputArea = ({
     provider,
   });
 
-  // Daily-generated input hint paired with the fixed Home greeting.
-  const { currentPair } = useHomeDailyBrief();
-  const dailyHint = currentPair?.hint ? stripMarkdownLinks(currentPair.hint) : undefined;
-  const placeholder = legalDemo
-    ? t('legalDemo.placeholder')
-    : mode === 'chat'
-      ? (!legalDemo && dailyHint) || t('dashboard.placeholder.chat')
-      : t(`dashboard.placeholder.${mode}`);
+  const placeholder = t('legal.placeholder');
 
   const editorSlot = (
     <div className={styles.inputSlot}>
@@ -121,18 +95,6 @@ const InputArea = ({
         >
           {editorSlot}
         </InputDragUpload>
-        {showInputBanners && (
-          <InputBannerQueue>
-            {showNewModelShortcuts && (
-              <InputBannerSegment dismissId={HOME_NEW_MODELS_BANNER_ID}>
-                <NewModelShortcuts />
-              </InputBannerSegment>
-            )}
-            <InputBannerSegment dismissId={MESSENGER_BANNER_ID}>
-              <MessengerBanner />
-            </InputBannerSegment>
-          </InputBannerQueue>
-        )}
       </Flexbox>
     </Flexbox>
   );
