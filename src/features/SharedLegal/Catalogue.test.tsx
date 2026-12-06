@@ -1,0 +1,288 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import type { LegalDocumentState } from '@/store/legalDocument/initialState';
+import type * as AuthSelectors from '@/store/user/slices/auth/selectors';
+import type { SharedLegalDocument, SharedLegalDocumentSummary } from '@/types/legalDocument';
+
+import fileLocale from '../../../packages/locales/src/default/file';
+import { SharedLegalPage } from './index';
+
+const mocks = vi.hoisted(() => ({
+  documents: undefined as SharedLegalDocumentSummary[] | undefined,
+  details: {} as Record<string, SharedLegalDocument>,
+  error: undefined as unknown,
+  validating: false,
+  retry: vi.fn(),
+  userId: 'reader-a',
+}));
+
+vi.mock('@/store/user/slices/auth/selectors', async (importOriginal) => {
+  const original = await importOriginal<typeof AuthSelectors>();
+  return {
+    ...original,
+    userProfileSelectors: { ...original.userProfileSelectors, userId: () => mocks.userId },
+  };
+});
+
+vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
+  useActiveWorkspaceSlug: () => undefined,
+}));
+vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', async () => ({
+  useWorkspaceAwareNavigate: (await import('react-router')).useNavigate,
+}));
+vi.mock('@/features/NavHeader', () => ({
+  NavHeader: ({ left }: { left: React.ReactNode }) => <header>{left}</header>,
+}));
+vi.mock('@/store/legalDocument/store', () => ({
+  useLegalDocumentStore: (
+    selector: (state: Pick<LegalDocumentState, 'lists' | 'detail'>) => unknown,
+  ) => selector({ lists: mocks.documents ? { all: mocks.documents } : {}, detail: mocks.details }),
+}));
+vi.mock('@/store/legalDocument/action', () => ({
+  legalDocumentActions: {
+    useFetchList: () => ({
+      error: mocks.error,
+      isHydrated: true,
+      isValidating: mocks.validating,
+      revalidate: mocks.retry,
+    }),
+    useFetchDetail: () => ({
+      error: undefined,
+      isHydrated: true,
+      isValidating: false,
+      revalidate: mocks.retry,
+    }),
+  },
+}));
+vi.mock('react-i18next', () => ({
+  useTranslation: () => ({
+    t: (key: string, values?: Record<string, unknown>) => {
+      const text = (fileLocale as Record<string, string>)[key] ?? key;
+      return text.replaceAll(/\{\{(\w+)\}\}/g, (_match, name: string) =>
+        String(values?.[name] ?? ''),
+      );
+    },
+  }),
+}));
+
+const docs = Array.from({ length: 42 }, (_, index): SharedLegalDocumentSummary => ({
+  id: `law-${index + 1}`,
+  title: `Law ${String(index + 1).padStart(2, '0')}`,
+  identity: `${index + 1}/2025`,
+  documentType: index % 2 ? 'Nghị định' : 'Luật',
+  issueDate: '2025-01-01',
+  effectDate: '2025-02-01',
+  effectStatus: 'Còn hiệu lực',
+}));
+
+const Location = () => {
+  const location = useLocation();
+  return (
+    <output data-testid={'location'}>
+      {location.pathname}
+      {location.search}
+    </output>
+  );
+};
+const open = (search = '') =>
+  render(
+    <MemoryRouter initialEntries={[`/resource/laws${search}`]}>
+      <Routes>
+        <Route element={<SharedLegalPage />} path={'/resource/laws/:lawId?'} />
+      </Routes>
+      <Location />
+    </MemoryRouter>,
+  );
+
+beforeEach(() => {
+  localStorage.clear();
+  mocks.userId = 'reader-a';
+  mocks.documents = docs;
+  mocks.details = Object.fromEntries(
+    docs.map((doc) => [
+      doc.id,
+      {
+        ...doc,
+        body: { preamble: ['Legal text'], sections: [] },
+        sourceUrl: 'https://vbpl.vn/example',
+        warningCount: 0,
+      },
+    ]),
+  );
+  mocks.error = undefined;
+  mocks.validating = false;
+  vi.clearAllMocks();
+});
+
+describe('legal catalogue controls', () => {
+  it('opens the column menu with the keyboard, marks the selection and hides it in List', async () => {
+    open();
+    const user = userEvent.setup();
+    const trigger = screen.getByRole('button', { name: 'Columns per row' });
+    trigger.focus();
+    await user.keyboard('{Enter}');
+    expect(
+      (await screen.findByRole('menuitemcheckbox', { name: 'Auto columns' })).getAttribute(
+        'aria-checked',
+      ),
+    ).toBe('true');
+    await user.keyboard('{Escape}');
+    expect(document.activeElement).toBe(trigger);
+    await user.click(screen.getByRole('button', { name: 'List' }));
+    expect(screen.queryByRole('button', { name: 'Columns per row' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Grid' }));
+    expect(screen.getByRole('button', { name: 'Columns per row' })).toBeTruthy();
+    expect(screen.queryByRole('menu')).toBeNull();
+  });
+
+  it('defaults to grid and restores both display preferences on a fresh visit for the same user', async () => {
+    const user = userEvent.setup();
+    const first = open('?page=2');
+    expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
+    await user.click(screen.getByRole('button', { name: 'Columns per row' }));
+    await user.click(await screen.findByRole('menuitemcheckbox', { name: 'Columns: 2' }));
+    expect(screen.getByText('Showing 21–40 of 42 documents')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: 'List' }));
+    first.unmount();
+    const second = open();
+    expect(screen.getByRole('table')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'List' }).getAttribute('aria-pressed')).toBe('true');
+    await user.click(screen.getByRole('button', { name: 'Grid' }));
+    expect(screen.getByRole('button', { name: 'Columns per row' }).textContent).toContain(
+      'Columns: 2',
+    );
+    second.unmount();
+    mocks.userId = 'reader-b';
+    open();
+    expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Columns per row' }).textContent).toContain(
+      'Auto columns',
+    );
+  });
+
+  it('ignores invalid saved display settings and supports URL mode overrides', () => {
+    localStorage.setItem(
+      'shared-legal-display:reader-a',
+      JSON.stringify({ view: 'broken', columns: '100' }),
+    );
+    const first = open();
+    expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
+    first.unmount();
+    localStorage.setItem(
+      'shared-legal-display:reader-a',
+      JSON.stringify({ view: 'list', columns: '3' }),
+    );
+    open('?view=grid');
+    expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('switches list/grid without losing pagination and keeps grid when returning from a document', async () => {
+    open('?page=2&status=Còn+hiệu+lực');
+    const user = userEvent.setup();
+    expect(screen.queryByRole('columnheader', { name: 'Document type' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Grid' }));
+    expect(screen.queryByRole('table')).toBeNull();
+    expect(screen.getByText('Showing 21–40 of 42 documents')).toBeTruthy();
+    expect(screen.getAllByRole('link')).toHaveLength(20);
+    await user.click(screen.getByRole('link', { name: 'Law 21' }));
+    await user.click(screen.getByRole('button', { name: 'Back to all laws' }));
+    expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByTestId('location').textContent).toContain('page=2');
+    expect(screen.getByTestId('location').textContent).toContain('status=');
+    await user.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(screen.getAllByRole('link')).toHaveLength(2);
+    await user.click(screen.getByRole('button', { name: 'List' }));
+    expect(screen.getByRole('table')).toBeTruthy();
+    expect(screen.getByText('Showing 41–42 of 42 documents')).toBeTruthy();
+  });
+
+  it('shows no-match feedback in grid and retains the view when clearing filters', () => {
+    open('?view=grid&q=no-such-law');
+    expect(screen.getByText('No documents match these filters.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+    expect(screen.getAllByRole('link')).toHaveLength(20);
+    expect(screen.getByTestId('location').textContent).toBe('/resource/laws?view=grid');
+  });
+
+  it('keeps the table shape while loading, then distinguishes an empty corpus', () => {
+    mocks.documents = undefined;
+    mocks.validating = true;
+    const { unmount } = open('?view=list');
+    expect(screen.getByRole('table').closest('[aria-busy]')?.getAttribute('aria-busy')).toBe(
+      'true',
+    );
+    expect(screen.queryByText('No shared legal documents yet.')).toBeNull();
+    unmount();
+    mocks.documents = [];
+    mocks.validating = false;
+    open();
+    expect(screen.getByText('No shared legal documents yet.')).toBeTruthy();
+    expect(screen.queryByRole('navigation', { name: 'Pagination' })).toBeNull();
+  });
+
+  it('preserves useful rows and offers retry after a background refresh fails', () => {
+    mocks.error = new Error('Temporary read failure');
+    open();
+    expect(screen.getByRole('link', { name: 'Law 01' })).toBeTruthy();
+    expect(screen.getByText('Showing 1–20 of 42 documents')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /retry|reload/i }));
+    expect(mocks.retry).toHaveBeenCalledOnce();
+  });
+
+  it('opens a document with the keyboard', async () => {
+    open();
+    const user = userEvent.setup();
+    screen.getByRole('link', { name: 'Law 01' }).focus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('heading', { name: 'Law 01' })).toBeTruthy();
+  });
+
+  it('shows 20 rows and preserves page/filter state through reading and back navigation', () => {
+    open('?page=2&status=Còn+hiệu+lực');
+    expect(screen.getByText('Showing 21–40 of 42 documents')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Law 01' })).toBeNull();
+    fireEvent.click(screen.getByRole('link', { name: 'Law 21' }));
+    expect(screen.getByRole('heading', { name: 'Law 21' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Back to all laws' }));
+    expect(screen.getByText('Showing 21–40 of 42 documents')).toBeTruthy();
+    expect(screen.getByTestId('location').textContent).toContain('page=2');
+    expect(screen.getByTestId('location').textContent).toContain('status=');
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(screen.getByText('Showing 41–42 of 42 documents')).toBeTruthy();
+  });
+
+  it('searches, resets page on change, reports no matches, and clears the URL filters', () => {
+    open('?page=2');
+    const input = screen.getByRole('textbox', { name: 'Search by title or document number' });
+    fireEvent.change(input, { target: { value: '1/2025' } });
+    expect(screen.getByTestId('location').textContent).not.toContain('page=2');
+    expect(screen.getByRole('link', { name: 'Law 01' })).toBeTruthy();
+    fireEvent.change(input, { target: { value: 'no such law' } });
+    expect(screen.getByText('No documents match these filters.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+    expect(screen.getByText('Showing 1–20 of 42 documents')).toBeTruthy();
+    expect(screen.getByTestId('location').textContent).toBe('/resource/laws');
+  });
+
+  it('filters the table using the actual document-type selector', async () => {
+    open();
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('combobox', { name: 'Document type' }));
+    await user.click(await screen.findByRole('option', { name: 'Nghị định' }));
+    expect(screen.getByText('Showing 1–20 of 21 documents')).toBeTruthy();
+    expect(screen.queryByRole('link', { name: 'Law 01' })).toBeNull();
+    expect(screen.getByTestId('location').textContent).toContain('type=');
+  });
+
+  it('shows a retryable initial error rather than claiming the corpus is empty', () => {
+    mocks.documents = undefined;
+    mocks.error = new Error('Temporary read failure');
+    open();
+    expect(screen.queryByText('No shared legal documents yet.')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /retry|reload/i }));
+    expect(mocks.retry).toHaveBeenCalledOnce();
+  });
+});

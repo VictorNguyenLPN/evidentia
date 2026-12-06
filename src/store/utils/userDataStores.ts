@@ -16,6 +16,7 @@ import { useFileStore } from '@/store/file';
 import { useHomeStore } from '@/store/home';
 import { useImageStore } from '@/store/image';
 import { integrationActions } from '@/store/integration';
+import { legalDocumentActions } from '@/store/legalDocument/action';
 import { useKnowledgeBaseStore } from '@/store/library';
 import { mcpAppActions } from '@/store/mcpApp/action';
 import { useMentionStore } from '@/store/mention';
@@ -62,6 +63,7 @@ const resetableStores: ResetableStoreApi[] = [
 ];
 
 const resetableActions: ResetableStore[] = [
+  legalDocumentActions,
   channelActions,
   mcpAppActions,
   agentDocumentActions,

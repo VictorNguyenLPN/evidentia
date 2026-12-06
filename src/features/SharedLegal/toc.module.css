@@ -1,0 +1,3 @@
+.anchor :global(.lobe-anchor__list) {
+  border-inline-start: none;
+}

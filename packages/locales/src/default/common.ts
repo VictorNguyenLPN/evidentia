@@ -1,4 +1,5 @@
 export default {
+  'navigation.sharedLegal': 'Shared legal library',
   'about': 'About',
   'advanceSettings': 'Advanced Settings',
   'agentViewAll.groupBy.folder': 'Category',

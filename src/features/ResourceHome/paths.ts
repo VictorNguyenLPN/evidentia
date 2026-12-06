@@ -18,6 +18,7 @@ export const SANDBOX_STORAGE_PATH = '/resource/sandbox-storage';
  */
 export const SANDBOX_STORAGE_CLEANUP_PATH = `${SANDBOX_STORAGE_PATH}?view=cleanup`;
 export const LIBRARY_INDEX_PATH = '/resource/library';
+export const SHARED_LEGAL_PATH = '/resource/laws';
 export const WORKS_PATH = '/resource/works';
 
 /** Path segment → drive category: /resource/drive/documents, /resource/drive/images, … */
@@ -124,7 +125,7 @@ export const resolveResourceRoute = (
   return { kind: 'redirect', to: RESOURCE_HOME_PATH };
 };
 
-export type DocsSection = 'drive' | 'home' | 'library' | 'sandboxStorage' | 'works';
+export type DocsSection = 'drive' | 'home' | 'library' | 'laws' | 'sandboxStorage' | 'works';
 
 /**
  * Which top-level Docs section a pathname belongs to. Business routes under
@@ -141,6 +142,7 @@ export const resolveDocsSection = (
   if (section === 'drive') return 'drive';
   if (section === 'sandbox-storage') return 'sandboxStorage';
   if (section === 'library') return 'library';
+  if (section === 'laws') return 'laws';
   if (section === 'works') return 'works';
   if (worksPaths.includes(`${RESOURCE_HOME_PATH}/${section}`)) return 'works';
   return null;

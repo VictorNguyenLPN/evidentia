@@ -117,6 +117,7 @@ export * from './connectorToolIdentifier';
 export * from './heteroPermissionMode';
 export * from './heteroPlanMode';
 export * from './inboundWebhook';
+export type * from './legalDocument';
 export * from './oauthApp';
 export * from './openai/chat';
 export * from './openai/plugin';

@@ -5,6 +5,7 @@ const storeResets = vi.hoisted(() => [] as Array<() => void>);
 const expertiseReset = vi.hoisted(() => vi.fn());
 const mcpAppReset = vi.hoisted(() => vi.fn());
 const pageReset = vi.hoisted(() => vi.fn());
+const legalReset = vi.hoisted(() => vi.fn());
 const resourcePermissionReset = vi.hoisted(() => vi.fn());
 const sandboxReset = vi.hoisted(() => vi.fn());
 const statsReset = vi.hoisted(() => vi.fn());
@@ -33,6 +34,7 @@ vi.mock('@/store/file', () => ({ useFileStore: fakeStore() }));
 vi.mock('@/store/home', () => ({ useHomeStore: fakeStore() }));
 vi.mock('@/store/image', () => ({ useImageStore: fakeStore() }));
 vi.mock('@/store/library', () => ({ useKnowledgeBaseStore: fakeStore() }));
+vi.mock('@/store/legalDocument/action', () => ({ legalDocumentActions: { reset: legalReset } }));
 vi.mock('@/store/mcpApp/action', () => ({ mcpAppActions: { reset: mcpAppReset } }));
 vi.mock('@/store/mention', () => ({ useMentionStore: fakeStore() }));
 vi.mock('@/store/notebook', () => ({ useNotebookStore: fakeStore() }));
@@ -57,6 +59,7 @@ describe('stores.reset', () => {
     expertiseReset.mockClear();
     mcpAppReset.mockClear();
     pageReset.mockClear();
+    legalReset.mockClear();
     resourcePermissionReset.mockClear();
     sandboxReset.mockClear();
     statsReset.mockClear();
@@ -75,6 +78,7 @@ describe('stores.reset', () => {
     // MCP App views, panels and pending model context belong to the old user
     expect(mcpAppReset).toHaveBeenCalledTimes(1);
     expect(pageReset).toHaveBeenCalledTimes(1);
+    expect(legalReset).toHaveBeenCalledTimes(1);
     // The rule sheet and agent portraits must not leak into the next identity.
     expect(expertiseReset).toHaveBeenCalledTimes(1);
     // Confirmed manage grants and the memory-only collaborator roster must not
