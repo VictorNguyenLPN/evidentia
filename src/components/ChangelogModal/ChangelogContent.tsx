@@ -35,7 +35,7 @@ const PostItem = ({ id, versionRange, locale, showDivider = true }: PostItemProp
       <Typography headerMultiple={0.2}>
         {CHANGELOG_URL ? (
           <a
-            href={urlJoin(CHANGELOG_URL, id)}
+            href={urlJoin(CHANGELOG_URL, 'tag', encodeURIComponent(id))}
             rel="noopener noreferrer"
             style={{ color: 'inherit' }}
             target="_blank"

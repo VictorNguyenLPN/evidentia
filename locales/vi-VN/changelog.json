@@ -5,6 +5,7 @@
   "addedWhileAway": "Chúng tôi đã giới thiệu các tính năng mới trong thời gian bạn vắng mặt.",
   "allChangelog": "Xem tất cả thay đổi",
   "description": "Cập nhật những tính năng và cải tiến mới của {{appName}}",
+  "empty": "Chưa có bản phát hành nào.",
   "pagination.next": "Trang tiếp theo",
   "pagination.older": "Xem các thay đổi trước đây",
   "readDetails": "Xem chi tiết",
