@@ -28,6 +28,7 @@ import { sx } from '@/styles/sx';
 import { setCookie } from '@/utils/client/cookie';
 import { resolveLang } from '@/utils/client/switchLang';
 
+import { AppearanceMotion } from './AppearanceMotion';
 import { resolveFontFamilyOverride } from './fontFamilyOverride';
 
 const styles = stylex.create({
@@ -143,22 +144,24 @@ const AppTheme = memo<AppThemeProps>(
     }, [interfaceDensity]);
 
     return (
-      <ConfigProvider
-        locale={uiLocale}
-        motion={m}
-        resources={uiResources}
-        config={{
-          aAs: Link,
-          imgAs: Image,
-          imgUnoptimized: true,
-          proxy: globalCDN ? 'unpkg' : undefined,
-        }}
-      >
-        <div {...sx(styles.app)}>
-          {!!customFontURL && <FontLoader url={customFontURL} />}
-          {children}
-        </div>
-      </ConfigProvider>
+      <AppearanceMotion>
+        <ConfigProvider
+          locale={uiLocale}
+          motion={m}
+          resources={uiResources}
+          config={{
+            aAs: Link,
+            imgAs: Image,
+            imgUnoptimized: true,
+            proxy: globalCDN ? 'unpkg' : undefined,
+          }}
+        >
+          <div {...sx(styles.app)}>
+            {!!customFontURL && <FontLoader url={customFontURL} />}
+            {children}
+          </div>
+        </ConfigProvider>
+      </AppearanceMotion>
     );
   },
 );

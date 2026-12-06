@@ -283,3 +283,19 @@ html.desktop[data-window-fullscreen] body {
     font-size: var(--lobe-density-page-title-font-size);
   }
 }
+
+/* Appearance preferences also cover CSS-driven controls and portal content. */
+html[data-animation='elegant'] {
+  --lobe-motion-duration-fast: 0.15s;
+  --lobe-motion-duration-mid: 0.3s;
+  --lobe-motion-duration-slow: 0.45s;
+}
+
+html[data-animation='disabled'] *,
+html[data-animation='disabled'] *::before,
+html[data-animation='disabled'] *::after {
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}

@@ -1,4 +1,4 @@
-import { Anchor, Button, Descriptions } from '@lobehub/ui';
+import { Anchor, Button } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
@@ -33,7 +33,12 @@ const styles = stylex.create({
   },
   singleColumn: { gridTemplateColumns: 'minmax(0, 1fr)' },
   back: { gridColumnEnd: '-1', gridColumnStart: '1' },
-  article: { minWidth: 0, color: cssVar.colorText },
+  article: {
+    minWidth: 0,
+    color: cssVar.colorText,
+    backgroundColor: cssVar.colorBgContainer,
+    padding: { default: 32, [media.md]: densityTokens['--lobe-density-card-padding'] },
+  },
   title: {
     fontSize: 24,
     fontWeight: 600,
@@ -42,7 +47,48 @@ const styles = stylex.create({
     marginBlockEnd: 24,
     textAlign: 'center',
   },
-  metadata: { marginBlockEnd: 28 },
+  metadata: {
+    padding: densityTokens['--lobe-density-card-padding'],
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: cssVar.colorBorderSecondary,
+    borderRadius: cssVar.borderRadiusLG,
+    display: 'grid',
+    gridTemplateColumns: {
+      'default': 'repeat(2, minmax(0, 1fr))',
+      '@container (max-width: 640px)': 'minmax(0, 1fr)',
+    },
+    columnGap: 24,
+    margin: 0,
+    marginBlockEnd: 28,
+  },
+  metadataItem: {
+    minWidth: 0,
+    paddingBlock: 12,
+    borderBlockEndWidth: 1,
+    borderBlockEndStyle: 'solid',
+    borderBlockEndColor: cssVar.colorBorderSecondary,
+  },
+  metadataIdentity: {
+    gridColumnEnd: '-1',
+    gridColumnStart: '1',
+    paddingBlockStart: 0,
+    paddingBlockEnd: 16,
+  },
+  metadataLabel: {
+    color: cssVar.colorTextSecondary,
+    fontSize: 12,
+    lineHeight: 1.5,
+    marginBlockEnd: 4,
+  },
+  metadataValue: {
+    margin: 0,
+    fontSize: densityTokens['--lobe-density-font-size'],
+    fontWeight: 500,
+    lineHeight: 1.6,
+    overflowWrap: 'anywhere',
+  },
+  metadataNumber: { fontSize: 20, fontWeight: 600 },
   toc: {
     position: { 'default': 'sticky', '@container (max-width: 960px)': 'static' },
     top: 24,
@@ -56,11 +102,11 @@ const styles = stylex.create({
     paddingInlineStart: { 'default': 16, '@container (max-width: 960px)': 0 },
   },
   tocTitle: {
-    fontSize: 14,
+    fontSize: densityTokens['--lobe-density-font-size'],
     fontWeight: 600,
     marginBlockStart: 0,
     marginBlockEnd: 12,
-    color: cssVar.colorText,
+    color: cssVar.colorPrimaryText,
   },
 });
 
@@ -83,41 +129,53 @@ export const DocumentReader = ({
         </div>
         <article {...stylex.props(styles.article)}>
           <h1 {...stylex.props(styles.title)}>{document.title}</h1>
-          <div {...stylex.props(styles.metadata)}>
-            <Descriptions
-              colon={false}
-              column={2}
-              variant={'a2ui'}
-              items={[
-                { key: 'identity', label: t('sharedLegal.identity'), children: document.identity },
-                {
-                  key: 'status',
-                  label: t('sharedLegal.status'),
-                  children: document.effectStatus ?? '—',
-                },
-                {
-                  key: 'issueDate',
-                  label: t('sharedLegal.issueDate'),
-                  children: document.issueDate ?? '—',
-                },
-                {
-                  key: 'effectDate',
-                  label: t('sharedLegal.effectDate'),
-                  children: document.effectDate ?? '—',
-                },
-                {
-                  key: 'source',
-                  label: t('sharedLegal.sourceLabel'),
-                  span: 2,
-                  children: (
-                    <a href={document.sourceUrl} rel={'noreferrer'} target={'_blank'}>
-                      {t('sharedLegal.source')}
-                    </a>
-                  ),
-                },
-              ]}
-            />
-          </div>
+          <dl {...stylex.props(styles.metadata)}>
+            {[
+              { key: 'identity', label: t('sharedLegal.identity'), children: document.identity },
+              {
+                key: 'issueDate',
+                label: t('sharedLegal.issueDate'),
+                children: document.issueDate ?? '—',
+              },
+              {
+                key: 'effectDate',
+                label: t('sharedLegal.effectDate'),
+                children: document.effectDate ?? '—',
+              },
+              {
+                key: 'status',
+                label: t('sharedLegal.status'),
+                children: document.effectStatus ?? '—',
+              },
+              {
+                key: 'source',
+                label: t('sharedLegal.sourceLabel'),
+                children: (
+                  <a href={document.sourceUrl} rel={'noreferrer'} target={'_blank'}>
+                    {t('sharedLegal.source')}
+                  </a>
+                ),
+              },
+            ].map(({ key, label, children }) => (
+              <div
+                key={key}
+                {...stylex.props(
+                  styles.metadataItem,
+                  key === 'identity' && styles.metadataIdentity,
+                )}
+              >
+                <dt {...stylex.props(styles.metadataLabel)}>{label}</dt>
+                <dd
+                  {...stylex.props(
+                    styles.metadataValue,
+                    key === 'identity' && styles.metadataNumber,
+                  )}
+                >
+                  {children}
+                </dd>
+              </div>
+            ))}
+          </dl>
           <LegalText body={document.body} />
         </article>
         {items.length > 0 && (

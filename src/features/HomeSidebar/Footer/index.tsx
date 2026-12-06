@@ -7,10 +7,10 @@ import { DiscordIcon, GithubIcon } from '@lobehub/ui/icons';
 import {
   Book,
   CircleHelp,
-  Download,
   Feather,
   FileClockIcon,
   FlaskConical,
+  Info,
   Send,
   Settings2,
   SettingsIcon,
@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { useHelpMenuBugReportItem } from '@/business/client/hooks/useHelpMenuBugReportItem';
 import { openChangelogModal } from '@/components/ChangelogModal';
 import { openFeedbackModal } from '@/components/FeedbackModal';
+import { openUserGuideModal } from '@/components/UserGuideModal';
 import { DOCUMENTS_REFER_URL, GITHUB } from '@/const/url';
 import { Billboard } from '@/features/Billboard';
 import { useBillboardMenuItems } from '@/features/Billboard/MenuItems';
@@ -138,6 +139,12 @@ const Footer = memo(() => {
       : [];
     // Getting help: read the docs, report what broke, or reach a person.
     const helpGroup: FooterMenuItems = [
+      {
+        icon: <Icon icon={Book} />,
+        key: 'user-guide',
+        label: t('userGuide.title'),
+        onClick: openUserGuideModal,
+      },
       ...(DOCUMENTS_REFER_URL
         ? [
             {
@@ -166,19 +173,11 @@ const Footer = memo(() => {
         label: t('changelog'),
         onClick: handleOpenChangelogModal,
       },
-      ...(footer.layout === 'compact'
-        ? [
-            {
-              icon: <Icon icon={Download} />,
-              key: 'get-app',
-              label: (
-                <WorkspaceLink escape to="/apps">
-                  {t('getApp')}
-                </WorkspaceLink>
-              ),
-            },
-          ]
-        : []),
+      {
+        icon: <Icon icon={Info} />,
+        key: 'about',
+        label: <WorkspaceLink to="/settings/about">{t('about')}</WorkspaceLink>,
+      },
       ...(footer.showEvalEntry && footer.layout === 'compact'
         ? [
             {

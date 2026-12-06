@@ -765,4 +765,18 @@ export default {
   'navigation.topics': 'Topics',
   'navigation.video': 'Video',
   'notification.finishChatGeneration': 'AI message generation completed',
+  'userGuide.title': 'User guide',
+  'userGuide.intro': 'A quick guide to finding legal documents and working with Evidentia.',
+  'userGuide.ask.title': 'Start with a question',
+  'userGuide.ask.description':
+    'Start a new topic and describe your question, relevant facts and what you need explained. You can add your own files for context. Check any citations against the original document before relying on an answer.',
+  'userGuide.laws.title': 'Explore the shared law library',
+  'userGuide.laws.description':
+    'Open Library → Shared laws to search by document title or number. Filter by document type or status, then open a document to read its details and original source. Use the table of contents to jump to a section.',
+  'userGuide.projects.title': 'Keep related work together',
+  'userGuide.projects.description':
+    'Create a project from the sidebar to group conversations about the same matter. Give it a clear name and add project instructions to provide shared context.',
+  'userGuide.appearance.title': 'Make the workspace comfortable',
+  'userGuide.appearance.description':
+    'Open Settings → Appearance to choose a light or dark theme, accent color, interface density and language. Your preferences are saved automatically.',
 };

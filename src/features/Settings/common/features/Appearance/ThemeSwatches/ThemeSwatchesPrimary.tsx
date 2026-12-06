@@ -32,6 +32,7 @@ const ThemeSwatchesPrimary = memo<IProps>(({ onChange, value }) => {
       enableColorPicker
       texts={{ custom: t('custom') }}
       value={toSwatchColor(value)}
+      wrap={'wrap'}
       colors={[
         {
           color: 'rgba(0, 0, 0, 0)',

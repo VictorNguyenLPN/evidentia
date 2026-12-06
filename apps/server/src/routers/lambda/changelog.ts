@@ -13,18 +13,18 @@ const changelogProcedure = publicProcedure.use(async ({ next }) => {
 });
 
 export const changelogRouter = router({
-  getIndex: changelogProcedure.query(async ({ ctx }) => {
+  getReleases: changelogProcedure.query(async ({ ctx }) => {
     try {
       return await ctx.changelogService.getChangelogIndex();
     } catch {
       throw new TRPCError({
         code: 'INTERNAL_SERVER_ERROR',
-        message: 'Failed to fetch changelog index',
+        message: 'Failed to fetch Evidentia releases',
       });
     }
   }),
 
-  getPostById: changelogProcedure
+  getReleaseByTag: changelogProcedure
     .input(
       z.object({
         id: z.string(),
@@ -37,7 +37,7 @@ export const changelogRouter = router({
       } catch {
         throw new TRPCError({
           code: 'INTERNAL_SERVER_ERROR',
-          message: 'Failed to fetch changelog post',
+          message: 'Failed to fetch Evidentia release',
         });
       }
     }),

@@ -1,43 +1,78 @@
+<p align="center">
+  <img src="public/logo.svg" alt="Evidentia logo" width="96" height="96" />
+</p>
+
 # Evidentia
 
-A Vietnamese legal AI CS capstone project. The first demo focuses on legal Q\&A,
-document lookup, inspectable citations, and an administrator-managed legal corpus.
-See the [product scope](docs/development/evidentia-product-scope.md) for planned
-features and completion criteria; not every item is implemented yet.
+A Vietnamese legal AI Agentic System
+
+> A CS capstone project - Developed from LobeHub
+
+[![GitHub stars](https://img.shields.io/github/stars/VictorNguyenLPN/evidentia?style=flat&logo=github)](https://github.com/VictorNguyenLPN/evidentia/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/VictorNguyenLPN/evidentia?style=flat&logo=github)](https://github.com/VictorNguyenLPN/evidentia/issues)
+[![Last commit](https://img.shields.io/github/last-commit/VictorNguyenLPN/evidentia?style=flat&logo=github)](https://github.com/VictorNguyenLPN/evidentia/commits/main)
 
 ## Local development
 
-Use the versions in `package.json` and `.github/actions/setup-env/action.yml`.
-Install dependencies with `pnpm install`. Reuse existing environment files;
-for a new checkout, copy `.env.example.development` to `.env.development.local`
-and `docker-compose/dev/.env.example` to `docker-compose/dev/.env`. Replace example
-credentials and configure the intended model provider. Do not commit secrets.
+1. Use the versions in `package.json` and `.github/actions/setup-env/action.yml`.
 
-```sh
-bun run dev:docker
-pnpm db:migrate
-bun run dev:evidentia
-```
+2. Install dependencies:
 
-Use the local URLs printed by the runner. PostgreSQL, Redis, RustFS and SearXNG
-are started by `dev:docker`; start only the services needed for your task.
-PostgreSQL files live outside the checkout by default. Never reset an existing
-database merely to update the app.
+   ```sh
+   pnpm install
+   ```
+
+3. Reuse existing environment files. For a new checkout, copy:
+   - `.env.example.development` → `.env.development.local`
+   - `docker-compose/dev/.env.example` → `docker-compose/dev/.env`
+
+4. Replace example credentials and configure the intended model provider. Do not commit secrets.
+
+5. Start services, migrate the database, and run the app:
+
+   ```sh
+   bun run dev:docker
+   pnpm db:migrate
+   bun run dev:evidentia
+   ```
+
+6. Open the local URLs printed by the runner.
+
+- `dev:docker` starts PostgreSQL, Redis, RustFS, and SearXNG. Start only what your task needs.
+- PostgreSQL files live outside the checkout by default. Never reset an existing database merely to update the app.
 
 ## Checks and builds
 
-```sh
-bun run check path/to/changed-file.ts
-bun run build:evidentia
-```
+- Run lint and related tests for changed files:
 
-`check` runs lint and related tests. Add `--type` for a repository type check.
-Avoid the full `bun run test` suite for a focused change.
+  ```sh
+  bun run check path/to/changed-file.ts
+  ```
 
-For local Docker packaging, run `bun run self-hosting:docker`. The image is built
-from this checkout as `evidentia:local`. Configure `APP_URL` to the deployed origin
-before building and running (Docker: `docker build --build-arg APP_URL=https://your-host -t evidentia:local .`). Existing database, Redis and storage configuration
-must continue pointing at the same data. A build does not deploy or migrate data.
+- Add `--type` for a repository type check.
+
+- Avoid the full `bun run test` suite for a focused change.
+
+- Build the app:
+
+  ```sh
+  bun run build:evidentia
+  ```
+
+### Local Docker packaging
+
+1. Set `APP_URL` to the deployed origin before building and running.
+
+2. Build from this checkout with `bun run self-hosting:docker`, or pass the origin explicitly:
+
+   ```sh
+   docker build --build-arg APP_URL=https://your-host -t evidentia:local .
+   ```
+
+3. Keep database, Redis, and storage configuration pointing at the same data.
+
+- The local image is named `evidentia:local`.
+- A build does not deploy or migrate data.
 
 ## References
 

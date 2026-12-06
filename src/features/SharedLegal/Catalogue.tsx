@@ -20,7 +20,7 @@ import { Link, useSearchParams } from 'react-router';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AsyncError } from '@/components/AsyncError';
-import { LiteTable, type LiteTableColumn } from '@/components/LiteTable';
+import type { LiteTableColumn } from '@/components/LiteTable';
 import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
@@ -44,22 +44,16 @@ import {
   readCatalogueQuery,
   resetCatalogueQuery,
 } from './catalogue';
+import { DocumentList } from './DocumentList';
 
 const styles = stylex.create({
   root: {
     boxSizing: 'border-box',
     color: cssVar.colorText,
     width: '100%',
-    paddingBlockStart: 24,
+    paddingBlockStart: densityTokens['--lobe-density-page-padding-block-start'],
     paddingBlockEnd: 64,
     paddingInline: { default: 32, [media.md]: densityTokens['--lobe-density-section-gap'] },
-  },
-  note: {
-    color: cssVar.colorTextSecondary,
-    fontSize: densityTokens['--lobe-density-font-size'],
-    lineHeight: 1.6,
-    marginBlockStart: 0,
-    marginBlockEnd: densityTokens['--lobe-density-section-gap'],
   },
   toolbar: {
     display: 'flex',
@@ -81,14 +75,29 @@ const styles = stylex.create({
     padding: densityTokens['--lobe-density-card-padding'],
     borderWidth: 1,
     borderStyle: 'solid',
-    borderColor: { 'default': cssVar.colorBorderSecondary, ':hover': cssVar.colorBorder },
+    borderColor: {
+      'default': cssVar.colorBorderSecondary,
+      ':hover': cssVar.colorPrimaryBorderHover,
+    },
     borderRadius: cssVar.borderRadiusLG,
     color: cssVar.colorText,
-    backgroundColor: { 'default': cssVar.colorBgContainer, ':hover': cssVar.colorFillQuaternary },
+    backgroundColor: { 'default': cssVar.colorBgContainer, ':hover': cssVar.colorPrimaryBg },
     outlineWidth: { 'default': null, ':focus-visible': 2 },
     outlineStyle: { 'default': null, ':focus-visible': 'solid' },
     outlineColor: { 'default': null, ':focus-visible': cssVar.colorPrimary },
     outlineOffset: { 'default': null, ':focus-visible': 2 },
+  },
+  documentType: {
+    display: 'inline-flex',
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+    gap: 6,
+    paddingBlock: 4,
+    // paddingInline: 8,
+    borderRadius: cssVar.borderRadiusSM,
+    backgroundColor: cssVar.colorPrimaryBg,
+    color: cssVar.colorPrimaryText,
+    fontSize: densityTokens['--lobe-density-font-size'],
   },
   cardTitle: { margin: 0, fontSize: densityTokens['--lobe-density-font-size'], WebkitLineClamp: 3 },
   cardMeta: {
@@ -98,7 +107,7 @@ const styles = stylex.create({
     rowGap: 8,
     margin: 0,
     marginBlockStart: 'auto',
-    fontSize: 13,
+    fontSize: densityTokens['--lobe-density-font-size'],
   },
   label: { color: cssVar.colorTextSecondary },
   value: { margin: 0, textAlign: 'end', overflowWrap: 'anywhere' },
@@ -114,10 +123,14 @@ const styles = stylex.create({
     flexDirection: 'column',
     gap: 6,
     minWidth: 0,
-    fontSize: 13,
+    fontSize: densityTokens['--lobe-density-font-size'],
     color: cssVar.colorTextSecondary,
   },
-  result: { color: cssVar.colorTextSecondary, fontSize: 13, marginBlock: 16 },
+  result: {
+    color: cssVar.colorTextSecondary,
+    fontSize: densityTokens['--lobe-density-font-size'],
+    marginBlock: 16,
+  },
   title: {
     color: cssVar.colorText,
     fontWeight: 500,
@@ -211,7 +224,6 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
   ];
   return (
     <div {...stylex.props(styles.root)}>
-      <p {...stylex.props(styles.note)}>{t('sharedLegal.description')}</p>
       <Flexbox gap={16}>
         <div {...stylex.props(styles.toolbar)}>
           <SearchBar
@@ -224,26 +236,6 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
             onChange={(event) => update({ q: event.target.value })}
           />
           <Flexbox horizontal align={'center'} gap={8} wrap={'wrap'}>
-            <Segmented
-              value={query.view}
-              options={[
-                {
-                  value: 'list',
-                  label: t('sharedLegal.view.list'),
-                  icon: <Icon icon={ListIcon} size={16} />,
-                },
-                {
-                  value: 'grid',
-                  label: t('sharedLegal.view.grid'),
-                  icon: <Icon icon={Grid3x3Icon} size={16} />,
-                },
-              ]}
-              onChange={(value) => {
-                const view = value === 'grid' ? 'grid' : 'list';
-                setSavedDisplay({ ...display, view });
-                update({ view });
-              }}
-            />
             {query.view === 'grid' && (
               <DropdownMenu
                 placement={'bottomRight'}
@@ -273,6 +265,26 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
                 </Button>
               </DropdownMenu>
             )}
+            <Segmented
+              value={query.view}
+              options={[
+                {
+                  value: 'grid',
+                  label: t('sharedLegal.view.grid'),
+                  icon: <Icon icon={Grid3x3Icon} size={16} />,
+                },
+                {
+                  value: 'list',
+                  label: t('sharedLegal.view.list'),
+                  icon: <Icon icon={ListIcon} size={16} />,
+                },
+              ]}
+              onChange={(value) => {
+                const view = value === 'grid' ? 'grid' : 'list';
+                setSavedDisplay({ ...display, view });
+                update({ view });
+              }}
+            />
           </Flexbox>
         </div>
         <div {...stylex.props(styles.filters)}>
@@ -342,13 +354,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
               ))}
             </div>
           ) : (
-            <LiteTable
-              loading
-              columns={columns}
-              listBreakpoint={800}
-              rowKey={(doc) => doc.id}
-              tableLayout={'fixed'}
-            />
+            <DocumentList loading columns={columns} empty={empty} />
           )
         }
         onRetry={sync.revalidate}
@@ -369,6 +375,9 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
                   {...stylex.props(styles.card)}
                   aria-label={doc.title}
                 >
+                  {doc.documentType && (
+                    <span {...stylex.props(styles.documentType)}>{doc.documentType}</span>
+                  )}
                   <h2 {...stylex.props(styles.title, styles.cardTitle)} title={doc.title}>
                     {doc.title}
                   </h2>
@@ -387,14 +396,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
             empty
           )
         ) : (
-          <LiteTable
-            columns={columns}
-            dataSource={pageRows}
-            emptyText={empty}
-            listBreakpoint={800}
-            rowKey={(doc) => doc.id}
-            tableLayout={'fixed'}
-          />
+          <DocumentList columns={columns} documents={pageRows} empty={empty} />
         )}
         <Pagination
           {...stylex.props(styles.pager)}

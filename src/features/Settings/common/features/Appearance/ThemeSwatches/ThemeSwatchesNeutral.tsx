@@ -19,6 +19,7 @@ const ThemeSwatchesNeutral = memo<IProps>(({ value, onChange }) => {
   return (
     <ColorSwatches
       value={value ? neutralColors[value] : undefined}
+      wrap={'wrap'}
       colors={[
         {
           color: 'rgba(0, 0, 0, 0)',
