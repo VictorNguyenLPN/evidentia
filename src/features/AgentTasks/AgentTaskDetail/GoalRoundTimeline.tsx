@@ -1,8 +1,10 @@
 'use client';
 
 import { createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/ui';
-import { memo, useState } from 'react';
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { useNow } from '@/hooks/useNow';
 
 import { GoalRoundPopover } from './GoalRoundPopover';
 
@@ -123,7 +125,11 @@ export const goalRoundWidth = (durationMs: number, baseMs: number): number => {
 
 const GoalRoundTimeline = memo<{ rounds?: GoalRound[] }>(({ rounds = [] }) => {
   const { t } = useTranslation('chat');
-  const [now] = useState(() => Date.now());
+  const now = useNow(
+    shouldShowGoalRoundTimeline(rounds.length) && !isSettledRound(rounds.at(-1)?.run.status)
+      ? 1000
+      : undefined,
+  );
   if (!shouldShowGoalRoundTimeline(rounds.length)) return null;
 
   const start = new Date(rounds[0].run.createdAt).getTime();

@@ -21,7 +21,10 @@ const UnsavedChangesGuard = memo<UnsavedChangesGuardProps>(
 
     const blockerRef = useRef(blocker);
     const isSavingRef = useRef(false);
-    blockerRef.current = blocker;
+
+    useEffect(() => {
+      blockerRef.current = blocker;
+    }, [blocker]);
 
     useEffect(() => {
       if (blocker.state !== 'blocked') return;

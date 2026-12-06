@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { densityVars } from '@/styles/densityVars';
@@ -95,8 +95,12 @@ const useSettledShape = (count: number): 'solo' | 'panel' => {
 };
 
 const useAutoDismiss = (tasks: DockTask[]) => {
-  const tasksRef = useRef(tasks);
-  tasksRef.current = tasks;
+  const dismissExpired = useEffectEvent((targetIds: string[]) => {
+    for (const id of targetIds) {
+      const task = tasks.find((candidate) => candidate.id === id);
+      if (task && shouldAutoDismiss(task)) task.dismiss?.();
+    }
+  });
 
   const dismissable = tasks.filter((task) => shouldAutoDismiss(task) && !!task.dismiss);
   const ids = dismissable.map((task) => task.id).join('|');
@@ -105,12 +109,7 @@ const useAutoDismiss = (tasks: DockTask[]) => {
     if (!ids) return;
 
     const targetIds = ids.split('|');
-    const timer = setTimeout(() => {
-      for (const id of targetIds) {
-        const task = tasksRef.current.find((candidate) => candidate.id === id);
-        if (task && shouldAutoDismiss(task)) task.dismiss?.();
-      }
-    }, AUTO_DISMISS_DELAY);
+    const timer = setTimeout(() => dismissExpired(targetIds), AUTO_DISMISS_DELAY);
 
     return () => clearTimeout(timer);
   }, [ids]);

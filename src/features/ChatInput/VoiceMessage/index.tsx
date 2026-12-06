@@ -4,7 +4,7 @@ import { type VoiceMessageRecording } from '@lobechat/types';
 import { Icon, Tooltip } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { ArrowUp, type LucideProps, RotateCcw, X } from 'lucide-react';
-import { memo, useCallback, useEffect, useRef } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useUserStore } from '@/store/user';
@@ -231,7 +231,9 @@ const VoiceMessage = memo(() => {
   const canUseVoiceMessage = canRecordVoiceMessage && !isGenerating;
   const recorder = useVoiceMessageRecorder();
   const canUseVoiceMessageRef = useRef(canUseVoiceMessage);
-  canUseVoiceMessageRef.current = canUseVoiceMessage;
+  useLayoutEffect(() => {
+    canUseVoiceMessageRef.current = canUseVoiceMessage;
+  }, [canUseVoiceMessage]);
   const sendCommittedRef = useRef(false);
 
   const hasRecorderActivity = recorder.status !== 'idle';
@@ -274,7 +276,7 @@ const VoiceMessage = memo(() => {
 
   const commitRecording = useCallback(
     async (captured?: VoiceMessageRecording) => {
-      if (!canUseVoiceMessageRef.current || sendCommittedRef.current) return;
+      if (!canUseVoiceMessage || sendCommittedRef.current) return;
       sendCommittedRef.current = true;
 
       try {
@@ -296,7 +298,7 @@ const VoiceMessage = memo(() => {
         sendCommittedRef.current = false;
       }
     },
-    [onVoiceMessageSend, recorder, setActiveAudioInputMode],
+    [canUseVoiceMessage, onVoiceMessageSend, recorder, setActiveAudioInputMode],
   );
 
   const handleStart = useCallback(() => {
@@ -306,11 +308,11 @@ const VoiceMessage = memo(() => {
   }, [canStart, recorder, setActiveAudioInputMode, storeApi]);
 
   const handleRetryPermission = useCallback(() => {
-    if (!canUseVoiceMessageRef.current) return;
+    if (!canUseVoiceMessage) return;
 
     recorder.reset();
     void recorder.start();
-  }, [recorder]);
+  }, [canUseVoiceMessage, recorder]);
 
   if (!isActive) {
     if (idleState.hidden) return null;

@@ -9,7 +9,7 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import type { ReactNode } from 'react';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { usePermission } from '@/hooks/usePermission';
@@ -109,8 +109,9 @@ const TaskPriorityTag = memo<TaskPriorityTagProps>(
       [canEditTask, currentLevel, onChange, refreshTaskList, taskIdentifier, updateTask],
     );
 
-    const handlePriorityChangeRef = useRef(handlePriorityChange);
-    handlePriorityChangeRef.current = handlePriorityChange;
+    const selectPriority = useEffectEvent((nextPriority: number) => {
+      void handlePriorityChange(nextPriority);
+    });
 
     useEffect(() => {
       if (!open) return;
@@ -121,7 +122,7 @@ const TaskPriorityTag = memo<TaskPriorityTagProps>(
         if (idx < 0 || idx >= PRIORITY_LEVELS.length) return;
         event.preventDefault();
         event.stopPropagation();
-        void handlePriorityChangeRef.current(PRIORITY_LEVELS[idx]);
+        selectPriority(PRIORITY_LEVELS[idx]);
         setOpen(false);
       };
       document.addEventListener('keydown', onKeyDown, true);

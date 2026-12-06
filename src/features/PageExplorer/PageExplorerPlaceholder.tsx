@@ -89,7 +89,7 @@ const PageExplorerPlaceholder = memo<PageExplorerPlaceholderProps>(
     // File operations from FileStore (for uploads and notion import)
     const [createDocument] = useFileStore((s) => [s.createDocument]);
 
-    const notionImport = useNotionImport({
+    const { handleNotionImport, handleOpenNotionGuide, notionInputRef } = useNotionImport({
       createDocument,
       currentFolderId: null,
       libraryId: knowledgeBaseId ?? null,
@@ -103,7 +103,7 @@ const PageExplorerPlaceholder = memo<PageExplorerPlaceholderProps>(
     ) => {
       if (!canCreate) return;
 
-      await notionImport.handleNotionImport(event);
+      await handleNotionImport(event);
     };
 
     const handleCreateDocument = async (content: string, title: string) => {
@@ -304,7 +304,7 @@ const PageExplorerPlaceholder = memo<PageExplorerPlaceholderProps>(
               onClick={() => {
                 if (!canCreate) return;
 
-                notionImport.handleOpenNotionGuide();
+                handleOpenNotionGuide();
               }}
             >
               <span className={styles.actionTitle}>{t('pageEditor.empty.importNotion')}</span>
@@ -321,7 +321,7 @@ const PageExplorerPlaceholder = memo<PageExplorerPlaceholderProps>(
         </Center>
         <input
           accept=".zip"
-          ref={notionImport.notionInputRef}
+          ref={notionInputRef}
           style={{ display: 'none' }}
           type="file"
           onChange={handleNotionImportWithLocalUpdate}

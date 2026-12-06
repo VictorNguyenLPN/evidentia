@@ -1,7 +1,7 @@
 'use client';
 
 import { type IEditor } from '@lobehub/editor';
-import { memo, useCallback, useEffect, useRef } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { EMPTY_EDITOR_STATE } from '@/libs/editor/constants';
@@ -71,15 +71,18 @@ const EditorDataMode = memo<EditorDataModeProps>(
     const isEditorReadyRef = useRef(false);
     const contentChangeLockRef = useRef(false);
     const lockIdRef = useRef(0);
-    // Track the current entityId to detect entity changes
-    const currentEntityIdRef = useRef<string | undefined>(undefined);
-    const currentContentRevisionRef = useRef<number | undefined>(undefined);
+    // Track what content is currently loaded to detect entity/revision changes.
+    // State, not refs: these are read during render to decide whether to reload.
+    const [loadedEntityId, setLoadedEntityId] = useState<string | undefined>(undefined);
+    const [loadedContentRevision, setLoadedContentRevision] = useState<number | undefined>(
+      undefined,
+    );
 
     // Check if we're editing a different entity
     // When entityId is undefined, always consider it as "changed" (backward compatibility)
     // When entityId is provided, check if it actually changed
-    const isEntityChanged = entityId === undefined || currentEntityIdRef.current !== entityId;
-    const isContentRevisionChanged = currentContentRevisionRef.current !== contentRevision;
+    const isEntityChanged = entityId === undefined || loadedEntityId !== entityId;
+    const isContentRevisionChanged = loadedContentRevision !== contentRevision;
     const shouldReloadContent = isEntityChanged || isContentRevisionChanged;
 
     const loadContentWithLock = useCallback(
@@ -87,8 +90,8 @@ const EditorDataMode = memo<EditorDataModeProps>(
         const lockId = ++lockIdRef.current;
         contentChangeLockRef.current = true;
         if (loadEditorContent(editorInstance, editorData)) {
-          currentEntityIdRef.current = entityId;
-          currentContentRevisionRef.current = contentRevision;
+          setLoadedEntityId(entityId);
+          setLoadedContentRevision(contentRevision);
         }
         queueMicrotask(() => {
           if (lockIdRef.current === lockId) {

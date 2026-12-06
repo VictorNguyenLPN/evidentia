@@ -33,6 +33,7 @@ import { PrivateLockIcon } from '@/components/PrivateLockIcon';
 import { formatPercent, usageLevel } from '@/features/DeviceManager/DeviceHealth/format';
 import { usageTextColor } from '@/features/DeviceManager/DeviceHealth/shared';
 import { UsageBar } from '@/features/DeviceManager/DeviceHealth/UsageMeter';
+import { useNow } from '@/hooks/useNow';
 import { type QuotaAccount, useAgentQuotaStore } from '@/store/agentQuota';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
@@ -214,7 +215,7 @@ const AccountRow = ({ account, active, onOpen }: AccountRowProps) => {
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
-  const [now] = useState(() => Date.now());
+  const now = useNow(60_000);
 
   const view = deriveAccountView(account, readings, now);
   const meta = PROVIDER_META[account.provider];

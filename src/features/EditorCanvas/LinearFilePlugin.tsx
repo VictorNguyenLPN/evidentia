@@ -9,12 +9,12 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
-  useRef,
   useSyncExternalStore,
 } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FileIcon } from '@/components/FileIcon';
+import { useSingleton } from '@/hooks/useSingleton';
 import { formatSize, formatSpeed, formatTime } from '@/utils/format';
 
 import { preserveInsertedFileSize } from './editorAttachments';
@@ -279,9 +279,7 @@ interface LinearFilePluginProps {
 
 const LinearFilePlugin: FC<LinearFilePluginProps> = ({ handleUpload, theme }) => {
   const [editor] = useLexicalComposerContext();
-  const uploadTrackerRef = useRef<EditorFileUploadTracker | null>(null);
-  if (!uploadTrackerRef.current) uploadTrackerRef.current = createEditorFileUploadTracker();
-  const uploadTracker = uploadTrackerRef.current;
+  const uploadTracker = useSingleton(createEditorFileUploadTracker);
   const trackedHandleUpload = useCallback<EditorAttachmentUpload>(
     async (file) => {
       preserveInsertedFileSize(file);

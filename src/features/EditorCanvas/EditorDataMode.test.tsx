@@ -1,5 +1,5 @@
 import type { IEditor } from '@lobehub/editor';
-import { render } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 // InternalEditor is the mounting surface; stub it out so the component tree
@@ -36,7 +36,7 @@ describe('EditorDataMode.loadEditorContent empty-parse shell tolerance', () => {
     const setDocumentSpy = vi.mocked(mockEditor.setDocument);
     setDocumentSpy.mockClear();
     internalEditorSpy.onInit = null;
-    const { default: Component } = mod;
+    const { EditorDataMode: Component } = mod;
     render(
       <Component
         {...baseProps}
@@ -47,7 +47,7 @@ describe('EditorDataMode.loadEditorContent empty-parse shell tolerance', () => {
     expect(internalEditorSpy.onInit).toBeTypeOf('function');
     // The component only loads when InternalEditor reports init; our stub
     // captured handleInit — invoke it the way InternalEditor would.
-    internalEditorSpy.onInit?.(mockEditor);
+    act(() => internalEditorSpy.onInit?.(mockEditor));
 
     expect(setDocumentSpy).not.toHaveBeenCalledWith(
       'json',
@@ -70,7 +70,7 @@ describe('EditorDataMode.loadEditorContent empty-parse shell tolerance', () => {
     const setDocumentSpy = vi.mocked(mockEditor.setDocument);
     setDocumentSpy.mockClear();
     internalEditorSpy.onInit = null;
-    const { default: Component } = mod;
+    const { EditorDataMode: Component } = mod;
     render(
       <Component
         {...baseProps}
@@ -78,7 +78,7 @@ describe('EditorDataMode.loadEditorContent empty-parse shell tolerance', () => {
       />,
     );
 
-    internalEditorSpy.onInit?.(mockEditor);
+    act(() => internalEditorSpy.onInit?.(mockEditor));
 
     expect(setDocumentSpy).toHaveBeenCalledWith(
       'json',

@@ -1,7 +1,7 @@
 import { useEditor } from '@lobehub/editor/react';
 import { ActionIcon, Flexbox } from '@lobehub/ui';
 import { AlignLeftIcon, Paperclip } from 'lucide-react';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CollapsibleContent } from '@/components/CollapsibleContent';
@@ -51,9 +51,9 @@ const TaskInstruction = memo(() => {
   // editable. Both reset per task — the next task gets its own first read.
   const [expanded, setExpanded] = useState(false);
   const [overflowing, setOverflowing] = useState(false);
-  const taskIdRef = useRef(taskId);
-  if (taskIdRef.current !== taskId) {
-    taskIdRef.current = taskId;
+  const [previousTaskId, setPreviousTaskId] = useState(taskId);
+  if (previousTaskId !== taskId) {
+    setPreviousTaskId(taskId);
     setEdited(false);
     setExpanded(false);
   }

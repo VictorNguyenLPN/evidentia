@@ -27,6 +27,7 @@ import { formatElapsed, useElapsed } from '@/features/AgentGoals/ProcessControl/
 import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
 import { formatTaskItemDate } from '@/features/AgentTasks/features/formatTaskItemDate';
 import { RunningGlyph } from '@/features/Home/components/RunningGlyph';
+import { useNow } from '@/hooks/useNow';
 import { usePermission } from '@/hooks/usePermission';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
@@ -491,8 +492,8 @@ Budget.displayName = 'GoalMetricBudget';
 
 const Duration = memo<{ goalId: string; graph: GoalGraphView }>(({ goalId, graph }) => {
   const { t } = useTranslation('chat');
-  const [now] = useState(() => new Date());
   const { completedAt, startedAt } = graph.goal;
+  const now = new Date(useNow(startedAt && !completedAt ? 1000 : undefined));
   const end = completedAt ?? now;
   const works = graph.nodes.filter((view) => view.node.kind === 'task' && view.attempts.length > 0);
 

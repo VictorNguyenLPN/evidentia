@@ -1,8 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { act, render, screen } from '@testing-library/react';
+import { createElement, type ReactNode } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   formatGoalDuration,
   goalRoundEnd,
+  GoalRoundTimeline,
   goalRoundWidth,
   shouldShowGoalRoundTimeline,
 } from './GoalRoundTimeline';
@@ -73,5 +76,48 @@ describe('goalRoundEnd', () => {
   it('falls back to now when the settled timestamp is missing or unusable', () => {
     expect(goalRoundEnd({ status: 'passed' }, now)).toBe(now);
     expect(goalRoundEnd({ status: 'passed', updatedAt: 'not-a-date' }, now)).toBe(now);
+  });
+});
+
+vi.mock('./GoalRoundPopover', () => ({
+  GoalRoundPopover: ({ children }: { children: ReactNode }) => children,
+}));
+
+describe('GoalRoundTimeline live duration', () => {
+  afterEach(() => vi.useRealTimers());
+
+  it('advances the running total and freezes a completed round at its timestamp', () => {
+    vi.useFakeTimers();
+    const start = Date.UTC(2026, 11, 5);
+    vi.setSystemTime(start + 120_000);
+    const rounds = [
+      {
+        report: null,
+        run: { createdAt: new Date(start), status: 'passed', updatedAt: new Date(start + 60_000) },
+      },
+      {
+        report: null,
+        run: {
+          createdAt: new Date(start + 60_000),
+          status: 'running',
+          updatedAt: new Date(start + 60_000),
+        },
+      },
+    ];
+    const { rerender } = render(createElement(GoalRoundTimeline, { rounds }));
+    expect(screen.getByText(/· 2m$/)).toBeTruthy();
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(screen.getByText(/· 3m$/)).toBeTruthy();
+    const settled = rounds.map((round, index) =>
+      index === 1
+        ? {
+            ...round,
+            run: { ...round.run, status: 'passed', updatedAt: new Date(start + 180_000) },
+          }
+        : round,
+    );
+    rerender(createElement(GoalRoundTimeline, { rounds: settled }));
+    act(() => vi.advanceTimersByTime(120_000));
+    expect(screen.getByText(/· 3m$/)).toBeTruthy();
   });
 });

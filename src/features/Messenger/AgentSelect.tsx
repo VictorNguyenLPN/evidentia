@@ -2,7 +2,7 @@
 
 import { agentDisplayName } from '@lobechat/types';
 import { Flexbox, Select, type SelectProps, Text } from '@lobehub/ui';
-import { memo, useEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useEffectEvent, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
@@ -71,11 +71,12 @@ const AgentSelect = memo<AgentSelectProps>(
     // it once the list resolves. Persists through the same onChange the dropdown
     // uses. Deps stay stable across the persist round-trip, so this fires once
     // per scope rather than looping.
-    const onChangeRef = useRef(onChange);
-    onChangeRef.current = onChange;
+    const selectInbox = useEffectEvent((agentId: string) => {
+      onChange?.(agentId);
+    });
     useEffect(() => {
       if (!defaultToInbox || value || !inboxAgentId) return;
-      onChangeRef.current?.(inboxAgentId);
+      selectInbox(inboxAgentId);
     }, [defaultToInbox, value, inboxAgentId]);
 
     return (

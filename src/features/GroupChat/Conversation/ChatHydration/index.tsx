@@ -1,7 +1,7 @@
 'use client';
 
 import { GROUP_CHAT_TOPIC_URL, GROUP_CHAT_URL } from '@lobechat/const';
-import { memo, useLayoutEffect, useRef } from 'react';
+import { memo, useLayoutEffect } from 'react';
 import { useLocation, useParams, useSearchParams } from 'react-router';
 
 import { useClearActiveTopicUnread } from '@/features/Conversation/hooks';
@@ -45,28 +45,20 @@ const ChatHydration = memo(() => {
     }
   }, [thread]);
 
-  const locationRef = useRef(location);
-  const paramsRef = useRef(params);
-  const searchParamsRef = useRef(searchParams);
-
-  locationRef.current = location;
-  paramsRef.current = params;
-  searchParamsRef.current = searchParams;
-
   useLayoutEffect(() => {
     const unsubscribeTopic = useChatStore.subscribe(
       (s) => s.activeTopicId,
       (state) => {
-        const { gid } = paramsRef.current;
+        const { gid } = params;
 
         if (!gid) return;
 
-        const nextSearchParams = new URLSearchParams(searchParamsRef.current);
+        const nextSearchParams = new URLSearchParams(searchParams);
         nextSearchParams.delete('topic');
 
         const nextPath = state ? GROUP_CHAT_TOPIC_URL(gid, state) : GROUP_CHAT_URL(gid);
-        const nextUrl = `${nextPath}${getSearchSuffix(nextSearchParams)}${locationRef.current.hash}`;
-        const currentUrl = `${locationRef.current.pathname}${locationRef.current.search}${locationRef.current.hash}`;
+        const nextUrl = `${nextPath}${getSearchSuffix(nextSearchParams)}${location.hash}`;
+        const currentUrl = `${location.pathname}${location.search}${location.hash}`;
 
         if (currentUrl !== nextUrl) {
           navigate(nextUrl, { replace: true });
@@ -84,7 +76,7 @@ const ChatHydration = memo(() => {
       unsubscribeTopic();
       unsubscribeThread();
     };
-  }, [navigate, setThread]);
+  }, [location, navigate, params, searchParams, setThread]);
 
   return null;
 });

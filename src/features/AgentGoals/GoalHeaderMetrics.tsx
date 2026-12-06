@@ -1,10 +1,11 @@
 'use client';
 
 import { createStaticStyles, cssVar, Flexbox, Text } from '@lobehub/ui';
-import { memo, type ReactNode, useMemo, useState } from 'react';
+import { memo, type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActivityTime } from '@/hooks/useActivityTime';
+import { useNow } from '@/hooks/useNow';
 import { useChatStore } from '@/store/chat';
 import { type GoalMetricKind } from '@/store/chat/slices/portal/initialState';
 import { goalSelectors, useGoalStore } from '@/store/goal';
@@ -74,8 +75,8 @@ LivenessValue.displayName = 'GoalLivenessValue';
 
 const GoalHeaderMetrics = memo<{ goalId: string }>(({ goalId }) => {
   const { t } = useTranslation('chat');
-  const [now] = useState(() => new Date());
   const snapshot = useGoalStore(goalSelectors.goalGraph(goalId));
+  const now = useNow(snapshot?.goal.startedAt && !snapshot.goal.completedAt ? 1000 : undefined);
   const openGoalMetric = useChatStore((s) => s.openGoalMetric);
 
   const latest = useMemo(() => {
@@ -94,7 +95,7 @@ const GoalHeaderMetrics = memo<{ goalId: string }>(({ goalId }) => {
   const open = (metric: GoalMetricKind) => () => openGoalMetric(goalId, metric);
 
   const durationText = goal.startedAt
-    ? formatSpan((goal.completedAt ?? now).getTime() - goal.startedAt.getTime())
+    ? formatSpan((goal.completedAt?.getTime() ?? now) - goal.startedAt.getTime())
     : '—';
   // Spend is the metric; the cap is the context it is read against — see
   // `summarizeGoalBudget`. The label names only the number in the lead, and the

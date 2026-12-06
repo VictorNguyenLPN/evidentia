@@ -23,16 +23,7 @@ import {
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { type CSSProperties, type ReactNode } from 'react';
-import {
-  isValidElement,
-  memo,
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { isValidElement, memo, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 
 import { DebugNode } from '@/components/DebugNode';
 import { useIsMobile } from '@/hooks/useIsMobile';
@@ -196,7 +187,9 @@ const ActionDropdown = memo<ActionDropdownProps>(
   }) => {
     const isMobile = useIsMobile();
     const [uncontrolledOpen, setUncontrolledOpen] = useState(Boolean(defaultOpen));
-    const menuItemsRef = useRef<ReactNode[] | null>(null);
+    // Cache the rendered items so the menu keeps its content through the close
+    // animation, after `isOpen` has already flipped to false.
+    const [cachedItems, setCachedItems] = useState<ReactNode[] | null>(null);
 
     useEffect(() => {
       if (open === undefined) return;
@@ -222,7 +215,7 @@ const ActionDropdown = memo<ActionDropdownProps>(
     const handleOpenChangeComplete = useCallback(
       (nextOpen: boolean) => {
         onOpenChangeComplete?.(nextOpen);
-        if (!nextOpen) menuItemsRef.current = null;
+        if (!nextOpen) setCachedItems(null);
       },
       [onOpenChangeComplete],
     );
@@ -321,16 +314,19 @@ const ActionDropdown = memo<ActionDropdownProps>(
       if (open === undefined) setUncontrolledOpen(false);
     }, [onOpenChange, open]);
 
-    const renderedItems = useMemo(() => {
-      if (menu.useItems) return null;
-      if (!prefetch && !isOpen) return menuItemsRef.current;
+    const computedItems = useMemo(() => {
+      if (menu.useItems || (!prefetch && !isOpen)) return null;
       const sourceItems = typeof menu.items === 'function' ? menu.items() : menu.items;
-      const nextItems = renderDropdownMenuItems(decorateMenuItems(sourceItems ?? []));
-
-      menuItemsRef.current = nextItems;
-
-      return nextItems;
+      return renderDropdownMenuItems(decorateMenuItems(sourceItems ?? []));
     }, [decorateMenuItems, isOpen, menu, prefetch]);
+
+    // Refresh the cache while open so it survives the close animation. The
+    // identity guard keeps the render-phase update from looping.
+    if ((prefetch || isOpen) && computedItems !== null && computedItems !== cachedItems) {
+      setCachedItems(computedItems);
+    }
+
+    const renderedItems = menu.useItems ? null : prefetch || isOpen ? computedItems : cachedItems;
 
     const menuContent = useMemo(() => {
       const body = menu.useItems ? (

@@ -1,7 +1,7 @@
 'use client';
 
 import { Center, Spin, Text } from '@lobehub/ui';
-import { type ReactElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { type ReactElement, useCallback, useLayoutEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams, useSearchParams } from 'react-router';
 
@@ -84,18 +84,21 @@ export const useProjectConversation = () => {
   const chatAgentId = useChatStore((s) => s.activeAgentId);
   // Keep the conversation on its agent instead of flashing "not found" while
   // the project list catches up with a topic the first send just created.
-  const freshOwnerRef = useRef<{ agentId: string; topicId: string }>(undefined);
+  const [freshOwner, setFreshOwner] = useState<{ agentId: string; topicId: string }>();
   const freshTopicAgentId = freshProjectTopicAgentId({
     listed: !!selectedTopic,
     projectId: projectRefId,
-    rememberedOwner: freshOwnerRef.current,
+    rememberedOwner: freshOwner,
     storedTopic,
     topicId,
   });
-  useEffect(() => {
-    if (freshTopicAgentId && topicId)
-      freshOwnerRef.current = { agentId: freshTopicAgentId, topicId };
-  }, [freshTopicAgentId, topicId]);
+  if (
+    freshTopicAgentId &&
+    topicId &&
+    (freshOwner?.agentId !== freshTopicAgentId || freshOwner.topicId !== topicId)
+  ) {
+    setFreshOwner({ agentId: freshTopicAgentId, topicId });
+  }
   const isFreshTopic = !!freshTopicAgentId;
   const conversationAgentId = topicId
     ? (selectedTopic?.agentId ?? freshTopicAgentId)
