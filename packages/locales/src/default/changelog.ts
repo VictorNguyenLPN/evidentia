@@ -5,6 +5,7 @@ export default {
   'addedWhileAway': "We've introduced new features while you were away.",
   'allChangelog': 'View all changelogs',
   'description': 'Stay updated on the new features and improvements of {{appName}}',
+  'empty': 'No releases published yet.',
   'pagination.next': 'Next Page',
   'pagination.older': 'View Historical Changes',
   'readDetails': 'Read details',

@@ -40,7 +40,7 @@ export const changelogIndexResource = defineReplica<string, ChangelogIndexItem[]
   key: (key) => key,
   name: 'changelogIndex',
   storage: 'localStorage',
-  version: 1,
+  version: 2,
 });
 
 /**
@@ -53,7 +53,7 @@ export const changelogPostResource = defineReplica<ChangelogPostParams, Changelo
   name: 'changelogPost',
   persist: { maxEntries: MAX_PERSISTED_CHANGELOG_POSTS },
   storage: 'indexedDB',
-  version: 1,
+  version: 2,
 });
 
 const fetchChangelogPost = async ({
