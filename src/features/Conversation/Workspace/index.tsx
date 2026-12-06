@@ -2,15 +2,11 @@
 
 import { Flexbox } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
-import { useSize } from 'ahooks';
 import { type ReactNode, useRef } from 'react';
 
 import { ChatPortal as Portal } from '@/features/AgentChat/Portal';
-import { ChatTerminalPanel } from '@/features/ChatTerminal';
-import { AgentWorkingSidebar } from '@/features/Conversation/WorkingSidebar';
 import { OverviewSlotComponent as OverviewSlot } from '@/features/Conversation/WorkingSidebar/OverviewSlot';
 import HeaderSlot from '@/routes/(main)/agent/(chat)/_layout/HeaderSlot';
-import { useServerConfigStore } from '@/store/serverConfig';
 
 const styles = stylex.create({
   conversationColumn: {
@@ -27,11 +23,7 @@ const ConversationWorkspace = ({
   children: ReactNode;
   header: ReactNode;
 }) => {
-  // The working sidebar needs the row width to know whether it still fits next
-  // to an open portal — a wide portal otherwise squeezes the conversation out.
-  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const rowRef = useRef<HTMLDivElement>(null);
-  const rowSize = useSize(rowRef);
 
   return (
     <HeaderSlot.Provider>
@@ -59,13 +51,10 @@ const ConversationWorkspace = ({
                 <Flexbox flex={1} style={{ minHeight: 0, minWidth: 0 }}>
                   {children}
                 </Flexbox>
-                {!legalDemo && <OverviewSlot.Outlet />}
               </Flexbox>
             </Flexbox>
             <Portal />
-            {!legalDemo && <AgentWorkingSidebar availableWidth={rowSize?.width} />}
           </Flexbox>
-          {!legalDemo && <ChatTerminalPanel />}
         </Flexbox>
       </OverviewSlot.Provider>
     </HeaderSlot.Provider>

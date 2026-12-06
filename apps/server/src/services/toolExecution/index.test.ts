@@ -13,7 +13,7 @@ import { localSystemRuntime } from './serverRuntimes/localSystem';
 
 vi.mock('@/server/featureFlags', async (importOriginal) => ({
   ...(await importOriginal<typeof ServerFeatureFlags>()),
-  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({ isLegalDemo: false }),
+  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({}),
 }));
 
 vi.mock('@/server/services/deviceGateway', () => ({
@@ -1094,3 +1094,9 @@ describe('ToolExecutionService', () => {
   // expired token" and told Share visitors to reauthorize a connection that
   // belongs to the creator.
 });
+
+// Exercise shared transport internals; the fixed product gate has separate policy regressions.
+vi.mock('@/const/legalPolicy', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  isLegalToolAllowed: () => true,
+}));

@@ -2,12 +2,10 @@ import { createStaticStyles, cx, Flexbox, Text } from '@lobehub/ui';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { authSelectors, userProfileSelectors } from '@/store/user/slices/auth/selectors';
 import { densityVars } from '@/styles/densityVars';
 
-import { AgentSelect } from './AgentSelect';
 import { getGreetingKey } from './greeting';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -46,7 +44,7 @@ interface HomeHeaderProps {
 
 const HomeHeader = memo<HomeHeaderProps>(({ centered }) => {
   const { t } = useTranslation('home');
-  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
+
   const displayName = useUserStore(userProfileSelectors.displayUserName);
   const isLogin = useUserStore(authSelectors.isLogin);
 
@@ -60,7 +58,6 @@ const HomeHeader = memo<HomeHeaderProps>(({ centered }) => {
     // the pair reads as one block. The minimal layout's lift math (MINIMAL_LIFT)
     // counts on these heights.
     <Flexbox className={cx(styles.root, !centered && styles.dashboard)} gap={8} justify={'center'}>
-      {!legalDemo && <AgentSelect />}
       <Text as={'h1'} className={styles.greeting} weight={600}>
         {greeting}
       </Text>

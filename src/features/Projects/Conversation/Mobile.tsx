@@ -17,8 +17,7 @@ import { useProjectConversation } from './useProjectConversation';
  * same conversation stack as a mobile agent chat, under the page header.
  */
 const MobileProjectConversation = memo(() => {
-  const { fallback, getConversationPath, getTopicPath, restageDraft, stage, title, topic } =
-    useProjectConversation();
+  const { fallback, restageDraft, stage, title, topic } = useProjectConversation();
 
   if (fallback) return fallback;
 
@@ -34,7 +33,7 @@ const MobileProjectConversation = memo(() => {
       />
       {stage === 'ready' ? (
         <>
-          <ChatHydration getConversationPath={getConversationPath} getTopicPath={getTopicPath} />
+          <ChatHydration />
           <Flexbox
             flex={1}
             style={{ minHeight: 0, minWidth: 0, position: 'relative' }}

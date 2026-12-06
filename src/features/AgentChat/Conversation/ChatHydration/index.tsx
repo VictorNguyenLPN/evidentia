@@ -1,29 +1,20 @@
 'use client';
 
-import { type FC, memo } from 'react';
-import { useParams, useSearchParams } from 'react-router';
+import { memo } from 'react';
+import { useSearchParams } from 'react-router';
 
 import { useClearActiveTopicUnread } from '@/features/Conversation/hooks';
 import { useTopicCommentDeepLink } from '@/features/TopicComment/useTopicCommentDeepLink';
-import { useServerConfigStore } from '@/store/serverConfig';
 
 import { useChatRouteSync } from './useChatRouteSync';
 
-// sync outside state to useChatStore
-interface ChatHydrationProps {
-  getConversationPath?: (agentId: string) => string;
-  getTopicPath?: (agentId: string, topicId: string) => string;
-}
-
-const ChatHydration: FC<ChatHydrationProps> = memo(({ getConversationPath, getTopicPath }) => {
-  const params = useParams<{ aid?: string; topicId?: string }>();
-  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
+const ChatHydration = memo(() => {
   const [searchParams] = useSearchParams();
-  const routeTopicId = legalDemo ? (searchParams.get('topic') ?? undefined) : params.topicId;
+  const routeTopicId = searchParams.get('topic') ?? undefined;
 
   useClearActiveTopicUnread();
   useTopicCommentDeepLink(routeTopicId);
-  useChatRouteSync({ getConversationPath, getTopicPath });
+  useChatRouteSync();
 
   return null;
 });

@@ -111,7 +111,7 @@ export const LegalProjects = () => {
   const sync = useProjectStore((s) => s.useFetchProjectList)();
   return (
     <SidebarSection
-      title={t('legalDemo.sidebarTitle')}
+      title={t('legal.sidebarTitle')}
       actions={
         <ActionIcon
           aria-label={t('create.title')}

@@ -1,7 +1,7 @@
 'use client';
 
 import { Center, Spin, Text } from '@lobehub/ui';
-import { type ReactElement, useCallback, useLayoutEffect, useMemo, useState } from 'react';
+import { type ReactElement, useLayoutEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useParams, useSearchParams } from 'react-router';
 
@@ -19,7 +19,6 @@ import {
   useProjectTopics,
 } from '@/store/projectWorkingDirectory';
 
-import { getProjectTopicPath } from '../Layout/navigation';
 import { freshProjectTopicAgentId } from './freshProjectTopicAgentId';
 import { projectConversationStage } from './projectConversationStage';
 import { useMarkProjectTopicRead } from './useMarkProjectTopicRead';
@@ -49,7 +48,6 @@ export const useProjectConversation = () => {
   const topicsRequest = useProjectDirectoryStore((s) => s.useFetchProjectTopics)(projectRefId);
   const topics = useProjectTopics(projectRefId);
   const selectedTopic = topics.find((topic) => topic.id === topicId);
-  const projectSlug = detail?.project.slug ?? projectId;
   const storedTopic = useChatStore((s) =>
     topicId ? topicSelectors.getTopicById(topicId)(s) : undefined,
   );
@@ -125,11 +123,6 @@ export const useProjectConversation = () => {
     );
   }, [conversationAgentId]);
 
-  const getConversationPath = useCallback(() => getProjectTopicPath(projectSlug!), [projectSlug]);
-  const getTopicPath = useCallback(
-    (_agentId: string, topicId: string) => getProjectTopicPath(projectSlug!, topicId),
-    [projectSlug],
-  );
   const stage = projectConversationStage({
     agentConfigLoading: !!agent.isLoading,
     chatAgentId,
@@ -182,8 +175,6 @@ export const useProjectConversation = () => {
 
   return {
     fallback,
-    getConversationPath,
-    getTopicPath,
     restageDraft,
     /** `agentPending` keeps the header mounted while only the conversation waits. */
     stage,

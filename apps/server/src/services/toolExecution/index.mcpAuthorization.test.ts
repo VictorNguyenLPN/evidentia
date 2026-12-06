@@ -11,7 +11,7 @@ import { ToolExecutionService } from './index';
 
 vi.mock('@/server/featureFlags', async (importOriginal) => ({
   ...(await importOriginal<typeof ServerFeatureFlags>()),
-  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({ isLegalDemo: false }),
+  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({}),
 }));
 
 describe('MCP authorization failures', () => {
@@ -141,3 +141,9 @@ describe('MCP authorization failures', () => {
     expect(result.error).toMatchObject({ code: 'MCP_EXECUTION_ERROR', kind: 'stop' });
   });
 });
+
+// Exercise shared transport internals; the fixed product gate has separate policy regressions.
+vi.mock('@/const/legalPolicy', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  isLegalToolAllowed: () => true,
+}));

@@ -7,8 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAgentTopicGroupMode } from './useAgentTopicGroupMode';
 
 vi.mock('@/store/serverConfig', () => ({
-  useServerConfigStore: (selector: (s: unknown) => unknown) =>
-    selector({ featureFlags: { isLegalDemo: false } }),
+  useServerConfigStore: (selector: (s: unknown) => unknown) => selector({ featureFlags: {} }),
 }));
 
 const scopeMock = vi.hoisted(() => ({ scope: null as null | { projectId: string } }));
@@ -56,17 +55,17 @@ describe('useAgentTopicGroupMode', () => {
     agentMock.agentMode = undefined;
   });
 
-  it('groups a project-scoped list by agent unless the project preference says otherwise', () => {
+  it('uses the flat legal conversation list regardless of stored grouping preferences', () => {
     scopeMock.scope = { projectId: 'prj-1' };
     // The single-agent preference no longer leaks into a project.
     preferenceMock.globalMode = 'byStatus';
 
     const { result, rerender } = renderHook(() => useAgentTopicGroupMode());
-    expect(result.current.topicGroupMode).toBe('byAgent');
+    expect(result.current.topicGroupMode).toBe('flat');
 
     preferenceMock.projectMode = 'byDevice';
     rerender();
-    expect(result.current.topicGroupMode).toBe('byDevice');
+    expect(result.current.topicGroupMode).toBe('flat');
   });
 
   it('saves a project-scoped pick to the project preference only', async () => {
@@ -81,20 +80,20 @@ describe('useAgentTopicGroupMode', () => {
   });
 
   /** @example a stale byProject must not reach a project's own topic list. */
-  it('resolves a stored byProject to byAgent inside a project-scoped list', () => {
+  it('uses the legal list without changing a stored project grouping', () => {
     scopeMock.scope = { projectId: 'prj-1' };
     preferenceMock.projectMode = 'byProject';
 
     const { result } = renderHook(() => useAgentTopicGroupMode());
 
-    expect(result.current.topicGroupMode).toBe('byAgent');
+    expect(result.current.topicGroupMode).toBe('flat');
   });
 
-  it("keeps byProject in an agent's own sidebar", () => {
+  it('ignores stored agent grouping in the legal sidebar', () => {
     agentMock.agentMode = 'byProject';
 
     const { result } = renderHook(() => useAgentTopicGroupMode());
 
-    expect(result.current.topicGroupMode).toBe('byProject');
+    expect(result.current.topicGroupMode).toBe('flat');
   });
 });

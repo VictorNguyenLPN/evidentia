@@ -8,20 +8,12 @@ import { useAgentAvatarActivity } from '@/features/AgentAvatarActivity/useAgentA
 import { AgentMigrationBadge, useAgentTransferJob } from '@/features/AgentTransferMigration';
 import { useAgentContext } from '@/features/Conversation/useAgentContext';
 import { NavHeader } from '@/features/NavHeader';
-import { OpenInAppButton } from '@/features/OpenInAppButton';
-import { TopicCommentButton } from '@/features/TopicComment/TopicCommentButton';
-import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
 import { useAgentStore } from '@/store/agent';
-import { agentSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
+import { agentSelectors } from '@/store/agent/selectors';
 import { useElectronStore } from '@/store/electron';
-import { useServerConfigStore } from '@/store/serverConfig';
 import { sidebarRow } from '@/styles/density.stylex';
 
-import { HeaderActions } from './HeaderActions';
-import { ShareButtonComponent as ShareButton } from './ShareButton';
 import { TitleTags as Tags } from './Tags';
-import { TerminalPanelToggle } from './TerminalPanelToggle';
-import { WorkingPanelToggle } from './WorkingPanelToggle';
 
 // Below this column width the header is a solid in-flow bar with a bottom
 // border; at or above it, the header floats above the full-bleed message
@@ -130,20 +122,10 @@ const headerStyles = createStaticStyles(({ css }) => ({
 }));
 
 const Header = memo(() => {
-  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
-  const { agentId, topicId } = useAgentContext();
-  // No home/desktop fallback: the IDE button should only show up once the user
-  // explicitly picked a working directory (topic / agent / device default).
-  const workingDirectory = useEffectiveWorkingDirectory(agentId || undefined, {
-    homeFallback: false,
-    topicId,
-  });
+  const { agentId } = useAgentContext();
   const splitView = useElectronStore((s) => s.splitView);
   const agentMeta = useAgentStore((s) =>
     agentId ? agentSelectors.getAgentMetaById(agentId)(s) : undefined,
-  );
-  const isLocalSystemEnabled = useAgentStore((s) =>
-    agentId ? chatConfigByIdSelectors.isLocalSystemEnabledById(agentId)(s) : false,
   );
 
   // History-backfill chip in the center slot; the hook shares one SWR key with
@@ -179,7 +161,6 @@ const Header = memo(() => {
               />
             )}
             <Tags />
-            {!legalDemo && <HeaderActions />}
           </Flexbox>
         }
         right={
@@ -189,13 +170,6 @@ const Header = memo(() => {
                 <AgentMigrationBadge agentId={agentId} />
               </div>
             )}
-            {!legalDemo && isLocalSystemEnabled && workingDirectory && (
-              <OpenInAppButton workingDirectory={workingDirectory} />
-            )}
-            {!legalDemo && <TerminalPanelToggle />}
-            {!legalDemo && <TopicCommentButton />}
-            {!legalDemo && <ShareButton />}
-            {!legalDemo && <WorkingPanelToggle />}
           </Flexbox>
         }
         slotClassNames={{

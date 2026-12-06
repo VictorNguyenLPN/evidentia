@@ -1,14 +1,13 @@
 /**
  * @vitest-environment happy-dom
  */
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TopicList } from './index';
 
 vi.mock('@/store/serverConfig', () => ({
-  useServerConfigStore: (selector: (s: unknown) => unknown) =>
-    selector({ featureFlags: { isLegalDemo: false } }),
+  useServerConfigStore: (selector: (s: unknown) => unknown) => selector({ featureFlags: {} }),
 }));
 
 const pushMock = vi.hoisted(() => vi.fn());
@@ -187,33 +186,8 @@ describe('Agent topic list', () => {
 
     expect(screen.getByTestId('topic-list-skeleton')).toBeInTheDocument();
   });
-
-  it('opens the agent chat route from the empty start topic entry', () => {
-    render(<TopicList />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'actions.addNewTopic' }));
-
-    expect(pushMock).toHaveBeenCalledWith('/agent/agent-1');
-  });
-
-  it('disables the empty start topic entry for workspace viewers', () => {
-    permissionMock.create_content = false;
-
-    render(<TopicList />);
-
-    const startButton = screen.getByRole('button', { name: 'actions.addNewTopic' });
-    expect(startButton).toBeDisabled();
-
-    fireEvent.click(startButton);
-
-    expect(pushMock).not.toHaveBeenCalled();
-  });
-
-  it('opens all agent topics from the view-all entry', () => {
-    render(<TopicList />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'topic.viewAll' }));
-
-    expect(pushMock).toHaveBeenCalledWith('/agent/agent-1/topics');
-  });
 });
+
+vi.mock('@/features/LegalChat/ChatSections', () => ({
+  ChatSections: () => <div>Legal chat sections</div>,
+}));

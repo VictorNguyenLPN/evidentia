@@ -12,7 +12,6 @@ import { TopicEmpty } from '@/features/TopicEmpty';
 import { useSidebarTopicSearch } from '@/hooks/useSidebarTopicSearch';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
-import { useServerConfigStore } from '@/store/serverConfig';
 
 import { TopicItem } from '../List/Item';
 
@@ -24,7 +23,6 @@ interface ContentProps {
 }
 
 const Content = memo<ContentProps>(({ open, searchKeyword }) => {
-  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const virtuaRef = useRef<VListHandle>(null);
   const fetchedCountRef = useRef(-1);
   const initializedRef = useRef(false);
@@ -62,9 +60,7 @@ const Content = memo<ContentProps>(({ open, searchKeyword }) => {
 
   // Use search results if searching, otherwise use regular list
   const listedTopics = isSearching ? searchResults : allTopicList;
-  const activeTopicList = legalDemo
-    ? listedTopics?.filter((topic) => !topic.projectId)
-    : listedTopics;
+  const activeTopicList = listedTopics?.filter((topic) => !topic.projectId);
   const count = activeTopicList?.length || 0;
 
   useEffect(() => {

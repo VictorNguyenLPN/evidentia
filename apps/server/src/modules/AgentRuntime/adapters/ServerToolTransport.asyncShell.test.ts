@@ -16,7 +16,7 @@ import { ServerToolTransport } from './ServerToolTransport';
 
 vi.mock('@/server/featureFlags', async (importOriginal) => ({
   ...(await importOriginal<typeof ServerFeatureFlags>()),
-  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({ isLegalDemo: false }),
+  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({}),
 }));
 
 const { dispatchClient, isInterrupted, parkAsyncShell } = vi.hoisted(() => ({
@@ -179,3 +179,9 @@ describe('async shell on the device-gateway path', () => {
     expect(JSON.stringify(fixture.rows)).toContain('shell_id: sh-1');
   });
 });
+
+// Exercise shared transport internals; the fixed product gate has separate policy regressions.
+vi.mock('@/const/legalPolicy', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  isLegalToolAllowed: () => true,
+}));

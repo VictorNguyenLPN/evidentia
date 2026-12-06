@@ -9,13 +9,11 @@ import { ClassicOnboardingPage } from '@/features/Onboarding/Classic';
 import { OnBoardingContainer as OnboardingContainer } from '@/features/Onboarding/Layout';
 import { ResponseLanguageStep } from '@/features/Onboarding/steps/ResponseLanguageStep';
 import { TelemetryStep } from '@/features/Onboarding/steps/TelemetryStep';
-import { useOnboardingAgentTemplates } from '@/hooks/useOnboardingAgentTemplates';
 import { useSingleton } from '@/hooks/useSingleton';
 import {
   trackOnboardingStepCompleted,
   trackOnboardingStepViewed,
 } from '@/services/onboardingMetrics';
-import { useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { onboardingSelectors } from '@/store/user/selectors';
 import { clearStaleOnboardingCallbackUrl } from '@/utils/onboardingRedirect';
@@ -26,7 +24,6 @@ const COMMON_STEP_TRACKING = {
 } as const;
 
 const OnboardingPage = memo(() => {
-  const isLegalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const isUserStateInit = useUserStore((s) => s.isUserStateInit);
   const commonStepsCompleted = useUserStore(onboardingSelectors.commonStepsCompleted);
 
@@ -34,10 +31,6 @@ const OnboardingPage = memo(() => {
   const step: 1 | 2 = searchParams.get('step') === '2' ? 2 : 1;
   const hasStepParam = searchParams.has('step');
   const viewedStepKeys = useSingleton(() => new Set<string>());
-
-  useOnboardingAgentTemplates(
-    !isLegalDemo && isUserStateInit && (!commonStepsCompleted || hasStepParam),
-  );
 
   // This component only mounts on top-level entries to `/onboarding` (fresh
   // signup landings and `?step` re-entries from the classic back button), so

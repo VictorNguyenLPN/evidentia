@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
 import { buildToolSet, toolName } from '../../shareGate/testUtils';
-import { applyLegalDemoToolSet } from './legalDemo';
+import { applyLegalToolPolicy } from './legalPolicy';
 
-describe('legal demo tool discovery', () => {
+describe('legal research tool discovery', () => {
   it('removes writes, external tools and orphan schemas from every discovery map', () => {
     const set = buildToolSet([
       {
@@ -14,7 +14,7 @@ describe('legal demo tool discovery', () => {
       { identifier: 'external-mcp', apis: [{ name: 'readKnowledge' }], type: 'mcp' },
     ]);
     set.tools!.push({ type: 'function', function: { name: 'orphan-function' } });
-    applyLegalDemoToolSet(set);
+    applyLegalToolPolicy(set);
     expect(Object.keys(set.manifestMap)).toEqual(['lobe-knowledge-base']);
     expect(set.manifestMap['lobe-knowledge-base'].api.map((api) => api.name)).toEqual([
       'readKnowledge',

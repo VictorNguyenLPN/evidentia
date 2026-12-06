@@ -10,8 +10,7 @@ import { TopicItem } from './index';
 import type * as MetaCardData from './metaCardData';
 
 vi.mock('@/store/serverConfig', () => ({
-  useServerConfigStore: (selector: (s: unknown) => unknown) =>
-    selector({ featureFlags: { isLegalDemo: false } }),
+  useServerConfigStore: (selector: (s: unknown) => unknown) => selector({ featureFlags: {} }),
 }));
 
 const scopedTopicMock = vi.hoisted(() => ({
@@ -326,7 +325,7 @@ describe('TopicItem active state', () => {
     );
     expect(screen.getByTestId('nav-item')).toHaveAttribute(
       'data-href',
-      '/team/project/project-1/topic/project-topic',
+      '/team/?project=project-1&topic=project-topic',
     );
     expect(screen.getByTestId('nav-item')).toHaveAttribute('data-active', 'true');
   });
@@ -376,10 +375,7 @@ describe('TopicItem active state', () => {
   it('prefixes the cmd-click href with the active workspace slug', () => {
     render(<TopicItem id="tpc_test" title="Topic" />);
 
-    expect(screen.getByTestId('nav-item')).toHaveAttribute(
-      'data-href',
-      '/team/agent/agt_test/tpc_test',
-    );
+    expect(screen.getByTestId('nav-item')).toHaveAttribute('data-href', '/team/?topic=tpc_test');
   });
 
   it('shows running elapsed time in the nav item extra slot', () => {

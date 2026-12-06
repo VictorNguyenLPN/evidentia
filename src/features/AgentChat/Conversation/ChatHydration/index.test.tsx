@@ -14,11 +14,6 @@ const setSearchParamsMock = vi.hoisted(() => vi.fn());
 const useLocationMock = vi.hoisted(() => vi.fn());
 const useParamsMock = vi.hoisted(() => vi.fn());
 const useSearchParamsMock = vi.hoisted(() => vi.fn());
-const demo = vi.hoisted(() => ({ enabled: false }));
-vi.mock('@/store/serverConfig', () => ({
-  useServerConfigStore: (selector: (s: unknown) => unknown) =>
-    selector({ featureFlags: { isLegalDemo: demo.enabled } }),
-}));
 
 const workspaceMock = vi.hoisted(() => ({ activeSlug: null as string | null }));
 
@@ -55,8 +50,7 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
 }));
 
 describe('ChatHydration', () => {
-  it('opens a Legal Demo conversation from the root query and keeps new conversations there', async () => {
-    demo.enabled = true;
+  it('opens an Evidentia conversation from the root query and keeps new conversations there', async () => {
     useParamsMock.mockReturnValue({});
     useLocationMock.mockReturnValue({ pathname: '/', search: '?topic=tpc_saved', hash: '' });
     useSearchParamsMock.mockReturnValue([
@@ -72,7 +66,6 @@ describe('ChatHydration', () => {
   });
 
   it('clears a saved topic when opening a new root chat', async () => {
-    demo.enabled = true;
     useChatStore.setState({ activeTopicId: 'tpc_old' });
     useParamsMock.mockReturnValue({});
     useLocationMock.mockReturnValue({ pathname: '/', search: '', hash: '' });
@@ -83,7 +76,6 @@ describe('ChatHydration', () => {
   });
 
   beforeEach(() => {
-    demo.enabled = false;
     navigateMock.mockReset();
     setSearchParamsMock.mockReset();
     useLocationMock.mockReset();
@@ -102,7 +94,7 @@ describe('ChatHydration', () => {
     );
   });
 
-  it('ignores topic query params and only hydrates thread from search params', async () => {
+  it('hydrates both topic and thread from the canonical query', async () => {
     useParamsMock.mockReturnValue({ aid: 'agt_test' });
     useLocationMock.mockReturnValue({
       hash: '#msg_1',
@@ -117,13 +109,13 @@ describe('ChatHydration', () => {
     render(<ChatHydration />);
 
     await waitFor(() => {
-      expect(useChatStore.getState().activeTopicId).toBeNull();
+      expect(useChatStore.getState().activeTopicId).toBe('tpc_123');
       expect(useChatStore.getState().activeThreadId).toBe('thd_456');
       expect(navigateMock).not.toHaveBeenCalled();
     });
   });
 
-  it('hydrates topic from the path even when a stale topic query param exists', async () => {
+  it('uses the canonical query rather than an obsolete agent path', async () => {
     useParamsMock.mockReturnValue({ aid: 'agt_test', topicId: 'tpc_123' });
     useLocationMock.mockReturnValue({
       hash: '',
@@ -138,7 +130,7 @@ describe('ChatHydration', () => {
     render(<ChatHydration />);
 
     await waitFor(() => {
-      expect(useChatStore.getState().activeTopicId).toBe('tpc_123');
+      expect(useChatStore.getState().activeTopicId).toBe('tpc_999');
       expect(useChatStore.getState().activeThreadId).toBe('thd_456');
       expect(navigateMock).not.toHaveBeenCalled();
     });
@@ -191,7 +183,7 @@ describe('ChatHydration', () => {
     });
 
     await waitFor(() => {
-      expect(navigateMock).toHaveBeenCalledWith('/agent/agt_test/tpc_789?thread=thd_456', {
+      expect(navigateMock).toHaveBeenCalledWith('/?thread=thd_456&topic=tpc_789', {
         replace: true,
       });
     });
@@ -218,7 +210,7 @@ describe('ChatHydration', () => {
     });
 
     await waitFor(() => {
-      expect(navigateMock).toHaveBeenCalledWith('/agent/agt_test/tpc_new?thread=thd_456', {
+      expect(navigateMock).toHaveBeenCalledWith('/?thread=thd_456&topic=tpc_new', {
         replace: true,
       });
     });
@@ -239,46 +231,40 @@ describe('ChatHydration', () => {
       await useChatStore.getState().switchTopic('edited', { skipRefreshMessage: true });
     });
     /** @example The new Topic URL is the only navigation; refresh will reopen the edited topic. */
-    expect(navigateMock).toHaveBeenCalledWith('/agent/agt_test/edited', { replace: true });
+    expect(navigateMock).toHaveBeenCalledWith('/?topic=edited', { replace: true });
     /** @example No redundant query-string navigation can put the source pathname back. */
     expect(setSearchParamsMock).not.toHaveBeenCalled();
   });
 
-  it('keeps topic navigation inside a project conversation route', async () => {
-    useParamsMock.mockReturnValue({ projectId: 'prj_1' });
-    useLocationMock.mockReturnValue({
-      hash: '',
-      pathname: '/project/prj_1/topic',
-      search: '',
-    });
-    useSearchParamsMock.mockReturnValue([new URLSearchParams(''), setSearchParamsMock]);
-
-    render(
-      <ChatHydration
-        getConversationPath={() => '/project/prj_1/topic'}
-        getTopicPath={(_agentId, topicId) => `/project/prj_1/topic/${topicId}`}
-      />,
-    );
-
+  it('retains the legal project query when a new topic is created', async () => {
+    useParamsMock.mockReturnValue({});
+    useLocationMock.mockReturnValue({ hash: '', pathname: '/', search: '?project=prj_1' });
+    useSearchParamsMock.mockReturnValue([
+      new URLSearchParams('project=prj_1'),
+      setSearchParamsMock,
+    ]);
+    render(<ChatHydration />);
     await act(async () => {
       useChatStore.setState({ activeTopicId: 'tpc_project' }, false);
     });
-
-    await waitFor(() => {
-      expect(navigateMock).toHaveBeenCalledWith('/project/prj_1/topic/tpc_project', {
+    await waitFor(() =>
+      expect(navigateMock).toHaveBeenCalledWith('/?project=prj_1&topic=tpc_project', {
         replace: true,
-      });
-    });
+      }),
+    );
   });
 
   it('preserves the routed topic when the workspace activates after mount', async () => {
     useParamsMock.mockReturnValue({ aid: 'agt_test', topicId: 'tpc_previous' });
     useLocationMock.mockReturnValue({
       hash: '',
-      pathname: '/acme/agent/agt_test/tpc_previous',
-      search: '',
+      pathname: '/acme/',
+      search: '?topic=tpc_previous',
     });
-    useSearchParamsMock.mockReturnValue([new URLSearchParams(''), setSearchParamsMock]);
+    useSearchParamsMock.mockReturnValue([
+      new URLSearchParams('topic=tpc_previous'),
+      setSearchParamsMock,
+    ]);
     useChatStore.setState({ activeTopicId: 'tpc_previous' }, false);
 
     render(<ChatHydration />);
@@ -303,10 +289,13 @@ describe('ChatHydration', () => {
     useParamsMock.mockReturnValue({ aid: 'agt_test', topicId: 'tpc_previous' });
     useLocationMock.mockReturnValue({
       hash: '',
-      pathname: '/acme/agent/agt_test/tpc_previous',
-      search: '',
+      pathname: '/acme/',
+      search: '?topic=tpc_previous',
     });
-    useSearchParamsMock.mockReturnValue([new URLSearchParams(''), setSearchParamsMock]);
+    useSearchParamsMock.mockReturnValue([
+      new URLSearchParams('topic=tpc_previous'),
+      setSearchParamsMock,
+    ]);
     useChatStore.setState({ activeTopicId: 'tpc_previous' }, false);
 
     render(<ChatHydration />);
@@ -317,7 +306,7 @@ describe('ChatHydration', () => {
     });
 
     await waitFor(() => {
-      expect(navigateMock).toHaveBeenCalledWith('/acme/agent/agt_test', { replace: true });
+      expect(navigateMock).toHaveBeenCalledWith('/acme/', { replace: true });
     });
   });
 });

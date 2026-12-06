@@ -10,7 +10,6 @@ import { getDraft, saveDraft } from '@/features/ChatInput/draftStorage';
 import type { SendButtonHandler } from '@/features/ChatInput/store/initialState';
 import { buildMessageContextSelections } from '@/features/ChatInput/utils/contextSelections';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
-import { useHomeDailyBrief } from '@/hooks/useHomeDailyBrief';
 import { usePermission } from '@/hooks/usePermission';
 import { useQueryRoute } from '@/hooks/useQueryRoute';
 import { agentService } from '@/services/agent';
@@ -20,7 +19,6 @@ import { useChatStore } from '@/store/chat';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { fileChatSelectors, useFileStore } from '@/store/file';
 import { useHomeStore } from '@/store/home';
-import { useServerConfigStore } from '@/store/serverConfig';
 import { useTaskStore } from '@/store/task';
 import { appendEditorDocument } from '@/utils/appendEditorDocument';
 
@@ -29,12 +27,6 @@ import type { HomeMode } from '../types';
 import { HOME_UPLOAD_CONTEXT_KEY } from './constants';
 import { appendTaskAttachments } from './taskAttachments';
 import { taskNameFromMessage } from './taskName';
-
-/**
- * Trim trailing ellipsis the LLM uses on hint placeholders so the sent
- * message doesn't carry the cosmetic suffix.
- */
-const stripHintEllipsis = (hint: string): string => hint.replace(/\s*(?:\.{3,}|…)\s*$/, '').trim();
 
 /**
  * Make sure the agent's config is hydrated into `agentMap` before we call
@@ -133,11 +125,6 @@ export const useSend = (mode: HomeMode = 'chat') => {
       : undefined;
   const { canUseResource } = useResourceAccess('agent', gatedResourceId);
 
-  // Daily-brief hint paired with the fixed Home greeting. Pressing Enter on an
-  // empty input accepts that hint without changing the visible pair.
-  const { currentPair } = useHomeDailyBrief();
-  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
-
   const send = useCallback<SendButtonHandler>(
     async ({ getEditorData, getMarkdownContent }) => {
       const { inputMessage, mainInputEditor } = useChatStore.getState();
@@ -152,30 +139,10 @@ export const useSend = (mode: HomeMode = 'chat') => {
       const contextList = fileChatSelectors.chatContextSelections(contextSelectionKey)(
         useFileStore.getState(),
       );
-      const { sendAsAgent, sendAsGroup, sendAsWrite, sendAsResearch, inputActiveMode } =
-        useHomeStore.getState();
+      const { inputActiveMode } = useHomeStore.getState();
 
-      // If the user pressed Enter on an empty input, fall back to the
-      // currently displayed daily-brief hint (with cosmetic ellipsis stripped)
-      // and rotate the carousel so the next press shows / sends a different
-      // pair.
-      const hint =
-        !legalDemo && mode === 'chat' && currentPair?.hint
-          ? stripHintEllipsis(currentPair.hint)
-          : '';
-      const usedHint = !typed && !!hint;
-      const message = typed || hint;
-
-      // When falling back to the hint, the editor is empty — but its JSON
-      // state still contains root nodes (e.g. `{ type: 'doc' }`), which is
-      // truthy under `Object.keys(editorData).length > 0`. That makes the
-      // user-message renderer take the RichTextMessage branch and draw
-      // nothing, so the chat shows a blank user bubble while the agent
-      // happily processes the hint text. Skip editorData in that case so
-      // the renderer falls back to the markdown `content`.
-      const editorData = usedHint
-        ? undefined
-        : (getEditorData?.() ?? mainInputEditor?.getJSONState());
+      const message = typed;
+      const editorData = getEditorData?.() ?? mainInputEditor?.getJSONState();
 
       if (!canCreateContent) return;
 
@@ -240,83 +207,37 @@ export const useSend = (mode: HomeMode = 'chat') => {
           return;
         }
 
-        switch (legalDemo ? undefined : inputActiveMode) {
-          case 'agent': {
-            await sendAsAgent({
-              contextSelections,
+        if (!selectedAgentId) return;
+
+        await ensureAgentConfigLoaded(selectedAgentId);
+
+        sendMessage({
+          context: {
+            agentId: selectedAgentId,
+            isolatedTopic: true,
+            ...(activeWorkspaceSlug ? { workspaceSlug: activeWorkspaceSlug } : {}),
+          },
+          contextSelections,
+          contexts: contextList,
+          editorData,
+          files: fileList,
+          message,
+          onPreflightFailure: () => {
+            restoreChatContextSelections(contextSelectionKey, contextList);
+            restoreRefusedSendToConversation({
+              agentId: selectedAgentId,
               editorData,
-              message,
-              pageSelections,
-              workspaceSlug: activeWorkspaceSlug,
+              homeEditor: mainInputEditor,
             });
-            submitted = true;
-            break;
-          }
+          },
+          onTopicCreated: (topicId) => {
+            router.replace(AGENT_CHAT_TOPIC_URL(selectedAgentId, topicId, false));
+          },
+          pageSelections,
+        });
 
-          case 'group': {
-            await sendAsGroup({
-              contextSelections,
-              editorData,
-              message,
-              pageSelections,
-              workspaceSlug: activeWorkspaceSlug,
-            });
-            submitted = true;
-            break;
-          }
-
-          case 'write': {
-            await sendAsWrite({
-              contextSelections,
-              editorData,
-              message,
-              pageSelections,
-              workspaceSlug: activeWorkspaceSlug,
-            });
-            submitted = true;
-            break;
-          }
-
-          case 'research': {
-            await sendAsResearch(message);
-            submitted = true;
-            break;
-          }
-
-          default: {
-            if (!selectedAgentId) return;
-
-            await ensureAgentConfigLoaded(selectedAgentId);
-
-            sendMessage({
-              context: {
-                agentId: selectedAgentId,
-                isolatedTopic: true,
-                ...(activeWorkspaceSlug ? { workspaceSlug: activeWorkspaceSlug } : {}),
-              },
-              contextSelections,
-              contexts: contextList,
-              editorData,
-              files: fileList,
-              message,
-              onPreflightFailure: () => {
-                restoreChatContextSelections(contextSelectionKey, contextList);
-                restoreRefusedSendToConversation({
-                  agentId: selectedAgentId,
-                  editorData,
-                  homeEditor: mainInputEditor,
-                });
-              },
-              onTopicCreated: (topicId) => {
-                router.replace(AGENT_CHAT_TOPIC_URL(selectedAgentId, topicId, false));
-              },
-              pageSelections,
-            });
-
-            submitted = true;
-            router.push(AGENT_CHAT_URL(selectedAgentId, false));
-          }
-        }
+        submitted = true;
+        router.push(AGENT_CHAT_URL(selectedAgentId, false));
       } catch (error) {
         console.error('[home:send]', error);
         toast.error(t('dashboard.submitFailed'));
@@ -343,9 +264,7 @@ export const useSend = (mode: HomeMode = 'chat') => {
       clearChatUploadFileList,
       contextSelectionKey,
       router,
-      currentPair,
       mode,
-      legalDemo,
       createTask,
       inboxAgentId,
       selectedAgentId,

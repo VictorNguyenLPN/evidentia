@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isLegalDemoPathAllowed, isLegalDemoToolAllowed } from './legalDemo';
+import { isLegalPathAllowed, isLegalToolAllowed } from './legalPolicy';
 
 describe('Evidentia surface policy', () => {
   it.each([
@@ -17,7 +17,7 @@ describe('Evidentia surface policy', () => {
     '/acme/settings/provider',
     '/acme',
   ])('keeps %s reachable', (path) => {
-    expect(isLegalDemoPathAllowed(path)).toBe(true);
+    expect(isLegalPathAllowed(path)).toBe(true);
   });
   it.each([
     '/tasks',
@@ -43,12 +43,12 @@ describe('Evidentia surface policy', () => {
     '/acme/settings/memory',
     '/acme/agent/a/self-evolving/domain',
   ])('blocks %s including direct links', (path) => {
-    expect(isLegalDemoPathAllowed(path)).toBe(false);
+    expect(isLegalPathAllowed(path)).toBe(false);
   });
   it.each(['searchKnowledgeBase', 'readKnowledge', 'listKnowledgeBases', 'listFiles'])(
     'allows knowledge read %s',
     (api) => {
-      expect(isLegalDemoToolAllowed('lobe-knowledge-base', api, 'builtin')).toBe(true);
+      expect(isLegalToolAllowed('lobe-knowledge-base', api, 'builtin')).toBe(true);
     },
   );
   it.each([
@@ -59,6 +59,6 @@ describe('Evidentia surface policy', () => {
     ['lobe-agent', 'callSubAgent', 'builtin'],
     ['custom-connector', 'readKnowledge', 'mcp'],
   ])('denies %s:%s (%s)', (id, api, type) => {
-    expect(isLegalDemoToolAllowed(id, api, type)).toBe(false);
+    expect(isLegalToolAllowed(id, api, type)).toBe(false);
   });
 });
