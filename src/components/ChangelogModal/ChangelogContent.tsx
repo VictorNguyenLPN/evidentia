@@ -1,5 +1,4 @@
 import { Divider, Typography } from '@lobehub/ui';
-import { Image } from '@lobehub/ui/mdx';
 import { Fragment, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type Components } from 'react-markdown';
@@ -44,16 +43,6 @@ const PostItem = ({ id, versionRange, locale, showDivider = true }: PostItemProp
           </a>
         ) : (
           <h2 id={id}>{data.rawTitle || data.title}</h2>
-        )}
-        {data.image && (
-          <Image
-            alt={data.title}
-            src={
-              data.image.startsWith('/blog')
-                ? urlJoin('https://hub-apac-1.lobeobjects.space/', data.image)
-                : data.image
-            }
-          />
         )}
         <Suspense fallback={<div>Loading...</div>}>
           <CustomMDX

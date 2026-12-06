@@ -32,7 +32,7 @@ describe('Evidentia release changelog', () => {
     ]);
     expect(fetchMock).toHaveBeenCalledWith(`${RELEASES_URL}?per_page=5`, {
       headers: expect.objectContaining({ Accept: 'application/vnd.github+json' }),
-      next: { revalidate: 3600, tags: expect.any(Array) },
+      cache: 'no-store',
     });
   });
 

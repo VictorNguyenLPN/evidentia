@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-import { FetchCacheTag } from '@/const/cacheControl';
 import { type Locales } from '@/locales/resources';
 import { type ChangelogIndexItem } from '@/types/changelog';
 
@@ -59,7 +58,7 @@ export class ChangelogService {
         'User-Agent': 'Evidentia',
         'X-GitHub-Api-Version': '2022-11-28',
       },
-      next: { revalidate: 3600, tags: [FetchCacheTag.Changelog] },
+      cache: 'no-store',
     });
 
     if (!response.ok && !(allowMissing && response.status === 404)) {

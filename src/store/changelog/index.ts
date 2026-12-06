@@ -38,9 +38,9 @@ export const changelogPostKey = ({ id, locale }: ChangelogPostParams) =>
 /** Changelog index of the "What's new" modal, in localStorage for a first-frame paint. */
 export const changelogIndexResource = defineReplica<string, ChangelogIndexItem[]>({
   key: (key) => key,
-  name: 'changelogIndex',
+  name: 'evidentiaReleaseIndex',
   storage: 'localStorage',
-  version: 2,
+  version: 1,
 });
 
 /**
@@ -50,17 +50,17 @@ export const changelogIndexResource = defineReplica<string, ChangelogIndexItem[]
  */
 export const changelogPostResource = defineReplica<ChangelogPostParams, ChangelogPost | null>({
   key: changelogPostKey,
-  name: 'changelogPost',
+  name: 'evidentiaReleasePost',
   persist: { maxEntries: MAX_PERSISTED_CHANGELOG_POSTS },
   storage: 'indexedDB',
-  version: 2,
+  version: 1,
 });
 
 const fetchChangelogPost = async ({
   id,
   locale,
 }: ChangelogPostParams): Promise<ChangelogPost | null> => {
-  const post = await lambdaClient.changelog.getPostById.query({ id, locale });
+  const post = await lambdaClient.changelog.getReleaseByTag.query({ id, locale });
   if (!post) return null;
 
   return {
@@ -96,7 +96,7 @@ export const useChangelogStore: UseBoundStoreWithEqualityFn<StoreApi<ChangelogSt
   createWithEqualityFn<ChangelogStore>()((set, get) => {
     const index = createReplicaSlice(changelogIndexResource, {
       actionPrefix: 'changelog/index',
-      fetcher: () => lambdaClient.changelog.getIndex.query(),
+      fetcher: () => lambdaClient.changelog.getReleases.query(),
       get,
       set,
       stateKey: 'indexReplica',
