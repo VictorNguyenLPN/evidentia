@@ -61,7 +61,7 @@ const Body = memo(() => {
       <AccordionRoot
         defaultValue={[GroupKey.AllPages]}
         indicatorPlacement="inline"
-        style={{ gap: 2 }}
+        style={{ gap: 1 }}
       >
         <AccordionItem value={GroupKey.AllPages}>
           <ContextMenuTrigger items={dropdownMenu}>

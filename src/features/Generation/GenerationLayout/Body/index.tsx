@@ -67,7 +67,7 @@ const Body = memo<GenerationLayoutCommonProps>((props) => {
       <Flexbox gap={1} paddingInline={4}>
         <Accordion
           defaultValue={[GroupKey.PrivateTopics, GroupKey.WorkspaceTopics]}
-          gap={2}
+          gap={1}
           indicatorPlacement="inline"
           styles={{ trigger: sectionTriggerStyle }}
           items={[
@@ -116,7 +116,7 @@ const Body = memo<GenerationLayoutCommonProps>((props) => {
     <Flexbox gap={1} paddingInline={4}>
       <Accordion
         defaultValue={[GroupKey.Topics]}
-        gap={2}
+        gap={1}
         indicatorPlacement="inline"
         styles={{ trigger: sectionTriggerStyle }}
         items={[

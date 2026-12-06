@@ -5,10 +5,12 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { formatTimeGroupId } from '@/features/AgentSidebar/Topic/TopicListContent/ByTimeMode/timeGroupTitle';
+import { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 
 /** Label above one group of section rows: a time bucket, or Pages / Artifacts. */
 const GroupTitle = memo<{ id: string }>(({ id }) => {
   const { t } = useTranslation(['file', 'topic']);
+  const sectionStyle = useSectionTriggerStyle();
 
   const label =
     id === 'page' || id === 'artifact'
@@ -16,12 +18,7 @@ const GroupTitle = memo<{ id: string }>(({ id }) => {
       : (formatTimeGroupId(id) ?? t(`groupTitle.byTime.${id}` as any, { ns: 'topic' }));
 
   return (
-    <Text
-      ellipsis
-      fontSize={12}
-      style={{ paddingBlock: '8px 2px', paddingInline: 8 }}
-      type={'secondary'}
-    >
+    <Text ellipsis fontSize={12} style={sectionStyle} type={'secondary'}>
       {label}
     </Text>
   );

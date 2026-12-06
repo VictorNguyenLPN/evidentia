@@ -109,7 +109,7 @@ const Body = memo(() => {
 
   return (
     // Fills the scroll area so the utility links can sit at the bottom.
-    <Flexbox gap={8} paddingInline={4} style={{ minHeight: '100%', paddingBlockEnd: 8 }}>
+    <Flexbox gap={1} paddingInline={4} style={{ minHeight: '100%', paddingBlockEnd: 8 }}>
       <Flexbox gap={1}>
         {link(
           LOBE_BENCH_PATH,
@@ -123,7 +123,7 @@ const Body = memo(() => {
       <AccordionRoot
         defaultValue={['experiments', 'benchmarks', 'datasets']}
         indicatorPlacement="inline"
-        style={{ gap: 8 }}
+        style={{ gap: 1 }}
       >
         <AccordionItem value={'experiments'}>
           <AccordionHeader>

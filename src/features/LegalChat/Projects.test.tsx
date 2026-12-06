@@ -1,11 +1,65 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import type { ReactNode } from 'react';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { ComponentType, ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { MAIN_SIDEBAR_EXCLUDE_TRIGGERS } from '@/const/topic';
+import type { NavItemProps } from '@/features/NavPanel/components/NavItem';
 
 import { LegalProjects } from './Projects';
 
-const create = vi.hoisted(() => vi.fn());
+const { create, settings, navigate, rename, confirmDelete, deleteProject } = vi.hoisted(() => ({
+  create: vi.fn(),
+  settings: vi.fn(),
+  navigate: vi.fn(),
+  rename: vi.fn(),
+  confirmDelete: vi.fn(),
+  deleteProject: vi.fn().mockResolvedValue(undefined),
+}));
+const projectAvatar = vi.hoisted(() => ({ value: undefined as string | undefined }));
+const chats = vi.hoisted(() => ({
+  hasData: true,
+  error: undefined as unknown,
+  topics: [] as {
+    id: string;
+    title: string;
+    favorite: boolean;
+    agentId: string;
+    trigger?: string;
+  }[],
+}));
+const projectList = vi.hoisted(() => ({
+  rows: undefined as { id: string; name: string }[] | undefined,
+  error: undefined as unknown,
+}));
+beforeEach(() => {
+  projectAvatar.value = undefined;
+  projectList.rows = [
+    { id: 'a', name: 'Project A' },
+    { id: 'b', name: 'Project B' },
+  ];
+  projectList.error = undefined;
+  chats.hasData = true;
+  chats.error = undefined;
+  chats.topics = [
+    { id: 'regular', title: 'Regular chat', favorite: false, agentId: 'legal-agent' },
+    { id: 'pinned', title: 'Pinned chat', favorite: true, agentId: 'legal-agent' },
+  ];
+});
+vi.mock('@/store/serverConfig', () => ({
+  useServerConfigStore: (selector: (state: { isMobile: boolean }) => unknown) =>
+    selector({ isMobile: false }),
+}));
+vi.mock('@/components/AsyncError', () => ({
+  AsyncError: () => <div role="alert">Request failed</div>,
+}));
+vi.mock('@/features/Favorites', () => ({ useFavoriteMenuItem: () => undefined }));
+vi.mock('@/features/Projects/RenameProjectModal', () => ({ openRenameProjectModal: rename }));
+vi.mock('@/features/Projects/DeleteProjectModal', () => ({
+  createDeleteProjectModal: confirmDelete,
+}));
+vi.mock('./ProjectSettingsModal', () => ({ openProjectSettingsModal: settings }));
 vi.mock('./CreateProjectModal', () => ({ openCreateLegalProjectModal: create }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -19,35 +73,174 @@ vi.mock('@/features/NavPanel/components/SectionTitle', () => ({
   useSectionTriggerStyle: () => ({}),
 }));
 vi.mock('@/store/project', () => ({
-  useLoadedProjectList: () => [
-    { id: 'a', name: 'Project A' },
-    { id: 'b', name: 'Project B' },
-  ],
+  useLoadedProjectList: () =>
+    projectList.rows?.map((project) => ({
+      ...project,
+      avatar: project.id === 'a' ? projectAvatar.value : undefined,
+    })),
   useProjectStore: (selector: (state: unknown) => unknown) =>
-    selector({ useFetchProjectList: () => ({ error: undefined, revalidate: vi.fn() }) }),
+    selector({
+      deleteProject,
+      useFetchProjectList: () => ({ error: projectList.error, revalidate: vi.fn() }),
+    }),
 }));
 vi.mock('@/store/agent', () => ({ useAgentStore: () => 'legal-agent' }));
 vi.mock('@/store/projectWorkingDirectory', () => ({
   useProjectDirectoryStore: (selector: (state: unknown) => unknown) =>
     selector({
-      useFetchProjectTopics: () => ({ hasData: true, error: undefined, revalidate: vi.fn() }),
+      useFetchProjectTopics: () => ({
+        hasData: chats.hasData,
+        error: chats.error,
+        revalidate: vi.fn(),
+      }),
     }),
-  useProjectTopics: () => [
-    { id: 'regular', title: 'Regular chat', favorite: false, agentId: 'legal-agent' },
-    { id: 'pinned', title: 'Pinned chat', favorite: true, agentId: 'legal-agent' },
-  ],
+  useProjectTopics: () => chats.topics,
 }));
 vi.mock('@/features/AgentSidebar/Topic/List/Item', () => ({
   TopicItem: ({ title }: { title: string }) => <div data-testid="project-chat">{title}</div>,
 }));
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
-  useWorkspaceAwareNavigate: () => vi.fn(),
+  useWorkspaceAwareNavigate: () => navigate,
 }));
-vi.mock('@/features/NavPanel/components/NavItem', () => ({
-  NavItem: ({ title }: { title: string }) => <div data-testid="project-row">{title}</div>,
-}));
+vi.mock('@/features/NavPanel/components/NavItem', async (importOriginal) => {
+  const { NavItem } = await importOriginal<{ NavItem: ComponentType<NavItemProps> }>();
+  return {
+    NavItem: (props: NavItemProps) => (
+      <NavItem {...props} data-active={String(!!props.active)} data-testid="project-row" />
+    ),
+  };
+});
 
 describe('legal project section', () => {
+  it('offers project creation in the empty section and keeps it available after collapse', async () => {
+    projectList.rows = [];
+    render(
+      <MemoryRouter>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('sidebar.emptyAction')).toBeVisible();
+    fireEvent.click(screen.getByText('sidebar.emptyAction'));
+    expect(create).toHaveBeenCalledOnce();
+    expect(screen.queryByTestId('project-row')).toBeNull();
+    expect(screen.getByRole('button', { name: 'New project' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'sidebar.collapseSection' }));
+    await waitFor(() => expect(screen.getByText('sidebar.emptyAction')).not.toBeVisible());
+    expect(screen.getByRole('button', { name: 'New project' })).toBeVisible();
+  });
+
+  it.each([undefined, new Error('network')])(
+    'does not report no projects before a successful load (%s)',
+    (error) => {
+      projectList.rows = undefined;
+      projectList.error = error;
+      render(
+        <MemoryRouter>
+          <LegalProjects />
+        </MemoryRouter>,
+      );
+      expect(screen.queryByText('sidebar.emptyAction')).toBeNull();
+      if (error) expect(screen.getByRole('alert')).toHaveTextContent('Request failed');
+    },
+  );
+
+  it('replaces the project empty state when the first project is created', () => {
+    projectList.rows = [];
+    const view = render(
+      <MemoryRouter>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('sidebar.emptyAction')).toBeVisible();
+    projectList.rows = [{ id: 'first', name: 'First project' }];
+    view.rerender(
+      <MemoryRouter>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText('sidebar.emptyAction')).toBeNull();
+    expect(screen.getByText('First project')).toBeVisible();
+  });
+
+  it('shows the empty message only after opening a project with no chats', () => {
+    chats.topics = [];
+    render(
+      <MemoryRouter>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText('actions.addNewTopic')).toBeNull();
+    fireEvent.click(screen.getByText('Project A'));
+    expect(screen.getByText('actions.addNewTopic')).toBeTruthy();
+    expect(screen.queryByTestId('project-chat')).toBeNull();
+  });
+
+  it('starts a chat in the empty project from its create action', () => {
+    chats.topics = [];
+    render(
+      <MemoryRouter initialEntries={['/?project=a']}>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByText('actions.addNewTopic'));
+    expect(navigate).toHaveBeenCalledWith('/?project=a');
+    expect(screen.queryByTestId('project-chat')).toBeNull();
+  });
+
+  it('shows the empty message when no visible chats remain after filtering', () => {
+    chats.topics = [
+      { id: 'other', title: 'Other agent', favorite: false, agentId: 'other-agent' },
+      {
+        id: 'system',
+        title: 'Background task',
+        favorite: false,
+        agentId: 'legal-agent',
+        trigger: MAIN_SIDEBAR_EXCLUDE_TRIGGERS[0],
+      },
+    ];
+    render(
+      <MemoryRouter initialEntries={['/?project=a']}>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('actions.addNewTopic')).toBeTruthy();
+    expect(screen.queryByTestId('project-chat')).toBeNull();
+  });
+
+  it.each([undefined, new Error('network')])(
+    'does not claim the project is empty before a successful load (%s)',
+    (error) => {
+      chats.hasData = false;
+      chats.error = error;
+      chats.topics = [];
+      render(
+        <MemoryRouter initialEntries={['/?project=a']}>
+          <LegalProjects />
+        </MemoryRouter>,
+      );
+      expect(screen.queryByText('actions.addNewTopic')).toBeNull();
+      if (error) expect(screen.getByRole('alert')).toHaveTextContent('Request failed');
+    },
+  );
+
+  it('replaces the empty message with the first chat after it is saved', () => {
+    chats.topics = [];
+    const view = render(
+      <MemoryRouter initialEntries={['/?project=a']}>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('actions.addNewTopic')).toBeTruthy();
+    chats.topics = [{ id: 'first', title: 'First chat', favorite: false, agentId: 'legal-agent' }];
+    view.rerender(
+      <MemoryRouter initialEntries={['/?project=a']}>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText('actions.addNewTopic')).toBeNull();
+    expect(screen.getByTestId('project-chat')).toHaveTextContent('First chat');
+  });
+
   it('keeps pinned chats first inside their project without a separate pinned heading', () => {
     render(
       <MemoryRouter initialEntries={['/?project=a']}>
@@ -76,6 +269,147 @@ describe('legal project section', () => {
     fireEvent.click(screen.getByRole('button', { name: 'New project' }));
     expect(create).toHaveBeenCalledOnce();
   });
+  it('renders a configured project icon in the sidebar', () => {
+    projectAvatar.value =
+      'data:image/svg+xml,' +
+      encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" stroke="#ef4444"/>');
+    render(
+      <MemoryRouter>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('img', { name: 'Project A' })).toHaveAttribute(
+      'src',
+      projectAvatar.value,
+    );
+  });
+
+  it('keeps the action trigger inside an inactive project row when its chat is open', () => {
+    render(
+      <MemoryRouter initialEntries={['/?project=a&topic=regular']}>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    const row = screen.getAllByTestId('project-row')[0];
+    expect(row).toHaveAttribute('data-active', 'false');
+    expect(row.querySelector('svg')).toHaveAttribute('stroke', cssVar.colorText);
+    expect(screen.getByText('Project A').style.color).toBe(cssVar.colorText);
+    expect(screen.getAllByTestId('project-row')[1].querySelector('svg')).toHaveAttribute(
+      'stroke',
+      cssVar.colorTextDescription,
+    );
+    fireEvent.pointerEnter(row);
+    expect(row).toContainElement(screen.getAllByRole('button', { name: 'list.moreActions' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'list.moreActions' })[0]);
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('opens a small menu first and opens settings only after selecting it', async () => {
+    render(
+      <MemoryRouter>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    fireEvent.pointerEnter(screen.getAllByTestId('project-row')[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'list.moreActions' }));
+    const settingsItem = await screen.findByRole('menuitem', { name: 'settings.title' });
+    expect(settings).not.toHaveBeenCalled();
+    expect(screen.getByRole('menuitem', { name: 'rename.action' })).toBeTruthy();
+    expect(screen.getByRole('menuitem', { name: 'list.deleteAction' })).toBeTruthy();
+    fireEvent.click(settingsItem);
+    expect(settings).toHaveBeenCalledWith('a');
+    await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());
+    expect(navigate).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('project-chat')).toBeNull();
+  });
+
+  it('opens rename from the project menu', async () => {
+    render(
+      <MemoryRouter>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    fireEvent.pointerEnter(screen.getAllByTestId('project-row')[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'list.moreActions' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'rename.action' }));
+    expect(rename).toHaveBeenCalledWith(expect.objectContaining({ id: 'a' }));
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('asks for confirmation before deleting and leaves the selected project only after success', async () => {
+    render(
+      <MemoryRouter initialEntries={['/?project=a']}>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    fireEvent.pointerEnter(screen.getAllByTestId('project-row')[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'list.moreActions' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'list.deleteAction' }));
+    expect(confirmDelete).toHaveBeenCalledWith(
+      expect.objectContaining({ project: { id: 'a', name: 'Project A' } }),
+    );
+    expect(deleteProject).not.toHaveBeenCalled();
+    expect(navigate).not.toHaveBeenCalled();
+    await confirmDelete.mock.calls[0][0].onConfirm();
+    expect(deleteProject).toHaveBeenCalledWith('a');
+    expect(navigate).toHaveBeenCalledWith('/');
+  });
+
+  it('keeps the selected project open if deleting fails', async () => {
+    deleteProject.mockRejectedValueOnce(new Error('network'));
+    render(
+      <MemoryRouter initialEntries={['/?project=a']}>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    fireEvent.pointerEnter(screen.getAllByTestId('project-row')[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'list.moreActions' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'list.deleteAction' }));
+    await expect(confirmDelete.mock.calls[0][0].onConfirm()).rejects.toThrow('network');
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('defers both actions until the project row is hovered or focused', () => {
+    render(
+      <MemoryRouter>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByRole('button', { name: 'list.moreActions' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'actions.addNewTopicInProject' })).toBeNull();
+    fireEvent.focus(screen.getAllByTestId('project-row')[0]);
+    expect(screen.getByRole('button', { name: 'list.moreActions' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'actions.addNewTopicInProject' })).toBeTruthy();
+  });
+
+  it('opens a new project draft without collapsing the project or creating a topic', () => {
+    render(
+      <MemoryRouter>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    fireEvent.pointerEnter(screen.getAllByTestId('project-row')[0]);
+    const newChat = screen.getByRole('button', { name: 'actions.addNewTopicInProject' });
+    fireEvent.click(newChat);
+    expect(navigate).toHaveBeenCalledOnce();
+    expect(navigate).toHaveBeenCalledWith('/?project=a');
+    expect(screen.getAllByTestId('project-chat')).toHaveLength(2);
+    fireEvent.click(newChat);
+    expect(screen.getAllByTestId('project-chat')).toHaveLength(2);
+  });
+
+  it('toggles by clicking the heading while keeping create independent', () => {
+    render(
+      <MemoryRouter>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByText('Project', { selector: 'span' }));
+    expect(screen.getByText('Project A')).not.toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'New project' }));
+    expect(screen.getByText('Project A')).not.toBeVisible();
+  });
+
   it('collapses the project list while keeping the plus available', () => {
     render(
       <MemoryRouter>

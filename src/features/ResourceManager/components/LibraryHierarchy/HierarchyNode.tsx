@@ -2,6 +2,7 @@
 
 import { DERIVED_DOCUMENT_SOURCE_TYPE } from '@lobechat/const';
 import { Block, cx, Flexbox, Icon, Input, stopPropagation, toast, Tooltip } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { FileText, FolderIcon, FolderOpenIcon, LockIcon } from 'lucide-react';
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -315,7 +316,7 @@ export const HierarchyNode = memo<HierarchyNodeProps>(
       };
 
       return (
-        <Flexbox gap={2}>
+        <Flexbox gap={1}>
           <Block
             clickable
             horizontal
@@ -367,7 +368,11 @@ export const HierarchyNode = memo<HierarchyNodeProps>(
               gap={metrics.gap}
               style={{ minHeight: metrics.iconBox, minWidth: 0, overflow: 'hidden' }}
             >
-              <Icon icon={isExpanded ? FolderOpenIcon : FolderIcon} size={metrics.iconSize} />
+              <Icon
+                color={isActive ? cssVar.colorText : cssVar.colorTextDescription}
+                icon={isExpanded ? FolderOpenIcon : FolderIcon}
+                size={metrics.iconSize}
+              />
               {isRenaming ? (
                 <Input
                   ref={inputRef}
@@ -393,6 +398,7 @@ export const HierarchyNode = memo<HierarchyNodeProps>(
                   style={{
                     flex: 1,
                     fontSize: metrics.fontSize,
+                    color: isActive ? cssVar.colorText : cssVar.colorTextSecondary,
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
@@ -419,7 +425,7 @@ export const HierarchyNode = memo<HierarchyNodeProps>(
     };
 
     return (
-      <Flexbox gap={2}>
+      <Flexbox gap={1}>
         <Block
           clickable
           horizontal

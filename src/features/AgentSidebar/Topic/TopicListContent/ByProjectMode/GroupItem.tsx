@@ -33,6 +33,7 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { TailMarquee } from '@/components/TailMarquee';
 import { useCommitWorkingDirectory } from '@/features/ChatInput/ControlBar/useCommitWorkingDirectory';
+import { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { ProjectAvatar } from '@/features/Projects/ProjectAvatar';
 import { AgentDirectoryActions } from '@/features/Projects/WorkingDirectories/AgentDirectoryActions';
@@ -105,6 +106,7 @@ const GroupItemBody = memo<GroupItemBodyProps>((props) => {
   const { group, expanded, navigate, router, routePrefix, targetAgentId } = props;
   const { id, title, children, deviceId: groupDeviceId } = group;
   const metrics = useNavItemMetrics();
+  const sectionTriggerStyle = useSectionTriggerStyle();
   const scope = useTopicListScope();
   // `project-id:` groups merge every directory of one project — resolve the
   // project through any of its directories; directory/path groups keep the
@@ -354,7 +356,7 @@ const GroupItemBody = memo<GroupItemBodyProps>((props) => {
   return (
     <AccordionItem value={id}>
       <AccordionHeader className={'accordion-header'}>
-        <AccordionTrigger style={{ paddingBlock: 4, paddingInline: 4 }}>
+        <AccordionTrigger style={sectionTriggerStyle}>
           <Flexbox
             horizontal
             align="center"

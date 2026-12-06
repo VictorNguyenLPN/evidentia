@@ -43,10 +43,10 @@ const Body = memo(() => {
   if (!slug) return null;
 
   return (
-    <Flexbox gap={4} paddingInline={4}>
+    <Flexbox gap={1} paddingInline={4}>
       <SearchSection scope={searchScope}>
         <Accordion
-          gap={8}
+          gap={1}
           indicatorPlacement="inline"
           styles={{ trigger: sectionTriggerStyle }}
           value={expandedGroups}

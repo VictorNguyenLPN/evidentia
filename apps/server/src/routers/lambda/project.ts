@@ -19,7 +19,6 @@ import { ProjectOverviewRepository } from '@/database/repositories/projectOvervi
 import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
-import { createDefaultChannel } from '@/server/services/channel/defaultChannel';
 import {
   deleteProjectKeepingChannels,
   leaveProjectChannels,
@@ -233,13 +232,6 @@ export const projectRouter = router({
           ctx.projectModel,
           await ctx.projectRepo.create(input).catch(rethrowDuplicateProjectField),
         );
-        await createDefaultChannel({
-          agentId: project.coordinatorAgentId,
-          db: ctx.serverDB,
-          projectId: project.id,
-          userId: ctx.userId,
-          workspaceId: ctx.workspaceId ?? undefined,
-        });
         return { data: project, message: 'Project created', success: true };
       } catch (error) {
         mapProjectError(error, 'create');

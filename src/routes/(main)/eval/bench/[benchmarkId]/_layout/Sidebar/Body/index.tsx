@@ -24,7 +24,7 @@ const Body = memo(() => {
   const dashboardPath = benchmarkHomePath(benchmarkId || '', lobeBench);
 
   return (
-    <Flexbox gap={8} paddingInline={4}>
+    <Flexbox gap={1} paddingInline={4}>
       <Flexbox paddingInline={4}>
         <WorkspaceLink
           to={dashboardPath}
@@ -44,7 +44,7 @@ const Body = memo(() => {
       <AccordionRoot
         defaultValue={['datasets', 'runs']}
         indicatorPlacement="inline"
-        style={{ gap: 8 }}
+        style={{ gap: 1 }}
       >
         <DatasetList activeKey={activeKey} benchmarkId={benchmarkId || ''} itemKey="datasets" />
         <RunList activeKey={activeKey} benchmarkId={benchmarkId || ''} itemKey="runs" />

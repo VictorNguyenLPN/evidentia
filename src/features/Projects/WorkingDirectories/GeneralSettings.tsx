@@ -8,6 +8,7 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 import type { ProjectDetail } from '@/store/project';
 
 import { isProjectSlugValid } from '../createProjectForm';
+import { ProjectIconPicker } from './ProjectIconPicker';
 import { useProjectLogo, useSaveProjectField } from './useProjectGeneralSettings';
 
 const NAME_MAX = 255;
@@ -39,18 +40,19 @@ const SaveButton = ({
 
 const LogoCard = ({ project }: CardProps) => {
   const { t } = useTranslation('project');
-  const { avatar, busy, onChange, onDelete, onUpload } = useProjectLogo(project);
+  const { avatar, busy, onChange, onDelete, onIconChange, onUpload } = useProjectLogo(project);
 
   return (
     <SettingCard
       description={t('settings.logoDescription')}
-      hint={t('settings.logoHint')}
-      title={t('settings.logo')}
+      hint={t('settings.iconHint')}
+      title={t('settings.icon')}
       extra={
         <EmojiPicker
           allowDelete={!!avatar}
           allowUpload={{ enableEmoji: true }}
           loading={busy}
+          open={busy ? false : undefined}
           shape="square"
           size={80}
           // Seeds the generated avatar shown while the project has no logo.
@@ -61,7 +63,9 @@ const LogoCard = ({ project }: CardProps) => {
           onUpload={onUpload}
         />
       }
-    />
+    >
+      <ProjectIconPicker busy={busy} project={project} onSave={onIconChange} />
+    </SettingCard>
   );
 };
 
@@ -172,6 +176,16 @@ const DescriptionCard = ({ project }: CardProps) => {
     </SettingCard>
   );
 };
+
+export function ProjectProfileSettings({ project }: CardProps) {
+  return (
+    <Flexbox gap={16}>
+      <LogoCard project={project} />
+      <NameCard project={project} />
+      <DescriptionCard project={project} />
+    </Flexbox>
+  );
+}
 
 export function GeneralSettings({ project }: CardProps) {
   return (

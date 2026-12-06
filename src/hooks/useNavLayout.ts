@@ -1,4 +1,4 @@
-import { HomeIcon } from 'lucide-react';
+import { SquarePen } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -35,11 +35,16 @@ export interface NavLayout {
 }
 
 export const useNavLayout = (): NavLayout => {
-  const { t } = useTranslation(['common', 'chat']);
+  const { t } = useTranslation(['common', 'chat', 'topic']);
   const { hideGitHub } = useServerConfigStore(featureFlagsSelectors);
 
   const topNavItems: NavItem[] = [
-    { icon: HomeIcon, key: SidebarTabKey.Home, title: t('tab.home'), url: '/' },
+    {
+      icon: SquarePen,
+      key: SidebarTabKey.Home,
+      title: t('actions.addNewTopic', { ns: 'topic' }),
+      url: '/',
+    },
     {
       icon: getRouteById('resource')!.icon,
       key: SidebarTabKey.Resource,

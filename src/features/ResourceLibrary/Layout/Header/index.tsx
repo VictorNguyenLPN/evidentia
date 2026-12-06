@@ -39,7 +39,7 @@ const Header = memo(() => {
         root rather than in whatever folder the URL happens to be in; each
         folder row carries its own "+" for creating inside that folder.
       */}
-      <Flexbox horizontal align={'center'} gap={4} paddingBlock={'0 8px'} paddingInline={8}>
+      <Flexbox horizontal align={'center'} gap={4} paddingInline={8}>
         <LibrarySearchBar />
         <SortDropdown />
         <AddButton iconOnly rootLevel />

@@ -121,7 +121,7 @@ const ShareVisitorSidebarNav = () => {
   return (
     <SideBarLayout
       body={
-        <Flexbox gap={4} paddingInline={4}>
+        <Flexbox gap={1} paddingInline={4}>
           <Flexbox horizontal align={'center'} gap={4} paddingBlock={4} paddingInline={8}>
             <Text fontSize={12} type={'secondary'} weight={500}>
               {t('shareVisitorTopics.title')}
@@ -141,7 +141,7 @@ const ShareVisitorSidebarNav = () => {
           ) : (
             <AccordionRoot
               indicatorPlacement="inline"
-              style={{ gap: 2 }}
+              style={{ gap: 1 }}
               value={expanded}
               onValueChange={(next) => {
                 const open = next as string[];

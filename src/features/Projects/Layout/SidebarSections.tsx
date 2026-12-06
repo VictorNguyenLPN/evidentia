@@ -38,7 +38,7 @@ const SidebarSections = memo<SidebarSectionsProps>(
     return (
       <AccordionRoot
         indicatorPlacement="inline"
-        style={{ gap: 8, paddingBlock: 12 }}
+        style={{ gap: 1 }}
         value={expandedKeys}
         onValueChange={(next) => {
           const keys = next as string[];

@@ -7,11 +7,11 @@ describe('resolveNavItemMetrics', () => {
     expect(resolveNavItemMetrics(null)).toMatchObject({ radius: undefined, rowHeight: 36 });
   });
 
-  it('uses 32px rows with 28px section headers in a compact nav panel', () => {
+  it('uses 32px rows and section headers in a compact nav panel', () => {
     expect(resolveNavItemMetrics('compact')).toMatchObject({
       fontSize: 13,
       rowHeight: 32,
-      sectionTriggerPaddingBlock: 2,
+      sectionTriggerPaddingBlock: 4,
     });
   });
 
@@ -27,11 +27,11 @@ describe('resolveNavItemMetrics', () => {
     });
   });
 
-  it('uses 36px rows with 32px section headers in a loose nav panel', () => {
+  it('uses 36px rows and section headers in a loose nav panel', () => {
     expect(resolveNavItemMetrics('loose')).toMatchObject({
       fontSize: 14,
       rowHeight: 36,
-      sectionTriggerPaddingBlock: 4,
+      sectionTriggerPaddingBlock: 6,
     });
   });
 });

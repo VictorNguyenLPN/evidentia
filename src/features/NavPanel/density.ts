@@ -52,7 +52,7 @@ export const resolveNavItemMetrics = (density: InterfaceDensity | null): NavItem
     rowHeight: tokens.rowHeight,
     sectionGap: tokens.sectionGap,
     sectionLabelColor: compact ? cssVar.colorTextTertiary : cssVar.colorTextSecondary,
-    sectionTriggerPaddingBlock: (tokens.sectionHeaderHeight - SECTION_ACTION_SIZE) / 2,
+    sectionTriggerPaddingBlock: (tokens.rowHeight - SECTION_ACTION_SIZE) / 2,
     sectionTriggerPaddingInline: compact ? '6px 4px' : '8px 4px',
     twoLineGap: compact ? 2 : 3,
     twoLinePaddingBlock: compact ? 6 : 8,

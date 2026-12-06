@@ -120,7 +120,7 @@ describe('project.create with a picked main agent', () => {
   });
 });
 
-describe('project.create default Channel', () => {
+describe('project.create starts empty', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.create.mockResolvedValue({ coordinatorAgentId: null, id: 'project-1', name: 'Launch' });
@@ -129,26 +129,15 @@ describe('project.create default Channel', () => {
     );
   });
 
-  it('opens the project Channel with its resolved main agent in the caller scope', async () => {
-    const result = await caller('ws-1').create({ name: 'Launch' });
+  it.each([undefined, 'ws-1'])(
+    'creates no default conversation in scope %s',
+    async (workspaceId) => {
+      const result = await caller(workspaceId).create({ name: 'Launch' });
 
-    expect(mocks.createDefaultChannel).toHaveBeenCalledWith({
-      agentId: 'inbox',
-      db: {},
-      projectId: 'project-1',
-      userId: 'member',
-      workspaceId: 'ws-1',
-    });
-    expect(result.data).toMatchObject({ coordinatorAgentId: 'inbox', id: 'project-1' });
-  });
-
-  it('opens a personal project Channel outside any workspace', async () => {
-    await caller().create({ name: 'Launch' });
-
-    expect(mocks.createDefaultChannel).toHaveBeenCalledWith(
-      expect.objectContaining({ projectId: 'project-1', workspaceId: undefined }),
-    );
-  });
+      expect(mocks.createDefaultChannel).not.toHaveBeenCalled();
+      expect(result.data).toMatchObject({ coordinatorAgentId: 'inbox', id: 'project-1' });
+    },
+  );
 });
 
 describe('project.create duplicate field codes', () => {

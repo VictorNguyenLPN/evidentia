@@ -5,6 +5,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
+import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
 import { pageActions, usePageStore } from '@/store/page';
 
@@ -49,17 +50,19 @@ const DEFAULT_OPEN = [GroupKey.Library, GroupKey.MyDocs, GroupKey.Shared];
  */
 const ResourceSidebarContent = memo(() => {
   const workspaceId = useActiveWorkspaceId();
+  const { panelPaddingInline } = useNavItemMetrics();
 
   return (
     <SideBarLayout
+      contentStyle={{ height: 'auto' }}
       header={<Header />}
       body={
         <>
-          <Flexbox paddingBlock={8} paddingInline={4}>
+          <Flexbox paddingInline={panelPaddingInline}>
             <AccordionRoot
               defaultValue={DEFAULT_OPEN}
               indicatorPlacement="inline"
-              style={{ gap: 8 }}
+              style={{ gap: 1 }}
             >
               <SidebarBody itemKey={GroupKey.Library} />
               <PageSection itemKey={GroupKey.MyDocs} scope={'mine'} />
