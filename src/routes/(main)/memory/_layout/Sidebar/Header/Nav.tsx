@@ -125,7 +125,7 @@ const Nav = memo(() => {
   );
 
   return (
-    <Flexbox gap={12} paddingInline={4}>
+    <Flexbox gap={1} paddingInline={4}>
       {groups.map((items, index) => (
         <Flexbox gap={1} key={index}>
           {items.map((item) => {

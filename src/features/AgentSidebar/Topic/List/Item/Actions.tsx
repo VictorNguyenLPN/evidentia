@@ -30,7 +30,12 @@ const Actions = memo<ActionsProps>(
           />
         )}
         <DropdownMenu items={dropdownMenu} portalProps={dropdownPortalProps}>
-          <ActionIcon icon={MoreHorizontalIcon} size={'small'} />
+          <ActionIcon
+            aria-label={t('actions.more')}
+            icon={MoreHorizontalIcon}
+            size={'small'}
+            title={t('actions.more')}
+          />
         </DropdownMenu>
       </>
     );

@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useCreateNewModal } from '@/features/LibraryModal';
 import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 
@@ -21,6 +22,7 @@ import { LibraryList } from './LibraryList';
 
 const SidebarBody = memo<{ itemKey: string }>(({ itemKey }) => {
   const sectionTriggerStyle = useSectionTriggerStyle();
+  const { radius, paddingInline } = useNavItemMetrics();
   const { t } = useTranslation('file');
   const navigate = useWorkspaceAwareNavigate();
 
@@ -48,11 +50,12 @@ const SidebarBody = memo<{ itemKey: string }>(({ itemKey }) => {
 
   return (
     <AccordionItem value={itemKey}>
-      <AccordionHeader>
+      <AccordionHeader style={radius === undefined ? undefined : { borderRadius: radius }}>
         <AccordionTrigger style={sectionTriggerStyle}>
           <SectionTitle>{t('docs.recentLibraries')}</SectionTitle>
         </AccordionTrigger>
         <div
+          style={{ paddingInlineEnd: paddingInline }}
           className={cx(
             'accordion-action',
             accordionStyles.action,
@@ -62,7 +65,7 @@ const SidebarBody = memo<{ itemKey: string }>(({ itemKey }) => {
           {canCreate ? createButton : <Tooltip title={reason}>{createButton}</Tooltip>}
         </div>
       </AccordionHeader>
-      <AccordionPanel>
+      <AccordionPanel contentStyle={{ paddingBlockStart: 1 }}>
         <LibraryList />
       </AccordionPanel>
     </AccordionItem>

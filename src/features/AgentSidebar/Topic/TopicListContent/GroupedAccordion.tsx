@@ -69,10 +69,10 @@ const GroupedAccordion = memo<GroupedAccordionProps>(({ GroupItem }) => {
   const listRef = useScrollActiveTopicIntoView(activeTopicId, listReady);
 
   return (
-    <Flexbox gap={2} ref={listRef}>
+    <Flexbox gap={1} ref={listRef}>
       <AccordionRoot
         indicatorPlacement="inline"
-        style={{ gap: 2 }}
+        style={{ gap: 1 }}
         value={expandedKeys}
         onValueChange={(next) => setExpandedKeys(next as string[])}
       >

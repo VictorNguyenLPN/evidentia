@@ -211,6 +211,8 @@ interface TopicItemProps {
   fav?: boolean;
   /** A goal was planned in this conversation — marks the row's identity slot. */
   hasGoal?: boolean;
+  /** Keep the standard leading column empty for the chat sidebar. */
+  hideIcon?: boolean;
   id?: string;
   metadata?: ChatTopicMetadata;
   /**
@@ -256,6 +258,7 @@ const TopicItemRow = memo<TopicItemRowProps>(
     title,
     fav,
     hasGoal,
+    hideIcon,
     metadata,
     runStartedAt,
     status,
@@ -476,7 +479,9 @@ const TopicItemRow = memo<TopicItemRowProps>(
           tabIndex={0}
           titleColor={cssVar.colorText}
           icon={
-            isLoading ? (
+            hideIcon ? (
+              <span aria-hidden />
+            ) : isLoading ? (
               <RingLoadingIcon
                 ringColor={loadingRingColor}
                 size={14}
@@ -634,7 +639,7 @@ const TopicItemRow = memo<TopicItemRowProps>(
           data-topic-row=""
           description={workingDirectoryNode}
           href={href}
-          icon={leadingIconNode}
+          icon={hideIcon ? <span aria-hidden /> : leadingIconNode}
           tabIndex={0}
           title={title === '...' ? <DotsLoading gap={3} size={4} /> : title}
           titleColor={cssVar.colorText}
@@ -690,7 +695,7 @@ const TopicItemRow = memo<TopicItemRowProps>(
       >
         {editing ? (
           <InlineTitleEditor
-            icon={leadingIconNode}
+            icon={hideIcon ? <span aria-hidden /> : leadingIconNode}
             title={title}
             onAutoRename={autoRename}
             onClose={stopEditing}

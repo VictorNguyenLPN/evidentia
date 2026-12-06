@@ -24,6 +24,7 @@ import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { usePermission } from '@/hooks/usePermission';
 import { pageActions, pageSelectors, usePageStore } from '@/store/page';
 import type { PageSectionScope } from '@/store/page/projection';
@@ -47,6 +48,7 @@ interface PageSectionProps {
  */
 const PageSection = memo<PageSectionProps>(({ itemKey, scope }) => {
   const sectionTriggerStyle = useSectionTriggerStyle();
+  const { radius, paddingInline } = useNavItemMetrics();
   const { t } = useTranslation('file');
   const [creating, setCreating] = useState(false);
   const { allowed: canCreate, reason } = usePermission('create_content');
@@ -110,7 +112,7 @@ const PageSection = memo<PageSectionProps>(({ itemKey, scope }) => {
 
   return (
     <AccordionItem value={itemKey}>
-      <AccordionHeader>
+      <AccordionHeader style={radius === undefined ? undefined : { borderRadius: radius }}>
         <AccordionTrigger style={sectionTriggerStyle}>
           <Flexbox horizontal align={'center'} gap={4}>
             <SectionTitle>{title}</SectionTitle>
@@ -123,7 +125,7 @@ const PageSection = memo<PageSectionProps>(({ itemKey, scope }) => {
           align={'center'}
           className={actionsClassName}
           gap={2}
-          style={narrowed ? { opacity: 1 } : undefined}
+          style={{ paddingInlineEnd: paddingInline, ...(narrowed ? { opacity: 1 } : undefined) }}
         >
           <DropdownMenu items={viewMenu}>
             <ActionIcon
@@ -144,14 +146,14 @@ const PageSection = memo<PageSectionProps>(({ itemKey, scope }) => {
             (canCreate ? createButton : <Tooltip title={reason}>{createButton}</Tooltip>)}
         </Flexbox>
       </AccordionHeader>
-      <AccordionPanel>
+      <AccordionPanel contentStyle={{ paddingBlockStart: 1 }}>
         <AsyncBoundary
           data={groups}
           error={error}
           errorVariant={'inline'}
           isEmpty={groups?.length === 0}
           isLoading={groups === undefined && !error}
-          loading={<SkeletonList paddingInline={4} rows={3} />}
+          loading={<SkeletonList rows={3} />}
           empty={
             narrowed ? (
               <Text fontSize={12} style={{ paddingInline: 12 }} type={'secondary'}>
@@ -171,7 +173,7 @@ const PageSection = memo<PageSectionProps>(({ itemKey, scope }) => {
           }
           onRetry={() => revalidate()}
         >
-          <Flexbox gap={1} paddingInline={4}>
+          <Flexbox gap={1}>
             {groups?.map(({ id, rows }) => (
               <Fragment key={id}>
                 {id !== 'all' && <GroupTitle id={id} />}

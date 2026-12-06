@@ -72,7 +72,7 @@ const LibraryList = memo(() => {
       errorVariant={'inline'}
       isEmpty={isEmpty}
       isLoading={showSkeleton}
-      loading={<SkeletonList paddingInline={4} rows={3} />}
+      loading={<SkeletonList rows={3} />}
       empty={
         <EmptyNavItem
           disabled={!canCreate}
@@ -84,7 +84,7 @@ const LibraryList = memo(() => {
       }
       onRetry={() => revalidate()}
     >
-      <Flexbox gap={1} paddingInline={4}>
+      <Flexbox gap={1}>
         {recent?.map((item) => (
           <Item
             avatar={item.avatar}

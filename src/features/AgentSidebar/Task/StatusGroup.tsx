@@ -15,6 +15,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { EXECUTION_STATUS_VISUALS, type ExecutionStatusVisual } from '@/components/ExecutionStatus';
+import { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 import type { TaskGroupItem } from '@/store/task/slices/list/initialState';
 
@@ -34,6 +35,7 @@ interface StatusGroupProps {
 }
 
 const StatusGroup = memo<StatusGroupProps>(({ group }) => {
+  const sectionTriggerStyle = useSectionTriggerStyle();
   const { t } = useTranslation('chat');
   const { taskId } = useActiveRouteParams<{ taskId?: string }>();
   const meta = STATUS_META[group.key];
@@ -42,7 +44,7 @@ const StatusGroup = memo<StatusGroupProps>(({ group }) => {
   return (
     <AccordionItem value={group.key}>
       <AccordionHeader>
-        <AccordionTrigger style={{ paddingBlock: 4, paddingInline: 4 }}>
+        <AccordionTrigger style={sectionTriggerStyle}>
           <Flexbox horizontal align="center" gap={8} height={24} style={{ overflow: 'hidden' }}>
             <Center flex={'none'} height={24} width={24}>
               <Icon color={meta.color} icon={meta.icon} size={{ size: 14, strokeWidth: 1.75 }} />

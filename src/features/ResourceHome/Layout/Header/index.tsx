@@ -3,6 +3,7 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Nav } from '@/features/HomeSidebar/Header/components/Nav';
 import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { ResourceModeToggle } from '@/features/ResourceManager/components/ResourceModeToggle';
 
@@ -22,6 +23,7 @@ const Header = memo(() => {
           },
         ]}
       />
+      <Nav />
       <CategoryMenu />
     </>
   );

@@ -31,7 +31,7 @@ const List = memo<
 
   return (
     <GenerationTopicStoreProvider value={{ namespace, useStore: useStore as any }}>
-      <Flexbox gap={4} paddingBlock={1}>
+      <Flexbox gap={1} paddingBlock={1}>
         <TopicList viewMode={viewMode} visibility={visibility} />
       </Flexbox>
     </GenerationTopicStoreProvider>

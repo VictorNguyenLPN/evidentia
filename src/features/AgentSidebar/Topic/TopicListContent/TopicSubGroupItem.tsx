@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 
 import { TailMarquee } from '@/components/TailMarquee';
 import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
+import { useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { type ChatTopic, type GroupedTopic } from '@/types/topic';
 
@@ -70,6 +71,7 @@ const TopicSubGroupItem = memo<TopicSubGroupItemProps>(
     title,
   }) => {
     const metrics = useNavItemMetrics();
+    const sectionTriggerStyle = useSectionTriggerStyle();
     const { t } = useTranslation('topic');
     const { t: tProject } = useTranslation('project');
     // A folded section keeps the parent row's running / awaiting / failed
@@ -81,7 +83,7 @@ const TopicSubGroupItem = memo<TopicSubGroupItemProps>(
         <AccordionHeader className={'accordion-header'}>
           {/* Same icon column and gap as the parent row, so the section
               title lines up with the parent name and the topics below. */}
-          <AccordionTrigger style={{ paddingBlock: 2, paddingInline: 4 }}>
+          <AccordionTrigger style={sectionTriggerStyle}>
             <Flexbox
               horizontal
               align="center"

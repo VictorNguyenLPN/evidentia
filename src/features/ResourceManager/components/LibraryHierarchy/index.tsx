@@ -104,7 +104,7 @@ const LibraryHierarchy = memo(() => {
               style={{ height: '100%' }}
             >
               {visibleNodes.map(({ item, key, level, parentKey }) => (
-                <div key={key} style={{ paddingBottom: 2 }}>
+                <div key={key} style={{ paddingBottom: 1 }}>
                   <HierarchyNode
                     isExpanded={!!expanded[item.id]}
                     isLoading={status[item.id] === 'loading'}

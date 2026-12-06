@@ -73,7 +73,7 @@ const ProfileNav = ({ active }: ProfileNavProps) => {
   return (
     <SideBarLayout
       body={
-        <Flexbox gap={12} paddingInline={4}>
+        <Flexbox gap={1} paddingInline={4}>
           {groupAgentProfileTabOptions(options).map((group) => (
             <Flexbox gap={1} key={group.key}>
               {group.key !== 'general' && group.key !== 'profile' && (

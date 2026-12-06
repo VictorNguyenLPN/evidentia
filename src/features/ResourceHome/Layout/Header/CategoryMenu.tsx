@@ -2,9 +2,8 @@
 
 import { Flexbox } from '@lobehub/ui';
 import {
-  ClipboardListIcon,
   HardDriveIcon,
-  HouseIcon,
+  LayoutDashboardIcon,
   LibraryBigIcon,
   type LucideIcon,
   ServerIcon,
@@ -13,10 +12,10 @@ import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { useBusinessResourceCategories } from '@/business/client/features/ResourceCategories';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
@@ -30,7 +29,6 @@ import {
   resolveDocsSection,
   RESOURCE_HOME_PATH,
   SANDBOX_STORAGE_PATH,
-  WORKS_PATH,
 } from '../../paths';
 
 interface SectionItem {
@@ -47,18 +45,14 @@ interface SectionItem {
  */
 const CategoryMenu = memo(() => {
   const { t } = useTranslation('file');
+  const { panelPaddingInline } = useNavItemMetrics();
   const setMode = useResourceManagerStore((s) => s.setMode);
   const navigate = useWorkspaceAwareNavigate();
   const location = useActiveLocation();
   // The real href carries the workspace prefix too, so a middle-click or
   // "open in new tab" stays in the same workspace as a plain click.
   const workspaceSlug = useActiveWorkspaceSlug();
-  // Business Works types keep their own routes but belong to Works.
-  const businessCategories = useBusinessResourceCategories();
-  const activeSection = resolveDocsSection(
-    location.pathname,
-    businessCategories.map((category) => category.url),
-  );
+  const activeSection = resolveDocsSection(location.pathname);
 
   // A workspace always has sandbox drives; a personal account has one only
   // where the drive service runs — a self-hosted deployment has none.
@@ -68,7 +62,12 @@ const CategoryMenu = memo(() => {
 
   const items = useMemo<SectionItem[]>(
     () => [
-      { icon: HouseIcon, key: 'home', title: t('docs.section.home'), url: RESOURCE_HOME_PATH },
+      {
+        icon: LayoutDashboardIcon,
+        key: 'home',
+        title: t('docs.section.overview'),
+        url: RESOURCE_HOME_PATH,
+      },
       { icon: HardDriveIcon, key: 'drive', title: t('docs.section.drive'), url: DRIVE_PATH },
       ...(showSandboxStorage
         ? [
@@ -86,13 +85,12 @@ const CategoryMenu = memo(() => {
         title: t('docs.section.library'),
         url: LIBRARY_INDEX_PATH,
       },
-      { icon: ClipboardListIcon, key: 'works', title: t('docs.section.works'), url: WORKS_PATH },
     ],
     [showSandboxStorage, t],
   );
 
   return (
-    <Flexbox gap={1} paddingInline={4}>
+    <Flexbox gap={1} paddingInline={panelPaddingInline}>
       {items.map((item) => (
         <Link
           key={item.key}

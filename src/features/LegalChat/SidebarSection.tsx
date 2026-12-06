@@ -1,14 +1,17 @@
-import { ActionIcon, Flexbox } from '@lobehub/ui';
-import * as stylex from '@stylexjs/stylex';
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import {
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionRoot,
+  accordionStyles,
+  AccordionTrigger,
+  cx,
+} from '@lobehub/ui';
 import { type ReactNode, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
-
-const styles = stylex.create({
-  heading: { margin: 0, fontSize: 'inherit', lineHeight: 1, flex: '1' },
-});
+import { useNavItemMetrics } from '@/features/NavPanel/density';
 
 export const SidebarSection = ({
   title,
@@ -23,27 +26,38 @@ export const SidebarSection = ({
   const [open, setOpen] = useState(true);
   const id = useId();
   const headerStyle = useSectionTriggerStyle();
+  const metrics = useNavItemMetrics();
   const label = t(open ? 'sidebar.collapseSection' : 'sidebar.expandSection', { name: title });
   return (
     <section aria-label={title}>
-      <Flexbox horizontal align="center" gap={4} style={headerStyle}>
-        <ActionIcon
-          aria-controls={id}
-          aria-expanded={open}
-          aria-label={label}
-          icon={open ? ChevronDown : ChevronRight}
-          size="small"
-          title={label}
-          onClick={() => setOpen(!open)}
-        />
-        <h2 className={stylex.props(styles.heading).className}>
-          <SectionTitle>{title}</SectionTitle>
-        </h2>
-        {actions}
-      </Flexbox>
-      <div hidden={!open} id={id}>
-        {children}
-      </div>
+      <AccordionRoot
+        indicatorPlacement="inline"
+        value={open ? [id] : []}
+        onValueChange={(values) => setOpen(values.includes(id))}
+      >
+        <AccordionItem value={id}>
+          <AccordionHeader
+            aria-label={title}
+            aria-level={2}
+            style={metrics.radius === undefined ? undefined : { borderRadius: metrics.radius }}
+          >
+            <AccordionTrigger aria-label={label} style={headerStyle}>
+              <SectionTitle>{title}</SectionTitle>
+            </AccordionTrigger>
+            {actions && (
+              <div
+                className={cx(accordionStyles.action, accordionStyles.actionBorderless)}
+                style={{ paddingInlineEnd: metrics.paddingInline }}
+              >
+                {actions}
+              </div>
+            )}
+          </AccordionHeader>
+          <AccordionPanel keepMounted contentStyle={{ paddingBlockStart: 1, paddingBlockEnd: 0 }}>
+            {children}
+          </AccordionPanel>
+        </AccordionItem>
+      </AccordionRoot>
     </section>
   );
 };

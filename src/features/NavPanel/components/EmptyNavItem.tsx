@@ -25,14 +25,24 @@ const EmptyNavItem = memo<EmptyStatusProps>(({ title, onClick, className, disabl
     <Block
       horizontal
       align={'center'}
+      aria-disabled={disabled || undefined}
       className={className}
       clickable={!disabled}
       gap={metrics.gap}
       height={metrics.rowHeight}
       paddingInline={metrics.paddingInline}
+      role="button"
       style={mergedStyle}
+      tabIndex={disabled ? -1 : 0}
       variant={'borderless'}
       onClick={disabled ? undefined : onClick}
+      onKeyDown={(event) => {
+        if (disabled || event.target !== event.currentTarget) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onClick();
+        }
+      }}
     >
       <Center flex={'none'} height={metrics.iconBox} width={metrics.iconBox}>
         <Icon icon={PlusIcon} size={'small'} />
@@ -40,7 +50,7 @@ const EmptyNavItem = memo<EmptyStatusProps>(({ title, onClick, className, disabl
       {/* One line like a NavItem: a long title (e.g. in a narrow sidebar) truncates
           instead of wrapping out of the fixed-height row. */}
       <Text
-        ellipsis={{ tooltipWhenOverflow: true }}
+        ellipsis
         fontSize={metrics.fontSize}
         style={{ flex: 1, minWidth: 0 }}
         type={'secondary'}

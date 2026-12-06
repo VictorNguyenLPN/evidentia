@@ -82,5 +82,12 @@ export const useProjectLogo = (project: ProjectDetail['project']) => {
 
   const onDelete = () => saveLogo(null);
 
-  return { avatar, busy: uploading || saving, onChange, onDelete, onUpload };
+  return {
+    avatar,
+    busy: uploading || saving,
+    onChange,
+    onDelete,
+    onIconChange: saveLogo,
+    onUpload,
+  };
 };

@@ -41,7 +41,7 @@ const Body = memo(() => {
   useFetchExperiments();
 
   return (
-    <Flexbox gap={8} paddingInline={4}>
+    <Flexbox gap={1} paddingInline={4}>
       <Flexbox gap={1}>
         <WorkspaceLink
           to="/eval"
@@ -60,7 +60,7 @@ const Body = memo(() => {
       <AccordionRoot
         defaultValue={['benchmarks', 'datasets', 'experiments']}
         indicatorPlacement="inline"
-        style={{ gap: 8 }}
+        style={{ gap: 1 }}
       >
         <ExperimentList activeKey={activeKey} itemKey="experiments" />
         <BenchmarkList activeKey={activeKey} itemKey="benchmarks" />

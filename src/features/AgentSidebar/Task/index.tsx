@@ -104,7 +104,7 @@ const TaskList = memo<TaskListProps>(({ itemKey }) => {
           <AccordionRoot
             defaultValue={orderedGroups.map((g) => g.key)}
             indicatorPlacement="inline"
-            style={{ gap: 2 }}
+            style={{ gap: 1 }}
           >
             {orderedGroups.map((group) => (
               <StatusGroup group={group} key={group.key} />

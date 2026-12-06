@@ -142,6 +142,7 @@ export interface NavItemProps extends Omit<BlockProps, 'children' | 'title'> {
    */
   href?: string;
   icon?: IconProps['icon'];
+  iconColor?: string;
   iconSize?: number;
   loading?: boolean;
   slots?: NavItemSlots;
@@ -154,10 +155,10 @@ export interface NavItemProps extends Omit<BlockProps, 'children' | 'title'> {
   titleColor?: string;
   /**
    * Reveal an overflowing title by sliding it to its tail while the row is
-   * hovered, instead of showing it in a tooltip. Use for rows whose titles are
+   * hovered. Use for rows whose titles are
    * long free text (topic titles); at rest a clipped title fades out at its
    * right edge instead of ending in an ellipsis. Under reduced motion or an
-   * RTL locale the row keeps the ellipsis and tooltip, since the slide and the
+   * RTL locale the row keeps the ellipsis, since the slide and the
    * edge fades assume left-to-right text.
    */
   titleMarquee?: boolean;
@@ -171,6 +172,7 @@ const NavItem = memo<NavItemProps>(
     active,
     href,
     icon,
+    iconColor: iconColorProp,
     iconSize: iconSizeProp,
     title,
     titleColor,
@@ -218,7 +220,7 @@ const NavItem = memo<NavItemProps>(
       onFocus?.(e);
     };
 
-    const iconColor = active ? cssVar.colorText : cssVar.colorTextDescription;
+    const iconColor = iconColorProp ?? (active ? cssVar.colorText : cssVar.colorTextDescription);
     const textColor = titleColor ?? (active ? cssVar.colorText : cssVar.colorTextSecondary);
     const variant = active ? 'filled' : 'borderless';
 
@@ -254,12 +256,7 @@ const NavItem = memo<NavItemProps>(
         </span>
       </Text>
     ) : (
-      <Text
-        color={textColor}
-        ellipsis={{ tooltipWhenOverflow: true }}
-        fontSize={metrics.fontSize}
-        style={titleStyle}
-      >
+      <Text ellipsis color={textColor} fontSize={metrics.fontSize} style={titleStyle}>
         {title}
       </Text>
     );

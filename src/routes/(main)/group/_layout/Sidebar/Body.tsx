@@ -14,7 +14,7 @@ const Body = () => {
       <AccordionRoot
         defaultValue={[ChatSidebarKey.Members, ChatSidebarKey.Topic]}
         indicatorPlacement="inline"
-        style={{ gap: 8 }}
+        style={{ gap: 1 }}
       >
         <Members itemKey={ChatSidebarKey.Members} />
         <Topic itemKey={ChatSidebarKey.Topic} />

@@ -13,7 +13,7 @@ import type { ProjectListItem } from '@/store/project/store';
 import { projectFavoriteTarget } from '../projectFavorite';
 
 /** Favorite, rename and delete for one project, shared by its row and its folder card. */
-export const useProjectMenuItems = (project: ProjectListItem) => {
+export const useProjectMenuItems = (project: ProjectListItem, onDeleted?: () => void) => {
   const { t } = useTranslation(['project', 'common']);
   const [deleting, setDeleting] = useState(false);
   const deleteProject = useProjectStore((s) => s.deleteProject);
@@ -31,6 +31,7 @@ export const useProjectMenuItems = (project: ProjectListItem) => {
       setDeleting(false);
       throw error;
     }
+    onDeleted?.();
     toast.success(t('list.deleteSuccess', { name: project.name }));
   };
 

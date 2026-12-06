@@ -300,35 +300,45 @@ describe('TopicItem active state', () => {
     });
   });
 
-  it('renders the Project row Agent avatar and keeps its link in the Project', () => {
-    scopedTopicMock.value = {
-      agentId: 'other-agent',
-      agentAvatar: '/avatars/other.png',
-      agentName: 'Other Agent',
-    };
-    useTopicNavigationMock.mockReturnValue({
-      isInAgentSubRoute: false,
-      isInTopicContextRoute: true,
-      routeTopicId: 'project-topic',
-      urlTopicId: 'project-topic',
-      focusTopicPopup: vi.fn(),
-      navigateToTopic: vi.fn(),
-    });
-    render(
-      <TopicListScopeContext value={{ projectId: 'project-1' }}>
-        <TopicItem id="project-topic" title="Project work" />
-      </TopicListScopeContext>,
-    );
-    expect(screen.getByRole('img', { name: 'Other Agent' })).toHaveAttribute(
-      'src',
-      '/avatars/other.png',
-    );
-    expect(screen.getByTestId('nav-item')).toHaveAttribute(
-      'data-href',
-      '/team/?project=project-1&topic=project-topic',
-    );
-    expect(screen.getByTestId('nav-item')).toHaveAttribute('data-active', 'true');
-  });
+  it.each([false, true])(
+    'keeps the Project chat link and active state with hideIcon=%s',
+    (hideIcon) => {
+      scopedTopicMock.value = {
+        agentId: 'other-agent',
+        agentAvatar: '/avatars/other.png',
+        agentName: 'Other Agent',
+      };
+      useTopicNavigationMock.mockReturnValue({
+        isInAgentSubRoute: false,
+        isInTopicContextRoute: true,
+        routeTopicId: 'project-topic',
+        urlTopicId: 'project-topic',
+        focusTopicPopup: vi.fn(),
+        navigateToTopic: vi.fn(),
+      });
+      render(
+        <TopicListScopeContext value={{ projectId: 'project-1' }}>
+          <TopicItem hideIcon={hideIcon} id="project-topic" title="Project work" />
+        </TopicListScopeContext>,
+      );
+      if (hideIcon) {
+        expect(screen.queryByRole('img', { name: 'Other Agent' })).not.toBeInTheDocument();
+        expect(
+          screen.getByTestId('nav-item-leading').querySelector('[aria-hidden]'),
+        ).not.toBeNull();
+      } else {
+        expect(screen.getByRole('img', { name: 'Other Agent' })).toHaveAttribute(
+          'src',
+          '/avatars/other.png',
+        );
+      }
+      expect(screen.getByTestId('nav-item')).toHaveAttribute(
+        'data-href',
+        '/team/?project=project-1&topic=project-topic',
+      );
+      expect(screen.getByTestId('nav-item')).toHaveAttribute('data-active', 'true');
+    },
+  );
 
   it('keeps the current topic highlighted on topic page sub-routes', () => {
     useTopicNavigationMock.mockReturnValue({
