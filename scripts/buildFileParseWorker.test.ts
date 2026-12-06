@@ -1,7 +1,7 @@
 /**
  * @vitest-environment node
  */
-import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -21,12 +21,22 @@ let workerPath: string;
 
 beforeAll(async () => {
   dir = await mkdtemp(path.join(tmpdir(), 'file-parse-build-'));
-  workerPath = await buildFileParseWorker({ outdir: path.join(dir, 'dist/file-parse-worker') });
+  workerPath = await buildFileParseWorker({
+    outdir: path.join(dir, 'dist/file-parse-worker'),
+    useCache: true,
+  });
 }, 60_000);
 
 afterAll(() => rm(dir, { force: true, recursive: true }));
 
 describe('buildFileParseWorker', () => {
+  it('reuses the smoke-checked artifact on the next development startup', async () => {
+    const before = await stat(workerPath);
+    const reused = await buildFileParseWorker({ outdir: path.dirname(workerPath), useCache: true });
+    expect(reused).toBe(workerPath);
+    expect((await stat(workerPath)).mtimeMs).toBe(before.mtimeMs);
+  });
+
   it('emits one self-contained file that imports nothing but Node built-ins', async () => {
     const source = await readFile(workerPath, 'utf8');
     const bare = [...source.matchAll(/^import [^'"\n]*?from\s*["']([^"']+)["']/gm)]

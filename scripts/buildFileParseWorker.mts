@@ -16,6 +16,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Worker } from 'node:worker_threads';
 
+import { isFileParseWorkerCacheValid, writeFileParseWorkerCache } from './fileParseWorkerCache.mts';
+
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(appRoot, 'package.json'));
 
@@ -25,6 +27,7 @@ const FILE_PARSE_WORKER_FILENAME = 'fileParseWorker.mjs';
 
 interface BuildOptions {
   outdir?: string;
+  useCache?: boolean;
 }
 
 /**
@@ -88,12 +91,18 @@ const smokeCheckFileParseWorker = async (workerPath: string) => {
 
 export const buildFileParseWorker = async ({
   outdir = FILE_PARSE_WORKER_OUTDIR,
+  useCache = false,
 }: BuildOptions = {}) => {
+  const workerPath = path.join(outdir, FILE_PARSE_WORKER_FILENAME);
+  if (useCache && (await isFileParseWorkerCacheValid(workerPath))) {
+    console.info(`[file-parse-worker] cache hit ${workerPath}`);
+    return workerPath;
+  }
   const { build } = require('esbuild') as typeof import('esbuild');
   await rm(outdir, { force: true, recursive: true });
   await mkdir(outdir, { recursive: true });
 
-  await build({
+  const result = await build({
     absWorkingDir: appRoot,
     banner: {
       // CommonJS dependencies inlined into an ES module still call `require`.
@@ -104,6 +113,7 @@ export const buildFileParseWorker = async ({
     entryPoints: { fileParseWorker: FILE_PARSE_WORKER_ENTRY },
     format: 'esm',
     logLevel: 'warning',
+    metafile: true,
     outExtension: { '.js': '.mjs' },
     outdir,
     platform: 'node',
@@ -111,8 +121,33 @@ export const buildFileParseWorker = async ({
     tsconfig: path.join(appRoot, 'tsconfig.json'),
   });
 
-  const workerPath = path.join(outdir, FILE_PARSE_WORKER_FILENAME);
   await smokeCheckFileParseWorker(workerPath);
+  if (useCache) {
+    const sourceInputs = Object.keys(result.metafile.inputs).map((file) =>
+      path.resolve(appRoot, file),
+    );
+    const inputs = new Set(sourceInputs);
+    // Package exports and dependency versions affect resolution without appearing in metafile inputs.
+    for (const input of sourceInputs) {
+      let directory = path.dirname(input);
+      while (directory.startsWith(`${appRoot}${path.sep}`) || directory === appRoot) {
+        inputs.add(path.join(directory, 'package.json'));
+        directory = path.dirname(directory);
+      }
+    }
+    for (const file of [
+      'scripts/buildFileParseWorker.mts',
+      'scripts/fileParseWorkerCache.mts',
+      'tsconfig.json',
+      'pnpm-lock.yaml',
+      'bun.lock',
+      'bun.lockb',
+      'package-lock.json',
+    ])
+      inputs.add(path.join(appRoot, file));
+    inputs.add(require.resolve('esbuild/package.json'));
+    await writeFileParseWorkerCache(workerPath, [...inputs]);
+  }
   const { size } = await stat(workerPath);
   console.info(`[file-parse-worker] built ${workerPath} (${(size / 1024 / 1024).toFixed(1)} MiB)`);
   return workerPath;
