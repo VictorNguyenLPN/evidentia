@@ -1,24 +1,14 @@
-import { BRANDING_NAME } from '@lobechat/business-const';
-import {
-  getElectronIpc,
-  type UpdaterState,
-  useWatchBroadcast,
-} from '@lobechat/electron-client-ipc';
-import { Block, Button, Flexbox, Tag, toast, Tooltip } from '@lobehub/ui';
+import { BRANDING_DESCRIPTION, BRANDING_NAME } from '@lobechat/business-const';
+import { Block, Button, Flexbox, Tag } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ProductLogo } from '@/components/Branding';
-import { ABOUT, CHANGELOG_URL, DOWNLOAD_URL, MANUAL_UPGRADE_URL } from '@/const/url';
+import { ABOUT, CHANGELOG_URL, MANUAL_UPGRADE_URL } from '@/const/url';
 import { CURRENT_VERSION } from '@/const/version';
-import { applyCoreUpdate } from '@/features/Electron/updater/applyCoreUpdate';
-import { formatCoreVersion } from '@/features/Electron/updater/coreVersion';
-import { useStagedCoreUpdate } from '@/features/Electron/updater/useStagedCoreUpdate';
 import { useNewVersion } from '@/features/User/UserPanel/useNewVersion';
-import { autoUpdateService } from '@/services/electron/autoUpdate';
-import { rendererOtaService } from '@/services/electron/rendererOta';
 import { useGlobalStore } from '@/store/global';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 import {
@@ -27,43 +17,8 @@ import {
   toggleDevDockUnlocked,
 } from '@/utils/devDockUnlock';
 
-import { formatOtaVersionLabel, getDisplayedOtaVersion } from './otaVersion';
-
-const OtaVersionTag = memo(() => {
-  const [otaVersion, setOtaVersion] = useState<string | null>(null);
-  useEffect(() => {
-    let active = true;
-    rendererOtaService
-      .getStatus()
-      .then((status) => {
-        if (active) setOtaVersion((version) => version ?? getDisplayedOtaVersion(status));
-      })
-      .catch(console.error);
-    return () => {
-      active = false;
-    };
-  }, []);
-  useWatchBroadcast('coreUpdateApplied', setOtaVersion);
-
-  if (!otaVersion) return null;
-  return <Tag style={{ minWidth: 60 }}>{formatOtaVersionLabel(otaVersion)}</Tag>;
-});
-
-OtaVersionTag.displayName = 'OtaVersionTag';
-
 const EVIDENTIA_VERSION = '1.0.0';
-const UPSTREAM_VERSION = '2.3.6';
-const UPSTREAM_COMMIT = '1a918627564baeb4a349228acc877e36059fbc4d';
-const UPSTREAM_COMMIT_SHORT = UPSTREAM_COMMIT.slice(0, 10);
-const UPSTREAM_COMMIT_URL = `https://github.com/lobehub/lobehub/commit/${UPSTREAM_COMMIT}`;
-
 const styles = stylex.create({
-  legacyCommitLink: {
-    color: 'inherit',
-    fontFamily: cssVar.fontFamilyCode,
-    textDecoration: 'underline',
-    textUnderlineOffset: '2px',
-  },
   legacyNote: {
     color: cssVar.colorTextDescription,
     fontSize: 12,
@@ -81,7 +36,7 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
       s.useCheckServerVersion,
       s.useCheckLatestVersion,
     ]);
-  const { t } = useTranslation(['common', 'setting', 'electron']);
+  const { t } = useTranslation(['common', 'setting']);
 
   useCheckServerVersion();
 
@@ -98,38 +53,6 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
   } = useCheckLatestVersion(enableCheckUpdates);
 
   const showServerVersion = serverVersion && serverVersion !== CURRENT_VERSION;
-  const isDesktop = useMemo(() => !!getElectronIpc(), []);
-
-  const [updaterState, setUpdaterState] = useState<UpdaterState>({ stage: 'idle' });
-  const [buildChannel, setBuildChannel] = useState<string | null>(null);
-  const stagedCoreUpdate = useStagedCoreUpdate(isDesktop);
-  const [isApplyingCoreUpdate, setIsApplyingCoreUpdate] = useState(false);
-
-  useEffect(() => {
-    if (!isDesktop) return;
-    autoUpdateService.getUpdaterState().then(setUpdaterState);
-  }, [isDesktop]);
-
-  useEffect(() => {
-    if (!isDesktop) return;
-    autoUpdateService.getBuildChannel().then(setBuildChannel);
-  }, [isDesktop]);
-
-  useWatchBroadcast('updaterStateChanged', (state: UpdaterState) => {
-    setUpdaterState(state);
-  });
-
-  useWatchBroadcast('coreUpdateDeferred', () => setIsApplyingCoreUpdate(false));
-
-  const applyStagedCoreUpdate = async () => {
-    setIsApplyingCoreUpdate(true);
-    // On success the app relaunches or the window reloads, so keep the loading state.
-    const applied = await applyCoreUpdate(() =>
-      toast.error(t('updater.rendererUpdateError', { ns: 'electron' })),
-    );
-    if (!applied) setIsApplyingCoreUpdate(false);
-  };
-
   const devDockGestureEnabled = import.meta.env.PROD && canAccessDevDock;
 
   const handleVersionClick = () => {
@@ -141,108 +64,23 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
   };
 
   const renderUpdateButton = () => {
-    if (!isDesktop) {
-      if (hasNewVersion && MANUAL_UPGRADE_URL) {
-        return (
-          <a href={MANUAL_UPGRADE_URL} rel="noreferrer" style={{ flex: 1 }} target="_blank">
-            <Button block={mobile} type={'primary'}>
-              {t('upgradeVersion.action')}
-            </Button>
-          </a>
-        );
-      }
-      // A failed update check must not read as "up to date" — offer a retry.
-      if (updateCheckError) {
-        return (
-          <Button block={mobile} loading={isCheckingUpdate} onClick={() => recheckUpdate()}>
-            {t('checkForUpdates')}
-          </Button>
-        );
-      }
-      return null;
-    }
-
-    const { stage, progress } = updaterState;
-
-    // The shell updater only knows full app releases: once it settles on
-    // "up to date" (or fails, or cannot self-update), a downloaded core OTA
-    // update is still pending and must not be hidden behind "Already Up to Date".
-    // An in-flight or downloaded app release still takes precedence.
-    if (
-      stagedCoreUpdate &&
-      stage !== 'checking' &&
-      stage !== 'downloading' &&
-      stage !== 'downloaded'
-    ) {
+    if (hasNewVersion && MANUAL_UPGRADE_URL) {
       return (
-        <Button
-          block={mobile}
-          loading={isApplyingCoreUpdate}
-          type="primary"
-          onClick={() => void applyStagedCoreUpdate()}
-        >
-          {stagedCoreUpdate.applyMode === 'relaunch'
-            ? t('restartToUpdate')
-            : t('updater.upgradeNow', { ns: 'electron' })}
+        <a href={MANUAL_UPGRADE_URL} rel="noreferrer" style={{ flex: 1 }} target="_blank">
+          <Button block={mobile} type="primary">
+            {t('upgradeVersion.action')}
+          </Button>
+        </a>
+      );
+    }
+    if (updateCheckError) {
+      return (
+        <Button block={mobile} loading={isCheckingUpdate} onClick={() => recheckUpdate()}>
+          {t('checkForUpdates')}
         </Button>
       );
     }
-
-    switch (stage) {
-      case 'checking': {
-        return (
-          <Button loading block={mobile}>
-            {t('checkForUpdates')}
-          </Button>
-        );
-      }
-      case 'downloading': {
-        const percent = progress ? Math.round(progress.percent) : 0;
-        return (
-          <Button loading block={mobile}>
-            {t('downloadingUpdate', { percent })}
-          </Button>
-        );
-      }
-      case 'downloaded': {
-        return (
-          <Button block={mobile} type="primary" onClick={() => void autoUpdateService.installNow()}>
-            {t('restartToUpdate')}
-          </Button>
-        );
-      }
-      case 'latest': {
-        return (
-          <Button disabled block={mobile}>
-            {t('alreadyUpToDate')}
-          </Button>
-        );
-      }
-      // snap / tar.gz / a runtime-less AppImage cannot replace themselves, so the
-      // only honest action is sending the user to a fresh build.
-      case 'unsupported': {
-        return DOWNLOAD_URL.default ? (
-          <Tooltip title={t('updateUnsupported.desc')}>
-            <a href={DOWNLOAD_URL.default} rel="noreferrer" style={{ flex: 1 }} target="_blank">
-              <Button block={mobile}>{t('updateUnsupported.action')}</Button>
-            </a>
-          </Tooltip>
-        ) : (
-          <Tooltip title={t('updateUnsupported.desc')}>
-            <Button disabled block={mobile}>
-              {t('updateUnsupported.action')}
-            </Button>
-          </Tooltip>
-        );
-      }
-      default: {
-        return (
-          <Button block={mobile} onClick={() => void autoUpdateService.checkUpdate()}>
-            {t('checkForUpdates')}
-          </Button>
-        );
-      }
-    }
+    return null;
   };
 
   return (
@@ -289,15 +127,6 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
               v{EVIDENTIA_VERSION}
             </Tag>
 
-            {isDesktop && <OtaVersionTag />}
-
-            {buildChannel && buildChannel !== 'stable' && (
-              <Tag color={'gold'}>
-                {t(`setting:tab.advanced.updateChannel.${buildChannel}`, {
-                  defaultValue: buildChannel.charAt(0).toUpperCase() + buildChannel.slice(1),
-                })}
-              </Tag>
-            )}
             {showServerVersion && (
               <Tag>{t('upgradeVersion.serverVersion', { version: `v${serverVersion}` })}</Tag>
             )}
@@ -306,26 +135,9 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
                 {t('upgradeVersion.newVersion', { version: `v${latestVersion}` })}
               </Tag>
             )}
-            {stagedCoreUpdate && (
-              <Tag color={'info'}>
-                {t('upgradeVersion.newVersion', {
-                  version: formatCoreVersion(stagedCoreUpdate.version),
-                })}
-              </Tag>
-            )}
           </Flexbox>
           <div {...stylex.props(styles.legacyNote)}>
-            AI Agentic System for Legal Domain · CS Capstone Project · Based on LobeHub v
-            {UPSTREAM_VERSION} (commit{' '}
-            <a
-              {...stylex.props(styles.legacyCommitLink)}
-              href={UPSTREAM_COMMIT_URL}
-              rel="noreferrer"
-              target="_blank"
-            >
-              {UPSTREAM_COMMIT_SHORT}
-            </a>
-            )
+            {BRANDING_DESCRIPTION} · Developed from LobeHub
           </div>
         </Flexbox>
       </Flexbox>

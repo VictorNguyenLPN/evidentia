@@ -40,8 +40,6 @@
   "exclude": [
     "node_modules",
     "apps/mobile/**",
-    "apps/share/**",
-    "apps/workbench/**",
     "tmp",
     "temp",
     ".temp",

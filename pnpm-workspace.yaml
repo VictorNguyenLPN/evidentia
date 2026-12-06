@@ -23,8 +23,6 @@ packages:
   - e2e
   - apps/auth
   - apps/server
-  - apps/share
-  - apps/workbench
 
 minimumReleaseAgeExclude:
   - '@auv-js/api-client@0.0.25'

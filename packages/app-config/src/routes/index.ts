@@ -3,21 +3,17 @@ import {
   BrainCircuit,
   FilePenIcon,
   FolderKanbanIcon,
-  Image,
   LayoutDashboardIcon,
   LayoutGridPlus,
   LibraryBigIcon,
   ListTodoIcon,
   Settings,
   TargetIcon,
-  Video,
 } from 'lucide-react';
 
 export interface NavigationRoute {
   /** CMDK i18n key in common namespace */
   cmdkKey: string;
-  /** Electron i18n key in electron namespace */
-  electronKey: string;
   /** Route icon component */
   icon: LucideIcon;
   /** Unique route identifier */
@@ -36,13 +32,12 @@ export interface NavigationRoute {
 
 /**
  * Shared navigation route configuration
- * Used by both Electron navigation and CommandMenu (CMDK)
+ * Used by the command menu.
  */
 export const NAVIGATION_ROUTES: NavigationRoute[] = [
   {
     // Same label as the sidebar entry (common:tab.marketplace) in every locale.
     cmdkKey: 'tab.marketplace',
-    electronKey: 'navigation.marketplace',
     icon: LayoutGridPlus,
     id: 'community',
     // "community" stays searchable for people who knew the page by its old name.
@@ -63,28 +58,7 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
     pathPrefix: '/marketplace',
   },
   {
-    cmdkKey: 'cmdk.video',
-    electronKey: 'navigation.video',
-    icon: Video,
-    id: 'video',
-    keywords: ['video', 'generate', 'seedance', 'kling'],
-    keywordsKey: 'cmdk.keywords.video',
-    path: '/video',
-    pathPrefix: '/video',
-  },
-  {
-    cmdkKey: 'cmdk.painting',
-    electronKey: 'navigation.image',
-    icon: Image,
-    id: 'image',
-    keywords: ['painting', 'art', 'generate', 'draw'],
-    keywordsKey: 'cmdk.keywords.painting',
-    path: '/image',
-    pathPrefix: '/image',
-  },
-  {
     cmdkKey: 'cmdk.resource',
-    electronKey: 'navigation.resources',
     icon: LibraryBigIcon,
     id: 'resource',
     keywords: ['knowledge', 'files', 'library', 'documents'],
@@ -94,7 +68,6 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
   },
   {
     cmdkKey: 'cmdk.pages',
-    electronKey: 'navigation.pages',
     icon: FilePenIcon,
     id: 'page',
     keywords: ['documents', 'write', 'notes'],
@@ -105,7 +78,6 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
   },
   {
     cmdkKey: 'cmdk.memory',
-    electronKey: 'navigation.memory',
     icon: BrainCircuit,
     id: 'memory',
     keywords: ['identities', 'contexts', 'preferences', 'experiences'],
@@ -115,7 +87,6 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
   },
   {
     cmdkKey: 'cmdk.tasks',
-    electronKey: 'navigation.tasks',
     icon: ListTodoIcon,
     id: 'tasks',
     keywords: ['tasks', 'todo', 'agent', 'kanban'],
@@ -125,7 +96,6 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
   },
   {
     cmdkKey: 'tab.projects',
-    electronKey: 'navigation.projects',
     icon: FolderKanbanIcon,
     id: 'project',
     keywords: ['projects', 'workspace', 'team'],
@@ -134,7 +104,6 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
   },
   {
     cmdkKey: 'tab.goals',
-    electronKey: 'navigation.goals',
     icon: TargetIcon,
     id: 'goals',
     keywords: ['goals', 'objective', 'target', 'agent'],
@@ -143,7 +112,6 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
   },
   {
     cmdkKey: 'tab.dashboard',
-    electronKey: 'navigation.dashboard',
     icon: LayoutDashboardIcon,
     id: 'dashboard',
     keywords: ['dashboard', 'monitor', 'metrics', 'widget'],
@@ -152,7 +120,6 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
   },
   {
     cmdkKey: 'cmdk.settings',
-    electronKey: 'navigation.settings',
     icon: Settings,
     id: 'settings',
     keywords: ['settings', 'preferences', 'configuration', 'options'],

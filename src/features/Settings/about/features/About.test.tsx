@@ -7,10 +7,6 @@ vi.mock('./Version', () => ({
   Version: () => null,
 }));
 
-vi.mock('./UpdateChannel', () => ({
-  UpdateChannel: () => null,
-}));
-
 describe('About', () => {
   it('renders GitHub as an active link, 4 disabled placeholder social cards, and support email', () => {
     render(<About />);

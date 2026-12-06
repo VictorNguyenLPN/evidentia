@@ -1,19 +1,15 @@
 'use client';
 
-import { Download, HomeIcon, Image, Music, Settings, Video } from 'lucide-react';
+import { Download, HomeIcon, Settings } from 'lucide-react';
 import { createElement, type ReactElement, type ReactNode } from 'react';
 import type { RouteObject } from 'react-router';
 
-import {
-  BusinessDesktopRoutesWithMainLayout,
-  BusinessDesktopRoutesWithoutMainLayout,
-} from '@/business/client/BusinessDesktopRoutes';
+import { BusinessDesktopRoutesWithoutMainLayout } from '@/business/client/BusinessDesktopRoutes';
 import { AppsSkeleton } from '@/components/Skeleton/Apps';
 import { AgentConversationLayoutSkeleton } from '@/components/Skeleton/Conversation/AgentLayout';
 import { ConversationLayoutSkeleton } from '@/components/Skeleton/Conversation/Layout';
 import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
 import { delayed } from '@/components/Skeleton/Delayed';
-import { GenerationSkeleton } from '@/components/Skeleton/Generation';
 import {
   ProviderDetailSkeleton,
   ProviderSettingsSkeleton,
@@ -207,77 +203,6 @@ export const sharedMainAreaChildren: RouteObject[] = [
     handle: { meta: routeMeta({ Skeleton: createSurfaceSkeleton('list') }) },
     path: 'memory',
   },
-
-  // Video routes
-  {
-    children: [
-      {
-        element: dynamicElement(() => import('@/routes/(main)/(create)/video'), 'Desktop > Video', {
-          preloadId: 'video',
-        }),
-        handle: {
-          meta: routeMeta({ icon: Video, titleKey: 'navigation.video' }),
-        },
-        index: true,
-      },
-    ],
-    element: dynamicLayout(
-      () => import('@/routes/(main)/(create)/video/_layout'),
-      'Desktop > Video > Layout',
-      { preloadId: 'video' },
-    ),
-    errorElement: <ErrorBoundary />,
-    handle: { meta: routeMeta({ Skeleton: GenerationSkeleton }) },
-    path: 'video',
-  },
-
-  // Music routes
-  {
-    children: [
-      {
-        element: dynamicElement(() => import('@/routes/(main)/(create)/music'), 'Desktop > Music', {
-          preloadId: 'music',
-        }),
-        handle: {
-          meta: routeMeta({ icon: Music, titleKey: 'navigation.music' }),
-        },
-        index: true,
-      },
-    ],
-    element: dynamicLayout(
-      () => import('@/routes/(main)/(create)/music/_layout'),
-      'Desktop > Music > Layout',
-      { preloadId: 'music' },
-    ),
-    errorElement: <ErrorBoundary />,
-    handle: { meta: routeMeta({ Skeleton: GenerationSkeleton }) },
-    path: 'music',
-  },
-
-  // Image routes
-  {
-    children: [
-      {
-        element: dynamicElement(() => import('@/routes/(main)/(create)/image'), 'Desktop > Image', {
-          preloadId: 'image',
-        }),
-        handle: {
-          meta: routeMeta({ icon: Image, titleKey: 'navigation.image' }),
-        },
-        index: true,
-      },
-    ],
-    element: dynamicLayout(
-      () => import('@/routes/(main)/(create)/image/_layout'),
-      'Desktop > Image > Layout',
-      { preloadId: 'image' },
-    ),
-    errorElement: <ErrorBoundary />,
-    handle: { meta: routeMeta({ Skeleton: GenerationSkeleton }) },
-    path: 'image',
-  },
-
-  ...BusinessDesktopRoutesWithMainLayout,
 
   // Eval routes
   evalRoute,
@@ -585,7 +510,7 @@ export const createMainAreaRouteFactory = (options: MainAreaRouteOptions = {}) =
 
 export interface SharedDesktopRouteOptions {
   mainAreaChildren: RouteObject[];
-  /** Runtime-only routes, such as Web `/verify-im` or Electron `/desktop-onboarding`. */
+  /** Additional root routes. */
   platformRoutes?: RouteObject[];
   /** Optional Suspense fallback for the `/` root layout (Web holds `#loading-screen`). */
   rootFallback?: ReactNode;

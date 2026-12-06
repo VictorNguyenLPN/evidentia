@@ -44,7 +44,7 @@
   "workingDirectory.detachedHead": "HEAD scollegato a {{sha}}",
   "workingDirectory.detachedHeadShort": "staccato@{{sha}}",
   "workingDirectory.detachedWorktree": "staccato",
-  "workingDirectory.deviceOutdated": "L'app LobeHub o lh CLI su questo dispositivo non è abbastanza aggiornata per questa operazione. Aggiornala e riprova.",
+  "workingDirectory.deviceOutdated": "L'app Evidentia o lh CLI su questo dispositivo non è abbastanza aggiornata per questa operazione. Aggiornala e riprova.",
   "workingDirectory.deviceWakeFailed": "Impossibile riattivare questo dispositivo cloud. Riprova.",
   "workingDirectory.deviceWakeSlow": "Il dispositivo cloud si sta ancora avviando. Riprova tra un momento.",
   "workingDirectory.deviceWaking": "Riattivazione del dispositivo cloud in corso… Potrebbe richiedere fino a due minuti.",

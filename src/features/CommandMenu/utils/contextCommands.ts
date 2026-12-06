@@ -1,13 +1,10 @@
-import { isDesktop } from '@lobechat/const';
 import { type LucideIcon } from 'lucide-react';
 import {
   Brain,
   ChartColumnBigIcon,
   Coins,
   CreditCard,
-  EthernetPort,
   Gift,
-  Image as ImageIcon,
   Info,
   KeyboardIcon,
   KeyIcon,
@@ -145,30 +142,6 @@ export const CONTEXT_COMMANDS: Record<ContextType, ContextCommand[]> = {
       path: '/settings/hotkey',
       subPath: 'hotkey',
     },
-    {
-      icon: ImageIcon,
-      keywords: ['image', 'picture', 'photo'],
-      keywordsKey: 'cmdk.keywords.image',
-      label: 'Image Settings',
-      labelKey: 'tab.image',
-      labelNamespace: 'setting',
-      path: '/settings/image',
-      subPath: 'image',
-    },
-    ...(isDesktop
-      ? [
-          {
-            icon: EthernetPort,
-            keywords: ['proxy', 'network', 'connection'],
-            keywordsKey: 'cmdk.keywords.proxy',
-            label: 'Proxy',
-            labelKey: 'tab.proxy',
-            labelNamespace: 'setting' as const,
-            path: '/settings/proxy',
-            subPath: 'proxy',
-          },
-        ]
-      : []),
     {
       icon: ChartColumnBigIcon,
       keywords: ['stats', 'statistics', 'analytics'],

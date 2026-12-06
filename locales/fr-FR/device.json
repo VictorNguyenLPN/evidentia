@@ -44,7 +44,7 @@
   "workingDirectory.detachedHead": "HEAD détaché à {{sha}}",
   "workingDirectory.detachedHeadShort": "détaché@{{sha}}",
   "workingDirectory.detachedWorktree": "détaché",
-  "workingDirectory.deviceOutdated": "L'application LobeHub ou la CLI lh sur cet appareil est trop ancienne pour cela. Mettez-la à jour et réessayez.",
+  "workingDirectory.deviceOutdated": "L'application Evidentia ou la CLI lh sur cet appareil est trop ancienne pour cela. Mettez-la à jour et réessayez.",
   "workingDirectory.deviceWakeFailed": "Impossible de réveiller cet appareil cloud. Réessayez.",
   "workingDirectory.deviceWakeSlow": "L'appareil cloud est toujours en cours de démarrage. Réessayez dans un instant.",
   "workingDirectory.deviceWaking": "Réveil de l'appareil cloud… Cela peut prendre jusqu'à deux minutes.",

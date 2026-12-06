@@ -2,11 +2,7 @@ import type { RouteObject } from 'react-router';
 
 import { dynamicElement, dynamicLayout, ErrorBoundary } from '@/utils/router';
 
-/**
- * Account onboarding (`users.onboarding`), shared by Web and Electron.
- * Electron enters it after its local `/desktop-onboarding` setup when the
- * signed-in account has not finished it.
- */
+/** Shared onboarding route. */
 export const onboardingRoute: RouteObject = {
   children: [
     {

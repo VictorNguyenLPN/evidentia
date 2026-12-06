@@ -1,10 +1,9 @@
 'use client';
 
-import { FilePenIcon, Image, Music, Video } from 'lucide-react';
+import { FilePenIcon } from 'lucide-react';
 import { lazy } from 'react';
 import type { RouteObject } from 'react-router';
 
-import { GenerationSkeleton } from '@/components/Skeleton/Generation';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { taskRouteMeta } from '@/features/AgentTasks/routeMeta';
 import { dashboardRouteMeta, dashboardsRouteMeta } from '@/features/Dashboard/routeMeta';
@@ -195,61 +194,6 @@ const pageRoute: RouteObject = {
   path: 'page',
 };
 
-type GenerationKind = 'image' | 'music' | 'video';
-
-const GENERATION_PAGES: Record<
-  GenerationKind,
-  Pick<RouteObject, 'element'> & {
-    layout: RouteObject['element'];
-    meta: Parameters<typeof routeMeta>[0];
-  }
-> = {
-  image: {
-    element: dynamicElement(() => import('@/routes/(main)/(create)/image'), 'Mobile > Image'),
-    layout: dynamicLayout(
-      () => import('@/routes/(main)/(create)/image/_layout'),
-      'Mobile > Image > Layout',
-    ),
-    meta: { icon: Image, titleKey: 'navigation.image' },
-  },
-  music: {
-    element: dynamicElement(() => import('@/routes/(main)/(create)/music'), 'Mobile > Music'),
-    layout: dynamicLayout(
-      () => import('@/routes/(main)/(create)/music/_layout'),
-      'Mobile > Music > Layout',
-    ),
-    meta: { icon: Music, titleKey: 'navigation.music' },
-  },
-  video: {
-    element: dynamicElement(() => import('@/routes/(main)/(create)/video'), 'Mobile > Video'),
-    layout: dynamicLayout(
-      () => import('@/routes/(main)/(create)/video/_layout'),
-      'Mobile > Video > Layout',
-    ),
-    meta: { icon: Video, titleKey: 'navigation.video' },
-  },
-};
-
-const generationRoute = (kind: GenerationKind): RouteObject => ({
-  children: [
-    {
-      children: [
-        {
-          element: GENERATION_PAGES[kind].element,
-          handle: { meta: routeMeta(GENERATION_PAGES[kind].meta) },
-          index: true,
-        },
-      ],
-      // Topic URL sync plus the topic sidebar (opened as a drawer on mobile).
-      element: GENERATION_PAGES[kind].layout,
-    },
-  ],
-  element: pageLayout(`Mobile > ${kind} > Page Layout`),
-  errorElement: <ErrorBoundary />,
-  handle: { meta: routeMeta({ Skeleton: GenerationSkeleton }) },
-  path: kind,
-});
-
 const dashboardRoute: RouteObject = {
   children: [
     {
@@ -286,9 +230,6 @@ export const mobileWorkspaceRoutes: RouteObject[] = [
   resourceRoute,
   memoryRoute,
   pageRoute,
-  generationRoute('image'),
-  generationRoute('video'),
-  generationRoute('music'),
   dashboardRoute,
 ];
 

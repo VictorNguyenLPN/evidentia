@@ -49,9 +49,6 @@ export const componentMap = {
   [SettingsTabs.Hotkey]: dynamic(() => import('../hotkey').then((m) => ({ default: m.Page })), {
     loading: loading('Settings > Hotkey'),
   }),
-  [SettingsTabs.Proxy]: dynamic(() => import('../proxy').then((m) => ({ default: m.Page })), {
-    loading: loading('Settings > Proxy'),
-  }),
   [SettingsTabs.SystemTools]: dynamic(
     () => import('../system-tools').then((m) => ({ default: m.Page })),
     {

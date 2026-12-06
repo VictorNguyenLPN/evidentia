@@ -14,7 +14,6 @@ import {
   CreditCard,
   Database,
   EllipsisIcon,
-  EthernetPort,
   FlaskConical,
   GaugeIcon,
   Gift,
@@ -74,7 +73,6 @@ export enum WorkspaceSettingsGroupKey {
 export type PersonalOnlyAccountTab =
   | SettingsTabs.Notification
   | SettingsTabs.Memory
-  | SettingsTabs.Proxy
   | SettingsTabs.Referral
   | SettingsTabs.SystemTools;
 
@@ -382,12 +380,6 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
         // apps keep their Labs gate.
         {
           items: [
-            isDesktop && {
-              href: `/settings/${SettingsTabs.Proxy}`,
-              icon: EthernetPort,
-              key: SettingsTabs.Proxy,
-              label: t('tab.proxy'),
-            },
             isDesktop && {
               href: `/settings/${SettingsTabs.SystemTools}`,
               icon: TerminalSquare,

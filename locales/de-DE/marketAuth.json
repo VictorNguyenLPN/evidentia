@@ -20,7 +20,7 @@
   "callback.messages.successWithCountdown": "{{message}} Das Fenster schließt sich automatisch in {{countdown}} Sekunden",
   "callback.messages.successWithRedirect": "Autorisierung erfolgreich! Weiterleitung...",
   "callback.titles.error": "Autorisierung fehlgeschlagen",
-  "callback.titles.loading": "LobeHub Market Autorisierung",
+  "callback.titles.loading": "Evidentia Market Autorisierung",
   "callback.titles.success": "Autorisierung erfolgreich",
   "claimResources.claim": "Ausgewählte beanspruchen",
   "claimResources.description": "Wir haben Ressourcen gefunden, die mit Ihrem Konto verknüpft sind und die Sie beanspruchen können:",

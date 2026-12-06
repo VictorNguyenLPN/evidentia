@@ -23,32 +23,10 @@ import { notifyReplicaDevtools, registerReplicaDevtools } from './devtools';
 import { AppIndexedDBStorage, AppLocalStorage } from './storage';
 
 /**
- * LobeHub wiring of `local-replica`: replicas are partitioned like the SWR
+ * Evidentia wiring of `local-replica`: replicas are partitioned like the SWR
  * cache (`${userId}:${workspaceId}`), persist to IndexedDB by default and
  * fetch through the app's SWR hook (workspace-augmented keys, retry policy).
  */
-
-/**
- * Where a runtime's replicas take their partition and their persistence gates.
- *
- * The main SPA (the default) resolves the scope from the user store: it
- * hydrates the last-known user's partition in parallel with the session check
- * and resets on a scope change, and it persists only once identity resolves.
- *
- * The Workbench runtime never mounts the user store, so it installs its own
- * source at boot (`apps/workbench/src/shell/workbenchReplicaScope.ts`): network
- * only on its public surfaces, and the same hydrate-then-verify contract as the
- * main SPA on the private routes that run its session check.
- */
-export interface ReplicaScopeSource {
-  /** Whether a persisted projection may be painted before the network answers. */
-  canHydrate: () => boolean;
-  /** Whether a server answer may be written to the persisted projection. */
-  canPersist: () => boolean;
-  get: () => string;
-  /** React hook form of `get`; must be stable for the runtime's lifetime. */
-  use: () => string;
-}
 
 /**
  * The scope hook and getters are referenced at call time, not while this module
@@ -61,27 +39,11 @@ export interface ReplicaScopeSource {
  */
 const useAppCacheScope = (): string => useCacheScope();
 
-const appScopeSource: ReplicaScopeSource = {
+export const cacheScope: ReplicaScope = {
   canHydrate: () => true,
   canPersist: () => isScopeTrusted(),
   get: () => getCacheScope(),
   use: useAppCacheScope,
-};
-
-let scopeSource: ReplicaScopeSource = appScopeSource;
-
-/** Install this runtime's scope source. Call once at boot, before any render. */
-export const setReplicaScopeSource = (source: ReplicaScopeSource): void => {
-  scopeSource = source;
-};
-
-const useSourceScope = (): string => scopeSource.use();
-
-export const cacheScope: ReplicaScope = {
-  canHydrate: () => scopeSource.canHydrate(),
-  canPersist: () => scopeSource.canPersist(),
-  get: () => scopeSource.get(),
-  use: useSourceScope,
 };
 
 /**

@@ -20,7 +20,7 @@ const BrandWatermark = memo<Omit<FlexboxProps, 'children'>>(({ style, ...rest })
       }}
       {...rest}
     >
-      <span>Powered by LobeHub</span>
+      <span>Developed from LobeHub</span>
     </Flexbox>
   );
 });

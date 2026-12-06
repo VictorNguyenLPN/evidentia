@@ -44,7 +44,7 @@
   "workingDirectory.detachedHead": "{{sha}} üzerinde ayrık HEAD",
   "workingDirectory.detachedHeadShort": "ayrılmış@{{sha}}",
   "workingDirectory.detachedWorktree": "ayrılmış",
-  "workingDirectory.deviceOutdated": "Bu cihazdaki LobeHub uygulaması veya lh CLI bunun için çok eski. Güncelleyin ve tekrar deneyin.",
+  "workingDirectory.deviceOutdated": "Bu cihazdaki Evidentia uygulaması veya lh CLI bunun için çok eski. Güncelleyin ve tekrar deneyin.",
   "workingDirectory.deviceWakeFailed": "Bu bulut cihazı uyandırılamadı. Tekrar deneyin.",
   "workingDirectory.deviceWakeSlow": "Bulut cihazı hala başlatılıyor. Birazdan tekrar deneyin.",
   "workingDirectory.deviceWaking": "Bulut cihazı uyandırılıyor… Bu işlem iki dakikaya kadar sürebilir.",

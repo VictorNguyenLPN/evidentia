@@ -2,8 +2,8 @@ export default {
   'changelog.description': 'Stay updated on the new features and improvements of {{appName}}',
   'changelog.title': 'Changelog',
   'chat.description':
-    '{{appName}} is a work-and-lifestyle space to find, build, and collaborate with agent teams that grow with you.',
-  'chat.title': '{{appName}} · Agent teammates that grow with you',
+    '{{appName}} is a Vietnamese Legal AI Agentic System for legal questions, document lookup, and inspectable sources.',
+  'chat.title': '{{appName}} · Vietnamese Legal AI',
   'discover.assistants.description':
     'Content, Q&A, images, video, voice, workflows—browse and add Agents from the Marketplace.',
   'discover.assistants.title': 'Agent Marketplace',

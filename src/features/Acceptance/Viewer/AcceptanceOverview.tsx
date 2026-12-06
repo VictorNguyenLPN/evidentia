@@ -95,7 +95,7 @@ export const AcceptanceOverview = ({
           gap={12}
           {...sx(columnStyles.column, { maxWidth: acceptanceReadingColumnMaxWidth })}
         >
-          {/* Sharing sits beside the identity, as on the workbench page. The
+          {/* Sharing sits beside the identity. The
               control gates itself on the server's review capability, so a
               reader without it sees nothing here. The inline padding clears the
               ledger's collapsed chip, which floats over this corner. */}

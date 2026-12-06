@@ -27,8 +27,8 @@ describe('share page disclaimer', () => {
     await i18n.init({ lng: 'en', resources: { en: { chat: resources } } });
 
     expect(i18n.t('chat:sharePageDisclaimer', { appName: 'Acme Workspace' })).toBe(expected);
-    expect(i18n.t('chat:sharePageDisclaimer', { appName: 'LobeHub' })).toBe(
-      expected.replaceAll('Acme Workspace', 'LobeHub'),
+    expect(i18n.t('chat:sharePageDisclaimer', { appName: 'Evidentia' })).toBe(
+      expected.replaceAll('Acme Workspace', 'Evidentia'),
     );
   });
 });

@@ -61,7 +61,7 @@ export default {
   'apikey.list.columns.name': 'Name',
   'apikey.list.columns.scopes': 'Scope',
   'apikey.list.columns.status': 'Enabled',
-  'apikey.list.desc': 'API Keys let external tools and scripts call the LobeHub API as you.',
+  'apikey.list.desc': 'API Keys let external tools and scripts call the Evidentia API as you.',
   'apikey.list.empty': 'No API Keys yet',
   'apikey.list.restrictedEmpty.desc':
     'Only workspace admins can create API Keys. Contact a workspace admin if you need one.',
@@ -330,7 +330,7 @@ export default {
   'oauthApp.integration.issuer': 'Issuer',
   'oauthApp.integration.oneClick': 'One-prompt integration',
   'oauthApp.integration.oneClickDesc':
-    'Paste this prompt into a coding agent such as Claude Code or Codex to add LobeHub sign-in to your project.',
+    'Paste this prompt into a coding agent such as Claude Code or Codex to add Evidentia sign-in to your project.',
   'oauthApp.integration.prompt.device':
     'Add LobeHub sign-in to this command-line tool using the OAuth 2.0 device authorization flow.\n\n- Issuer: {{issuer}} (discover the endpoints from {{discovery}})\n- Client ID: {{clientId}} (public client, no secret)\n- Device authorization endpoint: {{deviceAuthorization}}\n- Token endpoint: {{token}}\n- Scopes: openid profile email offline_access\n\nRequest a device code, show the user the verification URL and code, and poll the token endpoint until they approve. Store the refresh token securely (for example in the OS keychain) and refresh the access token when it expires.',
   'oauthApp.integration.prompt.web':
@@ -343,7 +343,7 @@ export default {
   'oauthApp.list.actions.create': 'Create App',
   'oauthApp.list.actions.delete': 'Delete',
   'oauthApp.list.empty':
-    'Let a CLI tool or your own website sign people in with their LobeHub account.',
+    'Let a CLI tool or your own website sign people in with their Evidentia account.',
   'oauthApp.list.emptyTitle': 'Create your first OAuth app',
   'oauthApp.list.neverUsed': 'Never used',
   'oauthApp.redirectUris.add': 'Add redirect URI',

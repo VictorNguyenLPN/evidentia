@@ -1,14 +1,12 @@
-import { APPLE_APP_STORE_ID, BRANDING_NAME, ORG_NAME } from '@lobechat/business-const';
+import { APPLE_APP_STORE_ID, BRANDING_NAME } from '@lobechat/business-const';
 import type { MetaDescriptor } from 'react-router';
 import urlJoin from 'url-join';
 
-import { OFFICIAL_SITE } from '@/const/url';
-import { isCustomORG } from '@/const/version';
+import { appEnv } from '@/envs/app';
 
 import { readAuthResources } from '../shell/authResources';
 
-const OG_IMAGE_URL = 'https://lobehub.com/assets/cao-og.webp';
-const TWITTER_SITE = '@lobehub';
+const OG_IMAGE_URL = '/logo.svg';
 const INDEXABLE_PATHS = new Set(['/signin', '/signup']);
 
 const interpolate = (text: string) => text.replaceAll('{{appName}}', BRANDING_NAME);
@@ -31,13 +29,13 @@ export const buildAuthMeta = (locale: string, pathname: string): MetaDescriptor[
     case '/signin': {
       title = lookup(auth, 'betterAuth.signin.emailStep.title', 'Sign In');
       description = lookup(auth, 'signin.subtitle', descriptionFallback);
-      canonical = urlJoin(OFFICIAL_SITE, '/signin');
+      canonical = urlJoin(appEnv.APP_URL, '/signin');
       break;
     }
     case '/signup': {
       title = lookup(auth, 'betterAuth.signup.title', 'Create Account');
       description = lookup(auth, 'betterAuth.signup.subtitle', descriptionFallback);
-      canonical = urlJoin(OFFICIAL_SITE, '/signup');
+      canonical = urlJoin(appEnv.APP_URL, '/signup');
       break;
     }
     default: {
@@ -58,7 +56,6 @@ export const buildAuthMeta = (locale: string, pathname: string): MetaDescriptor[
     { content: OG_IMAGE_URL, property: 'og:image' },
     { content: title, property: 'og:image:alt' },
     { content: 'summary_large_image', name: 'twitter:card' },
-    { content: isCustomORG ? `@${ORG_NAME}` : TWITTER_SITE, name: 'twitter:site' },
     { content: title, name: 'twitter:title' },
     { content: description, name: 'twitter:description' },
     { content: OG_IMAGE_URL, name: 'twitter:image' },

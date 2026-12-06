@@ -1,14 +1,9 @@
-import {
-  APPLE_APP_STORE_ID,
-  BRANDING_LOGO_URL,
-  BRANDING_NAME,
-  ORG_NAME,
-} from '@lobechat/business-const';
+import { APPLE_APP_STORE_ID, BRANDING_LOGO_URL, BRANDING_NAME } from '@lobechat/business-const';
 import { OG_URL } from '@lobechat/const';
 
 import { DEFAULT_LANG } from '@/const/locale';
-import { OFFICIAL_URL } from '@/const/url';
-import { isCustomBranding, isCustomORG } from '@/const/version';
+import { isCustomBranding } from '@/const/version';
+import { appEnv } from '@/envs/app';
 import { translation } from '@/libs/i18n/serverTranslation';
 import { type DynamicLayoutProps } from '@/types/next';
 import { RouteVariants } from '@/utils/server/routeVariants';
@@ -21,7 +16,7 @@ export const generateMetadata = async (props: DynamicLayoutProps) => {
 
   return {
     alternates: {
-      canonical: OFFICIAL_URL,
+      canonical: appEnv.APP_URL,
     },
     appleWebApp: {
       statusBarStyle: 'black-translucent',
@@ -37,7 +32,7 @@ export const generateMetadata = async (props: DynamicLayoutProps) => {
         },
     ...(APPLE_APP_STORE_ID ? { itunes: { appId: APPLE_APP_STORE_ID } } : {}),
     manifest: '/manifest.json',
-    metadataBase: new URL(OFFICIAL_URL),
+    metadataBase: new URL(appEnv.APP_URL),
     openGraph: {
       description: t('chat.description', { appName: BRANDING_NAME }),
       images: [
@@ -52,7 +47,7 @@ export const generateMetadata = async (props: DynamicLayoutProps) => {
       siteName: BRANDING_NAME,
       title: BRANDING_NAME,
       type: 'website',
-      url: OFFICIAL_URL,
+      url: appEnv.APP_URL,
     },
     title: {
       default: t('chat.title', { appName: BRANDING_NAME }),
@@ -62,7 +57,6 @@ export const generateMetadata = async (props: DynamicLayoutProps) => {
       card: 'summary_large_image',
       description: t('chat.description', { appName: BRANDING_NAME }),
       images: [OG_URL],
-      site: isCustomORG ? `@${ORG_NAME}` : '@lobehub',
       title: t('chat.title', { appName: BRANDING_NAME }),
     },
   };

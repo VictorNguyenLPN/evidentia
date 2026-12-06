@@ -9,11 +9,9 @@ import color from './color';
 import common from './common';
 import components from './components';
 import dashboard from './dashboard';
-import desktopOnboarding from './desktop-onboarding';
 import device from './device';
 import discover from './discover';
 import editor from './editor';
-import electron from './electron';
 import error from './error';
 import eval_ from './eval';
 import file from './file';
@@ -36,7 +34,6 @@ import music from './music';
 import notification from './notification';
 import oauth from './oauth';
 import onboarding from './onboarding';
-import openInApp from './openInApp';
 import opStatusTray from './opStatusTray';
 import pageShare from './pageShare';
 import plugin from './plugin';
@@ -69,13 +66,11 @@ const resources = {
   common,
   components,
   dashboard,
-  'desktop-onboarding': desktopOnboarding,
   device,
   discover,
   editor,
-  electron,
   error,
-  'eval': eval_,
+  eval: eval_,
   file,
   fileShare,
   home,
@@ -97,7 +92,6 @@ const resources = {
   oauth,
   onboarding,
   opStatusTray,
-  openInApp,
   pageShare,
   plugin,
   portal,

@@ -7,8 +7,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { AppOriginContext } from './appOriginContext';
 import { useAppOrigin } from './useAppOrigin';
 
-// Use the actual Workbench server adapter: it deliberately has no desktop config.
-vi.mock('@/store/electron', () => import('../../apps/workbench/app/stubs/electronStore'));
+vi.mock('@/store/electron', () => ({
+  electronSyncSelectors: { remoteServerUrl: () => undefined },
+  useElectronStore: (selector: (state: object) => unknown) => selector({}),
+}));
 
 const ShareLink = () =>
   createElement('a', { href: `${useAppOrigin()}/acceptance/report` }, 'Report');
@@ -26,8 +28,8 @@ describe('useAppOrigin during SSR', () => {
         createElement(AppOriginContext, { value: origin }, createElement(ShareLink)),
       );
 
-    expect(render('https://lobehub.com')).toBe(
-      '<a href="https://lobehub.com/acceptance/report">Report</a>',
+    expect(render('https://legal.example.test')).toBe(
+      '<a href="https://legal.example.test/acceptance/report">Report</a>',
     );
     expect(render('https://self-hosted.example')).toBe(
       '<a href="https://self-hosted.example/acceptance/report">Report</a>',

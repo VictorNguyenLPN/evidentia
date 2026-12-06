@@ -18,7 +18,6 @@ export const IGNORED_FILES = [
   'error.ts', // Error messages with dynamic codes
   'migration.ts', // Migration-related dynamic keys
   'subscription.ts',
-  'electron.ts', // Electron-specific dynamic keys
   'editor.ts', // Editor-related dynamic keys
   'changelog.ts', // Changelog dynamic keys
   'ragEval.ts',

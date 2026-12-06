@@ -101,7 +101,7 @@ it('never reports loading without an acceptance id', () => {
   expect(result.current.isLoading).toBe(false);
 });
 
-/** Wraps a hook in the request-local initial bundle the Workbench loader provides. */
+/** Wraps a hook in the request-local initial bundle the server loader provides. */
 const initialBundleWrapper = (acceptanceId: string, bundle: unknown) =>
   function Wrapper({ children }: PropsWithChildren) {
     return createElement(
@@ -118,7 +118,7 @@ it('paints the loader-provided initial bundle on the first render', () => {
   });
 
   // The gate must paint the authorized bundle instead of a spinner: the
-  // Workbench runtime never hydrates the persisted replica, so without this the
+  // The explicit scope source never hydrates the persisted replica, so without this the
   // server and the first client render would have no data at all.
   expect(result.current.data).toBe(bundle);
   expect(result.current.isLoading).toBe(false);

@@ -15,7 +15,7 @@ const AcceptanceInitialBundleContext = createContext<AcceptanceInitialBundleValu
 /**
  * Carry a loader-fetched bundle to the render tree as request-local data.
  *
- * The Workbench SSR loader already holds an authorized bundle before the first
+ * A server loader already holds an authorized bundle before the first
  * render, but the replica store is a module singleton shared by every request
  * the server handles: writing the bundle into it at render time would leak one
  * request's authorized entry into a later (or concurrent) request whose loader

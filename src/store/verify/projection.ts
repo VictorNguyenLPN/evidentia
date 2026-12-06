@@ -38,7 +38,7 @@ export type VerifierTracing = NonNullable<
 /**
  * The Acceptance aggregate of one acceptance id (`acceptanceBundleMap[id]`):
  * the live review surface read by the Acceptance viewer, the task acceptance
- * tab, the acceptance portal and the workbench embed.
+ * tab and the acceptance portal.
  *
  * Persisted to IndexedDB, so a reload paints the last-seen bundle from the
  * local projection before the network confirms it — a 5s poll keeps the live

@@ -3,9 +3,7 @@
 import type { ComponentType, ReactNode } from 'react';
 import { createContext, use, useMemo, useState } from 'react';
 
-// Host seam: inject TopicPanel (conversation graph). Workbench omits the
-// provider so origin-conversation affordances stay hidden. Open state lives
-// here — not the task-store topic drawer, which is unmounted on this page.
+// The host supplies the conversation panel; its open state belongs to this page.
 export interface OriginTopicPanelProps {
   agentAvatar?: string | null;
   agentBackgroundColor?: string | null;

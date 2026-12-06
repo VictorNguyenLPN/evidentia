@@ -1,8 +1,6 @@
 /**
  * @vitest-environment node
  */
-import { readFile } from 'node:fs/promises';
-
 import { NextRequest } from 'next/server';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -57,16 +55,16 @@ describe('defineConfig locale path-traversal hardening', () => {
   });
 });
 
-describe('defineConfig Workbench SPA rewrite', () => {
-  it('routes verify through Workbench for every user agent', async () => {
+describe('defineConfig Web rewrite', () => {
+  it('uses the Web shell for retired verify links', async () => {
     const mobileVerify = await run(
       'http://localhost:3010/verify/run-1?hl=en-US',
       MOBILE_USER_AGENT,
     );
     const desktopVerify = await run('http://localhost:3010/verify/run-1?hl=en-US');
 
-    expect(new URL(mobileVerify!).pathname).toBe('/spa-workbench/en-US/verify/run-1');
-    expect(new URL(desktopVerify!).pathname).toBe('/spa-workbench/en-US/verify/run-1');
+    expect(new URL(mobileVerify!).pathname).toMatch(/^\/spa\/[^/]+\/verify\/run-1$/);
+    expect(new URL(desktopVerify!).pathname).toMatch(/^\/spa\/[^/]+\/verify\/run-1$/);
   });
 
   it('keeps acceptance on the main SPA', async () => {
@@ -89,13 +87,13 @@ describe('defineConfig Workbench SPA rewrite', () => {
     );
     const index = await run('http://localhost:3010/agent/agt_1/docs?hl=en-US', MOBILE_USER_AGENT);
 
-    expect(new URL(detail!).pathname).toBe('/spa-workbench/en-US/agent/agt_1/docs/doc_1');
+    expect(new URL(detail!).pathname).toMatch(/^\/spa\/[^/]+\/agent\/agt_1\/docs\/doc_1$/);
     expect(new URL(index!).pathname).toMatch(/^\/spa\/[^/]+\/agent\/agt_1\/docs$/);
   });
 });
 
-describe('defineConfig Share SPA rewrite', () => {
-  it('routes share pages through the Share SPA for every user agent', async () => {
+describe('defineConfig Web paths', () => {
+  it('uses the local Web shell for share paths', async () => {
     const mobileTopic = await run(
       'http://localhost:3010/share/t/topic-1?hl=en-US',
       MOBILE_USER_AGENT,
@@ -104,35 +102,16 @@ describe('defineConfig Share SPA rewrite', () => {
     const desktopPage = await run('http://localhost:3010/share/page/docs_1?hl=en-US');
     const desktopArtifact = await run('http://localhost:3010/share/artifact/42?hl=en-US');
 
-    expect(new URL(mobileTopic!).pathname).toBe('/spa-share/en-US/share/t/topic-1');
-    expect(new URL(desktopTopic!).pathname).toBe('/spa-share/en-US/share/t/topic-1');
-    expect(new URL(desktopPage!).pathname).toBe('/spa-share/en-US/share/page/docs_1');
-    expect(new URL(desktopArtifact!).pathname).toBe('/spa-share/en-US/share/artifact/42');
+    expect(new URL(mobileTopic!).pathname).toMatch(/^\/spa\/[^/]+\/share\/t\/topic-1$/);
+    expect(new URL(desktopTopic!).pathname).toMatch(/^\/spa\/[^/]+\/share\/t\/topic-1$/);
+    expect(new URL(desktopPage!).pathname).toMatch(/^\/spa\/[^/]+\/share\/page\/docs_1$/);
+    expect(new URL(desktopArtifact!).pathname).toMatch(/^\/spa\/[^/]+\/share\/artifact\/42$/);
   });
 
   it('leaves non-share paths that merely start with the prefix in the main SPA', async () => {
     const rewrite = await run('http://localhost:3010/shared-workspace/settings?hl=en-US');
 
     expect(new URL(rewrite!).pathname).toMatch(/^\/spa\/[^/]+\/shared-workspace\/settings$/);
-  });
-});
-
-describe('Acceptance installation guide', () => {
-  it('serves the public Markdown asset without authentication or SPA rewrites', async () => {
-    const { auth } = await import('@/auth');
-    vi.mocked(auth.api.getSession).mockClear();
-    const response = await middleware(new NextRequest('http://localhost:3010/acceptance/skill.md'));
-
-    expect(response?.headers.get('x-middleware-next')).toBe('1');
-    expect(response?.headers.get('x-middleware-rewrite')).toBeNull();
-    expect(response?.headers.get('location')).toBeNull();
-    expect(auth.api.getSession).not.toHaveBeenCalled();
-
-    const guide = await readFile('public/acceptance/skill.md', 'utf8');
-    expect(guide).toContain('npm install -g @lobehub/cli');
-    expect(guide).toContain('lh login');
-    expect(guide).toContain('lh acceptance install');
-    expect(guide).toContain('.agents/skills/acceptance/SKILL.md');
   });
 });
 
@@ -190,4 +169,11 @@ describe('channel deep links', () => {
       expect(new URL((await run(request.url))!).pathname).toMatch(new RegExp(`/spa/[^/]+${path}$`));
     },
   );
+});
+
+describe('Evidentia Web on mobile', () => {
+  it('rewrites mobile and desktop requests to the same local Web variant', async () => {
+    const url = 'http://localhost:3010/agent/agt_1?hl=vi-VN';
+    expect(await run(url, MOBILE_USER_AGENT)).toBe(await run(url));
+  });
 });

@@ -18,7 +18,7 @@ const makeBuild = (files: Record<string, string>) => {
 const baseline = {
   'client/assets/entry-abc.js': 'console.log(1)',
   'server/index.js': 'export default {}',
-  'server/wrangler.json': '{"name":"lobehub-workbench"}',
+  'server/wrangler.json': '{"name":"evidentia-worker"}',
 };
 
 describe('hashBuildOutput', () => {

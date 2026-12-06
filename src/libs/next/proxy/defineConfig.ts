@@ -13,8 +13,6 @@ import { parseBrowserLanguage } from '@/utils/locale';
 import { DEFAULT_LANG, locales, RouteVariants } from '@/utils/server/routeVariants';
 
 import { authSpaRoutes, nextjsOnlyRoutes } from '../nextjsOnlyRoutes';
-import { isShareSpaRoute } from '../shareRoutes';
-import { isAlwaysWorkbenchSpaRoute, isWorkbenchSpaRoute } from '../workbenchRoutes';
 import { createRouteMatcher } from './createRouteMatcher';
 
 // Create debug logger instances
@@ -57,9 +55,6 @@ export function defineConfig() {
     const url = new URL(request.url);
     logDefault('Processing request: %s %s', request.method, request.url);
 
-    // Public installation instructions must remain readable by coding agents.
-    if (url.pathname === '/acceptance/skill.md') return NextResponse.next();
-
     // skip all api requests
     if (backendApiEndpoints.some((path) => url.pathname.startsWith(path))) {
       logDefault('Skipping API request: %s', url.pathname);
@@ -98,7 +93,7 @@ export function defineConfig() {
 
     // 2. Create normalized preference values
     const route = RouteVariants.serializeVariants({
-      isMobile: device.type === 'mobile',
+      isMobile: false,
       locale: safeLocale,
     });
 
@@ -136,33 +131,6 @@ export function defineConfig() {
       const authSpaPath = `/spa-auth/${safeLocale}${url.pathname}`;
       logDefault('Auth SPA route, rewriting to: %s', authSpaPath);
       url.pathname = authSpaPath;
-
-      const response = NextResponse.rewrite(url);
-      persistLocaleCookie(response, request, explicitlyLocale);
-
-      return response;
-    }
-
-    // Share pages are responsive on their own, so they get one bundle for every
-    // device rather than a mobile variant.
-    if (isShareSpaRoute(url.pathname)) {
-      const sharePath = `/spa-share/${safeLocale}${url.pathname}`;
-      logDefault('Share SPA route, rewriting to: %s', sharePath);
-      url.pathname = sharePath;
-
-      const response = NextResponse.rewrite(url);
-      persistLocaleCookie(response, request, explicitlyLocale);
-
-      return response;
-    }
-
-    if (
-      isAlwaysWorkbenchSpaRoute(url.pathname) ||
-      (device.type === 'mobile' && isWorkbenchSpaRoute(url.pathname))
-    ) {
-      const workbenchPath = `/spa-workbench/${safeLocale}${url.pathname}`;
-      logDefault('Workbench SPA route, rewriting to: %s', workbenchPath);
-      url.pathname = workbenchPath;
 
       const response = NextResponse.rewrite(url);
       persistLocaleCookie(response, request, explicitlyLocale);

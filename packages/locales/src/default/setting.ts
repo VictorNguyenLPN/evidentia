@@ -14,7 +14,7 @@ export default {
   'connectorMarket.refresh': 'Refresh',
   'connectorMarket.search.placeholder': 'Search connectors',
   'connectorMarket.section.installed': 'Installed',
-  'connectorMarket.section.lobehub': 'LobeHub',
+  'connectorMarket.section.lobehub': 'Evidentia',
   'connectorMarket.section.showAll': 'Show all',
   'connectorMarket.section.showLess': 'Show less',
   'connectorMarket.source': 'Source',
@@ -69,9 +69,9 @@ export default {
   'completionSound.title': 'In-app completion sound',
   'completionSound.enabled': 'Play completion sound',
   'completionSound.desc':
-    'Play a chime when a chat finishes while LobeHub is in the foreground. The sound, volume and imports stay on this device and are not synced.',
+    'Play a chime when a chat finishes while Evidentia is in the foreground. The sound, volume and imports stay on this device and are not synced.',
   'completionSound.sound': 'Sound',
-  'completionSound.builtin.lobehub': 'LobeHub chime',
+  'completionSound.builtin.lobehub': 'Evidentia chime',
   'completionSound.builtin.glassBell': 'Glass bell',
   'completionSound.builtin.softTone': 'Soft tone',
   'completionSound.builtin.xylophone': 'Xylophone',
@@ -86,13 +86,13 @@ export default {
   'completionSound.banner.title': 'Background notification',
   'completionSound.banner.label': 'Notification sound',
   'completionSound.banner.desc':
-    'Sound the notification banner carries when a chat finishes while LobeHub is in the background. macOS Focus and per-app notification settings still apply.',
+    'Sound the notification banner carries when a chat finishes while Evidentia is in the background. macOS Focus and per-app notification settings still apply.',
   'completionSound.banner.system': 'System default',
-  'completionSound.banner.lobehub': 'LobeHub chime',
+  'completionSound.banner.lobehub': 'Evidentia chime',
   'completionSound.banner.previewTitle': 'Notification preview',
   'completionSound.banner.previewBody': 'This is how a finished chat will sound in the background.',
   'completionSound.banner.systemMuted':
-    'macOS has notification sounds turned off for LobeHub, so background notifications stay silent. Turn them back on in System Settings › Notifications › LobeHub.',
+    'macOS has notification sounds turned off for Evidentia, so background notifications stay silent. Turn them back on in System Settings › Notifications › Evidentia.',
   '_cloud.officialProvider': '{{name}} Official Model Service',
   'about.title': 'About',
   'agentImport.action': 'Copy to Workspace...',
@@ -644,7 +644,7 @@ export default {
   'heterogeneousStatus.account.label': 'Account',
   'heterogeneousStatus.apiMode.configureProvider': 'Go to provider settings',
   'heterogeneousStatus.apiMode.localOnly': 'Available only for Desktop local execution',
-  'heterogeneousStatus.apiMode.defaultProvider': 'LobeHub',
+  'heterogeneousStatus.apiMode.defaultProvider': 'Evidentia',
   'heterogeneousStatus.apiMode.model': 'Model',
   'heterogeneousStatus.apiMode.modelPlaceholder': 'Select a model',
   'heterogeneousStatus.apiMode.noProviders':
@@ -735,7 +735,7 @@ export default {
   'heterogeneousStatus.device.offline': '{{device}} is offline. Check again once it reconnects.',
   'heterogeneousStatus.device.openDocs': 'Installation guide',
   'heterogeneousStatus.device.scanFailed':
-    'Couldn’t check {{name}} CLI on {{device}}. Update LobeHub on that device and try again.',
+    'Couldn’t check {{name}} CLI on {{device}}. Update Evidentia on that device and try again.',
   'heterogeneousStatus.device.scanFailedTag': 'Unknown',
   'heterogeneousStatus.device.showDetails': 'Show details',
   'heterogeneousStatus.device.unavailable': '{{name}} CLI not found on {{device}}',
@@ -880,7 +880,7 @@ export default {
   'devices.actions.remove': 'Remove',
   'devices.appUpdate.checkFailed': "Couldn't check for updates: {{message}}",
   'devices.appUpdate.confirmDesc':
-    'LobeHub on this device will quit and restart. Anything it is running, including agent tasks, will be interrupted.',
+    'Evidentia on this device will quit and restart. Anything it is running, including agent tasks, will be interrupted.',
   'devices.appUpdate.confirmTitle': 'Restart and update to v{{version}}?',
   'devices.appUpdate.downloading': 'Downloading v{{version}}',
   'devices.appUpdate.installFailed':
@@ -967,10 +967,10 @@ export default {
   'devices.connectWizard.cli.connectTitle': 'Start the daemon',
   'devices.connectWizard.cli.installTitle': 'Install the CLI',
   'devices.connectWizard.cli.loginTitle': 'Sign in',
-  'devices.connectWizard.desktop.downloadLink': 'Download LobeHub Desktop',
+  'devices.connectWizard.desktop.downloadLink': 'Download Evidentia Desktop',
   'devices.connectWizard.desktop.step1': 'Download the desktop app',
   'devices.connectWizard.desktop.step1Desc':
-    'Visit the LobeHub downloads page and get the app for your operating system.',
+    'Visit the Evidentia downloads page and get the app for your operating system.',
   'devices.connectWizard.desktop.step2': 'Sign in and open the device gateway',
   'devices.connectWizard.desktop.step2Desc':
     "After signing in, click the device gateway icon in the top-right corner and confirm it's turned on.",
@@ -981,10 +981,10 @@ export default {
     'Only device metadata is registered — your data is never accessed.',
   'devices.connectWizard.method.cli': 'Via CLI',
   'devices.connectWizard.method.desktop': 'Via Desktop',
-  'devices.connectWizard.subtitle': 'Choose how to connect your computer to LobeHub.',
+  'devices.connectWizard.subtitle': 'Choose how to connect your computer to Evidentia.',
   'devices.connectWizard.title': 'Connect Device',
   'devices.empty.desc':
-    'Once connected, LobeHub agents can read/write files, run commands, and call system tools directly on your computer.',
+    'Once connected, Evidentia agents can read/write files, run commands, and call system tools directly on your computer.',
   'devices.empty.methodCli.desc':
     'Install the CLI in your terminal — great for servers or headless machines.',
   'devices.empty.methodCli.title': 'Connect via CLI',
@@ -1013,10 +1013,10 @@ export default {
   'devices.health.load_one': 'Load · {{count}} core',
   'devices.health.load_other': 'Load · {{count}} cores',
   'devices.health.empty':
-    'No health data yet. It starts recording once this device runs the latest LobeHub desktop app or CLI.',
+    'No health data yet. It starts recording once this device runs the latest Evidentia desktop app or CLI.',
   'devices.health.memory': 'Memory',
   'devices.health.now': 'Now',
-  'devices.health.status.missing': 'No data — asleep, off, or LobeHub not running',
+  'devices.health.status.missing': 'No data — asleep, off, or Evidentia not running',
   'devices.health.status.offline': 'Running but disconnected',
   'devices.health.status.online': 'Online',
   'devices.health.status.pending': 'Not uploaded yet',
@@ -1024,13 +1024,13 @@ export default {
   'devices.lastSeen': 'Last connected {{time}}',
   'devices.managed.badge': 'Cloud',
   'devices.managed.badgeTooltip':
-    'A cloud device that LobeHub runs for you. It sleeps when idle and wakes when an agent needs it.',
+    'A cloud device that Evidentia runs for you. It sleeps when idle and wakes when an agent needs it.',
   'devices.managed.create.button': 'Create in cloud',
   'devices.managed.create.class.label': 'Size',
   'devices.managed.create.class.notIncluded': 'Not in your plan',
   'devices.managed.create.class.placeholder': 'Choose a size',
   'devices.managed.create.desc':
-    'LobeHub runs this device in the cloud for you. It sleeps when idle and wakes when an agent needs it.',
+    'Evidentia runs this device in the cloud for you. It sleeps when idle and wakes when an agent needs it.',
   'devices.managed.create.failed': 'Could not create the cloud device. Try again.',
   'devices.managed.create.forbidden':
     'Only workspace members who can add devices can create a cloud device.',
@@ -1099,7 +1099,8 @@ export default {
   'devices.workingDirectory': 'Working dir: {{path}}',
   'apps.cli.copied': 'Copied',
   'apps.cli.copy': 'Copy',
-  'apps.cli.desc': 'Scripts, cron jobs, and headless agents — the same LobeHub, from any terminal.',
+  'apps.cli.desc':
+    'Scripts, cron jobs, and headless agents — the same Evidentia, from any terminal.',
   'apps.cli.title': 'CLI',
   'apps.desktop.cta': 'Get desktop app',
   'apps.desktop.desc': 'Chat, build, and automate in one app, with full access to this machine:',
@@ -1113,13 +1114,13 @@ export default {
   'apps.desktop.inUseDesc': "You're already in the desktop app.",
   'apps.desktop.title': 'Desktop',
   'apps.messenger.desc':
-    'Talk to your agents where your team already is — replies land back in LobeHub.',
+    'Talk to your agents where your team already is — replies land back in Evidentia.',
   'apps.messenger.openApp': 'Open app',
   'apps.messenger.title': 'Messenger',
   'apps.mobile.cta': 'Get mobile app',
   'apps.mobile.desc': 'Pick up where you left off — your chats, agents, and files travel with you.',
   'apps.mobile.title': 'Mobile',
-  'apps.title': 'Do more with LobeHub, everywhere you work',
+  'apps.title': 'Do more with Evidentia, everywhere you work',
   'checkingPermissions': 'Checking permissions...',
   'danger.reset.action': 'Reset Now',
   'danger.reset.confirm': 'Reset all settings?',
@@ -1235,7 +1236,7 @@ export default {
   'memory.effort.medium': 'Medium — Balanced behavior',
   'memory.effort.title': 'Aggressiveness',
   'memory.enabled.desc':
-    'Allow LobeHub to extract preferences and info from conversations and use them later. You can view, edit, or clear memory anytime.',
+    'Allow Evidentia to extract preferences and info from conversations and use them later. You can view, edit, or clear memory anytime.',
   'memory.enabled.title': 'Enable Memory',
   'memory.manageEntry': 'Manage memories',
   'memory.title': 'Memory Settings',
@@ -1253,18 +1254,18 @@ export default {
   'notification.email.desc': 'Receive email notifications when important events occur',
   'notification.im.banner.platformUnlinked': '{{platform}} is not linked yet',
   'notification.im.desc':
-    'Deliver notifications to your linked messenger (Telegram, Discord, Slack, or WeChat) via the LobeHub bot',
+    'Deliver notifications to your linked messenger (Telegram, Discord, Slack, or WeChat) via the Evidentia bot',
   'notification.im.linkAccount': 'Link account',
   'notification.im.title': 'Messenger Notifications',
   'notification.im.platform.desc':
-    'Deliver notifications to your {{platform}} DM via the LobeHub bot',
+    'Deliver notifications to your {{platform}} DM via the Evidentia bot',
   'notification.im.platform.enable': 'Enable {{platform}} notifications',
   'notification.im.platform.viewSetup': 'View setup',
   'notification.email.title': 'Email Notifications',
   'notification.inbox.desc': 'Show notifications in the in-app inbox',
   'notification.inbox.title': 'Inbox Notifications',
   'notification.push.desc':
-    'Send push notifications to your mobile devices (LobeHub mobile app required)',
+    'Send push notifications to your mobile devices (Evidentia mobile app required)',
   'notification.push.title': 'Mobile Push Notifications',
   'notification.test.action': 'Send test notification',
   'notification.test.failed': 'Test notification failed: {{reason}}',
@@ -1487,7 +1488,7 @@ export default {
   'settingAgent.driver.groupCli': 'Heterogeneous agent · local CLI',
   'settingAgent.driver.groupHarness': 'Built-in',
   'settingAgent.driver.groupRemote': 'Heterogeneous agent · remote platform',
-  'settingAgent.driver.harness': 'LobeHub',
+  'settingAgent.driver.harness': 'Evidentia',
   'settingAgent.driver.brings.harness': 'You choose the model, tools, and instruction.',
   'settingAgent.driver.brings.hetero':
     'Brings its own model, tools and instruction; you set where it runs.',
@@ -1588,19 +1589,19 @@ export default {
     'Packs the last 24 hours of logs with the app version and system details into one file. Attach it when you report a problem.',
   'settingAbout.diagnostics.bundle.title': 'Diagnostics Package',
   'settingAbout.remoteDebugging.activeDesc':
-    'On: programs on this computer can control LobeHub through port {{port}}. Turn it off when you finish debugging.',
+    'On: programs on this computer can control Evidentia through port {{port}}. Turn it off when you finish debugging.',
   'settingAbout.remoteDebugging.confirm.content':
-    'After you restart LobeHub, programs on this computer can connect to port {{port}}, control LobeHub windows, and read your signed-in session and data. The port opens on every launch until you turn this off. Turn it on only while debugging.',
+    'After you restart Evidentia, programs on this computer can connect to port {{port}}, control Evidentia windows, and read your signed-in session and data. The port opens on every launch until you turn this off. Turn it on only while debugging.',
   'settingAbout.remoteDebugging.confirm.ok': 'Allow',
   'settingAbout.remoteDebugging.confirm.title': 'Allow remote debugging?',
   'settingAbout.remoteDebugging.desc':
-    'For developers troubleshooting LobeHub. When on, other programs on this computer can control LobeHub and read your signed-in session and data. Keep it off for everyday use.',
+    'For developers troubleshooting Evidentia. When on, other programs on this computer can control Evidentia and read your signed-in session and data. Keep it off for everyday use.',
   'settingAbout.remoteDebugging.launchOptionDesc':
     'Remote debugging was turned on by a launch option for this session.',
-  'settingAbout.remoteDebugging.restartToApply': 'Restart LobeHub to apply this change.',
+  'settingAbout.remoteDebugging.restartToApply': 'Restart Evidentia to apply this change.',
   'settingAbout.remoteDebugging.title': 'Remote Debugging',
   'settingAppearance.appTray.desc':
-    'Show the LobeHub icon in the system tray or macOS menu bar. Disabling it also removes tray menu access.',
+    'Show the Evidentia icon in the system tray or macOS menu bar. Disabling it also removes tray menu access.',
   'settingAppearance.appTray.title': 'Show App Tray',
   'settingAppearance.animationMode.agile': 'Agile',
   'settingAppearance.animationMode.desc':
@@ -1951,7 +1952,7 @@ export default {
   'serviceModel.contextLimit.placeholder': 'Context limit',
   'serviceModel.customModel': 'Choose a model',
   'serviceModel.desc':
-    'Models LobeHub uses for background tasks. They follow the system recommendation by default and upgrade automatically when new models arrive.',
+    'Models Evidentia uses for background tasks. They follow the system recommendation by default and upgrade automatically when new models arrive.',
   'serviceModel.off': 'Off',
   'serviceModel.systemRecommended': 'System recommended',
   'serviceModel.tierPicker': 'Model',
@@ -2015,7 +2016,8 @@ export default {
   'settingSystemTools.tools.grep.desc': 'GNU grep - standard text search tool',
   'settingSystemTools.tools.kimi.desc': 'Kimi Code - Moonshot AI agentic coding CLI',
   'settingSystemTools.tools.mdfind.desc': 'macOS Spotlight search (fast indexed search)',
-  'settingSystemTools.tools.lobehub.desc': 'LobeHub CLI - manage and connect to LobeHub services',
+  'settingSystemTools.tools.lobehub.desc':
+    'Evidentia CLI - manage and connect to Evidentia services',
   'settingSystemTools.tools.bun.desc': 'Bun - fast JavaScript runtime and package manager',
   'settingSystemTools.tools.bunx.desc': 'bunx - Bun package runner for executing npm packages',
   'settingSystemTools.tools.node.desc': 'Node.js - JavaScript runtime for executing JS/TS',
@@ -2067,7 +2069,7 @@ export default {
   'skillStore.search': 'Search skills by name or keyword, press Enter to search…',
   'skillStore.tabs.community': 'Marketplace',
   'skillStore.tabs.custom': 'Custom',
-  'skillStore.tabs.lobehub': 'LobeHub',
+  'skillStore.tabs.lobehub': 'Evidentia',
   'skillStore.tabs.mcp': 'MCP',
   'skillStore.tabs.skills': 'Skills',
   'skillStore.title': 'Skill Store',
@@ -2114,7 +2116,7 @@ When I am ___, I need ___
   'startConversation': 'Start Conversation',
   'storage.actions.transfer.button': 'Move to…',
   'storage.actions.transfer.desc':
-    'Move agents and their data to another Workspace or your personal account. The originals leave the current space. LobeAI cannot be moved; copy it instead.',
+    'Move agents and their data to another Workspace or your personal account. The originals leave the current space. Evid AI cannot be moved; copy it instead.',
   'storage.actions.transfer.title': 'Move Agents',
   'storage.actions.transferAgentGroups.button': 'Move to…',
   'storage.actions.transferAgentGroups.desc':
@@ -3016,7 +3018,7 @@ When I am ___, I need ___
   'workspace.apiKey.policy.title': 'API Key creation',
   'workspace.apiKey.policy.updateFailed': 'Failed to update the API Key creation policy',
   'workspace.apiKey.upgrade.benefits.integration.desc':
-    'Call workspace agents and resources from your own systems via the LobeHub API.',
+    'Call workspace agents and resources from your own systems via the Evidentia API.',
   'workspace.apiKey.upgrade.benefits.integration.title': 'Programmatic access',
   'workspace.apiKey.upgrade.benefits.security.desc':
     'Requests stay bound to the workspace and can never exceed the issuer’s current permissions.',
@@ -3317,7 +3319,7 @@ When I am ___, I need ___
   'workspace.general.devReset.confirm.title': 'Rerun setup wizard?',
   'workspace.general.devReset.cta': 'Rerun setup',
   'workspace.general.devReset.description':
-    'Reopens the setup wizard so you can revise LobeAI, pick new scenarios, or invite more teammates. Your existing settings and data are kept.',
+    'Reopens the setup wizard so you can revise Evid AI, pick new scenarios, or invite more teammates. Your existing settings and data are kept.',
   'workspace.general.devReset.failed': 'Could not reopen setup wizard',
   'workspace.general.devReset.hint': '',
   'workspace.general.devReset.success': 'Setup wizard reopened',
@@ -3430,7 +3432,7 @@ When I am ___, I need ___
   'workspace.general.copyLobeAI.modal.copyOptions.title': 'Copy options',
   'workspace.general.copyLobeAI.modal.copyOptions.unsupported': 'Unavailable',
   'workspace.general.copyLobeAI.modal.create': 'Copy {{count}} agent(s)',
-  'workspace.general.copyLobeAI.modal.defaultInboxTitle': 'LobeAI',
+  'workspace.general.copyLobeAI.modal.defaultInboxTitle': 'Evid AI',
   'workspace.general.copyLobeAI.modal.done': 'Done',
   'workspace.general.copyLobeAI.modal.failed': 'Failed to copy agents',
   'workspace.general.copyLobeAI.modal.goToTarget': 'Go to {{target}}',
@@ -3684,7 +3686,7 @@ When I am ___, I need ___
   'workspace.waitlistPage.enabledSubtitle': 'Workspace is already enabled for your account.',
   'workspace.waitlistPage.enabledTitle': 'Workspace is ready for you',
   'workspace.waitlistPage.entryCta': 'Join Workspace Beta',
-  'workspace.waitlistPage.goHome': 'Back to LobeHub',
+  'workspace.waitlistPage.goHome': 'Back to Evidentia',
   'workspace.waitlistPage.learnMore': 'Learn more about Workspace',
   'workspace.waitlistPage.learnMoreNewTabHint': 'Opens in a new tab',
   'workspace.waitlistPage.organizationLabel': 'Organization / Group (optional)',
@@ -4042,7 +4044,7 @@ When I am ___, I need ___
   'workspace.onboarding.finish': 'Finish',
   'workspace.onboarding.skipConfirm.title': 'Skip workspace setup?',
   'workspace.onboarding.skipConfirm.description':
-    'You can always customize LobeAI and add agents later in Workspace settings.',
+    'You can always customize Evid AI and add agents later in Workspace settings.',
   'workspace.onboarding.skipConfirm.ok': 'Skip',
   'workspace.onboarding.skipConfirm.cancel': 'Continue setup',
   'workspace.onboarding.skipFailed': "Couldn't skip setup. Please try again.",
@@ -4050,15 +4052,15 @@ When I am ___, I need ___
   'workspace.onboarding.toast.failed': 'Could not save. Please try again.',
   'workspace.onboarding.toast.installAgentsFailed':
     "Couldn't add the selected agents. You can install them later from the marketplace.",
-  'workspace.onboarding.step1.heading': 'Personalize LobeAI',
+  'workspace.onboarding.step1.heading': 'Personalize Evid AI',
   'workspace.onboarding.step1.subtitle':
     'Give your workspace assistant an identity your team will recognize.',
   'workspace.onboarding.step1.avatarLabel': 'Avatar',
   'workspace.onboarding.step1.avatarHint': 'Pick an emoji or upload an image.',
   'workspace.onboarding.step1.avatarTooLarge': 'Avatar file must be smaller than 5MB.',
   'workspace.onboarding.step1.avatarUploadFailed': 'Failed to upload avatar',
-  'workspace.onboarding.step1.nameLabel': "LobeAI's name",
-  'workspace.onboarding.step1.namePlaceholder': 'e.g. LobeAI',
+  'workspace.onboarding.step1.nameLabel': "Evid AI's name",
+  'workspace.onboarding.step1.namePlaceholder': 'e.g. Evid AI',
   'workspace.onboarding.step1.suggestion.title': 'Need ideas? Pick one to start.',
   'workspace.onboarding.step1.suggestion.switch': 'Try another set',
   'workspace.onboarding.step1.guide.name.title': 'Give It a Name',
@@ -4071,7 +4073,7 @@ When I am ___, I need ___
   'workspace.onboarding.step1.guide.growTogether.desc':
     "Every conversation teaches me your team's vibe — the longer we work together, the better.",
   'workspace.onboarding.step1.footer':
-    "Set up your workspace's LobeAI assistant — it learns from every conversation and grows into your team's go-to teammate.",
+    "Set up your workspace's Evid AI assistant — it learns from every conversation and grows into your team's go-to teammate.",
   'workspace.onboarding.step1.sentence.1': "Ready? Let me be your team's go-to teammate.",
   'workspace.onboarding.step1.sentence.2': 'What role do you want me to play in this workspace?',
   'workspace.onboarding.step1.sentence.3': 'First, give me a name your team will love :)',
@@ -4249,13 +4251,13 @@ When I am ___, I need ___
   'workspace.onboarding.flow.devices.description':
     'Once a team computer is connected, {{name}} can read and write files, run commands and use local tools on it to get work done for the team.',
   'workspace.onboarding.flow.devices.highlight': "and I'll handle the busywork.",
-  'workspace.onboarding.flow.devices.installStep': 'Install and sign in to the LobeHub CLI',
+  'workspace.onboarding.flow.devices.installStep': 'Install and sign in to the Evidentia CLI',
   'workspace.onboarding.flow.devices.connectStep':
     'Connect the computer to the workspace for every member',
   'workspace.onboarding.flow.devices.methodDesktop': 'Desktop app (recommended)',
   'workspace.onboarding.flow.devices.methodCli': 'Command line',
   'workspace.onboarding.flow.devices.desktopInstall':
-    'Download and install the LobeHub desktop app on a team computer',
+    'Download and install the Evidentia desktop app on a team computer',
   'workspace.onboarding.flow.devices.desktopDownload': 'Download desktop app',
   'workspace.onboarding.flow.devices.desktopShare':
     'Sign in with your account, find this computer in your personal Settings → Devices, choose "Share to workspace…", then pick this workspace and make it visible to all members',
@@ -4507,7 +4509,7 @@ When I am ___, I need ___
     'Manage connections to your desktop devices. List online devices, activate a device for remote operations, and check connection status.',
   'tools.builtins.lobe-remote-device.title': 'Remote Device',
   'tools.builtins.lobe-skill-store.description':
-    'Browse and install agent skills from the LobeHub marketplace. Use this when you need extended capabilities or want to install a specific skill.',
+    'Browse and install agent skills from the Evidentia marketplace. Use this when you need extended capabilities or want to install a specific skill.',
   'tools.builtins.lobe-skill-store.title': 'Skill Store',
   'tools.builtins.lobe-skills.description': 'Activate and use reusable skill packages',
   'tools.builtins.lobe-skills.title': 'Skills',
@@ -4526,12 +4528,12 @@ When I am ___, I need ___
     'Search the web for current information and crawl web pages to extract content. Supports multiple search engines, categories, and time ranges for comprehensive research.',
   'tools.builtins.lobe-web-browsing.title': 'Web Browsing',
   'tools.builtins.lobe-image-generation.description':
-    'Generate images through LobeHub providers when the current chat model has no native image output.',
+    'Generate images through Evidentia providers when the current chat model has no native image output.',
   'tools.builtins.lobe-image-generation.readme':
     'Opt-in image generation for models without native image output. Enable this tool to use it in chat or agent mode; disable it to avoid exposing the tool.',
   'tools.builtins.lobe-image-generation.title': 'Image Generation',
   'tools.builtins.lobe-video-generation.description':
-    'Generate videos through LobeHub providers from text or reference images.',
+    'Generate videos through Evidentia providers from text or reference images.',
   'tools.builtins.lobe-video-generation.readme':
     'Opt-in video generation. Enable this tool to use it in chat or agent mode; disable it to avoid exposing the tool.',
   'tools.builtins.lobe-video-generation.title': 'Video Generation',
@@ -4549,8 +4551,8 @@ When I am ___, I need ___
     'Browser automation CLI for AI agents. Use when tasks involve website or Electron interaction such as navigation, form filling, clicking, screenshot capture, scraping data, login flows, and end-to-end app testing.',
   'tools.builtins.lobe-agent-browser.title': 'Agent Browser',
   'tools.builtins.lobehub.description':
-    'Manage the LobeHub platform via CLI — knowledge bases, memory, agents, files, search, generation, and more.',
-  'tools.builtins.lobehub.title': 'LobeHub',
+    'Manage the Evidentia platform via CLI — knowledge bases, memory, agents, files, search, generation, and more.',
+  'tools.builtins.lobehub.title': 'Evidentia',
   'tools.builtins.task.description':
     'Task management and execution — create, track, review, and complete tasks via CLI.',
   'tools.builtins.task.title': 'Task',
@@ -4723,7 +4725,7 @@ When I am ___, I need ___
   'tools.connectorFeedback.askAdminCopied':
     'Request copied. Send it to a workspace owner or admin.',
   'tools.connectorFeedback.askAdminMessage':
-    'Could you connect {{name}} for our LobeHub workspace? {{url}}',
+    'Could you connect {{name}} for our Evidentia workspace? {{url}}',
   'tools.connectorFeedback.connectFailed': 'Connection failed: {{reason}}',
   'tools.connectorFeedback.manageOnly': 'Only workspace owners and admins can change connectors',
   'tools.connectorFeedback.reason.authIncomplete':
@@ -4761,7 +4763,7 @@ When I am ___, I need ___
   'tools.lobehubSkill.disconnected': 'Disconnected',
 
   'tools.lobehubSkill.error': 'Error',
-  // LobeHub Skill Providers i18n
+  // Evidentia Skill Providers i18n
   'tools.lobehubSkill.providers.github.description':
     'GitHub is a platform for version control and collaboration, enabling developers to host, review, and manage code repositories.',
   'tools.lobehubSkill.providers.github.readme':
@@ -5420,13 +5422,13 @@ When I am ___, I need ___
   'automations.status.paused': 'Paused',
   'automations.error.auth': "The connector's authorization has expired.",
   'automations.error.connection_refused':
-    'The connector could not connect to LobeHub to deliver events.',
-  'automations.error.timeout': 'The connector timed out delivering events to LobeHub.',
-  'automations.error.tls_error': 'The connector could not open a secure connection to LobeHub.',
-  'automations.error.http_4xx': "LobeHub rejected the connector's deliveries.",
-  'automations.error.http_5xx': "LobeHub failed while receiving the connector's deliveries.",
+    'The connector could not connect to Evidentia to deliver events.',
+  'automations.error.timeout': 'The connector timed out delivering events to Evidentia.',
+  'automations.error.tls_error': 'The connector could not open a secure connection to Evidentia.',
+  'automations.error.http_4xx': "Evidentia rejected the connector's deliveries.",
+  'automations.error.http_5xx': "Evidentia failed while receiving the connector's deliveries.",
   'automations.error.challenge_failed':
-    "The connector could not verify LobeHub's callback address.",
+    "The connector could not verify Evidentia's callback address.",
   'automations.error.delivery_suspended':
     'The connector had paused delivery after repeated failures and has been asked to resume. This clears when the next event arrives.',
   'automations.error.wake_cap':

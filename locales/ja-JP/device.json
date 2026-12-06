@@ -44,7 +44,7 @@
   "workingDirectory.detachedHead": "デタッチされたHEAD: {{sha}}",
   "workingDirectory.detachedHeadShort": "分離@{{sha}}",
   "workingDirectory.detachedWorktree": "分離",
-  "workingDirectory.deviceOutdated": "このデバイスのLobeHubアプリまたはlh CLIが古すぎるため、この操作は実行できません。更新して再試行してください。",
+  "workingDirectory.deviceOutdated": "このデバイスのEvidentiaアプリまたはlh CLIが古すぎるため、この操作は実行できません。更新して再試行してください。",
   "workingDirectory.deviceWakeFailed": "このクラウドデバイスを起動できませんでした。再試行してください。",
   "workingDirectory.deviceWakeSlow": "クラウドデバイスはまだ起動中です。しばらくしてから再試行してください。",
   "workingDirectory.deviceWaking": "クラウドデバイスを起動しています… 最大2分かかる場合があります。",

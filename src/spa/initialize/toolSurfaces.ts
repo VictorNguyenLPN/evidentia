@@ -2,24 +2,13 @@ import { isDesktop } from '@/const/version';
 
 let registrationPromise: Promise<void> | undefined;
 
-const shouldUseCoreBuiltinToolSurfaces = (): boolean => {
-  if (typeof window === 'undefined' || isDesktop) return false;
-  const flags = window.__SERVER_CONFIG__?.featureFlags;
-  return (
-    flags?.ai_image === false &&
-    flags?.artboard === false &&
-    flags?.dashboard === false &&
-    flags?.channel === false
-  );
-};
-
 /**
  * Loads the builtin render/inspector registry only when a conversation surface is needed.
  * The shared promise keeps idle preloading and route-demand loading idempotent.
  */
 export const ensureBuiltinToolSurfaces = (): Promise<void> => {
   if (!registrationPromise) {
-    const loadRegistry = shouldUseCoreBuiltinToolSurfaces()
+    const loadRegistry = !isDesktop
       ? import('@lobechat/builtin-tools/registerCore').then(
           ({ registerCoreBuiltinToolSurfaces }) => {
             registerCoreBuiltinToolSurfaces();

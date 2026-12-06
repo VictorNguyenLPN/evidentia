@@ -44,7 +44,7 @@
   "workingDirectory.detachedHead": "HEAD destacado em {{sha}}",
   "workingDirectory.detachedHeadShort": "desanexado@{{sha}}",
   "workingDirectory.detachedWorktree": "desanexado",
-  "workingDirectory.deviceOutdated": "O aplicativo LobeHub ou a CLI lh neste dispositivo está desatualizado para isso. Atualize-o e tente novamente.",
+  "workingDirectory.deviceOutdated": "O aplicativo Evidentia ou a CLI lh neste dispositivo está desatualizado para isso. Atualize-o e tente novamente.",
   "workingDirectory.deviceWakeFailed": "Não foi possível despertar este dispositivo na nuvem. Tente novamente.",
   "workingDirectory.deviceWakeSlow": "O dispositivo na nuvem ainda está iniciando. Tente novamente em instantes.",
   "workingDirectory.deviceWaking": "Despertando o dispositivo na nuvem… Isso pode levar até dois minutos.",

@@ -51,7 +51,6 @@ const acceptanceRoute = (path: string): RouteObject => ({
   path,
 });
 
-// `/share/*` is served by the standalone Share app (apps/share), not this router.
 const webOnlyRoutes: RouteObject[] = [
   {
     element: dynamicElement(() => import('@/routes/verify-im'), 'Desktop > VerifyIm'),

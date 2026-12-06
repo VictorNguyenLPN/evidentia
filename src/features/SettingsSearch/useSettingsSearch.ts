@@ -125,7 +125,7 @@ export const useSettingsSearch = (
   isIndexing: boolean;
   results: SettingsSearchResult[];
 } => {
-  const { t } = useTranslation(['setting', 'labs', 'electron', 'subscription', 'spend', 'auth']);
+  const { t } = useTranslation(['setting', 'labs', 'subscription', 'spend', 'auth']);
   const {
     categoryGroups,
     itemTabs,

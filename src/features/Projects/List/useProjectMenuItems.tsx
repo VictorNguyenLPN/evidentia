@@ -35,7 +35,7 @@ export const useProjectMenuItems = (project: ProjectListItem, onDeleted?: () => 
     toast.success(t('list.deleteSuccess', { name: project.name }));
   };
 
-  const menuItems: DropdownItem[] = [
+  const menuItems = [
     ...(favoriteMenuItem ? [favoriteMenuItem] : []),
     ...(canManage
       ? ([
@@ -60,7 +60,7 @@ export const useProjectMenuItems = (project: ProjectListItem, onDeleted?: () => 
           },
         ] satisfies DropdownItem[])
       : []),
-  ];
+  ] satisfies DropdownItem[];
 
   return { deleting, menuItems };
 };

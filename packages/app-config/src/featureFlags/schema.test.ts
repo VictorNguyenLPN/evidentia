@@ -23,6 +23,23 @@ afterEach(() => {
   businessConst.enabled = false;
 });
 
+it('defaults to the legal demo without requiring a local env profile', () => {
+  expect(DEFAULT_FEATURE_FLAGS.knowledge_base).toBe(true);
+  expect(DEFAULT_FEATURE_FLAGS.rag_eval).toBe(true);
+  for (const flag of [
+    'ai_image',
+    'market',
+    'speech_to_text',
+    'changelog',
+    'artboard',
+    'agent_onboarding',
+    'onboarding_v2',
+    'dev_dock',
+  ] as const) {
+    expect(DEFAULT_FEATURE_FLAGS[flag]).toBe(false);
+  }
+});
+
 describe('FeatureFlagsSchema', () => {
   /**
    * A published runtime-config snapshot may still hold a flag that was since removed;

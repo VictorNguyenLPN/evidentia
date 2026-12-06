@@ -44,7 +44,7 @@
   "workingDirectory.detachedHead": "Открепленный HEAD на {{sha}}",
   "workingDirectory.detachedHeadShort": "отсоединён@{{sha}}",
   "workingDirectory.detachedWorktree": "отсоединён",
-  "workingDirectory.deviceOutdated": "Приложение LobeHub или lh CLI на этом устройстве устарели. Обновите их и попробуйте еще раз.",
+  "workingDirectory.deviceOutdated": "Приложение Evidentia или lh CLI на этом устройстве устарели. Обновите их и попробуйте еще раз.",
   "workingDirectory.deviceWakeFailed": "Не удалось разбудить это облачное устройство. Попробуйте еще раз.",
   "workingDirectory.deviceWakeSlow": "Облачное устройство все еще запускается. Попробуйте еще раз через некоторое время.",
   "workingDirectory.deviceWaking": "Пробуждение облачного устройства… Это может занять до двух минут.",

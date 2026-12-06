@@ -1,5 +1,5 @@
 import { HotkeyEnum } from '@lobechat/const/hotkeys';
-import { type DropdownItem, Hotkey, Icon } from '@lobehub/ui';
+import { Hotkey, Icon } from '@lobehub/ui';
 import { StarIcon, StarOffIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -20,7 +20,7 @@ interface FavoriteMenuItemOptions {
 export const useFavoriteMenuItem = (
   target: FavoriteTarget | undefined,
   { showHotkey = true }: FavoriteMenuItemOptions = {},
-): DropdownItem | null => {
+) => {
   const { t } = useTranslation('common');
   const { isFavorite, isReady, toggle } = useFavoriteToggle(target);
   const hotkey = useUserStore(settingsSelectors.getHotkeyById(HotkeyEnum.ToggleFavorite));

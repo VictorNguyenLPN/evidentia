@@ -71,7 +71,7 @@ export const config = {
     '/signin(.*)',
     '/verify-email(.*)',
     '/verify-im(.*)',
-    // Retired report links: the Workbench redirects them into Acceptance.
+    // Report routes.
     '/verify',
     '/verify/(.*)',
     '/reset-password(.*)',

@@ -730,7 +730,7 @@
   "plans.limits.agentRunCredit": "{{value}} monthly agent task credit",
   "plans.limits.agentRunCredit.ownKey": "Use your own API key",
   "plans.limits.agentRunCredit.runs": "{{runs}} platform run fees/mo",
-  "plans.limits.agentRunCredit.tooltip": "Covers platform run fees for agent tasks only, not model usage. LobeHub adds nothing for models on your own API key; LobeHub-hosted models draw on your free allowance and top-ups.",
+  "plans.limits.agentRunCredit.tooltip": "Covers platform run fees for agent tasks only, not model usage. Evidentia adds nothing for models on your own API key; LobeHub-hosted models draw on your free allowance and top-ups.",
   "plans.limits.agentRunFee": "{{value}} per agent task",
   "plans.limits.agentRunFee.tooltip": "Charged from your balance when an agent task you start finishes, on top of its model usage. Tasks that fail, or that you stop within 30 seconds, are free.",
   "plans.limits.artifactSiteSize": "Up to {{value}} per published site",

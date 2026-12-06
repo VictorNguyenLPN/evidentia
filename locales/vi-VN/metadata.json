@@ -1,8 +1,8 @@
 {
   "changelog.description": "Luôn cập nhật những tính năng mới và cải tiến của {{appName}}",
   "changelog.title": "Nhật ký thay đổi",
-  "chat.description": "{{appName}} là không gian làm việc và phong cách sống để bạn tìm kiếm, xây dựng và hợp tác với các đội ngũ đại lý phát triển cùng bạn.",
-  "chat.title": "{{appName}} · Đội ngũ đại lý phát triển cùng bạn",
+  "chat.description": "{{appName}} là hệ thống AI tác tử về pháp luật Việt Nam, hỗ trợ hỏi đáp, tra cứu văn bản và kiểm tra nguồn.",
+  "chat.title": "{{appName}} · AI Pháp luật Việt Nam",
   "discover.assistants.description": "Nội dung, hỏi đáp, hình ảnh, video, giọng nói, quy trình làm việc—duyệt và thêm Tác nhân từ Chợ.",
   "discover.assistants.title": "Chợ Tác nhân",
   "discover.description": "Khám phá Tác nhân, Kỹ năng, Nhà cung cấp, mô hình và Máy chủ MCP.",

@@ -44,7 +44,7 @@
   "workingDirectory.detachedHead": "HEAD جدا شده در {{sha}}",
   "workingDirectory.detachedHeadShort": "جدا شده@{{sha}}",
   "workingDirectory.detachedWorktree": "جدا شده",
-  "workingDirectory.deviceOutdated": "اپلیکیشن LobeHub یا lh CLI روی این دستگاه برای این کار قدیمی است. آن را به‌روزرسانی کنید و دوباره تلاش کنید.",
+  "workingDirectory.deviceOutdated": "اپلیکیشن Evidentia یا lh CLI روی این دستگاه برای این کار قدیمی است. آن را به‌روزرسانی کنید و دوباره تلاش کنید.",
   "workingDirectory.deviceWakeFailed": "بیدار کردن این دستگاه ابری ممکن نشد. دوباره تلاش کنید.",
   "workingDirectory.deviceWakeSlow": "دستگاه ابری هنوز در حال راه‌اندازی است. لحظه‌ای دیگر دوباره تلاش کنید.",
   "workingDirectory.deviceWaking": "در حال بیدار کردن دستگاه ابری… این کار ممکن است تا دو دقیقه طول بکشد.",

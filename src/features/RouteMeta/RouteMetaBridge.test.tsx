@@ -33,7 +33,6 @@ const mocks = vi.hoisted(() => {
   return {
     echoTranslationKeys: false,
     getSnapshot: () => store.matches,
-    setCurrentRouteMeta: vi.fn(),
     setMatches: store.setMatches,
     subscribe: (listener: () => void) => {
       store.listeners.add(listener);
@@ -55,16 +54,6 @@ const createDynamicMeta = (
 
   return TestDynamicMeta;
 };
-
-vi.mock('@/const/version', () => ({
-  isDesktop: true,
-}));
-
-vi.mock('@/store/electron', () => ({
-  useElectronStore: (
-    selector: (state: { setCurrentRouteMeta: typeof mocks.setCurrentRouteMeta }) => unknown,
-  ) => selector({ setCurrentRouteMeta: mocks.setCurrentRouteMeta }),
-}));
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -96,7 +85,6 @@ describe('RouteMetaBridge', () => {
     document.title = '';
     mocks.echoTranslationKeys = false;
     mocks.setMatches([]);
-    mocks.setCurrentRouteMeta.mockReset();
   });
 
   it('clears dynamic meta when the matched route has no route meta handle', async () => {
@@ -120,14 +108,6 @@ describe('RouteMetaBridge', () => {
     await waitFor(
       () => {
         expect(document.title).toBe(`Chat A · ${BRANDING_NAME}`);
-        expect(mocks.setCurrentRouteMeta).toHaveBeenLastCalledWith(
-          {
-            avatar: undefined,
-            backgroundColor: undefined,
-            title: 'Chat A',
-          },
-          '/agent/agent-a',
-        );
       },
       { timeout: 2000 },
     );
@@ -146,7 +126,6 @@ describe('RouteMetaBridge', () => {
 
     await waitFor(() => {
       expect(document.title).toBe(BRANDING_NAME);
-      expect(mocks.setCurrentRouteMeta).toHaveBeenLastCalledWith(null);
     });
   });
 
@@ -221,14 +200,6 @@ describe('RouteMetaBridge', () => {
 
     await waitFor(() => {
       expect(document.title).toBe(`Topic t1 · ${BRANDING_NAME}`);
-      expect(mocks.setCurrentRouteMeta).toHaveBeenLastCalledWith(
-        {
-          avatar: undefined,
-          backgroundColor: undefined,
-          title: 'Topic t1',
-        },
-        '/group/group-a?topic=t1',
-      );
     });
   });
 
@@ -274,7 +245,6 @@ describe('RouteMetaBridge', () => {
 
     await waitFor(() => {
       expect(document.title).toBe(`translated:navigation.settings · ${BRANDING_NAME}`);
-      expect(mocks.setCurrentRouteMeta).toHaveBeenLastCalledWith({}, '/settings');
     });
   });
 

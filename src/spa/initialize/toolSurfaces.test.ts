@@ -35,13 +35,13 @@ describe('ensureBuiltinToolSurfaces', () => {
     delete window.__SERVER_CONFIG__;
   });
 
-  it('loads the full builtin tool surface registry by default', async () => {
+  it('uses the legal demo registry even without server feature flags', async () => {
     const { ensureBuiltinToolSurfaces } = await import('./toolSurfaces');
 
     await ensureBuiltinToolSurfaces();
 
-    expect(mocks.registerBuiltinToolSurfaces).toHaveBeenCalledTimes(1);
-    expect(mocks.registerCoreBuiltinToolSurfaces).not.toHaveBeenCalled();
+    expect(mocks.registerCoreBuiltinToolSurfaces).toHaveBeenCalledTimes(1);
+    expect(mocks.registerBuiltinToolSurfaces).not.toHaveBeenCalled();
   });
 
   it('loads only core builtin tool surfaces in slim Evidentia web mode', async () => {

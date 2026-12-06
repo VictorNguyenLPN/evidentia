@@ -1,7 +1,7 @@
 name: lobehub
 services:
   lobe:
-    image: lobehub/lobehub
+    image: evidentia:local
     container_name: lobehub
     ports:
       - '${LOBE_PORT}:3210'
@@ -242,7 +242,7 @@ services:
   # With the bundled node, start the stack with `docker compose up -d --wait`
   # first so Elasticsearch is healthy before the backfill connects to it.
   fts-search-reindex:
-    image: lobehub/lobehub
+    image: evidentia:local
     profiles: [elasticsearch-reindex]
     depends_on:
       postgresql:
@@ -269,7 +269,7 @@ services:
   # restarted) when it hits failed or dead-letter work, so check its logs. It
   # also exits and is restarted until the Elasticsearch target is reachable.
   fts-search-sync:
-    image: lobehub/lobehub
+    image: evidentia:local
     container_name: lobe-fts-search-sync
     profiles: [elasticsearch-sync]
     depends_on:

@@ -13,8 +13,10 @@ const readNs = (locale: string, ns: string): Record<string, string> =>
 
 /** Keys that name the Marketplace page or entry (formerly "Community"). */
 const PAGE_NAME_KEYS: Record<string, string[]> = {
-  common: ['tab.marketplace', 'cmdk.context.community', 'cmdk.keywords.marketplace'],
-  electron: [
+  common: [
+    'tab.marketplace',
+    'cmdk.context.community',
+    'cmdk.keywords.marketplace',
     'navigation.marketplace',
     'navigation.marketplaceAgents',
     'navigation.marketplaceMcp',
@@ -26,8 +28,10 @@ const PAGE_NAME_KEYS: Record<string, string[]> = {
 
 /** Keys that only named the page as "Community" / "Discover" and were replaced. */
 const RETIRED_KEYS: Record<string, string[]> = {
-  common: ['tab.community', 'cmdk.community', 'cmdk.keywords.community'],
-  electron: [
+  common: [
+    'tab.community',
+    'cmdk.community',
+    'cmdk.keywords.community',
     'navigation.discover',
     'navigation.discoverAssistants',
     'navigation.discoverMcp',
@@ -41,7 +45,6 @@ describe('Marketplace page copy', () => {
     const route = NAVIGATION_ROUTES.find((r) => r.id === 'community')!;
 
     expect(route.cmdkKey).toBe('tab.marketplace');
-    expect(route.electronKey).toBe('navigation.marketplace');
     expect(route.keywordsKey).toBe('cmdk.keywords.marketplace');
     expect(route.keywords).toEqual(expect.arrayContaining(['marketplace', 'community']));
 
@@ -95,7 +98,7 @@ describe('Marketplace page copy', () => {
   it('uses the same page name in every locale as the sidebar entry', () => {
     for (const locale of locales) {
       const name = readNs(locale, 'common')['tab.marketplace'];
-      expect(readNs(locale, 'electron')['navigation.marketplace'], locale).toBe(name);
+      expect(readNs(locale, 'common')['navigation.marketplace'], locale).toBe(name);
       expect(readNs(locale, 'common')['cmdk.context.community'], locale).toBe(name);
     }
   });

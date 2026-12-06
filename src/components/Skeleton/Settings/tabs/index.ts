@@ -19,7 +19,6 @@ import { NotificationSkeleton } from './Notification';
 import { OAuthAppsSkeleton } from './OAuthApps';
 import { PlansSkeleton } from './Plans';
 import { ProfileSkeleton } from './Profile';
-import { ProxySkeleton } from './Proxy';
 import { ReferralSkeleton } from './Referral';
 import { SecuritySkeleton } from './Security';
 import { ServiceModelSkeleton } from './ServiceModel';
@@ -57,7 +56,6 @@ export const SETTINGS_TAB_SKELETONS: Partial<Record<SettingsTabs, SettingsTabSke
   [SettingsTabs.OAuthApps]: OAuthAppsSkeleton,
   [SettingsTabs.Plans]: PlansSkeleton,
   [SettingsTabs.Profile]: ProfileSkeleton,
-  [SettingsTabs.Proxy]: ProxySkeleton,
   [SettingsTabs.Referral]: ReferralSkeleton,
   [SettingsTabs.Security]: SecuritySkeleton,
   [SettingsTabs.ServiceModel]: ServiceModelSkeleton,

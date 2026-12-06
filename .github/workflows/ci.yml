@@ -50,6 +50,14 @@ jobs:
       - name: Type check
         run: bun run type-check
 
+      - name: Test changed modules
+        shell: bash
+        run: |
+          mapfile -d '' files < <(git diff --name-only --diff-filter=AM -z HEAD^1 HEAD)
+          if ((${#files[@]})); then
+            bun run check --test "${files[@]}"
+          fi
+
       - name: Check circular imports
         run: bun run lint:circular
 

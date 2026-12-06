@@ -55,7 +55,7 @@
   "environment.checkingDevice": "جارٍ التحقق من الحالة",
   "environment.configurationFailed": "تعذر تحميل إعدادات هذا الوكيل. حاول مرة أخرى.",
   "environment.configurationLoading": "جارٍ تحميل إعدادات هذا الوكيل…",
-  "environment.connectorUpgradeRequired": "يحتاج موصل LobeHub على هذا الجهاز إلى تحديث. حدّث LobeHub Desktop أو LobeHub CLI على ذلك الجهاز، ثم أعد الاتصال وحاول مرة أخرى.",
+  "environment.connectorUpgradeRequired": "يحتاج موصل Evidentia على هذا الجهاز إلى تحديث. حدّث Evidentia Desktop أو Evidentia CLI على ذلك الجهاز، ثم أعد الاتصال وحاول مرة أخرى.",
   "environment.deviceLabel": "الجهاز لـ {{name}}",
   "environment.deviceOffline": "هذا الجهاز غير متصل. أعد الاتصال أو اختر جهازًا آخر.",
   "environment.deviceUnavailable": "هذا الجهاز غير متاح في المساحة الحالية. اختر جهازًا يمكن الوصول إليه.",

@@ -92,7 +92,7 @@
   "environment.checkingDevice": "Status wird überprüft",
   "environment.configurationFailed": "Die Einstellungen dieses Agenten konnten nicht geladen werden. Versuchen Sie es erneut.",
   "environment.configurationLoading": "Einstellungen dieses Agenten werden geladen…",
-  "environment.connectorUpgradeRequired": "Der LobeHub-Connector dieses Geräts muss aktualisiert werden. Aktualisieren Sie LobeHub Desktop oder die LobeHub CLI auf diesem Gerät, stellen Sie dann die Verbindung wieder her und versuchen Sie es erneut.",
+  "environment.connectorUpgradeRequired": "Der LobeHub-Connector dieses Geräts muss aktualisiert werden. Aktualisieren Sie Evidentia Desktop oder die Evidentia CLI auf diesem Gerät, stellen Sie dann die Verbindung wieder her und versuchen Sie es erneut.",
   "environment.deviceLabel": "Gerät für {{name}}",
   "environment.deviceOffline": "Dieses Gerät ist offline. Verbinden Sie es erneut oder wählen Sie ein anderes Gerät.",
   "environment.deviceUnavailable": "Dieses Gerät ist im aktuellen Bereich nicht verfügbar. Wählen Sie ein zugängliches Gerät.",

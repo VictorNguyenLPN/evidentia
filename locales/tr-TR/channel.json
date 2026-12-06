@@ -92,7 +92,7 @@
   "environment.checkingDevice": "Durum kontrol ediliyor",
   "environment.configurationFailed": "Bu Ajanın ayarları yüklenemedi. Tekrar deneyin.",
   "environment.configurationLoading": "Bu Ajanın ayarları yükleniyor…",
-  "environment.connectorUpgradeRequired": "Bu cihazın LobeHub bağlayıcısının güncellenmesi gerekiyor. O cihazdaki LobeHub Desktop'ı veya LobeHub CLI'yi güncelleyin, ardından yeniden bağlanıp tekrar deneyin.",
+  "environment.connectorUpgradeRequired": "Bu cihazın Evidentia bağlayıcısının güncellenmesi gerekiyor. O cihazdaki Evidentia Desktop'ı veya Evidentia CLI'yi güncelleyin, ardından yeniden bağlanıp tekrar deneyin.",
   "environment.deviceLabel": "{{name}} için cihaz",
   "environment.deviceOffline": "Bu cihaz çevrimdışı. Yeniden bağlayın veya başka bir cihaz seçin.",
   "environment.deviceUnavailable": "Bu cihaz mevcut alanda kullanılamıyor. Erişilebilir bir cihaz seçin.",
