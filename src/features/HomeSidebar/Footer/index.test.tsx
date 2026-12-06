@@ -6,6 +6,7 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const analyticsTrack = vi.fn();
+const openUserGuideModal = vi.fn();
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -13,6 +14,8 @@ vi.mock('react-i18next', () => ({
     t: (key: string) =>
       ({
         'changelog': 'Changelog',
+        'about': 'About',
+        'userGuide.title': 'User guide',
         'getApp': 'Get App',
         'userPanel.discord': 'Discord',
         'userPanel.docs': 'Docs',
@@ -54,6 +57,7 @@ const renderFooter = async ({
 }: RenderFooterOptions = {}) => {
   vi.resetModules();
   analyticsTrack.mockReset();
+  openUserGuideModal.mockReset();
   vi.stubGlobal('localStorage', {
     getItem: vi.fn(() => null),
     removeItem: vi.fn(),
@@ -108,6 +112,7 @@ const renderFooter = async ({
   vi.doMock('@/components/ChangelogModal', () => ({
     openChangelogModal: vi.fn(),
   }));
+  vi.doMock('@/components/UserGuideModal', () => ({ openUserGuideModal }));
   vi.doMock('@/components/FeedbackModal', () => ({
     openFeedbackModal: vi.fn(),
   }));
@@ -190,6 +195,7 @@ afterEach(() => {
   vi.doUnmock('@/libs/analytics/client');
   vi.doUnmock('@/components/ChangelogModal');
   vi.doUnmock('@/components/FeedbackModal');
+  vi.doUnmock('@/components/UserGuideModal');
   vi.doUnmock('@/business/client/hooks/useHelpMenuBugReportItem');
   vi.doUnmock('@/features/Billboard');
   vi.doUnmock('@/features/Billboard/MenuItems');
@@ -223,27 +229,36 @@ describe('Footer settings entry', () => {
 });
 
 describe('Footer help menu tracking', () => {
-  it('shows Get App before GitHub on web', async () => {
+  it('opens the user guide and links About to its settings page', async () => {
     const user = userEvent.setup();
-    await renderFooter({ hideGitHub: false });
-
+    await renderFooter();
     await user.click(screen.getByRole('button', { name: 'Help' }));
-
-    const getApp = await screen.findByRole('link', { name: 'Get App' });
-    const github = screen.getByRole('link', { name: 'GitHub' });
-
-    expect(getApp).toHaveAttribute('href', '/apps');
-    expect(getApp.compareDocumentPosition(github) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(await screen.findByRole('link', { name: 'About' })).toHaveAttribute(
+      'href',
+      '/settings/about',
+    );
+    await user.click(screen.getByText('User guide'));
+    expect(openUserGuideModal).toHaveBeenCalledOnce();
   }, 20000);
 
-  it('shows Get App in desktop builds too', async () => {
-    const user = userEvent.setup();
-    await renderFooter({ desktop: true, hideGitHub: false });
+  it.each([false, true])(
+    'omits Get App from the help menu (desktop: %s)',
+    async (desktop) => {
+      const user = userEvent.setup();
+      await renderFooter({ desktop, hideGitHub: false });
 
-    await user.click(screen.getByRole('button', { name: 'Help' }));
+      await user.click(screen.getByRole('button', { name: 'Help' }));
+      await screen.findByText('Changelog');
 
-    expect(await screen.findByRole('link', { name: 'Get App' })).toHaveAttribute('href', '/apps');
-  }, 20000);
+      expect(screen.queryByText('Get App')).not.toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'GitHub' })).toBeInTheDocument();
+      const openedCall = analyticsTrack.mock.calls.find(
+        ([event]) => event?.name === 'home_footer_menu_opened',
+      );
+      expect(openedCall![0].properties.keys.split(',')).not.toContain('get-app');
+    },
+    20000,
+  );
 
   it('tracks menu open with the visible item keys', async () => {
     const user = userEvent.setup();
@@ -339,12 +354,13 @@ describe('Footer help menu tracking', () => {
     expect(sequence).toEqual([
       'Invite a friend',
       '|',
+      'User guide',
       'Docs',
       'Report Bug',
       'Feedback',
       '|',
       'Changelog',
-      'Get App',
+      'About',
       '|',
       'Discord',
       'GitHub',
