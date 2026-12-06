@@ -44,7 +44,7 @@ export const useAcceptanceBundle = (
   const replicaData = useVerifyStore((s) =>
     acceptanceId ? s.acceptanceBundleMap[acceptanceId] : undefined,
   );
-  // The Workbench SSR loader hands its authorized bundle down as request-local
+  // An authorized server loader hands its authorized bundle down as request-local
   // context data; it fills the first paint (server + hydration) until the live
   // replica holds a value of its own.
   const initial = useAcceptanceInitialBundle();

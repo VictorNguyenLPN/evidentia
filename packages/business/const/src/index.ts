@@ -16,14 +16,6 @@ export const ENABLE_BUSINESS_FEATURES = false;
 export const ENABLE_TOOL_CHANNEL_SETTINGS = true;
 
 /**
- * Master switch for the (now removed) conversational agent-onboarding flow.
- *
- * Soft-disabled: kept in the codebase but permanently off. No client code
- * reads this anymore now that the agent-onboarding flow has been deleted.
- */
-export const AGENT_ONBOARDING_ENABLED = false;
-
-/**
  * Prefix on every issued API key.
  *
  * Users see and paste this string, so on a white-label distribution it is the

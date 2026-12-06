@@ -198,7 +198,7 @@ export const notifyDesktopAgentCompleted = async (
   try {
     const { desktopNotificationService } = await import('@/services/electron/desktopNotification');
     const { completionSoundService } = await import('@/services/electron/completionSound');
-    const fallback = t('notification.finishChatGeneration', { ns: 'electron' });
+    const fallback = t('notification.finishChatGeneration', { ns: 'common' });
     const navigate = resolveNotificationNavigate(context);
     const [sender, soundName] = await Promise.all([
       buildNotificationSender(context),

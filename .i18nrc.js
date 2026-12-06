@@ -1,6 +1,4 @@
 const { defineConfig } = require('@lobehub/i18n-cli');
-const fs = require('node:fs');
-const path = require('node:path');
 
 module.exports = defineConfig({
   entry: 'locales/en-US',
@@ -26,7 +24,7 @@ module.exports = defineConfig({
     'fa-IR',
   ],
   reference: [
-    'These are UI strings for LobeHub, an AI agent platform.',
+    'These are UI strings for Evidentia, a Vietnamese legal AI CS capstone project.',
     '',
     'Rules for every locale:',
     '- Use exactly one translation per product concept across the whole locale.',
@@ -36,7 +34,7 @@ module.exports = defineConfig({
     '- Keep every interpolation variable ({{like_this}}) and tag exactly as it',
     '  appears in the source: same names, same count. Never add a variable the',
     '  source does not have, and never drop one it does.',
-    '- Leave product and brand names untranslated: LobeHub, LobeAI, Claude Code,',
+    '- Leave product and brand names untranslated: Evidentia, Evid AI, Claude Code,',
     '  Codex, OpenAI, Azure, GitHub, MCP, Agent Signal.',
     '',
     'Turkish (tr-TR) glossary:',
@@ -54,24 +52,5 @@ module.exports = defineConfig({
   modelName: 'deepseek-flash',
   experimental: {
     jsonMode: true,
-  },
-  markdown: {
-    reference:
-      'You need to maintain the component format of the mdx file; the output text does not need to be wrapped in any code block syntax on the outermost layer.\n' +
-      fs.readFileSync(path.join(__dirname, 'docs/glossary.mdx'), 'utf8'),
-    entry: ['./README.md', './docs/**/*.md', './docs/**/*.mdx'],
-    entryLocale: 'en-US',
-    outputLocales: ['zh-CN'],
-    includeMatter: true,
-    exclude: ['./README.zh-CN.md', './docs/**/*.zh-CN.md', './docs/**/*.zh-CN.mdx'],
-    outputExtensions: (locale, { filePath }) => {
-      if (filePath.includes('.mdx')) {
-        if (locale === 'en-US') return '.mdx';
-        return `.${locale}.mdx`;
-      } else {
-        if (locale === 'en-US') return '.md';
-        return `.${locale}.md`;
-      }
-    },
   },
 });

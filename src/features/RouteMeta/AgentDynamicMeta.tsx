@@ -57,7 +57,7 @@ const AgentDynamicMeta = ({ onResolve, params }: DynamicRouteMetaProps) => {
  */
 const createAgentSectionDynamicMeta = (titleKey: string) => {
   const AgentSectionDynamicMeta = ({ onResolve, params }: DynamicRouteMetaProps) => {
-    const { t } = useTranslation('electron');
+    const { t } = useTranslation('common');
     // Widen the namespace-typed `t` so the factory can accept any key
     // (same approach as RouteMetaBridge's `translateTitleKey`).
     const translate = t as unknown as (key: string) => string;

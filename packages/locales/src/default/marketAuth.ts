@@ -37,7 +37,7 @@ export default {
     '{{message}} The window will close automatically in {{countdown}} seconds',
   'callback.messages.successWithRedirect': 'Authorization successful! Redirecting...',
   'callback.titles.error': 'Authorization Failed',
-  'callback.titles.loading': 'LobeHub Market Authorization',
+  'callback.titles.loading': 'Evidentia Market Authorization',
   'callback.titles.success': 'Authorization Successful',
   'claimResources.failedRetry': "Couldn't claim these resources. Check your network and try again.",
   'errors.authorizationFailed': 'Authorization failed, please try again.',
@@ -59,7 +59,7 @@ export default {
   'errors.stateMissing': 'Authorization state not found. Please try again.',
   'messages.authorizationFailed':
     'Authorization ran into an issue. Retry, or check if you finished signing in in your browser.',
-  'messages.authorized': 'LobeHub service authorized successfully',
+  'messages.authorized': 'Evidentia service authorized successfully',
   'messages.handoffTimeout': 'Authorization timed out. Finish it in your browser, then retry.',
   'messages.loading': 'Starting authorization process...',
   'messages.success.cloudMcpInstall':

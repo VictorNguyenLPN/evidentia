@@ -44,7 +44,7 @@
   "workingDirectory.detachedHead": "Odłączony HEAD na {{sha}}",
   "workingDirectory.detachedHeadShort": "odłączony@{{sha}}",
   "workingDirectory.detachedWorktree": "odłączony",
-  "workingDirectory.deviceOutdated": "Aplikacja LobeHub lub lh CLI na tym urządzeniu jest zbyt stara, aby to wykonać. Zaktualizuj ją i spróbuj ponownie.",
+  "workingDirectory.deviceOutdated": "Aplikacja Evidentia lub lh CLI na tym urządzeniu jest zbyt stara, aby to wykonać. Zaktualizuj ją i spróbuj ponownie.",
   "workingDirectory.deviceWakeFailed": "Nie udało się wybudzić tego urządzenia w chmurze. Spróbuj ponownie.",
   "workingDirectory.deviceWakeSlow": "Urządzenie w chmurze nadal się uruchamia. Spróbuj ponownie za chwilę.",
   "workingDirectory.deviceWaking": "Wybudzanie urządzenia w chmurze… Może to potrwać do dwóch minut.",

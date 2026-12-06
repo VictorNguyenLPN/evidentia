@@ -257,14 +257,7 @@ interface AcceptanceListPanelProps extends ReportPanelExpand {
    * own resizable frame and title row so the title is not stated twice.
    */
   hosted?: boolean;
-  /**
-   * The per-project entries, as MENU ITEMS. Injected by the main app rather
-   * than imported here: they open the create-project modal and navigate to
-   * `/project/:id`, neither of which exists in the standalone workbench app —
-   * and a direct import would drag the project store into its bundle. The menu
-   * chrome stays here so the header can carry ONE overflow menu for everything
-   * it offers, the multi-select toggle included.
-   */
+  /** Project action items for the header overflow menu. */
   projectActionItems?: (projectId?: string) => DropdownItem[];
   projectId?: string;
 }

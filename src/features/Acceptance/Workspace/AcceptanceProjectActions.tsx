@@ -12,17 +12,7 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 export const getAcceptanceProjectActionTypes = (projectId?: string) =>
   projectId ? (['viewProject', 'divider', 'createProject'] as const) : (['createProject'] as const);
 
-/**
- * The project entries the acceptance list offers, as MENU ITEMS rather than a
- * rendered menu.
- *
- * The list panel owns the menu chrome so the header can carry one overflow menu
- * for everything it offers — the multi-select toggle lives there too, and two
- * adjacent "…" buttons would be nonsense. What stays injected is the ITEMS:
- * they open the create-project modal and navigate to `/project/:id`, neither of
- * which exists in the standalone workbench app, and importing them directly
- * would drag the project store into its bundle.
- */
+/** Project actions injected into the acceptance list overflow menu. */
 export const useAcceptanceProjectActionItems = () => {
   const { t } = useTranslation('verify');
   const navigate = useWorkspaceAwareNavigate();

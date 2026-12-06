@@ -8,7 +8,6 @@ import { defineConfig, loadEnv } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 import { canvasRuntimeEntries } from './plugins/vite/canvasRuntime';
-import { customBrandingLoadingScreen } from './plugins/vite/customBrandingLoadingScreen';
 import { viteEnvRestartKeys } from './plugins/vite/envRestartKeys';
 import { lobeUiImportSources } from './plugins/vite/lobeUiImports';
 import {
@@ -190,7 +189,6 @@ export default defineConfig({
         },
       },
     vercelSkewProtection(),
-    customBrandingLoadingScreen(),
     viteEnvRestartKeys(['APP_URL']),
     enableViteDevTools &&
       DevTools({

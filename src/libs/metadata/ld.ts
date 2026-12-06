@@ -9,7 +9,8 @@ import { isString } from 'es-toolkit/compat';
 import qs from 'query-string';
 
 import { DEFAULT_LANG } from '@/const/locale';
-import { ABOUT, OFFICIAL_URL } from '@/const/url';
+import { ABOUT } from '@/const/url';
+import { appEnv } from '@/envs/app';
 import { type Locales } from '@/locales/resources';
 import { getCanonicalUrl } from '@/server/utils/url';
 
@@ -95,7 +96,7 @@ export class Ld {
     );
 
     return {
-      '@id': this.getId(OFFICIAL_URL, '#organization'),
+      '@id': this.getId(appEnv.APP_URL, '#organization'),
       '@type': 'Organization',
       'alternateName': BRANDING_NAME,
       ...(BRANDING_EMAIL.support && {
@@ -125,7 +126,7 @@ export class Ld {
 
   getAuthors(ids: string[] = []) {
     const defaultAuthor = {
-      '@id': this.getId(OFFICIAL_URL, '#organization'),
+      '@id': this.getId(appEnv.APP_URL, '#organization'),
       '@type': 'Organization',
     };
     if (!ids || ids.length === 0) return defaultAuthor;
@@ -167,7 +168,7 @@ export class Ld {
       '@id': fixedUrl,
       '@type': 'WebPage',
       'about': {
-        '@id': this.getId(OFFICIAL_URL, '#organization'),
+        '@id': this.getId(appEnv.APP_URL, '#organization'),
       },
       'breadcrumbs': {
         '@id': this.getId(fixedUrl, '#breadcrumb'),
@@ -180,7 +181,7 @@ export class Ld {
       },
       'inLanguage': locale,
       'isPartOf': {
-        '@id': this.getId(OFFICIAL_URL, '#website'),
+        '@id': this.getId(appEnv.APP_URL, '#website'),
       },
       'name': this.fixTitle(title),
       'primaryImageOfPage': {
@@ -216,15 +217,15 @@ export class Ld {
 
   genWebSite() {
     const baseInfo: any = {
-      '@id': this.getId(OFFICIAL_URL, '#website'),
+      '@id': this.getId(appEnv.APP_URL, '#website'),
       '@type': 'WebSite',
       'description': pkg.description,
       'inLanguage': DEFAULT_LANG,
       'name': BRANDING_NAME,
       'publisher': {
-        '@id': this.getId(OFFICIAL_URL, '#organization'),
+        '@id': this.getId(appEnv.APP_URL, '#organization'),
       },
-      'url': OFFICIAL_URL,
+      'url': appEnv.APP_URL,
     };
 
     return baseInfo;
@@ -272,7 +273,7 @@ export class Ld {
       'mainEntityOfPage': fixedUrl,
       'name': title,
       'publisher': {
-        '@id': this.getId(OFFICIAL_URL, '#organization'),
+        '@id': this.getId(appEnv.APP_URL, '#organization'),
       },
       'url': fixedUrl,
     };

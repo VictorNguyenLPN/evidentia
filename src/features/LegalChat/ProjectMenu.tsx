@@ -24,7 +24,7 @@ export const ProjectMenu = ({
   const [open, setOpen] = useState(false);
   const portalProps = useOverlayDropdownPortalProps();
   const { deleting, menuItems } = useProjectMenuItems(project, onDeleted);
-  const items: DropdownItem[] = [
+  const items = [
     {
       disabled: !allowed,
       icon: <Icon icon={SquarePen} />,
@@ -39,7 +39,7 @@ export const ProjectMenu = ({
       onClick: () => openProjectSettingsModal(project.id),
     },
     ...menuItems,
-  ];
+  ] satisfies DropdownItem[];
 
   return (
     <DropdownMenu
@@ -50,9 +50,9 @@ export const ProjectMenu = ({
         if (!item || !('onClick' in item)) return item;
         return {
           ...item,
-          onClick: (info) => {
+          onClick: () => {
             setOpen(false);
-            item.onClick?.(info);
+            item.onClick?.();
           },
         };
       })}

@@ -21,11 +21,11 @@ describe('findRouteTitleKey', () => {
 
 describe('getRouteTitleNamespaces', () => {
   it('loads the namespace a prefixed title names', () => {
-    expect(getRouteTitleNamespaces('project:sections.home')).toEqual(['electron', 'project']);
+    expect(getRouteTitleNamespaces('project:sections.home')).toEqual(['common', 'project']);
   });
 
   it('defaults to the electron namespace', () => {
-    expect(getRouteTitleNamespaces('navigation.memory')).toEqual(['electron']);
-    expect(getRouteTitleNamespaces(undefined)).toEqual(['electron']);
+    expect(getRouteTitleNamespaces('navigation.memory')).toEqual(['common']);
+    expect(getRouteTitleNamespaces(undefined)).toEqual(['common']);
   });
 });

@@ -159,9 +159,9 @@ export default {
   'heteroImport.action.watch': 'Watch: pin to the Watched group on top; new sessions can auto-sync',
   'heteroImport.allSessions': 'All Sessions',
   'heteroImport.badge.imported': 'Imported',
-  'heteroImport.badge.linked': 'From LobeHub',
+  'heteroImport.badge.linked': 'From Evidentia',
   'heteroImport.badge.linkedTip':
-    'This session was started from LobeHub and already lives in your topic list',
+    'This session was started from Evidentia and already lives in your topic list',
   'heteroImport.badge.syncable': 'New messages',
   'heteroImport.badge.syncableTip':
     'Imported before, and the local transcript has grown since — importing again only adds the new part',
@@ -173,7 +173,7 @@ export default {
   'heteroImport.empty.title': 'No local agent sessions found',
   'heteroImport.entry': 'Import Local Agent Sessions',
   'heteroImport.error.desc':
-    'Could not read the local sessions. Check that LobeHub can access your transcripts, then retry.',
+    'Could not read the local sessions. Check that Evidentia can access your transcripts, then retry.',
   'heteroImport.error.title': 'Scan failed',
   'heteroImport.footer.hint':
     'Pick sessions to import — re-imports skip existing content automatically',
@@ -329,9 +329,9 @@ export default {
   'management.view.list': 'List',
   'newTopic': 'New Topic',
   'reportProblem.desc':
-    "This topic's IDs and your app environment are sent to the LobeHub support team, who can then look into this topic's runs, errors and conversation.",
+    "This topic's IDs and your app environment are sent to the Evidentia support team, who can then look into this topic's runs, errors and conversation.",
   'reportProblem.recentDesc':
-    "Your most recent topic's IDs and your app environment are sent to the LobeHub support team, who can then look into that topic's runs, errors and conversation.",
+    "Your most recent topic's IDs and your app environment are sent to the Evidentia support team, who can then look into that topic's runs, errors and conversation.",
   'reportProblem.failed': "Couldn't submit the report. Try again.",
   'reportProblem.rateLimited': "You've sent a lot of reports recently. Try again later.",
   'reportProblem.placeholder': 'What went wrong? (optional)',

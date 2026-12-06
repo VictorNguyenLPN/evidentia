@@ -16,11 +16,8 @@ import type { MouseEvent } from 'react';
 import { memo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useWorkspaces } from '@/business/client/hooks/useWorkspaces';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
-import { shouldHardNavigateToWorkbench } from '@/libs/next/workbenchNavigation';
 import { useAgentStore } from '@/store/agent';
 import {
   agentDocumentActions,
@@ -169,22 +166,6 @@ export const InternalEntityLink = memo<InternalEntityLinkProps>(({ href, label, 
       if (!isDesktop && modifierClick) return;
 
       event.preventDefault();
-
-      if (
-        (reference.type === 'acceptance' ||
-          reference.type === 'document' ||
-          reference.type === 'verify') &&
-        shouldHardNavigateToWorkbench(reference.pathname)
-      ) {
-        // A workspace-prefixed path is already scoped; an unprefixed one (or one
-        // whose active slug was normalized away) is scoped like `navigate` does.
-        window.location.assign(
-          reference.workspaceSlug
-            ? reference.pathname
-            : buildWorkspaceAwarePath(reference.pathname, getActiveWorkspaceSlug()),
-        );
-        return;
-      }
 
       // A task in another workspace still opens beside the conversation: the
       // panel reads it through that workspace's scope (read-only) instead of

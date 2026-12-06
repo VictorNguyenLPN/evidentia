@@ -166,15 +166,15 @@ export default {
   'marketplaceAgents.detail.message': 'Message',
   'marketplaceAgents.detail.notAdded': 'Not added',
   'marketplaceAgents.detail.noticeCommunity':
-    'Made by community member {{author}}, not reviewed by LobeHub. Once added, it can take actions for you.',
+    'Made by community member {{author}}, not reviewed by Evidentia. Once added, it can take actions for you.',
   'marketplaceAgents.detail.noticeVerified':
-    'Made by {{author}} and reviewed by LobeHub before listing. Once added, it can take actions for you.',
+    'Made by {{author}} and reviewed by Evidentia before listing. Once added, it can take actions for you.',
   'marketplaceAgents.detail.showAll': 'Show all',
   'marketplaceAgents.detail.showLess': 'Show less',
   'marketplaceAgents.detail.skills': 'Skills',
   'marketplaceAgents.detail.source': 'Source',
   'marketplaceAgents.detail.sourceCommunity': 'Community',
-  'marketplaceAgents.detail.sourceVerified': 'Reviewed by LobeHub',
+  'marketplaceAgents.detail.sourceVerified': 'Reviewed by Evidentia',
   'marketplaceAgents.detail.updatedAt': 'Updated',
   'marketplaceAgents.detail.version': 'Version',
   'marketplaceAgents.emptySearch': 'No matching Agents',
@@ -245,7 +245,7 @@ export default {
   'createGuide.func1.desc1': 'In a conversation, open the Agent settings from the top-right menu.',
   'createGuide.func1.desc2': 'Then click Submit to Marketplace in the top-right corner.',
   'createGuide.func1.tag': 'Option 1',
-  'createGuide.func1.title': 'Submit in LobeHub',
+  'createGuide.func1.title': 'Submit in Evidentia',
   'createGuide.func2.button': 'Open GitHub Agent repo',
   'createGuide.func2.desc':
     'To add an Agent to the index, create an entry in `plugins/` using `agent-template.json` or `agent-template-full.json`, add a short description and tags, then open a pull request.',
@@ -272,8 +272,8 @@ export default {
   'filterBy.timePeriod.week': 'Last 7 Days',
   'filterBy.timePeriod.year': 'Last Year',
   'footer.desc':
-    'Evolve with AI users worldwide. Become a creator to submit your agents and skills to the LobeHub Marketplace.',
-  'footer.title': 'Share your creation on LobeHub Marketplace today',
+    'Evolve with AI users worldwide. Become a creator to submit your agents and skills to the Evidentia Marketplace.',
+  'footer.title': 'Share your creation on Evidentia Marketplace today',
 
   'fork.alreadyForked': 'You have already forked this agent. Navigating to your fork...',
 
@@ -474,7 +474,7 @@ export default {
     '- Navigate to **Settings**, then select Cursor settings\n- Choose **MCP** on the left\n- Click **Add New Global MCP Server** at the top right\n- Copy and paste the server configuration into the existing file, then save',
 
   'mcp.details.deployment.platform.steps.lobeChat':
-    '- Open the **LobeHub Desktop** app\n- Go to **Settings** - **Default Agent**\n- Then select **Connector Settings** - **Custom Connectors**\n- Click **Quick Import JSON Configuration**\n- Copy and paste the server configuration into the text box, then install',
+    '- Open the **Evidentia Desktop** app\n- Go to **Settings** - **Default Agent**\n- Then select **Connector Settings** - **Custom Connectors**\n- Click **Quick Import JSON Configuration**\n- Copy and paste the server configuration into the text box, then install',
 
   'mcp.details.deployment.platform.steps.openai':
     '- Open your **OpenAI app** or development environment\n- Configure MCP tools in the **Responses API**\n- Add MCP blocks to the **tools** array in API requests\n- Set **server_url** to your MCP server endpoint\n- Include required authentication headers (API key, token, etc.)\n- Use the `allowed_tools` parameter to restrict exposed tools\n- Set `require_approval` to control tool execution approval',
@@ -867,7 +867,7 @@ export default {
 
   'models.parameterList.type': 'Type',
 
-  'models.providerInfo.apiTooltip': 'LobeHub supports using a custom API key for this provider.',
+  'models.providerInfo.apiTooltip': 'Evidentia supports using a custom API key for this provider.',
 
   'models.providerInfo.input': 'Input Price',
 
@@ -882,7 +882,7 @@ export default {
 
   'models.providerInfo.maxOutputTooltip': 'Maximum number of tokens this endpoint can generate',
 
-  'models.providerInfo.officialTooltip': 'LobeHub Official Service',
+  'models.providerInfo.officialTooltip': 'Evidentia Official Service',
 
   'models.providerInfo.output': 'Output Price',
 
@@ -1207,7 +1207,7 @@ export default {
 
   'skills.details.sidebar.agent.title': 'Send this prompt to your Agent to install this Skill',
 
-  'skills.details.sidebar.agent.useOnLobeAI': 'Use on LobeAI',
+  'skills.details.sidebar.agent.useOnLobeAI': 'Use on Evid AI',
 
   'skills.details.sidebar.directoryLayout': 'Directory Layout',
 
@@ -1215,7 +1215,7 @@ export default {
 
   'skills.details.sidebar.installCommand': 'Install Command',
 
-  'skills.details.sidebar.platform.layout.lobehub': 'Skills are managed by LobeHub automatically',
+  'skills.details.sidebar.platform.layout.lobehub': 'Skills are managed by Evidentia automatically',
 
   'skills.details.sidebar.platform.layout.resourcesHint': 'other resources',
 
@@ -1232,7 +1232,7 @@ export default {
     'Run the install command in your terminal to download and configure this skill for Cursor.',
 
   'skills.details.sidebar.platform.steps.lobehub':
-    'Install directly from the LobeHub marketplace with one click.',
+    'Install directly from the Evidentia marketplace with one click.',
 
   'skills.details.sidebar.platform.steps.vscode':
     'Run the install command in your terminal to download and configure this skill for VS Code.',

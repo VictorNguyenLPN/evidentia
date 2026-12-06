@@ -84,7 +84,7 @@ export default defineConfig({
   plugins: [
     canvasRuntime(),
     stylexPlugin(),
-    tsconfigPaths({ projects: ['.', './apps/share', './apps/workbench'] }),
+    tsconfigPaths({ projects: ['.'] }),
     // Let `.md` imports resolve to their raw text content so Rollup/Vitest
     // doesn't try to parse Markdown as JavaScript.
     {

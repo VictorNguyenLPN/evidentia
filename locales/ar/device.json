@@ -44,7 +44,7 @@
   "workingDirectory.detachedHead": "رأس منفصل عند {{sha}}",
   "workingDirectory.detachedHeadShort": "منفصل@{{sha}}",
   "workingDirectory.detachedWorktree": "منفصل",
-  "workingDirectory.deviceOutdated": "تطبيق LobeHub أو lh CLI على هذا الجهاز قديم جدًا لهذا الإجراء. قم بتحديثه وحاول مرة أخرى.",
+  "workingDirectory.deviceOutdated": "تطبيق Evidentia أو lh CLI على هذا الجهاز قديم جدًا لهذا الإجراء. قم بتحديثه وحاول مرة أخرى.",
   "workingDirectory.deviceWakeFailed": "تعذر إيقاظ هذا الجهاز السحابي. حاول مرة أخرى.",
   "workingDirectory.deviceWakeSlow": "الجهاز السحابي لا يزال قيد التشغيل. حاول مرة أخرى بعد لحظات.",
   "workingDirectory.deviceWaking": "جارٍ إيقاظ الجهاز السحابي… قد يستغرق هذا حتى دقيقتين.",

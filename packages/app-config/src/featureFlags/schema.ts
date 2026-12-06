@@ -4,7 +4,6 @@ import { z } from 'zod';
 
 // Define a union type for feature flag values: either boolean or array of user IDs
 const FeatureFlagValue = z.union([z.boolean(), z.array(z.string())]);
-const isDev = process.env.NODE_ENV === 'development';
 
 export const FeatureFlagsSchema = z.object({
   check_updates: FeatureFlagValue.optional(),
@@ -226,14 +225,14 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
   // gate, so setting this env-side does not enable the feature there.
   agent_share: false,
 
-  ai_image: true,
+  ai_image: false,
 
-  check_updates: true,
-  welcome_suggest: true,
+  check_updates: false,
+  welcome_suggest: false,
   token_counter: true,
 
   knowledge_base: true,
-  rag_eval: false,
+  rag_eval: true,
 
   // Off until the client executor ships everywhere; allowlist first.
   agent_llm_relay: false,
@@ -244,8 +243,8 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
   // Off until an admin publishes a user allowlist or flips it to true.
   dashboard: false,
 
-  // On in development only; production needs an explicit allowlist.
-  artboard: isDev,
+  // Excluded from the Evidentia demo unless explicitly enabled.
+  artboard: false,
 
   // Off until an admin publishes a user allowlist or flips it to true.
   mcp_apps: false,
@@ -264,11 +263,11 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
   // Off until the backend replaces the preview read; allowlist first.
   topic_preview: false,
 
-  agent_onboarding: isDev,
-  dev_dock: isDev,
+  agent_onboarding: false,
+  dev_dock: false,
   auth_captcha: true,
   cloud_promotion: false,
-  onboarding_v2: isDev,
+  onboarding_v2: false,
   // Cloud-only grayscale for the new subscription tiers: off until an admin
   // publishes a whitelist (array of user IDs) or flips it to true.
   mobile_new_tier_sales: false,
@@ -276,9 +275,9 @@ export const DEFAULT_FEATURE_FLAGS: IFeatureFlags = {
   // explicitly; `true` and percentage rollout count as off, and it never reaches the client state.
   mobile_sandbox_grant: false,
 
-  market: true,
-  speech_to_text: true,
-  changelog: true,
+  market: false,
+  speech_to_text: false,
+  changelog: false,
 
   // the flags below can only be used with commercial license
   // if you want to use it in the commercial usage

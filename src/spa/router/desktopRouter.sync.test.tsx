@@ -383,7 +383,6 @@ describe('desktop router shared definition', () => {
 
     expect(webRoot?.children).toHaveLength(createWebMainAreaChildren().length);
     expect(webPaths).toContain('/verify-im');
-    // `/share/*` moved to the standalone Share app (apps/share).
     expect(webPaths).not.toContain('/share/t');
     expect(webPaths).not.toContain('/share/page');
     // …and the agent-share visitor surface is no longer defined here: it runs
@@ -402,12 +401,14 @@ describe('desktop router shared definition', () => {
       acceptanceLayout?.children?.find((child) => child.path === ':workspaceSlug')?.children,
     ).toMatchObject([{ path: 'acceptance' }]);
     expect(webPaths).toContain('/onboarding');
-    expect(webPaths).not.toContain('/desktop-onboarding');
   });
 
   it('Web holds the static loading screen instead of swapping to a second boot shell', () => {
     const root = webDesktopRoutes.find((route) => route.path === '/');
-    const { fallback } = (root?.element as ReactElement<{ fallback: ReactElement }>).props;
+    const guarded = root?.element as ReactElement<{
+      children: ReactElement<{ fallback: ReactElement }>;
+    }>;
+    const { fallback } = guarded.props.children.props;
 
     expect(fallback.type).toBe(StaticLoadingHold);
   });

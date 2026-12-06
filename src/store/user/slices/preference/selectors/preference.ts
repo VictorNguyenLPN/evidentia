@@ -3,7 +3,6 @@ import { DEFAULT_PREFERENCE } from '@lobechat/const';
 import { type UserStore } from '@/store/user';
 
 const useCmdEnterToSend = (s: UserStore): boolean => s.preference.useCmdEnterToSend || false;
-const defaultOpenInApp = (s: UserStore): string | undefined => s.preference.defaultOpenInApp;
 const topicGroupMode = (s: UserStore) =>
   s.preference.topicGroupMode || DEFAULT_PREFERENCE.topicGroupMode!;
 const projectTopicGroupMode = (s: UserStore) =>
@@ -32,7 +31,6 @@ const terminalFontFamily = (s: UserStore): string | undefined =>
   s.preference.terminalFontFamily?.trim() || undefined;
 
 export const preferenceSelectors = {
-  defaultOpenInApp,
   docsMergedNoticeSeen,
   fontFamily,
   hideSettingsMoveGuide,

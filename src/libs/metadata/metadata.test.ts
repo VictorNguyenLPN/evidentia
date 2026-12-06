@@ -1,6 +1,6 @@
 // @vitest-environment node
 import type * as BusinessConst from '@lobechat/business-const';
-import { BRANDING_NAME, ORG_NAME } from '@lobechat/business-const';
+import { BRANDING_NAME } from '@lobechat/business-const';
 import { OG_URL } from '@lobechat/const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -90,7 +90,6 @@ describe('Metadata', () => {
         title: 'Twitter Title',
         description: 'Twitter description',
         images: ['https://twitter-image.com'],
-        site: `@${ORG_NAME}`,
         url: 'https://example.com/twitter',
       });
     });
@@ -158,15 +157,13 @@ describe('Metadata default description and branding', () => {
     vi.resetModules();
   });
 
-  it('keeps the existing wording under default branding', async () => {
+  it('describes the legal system under default branding', async () => {
     const result = (await loadMeta({ BRANDING_NAME: 'LobeHub', ORG_NAME: 'LobeHub' })).generate({
       title: 'Home',
       url: 'https://example.com',
     });
 
-    expect(result.description).toContain(
-      'LobeChat offers you the best ChatGPT, OLLaMA, Gemini, Claude WebUI user experience',
-    );
+    expect(result.description).toContain('LobeHub · Vietnamese Legal AI Agentic System');
   });
 
   it("names the deployment's own app under custom branding", async () => {
@@ -175,7 +172,7 @@ describe('Metadata default description and branding', () => {
       url: 'https://example.com',
     });
 
-    expect(result.description).toContain('Acme offers you the best');
+    expect(result.description).toContain('Acme · Vietnamese Legal AI Agentic System');
     expect(result.description).not.toMatch(/LobeChat|LobeHub/);
   });
 });

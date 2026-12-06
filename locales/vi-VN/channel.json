@@ -55,7 +55,7 @@
   "environment.checkingDevice": "Đang kiểm tra trạng thái",
   "environment.configurationFailed": "Không thể tải cài đặt của Ajan này. Thử lại.",
   "environment.configurationLoading": "Đang tải cài đặt của Ajan này…",
-  "environment.connectorUpgradeRequired": "Trình kết nối LobeHub của thiết bị này cần được cập nhật. Cập nhật LobeHub Desktop hoặc LobeHub CLI trên thiết bị đó, sau đó kết nối lại và thử lại.",
+  "environment.connectorUpgradeRequired": "Trình kết nối Evidentia của thiết bị này cần được cập nhật. Cập nhật Evidentia Desktop hoặc Evidentia CLI trên thiết bị đó, sau đó kết nối lại và thử lại.",
   "environment.deviceLabel": "Thiết bị cho {{name}}",
   "environment.deviceOffline": "Thiết bị này đang ngoại tuyến. Kết nối lại hoặc chọn một thiết bị khác.",
   "environment.deviceUnavailable": "Thiết bị này không khả dụng trong không gian hiện tại. Chọn một thiết bị có thể truy cập.",

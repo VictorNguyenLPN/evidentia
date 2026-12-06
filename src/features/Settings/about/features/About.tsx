@@ -5,7 +5,6 @@ import SiGithub from '@icons-pack/react-simple-icons/icons/SiGithub';
 import SiHuggingface from '@icons-pack/react-simple-icons/icons/SiHuggingface';
 import SiYoutube from '@icons-pack/react-simple-icons/icons/SiYoutube';
 import { BRANDING_EMAIL, BRANDING_NAME, SOCIAL_URL } from '@lobechat/business-const';
-import { isDesktop } from '@lobechat/const';
 import { Divider, Flexbox } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
@@ -20,7 +19,6 @@ import { densityTokens } from '@/styles/density.stylex';
 import { AboutList } from './AboutList';
 import { ItemCard } from './ItemCard';
 import { ItemLink } from './ItemLink';
-import { UpdateChannel } from './UpdateChannel';
 import { Version } from './Version';
 
 const styles = stylex.create({
@@ -103,7 +101,6 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
     >
       <Flexbox gap={20} paddingBlock={20} width={'100%'}>
         <Version mobile={mobile} />
-        {isDesktop && <UpdateChannel mobile={mobile} />}
         {socialItems.length > 0 && (
           <>
             <Divider style={{ marginBlock: 0 }} />

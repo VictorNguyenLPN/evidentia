@@ -362,10 +362,7 @@ export default defineConfig(
   restrictImports(['**/*'], ['error', baseRestrictedImportOptions]),
   // Performance import boundaries. These restrictions preserve real import()
   // seams instead of relying on component-level conditional rendering.
-  restrictImports(
-    ['src/**/*.{ts,tsx}', 'apps/share/src/**/*.{ts,tsx}'],
-    createRestrictedImportRule(),
-  ),
+  restrictImports(['src/**/*.{ts,tsx}'], createRestrictedImportRule()),
   // Server-side trees under src/: Next.js shells and route handlers, server
   // helpers, instrumentation and the proxy may import server code.
   restrictImports(

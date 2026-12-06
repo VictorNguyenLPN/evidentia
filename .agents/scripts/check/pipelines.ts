@@ -14,10 +14,6 @@ export const evidentiaPipelines: PipelineEntry[] = [
       ['prettier', '--write'],
     ],
   },
-  {
-    exts: ['.mdx'],
-    tools: [['remark', '-r', './.remarkrc.mdx.mjs', '--silent', '--output', '--']],
-  },
   { exts: ['.json'], tools: [['prettier', '--write']] },
   {
     exts: ['.mjs', '.cjs'],

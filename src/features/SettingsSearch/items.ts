@@ -40,7 +40,7 @@ export interface SettingsSearchItem {
   /** i18n key of the item label */
   labelKey: string;
   /** i18n namespace of `labelKey` / `descKey`, defaults to `setting` */
-  ns?: 'auth' | 'electron' | 'labs' | 'setting' | 'spend' | 'subscription';
+  ns?: 'auth' | 'labs' | 'setting' | 'spend' | 'subscription';
   tab: SettingsSearchTab;
   /**
    * Extra visibility gate mirroring the target item's own render condition
@@ -160,7 +160,6 @@ export const TAB_SEARCH_EN_KEYWORDS: Partial<Record<string, string[]>> = {
     'language model',
     'custom provider',
   ],
-  [SettingsTabs.Proxy]: ['proxy', 'network', 'connection', 'proxy settings'],
   [SettingsTabs.Referral]: ['referral', 'invite', 'rewards', 'bonus'],
   [SettingsTabs.ServiceModel]: [
     'service model',
@@ -230,7 +229,6 @@ export const TAB_SEARCH_KEYWORDS_KEYS: Partial<Record<string, string>> = {
   [SettingsTabs.Plans]: 'settingsSearch.tabKeywords.plans',
   [SettingsTabs.Profile]: 'settingsSearch.tabKeywords.profile',
   [SettingsTabs.Provider]: 'settingsSearch.tabKeywords.provider',
-  [SettingsTabs.Proxy]: 'settingsSearch.tabKeywords.proxy',
   [SettingsTabs.Referral]: 'settingsSearch.tabKeywords.referral',
   [SettingsTabs.ServiceModel]: 'settingsSearch.tabKeywords.serviceModel',
   [SettingsTabs.Stats]: 'settingsSearch.tabKeywords.stats',
@@ -691,31 +689,6 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     // renders nothing, so this gate matches the actual render condition only
     // for implementations that provide the slot (e.g. cloud).
     visible: (ctx) => ctx.enableBusinessFeatures,
-  },
-  // Proxy (the tab itself is desktop-only and filtered via useCategory)
-  {
-    anchor: 'proxy-enable',
-    descKey: 'proxy.enableDesc',
-    keywords: ['proxy', 'network'],
-    labelKey: 'proxy.enable',
-    ns: 'electron',
-    tab: SettingsTabs.Proxy,
-  },
-  {
-    anchor: 'proxy-auth',
-    descKey: 'proxy.authDesc',
-    keywords: ['authentication', 'username', 'password'],
-    labelKey: 'proxy.auth',
-    ns: 'electron',
-    tab: SettingsTabs.Proxy,
-  },
-  {
-    anchor: 'proxy-test',
-    descKey: 'proxy.testDescription',
-    keywords: ['test', 'connection', 'check'],
-    labelKey: 'proxy.testUrl',
-    ns: 'electron',
-    tab: SettingsTabs.Proxy,
   },
   // Hotkey
   {

@@ -10,11 +10,11 @@ export const findRouteTitleKey = (handles: readonly unknown[]): string | undefin
 };
 
 /**
- * Namespaces a route title needs loaded. Titles default to `electron`; a
+ * Namespaces a route title needs loaded. Titles default to `common`; a
  * `project:sections.home` style key names its own namespace, which a mobile
  * page may not have loaded yet.
  */
 export const getRouteTitleNamespaces = (titleKey: string | undefined): string[] => {
   const separator = titleKey?.indexOf(':') ?? -1;
-  return separator > 0 ? ['electron', titleKey!.slice(0, separator)] : ['electron'];
+  return separator > 0 ? ['common', titleKey!.slice(0, separator)] : ['common'];
 };

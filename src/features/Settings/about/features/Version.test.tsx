@@ -1,116 +1,71 @@
-import type { CoreUpdateStatus, UpdaterState } from '@lobechat/electron-client-ipc';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Version } from './Version';
 
-const autoUpdateService = vi.hoisted(() => ({
-  checkUpdate: vi.fn(),
-  getBuildChannel: vi.fn(),
-  getUpdaterState: vi.fn(),
-  installNow: vi.fn(),
-}));
-const rendererOtaService = vi.hoisted(() => ({
-  applyNow: vi.fn(),
-  getStatus: vi.fn(),
+const state = vi.hoisted(() => ({
+  error: undefined as Error | undefined,
+  hasNewVersion: false,
+  recheck: vi.fn(),
 }));
 
-vi.mock('@lobechat/electron-client-ipc', () => ({
-  getElectronIpc: () => ({}),
-  useWatchBroadcast: () => {},
-}));
-vi.mock('@/services/electron/autoUpdate', () => ({ autoUpdateService }));
-vi.mock('@/services/electron/rendererOta', () => ({ rendererOtaService }));
 vi.mock('@/components/Branding', () => ({ ProductLogo: () => null }));
-vi.mock('@/features/User/UserPanel/useNewVersion', () => ({ useNewVersion: () => false }));
+vi.mock('@/const/url', () => ({
+  ABOUT: '',
+  CHANGELOG_URL: '',
+  MANUAL_UPGRADE_URL: 'https://example.test/upgrade',
+}));
+vi.mock('@/features/User/UserPanel/useNewVersion', () => ({
+  useNewVersion: () => state.hasNewVersion,
+}));
 vi.mock('@/store/global', () => ({
   useGlobalStore: (selector: (s: unknown) => unknown) =>
     selector({
-      latestVersion: undefined,
+      latestVersion: '1.1.0',
       serverVersion: undefined,
-      useCheckLatestVersion: () => ({}),
+      useCheckLatestVersion: () => ({
+        error: state.error,
+        isValidating: false,
+        mutate: state.recheck,
+      }),
       useCheckServerVersion: () => {},
     }),
 }));
 vi.mock('@/store/serverConfig', () => ({
-  featureFlagsSelectors: () => ({ enableCheckUpdates: false }),
+  featureFlagsSelectors: () => ({ enableCheckUpdates: true }),
   useServerConfigStore: (selector: (s: unknown) => unknown) =>
     selector({ canAccessDevDock: false }),
 }));
 
-const coreStatus = (patch: Partial<CoreUpdateStatus> = {}): CoreUpdateStatus => ({
-  applyMode: null,
-  current: '2.3.4-canary.1-core.38',
-  disabledReasons: [],
-  enabled: true,
-  lastCheckAt: null,
-  lastError: null,
-  needsFullRelease: false,
-  running: '2.3.4-canary.1-core.38',
-  staged: null,
-  ...patch,
-});
-
-const setup = (shell: UpdaterState, core: CoreUpdateStatus) => {
-  autoUpdateService.getUpdaterState.mockResolvedValue(shell);
-  autoUpdateService.getBuildChannel.mockResolvedValue('canary');
-  rendererOtaService.getStatus.mockResolvedValue(core);
-  rendererOtaService.applyNow.mockResolvedValue(true);
-  render(<Version />);
-};
-
-beforeEach(() => {
-  vi.clearAllMocks();
-});
-
-describe('About › Version update action (desktop)', () => {
-  it('offers to apply a staged core update instead of claiming the app is up to date', async () => {
-    setup(
-      { stage: 'latest' },
-      coreStatus({ applyMode: 'relaunch', staged: '2.3.4-canary.1-core.45' }),
-    );
-
-    fireEvent.click(await screen.findByRole('button', { name: 'restartToUpdate' }));
-
-    expect(screen.queryByText('alreadyUpToDate')).toBeNull();
-    expect(rendererOtaService.applyNow).toHaveBeenCalledTimes(1);
-    expect(autoUpdateService.installNow).not.toHaveBeenCalled();
+describe('Web About version', () => {
+  beforeEach(() => {
+    state.error = undefined;
+    state.hasNewVersion = false;
+    state.recheck.mockReset();
   });
 
-  it('still reports up to date when neither the shell nor the core has an update', async () => {
-    setup({ stage: 'latest' }, coreStatus());
-
-    expect(await screen.findByRole('button', { name: 'alreadyUpToDate' })).toBeDisabled();
-  });
-
-  it('lets a downloaded full app release take precedence over a staged core update', async () => {
-    setup(
-      { stage: 'downloaded' },
-      coreStatus({ applyMode: 'relaunch', staged: '2.3.4-canary.1-core.45' }),
-    );
-
-    fireEvent.click(await screen.findByRole('button', { name: 'restartToUpdate' }));
-
-    expect(autoUpdateService.installNow).toHaveBeenCalledTimes(1);
-    expect(rendererOtaService.applyNow).not.toHaveBeenCalled();
-  });
-
-  it('renders v1.0.0 inline and the inherited upstream LobeHub note', async () => {
-    setup({ stage: 'latest' }, coreStatus());
-
-    await screen.findByRole('button', { name: 'alreadyUpToDate' });
-
+  it('shows the product identity and attribution', () => {
+    render(<Version />);
     expect(screen.getByText('v1.0.0')).toBeInTheDocument();
-    expect(screen.queryByText('v2.3.6')).toBeNull();
     expect(
-      screen.getByText(
-        /AI Agentic System for Legal Domain · CS Capstone Project · Based on LobeHub v2\.3\.6/,
-      ),
+      screen.getByText(/Vietnamese Legal AI Agentic System · Developed from LobeHub/),
     ).toBeInTheDocument();
-    const commitLink = screen.getByRole('link', { name: '1a91862756' });
-    expect(commitLink).toHaveAttribute(
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('offers a retry when the release check fails', () => {
+    state.error = new Error('offline');
+    render(<Version />);
+    fireEvent.click(screen.getByRole('button', { name: 'checkForUpdates' }));
+    expect(state.recheck).toHaveBeenCalledTimes(1);
+  });
+
+  it('links to the configured manual update instructions for a new release', () => {
+    state.hasNewVersion = true;
+    render(<Version />);
+    expect(screen.getByRole('link', { name: 'upgradeVersion.action' })).toHaveAttribute(
       'href',
-      'https://github.com/lobehub/lobehub/commit/1a918627564baeb4a349228acc877e36059fbc4d',
+      'https://example.test/upgrade',
     );
   });
 });

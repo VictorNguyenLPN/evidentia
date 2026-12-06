@@ -44,7 +44,7 @@
   "workingDirectory.detachedHead": "HEAD separado en {{sha}}",
   "workingDirectory.detachedHeadShort": "desvinculado@{{sha}}",
   "workingDirectory.detachedWorktree": "desvinculado",
-  "workingDirectory.deviceOutdated": "La aplicación de LobeHub o lh CLI de este dispositivo son demasiado antiguas para esto. Actualízalas e inténtalo de nuevo.",
+  "workingDirectory.deviceOutdated": "La aplicación de Evidentia o lh CLI de este dispositivo son demasiado antiguas para esto. Actualízalas e inténtalo de nuevo.",
   "workingDirectory.deviceWakeFailed": "No se pudo activar este dispositivo en la nube. Inténtalo de nuevo.",
   "workingDirectory.deviceWakeSlow": "El dispositivo en la nube aún se está iniciando. Inténtalo de nuevo en un momento.",
   "workingDirectory.deviceWaking": "Activando el dispositivo en la nube… Esto puede tardar hasta dos minutos.",

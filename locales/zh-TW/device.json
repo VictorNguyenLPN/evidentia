@@ -44,7 +44,7 @@
   "workingDirectory.detachedHead": "分離的 HEAD 位於 {{sha}}",
   "workingDirectory.detachedHeadShort": "分離@{{sha}}",
   "workingDirectory.detachedWorktree": "分離",
-  "workingDirectory.deviceOutdated": "此設備上的 LobeHub 應用程式或 lh CLI 版本過舊，無法執行此操作。請更新後重試。",
+  "workingDirectory.deviceOutdated": "此設備上的 Evidentia 應用程式或 lh CLI 版本過舊，無法執行此操作。請更新後重試。",
   "workingDirectory.deviceWakeFailed": "無法喚醒此雲端設備。請再試一次。",
   "workingDirectory.deviceWakeSlow": "雲端設備仍在啟動中。請稍後再試。",
   "workingDirectory.deviceWaking": "正在喚醒雲端設備…這最多可能需要兩分鐘。",

@@ -2,8 +2,6 @@ import { codeInspectorPlugin } from 'code-inspector-plugin';
 import { type NextConfig } from 'next';
 import { type Header, type Redirect } from 'next/dist/lib/load-custom-routes';
 
-const LANDING_SITEMAP_URL = 'https://lobehub.com/sitemap.xml';
-
 interface CustomNextConfig {
   experimental?: NextConfig['experimental'];
   headers?: Header[];
@@ -66,14 +64,8 @@ export function defineConfig(config: CustomNextConfig) {
     ? standaloneConfig.outputFileTracingIncludes!['*']
     : [FILE_PARSE_WORKER_TRACE];
 
-  const optionalSpaEnv: Record<string, string> = {
-    ...(process.env.DISABLE_SHARE_SPA === '1' ? { DISABLE_SHARE_SPA: '1' } : {}),
-    ...(process.env.DISABLE_WORKBENCH_SPA === '1' ? { DISABLE_WORKBENCH_SPA: '1' } : {}),
-  };
-
   const nextConfig: NextConfig = {
     ...(isStandaloneMode ? standaloneConfig : {}),
-    ...(Object.keys(optionalSpaEnv).length > 0 ? { env: optionalSpaEnv } : {}),
     outputFileTracingIncludes: {
       ...config.outputFileTracingIncludes,
       // Deployment-specific assets must not replace the worker or standalone runtime files.
@@ -304,27 +296,6 @@ export function defineConfig(config: CustomNextConfig) {
       fallback: [{ destination: '/static/app-images/:path*', source: '/app-images/:path*' }],
     }),
     redirects: async () => [
-      // Sitemap generation lives on the landing site; keep legacy app sitemap URLs crawlable.
-      {
-        destination: LANDING_SITEMAP_URL,
-        permanent: true,
-        source: '/sitemap.xml',
-      },
-      {
-        destination: LANDING_SITEMAP_URL,
-        permanent: true,
-        source: '/sitemap-0.xml',
-      },
-      {
-        destination: LANDING_SITEMAP_URL,
-        permanent: true,
-        source: '/sitemap-index.xml',
-      },
-      {
-        destination: LANDING_SITEMAP_URL,
-        permanent: true,
-        source: '/sitemap/:path*',
-      },
       {
         destination: '/manifest.webmanifest',
         permanent: true,

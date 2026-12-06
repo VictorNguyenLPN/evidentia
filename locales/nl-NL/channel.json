@@ -92,7 +92,7 @@
   "environment.checkingDevice": "Status controleren",
   "environment.configurationFailed": "Kon de instellingen van deze Agent niet laden. Probeer het opnieuw.",
   "environment.configurationLoading": "Instellingen van deze Agent laden…",
-  "environment.connectorUpgradeRequired": "De LobeHub-connector van dit apparaat moet worden bijgewerkt. Werk LobeHub Desktop of de LobeHub CLI op dat apparaat bij, maak vervolgens opnieuw verbinding en probeer het opnieuw.",
+  "environment.connectorUpgradeRequired": "De LobeHub-connector van dit apparaat moet worden bijgewerkt. Werk Evidentia Desktop of de Evidentia CLI op dat apparaat bij, maak vervolgens opnieuw verbinding en probeer het opnieuw.",
   "environment.deviceLabel": "Apparaat voor {{name}}",
   "environment.deviceOffline": "Dit apparaat is offline. Verbind het opnieuw of kies een ander apparaat.",
   "environment.deviceUnavailable": "Dit apparaat is niet beschikbaar in de huidige ruimte. Kies een toegankelijk apparaat.",

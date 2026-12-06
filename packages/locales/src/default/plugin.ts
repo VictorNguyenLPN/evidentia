@@ -13,7 +13,7 @@ export default {
   'mcpElicitation.invalidInput': 'Check the requested values: {{detail}}',
   'mcpElicitation.openError': 'The external page could not be opened. Try opening it again.',
   'mcpElicitation.externalPrivacy':
-    'This opens in your browser. LobeHub cannot see the page or anything you enter there.',
+    'This opens in your browser. Evidentia cannot see the page or anything you enter there.',
   'mcpElicitation.open': 'Open external page',
   'mcpElicitation.return': 'Complete the action in your browser, then return here to continue.',
   'mcpElicitation.continue': 'Continue original operation',
@@ -113,7 +113,7 @@ export default {
   'builtins.lobe-mcp-events.error.feature_disabled':
     'Event subscriptions are turned off on this server',
   'builtins.lobe-mcp-events.error.public_url_required':
-    'Event subscriptions need LobeHub on a public HTTPS address. Ask your administrator to set APP_URL',
+    'Event subscriptions need Evidentia on a public HTTPS address. Ask your administrator to set APP_URL',
   'builtins.lobe-mcp-events.error.channel_unsupported':
     'Ask from a message in the Channel, so events know where to post their results',
   'builtins.lobe-mcp-events.error.connector_not_found': "This agent doesn't have that connector",
@@ -124,7 +124,7 @@ export default {
     'The connector refused. Check its authorization and permissions',
   'builtins.lobe-mcp-events.error.invalid_arguments': "The connector didn't accept this filter",
   'builtins.lobe-mcp-events.error.callback_unreachable':
-    "The connector couldn't reach LobeHub's callback address",
+    "The connector couldn't reach Evidentia's callback address",
   'builtins.lobe-mcp-events.error.limit_reached':
     'Subscription limit reached. Delete one in Settings › Automations first',
   'builtins.lobe-mcp-events.error.not_found': 'This agent has no such subscription of yours',
@@ -1037,7 +1037,7 @@ export default {
   'dev.mcp.auth.oauth': 'OAuth',
   'dev.mcp.auth.oauth.authorize': 'Authorize & Connect',
   'dev.mcp.auth.oauth.clientId.desc':
-    'Leave empty to identify LobeHub automatically (Client ID Metadata Document or dynamic client registration)',
+    'Leave empty to identify Evidentia automatically (Client ID Metadata Document or dynamic client registration)',
   'dev.mcp.auth.oauth.clientId.label': 'OAuth Client ID',
   'dev.mcp.auth.oauth.clientId.placeholder': 'Optional',
   'dev.mcp.auth.oauth.clientSecret.desc': 'Only required for confidential OAuth clients',
@@ -1056,7 +1056,7 @@ export default {
   'dev.mcp.boundDevice.desc':
     'Pin this MCP server to one device. When that device is offline, calls fail instead of moving to another device.',
   'dev.mcp.boundDevice.empty':
-    'No device yet. Open the LobeHub desktop app or run `lh connect` on a computer first.',
+    'No device yet. Open the Evidentia desktop app or run `lh connect` on a computer first.',
   'dev.mcp.boundDevice.emptyWorkspace': 'No shared device in this workspace yet',
   'dev.mcp.boundDevice.label': 'Run on device',
   'dev.mcp.boundDevice.unavailable': 'Bound device is no longer available',
@@ -1069,7 +1069,7 @@ export default {
     'Decided by the address: localhost and LAN IPs connect from your device, every other address connects from the server.',
   'dev.mcp.connectVia.device': 'Connect via device',
   'dev.mcp.connectVia.deviceDesc':
-    'Connects from your own device. Use it for addresses only your computer can reach, such as intranet, Tailscale, or LAN hostnames. Keep the LobeHub desktop app open and online on a computer that can reach this server.',
+    'Connects from your own device. Use it for addresses only your computer can reach, such as intranet, Tailscale, or LAN hostnames. Keep the Evidentia desktop app open and online on a computer that can reach this server.',
   'dev.mcp.connectVia.label': 'Connection',
   'dev.mcp.desc.desc': 'Add connector description',
   'dev.mcp.desc.label': 'Description',
@@ -1301,14 +1301,14 @@ export default {
   'protocolInstall.meta.identifier': 'Identifier',
   'protocolInstall.meta.source': 'Source',
   'protocolInstall.meta.version': 'Version',
-  'protocolInstall.official.badge': 'LobeHub Official Connector',
+  'protocolInstall.official.badge': 'Evidentia Official Connector',
   'protocolInstall.official.description':
-    'Official LobeHub connector, verified and security-checked.',
+    'Official Evidentia connector, verified and security-checked.',
   'protocolInstall.official.loadingMessage': 'Loading connector details…',
   'protocolInstall.official.loadingTitle': 'Loading',
   'protocolInstall.official.title': 'Install official connector',
   'protocolInstall.stdio.commandExecution.description':
-    'STDIO MCPs connect through a local command. During installation, LobeHub will start the command shown below to test the connection. Continue only if you trust this source.',
+    'STDIO MCPs connect through a local command. During installation, Evidentia will start the command shown below to test the connection. Continue only if you trust this source.',
   'protocolInstall.stdio.commandExecution.title': 'This STDIO MCP will run a local command',
   'protocolInstall.title': 'Install MCP',
   'protocolInstall.warning': 'Verify the connector source. Disable or remove anytime in settings.',
@@ -1367,7 +1367,7 @@ export default {
   'skillDetail.tabs.tools': 'Capabilities',
   'skillDetail.tools': 'Tools',
   'skillDetail.trustWarning':
-    "Only use connectors from developers you trust. LobeHub does not control which tools developers make available and cannot verify that they will work as intended or that they won't change.",
+    "Only use connectors from developers you trust. Evidentia does not control which tools developers make available and cannot verify that they will work as intended or that they won't change.",
   'store.actions.cancel': 'Cancel',
   'store.actions.configure': 'Configure',
   'store.actions.confirmMigrate':
@@ -1393,7 +1393,7 @@ export default {
   'store.releasedAt': 'Released {{createdAt}}',
   'store.tabs.installed': 'Installed',
   'store.tabs.mcp': 'MCP',
-  'store.tabs.old': 'LobeHub Skills',
+  'store.tabs.old': 'Evidentia Skills',
   'store.title': 'Skill Store',
   'unknownError': 'Unknown error',
   'unknownPlugin': 'Unknown Tool',

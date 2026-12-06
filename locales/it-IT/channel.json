@@ -55,7 +55,7 @@
   "environment.checkingDevice": "Verifica dello stato",
   "environment.configurationFailed": "Impossibile caricare le impostazioni di questo agente. Riprova.",
   "environment.configurationLoading": "Caricamento delle impostazioni di questo agente…",
-  "environment.connectorUpgradeRequired": "Il connettore LobeHub di questo dispositivo deve essere aggiornato. Aggiorna LobeHub Desktop o la CLI di LobeHub su quel dispositivo, quindi riconnettiti e riprova.",
+  "environment.connectorUpgradeRequired": "Il connettore Evidentia di questo dispositivo deve essere aggiornato. Aggiorna Evidentia Desktop o la CLI di Evidentia su quel dispositivo, quindi riconnettiti e riprova.",
   "environment.deviceLabel": "Dispositivo per {{name}}",
   "environment.deviceOffline": "Questo dispositivo è offline. Riconnettilo o scegli un altro dispositivo.",
   "environment.deviceUnavailable": "Questo dispositivo non è disponibile nello spazio attuale. Scegli un dispositivo accessibile.",

@@ -466,7 +466,7 @@
   "limitation.insufficientBudget.rescue.autoTopUp.success.title": "الشحن التلقائي مُفعّل",
   "limitation.insufficientBudget.rescue.autoTopUp.title": "تشغيل الشحن التلقائي",
   "limitation.insufficientBudget.rescue.basic.configApi": "إعداد مفتاح API",
-  "limitation.insufficientBudget.rescue.basic.desc": "لا تتضمن خطة Basic استخدام النماذج المستضافة على LobeHub، وقد نفد مخصصك المجاني",
+  "limitation.insufficientBudget.rescue.basic.desc": "لا تتضمن خطة Basic استخدام النماذج المستضافة على Evidentia، وقد نفد مخصصك المجاني",
   "limitation.insufficientBudget.rescue.basic.ownKeyHint": "تظل النماذج التي تعمل بمفتاح API الخاص بك تعمل.",
   "limitation.insufficientBudget.rescue.desc": "يحتاج هذا الطلب إلى {{shortfall}} إضافية للمتابعة",
   "limitation.insufficientBudget.rescue.limit.benefit": "تم استخدام {{spent}} من {{limit}} هذا الشهر. ارفع الحد لمتابعة العمل برصيدك.",

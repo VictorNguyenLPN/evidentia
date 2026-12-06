@@ -36,7 +36,7 @@ const GroupDynamicMeta = ({ onResolve, params }: DynamicRouteMetaProps) => {
 };
 
 export const GroupProfileDynamicMeta = ({ onResolve, params }: DynamicRouteMetaProps) => {
-  const { t } = useTranslation('electron');
+  const { t } = useTranslation('common');
   const routeWorkspaceId = useRouteWorkspaceId(params);
   const group = useSessionStore((state) => {
     const item = sessionGroupSelectors.getGroupById(params.gid ?? '')(state);
@@ -54,7 +54,7 @@ export const GroupProfileDynamicMeta = ({ onResolve, params }: DynamicRouteMetaP
 };
 
 export const GroupPermissionDynamicMeta = ({ onResolve, params }: DynamicRouteMetaProps) => {
-  const { t } = useTranslation('electron');
+  const { t } = useTranslation('common');
   const routeWorkspaceId = useRouteWorkspaceId(params);
   const group = useSessionStore((state) => {
     const item = sessionGroupSelectors.getGroupById(params.gid ?? '')(state);

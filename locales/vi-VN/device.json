@@ -44,7 +44,7 @@
   "workingDirectory.detachedHead": "HEAD tách biệt tại {{sha}}",
   "workingDirectory.detachedHeadShort": "tách@{{sha}}",
   "workingDirectory.detachedWorktree": "tách rời",
-  "workingDirectory.deviceOutdated": "Ứng dụng LobeHub hoặc lh CLI trên thiết bị này quá cũ để thực hiện việc này. Cập nhật và thử lại.",
+  "workingDirectory.deviceOutdated": "Ứng dụng Evidentia hoặc lh CLI trên thiết bị này quá cũ để thực hiện việc này. Cập nhật và thử lại.",
   "workingDirectory.deviceWakeFailed": "Không thể đánh thức thiết bị đám mây này. Thử lại.",
   "workingDirectory.deviceWakeSlow": "Thiết bị đám mây vẫn đang khởi động. Thử lại sau giây lát.",
   "workingDirectory.deviceWaking": "Đang đánh thức thiết bị đám mây… Việc này có thể mất tới hai phút.",

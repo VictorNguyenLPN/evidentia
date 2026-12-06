@@ -77,7 +77,6 @@ const LEGACY_SWR_KEYS = [
   'onboardingKeys.understandingSession',
   'onboardingKeys.understandingStart',
   'onboardingKeys.understandingTopic',
-  'openInAppKeys.detect',
   'ragEvalKeys.datasetList',
   'ragEvalKeys.evaluationList',
   'recommendationsKeys.heteroDetections',

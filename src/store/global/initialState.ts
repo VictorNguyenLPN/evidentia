@@ -108,7 +108,6 @@ export enum SettingsTabs {
   Plans = 'plans',
   Profile = 'profile',
   Provider = 'provider',
-  Proxy = 'proxy',
   Referral = 'referral',
   Security = 'security',
   ServiceModel = 'service-model',

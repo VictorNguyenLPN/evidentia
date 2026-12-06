@@ -1,36 +1,36 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  cacheScope,
-  type ReplicaScopeSource,
-  replicaSWRDriver,
-  setReplicaScopeSource,
-} from './index';
+import { cacheScope, identityOnlyScope, replicaSWRDriver } from './index';
 
-// Many suites mock `@/libs/swr` with only the exports they use. The topic store
-// imports this module eagerly, so it must not touch `mutate` at import time.
+const source = vi.hoisted(() => ({ scope: 'u1:workspace-a', trusted: false }));
+vi.mock('@/libs/swr/useCacheScope', () => ({
+  getCacheScope: () => source.scope,
+  isScopeTrusted: () => source.trusted,
+  useCacheScope: () => source.scope,
+}));
+// Importing the replica must not read mutate from a partially initialized SWR module.
 vi.mock('@/libs/swr', () => ({ useClientDataSWR: vi.fn() }));
 
-describe('@/libs/replica', () => {
-  const source: ReplicaScopeSource = {
-    canHydrate: () => false,
-    canPersist: () => false,
-    get: () => 'u1:workbench',
-    use: () => 'u1:workbench',
-  };
+afterEach(() => {
+  source.scope = 'u1:workspace-a';
+  source.trusted = false;
+});
 
-  it('imports under a partial `@/libs/swr` mock', () => {
+describe('replica cache scopes', () => {
+  it('imports under a partial SWR module without reading mutate eagerly', () => {
     expect(replicaSWRDriver).toBeDefined();
   });
 
-  it('lets a runtime without the user store install its own scope source', () => {
+  it('follows the live user/workspace scope and writes only after identity is trusted', () => {
     expect(cacheScope.canHydrate?.()).toBe(true);
-
-    // The Workbench runtime installs one at boot (it never mounts the user
-    // store), so its replicas follow its own identity check instead.
-    setReplicaScopeSource(source);
-    expect(cacheScope.canHydrate?.()).toBe(false);
     expect(cacheScope.canPersist()).toBe(false);
-    expect(cacheScope.get()).toBe('u1:workbench');
+    expect(cacheScope.get()).toBe('u1:workspace-a');
+    source.scope = 'u2:workspace-b';
+    source.trusted = true;
+    expect(cacheScope.get()).toBe('u2:workspace-b');
+    expect(cacheScope.canPersist()).toBe(true);
+    expect(identityOnlyScope.get()).toBe('u2:*');
+    source.trusted = false;
+    expect(identityOnlyScope.canPersist()).toBe(false);
   });
 });

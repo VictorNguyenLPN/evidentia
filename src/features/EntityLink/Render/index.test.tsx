@@ -582,7 +582,7 @@ describe('Link Render — internal entities', () => {
     expect(container.querySelector('a')!.textContent).toBe('接续 goal');
   });
 
-  it('hard-navigates personal verify pages into the Workbench runtime', () => {
+  it('opens personal verify pages in the report portal', () => {
     const assign = vi.spyOn(window.location, 'assign').mockImplementation(() => undefined);
 
     const { getByRole } = renderLink({
@@ -593,9 +593,9 @@ describe('Link Render — internal entities', () => {
 
     fireEvent.click(getByRole('link', { name: 'Verify report' }));
 
-    expect(assign).toHaveBeenCalledWith('/verify/run-1');
+    expect(assign).not.toHaveBeenCalled();
     expect(mockNavigate).not.toHaveBeenCalled();
-    expect(mockOpenVerifyReport).not.toHaveBeenCalled();
+    expect(mockOpenVerifyReport).toHaveBeenCalledWith('run-1');
   });
 
   it('opens a verify link for the active workspace in the report portal', () => {
