@@ -48,6 +48,7 @@ export * from './goalShare';
 export * from './goalSubscription';
 export * from './goalTrace';
 export * from './inboundWebhook';
+export * from './legalDocument';
 export * from './linear';
 export * from './llmGenerationTracing';
 export * from './meeting';
