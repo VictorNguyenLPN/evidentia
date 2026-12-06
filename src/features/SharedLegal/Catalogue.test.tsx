@@ -122,6 +122,10 @@ describe('legal catalogue controls', () => {
     open();
     const user = userEvent.setup();
     const trigger = screen.getByRole('button', { name: 'Columns per row' });
+    const grid = screen.getByRole('button', { name: 'Grid' });
+    const list = screen.getByRole('button', { name: 'List' });
+    expect(trigger.compareDocumentPosition(grid) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(grid.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     trigger.focus();
     await user.keyboard('{Enter}');
     expect(
@@ -207,6 +211,21 @@ describe('legal catalogue controls', () => {
     expect(screen.getByTestId('location').textContent).toBe('/resource/laws?view=grid');
   });
 
+  it('shows labelled legal metadata and the original document link in each list row', () => {
+    open('?view=list');
+    const table = screen.getByRole('table', { name: 'Shared legal library' });
+    expect(table.querySelectorAll('thead th')).toHaveLength(4);
+    const firstRow = table.querySelector('tbody tr')!;
+    expect(firstRow.textContent).toContain('Law 01');
+    expect(firstRow.textContent).toContain('1/2025');
+    expect(firstRow.textContent).toContain('2025-01-01');
+    expect(firstRow.textContent).toContain('Còn hiệu lực');
+    expect(screen.getByRole('link', { name: 'Law 01' })).toHaveAttribute(
+      'href',
+      '/resource/laws/law-1?view=list',
+    );
+  });
+
   it('keeps the table shape while loading, then distinguishes an empty corpus', () => {
     mocks.documents = undefined;
     mocks.validating = true;
@@ -232,8 +251,8 @@ describe('legal catalogue controls', () => {
     expect(mocks.retry).toHaveBeenCalledOnce();
   });
 
-  it('opens a document with the keyboard', async () => {
-    open();
+  it.each(['grid', 'list'])('opens a document from %s with the keyboard', async (view) => {
+    open(`?view=${view}`);
     const user = userEvent.setup();
     screen.getByRole('link', { name: 'Law 01' }).focus();
     await user.keyboard('{Enter}');

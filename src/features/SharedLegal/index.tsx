@@ -18,7 +18,13 @@ import { Catalogue } from './Catalogue';
 import { DocumentReader, LEGAL_SCROLL_ID } from './DocumentReader';
 
 const styles = stylex.create({
-  scroll: { minHeight: 0, flex: '1', overflowY: 'auto', overflowX: 'hidden' },
+  page: { backgroundColor: cssVar.colorBgContainer },
+  scroll: {
+    minHeight: 0,
+    flex: '1',
+    overflowY: 'auto',
+    overflowX: 'hidden',
+  },
 });
 
 const Document = ({ id }: { id: string }) => {
@@ -49,7 +55,7 @@ export const SharedLegalPage = () => {
   const { t } = useTranslation('file');
   const { lawId } = useParams<{ lawId: string }>();
   return (
-    <Flexbox height={'100%'}>
+    <Flexbox {...stylex.props(styles.page)} height={'100%'}>
       <NavHeader
         left={<Flexbox style={{ marginLeft: 8 }}>{t('sharedLegal.title')}</Flexbox>}
         style={{ borderBottom: `1px solid ${cssVar.colorBorderSecondary}` }}
