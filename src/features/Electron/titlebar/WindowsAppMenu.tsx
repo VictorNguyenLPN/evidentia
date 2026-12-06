@@ -3,7 +3,7 @@
 import type { AppMenuNode } from '@lobechat/electron-client-ipc';
 import { createStaticStyles, cx, DropdownMenu, Tooltip } from '@lobehub/ui';
 import { ChevronDown } from 'lucide-react';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ProductLogo } from '@/components/Branding';
@@ -70,7 +70,7 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
 const WindowsAppMenu = memo(() => {
   const { t } = useTranslation('electron');
   const [nodes, setNodes] = useState<AppMenuNode[]>([]);
-  const editingTargetRef = useRef<EditingTarget | null>(null);
+  const [editingTarget, setEditingTarget] = useState<EditingTarget | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const refresh = useCallback(() => {
@@ -83,24 +83,26 @@ const WindowsAppMenu = memo(() => {
     refresh();
   }, [refresh]);
 
-  const invoke = useCallback((id: string, role?: string) => {
-    const send = () => {
-      void electronSystemService.invokeAppMenuItem(id).catch((error: unknown) => {
-        console.error('Failed to invoke app menu item:', error);
+  const invoke = useCallback(
+    (id: string, role?: string) => {
+      const send = () => {
+        void electronSystemService.invokeAppMenuItem(id).catch((error: unknown) => {
+          console.error('Failed to invoke app menu item:', error);
+        });
+      };
+
+      if (!isEditingMenuRole(role)) {
+        send();
+        return;
+      }
+
+      runWhenMenuFocusSettles(() => {
+        restoreEditingTarget(editingTarget);
+        send();
       });
-    };
-
-    if (!isEditingMenuRole(role)) {
-      send();
-      return;
-    }
-
-    const target = editingTargetRef.current;
-    runWhenMenuFocusSettles(() => {
-      restoreEditingTarget(target);
-      send();
-    });
-  }, []);
+    },
+    [editingTarget],
+  );
 
   const items = useMemo(() => toAppMenuDropdownItems(nodes, invoke), [invoke, nodes]);
 
@@ -112,7 +114,7 @@ const WindowsAppMenu = memo(() => {
       popupProps={{
         className: styles.menu,
         finalFocus: () => {
-          const element = editingTargetRef.current?.element;
+          const element = editingTarget?.element;
           return element?.isConnected ? element : true;
         },
       }}
@@ -127,7 +129,7 @@ const WindowsAppMenu = memo(() => {
         type={'button'}
         onPointerDown={() => {
           if (menuOpen) return;
-          editingTargetRef.current = captureEditingTarget();
+          setEditingTarget(captureEditingTarget());
         }}
       >
         <Tooltip

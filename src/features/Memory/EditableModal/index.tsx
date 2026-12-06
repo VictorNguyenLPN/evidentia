@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef } from 'react';
+import { memo, useEffect, useEffectEvent } from 'react';
 
 import { openEditorModal } from '@/features/EditorModal';
 import { useUserMemoryStore } from '@/store/userMemory';
@@ -19,11 +19,10 @@ const EditableModal = memo(() => {
   const clearEditingMemory = useUserMemoryStore((s) => s.clearEditingMemory);
   const updateMemory = useUserMemoryStore((s) => s.updateMemory);
 
-  // Held in a ref rather than in the effect's deps: the editor snapshots the
+  // Read through an effect event: the editor snapshots the
   // memory when it opens, so an unrelated store update must not tear down and
   // reopen a modal the user is typing in.
-  const openEditorRef = useRef<() => ReturnType<typeof openEditorModal>>(undefined);
-  openEditorRef.current = () =>
+  const openEditor = useEffectEvent(() =>
     openEditorModal({
       value: editingMemoryContent,
       onClose: clearEditingMemory,
@@ -31,11 +30,12 @@ const EditableModal = memo(() => {
         if (!editingMemoryId || !editingMemoryLayer) return;
         await updateMemory(editingMemoryId, value, LAYER_MAP[editingMemoryLayer]);
       },
-    });
+    }),
+  );
 
   useEffect(() => {
     if (!editingMemoryId) return;
-    const instance = openEditorRef.current!();
+    const instance = openEditor();
     return () => instance.close();
   }, [editingMemoryId]);
 

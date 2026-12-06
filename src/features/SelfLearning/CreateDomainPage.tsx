@@ -24,7 +24,7 @@ import {
   SparklesIcon,
   Trash2Icon,
 } from 'lucide-react';
-import { type KeyboardEvent, memo, useCallback, useEffect, useRef, useState } from 'react';
+import { type KeyboardEvent, memo, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import urlJoin from 'url-join';
@@ -307,15 +307,17 @@ const CreateDomainPage = memo(() => {
     }
   }, [agentId, brief, canCreate, draft, navigate, storageKey, t]);
 
-  const primaryRef = useRef<() => void>(undefined);
-  primaryRef.current = step === 'describe' ? generate : step === 'review' ? create : undefined;
-  const onKeyDown = useCallback((e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
-      e.preventDefault();
-      e.stopPropagation();
-      void primaryRef.current?.();
-    }
-  }, []);
+  const primaryAction = step === 'describe' ? generate : step === 'review' ? create : undefined;
+  const onKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLDivElement>) => {
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        e.stopPropagation();
+        void primaryAction?.();
+      }
+    },
+    [primaryAction],
+  );
   const onAdjustmentKeyDown = useCallback(
     (target: AdjustmentTarget, e: KeyboardEvent<HTMLDivElement>) => {
       if (e.key !== 'Enter' || (!e.metaKey && !e.ctrlKey)) return;
@@ -788,7 +790,7 @@ const CreateDomainPage = memo(() => {
                     disabled={!!refiningTarget || !canCreate}
                     loading={creating}
                     type={'primary'}
-                    onClick={() => void primaryRef.current?.()}
+                    onClick={() => void primaryAction?.()}
                   >
                     {t('create.confirm')}
                   </Button>

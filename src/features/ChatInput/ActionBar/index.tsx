@@ -7,6 +7,7 @@ import { memo, useMemo } from 'react';
 
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
+import { useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
@@ -71,6 +72,7 @@ const ActionToolbar = memo<ActionToolbarComponentProps>(
       systemStatusSelectors.expandInputActionbar(s),
       s.toggleExpandInputActionbar,
     ]);
+    const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
     const enableVoiceMessage = useUserStore(userGeneralSettingsSelectors.enableVoiceMessage);
     const { canConfigureResource, canShowControls } = useChatInputResourceAccess();
 
@@ -100,7 +102,7 @@ const ActionToolbar = memo<ActionToolbarComponentProps>(
       [actionSize, borderRadius, dropdownPlacement],
     );
 
-    if (!canShowControls) return null;
+    if (!canShowControls || legalDemo) return null;
 
     return (
       <ActionBarContext value={contextValue}>

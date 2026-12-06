@@ -147,8 +147,6 @@ const BlockCommentMarker = memo<{ hostRef: React.RefObject<HTMLElement | null> }
   const setPendingCommentAnchor = usePageEditorStore((s) => s.setPendingCommentAnchor);
   const editor = usePageEditorStore((s) => s.editor);
   const [target, setTarget] = useState<MarkerTarget | null>(null);
-  const targetRef = useRef(target);
-  targetRef.current = target;
   const markerRef = useRef<HTMLDivElement>(null);
   const documentId = state?.documentId;
   const enabled = Boolean(documentId) && canComment && Boolean(bodyElement);
@@ -196,10 +194,9 @@ const BlockCommentMarker = memo<{ hostRef: React.RefObject<HTMLElement | null> }
         setTarget(null);
         return;
       }
-      if (sameRange(targetRef.current?.range, range)) return;
       const lineRect = range.getClientRects()[0] ?? range.getBoundingClientRect();
       const top = lineRect.top - host.getBoundingClientRect().top;
-      setTarget({ range, top });
+      setTarget((previous) => (sameRange(previous?.range, range) ? previous : { range, top }));
     };
     const handleLeave = () => setTarget(null);
     const handleHostMove = (event: PointerEvent) => {
@@ -220,7 +217,7 @@ const BlockCommentMarker = memo<{ hostRef: React.RefObject<HTMLElement | null> }
   }, [bodyElement, enabled, hostRef]);
 
   const handleClick = useCallback(() => {
-    const range = targetRef.current?.range;
+    const range = target?.range;
     if (!range || !documentId) return;
     const anchor = captureRangeAnchor(bodyElement, range);
     if (!anchor) return;
@@ -230,7 +227,7 @@ const BlockCommentMarker = memo<{ hostRef: React.RefObject<HTMLElement | null> }
     // focus, so the body's selection toolbar must not linger over the text.
     editor?.dispatchCommand(HIDE_TOOLBAR_COMMAND, undefined);
     editor?.blur();
-  }, [bodyElement, documentId, editor, setPendingCommentAnchor]);
+  }, [bodyElement, documentId, editor, setPendingCommentAnchor, target]);
 
   if (!enabled || !target) return null;
 

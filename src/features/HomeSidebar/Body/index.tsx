@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { Recents } from '@/features/Home/Recents';
+import { LegalConversations } from '@/features/LegalChat/Conversations';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -20,6 +21,7 @@ import type { NativeContextMenuItem } from '@/libs/contextMenu/types';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { setSidebarSectionHidden, SIDEBAR_SPACER_ID } from '@/store/global/selectors/systemStatus';
+import { useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { isModifierClick } from '@/utils/navigation';
 
@@ -75,6 +77,7 @@ const mergeSidebarExpandedKeys = (
 
 const Body = memo(() => {
   const { t } = useTranslation('common');
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const { panelPaddingInline } = useNavItemMetrics();
   const tab = useActiveTabKey();
   const navigate = useWorkspaceAwareNavigate();
@@ -139,9 +142,10 @@ const Body = memo(() => {
   // Items that must always be visible regardless of hiddenSections
   const isVisible = useCallback(
     (k: string) => {
+      if (legalDemo) return k === GroupKey.Resource;
       return k === GroupKey.Agent || !hiddenSections.includes(k);
     },
-    [hiddenSections],
+    [hiddenSections, legalDemo],
   );
 
   const visibleKeys = useMemo(
@@ -256,6 +260,7 @@ const Body = memo(() => {
   return (
     <Flexbox gap={1} paddingInline={panelPaddingInline}>
       {content}
+      {legalDemo && <LegalConversations />}
     </Flexbox>
   );
 });

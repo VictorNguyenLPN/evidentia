@@ -8,10 +8,16 @@ import { LocalSystemIdentifier } from '@lobechat/builtin-tool-local-system';
 import type { ChatToolPayload } from '@lobechat/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type * as ServerFeatureFlags from '@/server/featureFlags';
 import { HookDispatcher } from '@/server/services/agentRuntime/hooks';
 
 import type { RuntimeExecutorContext } from '../context';
 import { ServerToolTransport } from './ServerToolTransport';
+
+vi.mock('@/server/featureFlags', async (importOriginal) => ({
+  ...(await importOriginal<typeof ServerFeatureFlags>()),
+  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({ isLegalDemo: false }),
+}));
 
 const { dispatchClient, isInterrupted, parkAsyncShell } = vi.hoisted(() => ({
   dispatchClient: vi.fn(),

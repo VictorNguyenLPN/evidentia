@@ -6,6 +6,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TopicList } from './index';
 
+vi.mock('@/store/serverConfig', () => ({
+  useServerConfigStore: (selector: (s: unknown) => unknown) =>
+    selector({ featureFlags: { isLegalDemo: false } }),
+}));
+
 const pushMock = vi.hoisted(() => vi.fn());
 const closeAllTopicsDrawerMock = vi.hoisted(() => vi.fn());
 const permissionMock = vi.hoisted(() => ({

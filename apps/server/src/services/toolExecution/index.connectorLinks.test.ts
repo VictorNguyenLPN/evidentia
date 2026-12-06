@@ -2,9 +2,15 @@
 import { SdkErrorCode, SdkHttpError } from '@modelcontextprotocol/client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type * as ServerFeatureFlags from '@/server/featureFlags';
 import { deviceGateway } from '@/server/services/deviceGateway';
 
 import { ToolExecutionService } from './index';
+
+vi.mock('@/server/featureFlags', async (importOriginal) => ({
+  ...(await importOriginal<typeof ServerFeatureFlags>()),
+  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({ isLegalDemo: false }),
+}));
 
 const mocks = vi.hoisted(() => ({
   call: vi.fn(),

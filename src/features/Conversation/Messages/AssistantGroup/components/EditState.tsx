@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef } from 'react';
+import { memo, useEffect, useEffectEvent } from 'react';
 
 import { openEditorModal } from '@/features/EditorModal';
 
@@ -16,11 +16,10 @@ const EditState = memo<EditStateProps>(({ id, content, editorData }) => {
     s.modifyMessageContent,
   ]);
 
-  // Held in a ref rather than in the effect's deps: the editor snapshots the
+  // Read through an effect event: the editor snapshots the
   // message when it opens, so a re-render of the streaming group must not tear
   // down and reopen a modal the user is typing in.
-  const openEditorRef = useRef<() => ReturnType<typeof openEditorModal>>(undefined);
-  openEditorRef.current = () =>
+  const openEditor = useEffectEvent(() =>
     openEditorModal({
       editorData,
       value: content ? String(content) : '',
@@ -30,11 +29,12 @@ const EditState = memo<EditStateProps>(({ id, content, editorData }) => {
         await updateMessageContent(id, value, newEditorData as Record<string, any> | undefined);
         toggleMessageEditing(id, false);
       },
-    });
+    }),
+  );
 
   useEffect(() => {
     if (!id) return;
-    const instance = openEditorRef.current!();
+    const instance = openEditor();
     return () => instance.close();
   }, [id]);
 

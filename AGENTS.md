@@ -29,7 +29,7 @@ Primary target: Evidentia Web. Use `dev:evidentia` and `build:evidentia` from `p
 | Locale source and translated resources  | `packages/locales/src/default`, `locales`    |
 | End-to-end tests                        | `e2e`                                        |
 
-Auth/share/workbench micro apps and the separately installed CLI remain in `apps`. Mobile, canvas, device and other optional code also remains. Presence is not proof that a feature is enabled: inspect the `DISABLE_*` flags in `.env.example`, package scripts and route/build gates before touching those paths. Keep the Evidentia exclusions intact unless the task changes them. There is no Electron app build in this checkout.
+Auth/share/workbench micro apps remain in `apps`. The standalone CLI source has been removed. Mobile, canvas, device and other optional code also remains. Presence is not proof that a feature is enabled: inspect the `DISABLE_*` flags in `.env.example`, package scripts and route/build gates before touching those paths. Keep the Evidentia exclusions intact unless the task changes them. There is no Electron app build in this checkout.
 
 `@lobechat/*`, `@lobehub/*`, existing environment-variable names and CSS token namespaces are live dependency/configuration contracts. Keep them unchanged unless the task explicitly migrates them. Do not use upstream hosted servers, accounts, release workflows or private repositories as development prerequisites.
 
@@ -64,7 +64,7 @@ Read the relevant skill, not the entire catalog:
 
 Use PascalCase for components, `useXxx` for hooks, camelCase for other modules and kebab-case for packages. Prefer named exports; preserve framework-required defaults and existing exports when moving a module. Shared siblings are `constants.ts`, `types.ts`, `style.ts` and `utils.ts`; keep single-use values with their owner. Use `testUtils.ts` for shared test helpers, not a generic `helpers/` folder.
 
-Tests for one module belong beside it; integration tests and shared infrastructure can use `__tests__`. Keep source and test files at or below 1200 lines; an oversized file must not grow. Split at a meaningful boundary and preserve its public import path, exports, validation and error handling. Do not refactor neighboring code merely to match these conventions.
+Tests for one module belong beside it; integration tests and shared infrastructure can use `__tests__`. Keep source and test files at or below 1200 lines; an oversized file must not grow. Split at a meaningful boundary and preserve its public import path, exports, validation and error handling. Do not refactor neighboring code merely to match these conventions. The file-size gate exempts declarations, generated code, default locale tables and the six reviewed model metadata tables listed in `.agents/scripts/check/fileSize.ts`; other modules under `aiModels/` remain subject to the limit.
 
 ## Checks and delivery
 

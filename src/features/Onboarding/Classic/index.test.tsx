@@ -17,6 +17,8 @@ const mocks = vi.hoisted(() => ({
   enableComposio: true,
   goToNextStep: vi.fn(),
   goToPreviousStep: vi.fn(),
+  isLegalDemo: false,
+  finishOnboarding: vi.fn(),
   isUserStateInit: true,
   serverConfigInit: true,
   setOnboardingStep: vi.fn(),
@@ -99,11 +101,13 @@ vi.mock('@/store/serverConfig', () => ({
   },
   useServerConfigStore: <T,>(
     selector: (state: {
+      featureFlags: { isLegalDemo: boolean };
       serverConfig: { enableComposio: boolean };
       serverConfigInit: boolean;
     }) => T,
   ) =>
     selector({
+      featureFlags: { isLegalDemo: mocks.isLegalDemo },
       serverConfig: { enableComposio: mocks.enableComposio },
       serverConfigInit: mocks.serverConfigInit,
     }),
@@ -112,6 +116,7 @@ vi.mock('@/store/serverConfig', () => ({
 vi.mock('@/store/user', () => ({
   useUserStore: <T,>(
     selector: (state: {
+      finishOnboarding: () => Promise<void>;
       commonStepsCompleted: boolean;
       currentStep: number;
       goToNextStep: () => void;
@@ -121,6 +126,7 @@ vi.mock('@/store/user', () => ({
     }) => T,
   ) =>
     selector({
+      finishOnboarding: mocks.finishOnboarding,
       commonStepsCompleted: mocks.commonStepsCompleted,
       currentStep: mocks.currentStep,
       goToNextStep: mocks.goToNextStep,
@@ -145,6 +151,8 @@ const renderClassic = () =>
   );
 
 beforeEach(() => {
+  mocks.isLegalDemo = false;
+  mocks.finishOnboarding.mockReset().mockResolvedValue(undefined);
   mocks.commonStepsCompleted = true;
   mocks.currentStep = 1;
   mocks.enableComposio = true;
@@ -162,6 +170,16 @@ afterEach(() => {
 });
 
 describe('ClassicOnboardingPage', () => {
+  it('finishes Legal Demo setup without opening the agent marketplace, including resumed users', async () => {
+    mocks.isLegalDemo = true;
+    mocks.currentStep = CLASSIC_ONBOARDING_MAX_STEP;
+    renderClassic();
+    expect(screen.queryByText('AgentPickerStep')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText('full-name-next'));
+    await waitFor(() => expect(mocks.finishOnboarding).toHaveBeenCalledOnce());
+    expect(mocks.goToNextStep).not.toHaveBeenCalled();
+  });
+
   it('tracks the current classic step view', async () => {
     renderClassic();
 

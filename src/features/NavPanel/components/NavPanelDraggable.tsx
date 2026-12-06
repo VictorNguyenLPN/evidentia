@@ -2,7 +2,7 @@
 
 import { createStaticStyles, cssVar, DraggablePanel } from '@lobehub/ui';
 import { type ReactNode } from 'react';
-import { Activity, memo, Suspense, useMemo, useRef } from 'react';
+import { Activity, memo, Suspense, useMemo, useState } from 'react';
 
 import NavPanelUpgradeEntry from '@/business/client/features/NavPanelUpgradeEntry';
 import { isDesktop } from '@/const/version';
@@ -127,9 +127,9 @@ export const NavPanelDraggable = memo<NavPanelDraggableProps>(({ activeContent, 
 
   // Defer DraggablePanel mount until system status hydrates; otherwise defaultSize
   // captures the pre-hydration default and the DOM drifts off NavigationBar's live width.
-  const defaultWidthRef = useRef(0);
-  if (defaultWidthRef.current === 0 && isStatusInit) {
-    defaultWidthRef.current = systemStatusSelectors.leftPanelWidth(useGlobalStore.getState());
+  const [defaultWidth, setDefaultWidth] = useState(0);
+  if (defaultWidth === 0 && isStatusInit) {
+    setDefaultWidth(systemStatusSelectors.leftPanelWidth(useGlobalStore.getState()));
   }
 
   const styles = useMemo(
@@ -140,12 +140,12 @@ export const NavPanelDraggable = memo<NavPanelDraggableProps>(({ activeContent, 
     [],
   );
 
-  if (defaultWidthRef.current === 0) {
+  if (defaultWidth === 0) {
     const pendingWidth = systemStatusSelectors.leftPanelWidth(useGlobalStore.getState());
     return <div aria-hidden style={{ flexShrink: 0, height: '100%', width: pendingWidth }} />;
   }
 
-  const defaultSize = { height: '100%', width: defaultWidthRef.current };
+  const defaultSize = { height: '100%', width: defaultWidth };
   const isHomeActive = activeContent.key === 'home';
 
   return (

@@ -2,7 +2,7 @@ import { Flexbox, type ModalInstance } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { type ReactNode } from 'react';
-import { memo, useCallback, useEffect, useRef } from 'react';
+import { memo, useCallback, useEffect, useEffectEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { usePrintMode } from '@/features/Conversation/components/PrintModeContext';
@@ -91,11 +91,10 @@ const MessageContent = memo<MessageContentProps>(
       onEditingChange,
     });
 
-    // Held in a ref rather than in the effect's deps: the editor snapshots the
+    // Read through an effect event: the editor snapshots the
     // message when it opens, so a re-render (a streaming token, a permission
     // refresh) must not tear down and reopen a modal the user is typing in.
-    const openEditorRef = useRef<() => ModalInstance>(undefined);
-    openEditorRef.current = () =>
+    const openEditor = useEffectEvent((): ModalInstance =>
       openEditorModal({
         editorData,
         notice,
@@ -103,13 +102,14 @@ const MessageContent = memo<MessageContentProps>(
         value: message ? String(message) : '',
         onClose: () => onEditingChange(false),
         onConfirm: (value, data) => onConfirm(value, data as Record<string, unknown> | undefined),
-      });
+      }),
+    );
 
     useEffect(() => {
       // The print copy renders this component too; opening a second editor for it
       // would close the real one (and drop its draft) when printing ends.
       if (!editing || printMode) return;
-      const instance = openEditorRef.current!();
+      const instance = openEditor();
       return () => instance.close();
     }, [editing, printMode]);
 

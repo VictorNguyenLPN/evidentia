@@ -14,6 +14,12 @@ const setSearchParamsMock = vi.hoisted(() => vi.fn());
 const useLocationMock = vi.hoisted(() => vi.fn());
 const useParamsMock = vi.hoisted(() => vi.fn());
 const useSearchParamsMock = vi.hoisted(() => vi.fn());
+const demo = vi.hoisted(() => ({ enabled: false }));
+vi.mock('@/store/serverConfig', () => ({
+  useServerConfigStore: (selector: (s: unknown) => unknown) =>
+    selector({ featureFlags: { isLegalDemo: demo.enabled } }),
+}));
+
 const workspaceMock = vi.hoisted(() => ({ activeSlug: null as string | null }));
 
 vi.hoisted(() => {
@@ -49,7 +55,35 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
 }));
 
 describe('ChatHydration', () => {
+  it('opens a Legal Demo conversation from the root query and keeps new conversations there', async () => {
+    demo.enabled = true;
+    useParamsMock.mockReturnValue({});
+    useLocationMock.mockReturnValue({ pathname: '/', search: '?topic=tpc_saved', hash: '' });
+    useSearchParamsMock.mockReturnValue([
+      new URLSearchParams('topic=tpc_saved'),
+      setSearchParamsMock,
+    ]);
+    render(<ChatHydration />);
+    await waitFor(() => expect(useChatStore.getState().activeTopicId).toBe('tpc_saved'));
+    act(() => useChatStore.setState({ activeTopicId: 'tpc_new' }));
+    await waitFor(() =>
+      expect(navigateMock).toHaveBeenCalledWith('/?topic=tpc_new', { replace: true }),
+    );
+  });
+
+  it('clears a saved topic when opening a new root chat', async () => {
+    demo.enabled = true;
+    useChatStore.setState({ activeTopicId: 'tpc_old' });
+    useParamsMock.mockReturnValue({});
+    useLocationMock.mockReturnValue({ pathname: '/', search: '', hash: '' });
+    useSearchParamsMock.mockReturnValue([new URLSearchParams(), setSearchParamsMock]);
+    render(<ChatHydration />);
+    await waitFor(() => expect(useChatStore.getState().activeTopicId).toBeNull());
+    expect(navigateMock).not.toHaveBeenCalled();
+  });
+
   beforeEach(() => {
+    demo.enabled = false;
     navigateMock.mockReset();
     setSearchParamsMock.mockReset();
     useLocationMock.mockReset();

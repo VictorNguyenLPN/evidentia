@@ -22,7 +22,6 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 
-import { findNewComponentTestAdvisories } from './advisories';
 import { runAlint } from './alint';
 import { collectAutofixDiffs, snapshot, writeFullDiff } from './autofix';
 import { collectFromGit, normalizeArgs } from './collect';
@@ -170,10 +169,7 @@ export const runCli = async (config: CheckConfig) => {
     checkFileSizes(files),
     checkConventions(files),
   ]);
-  const advisories = [
-    ...(await findNewComponentTestAdvisories([...new Set([...files, ...testFiles])])),
-    ...sizeFindings.advisories,
-  ];
+  const advisories = sizeFindings.advisories;
 
   /* ---- Type check ---- */
   let typeOutput: string | null = null;

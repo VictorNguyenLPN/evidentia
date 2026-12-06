@@ -12,8 +12,7 @@ import type {
 } from './types';
 
 /**
- * Portable default cache root, following the CLI's `~/.lobehub` convention
- * (see `apps/cli/src/settings`). The desktop injects its
+ * Portable default cache root: `~/.lobehub/skills`. The desktop injects its
  * `<appStoragePath>/file-storage/skills` dir instead so the gateway RPC path
  * shares one cache with the renderer-IPC path (`LocalFileCtr`).
  */

@@ -10,6 +10,7 @@ import { isDeviceOnlyMcpEndpoint, shouldConnectViaDevice } from '@lobechat/utils
 import type { ElicitRequestParams } from '@modelcontextprotocol/client';
 import debug from 'debug';
 
+import { isLegalDemoToolAllowed } from '@/const/legalDemo';
 import { ConnectorModel } from '@/database/models/connector';
 import { ConnectorToolModel } from '@/database/models/connectorTool';
 import { MessageModel } from '@/database/models/message';
@@ -22,6 +23,7 @@ import {
 import { isMCPSSRFBlockedError } from '@/libs/mcp/ssrf';
 import { createMCPError } from '@/libs/mcp/types';
 import { signMcpDeviceGrant } from '@/libs/trpc/utils/internalJwt';
+import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { resolveLinkedCall } from '@/server/services/connector/links';
 import { buildConnectorMcpParams } from '@/server/services/connector/sync';
@@ -203,6 +205,14 @@ export class ToolExecutionService {
     context: ToolExecutionContext,
   ): Promise<ToolExecutionResultResponse> {
     const { identifier, apiName, type } = payload;
+    const flags = await getServerFeatureFlagsStateFromRuntimeConfig(context.userId);
+    if (flags.isLegalDemo && !isLegalDemoToolAllowed(identifier, apiName, type)) {
+      return {
+        content: 'This tool is unavailable in the Evidentia legal demo.',
+        success: false,
+        executionTime: 0,
+      };
+    }
 
     log('Executing tool: %s:%s (type: %s)', identifier, apiName, type);
 

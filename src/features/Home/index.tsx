@@ -19,6 +19,7 @@ import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors } from '@/store/chat/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
+import { useServerConfigStore } from '@/store/serverConfig';
 import { useTaskStore } from '@/store/task';
 import { taskDetailSelectors } from '@/store/task/selectors';
 import { useUserStore } from '@/store/user';
@@ -375,6 +376,7 @@ const styles = createStaticStyles(({ css }) => ({
 }));
 
 const Home = memo(() => {
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const isLogin = useUserStore(authSelectors.isLogin);
   const { mainGap, minimalStackGap } = useHomeSpacing();
   const showHomeRail = useGlobalStore(systemStatusSelectors.showHomeRail);
@@ -382,10 +384,9 @@ const Home = memo(() => {
   const hiddenWidgets = useGlobalStore(systemStatusSelectors.hiddenHomeWidgets);
   const promo = useHomePromoLine();
   const usageActive = useHomeUsageWidgetActive();
-  const minimal = isHomeMinimalLayout(
-    { hiddenWidgets, showPortrait: showHomePortrait },
-    usageActive,
-  );
+  const minimal =
+    legalDemo ||
+    isHomeMinimalLayout({ hiddenWidgets, showPortrait: showHomePortrait }, usageActive);
   const [mode, setMode] = useState<HomeMode>(() =>
     resolveInitialHomeMode(typeof window === 'undefined' ? '' : window.location.search),
   );
@@ -400,7 +401,8 @@ const Home = memo(() => {
   if (drawerTopicId && !drawerMounted) setDrawerMounted(true);
   const [acceptanceDrawerMounted, setAcceptanceDrawerMounted] = useState(false);
   if (acceptancePortalOpen && !acceptanceDrawerMounted) setAcceptanceDrawerMounted(true);
-  const railVisible = resolveRailVisibility({ hiddenWidgets, isLogin, showHomeRail, usageActive });
+  const railVisible =
+    !legalDemo && resolveRailVisibility({ hiddenWidgets, isLogin, showHomeRail, usageActive });
   const railCollapsed = !railVisible;
   /**
    * An enabled rail can settle with no cards; the main column then reclaims its
@@ -428,7 +430,7 @@ const Home = memo(() => {
     },
     [cacheScope],
   );
-  const portraitVisible = Boolean(isLogin && showHomePortrait);
+  const portraitVisible = Boolean(!legalDemo && isLogin && showHomePortrait);
 
   useEffect(() => {
     clearOnboardingHomeModeParam();
@@ -455,12 +457,12 @@ const Home = memo(() => {
   // team board opens runs here even when the personal page is minimal.
   const drawers = (
     <>
-      {drawerMounted && (
+      {!legalDemo && drawerMounted && (
         <Suspense fallback={null}>
           <TopicChatDrawer />
         </Suspense>
       )}
-      {acceptanceDrawerMounted && (
+      {!legalDemo && acceptanceDrawerMounted && (
         <Suspense fallback={null}>
           <AcceptancePortalDrawer />
         </Suspense>
@@ -475,7 +477,7 @@ const Home = memo(() => {
         <div className={styles.inputArea}>
           <InputArea
             inputValue={inputValue}
-            mode={mode}
+            mode={legalDemo ? 'chat' : mode}
             onInputValueChange={handleInputValueChange}
             onModeChange={setMode}
           />
@@ -516,14 +518,14 @@ const Home = memo(() => {
           <InputArea
             showNewModelShortcuts
             inputValue={inputValue}
-            mode={mode}
+            mode={legalDemo ? 'chat' : mode}
             onInputValueChange={handleInputValueChange}
             onModeChange={setMode}
           />
         </Flexbox>
         <HomeModeContent
           inlineRail={railCollapsed && isLogin}
-          mode={mode}
+          mode={legalDemo ? 'chat' : mode}
           onSuggestionSelect={handleSuggestionSelect}
         />
       </Flexbox>

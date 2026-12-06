@@ -8,6 +8,7 @@ interface GlobalStateMock {
 const mocks = vi.hoisted(() => ({
   activeWorkspaceSlug: null as string | null,
   enableDashboard: false,
+  isLegalDemo: false,
   showMarket: true,
 }));
 
@@ -29,7 +30,7 @@ vi.mock('@/store/serverConfig', () => ({
   useServerConfigStore: (selector: unknown) =>
     selector === ENABLE_DASHBOARD
       ? mocks.enableDashboard
-      : { hideGitHub: false, showMarket: mocks.showMarket },
+      : { hideGitHub: false, showMarket: mocks.showMarket, isLegalDemo: mocks.isLegalDemo },
 }));
 
 vi.mock('@/store/user', () => ({
@@ -49,6 +50,7 @@ describe('useNavLayout', () => {
     mocks.activeWorkspaceSlug = null;
     mocks.showMarket = true;
     mocks.enableDashboard = false;
+    mocks.isLegalDemo = false;
   });
 
   const dashboardItem = async () => {
@@ -114,5 +116,17 @@ describe('useNavLayout', () => {
     const memoryItem = result.current.bottomMenuItems.find((item) => item.key === 'memory');
 
     expect(memoryItem?.hidden).toBe(true);
+  });
+});
+
+describe('Evidentia navigation', () => {
+  it('keeps home and documents while hiding general platform entries', async () => {
+    mocks.isLegalDemo = true;
+    const { useNavLayout } = await import('./useNavLayout');
+    const { result } = renderHook(() => useNavLayout());
+    const visible = [...result.current.topNavItems, ...result.current.bottomMenuItems]
+      .filter((item) => !item.hidden)
+      .map((item) => item.key);
+    expect(visible).toEqual(['home', 'resource']);
   });
 });

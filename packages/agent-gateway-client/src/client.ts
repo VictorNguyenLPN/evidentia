@@ -61,8 +61,6 @@ class TypedEmitter {
 /**
  * Browser-compatible WebSocket client for receiving Agent execution events
  * from the Agent Gateway. Supports auto-reconnect with event replay via lastEventId.
- *
- * Protocol reference: apps/cli/src/utils/agentStream.ts
  */
 export class AgentStreamClient extends TypedEmitter {
   private ws: WebSocket | null = null;

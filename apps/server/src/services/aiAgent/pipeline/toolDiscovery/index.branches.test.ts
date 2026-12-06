@@ -13,6 +13,7 @@ import { TaskIdentifier } from '@lobechat/builtin-tool-task';
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type * as ServerFeatureFlags from '@/server/featureFlags';
 import type * as MechaModule from '@/server/modules/Mecha';
 import { createServerAgentToolsEngine } from '@/server/modules/Mecha';
 import { AgentEvalConnectorService } from '@/server/services/agentEvalConnector';
@@ -24,6 +25,11 @@ import {
 
 import { toolSetsFrom } from '../../__tests__/testUtils/connectorToolSets';
 import { discoverTools } from '.';
+
+vi.mock('@/server/featureFlags', async (importOriginal) => ({
+  ...(await importOriginal<typeof ServerFeatureFlags>()),
+  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({ isLegalDemo: false }),
+}));
 
 vi.mock('@/business/client/model-bank/loadModels', () => ({
   loadModels: vi.fn().mockResolvedValue([]),

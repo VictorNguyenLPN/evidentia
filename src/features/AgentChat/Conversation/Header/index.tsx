@@ -14,6 +14,7 @@ import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirecto
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
 import { useElectronStore } from '@/store/electron';
+import { useServerConfigStore } from '@/store/serverConfig';
 import { sidebarRow } from '@/styles/density.stylex';
 
 import { HeaderActions } from './HeaderActions';
@@ -129,6 +130,7 @@ const headerStyles = createStaticStyles(({ css }) => ({
 }));
 
 const Header = memo(() => {
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const { agentId, topicId } = useAgentContext();
   // No home/desktop fallback: the IDE button should only show up once the user
   // explicitly picked a working directory (topic / agent / device default).
@@ -177,7 +179,7 @@ const Header = memo(() => {
               />
             )}
             <Tags />
-            <HeaderActions />
+            {!legalDemo && <HeaderActions />}
           </Flexbox>
         }
         right={
@@ -187,13 +189,13 @@ const Header = memo(() => {
                 <AgentMigrationBadge agentId={agentId} />
               </div>
             )}
-            {isLocalSystemEnabled && workingDirectory && (
+            {!legalDemo && isLocalSystemEnabled && workingDirectory && (
               <OpenInAppButton workingDirectory={workingDirectory} />
             )}
-            <TerminalPanelToggle />
-            <TopicCommentButton />
-            <ShareButton />
-            <WorkingPanelToggle />
+            {!legalDemo && <TerminalPanelToggle />}
+            {!legalDemo && <TopicCommentButton />}
+            {!legalDemo && <ShareButton />}
+            {!legalDemo && <WorkingPanelToggle />}
           </Flexbox>
         }
         slotClassNames={{

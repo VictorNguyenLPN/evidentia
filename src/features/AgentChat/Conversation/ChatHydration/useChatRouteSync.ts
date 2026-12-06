@@ -5,6 +5,7 @@ import { useLocation, useParams, useSearchParams } from 'react-router';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useQueryState } from '@/hooks/useQueryParam';
 import { useChatStore } from '@/store/chat';
+import { useServerConfigStore } from '@/store/serverConfig';
 
 const getSearchSuffix = (searchParams: URLSearchParams) => {
   const search = searchParams.toString();
@@ -18,12 +19,13 @@ interface ChatRouteSyncOptions {
 }
 
 export const useChatRouteSync = (options: ChatRouteSyncOptions = {}) => {
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const location = useLocation();
   const navigate = useWorkspaceAwareNavigate();
   const params = useParams<{ aid?: string; topicId?: string }>();
   const [searchParams] = useSearchParams();
   const [thread, setThread] = useQueryState('thread', { history: 'replace', throttleMs: 500 });
-  const routeTopicId = params.topicId;
+  const routeTopicId = legalDemo ? (searchParams.get('topic') ?? undefined) : params.topicId;
 
   useLayoutEffect(() => {
     const target = routeTopicId ?? null;
@@ -51,7 +53,10 @@ export const useChatRouteSync = (options: ChatRouteSyncOptions = {}) => {
     const unsubscribeTopic = useChatStore.subscribe(
       (state) => state.activeTopicId,
       (state) => {
-        const { aid, topicId } = paramsRef.current;
+        const { aid } = paramsRef.current;
+        const topicId = legalDemo
+          ? (searchParamsRef.current.get('topic') ?? undefined)
+          : paramsRef.current.topicId;
         const routeAgentId = aid || useChatStore.getState().activeAgentId;
 
         if (!routeAgentId || state === topicId) return;
@@ -67,13 +72,17 @@ export const useChatRouteSync = (options: ChatRouteSyncOptions = {}) => {
 
         const nextSearchParams = new URLSearchParams(searchParamsRef.current);
         nextSearchParams.delete('topic');
+        if (legalDemo && state) nextSearchParams.set('topic', state);
         // `?message=` is a one-shot send for the conversation the link opened.
         // Carried onto the topic that send created, a reload would send it again.
         nextSearchParams.delete('message');
 
-        const nextPath = state
-          ? options.getTopicPath?.(routeAgentId, state) || AGENT_CHAT_TOPIC_URL(routeAgentId, state)
-          : options.getConversationPath?.(routeAgentId) || AGENT_CHAT_URL(routeAgentId);
+        const nextPath = legalDemo
+          ? '/'
+          : state
+            ? options.getTopicPath?.(routeAgentId, state) ||
+              AGENT_CHAT_TOPIC_URL(routeAgentId, state)
+            : options.getConversationPath?.(routeAgentId) || AGENT_CHAT_URL(routeAgentId);
         const nextUrl = `${nextPath}${getSearchSuffix(nextSearchParams)}${locationRef.current.hash}`;
         const currentUrl = `${locationRef.current.pathname}${locationRef.current.search}${locationRef.current.hash}`;
 
@@ -94,5 +103,5 @@ export const useChatRouteSync = (options: ChatRouteSyncOptions = {}) => {
       unsubscribeTopic();
       unsubscribeThread();
     };
-  }, [navigate, options.getConversationPath, options.getTopicPath, setThread]);
+  }, [legalDemo, navigate, options.getConversationPath, options.getTopicPath, setThread]);
 };

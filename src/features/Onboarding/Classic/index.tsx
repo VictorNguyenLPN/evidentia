@@ -21,6 +21,7 @@ import {
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { onboardingSelectors } from '@/store/user/selectors';
+import { resolvePostOnboardingTargetUrl } from '@/utils/onboardingRedirect';
 
 import { isLegacyClassicStep, remapLegacyClassicStep } from './legacyStep';
 
@@ -55,6 +56,8 @@ const ClassicOnboardingPage = memo(() => {
     s.goToPreviousStep,
     s.setOnboardingStep,
   ]);
+  const isLegalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
+  const finishOnboarding = useUserStore((s) => s.finishOnboarding);
   const enableComposio = useServerConfigStore(serverConfigSelectors.enableComposio);
   const serverConfigInit = useServerConfigStore((s) => s.serverConfigInit);
   const shouldSkipProSettingsStep = serverConfigInit && !enableComposio;
@@ -62,7 +65,7 @@ const ClassicOnboardingPage = memo(() => {
   const viewedStepKeys = useSingleton(() => new Set<string>());
   const legacyRemappedRef = useRef(false);
 
-  useOnboardingAgentTemplates(isUserStateInit && commonStepsCompleted);
+  useOnboardingAgentTemplates(!isLegalDemo && isUserStateInit && commonStepsCompleted);
 
   useEffect(() => {
     if (!isUserStateInit || legacyRemappedRef.current) return;
@@ -84,6 +87,7 @@ const ClassicOnboardingPage = memo(() => {
 
   useEffect(() => {
     if (
+      isLegalDemo ||
       !isUserStateInit ||
       !commonStepsCompleted ||
       currentStep !== PRO_SETTINGS_STEP ||
@@ -109,6 +113,7 @@ const ClassicOnboardingPage = memo(() => {
     goToNextStep,
     isUserStateInit,
     shouldSkipProSettingsStep,
+    isLegalDemo,
   ]);
 
   useEffect(() => {
@@ -131,10 +136,15 @@ const ClassicOnboardingPage = memo(() => {
     viewedStepKeys,
   ]);
 
-  const goToNextStepFromFullName = useCallback(() => {
+  const goToNextStepFromFullName = useCallback(async () => {
+    if (isLegalDemo) {
+      await finishOnboarding();
+      navigate(resolvePostOnboardingTargetUrl());
+      return;
+    }
     trackOnboardingStepCompleted(CLASSIC_STEP_TRACKING[1]);
     goToNextStep();
-  }, [goToNextStep]);
+  }, [finishOnboarding, goToNextStep, isLegalDemo, navigate]);
 
   const goToNextStepFromInterests = useCallback(() => {
     trackOnboardingStepCompleted(
@@ -179,7 +189,7 @@ const ClassicOnboardingPage = memo(() => {
   }
 
   const renderStep = () => {
-    switch (renderableStep) {
+    switch (isLegalDemo ? 1 : renderableStep) {
       case 1: {
         return (
           <FullNameStep onBack={backToResponseLanguageStep} onNext={goToNextStepFromFullName} />

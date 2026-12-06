@@ -78,14 +78,18 @@ export const DndContextWrapper = memo<PropsWithChildren>(({ children }) => {
   const { allowed: canEditResources } = usePermission('edit_own_content');
   const [currentDrag, setCurrentDrag] = useState<DragState | null>(null);
   const currentDragRef = useRef<DragState | null>(null);
-  currentDragRef.current = currentDrag;
+  useEffect(() => {
+    currentDragRef.current = currentDrag;
+  }, [currentDrag]);
   const overlayRef = useRef<HTMLDivElement>(null);
   const [selectedFileIds, setSelectedFileIds] = useResourceManagerStore((s) => [
     s.selectedFileIds,
     s.setSelectedFileIds,
   ]);
   const selectedFileIdsRef = useRef(selectedFileIds);
-  selectedFileIdsRef.current = selectedFileIds;
+  useEffect(() => {
+    selectedFileIdsRef.current = selectedFileIds;
+  }, [selectedFileIds]);
 
   // Track mouse position and handle drag events
   useEffect(() => {

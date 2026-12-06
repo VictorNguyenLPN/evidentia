@@ -70,11 +70,16 @@ const SingletonMessageActionsBar = memo(() => {
   // the selection checkboxes/overlay — suppress it entirely.
   const isSelectionMode = useConversationStore(messageStateSelectors.isSelectionMode);
 
-  const hostRef = useRef<HTMLDivElement | null>(null);
-  if (!hostRef.current && typeof document !== 'undefined') {
-    hostRef.current = document.createElement('div');
-    hostRef.current.dataset.singletonMessageActionBarHost = 'true';
-  }
+  // A stable host element: render portals into it (state, so it is a readable
+  // value during render), while DOM mutations go through a ref so they are not
+  // mistaken for mutating React state.
+  const [hostEl] = useState<HTMLDivElement | null>(() => {
+    if (typeof document === 'undefined') return null;
+    const el = document.createElement('div');
+    el.dataset.singletonMessageActionBarHost = 'true';
+    return el;
+  });
+  const hostRef = useRef(hostEl);
 
   // Freeze both the host placement target AND the rendered actionType while a popup
   // is open inside the host: otherwise the trigger gets DOM-moved or React-unmounted
@@ -85,7 +90,6 @@ const SingletonMessageActionsBar = memo(() => {
   const [committedActionType, setCommittedActionType] = useState<MessageActionType | null>(null);
 
   useEffect(() => {
-    const hostEl = hostRef.current;
     if (!hostEl) return;
 
     const observer = new MutationObserver(() => {
@@ -99,7 +103,7 @@ const SingletonMessageActionsBar = memo(() => {
       subtree: true,
     });
     return () => observer.disconnect();
-  }, []);
+  }, [hostEl]);
 
   const syncCommitted = useEffectEvent(() => {
     setCommittedPortalElement(livePortalElement);
@@ -107,9 +111,9 @@ const SingletonMessageActionsBar = memo(() => {
   });
 
   useEffect(() => {
-    const hostEl = hostRef.current;
-    if (!hostEl) return;
-    if (hostEl.querySelector('[data-popup-open]')) return;
+    const host = hostRef.current;
+    if (!host) return;
+    if (host.querySelector('[data-popup-open]')) return;
     syncCommitted();
   }, [
     livePortalElement,
@@ -122,8 +126,8 @@ const SingletonMessageActionsBar = memo(() => {
   // Keep the React tree mounted in a stable host element, and only move the host via DOM.
   const committedType = committedActionType?.type;
   useEffect(() => {
-    const hostEl = hostRef.current;
-    if (!hostEl || typeof document === 'undefined') return;
+    const host = hostRef.current;
+    if (!host || typeof document === 'undefined') return;
 
     // By default, keep it hidden but mounted.
     let placeholderEl: HTMLDivElement | null = null;
@@ -152,26 +156,23 @@ const SingletonMessageActionsBar = memo(() => {
     }
 
     if (placeholderEl) {
-      if (hostEl.parentElement !== placeholderEl) placeholderEl.append(hostEl);
-      hostEl.style.display = '';
+      if (host.parentElement !== placeholderEl) placeholderEl.append(host);
+      host.style.display = '';
       return;
     }
 
     // No valid placeholder: attach to body to keep DOM owned, but hidden.
-    if (document.body && hostEl.parentElement !== document.body) document.body.append(hostEl);
-    hostEl.style.display = 'none';
+    if (document.body && host.parentElement !== document.body) document.body.append(host);
+    host.style.display = 'none';
   }, [committedPortalElement, committedType]);
 
   useEffect(() => {
-    const hostEl = hostRef.current;
-    if (!hostEl) return;
-
+    const host = hostRef.current;
     return () => {
-      hostEl.remove();
+      host?.remove();
     };
   }, []);
 
-  const hostEl = hostRef.current;
   if (!hostEl || !committedActionType || isSelectionMode) return null;
 
   switch (committedActionType.type) {

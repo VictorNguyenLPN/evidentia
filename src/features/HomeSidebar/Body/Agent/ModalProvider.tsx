@@ -10,6 +10,7 @@ import {
   use,
   useCallback,
   useEffect,
+  useEffectEvent,
   useMemo,
   useRef,
   useState,
@@ -132,15 +133,14 @@ const CreateGroupModalRenderer = memo<CreateGroupModalRendererProps>(
 
     // Mounted only while the modal should be open, so the open/close bridge is
     // just this component's lifetime — the panel itself lives in the ModalHost.
-    const openArgsRef = useRef<OpenCreateAgentModalOptions>(undefined);
-    openArgsRef.current = {
+    const getOpenArgs = useEffectEvent((): OpenCreateAgentModalOptions => ({
       agentId: inboxAgentId,
       type: 'group',
       onClosed: onClose,
       onCreateBlank: handleCreateBlank,
       onSubmit: handleSubmit,
       visibility: { groupId, visibility },
-    };
+    }));
 
     useEffect(() => {
       // Imported here rather than at module scope so the create chunk (it pulls
@@ -151,7 +151,7 @@ const CreateGroupModalRenderer = memo<CreateGroupModalRendererProps>(
       void import('@/features/HomeSidebar/hooks/useCreateModal').then(
         ({ openCreateAgentModal }) => {
           if (cancelled) return;
-          instance = openCreateAgentModal(openArgsRef.current!);
+          instance = openCreateAgentModal(getOpenArgs());
         },
       );
 
@@ -179,13 +179,12 @@ const CreateAgentIdentityRenderer = memo<CreateAgentIdentityRendererProps>(
   ({ groupId, onClose, visibility }) => {
     const navigate = useWorkspaceAwareNavigate();
 
-    const openArgsRef = useRef<OpenCreateAgentIdentityModalOptions>(undefined);
-    openArgsRef.current = {
+    const getOpenArgs = useEffectEvent((): OpenCreateAgentIdentityModalOptions => ({
       groupId,
       onClosed: onClose,
       onCreated: (agentId) => navigate(`/agent/${agentId}/profile`),
       visibility,
-    };
+    }));
 
     useEffect(() => {
       let cancelled = false;
@@ -193,7 +192,7 @@ const CreateAgentIdentityRenderer = memo<CreateAgentIdentityRendererProps>(
 
       void import('@/features/AgentIdentityModal').then(({ openCreateAgentIdentityModal }) => {
         if (cancelled) return;
-        instance = openCreateAgentIdentityModal(openArgsRef.current!);
+        instance = openCreateAgentIdentityModal(getOpenArgs());
       });
 
       return () => {

@@ -295,8 +295,8 @@ const watchChildExit = (child: ChildProcess, name: 'next' | 'vite') => {
 
 const main = async () => {
   loadEnv();
-  // Parsing runs in a prebuilt worker thread file; a stale or missing one would fail every parse.
-  await buildFileParseWorker();
+  // Reuse only a smoke-checked worker whose build inputs and output still match.
+  await buildFileParseWorker({ useCache: true });
   nextPort = await resolveNextPort();
   process.env.PORT = String(nextPort);
   nextRootUrl = `http://${NEXT_HOST}:${nextPort}/`;

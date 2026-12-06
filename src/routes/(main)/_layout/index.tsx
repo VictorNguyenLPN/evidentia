@@ -13,6 +13,7 @@ import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { BANNER_HEIGHT } from '@/features/AlertBanner/CloudBanner';
 import { DesktopLayoutContainer } from '@/features/DesktopLayoutContainer';
 import { HotkeyHelperPanel } from '@/features/HotkeyHelperPanel';
+import { LegalAgentSync } from '@/features/LegalChat';
 import { NavPanelShell } from '@/features/NavPanel/Shell';
 import { DndContextWrapper } from '@/features/ResourceManager/DndContextWrapper';
 import { RouteMetaBridge } from '@/features/RouteMeta';
@@ -39,12 +40,13 @@ const GlobalApprovalNotification = dynamic(() =>
 
 const Layout: FC = () => {
   const { isPWA } = usePlatform();
-  const { showCloudPromotion } = useServerConfigStore(featureFlagsSelectors);
+  const { showCloudPromotion, isLegalDemo } = useServerConfigStore(featureFlagsSelectors);
 
   return (
     <HotkeysProvider initiallyActiveScopes={[HotkeyScopeEnum.Global]}>
       <WorkspaceContextSlot>
         <RouteMetaBridge />
+        {isLegalDemo && <LegalAgentSync />}
         <Suspense fallback={null}>{showCloudPromotion && <CloudBanner />}</Suspense>
         <DndContextWrapper>
           <Flexbox
@@ -67,12 +69,12 @@ const Layout: FC = () => {
           </Flexbox>
         </DndContextWrapper>
         <Suspense fallback={null}>
-          <HotkeyHelperPanel />
+          {!isLegalDemo && <HotkeyHelperPanel />}
           <GatewayMuxWarmup />
           <ClientLlmWaitResume />
-          <RegisterHotkeys />
-          <CmdkLazy />
-          <GlobalApprovalNotification />
+          {!isLegalDemo && <RegisterHotkeys />}
+          {!isLegalDemo && <CmdkLazy />}
+          {!isLegalDemo && <GlobalApprovalNotification />}
         </Suspense>
       </WorkspaceContextSlot>
     </HotkeysProvider>

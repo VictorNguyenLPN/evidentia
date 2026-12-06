@@ -493,7 +493,10 @@ const InternalEditor = memo<InternalEditorProps>(
     // Use refs for stable references across re-renders
     const previousDocumentSnapshotRef = useRef<unknown>(undefined);
     const onContentChangeRef = useRef(onContentChange);
-    onContentChangeRef.current = onContentChange;
+
+    useEffect(() => {
+      onContentChangeRef.current = onContentChange;
+    }, [onContentChange]);
 
     // Listen to Lexical updates directly to trigger content change
     // This bypasses @lobehub/editor's onTextChange which has issues with previousContent reset

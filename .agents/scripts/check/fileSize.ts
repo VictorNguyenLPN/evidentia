@@ -15,13 +15,18 @@ const SOURCE_PATTERN = /\.[cm]?[jt]sx?$/;
  */
 const EXEMPT_PATTERN =
   /\.d\.[cm]?ts$|\.gen\.[cm]?[jt]sx?$|(?:^|\/)generated\/|(?:^|\/)locales\/(?:src\/)?default\//;
-const MODEL_BANK_DATA_PATTERN = /(?:^|\/)model-bank\/src\/aiModels\//;
-const TEST_FILE_PATTERN = /\.(?:test|spec)\.[cm]?[jt]sx?$|\/__tests__\//;
+// Only the reviewed metadata tables are exempt; helpers and future modules still pass the gate.
+const MODEL_BANK_DATA_FILES = new Set([
+  'packages/model-bank/src/aiModels/aihubmix/index.ts',
+  'packages/model-bank/src/aiModels/higress.ts',
+  'packages/model-bank/src/aiModels/qwen/index.ts',
+  'packages/model-bank/src/aiModels/siliconcloud/index.ts',
+  'packages/model-bank/src/aiModels/vercelaigateway/index.ts',
+  'packages/model-bank/src/aiModels/wenxin.ts',
+]);
 const RULE_REFERENCE = 'AGENTS.md (File layout)';
 
-const isExemptFile = (file: string) =>
-  EXEMPT_PATTERN.test(file) ||
-  (MODEL_BANK_DATA_PATTERN.test(file) && !TEST_FILE_PATTERN.test(file));
+const isExemptFile = (file: string) => EXEMPT_PATTERN.test(file) || MODEL_BANK_DATA_FILES.has(file);
 
 /** Line count at the merge base; `null` when the file does not exist there. */
 interface BaseLines {

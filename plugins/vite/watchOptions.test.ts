@@ -20,7 +20,6 @@ describe('viteWatchOptions', () => {
     '/repo/lobehub/src/features/Chat/__tests__/index.test.ts',
     '/repo/devtools/inspector.ts',
     '/repo/lobehub/scripts/build.mts',
-    '/repo/lobehub/apps/cli/src/index.ts',
     '/repo/src/app/layout.tsx',
     '/repo/lobehub/src/server/service.ts',
     '/repo/packages/database/src/index.ts',

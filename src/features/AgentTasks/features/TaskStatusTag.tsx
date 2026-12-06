@@ -10,7 +10,7 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import type { ReactNode } from 'react';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { usePermission } from '@/hooks/usePermission';
@@ -83,8 +83,9 @@ const TaskStatusTag = memo<TaskStatusTagProps>(
       [canEditTask, changeTaskStatus, displayStatus, onChange, taskIdentifier],
     );
 
-    const handleStatusChangeRef = useRef(handleStatusChange);
-    handleStatusChangeRef.current = handleStatusChange;
+    const selectStatus = useEffectEvent((nextStatus: TaskStatus) => {
+      void handleStatusChange(nextStatus);
+    });
 
     useEffect(() => {
       if (!open) return;
@@ -95,7 +96,7 @@ const TaskStatusTag = memo<TaskStatusTagProps>(
         if (idx < 0 || idx >= USER_SELECTABLE_STATUSES.length) return;
         event.preventDefault();
         event.stopPropagation();
-        void handleStatusChangeRef.current(USER_SELECTABLE_STATUSES[idx]);
+        selectStatus(USER_SELECTABLE_STATUSES[idx]);
         setOpen(false);
       };
       document.addEventListener('keydown', onKeyDown, true);

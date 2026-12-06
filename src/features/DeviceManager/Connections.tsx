@@ -4,7 +4,7 @@ import type { DeviceListItem } from '@lobechat/types';
 import { Block, Flexbox, Tag, Text } from '@lobehub/ui';
 import dayjs from 'dayjs';
 import type { ReactNode } from 'react';
-import { useRef } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
@@ -67,8 +67,10 @@ const Connections = ({ canEdit, device }: ConnectionsProps) => {
   const channels = device.channels ?? [];
   const kinds = channels.map((c) => getChannelKind(c.channel));
   const scope = `${workspaceId}:${device.deviceId}`;
-  const seenCli = useRef<string | undefined>(undefined);
-  if (kinds.includes('cli') || device.metadata?.cliVersion) seenCli.current = scope;
+  const [seenCliScope, setSeenCliScope] = useState<string | undefined>(undefined);
+  if ((kinds.includes('cli') || device.metadata?.cliVersion) && seenCliScope !== scope) {
+    setSeenCliScope(scope);
+  }
   const desktopIndex = kinds.indexOf('desktop');
   const hasDesktopChannel = desktopIndex !== -1;
 
@@ -132,7 +134,7 @@ const Connections = ({ canEdit, device }: ConnectionsProps) => {
           />
         );
       })}
-      {seenCli.current === scope && (
+      {seenCliScope === scope && (
         <CliUpdate
           canEdit={canEdit}
           deviceId={device.deviceId}

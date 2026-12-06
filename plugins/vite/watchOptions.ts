@@ -31,7 +31,6 @@ const IGNORED_DIRECTORY_NAMES = new Set([
 
 /** Root-only repository areas; matching these names at arbitrary depth can hide browser routes. */
 const IGNORED_ROOT_DIRECTORY_PATHS = [
-  ['apps', 'cli'],
   ['doc'],
   ['docs'],
   ['packages', 'database'],

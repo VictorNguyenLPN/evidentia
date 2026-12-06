@@ -7,11 +7,17 @@ import {
 import type { ChatToolPayload } from '@lobechat/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type * as ServerFeatureFlags from '@/server/featureFlags';
 import type { AgentHook } from '@/server/services/agentRuntime/hooks';
 import { HookDispatcher } from '@/server/services/agentRuntime/hooks';
 
 import type { RuntimeExecutorContext } from '../context';
 import { ServerToolTransport } from './ServerToolTransport';
+
+vi.mock('@/server/featureFlags', async (importOriginal) => ({
+  ...(await importOriginal<typeof ServerFeatureFlags>()),
+  getServerFeatureFlagsStateFromRuntimeConfig: vi.fn().mockResolvedValue({ isLegalDemo: false }),
+}));
 
 const { dispatchClient, fetchHook, getEmailsByIds, queueMode, isInterrupted } = vi.hoisted(() => ({
   dispatchClient: vi.fn(),

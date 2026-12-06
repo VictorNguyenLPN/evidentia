@@ -9,6 +9,7 @@ import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
+import { useServerConfigStore } from '@/store/serverConfig';
 import { useDensity } from '@/styles/density';
 
 import { HOME_NEW_MODELS_BANNER_ID, NewModelShortcuts } from '../NewModelShortcuts';
@@ -48,6 +49,7 @@ const InputArea = ({
   showNewModelShortcuts,
 }: InputAreaProps) => {
   const { t } = useTranslation('home');
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const { density } = useDensity();
   const { agentId, contextSelectionKey, loading, send } = useSend(mode);
   // Mount the config sync so `internal_refreshAgentConfig`'s revalidation has
@@ -66,7 +68,7 @@ const InputArea = ({
   const isStatusInit = useGlobalStore(systemStatusSelectors.isStatusInit);
   const chatInputRef = useRef<HTMLDivElement>(null);
 
-  const showInputBanners = mode === 'chat' && isStatusInit;
+  const showInputBanners = !legalDemo && mode === 'chat' && isStatusInit;
 
   // Get agent's model info for vision support check. Falls back to an empty
   // id while the agent id resolves; the selectors return DEFAULT_MODEL /
@@ -86,9 +88,10 @@ const InputArea = ({
   // Daily-generated input hint paired with the fixed Home greeting.
   const { currentPair } = useHomeDailyBrief();
   const dailyHint = currentPair?.hint ? stripMarkdownLinks(currentPair.hint) : undefined;
-  const placeholder =
-    mode === 'chat'
-      ? dailyHint || t('dashboard.placeholder.chat')
+  const placeholder = legalDemo
+    ? t('legalDemo.placeholder')
+    : mode === 'chat'
+      ? (!legalDemo && dailyHint) || t('dashboard.placeholder.chat')
       : t(`dashboard.placeholder.${mode}`);
 
   const editorSlot = (

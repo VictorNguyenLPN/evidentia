@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 import { useSize } from 'ahooks';
-import { memo, type MouseEvent, type ReactNode, useMemo, useRef } from 'react';
+import { memo, type MouseEvent, type ReactNode, useMemo, useRef, useState } from 'react';
 
 import { sx } from '@/styles/sx';
 
@@ -59,10 +59,12 @@ const Viewport = ({ children, commenting, onBackground, onCanvasClick }: Viewpor
     board,
     onBackground ?? noop,
   );
-  const liveRef = useRef<readonly string[]>([]);
-  if (size && !flying)
-    liveRef.current = nextLiveBoards(liveRef.current, board.boards, { ...view, ...size });
-  const live = liveRef.current.toSorted().join(' ');
+  const [liveBoards, setLiveBoards] = useState<readonly string[]>([]);
+  if (size && !flying) {
+    const nextLive = nextLiveBoards(liveBoards, board.boards, { ...view, ...size });
+    if (nextLive !== liveBoards) setLiveBoards(nextLive);
+  }
+  const live = liveBoards.toSorted().join(' ');
 
   const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
     let suppressed = false;

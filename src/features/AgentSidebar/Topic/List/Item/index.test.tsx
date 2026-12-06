@@ -9,6 +9,11 @@ import { TopicListScopeContext } from '../../TopicListScope';
 import { TopicItem } from './index';
 import type * as MetaCardData from './metaCardData';
 
+vi.mock('@/store/serverConfig', () => ({
+  useServerConfigStore: (selector: (s: unknown) => unknown) =>
+    selector({ featureFlags: { isLegalDemo: false } }),
+}));
+
 const scopedTopicMock = vi.hoisted(() => ({
   value: undefined as { agentId: string; agentAvatar: string; agentName: string } | undefined,
 }));

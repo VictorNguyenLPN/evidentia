@@ -42,7 +42,7 @@ export interface NavLayout {
 export const useNavLayout = (): NavLayout => {
   const { t } = useTranslation(['common', 'chat']);
   const toggleCommandMenu = useGlobalStore((s) => s.toggleCommandMenu);
-  const { showMarket, hideGitHub } = useServerConfigStore(featureFlagsSelectors);
+  const { showMarket, hideGitHub, isLegalDemo } = useServerConfigStore(featureFlagsSelectors);
   const activeWorkspaceSlug = useActiveWorkspaceSlug();
   const enableProjects = useUserStore(labPreferSelectors.enableProjects);
 
@@ -52,6 +52,7 @@ export const useNavLayout = (): NavLayout => {
         {
           icon: SearchIcon,
           key: 'search',
+          hidden: isLegalDemo,
           onClick: () => toggleCommandMenu(true),
           title: t('tab.search'),
         },
@@ -64,6 +65,7 @@ export const useNavLayout = (): NavLayout => {
         {
           icon: getRouteById('tasks')!.icon,
           additionalActiveTabs: ['goals', 'goal', 'task'],
+          hidden: isLegalDemo,
           key: SidebarTabKey.Tasks,
           title: t('tab.goalsAndTasks', { ns: 'chat' }),
           url: '/tasks',
@@ -71,7 +73,7 @@ export const useNavLayout = (): NavLayout => {
         {
           // Keyed `project` to match the sidebar layout id; the page is `/projects`.
           activeTab: 'projects',
-          hidden: !enableProjects,
+          hidden: isLegalDemo || !enableProjects,
           icon: getRouteById('project')!.icon,
           key: 'project',
           title: t('tab.projects'),
@@ -84,7 +86,7 @@ export const useNavLayout = (): NavLayout => {
           url: '/resource',
         },
       ] as NavItem[],
-    [t, toggleCommandMenu, enableProjects],
+    [t, toggleCommandMenu, enableProjects, isLegalDemo],
   );
 
   const bottomMenuItems = useMemo(
@@ -92,6 +94,7 @@ export const useNavLayout = (): NavLayout => {
       [
         {
           icon: getRouteById('image')!.icon,
+          hidden: isLegalDemo,
           key: SidebarTabKey.Image,
           title: t('tab.generation'),
           url: '/image',
@@ -101,6 +104,7 @@ export const useNavLayout = (): NavLayout => {
         {
           activeTab: MARKETPLACE_SEGMENT,
           icon: getRouteById('community')!.icon,
+          hidden: isLegalDemo,
           key: SidebarTabKey.Community,
           title: t('tab.marketplace'),
           url: getMarketplaceEntryPath(showMarket),
@@ -108,14 +112,14 @@ export const useNavLayout = (): NavLayout => {
         // Not a desktop sidebar section (it lives under Settings there): this
         // entry feeds the mobile home shortcuts.
         {
-          hidden: !!activeWorkspaceSlug,
+          hidden: isLegalDemo || !!activeWorkspaceSlug,
           icon: getRouteById('memory')!.icon,
           key: SidebarTabKey.Memory,
           title: t('tab.memory'),
           url: '/memory',
         },
       ] as NavItem[],
-    [t, showMarket, activeWorkspaceSlug],
+    [t, showMarket, activeWorkspaceSlug, isLegalDemo],
   );
 
   const footer = useMemo(

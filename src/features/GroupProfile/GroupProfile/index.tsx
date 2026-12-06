@@ -122,9 +122,9 @@ const GroupProfile = memo(() => {
   // Collaborative edit lock for workspace groups (same model as pages): read-only
   // when another member is editing; acquired implicitly on the first edit.
   const [edited, setEdited] = useState(false);
-  const groupIdRef = useRef(groupId);
-  if (groupIdRef.current !== groupId) {
-    groupIdRef.current = groupId;
+  const [previousGroupId, setPreviousGroupId] = useState(groupId);
+  if (previousGroupId !== groupId) {
+    setPreviousGroupId(groupId);
     setEdited(false);
   }
   const lock = useEditLock({

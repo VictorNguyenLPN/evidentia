@@ -7,6 +7,7 @@ import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { useHomeStore } from '@/store/home';
 import { homeAgentListSelectors } from '@/store/home/selectors';
+import { useServerConfigStore } from '@/store/serverConfig';
 
 interface ResolvedHomeAgent {
   agentId: string | undefined;
@@ -37,6 +38,7 @@ export const useSelectHomeAgent = (): ((agentId: string) => void) => {
  */
 export const useResolvedHomeAgentId = (): ResolvedHomeAgent => {
   const scope = useCacheScope();
+  const legalDemo = useServerConfigStore((s) => s.featureFlags.isLegalDemo);
   const inboxAgentId = useAgentStore(builtinAgentSelectors.inboxAgentId);
   const selectedAgentId = useGlobalStore(systemStatusSelectors.homeSelectedAgentId(scope));
   const isAgentListInit = useHomeStore(homeAgentListSelectors.isAgentListInit);
@@ -56,7 +58,7 @@ export const useResolvedHomeAgentId = (): ResolvedHomeAgent => {
     selectHomeAgent(inboxAgentId);
   }, [inboxAgentId, isStale, selectHomeAgent]);
 
-  const agentId = isStale ? inboxAgentId : (selectedAgentId ?? inboxAgentId);
+  const agentId = legalDemo || isStale ? inboxAgentId : (selectedAgentId ?? inboxAgentId);
 
   return {
     agentId,
