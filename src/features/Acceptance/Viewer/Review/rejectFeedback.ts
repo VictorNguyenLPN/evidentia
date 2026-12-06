@@ -45,8 +45,7 @@ interface Profile {
  * agent at `lh acceptance feedback --actionable`, so the dialog previews the
  * same set, with the same predicates, instead of leaving the reviewer to guess
  * whether a teammate's comment or screenshot rides along. Keep each branch in
- * step with that command (apps/cli/src/commands/verifyAcceptance.ts and
- * acceptanceCommentFeedback.ts).
+ * step with the external CLI command.
  */
 export const collectRejectFeedback = ({
   bundle,

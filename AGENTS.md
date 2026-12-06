@@ -29,7 +29,7 @@ Primary target: Evidentia Web. Use `dev:evidentia` and `build:evidentia` from `p
 | Locale source and translated resources  | `packages/locales/src/default`, `locales`    |
 | End-to-end tests                        | `e2e`                                        |
 
-Auth/share/workbench micro apps and the separately installed CLI remain in `apps`. Mobile, canvas, device and other optional code also remains. Presence is not proof that a feature is enabled: inspect the `DISABLE_*` flags in `.env.example`, package scripts and route/build gates before touching those paths. Keep the Evidentia exclusions intact unless the task changes them. There is no Electron app build in this checkout.
+Auth/share/workbench micro apps remain in `apps`. The standalone CLI source has been removed. Mobile, canvas, device and other optional code also remains. Presence is not proof that a feature is enabled: inspect the `DISABLE_*` flags in `.env.example`, package scripts and route/build gates before touching those paths. Keep the Evidentia exclusions intact unless the task changes them. There is no Electron app build in this checkout.
 
 `@lobechat/*`, `@lobehub/*`, existing environment-variable names and CSS token namespaces are live dependency/configuration contracts. Keep them unchanged unless the task explicitly migrates them. Do not use upstream hosted servers, accounts, release workflows or private repositories as development prerequisites.
 
