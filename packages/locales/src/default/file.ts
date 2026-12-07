@@ -21,6 +21,8 @@ export default {
   'sharedLegal.issueDate': 'Issued on',
   'sharedLegal.sourceLabel': 'Source',
   'sharedLegal.toc': 'On this page',
+  'sharedLegal.searchToc': 'Search table of contents',
+  'sharedLegal.noTocMatches': 'No matching headings.',
 
   'docs.section.sharedLegal': 'Shared laws',
   'sharedLegal.view.grid': 'Grid',

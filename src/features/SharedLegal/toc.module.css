@@ -1,3 +1,15 @@
 .anchor :global(.lobe-anchor__list) {
-  border-inline-start: none;
+  border-inline-start-width: 0 !important;
+}
+
+/* NavItem owns the row surface; Anchor retains scrolling and keyboard links. */
+.anchor :global(.lobe-anchor__link) {
+  display: block;
+  padding: 0;
+  text-decoration: none;
+  background: transparent;
+}
+
+.anchor :global(.lobe-anchor__marker) {
+  display: none;
 }

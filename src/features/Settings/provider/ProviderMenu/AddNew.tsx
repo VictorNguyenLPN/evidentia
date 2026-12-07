@@ -1,25 +1,21 @@
 'use client';
 
-import { ActionIcon, Tooltip } from '@lobehub/ui';
-import { PlusIcon } from 'lucide-react';
+import { Tooltip } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
+import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
 import { usePermission } from '@/hooks/usePermission';
-import { useHeaderActionSize } from '@/styles/density';
 
 import { createCreateNewProviderModal } from '../features/CreateNewProvider';
 
 const AddNewProvider = () => {
-  const headerActionSize = useHeaderActionSize(true);
   const { t } = useTranslation('modelProvider');
   const { allowed: canManageProvider, reason } = usePermission('manage_provider_key');
 
   const button = (
-    <ActionIcon
+    <EmptyNavItem
       disabled={!canManageProvider}
-      icon={PlusIcon}
-      size={headerActionSize}
-      title={canManageProvider ? t('menu.addCustomProvider') : undefined}
+      title={t('menu.addCustomProvider')}
       onClick={() => {
         if (!canManageProvider) return;
         createCreateNewProviderModal();

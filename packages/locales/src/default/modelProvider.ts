@@ -150,7 +150,7 @@ export default {
   'list.title.custom': 'Custom provider not enabled',
   'list.title.disabled': 'Disabled',
   'list.title.enabled': 'Enabled',
-  'menu.addCustomProvider': 'Add Custom Provider',
+  'menu.addCustomProvider': 'Custom AI Provider',
   'menu.all': 'All',
   'menu.list.custom': 'Custom not enabled',
   'menu.list.disabled': 'Disabled',

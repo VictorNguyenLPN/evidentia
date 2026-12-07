@@ -14,6 +14,7 @@ import { useInterfaceDensity } from '@/styles/density';
 
 import { PROVIDER_MENU_WIDTH } from '../constants';
 import { AddNewProvider as AddNew } from './AddNew';
+import { All } from './All';
 import { ProviderList } from './List';
 import { SearchResult } from './SearchResult';
 
@@ -80,7 +81,6 @@ const Layout = memo(({ children, mobile }: ProviderMenuProps) => {
               useAiInfraStore.setState({ providerSearchKeyword: v });
             }}
           />
-          <AddNew />
         </Flexbox>
         {children}
       </Flexbox>
@@ -117,11 +117,19 @@ const ProviderMenu = ({
       loading={<SkeletonList />}
       onRetry={() => revalidate()}
     >
-      <ProviderList mobile={mobile} onProviderSelect={onProviderSelect} />
+      <ProviderList onProviderSelect={onProviderSelect} />
     </AsyncBoundary>
   );
 
-  return <Layout mobile={mobile}>{Content}</Layout>;
+  return (
+    <Layout mobile={mobile}>
+      <Flexbox gap={4} padding={'0 4px 4px'}>
+        {!mobile && <All onClick={onProviderSelect} />}
+        <AddNew />
+      </Flexbox>
+      {Content}
+    </Layout>
+  );
 };
 
 export { ProviderMenu };

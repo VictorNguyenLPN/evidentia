@@ -49,9 +49,33 @@ vi.mock('@/features/ResourceManager/store', () => ({
 vi.mock('@/features/NavPanel/components/NavItem', () => ({
   NavItem: ({ title }: { title: string }) => <span>{title}</span>,
 }));
-vi.mock('@/features/NavPanel/SideBarHeaderLayout', () => ({ SideBarHeaderLayout: () => null }));
+vi.mock('@/features/HomeSidebar/Header/components/User', () => ({
+  User: () => <button>Account menu</button>,
+}));
+vi.mock('@/features/NavPanel/SideBarHeaderLayout', () => ({
+  SideBarHeaderLayout: ({
+    left,
+    right,
+    breadcrumb,
+    showBack,
+  }: {
+    left?: ReactNode;
+    right?: ReactNode;
+    breadcrumb?: { title: string }[];
+    showBack?: boolean;
+  }) => (
+    <header>
+      {showBack !== false && <a href="/">Home</a>}
+      {breadcrumb?.map(({ title }) => (
+        <span key={title}>{title}</span>
+      ))}
+      {left}
+      {right}
+    </header>
+  ),
+}));
 vi.mock('@/features/ResourceManager/components/ResourceModeToggle', () => ({
-  ResourceModeToggle: () => null,
+  ResourceModeToggle: () => <button>Resource mode</button>,
 }));
 vi.mock('@/features/NavHeader', () => ({
   NavHeader: ({ left }: { left: ReactNode }) => <h1>{left}</h1>,
@@ -66,6 +90,18 @@ vi.mock('../../Home/QuickActions', () => ({ QuickActions: () => null }));
 beforeEach(() => vi.clearAllMocks());
 
 describe('resource sidebar navigation', () => {
+  it('shows the shared account trigger instead of the Home / Library breadcrumb', () => {
+    render(
+      <MemoryRouter>
+        <Header />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('button', { name: 'Account menu' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Resource mode' })).toBeVisible();
+    expect(screen.queryByRole('link', { name: 'Home' })).toBeNull();
+    expect(screen.queryByText('tab.resource')).toBeNull();
+  });
+
   it('starts with a new-topic link in the current workspace', () => {
     render(
       <MemoryRouter>

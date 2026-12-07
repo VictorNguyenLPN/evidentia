@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -15,6 +15,8 @@ vi.mock('react-i18next', () => ({
         ({
           'sharedLegal.back': 'Back to all laws',
           'sharedLegal.toc': 'On this page',
+          'sharedLegal.searchToc': 'Search table of contents',
+          'sharedLegal.noTocMatches': 'No matching headings.',
           'sharedLegal.identity': 'Document number',
           'sharedLegal.status': 'Status',
           'sharedLegal.issueDate': 'Issued on',
@@ -48,19 +50,17 @@ const document: SharedLegalDocument = {
 };
 
 describe('legal document reader', () => {
-  it('places the back control first in keyboard navigation', async () => {
-    render(<DocumentReader document={document} onBack={vi.fn()} />);
+  it('starts keyboard navigation at TOC search without a back button', async () => {
+    render(<DocumentReader document={document} />);
     await userEvent.setup().tab();
-    expect(screen.getByRole('button', { name: 'Back to all laws' })).toBe(
+    expect(screen.getByPlaceholderText('Search table of contents')).toBe(
       window.document.activeElement,
     );
   });
 
-  it('shows labelled metadata, a back control, and no source-review annotations', () => {
-    const onBack = vi.fn();
-    render(<DocumentReader document={document} onBack={onBack} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Back to all laws' }));
-    expect(onBack).toHaveBeenCalledOnce();
+  it('shows labelled metadata without a back control or source-review annotations', () => {
+    render(<DocumentReader document={document} />);
+    expect(screen.queryByRole('button', { name: 'Back to all laws' })).toBeNull();
     for (const text of [
       'Document number',
       '1/2025',
@@ -80,15 +80,13 @@ describe('legal document reader', () => {
   });
 
   it('links the TOC to unique sections in the reading scroll container', () => {
-    const { container } = render(
-      <div id={LEGAL_SCROLL_ID}>
-        <DocumentReader document={document} onBack={vi.fn()} />
-      </div>,
-    );
+    const { container } = render(<DocumentReader document={document} />);
     const scroller = container.querySelector<HTMLElement>(`#${LEGAL_SCROLL_ID}`)!;
     const scrollTo = vi.fn();
     scroller.scrollTo = scrollTo;
     const toc = screen.getByRole('navigation', { name: 'On this page' });
+    expect(scroller).not.toContainElement(toc);
+    expect(scroller).toContainElement(screen.getByRole('article'));
     const links = Array.from(toc.querySelectorAll('a'));
     expect(links).toHaveLength(4);
     expect(new Set(links.map((link) => link.hash)).size).toBe(4);
@@ -99,14 +97,29 @@ describe('legal document reader', () => {
     expect(links[1].getAttribute('aria-current')).toBe('location');
   });
 
+  it('filters TOC headings without changing the document and restores the list after clearing', () => {
+    render(<DocumentReader document={document} />);
+    const search = screen.getByPlaceholderText('Search table of contents');
+    const toc = screen.getByRole('navigation', { name: 'On this page' });
+    fireEvent.change(search, { target: { value: 'chuong ii' } });
+    expect(within(toc).getAllByRole('link')).toHaveLength(2);
+    expect(within(toc).queryByText('Chương I')).toBeNull();
+    expect(screen.getByText('First clause')).toBeVisible();
+    fireEvent.change(search, { target: { value: 'not a heading' } });
+    expect(screen.getByRole('status')).toHaveTextContent('No matching headings.');
+    expect(within(toc).queryAllByRole('link')).toHaveLength(0);
+    fireEvent.change(search, { target: { value: '' } });
+    expect(within(toc).getAllByRole('link')).toHaveLength(4);
+  });
+
   it('has no TOC entries for an unstructured preamble-only document', () => {
     expect(legalToc([])).toEqual([]);
     render(
       <DocumentReader
         document={{ ...document, body: { preamble: ['Only text'], sections: [] } }}
-        onBack={vi.fn()}
       />,
     );
     expect(screen.queryByRole('navigation', { name: 'On this page' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Back to all laws' })).toBeNull();
   });
 });

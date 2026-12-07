@@ -132,7 +132,7 @@
   "list.title.custom": "未启用自定义服务商",
   "list.title.disabled": "未启用服务商",
   "list.title.enabled": "已启用服务商",
-  "menu.addCustomProvider": "添加自定义服务商",
+  "menu.addCustomProvider": "自定义 AI 服务商",
   "menu.all": "全部",
   "menu.list.custom": "自定义未启用",
   "menu.list.disabled": "未启用",

@@ -6,7 +6,6 @@ import {
   Input,
   InputPassword,
   Select,
-  Text,
   TextArea,
   toast,
   useModalContext,
@@ -24,12 +23,6 @@ import { type CreateAiProviderParams } from '@/types/aiProvider';
 import { KeyVaultsConfigKey, LLMProviderApiTokenKey, LLMProviderBaseUrlKey } from '../../constants';
 import { CUSTOM_PROVIDER_SDK_OPTIONS } from '../customProviderSdkOptions';
 import { normalizeProviderSettings } from '../providerSettings';
-
-const SectionTitle = memo<{ children: React.ReactNode }>(({ children }) => (
-  <Text fontSize={13} type={'secondary'} weight={500}>
-    {children}
-  </Text>
-));
 
 const CreateNewProviderContent = memo(() => {
   const { t } = useTranslation('modelProvider');
@@ -69,8 +62,6 @@ const CreateNewProviderContent = memo(() => {
   return (
     <Form form={form} layout={'vertical'}>
       <Flexbox gap={16}>
-        <SectionTitle>{t('createNewAiProvider.basicTitle')}</SectionTitle>
-
         <Form.Field
           extra={t('createNewAiProvider.id.desc')}
           label={t('createNewAiProvider.id.title')}
@@ -114,10 +105,6 @@ const CreateNewProviderContent = memo(() => {
             variant={'filled'}
           />
         </Form.Field>
-
-        <div style={{ marginBlockStart: 8 }}>
-          <SectionTitle>{t('createNewAiProvider.configTitle')}</SectionTitle>
-        </div>
 
         <Form.Field
           label={t('createNewAiProvider.sdkType.title')}
