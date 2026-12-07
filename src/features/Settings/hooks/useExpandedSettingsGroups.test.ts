@@ -9,21 +9,22 @@ const groups = [
 ];
 
 const setup = (activeTab: string) =>
-  renderHook((tab: string) => useExpandedSettingsGroups(groups, tab, 'system'), {
+  renderHook((tab: string) => useExpandedSettingsGroups(groups, tab), {
     initialProps: activeTab,
   });
 
 describe('useExpandedSettingsGroups', () => {
-  it('starts the collapsed group closed on any other page', () => {
-    expect(setup('profile').result.current.expandedGroups).toEqual(['account']);
+  it('starts every group expanded on any page', () => {
+    expect(setup('profile').result.current.expandedGroups).toEqual(['account', 'system']);
   });
 
-  it('opens the collapsed group on a deep link into it', () => {
+  it('starts every group expanded on a deep link', () => {
     expect(setup('about').result.current.expandedGroups).toEqual(['account', 'system']);
   });
 
   it('reopens the group when navigation moves into it', () => {
     const { rerender, result } = setup('profile');
+    act(() => result.current.onExpandedGroupsChange(['account']));
 
     rerender('labs');
 
@@ -40,10 +41,11 @@ describe('useExpandedSettingsGroups', () => {
 
   it('opens the collapsed group when the active entry appears after first render', () => {
     const { rerender, result } = renderHook(
-      (list: typeof groups) => useExpandedSettingsGroups(list, 'apikey', 'system'),
+      (list: typeof groups) => useExpandedSettingsGroups(list, 'apikey'),
       { initialProps: groups },
     );
 
+    act(() => result.current.onExpandedGroupsChange(['account']));
     expect(result.current.expandedGroups).toEqual(['account']);
 
     rerender([groups[0], { items: [{ key: 'apikey' }], key: 'system' }]);
@@ -53,12 +55,12 @@ describe('useExpandedSettingsGroups', () => {
 
   it('opens a group that appears after first render', () => {
     const { rerender, result } = renderHook(
-      (list: typeof groups) => useExpandedSettingsGroups(list, 'profile', 'system'),
+      (list: typeof groups) => useExpandedSettingsGroups(list, 'profile'),
       { initialProps: groups },
     );
 
     rerender([...groups, { items: [{ key: 'storage' }], key: 'admin' }]);
 
-    expect(result.current.expandedGroups).toEqual(['account', 'admin']);
+    expect(result.current.expandedGroups).toEqual(['account', 'system', 'admin']);
   });
 });

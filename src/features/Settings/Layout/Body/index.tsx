@@ -12,7 +12,8 @@ import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { SettingsTabs } from '@/store/global/initialState';
 import { isModifierClick } from '@/utils/navigation';
 
-import { SettingsGroupKey, useCategory } from '../../hooks/useCategory';
+import type { SettingsGroupKey } from '../../hooks/useCategory';
+import { useCategory } from '../../hooks/useCategory';
 import { useExpandedSettingsGroups } from '../../hooks/useExpandedSettingsGroups';
 import { usePersonalSettingsSearchScope } from '../../hooks/useSettingsSearchScope';
 import { MemorySubNav } from '../../memory/MemorySubNav';
@@ -45,7 +46,6 @@ const Body = memo(() => {
   const { expandedGroups, onExpandedGroupsChange } = useExpandedSettingsGroups(
     categoryGroups,
     activeTab,
-    SettingsGroupKey.System,
   );
 
   return (

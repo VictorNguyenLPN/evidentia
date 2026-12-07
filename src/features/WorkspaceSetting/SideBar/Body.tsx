@@ -12,7 +12,7 @@ import { useSettingsScopeTitle } from '@/features/SettingsSwitch/useSettingsScop
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { isModifierClick } from '@/utils/navigation';
 
-import { WorkspaceSettingsGroupKey } from '../hooks/useCategory';
+import type { WorkspaceSettingsGroupKey } from '../hooks/useCategory';
 import { useWorkspaceSettingsSearchScope } from '../hooks/useSettingsSearchScope';
 import { useWorkspaceSettingsScope } from '../hooks/useWorkspaceSettingsScope';
 
@@ -37,7 +37,6 @@ const Body = memo(() => {
   const { expandedGroups, onExpandedGroupsChange } = useExpandedSettingsGroups(
     scopeGroups,
     activeTab,
-    WorkspaceSettingsGroupKey.System,
   );
 
   if (!slug) return null;

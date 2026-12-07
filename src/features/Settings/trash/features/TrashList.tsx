@@ -96,7 +96,8 @@ const styles = stylex.create({
     // Exactly one table row tall: the filters and the column heads below them then
     // sit on the same baseline instead of the filters owning padding the heads do not.
     minHeight: densityTokens['--lobe-density-row-height'],
-    paddingInline: '24px',
+    paddingInline: '0px',
+    paddingBlockEnd: '24px',
   },
   muted: {
     color: cssVar.colorTextSecondary,

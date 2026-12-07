@@ -198,12 +198,12 @@ const styles = stylex.create({
     },
     'paddingInlineStart': {
       'default': '8px',
-      ':first-child': '24px',
+      // ':first-child': '24px',
       '@container (max-width: 800px)': '0',
     },
     'paddingInlineEnd': {
       'default': '8px',
-      ':last-child': '24px',
+      // ':last-child': '24px',
       '@container (max-width: 800px)': '0',
     },
     'textAlign': 'start',

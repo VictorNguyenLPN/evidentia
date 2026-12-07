@@ -1,7 +1,12 @@
 import type { KnipConfig } from 'knip';
 
 const config: KnipConfig = {
-  entry: ['src/app/**/*.ts{x,}'],
+  entry: [
+    'src/app/**/*.ts{x,}',
+    'src/spa/entry.{web,mobile,auth}.tsx',
+    // Vite selects these variants without a source-level import.
+    'src/**/*.{web,mobile,auth,vite}.ts{x,}',
+  ],
   ignore: [
     // Test files
     'src/**/__tests__/**',

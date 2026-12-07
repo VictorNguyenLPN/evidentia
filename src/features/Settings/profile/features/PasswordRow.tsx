@@ -1,7 +1,7 @@
 'use client';
 
 import { Button, cssVar, Flexbox, Icon, Text } from '@lobehub/ui';
-import { CheckCircle2Icon } from 'lucide-react';
+import { CheckCircle2Icon, KeyRoundIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { useUserStore } from '@/store/user';
@@ -21,7 +21,13 @@ const PasswordRow = () => {
       anchor={'profile-password'}
       label={t('profile.password')}
       action={
-        <Button loading={sending} size="small" onClick={requestReset}>
+        <Button
+          disabled={sending}
+          icon={KeyRoundIcon}
+          loading={sending}
+          type="default"
+          onClick={requestReset}
+        >
           {sent
             ? t('betterAuth.signin.emailSent.resend')
             : hasPasswordAccount

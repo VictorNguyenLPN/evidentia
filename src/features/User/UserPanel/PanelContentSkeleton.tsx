@@ -37,7 +37,7 @@ const PanelContentSkeleton = memo(() => {
           </Flexbox>
         </Flexbox>
         <Flexbox horizontal gap={4}>
-          {[1, 2, 3].map((i) => (
+          {[1, 2].map((i) => (
             <Skeleton
               key={i}
               style={{

@@ -112,7 +112,6 @@ describe('useMenu', () => {
     findItem('setting').onClick();
     expect(mockNavigate).toHaveBeenLastCalledWith('/settings');
 
-    findItem('get-app').onClick();
-    expect(mockNavigate).toHaveBeenLastCalledWith('/apps');
+    expect(findItem('get-app')).toBeUndefined();
   });
 });
