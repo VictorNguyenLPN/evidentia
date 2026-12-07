@@ -5,13 +5,13 @@ import { cssVar, Icon } from '@lobehub/ui';
 import {
   BotIcon,
   FileTextIcon,
-  HashIcon,
   LayoutDashboardIcon,
   LibraryBigIcon,
   LinkIcon,
   ListTodoIcon,
   type LucideIcon,
   PackageIcon,
+  StarIcon,
   TargetIcon,
   UsersIcon,
 } from 'lucide-react';
@@ -19,7 +19,7 @@ import { memo } from 'react';
 
 import { Avatar } from '@/components/Avatar';
 
-const TYPE_ICONS: Record<FavoriteType, LucideIcon> = {
+const TYPE_ICONS: Record<Exclude<FavoriteType, 'topic'>, LucideIcon> = {
   agent: BotIcon,
   dashboard: LayoutDashboardIcon,
   goal: TargetIcon,
@@ -29,7 +29,6 @@ const TYPE_ICONS: Record<FavoriteType, LucideIcon> = {
   project: PackageIcon,
   route: LinkIcon,
   task: ListTodoIcon,
-  topic: HashIcon,
 };
 
 interface FavoriteIconProps {
@@ -41,6 +40,8 @@ interface FavoriteIconProps {
 }
 
 const FavoriteIcon = memo<FavoriteIconProps>(({ icon, size = 16, title, type }) => {
+  if (type === 'topic')
+    return <Icon aria-hidden color={cssVar.gold} fill={cssVar.gold} icon={StarIcon} size={size} />;
   if (icon) return <Avatar avatar={icon} shape={'square'} size={size + 2} title={title} />;
 
   return (

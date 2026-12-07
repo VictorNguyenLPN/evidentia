@@ -1,4 +1,6 @@
-export const INTEREST_AREA_KEYS = [
+// Agents: do not delete legacy interest keys, labels, icons or mappings during cleanup.
+// Existing user profiles and task templates still depend on these persisted values.
+export const LEGACY_INTEREST_AREA_KEYS = [
   'writing',
   'coding',
   'design',
@@ -16,6 +18,26 @@ export const INTEREST_AREA_KEYS = [
   'health',
   'hobbies',
   'personal',
+] as const;
+
+export const LEGAL_INTEREST_AREA_KEYS = [
+  'criminal-law',
+  'civil-law',
+  'administrative-law',
+  'commercial-law',
+  'labor-law',
+  'land-law',
+  'marriage-family-law',
+  'tax-law',
+  'accounting',
+  'intellectual-property-law',
+  'social-insurance-law',
+  'environmental-law',
+] as const;
+
+export const INTEREST_AREA_KEYS = [
+  ...LEGACY_INTEREST_AREA_KEYS,
+  ...LEGAL_INTEREST_AREA_KEYS,
 ] as const;
 
 export type InterestAreaKey = (typeof INTEREST_AREA_KEYS)[number];

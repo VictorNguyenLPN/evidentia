@@ -1,21 +1,18 @@
 'use client';
 
-import { ContextMenuTrigger, Icon, Tooltip } from '@lobehub/ui';
+import { ContextMenuTrigger, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
-import { StarIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useFavoriteToggle } from '@/features/Favorites';
 import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useIsDark } from '@/hooks/useIsDark';
 import type { ProjectListItem } from '@/store/project';
 import { useProjectOverview } from '@/store/project';
 import { densityTokens } from '@/styles/density.stylex';
 
-import { projectFavoriteTarget } from '../../projectFavorite';
 import { useProjectMenuItems } from '../useProjectMenuItems';
 import { FolderCardActions } from './Actions';
 import { AgentStack } from './AgentStack';
@@ -176,12 +173,6 @@ const styles = stylex.create({
     height: 300,
     position: 'relative',
   },
-  star: {
-    alignSelf: 'center',
-    display: 'inline-flex',
-    flexShrink: 0,
-    marginInlineEnd: -4,
-  },
   tab: {
     backgroundColor: FOLDER_COLOR,
     borderBlockEndWidth: 0,
@@ -212,7 +203,6 @@ export const FolderCard = memo<FolderCardProps>(({ overviewStatus, project }) =>
   const { t } = useTranslation('project');
   const overview = useProjectOverview(project.id);
   const { deleting, menuItems } = useProjectMenuItems(project);
-  const { isFavorite } = useFavoriteToggle(projectFavoriteTarget(project));
   const isDark = useIsDark();
 
   const sheet = resolveFolderSheet(overview, overviewStatus);
@@ -227,7 +217,7 @@ export const FolderCard = memo<FolderCardProps>(({ overviewStatus, project }) =>
     : undefined;
 
   return (
-    <ContextMenuTrigger items={menuItems}>
+    <ContextMenuTrigger items={menuItems.length ? menuItems : undefined}>
       <div {...stylex.props(styles.root, folderCardMarker)}>
         <div {...stylex.props(styles.back, isDark && styles.backDark)} />
         <div {...stylex.props(styles.tab, isDark && styles.backDark)} />
@@ -251,16 +241,6 @@ export const FolderCard = memo<FolderCardProps>(({ overviewStatus, project }) =>
         >
           <div {...stylex.props(styles.pocket, isDark && styles.pocketDark)}>
             <div {...stylex.props(styles.nameRow)}>
-              {isFavorite && (
-                <span {...stylex.props(styles.star)}>
-                  <Icon
-                    color={cssVar.colorWarning}
-                    fill={cssVar.colorWarning}
-                    icon={StarIcon}
-                    size={13}
-                  />
-                </span>
-              )}
               <span {...stylex.props(styles.name)}>{project.name}</span>
               <span {...stylex.props(styles.identifier)}>{project.identifier}</span>
             </div>
@@ -279,7 +259,7 @@ export const FolderCard = memo<FolderCardProps>(({ overviewStatus, project }) =>
             </div>
           </div>
         </WorkspaceLink>
-        <FolderCardActions deleting={deleting} menuItems={menuItems} />
+        {menuItems.length > 0 && <FolderCardActions deleting={deleting} menuItems={menuItems} />}
       </div>
     </ContextMenuTrigger>
   );

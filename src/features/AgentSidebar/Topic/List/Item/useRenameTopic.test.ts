@@ -71,7 +71,7 @@ describe('useRenameTopic', () => {
   it('tells a non-creator that only the creator can rename', async () => {
     mocks.updateTopicTitle.mockRejectedValueOnce({ data: { code: 'FORBIDDEN' } });
 
-    await renameTo('New');
+    await expect(renameTo('New')).rejects.toMatchObject({ data: { code: 'FORBIDDEN' } });
 
     expect(mocks.toastError).toHaveBeenCalledWith('manageOnlyCreator');
   });

@@ -2,15 +2,21 @@
   <img src="public/logo.svg" alt="Evidentia logo" width="96" height="96" />
 </p>
 
-# Evidentia
+<h1 align="center">Evidentia</h1>
 
-A Vietnamese legal AI Agentic System
+<p align="center"><strong>An AI workspace for Vietnamese legal research</strong></p>
 
-> A CS capstone project - Developed from LobeHub
+<p align="center">
+  Ask legal questions, browse Vietnamese legal documents, and organize your research into projects.
+</p>
 
-[![GitHub stars](https://img.shields.io/github/stars/VictorNguyenLPN/evidentia?style=flat&logo=github)](https://github.com/VictorNguyenLPN/evidentia/stargazers)
-[![GitHub issues](https://img.shields.io/github/issues/VictorNguyenLPN/evidentia?style=flat&logo=github)](https://github.com/VictorNguyenLPN/evidentia/issues)
-[![Last commit](https://img.shields.io/github/last-commit/VictorNguyenLPN/evidentia?style=flat&logo=github)](https://github.com/VictorNguyenLPN/evidentia/commits/main)
+<p align="center">
+  <a href="#local-development">Run locally</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="UPSTREAM.md">Project origins</a>
+</p>
+
+<p align="center"><sub>A computer science capstone project developed from LobeHub.</sub></p>
 
 ## Local development
 

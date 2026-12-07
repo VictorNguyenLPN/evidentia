@@ -1,20 +1,11 @@
 'use client';
 
 import { Flexbox } from '@lobehub/ui';
-import * as stylex from '@stylexjs/stylex';
 import { type ReactNode, useRef } from 'react';
 
 import { ChatPortal as Portal } from '@/features/AgentChat/Portal';
 import { OverviewSlotComponent as OverviewSlot } from '@/features/Conversation/WorkingSidebar/OverviewSlot';
 import HeaderSlot from '@/routes/(main)/agent/(chat)/_layout/HeaderSlot';
-
-const styles = stylex.create({
-  conversationColumn: {
-    position: 'relative',
-    containerName: 'agent-chat-layout',
-    containerType: 'inline-size',
-  },
-});
 
 const ConversationWorkspace = ({
   children,
@@ -41,11 +32,7 @@ const ConversationWorkspace = ({
             style={{ minHeight: 0, overflow: 'hidden', position: 'relative' }}
             width={'100%'}
           >
-            <Flexbox
-              className={stylex.props(styles.conversationColumn).className}
-              flex={1}
-              style={{ minHeight: 0, minWidth: 0 }}
-            >
+            <Flexbox flex={1} style={{ minHeight: 0, minWidth: 0, position: 'relative' }}>
               {header}
               <Flexbox horizontal flex={1} style={{ minHeight: 0, minWidth: 0 }}>
                 <Flexbox flex={1} style={{ minHeight: 0, minWidth: 0 }}>

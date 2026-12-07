@@ -322,6 +322,15 @@ const sortTopics = (topics: ChatTopic[], sortBy: TopicSortBy): ChatTopic[] => {
   return [...topics].sort((a, b) => getTopicSortTime(b, field) - getTopicSortTime(a, field));
 };
 
+interface TopicPin {
+  favorite?: boolean | null;
+  pinnedAt?: ChatTopic['pinnedAt'];
+}
+
+export const compareTopicPins = (a: TopicPin, b: TopicPin): number =>
+  Number(!!b.favorite) - Number(!!a.favorite) ||
+  (a.favorite && b.favorite ? Number(b.pinnedAt ?? 0) - Number(a.pinnedAt ?? 0) : 0);
+
 // The active topic the sidebar pins into its list — except one the user just
 // archived while on it, which must hide at once (see `justArchivedTopicId`).
 // With archived topics shown, it keeps its pin so it survives the page slice.
@@ -361,13 +370,7 @@ export const selectSidebarTopics = (
     ? topics
     : topics.filter((topic) => topic.status !== 'completed');
 
-  // Favorites first, then sorted by the chosen timestamp, then page-sliced
-  const favTopics = visibleTopics.filter((t) => t.favorite);
-  const rest = visibleTopics.filter((t) => !t.favorite);
-  const pagedTopics = [...sortTopics(favTopics, sortBy), ...sortTopics(rest, sortBy)].slice(
-    0,
-    pageSize,
-  );
+  const pagedTopics = sortTopics(visibleTopics, sortBy).sort(compareTopicPins).slice(0, pageSize);
 
   // A search result or direct URL can open a topic outside the sidebar's
   // first page (or an archived topic excluded by the completed filter). Keep
@@ -383,7 +386,10 @@ export const selectSidebarTopics = (
       const pagedFavorites = pagedTopics.filter((topic) => topic.favorite);
       const pagedRest = pagedTopics.filter((topic) => !topic.favorite);
 
-      return [...sortTopics([...pagedFavorites, activeTopic], sortBy), ...pagedRest];
+      return [
+        ...sortTopics([...pagedFavorites, activeTopic], sortBy).sort(compareTopicPins),
+        ...pagedRest,
+      ];
     }
 
     return [...pagedTopics, activeTopic];
@@ -437,7 +443,7 @@ const buildGroupedTopics = (
   topics: ChatTopic[],
   groupFn: (topics: ChatTopic[]) => GroupedTopic[],
 ): GroupedTopic[] => {
-  const favTopics = topics.filter((topic) => topic.favorite);
+  const favTopics = topics.filter((topic) => topic.favorite).sort(compareTopicPins);
   const unfavTopics = topics.filter((topic) => !topic.favorite);
 
   // Favorites stay pinned at the very top. The "needs attention" bucket

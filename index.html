@@ -28,26 +28,43 @@
       body:has([role='dialog'][data-open]) #loading-screen {
         visibility: hidden;
       }
-      @keyframes loading-pulse {
-        0%, 100% { opacity: 0.55; }
-        50% { opacity: 1; }
+      @keyframes loading-brand-draw {
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes loading-brand-fill {
+        30% { fill-opacity: 0.05; }
+        100% { fill-opacity: 1; }
+      }
+      @keyframes loading-caption-pulse {
+        0%, 100% { opacity: 0.87; }
+        45%, 70% { opacity: 1; }
       }
       #loading-brand {
+        --loading-brand-timing: 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 6px;
         color: #1f1f1f;
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        animation: loading-pulse 1.8s ease-in-out infinite;
       }
-      #loading-brand-name {
-        font-size: 28px;
-        font-weight: 900;
-        letter-spacing: 0.2em;
-        line-height: 1.2;
+      .loading-brand-fill {
+        fill-opacity: 0;
+        animation: loading-brand-fill var(--loading-brand-timing);
+      }
+      .loading-brand-outline {
+        stroke: currentColor;
+        stroke-width: 0.5;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: loading-brand-draw var(--loading-brand-timing);
+      }
+      #loading-brand-desc,
+      #loading-powered-by {
+        animation: loading-caption-pulse var(--loading-brand-timing) backwards;
       }
       #loading-brand-desc {
+        animation-delay: 0.2s;
         font-size: 13px;
         font-weight: 500;
         letter-spacing: 0.02em;
@@ -56,15 +73,24 @@
         text-align: center;
       }
       #loading-powered-by {
+        animation-delay: 0.45s;
         font-size: 12px;
         font-weight: 400;
-        color: #8c8c8c;
+        color: #5c5c5c;
         line-height: 1.4;
         margin-top: 6px;
       }
       @media (prefers-reduced-motion: reduce) {
-        #loading-brand {
+        .loading-brand-fill,
+        #loading-brand-desc,
+        #loading-powered-by {
           animation: none;
+        }
+        .loading-brand-fill {
+          fill-opacity: 1;
+        }
+        .loading-brand-outline {
+          display: none;
         }
       }
       html[data-theme='dark'] #loading-brand {
@@ -72,6 +98,9 @@
       }
       html[data-theme='dark'] #loading-brand-desc {
         color: #a6a6a6;
+      }
+      html[data-theme='dark'] #loading-powered-by {
+        color: #8c8c8c;
       }
     </style>
     <script>
@@ -152,7 +181,35 @@
   <body>
     <div id="loading-screen">
       <div id="loading-brand" aria-label="Loading" role="status">
-        <span id="loading-brand-name">Evidentia</span>
+        <svg id="loading-brand-name" role="img" aria-label="Evidentia" width="177" height="34" viewBox="0 0 177 34">
+          <!-- Inter Black outlines, with every contour wound clockwise for the animated stroke. -->
+          <path class="loading-brand-fill" fill="currentColor" fill-rule="evenodd"
+            d="M1.31 27V6.63H16V11.09H6.84V14.53H15.23V18.88H6.84V22.54H15.94V27Z
+               M28.36 27 22.92 11.71H28.69L30.67 18.69C31.07 20.08 31.39 21.48 31.69 23.01C31.97 21.48 32.29 20.08 32.67 18.69L34.6 11.71H40.29L34.82 27Z
+               M47.44 27V11.71H52.94V27Z M50.18 10.16C48.69 10.16 47.47 9.04 47.47 7.64C47.47 6.25 48.69 5.12 50.18 5.12C51.67 5.12 52.89 6.25 52.89 7.64C52.89 9.04 51.67 10.16 50.18 10.16Z
+               M66.8 27.19C63.53 27.19 60.78 24.65 60.78 19.37C60.78 13.83 63.72 11.52 66.74 11.52C69.01 11.52 70.45 12.84 71.04 14.39H71.12V6.63H76.61V27H71.17V24.48H71.04C70.41 26.04 68.94 27.19 66.8 27.19Z M68.82 22.98C67.3 22.98 66.44 21.63 66.44 19.37C66.44 17.1 67.3 15.73 68.82 15.73C70.33 15.73 71.26 17.1 71.26 19.37C71.26 21.59 70.33 22.98 68.82 22.98Z
+               M92.33 27.27C87.42 27.27 84.46 24.35 84.46 19.4C84.46 14.67 87.46 11.52 92.19 11.52C96.82 11.52 99.8 14.5 99.8 19.37V20.63H89.84C89.91 22.52 90.92 23.42 92.44 23.42C93.56 23.42 94.41 22.94 94.74 22.09L99.58 22.8C98.8 25.55 96.23 27.27 92.33 27.27Z M89.88 17.62C90.05 16.17 90.86 15.38 92.25 15.38C93.64 15.38 94.45 16.17 94.61 17.62Z
+               M113.08 18.41V27H107.58V11.71H112.74L112.83 15.16C113.59 13.08 115.04 11.52 117.65 11.52C120.89 11.52 122.98 13.93 122.98 17.27V27H117.48V18.41C117.48 16.9 116.68 15.98 115.29 15.98C113.94 15.98 113.08 16.9 113.08 18.41Z
+               M140.31 11.71V15.71H137.68V22.09C137.68 22.73 138 23.05 138.72 23.05C139.05 23.05 139.86 22.94 140.06 22.87L140.72 26.79C139.46 27.14 138.35 27.23 137.37 27.23C133.94 27.23 132.19 25.65 132.19 22.6V15.71H130.25V11.71H132.19V8.08H137.68V11.71Z
+               M148.15 27V11.71H153.65V27Z M150.89 10.16C149.4 10.16 148.18 9.04 148.18 7.64C148.18 6.25 149.4 5.12 150.89 5.12C152.38 5.12 153.59 6.25 153.59 7.64C153.59 9.04 152.38 10.16 150.89 10.16Z
+               M166.3 27.25C163.36 27.25 161.33 25.82 161.33 22.79C161.33 19.44 163.77 18.15 166.93 17.92C169.49 17.74 170.46 17.47 170.46 16.58V16.53C170.46 15.75 169.79 15.3 168.74 15.3C167.7 15.3 166.89 15.73 166.71 16.66L161.76 16.17C162.19 13.62 164.52 11.52 168.82 11.52C173.17 11.52 175.95 13.71 175.95 16.53V27H170.81V24.84H170.7C169.77 26.56 168.28 27.25 166.3 27.25Z M168.08 23.77C167.15 23.77 166.49 23.32 166.49 22.46C166.49 21.68 167.04 21.08 168.33 20.88C169.19 20.74 169.92 20.56 170.51 20.33V21.59C170.51 22.98 169.32 23.77 168.08 23.77Z" />
+          <g class="loading-brand-outline" fill="none">
+            <path pathLength="100" d="M1.31 27V6.63H16V11.09H6.84V14.53H15.23V18.88H6.84V22.54H15.94V27Z" />
+            <path pathLength="100" d="M28.36 27 22.92 11.71H28.69L30.67 18.69C31.07 20.08 31.39 21.48 31.69 23.01C31.97 21.48 32.29 20.08 32.67 18.69L34.6 11.71H40.29L34.82 27Z" />
+            <path pathLength="100" d="M47.44 27V11.71H52.94V27Z" />
+            <path pathLength="100" d="M50.18 10.16C48.69 10.16 47.47 9.04 47.47 7.64C47.47 6.25 48.69 5.12 50.18 5.12C51.67 5.12 52.89 6.25 52.89 7.64C52.89 9.04 51.67 10.16 50.18 10.16Z" />
+            <path pathLength="100" d="M66.8 27.19C63.53 27.19 60.78 24.65 60.78 19.37C60.78 13.83 63.72 11.52 66.74 11.52C69.01 11.52 70.45 12.84 71.04 14.39H71.12V6.63H76.61V27H71.17V24.48H71.04C70.41 26.04 68.94 27.19 66.8 27.19Z" />
+            <path pathLength="100" d="M68.82 22.98C67.3 22.98 66.44 21.63 66.44 19.37C66.44 17.1 67.3 15.73 68.82 15.73C70.33 15.73 71.26 17.1 71.26 19.37C71.26 21.59 70.33 22.98 68.82 22.98Z" />
+            <path pathLength="100" d="M92.33 27.27C87.42 27.27 84.46 24.35 84.46 19.4C84.46 14.67 87.46 11.52 92.19 11.52C96.82 11.52 99.8 14.5 99.8 19.37V20.63H89.84C89.91 22.52 90.92 23.42 92.44 23.42C93.56 23.42 94.41 22.94 94.74 22.09L99.58 22.8C98.8 25.55 96.23 27.27 92.33 27.27Z" />
+            <path pathLength="100" d="M89.88 17.62C90.05 16.17 90.86 15.38 92.25 15.38C93.64 15.38 94.45 16.17 94.61 17.62Z" />
+            <path pathLength="100" d="M113.08 18.41V27H107.58V11.71H112.74L112.83 15.16C113.59 13.08 115.04 11.52 117.65 11.52C120.89 11.52 122.98 13.93 122.98 17.27V27H117.48V18.41C117.48 16.9 116.68 15.98 115.29 15.98C113.94 15.98 113.08 16.9 113.08 18.41Z" />
+            <path pathLength="100" d="M140.31 11.71V15.71H137.68V22.09C137.68 22.73 138 23.05 138.72 23.05C139.05 23.05 139.86 22.94 140.06 22.87L140.72 26.79C139.46 27.14 138.35 27.23 137.37 27.23C133.94 27.23 132.19 25.65 132.19 22.6V15.71H130.25V11.71H132.19V8.08H137.68V11.71Z" />
+            <path pathLength="100" d="M148.15 27V11.71H153.65V27Z" />
+            <path pathLength="100" d="M150.89 10.16C149.4 10.16 148.18 9.04 148.18 7.64C148.18 6.25 149.4 5.12 150.89 5.12C152.38 5.12 153.59 6.25 153.59 7.64C153.59 9.04 152.38 10.16 150.89 10.16Z" />
+            <path pathLength="100" d="M166.3 27.25C163.36 27.25 161.33 25.82 161.33 22.79C161.33 19.44 163.77 18.15 166.93 17.92C169.49 17.74 170.46 17.47 170.46 16.58V16.53C170.46 15.75 169.79 15.3 168.74 15.3C167.7 15.3 166.89 15.73 166.71 16.66L161.76 16.17C162.19 13.62 164.52 11.52 168.82 11.52C173.17 11.52 175.95 13.71 175.95 16.53V27H170.81V24.84H170.7C169.77 26.56 168.28 27.25 166.3 27.25Z" />
+            <path pathLength="100" d="M168.08 23.77C167.15 23.77 166.49 23.32 166.49 22.46C166.49 21.68 167.04 21.08 168.33 20.88C169.19 20.74 169.92 20.56 170.51 20.33V21.59C170.51 22.98 169.32 23.77 168.08 23.77Z" />
+          </g>
+        </svg>
         <span id="loading-brand-desc">Vietnamese Legal AI Agentic System</span>
         <span id="loading-powered-by">Developed from LobeHub</span>
       </div>

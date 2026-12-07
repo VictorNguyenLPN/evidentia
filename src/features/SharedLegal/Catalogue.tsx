@@ -95,7 +95,7 @@ const styles = stylex.create({
     paddingBlock: 4,
     // paddingInline: 8,
     borderRadius: cssVar.borderRadiusSM,
-    backgroundColor: cssVar.colorPrimaryBg,
+    // backgroundColor: cssVar.colorPrimaryBg,
     color: cssVar.colorPrimaryText,
     fontSize: densityTokens['--lobe-density-font-size'],
   },

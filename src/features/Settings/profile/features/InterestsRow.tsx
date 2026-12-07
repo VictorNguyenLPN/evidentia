@@ -109,24 +109,27 @@ const InterestsRow = () => {
             );
           })}
           {normalizedInterests
-            .filter((i) => !resolveInterestAreaKey(i))
-            .map((interest) => (
-              <Block
-                clickable
-                key={interest}
-                padding={8}
-                variant="outlined"
-                style={{
-                  background: cssVar.colorFillSecondary,
-                  borderColor: cssVar.colorFillSecondary,
-                }}
-                onClick={() => removeCustomInterest(interest)}
-              >
-                <Text fontSize={13} weight={500}>
-                  {interest}
-                </Text>
-              </Block>
-            ))}
+            .filter((i) => !INTEREST_AREAS.some((area) => area.key === i))
+            .map((interest) => {
+              const areaKey = resolveInterestAreaKey(interest);
+              return (
+                <Block
+                  clickable
+                  key={interest}
+                  padding={8}
+                  variant="outlined"
+                  style={{
+                    background: cssVar.colorFillSecondary,
+                    borderColor: cssVar.colorFillSecondary,
+                  }}
+                  onClick={() => removeCustomInterest(interest)}
+                >
+                  <Text fontSize={13} weight={500}>
+                    {areaKey ? tOnboarding(`interests.area.${areaKey}`) : interest}
+                  </Text>
+                </Block>
+              );
+            })}
           <Block
             clickable
             horizontal

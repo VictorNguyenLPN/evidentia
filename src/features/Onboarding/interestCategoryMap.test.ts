@@ -4,6 +4,14 @@ import { describe, expect, it } from 'vitest';
 import { interestsToCategoryHints } from './interestCategoryMap';
 
 describe('interestsToCategoryHints', () => {
+  it('supports legal fields alongside legacy category mappings', () => {
+    expect(interestsToCategoryHints(['coding', 'criminal-law', 'accounting', 'writing'])).toEqual([
+      MarketplaceCategory.Engineering,
+      MarketplaceCategory.FinanceLegal,
+      MarketplaceCategory.ContentCreation,
+    ]);
+  });
+
   it('maps known interest keys to marketplace categories in order', () => {
     expect(interestsToCategoryHints(['coding', 'writing'])).toEqual([
       MarketplaceCategory.Engineering,

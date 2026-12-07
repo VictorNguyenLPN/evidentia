@@ -57,12 +57,13 @@ export const STATUS_SORT_RANK = sql`CASE ${topics.status}
   WHEN 'archived' THEN 7
   ELSE 5 END`;
 
-// Favorites always float to the top; the rest are ordered by the requested
-// strategy. `status` adds the priority bucket before the recency tiebreaker.
-export const buildTopicOrderBy = (topicActivityAt: SQL, sortBy?: TopicQuerySortBy): SQL[] =>
-  sortBy === 'status'
-    ? [desc(topics.favorite), asc(STATUS_SORT_RANK), desc(topicActivityAt)]
-    : [desc(topics.favorite), desc(topicActivityAt)];
+// Legacy pins without a timestamp fall back to the requested sort order.
+export const buildTopicOrderBy = (topicActivityAt: SQL, sortBy?: TopicQuerySortBy): SQL[] => [
+  sql`(${topics.favorite} is true) desc`,
+  sql`${topics.pinnedAt} desc nulls last`,
+  ...(sortBy === 'status' ? [asc(STATUS_SORT_RANK)] : []),
+  desc(topicActivityAt),
+];
 
 /** The condition a topic's child rows match (see `QueryTopicParams.openedByTopicId`). */
 const childOfCondition = (openedByTopicId: string) =>
@@ -245,6 +246,7 @@ export const query = async (
               completedAt: topics.completedAt,
               createdAt: topics.createdAt,
               favorite: topics.favorite,
+              pinnedAt: topics.pinnedAt,
               historySummary: topics.historySummary,
               id: topics.id,
               metadata: topicMetadataWithCreator(ctx.db, ctx.messageOwnership()),
@@ -309,6 +311,7 @@ export const query = async (
               completedAt: topics.completedAt,
               createdAt: topics.createdAt,
               favorite: topics.favorite,
+              pinnedAt: topics.pinnedAt,
               historySummary: topics.historySummary,
               id: topics.id,
               metadata: topicMetadataWithCreator(ctx.db, ctx.messageOwnership()),
@@ -395,6 +398,7 @@ export const query = async (
               completedAt: topics.completedAt,
               createdAt: topics.createdAt,
               favorite: topics.favorite,
+              pinnedAt: topics.pinnedAt,
               // Marks the goal's planning conversation in the agent sidebar.
               hasGoal: topicHasGoal(ctx.db, ctx),
               historySummary: topics.historySummary,
@@ -474,6 +478,7 @@ export const query = async (
             completedAt: topics.completedAt,
             createdAt: topics.createdAt,
             favorite: topics.favorite,
+            pinnedAt: topics.pinnedAt,
             historySummary: topics.historySummary,
             id: topics.id,
             metadata: topicMetadataWithCreator(ctx.db, ctx.messageOwnership()),

@@ -88,7 +88,7 @@ const SideBarDrawer = memo<SideBarDrawerProps>(
               width={width}
             >
               <SideBarHeaderLayout
-                showBack={false}
+                showAccount={false}
                 showTogglePanelButton={false}
                 left={
                   typeof title === 'string' ? (

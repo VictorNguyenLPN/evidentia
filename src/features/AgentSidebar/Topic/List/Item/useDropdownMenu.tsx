@@ -34,6 +34,7 @@ import { createMoveTopicsModal } from '@/features/AgentTopicManager/MoveTopicsMo
 import { createTopicForwardModal } from '@/features/Conversation/MessageForward/TopicForwardModal';
 import { confirmRemoveTopic } from '@/features/DeleteTopicConfirm';
 import { useFavoriteMenuItem } from '@/features/Favorites';
+import { legalChatPath } from '@/features/LegalChat/navigation';
 import { usePrivateAgentLinkNotice } from '@/features/PrivateAgentLinkNotice';
 import { getProjectTopicPath } from '@/features/Projects/Layout/navigation';
 import { openShareModal } from '@/features/ShareModal';
@@ -117,7 +118,7 @@ export const useTopicItemDropdownMenu = ({
   const favoriteMenuItem = useFavoriteMenuItem(
     id && activeAgentId
       ? {
-          path: AGENT_CHAT_TOPIC_URL(activeAgentId, id),
+          path: legalChatPath({ topicId: id }),
           snapshotReady: !!title && title !== '...',
           targetId: id,
           title,

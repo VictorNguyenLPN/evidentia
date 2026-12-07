@@ -168,6 +168,7 @@ describe('NavPanel', () => {
     });
     expect(screen.getByTestId('nav-sidebar-skeleton-search')).toBeInTheDocument();
     expect(screen.queryByTestId('nav-sidebar-skeleton-nav')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('nav-sidebar-skeleton-detail')).not.toBeInTheDocument();
   });
 
   it('drops the search placeholder for the searchless workspace settings sidebar', async () => {
@@ -179,7 +180,17 @@ describe('NavPanel', () => {
       expect(screen.getByTestId('nav-sidebar-skeleton')).toBeInTheDocument();
     });
     expect(screen.queryByTestId('nav-sidebar-skeleton-search')).not.toBeInTheDocument();
+    expect(screen.getByTestId('nav-sidebar-skeleton-nav')).toBeInTheDocument();
   });
+
+  it.each(['/project/example', '/resource/library/example'])(
+    'reserves the second sidebar header row for %s while mounting',
+    (path) => {
+      pathname = path;
+      render(<NavPanel />);
+      expect(screen.getByTestId('nav-sidebar-skeleton-detail')).toBeInTheDocument();
+    },
+  );
 
   it('shapes the skeleton per nav key: discover is header-plus-nav with no body', async () => {
     pathname = '/marketplace';

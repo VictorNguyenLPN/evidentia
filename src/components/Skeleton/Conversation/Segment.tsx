@@ -23,7 +23,7 @@ const styles = stylex.create({
 });
 
 const ComposerSkeleton = () => (
-  <ConversationSkeletonContainer flex={'none'} paddingBlock={'0 8px'}>
+  <ConversationSkeletonContainer flex={'none'} paddingBlock={'0 24px'}>
     <Flexbox
       className={stylex.props(styles.composer).className}
       data-testid={'conversation-composer-skeleton'}
@@ -36,13 +36,11 @@ const ComposerSkeleton = () => (
           <SkeletonBar height={28} radius={'50%'} width={28} />
           <SkeletonBar height={28} radius={'50%'} width={28} />
         </Flexbox>
-        <SkeletonBar height={32} radius={16} width={64} />
+        <Flexbox horizontal align={'center'} gap={8}>
+          <SkeletonBar height={14} width={104} />
+          <SkeletonBar height={32} radius={'50%'} width={32} />
+        </Flexbox>
       </Flexbox>
-    </Flexbox>
-    <Flexbox horizontal align={'center'} gap={8} height={36} paddingInline={4}>
-      <SkeletonBar height={22} radius={11} width={72} />
-      <SkeletonBar height={22} radius={11} width={104} />
-      <SkeletonBar height={22} radius={11} width={88} />
     </Flexbox>
   </ConversationSkeletonContainer>
 );

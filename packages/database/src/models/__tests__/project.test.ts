@@ -57,6 +57,17 @@ describe('ProjectModel', () => {
     await serverDB.delete(users);
   });
 
+  it('persists project pins without changing the normal order or granting access', async () => {
+    const project = await createProject(repo, { name: 'Pinned workspace' });
+    const unrelated = await createProject(otherRepo, { name: 'Other project' });
+    const pinned = await model.update(project.id, { pinned: true });
+    expect(pinned?.pinnedAt).toBeInstanceOf(Date);
+    expect(pinned?.updatedAt).toEqual(project.updatedAt);
+    expect((await model.update(project.id, { pinned: true }))?.pinnedAt).toEqual(pinned?.pinnedAt);
+    expect(await model.update(unrelated.id, { pinned: true })).toBeNull();
+    expect((await model.update(project.id, { pinned: false }))?.pinnedAt).toBeNull();
+  });
+
   describe('move', () => {
     // The manual order as the sidebar reads it: sort_order, unplaced first, newest first.
     const ids = async (m: ProjectModel) =>

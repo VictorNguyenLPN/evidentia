@@ -1,6 +1,5 @@
 'use client';
 
-import { AGENT_CHAT_TOPIC_URL } from '@lobechat/const';
 import {
   Block,
   confirmModal,
@@ -38,6 +37,7 @@ import { isDesktop } from '@/const/version';
 import { useAgentContext } from '@/features/Conversation/useAgentContext';
 import { confirmRemoveTopic } from '@/features/DeleteTopicConfirm';
 import { useFavoriteMenuItem } from '@/features/Favorites';
+import { legalChatPath } from '@/features/LegalChat/navigation';
 import { openDocumentCompareModal } from '@/features/PageEditor/History/CompareModal';
 import { formatHistoryAbsoluteTime } from '@/features/PageEditor/History/formatHistoryDate';
 import type {
@@ -50,6 +50,7 @@ import { topicSelectors } from '@/store/chat/selectors';
 import { useDocumentStore } from '@/store/document';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
+import { useProjectDirectoryStore } from '@/store/projectWorkingDirectory';
 import { useUserStore } from '@/store/user';
 import { labPreferSelectors } from '@/store/user/selectors';
 
@@ -209,6 +210,7 @@ export const useMenu = ({ share }: UseMenuOptions = {}): {
   const authorInfo = useAuthorInfo(activeTopic?.userId);
 
   const topicId = activeTopic?.id;
+  const projectId = activeTopic?.projectId;
   const topicTitle = activeTopic?.title ?? '';
   const isFavorite = !!activeTopic?.favorite;
   // `isFavorite` above is the topic's Pin; this adds it to the home sidebar's
@@ -216,7 +218,7 @@ export const useMenu = ({ share }: UseMenuOptions = {}): {
   const favoriteMenuItem = useFavoriteMenuItem(
     topicId && activeAgentId
       ? {
-          path: AGENT_CHAT_TOPIC_URL(activeAgentId, topicId),
+          path: legalChatPath({ topicId }),
           snapshotReady: !!topicTitle && topicTitle !== '...',
           targetId: topicId,
           title: topicTitle,
@@ -268,8 +270,14 @@ export const useMenu = ({ share }: UseMenuOptions = {}): {
           icon: <Icon icon={isFavorite ? PinOff : Pin} />,
           key: 'favorite',
           label: t(isFavorite ? 'actions.unpin' : 'actions.pin', { ns: 'topic' }),
-          onClick: () => {
-            favoriteTopic(topicId, !isFavorite);
+          onClick: async () => {
+            try {
+              await favoriteTopic(topicId, !isFavorite);
+              if (projectId)
+                await useProjectDirectoryStore.getState().refreshProjectTopics(projectId);
+            } catch {
+              toast.error(t('operationFailed', { ns: 'common' }));
+            }
           },
         },
         ...(favoriteMenuItem ? [favoriteMenuItem] : []),
@@ -394,6 +402,7 @@ export const useMenu = ({ share }: UseMenuOptions = {}): {
     return items;
   }, [
     topicId,
+    projectId,
     topicTitle,
     bugReportItem,
     enableTopicBugReport,

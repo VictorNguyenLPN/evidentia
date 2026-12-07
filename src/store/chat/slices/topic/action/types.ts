@@ -13,13 +13,17 @@ export const n = setNamespace('t');
  * Entity patch shared by every topic resource: merge, and bump `updatedAt`
  * only on a real change (same reference otherwise, so nothing re-renders).
  */
-export const patchTopic =
-  (value: Partial<ChatTopic>) =>
-  (topic: ChatTopic): ChatTopic => {
+export const patchTopic = (value: Partial<ChatTopic>) => {
+  const pinOnly = value.favorite !== undefined && Object.keys(value).length === 1;
+  const pinnedAt = value.favorite ? new Date() : null;
+  return (topic: ChatTopic): ChatTopic => {
     const merged = { ...topic, ...value };
+    if (isEqual(topic, merged)) return topic;
+    if (pinOnly) return { ...merged, pinnedAt };
     // TODO: updatedAt type needs to be changed to Date later
-    return isEqual(topic, merged) ? topic : ({ ...merged, updatedAt: new Date() } as any);
+    return { ...merged, updatedAt: new Date() } as any;
   };
+};
 
 export type CronTopicsGroupWithJobInfo = {
   cronJob: unknown;

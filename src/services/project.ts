@@ -106,6 +106,7 @@ class ProjectService {
       avatar?: string | null;
       description?: string | null;
       name?: string;
+      pinned?: boolean;
       slug?: string | null;
     },
   ) => lambdaClient.project.update.mutate({ id, ...input });

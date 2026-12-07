@@ -85,6 +85,7 @@ export interface UpdateProjectInput {
   avatar?: string | null;
   description?: string | null;
   name?: string;
+  pinned?: boolean;
   slug?: string | null;
   visibility?: ProjectVisibility;
 }
@@ -507,10 +508,22 @@ export class ProjectModel {
     });
   }
 
-  async update(id: string, input: UpdateProjectInput) {
+  async update(id: string, { pinned, ...input }: UpdateProjectInput) {
     const [project] = await this.db
       .update(projects)
-      .set({ ...input, updatedAt: new Date() })
+      .set({
+        ...input,
+        pinnedAt:
+          pinned === undefined
+            ? undefined
+            : pinned
+              ? sql`coalesce(${projects.pinnedAt}, clock_timestamp())`
+              : null,
+        updatedAt:
+          pinned !== undefined && Object.keys(input).length === 0
+            ? sql`${projects.updatedAt}`
+            : new Date(),
+      })
       .where(
         and(
           eq(projects.id, id),
@@ -982,6 +995,7 @@ export class ProjectModel {
         id: topics.id,
         createdAt: topics.createdAt,
         favorite: topics.favorite,
+        pinnedAt: topics.pinnedAt,
         hasGoal: topicHasGoal(this.db, scope),
         metadata: topics.metadata,
         trigger: topics.trigger,

@@ -1,6 +1,7 @@
 'use client';
 
 import { MobileContentLayout } from '@/components/server/MobileNavLayout';
+import { BackToHomeNavItem } from '@/features/NavPanel/components/BackToHomeNavItem';
 import { Footer } from '@/features/Setting/Footer';
 import { SettingsContent } from '@/features/Settings/features/SettingsContent';
 import { parseAsString, useQueryState } from '@/hooks/useQueryParam';
@@ -13,6 +14,7 @@ const Layout = () => {
 
   return (
     <MobileContentLayout header={<Header />}>
+      <BackToHomeNavItem hoverTextOnly />
       <SettingsContent activeTab={activeTab} mobile={true} />
       <Footer />
     </MobileContentLayout>

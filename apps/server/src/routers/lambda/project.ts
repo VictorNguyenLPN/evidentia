@@ -474,6 +474,7 @@ export const projectRouter = router({
         avatar: z.string().nullish(),
         description: z.string().nullish(),
         name: z.string().min(1).max(255).optional(),
+        pinned: z.boolean().optional(),
         slug: projectSlugInput.nullish(),
         visibility: z.enum(PROJECT_VISIBILITIES).optional(),
       }),

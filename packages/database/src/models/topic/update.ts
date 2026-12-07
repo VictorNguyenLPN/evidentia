@@ -88,9 +88,24 @@ export const update = async (ctx: TopicModelContext, id: string, data: Partial<T
           ? persistedMetadata
           : undefined;
 
+  const { favorite, ...fields } = data;
   const updated = await ctx.db
     .update(topics)
-    .set({ ...data, metadata, updatedAt: new Date() })
+    .set({
+      ...fields,
+      favorite,
+      metadata,
+      pinnedAt:
+        favorite === undefined
+          ? fields.pinnedAt
+          : favorite
+            ? sql`case when ${topics.favorite} is true then ${topics.pinnedAt} else clock_timestamp() end`
+            : null,
+      updatedAt:
+        favorite !== undefined && Object.keys(fields).length === 0
+          ? sql`${topics.updatedAt}`
+          : new Date(),
+    })
     .where(and(eq(topics.id, id), ctx.ownership()))
     .returning();
 

@@ -916,6 +916,7 @@ export interface ChatTopic extends Omit<BaseDataModel, 'meta'> {
    * `metadata.model` (measured dominant model from the usage roll-up).
    */
   model?: string | null;
+  pinnedAt?: Date | null;
   projectId?: string | null;
   projectWorkingDirectoryId?: string | null;
   provider?: string | null;

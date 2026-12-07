@@ -39,6 +39,7 @@ export const create = async (
       agentId: params.agentId || null,
       groupId: params.groupId || null,
       id,
+      pinnedAt: params.favorite ? new Date() : undefined,
       sessionId: params.sessionId || null,
     },
   );
@@ -77,6 +78,7 @@ export const batchInsert = async (
           {
             agentId: params.agentId || null,
             favorite: params.favorite,
+            pinnedAt: params.favorite ? new Date() : undefined,
             groupId: params.sessionId ? null : params.groupId,
             id: params.id || ctx.genId(),
             sessionId: params.groupId ? null : params.sessionId,

@@ -2,14 +2,12 @@ import { Block, cssVar, Icon, Image } from '@lobehub/ui';
 import type { LucideIcon } from 'lucide-react';
 import { memo } from 'react';
 
-import { INTEREST_AREAS } from '@/features/Onboarding/config';
+import { INTEREST_AREA_ICONS } from '@/features/Onboarding/config';
 import { RECOMMENDATION_ICON_SIZE } from '@/features/Recommendations/iconSize';
 
 import type { TemplateIconSpec } from './resolveTemplateIcon';
 
-export const INTEREST_ICON_MAP = new Map<string, LucideIcon>(
-  INTEREST_AREAS.map((a) => [a.key, a.icon]),
-);
+export const INTEREST_ICON_MAP = new Map<string, LucideIcon>(Object.entries(INTEREST_AREA_ICONS));
 
 interface TemplateBriefIconProps {
   spec: TemplateIconSpec;

@@ -65,7 +65,7 @@ import {
   useHeaderActionSize,
   useInterfaceDensity,
 } from '@/styles/density';
-import { densityTokens, sidebarRow } from '@/styles/density.stylex';
+import { densityTokens } from '@/styles/density.stylex';
 import { resolveTargetDeviceId } from '@/utils/agentWorkingDirectory';
 import { resolveExecutionTarget } from '@/utils/executionTarget';
 import { useIsGatewayModeEnabled } from '@/utils/gatewayMode';
@@ -143,10 +143,6 @@ const styles = stylex.create({
     flexShrink: 0,
     alignItems: 'flex-start',
     height: '100%',
-    paddingBlockStart: {
-      'default': null,
-      '@container agent-chat-layout (min-width: 1200px)': sidebarRow.headerHeight,
-    },
   },
   tabs: {
     'overflowAnchor': 'none',

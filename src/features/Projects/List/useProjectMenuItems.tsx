@@ -3,24 +3,18 @@ import { PencilIcon, TrashIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useFavoriteMenuItem } from '@/features/Favorites';
 import { createDeleteProjectModal } from '@/features/Projects/DeleteProjectModal';
 import { openRenameProjectModal } from '@/features/Projects/RenameProjectModal';
 import { useCanManageProject } from '@/features/Projects/useCanManageProject';
 import { useProjectStore } from '@/store/project';
 import type { ProjectListItem } from '@/store/project/store';
 
-import { projectFavoriteTarget } from '../projectFavorite';
-
-/** Favorite, rename and delete for one project, shared by its row and its folder card. */
+/** Rename and delete a project from its sidebar row, list row, or folder card. */
 export const useProjectMenuItems = (project: ProjectListItem, onDeleted?: () => void) => {
   const { t } = useTranslation(['project', 'common']);
   const [deleting, setDeleting] = useState(false);
   const deleteProject = useProjectStore((s) => s.deleteProject);
   const canManage = useCanManageProject();
-  const favoriteMenuItem = useFavoriteMenuItem(projectFavoriteTarget(project), {
-    showHotkey: false,
-  });
 
   const handleDelete = async () => {
     setDeleting(true);
@@ -35,11 +29,9 @@ export const useProjectMenuItems = (project: ProjectListItem, onDeleted?: () => 
     toast.success(t('list.deleteSuccess', { name: project.name }));
   };
 
-  const menuItems = [
-    ...(favoriteMenuItem ? [favoriteMenuItem] : []),
-    ...(canManage
-      ? ([
-          { type: 'divider' },
+  const menuItems = (
+    canManage
+      ? [
           {
             icon: <Icon icon={PencilIcon} />,
             key: 'rename',
@@ -58,9 +50,9 @@ export const useProjectMenuItems = (project: ProjectListItem, onDeleted?: () => 
               });
             },
           },
-        ] satisfies DropdownItem[])
-      : []),
-  ] satisfies DropdownItem[];
+        ]
+      : []
+  ) satisfies DropdownItem[];
 
   return { deleting, menuItems };
 };

@@ -2,71 +2,76 @@
 
 import { Center, cssVar, Flexbox } from '@lobehub/ui';
 
-import { isDesktop } from '@/const/version';
 import { getContainerTopInset } from '@/features/DesktopLayoutContainer/cssVariables';
-import { type DensityTokens, usePanelDensityTokens } from '@/styles/density';
-import { isMacOS } from '@/utils/platform';
+import { useNavItemMetrics } from '@/features/NavPanel/density';
+import { useDensityTokens, usePanelDensityTokens } from '@/styles/density';
 
 import { SkeletonBar } from '../Bar';
 
-const isMacDesktop = isDesktop && isMacOS();
-
-export type SideBarHeaderVariant = 'breadcrumb' | 'title';
-
-const headerContentHeight = (variant: SideBarHeaderVariant, tokens: DensityTokens | null) => {
-  if (variant === 'title') return (tokens?.headerAvatarSize ?? 28) + 4;
-  return isMacDesktop ? 22 : 28;
-};
+export type SideBarHeaderVariant = 'account' | 'account-detail' | 'back';
 
 export const SideBarHeaderSkeleton = ({
-  variant = 'breadcrumb',
+  variant = 'account',
 }: {
   variant?: SideBarHeaderVariant;
 }) => {
-  const tokens = usePanelDensityTokens();
+  const { headerHeight } = useDensityTokens();
+  const { headerAvatarSize, iconSize, panelPaddingInline } = useNavItemMetrics();
   const topInset = getContainerTopInset();
+  const backOnly = variant === 'back';
 
   return (
-    <Flexbox
-      horizontal
-      align={'center'}
-      flex={'none'}
-      height={tokens ? tokens.headerHeight + topInset : undefined}
-      padding={tokens ? undefined : '8px 6px'}
-      paddingInline={tokens ? 6 : undefined}
-      style={tokens ? { paddingBlockStart: topInset } : undefined}
-    >
+    <Flexbox aria-hidden flex={'none'}>
       <Flexbox
-        flex={1}
-        height={headerContentHeight(variant, tokens)}
-        justify={'center'}
-        paddingInline={6}
+        horizontal
+        align={'center'}
+        gap={8}
+        height={headerHeight + topInset}
+        paddingInline={backOnly ? panelPaddingInline : 8}
+        style={{ paddingBlockStart: topInset }}
       >
-        <SkeletonBar height={variant === 'title' ? 18 : 14} width={variant === 'title' ? 96 : 72} />
+        <SkeletonBar
+          height={backOnly ? iconSize : headerAvatarSize}
+          width={backOnly ? iconSize : headerAvatarSize}
+        />
+        <SkeletonBar height={14} width={backOnly ? 72 : 96} />
       </Flexbox>
+      {variant === 'account-detail' && (
+        <Flexbox
+          horizontal
+          align={'center'}
+          data-testid={'nav-sidebar-skeleton-detail'}
+          gap={8}
+          height={headerHeight}
+          paddingInline={8}
+        >
+          <SkeletonBar height={iconSize} width={iconSize} />
+          <SkeletonBar height={14} width={88} />
+        </Flexbox>
+      )}
     </Flexbox>
   );
 };
 
-const SkeletonNavItem = ({ width }: { width: string }) => {
-  const tokens = usePanelDensityTokens();
-  const iconBox = tokens?.iconBox ?? 28;
-  const iconSize = tokens?.iconSize ?? 18;
+const SkeletonNavItem = ({ hideIcon, width }: { hideIcon?: boolean; width: string }) => {
+  const { fontSize, gap, iconBox, iconSize, paddingInline, rowHeight } = useNavItemMetrics();
 
   return (
     <Flexbox
       horizontal
       align={'center'}
       flex={'none'}
-      gap={tokens?.gap ?? 8}
-      height={tokens?.rowHeight ?? 36}
-      paddingInline={tokens?.paddingInline ?? 4}
+      gap={gap}
+      height={rowHeight}
+      paddingInline={paddingInline}
     >
       <Center flex={'none'} height={iconBox} width={iconBox}>
-        <SkeletonBar height={iconSize} radius={cssVar.borderRadiusSM} width={iconSize} />
+        {!hideIcon && (
+          <SkeletonBar height={iconSize} radius={cssVar.borderRadiusSM} width={iconSize} />
+        )}
       </Center>
       <Flexbox flex={1}>
-        <SkeletonBar height={tokens?.fontSize ?? 14} width={width} />
+        <SkeletonBar height={fontSize} width={width} />
       </Flexbox>
     </Flexbox>
   );
@@ -75,28 +80,61 @@ const SkeletonNavItem = ({ width }: { width: string }) => {
 const TITLE_WIDTHS = [56, 72, 48, 64];
 const ITEM_WIDTHS = ['62%', '44%', '70%', '52%', '66%', '48%', '58%', '74%'];
 
-const SkeletonRows = ({
+export const NavRowsSkeleton = ({
   count,
   seed = 0,
-  paddingBlock = 1,
   gap = 1,
+  hideIcon,
 }: {
   count: number;
   gap?: number;
-  paddingBlock?: number;
   seed?: number;
+  hideIcon?: boolean;
 }) => (
-  <Flexbox gap={gap} paddingBlock={paddingBlock}>
+  <Flexbox gap={gap}>
     {Array.from({ length: count }).map((_, index) => (
-      <SkeletonNavItem key={index} width={ITEM_WIDTHS[(seed * 3 + index) % ITEM_WIDTHS.length]} />
+      <SkeletonNavItem
+        hideIcon={hideIcon}
+        key={index}
+        width={ITEM_WIDTHS[(seed * 3 + index) % ITEM_WIDTHS.length]}
+      />
     ))}
   </Flexbox>
 );
 
+export const NavSectionSkeleton = ({
+  rows,
+  seed = 0,
+  hideIcon,
+  titleHeight,
+}: {
+  rows: number;
+  seed?: number;
+  hideIcon?: boolean;
+  titleHeight?: number;
+}) => {
+  const { rowHeight, sectionTriggerPaddingInline } = useNavItemMetrics();
+
+  return (
+    <Flexbox gap={1}>
+      <Flexbox
+        flex={'none'}
+        height={titleHeight ?? rowHeight}
+        justify={'center'}
+        paddingInline={sectionTriggerPaddingInline}
+      >
+        <SkeletonBar height={12} width={TITLE_WIDTHS[seed % TITLE_WIDTHS.length]} />
+      </Flexbox>
+      {rows > 0 && <NavRowsSkeleton count={rows} hideIcon={hideIcon} seed={seed} />}
+    </Flexbox>
+  );
+};
+
 export interface NavSkeletonShape {
   bodyGap?: number;
   bodyPaddingBlock?: number;
-  groups?: number[];
+  groupGap?: number;
+  groups?: (number | { textRows: number })[];
   groupTitleHeight?: number;
   headerVariant?: SideBarHeaderVariant;
   leadingRows?: number;
@@ -110,7 +148,8 @@ export const NavSideBarSkeleton = ({
   bodyPaddingBlock = 0,
   groups,
   groupTitleHeight,
-  headerVariant = 'breadcrumb',
+  headerVariant,
+  groupGap,
   leadingRows = 0,
   navGap = 1,
   navRows = 0,
@@ -118,11 +157,10 @@ export const NavSideBarSkeleton = ({
 }: NavSkeletonShape) => {
   const tokens = usePanelDensityTokens();
   const panelPaddingInline = tokens?.panelPaddingInline ?? 4;
-  const titleHeight = groupTitleHeight ?? tokens?.sectionHeaderHeight ?? 32;
   const hasBody = search || leadingRows > 0 || !!groups?.length;
 
   return (
-    <Flexbox data-testid={'nav-sidebar-skeleton'} gap={1} style={{ height: '100%' }}>
+    <Flexbox aria-busy data-testid={'nav-sidebar-skeleton'} gap={1} style={{ height: '100%' }}>
       <SideBarHeaderSkeleton variant={headerVariant} />
       {navRows > 0 && (
         <Flexbox
@@ -130,7 +168,7 @@ export const NavSideBarSkeleton = ({
           flex={'none'}
           paddingInline={panelPaddingInline}
         >
-          <SkeletonRows count={navRows} gap={navGap} paddingBlock={0} />
+          <NavRowsSkeleton count={navRows} gap={navGap} />
         </Flexbox>
       )}
       {hasBody && (
@@ -145,25 +183,17 @@ export const NavSideBarSkeleton = ({
               <SkeletonBar height={36} />
             </Flexbox>
           )}
-          {leadingRows > 0 && <SkeletonRows count={leadingRows} paddingBlock={0} />}
+          {leadingRows > 0 && <NavRowsSkeleton count={leadingRows} />}
           {!!groups?.length && (
-            <Flexbox gap={tokens?.sectionGap ?? 8}>
+            <Flexbox gap={groupGap ?? tokens?.sectionGap ?? 8}>
               {groups.map((rows, groupIndex) => (
-                <Flexbox key={groupIndex}>
-                  <Flexbox
-                    flex={'none'}
-                    height={titleHeight}
-                    justify={'center'}
-                    paddingBlock={4}
-                    paddingInline={'8px 4px'}
-                  >
-                    <SkeletonBar
-                      height={12}
-                      width={TITLE_WIDTHS[groupIndex % TITLE_WIDTHS.length]}
-                    />
-                  </Flexbox>
-                  {rows > 0 && <SkeletonRows count={rows} seed={groupIndex} />}
-                </Flexbox>
+                <NavSectionSkeleton
+                  hideIcon={typeof rows !== 'number'}
+                  key={groupIndex}
+                  rows={typeof rows === 'number' ? rows : rows.textRows}
+                  seed={groupIndex}
+                  titleHeight={groupTitleHeight}
+                />
               ))}
             </Flexbox>
           )}
@@ -174,21 +204,34 @@ export const NavSideBarSkeleton = ({
 };
 
 export const NAV_SKELETON_SHAPES: Record<string, NavSkeletonShape> = {
-  'agent': { groups: [0, 12], headerVariant: 'title', navRows: 5 },
+  'agent': { groups: [0, 12], headerVariant: 'account-detail', navRows: 5 },
+  'agent-docs': { groups: [6], headerVariant: 'account-detail' },
   'discover': { navRows: 6 },
   'eval': { bodyGap: 8, groups: [3, 3], groupTitleHeight: 27, leadingRows: 1 },
   'evalBench': { bodyGap: 8, groups: [3, 3], groupTitleHeight: 27, leadingRows: 1 },
-  'group': { groups: [3, 8], headerVariant: 'title' },
-  'home': { bodyGap: 1, groups: [5, 7, 3], headerVariant: 'title', leadingRows: 4, navRows: 2 },
+  'group': { groups: [3, 8], headerVariant: 'account-detail' },
+  'home': { groupGap: 1, groups: [2, { textRows: 4 }], navRows: 2 },
   'image': { bodyGap: 1, groups: [4], groupTitleHeight: 40, navGap: 0, navRows: 2 },
   'memory': { navRows: 7 },
   'music': { bodyGap: 1, groups: [4], groupTitleHeight: 40, navGap: 0, navRows: 2 },
-  'page': { bodyGap: 1, groups: [12], headerVariant: 'title', navRows: 1 },
-  'resource': { bodyPaddingBlock: 8, groups: [5], navRows: 6 },
-  'resourceLibrary': { bodyPaddingBlock: 8, groups: [6], search: true },
-  'settings': { bodyGap: 4, groups: [5, 3, 3, 3, 0], groupTitleHeight: 27, search: true },
+  'page': { bodyGap: 1, groups: [12], navRows: 1 },
+  'project': { bodyGap: 1, groups: [4], headerVariant: 'account-detail', leadingRows: 5 },
+  'resource': { groupGap: 1, groups: [3, 3], headerVariant: 'back', navRows: 4 },
+  'resourceLibrary': {
+    bodyPaddingBlock: 8,
+    groups: [6],
+    headerVariant: 'account-detail',
+    search: true,
+  },
+  'settings': {
+    bodyGap: 4,
+    groups: [5, 3, 3, 3, 0],
+    groupTitleHeight: 27,
+    headerVariant: 'back',
+    search: true,
+  },
   'video': { bodyGap: 1, groups: [4], groupTitleHeight: 40, navGap: 0, navRows: 2 },
-  'workspace-settings': { groups: [5, 5, 6, 3], groupTitleHeight: 27 },
+  'workspace-settings': { groups: [5, 5, 6, 3], groupTitleHeight: 27, navRows: 1 },
 };
 
 export const DEFAULT_NAV_SKELETON_SHAPE: NavSkeletonShape = { groups: [6, 4] };

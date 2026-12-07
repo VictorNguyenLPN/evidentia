@@ -344,9 +344,20 @@ export const useProjectStore = createWithEqualityFn<ProjectStore>()(
         );
       },
       updateProject: async (id, input) => {
+        const { pinned, ...fields } = input;
+        const pinnedAt = pinned ? new Date() : null;
         const response = await projectEntity.optimistic(
           id,
-          (project) => ({ ...project, ...input }),
+          (project) => ({
+            ...project,
+            ...fields,
+            pinnedAt:
+              pinned === undefined
+                ? project.pinnedAt
+                : pinned
+                  ? (project.pinnedAt ?? pinnedAt)
+                  : null,
+          }),
           () => projectService.update(id, input),
         );
         // Server-owned fields (updatedAt, slug normalisation) land in every copy.

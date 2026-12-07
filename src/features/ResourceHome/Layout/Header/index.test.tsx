@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ResourceHomeDashboard } from '../../Home';
@@ -11,8 +11,8 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string) => {
       const labels: Record<string, string> = {
-        'actions.addNewTopic': 'Start New Topic',
         'docs.section.overview': 'Overview',
+        'navigation.backToHome': 'Back to home',
       };
       return labels[key] ?? key;
     },
@@ -33,12 +33,6 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
 vi.mock('@/hooks/useActiveLocation', () => ({
   useActiveLocation: () => ({ pathname: '/team/resource' }),
 }));
-vi.mock('@/hooks/useActiveTabKey', () => ({ useActiveTabKey: () => 'resource' }));
-vi.mock('@/hooks/useNavLayout', () => ({
-  useNavLayout: () => ({
-    topNavItems: [{ key: 'home', title: 'Start New Topic', url: '/' }],
-  }),
-}));
 vi.mock('@/store/serverConfig', () => ({
   serverConfigSelectors: { enableBusinessFeatures: () => false },
   useServerConfigStore: () => false,
@@ -52,27 +46,8 @@ vi.mock('@/features/NavPanel/components/NavItem', () => ({
 vi.mock('@/features/HomeSidebar/Header/components/User', () => ({
   User: () => <button>Account menu</button>,
 }));
-vi.mock('@/features/NavPanel/SideBarHeaderLayout', () => ({
-  SideBarHeaderLayout: ({
-    left,
-    right,
-    breadcrumb,
-    showBack,
-  }: {
-    left?: ReactNode;
-    right?: ReactNode;
-    breadcrumb?: { title: string }[];
-    showBack?: boolean;
-  }) => (
-    <header>
-      {showBack !== false && <a href="/">Home</a>}
-      {breadcrumb?.map(({ title }) => (
-        <span key={title}>{title}</span>
-      ))}
-      {left}
-      {right}
-    </header>
-  ),
+vi.mock('@/features/NavPanel/ToggleLeftPanelButton', () => ({
+  ToggleLeftPanelButton: () => <button>Toggle sidebar</button>,
 }));
 vi.mock('@/features/ResourceManager/components/ResourceModeToggle', () => ({
   ResourceModeToggle: () => <button>Resource mode</button>,
@@ -90,29 +65,33 @@ vi.mock('../../Home/QuickActions', () => ({ QuickActions: () => null }));
 beforeEach(() => vi.clearAllMocks());
 
 describe('resource sidebar navigation', () => {
-  it('shows the shared account trigger instead of the Home / Library breadcrumb', () => {
-    render(
+  it('puts Back to home in the first row alongside the sidebar and resource controls', () => {
+    const { container } = render(
       <MemoryRouter>
         <Header />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('button', { name: 'Account menu' })).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Resource mode' })).toBeVisible();
-    expect(screen.queryByRole('link', { name: 'Home' })).toBeNull();
-    expect(screen.queryByText('tab.resource')).toBeNull();
+    const firstRow = container.firstElementChild;
+    expect(firstRow).toContainElement(screen.getByRole('link', { name: 'Back to home' }));
+    expect(firstRow).toContainElement(screen.getByRole('button', { name: 'Toggle sidebar' }));
+    expect(firstRow).toContainElement(screen.getByRole('button', { name: 'Resource mode' }));
+    expect(screen.queryByRole('button', { name: 'Account menu' })).toBeNull();
   });
 
-  it('starts with a new-topic link in the current workspace', () => {
+  it('starts with a back-to-home link that opens the current workspace home', () => {
     render(
-      <MemoryRouter>
-        <Header />
+      <MemoryRouter initialEntries={['/team/resource']}>
+        <Routes>
+          <Route element={<Header />} path="/team/resource" />
+          <Route element={<h1>Workspace home</h1>} path="/team/" />
+        </Routes>
       </MemoryRouter>,
     );
     const firstLink = screen.getAllByRole('link')[0];
-    expect(firstLink).toHaveTextContent('Start New Topic');
+    expect(firstLink).toHaveAccessibleName('Back to home');
     expect(firstLink).toHaveAttribute('href', '/team/');
     fireEvent.click(firstLink);
-    expect(mocks.navigate).toHaveBeenCalledWith('/');
+    expect(screen.getByRole('heading', { name: 'Workspace home' })).toBeVisible();
     expect(mocks.setMode).not.toHaveBeenCalled();
   });
 

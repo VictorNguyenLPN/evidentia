@@ -2,7 +2,10 @@ import { Flexbox, ScrollArea, TooltipGroup } from '@lobehub/ui';
 import { type CSSProperties, type ReactNode, type UIEvent } from 'react';
 import { memo, Suspense, useCallback, useLayoutEffect, useRef } from 'react';
 
-import { SideBarHeaderSkeleton } from '@/features/NavPanel/components/SideBarSkeleton';
+import {
+  NAV_SKELETON_SHAPES,
+  SideBarHeaderSkeleton,
+} from '@/features/NavPanel/components/SideBarSkeleton';
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 
 import { useActiveNavKey } from './useActiveNavKey';
@@ -36,7 +39,11 @@ const SideBarLayout = memo<SidebarLayoutProps>(({ header, body, contentStyle, fo
 
   return (
     <Flexbox gap={1} style={{ height: '100%', overflow: 'hidden' }}>
-      <Suspense fallback={<SideBarHeaderSkeleton />}>{header}</Suspense>
+      <Suspense
+        fallback={<SideBarHeaderSkeleton variant={NAV_SKELETON_SHAPES[navKey]?.headerVariant} />}
+      >
+        {header}
+      </Suspense>
       <ScrollArea
         disableContentFit
         scrollFade

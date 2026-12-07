@@ -1,14 +1,14 @@
 'use client';
 
-import { memo } from 'react';
-import { useTranslation } from 'react-i18next';
-
+import { BackToHomeNavItem } from '@/features/NavPanel/components/BackToHomeNavItem';
 import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 
-const Header = memo(() => {
-  const { t } = useTranslation('setting');
-
-  return <SideBarHeaderLayout breadcrumb={[{ href: '/settings', title: t('header.title') }]} />;
-});
+const Header = () => (
+  <SideBarHeaderLayout
+    left={<BackToHomeNavItem hoverTextOnly paddingInline={0} />}
+    paddingInline={4}
+    showAccount={false}
+  />
+);
 
 export { Header };

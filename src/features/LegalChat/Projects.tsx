@@ -1,23 +1,25 @@
-import { ActionIcon, Collapsible, Flexbox } from '@lobehub/ui';
+import { ActionIcon, Center, Collapsible, Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { Folder, FolderOpen, Plus, SquarePen } from 'lucide-react';
+import * as stylex from '@stylexjs/stylex';
+import { Folder, FolderOpen, Pin, Plus, SquarePen } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { NavRowsSkeleton } from '@/components/Skeleton/NavPanel/SideBar';
 import { MAIN_SIDEBAR_EXCLUDE_TRIGGERS } from '@/const/topic';
 import { TopicItem } from '@/features/AgentSidebar/Topic/List/Item';
 import { TopicListScopeContext } from '@/features/AgentSidebar/Topic/TopicListScope';
 import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
-import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useRevalidateWhileUnlisted } from '@/features/Projects/Conversation/useRevalidateWhileUnlisted';
 import { projectIcon } from '@/features/Projects/ProjectAvatar';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';
+import { compareTopicPins } from '@/store/chat/slices/topic/selectors';
 import { type ProjectListItem, useLoadedProjectList, useProjectStore } from '@/store/project';
 import { useProjectDirectoryStore, useProjectTopics } from '@/store/projectWorkingDirectory';
 
@@ -25,6 +27,10 @@ import { openCreateLegalProjectModal } from './CreateProjectModal';
 import { legalChatPath } from './navigation';
 import { ProjectMenu } from './ProjectMenu';
 import { SidebarSection } from './SidebarSection';
+
+const styles = stylex.create({
+  pinIndicator: { cursor: 'default' },
+});
 
 const ProjectChats = ({ projectId }: { projectId: string }) => {
   const { t } = useTranslation(['project', 'topic']);
@@ -49,14 +55,14 @@ const ProjectChats = ({ projectId }: { projectId: string }) => {
         topic.agentId === agentId &&
         !MAIN_SIDEBAR_EXCLUDE_TRIGGERS.some((trigger) => trigger === topic.trigger),
     )
-    .sort((a, b) => Number(!!b.favorite) - Number(!!a.favorite));
+    .sort(compareTopicPins);
   return (
     <AsyncBoundary
       data={sync.hasData ? visibleTopics : undefined}
       error={sync.error}
       isEmpty={visibleTopics.length === 0}
       isLoading={!sync.hasData && !sync.error}
-      loading={<SkeletonList rows={2} />}
+      loading={<NavRowsSkeleton hideIcon count={2} />}
       empty={
         <EmptyNavItem
           disabled={!allowed}
@@ -129,6 +135,13 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
             />
           </>
         )}
+        extra={
+          project.pinnedAt && (
+            <Center aria-hidden height={24} width={24} {...stylex.props(styles.pinIndicator)}>
+              <Icon color={cssVar.colorTextDescription} icon={Pin} size={12} />
+            </Center>
+          )
+        }
         onClick={() => {
           setOpen(!open);
           if (!open) navigate(legalChatPath({ projectId: project.id }));
@@ -165,7 +178,7 @@ export const LegalProjects = () => {
         error={sync.error}
         isEmpty={projects?.length === 0}
         isLoading={projects === undefined && !sync.error}
-        loading={<SkeletonList rows={2} />}
+        loading={<NavRowsSkeleton count={2} />}
         empty={
           <EmptyNavItem
             disabled={!allowed}
@@ -176,9 +189,11 @@ export const LegalProjects = () => {
         onRetry={sync.revalidate}
       >
         <Flexbox gap={1}>
-          {projects?.map((project) => (
-            <ProjectRow key={project.id} project={project} />
-          ))}
+          {projects
+            ?.toSorted((a, b) => Number(b.pinnedAt ?? 0) - Number(a.pinnedAt ?? 0))
+            .map((project) => (
+              <ProjectRow key={project.id} project={project} />
+            ))}
         </Flexbox>
       </AsyncBoundary>
     </SidebarSection>

@@ -1,4 +1,4 @@
-import { ActionIcon, Button, ColorPicker, Flexbox, Icon, Text } from '@lobehub/ui';
+import { ActionIcon, Button, ColorPicker, Flexbox, Icon, primaryColors, Text } from '@lobehub/ui';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -10,6 +10,18 @@ import {
   projectIconAvatar,
   readProjectIconAppearance,
 } from './projectIconAppearance';
+
+const DEFAULT_ICON_COLOR = '#3b82f6';
+const PROJECT_ICON_COLORS = [
+  DEFAULT_ICON_COLOR,
+  primaryColors.cyan,
+  primaryColors.green,
+  primaryColors.gold,
+  primaryColors.orange,
+  primaryColors.red,
+  primaryColors.purple,
+  primaryColors.magenta,
+];
 
 export const ProjectIconPicker = ({
   project,
@@ -23,7 +35,7 @@ export const ProjectIconPicker = ({
   const { t } = useTranslation(['project', 'common']);
   const saved = readProjectIconAppearance(project.avatar);
   const [iconId, setIconId] = useState(saved?.id ?? PROJECT_ICONS[0].id);
-  const [color, setColor] = useState(saved?.color ?? '#3b82f6');
+  const [color, setColor] = useState(saved?.color ?? DEFAULT_ICON_COLOR);
   const svgRef = useRef<SVGSVGElement>(null);
   const canManage = useCanManageProject();
   const SelectedIcon = (PROJECT_ICONS.find((item) => item.id === iconId) ?? PROJECT_ICONS[0]).icon;
@@ -52,6 +64,7 @@ export const ProjectIconPicker = ({
         <Text>{t('settings.iconColor')}</Text>
         <ColorPicker
           disabled={busy || !canManage}
+          presets={PROJECT_ICON_COLORS}
           trigger="field"
           value={color}
           onChange={setColor}
