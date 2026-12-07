@@ -87,5 +87,13 @@ jobs:
         run: pnpm install
 
       - name: Build Evidentia Web
-        run: bun run build:evidentia
+        env:
+          APP_URL: http://localhost:3210
+          DATABASE_DRIVER: node
+          # Next.js loads route modules at build time. The build has no database service.
+          DATABASE_URL: postgres://postgres:password@127.0.0.1:1/postgres
+        run: |
+          export KEY_VAULTS_SECRET="$(openssl rand -base64 32)"
+          export AUTH_SECRET="$(openssl rand -base64 32)"
+          bun run build:evidentia
 
