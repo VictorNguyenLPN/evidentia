@@ -18,6 +18,8 @@
 
 <p align="center"><sub>A computer science capstone project developed from LobeHub.</sub></p>
 
+![Evidentia legal research on desktop and mobile](docs/images/evidentia-preview.webp)
+
 ## Local development
 
 1. Use the versions in `package.json` and `.github/actions/setup-env/action.yml`.

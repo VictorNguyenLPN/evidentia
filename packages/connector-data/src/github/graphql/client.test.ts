@@ -6,6 +6,7 @@ import type { GitHubConnectorTransport } from './client';
 import { createOctokitTransport, execute } from './client';
 
 const log = vi.hoisted(() => vi.fn());
+const getAuthenticated = vi.hoisted(() => vi.fn());
 const octokit = vi.hoisted(() =>
   vi.fn(function OctokitMock(_options: {
     auth: string;
@@ -19,7 +20,7 @@ const octokit = vi.hoisted(() =>
       graphql: vi.fn(),
       rest: {
         repos: { listContributors: vi.fn() },
-        users: { getAuthenticated: vi.fn() },
+        users: { getAuthenticated },
       },
     };
   }),
@@ -63,6 +64,19 @@ describe('GitHub GraphQL execute', () => {
     });
     expect(options.throttle.onRateLimit()).toBe(false);
     expect(options.throttle.onSecondaryRateLimit()).toBe(false);
+  });
+
+  it.each([
+    { expectedId: 1, id: 1 },
+    { expectedId: '9007199254740993', id: 9_007_199_254_740_993n },
+  ])('returns authenticated user ID $id without losing precision', async ({ expectedId, id }) => {
+    getAuthenticated.mockResolvedValueOnce({ data: { id, login: 'neko' } });
+    const transport = createOctokitTransport('test-token');
+
+    await expect(transport.getAuthenticatedUser()).resolves.toEqual({
+      id: expectedId,
+      login: 'neko',
+    });
   });
 
   it('retries a transient request and validates the successful response', async () => {
