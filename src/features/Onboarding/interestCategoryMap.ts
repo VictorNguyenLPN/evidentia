@@ -1,7 +1,12 @@
 import { MarketplaceCategory } from '@lobechat/builtin-tool-web-onboarding/agentMarketplace';
 import type { InterestAreaKey } from '@lobechat/const';
+import { LEGAL_INTEREST_AREA_KEYS } from '@lobechat/const';
 
+// Agents: retain legacy mappings for saved interests; do not remove them during cleanup.
 const INTEREST_CATEGORY_MAP: Partial<Record<InterestAreaKey, MarketplaceCategory>> = {
+  ...Object.fromEntries(
+    LEGAL_INTEREST_AREA_KEYS.map((key) => [key, MarketplaceCategory.FinanceLegal]),
+  ),
   'business': MarketplaceCategory.BusinessStrategy,
   'coding': MarketplaceCategory.Engineering,
   'creator': MarketplaceCategory.CreatorEconomy,

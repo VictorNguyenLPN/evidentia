@@ -15,6 +15,8 @@ vi.mock('react-i18next', () => ({
       (
         ({
           'back': 'Back',
+          'interests.area.civil-law': 'Dân sự',
+          'interests.area.accounting': 'Kế toán',
           'interests.area.coding': '编程与开发',
           'interests.area.other': '其他领域',
           'interests.area.writing': '内容创作',
@@ -55,16 +57,25 @@ afterEach(() => {
 });
 
 describe('InterestsStep', () => {
+  it('keeps saved legacy and custom interests when selecting a legal field', async () => {
+    mocks.interests = ['writing', 'Custom'];
+    render(<InterestsStep onBack={vi.fn()} onNext={vi.fn()} />);
+    const user = userEvent.setup();
+    await user.click(screen.getByText('Kế toán'));
+    await user.click(screen.getByRole('button', { name: 'Next' }));
+    expect(mocks.updateInterests).toHaveBeenCalledWith(['writing', 'Custom', 'accounting']);
+  });
+
   it('stores predefined interests as canonical keys', async () => {
     const user = userEvent.setup();
     const onNext = vi.fn();
 
     render(<InterestsStep onBack={vi.fn()} onNext={onNext} />);
 
-    await user.click(screen.getByText('内容创作'));
+    await user.click(screen.getByText('Dân sự'));
     await user.click(screen.getByRole('button', { name: 'Next' }));
 
-    expect(mocks.updateInterests).toHaveBeenCalledWith(['writing']);
+    expect(mocks.updateInterests).toHaveBeenCalledWith(['civil-law']);
     expect(onNext).toHaveBeenCalled();
   });
 });

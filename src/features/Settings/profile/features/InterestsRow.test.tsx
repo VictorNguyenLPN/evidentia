@@ -28,6 +28,9 @@ vi.mock('react-i18next', () => ({
       return (
         (
           {
+            'interests.area.criminal-law': 'Hình sự',
+            'interests.area.civil-law': 'Dân sự',
+            'interests.area.accounting': 'Kế toán',
             'interests.area.coding': '编程与开发',
             'interests.area.other': '其他领域',
             'interests.area.writing': '内容创作',
@@ -74,15 +77,39 @@ afterEach(() => {
 });
 
 describe('InterestsRow', () => {
+  it('offers legal fields instead of legacy defaults', () => {
+    render(<InterestsRow />);
+    expect(screen.getByText('Hình sự')).toBeVisible();
+    expect(screen.getByText('Dân sự')).toBeVisible();
+    expect(screen.getByText('Kế toán')).toBeVisible();
+    expect(screen.queryByText('编程与开发')).toBeNull();
+    expect(screen.queryByText('内容创作')).toBeNull();
+  });
+
+  it('displays saved legacy interests and preserves them when adding a legal interest', async () => {
+    mocks.interests = ['coding', 'writing', 'Custom'];
+    render(<InterestsRow />);
+    expect(screen.getByText('编程与开发')).toBeVisible();
+    expect(screen.getByText('内容创作')).toBeVisible();
+    expect(mocks.updateInterests).not.toHaveBeenCalled();
+    await userEvent.setup().click(screen.getByText('Hình sự'));
+    expect(mocks.updateInterests).toHaveBeenCalledWith([
+      'coding',
+      'writing',
+      'Custom',
+      'criminal-law',
+    ]);
+  });
+
   it('stores predefined interests as canonical keys', async () => {
     const user = userEvent.setup();
 
     render(<InterestsRow />);
 
-    await user.click(screen.getByText('编程与开发'));
+    await user.click(screen.getByText('Hình sự'));
 
     await waitFor(() => {
-      expect(mocks.updateInterests).toHaveBeenCalledWith(['coding']);
+      expect(mocks.updateInterests).toHaveBeenCalledWith(['criminal-law']);
     });
   });
 
@@ -106,7 +133,7 @@ describe('InterestsRow', () => {
 
     render(<InterestsRow />);
 
-    await user.click(screen.getByText('编程与开发'));
+    await user.click(screen.getByText('Hình sự'));
 
     await waitFor(() => {
       expect(mocks.saveToast).toHaveBeenCalledWith(failure, {
@@ -123,12 +150,12 @@ describe('InterestsRow', () => {
 
     render(<InterestsRow />);
 
-    await user.click(screen.getByText('编程与开发'));
+    await user.click(screen.getByText('Hình sự'));
 
     await waitFor(() => expect(mocks.saveToast).toHaveBeenCalled());
 
     await mocks.saveToast.mock.calls[0][1].retry();
 
-    expect(mocks.updateInterests).toHaveBeenNthCalledWith(2, ['coding']);
+    expect(mocks.updateInterests).toHaveBeenNthCalledWith(2, ['criminal-law']);
   });
 });
