@@ -1,8 +1,7 @@
 'use client';
 
-import { createModal, Flexbox, Icon, type ModalInstance } from '@lobehub/ui';
+import { createModal, Flexbox, type ModalInstance } from '@lobehub/ui';
 import { t } from 'i18next';
-import { BrainIcon } from 'lucide-react';
 
 import { CreateNewProviderContent } from './Content';
 
@@ -16,7 +15,6 @@ export const createCreateNewProviderModal = (): ModalInstance =>
     },
     title: (
       <Flexbox horizontal align={'center'} gap={8}>
-        <Icon icon={BrainIcon} />
         {t('createNewAiProvider.title', { ns: 'modelProvider' })}
       </Flexbox>
     ),

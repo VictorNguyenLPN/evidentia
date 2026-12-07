@@ -25,7 +25,6 @@ import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
 import { Actions } from './Actions';
-import { All } from './All';
 import { ProviderItem } from './Item';
 import { ConfigGroupModal as SortProviderModal } from './SortProviderModal';
 import { SortType, useProviderDropdownMenu } from './useDropdownMenu';
@@ -76,11 +75,8 @@ const ProviderSection = ({
   );
 };
 
-const ProviderList = (props: {
-  mobile?: boolean;
-  onProviderSelect: (providerKey: string) => void;
-}) => {
-  const { onProviderSelect, mobile } = props;
+const ProviderList = (props: { onProviderSelect: (providerKey: string) => void }) => {
+  const { onProviderSelect } = props;
   const { t } = useTranslation('modelProvider');
   const [open, setOpen] = useState(false);
 
@@ -148,7 +144,6 @@ const ProviderList = (props: {
 
   return (
     <Flexbox gap={4} paddingInline={4} style={{ paddingBottom: 32 }}>
-      {!mobile && <All onClick={onProviderSelect} />}
       {open && (
         <SortProviderModal
           defaultItems={enabledModelProviderList}

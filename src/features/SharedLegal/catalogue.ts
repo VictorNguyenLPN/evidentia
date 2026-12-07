@@ -66,7 +66,7 @@ export const resetCatalogueQuery = (params: URLSearchParams) => {
   return next;
 };
 
-const searchText = (value: string) =>
+export const searchText = (value: string) =>
   value
     .normalize('NFD')
     .replaceAll(/\p{M}/gu, '')

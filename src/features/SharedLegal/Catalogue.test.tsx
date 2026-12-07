@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { LegalDocumentState } from '@/store/legalDocument/initialState';
@@ -80,11 +80,15 @@ const docs = Array.from({ length: 42 }, (_, index): SharedLegalDocumentSummary =
 
 const Location = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   return (
-    <output data-testid={'location'}>
-      {location.pathname}
-      {location.search}
-    </output>
+    <>
+      <output data-testid={'location'}>
+        {location.pathname}
+        {location.search}
+      </output>
+      <button onClick={() => navigate(-1)}>Browser back</button>
+    </>
   );
 };
 const open = (search = '') =>
@@ -192,7 +196,7 @@ describe('legal catalogue controls', () => {
     expect(screen.getByText('Showing 21–40 of 42 documents')).toBeTruthy();
     expect(screen.getAllByRole('link')).toHaveLength(20);
     await user.click(screen.getByRole('link', { name: 'Law 21' }));
-    await user.click(screen.getByRole('button', { name: 'Back to all laws' }));
+    await user.click(screen.getByRole('button', { name: 'Browser back' }));
     expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByTestId('location').textContent).toContain('page=2');
     expect(screen.getByTestId('location').textContent).toContain('status=');
@@ -262,10 +266,14 @@ describe('legal catalogue controls', () => {
   it('shows 20 rows and preserves page/filter state through reading and back navigation', () => {
     open('?page=2&status=Còn+hiệu+lực');
     expect(screen.getByText('Showing 21–40 of 42 documents')).toBeTruthy();
+    expect(screen.getByRole('banner')).toBeVisible();
     expect(screen.queryByRole('link', { name: 'Law 01' })).toBeNull();
     fireEvent.click(screen.getByRole('link', { name: 'Law 21' }));
     expect(screen.getByRole('heading', { name: 'Law 21' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Back to all laws' }));
+    expect(screen.queryByRole('banner')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Back to all laws' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Browser back' }));
+    expect(screen.getByRole('banner')).toBeVisible();
     expect(screen.getByText('Showing 21–40 of 42 documents')).toBeTruthy();
     expect(screen.getByTestId('location').textContent).toContain('page=2');
     expect(screen.getByTestId('location').textContent).toContain('status=');

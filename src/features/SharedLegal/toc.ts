@@ -1,10 +1,17 @@
-import type { AnchorItem } from '@lobehub/ui';
-
 import type { LegalSection } from '@/types/legalDocument';
+
+import { searchText } from './catalogue';
+
+export interface LegalTocItem {
+  children: LegalTocItem[];
+  href: string;
+  key: string;
+  title: string;
+}
 
 export const legalSectionId = (path: number[]) => `legal-section-${path.join('-')}`;
 
-export const legalToc = (sections: LegalSection[], parent: number[] = []): AnchorItem[] =>
+export const legalToc = (sections: LegalSection[], parent: number[] = []): LegalTocItem[] =>
   sections.flatMap((section, index) => {
     const path = [...parent, index];
     const children = legalToc(section.children, path);
@@ -12,3 +19,15 @@ export const legalToc = (sections: LegalSection[], parent: number[] = []): Ancho
     const id = legalSectionId(path);
     return [{ children, href: `#${id}`, key: id, title: section.heading }];
   });
+
+export const filterLegalToc = (items: LegalTocItem[], search: string): LegalTocItem[] => {
+  const keyword = searchText(search);
+  if (!keyword) return items;
+  const filter = (list: LegalTocItem[]): LegalTocItem[] =>
+    list.flatMap((item) => {
+      if (searchText(item.title).includes(keyword)) return [item];
+      const children = filter(item.children);
+      return children.length ? [{ ...item, children }] : [];
+    });
+  return filter(items);
+};
