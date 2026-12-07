@@ -733,6 +733,7 @@ export default {
   'navigation.tools': 'Agent Tools',
   'navigation.skills': 'Agent Skills',
   'navigation.automations': 'Automations',
+  'navigation.backToHome': 'Back to home',
   'navigation.mail': 'Mail',
   'navigation.webhook': 'Webhook',
   'navigation.memory': 'Memory',

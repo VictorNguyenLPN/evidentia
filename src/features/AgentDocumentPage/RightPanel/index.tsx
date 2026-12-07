@@ -10,8 +10,8 @@ import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspa
 import { isDesktop } from '@/const/version';
 import { AgentDocumentsGroupComponent as AgentDocumentsGroup } from '@/features/Conversation/WorkingSidebar/ResourcesSection/AgentDocumentsGroup';
 import { appNavigate } from '@/features/Electron/navigation/appNavigate';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
-import { ToggleLeftPanelButton } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 import { useEffectiveWorkingDirectory } from '@/hooks/useEffectiveWorkingDirectory';
@@ -90,19 +90,14 @@ const AgentDocumentSidebarContent = memo(() => {
   };
 
   const header = (
-    <Flexbox
-      horizontal
-      align={'center'}
-      flex={'none'}
-      justify={'space-between'}
-      padding={'8px 6px'}
-    >
-      <a className={styles.backLink} href={agentPath} onClick={handleBack}>
-        <Icon icon={ChevronLeftIcon} size={14} />
-        {t('agentDocument.backToAgent', { name: agentTitle })}
-      </a>
-      <ToggleLeftPanelButton />
-    </Flexbox>
+    <SideBarHeaderLayout
+      left={
+        <a className={styles.backLink} href={agentPath} onClick={handleBack}>
+          <Icon icon={ChevronLeftIcon} size={14} />
+          {t('agentDocument.backToAgent', { name: agentTitle })}
+        </a>
+      }
+    />
   );
 
   const body = (

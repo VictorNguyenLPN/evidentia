@@ -121,6 +121,12 @@ html.desktop[data-window-fullscreen] body {
   opacity: 1;
 }
 
+/* The portaled color picker needs room for the format label and chevron. */
+.lobe-color-picker__panel .lobe-select {
+  min-inline-size: max-content;
+  white-space: nowrap;
+}
+
 /* CONVERSATION_PRINT_ROOT_CLASS from @/features/Conversation/ChatList/constants */
 @media screen {
   .conversation-print-root {

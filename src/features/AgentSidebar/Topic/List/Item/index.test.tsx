@@ -2,6 +2,7 @@
  * @vitest-environment happy-dom
  */
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { Pin } from 'lucide-react';
 import type { KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -263,6 +264,18 @@ describe('TopicItem active state', () => {
     currentUserIdMock.value = 'user-1';
     hasDraftMock.value = false;
     vi.useRealTimers();
+  });
+
+  it('shows a pin for a pinned project chat only', () => {
+    const pin = () => document.querySelector(`[data-icon="${Pin.displayName}"]`);
+    const { rerender } = render(<TopicItem fav id="tpc_test" title="Topic" />);
+    expect(pin()).toBeNull();
+    rerender(
+      <TopicListScopeContext value={{ projectId: 'project-1' }}>
+        <TopicItem fav id="tpc_test" title="Topic" />
+      </TopicListScopeContext>,
+    );
+    expect(pin()).toBeInTheDocument();
   });
 
   describe('creator avatar', () => {

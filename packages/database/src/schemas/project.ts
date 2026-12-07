@@ -59,6 +59,7 @@ export const projects = pgTable(
     }),
 
     status: text('status').$type<ProjectStatus>().notNull().default('backlog'),
+    pinnedAt: timestamptz('pinned_at'),
     /**
      * Position in the workspace's (or personal scope's) shared manual project
      * order, ascending. Null until the list is first reordered, so new

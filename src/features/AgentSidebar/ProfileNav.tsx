@@ -32,8 +32,8 @@ import {
 } from '@/features/AgentProfileTabs/tabOptions';
 import { useAgentProfileTabOptions } from '@/features/AgentProfileTabs/useAgentProfileTabOptions';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
-import { ToggleLeftPanelButton } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 
@@ -102,6 +102,7 @@ const ProfileNav = ({ active }: ProfileNavProps) => {
       }
       header={
         <>
+          <SideBarHeaderLayout />
           <Flexbox horizontal align={'center'} paddingBlock={8} paddingInline={4}>
             <NavItem
               as={'button'}
@@ -111,7 +112,6 @@ const ProfileNav = ({ active }: ProfileNavProps) => {
               title={t('tab.backToChat')}
               onClick={() => navigate(urlJoin('/agent', agentId))}
             />
-            <ToggleLeftPanelButton />
           </Flexbox>
           <Flexbox paddingBlock={'0 8px'} paddingInline={6}>
             <Agent />

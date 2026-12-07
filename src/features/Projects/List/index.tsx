@@ -29,7 +29,6 @@ import {
   MoreHorizontalIcon,
   PlusIcon,
   SearchXIcon,
-  StarIcon,
 } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -39,7 +38,6 @@ import { AgentAvatar } from '@/components/AgentAvatar';
 import { AsyncError } from '@/components/AsyncError';
 import { PROJECT_STATUS_VISUALS, resolveProjectStatus } from '@/components/ExecutionStatus';
 import { AssigneeAvatar } from '@/features/AgentTasks/features/AssigneeAvatar';
-import { useFavoriteToggle } from '@/features/Favorites';
 import { NavHeader } from '@/features/NavHeader';
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { openCreateProjectFromGithubModal } from '@/features/Projects/CreateFromGithub';
@@ -58,7 +56,6 @@ import type { ProjectListItem } from '@/store/project/store';
 import { useUserStore } from '@/store/user';
 import { labPreferSelectors } from '@/store/user/selectors';
 
-import { projectFavoriteTarget } from '../projectFavorite';
 import { resolveProjectListState } from '../projectListState';
 import { resolveOverviewStatus } from './FolderCard/folderSheet';
 import { FolderGrid, FolderGridSkeleton } from './FolderGrid';
@@ -95,9 +92,6 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
     min-width: 0;
 
     color: inherit;
-  `,
-  favorited: css`
-    opacity: 1;
   `,
   owner: css`
     display: flex;
@@ -177,43 +171,6 @@ const ProjectCoordinatorAvatar = memo<{ project: ProjectListItem }>(({ project }
 
 ProjectCoordinatorAvatar.displayName = 'ProjectCoordinatorAvatar';
 
-/**
- * Row star. Unlike `FavoriteButton` it does not take the favorite hotkey: the
- * hotkey toggles the open page, not one row in a list.
- */
-const ProjectFavoriteStar = memo<{ project: ProjectListItem }>(({ project }) => {
-  const { t } = useTranslation('common');
-  const { isFavorite, isReady, toggle } = useFavoriteToggle(projectFavoriteTarget(project));
-  const label = t(isFavorite ? 'favorite.remove' : 'favorite.add');
-
-  return (
-    // A favorited star stays visible so the row shows it is pinned. It sits
-    // inside the row link, so its click must not open the project.
-    <span
-      data-row-action
-      className={cx(styles.actions, 'project-row-actions', isFavorite && styles.favorited)}
-      onClick={(event) => {
-        event.preventDefault();
-        event.stopPropagation();
-      }}
-    >
-      <ActionIcon
-        aria-label={label}
-        aria-pressed={isFavorite}
-        color={isFavorite ? cssVar.colorWarning : undefined}
-        disabled={!isReady}
-        fill={isFavorite ? cssVar.colorWarning : 'none'}
-        icon={StarIcon}
-        size={'small'}
-        title={label}
-        onClick={() => void toggle()}
-      />
-    </span>
-  );
-});
-
-ProjectFavoriteStar.displayName = 'ProjectFavoriteStar';
-
 const ProjectRow = memo<{ project: ProjectListItem }>(({ project }) => {
   const { t } = useTranslation(['project', 'common']);
   const { deleting, menuItems } = useProjectMenuItems(project);
@@ -233,7 +190,6 @@ const ProjectRow = memo<{ project: ProjectListItem }>(({ project }) => {
           <Text className={styles.identifier} fontSize={12}>
             {project.identifier}
           </Text>
-          <ProjectFavoriteStar project={project} />
         </Flexbox>
         <Flexbox horizontal align={'center'} flex={'none'} gap={4}>
           <ProjectOwnerAvatar userId={project.userId} />
@@ -247,20 +203,24 @@ const ProjectRow = memo<{ project: ProjectListItem }>(({ project }) => {
           {dayjs(project.updatedAt).fromNow()}
         </Text>
       </WorkspaceLink>
-      <span data-row-action className={cx(styles.actions, 'project-row-actions')}>
-        <DropdownMenu items={menuItems} placement={'bottomRight'}>
-          <ActionIcon
-            icon={MoreHorizontalIcon}
-            loading={deleting}
-            size={'small'}
-            title={t('list.moreActions')}
-          />
-        </DropdownMenu>
-      </span>
+      {menuItems.length > 0 && (
+        <span data-row-action className={cx(styles.actions, 'project-row-actions')}>
+          <DropdownMenu items={menuItems} placement={'bottomRight'}>
+            <ActionIcon
+              icon={MoreHorizontalIcon}
+              loading={deleting}
+              size={'small'}
+              title={t('list.moreActions')}
+            />
+          </DropdownMenu>
+        </span>
+      )}
     </Flexbox>
   );
 
-  return <ContextMenuTrigger items={menuItems}>{row}</ContextMenuTrigger>;
+  return (
+    <ContextMenuTrigger items={menuItems.length ? menuItems : undefined}>{row}</ContextMenuTrigger>
+  );
 });
 
 ProjectRow.displayName = 'ProjectRow';

@@ -1,12 +1,12 @@
-import { ActionIcon, type DropdownItem, DropdownMenu, Icon } from '@lobehub/ui';
-import { MoreHorizontalIcon, SettingsIcon, SquarePen } from 'lucide-react';
+import { ActionIcon, type DropdownItem, DropdownMenu, Icon, toast } from '@lobehub/ui';
+import { MoreHorizontalIcon, Pin, PinOff, SettingsIcon, SquarePen } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useOverlayDropdownPortalProps } from '@/features/NavPanel/OverlayContainer';
 import { useProjectMenuItems } from '@/features/Projects/List/useProjectMenuItems';
 import { usePermission } from '@/hooks/usePermission';
-import type { ProjectListItem } from '@/store/project';
+import { type ProjectListItem, useProjectStore } from '@/store/project';
 
 import { openProjectSettingsModal } from './ProjectSettingsModal';
 
@@ -22,8 +22,21 @@ export const ProjectMenu = ({
   const { t } = useTranslation(['project', 'topic']);
   const { allowed } = usePermission('create_content');
   const [open, setOpen] = useState(false);
+  const [pinning, setPinning] = useState(false);
   const portalProps = useOverlayDropdownPortalProps();
   const { deleting, menuItems } = useProjectMenuItems(project, onDeleted);
+  const updateProject = useProjectStore((s) => s.updateProject);
+  const pinned = !!project.pinnedAt;
+  const togglePin = async () => {
+    setPinning(true);
+    try {
+      await updateProject(project.id, { pinned: !pinned });
+    } catch {
+      toast.error(t('settings.saveFailed'));
+    } finally {
+      setPinning(false);
+    }
+  };
   const items = [
     {
       disabled: !allowed,
@@ -33,12 +46,19 @@ export const ProjectMenu = ({
       onClick: onStartTopic,
     },
     {
+      disabled: !allowed || pinning,
+      icon: <Icon icon={pinned ? PinOff : Pin} />,
+      key: 'pinProject',
+      label: t(pinned ? 'actions.unpin' : 'actions.pin', { ns: 'topic' }),
+      onClick: togglePin,
+    },
+    {
       icon: <Icon icon={SettingsIcon} />,
       key: 'settings',
       label: t('settings.title'),
       onClick: () => openProjectSettingsModal(project.id),
     },
-    ...menuItems,
+    ...(menuItems.length ? [{ type: 'divider' as const }, ...menuItems] : []),
   ] satisfies DropdownItem[];
 
   return (

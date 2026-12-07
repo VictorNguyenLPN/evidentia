@@ -23,8 +23,8 @@ import { buildAgentProfileTabPath } from '@/features/AgentProfileTabs/tabOptions
 import { Agent } from '@/features/AgentSidebar/Header/Agent';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
+import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
-import { ToggleLeftPanelButton } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
@@ -164,6 +164,7 @@ const ShareVisitorSidebarNav = () => {
       }
       header={
         <>
+          <SideBarHeaderLayout />
           <Flexbox horizontal align={'center'} paddingBlock={8} paddingInline={4}>
             <NavItem
               as={'button'}
@@ -173,7 +174,6 @@ const ShareVisitorSidebarNav = () => {
               title={t('shareVisitorTopics.backToShare')}
               onClick={() => navigate(buildAgentProfileTabPath(agentId, 'share'))}
             />
-            <ToggleLeftPanelButton />
           </Flexbox>
           <Flexbox paddingBlock={'0 8px'} paddingInline={6}>
             <Agent />

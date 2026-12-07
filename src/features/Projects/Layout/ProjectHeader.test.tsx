@@ -30,9 +30,6 @@ vi.mock('@/features/NavPanel/SideBarHeaderLayout', () => ({
     </div>
   ),
 }));
-vi.mock('@/features/Favorites', () => ({
-  FavoriteButton: () => null,
-}));
 vi.mock('@/features/NavPanel/SidebarHeaderSelect', () => ({
   SidebarHeaderSelectPopover: ({
     children,

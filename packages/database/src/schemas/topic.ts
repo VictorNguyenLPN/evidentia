@@ -33,6 +33,7 @@ export const topics = pgTable(
       .primaryKey(),
     title: text('title'),
     favorite: boolean('favorite').default(false),
+    pinnedAt: timestamptz('pinned_at'),
     sessionId: text('session_id').references(() => sessions.id, { onDelete: 'cascade' }),
     content: text('content'),
     editorData: jsonb('editor_data'),

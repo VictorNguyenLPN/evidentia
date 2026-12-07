@@ -1,5 +1,6 @@
+import type { FavoriteItem } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ComponentType, ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -7,16 +8,20 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MAIN_SIDEBAR_EXCLUDE_TRIGGERS } from '@/const/topic';
 import type { NavItemProps } from '@/features/NavPanel/components/NavItem';
 
+import { ChatSections } from './ChatSections';
+import { LegalConversations } from './Conversations';
 import { LegalProjects } from './Projects';
 
-const { create, settings, navigate, rename, confirmDelete, deleteProject } = vi.hoisted(() => ({
-  create: vi.fn(),
-  settings: vi.fn(),
-  navigate: vi.fn(),
-  rename: vi.fn(),
-  confirmDelete: vi.fn(),
-  deleteProject: vi.fn().mockResolvedValue(undefined),
-}));
+const { create, settings, navigate, rename, confirmDelete, deleteProject, updateProject } =
+  vi.hoisted(() => ({
+    create: vi.fn(),
+    settings: vi.fn(),
+    navigate: vi.fn(),
+    rename: vi.fn(),
+    confirmDelete: vi.fn(),
+    deleteProject: vi.fn().mockResolvedValue(undefined),
+    updateProject: vi.fn().mockResolvedValue(undefined),
+  }));
 const projectAvatar = vi.hoisted(() => ({ value: undefined as string | undefined }));
 const chats = vi.hoisted(() => ({
   hasData: true,
@@ -25,15 +30,22 @@ const chats = vi.hoisted(() => ({
     id: string;
     title: string;
     favorite: boolean;
+    pinnedAt?: Date;
     agentId: string;
     trigger?: string;
   }[],
 }));
 const projectList = vi.hoisted(() => ({
-  rows: undefined as { id: string; name: string }[] | undefined,
+  rows: undefined as { id: string; name: string; pinnedAt?: Date }[] | undefined,
   error: undefined as unknown,
 }));
+const favorites = vi.hoisted(() => ({ rows: [] as FavoriteItem[], remove: vi.fn() }));
+const standaloneChats = [
+  { createdAt: 0, favorite: true, id: 'standalone-pin', title: 'Standalone pinned', updatedAt: 0 },
+  { createdAt: 0, favorite: false, id: 'standalone-chat', title: 'Standalone chat', updatedAt: 0 },
+];
 beforeEach(() => {
+  favorites.rows = [];
   projectAvatar.value = undefined;
   projectList.rows = [
     { id: 'a', name: 'Project A' },
@@ -54,19 +66,40 @@ vi.mock('@/store/serverConfig', () => ({
 vi.mock('@/components/AsyncError', () => ({
   AsyncError: () => <div role="alert">Request failed</div>,
 }));
-vi.mock('@/features/Favorites', () => ({ useFavoriteMenuItem: () => undefined }));
+vi.mock('@/features/Favorites', async () => ({
+  ...(await import('@/features/Favorites/FavoriteIcon')),
+  useFetchFavorites: () => ({ revalidate: vi.fn() }),
+  useFavoriteMenuItem: () => ({ key: 'toggleFavorite', label: 'favorite.add' }),
+}));
+vi.mock('@/store/home', () => ({
+  useHomeStore: (selector: (state: unknown) => unknown) =>
+    selector({ favoriteListMap: { list: favorites.rows }, removeFavorite: favorites.remove }),
+}));
+vi.mock('@/store/home/selectors', () => ({
+  favoriteSelectors: { favoriteList: () => favorites.rows },
+}));
+vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
+  useActiveWorkspaceSlug: () => null,
+}));
+vi.mock('@/features/AgentSidebar/Topic/List', () => ({
+  TopicList: () => <ChatSections topics={standaloneChats} />,
+}));
 vi.mock('@/features/Projects/RenameProjectModal', () => ({ openRenameProjectModal: rename }));
 vi.mock('@/features/Projects/DeleteProjectModal', () => ({
   createDeleteProjectModal: confirmDelete,
 }));
 vi.mock('./ProjectSettingsModal', () => ({ openProjectSettingsModal: settings }));
 vi.mock('./CreateProjectModal', () => ({ openCreateLegalProjectModal: create }));
-vi.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string) =>
-      key === 'legal.sidebarTitle' ? 'Project' : key === 'create.title' ? 'New project' : key,
-  }),
-}));
+vi.mock('react-i18next', () => {
+  const labels: Record<string, string> = {
+    'create.title': 'New project',
+    'favorite.section': 'Favorites',
+    'legal.sidebarTitle': 'Project',
+    'pinned': 'Pinned',
+    'sidebar.chats': 'Chat',
+  };
+  return { useTranslation: () => ({ t: (key: string) => labels[key] ?? key }) };
+});
 vi.mock('@/hooks/usePermission', () => ({ usePermission: () => ({ allowed: true }) }));
 vi.mock('@/features/NavPanel/components/SectionTitle', () => ({
   SectionTitle: ({ children }: { children: ReactNode }) => <span>{children}</span>,
@@ -81,6 +114,7 @@ vi.mock('@/store/project', () => ({
   useProjectStore: (selector: (state: unknown) => unknown) =>
     selector({
       deleteProject,
+      updateProject,
       useFetchProjectList: () => ({ error: projectList.error, revalidate: vi.fn() }),
     }),
 }));
@@ -112,6 +146,68 @@ vi.mock('@/features/NavPanel/components/NavItem', async (importOriginal) => {
 });
 
 describe('legal project section', () => {
+  it('adds a chat-only Favorites section above Project without moving any conversation', () => {
+    const sidebar = () => (
+      <MemoryRouter initialEntries={['/?project=a&topic=regular']}>
+        <LegalConversations />
+      </MemoryRouter>
+    );
+    const view = render(sidebar());
+    expect(screen.queryByRole('region', { name: 'Favorites' })).not.toBeInTheDocument();
+
+    favorites.rows = [
+      ...standaloneChats.map(({ id, title }) => ({
+        icon: null,
+        id,
+        path: '/agent/legacy/' + id,
+        targetId: id,
+        title,
+        type: 'topic' as const,
+      })),
+      {
+        icon: null,
+        id: 'regular',
+        path: '/agent/legacy/regular',
+        targetId: 'regular',
+        title: 'Regular chat',
+        type: 'topic',
+      },
+      {
+        icon: null,
+        id: 'project',
+        path: '/project/a',
+        targetId: 'a',
+        title: 'Legacy project favorite',
+        type: 'project',
+      },
+    ];
+    view.rerender(sidebar());
+    const section = screen.getByRole('region', { name: 'Favorites' });
+    expect(
+      screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
+    ).toEqual(['Favorites', 'Project', 'Pinned', 'Chat']);
+    expect(
+      within(section)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/?topic=standalone-pin', '/?topic=standalone-chat', '/?topic=regular']);
+    expect(within(section).queryByText('Legacy project favorite')).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole('region', { name: 'Project' })).getByText('Regular chat'),
+    ).toBeVisible();
+    expect(
+      within(screen.getByRole('region', { name: 'Pinned' })).getByText('Standalone pinned'),
+    ).toBeVisible();
+    expect(
+      within(screen.getByRole('region', { name: 'Chat' })).getByText('Standalone chat'),
+    ).toBeVisible();
+
+    favorites.rows = favorites.rows.filter((item) => item.type !== 'topic');
+    view.rerender(sidebar());
+    expect(screen.queryByRole('region', { name: 'Favorites' })).not.toBeInTheDocument();
+    expect(screen.getByText('Standalone chat')).toBeVisible();
+  });
+
   it('offers project creation in the empty section and keeps it available after collapse', async () => {
     projectList.rows = [];
     render(
@@ -253,16 +349,53 @@ describe('legal project section', () => {
   });
 
   it('keeps pinned chats first inside their project without a separate pinned heading', () => {
+    chats.topics.push({
+      agentId: 'legal-agent',
+      favorite: true,
+      id: 'latest-pin',
+      pinnedAt: new Date(1),
+      title: 'Latest pin',
+    });
     render(
       <MemoryRouter initialEntries={['/?project=a']}>
         <LegalProjects />
       </MemoryRouter>,
     );
     expect(screen.getAllByTestId('project-chat').map((row) => row.textContent)).toEqual([
+      'Latest pin',
       'Pinned chat',
       'Regular chat',
     ]);
     expect(screen.queryByRole('heading', { name: /pinned/i })).toBeNull();
+  });
+
+  it('puts the most recently pinned project first and offers to unpin it', async () => {
+    projectList.rows = [
+      { id: 'unplaced', name: 'Unpinned project' },
+      { id: 'a', name: 'Project A', pinnedAt: new Date(1) },
+      { id: 'b', name: 'Project B', pinnedAt: new Date(2) },
+    ];
+    render(
+      <MemoryRouter>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    const rows = screen.getAllByTestId('project-row');
+    expect(rows.map((row) => row.textContent)).toEqual([
+      'Project B',
+      'Project A',
+      'Unpinned project',
+    ]);
+    expect(rows[0].querySelector('svg.lucide-pin')).toHaveAttribute(
+      'stroke',
+      cssVar.colorTextDescription,
+    );
+    expect(rows[2].querySelector('svg.lucide-pin')).toBeNull();
+
+    fireEvent.pointerEnter(rows[0]);
+    fireEvent.click(within(rows[0]).getByRole('button', { name: 'list.moreActions' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'actions.unpin' }));
+    expect(updateProject).toHaveBeenCalledWith('b', { pinned: false });
   });
 
   it('provides a heading and create action with no project pin', () => {
@@ -327,6 +460,7 @@ describe('legal project section', () => {
     expect(settings).not.toHaveBeenCalled();
     expect(screen.getByRole('menuitem', { name: 'rename.action' })).toBeTruthy();
     expect(screen.getByRole('menuitem', { name: 'list.deleteAction' })).toBeTruthy();
+    expect(screen.queryByRole('menuitem', { name: /favorite/i })).not.toBeInTheDocument();
     fireEvent.click(settingsItem);
     expect(settings).toHaveBeenCalledWith('a');
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull());

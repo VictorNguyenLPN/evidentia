@@ -6,7 +6,7 @@ import { initialState } from '@/store/chat/initialState';
 import { topicMapKey } from '@/store/chat/utils/topicMapKey';
 import { merge } from '@/utils/merge';
 
-import { topicSelectors } from './selectors';
+import { selectSidebarTopics, topicSelectors } from './selectors';
 
 const topicState = <T>(key: string, topics: T[], total: number) => ({
   topicDataMap: {
@@ -47,6 +47,26 @@ const createTopicDataMap = (agentId: string, groupId?: string) => ({
 const topicDataMap = createTopicDataMap('test');
 
 describe('topicSelectors', () => {
+  it('prioritizes pin time before activity and keeps unpinned topics in activity order', () => {
+    const rows = [
+      { id: 'older-pin', favorite: true, pinnedAt: new Date(1), createdAt: 0, updatedAt: 30 },
+      { id: 'legacy-pin', favorite: true, createdAt: 0, updatedAt: 40 },
+      { id: 'newer-pin', favorite: true, pinnedAt: new Date(2), createdAt: 0, updatedAt: 10 },
+      { id: 'chat', createdAt: 0, updatedAt: 50 },
+    ].map((row) => ({ ...row, title: row.id }));
+
+    expect(selectSidebarTopics(rows, 2).map((topic) => topic.id)).toEqual([
+      'newer-pin',
+      'older-pin',
+    ]);
+    expect(selectSidebarTopics(rows, 4).map((topic) => topic.id)).toEqual([
+      'newer-pin',
+      'older-pin',
+      'legacy-pin',
+      'chat',
+    ]);
+  });
+
   describe('currentTopics', () => {
     it('should return undefined if there are no topics with activeAgentId', () => {
       const topics = topicSelectors.currentTopics(initialStore);

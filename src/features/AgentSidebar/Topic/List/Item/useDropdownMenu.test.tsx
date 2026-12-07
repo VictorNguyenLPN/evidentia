@@ -538,7 +538,7 @@ describe('useTopicItemDropdownMenu', () => {
     expect(favoriteMock).toHaveBeenCalledWith('topic-1', !fav);
   });
 
-  it('offers Favorites beside Pin, linking the row topic under its agent', () => {
+  it('offers Favorites beside Pin, linking to the chat in the home sidebar', () => {
     const { result } = renderHook(() =>
       useTopicItemDropdownMenu({ fav: true, id: 'topic-1', title: 'Topic 1' }),
     );
@@ -552,7 +552,7 @@ describe('useTopicItemDropdownMenu', () => {
     ]);
     expect(favoriteMenuItemMock).toHaveBeenLastCalledWith(
       {
-        path: '/agent/agent-1/topic-1',
+        path: '/?topic=topic-1',
         snapshotReady: true,
         targetId: 'topic-1',
         title: 'Topic 1',

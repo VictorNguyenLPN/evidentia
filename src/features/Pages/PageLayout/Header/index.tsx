@@ -17,15 +17,7 @@ const Header = memo(() => {
 
   return (
     <>
-      <SideBarHeaderLayout
-        right={<AddButton />}
-        breadcrumb={[
-          {
-            href: '/page',
-            title: t('tab.pages'),
-          },
-        ]}
-      />
+      <SideBarHeaderLayout right={<AddButton />} />
       <Flexbox paddingInline={4}>
         <NavItem
           icon={SearchIcon}

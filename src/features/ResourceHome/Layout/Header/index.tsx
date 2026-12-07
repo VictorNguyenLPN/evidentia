@@ -2,18 +2,24 @@
 
 import { memo } from 'react';
 
-import { Nav } from '@/features/HomeSidebar/Header/components/Nav';
-import { User } from '@/features/HomeSidebar/Header/components/User';
+import { BackToHomeNavItem } from '@/features/NavPanel/components/BackToHomeNavItem';
+import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { ResourceModeToggle } from '@/features/ResourceManager/components/ResourceModeToggle';
 
 import { CategoryMenu } from './CategoryMenu';
 
 const Header = memo(() => {
+  const { panelPaddingInline } = useNavItemMetrics();
+
   return (
     <>
-      <SideBarHeaderLayout left={<User />} right={<ResourceModeToggle />} showBack={false} />
-      <Nav />
+      <SideBarHeaderLayout
+        left={<BackToHomeNavItem hoverTextOnly paddingInline={0} />}
+        paddingInline={panelPaddingInline}
+        right={<ResourceModeToggle />}
+        showAccount={false}
+      />
       <CategoryMenu />
     </>
   );

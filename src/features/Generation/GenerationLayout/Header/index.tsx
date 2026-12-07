@@ -14,13 +14,13 @@ import type { GenerationLayoutCommonProps } from '../types';
 const Header = memo<GenerationLayoutCommonProps>((props) => {
   const { t } = useTranslation('common');
   const { t: tGeneration } = useTranslation(props.namespace);
-  const { breadcrumb, useStore } = props;
+  const { useStore } = props;
   const toggleCommandMenu = useGlobalStore((s) => s.toggleCommandMenu);
   const openNewGenerationTopic = useStore((s: any) => s.openNewGenerationTopic);
 
   return (
     <>
-      <SideBarHeaderLayout breadcrumb={breadcrumb} />
+      <SideBarHeaderLayout />
       <Flexbox paddingInline={4}>
         <NavItem
           icon={MessageSquarePlusIcon}

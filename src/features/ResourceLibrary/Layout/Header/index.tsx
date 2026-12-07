@@ -2,7 +2,6 @@
 
 import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { SortDropdown } from '@/features/ResourceManager/components/Explorer/ToolBar/SortDropdown';
@@ -15,19 +14,12 @@ import { useActiveLibraryId } from './useActiveLibraryId';
 
 const Header = memo(() => {
   const id = useActiveLibraryId();
-  const { t } = useTranslation('common');
   return (
     <>
       <SideBarHeaderLayout
         backTo="/resource"
         left={<LibraryHead id={id} />}
         right={<LibraryFavoriteButton id={id} />}
-        breadcrumb={[
-          {
-            href: `/resource/library/${id}`,
-            title: t('tab.resource'),
-          },
-        ]}
       />
       {/*
         Search + create stay reachable from the sidebar no matter what the

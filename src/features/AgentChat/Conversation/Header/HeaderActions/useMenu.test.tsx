@@ -270,7 +270,7 @@ describe('Conversation header action menu', () => {
     expect(keys.slice(0, 2)).toEqual(['favorite', 'toggleFavorite']);
     expect(favoriteMenuItemMock).toHaveBeenLastCalledWith(
       {
-        path: '/agent/agent-1/topic-1',
+        path: '/?topic=topic-1',
         snapshotReady: true,
         targetId: 'topic-1',
         title: 'Topic 1',

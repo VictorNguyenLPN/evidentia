@@ -20,7 +20,7 @@ import {
 } from '@lobehub/ui';
 import dayjs from 'dayjs';
 import isEqual from 'fast-deep-equal';
-import { MessageSquareDashed, TargetIcon } from 'lucide-react';
+import { MessageSquareDashed, Pin, TargetIcon } from 'lucide-react';
 import type { CSSProperties, DragEvent, KeyboardEvent, MouseEvent, RefObject } from 'react';
 import {
   createElement,
@@ -656,6 +656,9 @@ const TopicItemRow = memo<TopicItemRowProps>(
           )}
           extra={
             <>
+              {scope && fav && (
+                <Icon aria-hidden color={cssVar.colorTextDescription} icon={Pin} size={12} />
+              )}
               {scopedTopic && !suppressAgentAvatar && ownIconNode}
               <TopicMigrationIndicator agentId={activeAgentId} topicId={id} />
               {/* Gated on the SAME boolean that draws the running ring: both say

@@ -1,7 +1,7 @@
 import { LOBE_CHAT_CLOUD, UTM_SOURCE } from '@lobechat/business-const';
 import { isDesktop } from '@lobechat/const';
 import { Flexbox, Hotkey, Icon, Tag } from '@lobehub/ui';
-import { BrainCircuit, Cloudy, HardDriveDownload, LogOut, Settings2 } from 'lucide-react';
+import { BrainCircuit, Cloudy, HardDriveDownload, House, LogOut, Settings2 } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -58,7 +58,13 @@ export const useMenu = () => {
   // Navigation items navigate from the row's `onClick` instead of wrapping the
   // label in a link: a link only covers the label text, so clicks on the icon
   // or the row padding closed the panel without navigating.
-  const settings: MenuProps['items'] = [
+  const navigationItems: MenuProps['items'] = [
+    {
+      icon: <Icon icon={House} />,
+      key: 'home',
+      label: t('tab.home'),
+      onClick: () => navigate('/'),
+    },
     {
       extra: isDesktop ? (
         <div>
@@ -105,7 +111,7 @@ export const useMenu = () => {
       type: 'divider' as const,
     },
 
-    ...(isLogin ? settings : []),
+    ...(isLogin ? navigationItems : []),
     ...businessMenuItems,
     ...(userPanel.showDataImporter && isLogin
       ? [

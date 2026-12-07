@@ -20,7 +20,12 @@ import { useTopicListScope } from '../../TopicListScope';
  * refreshes the project lists through the store on demand rather than through
  * `useScopedTopics`, which adds an SWR subscription and a mapped topic array.
  */
-export const useRenameTopic = (id: string | undefined, title: string, agentId?: string) => {
+export const useRenameTopic = (
+  id: string | undefined,
+  title: string,
+  agentId?: string,
+  topicProjectId?: string,
+) => {
   const { t } = useTranslation(['topic', 'common']);
   const { allowed: canRename } = usePermission('edit_own_content');
   const scope = useTopicListScope();
@@ -28,10 +33,10 @@ export const useRenameTopic = (id: string | undefined, title: string, agentId?: 
     s.updateTopicTitle,
     s.autoRenameTopicTitle,
   ]);
-  const projectId = scope?.projectId;
+  const projectId = topicProjectId ?? scope?.projectId;
 
   const saveTitle = useCallback(
-    async (newTitle: string) => {
+    async (newTitle: string, keepDialogOpenOnError = false) => {
       if (!id) return;
       try {
         await updateTopicTitle(id, newTitle);
@@ -43,6 +48,7 @@ export const useRenameTopic = (id: string | undefined, title: string, agentId?: 
             ? t('manageOnlyCreator', { ns: 'common' })
             : t('operationFailed', { ns: 'common' }),
         );
+        if (keepDialogOpenOnError) throw error;
       }
     },
     [id, projectId, t, updateTopicTitle],
@@ -61,7 +67,7 @@ export const useRenameTopic = (id: string | undefined, title: string, agentId?: 
     openRenameModal({
       defaultValue: title,
       description: t('renameModal.description', { ns: 'topic' }),
-      onSave: saveTitle,
+      onSave: (newTitle) => saveTitle(newTitle, true),
       title: t('renameModal.title', { ns: 'topic' }),
     });
   }, [canRename, id, saveTitle, t, title]);

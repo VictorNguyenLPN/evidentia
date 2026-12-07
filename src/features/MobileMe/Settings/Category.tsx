@@ -6,6 +6,7 @@ import { Fragment, memo } from 'react';
 
 import { Cell } from '@/components/Cell';
 import { Divider } from '@/components/Cell/Divider';
+import { BackToHomeNavItem } from '@/features/NavPanel/components/BackToHomeNavItem';
 
 import { useCategory } from './useCategory';
 
@@ -25,6 +26,7 @@ const Category = memo(() => {
 
   return (
     <>
+      <BackToHomeNavItem />
       {groups.map((group, groupIndex) => (
         <Fragment key={group.key}>
           {groupIndex > 0 && <Divider />}

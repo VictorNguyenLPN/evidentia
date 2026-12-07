@@ -65,7 +65,7 @@ const Body = () => {
           align={'center'}
           gap={12}
           justify={'space-between'}
-          style={{ minHeight: 36, paddingInline: 24 }}
+          style={{ minHeight: 36, paddingInline: 0 }}
         >
           <SkeletonBar height={32} radius={8} width={56} />
           <SkeletonBar height={32} radius={8} width={112} />

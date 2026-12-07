@@ -1,5 +1,6 @@
 'use client';
 
+import { Flexbox } from '@lobehub/ui';
 import { memo, type ReactNode } from 'react';
 
 import { messageStateSelectors, useConversationStore } from '../store';
@@ -19,7 +20,9 @@ const MessageForwardFooter = memo<MessageForwardFooterProps>(({ children }) => {
 
   return (
     <>
-      <div style={isSelectionMode ? { display: 'none' } : { display: 'contents' }}>{children}</div>
+      <Flexbox paddingBlock={'0 16px'} style={isSelectionMode ? { display: 'none' } : undefined}>
+        {children}
+      </Flexbox>
       {isSelectionMode && <SelectionFooterBar />}
     </>
   );
