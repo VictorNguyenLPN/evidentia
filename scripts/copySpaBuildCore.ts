@@ -19,6 +19,7 @@ export const spaPublicDirNames = [
 ];
 
 export const copySpaBuild = (root = path.resolve(import.meta.dirname, '..')) => {
+  const publicRoot = path.resolve(root, 'public');
   for (const { distDir, publicDir } of targets) {
     const distRoot = path.resolve(root, `dist/${distDir}`);
     const spaDir = path.resolve(root, publicDir);
@@ -43,16 +44,14 @@ export const copySpaBuild = (root = path.resolve(import.meta.dirname, '..')) => 
       console.log(`Copied dist/${distDir}/${dir} -> public/${dir}`);
     }
 
-    if (!existsSync(distRoot)) continue;
-
-    for (const file of readdirSync(distRoot)) {
-      const sourceFile = path.resolve(distRoot, file);
+    for (const file of readdirSync(publicRoot)) {
+      const sourceFile = path.resolve(publicRoot, file);
 
       if (!statSync(sourceFile).isFile()) continue;
       if (!copyRootFilePatterns.some((pattern) => pattern.test(file))) continue;
 
       cpSync(sourceFile, path.resolve(spaDir, file));
-      console.log(`Copied dist/${distDir}/${file} -> ${publicDir}/${file}`);
+      console.log(`Copied public/${file} -> ${publicDir}/${file}`);
     }
   }
 };

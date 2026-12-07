@@ -175,6 +175,17 @@ describe('legal project section', () => {
     expect(screen.queryByTestId('project-chat')).toBeNull();
   });
 
+  it('collapses an open project without leaving its active conversation', () => {
+    render(
+      <MemoryRouter initialEntries={['/?project=a&topic=regular']}>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByText('Project A'));
+    expect(screen.getAllByTestId('project-row')[0]).toHaveAttribute('aria-expanded', 'false');
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
   it('starts a chat in the empty project from its create action', () => {
     chats.topics = [];
     render(

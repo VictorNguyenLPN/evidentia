@@ -106,8 +106,7 @@ interface InboxSection {
  *   needs nothing from you.
  * - **News** — `insight` + `result` briefs (reports of finished work); read them
  *   or don't.
- * In a workspace this page stays the viewer's own: everyone's runs live on the
- * team tab of Home (`HomeTeamBoard`).
+ * In a workspace this page stays scoped to the viewer's own runs.
  *
  * Sections are siblings, never nested: each names itself and carries its own
  * count, and one absent section never hides another's heading.

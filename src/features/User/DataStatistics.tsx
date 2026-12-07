@@ -39,10 +39,8 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
 
 const DataStatistics = memo<Omit<FlexboxProps, 'children'>>(({ style, ...rest }) => {
   const mobile = useServerConfigStore((s) => s.isMobile);
-  statsActions.useFetchCount('agents');
   statsActions.useFetchCount('topics');
   statsActions.useFetchCount('messages');
-  const agents = useStatsStore(statsSelectors.count('agents'))?.count;
   const topics = useStatsStore(statsSelectors.count('topics'))?.count;
   const { count: messages, today: messagesToday } =
     useStatsStore(statsSelectors.count('messages')) ?? {};
@@ -52,11 +50,6 @@ const DataStatistics = memo<Omit<FlexboxProps, 'children'>>(({ style, ...rest })
   const loading = <Spin size="middle" />;
 
   const items = [
-    {
-      count: isUndefined(agents) ? loading : agents,
-      key: 'sessions',
-      title: t('dataStatistics.sessions'),
-    },
     {
       count: isUndefined(topics) ? loading : topics,
       key: 'topics',

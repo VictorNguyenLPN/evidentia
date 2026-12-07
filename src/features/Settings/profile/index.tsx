@@ -23,6 +23,7 @@ import { FullNameRow } from './features/FullNameRow';
 import { InterestsRow } from './features/InterestsRow';
 import { PasswordRow } from './features/PasswordRow';
 import { ProfileRow } from './features/ProfileRow';
+import { SignOutButton } from './features/SignOutButton';
 import { SSOProvidersList } from './features/SSOProvidersList';
 import { UsernameRow } from './features/UsernameRow';
 
@@ -131,6 +132,13 @@ const ProfileSetting = ({ showSettingHeader = true }: ProfileSettingProps) => {
               >
                 <ComposioAuthorizationList servers={connectedServers} />
               </ProfileRow>
+            </>
+          )}
+
+          {isLogin && (
+            <>
+              <Divider style={{ margin: 0 }} />
+              <ProfileRow action={<SignOutButton />} />
             </>
           )}
         </Flexbox>

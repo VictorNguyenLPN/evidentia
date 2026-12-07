@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -51,6 +51,29 @@ describe('copySpaBuild', () => {
     expect(existsSync(path.join(root, 'public/_spa-auth/app-workers'))).toBe(false);
   });
 
+  it('publishes public favicons when dist contains only compiled chunks', () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'copy-spa-public-icons-'));
+    testRoots.push(root);
+    mkdirSync(path.join(root, 'public'), { recursive: true });
+    writeFileSync(path.join(root, 'public/favicon.ico'), 'icon');
+    writeFileSync(path.join(root, 'public/apple-touch-icon.png'), 'touch');
+    writeFileSync(path.join(root, 'public/unrelated.txt'), 'keep at root');
+    for (const variant of ['desktop', 'auth']) {
+      mkdirSync(path.join(root, 'dist', variant, 'assets'), { recursive: true });
+      writeFileSync(path.join(root, 'dist', variant, 'assets/main.js'), 'export {};');
+    }
+
+    copySpaBuild(root);
+
+    for (const variant of ['_spa', '_spa-auth']) {
+      expect(readFileSync(path.join(root, 'public', variant, 'favicon.ico'), 'utf8')).toBe('icon');
+      expect(readFileSync(path.join(root, 'public', variant, 'apple-touch-icon.png'), 'utf8')).toBe(
+        'touch',
+      );
+      expect(existsSync(path.join(root, 'public', variant, 'unrelated.txt'))).toBe(false);
+    }
+  });
+
   it('does not let stale mobile assets overwrite the Web build', () => {
     const root = mkdtempSync(path.join(tmpdir(), 'copy-spa-stale-mobile-'));
     testRoots.push(root);
@@ -76,9 +99,6 @@ describe('copySpaBuild', () => {
     expect(existsSync(path.join(root, 'public/_spa/model-bank/catalog.js'))).toBe(true);
   });
 
-  // The desktop renderer build copies the repo `public/` wholesale and prunes
-  // these directories afterwards; a target whose publicDir escapes this list
-  // ships its whole SPA inside the Electron asar.
   it('derives a public dir name for every copy target', () => {
     expect(spaPublicDirNames.sort()).toEqual(['_spa', '_spa-auth']);
     for (const name of spaPublicDirNames) {

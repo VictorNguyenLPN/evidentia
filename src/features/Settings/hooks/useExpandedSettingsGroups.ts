@@ -6,7 +6,7 @@ interface SidebarGroup<GroupKey, TabKey> {
 }
 
 /**
- * Open groups of a settings sidebar, with `collapsedGroup` starting closed.
+ * Open all groups of a settings sidebar by default.
  * Tracked as the closed set, so groups that appear later (permissions resolve
  * after first paint) open by default. Landing on a page inside a closed group
  * reopens it, including when the page's entry only appears later, so the
@@ -16,13 +16,12 @@ interface SidebarGroup<GroupKey, TabKey> {
 export const useExpandedSettingsGroups = <GroupKey, TabKey>(
   groups: SidebarGroup<GroupKey, TabKey>[],
   activeTab: TabKey,
-  collapsedGroup: GroupKey,
 ) => {
   const activeGroup = groups.find((group) =>
     group.items.some((item) => item.key === activeTab),
   )?.key;
 
-  const [closedGroups, setClosedGroups] = useState<GroupKey[]>([collapsedGroup]);
+  const [closedGroups, setClosedGroups] = useState<GroupKey[]>([]);
   const [revealed, setRevealed] = useState<{ group?: GroupKey; tab: TabKey }>();
 
   if (revealed?.tab !== activeTab || revealed.group !== activeGroup) {

@@ -131,7 +131,7 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
         )}
         onClick={() => {
           setOpen(!open);
-          navigate(legalChatPath({ projectId: project.id }));
+          if (!open) navigate(legalChatPath({ projectId: project.id }));
         }}
       />
       <Collapsible contentStyle={{ paddingBlockStart: 1 }} open={open}>
