@@ -24,6 +24,7 @@ const styles = stylex.create({
     flex: '1',
     overflowY: 'auto',
     overflowX: 'hidden',
+    scrollbarGutter: 'stable',
   },
 });
 

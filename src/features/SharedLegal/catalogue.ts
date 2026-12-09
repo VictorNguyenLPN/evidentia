@@ -10,11 +10,9 @@ export interface LegalDisplayPreferences {
 }
 export const normalizeLegalDisplay = (value: unknown): LegalDisplayPreferences => {
   const saved = value && typeof value === 'object' ? value : {};
+  const columns = 'columns' in saved ? saved.columns : undefined;
   return {
-    columns:
-      'columns' in saved
-        ? (LEGAL_GRID_COLUMNS.find((value) => value === saved.columns) ?? 'auto')
-        : 'auto',
+    columns: LEGAL_GRID_COLUMNS.find((option) => option === columns) ?? '4',
     view: 'view' in saved && saved.view === 'list' ? 'list' : 'grid',
   };
 };
@@ -75,7 +73,18 @@ export const searchText = (value: string) =>
     .replaceAll(/\s+/g, ' ')
     .trim();
 
-export const catalogueView = (documents: SharedLegalDocumentSummary[], query: CatalogueQuery) => {
+export const catalogueGridPageSize = (
+  height: number,
+  rowHeight: number,
+  gap: number,
+  columns: number,
+) => Math.max(1, Math.floor((height + gap) / (rowHeight + gap))) * columns;
+
+export const catalogueView = (
+  documents: SharedLegalDocumentSummary[],
+  query: CatalogueQuery,
+  pageSize = LEGAL_PAGE_SIZE,
+) => {
   const needle = searchText(query.q);
   const rows = documents
     .filter(
@@ -94,7 +103,7 @@ export const catalogueView = (documents: SharedLegalDocumentSummary[], query: Ca
       }
       return a.title.localeCompare(b.title, 'vi') || a.id.localeCompare(b.id);
     });
-  const page = Math.min(query.page, Math.max(1, Math.ceil(rows.length / LEGAL_PAGE_SIZE)));
-  const from = rows.length ? (page - 1) * LEGAL_PAGE_SIZE + 1 : 0;
-  return { from, page, rows, to: Math.min(page * LEGAL_PAGE_SIZE, rows.length) };
+  const page = Math.min(query.page, Math.max(1, Math.ceil(rows.length / pageSize)));
+  const from = rows.length ? (page - 1) * pageSize + 1 : 0;
+  return { from, page, rows, to: Math.min(page * pageSize, rows.length) };
 };

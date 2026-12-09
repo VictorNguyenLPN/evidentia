@@ -4,6 +4,7 @@ export default {
   'sharedLegal.columns.count': 'Columns: {{count}}',
   'sharedLegal.search': 'Search by title or document number',
   'sharedLegal.documentTitle': 'Document',
+  'sharedLegal.documentTotal': 'Total documents',
   'sharedLegal.documentType': 'Document type',
   'sharedLegal.allTypes': 'All types',
   'sharedLegal.allStatuses': 'All statuses',
@@ -18,6 +19,8 @@ export default {
 
   'sharedLegal.identity': 'Document number',
   'sharedLegal.status': 'Status',
+  'sharedLegal.statusOverview': 'Document status',
+  'sharedLegal.statusSource': 'As reported by the source',
   'sharedLegal.issueDate': 'Issued on',
   'sharedLegal.sourceLabel': 'Source',
   'sharedLegal.toc': 'On this page',

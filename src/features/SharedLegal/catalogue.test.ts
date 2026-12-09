@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { SharedLegalDocumentSummary } from '@/types/legalDocument';
 
 import {
+  catalogueGridPageSize,
   catalogueView,
   changeCatalogueQuery,
   LEGAL_PAGE_SIZE,
@@ -28,11 +29,11 @@ const query = (search = '') => readCatalogueQuery(new URLSearchParams(search));
 
 describe('legal catalogue', () => {
   it('validates saved preferences and lets an explicit URL override the saved mode', () => {
-    for (const saved of [null, false, 'list', { view: 'bad', columns: '50' }])
-      expect(normalizeLegalDisplay(saved)).toEqual({ view: 'grid', columns: 'auto' });
-    expect(normalizeLegalDisplay({ view: 'list', columns: '4' })).toEqual({
+    for (const saved of [undefined, null, false, 'list', { view: 'bad', columns: '50' }])
+      expect(normalizeLegalDisplay(saved)).toEqual({ view: 'grid', columns: '4' });
+    expect(normalizeLegalDisplay({ view: 'list', columns: 'auto' })).toEqual({
       view: 'list',
-      columns: '4',
+      columns: 'auto',
     });
     expect(readCatalogueQuery(new URLSearchParams(), 'list').view).toBe('list');
     expect(readCatalogueQuery(new URLSearchParams('view=grid'), 'list').view).toBe('grid');
@@ -99,6 +100,15 @@ describe('legal catalogue', () => {
     expect(catalogueView([], query('page=999'))).toMatchObject({ page: 1, from: 0, to: 0 });
     for (const page of ['0', '-1', '1.5', 'abc', 'Infinity'])
       expect(query(`page=${page}`).page).toBe(1);
+  });
+  it('shows only complete rows and keeps pagination and ranges in sync', () => {
+    const docs = Array.from({ length: 41 }, (_, index) => law(String(index)));
+    expect(catalogueGridPageSize(439, 212, 16, 4)).toBe(4);
+    expect(catalogueGridPageSize(-20, 212, 16, 2)).toBe(2);
+    const size = catalogueGridPageSize(440, 212, 16, 4);
+    expect(size).toBe(8);
+    expect(catalogueView(docs, query('page=2'), size)).toMatchObject({ page: 2, from: 9, to: 16 });
+    expect(catalogueView(docs, query('page=9'), size)).toMatchObject({ page: 6, from: 41, to: 41 });
   });
   it('resets pagination when filters change, preserves unrelated URL parameters, and clears filters', () => {
     const params = new URLSearchParams(

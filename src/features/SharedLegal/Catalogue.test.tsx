@@ -59,6 +59,7 @@ vi.mock('@/store/legalDocument/action', () => ({
 }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
+    i18n: { resolvedLanguage: 'en-US' },
     t: (key: string, values?: Record<string, unknown>) => {
       const text = (fileLocale as Record<string, string>)[key] ?? key;
       return text.replaceAll(/\{\{(\w+)\}\}/g, (_match, name: string) =>
@@ -122,6 +123,18 @@ beforeEach(() => {
 });
 
 describe('legal catalogue controls', () => {
+  it('shows the full catalogue status breakdown above search even when the results are filtered', () => {
+    mocks.documents = [...docs.slice(0, 3), { ...docs[3], effectStatus: null }];
+    open('?q=no-such-law');
+    const summary = screen.getByRole('region', { name: 'Document status' });
+    const search = screen.getByRole('textbox', { name: 'Search by title or document number' });
+    expect(summary.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(summary).toHaveTextContent('4Total documents');
+    expect(summary).toHaveTextContent('Còn hiệu lực3 · 75%');
+    expect(summary).toHaveTextContent('Not specified1 · 25%');
+    expect(screen.getByText('No documents match these filters.')).toBeTruthy();
+  });
+
   it('opens the column menu with the keyboard, marks the selection and hides it in List', async () => {
     open();
     const user = userEvent.setup();
@@ -133,7 +146,7 @@ describe('legal catalogue controls', () => {
     trigger.focus();
     await user.keyboard('{Enter}');
     expect(
-      (await screen.findByRole('menuitemcheckbox', { name: 'Auto columns' })).getAttribute(
+      (await screen.findByRole('menuitemcheckbox', { name: 'Columns: 4' })).getAttribute(
         'aria-checked',
       ),
     ).toBe('true');
@@ -146,7 +159,7 @@ describe('legal catalogue controls', () => {
     expect(screen.queryByRole('menu')).toBeNull();
   });
 
-  it('defaults to grid and restores both display preferences on a fresh visit for the same user', async () => {
+  it('defaults to a four-column grid and restores saved display preferences for the same user', async () => {
     const user = userEvent.setup();
     const first = open('?page=2');
     expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
@@ -167,7 +180,7 @@ describe('legal catalogue controls', () => {
     open();
     expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button', { name: 'Columns per row' }).textContent).toContain(
-      'Auto columns',
+      'Columns: 4',
     );
   });
 

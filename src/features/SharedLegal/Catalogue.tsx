@@ -13,7 +13,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { BookOpenIcon, ChevronDownIcon, Columns3Icon, Grid3x3Icon, ListIcon } from 'lucide-react';
-import { Fragment } from 'react';
+import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 
@@ -34,6 +34,7 @@ import { sx } from '@/styles/sx';
 import type { SharedLegalDocumentSummary } from '@/types/legalDocument';
 
 import {
+  catalogueGridPageSize,
   type CatalogueQuery,
   catalogueView,
   changeCatalogueQuery,
@@ -45,15 +46,25 @@ import {
   resetCatalogueQuery,
 } from './catalogue';
 import { DocumentList } from './DocumentList';
+import { DocumentStatusDonut } from './DocumentStatusDonut';
 
 const styles = stylex.create({
   root: {
     boxSizing: 'border-box',
     color: cssVar.colorText,
+    containerType: 'inline-size',
     width: '100%',
-    paddingBlockStart: densityTokens['--lobe-density-page-padding-block-start'],
-    paddingBlockEnd: 64,
+    paddingBlockStart: densityTokens['--lobe-density-section-gap'],
+    paddingBlockEnd: densityTokens['--lobe-density-section-gap'],
     paddingInline: { default: 32, [media.md]: densityTokens['--lobe-density-section-gap'] },
+  },
+  overview: {
+    display: 'grid',
+    gridTemplateColumns: {
+      'default': 'repeat(2, minmax(0, 1fr))',
+      '@container (max-width: 920px)': 'minmax(0, 1fr)',
+    },
+    gap: densityTokens['--lobe-density-section-gap'],
   },
   toolbar: {
     display: 'flex',
@@ -64,15 +75,17 @@ const styles = stylex.create({
   },
   grid: {
     display: 'grid',
+    gridAutoRows: '212px',
     gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
     gap: densityTokens['--lobe-density-section-gap'],
   },
   card: {
     display: 'flex',
     flexDirection: 'column',
-    gap: densityTokens['--lobe-density-section-gap'],
+    gap: densityTokens['--lobe-density-gap'],
     minWidth: 0,
-    padding: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--lobe-density-card-padding'],
     borderWidth: 1,
     borderStyle: 'solid',
     borderColor: {
@@ -88,29 +101,42 @@ const styles = stylex.create({
     outlineOffset: { 'default': null, ':focus-visible': 2 },
   },
   documentType: {
-    display: 'inline-flex',
     alignSelf: 'flex-start',
-    alignItems: 'center',
-    gap: 6,
-    paddingBlock: 4,
-    // paddingInline: 8,
-    borderRadius: cssVar.borderRadiusSM,
-    // backgroundColor: cssVar.colorPrimaryBg,
+    maxWidth: '100%',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
     color: cssVar.colorPrimaryText,
     fontSize: densityTokens['--lobe-density-font-size'],
+    lineHeight: 1.4,
   },
-  cardTitle: { margin: 0, fontSize: densityTokens['--lobe-density-font-size'], WebkitLineClamp: 3 },
+  cardTitle: {
+    margin: 0,
+    fontSize: densityTokens['--lobe-density-font-size'],
+    lineHeight: 1.4,
+    WebkitLineClamp: 3,
+  },
   cardMeta: {
     display: 'grid',
     gridTemplateColumns: 'auto minmax(0, 1fr)',
     columnGap: densityTokens['--lobe-density-content-gap'],
-    rowGap: 8,
+    rowGap: 6,
     margin: 0,
     marginBlockStart: 'auto',
     fontSize: densityTokens['--lobe-density-font-size'],
+    lineHeight: 1.4,
   },
   label: { color: cssVar.colorTextSecondary },
-  value: { margin: 0, textAlign: 'end', overflowWrap: 'anywhere' },
+  value: {
+    display: '-webkit-box',
+    WebkitBoxOrient: 'vertical',
+    WebkitLineClamp: 1,
+    overflow: 'hidden',
+    margin: 0,
+    textAlign: 'end',
+    overflowWrap: 'anywhere',
+  },
+  identityValue: { WebkitLineClamp: 2 },
   search: { width: '100%', maxWidth: 560 },
   filters: {
     display: 'grid',
@@ -159,17 +185,44 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
   const [params, setParams] = useSearchParams();
   const [savedDisplay, setSavedDisplay] = useLocalStorageState<unknown>(
     `shared-legal-display:${userId}`,
-    { view: 'grid', columns: 'auto' },
+    undefined,
   );
   const display = normalizeLegalDisplay(savedDisplay);
   const query = readCatalogueQuery(params, display.view);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [grid, setGrid] = useState<HTMLDivElement | null>(null);
+  const [gridPageSize, setGridPageSize] = useState(LEGAL_PAGE_SIZE);
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const viewport = root?.parentElement;
+    if (!root || !grid || !viewport || typeof ResizeObserver === 'undefined') return;
+
+    const measure = () => {
+      const style = getComputedStyle(grid);
+      const rowHeight = Number.parseFloat(style.gridAutoRows);
+      if (!viewport.clientHeight || !rowHeight) return;
+      const gap = Number.parseFloat(style.rowGap) || 0;
+      const columns = style.gridTemplateColumns.split(' ').length;
+      const top = grid.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
+      const padding = Number.parseFloat(getComputedStyle(root).paddingBlockEnd);
+      // Reserve the pager's control and gap even when the last page has few cards.
+      const height = viewport.clientHeight - viewport.scrollTop - top - padding - gap - 36;
+      setGridPageSize(catalogueGridPageSize(height, rowHeight, gap, columns));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [grid, display.columns]);
+  const pageSize = query.view === 'grid' ? gridPageSize : LEGAL_PAGE_SIZE;
   const gridStyle =
     display.columns === 'auto'
       ? undefined
       : {
           gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(240px, calc((100% - ${Number(display.columns) - 1} * var(--lobe-density-section-gap)) / ${display.columns}))), 1fr))`,
         };
-  const view = catalogueView(documents ?? [], query);
+  const view = catalogueView(documents ?? [], query, pageSize);
   const update = (patch: Partial<CatalogueQuery>) =>
     setParams(changeCatalogueQuery(params, patch), { replace: true });
   const clear = () => setParams(resetCatalogueQuery(params), { replace: true });
@@ -184,7 +237,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
       `/resource/laws/${encodeURIComponent(doc.id)}${params.size ? `?${params}` : ''}`,
       workspaceSlug,
     );
-  const pageRows = view.rows.slice((view.page - 1) * LEGAL_PAGE_SIZE, view.page * LEGAL_PAGE_SIZE);
+  const pageRows = view.rows.slice(Math.max(0, view.from - 1), view.to);
   const empty = (
     <Empty
       {...stylex.props(styles.empty)}
@@ -223,8 +276,13 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
     },
   ];
   return (
-    <div {...stylex.props(styles.root)}>
+    <div ref={rootRef} {...stylex.props(styles.root)}>
       <Flexbox gap={16}>
+        {!!documents?.length && (
+          <div {...stylex.props(styles.overview)}>
+            <DocumentStatusDonut documents={documents} />
+          </div>
+        )}
         <div {...stylex.props(styles.toolbar)}>
           <SearchBar
             allowClear
@@ -350,7 +408,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
           query.view === 'grid' ? (
             <div aria-busy={true} {...sx(styles.grid, gridStyle)}>
               {Array.from({ length: 4 }, (_, index) => (
-                <SkeletonBar height={180} key={index} />
+                <SkeletonBar height={212} key={index} />
               ))}
             </div>
           ) : (
@@ -367,7 +425,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
         </p>
         {query.view === 'grid' ? (
           pageRows.length ? (
-            <div {...sx(styles.grid, gridStyle)}>
+            <div ref={setGrid} {...sx(styles.grid, gridStyle)}>
               {pageRows.map((doc) => (
                 <Link
                   key={doc.id}
@@ -376,18 +434,31 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
                   aria-label={doc.title}
                 >
                   {doc.documentType && (
-                    <span {...stylex.props(styles.documentType)}>{doc.documentType}</span>
+                    <span {...stylex.props(styles.documentType)} title={doc.documentType}>
+                      {doc.documentType}
+                    </span>
                   )}
                   <h2 {...stylex.props(styles.title, styles.cardTitle)} title={doc.title}>
                     {doc.title}
                   </h2>
                   <dl {...stylex.props(styles.cardMeta)}>
-                    {columns.slice(1).map((column) => (
-                      <Fragment key={column.key}>
-                        <dt {...stylex.props(styles.label)}>{column.title}</dt>
-                        <dd {...stylex.props(styles.value)}>{column.render(doc, 0)}</dd>
-                      </Fragment>
-                    ))}
+                    {columns.slice(1).map((column) => {
+                      const value = column.render(doc, 0);
+                      return (
+                        <Fragment key={column.key}>
+                          <dt {...stylex.props(styles.label)}>{column.title}</dt>
+                          <dd
+                            {...stylex.props(
+                              styles.value,
+                              column.key === 'identity' && styles.identityValue,
+                            )}
+                            title={typeof value === 'string' ? value : undefined}
+                          >
+                            {value}
+                          </dd>
+                        </Fragment>
+                      );
+                    })}
                   </dl>
                 </Link>
               ))}
@@ -405,7 +476,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
           showLessItems
           align={'end'}
           current={view.page}
-          pageSize={LEGAL_PAGE_SIZE}
+          pageSize={pageSize}
           showSizeChanger={false}
           total={view.rows.length}
           onChange={(page) => update({ page })}
