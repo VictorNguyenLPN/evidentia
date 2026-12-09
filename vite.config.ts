@@ -8,6 +8,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { canvasRuntimeEntries } from './plugins/vite/canvasRuntime';
 import { viteEnvRestartKeys } from './plugins/vite/envRestartKeys';
 import { lobeUiImportSources } from './plugins/vite/lobeUiImports';
+import { pnpmInstallCacheKey } from './plugins/vite/pnpmInstallCacheKey';
 import {
   createSharedRolldownOutput,
   sharedModulePreload,
@@ -96,6 +97,7 @@ export default defineConfig({
     exclude: [...sharedOptimizeDeps.exclude, ...lobeUiImportSources, '@lobehub/icons'],
   },
   plugins: [
+    isDev && pnpmInstallCacheKey(__dirname),
     isMobile &&
       isDev && {
         name: 'mobile-runtime-html-dev-entry',
