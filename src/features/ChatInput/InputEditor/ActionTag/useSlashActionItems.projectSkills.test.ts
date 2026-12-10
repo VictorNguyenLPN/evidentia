@@ -6,6 +6,7 @@ import { useSlashActionItems } from './useSlashActionItems';
 const state = vi.hoisted(() => ({
   /** `undefined`: the host publishes no topic; `null`: its conversation has none. */
   composerTopicId: undefined as string | null | undefined,
+  useFetchAgentDocumentSkills: vi.fn(),
   useFetchProjectSkills: vi.fn(() => ({ data: undefined })),
 }));
 
@@ -59,7 +60,7 @@ vi.mock('@/store/chat', () => ({
 vi.mock('@/store/tool', () => ({
   useToolStore: (selector: (s: object) => unknown) =>
     selector({
-      useFetchAgentDocumentSkills: () => undefined,
+      useFetchAgentDocumentSkills: state.useFetchAgentDocumentSkills,
       useFetchProjectSkills: state.useFetchProjectSkills,
     }),
 }));
@@ -69,10 +70,14 @@ vi.mock('@/store/tool/selectors', () => ({
   projectSkillsSelectors: { getProjectSkills: () => () => undefined },
 }));
 
-vi.mock('./useInstalledSkillsAndTools', () => ({ useInstalledSkillsAndTools: () => [] }));
+vi.mock('./useInstalledSkillsAndTools', () => ({
+  useInstalledSkillsAndTools: (enabled = true) =>
+    enabled ? [{ category: 'skill', label: 'LobeHub', type: 'lobehub' }] : [],
+}));
 
 beforeEach(() => {
   state.composerTopicId = undefined;
+  state.useFetchAgentDocumentSkills.mockClear();
   state.useFetchProjectSkills.mockClear();
 });
 
@@ -83,5 +88,18 @@ describe('useSlashActionItems · project skills', () => {
     renderHook(() => useSlashActionItems());
 
     expect(state.useFetchProjectSkills).toHaveBeenLastCalledWith('/repo/pane', 'pane-device');
+  });
+
+  it('keeps conversation commands without suggesting or fetching agent skills', async () => {
+    state.composerTopicId = 'pane-topic';
+
+    const { result } = renderHook(() => useSlashActionItems(false));
+    const getItems = result.current;
+    if (typeof getItems !== 'function') throw new Error('Expected slash menu item resolver');
+    const items = await getItems(null);
+
+    expect(items).toMatchObject([{ key: 'action-newTopic' }, { key: 'action-compact' }]);
+    expect(state.useFetchAgentDocumentSkills).toHaveBeenLastCalledWith(undefined);
+    expect(state.useFetchProjectSkills).toHaveBeenLastCalledWith(undefined, undefined);
   });
 });

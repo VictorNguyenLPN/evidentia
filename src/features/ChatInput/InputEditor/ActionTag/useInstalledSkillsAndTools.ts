@@ -135,8 +135,8 @@ export const getInstalledSkillIdentifiers = (): Set<string> =>
   );
 
 /** Collects all installed skills and tools, returning them as ActionTagData[]. */
-export const useInstalledSkillsAndTools = (): ActionTagData[] => {
-  const sources = useToolStore(selectInstalledSources, isEqual);
+export const useInstalledSkillsAndTools = (enabled = true): ActionTagData[] => {
+  const sources = useToolStore((s) => (enabled ? selectInstalledSources(s) : undefined), isEqual);
 
-  return useMemo(() => buildInstalledSkillsAndTools(sources), [sources]);
+  return useMemo(() => (sources ? buildInstalledSkillsAndTools(sources) : []), [sources]);
 };

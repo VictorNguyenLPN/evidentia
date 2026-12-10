@@ -105,6 +105,7 @@ const InputEditor = memo<{
     updateMarkdownContent,
     expand,
     slashPlacement,
+    enableAgentActions,
     isInputCompletionEnabled,
     isInputHistoryEnabled,
     isMentionEnabled,
@@ -116,6 +117,7 @@ const InputEditor = memo<{
     s.updateMarkdownContent,
     s.expand,
     s.slashPlacement ?? 'top',
+    s.feature?.agentActions ?? true,
     s.feature?.inputCompletion ?? true,
     s.feature?.inputHistory ?? true,
     s.feature?.mention ?? true,
@@ -150,7 +152,7 @@ const InputEditor = memo<{
   });
 
   // --- Category-based mention system ---
-  const { categories, market } = useMentionCategories();
+  const { categories, market } = useMentionCategories(enableAgentActions);
   // Mentions are rare, so their source lists load on the first menu open
   // instead of with every conversation (see `MentionSourceSync`).
   const [mentionSourcesRequested, setMentionSourcesRequested] = useState(false);
@@ -312,7 +314,7 @@ const InputEditor = memo<{
 
   const enablePasteAutoConvert = useUserStore(userGeneralSettingsSelectors.enablePasteAutoConvert);
 
-  const slashActionItems = useSlashActionItems();
+  const slashActionItems = useSlashActionItems(enableAgentActions);
   const slashItems = useCallback(
     async (
       search: { leadOffset: number; matchingString: string; replaceableString: string } | null,
@@ -602,7 +604,9 @@ const InputEditor = memo<{
 
   return (
     <>
-      <MentionSourceSync enabled={mentionSourcesRequested} />
+      {isMentionEnabled && enableAgentActions && (
+        <MentionSourceSync enabled={mentionSourcesRequested} />
+      )}
       <InputHistoryPopup
         activeIndex={inputHistory.popup.activeIndex}
         container={(slashMenuRef as any)?.current ?? null}

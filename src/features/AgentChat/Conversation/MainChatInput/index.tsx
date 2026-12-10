@@ -19,6 +19,7 @@ const promptTransformRightActions: ActionKeys[] = [
   'voiceMessage',
   'contextWindow',
 ];
+const chatInputFeature = { agentActions: false };
 const sendButtonProps = { shape: 'round' } as const;
 
 /**
@@ -48,6 +49,7 @@ const MainChatInput = memo(() => {
       <AgentConfigError />
       <ChatInput
         skipScrollMarginWithList
+        feature={chatInputFeature}
         isConfigLoading={isAgentConfigLoading}
         leftActions={leftActions}
         rightActions={rightActions}
