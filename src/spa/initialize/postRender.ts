@@ -44,22 +44,23 @@ export const startPostRenderInitialization = () => {
   scheduleAfterFirstPaint(() => {
     setPostRenderReady(true);
 
-    if (typeof window !== 'undefined' && !shouldSkipRoutePreload(window)) {
-      void ensureBuiltinToolSurfaces().catch((error) => {
-        console.error('[SPA Initialize] builtin tool surface preload failed', error);
-      });
-    }
-
     try {
       startConnectorInitialization();
     } catch (error) {
       console.error('[SPA Initialize] post-render initialization failed', error);
     }
 
-    try {
-      startRoutePreload();
-    } catch (error) {
-      console.error('[SPA Initialize] route preload initialization failed', error);
+    // In Vite dev, speculative imports compete with the visible route for module transforms.
+    if (!import.meta.env.DEV && typeof window !== 'undefined' && !shouldSkipRoutePreload(window)) {
+      void ensureBuiltinToolSurfaces().catch((error) => {
+        console.error('[SPA Initialize] builtin tool surface preload failed', error);
+      });
+
+      try {
+        startRoutePreload();
+      } catch (error) {
+        console.error('[SPA Initialize] route preload initialization failed', error);
+      }
     }
 
     void purgeLegacySWRCache();

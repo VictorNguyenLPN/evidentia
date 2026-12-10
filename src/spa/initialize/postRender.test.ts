@@ -43,6 +43,7 @@ describe('startPostRenderInitialization', () => {
     vi.resetModules();
     vi.clearAllMocks();
     vi.useFakeTimers();
+    vi.stubEnv('DEV', false);
     mocks.shouldSkipRoutePreload.mockReturnValue(false);
 
     Object.defineProperty(window, 'requestAnimationFrame', {
@@ -63,6 +64,7 @@ describe('startPostRenderInitialization', () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllEnvs();
   });
 
   it('runs post-render warmups without preloading builtin executors', async () => {
@@ -100,7 +102,7 @@ describe('startPostRenderInitialization', () => {
     expect(mocks.startRoutePreload).toHaveBeenCalledTimes(1);
   });
 
-  it('does not preload builtin tool surfaces when background preloading is disabled', async () => {
+  it('does not preload modules when background preloading is disabled', async () => {
     mocks.shouldSkipRoutePreload.mockReturnValue(true);
     const { startPostRenderInitialization } = await import('./postRender');
 
@@ -109,6 +111,20 @@ describe('startPostRenderInitialization', () => {
 
     expect(mocks.ensureBuiltinToolSurfaces).not.toHaveBeenCalled();
     expect(mocks.setPostRenderReady).toHaveBeenCalledWith(true);
-    expect(mocks.startRoutePreload).toHaveBeenCalledTimes(1);
+    expect(mocks.startRoutePreload).not.toHaveBeenCalled();
+  });
+
+  it('keeps initialization running without preloading offscreen modules in dev', async () => {
+    vi.stubEnv('DEV', true);
+    const { startPostRenderInitialization } = await import('./postRender');
+
+    startPostRenderInitialization();
+    await vi.runAllTimersAsync();
+
+    expect(mocks.setPostRenderReady).toHaveBeenCalledWith(true);
+    expect(mocks.startConnectorInitialization).toHaveBeenCalledOnce();
+    expect(mocks.purgeLegacySWRCache).toHaveBeenCalledOnce();
+    expect(mocks.startRoutePreload).not.toHaveBeenCalled();
+    expect(mocks.ensureBuiltinToolSurfaces).not.toHaveBeenCalled();
   });
 });
