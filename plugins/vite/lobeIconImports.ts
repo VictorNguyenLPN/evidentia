@@ -44,8 +44,8 @@ const includeModuleExtensions = (plugin: ReturnType<typeof transformImports>) =>
     filter: {
       ...plugin.transform.filter,
       // @lobehub/ui is published as .mjs and imports @lobehub/icons internally.
-      // The upstream plugin currently only includes .js/.jsx/.ts/.tsx by default.
-      id: /\.[cm]?[jt]sx?$/,
+      // Vite can append a cache version to the IDs of those dependencies.
+      id: /\.[cm]?[jt]sx?(?:\?.*)?$/,
     },
   };
 

@@ -183,22 +183,14 @@ export default defineConfig({
     // port and injects it via env; never silently drift to another port, since
     // downstream consumers locate this server through that env contract.
     strictPort: true,
-    // Transform imports when requested, rather than racing ahead through the
-    // chat shell's large dependency graph while the optimizer is still running.
-    preTransformRequests: false,
+    // Follow static imports from the requested entry so the browser does not
+    // wait for each level of the module graph before Vite starts its work.
+    preTransformRequests: true,
     proxy: {
       '/api': `http://localhost:${process.env.PORT || 3010}`,
       '/oidc': `http://localhost:${process.env.PORT || 3010}`,
       '/trpc': `http://localhost:${process.env.PORT || 3010}`,
       '/webapi': `http://localhost:${process.env.PORT || 3010}`,
-    },
-    warmup: {
-      // Pre-transform entry modules; Vite follows their static imports on demand.
-      // Whole-tree globs also compile lazy routes, tests and server-only packages.
-      clientFiles: [
-        './src/spa/entry.auth.tsx',
-        ...(isAuth ? [] : [isMobile ? './src/spa/entry.mobile.tsx' : './src/spa/entry.web.tsx']),
-      ],
     },
     watch: createViteWatchOptions([__dirname]),
   },
