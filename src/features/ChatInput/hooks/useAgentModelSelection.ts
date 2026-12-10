@@ -12,7 +12,7 @@ import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { useUserStore } from '@/store/user';
-import { getConfiguredExecutorModel } from '@/store/user/slices/settings/selectors/systemAgent';
+import { getConfiguredChatLlm } from '@/store/user/slices/settings/selectors/systemAgent';
 
 import { useChatInputResourceAccess } from './useChatInputResourceAccess';
 
@@ -120,7 +120,7 @@ export const useAgentModelSelection = (agentId: string): UseAgentModelSelectionR
     workspaceId: agent?.workspaceId,
     canManage: canManageAgent,
   };
-  const executorRole = useUserStore(getConfiguredExecutorModel);
+  const executorRole = useUserStore(getConfiguredChatLlm);
   const executor =
     sharedAgencyConfig?.heterogeneousProvider || isHeterogeneousAgentModelId(sharedModel)
       ? undefined

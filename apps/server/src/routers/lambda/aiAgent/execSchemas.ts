@@ -208,6 +208,13 @@ export const ExecAgentFieldsSchema = z.object({
   requireDevice: z.boolean().optional(),
   /** Current desktop device hint, honored only for an effective local target */
   localDeviceId: z.string().optional(),
+  newTopicLlm: z
+    .object({
+      model: z.string().trim().min(1).max(256),
+      provider: z.string().trim().min(1).max(256),
+    })
+    .strict()
+    .optional(),
   /** Optional existing message IDs to include in context */
   existingMessageIds: z.array(z.string()).optional().default([]),
   /** File IDs of already-uploaded attachments to attach to the new user message */

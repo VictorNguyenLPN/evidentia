@@ -1,7 +1,7 @@
 'use client';
 
-import { resolveServiceModel } from '@lobechat/const';
-import { SERVICE_MODEL_ROLES, type ServiceModelSelection } from '@lobechat/types';
+import { getServiceModelSelection, resolveServiceModel } from '@lobechat/const';
+import { EVIDENTIA_SERVICE_MODEL_ROLES, type ServiceModelSelection } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
 import { Form, useForm } from '@lobehub/ui/form';
 import { useTranslation } from 'react-i18next';
@@ -13,7 +13,6 @@ import { FORM_STYLE } from '@/const/layoutTokens';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { usePermission } from '@/hooks/usePermission';
 import { useSaveState } from '@/hooks/useSaveState';
-import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 
 import { RoleModelPicker } from '../RoleModelPicker';
@@ -35,7 +34,6 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
   const { allowed, reason } = usePermission('manage_settings');
   const { status, lastSavedAt, save, retry } = useSaveState();
   const form = useForm();
-  const enableChannels = useServerConfigStore(serverConfigSelectors.enableChannels);
   const systemAgent = useUserStore((s) => s.settings.systemAgent);
   const defaultAgent = useUserStore((s) => s.settings.defaultAgent);
   const legacyEmbedding = useUserStore((s) => s.defaultSettings.systemAgent.fileEmbedding);
@@ -51,7 +49,6 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
   const settings = workspaceRoles
     ? { systemAgent: { roles: workspaceRoles } }
     : { defaultAgent, systemAgent };
-  const roles = SERVICE_MODEL_ROLES.filter((role) => role !== 'decision' || enableChannels);
 
   return (
     <Form
@@ -59,12 +56,12 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
       form={form}
       itemsType="group"
       variant="filled"
-      items={roles.map((role) => ({
+      items={EVIDENTIA_SERVICE_MODEL_ROLES.map((role) => ({
         children: (
           <Flexbox paddingBlock={12}>
             <RoleModelPicker
               disabled={!allowed || status === 'saving'}
-              followsRecommendation={!settings.systemAgent?.roles?.[role]}
+              followsRecommendation={!getServiceModelSelection(role, settings)}
               role={role}
               value={resolveServiceModel(role, settings, legacyEmbedding)}
               onChange={(choice) => {
@@ -81,7 +78,7 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
             {t(`serviceModel.role.${role}.title`)}
           </SettingsSearchAnchor>
         ),
-        ...(role === 'orchestrator' && {
+        ...(role === 'llm' && {
           extra:
             status === 'idle' ? (
               reason

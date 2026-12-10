@@ -1,6 +1,7 @@
 import {
   DEFAULT_FILE_EMBEDDING_MODEL_ITEM,
   getEmbeddingModelKey,
+  getServiceModelSelection,
   RECOMMENDED_SERVICE_MODELS,
   resolveServiceModel,
 } from '@lobechat/const';
@@ -20,6 +21,33 @@ import { WorkspaceModel } from '@/database/models/workspace';
 import type { LobeChatDatabase } from '@/database/types';
 import { normalizeWorkspaceId } from '@/database/utils/workspace';
 import { getServerDefaultFilesConfig } from '@/server/globalConfig';
+
+export const assertAvailableChatLlm = async (
+  db: LobeChatDatabase,
+  scope: { userId: string; workspaceId?: string | null },
+  ref: ServiceModelRef,
+) => {
+  const [{ AiInfraRepos }, { getServerGlobalConfig }] = await Promise.all([
+    import('@/database/repositories/aiInfra'),
+    import('@/server/globalConfig'),
+  ]);
+  const { aiProvider } = await getServerGlobalConfig();
+  const repos = new AiInfraRepos(
+    db,
+    scope.userId,
+    aiProvider as Record<string, ProviderConfig>,
+    scope.workspaceId ?? undefined,
+  );
+  const models = await repos.getEnabledModels();
+  if (
+    !models.some(
+      (model) =>
+        model.id === ref.model && model.providerId === ref.provider && model.type === 'chat',
+    )
+  ) {
+    throw new TRPCError({ code: 'BAD_REQUEST', message: 'Select an enabled chat model.' });
+  }
+};
 
 export const getWorkspaceServiceModelRoles = async (
   db: LobeChatDatabase,
@@ -49,7 +77,7 @@ export const resolveConfiguredServiceModel = async (
   workspaceId?: string,
 ) => {
   const settings = await loadServiceModelSettings(db, userId, workspaceId);
-  if (settings?.systemAgent?.roles?.[role] === undefined) return;
+  if (getServiceModelSelection(role, settings) === undefined) return;
   return resolveServiceModel(role, settings);
 };
 
@@ -61,7 +89,8 @@ export const resolveScopedServiceModel = async (
   legacyOverride?: ServiceModelRef,
 ) => {
   const settings = await loadServiceModelSettings(db, userId, workspaceId);
-  if (legacyOverride && settings?.systemAgent?.roles?.[role] === undefined) return legacyOverride;
+  if (legacyOverride && getServiceModelSelection(role, settings) === undefined)
+    return legacyOverride;
   return resolveServiceModel(role, settings);
 };
 

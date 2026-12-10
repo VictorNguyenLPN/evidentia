@@ -277,9 +277,22 @@ export const aiChatRouter = router({
               )
             ).agentId
           : replyId;
+      const inbox = await resolveAgentReference(
+        'inbox',
+        ctx.serverDB,
+        ctx.userId,
+        ctx.workspaceId ?? undefined,
+      );
+      if (
+        context.groupId ||
+        (context.agentId && context.agentId !== inbox.agentId) ||
+        (replyAgentId && replyAgentId !== inbox.agentId)
+      ) {
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'Only Evid AI can run in Evidentia.' });
+      }
       const input = {
         ...rawInput,
-        agentId: context.agentId ?? undefined,
+        agentId: inbox.agentId,
         sessionId: context.sessionId ?? undefined,
       };
       const timingContext =

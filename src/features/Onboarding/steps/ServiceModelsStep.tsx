@@ -1,6 +1,6 @@
-import { RECOMMENDED_SERVICE_MODELS } from '@lobechat/const';
+import { getServiceModelSelection, RECOMMENDED_SERVICE_MODELS } from '@lobechat/const';
 import {
-  SERVICE_MODEL_ROLES,
+  EVIDENTIA_SERVICE_MODEL_ROLES,
   type ServiceModelRole,
   type ServiceModelSelection,
 } from '@lobechat/types';
@@ -13,8 +13,6 @@ import { useUserStore } from '@/store/user';
 
 import { LobeMessage } from '../components/LobeMessage';
 import { StepNavigation } from '../components/StepNavigation';
-
-const onboardingRoles = SERVICE_MODEL_ROLES.filter((role) => role !== 'decision');
 
 interface ServiceModelsStepProps {
   draft?: ServiceModelSelection;
@@ -29,8 +27,8 @@ export const ServiceModelsStep = ({ draft, onBack, onComplete }: ServiceModelsSt
   const [selections, setSelections] = useState<ServiceModelSelection>(() => {
     if (draft) return draft;
     const choices: ServiceModelSelection = {};
-    for (const role of onboardingRoles) {
-      const choice = existing?.[role];
+    for (const role of EVIDENTIA_SERVICE_MODEL_ROLES) {
+      const choice = getServiceModelSelection(role, { systemAgent: { roles: existing } });
       choices[role] =
         choice?.model && choice.provider
           ? { model: choice.model, provider: choice.provider }
@@ -62,7 +60,7 @@ export const ServiceModelsStep = ({ draft, onBack, onComplete }: ServiceModelsSt
   return (
     <Flexbox gap={20}>
       <LobeMessage disableTypewriter sentences={[t('serviceModel.onboarding.title')]} />
-      {onboardingRoles.map((role) => (
+      {EVIDENTIA_SERVICE_MODEL_ROLES.map((role) => (
         <Flexbox gap={8} key={role}>
           <Flexbox gap={4}>
             <Text as="h2" fontSize={16} weight="bold">

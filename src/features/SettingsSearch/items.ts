@@ -1,4 +1,4 @@
-import { SERVICE_MODEL_ROLES } from '@lobechat/types';
+import { EVIDENTIA_SERVICE_MODEL_ROLES } from '@lobechat/types';
 
 import { LAB_FEATURES } from '@/features/Settings/labs/features';
 import { SettingsTabs } from '@/store/global/initialState';
@@ -592,12 +592,11 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
         : {}),
     }),
   ),
-  ...SERVICE_MODEL_ROLES.map((role): SettingsSearchItem => ({
+  ...EVIDENTIA_SERVICE_MODEL_ROLES.map((role): SettingsSearchItem => ({
     anchor: `service-model-${role}`,
     descKey: `serviceModel.role.${role}.desc`,
     labelKey: `serviceModel.role.${role}.title`,
     tab: SettingsTabs.ServiceModel,
-    ...(role === 'decision' && { visible: (ctx: SettingsSearchContext) => ctx.enableChannels }),
   })),
   // Storage
   {

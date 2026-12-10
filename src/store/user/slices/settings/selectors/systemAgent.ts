@@ -1,4 +1,4 @@
-import { resolveServiceModel } from '@lobechat/const';
+import { getServiceModelSelection, resolveServiceModel } from '@lobechat/const';
 import type { ServiceModelRole, UserSystemAgentConfig } from '@lobechat/types';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
@@ -29,12 +29,11 @@ export const getServiceModel = (s: UserStore, role: ServiceModelRole) =>
 
 export const getConfiguredServiceModel = (s: UserStore, role: ServiceModelRole) => {
   const settings = getScopedSettings(s);
-  if (settings?.systemAgent?.roles?.[role] === undefined) return;
+  if (getServiceModelSelection(role, settings) === undefined) return;
   return resolveServiceModel(role, settings);
 };
 
-export const getConfiguredExecutorModel = (s: UserStore) =>
-  getConfiguredServiceModel(s, 'executor');
+export const getConfiguredChatLlm = (s: UserStore) => getConfiguredServiceModel(s, 'llm');
 
 type FlashSlot = Extract<
   keyof UserSystemAgentConfig,

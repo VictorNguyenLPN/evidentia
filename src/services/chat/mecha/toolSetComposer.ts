@@ -3,6 +3,8 @@ import type { LobeToolManifest, ToolsGenerationResult } from '@lobechat/context-
 import { generateToolsFromManifest } from '@lobechat/context-engine';
 import debug from 'debug';
 
+import { isLegalToolAllowed } from '@/const/legalPolicy';
+
 type UniformToolArray = NonNullable<ToolsGenerationResult['tools']>;
 type UniformTool = UniformToolArray[number];
 
@@ -15,6 +17,7 @@ export interface ToolSetComposerContext {
 export interface ToolSetComposerInput {
   context: ToolSetComposerContext;
   injectedManifests?: LobeToolManifest[];
+  legalOnly?: boolean;
   toolsDetailed: ToolsGenerationResult;
 }
 
@@ -69,6 +72,7 @@ export const composeEnabledTools = ({
   toolsDetailed,
   injectedManifests,
   context,
+  legalOnly,
 }: ToolSetComposerInput): ComposedToolSet => {
   const initial: ComposedToolSet = {
     enabledManifests: toolsDetailed.enabledManifests,
@@ -77,5 +81,23 @@ export const composeEnabledTools = ({
   };
 
   const merged = mergeInjectedManifests(initial, injectedManifests);
+  if (legalOnly) {
+    const enabledManifests = merged.enabledManifests.flatMap((manifest) => {
+      const api = manifest.api.filter(({ name }) =>
+        isLegalToolAllowed(manifest.identifier, name, manifest.type),
+      );
+      return api.length ? [{ ...manifest, api }] : [];
+    });
+    const allowedNames = new Set(
+      enabledManifests.flatMap((manifest) =>
+        generateToolsFromManifest(manifest).map((tool) => tool.function.name),
+      ),
+    );
+    return {
+      enabledManifests,
+      enabledToolIds: enabledManifests.map(({ identifier }) => identifier),
+      tools: merged.tools?.filter((tool) => allowedNames.has(tool.function?.name)),
+    };
+  }
   return context.scope === 'page' ? dropPageAgent(merged) : merged;
 };

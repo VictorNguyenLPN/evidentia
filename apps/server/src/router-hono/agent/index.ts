@@ -6,7 +6,6 @@ import { agentInboxReport } from './handlers/agentInboxReport';
 import { botCallback } from './handlers/botCallback';
 import { botReplay } from './handlers/botReplay';
 import { botWakeFlush } from './handlers/botWakeFlush';
-import { channelAdvance, channelCallback, channelWatchReport } from './handlers/channel';
 import { deviceToolCompletion } from './handlers/deviceToolCompletion';
 import {
   documentAccess,
@@ -20,7 +19,6 @@ import { gatewayCallback } from './handlers/gatewayCallback';
 import { gatewayCron } from './handlers/gatewayCron';
 import { gatewayDesiredConnections } from './handlers/gatewayDesiredConnections';
 import { gatewayStart } from './handlers/gatewayStart';
-import { groupMemberCallback } from './handlers/groupMemberCallback';
 import { inboundWebhookReport } from './handlers/inboundWebhookReport';
 import { llmRelayChunks, llmRelayPayload } from './handlers/llmRelay';
 import { mcpClientExpire } from './handlers/mcpClientExpire';
@@ -34,7 +32,6 @@ import { platformWebhook } from './handlers/platformWebhook';
 import { reapOperations } from './handlers/reapOperations';
 import { runStep, runStepHealth } from './handlers/runStep';
 import { shellExpire } from './handlers/shellExpire';
-import { subAgentCallback } from './handlers/subAgentCallback';
 import { toolResult } from './handlers/toolResult';
 import { bearerSecretAuth } from './middlewares/bearerSecretAuth';
 import { deviceGatewayServiceAuth } from './middlewares/deviceGatewayServiceAuth';
@@ -61,10 +58,6 @@ app.post('/run', qstashAuth(), runStep);
 app.post('/mcp-elicitation-resume', mcpQueueAuth(), mcpElicitationResume);
 app.post('/mcp-elicitation-expire', mcpQueueAuth(), mcpElicitationExpire);
 app.get('/run', runStepHealth);
-
-app.post('/channel/advance', qstashAuth(), channelAdvance);
-app.post('/channel/watch-report', qstashAuth(), channelWatchReport);
-app.post('/webhooks/channel-callback', qstashAuth(), channelCallback);
 
 // POST /api/agent/webhooks/inbox-report — a mail-woken run finished: post its answer to the
 // owner's direct Channel (QStash)
@@ -148,12 +141,6 @@ app.post('/webhooks/bot-replay', qstashAuth(), botReplay);
 
 // POST /api/agent/webhooks/bot-wake-flush — delayed flush of the bot-wake channel scheduler (QStash)
 app.post('/webhooks/bot-wake-flush', qstashAuth(), botWakeFlush);
-
-// POST /api/agent/webhooks/subagent-callback — sub-agent completion bridge (QStash)
-app.post('/webhooks/subagent-callback', qstashAuth(), subAgentCallback);
-
-// POST /api/agent/webhooks/group-member-callback — group-action member bridge (QStash)
-app.post('/webhooks/group-member-callback', qstashAuth(), groupMemberCallback);
 
 // POST /api/agent/webhooks/:platform[/:appId] — Chat SDK bot platform webhooks
 app.post('/webhooks/:platform/:appId?', platformWebhook);

@@ -26,12 +26,12 @@ const webContext: SettingsSearchContext = {
 };
 
 describe('settings search index', () => {
-  it('only exposes the channel decision setting when channels are enabled', () => {
+  it('indexes Decision models independently of Channels', () => {
     const item = SETTINGS_SEARCH_ITEMS.find(
       (entry) => entry.labelKey === 'serviceModel.role.decision.title',
     )!;
 
-    expect(item.visible?.({ ...webContext, enableChannels: false }) ?? true).toBe(false);
+    expect(item.visible?.({ ...webContext, enableChannels: false }) ?? true).toBe(true);
     expect(item.visible?.({ ...webContext, enableChannels: true }) ?? true).toBe(true);
   });
 

@@ -14,7 +14,7 @@ import { useChatStore } from '@/store/chat';
 import { topicMapKey } from '@/store/chat/utils/topicMapKey';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors, workspaceUserSettingsSelectors } from '@/store/user/selectors';
-import { getConfiguredExecutorModel } from '@/store/user/slices/settings/selectors/systemAgent';
+import { getConfiguredChatLlm } from '@/store/user/slices/settings/selectors/systemAgent';
 import type { ChatTopic } from '@/types/topic';
 
 export interface EffectiveConversationModelConfig {
@@ -116,6 +116,14 @@ export const getEffectiveConversationModelConfig = (
   // Guard on topicDataMap: this runs inside UI actions whose tests build
   // partially-mocked chat stores, and a capability guard must never throw.
   const chatState = useChatStore.getState();
+  const pendingLlm = chatState.pendingNewTopicLlm;
+  if (
+    pendingLlm &&
+    !context.topicId &&
+    !context.subAgentId &&
+    pendingLlm.agentId === context.agentId
+  )
+    return { model: pendingLlm.model, provider: pendingLlm.provider };
   const topic = getConversationTopic(context, chatState.topicDataMap);
   const modelAgentId = context.subAgentId ?? context.agentId;
   const agentState = getAgentStoreState();
@@ -129,7 +137,7 @@ export const getEffectiveConversationModelConfig = (
   return resolveEffectiveConversationModelConfig(modelAgentId, {
     agent,
     currentUserId,
-    executorModel: getConfiguredExecutorModel(userState),
+    executorModel: getConfiguredChatLlm(userState),
     memberOverride,
     sharedConfig,
     topic,
@@ -141,6 +149,7 @@ export const useEffectiveConversationModelConfig = (
   context: EffectiveConversationModelContext,
 ): EffectiveConversationModelConfig => {
   const topic = useChatStore((state) => getConversationTopic(context, state.topicDataMap));
+  const pendingLlm = useChatStore((state) => state.pendingNewTopicLlm);
   const modelAgentId = context.subAgentId ?? context.agentId;
   const [agent, sharedConfig] = useAgentStore((state) => [
     agentByIdSelectors.getAgentById(modelAgentId)(state),
@@ -149,8 +158,16 @@ export const useEffectiveConversationModelConfig = (
   const [currentUserId, memberOverride, executorModel] = useUserStore((state) => [
     userProfileSelectors.userId(state),
     workspaceUserSettingsSelectors.agentModelOverrideById(modelAgentId)(state),
-    getConfiguredExecutorModel(state),
+    getConfiguredChatLlm(state),
   ]);
+
+  if (
+    pendingLlm &&
+    !context.topicId &&
+    !context.subAgentId &&
+    pendingLlm.agentId === context.agentId
+  )
+    return { model: pendingLlm.model, provider: pendingLlm.provider };
 
   return resolveEffectiveConversationModelConfig(modelAgentId, {
     agent,

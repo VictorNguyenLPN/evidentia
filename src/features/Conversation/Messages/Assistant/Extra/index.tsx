@@ -1,7 +1,7 @@
 import { LOADING_FLAT } from '@lobechat/const';
 import { isRemoteHeterogeneousType } from '@lobechat/heterogeneous-agents';
 import { type ModelPerformance, type ModelUsage } from '@lobechat/types';
-import { Flexbox } from '@lobehub/ui';
+import { Flexbox, Text } from '@lobehub/ui';
 import { memo } from 'react';
 
 import { useUserStore } from '@/store/user';
@@ -41,13 +41,19 @@ export const AssistantMessageExtra = memo<AssistantMessageExtraProps>(
       content !== LOADING_FLAT &&
       (!!model || (!!provider && isRemoteHeterogeneousType(provider)));
     const showTranslate = isLogin && !!extra?.translate;
+    const showModel = !showUsage && !loading && content !== LOADING_FLAT && !!model;
 
-    if (!showUsage && !showTranslate) return null;
+    if (!showUsage && !showTranslate && !showModel) return null;
 
     return (
       <Flexbox gap={8} style={{ marginTop: !!tools?.length ? 8 : 4 }}>
         {showUsage && (
           <Usage model={model!} performance={performance} provider={provider!} usage={usage} />
+        )}
+        {showModel && (
+          <Text fontSize={12} type="secondary">
+            {model}
+          </Text>
         )}
         {showTranslate && (
           <ExtraContainer>

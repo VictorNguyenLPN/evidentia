@@ -7,8 +7,18 @@ import { messageService } from '@/services/message';
 import { agentByIdSelectors, agentSelectors } from '@/store/agent/selectors';
 import { type ChatStore } from '@/store/chat/store';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
+import { useUserStore } from '@/store/user/store';
 
 import { useChatStore } from '../../../../../store';
+
+const mocks = vi.hoisted(() => ({ isDesktop: false }));
+
+vi.mock('@lobechat/const', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  get isDesktop() {
+    return mocks.isDesktop;
+  },
+}));
 
 vi.mock('@/services/resourcePermission', () => ({
   resourcePermissionService: { getGeneralAccess: vi.fn() },
@@ -30,10 +40,12 @@ const originalMessages = [
 ] as any[];
 
 const closeToast = vi.fn();
+const initialUserSettings = useUserStore.getState().settings;
 
 const getMessageIds = () => (useChatStore.getState().dbMessagesMap[key] ?? []).map((m) => m.id);
 
 beforeEach(() => {
+  mocks.isDesktop = false;
   vi.spyOn(agentSelectors, 'getAgentConfigById').mockImplementation(
     () => () => ({ model: 'gpt-4o-mini', provider: 'openai' }) as any,
   );
@@ -60,6 +72,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  useUserStore.setState({ settings: initialUserSettings });
   vi.restoreAllMocks();
   closeToast.mockReset();
 });
@@ -246,7 +259,24 @@ describe('executeCompression', () => {
         });
       });
 
-    it('uses the model pinned to the topic over the agent default', async () => {
+    it.each([undefined, { beforeMessageId: 'assistant-1' }])(
+      'uses the configured Web Flash model when the conversation has a pinned chat model',
+      async (options) => {
+        pinTopicModel();
+        useUserStore.setState({
+          settings: {
+            systemAgent: { roles: { flash: { model: 'flash-test', provider: 'google' } } },
+          },
+        });
+
+        const params = await runWithSummary(options);
+
+        expect(params).toMatchObject({ model: 'flash-test', provider: 'google' });
+      },
+    );
+
+    it('uses the model pinned to the topic on the native desktop app', async () => {
+      mocks.isDesktop = true;
       pinTopicModel();
 
       const params = await runWithSummary();
@@ -254,7 +284,8 @@ describe('executeCompression', () => {
       expect(params).toMatchObject({ model: 'claude-opus-4-8', provider: 'anthropic' });
     });
 
-    it('uses the pinned model for the exceeded-context compact-and-retry', async () => {
+    it('uses the pinned model for native desktop compact-and-retry', async () => {
+      mocks.isDesktop = true;
       pinTopicModel();
 
       // Same options the ExceededContextWindowError card passes.
@@ -264,6 +295,7 @@ describe('executeCompression', () => {
     });
 
     it('falls back to the agent default when the topic has no pinned model', async () => {
+      mocks.isDesktop = true;
       act(() => {
         useChatStore.setState({
           topicDataMap: { [agentId]: { items: [{ id: topicId }] } as any },
@@ -276,6 +308,7 @@ describe('executeCompression', () => {
     });
 
     it('ignores a heterogeneous runtime pin, which the chat endpoint cannot serve', async () => {
+      mocks.isDesktop = true;
       vi.spyOn(agentByIdSelectors, 'isAgentHeterogeneousById').mockImplementation(() => () => true);
       // snapshotAgentModel pins the CLI runtime type as the topic provider.
       act(() => {
@@ -292,6 +325,7 @@ describe('executeCompression', () => {
     });
 
     it('falls back to the agent default when the topic pin has no provider', async () => {
+      mocks.isDesktop = true;
       act(() => {
         useChatStore.setState({
           topicDataMap: { [agentId]: { items: [{ id: topicId, model: 'gpt-5' }] } as any },

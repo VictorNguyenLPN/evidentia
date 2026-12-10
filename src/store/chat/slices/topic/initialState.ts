@@ -1,3 +1,5 @@
+import type { ServiceModelRef } from '@lobechat/types';
+
 import { createReplicaState, type ReplicaPagedData, type ReplicaState } from '@/libs/replica';
 import { type ChatTopic, type TopicQuerySortBy } from '@/types/topic';
 
@@ -105,6 +107,7 @@ export interface ChatTopicState {
    * conversation-only inside it.
    */
   pendingNewTopicDirectory?: PendingNewTopicDirectory;
+  pendingNewTopicLlm?: ServiceModelRef & { agentId: string };
   searchTopics: ChatTopic[];
   /**
    * Unified topic data map for each agent
@@ -147,6 +150,7 @@ export const initialTopicState: ChatTopicState = {
   allTopicsDrawerOpen: false,
   creatingTopic: false,
   isSearchingTopic: false,
+  pendingNewTopicLlm: undefined,
   searchTopics: [],
   topicDataMap: {},
   topicDetailMap: {},

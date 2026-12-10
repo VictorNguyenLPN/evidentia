@@ -12,6 +12,7 @@ export const RECOMMENDED_SERVICE_MODELS = {
   embedding: { model: 'gemini-embedding-2', provider: 'google' },
   executor: { model: 'gemini-3.8-flash', provider: 'google' },
   flash: { model: 'gemini-3.1-flash-lite', provider: 'google' },
+  llm: { model: 'gemini-3.8-flash', provider: 'google' },
   orchestrator: { model: 'gemini-3.1-pro-preview', provider: 'google' },
 } satisfies ServiceModels;
 
@@ -22,13 +23,18 @@ const asModelRef = (candidate?: Partial<ServiceModelRef> | null): ServiceModelRe
     ? { model: candidate.model, provider: candidate.provider }
     : undefined;
 
+export const getServiceModelSelection = (role: ServiceModelRole, settings?: LegacySettings) => {
+  const roles = settings?.systemAgent?.roles;
+  return role === 'llm' && roles?.llm === undefined ? roles?.executor : roles?.[role];
+};
+
 export const resolveServiceModel = (
   role: ServiceModelRole,
   settings?: LegacySettings,
   legacyFileEmbedding?: ServiceModelRef,
 ): ServiceModelRef => {
   const config = settings?.systemAgent;
-  const choice = config?.roles?.[role];
+  const choice = getServiceModelSelection(role, settings);
   // Null is an explicit reset. Missing means a pre-role settings record.
   if (choice === null) return RECOMMENDED_SERVICE_MODELS[role];
   const model = asModelRef(choice);
@@ -40,6 +46,7 @@ export const resolveServiceModel = (
     embedding: asModelRef(config?.fileEmbedding) ?? legacyFileEmbedding,
     executor: settings?.defaultAgent?.config,
     flash: asModelRef(config?.tiers?.flash) ?? config?.topic,
+    llm: settings?.defaultAgent?.config,
     orchestrator: asModelRef(config?.goal) ?? config?.tiers?.main,
   };
   return asModelRef(legacy[role]) ?? RECOMMENDED_SERVICE_MODELS[role];

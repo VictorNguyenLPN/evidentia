@@ -163,6 +163,10 @@ export class ChatTopicActionImpl {
     this.#set({ pendingNewTopicDirectory: value }, false, n('setPendingNewTopicDirectory'));
   };
 
+  setPendingNewTopicLlm = (value: ChatStore['pendingNewTopicLlm']): void => {
+    this.#set({ pendingNewTopicLlm: value }, false, n('setPendingNewTopicLlm'));
+  };
+
   openNewTopicOrSaveTopic = (): Promise<void> => openNewTopicOrSaveTopicImpl(this.#get);
 
   createTopic = (sessionId?: string): Promise<string | undefined> =>

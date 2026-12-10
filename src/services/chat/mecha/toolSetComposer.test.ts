@@ -30,6 +30,24 @@ const PAGE_AGENT_MANIFEST = makeManifest(PageAgentIdentifier, 'initPage');
 const OTHER_MANIFEST = makeManifest('lobe-agent-documents', 'readDocument');
 
 describe('composeEnabledTools', () => {
+  it('offers only read-only knowledge APIs to the Evidentia Web model', () => {
+    const search = makeManifest('lobe-knowledge-base', 'searchKnowledgeBase');
+    const create = makeManifest('lobe-knowledge-base', 'createDocument');
+    const knowledge = { ...search, api: [...search.api, ...create.api] };
+    const result = composeEnabledTools({
+      context: {},
+      injectedManifests: [makeManifest('lobe-agent', 'callSubAgent')],
+      legalOnly: true,
+      toolsDetailed: makeToolsDetailed([knowledge]),
+    });
+
+    expect(result.enabledToolIds).toEqual(['lobe-knowledge-base']);
+    expect(result.enabledManifests[0].api.map(({ name }) => name)).toEqual(['searchKnowledgeBase']);
+    expect(result.tools?.map((tool) => tool.function?.name)).toEqual(
+      generateToolsFromManifest(search).map((tool) => tool.function.name),
+    );
+  });
+
   describe('mergeInjectedManifests', () => {
     it('returns base unchanged when no injection and no filter triggers', () => {
       const toolsDetailed = makeToolsDetailed([OTHER_MANIFEST]);

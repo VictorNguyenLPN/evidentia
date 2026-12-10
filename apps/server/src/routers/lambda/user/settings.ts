@@ -2,10 +2,10 @@ import { hasApiKeyScope, isFullAccessApiKey } from '@lobechat/const/apiKeyScope'
 import { MAX_ISLAND_DISMISSALS } from '@lobechat/const/goal';
 import type { UserSettings } from '@lobechat/types';
 import {
+  evidentiaServiceModelSelectionSchema,
   HETERO_PERMISSION_MODES,
   NotificationSettingsSchema,
   PERSONAL_SYSTEM_AGENT_KEYS,
-  serviceModelSelectionSchema,
   UserPreferenceSchema,
   UserSettingsSchema,
 } from '@lobechat/types';
@@ -111,7 +111,10 @@ export const settingsRouter = router({
     }),
   updateServiceModelRoles: userProcedure
     .input(
-      z.object({ roles: serviceModelSelectionSchema, workspaceId: z.string().min(1).nullable() }),
+      z.object({
+        roles: evidentiaServiceModelSelectionSchema,
+        workspaceId: z.string().min(1).nullable(),
+      }),
     )
     .mutation(async ({ ctx, input: { roles, workspaceId } }) => {
       if (workspaceId) {

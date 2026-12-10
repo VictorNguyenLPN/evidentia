@@ -246,14 +246,7 @@ describe('generated OpenAPI document', () => {
   });
 
   it('shapes every list through the shared page components', () => {
-    const lists = [
-      '/api/v1/agents',
-      '/api/v1/agent-groups',
-      '/api/v1/api-keys',
-      '/api/v1/mcp-servers',
-      '/api/v1/tasks',
-      '/api/v1/topics',
-    ];
+    const lists = ['/api/v1/api-keys', '/api/v1/mcp-servers', '/api/v1/topics'];
     for (const path of lists) {
       const body = (spec.paths as Record<string, any>)[path].get.responses['200'].content[
         'application/json'
@@ -271,6 +264,12 @@ describe('generated OpenAPI document', () => {
         total: { $ref: '#/components/schemas/PageTotal' },
       });
     }
+  });
+
+  it('leaves retired agent, group and task routes out of the Evidentia API', () => {
+    const retired =
+      /^\/api\/v1\/(?:agent-groups|agents|chat-groups|goals|im|signals|tasks)(?:\/|$)/;
+    expect(Object.keys(spec.paths ?? {}).filter((path) => retired.test(path))).toEqual([]);
   });
 
   it('keeps the OpenResponses error shape on POST /responses', () => {
@@ -298,13 +297,10 @@ describe('generated OpenAPI document', () => {
     const byKey = Object.fromEntries(ids.map(({ id, key }) => [key, id]));
     expect(byKey).toMatchObject({
       'DELETE /api/v1/memories/{category}/{id}': 'memories.deleteEntry',
-      'GET /api/v1/agents': 'agents.list',
-      'GET /api/v1/agents/{id}': 'agents.get',
       'GET /api/v1/files/{id}/chunks': 'files.listChunks',
       'GET /api/v1/health': 'health.check',
       'GET /api/v1/users/me': 'users.me',
       'POST /api/v1/files/batches': 'files.uploadBatch',
-      'POST /api/v1/tasks/{id}/runs': 'tasks.run',
     });
   });
 
@@ -328,8 +324,6 @@ describe('generated OpenAPI document', () => {
     expect(invalid.map(({ key }) => key)).toEqual([]);
 
     const scopesOf = (key: string) => operations().find((entry) => entry.key === key)!.op;
-    expect(scopesOf('GET /api/v1/agents')['x-required-scopes']).toEqual(['agent:read']);
-    expect(scopesOf('POST /api/v1/agents')['x-required-scopes']).toEqual(['agent:write']);
     // Stacked gates collapse into one all-of list.
     expect(scopesOf('POST /api/v1/responses')['x-required-scopes']).toEqual([
       'agent:write',
@@ -364,14 +358,9 @@ describe('generated OpenAPI document', () => {
         response: op.responses['200'].content['application/json'].example,
       };
     };
-    for (const path of ['/api/v1/agents', '/api/v1/topics', '/api/v1/messages', '/api/v1/files'])
+    for (const path of ['/api/v1/topics', '/api/v1/messages', '/api/v1/files'])
       expect(media(path, 'get').response, path).toMatchObject({ success: true });
-    for (const path of [
-      '/api/v1/agents',
-      '/api/v1/topics',
-      '/api/v1/messages',
-      '/api/v1/files/queries',
-    ]) {
+    for (const path of ['/api/v1/topics', '/api/v1/messages', '/api/v1/files/queries']) {
       const { request, response } = media(path, 'post');
       expect(request, path).toBeDefined();
       expect(response, path).toMatchObject({ success: true });

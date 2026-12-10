@@ -44,6 +44,7 @@ export const executeGatewayTurn = async (
     cleanupTempMessages,
     clearOptimisticTopicActive,
     isOptimisticTopicActive,
+    newTopicModelOverride,
     operationId,
     optimisticTopic,
     parentId,
@@ -78,6 +79,12 @@ export const executeGatewayTurn = async (
       onStartRequestSent: () =>
         get().updateOperationMetadata(operationId, { inputEditorTempState: null }),
       onTopicCreated: context.isolatedTopic ? onTopicCreated : undefined,
+      ...(newTopicModelOverride && {
+        newTopicLlm: {
+          model: newTopicModelOverride.model,
+          provider: newTopicModelOverride.provider,
+        },
+      }),
       parentOperationId: operationId,
       clientOperations,
       replacesOperationId: replaceableGatewayOperationId,
@@ -98,6 +105,8 @@ export const executeGatewayTurn = async (
     }
 
     if (result.topicId) {
+      if (newTopicModelOverride && get().pendingNewTopicLlm === newTopicModelOverride)
+        get().setPendingNewTopicLlm(undefined);
       if (optimisticTopic && isOptimisticTopicActive()) {
         clearOptimisticTopicActive();
       }

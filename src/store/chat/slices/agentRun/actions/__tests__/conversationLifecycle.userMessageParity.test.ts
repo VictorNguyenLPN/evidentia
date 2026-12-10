@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { agentService } from '@/services/agent';
 import { aiChatService } from '@/services/aiChat';
+import { topicMapKey } from '@/store/chat/utils/topicMapKey';
 import { getSessionStoreState } from '@/store/session';
 
 import { useChatStore } from '../../../../store';
@@ -87,6 +88,27 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+});
+
+it('persists and runs the Web reply with the same conversation LLM', async () => {
+  const llm = { model: 'gpt-4.1-mini', provider: 'openai' };
+  act(() => {
+    useChatStore.setState({
+      topicDataMap: {
+        [topicMapKey({ agentId: context.agentId })]: {
+          items: [{ ...llm, id: context.topicId, title: 'Existing chat' }],
+        } as ReturnType<typeof useChatStore.getState>['topicDataMap'][string],
+      },
+    });
+  });
+
+  await sendThroughClientRuntime({ context, message: 'Continue using this model' });
+
+  const request = vi.mocked(aiChatService.sendMessageInServer).mock.calls[0][0];
+  expect(request.newAssistantMessage).toMatchObject(llm);
+  expect(useChatStore.getState().executeClientAgent).toHaveBeenCalledWith(
+    expect.objectContaining({ modelOverride: llm }),
+  );
 });
 
 describe('sendMessage: the gateway persists the user message a client-runtime send persists', () => {

@@ -26,7 +26,7 @@ import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors } from '@/store/agent/selectors';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 import { useUserStore } from '@/store/user';
-import { getConfiguredExecutorModel } from '@/store/user/slices/settings/selectors/systemAgent';
+import { getConfiguredChatLlm } from '@/store/user/slices/settings/selectors/systemAgent';
 
 import { WorkspaceAgentDevicePolicy } from '../ProfileEditor/WorkspaceAgentDevicePolicy';
 import { WorkspaceAgentModelPolicy } from '../ProfileEditor/WorkspaceAgentModelPolicy';
@@ -47,7 +47,7 @@ const EngineEditor = memo(() => {
     isShared && AGENT_SHARE_ALLOWED_PROVIDERS && !shareModelExempt
       ? chatModels.filter((provider) => AGENT_SHARE_ALLOWED_PROVIDERS?.includes(provider.id))
       : undefined;
-  const executor = useUserStore(getConfiguredExecutorModel, isEqual);
+  const executor = useUserStore(getConfiguredChatLlm, isEqual);
   const model = executor?.model ?? config?.model;
   const provider = executor?.provider ?? config?.provider;
   const canEditModel = canEdit && !executor;

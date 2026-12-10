@@ -116,18 +116,18 @@ it('shows overall progress and navigates all four steps through Previous and Nex
   clickNext();
   expect(await screen.findByText('Step 4 / 4')).toBeVisible();
   expect(state.finishOnboarding).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole('button', { name: 'executor · google' }));
+  fireEvent.click(screen.getByRole('button', { name: 'llm · google' }));
 
   clickPrevious();
   expect(screen.getByText('Step 3 / 4')).toBeVisible();
   expect(screen.getByPlaceholderText('username.placeholder')).toHaveValue('Ada');
   clickNext();
-  expect(await screen.findByRole('button', { name: 'executor · custom-provider' })).toBeVisible();
+  expect(await screen.findByRole('button', { name: 'llm · custom-provider' })).toBeVisible();
   clickNext();
   await waitFor(() => expect(state.finishOnboarding).toHaveBeenCalledOnce());
   expect(screen.getByTestId('location')).toHaveTextContent(/^\/settings$/);
   expect(state.updateServiceModelRoles).toHaveBeenCalledWith(
-    expect.objectContaining({ executor: { model: 'custom-model', provider: 'custom-provider' } }),
+    expect.objectContaining({ llm: { model: 'custom-model', provider: 'custom-provider' } }),
     'personal',
   );
 });
@@ -135,7 +135,7 @@ it('shows overall progress and navigates all four steps through Previous and Nex
 it('requires the earlier setup steps even when the model step URL is opened directly', () => {
   renderPage('/onboarding?step=4');
   expect(screen.getByText('Step 1 / 4')).toBeVisible();
-  expect(screen.queryByRole('button', { name: 'executor · google' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'llm · google' })).not.toBeInTheDocument();
 });
 
 it('resumes at name setup when language was already saved', () => {

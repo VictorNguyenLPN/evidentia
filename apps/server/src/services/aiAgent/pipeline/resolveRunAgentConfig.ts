@@ -278,7 +278,7 @@ export const resolveRunAgentConfig = async (
     !isHeterogeneousAgentModelId(row.model) &&
     !modelOverride &&
     !providerOverride
-      ? await resolveConfiguredServiceModel(deps.db, deps.userId, 'executor', deps.workspaceId)
+      ? await resolveConfiguredServiceModel(deps.db, deps.userId, 'llm', deps.workspaceId)
       : undefined;
 
   // --- shared rules ---

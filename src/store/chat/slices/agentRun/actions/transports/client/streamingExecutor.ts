@@ -65,7 +65,7 @@ import { getToolStoreState } from '@/store/tool';
 import { type StoreSetter } from '@/store/types';
 import { toolInterventionSelectors } from '@/store/user/selectors';
 import {
-  getConfiguredExecutorModel,
+  getConfiguredChatLlm,
   getServiceModel,
 } from '@/store/user/slices/settings/selectors/systemAgent';
 import { getUserStoreState } from '@/store/user/store';
@@ -206,7 +206,7 @@ export class StreamingExecutorActionImpl {
       (resolvedAgentConfig.agentConfig?.agencyConfig?.heterogeneousProvider ||
       isHeterogeneousAgentModelId(resolvedAgentConfig.agentConfig?.model)
         ? undefined
-        : getConfiguredExecutorModel(getUserStoreState()));
+        : getConfiguredChatLlm(getUserStoreState()));
     const agentConfig: ResolvedAgentConfig =
       (modelResolution || chatConfigOverride) && resolvedAgentConfig.agentConfig
         ? {
@@ -315,6 +315,7 @@ export class StreamingExecutorActionImpl {
     const { enabledToolIds, enabledManifests, tools } = composeEnabledTools({
       context: { scope },
       injectedManifests: initialContext?.initialContext?.injectedManifests,
+      legalOnly: !isDesktop,
       toolsDetailed,
     });
 
@@ -386,7 +387,7 @@ export class StreamingExecutorActionImpl {
           enabledToolIds,
           manifestMap: toolManifestMap,
           sourceMap: {},
-          tools: toolsDetailed.tools ?? [],
+          tools: tools ?? [],
         },
         // What this run may do — the approval mode its tool calls answer to.
         principal: { policy: { userIntervention: userInterventionConfig } },

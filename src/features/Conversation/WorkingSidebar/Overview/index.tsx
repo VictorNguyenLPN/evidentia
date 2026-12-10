@@ -1,5 +1,6 @@
 'use client';
 
+import { isDesktop } from '@lobechat/const';
 import type { DeviceGitLinkedPullRequest } from '@lobechat/types';
 import { Button, Center, Empty, Flexbox, toast } from '@lobehub/ui';
 import { SkillsIcon } from '@lobehub/ui/icons';
@@ -514,7 +515,7 @@ const Overview = memo<OverviewProps>(
           </Center>
         )}
 
-        <GoalSection className={sectionProps(showEmptyWorkspace).className} />
+        {isDesktop && <GoalSection className={sectionProps(showEmptyWorkspace).className} />}
         <ProgressSection className={sectionProps(showEmptyWorkspace).className} />
 
         {visibleWorks.length > 0 && (

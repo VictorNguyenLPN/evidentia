@@ -1,12 +1,18 @@
 import { createCallAgentManifest } from '@lobechat/builtin-tool-agent-management';
+import { isDesktop } from '@lobechat/const';
 import { formatSelectedSkillsContext, formatSelectedToolsContext } from '@lobechat/context-engine';
 import type { SendMessageServerResponse } from '@lobechat/types';
 
 import { aiChatService } from '@/services/aiChat';
+import { resolveAgentConfig } from '@/services/chat/mecha/agentConfigResolver';
 import { messageService } from '@/services/message';
 import { getAgentStoreState } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
-import { dbMessageSelectors, displayMessageSelectors } from '@/store/chat/selectors';
+import {
+  dbMessageSelectors,
+  displayMessageSelectors,
+  topicSelectors,
+} from '@/store/chat/selectors';
 import { leaveBlankConversationBucket } from '@/store/chat/slices/agentRun/actions/clearBlankBucket';
 import { executeDirectMention } from '@/store/chat/slices/agentRun/actions/dispatch/directMentionExecutor';
 import type { ChatStore } from '@/store/chat/store';
@@ -18,6 +24,8 @@ import { isLocalOnlyMessage } from '@/store/chat/utils/localMessages';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
+import { getConfiguredChatLlm } from '@/store/user/slices/settings/selectors/systemAgent';
+import { getUserStoreState } from '@/store/user/store';
 
 import { parseSelectedSkillsFromEditorData, parseSelectedToolsFromEditorData } from '../commandBus';
 import { resolveSendResponseMessages } from '../persistedMessages';
@@ -76,6 +84,7 @@ export const executeClientTurn = async (
     cleanupTempMessages,
     isOptimisticTopicActive,
     messages,
+    newTopicModelOverride,
     newTopicModelSnapshot,
     operationId,
     optimisticTopic,
@@ -92,13 +101,29 @@ export const executeClientTurn = async (
   } = optimistic;
 
   let data: SendMessageServerResponse | undefined;
+  let runLlm: { model: string; provider: string } | undefined;
   const isCreatedTopicResponse = (response?: SendMessageServerResponse) =>
     Boolean(response && (response.isCreateNewTopic || (willCreateNewTopic && !!response.topicId)));
 
   try {
     throwIfSendAborted(signal);
-    const { model, provider } = agentSelectors.getAgentConfigById(agentId)(getAgentStoreState());
     const topicId = operationContext.topicId;
+    const pinnedLlm =
+      !isDesktop && !willCreateNewTopic && topicId
+        ? topicSelectors.getTopicModelById(topicId)(get())
+        : undefined;
+    const selection = isDesktop
+      ? newTopicModelOverride
+      : (newTopicModelSnapshot ?? pinnedLlm ?? getConfiguredChatLlm(getUserStoreState()));
+    const defaultLlm =
+      selection?.model && selection.provider
+        ? selection
+        : isDesktop
+          ? agentSelectors.getAgentConfigById(agentId)(getAgentStoreState())
+          : resolveAgentConfig({ agentId, scope: operationContext.scope }).agentConfig;
+    const model = selection?.model ?? defaultLlm.model;
+    const provider = selection?.provider || defaultLlm.provider;
+    if (!isDesktop && model && provider) runLlm = { model, provider };
 
     const previouslyMentionedSkills = new Set<string>();
     const previouslyMentionedTools = new Set<string>();
@@ -175,6 +200,12 @@ export const executeClientTurn = async (
     let finalTopicId = data.topicId ?? operationContext.topicId;
     const finalThreadId = data.createdThreadId ?? operationContext.threadId;
     const isCreateNewTopic = isCreatedTopicResponse(data);
+    if (
+      isCreateNewTopic &&
+      newTopicModelOverride &&
+      get().pendingNewTopicLlm === newTopicModelOverride
+    )
+      get().setPendingNewTopicLlm(undefined);
 
     if (data?.topics) {
       finalTopicId = data.topicId;
@@ -402,6 +433,7 @@ export const executeClientTurn = async (
           initialContext: mergedAgentRuntimeInitialContext,
           metadata: requestMetadata,
           messages: displayMessages,
+          ...(runLlm && { modelOverride: runLlm }),
           parentMessageId: data.assistantMessageId,
           parentMessageType: 'assistant',
           parentOperationId: operationId,

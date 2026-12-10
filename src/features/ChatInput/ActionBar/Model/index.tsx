@@ -28,8 +28,7 @@ const ModelSwitch = memo(() => {
   const agentId = useAgentId();
   const selection = useAgentModelSelection(agentId);
   const { canDisplayModel, isModelLoading, selectionLockReason } = selection;
-  // The composer topic's pin when present, else the agent selection; a switch
-  // pins that topic, otherwise updates the agent.
+  // Display the model for the current conversation or draft.
   const {
     canSelectModel,
     model,
@@ -58,7 +57,9 @@ const ModelSwitch = memo(() => {
   const displayName = enabledModel?.displayName || model;
   const lockTooltip = useModelLockTooltip(
     displayName,
-    selection.usesExecutorRole && !topicId ? 'executorRole' : selectionLockReason,
+    !canSelectModel && selection.usesExecutorRole && !topicId
+      ? 'executorRole'
+      : selectionLockReason,
   );
   // The selected model may be one the viewer can no longer run (e.g. a workspace admin
   // lowered their tier): the chip says why, the way the panel row does.

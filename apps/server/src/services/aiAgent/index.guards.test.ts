@@ -65,6 +65,10 @@ vi.mock('@/server/services/agent', () => ({
   }),
 }));
 
+vi.mock('@/server/services/agent/resolveReference', () => ({
+  resolveAgentReference: vi.fn().mockResolvedValue({ agentId: 'agent-1', sessionId: null }),
+}));
+
 vi.mock('@/database/models/plugin', () => ({
   PluginModel: vi.fn().mockImplementation(function () {
     return { query: vi.fn().mockResolvedValue([]) };
@@ -77,7 +81,7 @@ vi.mock('@/database/models/topic', () => ({
       appendRunningOperationChild: mockAppendRunningOperationChild,
       armScheduledRun: mockArmScheduledRun,
       create: mockTopicCreate,
-      findById: vi.fn().mockResolvedValue(undefined),
+      findById: vi.fn().mockResolvedValue({ agentId: 'agent-1', id: 'topic-1' }),
       releaseTaskCallbackReservation: vi.fn().mockResolvedValue(undefined),
       tryReserveTaskCallback: vi.fn().mockResolvedValue(true),
       updateMetadata: vi.fn().mockResolvedValue(undefined),
@@ -175,7 +179,12 @@ describe('AiAgentService entry guards', () => {
     mockMessageUpdate.mockResolvedValue({});
     mockTopicCreate.mockResolvedValue({ id: 'topic-new' });
 
-    service = new AiAgentService({} as any, 'user-1');
+    service = new AiAgentService(
+      {
+        query: { userSettings: { findFirst: vi.fn().mockResolvedValue(undefined) } },
+      } as any,
+      'user-1',
+    );
   });
 
   describe('scheduleAgentRun', () => {
@@ -283,39 +292,20 @@ describe('AiAgentService entry guards', () => {
       ).rejects.toThrow('Intervention continuation reservation identity conflict');
     });
 
-    it('returns an error result when the supervisor is gone before the member claims its slot', async () => {
-      mockAppendRunningOperationChild.mockResolvedValue(false);
-
-      const result = await service.execAgent({
-        agentId: 'agent-1',
-        appContext: { topicId: 'topic-1' },
-        prompt: 'p',
-        topicStartOwnerOperationId: 'op-supervisor',
-      });
-
-      const errorMessage = 'Group supervisor finished before this member could start.';
-      expect(mockAppendRunningOperationChild).toHaveBeenCalledWith(
-        'topic-1',
-        'op-supervisor',
-        expect.objectContaining({ assistantMessageId: 'msg-assistant' }),
-      );
-      expect(result).toMatchObject({
-        assistantMessageId: 'msg-assistant',
-        autoStarted: false,
-        error: errorMessage,
-        status: 'error',
-        success: false,
-        topicId: 'topic-1',
-        userMessageId: 'msg-user',
-      });
-      expect(mockMessageUpdate).toHaveBeenCalledWith('msg-assistant', {
-        content: '',
-        error: {
-          body: { detail: errorMessage },
-          message: errorMessage,
-          type: 'ServerAgentRuntimeError',
-        },
-      });
+    it('rejects legacy agents and delegated runs before writing messages', async () => {
+      await expect(
+        service.execAgent({ agentId: 'other-agent', prompt: 'p' }),
+      ).rejects.toMatchObject({ code: 'NOT_FOUND' });
+      await expect(
+        service.execAgent({
+          agentId: 'agent-1',
+          appContext: { topicId: 'topic-1' },
+          prompt: 'p',
+          topicStartOwnerOperationId: 'op-supervisor',
+        }),
+      ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+      expect(mockAppendRunningOperationChild).not.toHaveBeenCalled();
+      expect(mockMessageCreate).not.toHaveBeenCalled();
     });
   });
 });

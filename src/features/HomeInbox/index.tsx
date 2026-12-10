@@ -1,3 +1,4 @@
+import { isDesktop } from '@lobechat/const';
 import { ActionIcon, createStaticStyles, cx, Flexbox } from '@lobehub/ui';
 import dayjs from 'dayjs';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
@@ -194,7 +195,7 @@ const HomeInbox = memo<HomeInboxProps>((props) => {
 
   // Goals are the one home feed that is not about today: they run for days, so
   // the dashboard is where you check on them.
-  const showGoals = isLogin === true && showRailSections;
+  const showGoals = isDesktop && isLogin === true && showRailSections;
   const useFetchHomeGoals = useGoalStore((s) => s.useFetchHomeGoals);
   const goalsSWR = useFetchHomeGoals(showGoals, cacheScope);
   // Read the replica view, not the hook: the persisted roll-up paints the rail

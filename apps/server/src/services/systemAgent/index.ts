@@ -47,7 +47,7 @@ export class SystemAgentService {
    * @returns The generated title string, or null on failure
    */
   async generateTopicTitle(params: {
-    lastAssistantContent: string;
+    lastAssistantContent?: string;
     topicId: string;
     userPrompt: string;
   }): Promise<string | null> {
@@ -66,7 +66,9 @@ export class SystemAgentService {
 
       const messages = [
         { content: userPrompt, role: 'user' as const },
-        { content: lastAssistantContent, role: 'assistant' as const },
+        ...(lastAssistantContent
+          ? [{ content: lastAssistantContent, role: 'assistant' as const }]
+          : []),
       ];
 
       const payload = chainSummaryTitle(messages, locale);

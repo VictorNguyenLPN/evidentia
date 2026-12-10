@@ -10,6 +10,8 @@ import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPer
 import { TopicRepository } from '@/database/repositories/topic';
 import { router } from '@/libs/trpc/lambda';
 import { GoalTopicHandoffService } from '@/server/services/goal/topicHandoff';
+import { generateEvidentiaTopicTitle } from '@/server/services/systemAgent/autoTitle';
+import { assertAvailableChatLlm } from '@/server/services/systemAgent/serviceModels';
 import { TopicArchiveService } from '@/server/services/topicArchive';
 
 import { assertWorkspaceRowManageable } from '../_helpers/assertWorkspaceRowManageable';
@@ -23,6 +25,21 @@ import { assertCreatorTopicTargets } from '../_helpers/shareVisitorTargetGuard';
 import { guardCtx, topicProcedure } from './procedures';
 
 export const updateRouter = router({
+  generateAutoTitle: topicProcedure
+    .use(withScopedPermission('topic:update'))
+    .input(z.object({ id: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      await assertCanUseTopicTargets(guardCtx(ctx), [input.id]);
+      await assertCreatorTopicTargets(guardCtx(ctx), [input.id]);
+      return generateEvidentiaTopicTitle(
+        ctx.serverDB,
+        {
+          userId: ctx.userId,
+          workspaceId: ctx.workspaceId ?? undefined,
+        },
+        input.id,
+      );
+    }),
   updateTopic: topicProcedure
     .use(withScopedPermission('topic:update'))
     .input(
@@ -107,6 +124,7 @@ export const updateRouter = router({
       await assertCreatorTopicTargets(guardCtx(ctx), [input.id]);
 
       const { id, ...value } = input;
+      await assertAvailableChatLlm(ctx.serverDB, ctx, value);
       return ctx.topicModel.updateModelPin(id, value);
     }),
   updateTopicMetadata: topicProcedure

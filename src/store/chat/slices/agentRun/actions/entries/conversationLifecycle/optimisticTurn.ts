@@ -251,8 +251,15 @@ export const setupOptimisticTurn = async (
     agentId: topicListAgentId,
     groupId: operationContext.groupId ?? undefined,
   };
+  const pendingLlm = get().pendingNewTopicLlm;
+  const newTopicModelOverride =
+    willCreateNewTopic && !context.topicId && pendingLlm?.agentId === operationContext.agentId
+      ? pendingLlm
+      : undefined;
   const newTopicModelSnapshot = willCreateNewTopic
-    ? snapshotAgentModel(operationContext.agentId)
+    ? newTopicModelOverride
+      ? { model: newTopicModelOverride.model, provider: newTopicModelOverride.provider }
+      : snapshotAgentModel(operationContext.agentId)
     : undefined;
 
   // Adopt the minted topic id synchronously with optimistic messages BEFORE post-switch awaits.
@@ -434,6 +441,7 @@ export const setupOptimisticTurn = async (
     existingTopic,
     isOptimisticTopicActive: () => optimisticTopicActive,
     messages,
+    newTopicModelOverride,
     newTopicModelSnapshot,
     operationId,
     optimisticTopic,

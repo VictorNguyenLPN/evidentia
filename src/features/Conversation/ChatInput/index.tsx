@@ -1,5 +1,6 @@
 'use client';
 
+import { isDesktop } from '@lobechat/const';
 import { type VoiceMessageRecording } from '@lobechat/types';
 import { type SlashOptions } from '@lobehub/editor';
 import {
@@ -578,10 +579,11 @@ const ChatInput = memo<ChatInputProps>(
             {!disableQueue && hasQueuedMessages && <QueueTray />}
             <TodoProgress topAttached={!disableQueue && hasQueuedMessages} />
             <OpStatusTray topAttached={(!disableQueue && hasQueuedMessages) || hasTodos} />
-            {/* Goals this conversation planned; sits last so it rides flush on the input. */}
-            <LinkedGoalTray
-              topAttached={(!disableQueue && hasQueuedMessages) || hasTodos || hasOpStatus}
-            />
+            {isDesktop && (
+              <LinkedGoalTray
+                topAttached={(!disableQueue && hasQueuedMessages) || hasTodos || hasOpStatus}
+              />
+            )}
           </Flexbox>
           <DesktopChatInput
             actionBarStyle={actionBarStyle}

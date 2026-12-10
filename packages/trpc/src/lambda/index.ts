@@ -8,6 +8,10 @@
  * @link https://trpc.io/docs/v11/procedures
  */
 
+import { TRPCError } from '@trpc/server';
+
+import { isRetiredEvidentiaRpc } from '@/const/legalPolicy';
+
 import { databaseError } from '../middleware/databaseError';
 import { openTelemetry } from '../middleware/openTelemetry';
 import { upstreamError } from '../middleware/upstreamError';
@@ -35,7 +39,14 @@ export const mergeRouters = trpc.mergeRouters;
  * Create an unprotected procedure
  * @link https://trpc.io/docs/v11/procedures
  **/
-const baseProcedure = trpc.procedure.use(openTelemetry).use(upstreamError).use(databaseError);
+const baseProcedure = trpc.procedure
+  .use(({ next, path }) => {
+    if (isRetiredEvidentiaRpc(path)) throw new TRPCError({ code: 'NOT_FOUND' });
+    return next();
+  })
+  .use(openTelemetry)
+  .use(upstreamError)
+  .use(databaseError);
 
 // `apiKeyScopeGuard` also covers public procedures: `createLambdaContext`
 // authenticates an `X-API-Key` before procedure selection, and several public

@@ -10,6 +10,7 @@ import type {
   ReviseOnboardingUnderstandingInput,
   StartOnboardingUnderstandingInput,
 } from '@lobechat/types';
+import { EVIDENTIA_SERVICE_MODEL_ROLES } from '@lobechat/types';
 import { type PartialDeep } from 'type-fest';
 
 import { lambdaClient } from '@/libs/trpc/client';
@@ -188,7 +189,14 @@ export class UserService {
   };
 
   updateServiceModelRoles = (roles: ServiceModelSelection, workspaceId: string | null) =>
-    lambdaClient.user.updateServiceModelRoles.mutate({ roles, workspaceId });
+    lambdaClient.user.updateServiceModelRoles.mutate({
+      roles: Object.fromEntries(
+        EVIDENTIA_SERVICE_MODEL_ROLES.flatMap((role) =>
+          roles[role] === undefined ? [] : [[role, roles[role]] as const],
+        ),
+      ),
+      workspaceId,
+    });
 
   resetUserSettings = async () => {
     return lambdaClient.user.resetSettings.mutate();

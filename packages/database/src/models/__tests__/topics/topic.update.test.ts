@@ -48,6 +48,20 @@ describe('TopicModel - Update', () => {
     await serverDB.delete(users);
   });
 
+  it('claims an automatic title once and preserves a manual rename', async () => {
+    await serverDB.insert(topics).values({ id: 'auto-title', title: 'First question', userId });
+    const claims = await Promise.all([
+      topicModel.claimAutoTitle('auto-title', 'First question'),
+      topicModel.claimAutoTitle('auto-title', 'First question'),
+    ]);
+    expect(claims.filter(Boolean)).toHaveLength(1);
+    await topicModel.update('auto-title', { title: 'My title' });
+    expect(
+      await topicModel.updateAutoTitle('auto-title', 'First question', 'Flash title'),
+    ).toBeNull();
+    expect(await topicModel.findById('auto-title')).toMatchObject({ title: 'My title' });
+  });
+
   describe('update', () => {
     it('should update a topic', async () => {
       const topicId = '123';

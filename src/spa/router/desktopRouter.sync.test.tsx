@@ -10,13 +10,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { BrandTextLoading } from '@/components/Loading/BrandTextLoading';
 import { AppsSkeleton } from '@/components/Skeleton/Apps';
 import { AgentConversationLayoutSkeleton } from '@/components/Skeleton/Conversation/AgentLayout';
-import { ConversationLayoutSkeleton } from '@/components/Skeleton/Conversation/Layout';
 import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
 import { DelayedFallback } from '@/components/Skeleton/Delayed';
 import { GoalSkeleton } from '@/components/Skeleton/Goal';
 import { GoalDetailSkeleton } from '@/components/Skeleton/GoalDetail';
 import { MemorySkeleton } from '@/components/Skeleton/Memory';
-import { GroupProfileRouteSkeleton, ProfileSkeleton } from '@/components/Skeleton/Profile';
+import { ProfileSkeleton } from '@/components/Skeleton/Profile';
 import { ProjectHomeSkeleton } from '@/components/Skeleton/ProjectHome';
 import { ResourceHomeSkeleton } from '@/components/Skeleton/ResourceHome';
 import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
@@ -117,7 +116,6 @@ describe('desktop router shared definition', () => {
         '/agent/agent-1/channel/slack',
         '/agent/agent-1/statistics',
         '/agent/agent-1/share',
-        '/group/group-1/profile',
       ]) {
         const matches = matchRoutes(createMainAreaRoutes(createMainAreaChildren), pathname);
         const meta = matches
@@ -260,12 +258,18 @@ describe('desktop router shared definition', () => {
   );
 
   it.each(mainAreaVariants)(
-    '%s opens a Channel thread as a page under its Channel',
+    '%s reserves retired collaboration paths for redirects',
     (_, factory) => {
-      const matches = matchRoutes(createMainAreaRoutes(factory), '/channels/chn_1/threads/cht_1');
-
-      expect(matches?.at(-2)?.route.path).toBe(':channelId');
-      expect(matches?.at(-1)?.params).toMatchObject({ channelId: 'chn_1', threadId: 'cht_1' });
+      for (const [path, root] of [
+        ['/agents', 'agents'],
+        ['/channels/chn_1/threads/cht_1', 'channels'],
+        ['/group/group-1/topic-1', 'group'],
+        ['/team/group/group-1/topic-1', 'group'],
+      ]) {
+        const route = matchRoutes(createMainAreaRoutes(factory), path)?.at(-1)?.route;
+        expect(route?.path).toBe(root + '/*');
+        expect((route?.element as ReactElement<{ to?: string }>)?.props.to).toBe('/');
+      }
     },
   );
 
@@ -449,7 +453,6 @@ describe('desktop router shared definition', () => {
       expect(new Set(fallbacks)).toEqual(
         new Set([
           AgentConversationLayoutSkeleton,
-          ConversationLayoutSkeleton,
           ConversationSegmentSkeleton,
           ProviderDetailSkeleton,
           RouteSegmentSkeleton,
@@ -466,7 +469,6 @@ describe('desktop router shared definition', () => {
           '/agent/agent-1/topic-1',
           [RouteSegmentSkeleton, AgentConversationLayoutSkeleton, ConversationSegmentSkeleton],
         ],
-        ['/group/group-1/topic-1', [RouteSegmentSkeleton, ConversationLayoutSkeleton]],
       ] as const) {
         const matches = matchRoutes(createRuntimeRoutes(pathname), pathname);
         const fallbackTypes = matches
@@ -518,8 +520,6 @@ describe('desktop router shared definition', () => {
         ['/agent/agent-1/goal/goal-1', GoalDetailSkeleton],
         ['/agent/agent-1/profile', ProfileSkeleton],
         ['/agent/agent-1/topic-1', AgentConversationLayoutSkeleton],
-        ['/group/group-1/profile', GroupProfileRouteSkeleton],
-        ['/group/group-1/topic-1', ConversationLayoutSkeleton],
         ['/settings/profile', SettingsPageSkeleton],
         ['/settings/provider/all', ProviderSettingsSkeleton],
         ['/settings/provider/openai', ProviderSettingsSkeleton],

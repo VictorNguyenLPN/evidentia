@@ -1922,7 +1922,7 @@ export default {
   'settingsSearch.tabKeywords.proxy': 'proxy, network, connection, proxy settings',
   'settingsSearch.tabKeywords.referral': 'referral, invite, rewards, bonus',
   'settingsSearch.tabKeywords.serviceModel':
-    'service model, model assignment, provider, orchestrator, executor, auditor, flash, embedding',
+    'service model, model assignment, provider, LLM, flash, embedding, decision',
   'settingsSearch.tabKeywords.skill': 'skills, plugins, tools',
   'settingsSearch.tabKeywords.stats': 'analytics, statistics, stats',
   'settingsSearch.tabKeywords.storage':
@@ -1940,7 +1940,7 @@ export default {
   'settingSystem.oauth.signout.confirm': 'Confirm sign out?',
   'settingSystem.oauth.signout.success': 'Sign out successful',
   'settingSystem.title': 'System Settings',
-  'serviceModel.executorManaged': 'The Executor model is set in Service Model settings.',
+  'serviceModel.executorManaged': 'The default chat model is set in Service Models.',
   'serviceModel.onboarding.error': 'Could not save your model choices. Try again.',
   'serviceModel.onboarding.title': 'Set up your models',
   'serviceModel.orchestratorManaged': 'The Orchestrator model is set in Service Model settings.',
@@ -1949,15 +1949,17 @@ export default {
     'Reviews results and evaluates acceptance evidence, including screenshots.',
   'serviceModel.role.auditor.title': 'Auditor',
   'serviceModel.role.decision.desc':
-    'Chooses which agents reply to channel messages without @mentions.',
+    'Optional model for classifying requests and choosing a processing step.',
   'serviceModel.role.decision.title': 'Decision Model',
   'serviceModel.role.embedding.desc':
-    'Indexes memories, files, and knowledge bases for semantic search. Reindex existing content after changing the model.',
+    'Indexes files and knowledge bases for semantic search. Reindex existing content after changing the model.',
   'serviceModel.role.embedding.title': 'Embedding',
   'serviceModel.role.executor.desc': 'Runs conversations, tasks, and sub-agents.',
   'serviceModel.role.executor.title': 'Executor',
-  'serviceModel.role.flash.desc': 'Handles naming, translation, summaries, and memory analysis.',
+  'serviceModel.role.flash.desc': 'Names chats and summarizes long conversations.',
   'serviceModel.role.flash.title': 'Flash',
+  'serviceModel.role.llm.desc': 'Default model for Evid AI conversations.',
+  'serviceModel.role.llm.title': 'Chat LLM',
   'serviceModel.role.orchestrator.desc': 'Plans goals and coordinates work.',
   'serviceModel.role.orchestrator.title': 'Orchestrator',
   'serviceModel.advanced.collapse': 'Collapse',
