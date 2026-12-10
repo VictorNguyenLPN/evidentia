@@ -4,31 +4,50 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { resolveChannelRoutingConfig } from './routingConfig';
 
-const { settings } = vi.hoisted(() => ({ settings: vi.fn() }));
+const { settings, workspaceSettings } = vi.hoisted(() => ({
+  settings: vi.fn(),
+  workspaceSettings: vi.fn(),
+}));
 vi.mock('@/database/models/user', () => ({
   UserModel: class {
     getUserSettings = settings;
   },
 }));
+vi.mock('@/database/models/workspace', () => ({
+  WorkspaceModel: class {
+    getSettings = workspaceSettings;
+  },
+}));
 afterEach(() => vi.resetAllMocks());
 
 describe('Channel service model configuration', () => {
-  it('uses the recommended Orchestrator by default', async () => {
+  it('uses the recommended Decision Model by default', async () => {
     expect(await resolveChannelRoutingConfig({} as never, 'user')).toEqual(
-      RECOMMENDED_SERVICE_MODELS.orchestrator,
+      RECOMMENDED_SERVICE_MODELS.decision,
     );
   });
 
-  it('routes on the Orchestrator with a legacy model still in the channel slot', async () => {
-    const orchestrator = { model: 'orchestrator', provider: 'custom' };
+  it('uses the saved Decision Model instead of the Orchestrator or old channel model', async () => {
+    const decision = { model: 'fast-router', provider: 'custom' };
     settings.mockResolvedValue({
       systemAgent: {
         channelRouting: { enabled: true, model: 'old-decision', provider: 'legacy' },
-        roles: { orchestrator },
+        roles: { decision, orchestrator: { model: 'orchestrator', provider: 'google' } },
       },
     });
 
-    expect(await resolveChannelRoutingConfig({} as never, 'user')).toEqual(orchestrator);
+    expect(await resolveChannelRoutingConfig({} as never, 'user')).toEqual(decision);
+  });
+
+  it('reads the workspace Decision Model for workspace channels', async () => {
+    const decision = { model: 'workspace-decision', provider: 'custom' };
+    workspaceSettings.mockResolvedValue({ serviceModelRoles: { decision } });
+    settings.mockResolvedValue({
+      systemAgent: { roles: { decision: { model: 'personal-decision', provider: 'google' } } },
+    });
+
+    expect(await resolveChannelRoutingConfig({} as never, 'user', 'workspace')).toEqual(decision);
+    expect(workspaceSettings).toHaveBeenCalledWith('workspace');
   });
 
   it('honors an explicit opt-out', async () => {

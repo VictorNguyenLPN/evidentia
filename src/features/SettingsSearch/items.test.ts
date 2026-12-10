@@ -28,7 +28,7 @@ const webContext: SettingsSearchContext = {
 describe('settings search index', () => {
   it('only exposes the channel decision setting when channels are enabled', () => {
     const item = SETTINGS_SEARCH_ITEMS.find(
-      (entry) => entry.labelKey === 'systemAgent.channelRouting.title',
+      (entry) => entry.labelKey === 'serviceModel.role.decision.title',
     )!;
 
     expect(item.visible?.({ ...webContext, enableChannels: false }) ?? true).toBe(false);
@@ -122,7 +122,7 @@ describe('settings search index', () => {
       expect.arrayContaining(['api', 'model provider', 'language model', 'custom provider']),
     );
     expect(TAB_SEARCH_EN_KEYWORDS[SettingsTabs.ServiceModel]).toEqual(
-      expect.arrayContaining(['search', 'model assignment']),
+      expect.arrayContaining(['embedding', 'model assignment']),
     );
     expect(TAB_SEARCH_EN_KEYWORDS[SettingsTabs.Storage]).toEqual(
       expect.arrayContaining(['knowledge base']),

@@ -1922,7 +1922,7 @@ export default {
   'settingsSearch.tabKeywords.proxy': 'proxy, network, connection, proxy settings',
   'settingsSearch.tabKeywords.referral': 'referral, invite, rewards, bonus',
   'settingsSearch.tabKeywords.serviceModel':
-    'service model, provider, orchestrator, executor, auditor, flash, embedding',
+    'service model, model assignment, provider, orchestrator, executor, auditor, flash, embedding',
   'settingsSearch.tabKeywords.skill': 'skills, plugins, tools',
   'settingsSearch.tabKeywords.stats': 'analytics, statistics, stats',
   'settingsSearch.tabKeywords.storage':
@@ -1948,6 +1948,9 @@ export default {
   'serviceModel.role.auditor.desc':
     'Reviews results and evaluates acceptance evidence, including screenshots.',
   'serviceModel.role.auditor.title': 'Auditor',
+  'serviceModel.role.decision.desc':
+    'Chooses which agents reply to channel messages without @mentions.',
+  'serviceModel.role.decision.title': 'Decision Model',
   'serviceModel.role.embedding.desc':
     'Indexes memories, files, and knowledge bases for semantic search. Reindex existing content after changing the model.',
   'serviceModel.role.embedding.title': 'Embedding',
@@ -1955,8 +1958,7 @@ export default {
   'serviceModel.role.executor.title': 'Executor',
   'serviceModel.role.flash.desc': 'Handles naming, translation, summaries, and memory analysis.',
   'serviceModel.role.flash.title': 'Flash',
-  'serviceModel.role.orchestrator.desc':
-    'Plans goals, coordinates work, and routes channel messages.',
+  'serviceModel.role.orchestrator.desc': 'Plans goals and coordinates work.',
   'serviceModel.role.orchestrator.title': 'Orchestrator',
   'serviceModel.advanced.collapse': 'Collapse',
   'serviceModel.advanced.expand': 'Expand',

@@ -13,11 +13,13 @@ const model = (id: string, patch: Partial<EnabledAiModel> = {}): EnabledAiModel 
 const providers: EnabledProvider[] = [{ id: 'typesafe', name: 'TypeSafe', source: 'builtin' }];
 
 describe('decisionModelProviders', () => {
-  it('only offers enabled, visible decision models from enabled providers', () => {
+  it('offers native decision models and chat models with structured output', () => {
     const result = decisionModelProviders(
       [
         model('jev'),
         model('chat', { type: 'chat' }),
+        model('structured', { abilities: { structuredOutput: true }, type: 'chat' }),
+        model('embedding', { type: 'embedding' }),
         model('disabled', { enabled: false }),
         model('hidden', { visible: false }),
         model('other-provider', { providerId: 'other' }),
@@ -25,7 +27,9 @@ describe('decisionModelProviders', () => {
       providers,
       {},
     );
-    expect(result.map(({ children }) => children.map(({ id }) => id))).toEqual([['jev']]);
+    expect(result.map(({ children }) => children.map(({ id }) => id))).toEqual([
+      ['jev', 'structured'],
+    ]);
   });
 
   it.each([undefined, false])(

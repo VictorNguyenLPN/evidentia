@@ -43,7 +43,7 @@ export const RoleModelPicker = ({
   const { t } = useTranslation('setting');
   const id = useId();
   const { groups, parseValue } = useModelOptions(
-    role === 'embedding' ? 'embedding' : role === 'auditor' ? 'vision' : 'chat',
+    role === 'auditor' ? 'vision' : role === 'embedding' || role === 'decision' ? role : 'chat',
   );
   const getModelName = useModelName();
   const [draftProvider, setDraftProvider] = useState<string>();
@@ -52,7 +52,7 @@ export const RoleModelPicker = ({
   const provider = draftProvider ?? value.provider;
   const selectedValue = provider === value.provider ? toOptionValue(value) : undefined;
   const providers = new Map([
-    ['google', 'Google'],
+    [recommended.provider, recommended.provider === 'openrouter' ? 'OpenRouter' : 'Google'],
     ...groups.map(({ providerId, providerName }) => [providerId, providerName] as const),
   ]);
   if (!providers.has(value.provider)) providers.set(value.provider, value.provider);

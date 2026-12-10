@@ -11,7 +11,10 @@ const otherModel = { model: 'vision-model', provider: 'google' };
 vi.mock('./ServiceModelForm/useModelCatalog', () => ({
   toOptionValue: ({ model, provider }: { model: string; provider: string }) =>
     `${provider}/${model}`,
-  useModelName: () => () => 'Gemini 3.8 Flash',
+  useModelName:
+    () =>
+    ({ model }: { model: string }) =>
+      model === 'typesafe/jev-1.13' ? 'Jev 1.13' : 'Gemini 3.8 Flash',
   useModelOptions: () => ({
     groups: [
       {
@@ -62,6 +65,33 @@ it('lets a saved pin of the same model switch to the system recommendation', asy
     name: /Gemini 3\.8 Flash.*systemRecommended/,
   });
   await user.click(option);
+
+  expect(onChange).toHaveBeenCalledExactlyOnceWith(null);
+});
+
+it('lets Decision Model return to OpenRouter even when the enabled catalogue omits OpenRouter', async () => {
+  const user = userEvent.setup();
+  const onChange = vi.fn();
+  render(
+    <RoleModelPicker
+      role="decision"
+      value={{ model: 'gemini-3.1-flash-lite', provider: 'google' }}
+      onChange={onChange}
+    />,
+  );
+
+  await user.click(
+    screen.getByRole('combobox', {
+      name: 'serviceModel.role.decision.title · serviceModel.provider',
+    }),
+  );
+  await user.click(await screen.findByRole('option', { name: 'OpenRouter' }));
+  await user.click(
+    screen.getByRole('combobox', {
+      name: 'serviceModel.role.decision.title · serviceModel.tierPicker',
+    }),
+  );
+  await user.click(await screen.findByRole('option', { name: /Jev 1\.13.*systemRecommended/ }));
 
   expect(onChange).toHaveBeenCalledExactlyOnceWith(null);
 });

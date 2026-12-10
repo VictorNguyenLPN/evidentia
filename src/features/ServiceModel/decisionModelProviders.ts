@@ -17,7 +17,8 @@ export const decisionModelProviders = (
       children: models.filter(
         (model) =>
           model.providerId === provider.id &&
-          model.type === 'decision' &&
+          (model.type === 'decision' ||
+            (model.type === 'chat' && model.abilities?.structuredOutput)) &&
           model.enabled !== false &&
           model.visible !== false,
       ),

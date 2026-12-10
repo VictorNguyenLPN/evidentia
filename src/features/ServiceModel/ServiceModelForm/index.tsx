@@ -13,6 +13,7 @@ import { FORM_STYLE } from '@/const/layoutTokens';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { usePermission } from '@/hooks/usePermission';
 import { useSaveState } from '@/hooks/useSaveState';
+import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 
 import { RoleModelPicker } from '../RoleModelPicker';
@@ -34,6 +35,7 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
   const { allowed, reason } = usePermission('manage_settings');
   const { status, lastSavedAt, save, retry } = useSaveState();
   const form = useForm();
+  const enableChannels = useServerConfigStore(serverConfigSelectors.enableChannels);
   const systemAgent = useUserStore((s) => s.settings.systemAgent);
   const defaultAgent = useUserStore((s) => s.settings.defaultAgent);
   const legacyEmbedding = useUserStore((s) => s.defaultSettings.systemAgent.fileEmbedding);
@@ -49,6 +51,7 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
   const settings = workspaceRoles
     ? { systemAgent: { roles: workspaceRoles } }
     : { defaultAgent, systemAgent };
+  const roles = SERVICE_MODEL_ROLES.filter((role) => role !== 'decision' || enableChannels);
 
   return (
     <Form
@@ -56,7 +59,7 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
       form={form}
       itemsType="group"
       variant="filled"
-      items={SERVICE_MODEL_ROLES.map((role) => ({
+      items={roles.map((role) => ({
         children: (
           <Flexbox paddingBlock={12}>
             <RoleModelPicker

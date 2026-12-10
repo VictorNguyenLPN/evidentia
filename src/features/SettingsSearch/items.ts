@@ -165,6 +165,7 @@ export const TAB_SEARCH_EN_KEYWORDS: Partial<Record<string, string[]>> = {
   [SettingsTabs.Referral]: ['referral', 'invite', 'rewards', 'bonus'],
   [SettingsTabs.ServiceModel]: [
     'service model',
+    'model assignment',
     'provider',
     'orchestrator',
     'executor',
@@ -596,6 +597,7 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     descKey: `serviceModel.role.${role}.desc`,
     labelKey: `serviceModel.role.${role}.title`,
     tab: SettingsTabs.ServiceModel,
+    ...(role === 'decision' && { visible: (ctx: SettingsSearchContext) => ctx.enableChannels }),
   })),
   // Storage
   {

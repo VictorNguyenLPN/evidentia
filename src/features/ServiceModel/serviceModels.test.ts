@@ -3,11 +3,15 @@ import { SERVICE_MODEL_ROLES, serviceModelSelectionSchema } from '@lobechat/type
 import { describe, expect, it } from 'vitest';
 
 describe('service model choices', () => {
-  it('recommends a Google model for each supported role', () => {
-    expect(SERVICE_MODEL_ROLES).toHaveLength(5);
+  it('recommends Jev 1.13 on OpenRouter for Decision Model and Google for the other roles', () => {
+    expect(SERVICE_MODEL_ROLES).toHaveLength(6);
+    expect(resolveServiceModel('decision')).toEqual({
+      model: 'typesafe/jev-1.13',
+      provider: 'openrouter',
+    });
     for (const role of SERVICE_MODEL_ROLES) {
       expect(resolveServiceModel(role)).toEqual(RECOMMENDED_SERVICE_MODELS[role]);
-      expect(resolveServiceModel(role).provider).toBe('google');
+      if (role !== 'decision') expect(resolveServiceModel(role).provider).toBe('google');
     }
   });
 
@@ -30,6 +34,7 @@ describe('service model choices', () => {
 
   it('accepts per-role patches and rejects arbitrary roles or incomplete coordinates', () => {
     expect(serviceModelSelectionSchema.safeParse({ auditor: null }).success).toBe(true);
+    expect(serviceModelSelectionSchema.safeParse({ decision: null }).success).toBe(true);
     expect(serviceModelSelectionSchema.safeParse({ asr: null }).success).toBe(false);
     expect(
       serviceModelSelectionSchema.safeParse({ flash: { provider: 'openrouter' } }).success,

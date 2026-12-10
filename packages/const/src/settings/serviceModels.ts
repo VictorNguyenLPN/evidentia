@@ -8,6 +8,7 @@ import type { PartialDeep } from 'type-fest';
 
 export const RECOMMENDED_SERVICE_MODELS = {
   auditor: { model: 'gemini-3.8-flash', provider: 'google' },
+  decision: { model: 'typesafe/jev-1.13', provider: 'openrouter' },
   embedding: { model: 'gemini-embedding-2', provider: 'google' },
   executor: { model: 'gemini-3.8-flash', provider: 'google' },
   flash: { model: 'gemini-3.1-flash-lite', provider: 'google' },
@@ -35,6 +36,7 @@ export const resolveServiceModel = (
 
   const legacy = {
     auditor: asModelRef(config?.verify) ?? config?.tiers?.verify,
+    decision: config?.channelRouting,
     embedding: asModelRef(config?.fileEmbedding) ?? legacyFileEmbedding,
     executor: settings?.defaultAgent?.config,
     flash: asModelRef(config?.tiers?.flash) ?? config?.topic,

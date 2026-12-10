@@ -5,6 +5,8 @@ import { beforeEach, expect, it, vi } from 'vitest';
 
 import { ServiceModelsStep } from './ServiceModelsStep';
 
+const onboardingRoles = SERVICE_MODEL_ROLES.filter((role) => role !== 'decision');
+
 const state = vi.hoisted(() => ({
   settings: {},
   updateServiceModelRoles: vi.fn(),
@@ -62,7 +64,8 @@ it('shows all roles together and saves their provider choices on the only Next b
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(screen.queryByText('System recommended')).not.toBeInTheDocument();
   expect(screen.queryByText('serviceModel.onboarding.skip')).not.toBeInTheDocument();
-  for (const role of SERVICE_MODEL_ROLES) expect(screen.getByText(`Choose ${role}`)).toBeVisible();
+  for (const role of onboardingRoles) expect(screen.getByText(`Choose ${role}`)).toBeVisible();
+  expect(screen.queryByText('Choose decision')).not.toBeInTheDocument();
 
   fireEvent.click(screen.getByText('Choose orchestrator'));
   fireEvent.click(screen.getByText('Choose executor'));
@@ -87,7 +90,7 @@ it('prefills Google and retries a failed save through Next', async () => {
   render(<ServiceModelsStep onBack={vi.fn()} onComplete={onComplete} />);
 
   expect(screen.getAllByRole('status').map((output) => output.textContent)).toEqual(
-    SERVICE_MODEL_ROLES.map((role) => `google/${RECOMMENDED_SERVICE_MODELS[role].model}`),
+    onboardingRoles.map((role) => `google/${RECOMMENDED_SERVICE_MODELS[role].model}`),
   );
   const next = screen.getByRole('button', { name: 'next' });
   fireEvent.click(next);

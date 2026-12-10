@@ -16,6 +16,6 @@ export const resolveChannelRoutingConfig = async (
     return null;
 
   return workspaceId
-    ? resolveScopedServiceModel(db, userId, 'orchestrator', workspaceId)
-    : resolveServiceModel('orchestrator', settings as Partial<UserSettings> | undefined);
+    ? resolveScopedServiceModel(db, userId, 'decision', workspaceId)
+    : resolveServiceModel('decision', settings as Partial<UserSettings> | undefined);
 };

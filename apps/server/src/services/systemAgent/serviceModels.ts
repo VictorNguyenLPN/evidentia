@@ -101,10 +101,33 @@ export const validateServiceModelRoles = async (
   for (const { ref, role } of choices) {
     const models = providerLists.get(ref.provider);
     const model = models?.find(({ id }) => id === ref.model);
-    const valid =
-      role === 'embedding'
-        ? model?.type === 'embedding'
-        : model?.type === 'chat' && (role !== 'auditor' || model.abilities?.vision);
+    let valid: boolean;
+    switch (role) {
+      case 'embedding': {
+        valid = model?.type === 'embedding';
+        break;
+      }
+      case 'decision': {
+        const supportsDecision =
+          model?.type === 'decision' ||
+          (model?.type === 'chat' && model.abilities?.structuredOutput === true);
+        valid = false;
+        if (supportsDecision) {
+          const { resolveProviderRelay } =
+            await import('@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite');
+          valid = !(await resolveProviderRelay({
+            db,
+            provider: ref.provider,
+            userId,
+            workspaceId,
+          }));
+        }
+        break;
+      }
+      default: {
+        valid = model?.type === 'chat' && (role !== 'auditor' || model.abilities?.vision === true);
+      }
+    }
     if (!valid) throw new TRPCError({ code: 'BAD_REQUEST', message: `Invalid model for ${role}` });
   }
 };

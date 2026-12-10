@@ -14,6 +14,8 @@ import { useUserStore } from '@/store/user';
 import { LobeMessage } from '../components/LobeMessage';
 import { StepNavigation } from '../components/StepNavigation';
 
+const onboardingRoles = SERVICE_MODEL_ROLES.filter((role) => role !== 'decision');
+
 interface ServiceModelsStepProps {
   draft?: ServiceModelSelection;
   onBack: (choices: ServiceModelSelection) => void;
@@ -27,7 +29,7 @@ export const ServiceModelsStep = ({ draft, onBack, onComplete }: ServiceModelsSt
   const [selections, setSelections] = useState<ServiceModelSelection>(() => {
     if (draft) return draft;
     const choices: ServiceModelSelection = {};
-    for (const role of SERVICE_MODEL_ROLES) {
+    for (const role of onboardingRoles) {
       const choice = existing?.[role];
       choices[role] =
         choice?.model && choice.provider
@@ -60,7 +62,7 @@ export const ServiceModelsStep = ({ draft, onBack, onComplete }: ServiceModelsSt
   return (
     <Flexbox gap={20}>
       <LobeMessage disableTypewriter sentences={[t('serviceModel.onboarding.title')]} />
-      {SERVICE_MODEL_ROLES.map((role) => (
+      {onboardingRoles.map((role) => (
         <Flexbox gap={8} key={role}>
           <Flexbox gap={4}>
             <Text as="h2" fontSize={16} weight="bold">

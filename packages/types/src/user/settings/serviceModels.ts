@@ -6,6 +6,7 @@ export const SERVICE_MODEL_ROLES = [
   'auditor',
   'flash',
   'embedding',
+  'decision',
 ] as const;
 export type ServiceModelRole = (typeof SERVICE_MODEL_ROLES)[number];
 

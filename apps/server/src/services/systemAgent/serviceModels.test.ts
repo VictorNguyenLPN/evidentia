@@ -8,6 +8,7 @@ import { validateServiceModelRoles } from './serviceModels';
 const mocks = vi.hoisted(() => ({
   getAiProviderModelList: vi.fn(),
   getServerGlobalConfig: vi.fn(),
+  resolveProviderRelay: vi.fn(),
 }));
 
 vi.mock('@/database/repositories/aiInfra', () => ({
@@ -19,6 +20,9 @@ vi.mock('@/database/repositories/aiInfra', () => ({
 vi.mock('@/server/globalConfig', () => ({
   getServerGlobalConfig: mocks.getServerGlobalConfig,
 }));
+vi.mock('@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite', () => ({
+  resolveProviderRelay: mocks.resolveProviderRelay,
+}));
 
 const db = {} as LobeChatDatabase;
 
@@ -29,6 +33,8 @@ beforeEach(() => {
     if (provider === 'embeddings') return [{ id: 'embedding', type: 'embedding' }];
     return [
       { abilities: { vision: true }, id: 'image-reader', type: 'chat' },
+      { abilities: { structuredOutput: true }, id: 'structured', type: 'chat' },
+      { id: 'native-decision', type: 'decision' },
       { id: 'text-only', type: 'chat' },
     ];
   });
@@ -57,9 +63,37 @@ it('rejects a text-only Auditor and a chat model in the Embedding role', async (
   ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
 });
 
+it('allows server-accessible decision models and structured chat models for channel routing', async () => {
+  for (const model of ['native-decision', 'structured']) {
+    await validateServiceModelRoles(db, 'user', { decision: { model, provider: 'chat' } }, 'ws');
+  }
+  expect(mocks.resolveProviderRelay).toHaveBeenCalledWith({
+    db,
+    provider: 'chat',
+    userId: 'user',
+    workspaceId: 'ws',
+  });
+});
+
+it('rejects device-only Decision Models and chat models without structured output', async () => {
+  await expect(
+    validateServiceModelRoles(db, 'user', {
+      decision: { model: 'text-only', provider: 'chat' },
+    }),
+  ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+
+  mocks.resolveProviderRelay.mockResolvedValue({ runtimeProvider: 'chat' });
+  await expect(
+    validateServiceModelRoles(db, 'user', {
+      decision: { model: 'structured', provider: 'chat' },
+    }),
+  ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+});
+
 it('can save defaults without loading a provider catalog', async () => {
   await validateServiceModelRoles(db, 'user', {
     auditor: null,
+    decision: null,
     embedding: null,
     executor: null,
     flash: null,
