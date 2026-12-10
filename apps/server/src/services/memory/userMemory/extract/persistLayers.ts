@@ -1,8 +1,4 @@
-import type {
-  MemoryExtractionJob,
-  MemoryExtractionResult,
-  WithActivity,
-} from '@lobechat/memory-user-memory';
+import type { MemoryExtractionResult, WithActivity } from '@lobechat/memory-user-memory';
 import { ActivityMemoryItemSchema } from '@lobechat/memory-user-memory';
 import type { ModelRuntime } from '@lobechat/model-runtime';
 
@@ -15,7 +11,7 @@ import { LAYER_LABEL_MAP } from './constants';
 import type { MemoryExtractionExecutorContext } from './context';
 import type { MemoryExtractionTaskErrorItem } from './errors';
 import { makeTaskErrorItem } from './errors';
-import type { PersistLayerResult } from './types';
+import type { EmbeddedMemoryExtractionJob, PersistLayerResult } from './types';
 
 const normalizeActivityAssociationList = (value: unknown) => {
   if (value === null || value === undefined || value === '') return value;
@@ -52,7 +48,7 @@ const normalizeActivityMemoryCandidate = (item: unknown) => {
 };
 
 export function buildBaseMetadata(
-  job: MemoryExtractionJob,
+  job: EmbeddedMemoryExtractionJob,
   messageIds: string[],
   layer: LayersEnum,
   labels?: string[] | null,
@@ -68,7 +64,7 @@ export function buildBaseMetadata(
 
 export async function persistActivityMemories(
   ctx: MemoryExtractionExecutorContext,
-  job: MemoryExtractionJob,
+  job: EmbeddedMemoryExtractionJob,
   messageIds: string[],
   result: NonNullable<MemoryExtractionResult['outputs']['activity']>['data'],
   runtime: ModelRuntime,
@@ -78,7 +74,7 @@ export async function persistActivityMemories(
 ) {
   const insertedIds: string[] = [];
   const errors: MemoryExtractionTaskErrorItem[] = [];
-  const userMemoryModel = new UserMemoryModel(db, job.userId);
+  const userMemoryModel = new UserMemoryModel(db, job.userId, undefined, job.embeddingModelKey);
 
   for (const [index, rawItem] of (result?.memories ?? []).entries()) {
     const normalizedItem = normalizeActivityMemoryCandidate(rawItem);
@@ -174,7 +170,7 @@ export async function persistActivityMemories(
 
 export async function persistContextMemories(
   ctx: MemoryExtractionExecutorContext,
-  job: MemoryExtractionJob,
+  job: EmbeddedMemoryExtractionJob,
   messageIds: string[],
   result: NonNullable<MemoryExtractionResult['outputs']['context']>['data'],
   runtime: ModelRuntime,
@@ -183,7 +179,7 @@ export async function persistContextMemories(
   db: Awaited<ReturnType<typeof getServerDB>>,
 ) {
   const insertedIds: string[] = [];
-  const userMemoryModel = new UserMemoryModel(db, job.userId);
+  const userMemoryModel = new UserMemoryModel(db, job.userId, undefined, job.embeddingModelKey);
 
   for (const item of result?.memories ?? []) {
     const [summaryVector, detailsVector, descriptionVector] = await ctx.generateEmbeddings(
@@ -238,7 +234,7 @@ export async function persistContextMemories(
 
 export async function persistExperienceMemories(
   ctx: MemoryExtractionExecutorContext,
-  job: MemoryExtractionJob,
+  job: EmbeddedMemoryExtractionJob,
   messageIds: string[],
   result: NonNullable<MemoryExtractionResult['outputs']['experience']>['data'],
   runtime: ModelRuntime,
@@ -247,7 +243,7 @@ export async function persistExperienceMemories(
   db: Awaited<ReturnType<typeof getServerDB>>,
 ) {
   const insertedIds: string[] = [];
-  const userMemoryModel = new UserMemoryModel(db, job.userId);
+  const userMemoryModel = new UserMemoryModel(db, job.userId, undefined, job.embeddingModelKey);
 
   for (const item of result?.memories ?? []) {
     const [summaryVector, detailsVector, situationVector, actionVector, keyLearningVector] =
@@ -306,7 +302,7 @@ export async function persistExperienceMemories(
 
 export async function persistPreferenceMemories(
   ctx: MemoryExtractionExecutorContext,
-  job: MemoryExtractionJob,
+  job: EmbeddedMemoryExtractionJob,
   messageIds: string[],
   result: NonNullable<MemoryExtractionResult['outputs']['preference']>['data'],
   runtime: ModelRuntime,
@@ -315,7 +311,7 @@ export async function persistPreferenceMemories(
   db: Awaited<ReturnType<typeof getServerDB>>,
 ) {
   const insertedIds: string[] = [];
-  const userMemoryModel = new UserMemoryModel(db, job.userId);
+  const userMemoryModel = new UserMemoryModel(db, job.userId, undefined, job.embeddingModelKey);
 
   for (const item of result?.memories ?? []) {
     const [summaryVector, detailsVector, directiveVector] = await ctx.generateEmbeddings(
@@ -365,7 +361,7 @@ export async function persistPreferenceMemories(
 
 export async function persistIdentityMemories(
   ctx: MemoryExtractionExecutorContext,
-  job: MemoryExtractionJob,
+  job: EmbeddedMemoryExtractionJob,
   messageIds: string[],
   result: NonNullable<MemoryExtractionResult['outputs']['identity']>['data'],
   runtime: ModelRuntime,
@@ -374,7 +370,7 @@ export async function persistIdentityMemories(
   db: Awaited<ReturnType<typeof getServerDB>>,
 ) {
   const insertedIds: string[] = [];
-  const userMemoryModel = new UserMemoryModel(db, job.userId);
+  const userMemoryModel = new UserMemoryModel(db, job.userId, undefined, job.embeddingModelKey);
 
   const addActions = result?.add ?? [];
   const updateActions = result?.update ?? [];

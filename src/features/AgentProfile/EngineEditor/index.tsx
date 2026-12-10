@@ -25,6 +25,8 @@ import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors } from '@/store/agent/selectors';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
+import { useUserStore } from '@/store/user';
+import { getConfiguredExecutorModel } from '@/store/user/slices/settings/selectors/systemAgent';
 
 import { WorkspaceAgentDevicePolicy } from '../ProfileEditor/WorkspaceAgentDevicePolicy';
 import { WorkspaceAgentModelPolicy } from '../ProfileEditor/WorkspaceAgentModelPolicy';
@@ -45,8 +47,12 @@ const EngineEditor = memo(() => {
     isShared && AGENT_SHARE_ALLOWED_PROVIDERS && !shareModelExempt
       ? chatModels.filter((provider) => AGENT_SHARE_ALLOWED_PROVIDERS?.includes(provider.id))
       : undefined;
+  const executor = useUserStore(getConfiguredExecutorModel, isEqual);
+  const model = executor?.model ?? config?.model;
+  const provider = executor?.provider ?? config?.provider;
+  const canEditModel = canEdit && !executor;
   const selectedModel = useAiInfraStore(
-    aiModelSelectors.getEnabledModelById(config?.model ?? '', config?.provider ?? ''),
+    aiModelSelectors.getEnabledModelById(model ?? '', provider ?? ''),
   );
   const isWorkspaceAgent = useAgentStore(agentByIdSelectors.isWorkspaceAgentById(agentId));
   const updateAgentConfigById = useAgentStore((s) => s.updateAgentConfigById);
@@ -117,11 +123,11 @@ const EngineEditor = memo(() => {
                   children: (
                     <ModelSwitchPanel
                       enabledList={enabledList}
-                      model={config?.model}
-                      open={canEdit ? undefined : false}
+                      model={model}
+                      open={canEditModel ? undefined : false}
                       openOnHover={false}
                       placement={'bottomRight'}
-                      provider={config?.provider}
+                      provider={provider}
                       notice={
                         enabledList && (
                           <Alert
@@ -135,29 +141,29 @@ const EngineEditor = memo(() => {
                         )
                       }
                       onModelChange={async (value) => {
-                        if (canEdit) await updateAgentConfigById(agentId, value);
+                        if (canEditModel) await updateAgentConfigById(agentId, value);
                       }}
                     >
-                      <Button disabled={!canEdit}>
-                        <ModelIcon model={config?.model} size={20} />
-                        {selectedModel?.displayName || config?.model}
+                      <Button disabled={!canEditModel}>
+                        <ModelIcon model={model} size={20} />
+                        {selectedModel?.displayName || model}
                         <ChevronDown size={14} />
                       </Button>
                     </ModelSwitchPanel>
                   ),
-                  desc: t('settingAgent.model.desc'),
+                  desc: t(executor ? 'serviceModel.executorManaged' : 'settingAgent.model.desc'),
                   label: t('settingAgent.model.title'),
                   layout: 'horizontal' as const,
                   minWidth: undefined,
                 },
-                ...(config?.model && config.provider
+                ...(model && provider
                   ? [
                       {
                         children: (
                           <ReasoningEffortSelect
                             disabled={!canEdit}
-                            model={config.model}
-                            provider={config.provider}
+                            model={model}
+                            provider={provider}
                           />
                         ),
                         desc: t('settingAgent.reasoning.desc'),

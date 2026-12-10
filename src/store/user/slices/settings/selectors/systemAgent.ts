@@ -1,3 +1,7 @@
+import { resolveServiceModel } from '@lobechat/const';
+import type { ServiceModelRole, UserSystemAgentConfig } from '@lobechat/types';
+
+import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { DEFAULT_SYSTEM_AGENT_CONFIG } from '@/const/settings';
 import { type UserStore } from '@/store/user';
 import { merge } from '@/utils/merge';
@@ -7,33 +11,73 @@ import { currentSettings } from './settings';
 const currentSystemAgent = (s: UserStore) =>
   merge(DEFAULT_SYSTEM_AGENT_CONFIG, currentSettings(s).systemAgent);
 
-const translation = (s: UserStore) => currentSystemAgent(s).translation;
-const asr = (s: UserStore) => currentSystemAgent(s).asr;
-const isAsrConfigured = (s: UserStore) => {
-  const { model, provider } = asr(s);
-
-  return !!model && !!provider;
+const getScopedSettings = (s: UserStore) => {
+  const workspaceId = getActiveWorkspaceId();
+  if (!workspaceId) return s.settings;
+  return {
+    systemAgent: {
+      roles:
+        s.workspaceUserPreferenceWorkspaceId === workspaceId
+          ? s.workspaceUserPreference?.serviceModelRoles
+          : undefined,
+    },
+  };
 };
-const topic = (s: UserStore) => currentSystemAgent(s).topic;
-const topicAutoSummary = (s: UserStore) => currentSystemAgent(s).topicAutoSummary;
-const thread = (s: UserStore) => currentSystemAgent(s).thread;
-const agentMeta = (s: UserStore) => currentSystemAgent(s).agentMeta;
-const promptRewrite = (s: UserStore) => currentSystemAgent(s).promptRewrite;
-const generationTopic = (s: UserStore) => currentSystemAgent(s).generationTopic;
-const inputCompletion = (s: UserStore) => currentSystemAgent(s).inputCompletion;
-const followUpAction = (s: UserStore) => currentSystemAgent(s).followUpAction;
-const goal = (s: UserStore) => currentSystemAgent(s).goal;
-const expertise = (s: UserStore) => currentSystemAgent(s).expertise;
+
+export const getServiceModel = (s: UserStore, role: ServiceModelRole) =>
+  resolveServiceModel(role, getScopedSettings(s));
+
+export const getConfiguredServiceModel = (s: UserStore, role: ServiceModelRole) => {
+  const settings = getScopedSettings(s);
+  if (settings?.systemAgent?.roles?.[role] === undefined) return;
+  return resolveServiceModel(role, settings);
+};
+
+export const getConfiguredExecutorModel = (s: UserStore) =>
+  getConfiguredServiceModel(s, 'executor');
+
+type FlashSlot = Extract<
+  keyof UserSystemAgentConfig,
+  | 'translation'
+  | 'topic'
+  | 'topicAutoSummary'
+  | 'thread'
+  | 'agentMeta'
+  | 'promptRewrite'
+  | 'generationTopic'
+  | 'inputCompletion'
+  | 'followUpAction'
+  | 'expertise'
+>;
+const flashTask =
+  <K extends FlashSlot>(key: K) =>
+  (s: UserStore) => ({
+    ...currentSystemAgent(s)[key],
+    ...getServiceModel(s, 'flash'),
+  });
+
+const translation = flashTask('translation');
+const topic = flashTask('topic');
+const topicAutoSummary = flashTask('topicAutoSummary');
+const thread = flashTask('thread');
+const agentMeta = flashTask('agentMeta');
+const promptRewrite = flashTask('promptRewrite');
+const generationTopic = flashTask('generationTopic');
+const inputCompletion = flashTask('inputCompletion');
+const followUpAction = flashTask('followUpAction');
+const goal = (s: UserStore) => ({
+  ...currentSystemAgent(s).goal,
+  ...getServiceModel(s, 'orchestrator'),
+});
+const expertise = flashTask('expertise');
 
 export const systemAgentSelectors = {
   agentMeta,
-  asr,
   expertise,
   followUpAction,
   generationTopic,
   goal,
   inputCompletion,
-  isAsrConfigured,
   promptRewrite,
   thread,
   topic,

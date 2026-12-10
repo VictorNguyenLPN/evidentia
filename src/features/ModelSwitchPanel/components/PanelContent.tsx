@@ -1,4 +1,5 @@
 import { Flexbox } from '@lobehub/ui';
+import { isEvidentiaModelProvider } from 'model-bank/modelProvider';
 import { type ComponentType, type FC, type ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 import { Rnd } from 'react-rnd';
@@ -42,10 +43,13 @@ export const PanelContent: FC<PanelContentProps> = ({
   pricingMode,
   provider: providerProp,
 }) => {
-  // Unfiltered on purpose: `List` applies the business guard, keeping models it disables
+  // `List` applies the business guard, keeping models it disables
   // listed (dimmed) while leaving out the ones it hides.
   const chatEnabledList = useEnabledChatModels();
-  const enabledList = enabledListProp ?? chatEnabledList;
+  const enabledList = useMemo(
+    () => (enabledListProp ?? chatEnabledList).filter(isEvidentiaModelProvider),
+    [chatEnabledList, enabledListProp],
+  );
   const { getModelDisabledReason, isModelHidden } = useBusinessModelListGuard();
   // Size the panel from what `List` will render, so a guard that hides every model still
   // gets the compact empty panel.

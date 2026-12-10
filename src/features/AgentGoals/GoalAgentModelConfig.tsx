@@ -41,7 +41,11 @@ const GoalAgentModelConfig = ({
         model={
           planner.agentId && !planner.heterogeneousType
             ? {
-                lockedReason: planner.modelLocked ? t('goalDetail.modelFixed') : undefined,
+                lockedReason: planner.usesOrchestratorRole
+                  ? t('serviceModel.orchestratorManaged', { ns: 'setting' })
+                  : planner.modelLocked
+                    ? t('goalDetail.modelFixed')
+                    : undefined,
                 onChange: planner.changeModel,
                 providerIds: planner.providerIds,
                 ready: planner.modelReady,

@@ -14,6 +14,7 @@ import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { EditLockService } from '@/server/services/editLock';
 import { assertCanEditResource } from '@/server/services/resourcePermission';
+import { getWorkspaceServiceModelRoles } from '@/server/services/systemAgent/serviceModels';
 import { hasWorkspaceScopedPermission } from '@/server/services/workspacePermission';
 
 import { TEAM_PINS_RETIRED_AT } from './_helpers/sidebarPin';
@@ -49,7 +50,10 @@ const workspaceUserSettingsProcedure = wsCompatProcedure.use(serverDatabase).use
 // Kept loose (`.passthrough().partial()`) so a future field addition to
 // `WorkspaceUserPreference` doesn't need a coupled zod-schema bump — the
 // type layer already constrains the write paths.
-const preferencePatchSchema = z.object({}).passthrough().partial();
+const preferencePatchSchema = z
+  .object({ serviceModelRoles: z.never().optional() })
+  .passthrough()
+  .partial();
 
 /**
  * Set a member's sidebar up from the workspace the first time their
@@ -102,10 +106,16 @@ export const workspaceUserSettingsRouter = router({
   getPreference: workspaceUserSettingsProcedure.query(
     async ({ ctx }): Promise<WorkspaceUserPreference> => {
       try {
-        const preference = await ctx.workspaceUserSettingsModel.getPreference();
-        if (preference.sidebarInitialized) return preference;
-
-        return await initializeSidebar(ctx, preference);
+        const [preference, serviceModelRoles] = await Promise.all([
+          ctx.workspaceUserSettingsModel.getPreference(),
+          getWorkspaceServiceModelRoles(ctx.serverDB, ctx.userId, ctx.workspaceId),
+        ]);
+        const resolved = preference.sidebarInitialized
+          ? preference
+          : await initializeSidebar(ctx, preference);
+        return Object.keys(serviceModelRoles).length
+          ? { ...resolved, serviceModelRoles }
+          : resolved;
       } catch (error) {
         console.error('[workspaceUserSettings:getPreference]', error);
         throw new TRPCError({

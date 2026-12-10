@@ -10,6 +10,7 @@ import type { UserAgentOnboarding } from './agentOnboarding';
 import type { UserOnboarding } from './onboarding';
 import type { UserSettings } from './settings';
 import type { NotificationSettings } from './settings/notification';
+import type { ServiceModelSelection } from './settings/serviceModels';
 
 /**
  * Per-agent override for the device execution decision. Stored on
@@ -89,6 +90,8 @@ export interface WorkspaceUserPreference {
    * personal notification settings no longer apply to them.
    */
   notification?: NotificationSettings;
+  /** Effective workspace configuration, projected from the shared workspace row. */
+  serviceModelRoles?: ServiceModelSelection;
   /**
    * Per-member sidebar sections layout (order + hidden sections). Written as
    * a complete object on every update — partial patches would drop the

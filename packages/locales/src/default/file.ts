@@ -36,6 +36,13 @@ export default {
   'sharedLegal.back': 'Back to all laws',
   'sharedLegal.source': 'View source',
   'sharedLegal.effectDate': 'Effective date',
+  'sharedLegal.embeddingCoverage': 'Documents fully embedded',
+  'sharedLegal.embeddingDimensions': '{{count}} dimensions',
+  'sharedLegal.embeddingMetadataOnly': 'Metadata-only documents',
+  'sharedLegal.embeddingModels': 'Stored embeddings by model',
+  'sharedLegal.embeddingRecommended': 'Recommended model',
+  'sharedLegal.embeddingTitle': 'Dense embedding',
+  'sharedLegal.embeddingVectors': 'Vectors stored',
   'sharedLegal.empty': 'No shared legal documents yet.',
 
   'addFolder': 'Create Folder',

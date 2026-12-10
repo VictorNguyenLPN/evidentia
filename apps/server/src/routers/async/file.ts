@@ -137,7 +137,7 @@ export const fileRouter = router({
 
       const asyncTask = await asyncTaskModel.findById(input.taskId);
 
-      const { model, provider } = await resolveFileEmbeddingModel(
+      const { key, model, provider } = await resolveFileEmbeddingModel(
         ctx.serverDB,
         ctx.userId,
         workspaceId,
@@ -208,7 +208,7 @@ export const fileRouter = router({
                       chunkId: chunks[idx].id,
                       embeddings: e,
                       fileId: input.fileId,
-                      model,
+                      model: key,
                     })) || [];
 
                   assertWritable();

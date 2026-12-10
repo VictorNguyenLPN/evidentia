@@ -1,22 +1,19 @@
-import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
-import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
 import { type LobeChatDatabase } from '@lobechat/database';
 
 import { FtsSearchCandidateError } from '@/database/repositories/ftsSearch';
-import { getServerDefaultFilesConfig } from '@/server/globalConfig';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
+import { resolveEmbeddingServiceModel } from '@/server/services/systemAgent/serviceModels';
 
 export const getEmbeddingRuntime = async (serverDB: LobeChatDatabase, userId: string) => {
-  const { provider, model: embeddingModel } =
-    getServerDefaultFilesConfig().embeddingModel || DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM;
+  const {
+    key,
+    model: embeddingModel,
+    provider,
+  } = await resolveEmbeddingServiceModel(serverDB, userId);
   // Read user's provider config from database
-  const agentRuntime = await initModelRuntimeFromDB(
-    serverDB,
-    userId,
-    ENABLE_BUSINESS_FEATURES ? BRANDING_PROVIDER : provider,
-  );
+  const agentRuntime = await initModelRuntimeFromDB(serverDB, userId, provider);
 
-  return { agentRuntime, embeddingModel };
+  return { agentRuntime, embeddingModel, key };
 };
 
 /** Candidate-provider outages must not be converted into successful empty memory responses. */

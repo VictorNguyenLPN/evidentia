@@ -15,6 +15,7 @@ import { users } from '@/database/schemas';
 import { acceptances } from '@/database/schemas/verify';
 import { isUuid } from '@/database/utils/uuid';
 import { router } from '@/libs/trpc/lambda';
+import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
 import {
   AcceptanceService,
   buildAcceptanceCheckUnion,
@@ -22,7 +23,6 @@ import {
   createEvidenceFileResolver,
   isCurrentReviewPrediction,
   resolveEvidenceFiles,
-  REVIEW_PREDICT_MODEL_CONFIG,
   shouldSurfaceProposal,
 } from '@/server/services/verify';
 import { listAcceptancePullRequests } from '@/server/services/verify/acceptancePullRequests';
@@ -370,17 +370,19 @@ export const bundleRouter = router({
       );
       // Newest-first from the model, so the first write per check item wins and
       // later (older) rows are ignored.
+      const auditor =
+        predictions.length > 0
+          ? await resolveScopedServiceModel(
+              ctx.serverDB,
+              acceptance.userId,
+              'auditor',
+              acceptance.workspaceId ?? undefined,
+            )
+          : undefined;
       for (const prediction of predictions) {
         // Rows from an earlier pin (another model / prompt version) stay in
         // the table for the comparison set but are not this page's reviewer.
-        if (
-          !isCurrentReviewPrediction(
-            prediction,
-            REVIEW_PREDICT_MODEL_CONFIG,
-            automaticPredictionIds,
-          )
-        )
-          continue;
+        if (!isCurrentReviewPrediction(prediction, auditor!, automaticPredictionIds)) continue;
         if (!predictionByResult.has(prediction.checkResultId)) {
           predictionByResult.set(prediction.checkResultId, prediction);
         }

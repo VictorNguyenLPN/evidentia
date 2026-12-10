@@ -3,26 +3,18 @@
 import { BRANDING_NAME } from '@lobechat/business-const';
 import { DEFAULT_INBOX_TITLE } from '@lobechat/const';
 import { type IconProps } from '@lobehub/ui';
-import {
-  Block,
-  Button,
-  createStaticStyles,
-  cssVar,
-  Flexbox,
-  Icon,
-  Steps,
-  Switch,
-  Text,
-} from '@lobehub/ui';
+import { Block, createStaticStyles, cssVar, Flexbox, Icon, Steps, Switch, Text } from '@lobehub/ui';
 import { TypewriterEffect } from '@lobehub/ui/awesome';
 import { LoadingDots } from '@lobehub/ui/chat';
 import { BrainIcon, HeartHandshakeIcon, PencilRulerIcon, ShieldCheck } from 'lucide-react';
-import { memo, useCallback, useRef, useState } from 'react';
+import { memo, useRef, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { ProductLogo } from '@/components/Branding';
 import { PRIVACY_URL, TERMS_URL } from '@/const/url';
 import { useUserStore } from '@/store/user';
+
+import { StepNavigation } from '../components/StepNavigation';
 
 // `&&` outranks base-ui's own vertical connector rule so the rail centres under the 32px icons.
 const styles = createStaticStyles(({ css }) => ({
@@ -59,21 +51,27 @@ interface TelemetryStepProps {
 const TelemetryStep = memo<TelemetryStepProps>(({ onNext }) => {
   const { t, i18n } = useTranslation('onboarding');
   const locale = i18n.language;
-  const [check, setCheck] = useState(true);
-  const [isNavigating, setIsNavigating] = useState(false);
-  const isNavigatingRef = useRef(false);
+  const telemetry = useUserStore((s) => s.settings?.general?.telemetry);
+  const [check, setCheck] = useState(telemetry ?? true);
+  const [saving, setSaving] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const submitting = useRef(false);
   const updateGeneralConfig = useUserStore((s) => s.updateGeneralConfig);
 
-  const handleChoice = useCallback(
-    (enabled: boolean) => {
-      if (isNavigatingRef.current) return;
-      isNavigatingRef.current = true;
-      setIsNavigating(true);
-      updateGeneralConfig({ telemetry: enabled });
+  const handleNext = async () => {
+    if (submitting.current) return;
+    submitting.current = true;
+    setSaving(true);
+    setHasError(false);
+    try {
+      await updateGeneralConfig({ telemetry: check });
       onNext();
-    },
-    [updateGeneralConfig, onNext],
-  );
+    } catch {
+      setHasError(true);
+      setSaving(false);
+      submitting.current = false;
+    }
+  };
 
   return (
     <Flexbox gap={16}>
@@ -149,24 +147,12 @@ const TelemetryStep = memo<TelemetryStepProps>(({ onNext }) => {
           {t('telemetry.rows.privacy.desc', { appName: BRANDING_NAME })}
         </Text>
         <Flexbox horizontal align="center" gap={8}>
-          <Switch checked={check} size={'small'} onChange={(v) => setCheck(v)} />
+          <Switch checked={check} disabled={saving} size={'small'} onChange={(v) => setCheck(v)} />
           <Text fontSize={12} type={check ? undefined : 'secondary'}>
             {t('telemetry.rows.privacy.title', { appName: BRANDING_NAME })}
           </Text>
         </Flexbox>
       </Flexbox>
-      <Button
-        disabled={isNavigating}
-        size={'large'}
-        type="primary"
-        style={{
-          marginBlock: 8,
-          maxWidth: 240,
-        }}
-        onClick={() => handleChoice(check)}
-      >
-        {t('telemetry.next')}
-      </Button>
       {check && (
         <Block horizontal align="flex-start" gap={8} variant={'borderless'}>
           <Icon
@@ -205,6 +191,12 @@ const TelemetryStep = memo<TelemetryStepProps>(({ onNext }) => {
           </Text>
         </Block>
       )}
+      {hasError && (
+        <Text role="alert" type="danger">
+          {t('stepSaveFailed')}
+        </Text>
+      )}
+      <StepNavigation saving={saving} onNext={handleNext} />
     </Flexbox>
   );
 });

@@ -133,7 +133,7 @@ export const chunkRouter = router({
     )
     .mutation(async ({ ctx, input }) => {
       const workspaceId = ctx.workspaceId ?? undefined;
-      const { model, provider } = await resolveFileEmbeddingModel(
+      const { key, legacy, model, provider } = await resolveFileEmbeddingModel(
         ctx.serverDB,
         ctx.userId,
         workspaceId,
@@ -157,6 +157,7 @@ export const chunkRouter = router({
 
       return ctx.chunkModel.semanticSearch({
         embedding: embeddings![0],
+        models: legacy ? [key, model] : [key],
         fileIds: input.fileIds,
         query: input.query,
       });

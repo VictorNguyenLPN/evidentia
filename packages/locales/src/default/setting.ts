@@ -1922,7 +1922,7 @@ export default {
   'settingsSearch.tabKeywords.proxy': 'proxy, network, connection, proxy settings',
   'settingsSearch.tabKeywords.referral': 'referral, invite, rewards, bonus',
   'settingsSearch.tabKeywords.serviceModel':
-    'service model, model assignment, topic naming, translation, image, image generation, embedding, prompt rewrite, suggestion, search, search model',
+    'service model, provider, orchestrator, executor, auditor, flash, embedding',
   'settingsSearch.tabKeywords.skill': 'skills, plugins, tools',
   'settingsSearch.tabKeywords.stats': 'analytics, statistics, stats',
   'settingsSearch.tabKeywords.storage':
@@ -1940,6 +1940,24 @@ export default {
   'settingSystem.oauth.signout.confirm': 'Confirm sign out?',
   'settingSystem.oauth.signout.success': 'Sign out successful',
   'settingSystem.title': 'System Settings',
+  'serviceModel.executorManaged': 'The Executor model is set in Service Model settings.',
+  'serviceModel.onboarding.error': 'Could not save your model choices. Try again.',
+  'serviceModel.onboarding.title': 'Set up your models',
+  'serviceModel.orchestratorManaged': 'The Orchestrator model is set in Service Model settings.',
+  'serviceModel.provider': 'Provider',
+  'serviceModel.role.auditor.desc':
+    'Reviews results and evaluates acceptance evidence, including screenshots.',
+  'serviceModel.role.auditor.title': 'Auditor',
+  'serviceModel.role.embedding.desc':
+    'Indexes memories, files, and knowledge bases for semantic search. Reindex existing content after changing the model.',
+  'serviceModel.role.embedding.title': 'Embedding',
+  'serviceModel.role.executor.desc': 'Runs conversations, tasks, and sub-agents.',
+  'serviceModel.role.executor.title': 'Executor',
+  'serviceModel.role.flash.desc': 'Handles naming, translation, summaries, and memory analysis.',
+  'serviceModel.role.flash.title': 'Flash',
+  'serviceModel.role.orchestrator.desc':
+    'Plans goals, coordinates work, and routes channel messages.',
+  'serviceModel.role.orchestrator.title': 'Orchestrator',
   'serviceModel.advanced.collapse': 'Collapse',
   'serviceModel.advanced.expand': 'Expand',
   'serviceModel.advanced.restoreAll': 'Restore all',
@@ -2271,7 +2289,7 @@ When I am ___, I need ___
   'systemAgent.customPrompt.title': 'Custom Prompt',
   'systemAgent.followUpAction.label': 'Follow-up Suggestions Model',
   'systemAgent.followUpAction.modelDesc':
-    'Model used to suggest one-click follow-up replies under each assistant message',
+    'Shows follow-up suggestions from Flash below assistant replies.',
   'systemAgent.followUpAction.title': 'Follow-up Suggestions',
   'systemAgent.generationTopic.label': 'Model',
   'systemAgent.generationTopic.modelDesc': 'Model used to name AI image topics',
@@ -2279,8 +2297,7 @@ When I am ___, I need ___
   'systemAgent.helpInfo':
     'When creating a new agent, the default agent settings will be used as preset values.',
   'systemAgent.inputCompletion.label': 'Model',
-  'systemAgent.inputCompletion.modelDesc':
-    'Suggests text while you type. When enabled, this model generates the suggestions.',
+  'systemAgent.inputCompletion.modelDesc': 'Shows text suggestions from Flash as you type.',
   'systemAgent.inputCompletion.title': 'Input Suggestions',
   'systemAgent.userMemoryEmbedding.label': 'Model',
   'systemAgent.userMemoryEmbedding.modelDesc':

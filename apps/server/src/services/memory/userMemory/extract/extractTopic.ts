@@ -18,7 +18,6 @@ import type {
   ChatTopicMetadata,
   MemoryExtractionAgentCallTrace,
   MemoryExtractionTracePayload,
-  UserServiceModelConfig,
 } from '@lobechat/types';
 import { and, eq } from 'drizzle-orm';
 import { join } from 'pathe';
@@ -30,7 +29,12 @@ import { UserMemoryModel } from '@/database/models/userMemory';
 import { notEvalTopic } from '@/database/utils/evalTopic';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
+import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { S3 } from '@/server/modules/S3';
+import {
+  resolveEmbeddingServiceModel,
+  resolveScopedServiceModel,
+} from '@/server/services/systemAgent/serviceModels';
 import { AsyncTaskStatus } from '@/types/asyncTask';
 
 import type { MemoryExtractionExecutorContext } from './context';
@@ -42,8 +46,7 @@ import {
   MemoryExtractionAggregateError,
   serializeError,
 } from './errors';
-import { withoutRetiredLobeHubMemoryModels } from './runtime';
-import type { TopicExtractionJob } from './types';
+import type { EmbeddedMemoryExtractionJob, TopicExtractionJob } from './types';
 
 const isTopicExtracted = (metadata?: ChatTopicMetadata | null): boolean => {
   const extractStatus = metadata?.userMemoryExtractStatus;
@@ -113,7 +116,7 @@ export async function extractTopic(ctx: MemoryExtractionExecutorContext, job: To
         job.reportProgress !== false && job.userInitiated && !!job.asyncTaskId;
       let topicProcessed = false;
       const startTime = Date.now();
-      let extractionJob: MemoryExtractionJob | null = null;
+      let extractionJob: EmbeddedMemoryExtractionJob | null = null;
       let extraction: MemoryExtractionResult | null = null;
       let resultRecorder: LobeChatTopicResultRecorder | null = null;
       let tracePayload: MemoryExtractionTracePayload<
@@ -176,23 +179,22 @@ export async function extractTopic(ctx: MemoryExtractionExecutorContext, job: To
         };
 
         const userModel = new UserModel(db, job.userId);
-        const [userState, aiProviderRuntimeState] = await Promise.all([
+        const [userState, embedding, flash] = await Promise.all([
           userModel.getUserState(KeyVaultsGateKeeper.getUserKeyVaults),
-          ctx.getAiProviderRuntimeState(job.userId, job.workspaceId),
+          resolveEmbeddingServiceModel(db, job.userId),
+          resolveScopedServiceModel(db, job.userId, 'flash', job.workspaceId),
         ]);
-        const memoryServiceConfig = ctx.resolveUserMemoryServiceConfig(
-          await withoutRetiredLobeHubMemoryModels(
-            userState.settings?.systemAgent as Partial<UserServiceModelConfig> | undefined,
-            userState.email,
-          ),
-        );
-        const keyVaults = await ctx.resolveRuntimeKeyVaults(
-          aiProviderRuntimeState,
-          memoryServiceConfig,
-        );
+        extractionJob.embeddingModelKey = embedding.key;
+        const memoryServiceConfig = ctx.resolveUserMemoryServiceConfig({
+          memoryAnalysisAgentConfig: flash,
+          userMemoryEmbedding: { model: embedding.model, provider: embedding.provider },
+        });
         const language = userState.settings?.general?.responseLanguage;
-
-        const runtimes = await ctx.getRuntime(job.userId, memoryServiceConfig, keyVaults);
+        const [embeddings, flashRuntime] = await Promise.all([
+          initModelRuntimeFromDB(db, job.userId, embedding.provider),
+          initModelRuntimeFromDB(db, job.userId, flash.provider, job.workspaceId),
+        ]);
+        const runtimes = { embeddings, gatekeeper: flashRuntime, layerExtractor: flashRuntime };
 
         const conversations = await ctx.listConversationsForTopic(
           job.userId,

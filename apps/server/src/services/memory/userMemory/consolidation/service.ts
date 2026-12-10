@@ -1,34 +1,23 @@
-import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
-import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
 import type { ModelRuntime } from '@lobechat/model-runtime';
 import { RequestTrigger } from '@lobechat/types';
 import debug from 'debug';
 
-import { getBusinessModelRuntimeHooks } from '@/business/server/model-runtime';
 import {
   type ConsolidationContextPlan,
   type ConsolidationRoute,
   type LegacyContextItem,
   UserMemoryConsolidationModel,
 } from '@/database/models/userMemory/consolidation';
-import { AiInfraRepos } from '@/database/repositories/aiInfra';
 import type { LobeChatDatabase } from '@/database/types';
-import { getServerDefaultFilesConfig } from '@/server/globalConfig';
-import {
-  type MemoryAgentConfig,
-  parseMemoryExtractionConfig,
-} from '@/server/globalConfig/parseMemoryExtractionConfig';
-import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
-import { getUserScopedAiProviderRuntimeState } from '@/server/services/aiProviderAccess';
 import {
   embedUserMemoryTexts,
   type UserMemoryEmbeddingRuntime,
 } from '@/server/services/memory/userMemory/embedding';
 import {
-  type ProviderKeyVaultMap,
-  resolveRuntimeAgentConfig,
-} from '@/server/services/memory/userMemory/extract';
+  resolveEmbeddingServiceModel,
+  resolveScopedServiceModel,
+} from '@/server/services/systemAgent/serviceModels';
 
 import {
   type ClassifiedItem,
@@ -99,11 +88,11 @@ const overlap = (a: Map<string, number>, b: Map<string, number>) => {
 export class MemoryConsolidationService {
   private readonly db: LobeChatDatabase;
   private readonly userId: string;
-  private readonly agentConfig: MemoryAgentConfig;
+  private readonly modelOverride?: ConsolidationModelOverride;
   private readonly runId: string;
   readonly model: UserMemoryConsolidationModel;
   private runtime?: { model: string; runtime: ModelRuntime };
-  private embeddingRuntime?: { model: string; runtime: UserMemoryEmbeddingRuntime };
+  private embeddingRuntime?: { key: string; model: string; runtime: UserMemoryEmbeddingRuntime };
 
   constructor(
     db: LobeChatDatabase,
@@ -111,51 +100,20 @@ export class MemoryConsolidationService {
     runId: string,
     override?: ConsolidationModelOverride,
   ) {
-    const { agentConsolidation } = parseMemoryExtractionConfig();
     this.db = db;
     this.userId = userId;
     this.runId = runId;
-    this.agentConfig = {
-      ...agentConsolidation,
-      model: override?.model || agentConsolidation.model,
-      provider: override?.provider || agentConsolidation.provider,
-    };
+    this.modelOverride = override;
     this.model = new UserMemoryConsolidationModel(db, userId);
   }
 
   private async getRuntime() {
     if (this.runtime) return this.runtime;
-    // workspace-audit: intentionally personal-scoped. Memory belongs to the user, so provider
-    // access resolves against the user's personal scope, as the persona writer does.
-    const aiInfraRepos = new AiInfraRepos(this.db, this.userId, {});
-    const runtimeState = await getUserScopedAiProviderRuntimeState(
-      this.userId,
-      () => aiInfraRepos.getAiProviderRuntimeState(KeyVaultsGateKeeper.getUserKeyVaults),
-      { throwOnUnresolvedAccess: true },
-    );
-    const providerId = await AiInfraRepos.tryMatchingProviderFrom(runtimeState, {
-      fallbackProvider: this.agentConfig.provider,
-      label: 'memory consolidation',
-      modelId: this.agentConfig.model,
-    });
-    const keyVaults = Object.entries(runtimeState.runtimeConfig || {}).reduce<ProviderKeyVaultMap>(
-      (acc, [provider, config]) => {
-        acc[provider.toLowerCase()] = config?.keyVaults;
-        return acc;
-      },
-      {},
-    );
-    const runtime = await resolveRuntimeAgentConfig(
-      this.agentConfig,
-      keyVaults,
-      {
-        fallback: { apiKey: this.agentConfig.apiKey, baseURL: this.agentConfig.baseURL },
-        preferred: { providerIds: [providerId] },
-        userId: this.userId,
-      },
-      getBusinessModelRuntimeHooks(this.userId, 'lobehub'),
-    );
-    this.runtime = { model: this.agentConfig.model, runtime };
+    const selected = await resolveScopedServiceModel(this.db, this.userId, 'flash');
+    const model = this.modelOverride?.model || selected.model;
+    const provider = this.modelOverride?.provider || selected.provider;
+    const runtime = await initModelRuntimeFromDB(this.db, this.userId, provider);
+    this.runtime = { model, runtime };
     return this.runtime;
   }
 
@@ -286,7 +244,11 @@ export class MemoryConsolidationService {
 
   async applyPlan(plan: ConsolidationContextPlan) {
     const descriptionVector = await this.embedDescription(plan.now);
-    return this.model.applyContextPlan(this.runId, { ...plan, descriptionVector });
+    return this.model.applyContextPlan(this.runId, {
+      ...plan,
+      descriptionVector,
+      embeddingModelKey: this.embeddingRuntime?.key,
+    });
   }
 
   /**
@@ -296,14 +258,9 @@ export class MemoryConsolidationService {
   private async embedDescription(text: string) {
     try {
       if (!this.embeddingRuntime) {
-        const { provider, model } =
-          getServerDefaultFilesConfig().embeddingModel || DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM;
-        const runtime = await initModelRuntimeFromDB(
-          this.db,
-          this.userId,
-          ENABLE_BUSINESS_FEATURES ? BRANDING_PROVIDER : provider,
-        );
-        this.embeddingRuntime = { model, runtime };
+        const { key, model, provider } = await resolveEmbeddingServiceModel(this.db, this.userId);
+        const runtime = await initModelRuntimeFromDB(this.db, this.userId, provider);
+        this.embeddingRuntime = { key, model, runtime };
       }
       const [vector] = await embedUserMemoryTexts({
         input: [text],

@@ -1,12 +1,11 @@
-import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
 import type { LobeChatDatabase } from '@lobechat/database';
 
-import { getServerDefaultFilesConfig } from '@/server/globalConfig';
 import {
   initModelRuntimeFromDB,
   initModelRuntimeWithUserPayload,
 } from '@/server/modules/ModelRuntime';
 import { embedUserMemoryTexts } from '@/server/services/memory/userMemory/embedding';
+import { resolveEmbeddingServiceModel } from '@/server/services/systemAgent/serviceModels';
 import type { ToolExecutionMemoryEmbeddingRuntime } from '@/server/services/toolExecution/types';
 
 /** Embeds texts in one request; an empty text keeps its slot as `undefined`. */
@@ -26,13 +25,18 @@ export const createEvalMemoryEmbedder = (options: {
   userId: string;
   workspaceId?: string;
 }): EvalMemoryEmbedder => {
+  let selection: ReturnType<typeof resolveEmbeddingServiceModel> | undefined;
   return async (texts) => {
     if (!texts.some((value) => typeof value === 'string' && value.trim())) {
       return texts.map(() => undefined);
     }
-    const defaults =
-      getServerDefaultFilesConfig().embeddingModel || DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM;
-    const model = options.memoryEmbeddingRuntime?.model ?? defaults.model;
+    const selected =
+      options.memoryEmbeddingRuntime ??
+      (await (selection ??= resolveEmbeddingServiceModel(
+        options.db,
+        options.userId,
+        options.workspaceId,
+      )));
     const runtime = options.memoryEmbeddingRuntime
       ? initModelRuntimeWithUserPayload(
           options.memoryEmbeddingRuntime.provider,
@@ -42,12 +46,12 @@ export const createEvalMemoryEmbedder = (options: {
       : await initModelRuntimeFromDB(
           options.db,
           options.userId,
-          defaults.provider,
+          selected.provider,
           options.workspaceId,
         );
     return embedUserMemoryTexts({
       input: texts,
-      model,
+      model: selected.model,
       runtime,
       source: options.source,
       userId: options.userId,

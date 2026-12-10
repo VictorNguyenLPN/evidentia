@@ -10,7 +10,10 @@ import { TaskReviewService } from './index';
 vi.mock('@/database/models/user', () => ({
   UserModel: class {
     getUserSettings = async () => ({
-      systemAgent: { topic: { model: 'qwen3:1.7b', provider: 'ollama' } },
+      systemAgent: {
+        roles: { auditor: { model: 'vision-model', provider: 'ollama' } },
+        topic: { model: 'legacy-topic', provider: 'google' },
+      },
     });
   },
 }));
@@ -47,7 +50,7 @@ const reviewParams = {
 };
 
 describe('TaskReviewService with a device-only judge model', () => {
-  // The judge (here the topic model on Ollama) only runs on the user's device.
+  // The configured Auditor on Ollama only runs on the user's device.
   // A review requested without a browser tab attached must say so, not call
   // the provider from the server.
   it('fails with no_executor when no browser tab is attached', async () => {

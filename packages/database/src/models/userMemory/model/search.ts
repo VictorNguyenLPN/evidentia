@@ -12,6 +12,7 @@ import {
   userMemoriesExperiences,
   userMemoriesPreferences,
 } from '../../../schemas';
+import { matchEmbeddingModelKey } from '../embeddingModelKey';
 import type { UserMemoryModelContext } from './context';
 import type { SearchUserMemoryParams, UserMemorySearchAggregatedResult } from './types';
 
@@ -128,7 +129,14 @@ export const searchActivities = async (
     conditions.push(eq(userMemoriesActivities.type, type));
   }
 
-  query = query.where(and(...conditions));
+  query = query.where(
+    and(
+      embedding
+        ? matchEmbeddingModelKey(userMemoriesActivities.metadata, ctx.embeddingModelKey)
+        : undefined,
+      ...conditions,
+    ),
+  );
 
   if (embedding) {
     query = query.orderBy(desc(sql`similarity`));
@@ -189,7 +197,14 @@ export const searchContexts = async (
     conditions.push(eq(userMemoriesContexts.type, type));
   }
 
-  query = query.where(and(...conditions));
+  query = query.where(
+    and(
+      embedding
+        ? matchEmbeddingModelKey(userMemoriesContexts.metadata, ctx.embeddingModelKey)
+        : undefined,
+      ...conditions,
+    ),
+  );
 
   if (embedding) {
     query = query.orderBy(desc(sql`similarity`));
@@ -243,7 +258,14 @@ export const searchExperiences = async (
     conditions.push(eq(userMemoriesExperiences.type, type));
   }
 
-  query = query.where(and(...conditions));
+  query = query.where(
+    and(
+      embedding
+        ? matchEmbeddingModelKey(userMemoriesExperiences.metadata, ctx.embeddingModelKey)
+        : undefined,
+      ...conditions,
+    ),
+  );
 
   if (embedding) {
     query = query.orderBy(desc(sql`similarity`));
@@ -299,7 +321,14 @@ export const searchPreferences = async (
     conditions.push(eq(userMemoriesPreferences.type, type));
   }
 
-  query = query.where(and(...conditions));
+  query = query.where(
+    and(
+      embedding
+        ? matchEmbeddingModelKey(userMemoriesPreferences.metadata, ctx.embeddingModelKey)
+        : undefined,
+      ...conditions,
+    ),
+  );
 
   if (embedding) {
     query = query.orderBy(desc(sql`similarity`));

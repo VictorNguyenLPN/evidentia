@@ -30,22 +30,22 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-const open = () =>
+const open = (mobile = false) =>
   render(
     <MemoryRouter initialEntries={['/settings/provider/all']}>
-      <ProviderMenu />
+      <ProviderMenu mobile={mobile} />
     </MemoryRouter>,
   );
 
 beforeEach(() => {
   mocks.allowed = true;
+  mocks.create.mockClear();
   mocks.state.initAiProviderList = true;
   mocks.state.providerSearchKeyword = '';
-  mocks.create.mockClear();
 });
 
-describe('custom provider menu action', () => {
-  it('appears below All and opens the existing modal with the keyboard', () => {
+describe('provider menu', () => {
+  it('opens the custom provider form from the catalog with the keyboard', () => {
     open();
     const create = screen.getByRole('button', { name: 'Custom AI Provider' });
     expect(
@@ -59,15 +59,15 @@ describe('custom provider menu action', () => {
     expect(mocks.create).toHaveBeenCalledOnce();
   });
 
-  it('keeps the create action available while searching', () => {
-    mocks.state.providerSearchKeyword = 'custom';
-    open();
+  it('keeps the create action available while searching on mobile', () => {
+    mocks.state.providerSearchKeyword = 'groq';
+    open(true);
     expect(screen.getByText('Search results')).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'Custom AI Provider' }));
     expect(mocks.create).toHaveBeenCalledOnce();
   });
 
-  it('does not open the modal without provider management permission', () => {
+  it('blocks creation without provider management permission', () => {
     mocks.allowed = false;
     open();
     const create = screen.getByRole('button', { name: 'Custom AI Provider' });

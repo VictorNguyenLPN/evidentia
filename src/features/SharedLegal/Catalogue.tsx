@@ -45,6 +45,7 @@ import {
   readCatalogueQuery,
   resetCatalogueQuery,
 } from './catalogue';
+import { DocumentEmbeddingStatus } from './DocumentEmbeddingStatus';
 import { DocumentList } from './DocumentList';
 import { DocumentStatusDonut } from './DocumentStatusDonut';
 
@@ -281,6 +282,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
         {!!documents?.length && (
           <div {...stylex.props(styles.overview)}>
             <DocumentStatusDonut documents={documents} />
+            <DocumentEmbeddingStatus />
           </div>
         )}
         <div {...stylex.props(styles.toolbar)}>

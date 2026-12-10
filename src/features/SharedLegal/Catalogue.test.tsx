@@ -1,11 +1,15 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { LegalDocumentState } from '@/store/legalDocument/initialState';
 import type * as AuthSelectors from '@/store/user/slices/auth/selectors';
-import type { SharedLegalDocument, SharedLegalDocumentSummary } from '@/types/legalDocument';
+import type {
+  SharedLegalDocument,
+  SharedLegalDocumentSummary,
+  SharedLegalEmbeddingSummary,
+} from '@/types/legalDocument';
 
 import fileLocale from '../../../packages/locales/src/default/file';
 import { SharedLegalPage } from './index';
@@ -14,6 +18,7 @@ const mocks = vi.hoisted(() => ({
   documents: undefined as SharedLegalDocumentSummary[] | undefined,
   details: {} as Record<string, SharedLegalDocument>,
   error: undefined as unknown,
+  embeddingSummary: undefined as SharedLegalEmbeddingSummary | undefined,
   validating: false,
   retry: vi.fn(),
   userId: 'reader-a',
@@ -38,11 +43,24 @@ vi.mock('@/features/NavHeader', () => ({
 }));
 vi.mock('@/store/legalDocument/store', () => ({
   useLegalDocumentStore: (
-    selector: (state: Pick<LegalDocumentState, 'lists' | 'detail'>) => unknown,
-  ) => selector({ lists: mocks.documents ? { all: mocks.documents } : {}, detail: mocks.details }),
+    selector: (
+      state: Pick<LegalDocumentState, 'lists' | 'detail' | 'embeddingSummaries'>,
+    ) => unknown,
+  ) =>
+    selector({
+      lists: mocks.documents ? { all: mocks.documents } : {},
+      detail: mocks.details,
+      embeddingSummaries: mocks.embeddingSummary ? { all: mocks.embeddingSummary } : {},
+    }),
 }));
 vi.mock('@/store/legalDocument/action', () => ({
   legalDocumentActions: {
+    useFetchEmbeddingSummary: () => ({
+      error: undefined,
+      isHydrated: true,
+      isValidating: false,
+      revalidate: mocks.retry,
+    }),
     useFetchList: () => ({
       error: mocks.error,
       isHydrated: true,
@@ -106,6 +124,14 @@ beforeEach(() => {
   localStorage.clear();
   mocks.userId = 'reader-a';
   mocks.documents = docs;
+  mocks.embeddingSummary = {
+    documentCount: 0,
+    eligibleDocumentCount: 299,
+    metadataOnlyDocumentCount: 7,
+    models: [],
+    recommendedModel: { model: 'text-embedding-3-small', provider: 'openai' },
+    vectorCount: 0,
+  };
   mocks.details = Object.fromEntries(
     docs.map((doc) => [
       doc.id,
@@ -123,6 +149,46 @@ beforeEach(() => {
 });
 
 describe('legal catalogue controls', () => {
+  it('shows zero coverage and the recommended model for the empty vector store', () => {
+    open();
+    const embedding = within(screen.getByRole('region', { name: 'Dense embedding' }));
+    expect(embedding.getByText('0 / 299')).toBeVisible();
+    expect(embedding.getByText('text-embedding-3-small')).toBeVisible();
+    expect(embedding.queryByRole('list')).toBeNull();
+  });
+
+  it('lists stored model and dimension groups separately below the recommended model', () => {
+    mocks.embeddingSummary = {
+      ...mocks.embeddingSummary!,
+      documentCount: 1,
+      models: [
+        {
+          dimensions: 1024,
+          documentCount: 1,
+          model: 'text-embedding-3-small',
+          provider: 'openai',
+          vectorCount: 3,
+        },
+        {
+          dimensions: 768,
+          documentCount: 0,
+          model: 'local-example',
+          provider: 'ollama',
+          vectorCount: 1,
+        },
+      ],
+      vectorCount: 4,
+    };
+    open();
+    const embedding = within(screen.getByRole('region', { name: 'Dense embedding' }));
+    const models = within(
+      embedding.getByRole('list', { name: 'Stored embeddings by model' }),
+    ).getAllByRole('listitem');
+    expect(embedding.getByText('1 / 299')).toBeVisible();
+    expect(models[0]).toHaveTextContent('text-embedding-3-small · openai · 1024 dimensions');
+    expect(models[1]).toHaveTextContent('local-example · ollama · 768 dimensions');
+  });
+
   it('shows the full catalogue status breakdown above search even when the results are filtered', () => {
     mocks.documents = [...docs.slice(0, 3), { ...docs[3], effectStatus: null }];
     open('?q=no-such-law');

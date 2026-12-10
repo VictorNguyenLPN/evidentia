@@ -12,6 +12,7 @@ import { MemorySourceType } from '@lobechat/types';
 import type { FtsSearchCandidateSource } from '../../../repositories/ftsSearch';
 import type { LobeChatDatabase } from '../../../types';
 import { TopicModel } from '../../topic';
+import { addEmbeddingModelKey } from '../embeddingModelKey';
 import type { UserMemoryHybridSearchAggregatedResult } from '../query';
 import { UserMemoryQueryModel } from '../query';
 import { buildUserMemoryWhere } from '../where';
@@ -225,10 +226,16 @@ export class UserMemoryModel {
     db: LobeChatDatabase,
     userId: string,
     private readonly ftsSearchCandidateSource?: FtsSearchCandidateSource,
+    private readonly embeddingModelKey?: string,
   ) {
     this.userId = userId;
     this.db = db;
-    this.queryModel = new UserMemoryQueryModel(db, userId, ftsSearchCandidateSource);
+    this.queryModel = new UserMemoryQueryModel(
+      db,
+      userId,
+      ftsSearchCandidateSource,
+      embeddingModelKey,
+    );
     this.topicModel = new TopicModel(db, userId);
 
     // eslint-disable-next-line @typescript-eslint/no-this-alias
@@ -239,6 +246,7 @@ export class UserMemoryModel {
       get db() {
         return model.db;
       },
+      embeddingModelKey,
       extractSourceMetadata: (metadata) => this.extractSourceMetadata(metadata),
       findUserMemoryRawById: (memoryId) => this.findUserMemoryRawById(memoryId),
       get ftsSearchCandidateSource() {
@@ -258,6 +266,9 @@ export class UserMemoryModel {
       },
     };
   }
+
+  withEmbeddingModelKey = (key: string) =>
+    new UserMemoryModel(this.db, this.userId, this.ftsSearchCandidateSource, key);
 
   private memoryWhere(table: Parameters<typeof buildUserMemoryWhere>[2]) {
     return buildUserMemoryWhere(this.db, this.userId, table);
@@ -300,7 +311,7 @@ export class UserMemoryModel {
       memoryCategory: params.memoryCategory ?? null,
       memoryLayer: params.memoryLayer,
       memoryType: params.memoryType ?? null,
-      metadata: options?.metadata ?? null,
+      metadata: addEmbeddingModelKey(options?.metadata, this.embeddingModelKey),
       status: options?.status ?? null,
       summary: params.summary ?? null,
       summaryVector1024: params.summaryEmbedding ?? null,

@@ -20,7 +20,10 @@ import type { LobeChatDatabase } from '@/database/types';
 import { AiAgentService } from '@/server/services/aiAgent';
 import { resolveFailedRunStatus } from '@/server/services/goal/recoveryPolicy';
 import { taskChannelDeliveryRun } from '@/server/services/task/channelDelivery';
-import { resolveMissingTaskModelConfig } from '@/server/services/task/modelSnapshot';
+import {
+  resolveMissingTaskModelConfig,
+  resolveTaskExecutorSnapshot,
+} from '@/server/services/task/modelSnapshot';
 import { createTaskRunHooks } from '@/server/services/task/runHooks';
 import { readTaskSkillIds } from '@/server/services/userSkill';
 
@@ -370,11 +373,17 @@ export class TaskRunnerService {
         const snapshot = await this.agentModel.getAgentModelConfig(agentRef);
         if (snapshot) {
           const agencyConfig = await this.agentModel.getAgentAgencyConfig(agentRef);
-          const missing = resolveMissingTaskModelConfig(
-            taskConfig,
-            snapshot,
-            getHeterogeneousTaskModelProvider(agencyConfig?.heterogeneousProvider),
+          const overrideProvider = getHeterogeneousTaskModelProvider(
+            agencyConfig?.heterogeneousProvider,
           );
+          const executor = await resolveTaskExecutorSnapshot(
+            this.db,
+            this.userId,
+            this.workspaceId,
+            snapshot,
+            overrideProvider,
+          );
+          const missing = resolveMissingTaskModelConfig(taskConfig, executor, overrideProvider);
           // A replacement is only written once its run starts, below.
           if (!model) await this.taskModel.updateTaskConfig(task.id, missing);
           Object.assign(taskConfig, missing);

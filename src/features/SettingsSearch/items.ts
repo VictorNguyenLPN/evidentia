@@ -1,3 +1,5 @@
+import { SERVICE_MODEL_ROLES } from '@lobechat/types';
+
 import { LAB_FEATURES } from '@/features/Settings/labs/features';
 import { SettingsTabs } from '@/store/global/initialState';
 import type { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
@@ -163,16 +165,12 @@ export const TAB_SEARCH_EN_KEYWORDS: Partial<Record<string, string[]>> = {
   [SettingsTabs.Referral]: ['referral', 'invite', 'rewards', 'bonus'],
   [SettingsTabs.ServiceModel]: [
     'service model',
-    'model assignment',
-    'topic naming',
-    'translation',
-    'image',
-    'image generation',
+    'provider',
+    'orchestrator',
+    'executor',
+    'auditor',
+    'flash',
     'embedding',
-    'prompt rewrite',
-    'suggestion',
-    'search',
-    'search model',
   ],
   [SettingsTabs.Stats]: ['analytics', 'statistics', 'stats'],
   [SettingsTabs.Storage]: [
@@ -593,65 +591,12 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
         : {}),
     }),
   ),
-  // Service Model
-  {
-    anchor: 'service-model-assignments',
-    descKey: 'serviceModel.desc',
-    keywords: ['main model', 'flash model', 'embedding', 'default model', 'system recommended'],
-    labelKey: 'serviceModel.tier.main.title',
+  ...SERVICE_MODEL_ROLES.map((role): SettingsSearchItem => ({
+    anchor: `service-model-${role}`,
+    descKey: `serviceModel.role.${role}.desc`,
+    labelKey: `serviceModel.role.${role}.title`,
     tab: SettingsTabs.ServiceModel,
-  },
-  {
-    // Follow-up / input completion stay out of the keywords: they live on
-    // Conversation, not here.
-    anchor: 'service-model-advanced',
-    keywords: [
-      'model assignment',
-      'topic naming',
-      'translation',
-      'memory',
-      'prompt rewrite',
-      'history compress',
-    ],
-    labelKey: 'serviceModel.advanced.title',
-    tab: SettingsTabs.ServiceModel,
-  },
-  {
-    anchor: 'service-model-verify',
-    descKey: 'serviceModel.tier.verify.desc',
-    keywords: ['acceptance', 'verify', 'verifier', 'vision', 'multimodal'],
-    labelKey: 'serviceModel.tier.verify.title',
-    tab: SettingsTabs.ServiceModel,
-  },
-  {
-    anchor: 'service-model-fileEmbedding',
-    descKey: 'systemAgent.fileEmbedding.modelDesc',
-    keywords: ['embedding', 'file', 'knowledge base', 'vector', 'DEFAULT_FILES_CONFIG'],
-    labelKey: 'systemAgent.fileEmbedding.title',
-    tab: SettingsTabs.ServiceModel,
-  },
-  {
-    anchor: 'service-model-asr',
-    keywords: ['voice', 'transcription', 'speech to text'],
-    labelKey: 'systemAgent.asr.title',
-    tab: SettingsTabs.ServiceModel,
-  },
-  {
-    anchor: 'service-model-channelRouting',
-    descKey: 'systemAgent.channelRouting.modelDesc',
-    keywords: ['channel', 'decision', 'Jev', '频道', '决策', '回复'],
-    labelKey: 'systemAgent.channelRouting.title',
-    tab: SettingsTabs.ServiceModel,
-    visible: (ctx) => ctx.enableChannels,
-  },
-  {
-    anchor: 'service-model-image',
-    descKey: 'settingImage.defaultCount.desc',
-    keywords: ['image', 'image generation', 'ai image'],
-    labelKey: 'settingImage.defaultCount.title',
-    tab: SettingsTabs.ServiceModel,
-    visible: (ctx) => ctx.showAiImage,
-  },
+  })),
   // Storage
   {
     anchor: 'storage-export',

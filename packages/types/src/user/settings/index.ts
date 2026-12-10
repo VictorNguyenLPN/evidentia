@@ -9,6 +9,7 @@ import type { MarketAuthTokens } from './market';
 import type { UserMemorySettings } from './memory';
 import type { UserModelProviderConfig } from './modelProvider';
 import type { NotificationSettings } from './notification';
+import type { ServiceModelSelection } from './serviceModels';
 import type { ServiceModelTierConfig, UserServiceModelConfig } from './systemAgent';
 import type { UserToolConfig } from './tool';
 import type { UserTTSConfig } from './tts';
@@ -24,6 +25,7 @@ export * from './market';
 export * from './memory';
 export * from './modelProvider';
 export * from './notification';
+export * from './serviceModels';
 export * from './sync';
 export * from './systemAgent';
 export * from './tool';
@@ -42,7 +44,10 @@ export interface UserSettings {
   market?: MarketAuthTokens;
   memory?: UserMemorySettings;
   notification?: NotificationSettings;
-  systemAgent: UserServiceModelConfig & { tiers?: ServiceModelTierConfig };
+  systemAgent: UserServiceModelConfig & {
+    roles?: ServiceModelSelection;
+    tiers?: ServiceModelTierConfig;
+  };
   tool: UserToolConfig;
   tts: UserTTSConfig;
 }

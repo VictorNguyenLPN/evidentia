@@ -1,4 +1,4 @@
-import { type SelectOptions } from '@lobehub/ui';
+import { isEvidentiaModelProvider } from 'model-bank/modelProvider';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -36,13 +36,14 @@ export const useModelOptions = (kind: ModelKind) => {
   // (e.g. models above the tier a workspace admin allows), like every picker.
   const { isModelHidden } = useBusinessModelListGuard();
 
-  const groups = useMemo<SelectOptions>(() => {
+  const groups = useMemo(() => {
     const candidates =
       kind === 'decision'
         ? decisionModelProviders(decisionModels ?? [], enabledProviders ?? [], runtimeConfig)
         : providers;
     const hideable = kind === 'chat' || kind === 'vision' || kind === 'decision';
     const withModels = candidates
+      .filter(isEvidentiaModelProvider)
       .map((provider) => ({
         ...provider,
         children: provider.children.filter(
@@ -57,6 +58,8 @@ export const useModelOptions = (kind: ModelKind) => {
       // With one provider the group is just 「指定模型」; otherwise the provider
       // name tells apart the same model served by different providers.
       label: withModels.length === 1 ? t('serviceModel.customModel') : provider.name,
+      providerId: provider.id,
+      providerName: provider.name,
       options: provider.children.map((model) => ({
         label: <ModelLabel model={model.id} name={model.displayName || model.id} />,
         title: model.displayName || model.id,

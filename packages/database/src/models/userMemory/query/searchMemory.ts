@@ -26,7 +26,10 @@ export const searchMemory = async (
   queryEmbeddings: number[][] = [],
 ): Promise<UserMemoryHybridSearchAggregatedResult> => {
   const appliedQueries = normalizeUserMemorySearchQueries(params.queries);
-  const lexicalSearch = shouldRunUserMemoryLexicalSearch(appliedQueries, queryEmbeddings);
+  // Historical vectors may not have a model key. Their text still participates.
+  const lexicalSearch =
+    ctx.embeddingModelKey !== undefined ||
+    shouldRunUserMemoryLexicalSearch(appliedQueries, queryEmbeddings);
   const limits: Record<SearchLayerKey, number> = {
     activities: params.topK?.activities ?? DEFAULT_HYBRID_SEARCH_LIMIT,
     contexts: params.topK?.contexts ?? DEFAULT_HYBRID_SEARCH_LIMIT,

@@ -224,7 +224,7 @@
   "acceptance.dispute.kind.invalid_criterion": "检查项不成立",
   "acceptance.dispute.kind.missed_evidence": "证据已能证明",
   "acceptance.dispute.outcome.overruled": "申诉驳回 · 检查项保留",
-  "acceptance.dispute.outcome.pending": "等待裁决",
+  "acceptance.dispute.outcome.pending": "等待负责人审核",
   "acceptance.dispute.outcome.undecided": "未形成多数 · 检查项保留",
   "acceptance.dispute.outcome.upheld": "申诉成立 · 检查项豁免",
   "acceptance.dispute.tally": "{{upheld}}/{{judged}} 支持申诉",

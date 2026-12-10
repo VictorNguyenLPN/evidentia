@@ -1,3 +1,5 @@
+import type { FilesConfigItem } from './user/settings/filesConfig';
+
 export interface LegalSection {
   children: LegalSection[];
   heading: string;
@@ -23,4 +25,21 @@ export interface SharedLegalDocument extends SharedLegalDocumentSummary {
   body: LegalDocumentBody;
   sourceUrl: string;
   warningCount: number;
+}
+export interface SharedLegalEmbeddingModelStats extends FilesConfigItem {
+  dimensions: number;
+  documentCount: number;
+  vectorCount: number;
+}
+
+export interface SharedLegalEmbeddingStats {
+  documentCount: number;
+  eligibleDocumentCount: number;
+  metadataOnlyDocumentCount: number;
+  models: SharedLegalEmbeddingModelStats[];
+  vectorCount: number;
+}
+
+export interface SharedLegalEmbeddingSummary extends SharedLegalEmbeddingStats {
+  recommendedModel: FilesConfigItem;
 }

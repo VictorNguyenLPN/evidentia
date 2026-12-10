@@ -165,12 +165,15 @@ export default {
   'interests.title3': "Take your time, I'll get to know you better",
   'next': 'Next',
   'proSettings.connectors.title': 'Connect Your Favorite Tools',
+  'previous': 'Previous',
   'responseLanguage.hint':
     'Choose a language if you want replies in that language. You can change this later in Settings.',
   'responseLanguage.saveFailed': 'Failed to save. Please try again.',
   'responseLanguage.title': 'Which language should we use to communicate?',
   'responseLanguage.title2': 'Start with language, build true understanding.',
   'responseLanguage.title3': 'Let me speak clearly and understand you better~',
+  'stepProgress': 'Step {{current}} / {{total}}',
+  'stepSaveFailed': 'Could not save your changes. Try again.',
   'telemetry.agreement':
     'All data collected is anonymous and used solely to improve the product experience. By continuing, you confirm that you understand and agree to the <terms>Terms and Conditions</terms> and <privacy>Privacy Policy</privacy>.',
   'telemetry.desc':

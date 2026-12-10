@@ -875,7 +875,7 @@ export const buildTaskRunPrompt = (input: TaskRunPromptInput, now?: Date): strin
       '  Do not judge the Acceptance — submit evidence only; an independent verifier decides whether this Task is complete.',
     );
     taskLines.push(
-      '  If a criterion is itself wrong — outside the requirement, contradicting it or another criterion, or impossible for any delivery — dispute it instead of bending the work to it: `disputeCriterion` with kind `invalid_criterion`, or `lh acceptance plan dispute "$LOBEHUB_OPERATION_ID" --item <checkItemId> --kind invalid_criterion --reason <why>` with a shell. Three review models rule on it at once and the majority decides; an upheld criterion is waived, an overruled one stands and cannot be disputed again. "Too hard" or "no time" is overruled.',
+      '  If a criterion is itself wrong — outside the requirement, contradicting it or another criterion, or impossible for any delivery — dispute it instead of bending the work to it: `disputeCriterion` with kind `invalid_criterion`, or `lh acceptance plan dispute "$LOBEHUB_OPERATION_ID" --item <checkItemId> --kind invalid_criterion --reason <why>` with a shell. The dispute appears in the Acceptance for the owner to review. Include the reason in your handoff and keep the criterion open until the owner decides.',
     );
   }
 

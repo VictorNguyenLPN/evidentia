@@ -11,6 +11,7 @@ import { merge } from '@/utils/merge';
 
 import { userMemories, userMemoriesIdentities } from '../../../schemas';
 import { selectNonVectorColumns } from '../../../utils/columns';
+import { addEmbeddingModelKey } from '../embeddingModelKey';
 import type { UserMemoryModelContext } from './context';
 import type {
   AddIdentityEntryParams,
@@ -64,7 +65,7 @@ export const addIdentityEntry = async (
       memoryCategory: base.memoryCategory ?? null,
       memoryLayer: base.memoryLayer ?? 'identity',
       memoryType: base.memoryType ?? null,
-      metadata: base.metadata ?? null,
+      metadata: addEmbeddingModelKey(base.metadata, ctx.embeddingModelKey),
       status: base.status === undefined ? 'active' : base.status,
       summary: base.summary ?? null,
       summaryVector1024: base.summaryVector1024 ?? null,
@@ -84,7 +85,7 @@ export const addIdentityEntry = async (
       description: identity.description ?? null,
       descriptionVector: identity.descriptionVector ?? null,
       episodicDate: identity.episodicDate === undefined ? null : coerceDate(identity.episodicDate),
-      metadata: identity.metadata ?? null,
+      metadata: addEmbeddingModelKey(identity.metadata, ctx.embeddingModelKey),
       relationship:
         identity.relationship === undefined
           ? null
@@ -143,6 +144,16 @@ export const updateIdentityEntry = async (
 
       if (Object.keys(baseUpdate).length > 0) {
         baseUpdate.updatedAt = new Date();
+        // A partial edit can leave a vector from the previous model in place.
+        // Keep both base vectors on one version by clearing its omitted peer.
+        if (
+          ctx.embeddingModelKey &&
+          (baseUpdate.detailsVector1024 !== undefined || baseUpdate.summaryVector1024 !== undefined)
+        ) {
+          baseUpdate.detailsVector1024 ??= null;
+          baseUpdate.summaryVector1024 ??= null;
+          baseUpdate.metadata = addEmbeddingModelKey(baseUpdate.metadata, ctx.embeddingModelKey);
+        }
         await tx
           .update(userMemories)
           .set(
@@ -219,6 +230,17 @@ export const updateIdentityEntry = async (
 
       if (Object.keys(identityUpdate).length > 0) {
         identityUpdate.updatedAt = new Date();
+        if (identityUpdate.descriptionVector !== undefined && ctx.embeddingModelKey) {
+          identityUpdate.metadata = addEmbeddingModelKey(
+            identityUpdate.metadata,
+            ctx.embeddingModelKey,
+          );
+        } else if (identityUpdate.metadata !== undefined && identity.metadata) {
+          const prior = identity.metadata.embeddingModelKey;
+          if (typeof prior === 'string') {
+            identityUpdate.metadata = addEmbeddingModelKey(identityUpdate.metadata, prior);
+          }
+        }
         await tx
           .update(userMemoriesIdentities)
           .set(

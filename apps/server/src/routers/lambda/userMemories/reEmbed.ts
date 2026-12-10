@@ -65,10 +65,11 @@ export const reEmbedRouter = router({
     .mutation(async ({ ctx, input }) => {
       try {
         const options = input ?? {};
-        const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+        const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
           ctx.serverDB,
           ctx.userId,
         );
+        const memoryModel = ctx.memoryModel.withEmbeddingModelKey(key);
         const concurrency = options.concurrency ?? 10;
         const shouldProcess = (key: ReEmbedTableKey) =>
           !options.only || options.only.length === 0 || options.only.includes(key);
@@ -130,7 +131,7 @@ export const reEmbedRouter = router({
 
               try {
                 if (!summaryText && !detailsText) {
-                  await ctx.memoryModel.updateUserMemoryVectors(row.id, {
+                  await memoryModel.updateUserMemoryVectors(row.id, {
                     detailsVector1024: null,
                     summaryVector1024: null,
                   });
@@ -148,7 +149,7 @@ export const reEmbedRouter = router({
                 const summaryVector = summaryText ? (embeddings[embedIndex++] ?? null) : null;
                 const detailsVector = detailsText ? (embeddings[embedIndex++] ?? null) : null;
 
-                await ctx.memoryModel.updateUserMemoryVectors(row.id, {
+                await memoryModel.updateUserMemoryVectors(row.id, {
                   detailsVector1024: detailsVector,
                   summaryVector1024: summaryVector,
                 });
@@ -198,7 +199,7 @@ export const reEmbedRouter = router({
 
               try {
                 if (!description) {
-                  await ctx.memoryModel.updateContextVectors(row.id, {
+                  await memoryModel.updateContextVectors(row.id, {
                     descriptionVector: null,
                   });
                   skipped += 1;
@@ -207,7 +208,7 @@ export const reEmbedRouter = router({
 
                 const [embedding] = await embedTexts([description]);
 
-                await ctx.memoryModel.updateContextVectors(row.id, {
+                await memoryModel.updateContextVectors(row.id, {
                   descriptionVector: embedding ?? null,
                 });
                 succeeded += 1;
@@ -254,7 +255,7 @@ export const reEmbedRouter = router({
 
               try {
                 if (!directives) {
-                  await ctx.memoryModel.updatePreferenceVectors(row.id, {
+                  await memoryModel.updatePreferenceVectors(row.id, {
                     conclusionDirectivesVector: null,
                   });
                   skipped += 1;
@@ -262,7 +263,7 @@ export const reEmbedRouter = router({
                 }
 
                 const [embedding] = await embedTexts([directives]);
-                await ctx.memoryModel.updatePreferenceVectors(row.id, {
+                await memoryModel.updatePreferenceVectors(row.id, {
                   conclusionDirectivesVector: embedding ?? null,
                 });
                 succeeded += 1;
@@ -312,7 +313,7 @@ export const reEmbedRouter = router({
 
               try {
                 if (!description) {
-                  await ctx.memoryModel.updateIdentityVectors(row.id, {
+                  await memoryModel.updateIdentityVectors(row.id, {
                     descriptionVector: null,
                   });
                   skipped += 1;
@@ -320,7 +321,7 @@ export const reEmbedRouter = router({
                 }
 
                 const [embedding] = await embedTexts([description]);
-                await ctx.memoryModel.updateIdentityVectors(row.id, {
+                await memoryModel.updateIdentityVectors(row.id, {
                   descriptionVector: embedding ?? null,
                 });
                 succeeded += 1;
@@ -368,7 +369,7 @@ export const reEmbedRouter = router({
 
               try {
                 if (!narrative && !feedback) {
-                  await ctx.memoryModel.updateActivityVectors(row.id, {
+                  await memoryModel.updateActivityVectors(row.id, {
                     feedbackVector: null,
                     narrativeVector: null,
                   });
@@ -386,7 +387,7 @@ export const reEmbedRouter = router({
                 const narrativeVector = narrative ? (embeddings[embedIndex++] ?? null) : null;
                 const feedbackVector = feedback ? (embeddings[embedIndex++] ?? null) : null;
 
-                await ctx.memoryModel.updateActivityVectors(row.id, {
+                await memoryModel.updateActivityVectors(row.id, {
                   feedbackVector,
                   narrativeVector,
                 });
@@ -436,7 +437,7 @@ export const reEmbedRouter = router({
 
               try {
                 if (!situation && !action && !keyLearning) {
-                  await ctx.memoryModel.updateExperienceVectors(row.id, {
+                  await memoryModel.updateExperienceVectors(row.id, {
                     actionVector: null,
                     keyLearningVector: null,
                     situationVector: null,
@@ -457,7 +458,7 @@ export const reEmbedRouter = router({
                 const actionVector = action ? (embeddings[embedIndex++] ?? null) : null;
                 const keyLearningVector = keyLearning ? (embeddings[embedIndex++] ?? null) : null;
 
-                await ctx.memoryModel.updateExperienceVectors(row.id, {
+                await memoryModel.updateExperienceVectors(row.id, {
                   actionVector,
                   keyLearningVector,
                   situationVector,

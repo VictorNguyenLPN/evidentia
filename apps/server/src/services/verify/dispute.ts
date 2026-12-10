@@ -1,43 +1,20 @@
-import { TRACING_SCENARIOS } from '@lobechat/const';
 import { DISPUTE_SETTLED_RUN_STATUSES, HOLISTIC_CHECK_TITLE } from '@lobechat/const/verify';
-import type { TracingOptions } from '@lobechat/llm-generation-tracing';
-import {
-  chainVerifyDisputeArbitration,
-  DISPUTE_RULING_JSON_SCHEMA,
-  VERIFY_DISPUTE_PROMPT_VERSION,
-} from '@lobechat/prompts';
 import type {
   VerifyCheckDispute,
   VerifyCheckDisputeKind,
   VerifyCheckItem,
   VerifyCheckResultMetadata,
   VerifyDisputeArbitration,
-  VerifyDisputeVote,
 } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
-import debug from 'debug';
-import pMap from 'p-map';
-import { z } from 'zod';
 
-import { AcceptanceModel } from '@/database/models/acceptance';
-import { DocumentModel } from '@/database/models/document';
 import { VerifyCheckResultModel } from '@/database/models/verifyCheckResult';
 import { VerifyEvidenceModel } from '@/database/models/verifyEvidence';
 import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { VerifyCheckResultItem } from '@/database/schemas/verify';
 import type { LobeChatDatabase } from '@/database/types';
-import { AiGenerationService } from '@/server/services/aiGeneration';
-
-import { resolveCheckInstruction } from './checkInstruction';
-import { DISPUTE_PANEL_SIZE, resolveDisputePanelModelConfigs } from './goalReviewModelConfig';
-import type { VerifyModelConfig } from './modelConfig';
-
-const log = debug('lobe-server:verify-dispute');
 
 /** Long enough for a real argument, short enough to stay a claim and not a document. */
 export const MAX_DISPUTE_REASON_CHARS = 2000;
-
-const DisputeRulingSchema = z.object({ reason: z.string().nullish(), upheld: z.boolean() });
 
 export type FileCheckDisputeError =
   | 'ALREADY_RULED'
@@ -45,7 +22,6 @@ export type FileCheckDisputeError =
   | 'EMPTY_REASON'
   | 'HOLISTIC_CHECK'
   | 'NO_VERIFY_RUN'
-  | 'PANEL_UNAVAILABLE'
   | 'ROUND_SETTLED'
   | 'UNKNOWN_CRITERION'
   | 'UNKNOWN_EVIDENCE';
@@ -61,7 +37,6 @@ export interface FileCheckDisputeParams {
   reason: string;
   /** The Agent Run whose verify round holds the check. */
   runOperationId: string;
-  /** Lets the panel fall back to the task's own model when a pinned member is unavailable. */
   taskId?: string;
 }
 
@@ -103,61 +78,6 @@ const ARBITRATION_CLAIM_TTL_MS = 5 * 60 * 1000;
 const readDispute = (metadata: unknown): VerifyCheckDispute | undefined =>
   (metadata as VerifyCheckResultMetadata | null | undefined)?.dispute;
 
-/**
- * Ask every panel member at once, then count. Each member gets one retry, which
- * absorbs a dropped connection without letting a nondeterministic second call
- * replace a ruling that already landed.
- */
-const runArbitrationPanel = async (
-  db: LobeChatDatabase,
-  userId: string,
-  workspaceId: string | undefined,
-  panel: VerifyModelConfig[],
-  chain: ReturnType<typeof chainVerifyDisputeArbitration>,
-): Promise<VerifyDisputeArbitration> => {
-  const ai = new AiGenerationService(db, userId, workspaceId);
-  const ask = async (member: VerifyModelConfig): Promise<VerifyDisputeVote> => {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const raw = await ai.generateObject(
-          { ...chain, ...member, schema: DISPUTE_RULING_JSON_SCHEMA },
-          {
-            metadata: { trigger: RequestTrigger.Verify },
-            tracing: {
-              promptVersion: VERIFY_DISPUTE_PROMPT_VERSION,
-              scenario: TRACING_SCENARIOS.VerifyDisputeArbitration,
-              schemaName: DISPUTE_RULING_JSON_SCHEMA.name,
-            } satisfies TracingOptions,
-          },
-        );
-        const parsed = DisputeRulingSchema.safeParse(raw);
-        if (parsed.success) {
-          return {
-            ...member,
-            reason: parsed.data.reason ?? undefined,
-            status: 'judged',
-            upheld: parsed.data.upheld,
-          };
-        }
-        log('panel member %s/%s returned an unparseable ruling', member.provider, member.model);
-      } catch (error) {
-        log('panel member %s/%s failed: %O', member.provider, member.model, error);
-      }
-    }
-    return { ...member, status: 'errored' };
-  };
-
-  const votes = await pMap(panel, ask, { concurrency: DISPUTE_PANEL_SIZE });
-  const majority = Math.floor(DISPUTE_PANEL_SIZE / 2) + 1;
-  const upheld = votes.filter((vote) => vote.upheld === true).length;
-  const overruled = votes.filter((vote) => vote.upheld === false).length;
-  return {
-    decidedAt: new Date().toISOString(),
-    outcome: upheld >= majority ? 'upheld' : overruled >= majority ? 'overruled' : 'undecided',
-    votes,
-  };
-};
-
 const describeArbitration = (title: string, arbitration: VerifyDisputeArbitration) => {
   const judged = arbitration.votes.filter((vote) => vote.status === 'judged');
   const tally = `${judged.filter((vote) => vote.upheld).length} of ${arbitration.votes.length} panel models upheld it`;
@@ -187,11 +107,8 @@ const describeArbitration = (title: string, arbitration: VerifyDisputeArbitratio
  *   delivery reads it as the builder's rebuttal next to the evidence. The
  *   completion verifier and the review prediction do not consume it yet, so the
  *   note is only advertised as far as it is read. It changes no verdict by itself.
- * - `invalid_criterion` is arbitrated right away by a panel of three models and
- *   the majority rules. Upheld waives the check (see `isCheckWaivedByDispute`);
- *   overruled is final for that check across the Acceptance, so a builder cannot
- *   re-roll a panel it lost. A ruling upheld in an earlier round carries over to
- *   a later round's check for free.
+ * - `invalid_criterion` records the dispute for the owner to review. A ruling
+ *   from an earlier round still carries over.
  */
 export const fileCheckDispute = async (
   db: LobeChatDatabase,
@@ -360,52 +277,10 @@ export const fileCheckDispute = async (
     }
   }
 
-  // Claim the check before paying for a panel: a concurrent filing that loses
-  // the claim gets the in-progress answer instead of rolling its own panel.
-  const claim = new Date().toISOString();
-  if (!(await write({ ...filed, arbitratingSince: claim }))) return refused();
-
-  const acceptance = run.acceptanceId
-    ? await new AcceptanceModel(db, userId, workspaceId).findById(run.acceptanceId)
-    : undefined;
-  const panel = await resolveDisputePanelModelConfigs(
-    db,
-    userId,
-    { taskId: params.taskId, verifierAgentId: acceptance?.config?.verifierAgentId },
-    workspaceId,
-  );
-  if (panel.length < DISPUTE_PANEL_SIZE) {
-    // Release the claim without a ruling: the dispute can be filed again once
-    // models are available.
-    if (!(await write(filed, claim))) return refused();
-    return {
-      error: 'PANEL_UNAVAILABLE',
-      message: `Only ${panel.length} of the ${DISPUTE_PANEL_SIZE} review providers a ruling needs are available, so the dispute was recorded but not arbitrated and "${item.title}" stands. Say so in your handoff so the owner can decide.`,
-      success: false,
-    };
-  }
-
-  // The frozen contract the verifier enforced, never the live document alone.
-  const instruction = await resolveCheckInstruction(
-    new DocumentModel(db, userId, workspaceId),
-    item,
-  );
-  const arbitration = await runArbitrationPanel(
-    db,
-    userId,
-    workspaceId,
-    panel,
-    chainVerifyDisputeArbitration({
-      builderReason: reason,
-      instruction,
-      otherChecks: plan.filter((other) => other.id !== item.id).map((other) => other.title),
-      requirement: acceptance?.requirement ?? undefined,
-      title: item.title,
-    }),
-  );
-  log('dispute of %s in run %s → %s', item.id, run.id, arbitration.outcome);
-  const dispute = { ...filed, arbitration };
-  // Only the claim holder writes the ruling; a takeover after a stale claim wins.
-  if (!(await write(dispute, claim))) return refused();
-  return { dispute, message: describeArbitration(item.title, arbitration), success: true };
+  if (!(await write(filed))) return refused();
+  return {
+    dispute: filed,
+    message: `Dispute recorded. The owner can review the criterion "${item.title}" with the submitted evidence.`,
+    success: true,
+  };
 };

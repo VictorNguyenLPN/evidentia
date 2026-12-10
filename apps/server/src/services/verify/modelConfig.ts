@@ -17,6 +17,10 @@ import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/types';
 import { appEnv } from '@/envs/app';
 import { parseSystemAgent } from '@/server/globalConfig/parseSystemAgent';
+import {
+  resolveConfiguredServiceModel,
+  resolveScopedServiceModel,
+} from '@/server/services/systemAgent/serviceModels';
 
 export interface VerifyModelConfig {
   model: string;
@@ -104,7 +108,11 @@ export const VERIFY_FALLBACK_MODEL_CONFIG: VerifyModelConfig = {
 export const resolveVerifyServiceModel = async (
   db: LobeChatDatabase,
   userId: string,
+  workspaceId?: string,
 ): Promise<VerifyModelConfig | undefined> => {
+  if (workspaceId) return resolveScopedServiceModel(db, userId, 'auditor', workspaceId);
+  const configured = await resolveConfiguredServiceModel(db, userId, 'auditor', workspaceId);
+  if (configured) return configured;
   const settings = await new UserModel(db, userId).getUserSettings();
   const systemAgent = settings?.systemAgent as Partial<UserSystemAgentConfig> | undefined;
   const candidates: (Partial<SystemAgentItem> | undefined)[] = [
@@ -139,11 +147,17 @@ export const resolveVerifyModelConfig = async (
   params: ResolveVerifyModelConfigParams,
   workspaceId?: string,
 ): Promise<VerifyModelConfig> => {
+  const configured = await resolveConfiguredServiceModel(db, userId, 'auditor', workspaceId);
+  if (configured) return configured;
+
   if (params.verifierAgentId) {
     const agentModel = new AgentModel(db, userId, workspaceId);
     const verifierConfig = await agentModel.getAgentModelConfig(params.verifierAgentId);
     if (isUsableVerifyModelConfig(verifierConfig)) return verifierConfig;
   }
 
-  return (await resolveVerifyServiceModel(db, userId)) ?? VERIFY_FALLBACK_MODEL_CONFIG;
+  return (
+    (await resolveVerifyServiceModel(db, userId, workspaceId)) ??
+    resolveScopedServiceModel(db, userId, 'auditor', workspaceId)
+  );
 };

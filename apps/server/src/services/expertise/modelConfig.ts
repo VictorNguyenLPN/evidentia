@@ -1,15 +1,5 @@
-import type { UserSystemAgentConfig } from '@lobechat/types';
-
-import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/types';
-import { resolveSystemAgentModelConfig } from '@/server/services/systemAgent/modelConfig';
+import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
 
-export const resolveExpertiseModelConfig = async (db: LobeChatDatabase, userId: string) => {
-  const settings = await new UserModel(db, userId).getUserSettings();
-  const systemAgent = settings?.systemAgent as Partial<UserSystemAgentConfig> | undefined;
-
-  return resolveSystemAgentModelConfig({
-    taskConfig: systemAgent?.expertise,
-    taskKey: 'expertise',
-  });
-};
+export const resolveExpertiseModelConfig = (db: LobeChatDatabase, userId: string) =>
+  resolveScopedServiceModel(db, userId, 'flash');

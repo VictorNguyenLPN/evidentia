@@ -1,3 +1,4 @@
+import { RECOMMENDED_SERVICE_MODELS } from '@lobechat/const';
 import {
   LOCAL_HETEROGENEOUS_AGENT_TYPES,
   REMOTE_HETEROGENEOUS_AGENT_CONFIGS,
@@ -29,6 +30,11 @@ vi.mock('@/database/models/user', () => ({
   }),
 }));
 
+vi.mock('@/database/models/workspace', () => ({
+  WorkspaceModel: class {
+    getSettings = async () => ({});
+  },
+}));
 vi.mock('@/envs/app', () => ({ appEnv: appEnvMock }));
 
 const db = {} as any;
@@ -79,6 +85,16 @@ describe('resolveVerifyModelConfig', () => {
     expect(getUserSettingsMock).not.toHaveBeenCalled();
   });
 
+  it('prefers the configured Auditor over a pinned verifier model', async () => {
+    const auditor = { model: 'audit-vision', provider: 'custom' };
+    getUserSettingsMock.mockResolvedValue({ systemAgent: { roles: { auditor } } });
+
+    await expect(
+      resolveVerifyModelConfig(db, 'u', { verifierAgentId: 'agt-verifier' }),
+    ).resolves.toEqual(auditor);
+    expect(getAgentModelConfigMock).not.toHaveBeenCalled();
+  });
+
   it('uses the user verify service model when no verifier agent is pinned', async () => {
     getUserSettingsMock.mockResolvedValue({
       systemAgent: { verify: { model: 'gpt-5.6', provider: 'openai' } },
@@ -122,7 +138,7 @@ describe('resolveVerifyModelConfig', () => {
     getAgentModelConfigMock.mockResolvedValue({ model: 'deepseek-v4-flash', provider: 'deepseek' });
 
     await expect(resolveVerifyModelConfig(db, 'u', {})).resolves.toEqual(
-      VERIFY_FALLBACK_MODEL_CONFIG,
+      RECOMMENDED_SERVICE_MODELS.auditor,
     );
     expect(getAgentModelConfigMock).not.toHaveBeenCalled();
   });
@@ -133,7 +149,7 @@ describe('resolveVerifyModelConfig', () => {
         parentModel: 'gpt-5.4',
         parentProvider: 'openai',
       }),
-    ).resolves.toEqual(VERIFY_FALLBACK_MODEL_CONFIG);
+    ).resolves.toEqual(RECOMMENDED_SERVICE_MODELS.auditor);
   });
 
   it('skips an unusable pinned verifier and a heterogeneous service model', async () => {

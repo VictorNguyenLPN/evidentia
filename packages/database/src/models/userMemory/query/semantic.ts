@@ -17,6 +17,7 @@ import {
   userMemoriesIdentities,
   userMemoriesPreferences,
 } from '../../../schemas';
+import { matchEmbeddingModelKey } from '../embeddingModelKey';
 import type { UserMemoryQueryContext } from './context';
 
 export async function searchActivitiesSemantic(
@@ -26,6 +27,7 @@ export async function searchActivitiesSemantic(
   params: SearchMemoryParams,
 ) {
   const conditions = [
+    matchEmbeddingModelKey(userMemoriesActivities.metadata, ctx.embeddingModelKey),
     ctx.memoryWhere(userMemoriesActivities),
     ctx.memoryWhere(userMemories),
     params.categories?.length ? inArray(userMemories.memoryCategory, params.categories) : undefined,
@@ -85,6 +87,7 @@ export async function searchContextsSemantic(
   params: SearchMemoryParams,
 ) {
   const conditions = [
+    matchEmbeddingModelKey(userMemoriesContexts.metadata, ctx.embeddingModelKey),
     ctx.memoryWhere(userMemoriesContexts),
     ctx.memoryWhere(userMemories),
     params.categories?.length ? inArray(userMemories.memoryCategory, params.categories) : undefined,
@@ -196,6 +199,7 @@ export async function searchExperiencesSemantic(
   params: SearchMemoryParams,
 ) {
   const conditions = [
+    matchEmbeddingModelKey(userMemoriesExperiences.metadata, ctx.embeddingModelKey),
     ctx.memoryWhere(userMemoriesExperiences),
     ctx.memoryWhere(userMemories),
     params.categories?.length ? inArray(userMemories.memoryCategory, params.categories) : undefined,
@@ -246,6 +250,7 @@ export async function searchPreferencesSemantic(
   params: SearchMemoryParams,
 ) {
   const conditions = [
+    matchEmbeddingModelKey(userMemoriesPreferences.metadata, ctx.embeddingModelKey),
     ctx.memoryWhere(userMemoriesPreferences),
     ctx.memoryWhere(userMemories),
     params.categories?.length ? inArray(userMemories.memoryCategory, params.categories) : undefined,
@@ -303,6 +308,7 @@ export async function searchIdentitiesSemantic(
   params: SearchMemoryParams,
 ): Promise<UserMemoryIdentityWithoutVectors[]> {
   const conditions = [
+    matchEmbeddingModelKey(userMemoriesIdentities.metadata, ctx.embeddingModelKey),
     ctx.memoryWhere(userMemoriesIdentities),
     ctx.memoryWhere(userMemories),
     params.categories?.length ? inArray(userMemories.memoryCategory, params.categories) : undefined,

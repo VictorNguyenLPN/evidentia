@@ -13,7 +13,7 @@ import { useAiInfraStore } from '@/store/aiInfra/store';
 import { useInterfaceDensity } from '@/styles/density';
 
 import { PROVIDER_MENU_WIDTH } from '../constants';
-import { AddNewProvider as AddNew } from './AddNew';
+import { AddNewProvider } from './AddNew';
 import { All } from './All';
 import { ProviderList } from './List';
 import { SearchResult } from './SearchResult';
@@ -125,7 +125,7 @@ const ProviderMenu = ({
     <Layout mobile={mobile}>
       <Flexbox gap={4} padding={'0 4px 4px'}>
         {!mobile && <All onClick={onProviderSelect} />}
-        <AddNew />
+        <AddNewProvider />
       </Flexbox>
       {Content}
     </Layout>

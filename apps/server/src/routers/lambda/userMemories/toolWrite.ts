@@ -46,7 +46,7 @@ export const toolWriteRouter = router({
     .input(ActivityMemoryItemSchema)
     .mutation(async ({ input, ctx }) => {
       try {
-        const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+        const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
           ctx.serverDB,
           ctx.userId,
         );
@@ -57,37 +57,42 @@ export const toolWriteRouter = router({
         const narrativeVector = await embed(input.withActivity.narrative);
         const feedbackVector = await embed(input.withActivity.feedback);
 
-        const { activity, memory } = await ctx.memoryModel.createActivityMemory({
-          activity: {
-            associatedLocations:
-              UserMemoryModel.parseAssociatedLocations(input.withActivity.associatedLocations) ??
-              null,
-            associatedObjects:
-              UserMemoryModel.parseAssociatedObjects(input.withActivity.associatedObjects) ?? [],
-            associatedSubjects:
-              UserMemoryModel.parseAssociatedSubjects(input.withActivity.associatedSubjects) ?? [],
-            endsAt: UserMemoryModel.parseDateFromString(input.withActivity.endsAt ?? undefined),
-            feedback: input.withActivity.feedback ?? null,
-            feedbackVector: feedbackVector ?? null,
-            metadata: input.withActivity.metadata ?? null,
-            narrative: input.withActivity.narrative ?? null,
-            narrativeVector: narrativeVector ?? null,
-            notes: input.withActivity.notes ?? null,
-            startsAt: UserMemoryModel.parseDateFromString(input.withActivity.startsAt ?? undefined),
-            status: input.withActivity.status ?? 'pending',
-            tags: input.withActivity.tags ?? input.tags ?? [],
-            timezone: input.withActivity.timezone ?? null,
-            type: input.withActivity.type ?? 'other',
-          },
-          details: input.details || '',
-          detailsEmbedding,
-          memoryCategory: input.memoryCategory,
-          memoryLayer: LayersEnum.Activity,
-          memoryType: input.memoryType,
-          summary: input.summary,
-          summaryEmbedding,
-          title: input.title,
-        });
+        const { activity, memory } = await ctx.memoryModel
+          .withEmbeddingModelKey(key)
+          .createActivityMemory({
+            activity: {
+              associatedLocations:
+                UserMemoryModel.parseAssociatedLocations(input.withActivity.associatedLocations) ??
+                null,
+              associatedObjects:
+                UserMemoryModel.parseAssociatedObjects(input.withActivity.associatedObjects) ?? [],
+              associatedSubjects:
+                UserMemoryModel.parseAssociatedSubjects(input.withActivity.associatedSubjects) ??
+                [],
+              endsAt: UserMemoryModel.parseDateFromString(input.withActivity.endsAt ?? undefined),
+              feedback: input.withActivity.feedback ?? null,
+              feedbackVector: feedbackVector ?? null,
+              metadata: input.withActivity.metadata ?? null,
+              narrative: input.withActivity.narrative ?? null,
+              narrativeVector: narrativeVector ?? null,
+              notes: input.withActivity.notes ?? null,
+              startsAt: UserMemoryModel.parseDateFromString(
+                input.withActivity.startsAt ?? undefined,
+              ),
+              status: input.withActivity.status ?? 'pending',
+              tags: input.withActivity.tags ?? input.tags ?? [],
+              timezone: input.withActivity.timezone ?? null,
+              type: input.withActivity.type ?? 'other',
+            },
+            details: input.details || '',
+            detailsEmbedding,
+            memoryCategory: input.memoryCategory,
+            memoryLayer: LayersEnum.Activity,
+            memoryType: input.memoryType,
+            summary: input.summary,
+            summaryEmbedding,
+            title: input.title,
+          });
 
         return {
           activityId: activity.id,
@@ -107,7 +112,7 @@ export const toolWriteRouter = router({
     .input(ContextMemoryItemSchema)
     .mutation(async ({ input, ctx }) => {
       try {
-        const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+        const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
           ctx.serverDB,
           ctx.userId,
         );
@@ -117,31 +122,34 @@ export const toolWriteRouter = router({
         const detailsEmbedding = await embed(input.details);
         const contextDescriptionEmbedding = await embed(input.withContext.description);
 
-        const { context, memory } = await ctx.memoryModel.createContextMemory({
-          context: {
-            associatedObjects:
-              UserMemoryModel.parseAssociatedObjects(input.withContext.associatedObjects) ?? null,
-            associatedSubjects:
-              UserMemoryModel.parseAssociatedSubjects(input.withContext.associatedSubjects) ?? null,
-            currentStatus: input.withContext.currentStatus ?? null,
-            description: input.withContext.description ?? null,
-            descriptionVector: contextDescriptionEmbedding ?? null,
-            metadata: {},
-            scoreImpact: input.withContext.scoreImpact ?? null,
-            scoreUrgency: input.withContext.scoreUrgency ?? null,
-            tags: input.tags ?? [],
-            title: input.withContext.title ?? null,
-            type: input.withContext.type ?? null,
-          },
-          details: input.details || '',
-          detailsEmbedding,
-          memoryCategory: input.memoryCategory,
-          memoryLayer: LayersEnum.Context,
-          memoryType: input.memoryType,
-          summary: input.summary,
-          summaryEmbedding,
-          title: input.title,
-        });
+        const { context, memory } = await ctx.memoryModel
+          .withEmbeddingModelKey(key)
+          .createContextMemory({
+            context: {
+              associatedObjects:
+                UserMemoryModel.parseAssociatedObjects(input.withContext.associatedObjects) ?? null,
+              associatedSubjects:
+                UserMemoryModel.parseAssociatedSubjects(input.withContext.associatedSubjects) ??
+                null,
+              currentStatus: input.withContext.currentStatus ?? null,
+              description: input.withContext.description ?? null,
+              descriptionVector: contextDescriptionEmbedding ?? null,
+              metadata: {},
+              scoreImpact: input.withContext.scoreImpact ?? null,
+              scoreUrgency: input.withContext.scoreUrgency ?? null,
+              tags: input.tags ?? [],
+              title: input.withContext.title ?? null,
+              type: input.withContext.type ?? null,
+            },
+            details: input.details || '',
+            detailsEmbedding,
+            memoryCategory: input.memoryCategory,
+            memoryLayer: LayersEnum.Context,
+            memoryType: input.memoryType,
+            summary: input.summary,
+            summaryEmbedding,
+            title: input.title,
+          });
 
         return {
           contextId: context.id,
@@ -161,7 +169,7 @@ export const toolWriteRouter = router({
     .input(ExperienceMemoryItemSchema)
     .mutation(async ({ input, ctx }) => {
       try {
-        const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+        const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
           ctx.serverDB,
           ctx.userId,
         );
@@ -173,30 +181,32 @@ export const toolWriteRouter = router({
         const actionVector = await embed(input.withExperience.action);
         const keyLearningVector = await embed(input.withExperience.keyLearning);
 
-        const { experience, memory } = await ctx.memoryModel.createExperienceMemory({
-          details: input.details || '',
-          detailsEmbedding,
-          experience: {
-            action: input.withExperience.action ?? null,
-            actionVector: actionVector ?? null,
-            keyLearning: input.withExperience.keyLearning ?? null,
-            keyLearningVector: keyLearningVector ?? null,
-            metadata: {},
-            possibleOutcome: input.withExperience.possibleOutcome ?? null,
-            reasoning: input.withExperience.reasoning ?? null,
-            scoreConfidence: input.withExperience.scoreConfidence ?? null,
-            situation: input.withExperience.situation ?? null,
-            situationVector: situationVector ?? null,
-            tags: input.tags ?? [],
-            type: input.memoryType,
-          },
-          memoryCategory: input.memoryCategory,
-          memoryLayer: LayersEnum.Experience,
-          memoryType: input.memoryType,
-          summary: input.summary,
-          summaryEmbedding,
-          title: input.title,
-        });
+        const { experience, memory } = await ctx.memoryModel
+          .withEmbeddingModelKey(key)
+          .createExperienceMemory({
+            details: input.details || '',
+            detailsEmbedding,
+            experience: {
+              action: input.withExperience.action ?? null,
+              actionVector: actionVector ?? null,
+              keyLearning: input.withExperience.keyLearning ?? null,
+              keyLearningVector: keyLearningVector ?? null,
+              metadata: {},
+              possibleOutcome: input.withExperience.possibleOutcome ?? null,
+              reasoning: input.withExperience.reasoning ?? null,
+              scoreConfidence: input.withExperience.scoreConfidence ?? null,
+              situation: input.withExperience.situation ?? null,
+              situationVector: situationVector ?? null,
+              tags: input.tags ?? [],
+              type: input.memoryType,
+            },
+            memoryCategory: input.memoryCategory,
+            memoryLayer: LayersEnum.Experience,
+            memoryType: input.memoryType,
+            summary: input.summary,
+            summaryEmbedding,
+            title: input.title,
+          });
 
         return {
           experienceId: experience.id,
@@ -216,7 +226,7 @@ export const toolWriteRouter = router({
     .input(AddIdentityActionSchema)
     .mutation(async ({ input, ctx }) => {
       try {
-        const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+        const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
           ctx.serverDB,
           ctx.userId,
         );
@@ -240,30 +250,32 @@ export const toolWriteRouter = router({
           identityMetadata.sourceEvidence = input.withIdentity.sourceEvidence;
         }
 
-        const { identityId, userMemoryId } = await ctx.memoryModel.addIdentityEntry({
-          base: {
-            details: input.details,
-            detailsVector1024: detailsEmbedding ?? null,
-            memoryCategory: input.memoryCategory,
-            memoryLayer: LayersEnum.Identity,
-            memoryType: input.memoryType,
-            metadata: Object.keys(identityMetadata).length > 0 ? identityMetadata : undefined,
-            summary: input.summary,
-            summaryVector1024: summaryEmbedding ?? null,
-            tags: input.tags,
-            title: input.title,
-          },
-          identity: {
-            description: input.withIdentity.description,
-            descriptionVector: descriptionEmbedding ?? null,
-            episodicDate: input.withIdentity.episodicDate,
-            metadata: Object.keys(identityMetadata).length > 0 ? identityMetadata : undefined,
-            relationship: input.withIdentity.relationship,
-            role: input.withIdentity.role,
-            tags: input.tags,
-            type: input.withIdentity.type,
-          },
-        });
+        const { identityId, userMemoryId } = await ctx.memoryModel
+          .withEmbeddingModelKey(key)
+          .addIdentityEntry({
+            base: {
+              details: input.details,
+              detailsVector1024: detailsEmbedding ?? null,
+              memoryCategory: input.memoryCategory,
+              memoryLayer: LayersEnum.Identity,
+              memoryType: input.memoryType,
+              metadata: Object.keys(identityMetadata).length > 0 ? identityMetadata : undefined,
+              summary: input.summary,
+              summaryVector1024: summaryEmbedding ?? null,
+              tags: input.tags,
+              title: input.title,
+            },
+            identity: {
+              description: input.withIdentity.description,
+              descriptionVector: descriptionEmbedding ?? null,
+              episodicDate: input.withIdentity.episodicDate,
+              metadata: Object.keys(identityMetadata).length > 0 ? identityMetadata : undefined,
+              relationship: input.withIdentity.relationship,
+              role: input.withIdentity.role,
+              tags: input.tags,
+              type: input.withIdentity.type,
+            },
+          });
 
         return {
           identityId,
@@ -283,7 +295,7 @@ export const toolWriteRouter = router({
     .input(PreferenceMemoryItemSchema)
     .mutation(async ({ input, ctx }) => {
       try {
-        const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+        const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
           ctx.serverDB,
           ctx.userId,
         );
@@ -304,25 +316,27 @@ export const toolWriteRouter = router({
           originContext: input.withPreference.originContext,
         } satisfies Record<string, unknown>;
 
-        const { memory, preference } = await ctx.memoryModel.createPreferenceMemory({
-          details: input.details || '',
-          detailsEmbedding,
-          memoryCategory: input.memoryCategory,
-          memoryLayer: LayersEnum.Preference,
-          memoryType: input.memoryType,
-          preference: {
-            conclusionDirectives: input.withPreference.conclusionDirectives || '',
-            conclusionDirectivesVector: conclusionVector ?? null,
-            metadata,
-            scorePriority: input.withPreference.scorePriority ?? null,
-            suggestions: suggestionsText,
-            tags: input.tags,
-            type: input.memoryType,
-          },
-          summary: input.summary,
-          summaryEmbedding,
-          title: input.title,
-        });
+        const { memory, preference } = await ctx.memoryModel
+          .withEmbeddingModelKey(key)
+          .createPreferenceMemory({
+            details: input.details || '',
+            detailsEmbedding,
+            memoryCategory: input.memoryCategory,
+            memoryLayer: LayersEnum.Preference,
+            memoryType: input.memoryType,
+            preference: {
+              conclusionDirectives: input.withPreference.conclusionDirectives || '',
+              conclusionDirectivesVector: conclusionVector ?? null,
+              metadata,
+              scorePriority: input.withPreference.scorePriority ?? null,
+              suggestions: suggestionsText,
+              tags: input.tags,
+              type: input.memoryType,
+            },
+            summary: input.summary,
+            summaryEmbedding,
+            title: input.title,
+          });
 
         return {
           memoryId: memory.id,
@@ -369,7 +383,7 @@ export const toolWriteRouter = router({
     .input(UpdateIdentityToolInputSchema)
     .mutation(async ({ input, ctx }) => {
       try {
-        const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+        const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
           ctx.serverDB,
           ctx.userId,
         );
@@ -450,7 +464,7 @@ export const toolWriteRouter = router({
           basePayload.metadata = metadataUpdates;
         }
 
-        const updated = await ctx.memoryModel.updateIdentityEntry({
+        const updated = await ctx.memoryModel.withEmbeddingModelKey(key).updateIdentityEntry({
           base: Object.keys(basePayload).length > 0 ? basePayload : undefined,
           identity: Object.keys(identityPayload).length > 0 ? identityPayload : undefined,
           identityId: input.id,

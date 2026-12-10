@@ -21,7 +21,7 @@ import {
   type UserOnboarding,
   type UserPreference,
 } from '@/types/user';
-import { type UserSettings } from '@/types/user/settings';
+import { type ServiceModelSelection, type UserSettings } from '@/types/user/settings';
 
 export class UserService {
   confirmOnboardingUnderstanding = async (input: ConfirmOnboardingUnderstandingInput) => {
@@ -186,6 +186,9 @@ export class UserService {
   updateUserSettings = async (value: PartialDeep<UserSettings>, signal?: AbortSignal) => {
     return lambdaClient.user.updateSettings.mutate(value, { signal });
   };
+
+  updateServiceModelRoles = (roles: ServiceModelSelection, workspaceId: string | null) =>
+    lambdaClient.user.updateServiceModelRoles.mutate({ roles, workspaceId });
 
   resetUserSettings = async () => {
     return lambdaClient.user.resetSettings.mutate();

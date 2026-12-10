@@ -224,7 +224,7 @@
   "acceptance.dispute.kind.invalid_criterion": "Kiểm tra không hợp lệ",
   "acceptance.dispute.kind.missed_evidence": "Bằng chứng đã chứng minh điều đó",
   "acceptance.dispute.outcome.overruled": "Bị bác bỏ · kiểm tra vẫn giữ nguyên",
-  "acceptance.dispute.outcome.pending": "Đang chờ phân xử",
+  "acceptance.dispute.outcome.pending": "Chờ chủ sở hữu xem xét",
   "acceptance.dispute.outcome.undecided": "Không có đa số · kiểm tra vẫn giữ nguyên",
   "acceptance.dispute.outcome.upheld": "Được ủng hộ · kiểm tra được miễn trừ",
   "acceptance.dispute.tally": "{{upheld}}/{{judged}} ủng hộ",

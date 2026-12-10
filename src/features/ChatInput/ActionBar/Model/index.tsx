@@ -27,10 +27,11 @@ const ModelSwitch = memo(() => {
   const { dropdownPlacement } = useActionBarContext();
   const agentId = useAgentId();
   const selection = useAgentModelSelection(agentId);
-  const { canDisplayModel, canSelectModel, isModelLoading, selectionLockReason } = selection;
+  const { canDisplayModel, isModelLoading, selectionLockReason } = selection;
   // The composer topic's pin when present, else the agent selection; a switch
   // pins that topic, otherwise updates the agent.
   const {
+    canSelectModel,
     model,
     provider,
     switchModel: handleModelChange,
@@ -55,7 +56,10 @@ const ModelSwitch = memo(() => {
   ) : undefined;
   const enabledModel = useAiInfraStore(aiModelSelectors.getEnabledModelById(model, provider));
   const displayName = enabledModel?.displayName || model;
-  const lockTooltip = useModelLockTooltip(displayName, selectionLockReason);
+  const lockTooltip = useModelLockTooltip(
+    displayName,
+    selection.usesExecutorRole && !topicId ? 'executorRole' : selectionLockReason,
+  );
   // The selected model may be one the viewer can no longer run (e.g. a workspace admin
   // lowered their tier): the chip says why, the way the panel row does.
   // Same precedence as the panel row: a restricted model shows its upsell, not a lock.

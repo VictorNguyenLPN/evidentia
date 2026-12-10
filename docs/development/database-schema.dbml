@@ -4325,6 +4325,18 @@ table legal_document_chunks {
   }
 }
 
+table legal_document_embeddings {
+  chunk_id text [not null]
+  provider text [not null]
+  model text [not null]
+  embedding vector [not null]
+  dimensions integer [not null]
+
+  indexes {
+    (chunk_id, provider, model, dimensions) [pk]
+  }
+}
+
 table legal_documents {
   id text [pk, not null]
   title text [not null]

@@ -19,7 +19,7 @@ import { messages, topics } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
 import { notTrashed } from '@/database/utils/softDelete';
 import { AiGenerationService } from '@/server/services/aiGeneration';
-import { resolveSystemAgentModelConfig } from '@/server/services/systemAgent/modelConfig';
+import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
 
 const log = debug('lobe-server:service:topic-auto-summary');
 
@@ -96,10 +96,12 @@ export class TopicAutoSummaryService {
     if ('reason' in loaded) return { reason: loaded.reason, summarized: false };
     const { config, historySummary, latest, transcript } = loaded.context;
 
-    const { model, provider } = await resolveSystemAgentModelConfig({
-      taskConfig: config,
-      taskKey: 'topicAutoSummary',
-    });
+    const { model, provider } = await resolveScopedServiceModel(
+      this.db,
+      this.userId,
+      'flash',
+      this.workspaceId,
+    );
     const ai = new AiGenerationService(this.db, this.userId, this.workspaceId);
     let output: { description?: string; summary?: string };
     try {
@@ -180,12 +182,14 @@ export class TopicAutoSummaryService {
 
     const loaded = await this.loadContext(topicId, options.force);
     if ('reason' in loaded) return { analyzed: false, reason: loaded.reason };
-    const { config, historySummary, latest, transcript } = loaded.context;
+    const { historySummary, latest, transcript } = loaded.context;
 
-    const { model, provider } = await resolveSystemAgentModelConfig({
-      taskConfig: config,
-      taskKey: 'topicAutoSummary',
-    });
+    const { model, provider } = await resolveScopedServiceModel(
+      this.db,
+      this.userId,
+      'flash',
+      this.workspaceId,
+    );
     let result: Awaited<ReturnType<typeof analyzeTopic>>;
     try {
       result = await analyzeTopic({

@@ -18,6 +18,7 @@ import { PageAgentIdentifier } from '@lobechat/builtin-tool-page-agent';
 import {
   getSubAgentChatConfigOverride,
   isDesktop,
+  isHeterogeneousAgentModelId,
   resolveSubAgentChatConfig,
   resolveSubAgentModel,
 } from '@lobechat/const';
@@ -63,6 +64,10 @@ import { getServerConfigStoreState, serverConfigSelectors } from '@/store/server
 import { getToolStoreState } from '@/store/tool';
 import { type StoreSetter } from '@/store/types';
 import { toolInterventionSelectors } from '@/store/user/selectors';
+import {
+  getConfiguredExecutorModel,
+  getServiceModel,
+} from '@/store/user/slices/settings/selectors/systemAgent';
 import { getUserStoreState } from '@/store/user/store';
 import { createAgentToolsEngine } from '@/utils/toolEngineering';
 import {
@@ -193,18 +198,15 @@ export class StreamingExecutorActionImpl {
       scope, // Pass scope from operation context
     });
 
-    // Resolve the effective model/provider, in precedence order:
-    // 1. `modelOverride` — forced by the spawn site (see runClientSubAgent); not
-    //    re-derived here because `isSubAgent` is also set for isolated group
-    //    members which must keep their own model, so it can't gate on its own.
-    // 2. Topic-scoped model — a topic snapshots the model it was created with and
-    //    remembers switches made while active (top-level `topics.model`/`provider`
-    //    columns, read via `getTopicModelById`), overriding the agent default so
-    //    the whole model→topic chain (tools, context window, generation) uses it.
-    // resolveAgentConfig returns an immer-frozen config, so build a new object
-    // rather than mutating in place.
+    // An explicit spawn model or the topic's pin takes precedence over Executor.
     const topicModel = topicId ? topicSelectors.getTopicModelById(topicId)(this.#get()) : undefined;
-    const modelResolution = modelOverride ?? topicModel;
+    const modelResolution =
+      modelOverride ??
+      topicModel ??
+      (resolvedAgentConfig.agentConfig?.agencyConfig?.heterogeneousProvider ||
+      isHeterogeneousAgentModelId(resolvedAgentConfig.agentConfig?.model)
+        ? undefined
+        : getConfiguredExecutorModel(getUserStoreState()));
     const agentConfig: ResolvedAgentConfig =
       (modelResolution || chatConfigOverride) && resolvedAgentConfig.agentConfig
         ? {
@@ -350,10 +352,7 @@ export class StreamingExecutorActionImpl {
 
     // Build modelRuntimeConfig for compression and other runtime features
     const modelRuntimeConfig = {
-      compressionModel: {
-        model: agentConfigData.model,
-        provider: agentConfigData.provider!,
-      },
+      compressionModel: getServiceModel(userStore, 'flash'),
       model: agentConfigData.model,
       provider: agentConfigData.provider!,
     };
@@ -692,7 +691,7 @@ export class StreamingExecutorActionImpl {
     const modelRuntimeConfig = {
       model,
       provider: provider!,
-      compressionModel: { model, provider: provider! },
+      compressionModel: initialAgentState.modelRuntimeConfig?.compressionModel,
     };
     // ===========================================
     // Step 2: Create and Execute Agent Runtime

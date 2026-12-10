@@ -62,6 +62,8 @@ describe('fileRouter.embeddingChunks timeout', () => {
       return embeddingModelMock as any;
     });
     vi.mocked(resolveFileEmbeddingModel).mockResolvedValue({
+      key: '["openai","text-embedding-3-small"]',
+      legacy: false,
       model: 'text-embedding-3-small',
       provider: 'openai',
     });
@@ -168,6 +170,8 @@ describe('fileRouter.embeddingChunks model', () => {
 
   it("embeds a new file's chunks with the resolved model and records that model", async () => {
     vi.mocked(resolveFileEmbeddingModel).mockResolvedValue({
+      key: '["azure","text-embedding-3-large"]',
+      legacy: false,
       model: 'text-embedding-3-large',
       provider: 'azure',
     });
@@ -187,7 +191,7 @@ describe('fileRouter.embeddingChunks model', () => {
       expect.anything(),
     );
     expect(embeddingModelMock.bulkCreate).toHaveBeenCalledWith([
-      expect.objectContaining({ chunkId: 'chunk-1', model: 'text-embedding-3-large' }),
+      expect.objectContaining({ chunkId: 'chunk-1', model: '["azure","text-embedding-3-large"]' }),
     ]);
   });
 });

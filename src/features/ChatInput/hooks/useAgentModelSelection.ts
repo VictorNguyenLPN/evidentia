@@ -1,6 +1,7 @@
 'use client';
 
 import { isCollaborativeBuiltinAgentRow } from '@lobechat/builtin-agents';
+import { isHeterogeneousAgentModelId } from '@lobechat/const';
 import type { AgentModelSelectionPolicy } from '@lobechat/types';
 import { resolveAgentModelConfig, resolveAgentModelSelectionPolicy } from '@lobechat/types';
 import { useCallback } from 'react';
@@ -11,6 +12,7 @@ import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 import { useUserStore } from '@/store/user';
+import { getConfiguredExecutorModel } from '@/store/user/slices/settings/selectors/systemAgent';
 
 import { useChatInputResourceAccess } from './useChatInputResourceAccess';
 
@@ -38,7 +40,7 @@ interface SelectModelOptions {
  *   (`modelSelectionPolicy: 'fixed'`); it changes in the Agent Profile only.
  * - `useOnly` — the caller may chat with the resource but not edit its config.
  */
-export type AgentModelSelectionLockReason = 'fixedByAgent' | 'useOnly';
+export type AgentModelSelectionLockReason = 'executorRole' | 'fixedByAgent' | 'useOnly';
 
 export interface UseAgentModelSelectionResult extends ModelSelection {
   canDisplayModel: boolean;
@@ -57,6 +59,7 @@ export interface UseAgentModelSelectionResult extends ModelSelection {
    * access/preference still loading), so nothing was written.
    */
   selectModel: (selection: ModelSelection, options?: SelectModelOptions) => Promise<boolean>;
+  usesExecutorRole?: boolean;
   usesWorkspaceMemberSelection: boolean;
 }
 
@@ -117,7 +120,12 @@ export const useAgentModelSelection = (agentId: string): UseAgentModelSelectionR
     workspaceId: agent?.workspaceId,
     canManage: canManageAgent,
   };
-  const effectiveModel = resolveAgentModelConfig(sharedModelConfig, memberOverride);
+  const executorRole = useUserStore(getConfiguredExecutorModel);
+  const executor =
+    sharedAgencyConfig?.heterogeneousProvider || isHeterogeneousAgentModelId(sharedModel)
+      ? undefined
+      : executorRole;
+  const effectiveModel = executor ?? resolveAgentModelConfig(sharedModelConfig, memberOverride);
   const selectionPolicy = resolveAgentModelSelectionPolicy(sharedModelConfig);
   const applyBusinessModelModeConfig = useBusinessModelModeConfig();
   const isPreferenceLoading = isManagementLoading || (usesWorkspaceMemberSelection && isLoading);
@@ -150,7 +158,7 @@ export const useAgentModelSelection = (agentId: string): UseAgentModelSelectionR
 
   const selectModel = useCallback(
     async (selection: ModelSelection, options?: SelectModelOptions) => {
-      if (!canSelectModel) return false;
+      if (!canSelectModel || executor) return false;
 
       if (usesWorkspaceMemberSelection) {
         if (selectionPolicy !== 'member' || isLoading) return false;
@@ -171,6 +179,7 @@ export const useAgentModelSelection = (agentId: string): UseAgentModelSelectionR
       agentId,
       applyBusinessModelModeConfig,
       canSelectModel,
+      executor,
       isLoading,
       preference.agentModelOverrides,
       selectionPolicy,
@@ -190,6 +199,7 @@ export const useAgentModelSelection = (agentId: string): UseAgentModelSelectionR
     selectionLockReason,
     selectionPolicy,
     selectModel,
+    usesExecutorRole: !!executor,
     usesWorkspaceMemberSelection,
   };
 };

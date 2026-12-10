@@ -16,6 +16,7 @@ import {
   userMemoriesIdentities,
   userMemoriesPreferences,
 } from '../../../schemas';
+import { updateEmbeddingModelKey } from '../embeddingModelKey';
 import type { UserMemoryModelContext } from './context';
 import type {
   CreateUserMemoryParams,
@@ -58,6 +59,7 @@ export const updateUserMemoryVectors = async (
     .update(userMemories)
     .set({
       ...vectorUpdates,
+      metadata: updateEmbeddingModelKey(userMemories.metadata, ctx.embeddingModelKey),
       updatedAt: new Date(),
     })
     .where(and(eq(userMemories.id, id), ctx.memoryWhere(userMemories)));
@@ -80,6 +82,7 @@ export const updateContextVectors = async (
     .update(userMemoriesContexts)
     .set({
       ...vectorUpdates,
+      metadata: updateEmbeddingModelKey(userMemoriesContexts.metadata, ctx.embeddingModelKey),
       updatedAt: new Date(),
     })
     .where(and(eq(userMemoriesContexts.id, id), ctx.memoryWhere(userMemoriesContexts)));
@@ -103,6 +106,7 @@ export const updatePreferenceVectors = async (
     .update(userMemoriesPreferences)
     .set({
       ...vectorUpdates,
+      metadata: updateEmbeddingModelKey(userMemoriesPreferences.metadata, ctx.embeddingModelKey),
       updatedAt: new Date(),
     })
     .where(and(eq(userMemoriesPreferences.id, id), ctx.memoryWhere(userMemoriesPreferences)));
@@ -126,6 +130,7 @@ export const updateIdentityVectors = async (
     .update(userMemoriesIdentities)
     .set({
       ...vectorUpdates,
+      metadata: updateEmbeddingModelKey(userMemoriesIdentities.metadata, ctx.embeddingModelKey),
       updatedAt: new Date(),
     })
     .where(and(eq(userMemoriesIdentities.id, id), ctx.memoryWhere(userMemoriesIdentities)));
@@ -155,6 +160,7 @@ export const updateExperienceVectors = async (
     .update(userMemoriesExperiences)
     .set({
       ...vectorUpdates,
+      metadata: updateEmbeddingModelKey(userMemoriesExperiences.metadata, ctx.embeddingModelKey),
       updatedAt: new Date(),
     })
     .where(and(eq(userMemoriesExperiences.id, id), ctx.memoryWhere(userMemoriesExperiences)));
@@ -181,6 +187,7 @@ export const updateActivityVectors = async (
     .update(userMemoriesActivities)
     .set({
       ...vectorUpdates,
+      metadata: updateEmbeddingModelKey(userMemoriesActivities.metadata, ctx.embeddingModelKey),
       updatedAt: new Date(),
     })
     .where(and(eq(userMemoriesActivities.id, id), ctx.memoryWhere(userMemoriesActivities)));

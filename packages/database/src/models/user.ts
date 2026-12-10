@@ -3,6 +3,7 @@ import type {
   HeteroPermissionMode,
   HeteroPermissionModeDir,
   NotificationSettings,
+  ServiceModelSelection,
   SSOProvider,
   SystemAgentItem,
   UserGeneralConfig,
@@ -321,6 +322,15 @@ export class UserModel {
   };
 
   updateSetting = async (value: Partial<UserSettingsItem>) => {
+    const update =
+      value.systemAgent !== undefined
+        ? {
+            ...value,
+            systemAgent: sql`coalesce(${JSON.stringify(value.systemAgent ?? {})}::jsonb, '{}'::jsonb)
+            - 'roles' || case when ${userSettings.systemAgent} ? 'roles' then
+              jsonb_build_object('roles', ${userSettings.systemAgent}->'roles') else '{}'::jsonb end`,
+          }
+        : value;
     return this.db
       .insert(userSettings)
       .values({
@@ -328,10 +338,23 @@ export class UserModel {
         ...value,
       })
       .onConflictDoUpdate({
-        set: value,
+        set: update,
         target: userSettings.id,
       });
   };
+
+  mergeServiceModelRoles = async (roles: ServiceModelSelection) =>
+    this.db
+      .insert(userSettings)
+      .values({ id: this.userId, systemAgent: { roles } })
+      .onConflictDoUpdate({
+        set: {
+          systemAgent: sql`coalesce(${userSettings.systemAgent}, '{}'::jsonb) ||
+            jsonb_build_object('roles', coalesce(nullif(${userSettings.systemAgent}->'roles', 'null'::jsonb), '{}'::jsonb)
+              || ${JSON.stringify(roles)}::jsonb)`,
+        },
+        target: userSettings.id,
+      });
 
   /**
    * Atomically merge a partial humanIntervention config into the `tool` settings

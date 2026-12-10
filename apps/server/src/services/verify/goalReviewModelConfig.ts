@@ -1,5 +1,4 @@
 import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { DEFAULT_ACCEPTANCE_DISPUTE_PANEL } from '@lobechat/business-const';
 import type { ProviderConfig } from '@lobechat/types';
 import { pickTrimmedString, toRecord } from '@lobechat/utils/object';
 
@@ -10,6 +9,7 @@ import type { LobeChatDatabase } from '@/database/types';
 import { getServerGlobalConfig } from '@/server/globalConfig';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { resolveGoalModelConfig } from '@/server/services/goal/modelConfig';
+import { resolveConfiguredServiceModel } from '@/server/services/systemAgent/serviceModels';
 
 import type { VerifyModelConfig } from './modelConfig';
 import {
@@ -80,7 +80,7 @@ async function* reviewModelCandidates(
 ): AsyncGenerator<ModelCandidate> {
   const agents = new AgentModel(db, userId, workspaceId);
   if (params.verifierAgentId) yield agents.getAgentModelConfig(params.verifierAgentId);
-  yield await resolveVerifyServiceModel(db, userId);
+  yield await resolveVerifyServiceModel(db, userId, workspaceId);
   yield REVIEW_PREDICT_MODEL_CONFIG;
   yield VERIFY_FALLBACK_MODEL_CONFIG;
   yield agents.getAgentModelConfig(BUILTIN_AGENT_SLUGS.verifyAgent);
@@ -107,46 +107,10 @@ export const resolveGoalReviewModelConfig = async (
   workspaceId?: string,
 ): Promise<VerifyModelConfig | undefined> => {
   const usable = await createReviewModelProbe(db, userId, params.requiresVision, workspaceId);
+  const configured = await resolveConfiguredServiceModel(db, userId, 'auditor', workspaceId);
+  if (configured) return usable(configured);
   for await (const candidate of reviewModelCandidates(db, userId, params, workspaceId)) {
     const config = await usable(candidate);
     if (config) return config;
   }
-};
-
-export const DISPUTE_PANEL_SIZE = 3;
-
-/**
- * The models that arbitrate a disputed check: the pinned cross-vendor panel
- * first, topped up from the review model chain when a pinned provider is not
- * configured. Every seat is a different provider — three models from one
- * vendor share its blind spots, so a same-vendor majority is not the
- * independent second opinion the panel exists to give. Returns fewer than
- * {@link DISPUTE_PANEL_SIZE} when the scope has no more usable providers; the
- * caller must not rule on that.
- */
-export const resolveDisputePanelModelConfigs = async (
-  db: LobeChatDatabase,
-  userId: string,
-  params: { taskId?: string; verifierAgentId?: string | null },
-  workspaceId?: string,
-): Promise<VerifyModelConfig[]> => {
-  // The panel rules on the check's wording against the requirement; it reads no frames.
-  const usable = await createReviewModelProbe(db, userId, false, workspaceId);
-  const panel: VerifyModelConfig[] = [];
-  const seat = async (candidate: ModelCandidate) => {
-    // A provider already seated is skipped before probing, which also spares the probe.
-    if (!candidate?.provider || panel.some((member) => member.provider === candidate.provider))
-      return;
-    const config = await usable(candidate);
-    if (config) panel.push(config);
-  };
-  for (const member of DEFAULT_ACCEPTANCE_DISPUTE_PANEL) {
-    await seat(member);
-    if (panel.length === DISPUTE_PANEL_SIZE) return panel;
-  }
-  for await (const candidate of reviewModelCandidates(db, userId, params, workspaceId)) {
-    await seat(candidate);
-    if (panel.length === DISPUTE_PANEL_SIZE) return panel;
-  }
-  return panel;
 };

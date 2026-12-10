@@ -69,6 +69,7 @@ export interface UserMemoryQueryContext {
   buildTimeRangeCondition: typeof buildTimeRangeCondition;
   collectCandidateMemoryIds: typeof collectCandidateMemoryIds;
   readonly db: LobeChatDatabase;
+  readonly embeddingModelKey?: string;
   fetchFtsSearchCandidates: OmitContext<typeof fetchFtsSearchCandidates>;
   readonly ftsSearchCandidateSource?: FtsSearchCandidateSource;
   getSearchLimit: typeof getSearchLimit;

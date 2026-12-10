@@ -715,7 +715,7 @@ export class ChannelService {
     const config =
       input.replyToId || input.mentions?.length
         ? null
-        : await resolveChannelRoutingConfig(this.db, this.userId);
+        : await resolveChannelRoutingConfig(this.db, this.userId, this.workspaceId);
     const message = await this.repository.send(channelId, {
       ...input,
       routing: config ? 'decision' : 'fallback',

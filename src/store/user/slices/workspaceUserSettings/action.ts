@@ -198,6 +198,7 @@ export class WorkspaceUserSettingsActionImpl {
 
     return {
       data,
+      error: sync.error,
       // Mirrors the old SWR `isLoading`: no value for this workspace yet and
       // the local copy hasn't settled (or the network is still confirming it).
       isLoading: !!workspaceId && data === undefined && (!sync.isHydrated || sync.isValidating),

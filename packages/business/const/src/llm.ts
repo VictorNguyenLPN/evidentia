@@ -4,8 +4,8 @@ export const DEFAULT_CHANNEL_ROUTING_PROVIDER = 'typesafe';
 
 export const DEFAULT_EMBEDDING_PROVIDER = 'openai';
 
-export const DEFAULT_MODEL = 'deepseek-v4-flash';
-export const DEFAULT_PROVIDER = 'deepseek';
+export const DEFAULT_MODEL = 'gpt-5.6-terra';
+export const DEFAULT_PROVIDER = 'openai';
 export const DEFAULT_MINI_MODEL = 'gpt-5.6-luna';
 export const DEFAULT_MINI_PROVIDER = 'openai';
 

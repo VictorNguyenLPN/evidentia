@@ -18,7 +18,8 @@ export class WorkspaceUserSettingsService {
   };
 
   updatePreference = async (patch: Partial<WorkspaceUserPreference>): Promise<void> => {
-    await lambdaClient.workspaceUserSettings.updatePreference.mutate(patch);
+    const { serviceModelRoles: _roles, ...preference } = patch;
+    await lambdaClient.workspaceUserSettings.updatePreference.mutate(preference);
   };
 
   /** One directory's "New worktree" switch; resolves to the stored (capped) list. */

@@ -16,6 +16,7 @@ interface UseTopicModelSwitchOptions {
   model: string;
   provider: string;
   selectModel: (params: ModelAndProvider) => Promise<unknown> | unknown;
+  usesExecutorRole?: boolean;
 }
 
 /**
@@ -31,6 +32,7 @@ export const useTopicModelSwitch = ({
   model: agentModel,
   provider: agentProvider,
   selectModel,
+  usesExecutorRole,
 }: UseTopicModelSwitchOptions) => {
   const topicId = useTopicId();
   const topicModel = useTopicModel();
@@ -38,15 +40,16 @@ export const useTopicModelSwitch = ({
   const model = topicModel?.model ?? agentModel;
   const provider = topicModel?.model ? topicModel.provider : agentProvider;
 
+  const canSwitch = canSelectModel && (!!topicId || !usesExecutorRole);
   const switchModel = useCallback(
     async (params: ModelAndProvider) => {
-      if (!canSelectModel) return;
+      if (!canSwitch) return;
 
       if (topicId) await updateTopicModel(topicId, params);
       else await selectModel(params);
     },
-    [canSelectModel, selectModel, topicId, updateTopicModel],
+    [canSwitch, selectModel, topicId, updateTopicModel],
   );
 
-  return { model, provider, switchModel, topicId };
+  return { canSelectModel: canSwitch, model, provider, switchModel, topicId };
 };

@@ -1,5 +1,6 @@
 import { isDesktop } from '@lobechat/const';
 import type { IconProps } from '@lobehub/ui';
+import { isEvidentiaModelProvider } from 'model-bank/modelProvider';
 import { DEFAULT_MODEL_PROVIDER_LIST } from 'model-bank/modelProviders';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -278,12 +279,12 @@ export const useSettingsSearch = (
         });
       }
 
-    // Model providers rank last: builtin names/ids (e.g. "OpenAI") link straight
-    // to the provider detail page. Custom providers need an async store fetch and
-    // are intentionally not indexed.
+    // Model providers rank last and link straight to the provider detail page.
     const providerTab = getItemTab(SettingsTabs.Provider);
     if (providerTab)
       for (const provider of DEFAULT_MODEL_PROVIDER_LIST) {
+        if (!isEvidentiaModelProvider(provider)) continue;
+
         entries.push({
           breadcrumb: `${providerTab.groupTitle} › ${providerTab.label}`,
           haystack: [provider.name.toLowerCase(), provider.id.toLowerCase()],

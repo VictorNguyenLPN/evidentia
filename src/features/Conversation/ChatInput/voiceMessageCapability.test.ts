@@ -224,57 +224,17 @@ describe('heterogeneous agents', () => {
       enabledAiModels: [textModel],
       enabledAiProviders: providers,
     } as any);
-  const clearUserAsr = () =>
-    useUserStore.setState({ settings: VOICE_MESSAGE_ENABLED, workspaceUserPreference: {} } as any);
-
-  it('allows voice messages without an audio-capable model once the STT provider is enabled', () => {
+  it('keeps a text-only runtime unavailable when a legacy STT provider is enabled', () => {
     setEnabledProviders([openaiProvider]);
-
-    setAgent(false);
     setAsr({ model: 'whisper-1', provider: 'openai' });
-    expect(canSendVoiceMessage({ agentId })).toBe(false);
-
     setAgent(true);
-    expect(canSendVoiceMessage({ agentId })).toBe(true);
-  });
-
-  it('uses the default STT model only when its provider is enabled', () => {
-    setAgent(true);
-    clearUserAsr();
-
-    setEnabledProviders([]);
-    expect(canSendVoiceMessage({ agentId })).toBe(false);
-
-    setEnabledProviders([openaiProvider]);
-    expect(canSendVoiceMessage({ agentId })).toBe(true);
-  });
-
-  it('stays unavailable after the STT model is cleared', () => {
-    setEnabledProviders([openaiProvider]);
-    setAgent(true);
-    setAsr({ model: '', provider: '' });
 
     expect(canSendVoiceMessage({ agentId })).toBe(false);
-  });
-
-  it('shows the recorder for a heterogeneous agent only once the STT provider is enabled', () => {
-    act(() => {
-      setEnabledProviders([]);
-      setAgent(true);
-      setAsr({ model: 'whisper-1', provider: 'openai' });
-    });
 
     const { result } = renderHook(() => useCanSendVoiceMessage({ agentId }), {
       wrapper: ServerConfigWrapper,
     });
-
     expect(result.current).toBe(false);
-
-    act(() => {
-      setEnabledProviders([openaiProvider]);
-    });
-
-    expect(result.current).toBe(true);
   });
 });
 

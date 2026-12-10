@@ -10,7 +10,6 @@ import { AsyncError } from '@/components/AsyncError';
 import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { ChatAssistSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
 import { FORM_STYLE } from '@/const/layoutTokens';
-import { ModelSelect } from '@/features/ModelSelect';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
@@ -22,7 +21,6 @@ interface ChatAssistControlProps {
   itemKey: PersonalSystemAgentKey;
 }
 
-/** One row's switch + model picker, with the row's own save hint. */
 const ChatAssistControl = memo<ChatAssistControlProps>(({ itemKey }) => {
   const { t } = useTranslation('setting');
   const {
@@ -31,30 +29,15 @@ const ChatAssistControl = memo<ChatAssistControlProps>(({ itemKey }) => {
     update,
     value,
   } = useChatAssistRow(itemKey);
-  const featureDisabled = value.enabled === false;
 
   return (
-    <Flexbox
-      align="center"
-      direction="horizontal"
-      gap={12}
-      justify="flex-end"
-      style={{ width: 'min(100%, 448px)' }}
-    >
+    <Flexbox align="center" direction="horizontal" gap={12} justify="flex-end">
       {saveStatus !== 'idle' && (
         <AutoSaveHint
           lastUpdatedTime={lastSavedAt}
           saveStatus={saveStatus}
           style={{ flex: 'none' }}
           onRetry={retry}
-        />
-      )}
-      {!featureDisabled && (
-        <ModelSelect
-          showAbility={false}
-          style={{ minWidth: 0, width: '100%' }}
-          value={value}
-          onChange={({ model, provider }) => update({ model, provider })}
         />
       )}
       <Switch

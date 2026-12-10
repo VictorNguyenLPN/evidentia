@@ -564,5 +564,13 @@ export const allModels = [
   ...openrouterChatModels,
   ...openrouterLegacyChatModels,
   ...openrouterDecisionModels,
+  {
+    contextWindowTokens: 8192,
+    displayName: 'Text Embedding 3 Small',
+    enabled: true,
+    id: 'openai/text-embedding-3-small',
+    maxDimension: 1536,
+    type: 'embedding' as const,
+  },
 ];
 export default allModels;

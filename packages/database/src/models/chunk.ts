@@ -166,9 +166,11 @@ export class ChunkModel {
   semanticSearch = async ({
     embedding,
     fileIds,
+    models,
   }: {
     embedding: number[];
     fileIds: string[] | undefined;
+    models?: string[];
     query: string;
   }) => {
     const similarity = sql<number>`1 - (${cosineDistance(embeddings.embeddings, embedding)})`;
@@ -191,6 +193,7 @@ export class ChunkModel {
       .where(
         and(
           this.ownership(),
+          models ? inArray(embeddings.model, models) : undefined,
           fileIds ? this.fileChunksOwnership() : undefined,
           fileIds ? inArray(fileChunks.fileId, fileIds) : undefined,
         ),
@@ -207,10 +210,12 @@ export class ChunkModel {
   semanticSearchForChat = async ({
     embedding,
     fileIds,
+    models,
     topK = 15,
   }: {
     embedding: number[];
     fileIds: string[] | undefined;
+    models?: string[];
     query: string;
     topK?: number;
   }) => {
@@ -235,7 +240,14 @@ export class ChunkModel {
       .leftJoin(embeddings, eq(chunks.id, embeddings.chunkId))
       .leftJoin(fileChunks, eq(chunks.id, fileChunks.chunkId))
       .leftJoin(files, eq(files.id, fileChunks.fileId))
-      .where(and(inArray(fileChunks.fileId, fileIds), this.ownership(), this.fileChunksOwnership()))
+      .where(
+        and(
+          inArray(fileChunks.fileId, fileIds),
+          this.ownership(),
+          this.fileChunksOwnership(),
+          models ? inArray(embeddings.model, models) : undefined,
+        ),
+      )
       .orderBy((t) => desc(t.similarity))
       // Relaxed to 15 for now
       .limit(topK);
