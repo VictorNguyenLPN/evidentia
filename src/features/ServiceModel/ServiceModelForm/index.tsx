@@ -2,6 +2,7 @@
 
 import { resolveServiceModel } from '@lobechat/const';
 import { SERVICE_MODEL_ROLES, type ServiceModelSelection } from '@lobechat/types';
+import { Flexbox } from '@lobehub/ui';
 import { Form, useForm } from '@lobehub/ui/form';
 import { useTranslation } from 'react-i18next';
 
@@ -57,14 +58,19 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
       variant="filled"
       items={SERVICE_MODEL_ROLES.map((role) => ({
         children: (
-          <RoleModelPicker
-            disabled={!allowed || status === 'saving'}
-            role={role}
-            value={resolveServiceModel(role, settings, legacyEmbedding)}
-            onChange={(choice) => {
-              void save(() => write({ [role]: choice }, workspaceRoles ? 'workspace' : 'personal'));
-            }}
-          />
+          <Flexbox paddingBlock={12}>
+            <RoleModelPicker
+              disabled={!allowed || status === 'saving'}
+              followsRecommendation={!settings.systemAgent?.roles?.[role]}
+              role={role}
+              value={resolveServiceModel(role, settings, legacyEmbedding)}
+              onChange={(choice) => {
+                void save(() =>
+                  write({ [role]: choice }, workspaceRoles ? 'workspace' : 'personal'),
+                );
+              }}
+            />
+          </Flexbox>
         ),
         desc: t(`serviceModel.role.${role}.desc`),
         title: (
