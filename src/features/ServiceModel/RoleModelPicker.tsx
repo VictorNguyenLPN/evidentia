@@ -5,6 +5,9 @@ import * as stylex from '@stylexjs/stylex';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ProviderItemRender } from '@/components/ModelSelect';
+import type { AiProviderSourceType } from '@/types/aiProvider';
+
 import { ModelLabel } from './ServiceModelForm/ModelLabel';
 import { toOptionValue, useModelName, useModelOptions } from './ServiceModelForm/useModelCatalog';
 
@@ -51,11 +54,19 @@ export const RoleModelPicker = ({
   const recommendedValue = toOptionValue(recommended);
   const provider = draftProvider ?? value.provider;
   const selectedValue = provider === value.provider ? toOptionValue(value) : undefined;
-  const providers = new Map([
-    [recommended.provider, recommended.provider === 'openrouter' ? 'OpenRouter' : 'Google'],
-    ...groups.map(({ providerId, providerName }) => [providerId, providerName] as const),
-  ]);
-  if (!providers.has(value.provider)) providers.set(value.provider, value.provider);
+  const providers = new Map<string, { logo?: string; name: string; source?: AiProviderSourceType }>(
+    [
+      [
+        recommended.provider,
+        { name: recommended.provider === 'openrouter' ? 'OpenRouter' : 'Google' },
+      ],
+      ...groups.map(
+        ({ providerId, providerLogo, providerName, providerSource }) =>
+          [providerId, { logo: providerLogo, name: providerName, source: providerSource }] as const,
+      ),
+    ],
+  );
+  if (!providers.has(value.provider)) providers.set(value.provider, { name: value.provider });
 
   const models = [...(groups.find(({ providerId }) => providerId === provider)?.options ?? [])];
   const addModel = (ref: ServiceModelRef) => {
@@ -102,9 +113,21 @@ export const RoleModelPicker = ({
       <Select
         disabled={disabled}
         id={`${id}-provider`}
-        options={[...providers].map(([value, label]) => ({ label, value }))}
         style={{ flex: '1 1 150px', minWidth: 0 }}
         value={provider}
+        options={[...providers].map(([value, { logo, name, source }]) => ({
+          label: (
+            <ProviderItemRender
+              logo={logo}
+              name={name}
+              provider={value}
+              source={source}
+              type="avatar"
+            />
+          ),
+          title: name,
+          value,
+        }))}
         onChange={(next) => {
           if (typeof next !== 'string') return;
           setDraftProvider(next);

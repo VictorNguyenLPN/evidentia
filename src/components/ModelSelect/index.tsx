@@ -377,21 +377,23 @@ export const ProviderItemRender = memo<ProviderItemRenderProps>(
           overflow: 'hidden',
         }}
       >
-        {source === 'custom' && !!logo ? (
-          <Avatar
-            avatar={logo}
-            shape={'circle'}
-            size={size}
-            style={isMono ? { filter: 'grayscale(1)' } : {}}
-            title={name}
-          />
-        ) : isCustomBranding && provider === BRANDING_PROVIDER ? (
-          <ProductLogo size={size} type={isMono ? 'mono' : 'flat'} />
-        ) : provider === 'lobehub' ? (
-          <LobeHub.Morden size={size} />
-        ) : (
-          <ProviderIcon provider={provider} size={size} type={type} />
-        )}
+        <Flexbox aria-hidden flex={'none'}>
+          {source === 'custom' && !!logo ? (
+            <Avatar
+              avatar={logo}
+              shape={'circle'}
+              size={size}
+              style={isMono ? { filter: 'grayscale(1)' } : {}}
+              title={name}
+            />
+          ) : isCustomBranding && provider === BRANDING_PROVIDER ? (
+            <ProductLogo size={size} type={isMono ? 'mono' : 'flat'} />
+          ) : provider === 'lobehub' ? (
+            <LobeHub.Morden size={size} />
+          ) : (
+            <ProviderIcon provider={provider} size={size} type={type} />
+          )}
+        </Flexbox>
         <Text ellipsis color={'inherit'}>
           {name}
         </Text>

@@ -59,7 +59,9 @@ export const useModelOptions = (kind: ModelKind) => {
       // name tells apart the same model served by different providers.
       label: withModels.length === 1 ? t('serviceModel.customModel') : provider.name,
       providerId: provider.id,
+      providerLogo: provider.logo,
       providerName: provider.name,
+      providerSource: provider.source,
       options: provider.children.map((model) => ({
         label: <ModelLabel model={model.id} name={model.displayName || model.id} />,
         title: model.displayName || model.id,
