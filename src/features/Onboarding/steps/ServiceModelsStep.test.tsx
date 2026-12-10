@@ -81,14 +81,14 @@ it('shows all roles together and saves their provider choices on the only Next b
   await waitFor(() => expect(onComplete).toHaveBeenCalledOnce());
 });
 
-it('prefills OpenRouter and retries a failed save through Next', async () => {
+it('prefills Google and retries a failed save through Next', async () => {
   const onComplete = vi.fn().mockResolvedValue(undefined);
   state.updateServiceModelRoles.mockRejectedValueOnce(new Error('offline'));
   render(<ServiceModelsStep onBack={vi.fn()} onComplete={onComplete} />);
 
-  for (const role of SERVICE_MODEL_ROLES) {
-    expect(screen.getByText(`openrouter/${RECOMMENDED_SERVICE_MODELS[role].model}`)).toBeVisible();
-  }
+  expect(screen.getAllByRole('status').map((output) => output.textContent)).toEqual(
+    SERVICE_MODEL_ROLES.map((role) => `google/${RECOMMENDED_SERVICE_MODELS[role].model}`),
+  );
   const next = screen.getByRole('button', { name: 'next' });
   fireEvent.click(next);
   expect(await screen.findByRole('alert')).toHaveTextContent('serviceModel.onboarding.error');

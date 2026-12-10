@@ -7,11 +7,11 @@ import type {
 import type { PartialDeep } from 'type-fest';
 
 export const RECOMMENDED_SERVICE_MODELS = {
-  auditor: { model: 'x-ai/grok-4.7', provider: 'openrouter' },
-  embedding: { model: 'openai/text-embedding-3-small', provider: 'openrouter' },
-  executor: { model: 'openai/gpt-6-luna', provider: 'openrouter' },
-  flash: { model: 'anthropic/claude-haiku-5.5', provider: 'openrouter' },
-  orchestrator: { model: 'openai/gpt-6-sol', provider: 'openrouter' },
+  auditor: { model: 'gemini-3.8-flash', provider: 'google' },
+  embedding: { model: 'gemini-embedding-2', provider: 'google' },
+  executor: { model: 'gemini-3.8-flash', provider: 'google' },
+  flash: { model: 'gemini-3.1-flash-lite', provider: 'google' },
+  orchestrator: { model: 'gemini-3.1-pro-preview', provider: 'google' },
 } satisfies ServiceModels;
 
 type LegacySettings = Pick<PartialDeep<UserSettings>, 'defaultAgent' | 'systemAgent'>;

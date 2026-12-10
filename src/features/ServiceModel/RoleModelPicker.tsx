@@ -52,7 +52,7 @@ export const RoleModelPicker = ({
   const provider = draftProvider ?? value.provider;
   const selectedValue = provider === value.provider ? toOptionValue(value) : undefined;
   const providers = new Map([
-    ['openrouter', 'OpenRouter'],
+    ['google', 'Google'],
     ...groups.map(({ providerId, providerName }) => [providerId, providerName] as const),
   ]);
   if (!providers.has(value.provider)) providers.set(value.provider, value.provider);

@@ -3,11 +3,11 @@ import { SERVICE_MODEL_ROLES, serviceModelSelectionSchema } from '@lobechat/type
 import { describe, expect, it } from 'vitest';
 
 describe('service model choices', () => {
-  it('recommends an OpenRouter model for each supported role', () => {
+  it('recommends a Google model for each supported role', () => {
     expect(SERVICE_MODEL_ROLES).toHaveLength(5);
     for (const role of SERVICE_MODEL_ROLES) {
       expect(resolveServiceModel(role)).toEqual(RECOMMENDED_SERVICE_MODELS[role]);
-      expect(resolveServiceModel(role).provider).toBe('openrouter');
+      expect(resolveServiceModel(role).provider).toBe('google');
     }
   });
 

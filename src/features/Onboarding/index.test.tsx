@@ -116,7 +116,7 @@ it('shows overall progress and navigates all four steps through Previous and Nex
   clickNext();
   expect(await screen.findByText('Step 4 / 4')).toBeVisible();
   expect(state.finishOnboarding).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole('button', { name: 'executor · openrouter' }));
+  fireEvent.click(screen.getByRole('button', { name: 'executor · google' }));
 
   clickPrevious();
   expect(screen.getByText('Step 3 / 4')).toBeVisible();
@@ -135,7 +135,7 @@ it('shows overall progress and navigates all four steps through Previous and Nex
 it('requires the earlier setup steps even when the model step URL is opened directly', () => {
   renderPage('/onboarding?step=4');
   expect(screen.getByText('Step 1 / 4')).toBeVisible();
-  expect(screen.queryByRole('button', { name: 'executor · openrouter' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'executor · google' })).not.toBeInTheDocument();
 });
 
 it('resumes at name setup when language was already saved', () => {

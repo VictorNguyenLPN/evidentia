@@ -6,30 +6,30 @@ import { expect, it, vi } from 'vitest';
 import { RoleModelPicker } from './RoleModelPicker';
 
 const recommended = RECOMMENDED_SERVICE_MODELS.auditor;
-const otherModel = { model: 'vision-model', provider: 'openrouter' };
+const otherModel = { model: 'vision-model', provider: 'google' };
 
 vi.mock('./ServiceModelForm/useModelCatalog', () => ({
   toOptionValue: ({ model, provider }: { model: string; provider: string }) =>
     `${provider}/${model}`,
-  useModelName: () => () => 'Grok 4.7',
+  useModelName: () => () => 'Gemini 3.8 Flash',
   useModelOptions: () => ({
     groups: [
       {
         options: [
           {
-            label: 'Grok 4.7',
-            title: 'Grok 4.7',
-            value: 'openrouter/x-ai/grok-4.7',
+            label: 'Gemini 3.8 Flash',
+            title: 'Gemini 3.8 Flash',
+            value: 'google/gemini-3.8-flash',
           },
-          { label: 'Vision Model', title: 'Vision Model', value: 'openrouter/vision-model' },
+          { label: 'Vision Model', title: 'Vision Model', value: 'google/vision-model' },
         ],
-        providerId: 'openrouter',
-        providerName: 'OpenRouter',
+        providerId: 'google',
+        providerName: 'Google',
       },
     ],
     parseValue: (value: string) => ({
       model: value.slice(value.indexOf('/') + 1),
-      provider: 'openrouter',
+      provider: 'google',
     }),
   }),
 }));
@@ -45,7 +45,7 @@ it('shows the recommendation next to the selected model name', () => {
   );
 
   const trigger = within(getModelSelect());
-  expect(trigger.getByText('Grok 4.7')).toBeVisible();
+  expect(trigger.getByText('Gemini 3.8 Flash')).toBeVisible();
   expect(trigger.getByText('serviceModel.systemRecommended')).toBeVisible();
   expect(
     screen.queryByRole('button', { name: 'serviceModel.systemRecommended' }),
@@ -59,7 +59,7 @@ it('lets a saved pin of the same model switch to the system recommendation', asy
 
   await user.click(getModelSelect());
   const option = await screen.findByRole('option', {
-    name: /Grok 4\.7.*systemRecommended/,
+    name: /Gemini 3\.8 Flash.*systemRecommended/,
   });
   await user.click(option);
 
@@ -80,7 +80,7 @@ it('keeps the model picker without a recommendation control in onboarding', asyn
 
   await user.click(getModelSelect());
   expect(screen.queryByText('serviceModel.systemRecommended')).not.toBeInTheDocument();
-  await user.click(await screen.findByRole('option', { name: 'Grok 4.7' }));
+  await user.click(await screen.findByRole('option', { name: 'Gemini 3.8 Flash' }));
 
   expect(onChange).toHaveBeenCalledExactlyOnceWith(recommended);
 });
