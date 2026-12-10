@@ -26,6 +26,9 @@ import type {
   ChatMethodOptions,
   ChatStreamPayload,
   CreateImageMethodOptions,
+  Embeddings,
+  EmbeddingsOptions,
+  EmbeddingsPayload,
   GenerateObjectOptions,
   GenerateObjectPayload,
 } from '../../types';
@@ -440,6 +443,41 @@ export class LobeGoogleAI implements LobeRuntimeAI {
 
   async handleCreateVideoWebhook(payload: Parameters<typeof handleGoogleVideoWebhook>[0]) {
     return handleGoogleVideoWebhook(payload);
+  }
+
+  async embeddings(payload: EmbeddingsPayload, options?: EmbeddingsOptions): Promise<Embeddings[]> {
+    const { dimensions, input, model } = withMappedModelId(payload, this.modelIdMappingOptions);
+    const texts = typeof input === 'string' ? [input] : input;
+    if (texts.length === 0) return [];
+
+    try {
+      const response = await this.client.models.embedContent({
+        config: {
+          abortSignal: options?.signal,
+          httpOptions: options?.headers && { headers: options.headers },
+          outputDimensionality: dimensions,
+        },
+        // Gemini Embedding 2 combines parts within a Content into a single vector.
+        contents: texts.map((text) => ({ parts: [{ text }], role: 'user' })),
+        model,
+      });
+      const vectors = response.embeddings?.map(({ values }) => values);
+      if (
+        vectors?.length !== texts.length ||
+        !vectors.every(
+          (values): values is Embeddings =>
+            !!values?.length && (dimensions === undefined || values.length === dimensions),
+        )
+      )
+        throw new Error('Google returned an unexpected number or size of embedding vectors');
+
+      return vectors;
+    } catch (cause) {
+      const { errorType, error } = parseGoogleErrorMessage(
+        cause instanceof Error ? cause.message : String(cause),
+      );
+      throw AgentRuntimeError.chat({ error, errorType, provider: this.provider });
+    }
   }
 
   /**
