@@ -13,6 +13,7 @@ import { TopicItem } from '@/features/AgentSidebar/Topic/List/Item';
 import { TopicListScopeContext } from '@/features/AgentSidebar/Topic/TopicListScope';
 import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { useCloseMobileNavDrawer } from '@/features/NavPanel/MobileDrawerContext';
 import { useRevalidateWhileUnlisted } from '@/features/Projects/Conversation/useRevalidateWhileUnlisted';
 import { projectIcon } from '@/features/Projects/ProjectAvatar';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -158,19 +159,22 @@ export const LegalProjects = () => {
   const { t } = useTranslation('project');
   const { allowed } = usePermission('create_content');
   const projects = useLoadedProjectList();
+  const inDrawer = !!useCloseMobileNavDrawer();
   const sync = useProjectStore((s) => s.useFetchProjectList)();
   return (
     <SidebarSection
       title={t('legal.sidebarTitle')}
       actions={
-        <ActionIcon
-          aria-label={t('create.title')}
-          disabled={!allowed}
-          icon={Plus}
-          size="small"
-          title={t('create.title')}
-          onClick={() => openCreateLegalProjectModal()}
-        />
+        (!inDrawer || projects?.length !== 0) && (
+          <ActionIcon
+            aria-label={t('create.title')}
+            disabled={!allowed}
+            icon={Plus}
+            size="small"
+            title={t('create.title')}
+            onClick={() => openCreateLegalProjectModal()}
+          />
+        )
       }
     >
       <AsyncBoundary

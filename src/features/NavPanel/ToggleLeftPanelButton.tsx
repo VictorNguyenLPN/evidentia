@@ -2,7 +2,7 @@
 
 import { HotkeyEnum } from '@lobechat/const/hotkeys';
 import { ActionIcon, type ActionIconProps } from '@lobehub/ui';
-import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, XIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -52,7 +52,7 @@ const ToggleLeftPanelButton = memo<ToggleLeftPanelButtonProps>(
     const hotkey = useUserStore(settingsSelectors.getHotkeyById(HotkeyEnum.ToggleLeftPanel));
     const closeMobileDrawer = useCloseMobileNavDrawer();
 
-    const { t } = useTranslation(['chat', 'hotkey']);
+    const { t } = useTranslation(['common', 'hotkey']);
 
     if (isMacDesktop && !forceVisible) return null;
 
@@ -61,9 +61,10 @@ const ToggleLeftPanelButton = memo<ToggleLeftPanelButtonProps>(
     if (closeMobileDrawer)
       return (
         <ActionIcon
-          icon={PanelLeftClose}
-          size={size || headerActionSize}
-          title={title || t('toggleLeftPanel.title', { ns: 'hotkey' })}
+          aria-label={t('close')}
+          icon={XIcon}
+          size={{ blockSize: 44, size: 20 }}
+          title={t('close')}
           onClick={closeMobileDrawer}
         />
       );

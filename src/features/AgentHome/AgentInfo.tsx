@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { DEFAULT_INBOX_AVATAR, DEFAULT_INBOX_TITLE } from '@/const/meta';
 import { contextSelectors, useConversationStore } from '@/features/Conversation/store';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { useUserStore } from '@/store/user';
@@ -16,6 +17,7 @@ import { userGeneralSettingsSelectors } from '@/store/user/slices/settings/selec
 
 const AgentInfo = memo(() => {
   const { t } = useTranslation(['chat', 'welcome']);
+  const mobile = useIsMobileWeb();
   // Scope the welcome to the conversation's agent, not the global
   // `activeAgentId`. In the multi-tab desktop app `activeAgentId` is shared and
   // can momentarily point at another tab's agent (or the inbox), which used to
@@ -43,8 +45,8 @@ const AgentInfo = memo(() => {
 
   if (isLoading) {
     return (
-      <Flexbox gap={12}>
-        <Skeleton.Avatar shape={'square'} size={64} />
+      <Flexbox align={mobile ? 'center' : undefined} gap={12}>
+        {!mobile && <Skeleton.Avatar shape={'square'} size={64} />}
         <Skeleton height={32} width={200} />
         <Flexbox width={'min(100%, 640px)'}>
           <Skeleton.Text rows={2} />
@@ -54,15 +56,21 @@ const AgentInfo = memo(() => {
   }
 
   return (
-    <Flexbox gap={12}>
-      <AgentAvatar
-        agentId={agentId}
-        avatar={isInbox ? meta.avatar || DEFAULT_INBOX_AVATAR : meta.avatar}
-        background={meta.backgroundColor}
-        name={displayTitle}
-        shape={'square'}
-        size={64}
-      />
+    <Flexbox
+      align={mobile ? 'center' : undefined}
+      gap={12}
+      style={mobile ? { textAlign: 'center' } : undefined}
+    >
+      {!mobile && (
+        <AgentAvatar
+          agentId={agentId}
+          avatar={isInbox ? meta.avatar || DEFAULT_INBOX_AVATAR : meta.avatar}
+          background={meta.backgroundColor}
+          name={displayTitle}
+          shape={'square'}
+          size={64}
+        />
+      )}
       <Text fontSize={24} weight={'bold'}>
         {displayTitle}
       </Text>

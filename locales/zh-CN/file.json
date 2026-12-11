@@ -526,6 +526,7 @@
   "sharedLegal.embeddingTitle": "稠密嵌入",
   "sharedLegal.embeddingVectors": "已存储向量",
   "sharedLegal.empty": "暂无公共法律文件。",
+  "sharedLegal.filters": "筛选",
   "sharedLegal.identity": "文号",
   "sharedLegal.issueDate": "公布日期",
   "sharedLegal.noMatches": "没有符合筛选条件的文件。",

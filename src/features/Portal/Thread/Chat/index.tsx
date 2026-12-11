@@ -18,6 +18,7 @@ import { ConversationListSkeleton as SkeletonList } from '@/features/Conversatio
 import { useChatFollowUp } from '@/features/Conversation/hooks/useChatFollowUp';
 import { type ComposerTarget, resolveThreadComposerTarget } from '@/features/Conversation/types';
 import { mergeConversationHooks } from '@/features/Conversation/utils/mergeConversationHooks';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useOperationState } from '@/hooks/useOperationState';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
@@ -45,6 +46,7 @@ interface ThreadChatContentProps {
 
 const ThreadChatContent = memo<ThreadChatContentProps>(
   ({ composerWritable, forkMessageId, isHeterogeneousAgent, readOnly, threadType }) => {
+    const mobile = useIsMobileWeb();
     const inputMode = getThreadInputMode({
       isExternallyOwnedThread: readOnly,
       isHeterogeneousAgent,
@@ -119,8 +121,9 @@ const ThreadChatContent = memo<ThreadChatContentProps>(
         {composerWritable && inputMode === 'heterogeneous' && <HeterogeneousChatInput />}
         {composerWritable && inputMode === 'default' && (
           <ChatInput
-            leftActions={['typo', 'voiceDictation']}
-            rightActions={['voiceMessage', 'contextWindow']}
+            allowExpand={!mobile}
+            leftActions={mobile ? ['voiceDictation'] : ['typo', 'voiceDictation']}
+            rightActions={mobile ? ['voiceMessage'] : ['voiceMessage', 'contextWindow']}
             // A subtopic runs on the conversation it forked from: mode, device,
             // working directory and approval all come from there and are not
             // separately settable here. Rendering the bar anyway put a row of

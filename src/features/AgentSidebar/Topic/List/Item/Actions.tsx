@@ -3,6 +3,7 @@ import { Archive, ArchiveRestore, MoreHorizontalIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useCloseMobileNavDrawer } from '@/features/NavPanel/MobileDrawerContext';
 import { useOverlayDropdownPortalProps } from '@/features/NavPanel/OverlayContainer';
 
 import { type TopicItemDropdownMenuProps, useTopicItemDropdownMenu } from './useDropdownMenu';
@@ -18,10 +19,11 @@ const Actions = memo<ActionsProps>(
     const { canInlineArchive, dropdownMenu, isCompleted, toggleCompleted } =
       useTopicItemDropdownMenu({ completionLabel, fav, id, onRename, status, title });
     const dropdownPortalProps = useOverlayDropdownPortalProps();
+    const inDrawer = !!useCloseMobileNavDrawer();
 
     return (
       <>
-        {showInlineArchive && canInlineArchive && (
+        {!inDrawer && showInlineArchive && canInlineArchive && (
           <ActionIcon
             icon={isCompleted ? ArchiveRestore : Archive}
             size={'small'}

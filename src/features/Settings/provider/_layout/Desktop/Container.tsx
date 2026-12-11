@@ -1,13 +1,16 @@
 'use client';
 
 import { Flexbox } from '@lobehub/ui';
-import { type FC, type PropsWithChildren, useLayoutEffect, useRef } from 'react';
+import { type PropsWithChildren, type ReactNode, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 
 import { NavHeader } from '@/features/NavHeader';
 import { SettingContainer } from '@/features/Setting/SettingContainer';
 
-const Container: FC<PropsWithChildren> = ({ children }) => {
+const Container = ({
+  children,
+  headerActions,
+}: PropsWithChildren<{ headerActions?: ReactNode }>) => {
   // This layout outlives a provider switch, so its scroll box keeps whatever
   // offset the previous provider was left at and the next one opens partway
   // down the page. Keyed on pathname rather than the route param: `:providerId`
@@ -21,16 +24,13 @@ const Container: FC<PropsWithChildren> = ({ children }) => {
   }, [pathname]);
 
   return (
-    <Flexbox height={'100%'} width={'100%'}>
-      <NavHeader />
+    <Flexbox height={'100%'} style={{ minHeight: 0, minWidth: 0 }} width={'100%'}>
+      <NavHeader right={headerActions} />
       <SettingContainer
         maxWidth={1024}
         paddingBlock={'24px 128px'}
         paddingInline={24}
         ref={scrollRef}
-        style={{
-          minHeight: '100%',
-        }}
       >
         {children}
       </SettingContainer>

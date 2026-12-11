@@ -41,7 +41,10 @@ const styles = stylex.create({
     overflowWrap: 'anywhere',
   },
   desktopOnly: { display: { default: 'table-cell', [NARROW]: 'none' } },
-  status: { width: { default: 170, [NARROW]: 130 } },
+  status: { width: { default: 170, [NARROW]: 'min(34%, 130px)' } },
+  mobileList: { margin: 0, padding: 0, listStyleType: 'none' },
+  mobileRow: { display: 'flex', flexDirection: 'column', gap: 4, paddingBlock: 12 },
+  mobileMeta: { color: cssVar.colorTextSecondary, fontSize: 12, overflowWrap: 'anywhere' },
 });
 
 export const DocumentList = ({
@@ -49,19 +52,49 @@ export const DocumentList = ({
   documents = [],
   empty,
   loading = false,
+  mobile = false,
 }: {
   columns: LiteTableColumn<SharedLegalDocumentSummary>[];
   documents?: SharedLegalDocumentSummary[];
   empty: ReactNode;
   loading?: boolean;
+  mobile?: boolean;
 }) => {
   const { t } = useTranslation('file');
+  if (!loading && documents.length === 0) return empty;
+
+  if (mobile)
+    return (
+      <ul
+        aria-busy={loading}
+        aria-label={t('sharedLegal.title')}
+        role={'list'}
+        {...stylex.props(styles.mobileList)}
+      >
+        {loading
+          ? Array.from({ length: 6 }, (_, index) => (
+              <li key={index} {...stylex.props(styles.row, styles.mobileRow)}>
+                <SkeletonBar height={36} />
+              </li>
+            ))
+          : documents.map((document, index) => {
+              const metadata = [document.issueDate, document.effectStatus].filter(Boolean);
+              return (
+                <li key={document.id} {...stylex.props(styles.row, styles.mobileRow)}>
+                  {columns[0].render(document, index)}
+                  {metadata.length > 0 && (
+                    <span {...stylex.props(styles.mobileMeta)}>{metadata.join(' · ')}</span>
+                  )}
+                </li>
+              );
+            })}
+      </ul>
+    );
+
   const cellStyle = (key: string) => [
     (key === 'identity' || key === 'date') && styles.desktopOnly,
     key === 'status' && styles.status,
   ];
-
-  if (!loading && documents.length === 0) return empty;
 
   return (
     <div aria-busy={loading} {...stylex.props(styles.container)}>

@@ -14,6 +14,7 @@ export default {
   'sharedLegal.sort.effective-desc': 'Newest effective date',
   'sharedLegal.sort.title-asc': 'Document title A\u2013Z',
   'sharedLegal.clearFilters': 'Clear filters',
+  'sharedLegal.filters': 'Filters',
   'sharedLegal.results': 'Showing {{from}}\u2013{{to}} of {{total}} documents',
   'sharedLegal.noMatches': 'No documents match these filters.',
 

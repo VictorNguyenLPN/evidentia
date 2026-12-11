@@ -2,12 +2,14 @@
 
 import { Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { NavHeader } from '@/features/NavHeader';
 import { AddButton } from '@/features/ResourceManager/components/Header/AddButton';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useHomeStore } from '@/store/home';
 import type { DocsHomeTab } from '@/store/home/slices/recent/projection';
 
@@ -19,7 +21,7 @@ const styles = stylex.create({
     width: '100%',
     paddingBlockStart: '24px',
     paddingBlockEnd: '64px',
-    paddingInline: '32px',
+    paddingInline: { default: 32, [media.md]: 16 },
   },
   scroll: {
     overflowX: 'hidden',
@@ -34,6 +36,7 @@ const styles = stylex.create({
  */
 const ResourceHomeDashboard = memo(() => {
   const { t } = useTranslation('file');
+  const mobile = useIsMobileWeb();
   const [tab, setTab] = useState<DocsHomeTab>('recent');
   const refreshDocsHome = useHomeStore((s) => s.refreshDocsHome);
 
@@ -41,12 +44,12 @@ const ResourceHomeDashboard = memo(() => {
     <Flexbox height={'100%'}>
       <NavHeader
         left={<Flexbox style={{ marginLeft: 8 }}>{t('docs.section.overview')}</Flexbox>}
-        right={<AddButton />}
+        right={<AddButton iconOnly={mobile} />}
         style={{ borderBottom: `1px solid ${cssVar.colorBorderSecondary}` }}
       />
       <div {...stylex.props(styles.scroll)}>
         <Flexbox gap={28} {...stylex.props(styles.content)}>
-          <QuickActions onCreated={() => void refreshDocsHome()} />
+          {!mobile && <QuickActions onCreated={() => void refreshDocsHome()} />}
           <HomeList tab={tab} onTabChange={setTab} />
         </Flexbox>
       </div>

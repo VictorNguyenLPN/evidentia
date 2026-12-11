@@ -9,7 +9,7 @@ import { ActionIconWithChevron } from './ActionIconWithChevron';
 /**
  * Self-contained view mode switcher with automatic URL sync
  */
-const ViewSwitcher = memo(() => {
+const useViewSwitcherItems = () => {
   const { t } = useTranslation('components');
 
   const [viewMode, setViewMode] = useViewMode();
@@ -37,7 +37,11 @@ const ViewSwitcher = memo(() => {
     ],
     [setViewMode, t, viewMode],
   );
+  return { currentViewIcon, currentViewLabel, menuItems };
+};
 
+const ViewSwitcher = memo(() => {
+  const { currentViewIcon, currentViewLabel, menuItems } = useViewSwitcherItems();
   return (
     <DropdownMenu items={menuItems} placement="bottomRight">
       <ActionIconWithChevron icon={currentViewIcon} title={currentViewLabel} />
@@ -45,4 +49,4 @@ const ViewSwitcher = memo(() => {
   );
 });
 
-export { ViewSwitcher };
+export { useViewSwitcherItems, ViewSwitcher };

@@ -9,6 +9,7 @@ import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { DisplaySectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useSaveState } from '@/hooks/useSaveState';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors, userGeneralSettingsSelectors } from '@/store/user/selectors';
@@ -19,6 +20,7 @@ import { LinkIconPreview } from './LinkIconPreview';
 /** How messages render: text size, link icons and the per-reply usage row. */
 const Display = memo(() => {
   const { t } = useTranslation('setting');
+  const mobile = useIsMobileWeb();
   const fontSize = useUserStore(userGeneralSettingsSelectors.fontSize);
   const enableMessageLinkIcon = useUserStore(
     (s) => settingsSelectors.currentSettings(s).general.enableMessageLinkIcon ?? true,
@@ -35,6 +37,7 @@ const Display = memo(() => {
       {
         children: (
           <FontSizeControl
+            showPreview={!mobile}
             value={fontSize}
             onChange={(value) => save(() => setSettings({ general: { fontSize: value } }))}
           />
@@ -57,7 +60,7 @@ const Display = memo(() => {
             }
           />
         ),
-        desc: <LinkIconPreview />,
+        desc: mobile ? undefined : <LinkIconPreview />,
         label: (
           <SettingsSearchAnchor id={'conversation-link-icon'}>
             {t('settingChatAppearance.linkIcon.title')}

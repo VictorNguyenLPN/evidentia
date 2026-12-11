@@ -16,7 +16,7 @@ import { Conversation as ConversationArea } from './ConversationArea';
 const wrapperStyle: React.CSSProperties = {
   flex: 1,
   height: '100%',
-  minWidth: 300,
+  minWidth: 0,
   width: '100%',
 };
 

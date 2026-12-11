@@ -19,6 +19,7 @@ import { memo } from 'react';
 import { isModifierClick } from '@/utils/navigation';
 
 import { useNavItemMetrics } from '../density';
+import { useCloseMobileNavDrawer } from '../MobileDrawerContext';
 import { type LazyActions, useLazyActions } from './useLazyActions';
 import {
   NAV_ITEM_ACTIONS_INSET_VAR,
@@ -190,10 +191,11 @@ const NavItem = memo<NavItemProps>(
     ...rest
   }) => {
     const metrics = useNavItemMetrics();
+    const inDrawer = !!useCloseMobileNavDrawer();
     const iconSize = iconSizeProp ?? metrics.iconSize;
-    const { mount: mountLazyActions, node: renderedActions } = useLazyActions(actions);
+    const { mount: mountLazyActions, node: renderedActions } = useLazyActions(actions, inDrawer);
     const marqueeAvailable = useTitleMarqueeAvailable();
-    const marquee = !!titleMarquee && marqueeAvailable;
+    const marquee = !!titleMarquee && marqueeAvailable && !inDrawer;
     const {
       start: startTitleMarquee,
       stop: stopTitleMarquee,
@@ -363,8 +365,9 @@ const NavItem = memo<NavItemProps>(
           <Flexbox
             horizontal
             align={'center'}
-            className={ACTION_CLASS_NAME}
+            className={inDrawer ? undefined : ACTION_CLASS_NAME}
             data-nav-item-actions=""
+            flex={inDrawer ? 'none' : undefined}
             gap={2}
             justify={'flex-end'}
             onClick={(e) => {

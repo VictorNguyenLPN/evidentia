@@ -1,36 +1,24 @@
 'use client';
 
-import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
-import { Outlet, useParams } from 'react-router';
+import { Outlet, useLocation, useParams } from 'react-router';
 
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 
-import { Container as DesktopLayoutContainer } from './_layout/Desktop/Container';
+import { Layout } from './_layout/Desktop';
 import { ProviderDetailPage as ProviderDetailPageComponent } from './detail';
-import { ProviderMenu } from './ProviderMenu';
 
 // Layout component that wraps provider pages with navigation
 export const ProviderLayout = memo(() => {
   const navigate = useWorkspaceAwareNavigate();
-
-  const handleProviderSelect = (providerKey: string) => {
-    navigate(`/settings/provider/${providerKey}`);
-  };
-
+  const { pathname } = useLocation();
   return (
-    <Flexbox
-      horizontal
-      width={'100%'}
-      style={{
-        maxHeight: '100%',
-      }}
+    <Layout
+      mobileList={/\/provider\/all\/?$/.test(pathname)}
+      onProviderSelect={(key) => navigate(`/settings/provider/${key}`)}
     >
-      <ProviderMenu mobile={false} onProviderSelect={handleProviderSelect} />
-      <DesktopLayoutContainer>
-        <Outlet />
-      </DesktopLayoutContainer>
-    </Flexbox>
+      <Outlet />
+    </Layout>
   );
 });
 

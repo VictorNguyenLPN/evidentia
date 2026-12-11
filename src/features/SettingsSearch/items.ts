@@ -343,6 +343,7 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     keywords: ['density', 'compact', 'loose', 'spacing', 'row height', 'sidebar'],
     labelKey: 'settingAppearance.density.title',
     tab: SettingsTabs.Appearance,
+    visible: (ctx) => !ctx.isMobile,
   },
   {
     anchor: 'appearance-primary-color',

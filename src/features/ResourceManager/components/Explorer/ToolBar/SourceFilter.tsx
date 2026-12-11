@@ -9,6 +9,7 @@ import {
   canFilterResourceSource,
   getResourceSourceFilter,
 } from '@/features/ResourceManager/store/selectors';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { ResourceSourceFilter } from '@/types/files';
 
 const styles = createStaticStyles(({ css }) => ({
@@ -28,7 +29,7 @@ const styles = createStaticStyles(({ css }) => ({
   `,
 }));
 
-const OPTIONS: Array<{ key: ResourceSourceFilter; labelKey: string }> = [
+export const SOURCE_FILTER_OPTIONS: Array<{ key: ResourceSourceFilter; labelKey: string }> = [
   { key: ResourceSourceFilter.All, labelKey: 'FileManager.source.all' },
   { key: ResourceSourceFilter.Generated, labelKey: 'FileManager.source.generated' },
   { key: ResourceSourceFilter.Uploaded, labelKey: 'FileManager.source.uploaded' },
@@ -45,17 +46,18 @@ const OPTIONS: Array<{ key: ResourceSourceFilter; labelKey: string }> = [
  */
 const SourceFilter = memo(() => {
   const { t } = useTranslation('components');
+  const mobile = useIsMobileWeb();
   const [canFilter, activeFilter, setSourceFilter] = useResourceManagerStore((s) => [
     canFilterResourceSource(s),
     getResourceSourceFilter(s),
     s.setSourceFilter,
   ]);
 
-  if (!canFilter) return null;
+  if (!canFilter || mobile) return null;
 
   return (
     <Flexbox horizontal align={'center'} gap={2}>
-      {OPTIONS.map((option) => {
+      {SOURCE_FILTER_OPTIONS.map((option) => {
         const isActive = activeFilter === option.key;
 
         return (

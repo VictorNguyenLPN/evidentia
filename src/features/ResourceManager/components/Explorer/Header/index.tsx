@@ -12,12 +12,14 @@ import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { getExplorerSelectedCount } from '@/features/ResourceManager/store/selectors';
 import { openWorkspaceDeleteAllModal } from '@/features/WorkspaceDeleteAllModal';
 import { useIsMobile } from '@/hooks/useIsMobile';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { usePermission } from '@/hooks/usePermission';
 import { useFileStore } from '@/store/file';
 import { useHeaderActionSize } from '@/styles/density';
 
 import { AddButton } from '../../Header/AddButton';
 import { BatchActionsDropdown } from '../ToolBar/BatchActionsDropdown';
+import { MobileExplorerOptions } from '../ToolBar/MobileExplorerOptions';
 import { SortDropdown } from '../ToolBar/SortDropdown';
 import { SourceFilter } from '../ToolBar/SourceFilter';
 import { ViewSwitcher } from '../ToolBar/ViewSwitcher';
@@ -54,6 +56,7 @@ const Header = memo(() => {
   ]);
   const { allowed: canEditResources, reason } = usePermission('edit_own_content');
   const isMobile = useIsMobile();
+  const mobileWeb = useIsMobileWeb();
   const total = useFileStore((s) => s.total);
   const selectCount = getExplorerSelectedCount({
     selectAllState,
@@ -180,32 +183,59 @@ const Header = memo(() => {
     </Flexbox>
   );
 
+  const divider = `1px solid ${cssVar.colorBorderSecondary}`;
+  const tools = (
+    <>
+      {/* Grid view already places the source filter on its item-count row. */}
+      {viewMode === 'list' && <SourceFilter />}
+      <SortDropdown />
+      <BatchActionsDropdown selectCount={selectCount} onActionClick={onActionClick} />
+      <ViewSwitcher />
+    </>
+  );
+
+  if (mobileWeb)
+    return (
+      <>
+        <NavHeader
+          right={
+            <>
+              {hasSelected || libraryId ? (
+                <BatchActionsDropdown selectCount={selectCount} onActionClick={onActionClick} />
+              ) : null}
+              {!hasSelected && (
+                <>
+                  <SearchInput />
+                  <MobileExplorerOptions />
+                  <AddButton iconOnly />
+                </>
+              )}
+            </>
+          }
+        />
+        {!hasSelected && (
+          <Flexbox style={{ borderBlockEnd: divider }}>
+            <Flexbox paddingInline={8} style={{ overflowX: 'auto', whiteSpace: 'nowrap' }}>
+              {leftContent}
+            </Flexbox>
+          </Flexbox>
+        )}
+      </>
+    );
+
   return (
     <NavHeader
       left={leftContent}
+      style={{ borderBlockEnd: divider }}
       right={
         <>
-          {/*
-            Grid view carries the source chips on its item-count row (where the
-            count and the pool it counts belong together). The list view has no
-            such row — its header is a horizontally scrolling column strip — so
-            the chips live here instead, and a standing filter stays visible in
-            both views.
-          */}
-          {viewMode === 'list' && <SourceFilter />}
           <SearchInput />
-          <SortDropdown />
-          <BatchActionsDropdown selectCount={selectCount} onActionClick={onActionClick} />
-          <ViewSwitcher />
-          <Flexbox style={{ marginLeft: isMobile ? 4 : 8 }}>
-            {/* A phone header has no room for the labelled button. */}
+          {tools}
+          <Flexbox style={{ marginInlineStart: isMobile ? 4 : 8 }}>
             <AddButton iconOnly={isMobile} />
           </Flexbox>
         </>
       }
-      style={{
-        borderBottom: `1px solid ${cssVar.colorBorderSecondary}`,
-      }}
     />
   );
 });

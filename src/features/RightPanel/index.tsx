@@ -2,6 +2,7 @@ import { cssVar, DraggablePanel, type DraggablePanelProps, Drawer } from '@lobeh
 import { memo, Suspense, useState } from 'react';
 
 import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { isMobileSurface } from '@/utils/mobileSurface';
@@ -64,7 +65,8 @@ const RightPanel = memo<RightPanelProps>(
 
     const [internalWidth, setInternalWidth] = useState<string | number>(defaultWidth);
     const width = widthProp ?? internalWidth;
-    const mobile = isMobileSurface();
+    const mobileWeb = useIsMobileWeb();
+    const mobile = mobileWeb || isMobileSurface();
 
     useMobilePanelExpand({
       expand: !!expand,

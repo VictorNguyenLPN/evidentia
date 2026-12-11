@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { ThemesSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useSaveState } from '@/hooks/useSaveState';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
@@ -26,6 +27,7 @@ type ThemeKey = keyof Pick<
 /** The previewed choices: reply transition, code highlight and Mermaid themes. */
 const Themes = memo(() => {
   const { t } = useTranslation('setting');
+  const mobile = useIsMobileWeb();
   const { general } = useUserStore(settingsSelectors.currentSettings, isEqual);
   const [setSettings, isUserStateInit] = useUserStore((s) => [s.setSettings, s.isUserStateInit]);
   const { status: saveStatus, lastSavedAt, save, retry } = useSaveState();
@@ -80,7 +82,9 @@ const Themes = memo(() => {
           </SettingsSearchAnchor>
         }
       >
-        <ChatTransitionPreview key={general.transitionMode} mode={general.transitionMode} />
+        {!mobile && (
+          <ChatTransitionPreview key={general.transitionMode} mode={general.transitionMode} />
+        )}
       </Form.Group>
 
       <Form.Group
@@ -108,7 +112,9 @@ const Themes = memo(() => {
           </SettingsSearchAnchor>
         }
       >
-        <HighlighterPreview key={general.highlighterTheme} theme={general.highlighterTheme} />
+        {!mobile && (
+          <HighlighterPreview key={general.highlighterTheme} theme={general.highlighterTheme} />
+        )}
       </Form.Group>
 
       <Form.Group
@@ -135,7 +141,7 @@ const Themes = memo(() => {
           </SettingsSearchAnchor>
         }
       >
-        <MermaidPreview key={general.mermaidTheme} theme={general.mermaidTheme} />
+        {!mobile && <MermaidPreview key={general.mermaidTheme} theme={general.mermaidTheme} />}
       </Form.Group>
     </>
   );

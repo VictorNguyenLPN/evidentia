@@ -12,12 +12,14 @@ import {
 import { XIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { memo, Suspense, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { useHeaderActionSize } from '@/styles/density';
 
 import { SkeletonList } from './components/SkeletonList';
 import { NAV_PANEL_RIGHT_DRAWER_ID } from './constants';
 import { useNavItemMetrics } from './density';
+import { useCloseMobileNavDrawer } from './MobileDrawerContext';
 import { OverlayContainerContext } from './OverlayContainer';
 import { SideBarHeaderLayout } from './SideBarHeaderLayout';
 
@@ -59,6 +61,8 @@ interface SideBarDrawerProps {
 const SideBarDrawer = memo<SideBarDrawerProps>(
   ({ subHeader, open, onClose, children, title, action, width = DRAWER_WIDTH }) => {
     const headerActionSize = useHeaderActionSize(true);
+    const { t } = useTranslation('common');
+    const mobile = !!useCloseMobileNavDrawer();
     const { headerLabelFontSize, headerLabelWeight } = useNavItemMetrics();
     const [overlayContainer, setOverlayContainer] = useState<HTMLDivElement | null>(null);
     const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
@@ -70,7 +74,7 @@ const SideBarDrawer = memo<SideBarDrawerProps>(
     return (
       <OverlayContainerContext value={overlayContainer}>
         <DrawerRoot
-          modal={false}
+          modal={mobile}
           open={open}
           zIndex={DRAWER_Z_INDEX}
           onOpenChange={(nextOpen, eventDetails) => {
@@ -81,11 +85,19 @@ const SideBarDrawer = memo<SideBarDrawerProps>(
           <DrawerPortal container={portalContainer}>
             <DrawerPopup
               flush
-              className={styles.popup}
+              className={mobile ? undefined : styles.popup}
               panelClassName={styles.panel}
               placement={'left'}
               ref={setOverlayContainer}
-              width={width}
+              width={mobile ? '100%' : width}
+              panelStyle={
+                mobile
+                  ? {
+                      padding:
+                        'env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)',
+                    }
+                  : undefined
+              }
             >
               <SideBarHeaderLayout
                 showAccount={false}
@@ -108,8 +120,9 @@ const SideBarDrawer = memo<SideBarDrawerProps>(
                   <>
                     {action}
                     <ActionIcon
+                      aria-label={t('close')}
                       icon={XIcon}
-                      size={headerActionSize}
+                      size={mobile ? { blockSize: 44, size: 20 } : headerActionSize}
                       style={{ marginInlineEnd: -2 }}
                       onClick={onClose}
                     />

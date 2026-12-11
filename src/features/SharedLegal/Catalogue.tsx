@@ -12,7 +12,14 @@ import {
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { BookOpenIcon, ChevronDownIcon, Columns3Icon, Grid3x3Icon, ListIcon } from 'lucide-react';
+import {
+  BookOpenIcon,
+  ChevronDownIcon,
+  Columns3Icon,
+  Grid3x3Icon,
+  ListIcon,
+  SlidersHorizontalIcon,
+} from 'lucide-react';
 import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
@@ -23,6 +30,7 @@ import { AsyncError } from '@/components/AsyncError';
 import type { LiteTableColumn } from '@/components/LiteTable';
 import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
 import { legalDocumentActions } from '@/store/legalDocument/action';
 import { legalDocumentSelectors } from '@/store/legalDocument/selectors';
@@ -138,10 +146,14 @@ const styles = stylex.create({
     overflowWrap: 'anywhere',
   },
   identityValue: { WebkitLineClamp: 2 },
+  searchMobile: { flex: '1', minWidth: 0 },
   search: { width: '100%', maxWidth: 560 },
   filters: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
+    gridTemplateColumns: {
+      default: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
+      [media.sm]: 'repeat(2, minmax(0, 1fr))',
+    },
     alignItems: 'end',
     gap: densityTokens['--lobe-density-content-gap'],
   },
@@ -164,7 +176,7 @@ const styles = stylex.create({
     lineHeight: 1.5,
     display: '-webkit-box',
     WebkitBoxOrient: 'vertical',
-    WebkitLineClamp: 2,
+    WebkitLineClamp: { default: 2, [media.sm]: 3 },
     overflow: 'hidden',
     overflowWrap: 'anywhere',
     borderRadius: cssVar.borderRadiusSM,
@@ -175,11 +187,13 @@ const styles = stylex.create({
   },
   control: { width: '100%', height: densityTokens['--lobe-density-control-height'] },
   empty: { paddingBlock: 48 },
-  pager: { marginBlockStart: densityTokens['--lobe-density-section-gap'] },
+  spaced: { marginBlockStart: densityTokens['--lobe-density-section-gap'] },
 });
 
 const CatalogueContent = ({ userId }: { userId: string }) => {
   const { t } = useTranslation('file');
+  const mobile = useIsMobileWeb();
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const sync = legalDocumentActions.useFetchList();
   const documents = useLegalDocumentStore(legalDocumentSelectors.list);
   const workspaceSlug = useActiveWorkspaceSlug();
@@ -189,14 +203,16 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
     undefined,
   );
   const display = normalizeLegalDisplay(savedDisplay);
-  const query = readCatalogueQuery(params, display.view);
+  const savedQuery = readCatalogueQuery(params, display.view);
+  const query = mobile ? { ...savedQuery, view: 'list' as const } : savedQuery;
+  const filtersActive = !!(query.type || query.status || query.sort !== 'issued-desc');
   const rootRef = useRef<HTMLDivElement>(null);
   const [grid, setGrid] = useState<HTMLDivElement | null>(null);
   const [gridPageSize, setGridPageSize] = useState(LEGAL_PAGE_SIZE);
   useLayoutEffect(() => {
     const root = rootRef.current;
     const viewport = root?.parentElement;
-    if (!root || !grid || !viewport || typeof ResizeObserver === 'undefined') return;
+    if (mobile || !root || !grid || !viewport || typeof ResizeObserver === 'undefined') return;
 
     const measure = () => {
       const style = getComputedStyle(grid);
@@ -215,8 +231,8 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
     observer.observe(root);
     observer.observe(viewport);
     return () => observer.disconnect();
-  }, [grid, display.columns]);
-  const pageSize = query.view === 'grid' ? gridPageSize : LEGAL_PAGE_SIZE;
+  }, [grid, display.columns, mobile]);
+  const pageSize = !mobile && query.view === 'grid' ? gridPageSize : LEGAL_PAGE_SIZE;
   const gridStyle =
     display.columns === 'auto'
       ? undefined
@@ -276,131 +292,145 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
       render: (doc) => doc.effectStatus ?? '—',
     },
   ];
+  const overview = !mobile && !!documents?.length && (
+    <div {...stylex.props(styles.overview)}>
+      <DocumentStatusDonut documents={documents} />
+      <DocumentEmbeddingStatus />
+    </div>
+  );
   return (
     <div ref={rootRef} {...stylex.props(styles.root)}>
       <Flexbox gap={16}>
-        {!!documents?.length && (
-          <div {...stylex.props(styles.overview)}>
-            <DocumentStatusDonut documents={documents} />
-            <DocumentEmbeddingStatus />
-          </div>
-        )}
+        {overview}
         <div {...stylex.props(styles.toolbar)}>
           <SearchBar
             allowClear
             aria-label={t('sharedLegal.search')}
-            {...stylex.props(styles.search)}
+            {...stylex.props(styles.search, mobile && styles.searchMobile)}
             enableShortKey={false}
             placeholder={t('sharedLegal.search')}
             value={query.q}
             onChange={(event) => update({ q: event.target.value })}
           />
-          <Flexbox horizontal align={'center'} gap={8} wrap={'wrap'}>
-            {query.view === 'grid' && (
-              <DropdownMenu
-                placement={'bottomRight'}
-                items={[
+          {mobile ? (
+            <Button
+              aria-expanded={filtersOpen}
+              icon={SlidersHorizontalIcon}
+              type={filtersActive ? 'default' : 'text'}
+              onClick={() => setFiltersOpen(!filtersOpen)}
+            >
+              {t('sharedLegal.filters')}
+            </Button>
+          ) : (
+            <Flexbox horizontal align={'center'} gap={8} wrap={'wrap'}>
+              {query.view === 'grid' && (
+                <DropdownMenu
+                  placement={'bottomRight'}
+                  items={[
+                    {
+                      type: 'group',
+                      label: t('sharedLegal.columns'),
+                      children: LEGAL_GRID_COLUMNS.map((value) => ({
+                        key: value,
+                        type: 'checkbox',
+                        closeOnClick: true,
+                        checked: display.columns === value,
+                        label:
+                          value === 'auto'
+                            ? t('sharedLegal.columns.auto')
+                            : t('sharedLegal.columns.count', { count: Number(value) }),
+                        onCheckedChange: () => setSavedDisplay({ ...display, columns: value }),
+                      })),
+                    },
+                  ]}
+                >
+                  <Button aria-label={t('sharedLegal.columns')} icon={Columns3Icon} type={'text'}>
+                    {display.columns === 'auto'
+                      ? t('sharedLegal.columns.auto')
+                      : t('sharedLegal.columns.count', { count: Number(display.columns) })}
+                    <Icon icon={ChevronDownIcon} size={14} />
+                  </Button>
+                </DropdownMenu>
+              )}
+              <Segmented
+                value={query.view}
+                options={[
                   {
-                    type: 'group',
-                    label: t('sharedLegal.columns'),
-                    children: LEGAL_GRID_COLUMNS.map((value) => ({
-                      key: value,
-                      type: 'checkbox',
-                      closeOnClick: true,
-                      checked: display.columns === value,
-                      label:
-                        value === 'auto'
-                          ? t('sharedLegal.columns.auto')
-                          : t('sharedLegal.columns.count', { count: Number(value) }),
-                      onCheckedChange: () => setSavedDisplay({ ...display, columns: value }),
-                    })),
+                    value: 'grid',
+                    label: t('sharedLegal.view.grid'),
+                    icon: <Icon icon={Grid3x3Icon} size={16} />,
+                  },
+                  {
+                    value: 'list',
+                    label: t('sharedLegal.view.list'),
+                    icon: <Icon icon={ListIcon} size={16} />,
                   },
                 ]}
-              >
-                <Button aria-label={t('sharedLegal.columns')} icon={Columns3Icon} type={'text'}>
-                  {display.columns === 'auto'
-                    ? t('sharedLegal.columns.auto')
-                    : t('sharedLegal.columns.count', { count: Number(display.columns) })}
-                  <Icon icon={ChevronDownIcon} size={14} />
-                </Button>
-              </DropdownMenu>
-            )}
-            <Segmented
-              value={query.view}
-              options={[
-                {
-                  value: 'grid',
-                  label: t('sharedLegal.view.grid'),
-                  icon: <Icon icon={Grid3x3Icon} size={16} />,
-                },
-                {
-                  value: 'list',
-                  label: t('sharedLegal.view.list'),
-                  icon: <Icon icon={ListIcon} size={16} />,
-                },
-              ]}
-              onChange={(value) => {
-                const view = value === 'grid' ? 'grid' : 'list';
-                setSavedDisplay({ ...display, view });
-                update({ view });
-              }}
-            />
-          </Flexbox>
+                onChange={(value) => {
+                  const view = value === 'grid' ? 'grid' : 'list';
+                  setSavedDisplay({ ...display, view });
+                  update({ view });
+                }}
+              />
+            </Flexbox>
+          )}
         </div>
-        <div {...stylex.props(styles.filters)}>
-          <label {...stylex.props(styles.field)}>
-            {t('sharedLegal.documentType')}
-            <Select
-              {...stylex.props(styles.control)}
-              aria-label={t('sharedLegal.documentType')}
-              options={filterOptions('documentType', t('sharedLegal.allTypes'))}
-              value={query.type || 'all'}
-              onChange={(value) =>
-                update({ type: typeof value === 'string' && value !== 'all' ? value : '' })
+        {(!mobile || filtersOpen) && (
+          <div {...stylex.props(styles.filters)}>
+            <label {...stylex.props(styles.field)}>
+              {t('sharedLegal.documentType')}
+              <Select
+                {...stylex.props(styles.control)}
+                aria-label={t('sharedLegal.documentType')}
+                options={filterOptions('documentType', t('sharedLegal.allTypes'))}
+                value={query.type || 'all'}
+                onChange={(value) =>
+                  update({ type: typeof value === 'string' && value !== 'all' ? value : '' })
+                }
+              />
+            </label>
+            <label {...stylex.props(styles.field)}>
+              {t('sharedLegal.status')}
+              <Select
+                {...stylex.props(styles.control)}
+                aria-label={t('sharedLegal.status')}
+                options={filterOptions('effectStatus', t('sharedLegal.allStatuses'))}
+                value={query.status || 'all'}
+                onChange={(value) =>
+                  update({ status: typeof value === 'string' && value !== 'all' ? value : '' })
+                }
+              />
+            </label>
+            <label {...stylex.props(styles.field)}>
+              {t('sharedLegal.sort')}
+              <Select
+                {...stylex.props(styles.control)}
+                aria-label={t('sharedLegal.sort')}
+                value={query.sort}
+                options={LEGAL_SORTS.map((value) => ({
+                  value,
+                  label: t(`sharedLegal.sort.${value}`),
+                }))}
+                onChange={(value) =>
+                  update({ sort: LEGAL_SORTS.find((sort) => sort === value) ?? 'issued-desc' })
+                }
+              />
+            </label>
+            <Button
+              type={'text'}
+              disabled={
+                !query.q &&
+                !query.type &&
+                !query.status &&
+                query.sort === 'issued-desc' &&
+                query.page === 1
               }
-            />
-          </label>
-          <label {...stylex.props(styles.field)}>
-            {t('sharedLegal.status')}
-            <Select
-              {...stylex.props(styles.control)}
-              aria-label={t('sharedLegal.status')}
-              options={filterOptions('effectStatus', t('sharedLegal.allStatuses'))}
-              value={query.status || 'all'}
-              onChange={(value) =>
-                update({ status: typeof value === 'string' && value !== 'all' ? value : '' })
-              }
-            />
-          </label>
-          <label {...stylex.props(styles.field)}>
-            {t('sharedLegal.sort')}
-            <Select
-              {...stylex.props(styles.control)}
-              aria-label={t('sharedLegal.sort')}
-              value={query.sort}
-              options={LEGAL_SORTS.map((value) => ({
-                value,
-                label: t(`sharedLegal.sort.${value}`),
-              }))}
-              onChange={(value) =>
-                update({ sort: LEGAL_SORTS.find((sort) => sort === value) ?? 'issued-desc' })
-              }
-            />
-          </label>
-          <Button
-            type={'text'}
-            disabled={
-              !query.q &&
-              !query.type &&
-              !query.status &&
-              query.sort === 'issued-desc' &&
-              query.page === 1
-            }
-            onClick={clear}
-          >
-            {t('sharedLegal.clearFilters')}
-          </Button>
-        </div>
+              onClick={clear}
+            >
+              {t('sharedLegal.clearFilters')}
+            </Button>
+          </div>
+        )}
       </Flexbox>
       <AsyncBoundary
         data={documents}
@@ -414,7 +444,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
               ))}
             </div>
           ) : (
-            <DocumentList loading columns={columns} empty={empty} />
+            <DocumentList loading columns={columns} empty={empty} mobile={mobile} />
           )
         }
         onRetry={sync.revalidate}
@@ -469,10 +499,10 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
             empty
           )
         ) : (
-          <DocumentList columns={columns} documents={pageRows} empty={empty} />
+          <DocumentList columns={columns} documents={pageRows} empty={empty} mobile={mobile} />
         )}
         <Pagination
-          {...stylex.props(styles.pager)}
+          {...stylex.props(styles.spaced)}
           hideOnSinglePage
           responsive
           showLessItems

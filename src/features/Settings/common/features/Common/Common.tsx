@@ -1,7 +1,9 @@
 'use client';
 
 import { Flexbox, Icon, ImageSelect, Select, Tabs } from '@lobehub/ui';
-import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
+import { Form, type FormFieldProps, type FormGroupItem, useForm } from '@lobehub/ui/form';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { Ban, Gauge, Monitor, Moon, Rows3, Rows4, Sun, Waves } from 'lucide-react';
 import { useTheme as useNextThemesTheme } from 'next-themes';
@@ -14,6 +16,7 @@ import { FORM_STYLE } from '@/const/layoutTokens';
 import { imageUrl } from '@/const/url';
 import { isDesktop } from '@/const/version';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useSaveState } from '@/hooks/useSaveState';
 import { localeOptions } from '@/locales/resources';
 import { useGlobalStore } from '@/store/global';
@@ -24,8 +27,21 @@ import { type LocaleMode } from '@/types/locale';
 import { type UserGeneralConfig } from '@/types/user/settings';
 import { preloadLang } from '@/utils/client/preloadLang';
 
+const styles = stylex.create({
+  themeSelect: {
+    backgroundColor: cssVar.colorBgContainer,
+    borderColor: cssVar.colorBorder,
+    borderRadius: cssVar.borderRadius,
+    color: cssVar.colorText,
+    fontSize: 16,
+    minHeight: 44,
+    paddingInline: 10,
+  },
+});
+
 const Common = memo(() => {
   const { t } = useTranslation('setting');
+  const mobile = useIsMobileWeb();
 
   const general = useUserStore((s) => settingsSelectors.currentSettings(s).general, isEqual);
   const { theme, setTheme } = useNextThemesTheme();
@@ -48,140 +64,154 @@ const Common = memo(() => {
 
   if (!(isStatusInit && isUserStateInit)) return <CommonSectionSkeleton />;
 
+  const themeOptions = [
+    {
+      icon: Sun,
+      img: imageUrl('theme_light.webp'),
+      label: t('settingCommon.themeMode.light'),
+      value: 'light',
+    },
+    {
+      icon: Moon,
+      img: imageUrl('theme_dark.webp'),
+      label: t('settingCommon.themeMode.dark'),
+      value: 'dark',
+    },
+    {
+      icon: Monitor,
+      img: imageUrl('theme_auto.webp'),
+      label: t('settingCommon.themeMode.auto'),
+      value: 'system',
+    },
+  ];
+
+  const fields: FormFieldProps<UserGeneralConfig>[] = [
+    {
+      children: mobile ? (
+        <select
+          {...stylex.props(styles.themeSelect)}
+          aria-label={t('settingCommon.themeMode.title')}
+          value={currentTheme}
+          onChange={(event) => setTheme(event.currentTarget.value)}
+        >
+          {themeOptions.map(({ label, value }) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      ) : (
+        <ImageSelect
+          height={60}
+          options={themeOptions}
+          unoptimized={isDesktop}
+          value={currentTheme}
+          width={100}
+          onChange={(value) => setTheme(value === 'auto' ? 'system' : value)}
+        />
+      ),
+      label: (
+        <SettingsSearchAnchor id={'appearance-theme-mode'}>
+          {t('settingCommon.themeMode.title')}
+        </SettingsSearchAnchor>
+      ),
+      minWidth: undefined,
+    },
+    {
+      children: (
+        <Flexbox horizontal justify={'flex-end'}>
+          <Select
+            defaultValue={language}
+            options={[{ label: t('settingCommon.lang.autoMode'), value: 'auto' }, ...localeOptions]}
+            optionRender={(option) => (
+              <span
+                style={{
+                  flex: 1,
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+                onMouseEnter={() => preloadLang(option.value as LocaleMode)}
+              >
+                {option.label}
+              </span>
+            )}
+            style={{
+              width: '50%',
+            }}
+            onChange={handleLangChange}
+          />
+        </Flexbox>
+      ),
+      label: (
+        <SettingsSearchAnchor id={'appearance-language'}>
+          {t('settingCommon.lang.title')}
+        </SettingsSearchAnchor>
+      ),
+    },
+    {
+      children: (
+        <Tabs
+          items={[
+            {
+              icon: <Icon icon={Ban} size={16} />,
+              key: 'disabled',
+              label: t('settingAppearance.animationMode.disabled'),
+            },
+            {
+              icon: <Icon icon={Gauge} size={16} />,
+              key: 'agile',
+              label: t('settingAppearance.animationMode.agile'),
+            },
+            {
+              icon: <Icon icon={Waves} size={16} />,
+              key: 'elegant',
+              label: t('settingAppearance.animationMode.elegant'),
+            },
+          ]}
+        />
+      ),
+      desc: t('settingAppearance.animationMode.desc'),
+      label: (
+        <SettingsSearchAnchor id={'appearance-animation'}>
+          {t('settingAppearance.animationMode.title')}
+        </SettingsSearchAnchor>
+      ),
+      minWidth: undefined,
+      name: 'animationMode',
+      valueProp: 'activeKey',
+    },
+    {
+      children: (
+        <Tabs
+          items={[
+            {
+              icon: <Icon icon={Rows4} size={16} />,
+              key: 'compact',
+              label: t('settingAppearance.density.compact'),
+            },
+            {
+              icon: <Icon icon={Rows3} size={16} />,
+              key: 'loose',
+              label: t('settingAppearance.density.loose'),
+            },
+          ]}
+        />
+      ),
+      desc: t('settingAppearance.density.desc'),
+      label: (
+        <SettingsSearchAnchor id={'appearance-density'}>
+          {t('settingAppearance.density.title')}
+        </SettingsSearchAnchor>
+      ),
+      minWidth: undefined,
+      name: 'interfaceDensity',
+      valueProp: 'activeKey',
+    },
+  ];
+
   const themeFormGroup: FormGroupItem<UserGeneralConfig> = {
-    children: [
-      {
-        children: (
-          <ImageSelect
-            height={60}
-            unoptimized={isDesktop}
-            value={currentTheme}
-            width={100}
-            options={[
-              {
-                icon: Sun,
-                img: imageUrl('theme_light.webp'),
-                label: t('settingCommon.themeMode.light'),
-                value: 'light',
-              },
-              {
-                icon: Moon,
-                img: imageUrl('theme_dark.webp'),
-                label: t('settingCommon.themeMode.dark'),
-                value: 'dark',
-              },
-              {
-                icon: Monitor,
-                img: imageUrl('theme_auto.webp'),
-                label: t('settingCommon.themeMode.auto'),
-                value: 'system',
-              },
-            ]}
-            onChange={(value) => setTheme(value === 'auto' ? 'system' : value)}
-          />
-        ),
-        label: (
-          <SettingsSearchAnchor id={'appearance-theme-mode'}>
-            {t('settingCommon.themeMode.title')}
-          </SettingsSearchAnchor>
-        ),
-        minWidth: undefined,
-      },
-      {
-        children: (
-          <Flexbox horizontal justify={'flex-end'}>
-            <Select
-              defaultValue={language}
-              optionRender={(option) => (
-                <span
-                  style={{
-                    flex: 1,
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap',
-                  }}
-                  onMouseEnter={() => preloadLang(option.value as LocaleMode)}
-                >
-                  {option.label}
-                </span>
-              )}
-              options={[
-                { label: t('settingCommon.lang.autoMode'), value: 'auto' },
-                ...localeOptions,
-              ]}
-              style={{
-                width: '50%',
-              }}
-              onChange={handleLangChange}
-            />
-          </Flexbox>
-        ),
-        label: (
-          <SettingsSearchAnchor id={'appearance-language'}>
-            {t('settingCommon.lang.title')}
-          </SettingsSearchAnchor>
-        ),
-      },
-      {
-        children: (
-          <Tabs
-            items={[
-              {
-                icon: <Icon icon={Ban} size={16} />,
-                key: 'disabled',
-                label: t('settingAppearance.animationMode.disabled'),
-              },
-              {
-                icon: <Icon icon={Gauge} size={16} />,
-                key: 'agile',
-                label: t('settingAppearance.animationMode.agile'),
-              },
-              {
-                icon: <Icon icon={Waves} size={16} />,
-                key: 'elegant',
-                label: t('settingAppearance.animationMode.elegant'),
-              },
-            ]}
-          />
-        ),
-        desc: t('settingAppearance.animationMode.desc'),
-        label: (
-          <SettingsSearchAnchor id={'appearance-animation'}>
-            {t('settingAppearance.animationMode.title')}
-          </SettingsSearchAnchor>
-        ),
-        minWidth: undefined,
-        name: 'animationMode',
-        valueProp: 'activeKey',
-      },
-      {
-        children: (
-          <Tabs
-            items={[
-              {
-                icon: <Icon icon={Rows4} size={16} />,
-                key: 'compact',
-                label: t('settingAppearance.density.compact'),
-              },
-              {
-                icon: <Icon icon={Rows3} size={16} />,
-                key: 'loose',
-                label: t('settingAppearance.density.loose'),
-              },
-            ]}
-          />
-        ),
-        desc: t('settingAppearance.density.desc'),
-        label: (
-          <SettingsSearchAnchor id={'appearance-density'}>
-            {t('settingAppearance.density.title')}
-          </SettingsSearchAnchor>
-        ),
-        minWidth: undefined,
-        name: 'interfaceDensity',
-        valueProp: 'activeKey',
-      },
-    ],
+    children: mobile ? fields.filter((field) => field.name !== 'interfaceDensity') : fields,
     extra: <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />,
     title: t('settingCommon.title'),
   };

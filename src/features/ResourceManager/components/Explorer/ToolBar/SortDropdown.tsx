@@ -4,26 +4,33 @@ import { memo } from 'react';
 
 import { useSortDropdown } from './useSortDropdown';
 
-const SortDropdown = memo(() => {
-  const { currentSortLabel, menuItems } = useSortDropdown();
-  const items = menuItems.map<DropdownItem>((item) => {
-    if (item.type === 'divider') return item;
+const SortDropdown = memo(
+  ({ extraItems, label }: { extraItems?: DropdownItem[]; label?: string }) => {
+    const { currentSortLabel, menuItems } = useSortDropdown();
+    const items = menuItems.map<DropdownItem>((item) => {
+      if (item.type === 'divider') return item;
 
-    return {
-      ...item,
-      children: item.children.map(({ checked, ...props }) => ({
-        ...props,
-        icon: checked ? <Icon icon={Check} /> : <div />,
-      })),
-    };
-  });
+      return {
+        ...item,
+        children: item.children.map(({ checked, ...props }) => ({
+          ...props,
+          icon: checked ? <Icon icon={Check} /> : <div />,
+        })),
+      };
+    });
 
-  return (
-    <DropdownMenu items={items}>
-      <ActionIcon icon={ListFilter} size={'small'} title={currentSortLabel} />
-    </DropdownMenu>
-  );
-});
+    return (
+      <DropdownMenu items={extraItems ? [...items, ...extraItems] : items}>
+        <ActionIcon
+          aria-label={label ?? currentSortLabel}
+          icon={ListFilter}
+          size={label ? { blockSize: 44, size: 20 } : 'small'}
+          title={label ?? currentSortLabel}
+        />
+      </DropdownMenu>
+    );
+  },
+);
 
 SortDropdown.displayName = 'SortDropdown';
 

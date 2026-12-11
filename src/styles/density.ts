@@ -1,6 +1,7 @@
 import { type InterfaceDensity } from '@lobechat/types';
 import { createContext, useContext } from 'react';
 
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 import { isMobileSurface } from '@/utils/mobileSurface';
@@ -73,12 +74,15 @@ export const DENSITY_TOKENS: Record<InterfaceDensity, DensityTokens> = {
  * Mobile surfaces always render loose, whatever the stored preference says. Both the
  * stylesheet attribute and the hooks resolve density through here so they cannot drift.
  */
-export const resolveEffectiveDensity = (density: InterfaceDensity): InterfaceDensity =>
-  isMobileSurface() ? 'loose' : density;
+export const resolveEffectiveDensity = (
+  density: InterfaceDensity,
+  mobileWeb = false,
+): InterfaceDensity => (mobileWeb || isMobileSurface() ? 'loose' : density);
 
 export const useInterfaceDensity = (): InterfaceDensity => {
   const density = useUserStore(userGeneralSettingsSelectors.interfaceDensity);
-  return resolveEffectiveDensity(density);
+  const mobileWeb = useIsMobileWeb();
+  return resolveEffectiveDensity(density, mobileWeb);
 };
 
 export const useDensityTokens = () => DENSITY_TOKENS[useInterfaceDensity()];

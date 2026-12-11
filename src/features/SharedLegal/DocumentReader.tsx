@@ -1,8 +1,15 @@
+import { Button, Drawer, Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
+import { ArrowLeftIcon, ListTreeIcon } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 
+import { NavHeader } from '@/features/NavHeader';
+import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { densityTokens } from '@/styles/density.stylex';
 import type { SharedLegalDocument } from '@/types/legalDocument';
 
@@ -13,6 +20,15 @@ import { legalToc } from './toc';
 export const LEGAL_SCROLL_ID = 'shared-legal-scroll';
 
 const styles = stylex.create({
+  back: {
+    alignItems: 'center',
+    borderRadius: cssVar.borderRadiusSM,
+    color: cssVar.colorTextSecondary,
+    display: 'inline-flex',
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
+  },
   container: { containerType: 'inline-size', height: '100%', minHeight: 0, flex: '1' },
   layout: {
     display: 'grid',
@@ -37,7 +53,7 @@ const styles = stylex.create({
     maxWidth: 960,
     width: '100%',
     marginInline: 'auto',
-    padding: { default: 32, [media.md]: densityTokens['--lobe-density-card-padding'] },
+    padding: { default: 32, [media.md]: 16 },
   },
   article: {
     minWidth: 0,
@@ -45,7 +61,7 @@ const styles = stylex.create({
     backgroundColor: cssVar.colorBgContainer,
   },
   title: {
-    fontSize: 24,
+    fontSize: { default: 24, [media.md]: 20 },
     fontWeight: 600,
     lineHeight: 1.5,
     marginBlockStart: 0,
@@ -116,76 +132,125 @@ const styles = stylex.create({
 
 export const DocumentReader = ({ document }: { document: SharedLegalDocument }) => {
   const { t } = useTranslation('file');
+  const mobile = useIsMobileWeb();
+  const [tocOpen, setTocOpen] = useState(false);
   const items = legalToc(document.body.sections);
+  const hasToc = items.length > 0;
+  const tocTitle = t('sharedLegal.toc');
   return (
-    <div {...stylex.props(styles.container)}>
-      <div {...stylex.props(styles.layout, items.length > 0 && styles.withToc)}>
-        {items.length > 0 && (
-          <aside {...stylex.props(styles.toc)}>
-            <DocumentToc items={items} scrollId={LEGAL_SCROLL_ID} />
-          </aside>
-        )}
-        <div {...stylex.props(styles.scroll)} id={LEGAL_SCROLL_ID}>
-          <div {...stylex.props(styles.content)}>
-            <article {...stylex.props(styles.article)}>
-              <h1 {...stylex.props(styles.title)}>{document.title}</h1>
-              <dl {...stylex.props(styles.metadata)}>
-                {[
-                  {
-                    key: 'identity',
-                    label: t('sharedLegal.identity'),
-                    children: document.identity,
-                  },
-                  {
-                    key: 'issueDate',
-                    label: t('sharedLegal.issueDate'),
-                    children: document.issueDate ?? '—',
-                  },
-                  {
-                    key: 'effectDate',
-                    label: t('sharedLegal.effectDate'),
-                    children: document.effectDate ?? '—',
-                  },
-                  {
-                    key: 'status',
-                    label: t('sharedLegal.status'),
-                    children: document.effectStatus ?? '—',
-                  },
-                  {
-                    key: 'source',
-                    label: t('sharedLegal.sourceLabel'),
-                    children: (
-                      <a href={document.sourceUrl} rel={'noreferrer'} target={'_blank'}>
-                        {t('sharedLegal.source')}
-                      </a>
-                    ),
-                  },
-                ].map(({ key, label, children }) => (
-                  <div
-                    key={key}
-                    {...stylex.props(
-                      styles.metadataItem,
-                      key === 'identity' && styles.metadataIdentity,
-                      key === 'status' && styles.metadataStatus,
-                    )}
-                  >
-                    <dt {...stylex.props(styles.metadataLabel)}>{label}</dt>
-                    <dd
+    <Flexbox flex={1} style={{ minHeight: 0 }}>
+      {mobile && (
+        <NavHeader
+          left={<BackToCatalogue label={t('sharedLegal.back')} />}
+          style={{ borderBlockEnd: `1px solid ${cssVar.colorBorderSecondary}` }}
+          right={
+            hasToc && (
+              <Button
+                aria-expanded={tocOpen}
+                aria-haspopup="dialog"
+                icon={ListTreeIcon}
+                type="text"
+                onClick={() => setTocOpen(true)}
+              >
+                {tocTitle}
+              </Button>
+            )
+          }
+        />
+      )}
+      {mobile && hasToc && (
+        <Drawer
+          open={tocOpen}
+          styles={{ bodyContent: { height: '100%', padding: 0 } }}
+          title={tocTitle}
+          width={'100%'}
+          onClose={() => setTocOpen(false)}
+        >
+          <DocumentToc
+            items={items}
+            scrollId={LEGAL_SCROLL_ID}
+            onSelect={() => setTocOpen(false)}
+          />
+        </Drawer>
+      )}
+      <div {...stylex.props(styles.container)}>
+        <div {...stylex.props(styles.layout, !mobile && hasToc && styles.withToc)}>
+          {!mobile && hasToc && (
+            <aside {...stylex.props(styles.toc)}>
+              <DocumentToc items={items} scrollId={LEGAL_SCROLL_ID} />
+            </aside>
+          )}
+          <div {...stylex.props(styles.scroll)} id={LEGAL_SCROLL_ID}>
+            <div {...stylex.props(styles.content)}>
+              <article {...stylex.props(styles.article)}>
+                <h1 {...stylex.props(styles.title)}>{document.title}</h1>
+                <dl {...stylex.props(styles.metadata)}>
+                  {[
+                    {
+                      key: 'identity',
+                      label: t('sharedLegal.identity'),
+                      children: document.identity,
+                    },
+                    {
+                      key: 'issueDate',
+                      label: t('sharedLegal.issueDate'),
+                      children: document.issueDate ?? '—',
+                    },
+                    {
+                      key: 'effectDate',
+                      label: t('sharedLegal.effectDate'),
+                      children: document.effectDate ?? '—',
+                    },
+                    {
+                      key: 'status',
+                      label: t('sharedLegal.status'),
+                      children: document.effectStatus ?? '—',
+                    },
+                    {
+                      key: 'source',
+                      label: t('sharedLegal.sourceLabel'),
+                      children: (
+                        <a href={document.sourceUrl} rel={'noreferrer'} target={'_blank'}>
+                          {t('sharedLegal.source')}
+                        </a>
+                      ),
+                    },
+                  ].map(({ key, label, children }) => (
+                    <div
+                      key={key}
                       {...stylex.props(
-                        styles.metadataValue,
-                        key === 'identity' && styles.metadataNumber,
+                        styles.metadataItem,
+                        key === 'identity' && styles.metadataIdentity,
+                        key === 'status' && styles.metadataStatus,
                       )}
                     >
-                      {children}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <LegalText body={document.body} />
-            </article>
+                      <dt {...stylex.props(styles.metadataLabel)}>{label}</dt>
+                      <dd
+                        {...stylex.props(
+                          styles.metadataValue,
+                          key === 'identity' && styles.metadataNumber,
+                        )}
+                      >
+                        {children}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <LegalText body={document.body} />
+              </article>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </Flexbox>
+  );
+};
+
+const BackToCatalogue = ({ label }: { label: string }) => {
+  const { search } = useLocation();
+  return (
+    <WorkspaceLink aria-label={label} to={`/resource/laws${search}`} {...stylex.props(styles.back)}>
+      <Icon icon={ArrowLeftIcon} size={20} />
+    </WorkspaceLink>
   );
 };

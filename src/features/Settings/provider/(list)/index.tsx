@@ -25,7 +25,11 @@ const Page = (props: { mobile?: boolean }) => {
     return <ProviderDetailPage id={provider} onProviderSelect={setProvider} />;
   }, [provider, setProvider]);
 
-  return <ProviderLayout onProviderSelect={setProvider}>{ProviderListPage}</ProviderLayout>;
+  return (
+    <ProviderLayout mobileList={provider === 'all'} onProviderSelect={setProvider}>
+      {ProviderListPage}
+    </ProviderLayout>
+  );
 };
 
 export { Page };

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SUPPORTED_MESSENGER_PLATFORMS } from '@/features/Messenger/constants';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { SettingsTabs } from '@/store/global/initialState';
 import {
   featureFlagsSelectors,
@@ -147,6 +148,8 @@ export const useSettingsSearch = (
     texts: null,
   });
 
+  const mobile = useIsMobileWeb() || isMobileSurface();
+
   // The translated index only depends on locale / visibility inputs — build it
   // once, not on every keystroke.
   const baseIndex = useMemo(() => {
@@ -160,7 +163,7 @@ export const useSettingsSearch = (
       hideDocs: !!hideDocs,
       isDesktop,
       isLogin: !!isLogin,
-      isMobile: isMobileSurface(),
+      isMobile: mobile,
       isWindows: getPlatform() === 'Windows',
       showAiImage: !!showAiImage,
     };
@@ -313,6 +316,7 @@ export const useSettingsSearch = (
     hasEmail,
     hideDocs,
     isLogin,
+    mobile,
     showAiImage,
   ]);
 

@@ -6,6 +6,7 @@ import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ProviderItemRender } from '@/components/ModelSelect';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import type { AiProviderSourceType } from '@/types/aiProvider';
 
 import { ModelLabel } from './ServiceModelForm/ModelLabel';
@@ -44,6 +45,7 @@ export const RoleModelPicker = ({
   value,
 }: RoleModelPickerProps) => {
   const { t } = useTranslation('setting');
+  const mobile = useIsMobileWeb();
   const id = useId();
   const { groups, parseValue } = useModelOptions(
     role === 'auditor' ? 'vision' : role === 'embedding' || role === 'decision' ? role : 'chat',
@@ -113,7 +115,7 @@ export const RoleModelPicker = ({
       <Select
         disabled={disabled}
         id={`${id}-provider`}
-        style={{ flex: '1 1 150px', minWidth: 0 }}
+        style={{ flex: '1 1 150px', minHeight: mobile ? 44 : undefined, minWidth: 0 }}
         value={provider}
         options={[...providers].map(([value, { logo, name, source }]) => ({
           label: (
@@ -142,7 +144,7 @@ export const RoleModelPicker = ({
         id={`${id}-model`}
         options={options}
         placeholder={t('serviceModel.tierPicker')}
-        style={{ flex: '2 1 210px', minWidth: 0 }}
+        style={{ flex: '2 1 210px', minHeight: mobile ? 48 : undefined, minWidth: 0 }}
         value={selection}
         onChange={(next) => {
           if (typeof next !== 'string') return;

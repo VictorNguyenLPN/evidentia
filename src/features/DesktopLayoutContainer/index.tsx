@@ -3,6 +3,7 @@ import { type FC, type PropsWithChildren } from 'react';
 import { useEffect, useMemo, useRef } from 'react';
 
 import { useIsDark } from '@/hooks/useIsDark';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
@@ -13,6 +14,7 @@ import { styles } from './style';
 const DesktopLayoutContainer: FC<PropsWithChildren> = ({ children }) => {
   const innerContainerRef = useRef<HTMLDivElement>(null);
   const isDarkMode = useIsDark();
+  const mobile = useIsMobileWeb();
   const [expand] = useGlobalStore((s) => [systemStatusSelectors.showLeftPanel(s)]);
 
   const outerCssVariables = useMemo(() => getOuterCssVariables({ expand }), [expand]);
@@ -40,16 +42,25 @@ const DesktopLayoutContainer: FC<PropsWithChildren> = ({ children }) => {
     <Flexbox
       className={styles.outerContainer}
       height={'100%'}
-      padding={8}
-      style={outerCssVariables}
+      padding={mobile ? undefined : 8}
       width={'100%'}
+      style={
+        mobile
+          ? {
+              padding:
+                'env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)',
+            }
+          : outerCssVariables
+      }
     >
       <Flexbox
         className={styles.innerContainer}
         height={'100%'}
         ref={innerContainerRef}
-        style={innerCssVariables}
         width={'100%'}
+        style={
+          mobile ? { ...innerCssVariables, borderRadius: 0, borderWidth: 0 } : innerCssVariables
+        }
       >
         <LayoutContainerContext value={innerContainerRef}>{children}</LayoutContainerContext>
       </Flexbox>

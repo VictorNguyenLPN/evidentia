@@ -33,6 +33,7 @@ import {
 } from '@/features/LobeBench/useLobeBench';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({
@@ -79,6 +80,7 @@ const styles = stylex.create({
  */
 const LobeBenchDashboard = memo(() => {
   const { t } = useTranslation('eval');
+  const mobile = useIsMobileWeb();
   const navigate = useWorkspaceAwareNavigate();
   const importDataset = useImportLobeBenchDataset();
   const { benchmarks: benchmarkList, isLoading: loadingBenchmarks } = useLobeBenchBenchmarks();
@@ -131,11 +133,20 @@ const LobeBenchDashboard = memo(() => {
     });
   };
 
-  const createBenchmark = () =>
-    openCreateBenchmarkModal({
-      datasets: looseDatasetsOf(datasets, benchmarks),
-      onCreated: (id) => navigate(`${LOBE_BENCH_PATH}/benchmarks/${id}`),
-    });
+  const createBenchmark = (
+    <Button
+      icon={Plus}
+      type={'primary'}
+      onClick={() =>
+        openCreateBenchmarkModal({
+          datasets: looseDatasetsOf(datasets, benchmarks),
+          onCreated: (id) => navigate(`${LOBE_BENCH_PATH}/benchmarks/${id}`),
+        })
+      }
+    >
+      {t('lobeBench.overview.createBenchmark')}
+    </Button>
+  );
   const newExperiment = () => navigate(`${LOBE_BENCH_PATH}/experiments/new`);
 
   if (!loadingBenchmarks && isWorkspaceEmpty({ benchmarks, datasets, experiments })) {
@@ -157,17 +168,17 @@ const LobeBenchDashboard = memo(() => {
 
   return (
     <Flexbox className={stylex.props(styles.container).className} flex={1} gap={32}>
-      <Flexbox horizontal align={'center'} gap={16} justify={'space-between'}>
-        <Flexbox gap={4} style={{ minWidth: 0 }}>
-          <Text ellipsis as={'h1'} fontSize={30} style={{ lineHeight: 1.3 }} weight={600}>
-            {t('lobeBench.title')}
-          </Text>
-          <Text type={'secondary'}>{t('lobeBench.subtitle')}</Text>
+      {!mobile && (
+        <Flexbox horizontal align={'center'} gap={16} justify={'space-between'}>
+          <Flexbox gap={4} style={{ minWidth: 0 }}>
+            <Text ellipsis as={'h1'} fontSize={30} style={{ lineHeight: 1.3 }} weight={600}>
+              {t('lobeBench.title')}
+            </Text>
+            <Text type={'secondary'}>{t('lobeBench.subtitle')}</Text>
+          </Flexbox>
+          {createBenchmark}
         </Flexbox>
-        <Button icon={Plus} type={'primary'} onClick={createBenchmark}>
-          {t('lobeBench.overview.createBenchmark')}
-        </Button>
-      </Flexbox>
+      )}
 
       <Flexbox gap={16}>
         <Flexbox horizontal align={'center'} justify={'space-between'}>
@@ -180,9 +191,11 @@ const LobeBenchDashboard = memo(() => {
         </Flexbox>
         {experiments.length === 0 ? (
           <Empty description={t('lobeBench.overview.experiments.empty')} icon={Beaker}>
-            <Button icon={Plus} style={{ marginTop: 16 }} onClick={newExperiment}>
-              {t('lobeBench.overview.newExperiment')}
-            </Button>
+            {!mobile && (
+              <Button icon={Plus} style={{ marginTop: 16 }} onClick={newExperiment}>
+                {t('lobeBench.overview.newExperiment')}
+              </Button>
+            )}
           </Empty>
         ) : (
           <div className={stylex.props(styles.grid).className}>
@@ -200,9 +213,12 @@ const LobeBenchDashboard = memo(() => {
       </Flexbox>
 
       <Flexbox gap={16}>
-        <h2 className={stylex.props(styles.sectionTitle).className}>
-          {t('overview.sections.benchmarks.title')}
-        </h2>
+        <Flexbox horizontal align={'center'} gap={8} justify={'space-between'}>
+          <h2 className={stylex.props(styles.sectionTitle).className}>
+            {t('overview.sections.benchmarks.title')}
+          </h2>
+          {mobile && createBenchmark}
+        </Flexbox>
         {benchmarks.length === 0 && (
           <Text fontSize={12} type={'secondary'}>
             {t('lobeBench.sidebar.benchmarks.empty')}

@@ -10,7 +10,7 @@ import { ProductLogo } from '@/components/Branding';
 import { LangButton } from '@/features/User/UserPanel/LangButton';
 import { ThemeButton } from '@/features/User/UserPanel/ThemeButton';
 import { useIsDark } from '@/hooks/useIsDark';
-import { useIsMobile } from '@/hooks/useIsMobile';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { stashOnboardingCallbackUrl } from '@/utils/onboardingRedirect';
 
 import { styles } from './style';
@@ -19,7 +19,7 @@ const OnBoardingContainer: FC<PropsWithChildren<{ step: number }>> = ({ children
   const { t } = useTranslation('onboarding');
   const scrollRef = useRef<HTMLDivElement>(null);
   const isDarkMode = useIsDark();
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobileWeb();
   const theme = useTheme();
   const { search } = useLocation();
 
@@ -37,8 +37,12 @@ const OnBoardingContainer: FC<PropsWithChildren<{ step: number }>> = ({ children
     <Flexbox
       className={styles.outerContainer}
       height={'100%'}
-      padding={isMobile ? 0 : 8}
       width={'100%'}
+      padding={
+        isMobile
+          ? 'env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'
+          : 8
+      }
     >
       <Flexbox
         height={'100%'}

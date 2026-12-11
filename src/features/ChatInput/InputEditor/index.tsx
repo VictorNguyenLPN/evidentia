@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { usePasteFile, useUploadFiles } from '@/components/DragUploadZone';
 import { useEnterToSend } from '@/hooks/useEnterToSend';
 import { useIMECompositionEvent } from '@/hooks/useIMECompositionEvent';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { usePermission } from '@/hooks/usePermission';
 import { useSingleton } from '@/hooks/useSingleton';
 import { aiChatService } from '@/services/aiChat';
@@ -98,6 +99,7 @@ const InputEditor = memo<{
 }>(({ defaultRows = 2, initialContent = '', placeholder, placeholderVariant }) => {
   const { t } = useTranslation('chat');
   const mobile = useServerConfigStore((s) => s.isMobile);
+  const mobileWeb = useIsMobileWeb();
   const [
     editor,
     slashMenuRef,
@@ -617,8 +619,8 @@ const InputEditor = memo<{
         onSelect={inputHistory.confirm}
       />
       <Editor
-        autoFocus
         pasteAsPlainText
+        autoFocus={!mobileWeb}
         className={className}
         content={initialContent}
         editable={canCreateContent && canUseResource}
@@ -645,7 +647,7 @@ const InputEditor = memo<{
           )
         }
         style={{
-          fontSize: mobile ? 16 : undefined,
+          fontSize: mobile || mobileWeb ? 16 : undefined,
           minHeight: defaultRows > 1 ? defaultRows * 23 : undefined,
         }}
         onCompositionEnd={({ event }) => compositionProps.onCompositionEnd(event)}
@@ -692,7 +694,7 @@ const InputEditor = memo<{
             inputHistory.confirm();
             return true;
           }
-          if (e.shiftKey || isComposingRef.current) return;
+          if (mobileWeb || e.shiftKey || isComposingRef.current) return;
           // In fullscreen mode, Enter inserts newline; only Cmd/Ctrl+Enter sends
           if (expand) {
             if (isCommandPressed(e)) {

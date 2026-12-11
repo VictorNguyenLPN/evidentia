@@ -35,7 +35,7 @@ const Layout = memo(({ children, mobile }: ProviderMenuProps) => {
         width={width}
         style={{
           background: cssVar.colorBgContainer,
-          borderRight: `1px solid ${cssVar.colorBorderSecondary}`,
+          borderInlineEnd: mobile ? undefined : `1px solid ${cssVar.colorBorderSecondary}`,
           minWidth: width,
           overflow: mobile ? undefined : 'scroll',
         }}
@@ -90,10 +90,12 @@ const Layout = memo(({ children, mobile }: ProviderMenuProps) => {
 
 const ProviderMenu = ({
   mobile,
+  showAll = !mobile,
   onProviderSelect = () => {},
 }: {
   mobile?: boolean;
   onProviderSelect?: (providerKey: string) => void;
+  showAll?: boolean;
 }) => {
   const [initAiProviderList, providerSearchKeyword, useFetchAiProviderList] = useAiInfraStore(
     (s) => [s.initAiProviderList, s.providerSearchKeyword, s.useFetchAiProviderList],
@@ -124,7 +126,7 @@ const ProviderMenu = ({
   return (
     <Layout mobile={mobile}>
       <Flexbox gap={4} padding={'0 4px 4px'}>
-        {!mobile && <All onClick={onProviderSelect} />}
+        {showAll && <All onClick={onProviderSelect} />}
         <AddNewProvider />
       </Flexbox>
       {Content}

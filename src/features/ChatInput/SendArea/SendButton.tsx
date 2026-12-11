@@ -12,6 +12,7 @@ import { PendingSendButton, StopButton } from './StateButton';
 
 const SendButton = memo(() => {
   const { t } = useTranslation('setting');
+  const { t: tChat } = useTranslation('chat');
   const shape = useChatInputStore((s) => s.sendButtonProps?.shape);
   const size = useChatInputStore((s) => s.sendButtonProps?.size);
   const {
@@ -46,6 +47,7 @@ const SendButton = memo(() => {
       <PendingSendButton shape={shape} size={size} />
     ) : (
       <Send
+        aria-label={tChat('input.send')}
         disabled={disabled || !canSend}
         shape={shape}
         size={size}

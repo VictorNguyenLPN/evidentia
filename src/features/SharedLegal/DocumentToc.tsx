@@ -26,7 +26,15 @@ const styles = stylex.create({
   empty: { padding: 16 },
 });
 
-export const DocumentToc = ({ items, scrollId }: { items: LegalTocItem[]; scrollId: string }) => {
+export const DocumentToc = ({
+  items,
+  onSelect,
+  scrollId,
+}: {
+  items: LegalTocItem[];
+  onSelect?: () => void;
+  scrollId: string;
+}) => {
   const { t } = useTranslation('file');
   const density = useInterfaceDensity();
   const [search, setSearch] = useState('');
@@ -63,6 +71,7 @@ export const DocumentToc = ({ items, scrollId }: { items: LegalTocItem[]; scroll
             items={rows(filtered)}
             offset={24}
             onChange={setActiveKey}
+            onClick={onSelect}
           />
           {filtered.length === 0 && (
             <div {...stylex.props(styles.empty)} role="status">

@@ -4,6 +4,7 @@ import { type CSSProperties, type ReactNode } from 'react';
 import { memo } from 'react';
 
 import { isMacDesktop, ToggleLeftPanelButton } from '@/features/NavPanel/ToggleLeftPanelButton';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { DENSITY_TOKENS, useDensityTokens } from '@/styles/density';
@@ -43,7 +44,8 @@ const NavHeader = memo<NavHeaderProps>(
   }) => {
     const expand = useGlobalStore(systemStatusSelectors.showLeftPanel);
     const density = useDensityTokens();
-    const mobile = isMobileSurface();
+    const mobileWeb = useIsMobileWeb();
+    const mobile = mobileWeb || isMobileSurface();
     const headerHeight = mobile ? DENSITY_TOKENS.loose.headerHeight : density.headerHeight;
 
     const leading = getNavHeaderLeading({
@@ -80,7 +82,7 @@ const NavHeader = memo<NavHeaderProps>(
             justify={'flex-start'}
             style={styles?.left}
           >
-            {leading === 'mobile' && <MobileHeaderNav />}
+            {leading === 'mobile' && <MobileHeaderNav showBack={!mobileWeb || isMobileSurface()} />}
             {leading === 'toggle' && <ToggleLeftPanelButton />}
             {/* `left={null}` opts a mobile header out of the route-title fallback. */}
             {left === undefined && leading === 'mobile' && !children ? <MobileRouteTitle /> : left}

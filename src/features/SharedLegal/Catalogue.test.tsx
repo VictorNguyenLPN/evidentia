@@ -20,6 +20,7 @@ const mocks = vi.hoisted(() => ({
   error: undefined as unknown,
   embeddingSummary: undefined as SharedLegalEmbeddingSummary | undefined,
   validating: false,
+  mobile: false,
   retry: vi.fn(),
   userId: 'reader-a',
 }));
@@ -35,6 +36,7 @@ vi.mock('@/store/user/slices/auth/selectors', async (importOriginal) => {
 vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
   useActiveWorkspaceSlug: () => undefined,
 }));
+vi.mock('@/hooks/useIsMobileWeb', () => ({ useIsMobileWeb: () => mocks.mobile }));
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', async () => ({
   useWorkspaceAwareNavigate: (await import('react-router')).useNavigate,
 }));
@@ -122,6 +124,7 @@ const open = (search = '') =>
 
 beforeEach(() => {
   localStorage.clear();
+  mocks.mobile = false;
   mocks.userId = 'reader-a';
   mocks.documents = docs;
   mocks.embeddingSummary = {
@@ -199,6 +202,23 @@ describe('legal catalogue controls', () => {
     expect(summary).toHaveTextContent('Còn hiệu lực3 · 75%');
     expect(summary).toHaveTextContent('Not specified1 · 25%');
     expect(screen.getByText('No documents match these filters.')).toBeTruthy();
+  });
+
+  it('keeps mobile search and results visible while filters are collapsed', async () => {
+    mocks.mobile = true;
+    open('?view=grid');
+    const filters = screen.getByRole('button', { name: 'Filters' });
+    const list = screen.getByRole('list', { name: 'Shared legal library' });
+    const firstResult = within(list).getAllByRole('listitem')[0];
+    expect(within(firstResult).getByRole('link', { name: 'Law 01' })).toBeVisible();
+    expect(firstResult).toHaveTextContent('2025-01-01 · Còn hiệu lực');
+    expect(screen.queryByRole('region', { name: 'Document status' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Grid' })).toBeNull();
+    expect(screen.queryByRole('combobox', { name: 'Status' })).toBeNull();
+    await userEvent.click(filters);
+    expect(screen.getByRole('combobox', { name: 'Status' })).toBeVisible();
+    await userEvent.click(filters);
+    expect(screen.queryByRole('combobox', { name: 'Status' })).toBeNull();
   });
 
   it('opens the column menu with the keyboard, marks the selection and hides it in List', async () => {

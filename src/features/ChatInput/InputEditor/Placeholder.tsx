@@ -4,6 +4,7 @@ import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { useAgentId } from '@/features/ChatInput/hooks/useAgentId';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useUserStore } from '@/store/user';
 import { preferenceSelectors } from '@/store/user/selectors';
 
@@ -24,6 +25,7 @@ const Placeholder = memo<PlaceholderProps>(
       ? KeyEnum.Enter
       : combineKeys([KeyEnum.Mod, KeyEnum.Enter]);
     const { t } = useTranslation('chat');
+    const mobile = useIsMobileWeb();
 
     const agentId = useAgentId();
     const { isAgentRuntimeMode } = useEffectiveAgentMode(agentId);
@@ -37,6 +39,8 @@ const Placeholder = memo<PlaceholderProps>(
         </span>
       );
     }
+    if (mobile && !showAgentAssignmentHint && !isHeterogeneous)
+      return <span>{t('sendPlaceholderMobile')}</span>;
 
     const i18nKey = isHeterogeneous
       ? 'sendPlaceholderHeterogeneous'

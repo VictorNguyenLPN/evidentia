@@ -526,6 +526,7 @@
   "sharedLegal.embeddingTitle": "Dense embedding",
   "sharedLegal.embeddingVectors": "Vectors stored",
   "sharedLegal.empty": "No shared legal documents yet.",
+  "sharedLegal.filters": "Filters",
   "sharedLegal.identity": "Document number",
   "sharedLegal.issueDate": "Issued on",
   "sharedLegal.noMatches": "No documents match these filters.",

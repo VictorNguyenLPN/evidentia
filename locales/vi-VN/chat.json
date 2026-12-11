@@ -2140,6 +2140,7 @@
   "sendPlaceholderChat": "Hỏi, tìm kiếm, hoặc động não, <hotkey><hotkey/>",
   "sendPlaceholderChatWithAgentAssignment": "Hỏi, tìm kiếm, hoặc động não. @ để mời các đại lý khác.",
   "sendPlaceholderHeterogeneous": "Yêu cầu {{name}} thực hiện một nhiệm vụ...",
+  "sendPlaceholderMobile": "Đặt câu hỏi…",
   "sendPlaceholderWithAgentAssignment": "Yêu cầu, tạo hoặc bắt đầu một nhiệm vụ. Dùng @ để giao nhiệm vụ cho tác tử khác.",
   "sender.unknownMember": "Thành viên",
   "sessionGroup.config": "Quản lý nhóm",
