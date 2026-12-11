@@ -113,16 +113,16 @@ export class ProjectRepository {
    * ones; those still titled `General` take the project's name first, so they
    * remain recognizable outside it.
    */
-  async delete(id: string) {
+  async delete(id: string, { trashedOnly = false }: { trashedOnly?: boolean } = {}) {
     return this.db.transaction(async (tx) => {
       const db = tx as LobeChatDatabase;
       const projectModel = this.model(db);
-      const project = await projectModel.findManageableById(id);
+      const project = await projectModel.findManageableById(id, { lock: true, trashedOnly });
       if (!project) return null;
 
       await nameChannelsAfterDeletedProject(db, id, project.name);
       // Also releases the project's environment (see `ProjectModel.delete`).
-      const deleted = await projectModel.delete(id);
+      const deleted = await projectModel.delete(id, { trashedOnly });
       // Asked after the delete, so this project no longer counts as one still using it.
       const agentId = project.coordinatorAgentId;
       if (agentId && (await projectModel.isDedicatedCoordinator(agentId, { db }))) {

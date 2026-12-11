@@ -2962,6 +2962,7 @@
   "trash.type.file": "File",
   "trash.type.knowledgeBase": "Knowledge base",
   "trash.type.message": "Message",
+  "trash.type.project": "Project",
   "trash.type.task": "Task",
   "trash.type.topic": "Topic",
   "trash.type.widget": "Widget",

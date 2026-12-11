@@ -241,6 +241,11 @@ export class TrashActionImpl {
           : undefined,
       ]);
     }
+    if (kinds.has('project')) {
+      const { useProjectStore } = await import('@/store/project');
+      if (cacheScope.get() !== scope) return outcome;
+      await Promise.allSettled([useProjectStore.getState().refreshProjectList()]);
+    }
     if (outcome.restored.length > 0) void this.revalidateRestoredScopes();
     return outcome;
   };

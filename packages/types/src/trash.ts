@@ -20,6 +20,7 @@ export const TRASH_RESOURCE_TYPES = [
   'file',
   'document',
   'knowledgeBase',
+  'project',
 ] as const;
 export type TrashResourceType = (typeof TRASH_RESOURCE_TYPES)[number];
 

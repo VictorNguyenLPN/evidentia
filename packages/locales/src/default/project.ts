@@ -241,10 +241,10 @@ export default {
   'delete.confirm.removed.bindings':
     'Links to agents, groups and knowledge bases (your agents and knowledge bases are kept)',
   'delete.confirm.removed.settings': 'Project settings, members, device folders and environment',
-  'delete.confirm.removedLead': 'Deleting “{{name}}” cannot be undone. It permanently removes:',
+  'delete.confirm.removedLead':
+    '“{{name}}” moves to Trash for 30 days. Permanent deletion removes the following.',
   'delete.confirm.title': 'Delete project',
-  'delete.description':
-    'Permanently delete this project and its settings. Tasks, goals and topics are kept but no longer belong to a project.',
+  'delete.description': 'Move this project to Trash so it can be restored for 30 days.',
   'goals.create': 'Create goal',
   'goals.description': 'Define the outcomes this project is pursuing and track them to acceptance.',
   'goals.emptyDescription': 'Create the first measurable outcome for this project.',

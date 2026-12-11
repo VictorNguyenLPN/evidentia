@@ -9,6 +9,7 @@ import type {
 } from '@lobechat/types';
 import debug from 'debug';
 
+import { ProjectModel } from '@/database/models/project';
 import { TopicModel } from '@/database/models/topic';
 import { TrashModel } from '@/database/models/trash';
 import type { TrashItemRow } from '@/database/schemas';
@@ -212,6 +213,26 @@ export class TrashService {
   trashKnowledgeBases = async (ids: string[], options?: TrashOptions) => {
     const stamp = this.stampOptions(options);
     return this.commit((ctx) => softDeleteKnowledgeBases(ctx, ids, stamp), stamp.deletedAt);
+  };
+
+  trashProject = async (id: string) => {
+    const { deletedAt } = this.stampOptions();
+    const result: { project?: NonNullable<Awaited<ReturnType<ProjectModel['softDelete']>>> } = {};
+    await this.commit(async ({ db, userId, workspaceId }) => {
+      const project = await new ProjectModel(db, userId, workspaceId).softDelete(id, deletedAt);
+      if (!project) return null;
+      result.project = project;
+      return {
+        children: [],
+        root: {
+          projectId: null,
+          resourceId: project.id,
+          resourceType: 'project',
+          title: project.name,
+        },
+      };
+    }, deletedAt);
+    return result.project ?? null;
   };
 
   trashTopics = async (ids: string[], options?: TrashOptions & { removeFiles?: boolean }) => {

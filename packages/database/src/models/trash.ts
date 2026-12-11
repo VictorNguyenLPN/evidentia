@@ -89,6 +89,7 @@ const ROOT_TABLES: Record<TrashResourceType, { id: any; isDeleted: any; table: a
     table: knowledgeBases,
   },
   message: { id: messages.id, isDeleted: messages.isDeleted, table: messages },
+  project: { id: projects.id, isDeleted: projects.isDeleted, table: projects },
   task: { id: tasks.id, isDeleted: tasks.isDeleted, table: tasks },
   topic: { id: topics.id, isDeleted: topics.isDeleted, table: topics },
   widget: { id: widgets.id, isDeleted: widgets.isDeleted, table: widgets },
@@ -143,6 +144,7 @@ const livePrivateWhere = (): SQL =>
     privateProject(trashItems.projectId),
     and(eq(trashItems.resourceType, 'agent'), privateAgent(trashItems.resourceId)),
     and(eq(trashItems.resourceType, 'topic'), privateTopic(trashItems.resourceId)),
+    and(eq(trashItems.resourceType, 'project'), privateProject(trashItems.resourceId)),
     and(eq(trashItems.resourceType, 'channel'), privateChannel(trashItems.resourceId)),
     and(
       eq(trashItems.resourceType, 'document'),

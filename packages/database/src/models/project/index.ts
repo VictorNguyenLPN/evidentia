@@ -20,6 +20,7 @@ import { topics } from '../../schemas/topic';
 import { works } from '../../schemas/work';
 import type { LobeChatDatabase } from '../../types';
 import { isUserKnowledgeBase } from '../../utils/knowledgeBaseType';
+import { isTrashed, restoreStamp, trashStamp } from '../../utils/softDelete';
 import { topicRunStartedAtColumn } from '../../utils/topicRunStartedAt';
 import { notChannelTopic } from '../../utils/topicVisibility';
 import {
@@ -150,6 +151,34 @@ export class ProjectModel {
     return this.readable();
   }
 
+  private trashed() {
+    return and(
+      buildWorkspaceWhere(
+        { includeTrashed: true, userId: this.userId, workspaceId: this.workspaceId },
+        projects,
+      ),
+      isTrashed(projects.isDeleted),
+    );
+  }
+
+  async softDelete(id: string, deletedAt: Date) {
+    const [project] = await this.db
+      .update(projects)
+      .set(trashStamp(deletedAt))
+      .where(and(eq(projects.id, id), this.manageable()))
+      .returning();
+    return project ?? null;
+  }
+
+  async restore(id: string) {
+    const [project] = await this.db
+      .update(projects)
+      .set(restoreStamp())
+      .where(and(eq(projects.id, id), this.trashed()))
+      .returning({ id: projects.id });
+    return project;
+  }
+
   /** Visibility decides who sees the project at all, so only its creator may change it. */
   private ownedByCaller() {
     return and(this.readable(), eq(projects.userId, this.userId));
@@ -249,11 +278,12 @@ export class ProjectModel {
    * Deletes the project row only. `ProjectRepository.delete` also retires a
    * coordinator provisioned for it, which belongs to another aggregate.
    */
-  async delete(id: string) {
+  async delete(id: string, { trashedOnly = false }: { trashedOnly?: boolean } = {}) {
+    const scope = trashedOnly ? this.trashed() : this.manageable();
     const [manageable] = await this.db
       .select({ id: projects.id })
       .from(projects)
-      .where(and(eq(projects.id, id), this.manageable()));
+      .where(and(eq(projects.id, id), scope));
     if (!manageable) return null;
 
     // `environments.project_id` is `restrict`: the project's environment is
@@ -263,7 +293,7 @@ export class ProjectModel {
     await releaseProjectEnvironment(this.db, id);
     const [deleted] = await this.db
       .delete(projects)
-      .where(and(eq(projects.id, id), this.manageable()))
+      .where(and(eq(projects.id, id), scope))
       .returning();
     return deleted ?? null;
   }
@@ -954,11 +984,14 @@ export class ProjectModel {
     return project ?? null;
   }
 
-  async findManageableById(id: string, { lock = false }: { lock?: boolean } = {}) {
+  async findManageableById(
+    id: string,
+    { lock = false, trashedOnly = false }: { lock?: boolean; trashedOnly?: boolean } = {},
+  ) {
     const query = this.db
       .select()
       .from(projects)
-      .where(and(eq(projects.id, id), this.manageable()))
+      .where(and(eq(projects.id, id), trashedOnly ? this.trashed() : this.manageable()))
       .limit(1);
     const [project] = lock ? await query.for('update') : await query;
     return project ?? null;

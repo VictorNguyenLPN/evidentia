@@ -6,6 +6,7 @@ import { channelThreadHandler } from './channelThread';
 import { dashboardHandler } from './dashboard';
 import { documentHandler, fileHandler, knowledgeBaseHandler } from './libraryItems';
 import { messageHandler } from './message';
+import { projectHandler } from './project';
 import { taskHandler } from './task';
 import { topicHandler } from './topic';
 import type { TrashHandler } from './types';
@@ -28,6 +29,7 @@ export const TRASH_HANDLERS: Partial<Record<TrashResourceType, TrashHandler>> = 
   document: documentHandler,
   file: fileHandler,
   knowledgeBase: knowledgeBaseHandler,
+  project: projectHandler,
   task: taskHandler,
   topic: topicHandler,
   widget: widgetHandler,

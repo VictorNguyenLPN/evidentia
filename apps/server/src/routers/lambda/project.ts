@@ -20,12 +20,10 @@ import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { AgentService } from '@/server/services/agent';
-import {
-  deleteProjectKeepingChannels,
-  leaveProjectChannels,
-} from '@/server/services/channel/projectMembership';
+import { leaveProjectChannels } from '@/server/services/channel/projectMembership';
 import { GoalService } from '@/server/services/goal';
 import { assertCanPerformResourceAction } from '@/server/services/resourcePermission';
+import { TrashService } from '@/server/services/trash';
 
 import { rethrowDuplicateProjectField } from './_helpers/projectConstraintErrors';
 import { projectModelOptions } from './_helpers/projectRights';
@@ -253,9 +251,11 @@ export const projectRouter = router({
     try {
       return {
         data: requireResult(
-          await deleteProjectKeepingChannels(ctx.serverDB, input.id, () =>
-            ctx.projectRepo.delete(input.id),
-          ),
+          await new TrashService(
+            ctx.serverDB,
+            ctx.userId,
+            ctx.workspaceId ?? undefined,
+          ).trashProject(input.id),
         ),
         message: 'Project deleted',
         success: true,
