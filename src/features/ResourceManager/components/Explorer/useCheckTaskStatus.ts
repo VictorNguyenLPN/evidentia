@@ -10,26 +10,31 @@ type IndexedItem = Pick<ResourceItem, 'chunkingStatus' | 'embeddingStatus' | 'fi
 };
 
 export const useCheckTaskStatus = (data: IndexedItem[] | undefined) => {
-  const processingFileIds =
+  const startingEmbeddingIds = useFileStore((s) => s.creatingEmbeddingTaskIds);
+  const activeFileIds =
     data
       ?.filter(
         (item) =>
           item.sourceType === 'file' &&
-          (item.chunkingStatus === AsyncTaskStatus.Processing ||
+          (startingEmbeddingIds.includes(getChunkTargetId(item)) ||
+            item.chunkingStatus === AsyncTaskStatus.Pending ||
+            item.chunkingStatus === AsyncTaskStatus.Processing ||
+            item.embeddingStatus === AsyncTaskStatus.Pending ||
             item.embeddingStatus === AsyncTaskStatus.Processing),
       )
       .map(getChunkTargetId) ?? [];
-  const processingKey = processingFileIds.join(',');
+  const activeKey = activeFileIds.join(',');
 
   // Poll every 5s to check if chunking/embedding status has changed
   useEffect(() => {
-    if (processingFileIds.length === 0) return;
+    if (activeFileIds.length === 0) return;
+    let current = true;
 
     const interval = setInterval(() => {
       void resourceService
-        .getResourceStatusesByIds(processingFileIds)
+        .getResourceStatusesByIds(activeFileIds)
         .then((items) => {
-          useFileStore.getState().patchLocalResourceStatuses(items);
+          if (current) useFileStore.getState().patchLocalResourceStatuses(items);
         })
         .catch((error) => {
           console.error('Failed to sync knowledge item statuses:', error);
@@ -37,7 +42,8 @@ export const useCheckTaskStatus = (data: IndexedItem[] | undefined) => {
     }, 5000);
 
     return () => {
+      current = false;
       clearInterval(interval);
     };
-  }, [processingKey]);
+  }, [activeKey]);
 };

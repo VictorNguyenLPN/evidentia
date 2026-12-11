@@ -18,6 +18,11 @@ vi.mock('@/database/models/chunk', () => ({ ChunkModel: vi.fn() }));
 vi.mock('@/database/models/embedding', () => ({ EmbeddingModel: vi.fn() }));
 vi.mock('@/database/models/file', () => ({ FileModel: vi.fn() }));
 vi.mock('@/server/services/chunk', () => ({ ChunkService: vi.fn() }));
+vi.mock('@/server/services/chunk/indexingAttempt', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  createIndexingAttempt: (await import('@/server/services/chunk/indexingAttempt.testUtils'))
+    .mockIndexingAttempt,
+}));
 vi.mock('@/server/services/document', () => ({ DocumentService: vi.fn() }));
 vi.mock('@/server/services/file', () => ({ FileService: vi.fn() }));
 vi.mock('@/server/modules/ModelRuntime', () => ({ initModelRuntimeFromDB: vi.fn() }));
@@ -145,6 +150,7 @@ describe('fileRouter.embeddingChunks timeout', () => {
 
 describe('fileRouter.embeddingChunks model', () => {
   const asyncTaskModelMock = { findById: vi.fn(), update: vi.fn() };
+  const getChunksTextByFileId = vi.fn();
   const embeddingModelMock = { bulkCreate: vi.fn() };
 
   beforeEach(() => {
@@ -158,10 +164,9 @@ describe('fileRouter.embeddingChunks model', () => {
       return { findById: vi.fn().mockResolvedValue({ id: 'file-1', name: 'a.md' }) } as any;
     });
     vi.mocked(ChunkModel).mockImplementation(function () {
-      return {
-        getChunksTextByFileId: vi.fn().mockResolvedValue([{ id: 'chunk-1', text: 'hello' }]),
-      } as any;
+      return { getChunksTextByFileId } as any;
     });
+    getChunksTextByFileId.mockResolvedValue([{ id: 'chunk-1', text: 'hello' }]);
     vi.mocked(EmbeddingModel).mockImplementation(function () {
       return embeddingModelMock as any;
     });
@@ -192,6 +197,36 @@ describe('fileRouter.embeddingChunks model', () => {
     );
     expect(embeddingModelMock.bulkCreate).toHaveBeenCalledWith([
       expect.objectContaining({ chunkId: 'chunk-1', model: '["azure","text-embedding-3-large"]' }),
+    ]);
+  });
+
+  it('continues the missing chunks in the original model space', async () => {
+    const fileEmbeddingModel = {
+      key: '["azure","original"]',
+      model: 'original',
+      provider: 'azure',
+    };
+    asyncTaskModelMock.findById.mockResolvedValue({
+      id: 'task-1',
+      metadata: { fileEmbeddingModel },
+    });
+    const embeddings = vi.fn().mockResolvedValue([[0.1]]);
+    vi.mocked(initModelRuntimeFromDB).mockResolvedValue({ embeddings } as any);
+    const serverDB = {};
+
+    const caller = fileRouter.createCaller({ serverDB, userId: 'user-1' } as any);
+    await expect(
+      caller.embeddingChunks({ fileId: 'file-1', resume: true, taskId: 'task-1' }),
+    ).resolves.toMatchObject({ success: true });
+
+    expect(resolveFileEmbeddingModel).not.toHaveBeenCalled();
+    expect(getChunksTextByFileId).toHaveBeenCalledWith('file-1', true);
+    expect(embeddings).toHaveBeenCalledWith(
+      expect.objectContaining({ model: 'original' }),
+      expect.anything(),
+    );
+    expect(embeddingModelMock.bulkCreate).toHaveBeenCalledWith([
+      expect.objectContaining({ chunkId: 'chunk-1', model: fileEmbeddingModel.key }),
     ]);
   });
 });

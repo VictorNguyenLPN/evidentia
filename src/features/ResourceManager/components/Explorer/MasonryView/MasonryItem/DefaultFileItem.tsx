@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { FileIcon } from '@/components/FileIcon';
 import { isChunkingSupported } from '@/libs/document-loaders/loaderType';
 import { fileManagerSelectors, useFileStore } from '@/store/file';
-import { type AsyncTaskStatus, type IAsyncTaskError } from '@/types/asyncTask';
+import { type FileParsingTask } from '@/types/asyncTask';
 import { formatSize } from '@/utils/format';
 
 import { ChunksBadge } from '../../ListView/ListItem/ChunkTag';
@@ -42,14 +42,8 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
   `,
 }));
 
-interface DefaultFileItemProps {
-  chunkCount?: number | null;
-  chunkingError?: IAsyncTaskError | null;
-  chunkingStatus?: AsyncTaskStatus | null;
-  embeddingError?: IAsyncTaskError | null;
-  embeddingStatus?: AsyncTaskStatus | null;
+interface DefaultFileItemProps extends FileParsingTask {
   fileType?: string;
-  finishEmbedding?: boolean;
   id: string;
   name: string;
   size: number;

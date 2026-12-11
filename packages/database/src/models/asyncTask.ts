@@ -363,6 +363,7 @@ export class AsyncTaskModel {
               tasks.map((item) => item.id),
             ),
             this.ownership(),
+            inArray(asyncTasks.status, [AsyncTaskStatus.Pending, AsyncTaskStatus.Processing]),
           ),
         );
     }

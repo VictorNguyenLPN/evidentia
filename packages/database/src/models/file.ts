@@ -770,6 +770,20 @@ export class FileModel {
     });
   };
 
+  /** Serialize indexing changes while allowing foreign-key checks against the file. */
+  withIndexingLock = async <T>(
+    id: string,
+    run: (file: FileItem | undefined, tx: Transaction) => Promise<T>,
+  ): Promise<T> =>
+    this.db.transaction(async (tx) => {
+      const [file] = await tx
+        .select()
+        .from(files)
+        .where(and(eq(files.id, id), this.ownership(), notAgentShareFile(files.metadata)))
+        .for('no key update');
+      return run(file, tx);
+    });
+
   /**
    * Whether any of the given topics contains a user-owned file attached to a
    * message. This intentionally checks for attachment presence rather than

@@ -250,6 +250,7 @@
   "libraries.privateEmpty": "No private documents yet.",
   "libraries.publicDescription": "Browse Vietnamese legal documents available to all signed-in users.",
   "libraries.searchPrivate": "Search by document title",
+  "libraries.stopped": "Stopped",
   "libraries.upload": "Upload",
   "library.backToResources": "Back to Library",
   "library.hierarchy.empty.desc": "Add files or create a folder to get started",

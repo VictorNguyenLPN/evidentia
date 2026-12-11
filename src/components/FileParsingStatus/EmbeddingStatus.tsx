@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type FileParsingTask } from '@/types/asyncTask';
-import { AsyncTaskErrorType, AsyncTaskStatus } from '@/types/asyncTask';
+import { AsyncTaskErrorType, AsyncTaskStatus, FILE_INDEXING_STOPPED } from '@/types/asyncTask';
 
 const styles = stylex.create({
   errorReason: {
@@ -21,15 +21,32 @@ const styles = stylex.create({
 
 interface EmbeddingStatusProps extends FileParsingTask {
   className?: string;
+  errorLabel?: string;
   onClick?: (status: AsyncTaskStatus) => void;
   onErrorClick?: (task: 'chunking' | 'embedding') => void;
 }
 
 const EmbeddingStatus = memo<EmbeddingStatusProps>(
-  ({ chunkCount, embeddingStatus, embeddingError, onClick, onErrorClick, className }) => {
-    const { t } = useTranslation(['components', 'common']);
+  ({
+    chunkCount,
+    embeddingStatus,
+    embeddingError,
+    errorLabel,
+    onClick,
+    onErrorClick,
+    className,
+  }) => {
+    const { t } = useTranslation(['components', 'common', 'file']);
 
     switch (embeddingStatus) {
+      case FILE_INDEXING_STOPPED: {
+        return (
+          <Tag className={className} color={'gray'}>
+            {t('libraries.stopped', { ns: 'file' })}
+          </Tag>
+        );
+      }
+
       case AsyncTaskStatus.Processing: {
         return (
           <Flexbox horizontal>
@@ -82,19 +99,18 @@ const EmbeddingStatus = memo<EmbeddingStatusProps>(
             }
           >
             <Tag className={className} color={'error'} variant={'filled'}>
-              {t(
-                isQuotaExceeded
-                  ? 'FileParsingStatus.chunks.embeddingStatus.quotaExceeded'
-                  : 'FileParsingStatus.chunks.embeddingStatus.error',
-              )}{' '}
-              <Icon
-                icon={RotateCwIcon}
-                style={{ cursor: 'pointer' }}
-                title={t('retry', { ns: 'common' })}
-                onClick={() => {
-                  onErrorClick?.('embedding');
-                }}
-              />
+              {errorLabel ??
+                (isQuotaExceeded
+                  ? t('FileParsingStatus.chunks.embeddingStatus.quotaExceeded')
+                  : t('FileParsingStatus.chunks.embeddingStatus.error'))}
+              {onErrorClick && (
+                <Icon
+                  icon={RotateCwIcon}
+                  style={{ cursor: 'pointer' }}
+                  title={t('retry', { ns: 'common' })}
+                  onClick={() => onErrorClick('embedding')}
+                />
+              )}
             </Tag>
           </Tooltip>
         );

@@ -17,12 +17,22 @@ import { fileEnv } from '@/envs/file';
 import { asyncAuthedProcedure, asyncRouter as router } from '@/libs/trpc/async';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { ChunkService } from '@/server/services/chunk';
+import {
+  createIndexingAttempt,
+  FileIndexingStopped,
+} from '@/server/services/chunk/indexingAttempt';
 import { DocumentService } from '@/server/services/document';
 import { FileService } from '@/server/services/file';
 import { isSharedLimitFailure, toAsyncTaskErrorType } from '@/server/services/fileParse/failure';
 import { resolveFileEmbeddingModel } from '@/server/services/knowledgeBase/fileEmbeddingModel';
 import { type IAsyncTaskError } from '@/types/asyncTask';
-import { AsyncTaskError, AsyncTaskErrorType, AsyncTaskStatus } from '@/types/asyncTask';
+import {
+  AsyncTaskError,
+  AsyncTaskErrorType,
+  AsyncTaskStatus,
+  AsyncTaskType,
+  FILE_INDEXING_STOPPED,
+} from '@/types/asyncTask';
 import { safeParseJSON } from '@/utils/safeParseJSON';
 import { sanitizeUTF8 } from '@/utils/sanitizeUTF8';
 
@@ -31,6 +41,10 @@ import { sanitizeUTF8 } from '@/utils/sanitizeUTF8';
  * failed. Keep it below the margin any quota reservation tied to the `processing` state allows.
  */
 const IN_FLIGHT_BATCH_GRACE_MS = 30_000;
+
+const fileEmbeddingMetadata = z.object({
+  fileEmbeddingModel: z.object({ key: z.string(), model: z.string(), provider: z.string() }),
+});
 
 const fileProcedure = asyncAuthedProcedure.use(async (opts) => {
   const { ctx } = opts;
@@ -114,6 +128,7 @@ export const fileRouter = router({
     .input(
       z.object({
         fileId: z.string(),
+        resume: z.boolean().optional(),
         taskId: z.string(),
         workspaceId: z.string().optional(),
       }),
@@ -127,8 +142,15 @@ export const fileRouter = router({
       );
       const asyncTaskModel = new AsyncTaskModel(ctx.serverDB, ctx.userId, workspaceId);
       const chunkModel = new ChunkModel(ctx.serverDB, ctx.userId, workspaceId);
-      const embeddingModel = new EmbeddingModel(ctx.serverDB, ctx.userId, workspaceId);
       const fileModel = new FileModel(ctx.serverDB, ctx.userId, workspaceId);
+      const attempt = createIndexingAttempt({
+        fileId: input.fileId,
+        fileModel,
+        stage: 'embedding',
+        taskId: input.taskId,
+        userId: ctx.userId,
+        workspaceId,
+      });
       const file = await fileModel.findById(input.fileId);
 
       if (!file) {
@@ -137,13 +159,13 @@ export const fileRouter = router({
 
       const asyncTask = await asyncTaskModel.findById(input.taskId);
 
-      const { key, model, provider } = await resolveFileEmbeddingModel(
-        ctx.serverDB,
-        ctx.userId,
-        workspaceId,
-      );
-
       if (!asyncTask) throw new TRPCError({ code: 'BAD_REQUEST', message: 'Async Task not found' });
+      if (asyncTask.status === FILE_INDEXING_STOPPED) return { success: false };
+
+      const savedModel = fileEmbeddingMetadata.safeParse(asyncTask.metadata).data
+        ?.fileEmbeddingModel;
+      const { key, model, provider } =
+        savedModel ?? (await resolveFileEmbeddingModel(ctx.serverDB, ctx.userId, workspaceId));
 
       // `Promise.race` and `pMap` only stop waiting: without these, batches already running
       // keep calling the provider and writing vectors after the task is reported failed, which
@@ -154,9 +176,10 @@ export const fileRouter = router({
         if (stopped) throw new Error('embedding task already stopped');
       };
 
+      let timeoutTimer: NodeJS.Timeout | undefined;
       try {
         const timeoutPromise = new Promise((_, reject) => {
-          setTimeout(() => {
+          timeoutTimer = setTimeout(() => {
             stopped = true;
             reject(
               new AsyncTaskError(
@@ -168,17 +191,20 @@ export const fileRouter = router({
         });
 
         const embeddingPromise = async () => {
-          // update the task status to success
-          await asyncTaskModel.update(input.taskId, {
-            status: AsyncTaskStatus.Processing,
-          });
+          if (
+            !(await attempt.update({
+              metadata: { fileEmbeddingModel: { key, model, provider } },
+              status: AsyncTaskStatus.Processing,
+            }))
+          )
+            throw new FileIndexingStopped();
 
           const startAt = Date.now();
 
           const CHUNK_SIZE = fileEnv.EMBEDDING_BATCH_SIZE;
           const CONCURRENCY = fileEnv.EMBEDDING_CONCURRENCY;
 
-          const chunks = await chunkModel.getChunksTextByFileId(input.fileId);
+          const chunks = await chunkModel.getChunksTextByFileId(input.fileId, input.resume);
           const requestArray = chunk(chunks, CHUNK_SIZE);
           try {
             await pMap(
@@ -186,6 +212,9 @@ export const fileRouter = router({
               async (chunks) => {
                 const batch = (async () => {
                   assertWritable();
+                  const current = await asyncTaskModel.findById(input.taskId);
+                  if (!current || current.status === FILE_INDEXING_STOPPED)
+                    throw new FileIndexingStopped();
                   // Read user's provider config from database
                   const modelRuntime = await initModelRuntimeFromDB(
                     ctx.serverDB,
@@ -212,7 +241,10 @@ export const fileRouter = router({
                     })) || [];
 
                   assertWritable();
-                  await embeddingModel.bulkCreate(items);
+                  if (items.length > 0)
+                    await attempt.commit((tx) =>
+                      new EmbeddingModel(tx, ctx.userId, workspaceId).bulkCreate(items),
+                    );
                 })();
 
                 inFlightBatches.add(batch);
@@ -229,6 +261,7 @@ export const fileRouter = router({
               { concurrency: CONCURRENCY },
             );
           } catch (e: any) {
+            if (e instanceof FileIndexingStopped) throw e;
             throw {
               message: e.errorType ?? e.message ?? JSON.stringify(e),
               name: AsyncTaskErrorType.EmbeddingError,
@@ -237,10 +270,13 @@ export const fileRouter = router({
 
           const duration = Date.now() - startAt;
           // update the task status to success
-          await asyncTaskModel.update(input.taskId, {
-            duration,
-            status: AsyncTaskStatus.Success,
-          });
+          if (
+            !(await attempt.update({
+              duration,
+              status: AsyncTaskStatus.Success,
+            }))
+          )
+            throw new FileIndexingStopped();
 
           return { success: true };
         };
@@ -248,6 +284,7 @@ export const fileRouter = router({
         // Race between the chunking process and the timeout
         return await Promise.race([embeddingPromise(), timeoutPromise]);
       } catch (e) {
+        if (e instanceof FileIndexingStopped) return { success: false };
         console.error('embeddingChunks error', e);
 
         // Keep the task processing, which holds its vector reservation, until the batches
@@ -259,7 +296,7 @@ export const fileRouter = router({
           new Promise((resolve) => setTimeout(resolve, IN_FLIGHT_BATCH_GRACE_MS)),
         ]);
 
-        await asyncTaskModel.update(input.taskId, {
+        await attempt.update({
           error: new AsyncTaskError((e as Error).name, (e as Error).message),
           status: AsyncTaskStatus.Error,
         });
@@ -268,13 +305,17 @@ export const fileRouter = router({
           message: `File ${file.name}(${input.taskId}) failed to embedding: ${(e as Error).message}`,
           success: false,
         };
+      } finally {
+        clearTimeout(timeoutTimer);
       }
     }),
 
   parseFileToChunks: fileProcedure
     .input(
       z.object({
+        embedAfterChunking: z.boolean().optional(),
         fileId: z.string(),
+        skipEmbedding: z.boolean().optional(),
         taskId: z.string(),
         workspaceId: z.string().optional(),
       }),
@@ -287,10 +328,17 @@ export const fileRouter = router({
         input.workspaceId,
       );
       const asyncTaskModel = new AsyncTaskModel(ctx.serverDB, ctx.userId, workspaceId);
-      const chunkModel = new ChunkModel(ctx.serverDB, ctx.userId, workspaceId);
       const chunkService = new ChunkService(ctx.serverDB, ctx.userId, workspaceId);
       const documentService = new DocumentService(ctx.serverDB, ctx.userId, workspaceId);
       const fileModel = new FileModel(ctx.serverDB, ctx.userId, workspaceId);
+      const attempt = createIndexingAttempt({
+        fileId: input.fileId,
+        fileModel,
+        stage: 'chunk',
+        taskId: input.taskId,
+        userId: ctx.userId,
+        workspaceId,
+      });
       const fileService = new FileService(ctx.serverDB, ctx.userId, workspaceId);
       const file = await fileModel.findById(input.fileId);
       if (!file) {
@@ -298,7 +346,7 @@ export const fileRouter = router({
       }
 
       if (file.size > MAX_FILE_PARSE_SIZE) {
-        await asyncTaskModel.update(input.taskId, {
+        await attempt.update({
           error: new AsyncTaskError(
             AsyncTaskErrorType.FileTooLargeToParse,
             FILE_PARSE_SIZE_LIMIT_ERROR_MESSAGE,
@@ -316,7 +364,7 @@ export const fileRouter = router({
       // `internal://document/placeholder` marker. Their content lives on documents.content
       // and is intentionally not chunked — searching is handled by BM25 instead.
       if (file.url.startsWith('internal://')) {
-        await asyncTaskModel.update(input.taskId, {
+        await attempt.update({
           error: new AsyncTaskError(
             AsyncTaskErrorType.TaskTriggerError,
             'Inline documents (custom/document) do not require chunking; content is searched via BM25.',
@@ -330,6 +378,8 @@ export const fileRouter = router({
       }
 
       const parse = async (slot: ParseSlot) => {
+        if ((await asyncTaskModel.findById(input.taskId))?.status === FILE_INDEXING_STOPPED)
+          return { success: false };
         let content: Uint8Array | undefined;
         try {
           content = await fileService.getFileByteArray(file.url);
@@ -341,7 +391,7 @@ export const fileRouter = router({
           // into destroying chunks/embeddings/documents. Mark the task as Error
           // so users see a clear message and can re-upload or retry.
           if (errorCode === 'NoSuchKey') {
-            await asyncTaskModel.update(input.taskId, {
+            await attempt.update({
               error: new AsyncTaskError(
                 AsyncTaskErrorType.TaskTriggerError,
                 'File content unavailable in storage. Verify storage access or re-upload.',
@@ -355,7 +405,7 @@ export const fileRouter = router({
           }
           // Other fetch errors (network, IAM, etc.) — mark the task as Error so
           // the user surface stays consistent, then propagate.
-          await asyncTaskModel.update(input.taskId, {
+          await attempt.update({
             error: new AsyncTaskError(
               AsyncTaskErrorType.TaskTriggerError,
               `Failed to fetch file content: ${(e as Error)?.message ?? errorCode ?? 'unknown error'}`,
@@ -403,11 +453,14 @@ export const fileRouter = router({
             // The task was created before it queued for a slot, and the stale-task watchdog
             // expires tasks by `createdAt`. Restart that clock now that parsing really begins,
             // and clear an expiry the watchdog may have written while the file was waiting.
-            await asyncTaskModel.update(input.taskId, {
-              createdAt: new Date(),
-              error: null,
-              status: AsyncTaskStatus.Processing,
-            });
+            if (
+              !(await attempt.update({
+                createdAt: new Date(),
+                error: null,
+                status: AsyncTaskStatus.Processing,
+              }))
+            )
+              throw new FileIndexingStopped();
 
             // parse file to document record first (for detailed content viewing)
             try {
@@ -424,6 +477,10 @@ export const fileRouter = router({
                 e,
               );
             }
+
+            const current = await asyncTaskModel.findById(input.taskId);
+            if (!current || current.status === FILE_INDEXING_STOPPED)
+              throw new FileIndexingStopped();
 
             // partition file to chunks
             const chunkResult = await chunkService.chunkContent({
@@ -453,34 +510,44 @@ export const fileRouter = router({
               };
             }
 
-            assertNotExpired();
-            await chunkModel.bulkCreate(chunks, input.fileId);
+            let embeddingTaskId: string | undefined;
+            await attempt.commit(async (tx, tasks) => {
+              assertNotExpired();
+              const chunkModel = new ChunkModel(tx, ctx.userId, workspaceId);
+              await chunkModel.bulkCreate(chunks, input.fileId);
 
-            if (chunkResult.unstructuredChunks) {
-              const unstructuredChunks = chunkResult.unstructuredChunks.map(
-                (item): NewChunkItem => ({
-                  ...item,
-                  fileId: input.fileId,
-                  userId: ctx.userId,
-                  workspaceId,
-                }),
-              );
-              await chunkModel.bulkCreateUnstructuredChunks(unstructuredChunks);
-            }
+              if (chunkResult.unstructuredChunks) {
+                const unstructuredChunks = chunkResult.unstructuredChunks.map(
+                  (item): NewChunkItem => ({
+                    ...item,
+                    fileId: input.fileId,
+                    userId: ctx.userId,
+                    workspaceId,
+                  }),
+                );
+                await chunkModel.bulkCreateUnstructuredChunks(unstructuredChunks);
+              }
 
-            // update the task status to success
-            assertNotExpired();
-            await asyncTaskModel.update(input.taskId, {
-              duration,
-              status: AsyncTaskStatus.Success,
+              assertNotExpired();
+              await tasks.update(input.taskId, { duration, status: AsyncTaskStatus.Success });
+              if (input.embedAfterChunking) {
+                embeddingTaskId = await tasks.create({
+                  status: AsyncTaskStatus.Pending,
+                  type: AsyncTaskType.Embedding,
+                });
+                await new FileModel(tx, ctx.userId, workspaceId).update(input.fileId, {
+                  embeddingTaskId,
+                });
+              }
             });
 
-            // if enable auto embedding, trigger the embedding task
-            if (fileEnv.CHUNKS_AUTO_EMBEDDING) {
+            if (embeddingTaskId || (fileEnv.CHUNKS_AUTO_EMBEDDING && !input.skipEmbedding)) {
               // It is network-bound and can run long: free the parse slot first, so it never
               // holds back the files still waiting to be parsed.
               slot.release();
-              await chunkService.asyncEmbeddingFileChunks(input.fileId);
+              if (embeddingTaskId)
+                await chunkService.dispatchEmbeddingTask(input.fileId, embeddingTaskId);
+              else await chunkService.asyncEmbeddingFileChunks(input.fileId);
             }
 
             return { success: true };
@@ -496,6 +563,7 @@ export const fileRouter = router({
             clearTimeout(timeoutTimer);
           }
         } catch (e) {
+          if (e instanceof FileIndexingStopped) return { success: false };
           const error = e as any;
 
           const asyncTaskError = error.body
@@ -506,7 +574,7 @@ export const fileRouter = router({
             : new AsyncTaskError(toAsyncTaskErrorType(e) ?? (error as Error).name, error.message);
 
           console.error('[Chunking Error]', asyncTaskError);
-          await asyncTaskModel.update(input.taskId, {
+          await attempt.update({
             error: asyncTaskError,
             status: AsyncTaskStatus.Error,
           });
@@ -520,9 +588,8 @@ export const fileRouter = router({
 
       // Status polling expires tasks by createdAt, even before they get a parse slot.
       // Keep waiting tasks fresh so the UI never sees a transient timeout and stops polling.
-      const refreshWaitingTask = () =>
-        asyncTaskModel.update(input.taskId, { createdAt: new Date() });
-      await refreshWaitingTask();
+      const refreshWaitingTask = () => attempt.update({ createdAt: new Date() });
+      if (!(await refreshWaitingTask())) return { success: false };
       let refreshing: Promise<unknown> = Promise.resolve();
       const heartbeat = setInterval(() => {
         refreshing = refreshing.then(refreshWaitingTask).catch((error) => {

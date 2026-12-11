@@ -355,6 +355,7 @@ export class FileManageActionImpl {
         abortController,
         file: item.file,
         knowledgeBaseId: item.knowledgeBaseId,
+        ...(item.libraryUploadId && { libraryUploadId: item.libraryUploadId }),
         onStatusUpdate: dispatchDockFileList,
         parentId: item.parentId,
         uploadId: id,
@@ -401,9 +402,12 @@ export class FileManageActionImpl {
       }
     });
 
-    await Promise.all(pools);
-    await this.#get().refreshFileList();
-    this.#get().toggleEmbeddingIds(chunkTargetIds, false);
+    try {
+      await Promise.all(pools);
+      await this.#get().refreshFileList();
+    } finally {
+      this.#get().toggleEmbeddingIds(chunkTargetIds, false);
+    }
   };
 
   /**
@@ -425,7 +429,10 @@ export class FileManageActionImpl {
     await this.#get().refreshFileList();
   };
 
-  parseFilesToChunks = async (ids: string[], params?: { skipExist?: boolean }): Promise<void> => {
+  parseFilesToChunks = async (
+    ids: string[],
+    options?: { skipEmbedding?: boolean; skipExist?: boolean },
+  ): Promise<void> => {
     const chunkTargetIds = await this.#resolveChunkTargetIds(ids);
     // toggle file ids
     this.#get().toggleParsingIds(chunkTargetIds);
@@ -433,7 +440,7 @@ export class FileManageActionImpl {
     // parse files
     const pools = chunkTargetIds.map(async (id) => {
       try {
-        await ragService.createParseFileTask(id, params?.skipExist);
+        await ragService.createParseFileTask(id, options);
       } catch (e) {
         console.error(e);
       }
@@ -588,16 +595,21 @@ export class FileManageActionImpl {
     this.#get().toggleEmbeddingIds([chunkTargetId], false);
   };
 
-  reParseFile = async (id: string): Promise<void> => {
+  reParseFile = async (id: string, options?: { skipEmbedding?: boolean }): Promise<void> => {
     const chunkTargetId = await this.#resolveChunkTargetId(id);
-    // toggle file ids
+    if (fileManagerSelectors.isCreatingFileParseTask(chunkTargetId)(this.#get())) return;
     this.#get().toggleParsingIds([chunkTargetId]);
 
-    await ragService.retryParseFile(chunkTargetId);
+    try {
+      await ragService.retryParseFile(chunkTargetId, options);
+      await this.#get().refreshFileList();
+    } finally {
+      this.#get().toggleParsingIds([chunkTargetId], false);
+    }
+  };
 
-    await this.#get().refreshFileList();
-
-    this.#get().toggleParsingIds([chunkTargetId], false);
+  controlFileIndexing = async (input: Parameters<typeof ragService.controlFileIndexing>[0]) => {
+    await ragService.controlFileIndexing(input).finally(() => this.#get().refreshFileList());
   };
 
   refreshFileList = async (options?: RefreshFileListOptions): Promise<void> => {

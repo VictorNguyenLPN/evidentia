@@ -352,7 +352,7 @@ describe('FileManagerActions', () => {
       expect(toggleSpy).toHaveBeenCalledWith(['file-1', 'file-2'], false);
     });
 
-    it('should pass skipExist parameter to createParseFileTask', async () => {
+    it('forwards the options for manual chunking to createParseFileTask', async () => {
       const { result } = renderHook(() => useStore());
 
       const createTaskSpy = vi
@@ -361,10 +361,16 @@ describe('FileManagerActions', () => {
       vi.spyOn(result.current, 'refreshFileList').mockResolvedValue();
 
       await act(async () => {
-        await result.current.parseFilesToChunks(['file-1'], { skipExist: true });
+        await result.current.parseFilesToChunks(['file-1'], {
+          skipEmbedding: true,
+          skipExist: true,
+        });
       });
 
-      expect(createTaskSpy).toHaveBeenCalledWith('file-1', true);
+      expect(createTaskSpy).toHaveBeenCalledWith('file-1', {
+        skipEmbedding: true,
+        skipExist: true,
+      });
     });
 
     it('should use linked file id when parsing a file-backed document resource', async () => {
@@ -385,7 +391,7 @@ describe('FileManagerActions', () => {
       });
 
       expect(toggleSpy).toHaveBeenCalledWith(['file_1']);
-      expect(createTaskSpy).toHaveBeenCalledWith('file_1', true);
+      expect(createTaskSpy).toHaveBeenCalledWith('file_1', { skipExist: true });
       expect(refreshSpy).toHaveBeenCalled();
       expect(toggleSpy).toHaveBeenCalledWith(['file_1'], false);
     });
@@ -407,7 +413,7 @@ describe('FileManagerActions', () => {
       });
 
       expect(fileService.getKnowledgeItem).toHaveBeenCalledWith('docs_1');
-      expect(createTaskSpy).toHaveBeenCalledWith('file_1', true);
+      expect(createTaskSpy).toHaveBeenCalledWith('file_1', { skipExist: true });
       expect(refreshSpy).toHaveBeenCalled();
     });
 
@@ -886,7 +892,7 @@ describe('FileManagerActions', () => {
       });
 
       expect(toggleSpy).toHaveBeenCalledWith(['file-1']);
-      expect(retrySpy).toHaveBeenCalledWith('file-1');
+      expect(retrySpy).toHaveBeenCalledWith('file-1', undefined);
       expect(refreshSpy).toHaveBeenCalled();
       expect(toggleSpy).toHaveBeenCalledWith(['file-1'], false);
     });
@@ -903,11 +909,11 @@ describe('FileManagerActions', () => {
       vi.spyOn(result.current, 'refreshFileList').mockResolvedValue();
 
       await act(async () => {
-        await result.current.reParseFile('docs_1');
+        await result.current.reParseFile('docs_1', { skipEmbedding: true });
       });
 
       expect(toggleSpy).toHaveBeenCalledWith(['file_1']);
-      expect(retrySpy).toHaveBeenCalledWith('file_1');
+      expect(retrySpy).toHaveBeenCalledWith('file_1', { skipEmbedding: true });
       expect(toggleSpy).toHaveBeenCalledWith(['file_1'], false);
     });
   });

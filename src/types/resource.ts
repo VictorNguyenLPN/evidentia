@@ -31,6 +31,7 @@ export interface ResourceItem {
   createdAt: Date;
 
   editorData?: Record<string, any> | null;
+  embeddedChunkCount?: number;
   embeddingError?: any | null;
 
   embeddingStatus?: string | null;

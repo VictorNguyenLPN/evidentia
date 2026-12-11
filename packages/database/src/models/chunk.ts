@@ -1,5 +1,17 @@
 import type { ChunkMetadata, FileChunk } from '@lobechat/types';
-import { and, asc, cosineDistance, count, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  cosineDistance,
+  count,
+  desc,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+  notExists,
+  sql,
+} from 'drizzle-orm';
 import { chunk } from 'es-toolkit/compat';
 
 import type { NewChunkItem, NewUnstructuredChunkItem } from '../schemas';
@@ -25,6 +37,9 @@ export class ChunkModel {
 
   private fileChunksOwnership = () =>
     buildWorkspaceWhere({ userId: this.userId, workspaceId: this.workspaceId }, fileChunks);
+
+  private embeddingsOwnership = () =>
+    buildWorkspaceWhere({ userId: this.userId, workspaceId: this.workspaceId }, embeddings);
 
   bulkCreate = async (params: NewChunkItem[], fileId: string) => {
     return this.db.transaction(async (trx) => {
@@ -124,17 +139,67 @@ export class ChunkModel {
     });
   };
 
-  getChunksTextByFileId = async (id: string): Promise<{ id: string; text: string }[]> => {
+  getChunksTextByFileId = async (
+    id: string,
+    onlyUnembedded = false,
+  ): Promise<{ id: string; text: string }[]> => {
     const data = await this.db
       .select()
       .from(chunks)
       .innerJoin(fileChunks, eq(chunks.id, fileChunks.chunkId))
-      .where(and(eq(fileChunks.fileId, id), this.ownership(), this.fileChunksOwnership()));
+      .where(
+        and(
+          eq(fileChunks.fileId, id),
+          this.ownership(),
+          this.fileChunksOwnership(),
+          onlyUnembedded
+            ? notExists(
+                this.db
+                  .select({ id: embeddings.id })
+                  .from(embeddings)
+                  .where(
+                    and(
+                      eq(embeddings.chunkId, chunks.id),
+                      this.embeddingsOwnership(),
+                      isNotNull(embeddings.embeddings),
+                    ),
+                  ),
+              )
+            : undefined,
+        ),
+      );
 
     return data
       .map((item) => item.chunks)
       .map((chunk) => ({ id: chunk.id, text: this.mapChunkText(chunk) }))
       .filter((chunk) => chunk.text) as { id: string; text: string }[];
+  };
+
+  clearFileIndex = async (fileId: string, kind: 'chunk' | 'embedding') => {
+    const linkedChunks = this.db
+      .select({ id: fileChunks.chunkId })
+      .from(fileChunks)
+      .where(and(eq(fileChunks.fileId, fileId), this.fileChunksOwnership()));
+
+    if (kind === 'embedding') {
+      await this.db
+        .delete(embeddings)
+        .where(and(inArray(embeddings.chunkId, linkedChunks), this.embeddingsOwnership()));
+      return;
+    }
+
+    await this.db.delete(chunks).where(and(inArray(chunks.id, linkedChunks), this.ownership()));
+    await this.db
+      .delete(unstructuredChunks)
+      .where(
+        and(
+          eq(unstructuredChunks.fileId, fileId),
+          buildWorkspaceWhere(
+            { userId: this.userId, workspaceId: this.workspaceId },
+            unstructuredChunks,
+          ),
+        ),
+      );
   };
 
   countByFileIds = async (ids: string[]) => {
@@ -143,9 +208,18 @@ export class ChunkModel {
     return this.db
       .select({
         count: count(fileChunks.chunkId),
+        embeddedChunkCount: count(embeddings.id),
         id: fileChunks.fileId,
       })
       .from(fileChunks)
+      .leftJoin(
+        embeddings,
+        and(
+          eq(fileChunks.chunkId, embeddings.chunkId),
+          isNotNull(embeddings.embeddings),
+          this.embeddingsOwnership(),
+        ),
+      )
       .where(and(inArray(fileChunks.fileId, ids), this.fileChunksOwnership()))
       .groupBy(fileChunks.fileId);
   };

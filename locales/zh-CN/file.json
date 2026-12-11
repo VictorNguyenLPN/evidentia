@@ -250,6 +250,7 @@
   "libraries.privateEmpty": "暂无私人文档。",
   "libraries.publicDescription": "查阅所有已登录用户均可访问的越南法律文件。",
   "libraries.searchPrivate": "按文档标题搜索",
+  "libraries.stopped": "已停止",
   "libraries.upload": "上传",
   "library.backToResources": "返回资料库",
   "library.hierarchy.empty.desc": "上传文件或新建文件夹开始整理",

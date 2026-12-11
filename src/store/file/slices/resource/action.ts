@@ -1026,10 +1026,13 @@ export class ResourceActionImpl {
         ResourceItem,
         | 'id'
         | 'chunkCount'
+        | 'chunkTaskId'
         | 'chunkingError'
         | 'chunkingStatus'
+        | 'embeddedChunkCount'
         | 'embeddingError'
         | 'embeddingStatus'
+        | 'embeddingTaskId'
         | 'finishEmbedding'
       >
     >,
@@ -1053,16 +1056,23 @@ export class ResourceActionImpl {
           return {
             ...resource,
             chunkCount: status.chunkCount !== undefined ? status.chunkCount : resource.chunkCount,
+            chunkTaskId:
+              status.chunkTaskId !== undefined ? status.chunkTaskId : resource.chunkTaskId,
             chunkingError:
               status.chunkingError !== undefined ? status.chunkingError : resource.chunkingError,
             chunkingStatus:
               status.chunkingStatus !== undefined ? status.chunkingStatus : resource.chunkingStatus,
+            embeddedChunkCount: status.embeddedChunkCount ?? resource.embeddedChunkCount,
             embeddingError:
               status.embeddingError !== undefined ? status.embeddingError : resource.embeddingError,
             embeddingStatus:
               status.embeddingStatus !== undefined
                 ? status.embeddingStatus
                 : resource.embeddingStatus,
+            embeddingTaskId:
+              status.embeddingTaskId !== undefined
+                ? status.embeddingTaskId
+                : resource.embeddingTaskId,
             finishEmbedding:
               status.finishEmbedding !== undefined
                 ? status.finishEmbedding

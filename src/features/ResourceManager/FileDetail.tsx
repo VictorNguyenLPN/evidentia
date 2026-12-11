@@ -6,6 +6,7 @@ import { BoltIcon, DownloadIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { FILE_INDEXING_STOPPED } from '@/types/asyncTask';
 import { type FileListItem } from '@/types/files';
 import { downloadFile } from '@/utils/client/downloadFile';
 import { formatSize } from '@/utils/format';
@@ -67,8 +68,13 @@ const FileDetail = memo<FileDetailProps>((props) => {
     },
     {
       children: (
-        <Tag color={embeddingStatus || 'default'} variant={'filled'}>
-          {t(`detail.data.embedding.${embeddingStatus || 'default'}`)}
+        <Tag
+          color={embeddingStatus === FILE_INDEXING_STOPPED ? 'gray' : embeddingStatus || 'default'}
+          variant={'filled'}
+        >
+          {embeddingStatus === FILE_INDEXING_STOPPED
+            ? t('libraries.stopped')
+            : t(`detail.data.embedding.${embeddingStatus || 'default'}`)}
         </Tag>
       ),
       key: 'embeddingStatus',

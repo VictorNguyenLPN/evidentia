@@ -141,14 +141,17 @@ export const knowledgeItemsRouter = router({
           const status = statusMap.get(item.id)!;
           return {
             chunkCount: status.chunkCount,
+            chunkTaskId: status.chunkTaskId,
             chunkingError: status.chunkingError,
             chunkingStatus: status.chunkingStatus,
             ...(includeContent ? { content: item.content } : {}),
             ...(includeContent ? { editorData: null } : {}),
             ...(includeContentPreview ? { contentPreview } : {}),
             createdAt: item.createdAt,
+            embeddedChunkCount: status.embeddedChunkCount,
             embeddingError: status.embeddingError,
             embeddingStatus: status.embeddingStatus,
+            embeddingTaskId: status.embeddingTaskId,
             fileId: item.fileId,
             fileType: item.fileType,
             finishEmbedding: status.finishEmbedding,

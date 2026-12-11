@@ -42,6 +42,7 @@ export default {
   'libraries.publicDescription':
     'Browse Vietnamese legal documents available to all signed-in users.',
   'libraries.searchPrivate': 'Search by document title',
+  'libraries.stopped': 'Stopped',
   'libraries.upload': 'Upload',
   'sharedLegal.title': 'Laws',
   'sharedLegal.description':

@@ -330,9 +330,10 @@ describe('resource actions', () => {
         chunkCount: 10,
         chunkingError: null,
         chunkingStatus: 'success',
+        embeddedChunkCount: 4,
         embeddingError: null,
-        embeddingStatus: 'success',
-        finishEmbedding: true,
+        embeddingStatus: 'processing',
+        finishEmbedding: false,
         id: 'file-1',
       },
     ]);
@@ -340,8 +341,9 @@ describe('resource actions', () => {
     expect(useFileStore.getState().resourceMap.get('docs-1')).toMatchObject({
       chunkCount: 10,
       chunkingStatus: 'success',
-      embeddingStatus: 'success',
-      finishEmbedding: true,
+      embeddedChunkCount: 4,
+      embeddingStatus: 'processing',
+      finishEmbedding: false,
       id: 'docs-1',
     });
   });

@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
 import { router } from '@/libs/trpc/lambda';
-import { AsyncTaskStatus, AsyncTaskType } from '@/types/asyncTask';
+import { AsyncTaskStatus, AsyncTaskType, type FileIndexingStatus } from '@/types/asyncTask';
 import type { FileListItem } from '@/types/files';
 import { QueryFileListSchema } from '@/types/files';
 
@@ -87,6 +87,7 @@ export const queriesRouter = router({
         chunkCount: status.chunkCount ?? null,
         chunkingError: status.chunkingError,
         chunkingStatus: status.chunkingStatus,
+        embeddedChunkCount: status.embeddedChunkCount,
         embeddingError: status.embeddingError,
         embeddingStatus: status.embeddingStatus,
         fileType: item.fileType,
@@ -147,10 +148,7 @@ export const queriesRouter = router({
       // Get file IDs for batch processing
       const fileIds = fileItems.map((item) => item.fileId ?? item.id);
       const chunksArray = await ctx.chunkModel.countByFileIds(fileIds);
-      const chunks: Record<string, number> = {};
-      for (const item of chunksArray) {
-        if (item.id) chunks[item.id] = item.count;
-      }
+      const chunkCounts = new Map(chunksArray.map((item) => [item.id, item] as const));
 
       const chunkTaskIds = fileItems.map((item) => item.chunkTaskId).filter(Boolean) as string[];
       const embeddingTaskIds = fileItems
@@ -169,6 +167,7 @@ export const queriesRouter = router({
       // Build result with task status
       const resultFiles: FileListItem[] = [];
       for (const item of fileItems) {
+        const counts = chunkCounts.get(item.fileId ?? item.id);
         const chunkTask = item.chunkTaskId
           ? chunkTasks.find((task) => task.id === item.chunkTaskId)
           : null;
@@ -178,11 +177,12 @@ export const queriesRouter = router({
 
         resultFiles.push({
           ...item,
-          chunkCount: chunks[item.fileId ?? item.id] ?? 0,
+          chunkCount: counts?.count ?? 0,
           chunkingError: chunkTask?.error ?? null,
-          chunkingStatus: chunkTask?.status as AsyncTaskStatus,
+          chunkingStatus: chunkTask?.status as FileIndexingStatus,
+          embeddedChunkCount: counts?.embeddedChunkCount ?? 0,
           embeddingError: embeddingTask?.error ?? null,
-          embeddingStatus: embeddingTask?.status as AsyncTaskStatus,
+          embeddingStatus: embeddingTask?.status as FileIndexingStatus,
           finishEmbedding: embeddingTask?.status === AsyncTaskStatus.Success,
           sourceType: 'file' as const,
           url: await ctx.fileService.getFileAccessUrl(item),

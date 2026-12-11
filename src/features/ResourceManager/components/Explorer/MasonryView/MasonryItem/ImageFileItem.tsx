@@ -16,7 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { isChunkingSupported } from '@/libs/document-loaders/loaderType';
 import { fileManagerSelectors, useFileStore } from '@/store/file';
 import { densityVars } from '@/styles/densityVars';
-import { type AsyncTaskStatus, type IAsyncTaskError } from '@/types/asyncTask';
+import { type FileParsingTask } from '@/types/asyncTask';
 import { thumbhashToDataUrl } from '@/utils/client/imageThumbhash';
 import { formatSize } from '@/utils/format';
 
@@ -163,14 +163,8 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
   `,
 }));
 
-interface ImageFileItemProps {
-  chunkCount?: number | null;
-  chunkingError?: IAsyncTaskError | null;
-  chunkingStatus?: AsyncTaskStatus | null;
-  embeddingError?: IAsyncTaskError | null;
-  embeddingStatus?: AsyncTaskStatus | null;
+interface ImageFileItemProps extends FileParsingTask {
   fileType?: string;
-  finishEmbedding?: boolean;
   id: string;
   isInView: boolean;
   metadata?: Record<string, any> | null;
