@@ -1,13 +1,12 @@
+import { Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import type { LiteTableColumn } from '@/components/LiteTable';
 import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { densityTokens, sidebarRow } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
-import type { SharedLegalDocumentSummary } from '@/types/legalDocument';
 
 const NARROW = '@container (max-width: 720px)';
 
@@ -47,44 +46,51 @@ const styles = stylex.create({
   mobileMeta: { color: cssVar.colorTextSecondary, fontSize: 12, overflowWrap: 'anywhere' },
 });
 
-export const DocumentList = ({
+const ActionPlaceholders = () => (
+  <Flexbox horizontal gap={8}>
+    <SkeletonBar height={22} width={48} />
+    <SkeletonBar height={22} width={40} />
+  </Flexbox>
+);
+
+export const DocumentList = <Document extends { id: string }>({
   columns,
   documents = [],
   empty,
+  label,
   loading = false,
   mobile = false,
+  mobileMetadata,
 }: {
-  columns: LiteTableColumn<SharedLegalDocumentSummary>[];
-  documents?: SharedLegalDocumentSummary[];
+  columns: LiteTableColumn<Document>[];
+  documents?: Document[];
   empty: ReactNode;
+  label: string;
   loading?: boolean;
   mobile?: boolean;
+  mobileMetadata: (document: Document) => ReactNode;
 }) => {
-  const { t } = useTranslation('file');
   if (!loading && documents.length === 0) return empty;
+  const actions = columns.find((column) => column.listSlot === 'actions');
 
   if (mobile)
     return (
-      <ul
-        aria-busy={loading}
-        aria-label={t('sharedLegal.title')}
-        role={'list'}
-        {...stylex.props(styles.mobileList)}
-      >
+      <ul aria-busy={loading} aria-label={label} role={'list'} {...stylex.props(styles.mobileList)}>
         {loading
           ? Array.from({ length: 6 }, (_, index) => (
               <li key={index} {...stylex.props(styles.row, styles.mobileRow)}>
-                <SkeletonBar height={36} />
+                <SkeletonBar height={18} width={'66%'} />
+                <SkeletonBar height={12} width={'42%'} />
+                {actions && <ActionPlaceholders />}
               </li>
             ))
           : documents.map((document, index) => {
-              const metadata = [document.issueDate, document.effectStatus].filter(Boolean);
+              const metadata = mobileMetadata(document);
               return (
                 <li key={document.id} {...stylex.props(styles.row, styles.mobileRow)}>
                   {columns[0].render(document, index)}
-                  {metadata.length > 0 && (
-                    <span {...stylex.props(styles.mobileMeta)}>{metadata.join(' · ')}</span>
-                  )}
+                  {metadata && <span {...stylex.props(styles.mobileMeta)}>{metadata}</span>}
+                  {actions?.render(document, index)}
                 </li>
               );
             })}
@@ -98,7 +104,7 @@ export const DocumentList = ({
 
   return (
     <div aria-busy={loading} {...stylex.props(styles.container)}>
-      <table aria-label={t('sharedLegal.title')} {...stylex.props(styles.table)}>
+      <table aria-label={label} {...stylex.props(styles.table)}>
         <thead>
           <tr>
             {columns.map((column) => (
@@ -122,7 +128,11 @@ export const DocumentList = ({
                 <tr key={index} {...stylex.props(styles.row)}>
                   {columns.map((column) => (
                     <td key={column.key} {...stylex.props(styles.cell, ...cellStyle(column.key))}>
-                      <SkeletonBar height={14} />
+                      {column.listSlot === 'actions' ? (
+                        <ActionPlaceholders />
+                      ) : (
+                        <SkeletonBar height={14} width={column.key === 'title' ? '76%' : '56%'} />
+                      )}
                     </td>
                   ))}
                 </tr>

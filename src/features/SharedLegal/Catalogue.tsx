@@ -28,7 +28,7 @@ import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspa
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AsyncError } from '@/components/AsyncError';
 import type { LiteTableColumn } from '@/components/LiteTable';
-import { SkeletonBar } from '@/components/Skeleton/Bar';
+import { SHARED_LEGAL_PATH } from '@/features/ResourceHome/paths';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
@@ -53,41 +53,20 @@ import {
   readCatalogueQuery,
   resetCatalogueQuery,
 } from './catalogue';
+import { catalogueLayout, getCatalogueGridStyle, legalDocumentColumns } from './catalogueLayout';
+import {
+  CatalogueGridSkeleton,
+  CatalogueOverviewSkeleton,
+  CatalogueResultsSkeleton,
+} from './CatalogueSkeleton';
 import { DocumentEmbeddingStatus } from './DocumentEmbeddingStatus';
 import { DocumentList } from './DocumentList';
 import { DocumentStatusDonut } from './DocumentStatusDonut';
 
+const mobileMetadata = ({ issueDate, effectStatus }: SharedLegalDocumentSummary) =>
+  [issueDate, effectStatus].filter(Boolean).join(' · ');
+
 const styles = stylex.create({
-  root: {
-    boxSizing: 'border-box',
-    color: cssVar.colorText,
-    containerType: 'inline-size',
-    width: '100%',
-    paddingBlockStart: densityTokens['--lobe-density-section-gap'],
-    paddingBlockEnd: densityTokens['--lobe-density-section-gap'],
-    paddingInline: { default: 32, [media.md]: densityTokens['--lobe-density-section-gap'] },
-  },
-  overview: {
-    display: 'grid',
-    gridTemplateColumns: {
-      'default': 'repeat(2, minmax(0, 1fr))',
-      '@container (max-width: 920px)': 'minmax(0, 1fr)',
-    },
-    gap: densityTokens['--lobe-density-section-gap'],
-  },
-  toolbar: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-    gap: densityTokens['--lobe-density-content-gap'],
-  },
-  grid: {
-    display: 'grid',
-    gridAutoRows: '212px',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
-    gap: densityTokens['--lobe-density-section-gap'],
-  },
   card: {
     display: 'flex',
     flexDirection: 'column',
@@ -148,15 +127,6 @@ const styles = stylex.create({
   identityValue: { WebkitLineClamp: 2 },
   searchMobile: { flex: '1', minWidth: 0 },
   search: { width: '100%', maxWidth: 560 },
-  filters: {
-    display: 'grid',
-    gridTemplateColumns: {
-      default: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
-      [media.sm]: 'repeat(2, minmax(0, 1fr))',
-    },
-    alignItems: 'end',
-    gap: densityTokens['--lobe-density-content-gap'],
-  },
   field: {
     display: 'flex',
     flexDirection: 'column',
@@ -164,11 +134,6 @@ const styles = stylex.create({
     minWidth: 0,
     fontSize: densityTokens['--lobe-density-font-size'],
     color: cssVar.colorTextSecondary,
-  },
-  result: {
-    color: cssVar.colorTextSecondary,
-    fontSize: densityTokens['--lobe-density-font-size'],
-    marginBlock: 16,
   },
   title: {
     color: cssVar.colorText,
@@ -233,12 +198,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
     return () => observer.disconnect();
   }, [grid, display.columns, mobile]);
   const pageSize = !mobile && query.view === 'grid' ? gridPageSize : LEGAL_PAGE_SIZE;
-  const gridStyle =
-    display.columns === 'auto'
-      ? undefined
-      : {
-          gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, max(240px, calc((100% - ${Number(display.columns) - 1} * var(--lobe-density-section-gap)) / ${display.columns}))), 1fr))`,
-        };
+  const gridStyle = getCatalogueGridStyle(display.columns);
   const view = catalogueView(documents ?? [], query, pageSize);
   const update = (patch: Partial<CatalogueQuery>) =>
     setParams(changeCatalogueQuery(params, patch), { replace: true });
@@ -251,7 +211,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
   ];
   const documentPath = (doc: SharedLegalDocumentSummary) =>
     buildWorkspaceAwarePath(
-      `/resource/laws/${encodeURIComponent(doc.id)}${params.size ? `?${params}` : ''}`,
+      `${SHARED_LEGAL_PATH}/${encodeURIComponent(doc.id)}${params.size ? `?${params}` : ''}`,
       workspaceSlug,
     );
   const pageRows = view.rows.slice(Math.max(0, view.from - 1), view.to);
@@ -262,10 +222,11 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
       icon={BookOpenIcon}
     />
   );
+  const { date, identity, status, title } = legalDocumentColumns;
   const columns: LiteTableColumn<SharedLegalDocumentSummary>[] = [
     {
-      key: 'title',
-      title: t('sharedLegal.documentTitle'),
+      ...title,
+      title: t(title.titleKey),
       listSlot: 'title',
       render: (doc) => (
         <Link {...stylex.props(styles.title)} title={doc.title} to={documentPath(doc)}>
@@ -274,35 +235,32 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
       ),
     },
     {
-      key: 'identity',
-      title: t('sharedLegal.identity'),
-      width: 175,
+      ...identity,
+      title: t(identity.titleKey),
       render: (doc) => doc.identity,
     },
     {
-      key: 'date',
-      title: t('sharedLegal.issueDate'),
-      width: 120,
+      ...date,
+      title: t(date.titleKey),
       render: (doc) => doc.issueDate ?? '—',
     },
     {
-      key: 'status',
-      title: t('sharedLegal.status'),
-      width: 170,
+      ...status,
+      title: t(status.titleKey),
       render: (doc) => doc.effectStatus ?? '—',
     },
   ];
   const overview = !mobile && !!documents?.length && (
-    <div {...stylex.props(styles.overview)}>
+    <div {...stylex.props(catalogueLayout.overview)}>
       <DocumentStatusDonut documents={documents} />
       <DocumentEmbeddingStatus />
     </div>
   );
   return (
-    <div ref={rootRef} {...stylex.props(styles.root)}>
+    <div ref={rootRef} {...stylex.props(catalogueLayout.root)}>
       <Flexbox gap={16}>
-        {overview}
-        <div {...stylex.props(styles.toolbar)}>
+        {overview || (!mobile && !documents && !sync.error && <CatalogueOverviewSkeleton />)}
+        <div {...stylex.props(catalogueLayout.toolbar)}>
           <SearchBar
             allowClear
             aria-label={t('sharedLegal.search')}
@@ -376,7 +334,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
           )}
         </div>
         {(!mobile || filtersOpen) && (
-          <div {...stylex.props(styles.filters)}>
+          <div {...stylex.props(catalogueLayout.filters)}>
             <label {...stylex.props(styles.field)}>
               {t('sharedLegal.documentType')}
               <Select
@@ -437,27 +395,33 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
         error={sync.error}
         isLoading={sync.isValidating || (!sync.isHydrated && !sync.error)}
         loading={
-          query.view === 'grid' ? (
-            <div aria-busy={true} {...sx(styles.grid, gridStyle)}>
-              {Array.from({ length: 4 }, (_, index) => (
-                <SkeletonBar height={212} key={index} />
-              ))}
-            </div>
-          ) : (
-            <DocumentList loading columns={columns} empty={empty} mobile={mobile} />
-          )
+          <>
+            <CatalogueResultsSkeleton />
+            {query.view === 'grid' ? (
+              <CatalogueGridSkeleton columns={display.columns} />
+            ) : (
+              <DocumentList
+                loading
+                columns={columns}
+                empty={empty}
+                label={t('sharedLegal.title')}
+                mobile={mobile}
+                mobileMetadata={mobileMetadata}
+              />
+            )}
+          </>
         }
         onRetry={sync.revalidate}
       >
         {!!sync.error && (
           <AsyncError error={sync.error} variant={'inline'} onRetry={sync.revalidate} />
         )}
-        <p aria-live={'polite'} {...stylex.props(styles.result)}>
+        <p aria-live={'polite'} {...stylex.props(catalogueLayout.result)}>
           {t('sharedLegal.results', { from: view.from, to: view.to, total: view.rows.length })}
         </p>
         {query.view === 'grid' ? (
           pageRows.length ? (
-            <div ref={setGrid} {...sx(styles.grid, gridStyle)}>
+            <div ref={setGrid} {...sx(catalogueLayout.grid, gridStyle)}>
               {pageRows.map((doc) => (
                 <Link
                   key={doc.id}
@@ -499,7 +463,14 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
             empty
           )
         ) : (
-          <DocumentList columns={columns} documents={pageRows} empty={empty} mobile={mobile} />
+          <DocumentList
+            columns={columns}
+            documents={pageRows}
+            empty={empty}
+            label={t('sharedLegal.title')}
+            mobile={mobile}
+            mobileMetadata={mobileMetadata}
+          />
         )}
         <Pagination
           {...stylex.props(styles.spaced)}

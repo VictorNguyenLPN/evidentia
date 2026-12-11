@@ -6,11 +6,12 @@ import { useTranslation } from 'react-i18next';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AsyncError } from '@/components/AsyncError';
-import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { legalDocumentActions } from '@/store/legalDocument/action';
 import { legalDocumentSelectors } from '@/store/legalDocument/selectors';
 import { useLegalDocumentStore } from '@/store/legalDocument/store';
 import { densityTokens } from '@/styles/density.stylex';
+
+import { EmbeddingSummarySkeleton } from './CatalogueSkeleton';
 
 const styles = stylex.create({
   panel: {
@@ -67,7 +68,7 @@ export const DocumentEmbeddingStatus = () => {
           data={summary}
           error={sync.error}
           isLoading={sync.isValidating || (!sync.isHydrated && !sync.error)}
-          loading={<SkeletonBar height={116} />}
+          loading={<EmbeddingSummarySkeleton />}
           onRetry={sync.revalidate}
         >
           {summary && (
