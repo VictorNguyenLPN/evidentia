@@ -13,10 +13,10 @@ export const DocumentReaderSkeleton = ({ header = true }: { header?: boolean }) 
   const mobile = useIsMobileWeb();
   return (
     <Flexbox aria-busy flex={1} style={{ minHeight: 0 }}>
-      {header && mobile && (
+      {header && (
         <NavHeader
           left={<SkeletonBar height={16} width={94} />}
-          right={<SkeletonBar height={28} width={88} />}
+          right={mobile ? <SkeletonBar height={28} width={88} /> : undefined}
           style={{ borderBlockEnd: `1px solid ${cssVar.colorBorderSecondary}` }}
         />
       )}

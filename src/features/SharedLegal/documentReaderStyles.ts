@@ -4,6 +4,9 @@ import * as stylex from '@stylexjs/stylex';
 
 import { densityTokens } from '@/styles/density.stylex';
 
+export const READER_TOC_DRAWER_WIDTH = 800;
+const NARROW_READER = `@container (max-width: ${READER_TOC_DRAWER_WIDTH}px)`;
+
 export const documentReaderStyles = stylex.create({
   back: {
     alignItems: 'center',
@@ -25,12 +28,8 @@ export const documentReaderStyles = stylex.create({
   },
   withToc: {
     gridTemplateColumns: {
-      'default': '280px minmax(0, 1fr)',
-      '@container (max-width: 800px)': 'minmax(0, 1fr)',
-    },
-    gridTemplateRows: {
-      'default': 'minmax(0, 1fr)',
-      '@container (max-width: 800px)': 'auto minmax(0, 1fr)',
+      default: '280px minmax(0, 1fr)',
+      [NARROW_READER]: 'minmax(0, 1fr)',
     },
   },
   scroll: { minWidth: 0, minHeight: 0, overflowY: 'auto', overflowX: 'hidden' },
@@ -46,6 +45,8 @@ export const documentReaderStyles = stylex.create({
     color: cssVar.colorText,
     backgroundColor: cssVar.colorBgContainer,
   },
+  privateArticle: { marginInline: 'auto', maxWidth: 960, width: '100%' },
+  privateTitle: { textAlign: 'start' },
   title: {
     fontSize: { default: 24, [media.md]: 20 },
     fontWeight: 600,
@@ -102,16 +103,12 @@ export const documentReaderStyles = stylex.create({
   },
   metadataNumber: { fontSize: 20, fontWeight: 600 },
   toc: {
-    display: 'flex',
+    display: { default: 'flex', [NARROW_READER]: 'none' },
     flexDirection: 'column',
     minHeight: 0,
     minWidth: 0,
-    maxHeight: { 'default': null, '@container (max-width: 800px)': 'min(35dvh, 260px)' },
-    borderInlineEndWidth: { 'default': 1, '@container (max-width: 800px)': 0 },
+    borderInlineEndWidth: 1,
     borderInlineEndStyle: 'solid',
     borderInlineEndColor: cssVar.colorBorderSecondary,
-    borderBlockEndWidth: { 'default': 0, '@container (max-width: 800px)': 1 },
-    borderBlockEndStyle: 'solid',
-    borderBlockEndColor: cssVar.colorBorderSecondary,
   },
 });

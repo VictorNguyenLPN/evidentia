@@ -369,9 +369,7 @@ describe('legal catalogue controls', () => {
     expect(screen.queryByRole('link', { name: 'Law 01' })).toBeNull();
     fireEvent.click(screen.getByRole('link', { name: 'Law 21' }));
     expect(screen.getByRole('heading', { name: 'Law 21' })).toBeTruthy();
-    expect(screen.queryByRole('banner')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Back to list' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Browser back' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Back to list' }));
     expect(screen.getByRole('banner')).toBeVisible();
     expect(screen.getByText('Showing 21–40 of 42 documents')).toBeTruthy();
     expect(screen.getByTestId('location').textContent).toContain('page=2');

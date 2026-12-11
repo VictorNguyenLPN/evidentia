@@ -95,12 +95,13 @@ const styles = stylex.create({
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
     color: cssVar.colorPrimaryText,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: 12,
     lineHeight: 1.4,
   },
   cardTitle: {
     margin: 0,
-    fontSize: densityTokens['--lobe-density-font-size'],
+    fontSize: densityTokens['--lobe-density-page-title-font-size'],
+    fontWeight: 600,
     lineHeight: 1.4,
     WebkitLineClamp: 3,
   },
@@ -125,8 +126,6 @@ const styles = stylex.create({
     overflowWrap: 'anywhere',
   },
   identityValue: { WebkitLineClamp: 2 },
-  searchMobile: { flex: '1', minWidth: 0 },
-  search: { width: '100%', maxWidth: 560 },
   field: {
     display: 'flex',
     flexDirection: 'column',
@@ -215,9 +214,15 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
       workspaceSlug,
     );
   const pageRows = view.rows.slice(Math.max(0, view.from - 1), view.to);
+  const canClearFromEmpty = !!(
+    documents?.length &&
+    !view.rows.length &&
+    (query.q || filtersActive)
+  );
   const empty = (
     <Empty
       {...stylex.props(styles.empty)}
+      action={canClearFromEmpty && <Button onClick={clear}>{t('sharedLegal.clearFilters')}</Button>}
       description={t(documents?.length ? 'sharedLegal.noMatches' : 'sharedLegal.empty')}
       icon={BookOpenIcon}
     />
@@ -264,7 +269,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
           <SearchBar
             allowClear
             aria-label={t('sharedLegal.search')}
-            {...stylex.props(styles.search, mobile && styles.searchMobile)}
+            {...stylex.props(catalogueLayout.search, mobile && catalogueLayout.searchMobile)}
             enableShortKey={false}
             placeholder={t('sharedLegal.search')}
             value={query.q}
@@ -375,6 +380,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
               />
             </label>
             <Button
+              style={canClearFromEmpty ? { visibility: 'hidden' } : undefined}
               type={'text'}
               disabled={
                 !query.q &&

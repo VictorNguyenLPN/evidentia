@@ -111,12 +111,15 @@ const CataloguePageSkeleton = ({ header }: { header: boolean }) => {
       <div {...stylex.props(catalogueLayout.root)}>
         <Flexbox gap={16}>
           {!mobile && <CatalogueOverviewSkeleton />}
-          <Flexbox horizontal gap={8} justify={'space-between'}>
-            <Flexbox flex={1} style={{ maxWidth: 560, minWidth: 0 }}>
+          <div {...stylex.props(catalogueLayout.toolbar)}>
+            <div {...stylex.props(catalogueLayout.search, mobile && catalogueLayout.searchMobile)}>
               <SkeletonBar height={32} />
+            </div>
+            <Flexbox horizontal gap={8} wrap={'wrap'}>
+              {grid && <SkeletonBar height={32} width={96} />}
+              <SkeletonBar height={32} width={mobile ? 74 : 144} />
             </Flexbox>
-            <SkeletonBar height={32} width={mobile ? 74 : 180} />
-          </Flexbox>
+          </div>
           {!mobile && (
             <div {...stylex.props(catalogueLayout.filters)}>
               {[0, 1, 2].map((index) => (

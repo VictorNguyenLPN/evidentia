@@ -50,8 +50,10 @@ export const catalogueLayout = stylex.create({
   result: {
     color: cssVar.colorTextSecondary,
     fontSize: densityTokens['--lobe-density-font-size'],
-    marginBlock: 16,
+    marginBlock: densityTokens['--lobe-density-section-gap'],
   },
+  search: { flexGrow: '1', flexShrink: '1', flexBasis: '240px', maxWidth: 560, minWidth: 0 },
+  searchMobile: { flexGrow: '1', flexShrink: '1', flexBasis: '0' },
   grid: {
     display: 'grid',
     gridAutoRows: '212px',

@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { type ReactElement } from 'react';
+import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { SharedLegalDocument } from '@/types/legalDocument';
@@ -49,18 +51,23 @@ const document: SharedLegalDocument = {
   ]),
 };
 
+const renderReader = (reader: ReactElement, entry = '/resource/public/law-one?q=test&page=2') =>
+  render(<MemoryRouter initialEntries={[entry]}>{reader}</MemoryRouter>);
+
 describe('legal document reader', () => {
-  it('starts keyboard navigation at TOC search without a back button', async () => {
-    render(<DocumentReader document={document} />);
+  it('preserves the catalogue query on the back link and keeps the TOC reachable', async () => {
+    renderReader(<DocumentReader document={document} />);
+    const back = screen.getByRole('link', { name: 'Back to list' });
+    expect(back).toHaveAttribute('href', '/resource/public?q=test&page=2');
+    back.focus();
     await userEvent.setup().tab();
     expect(screen.getByPlaceholderText('Search table of contents')).toBe(
       window.document.activeElement,
     );
   });
 
-  it('shows labelled metadata without a back control or source-review annotations', () => {
-    render(<DocumentReader document={document} />);
-    expect(screen.queryByRole('button', { name: 'Back to list' })).toBeNull();
+  it('shows labelled metadata without source-review annotations', () => {
+    renderReader(<DocumentReader document={document} />);
     for (const text of [
       'Document number',
       '1/2025',
@@ -80,7 +87,7 @@ describe('legal document reader', () => {
   });
 
   it('links the TOC to unique sections in the reading scroll container', () => {
-    const { container } = render(<DocumentReader document={document} />);
+    const { container } = renderReader(<DocumentReader document={document} />);
     const scroller = container.querySelector<HTMLElement>(`#${LEGAL_SCROLL_ID}`)!;
     const scrollTo = vi.fn();
     scroller.scrollTo = scrollTo;
@@ -98,7 +105,7 @@ describe('legal document reader', () => {
   });
 
   it('filters TOC headings without changing the document and restores the list after clearing', () => {
-    render(<DocumentReader document={document} />);
+    renderReader(<DocumentReader document={document} />);
     const search = screen.getByPlaceholderText('Search table of contents');
     const toc = screen.getByRole('navigation', { name: 'On this page' });
     fireEvent.change(search, { target: { value: 'chuong ii' } });
@@ -114,12 +121,11 @@ describe('legal document reader', () => {
 
   it('has no TOC entries for an unstructured preamble-only document', () => {
     expect(legalToc([])).toEqual([]);
-    render(
+    renderReader(
       <DocumentReader
         document={{ ...document, body: { preamble: ['Only text'], sections: [] } }}
       />,
     );
     expect(screen.queryByRole('navigation', { name: 'On this page' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Back to list' })).toBeNull();
   });
 });

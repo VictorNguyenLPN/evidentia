@@ -1,8 +1,9 @@
 import { Button, Drawer, Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
+import { useSize } from 'ahooks';
 import { ArrowLeftIcon, ListTreeIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
@@ -12,7 +13,7 @@ import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import type { SharedLegalDocument } from '@/types/legalDocument';
 
-import { documentReaderStyles as styles } from './documentReaderStyles';
+import { documentReaderStyles as styles, READER_TOC_DRAWER_WIDTH } from './documentReaderStyles';
 import { DocumentToc } from './DocumentToc';
 import { LegalText } from './LegalText';
 import { legalToc } from './toc';
@@ -22,32 +23,34 @@ export const LEGAL_SCROLL_ID = 'shared-legal-scroll';
 export const DocumentReader = ({ document }: { document: SharedLegalDocument }) => {
   const { t } = useTranslation('file');
   const mobile = useIsMobileWeb();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const width = useSize(contentRef)?.width;
+  const useDrawer = mobile || (!!width && width <= READER_TOC_DRAWER_WIDTH);
   const [tocOpen, setTocOpen] = useState(false);
   const items = legalToc(document.body.sections);
   const hasToc = items.length > 0;
   const tocTitle = t('sharedLegal.toc');
   return (
     <Flexbox flex={1} style={{ minHeight: 0 }}>
-      {mobile && (
-        <NavHeader
-          left={<BackToCatalogue label={t('sharedLegal.back')} />}
-          style={{ borderBlockEnd: `1px solid ${cssVar.colorBorderSecondary}` }}
-          right={
-            hasToc && (
-              <Button
-                aria-expanded={tocOpen}
-                aria-haspopup="dialog"
-                icon={ListTreeIcon}
-                type="text"
-                onClick={() => setTocOpen(true)}
-              >
-                {tocTitle}
-              </Button>
-            )
-          }
-        />
-      )}
-      {mobile && hasToc && (
+      <NavHeader
+        left={<BackToCatalogue label={t('sharedLegal.back')} />}
+        style={{ borderBlockEnd: `1px solid ${cssVar.colorBorderSecondary}` }}
+        right={
+          useDrawer &&
+          hasToc && (
+            <Button
+              aria-expanded={tocOpen}
+              aria-haspopup="dialog"
+              icon={ListTreeIcon}
+              type="text"
+              onClick={() => setTocOpen(true)}
+            >
+              {tocTitle}
+            </Button>
+          )
+        }
+      />
+      {useDrawer && hasToc && (
         <Drawer
           open={tocOpen}
           styles={{ bodyContent: { height: '100%', padding: 0 } }}
@@ -62,9 +65,9 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
           />
         </Drawer>
       )}
-      <div {...stylex.props(styles.container)}>
-        <div {...stylex.props(styles.layout, !mobile && hasToc && styles.withToc)}>
-          {!mobile && hasToc && (
+      <div ref={contentRef} {...stylex.props(styles.container)}>
+        <div {...stylex.props(styles.layout, !useDrawer && hasToc && styles.withToc)}>
+          {!useDrawer && hasToc && (
             <aside {...stylex.props(styles.toc)}>
               <DocumentToc items={items} scrollId={LEGAL_SCROLL_ID} />
             </aside>

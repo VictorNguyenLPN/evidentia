@@ -81,9 +81,6 @@ export const DocumentEmbeddingStatus = () => {
                   {number.format(summary.documentCount)} /{' '}
                   {number.format(summary.eligibleDocumentCount)}
                 </span>
-                <span {...stylex.props(styles.secondary)}>
-                  {t('sharedLegal.embeddingCoverage')}
-                </span>
                 <div aria-hidden>
                   <Progress
                     showInfo={false}
@@ -111,9 +108,6 @@ export const DocumentEmbeddingStatus = () => {
                 </span>
               </div> */}
               <div {...stylex.props(styles.recommended)}>
-                <span {...stylex.props(styles.secondary)}>
-                  {t('sharedLegal.embeddingRecommended')}
-                </span>
                 <div>
                   <code {...stylex.props(styles.modelName)}>{summary.recommendedModel.model}</code>
                   <span {...stylex.props(styles.secondary)}>
