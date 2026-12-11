@@ -1,7 +1,7 @@
 import { Skeleton } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { type ReactNode } from 'react';
+import { type CSSProperties, type ReactNode } from 'react';
 import { memo } from 'react';
 
 import { useInterfaceDensity } from '@/styles/density';
@@ -349,6 +349,7 @@ const styles = stylex.create({
 const SKELETON_ROWS = 4;
 
 export interface LiteTableColumn<RecordType> {
+  headerStyle?: CSSProperties;
   key: string;
   listLabel?: string | false;
   listSlot?: 'actions' | 'extra' | 'title';
@@ -416,6 +417,7 @@ const LiteTableInner = <RecordType,>({
                   <th
                     {...sx(wide ? styles.wideHeading : styles.heading, {
                       width: column.width,
+                      ...column.headerStyle,
                     })}
                     key={column.key}
                   >

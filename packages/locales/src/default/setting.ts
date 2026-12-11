@@ -2421,6 +2421,7 @@ When I am ___, I need ___
   'trash.actions.loadMore': 'Load more',
   'trash.actions.purge': 'Delete forever',
   'trash.actions.restore': 'Restore',
+  'trash.columns.actions': 'Actions',
   'trash.columns.deletedAt': 'Deleted',
   'trash.columns.deletedBy': 'Deleted by',
   'trash.columns.expiresIn': 'Auto-deletes',

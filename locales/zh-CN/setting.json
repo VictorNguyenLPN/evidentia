@@ -2911,6 +2911,7 @@
   "trash.actions.loadMore": "加载更多",
   "trash.actions.purge": "彻底删除",
   "trash.actions.restore": "恢复",
+  "trash.columns.actions": "操作",
   "trash.columns.deletedAt": "删除时间",
   "trash.columns.deletedBy": "删除者",
   "trash.columns.expiresIn": "自动清理",

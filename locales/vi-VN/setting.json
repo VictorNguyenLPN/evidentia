@@ -2232,6 +2232,7 @@
   "trash.actions.loadMore": "Tải thêm",
   "trash.actions.purge": "Xóa vĩnh viễn",
   "trash.actions.restore": "Khôi phục",
+  "trash.columns.actions": "Thao tác",
   "trash.columns.deletedAt": "Đã xóa",
   "trash.columns.deletedBy": "Đã xóa bởi",
   "trash.columns.expiresIn": "Tự động xóa",

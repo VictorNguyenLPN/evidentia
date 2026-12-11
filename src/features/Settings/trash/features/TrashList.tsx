@@ -45,7 +45,6 @@ import { TrashEmptyScopeChangedError } from '@/store/trash/action';
 import { useUserStore } from '@/store/user';
 import { labPreferSelectors, userProfileSelectors } from '@/store/user/selectors';
 import { useInterfaceDensity } from '@/styles/density';
-import { densityTokens } from '@/styles/density.stylex';
 
 import { DELETED_BY_TEXT_INSET, DeletedByCell } from './DeletedByCell';
 import { ProjectFilter } from './ProjectFilter';
@@ -55,18 +54,20 @@ import {
   isScopeChangedError,
   resolveProjectAvailability,
 } from './projectFilterState';
+import {
+  TRASH_LIST_BREAKPOINT,
+  TRASH_NAME_ICON_GAP,
+  TRASH_NAME_ICON_SIZE,
+  trashListLayout,
+  trashNameHeaderStyle,
+} from './trashListLayout';
 import { TRASH_TYPE_ICON, TRASH_TYPE_ORDER } from './typeMeta';
 
 dayjs.extend(relativeTime);
 
 /** Stable empties so the replicated views never trip the store's shallow equality. */
-const TRASH_LIST_BREAKPOINT = 800;
 const EMPTY_ITEMS: TrashItem[] = [];
 const EMPTY_COUNTS: TrashCountByType = {};
-const NAME_ICON_SIZE = 28;
-const NAME_ICON_GAP = 10;
-
-const CARD_LAYOUT_QUERY = `@container (max-width: ${TRASH_LIST_BREAKPOINT}px)`;
 
 /**
  * Type chips on the small control height: with the track's 3px padding and
@@ -78,43 +79,12 @@ const CARD_LAYOUT_QUERY = `@container (max-width: ${TRASH_LIST_BREAKPOINT}px)`;
 const segmentedStyles = { item: { height: controlHeight.small } };
 
 const styles = stylex.create({
-  container: {
-    overflow: 'hidden',
-    // No top padding: the retention note above already owns the gap, so the card
-    // inset only pushed the filters down off the table's own row baseline.
-    paddingBlockEnd: densityTokens['--lobe-density-card-padding'],
-    borderRadius: cssVar.borderRadius,
-    backgroundColor: cssVar.colorBgContainer,
-    backgroundImage: 'none',
-  },
-  header: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: densityTokens['--lobe-density-content-gap'],
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    // Exactly one table row tall: the filters and the column heads below them then
-    // sit on the same baseline instead of the filters owning padding the heads do not.
-    minHeight: densityTokens['--lobe-density-row-height'],
-    paddingInline: '0px',
-    paddingBlockEnd: '24px',
-  },
   muted: {
     color: cssVar.colorTextSecondary,
   },
   name: {
     width: '100%',
     minWidth: 0,
-  },
-  title: {
-    overflow: 'hidden',
-    fontWeight: 500,
-    textOverflow: 'ellipsis',
-    whiteSpace: { default: 'nowrap', [CARD_LAYOUT_QUERY]: 'normal' },
-    display: { default: null, [CARD_LAYOUT_QUERY]: '-webkit-box' },
-    WebkitBoxOrient: { default: null, [CARD_LAYOUT_QUERY]: 'vertical' },
-    WebkitLineClamp: { default: null, [CARD_LAYOUT_QUERY]: '2' },
-    overflowWrap: { default: null, [CARD_LAYOUT_QUERY]: 'anywhere' },
   },
 });
 
@@ -380,6 +350,7 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
 
   const columns: LiteTableColumn<TrashItem>[] = [
     {
+      headerStyle: trashNameHeaderStyle,
       key: 'name',
       listSlot: 'title',
       render: (item) => {
@@ -391,20 +362,20 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
             horizontal
             align={'center'}
             className={stylex.props(styles.name).className}
-            gap={NAME_ICON_GAP}
+            gap={TRASH_NAME_ICON_GAP}
           >
             {avatar ? (
               <Avatar
                 avatar={avatar}
                 background={item.meta?.backgroundColor ?? undefined}
-                size={NAME_ICON_SIZE}
+                size={TRASH_NAME_ICON_SIZE}
                 style={{ flexShrink: 0 }}
               />
             ) : (
               <Center
-                height={NAME_ICON_SIZE}
+                height={TRASH_NAME_ICON_SIZE}
                 style={{ borderRadius: 6, flex: 'none', opacity: 0.7 }}
-                width={NAME_ICON_SIZE}
+                width={TRASH_NAME_ICON_SIZE}
               >
                 <Icon icon={TypeIcon} size={18} />
               </Center>
@@ -412,7 +383,7 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
             <Flexbox flex={1} style={{ minWidth: 0 }}>
               <Text
                 as={'span'}
-                className={stylex.props(styles.title).className}
+                className={stylex.props(trashListLayout.title).className}
                 tabIndex={0}
                 ellipsis={{
                   rows: cardLayout ? 2 : undefined,
@@ -439,9 +410,7 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
           </Flexbox>
         );
       },
-      title: (
-        <InsetTitle inset={NAME_ICON_SIZE + NAME_ICON_GAP}>{t('trash.columns.name')}</InsetTitle>
-      ),
+      title: t('trash.columns.name'),
       width: 'clamp(320px, 36cqw, 420px)',
     },
     {
@@ -486,7 +455,7 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
         const busy = loadingIds.includes(item.id);
         return (
           <Flexbox horizontal gap={4} onClick={(e) => e.stopPropagation()}>
-            <Button loading={busy} size={'small'} onClick={() => handleRestore(item)}>
+            <Button loading={busy} size={'small'} type={'text'} onClick={() => handleRestore(item)}>
               {t('trash.actions.restore')}
             </Button>
             <Button
@@ -501,7 +470,7 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
           </Flexbox>
         );
       },
-      title: '',
+      title: t('trash.columns.actions'),
       width: 200,
     },
   ];
@@ -522,8 +491,8 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
   };
 
   return (
-    <div {...stylex.props(styles.container)} ref={containerRef}>
-      <div {...stylex.props(styles.header)}>
+    <div {...stylex.props(trashListLayout.container)} ref={containerRef}>
+      <div {...stylex.props(trashListLayout.toolbar)}>
         <Flexbox horizontal align={'center'} gap={8} style={{ flexWrap: 'wrap', minWidth: 0 }}>
           {visibility && (
             <Segmented
@@ -570,15 +539,27 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
           )}
         </Flexbox>
         {(!isPublicSide || isManager) && (
-          <Button
-            danger
-            disabled={!canEmpty}
-            icon={Trash2Icon}
-            size={mobile ? 'small' : undefined}
-            onClick={() => void handleEmpty()}
-          >
-            {emptyLabel(filter, filterCount)}
-          </Button>
+          <Flexbox align={'flex-end'} gap={4}>
+            <Button
+              danger
+              disabled={!canEmpty}
+              icon={Trash2Icon}
+              size={mobile ? 'small' : undefined}
+              onClick={() => void handleEmpty()}
+            >
+              {emptyLabel(filter, filterCount)}
+            </Button>
+            {/* {(filter.projectId !== undefined || filter.resourceType) && (
+              <Text type={'secondary'}>
+                {t('trash.emptyConfirm.scope', {
+                  project: projectLabel(filter.projectId),
+                  type: filter.resourceType
+                    ? typeLabel(filter.resourceType)
+                    : t('trash.filter.type.all'),
+                })}
+              </Text>
+            )} */}
+          </Flexbox>
         )}
       </div>
       <LiteTable
@@ -618,7 +599,7 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
         }
       />
       {nextCursor && (
-        <Center style={{ paddingBlockStart: 12 }}>
+        <div {...stylex.props(trashListLayout.footer)}>
           <Button
             loading={isLoadingMore}
             size={'small'}
@@ -627,7 +608,7 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
           >
             {t('trash.actions.loadMore')}
           </Button>
-        </Center>
+        </div>
       )}
     </div>
   );
