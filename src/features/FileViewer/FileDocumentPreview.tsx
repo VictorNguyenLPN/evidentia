@@ -8,6 +8,7 @@ import { CircleLoading as Loading } from '@/components/Loading/CircleLoading';
 import { FileNotFound } from '@/features/FileNotFound';
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';
 import { useFileStore } from '@/store/file';
+import { densityVars } from '@/styles/densityVars';
 import { downloadFile } from '@/utils/client/downloadFile';
 import { formatSize } from '@/utils/format';
 
@@ -49,13 +50,21 @@ export const FileDocumentPreview = ({ fileId, loading }: FileDocumentPreviewProp
   return (
     <Flexbox flex={1} height={'100%'} style={{ minHeight: 0 }}>
       {!!error && <AsyncError error={error} variant={'inline'} onRetry={mutate} />}
-      <Flexbox horizontal align={'center'} gap={12} justify={'space-between'} padding={12}>
+      <Flexbox
+        horizontal
+        align={'center'}
+        gap={8}
+        justify={'space-between'}
+        paddingInline={16}
+        style={{ flexShrink: 0, minHeight: densityVars.headerHeight }}
+      >
         <Text ellipsis type={'secondary'}>
           {name} · {formatSize(size)}
         </Text>
         {url && (
           <Button
             icon={DownloadIcon}
+            size={'small'}
             style={{ flexShrink: 0 }}
             onClick={() => downloadFile(url, name)}
           >

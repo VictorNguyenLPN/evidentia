@@ -10,6 +10,7 @@ import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { usePermission } from '@/hooks/usePermission';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
+import { densityVars } from '@/styles/densityVars';
 
 import { LibrarySurface } from './LibrarySurface';
 
@@ -22,9 +23,16 @@ export const privateDocumentColumns = {
 
 export const PrivateFileSkeleton = () => (
   <Flexbox aria-busy gap={12} height={'min(75vh, 900px)'}>
-    <Flexbox horizontal align={'center'} gap={12} justify={'space-between'} padding={12}>
+    <Flexbox
+      horizontal
+      align={'center'}
+      gap={8}
+      justify={'space-between'}
+      paddingInline={16}
+      style={{ minHeight: densityVars.headerHeight }}
+    >
       <SkeletonBar height={14} width={'40%'} />
-      <SkeletonBar height={32} width={92} />
+      <SkeletonBar height={28} width={92} />
     </Flexbox>
     <SkeletonBar height={320} />
   </Flexbox>

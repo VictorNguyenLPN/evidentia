@@ -1,8 +1,13 @@
 'use client';
 
-import { Flexbox, MaterialFileTypeIcon } from '@lobehub/ui';
-import { Alert, Descriptions, Text } from '@lobehub/ui';
-import { createStaticStyles } from '@lobehub/ui';
+import {
+  Alert,
+  createStaticStyles,
+  Descriptions,
+  Flexbox,
+  MaterialFileTypeIcon,
+  Text,
+} from '@lobehub/ui';
 import { memo } from 'react';
 
 import type { FileContentDetail } from '../../../types';
@@ -15,8 +20,8 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
   container: css`
     overflow: hidden;
 
-    min-width: 360px;
-    max-width: 360px;
+    width: min(100%, 360px);
+    min-width: 0;
     border: 1px solid ${cssVar.colorBorderSecondary};
     border-radius: 12px;
   `,
