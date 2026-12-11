@@ -212,7 +212,9 @@ describe('legal catalogue controls', () => {
     open('?view=grid');
     const filters = screen.getByRole('button', { name: 'Filters' });
     const list = screen.getByRole('list', { name: 'Laws' });
-    const firstResult = within(list).getAllByRole('listitem')[0];
+    const results = within(list).getAllByRole('listitem');
+    expect(results).toHaveLength(3);
+    const [firstResult] = results;
     expect(within(firstResult).getByRole('link', { name: 'Law 01' })).toBeVisible();
     expect(firstResult).toHaveTextContent('2025-01-01 · Còn hiệu lực');
     expect(screen.queryByRole('region', { name: 'Document status' })).toBeNull();
@@ -289,6 +291,25 @@ describe('legal catalogue controls', () => {
     expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
   });
 
+  it('shows three documents on the first list page and continues from the fourth', async () => {
+    mocks.documents = docs.slice(0, 24);
+    open('?view=list');
+    const user = userEvent.setup();
+    const table = within(screen.getByRole('table', { name: 'Laws' }));
+    const titles = () => table.getAllByRole('link').map((link) => link.textContent);
+    expect(titles()).toEqual(docs.slice(0, 3).map((doc) => doc.title));
+    expect(screen.getByText('Showing 1–3 of 24 documents')).toBeVisible();
+
+    await user.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(titles()).toEqual(docs.slice(3, 23).map((doc) => doc.title));
+    expect(screen.getByText('Showing 4–23 of 24 documents')).toBeVisible();
+
+    await user.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(titles()).toEqual(['Law 24']);
+    expect(screen.getByText('Showing 24–24 of 24 documents')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled();
+  });
+
   it('switches list/grid without losing pagination and keeps grid when returning from a document', async () => {
     open('?page=2&status=Còn+hiệu+lực');
     const user = userEvent.setup();
@@ -306,7 +327,8 @@ describe('legal catalogue controls', () => {
     expect(screen.getAllByRole('link')).toHaveLength(2);
     await user.click(screen.getByRole('button', { name: 'List' }));
     expect(screen.getByRole('table')).toBeTruthy();
-    expect(screen.getByText('Showing 41–42 of 42 documents')).toBeTruthy();
+    expect(screen.getByText('Showing 24–42 of 42 documents')).toBeTruthy();
+    expect(screen.getByTestId('location').textContent).toContain('page=3');
   });
 
   it('shows no-match feedback in grid and retains the view when clearing filters', () => {

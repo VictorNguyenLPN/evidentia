@@ -1,6 +1,7 @@
 import type { SharedLegalDocumentSummary } from '@/types/legalDocument';
 
 export const LEGAL_PAGE_SIZE = 20;
+const LEGAL_FIRST_LIST_PAGE_SIZE = 3;
 export const LEGAL_SORTS = ['issued-desc', 'effective-desc', 'title-asc'] as const;
 
 export const LEGAL_GRID_COLUMNS = ['auto', '1', '2', '3', '4'] as const;
@@ -103,7 +104,16 @@ export const catalogueView = (
       }
       return a.title.localeCompare(b.title, 'vi') || a.id.localeCompare(b.id);
     });
-  const page = Math.min(query.page, Math.max(1, Math.ceil(rows.length / pageSize)));
-  const from = rows.length ? (page - 1) * pageSize + 1 : 0;
-  return { from, page, rows, to: Math.min(page * pageSize, rows.length) };
+  const firstPageSize = query.view === 'list' ? LEGAL_FIRST_LIST_PAGE_SIZE : pageSize;
+  const pageCount = 1 + Math.ceil(Math.max(0, rows.length - firstPageSize) / pageSize);
+  const page = Math.min(query.page, pageCount);
+  const start = page === 1 ? 0 : firstPageSize + (page - 2) * pageSize;
+  const end = start + (page === 1 ? firstPageSize : pageSize);
+  return {
+    from: rows.length ? start + 1 : 0,
+    page,
+    pageCount,
+    rows,
+    to: Math.min(end, rows.length),
+  };
 };

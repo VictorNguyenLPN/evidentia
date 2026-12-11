@@ -478,6 +478,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
             mobileMetadata={mobileMetadata}
           />
         )}
+        {/* Count pages directly because the first list page is shorter. */}
         <Pagination
           {...stylex.props(styles.spaced)}
           hideOnSinglePage
@@ -485,9 +486,9 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
           showLessItems
           align={'end'}
           current={view.page}
-          pageSize={pageSize}
+          pageSize={1}
           showSizeChanger={false}
-          total={view.rows.length}
+          total={view.pageCount}
           onChange={(page) => update({ page })}
         />
       </AsyncBoundary>
