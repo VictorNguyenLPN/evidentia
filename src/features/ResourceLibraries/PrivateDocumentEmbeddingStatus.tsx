@@ -54,11 +54,7 @@ export const PrivateDocumentEmbeddingStatus = ({
       />
     );
   } else if (running || stopped || progressLabel) {
-    const statusLabel = stopped
-      ? t('libraries.stopped', { ns: 'file' })
-      : running
-        ? t('FileParsingStatus.chunks.embeddingStatus.processing')
-        : undefined;
+    const statusLabel = stopped ? t('libraries.stopped', { ns: 'file' }) : undefined;
     const color = stopped ? 'warning' : percent === 100 ? 'success' : 'gray';
     label = (
       <Tag

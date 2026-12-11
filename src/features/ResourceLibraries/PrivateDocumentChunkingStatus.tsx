@@ -1,7 +1,7 @@
-import { Flexbox, Icon, Tag } from '@lobehub/ui';
+import { Flexbox, Icon, Tag, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { BoltIcon } from 'lucide-react';
+import { BoltIcon, Loader2Icon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { FileParsingStatus } from '@/components/FileParsingStatus';
@@ -82,7 +82,18 @@ export const PrivateDocumentChunkingStatus = ({
     label = <Tag color={'gray'}>{t('libraries.stopped')}</Tag>;
   } else if (status === AsyncTaskStatus.Pending) {
     label = <Tag color={'gray'}>{t('libraries.chunkingQueued')}</Tag>;
-  } else if (status === AsyncTaskStatus.Processing || failed) {
+  } else if (status === AsyncTaskStatus.Processing) {
+    label = (
+      <Tooltip
+        styles={{ root: { pointerEvents: 'none' } }}
+        title={t('FileParsingStatus.chunks.status.processingTip', { ns: 'components' })}
+      >
+        <Tag color={'gray'} icon={<Icon spin icon={Loader2Icon} />} variant={'filled'}>
+          {t('FileParsingStatus.chunks.status.processing', { ns: 'components' })}
+        </Tag>
+      </Tooltip>
+    );
+  } else if (failed) {
     label = (
       <FileParsingStatus
         chunkingError={row.chunkingError}

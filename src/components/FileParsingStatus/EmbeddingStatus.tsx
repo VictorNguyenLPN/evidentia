@@ -51,7 +51,7 @@ const EmbeddingStatus = memo<EmbeddingStatusProps>(
         return (
           <Flexbox horizontal>
             <Tooltip
-              title={t('FileParsingStatus.chunks.embeddingStatus.processing')}
+              // title={t('FileParsingStatus.chunks.embeddingStatus.processing')}
               styles={{
                 root: { pointerEvents: 'none' },
               }}
