@@ -1,4 +1,5 @@
 import type { HighlighterProps, LobePrimaryColor, MermaidProps, NeutralColors } from '@lobehub/ui';
+import { z } from 'zod';
 
 import type { ResponseAnimationStyle } from '../../aiProvider';
 
@@ -16,8 +17,23 @@ export type FollowUpBehavior = 'queue' | 'steer';
 /** The Follow-up behavior of a user who never picked one. */
 export const DEFAULT_FOLLOW_UP_BEHAVIOR: FollowUpBehavior = 'steer';
 
+export const chatUsageModeSchema = z.enum(['economy', 'balanced', 'high']);
+export type ChatUsageMode = z.infer<typeof chatUsageModeSchema>;
+
+const chatUsageSettingsSchema = z.object({ chatUsageMode: chatUsageModeSchema });
+
+export const resolveChatUsageMode = (general: unknown): ChatUsageMode =>
+  chatUsageSettingsSchema.safeParse(general).data?.chatUsageMode ?? 'balanced';
+
+export const CHAT_USAGE_MODE_EFFORT = {
+  balanced: 'medium',
+  economy: 'low',
+  high: 'high',
+} as const satisfies Record<ChatUsageMode, string>;
+
 export interface UserGeneralConfig {
   animationMode?: AnimationMode;
+  chatUsageMode?: ChatUsageMode;
   costEstimateWarningThreshold?: number;
   /**
    * Whether to auto-scroll during AI streaming output

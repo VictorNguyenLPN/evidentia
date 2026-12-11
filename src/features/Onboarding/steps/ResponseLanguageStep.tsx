@@ -1,9 +1,11 @@
 'use client';
 
+import { resolveChatUsageMode } from '@lobechat/types';
 import { Flexbox, Select, Text } from '@lobehub/ui';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ChatUsageModePicker } from '@/features/ServiceModel/ChatUsageModePicker';
 import { localeOptions } from '@/locales/resources';
 import { useUserStore } from '@/store/user';
 
@@ -22,6 +24,9 @@ const ResponseLanguageStep = memo<ResponseLanguageStepProps>(({ onBack, onNext }
   const [value, setValue] = useState(
     () => useUserStore.getState().settings?.general?.responseLanguage || 'auto',
   );
+  const [chatUsageMode, setChatUsageMode] = useState(() =>
+    resolveChatUsageMode(useUserStore.getState().settings?.general),
+  );
   const [isNavigating, setIsNavigating] = useState(false);
   const [hasError, setHasError] = useState(false);
   const isNavigatingRef = useRef(false);
@@ -37,14 +42,16 @@ const ResponseLanguageStep = memo<ResponseLanguageStepProps>(({ onBack, onNext }
       // to fail: on error reset the navigating lock so the user can retry
       // instead of being stuck with both buttons permanently disabled
       //
-      await setSettings({ general: { responseLanguage: value === 'auto' ? '' : value } });
+      await setSettings({
+        general: { chatUsageMode, responseLanguage: value === 'auto' ? '' : value },
+      });
       await onNext();
     } catch {
       setHasError(true);
       isNavigatingRef.current = false;
       setIsNavigating(false);
     }
-  }, [value, setSettings, onNext]);
+  }, [chatUsageMode, value, setSettings, onNext]);
 
   const sentences = useMemo(
     () => [t('responseLanguage.title'), t('responseLanguage.title2'), t('responseLanguage.title3')],
@@ -79,6 +86,11 @@ const ResponseLanguageStep = memo<ResponseLanguageStepProps>(({ onBack, onNext }
       <Text style={{ fontSize: 12 }} type="secondary">
         {t('responseLanguage.hint')}
       </Text>
+      <ChatUsageModePicker
+        disabled={isNavigating}
+        value={chatUsageMode}
+        onChange={setChatUsageMode}
+      />
       {hasError && (
         <Text role="alert" type="danger">
           {t('responseLanguage.saveFailed')}

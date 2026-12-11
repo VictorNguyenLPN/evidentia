@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import type { LobeAgentSettings } from '../../session';
-import type { UserGeneralConfig } from './general';
+import { chatUsageModeSchema, type UserGeneralConfig } from './general';
 import type { UserHotkeyConfig } from './hotkey';
 import type { UserImageConfig } from './image';
 import type { UserKeyVaults } from './keyVaults';
@@ -59,7 +59,14 @@ export interface UserSettings {
 export const UserSettingsSchema = z
   .object({
     defaultAgent: z.any().optional(),
-    general: z.any().optional(),
+    general: z
+      .any()
+      .refine(
+        (value) =>
+          value?.chatUsageMode === undefined ||
+          chatUsageModeSchema.safeParse(value.chatUsageMode).success,
+      )
+      .optional(),
     hotkey: z.any().optional(),
     image: z.any().optional(),
     keyVaults: z.any().optional(),

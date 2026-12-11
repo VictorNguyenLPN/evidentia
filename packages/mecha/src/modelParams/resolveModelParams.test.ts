@@ -1,3 +1,4 @@
+import { CHAT_USAGE_MODE_EFFORT } from '@lobechat/types';
 import type { AiModelReasoningEffortSettings } from 'model-bank';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -57,6 +58,35 @@ const request = (overrides: Partial<ModelParamsRequest> = {}): ModelParamsReques
 });
 
 describe('resolveModelParams', () => {
+  it.each(Object.entries(CHAT_USAGE_MODE_EFFORT))(
+    'uses %s mode for a live call and a frozen call even with a topic effort pin',
+    async (_mode, effort) => {
+      const input = request({ chatReasoningEffort: effort });
+      const source = providers({
+        findTopicReasoningPin: async () => ({
+          model: 'gpt-4',
+          provider: 'openai',
+          reasoningConfig: { reasoningEffort: 'high' },
+        }),
+      });
+
+      const live = await resolveModelParams(input, source);
+      expect(live.resolvedExtendParams?.reasoning_effort).toBe(effort);
+
+      const frozen = await readFrozenModelFacts(input, source);
+      const gateway = await resolveModelParams(request(), createFrozenModelParamsProviders(frozen));
+      expect(gateway.resolvedExtendParams?.reasoning_effort).toBe(effort);
+    },
+  );
+
+  it('uses a supported lower effort when Economy is unavailable at low', async () => {
+    const source = providers({
+      getUserModelRow: async () => ({ reasoningEffort: { levels: ['minimal', 'high'] } }),
+    });
+    const result = await resolveModelParams(request({ chatReasoningEffort: 'low' }), source);
+    expect(result.resolvedExtendParams?.reasoning_effort).toBe('minimal');
+  });
+
   describe('extend params', () => {
     it('lets the user row win, treats an emptied row as an opt-out and falls back to the cards', async () => {
       const own = await resolveModelParams(

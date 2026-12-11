@@ -1,5 +1,6 @@
 import type { ModelExtendParams } from '@lobechat/model-runtime/utils/modelExtendParams';
 import type {
+  CHAT_USAGE_MODE_EFFORT,
   FrozenModelFacts,
   LobeAgentChatConfig,
   ModelCardFacts,
@@ -31,6 +32,7 @@ export interface ModelParamsRequest {
     /** Raw sub-agent chatConfig patch; explicit reasoning fields here win. */
     subAgentChatConfigOverride?: Partial<LobeAgentChatConfig> | null;
   };
+  chatReasoningEffort?: (typeof CHAT_USAGE_MODE_EFFORT)[keyof typeof CHAT_USAGE_MODE_EFFORT];
   /**
    * Media capabilities frozen when the operation was created, for exactly
    * `model` / `provider`. Preferred over a live lookup so retries and settings

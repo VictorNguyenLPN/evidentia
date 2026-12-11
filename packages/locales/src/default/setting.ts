@@ -18,6 +18,15 @@ export default {
   'connectorMarket.section.showAll': 'Show all',
   'connectorMarket.section.showLess': 'Show less',
   'connectorMarket.source': 'Source',
+  'chatUsageMode.balanced.desc': 'Medium reasoning effort. AI can generate a chat title.',
+  'chatUsageMode.balanced.label': 'Balanced',
+  'chatUsageMode.desc': 'Controls reasoning effort and automatic chat titles.',
+  'chatUsageMode.economy.desc':
+    'Low reasoning effort. Keeps the initial title from your first message.',
+  'chatUsageMode.economy.label': 'Economy',
+  'chatUsageMode.high.desc': 'High reasoning effort. AI can generate a chat title.',
+  'chatUsageMode.high.label': 'High',
+  'chatUsageMode.title': 'AI usage mode',
   'systemAgent.channelRouting.title': 'Channel decision model',
   'systemAgent.channelRouting.modelDesc':
     'Choose which Agents reply to messages without @mentions. When off, all eligible Agents reply.',

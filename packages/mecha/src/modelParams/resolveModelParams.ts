@@ -13,6 +13,8 @@ import debug from 'debug';
 import {
   type AiModelReasoningConfig,
   type ExtendParamsType,
+  REASONING_EFFORT_LEVELS,
+  type ResolvedReasoningEffortSettings,
   resolveReasoningEffortLevel,
   resolveReasoningEffortSettings,
 } from 'model-bank';
@@ -118,7 +120,7 @@ export const resolveModelExtendParamList = async (
  * `modelOverride` or a stale snapshot must not leak another model's effort)
  * and, in a group topic, when it belongs to the agent that is answering.
  */
-const resolveReasoningConfig = async (
+const readReasoningConfig = async (
   request: ModelParamsRequest,
   providers: ModelParamsProviders,
 ): Promise<AiModelReasoningConfig | undefined> => {
@@ -140,6 +142,21 @@ const resolveReasoningConfig = async (
   return attempt('modelReasoningConfig', () =>
     providers.getModelReasoningConfig?.(model, provider),
   );
+};
+
+const resolveReasoningConfig = async (
+  request: ModelParamsRequest,
+  providers: ModelParamsProviders,
+  settings?: ResolvedReasoningEffortSettings,
+): Promise<AiModelReasoningConfig | undefined> => {
+  const saved = await readReasoningConfig(request, providers);
+  if (!request.chatReasoningEffort || !settings) return saved;
+
+  const levels = REASONING_EFFORT_LEVELS.filter((level) => settings.levels.includes(level));
+  const requested = REASONING_EFFORT_LEVELS.indexOf(request.chatReasoningEffort);
+  const effort =
+    levels.findLast((level) => REASONING_EFFORT_LEVELS.indexOf(level) <= requested) ?? levels[0];
+  return { ...saved, reasoningEffort: effort };
 };
 
 /**
@@ -165,7 +182,7 @@ export const readFrozenModelFacts = async (
   // Read the reasoning sources only for models that can consume them, exactly
   // as the per-attempt rules do: a non-reasoning model freezes none.
   const reasoningConfig = modelHasReasoningControls
-    ? await resolveReasoningConfig(request, providers)
+    ? await resolveReasoningConfig(request, providers, modelReasoningEffort)
     : undefined;
 
   // Deployment-catalog providers (Azure, Volcengine Ark, Spark) address the
@@ -285,7 +302,7 @@ export const resolveModelParams = async (
   // (`applyModelExtendParams` ignores them otherwise) — this runs on every
   // LLM attempt, so non-reasoning models must not pay the extra reads.
   const modelReasoningConfig = modelHasReasoningControls
-    ? await resolveReasoningConfig(request, providers)
+    ? await resolveReasoningConfig(request, providers, modelReasoningEffort)
     : undefined;
 
   const subAgentChatConfigOverride = request.agent.subAgentChatConfigOverride ?? undefined;

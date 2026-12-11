@@ -8,7 +8,7 @@ interface InlineTitleEditorProps {
   /** The row's leading icon, kept in place so the row doesn't shift while editing. */
   icon?: ReactNode;
   /** Generates a title from the conversation instead of the typed one. */
-  onAutoRename: () => void;
+  onAutoRename?: () => void;
   /** Leaves edit mode. */
   onClose: () => void;
   onSave: (title: string) => void;
@@ -80,19 +80,21 @@ const InlineTitleEditor = memo<InlineTitleEditorProps>(
           onBlur={() => finish(true)}
           onKeyDown={handleKeyDown}
         />
-        <ActionIcon
-          icon={Sparkles}
-          size={'small'}
-          title={t('actions.autoRename')}
-          // Keep focus in the input, so its blur doesn't save the typed title first.
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={() => {
-            if (finishedRef.current) return;
-            finishedRef.current = true;
-            onClose();
-            onAutoRename();
-          }}
-        />
+        {onAutoRename && (
+          <ActionIcon
+            icon={Sparkles}
+            size={'small'}
+            title={t('actions.autoRename')}
+            // Keep focus in the input, so its blur doesn't save the typed title first.
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => {
+              if (finishedRef.current) return;
+              finishedRef.current = true;
+              onClose();
+              onAutoRename();
+            }}
+          />
+        )}
       </Flexbox>
     );
   },

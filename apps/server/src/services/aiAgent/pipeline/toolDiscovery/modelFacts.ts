@@ -1,4 +1,6 @@
+import { INBOX_SESSION_ID } from '@lobechat/const';
 import { readFrozenModelFacts } from '@lobechat/mecha';
+import { CHAT_USAGE_MODE_EFFORT, resolveChatUsageMode } from '@lobechat/types';
 import debug from 'debug';
 import type { ModelAbilities } from 'model-bank';
 
@@ -45,7 +47,10 @@ export const startModelMetadataRead = (deps: ToolDiscoveryDeps, model: string, p
  */
 export const resolveModelContext = async (
   deps: ToolDiscoveryDeps,
-  ctx: Pick<ExecRunContext, 'agentConfig' | 'model' | 'provider' | 'topicId'>,
+  ctx: Pick<
+    ExecRunContext,
+    'agentConfig' | 'appContext' | 'model' | 'provider' | 'runFacts' | 'topicId'
+  >,
   builtinModels: BuiltinModels,
   modelMetadataTask: ReturnType<typeof startModelMetadataRead>,
 ) => {
@@ -74,9 +79,14 @@ export const resolveModelContext = async (
     }) ?? {};
   // Everything downstream — one per step, retries included — reads these back
   // off the operation instead.
+  const chatMode =
+    agentConfig.slug === INBOX_SESSION_ID && !ctx.appContext?.isSubAgent && !ctx.appContext?.groupId
+      ? resolveChatUsageMode((await ctx.runFacts.userSettings())?.general)
+      : undefined;
   const modelFacts = await readFrozenModelFacts(
     {
       agent: { id: agentConfig.id },
+      chatReasoningEffort: chatMode && CHAT_USAGE_MODE_EFFORT[chatMode],
       mediaCapabilities: modelMediaCapabilities,
       model,
       provider,

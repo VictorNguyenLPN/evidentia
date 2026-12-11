@@ -106,8 +106,14 @@ it('shows overall progress and navigates all four steps through Previous and Nex
   expect(screen.getByText('Step 1 / 4')).toBeVisible();
   clickNext();
   await screen.findByText('Step 2 / 4');
+  expect(screen.getByText('chatUsageMode.balanced.desc')).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'chatUsageMode.economy.label' }));
+  expect(screen.getByText('chatUsageMode.economy.desc')).toBeVisible();
   clickNext();
   expect(await screen.findByText('Step 3 / 4')).toBeVisible();
+  expect(state.setSettings).toHaveBeenCalledWith({
+    general: { chatUsageMode: 'economy', responseLanguage: '' },
+  });
 
   expect(screen.getByRole('button', { name: 'next' })).toBeDisabled();
   fireEvent.change(screen.getByPlaceholderText('username.placeholder'), {

@@ -429,6 +429,13 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
   },
   // Conversation
   {
+    anchor: 'conversation-chat-usage-mode',
+    descKey: 'chatUsageMode.desc',
+    keywords: ['cost', 'economy', 'effort', 'reasoning', 'auto rename'],
+    labelKey: 'chatUsageMode.title',
+    tab: SettingsTabs.Conversation,
+  },
+  {
     anchor: 'conversation-response-language',
     descKey: 'settingCommon.responseLanguage.desc',
     keywords: ['response language', 'reply', 'language'],

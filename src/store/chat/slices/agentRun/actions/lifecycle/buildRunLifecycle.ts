@@ -20,6 +20,8 @@ import {
   hasCompletedAssistantText,
   isAudioOnlyFirstUserMessage,
 } from '@/store/chat/utils/topicTitle';
+import { useUserStore } from '@/store/user';
+import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 import { toTitleText } from '@/utils/markdownToTxt';
 
 import { messageMapKey } from '../../../../utils/messageMapKey';
@@ -250,6 +252,8 @@ export const buildRunLifecycle = (
       // merely opening a topic never re-stamps its historical branch/PR. Slow gh
       // leg → fire-and-forget; it only patches topic metadata, idempotently.
       void snapshotTopicWorkingDirGit(get, { agentId, topicId }).catch(() => {});
+
+      if (userGeneralSettingsSelectors.chatUsageMode(useUserStore.getState()) === 'economy') return;
 
       // Dev-only fast path: slice the first user message instead of calling the
       // LLM. Only honored in non-production builds. Relocated verbatim.

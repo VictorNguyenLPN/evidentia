@@ -10,7 +10,7 @@ import { ModelSwitchPanel } from '@/features/ModelSwitchPanel';
 import { resolveModelDisabledReason } from '@/features/ModelSwitchPanel/utils';
 import { useEnabledChatModels } from '@/hooks/useEnabledChatModels';
 import { useAgentStore } from '@/store/agent';
-import { agentByIdSelectors } from '@/store/agent/selectors';
+import { agentByIdSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 
 import { SelectorTrigger } from '../../components/SelectorTrigger';
@@ -73,7 +73,18 @@ const ModelSwitch = memo(() => {
   // Reasoning effort rides along with the model trigger instead of claiming a
   // second action slot. Like the model, it pins to the composer's topic when
   // there is one and edits the user's per-model default otherwise.
-  const effort = useReasoningEffortControl(model, provider, topicId ?? undefined);
+  const reasoning = useReasoningEffortControl(model, provider, topicId ?? undefined);
+  const usesChatUsageMode = useAgentStore(
+    (s) => !!agentId && builtinAgentSelectors.inboxAgentId(s) === agentId,
+  );
+  const effort = usesChatUsageMode
+    ? {
+        ...reasoning,
+        effortValue: undefined,
+        hasEffort: false,
+        hasReasoningParams: reasoning.hasReasoningMode,
+      }
+    : reasoning;
   // A pinned model still opens the menu when there is an effort to pick there.
   const interactive = canSelectModel || effort.hasReasoningParams;
 

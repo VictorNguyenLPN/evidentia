@@ -195,7 +195,7 @@ export const useTopicItemDropdownMenu = ({
       {
         type: 'divider' as const,
       },
-      {
+      autoRename && {
         disabled: !canEditTopic,
         icon: <Icon icon={Wand2} />,
         key: 'autoRename',

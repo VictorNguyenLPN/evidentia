@@ -1,6 +1,8 @@
+import { resolveChatUsageMode } from '@lobechat/types';
 import { and, asc, eq, isNull } from 'drizzle-orm';
 
 import { TopicModel } from '@/database/models/topic';
+import { UserModel } from '@/database/models/user';
 import { messages } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
@@ -22,6 +24,8 @@ export const generateEvidentiaTopicTitle = async (
   const inbox = await resolveAgentReference('inbox', db, userId, workspaceId);
   if (topic.agentId !== inbox.agentId && (!inbox.sessionId || topic.sessionId !== inbox.sessionId))
     return null;
+  const settings = await new UserModel(db, userId).getUserSettings();
+  if (resolveChatUsageMode(settings?.general) === 'economy') return null;
 
   const [first] = await db
     .select({ content: messages.content })

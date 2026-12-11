@@ -52,7 +52,7 @@ import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { useProjectDirectoryStore } from '@/store/projectWorkingDirectory';
 import { useUserStore } from '@/store/user';
-import { labPreferSelectors } from '@/store/user/selectors';
+import { labPreferSelectors, userGeneralSettingsSelectors } from '@/store/user/selectors';
 
 interface TopicInfoHeaderProps {
   authorName: string;
@@ -108,6 +108,7 @@ export const useMenu = ({ share }: UseMenuOptions = {}): {
     routeTopicId ? topicSelectors.getTopicById(routeTopicId)(s) : undefined,
   );
   const workingDirectory = useChatStore(topicSelectors.getTopicWorkingDirectory(routeTopicId));
+  const chatUsageMode = useUserStore(userGeneralSettingsSelectors.chatUsageMode);
   const [autoRenameTopicTitle, favoriteTopic, removeTopic, updateTopicTitle] = useChatStore((s) => [
     s.autoRenameTopicTitle,
     s.favoriteTopic,
@@ -282,14 +283,18 @@ export const useMenu = ({ share }: UseMenuOptions = {}): {
         },
         ...(favoriteMenuItem ? [favoriteMenuItem] : []),
         { type: 'divider' as const },
-        {
-          icon: <Icon icon={Wand2} />,
-          key: 'autoRename',
-          label: t('actions.autoRename', { ns: 'topic' }),
-          onClick: () => {
-            autoRenameTopicTitle(topicId);
-          },
-        },
+        ...(chatUsageMode === 'economy'
+          ? []
+          : [
+              {
+                icon: <Icon icon={Wand2} />,
+                key: 'autoRename',
+                label: t('actions.autoRename', { ns: 'topic' }),
+                onClick: () => {
+                  autoRenameTopicTitle(topicId);
+                },
+              },
+            ]),
         {
           icon: <Icon icon={PencilLine} />,
           key: 'rename',
@@ -415,6 +420,7 @@ export const useMenu = ({ share }: UseMenuOptions = {}): {
     wideScreen,
     docId,
     autoRenameTopicTitle,
+    chatUsageMode,
     favoriteTopic,
     openTopicInNewWindow,
     removeTopic,
