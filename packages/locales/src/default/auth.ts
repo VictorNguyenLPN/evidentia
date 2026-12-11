@@ -1,4 +1,8 @@
 export default {
+  'appearance.dark': 'Dark',
+  'appearance.label': 'Appearance',
+  'appearance.light': 'Light',
+  'appearance.system': 'Use system setting',
   'agreement.checkbox':
     'I have read and agree to the <terms>Terms and Conditions</terms> and <privacy>Privacy Policy</privacy>',
   'agreement.confirm.content':
@@ -211,7 +215,7 @@ export default {
   'betterAuth.signup.submit': 'Sign Up',
   'betterAuth.signup.subtitle': 'Start your Agents collaboration space',
   'betterAuth.signup.success': 'Sign up successful! Please check your email for verification',
-  'betterAuth.signup.cardTitle': 'Create a {{appName}} Account',
+  'betterAuth.signup.cardTitle': 'Create your {{appName}} account',
   'betterAuth.signup.failed': 'Sign up failed. Check your network connection and try again.',
   'betterAuth.signup.title': 'Create Account',
   'betterAuth.signup.usernamePlaceholder': 'Enter your username',

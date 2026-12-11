@@ -2,7 +2,9 @@
 
 import { BRANDING_NAME } from '@lobechat/business-const';
 import { Center, cx, Divider, Flexbox } from '@lobehub/ui';
-import { type FC, type PropsWithChildren } from 'react';
+import { type FC, type PropsWithChildren, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 
 import { ProductLogo } from '@/components/Branding';
 import { useIsDark } from '@/hooks/useIsDark';
@@ -14,9 +16,23 @@ import { AuthThemeButton } from './AuthThemeButton';
 import { isEmbeddedAuth } from './embedded';
 import { styles } from './style';
 
+const authTitles = [
+  { key: 'betterAuth.resetPassword.title', path: '/reset-password' },
+  { key: 'betterAuth.signin.emailStep.title', path: '/signin' },
+  { key: 'betterAuth.signup.title', path: '/signup' },
+] as const;
+
 const AuthContainer: FC<PropsWithChildren> = ({ children }) => {
+  const { t } = useTranslation('auth');
+  const { pathname } = useLocation();
+  const routeTitle = authTitles.find(({ path }) => path === pathname.replace(/\/$/, ''));
+  const title = routeTitle ? t(routeTitle.key) : BRANDING_NAME;
   const isDarkMode = useIsDark();
   const mobile = useIsMobileWeb();
+
+  useEffect(() => {
+    document.title = title;
+  }, [title]);
 
   // Inside Lobot's sign-in window the page is the whole window: no card frame, and none of
   // the website chrome (logo, language/theme switches, footer links). Terms and privacy stay

@@ -23,7 +23,7 @@ const INLINE_LINK_STYLE: CSSProperties = {
   textDecoration: 'underline',
 };
 
-const FIELD_STYLE: CSSProperties = { gap: 0, paddingBlock: '0 24px' };
+const FIELD_STYLE: CSSProperties = { gap: 6, paddingBlock: '0 24px' };
 
 const BetterAuthSignUpForm = () => {
   const { agreementChecked, businessElement, form, formError, loading, setAgreementChecked } =
@@ -75,6 +75,7 @@ const BetterAuthSignUpForm = () => {
     >
       <Form form={form} gap={0} layout="vertical">
         <Form.Field
+          label={t('betterAuth.signup.emailPlaceholder')}
           name="email"
           style={FIELD_STYLE}
           validate={(value: string) => {
@@ -85,7 +86,6 @@ const BetterAuthSignUpForm = () => {
           <Input
             autoComplete="email"
             inputMode="email"
-            placeholder={t('betterAuth.signup.emailPlaceholder')}
             ref={emailInputRef}
             size="large"
             type="email"
@@ -100,6 +100,7 @@ const BetterAuthSignUpForm = () => {
           />
         </Form.Field>
         <Form.Field
+          label={t('betterAuth.signup.passwordPlaceholder')}
           name="password"
           style={FIELD_STYLE}
           validate={(value: string) => {
@@ -112,7 +113,6 @@ const BetterAuthSignUpForm = () => {
         >
           <InputPassword
             autoComplete="new-password"
-            placeholder={t('betterAuth.signup.passwordPlaceholder')}
             ref={passwordInputRef}
             size="large"
             prefix={
@@ -127,6 +127,7 @@ const BetterAuthSignUpForm = () => {
         </Form.Field>
         <Form.Field
           deps={['password']}
+          label={t('betterAuth.signup.confirmPasswordPlaceholder')}
           name="confirmPassword"
           style={FIELD_STYLE}
           validate={(value: string, values: { password: string }) => {
@@ -136,7 +137,6 @@ const BetterAuthSignUpForm = () => {
         >
           <InputPassword
             autoComplete="new-password"
-            placeholder={t('betterAuth.signup.confirmPasswordPlaceholder')}
             size="large"
             prefix={
               <Icon

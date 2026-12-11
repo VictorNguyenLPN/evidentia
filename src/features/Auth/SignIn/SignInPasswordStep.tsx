@@ -59,15 +59,15 @@ export const SignInPasswordStep = ({
     >
       <Form form={form} gap={0} layout="vertical">
         <Form.Field
+          label={t('betterAuth.signin.passwordPlaceholder')}
           name="password"
-          style={{ gap: 0, paddingBlock: '0 24px' }}
+          style={{ gap: 6, paddingBlock: '0 24px' }}
           validate={(value: string) =>
             value ? undefined : t('betterAuth.errors.passwordRequired')
           }
         >
           <InputPassword
             autoComplete="current-password"
-            placeholder={t('betterAuth.signin.passwordPlaceholder')}
             prefix={<Icon icon={Lock} style={{ marginInline: 6 }} />}
             ref={passwordInputRef}
             size="large"

@@ -187,8 +187,9 @@ export const SignInEmailStep = ({
       {showEmailForm && (
         <Form form={form} gap={0} layout="vertical">
           <Form.Field
+            label={t('betterAuth.signin.emailPlaceholder')}
             name="email"
-            style={{ gap: 0, paddingBlock: '0 24px' }}
+            style={{ gap: 6, paddingBlock: '0 24px' }}
             validateOn="submit"
             validate={(value: string) => {
               if (!value) return t('betterAuth.errors.emailRequired');
@@ -200,7 +201,6 @@ export const SignInEmailStep = ({
             <Input
               autoComplete="username"
               inputMode="email"
-              placeholder={t('betterAuth.signin.emailPlaceholder')}
               prefix={<Icon icon={Mail} style={{ marginInline: 6 }} />}
               ref={emailInputRef}
               size="large"

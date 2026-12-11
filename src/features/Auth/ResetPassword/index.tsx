@@ -24,7 +24,7 @@ const ResetPasswordPage = () => {
 
   return (
     <AuthCard
-      subtitle={t('betterAuth.resetPassword.description')}
+      subtitle={token ? t('betterAuth.resetPassword.description') : undefined}
       title={t('betterAuth.resetPassword.title')}
       footer={
         <Link to={'/signin'}>
