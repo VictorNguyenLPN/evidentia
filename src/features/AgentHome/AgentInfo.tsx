@@ -16,7 +16,7 @@ import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/slices/settings/selectors';
 
 const AgentInfo = memo(() => {
-  const { t } = useTranslation(['chat', 'welcome']);
+  const { t } = useTranslation(['chat', 'home']);
   const mobile = useIsMobileWeb();
   // Scope the welcome to the conversation's agent, not the global
   // `activeAgentId`. In the multi-tab desktop app `activeAgentId` is shared and
@@ -38,10 +38,11 @@ const AgentInfo = memo(() => {
 
   const message = useMemo(() => {
     if (openingMessage) return openingMessage;
+    if (isInbox) return t('legal.chatWelcome', { ns: 'home' });
     return t('agentDefaultMessageWithSystemRole', {
       name: displayTitle,
     });
-  }, [openingMessage, displayTitle, t]);
+  }, [openingMessage, isInbox, displayTitle, t]);
 
   if (isLoading) {
     return (

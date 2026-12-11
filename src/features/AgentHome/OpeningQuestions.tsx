@@ -1,6 +1,6 @@
 'use client';
 
-import { Block, createStaticStyles, cx, Flexbox, Tooltip } from '@lobehub/ui';
+import { Button, createStaticStyles, Flexbox, Tooltip } from '@lobehub/ui';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -15,10 +15,6 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
     padding-block: 8px;
     padding-inline: ${densityVars.cardPadding};
     border-radius: 48px;
-  `,
-  cardDisabled: css`
-    cursor: not-allowed;
-    opacity: 0.55;
   `,
   container: css`
     padding-block: 0;
@@ -54,13 +50,12 @@ const OpeningQuestions = memo<OpeningQuestionsProps>(({ questions }) => {
       <Flexbox horizontal gap={8} wrap={'wrap'}>
         {questions.slice(0, 5).map((question) => {
           const card = (
-            <Block
-              className={cx(styles.card, !canUseResource && styles.cardDisabled)}
-              clickable={canUseResource}
+            <Button
+              className={styles.card}
+              disabled={!canUseResource}
               key={question}
-              paddingBlock={8}
-              paddingInline={12}
-              variant={'filled'}
+              style={{ height: 'auto', textAlign: 'start', whiteSpace: 'normal' }}
+              type={'fill'}
               onClick={
                 canUseResource
                   ? () => {
@@ -70,7 +65,7 @@ const OpeningQuestions = memo<OpeningQuestionsProps>(({ questions }) => {
               }
             >
               {question}
-            </Block>
+            </Button>
           );
 
           return canUseResource ? (
