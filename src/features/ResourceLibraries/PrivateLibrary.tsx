@@ -6,14 +6,12 @@ import { lazy, Suspense, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
-import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { usePermission } from '@/hooks/usePermission';
 import { useFileStore } from '@/store/file';
 import { revalidateResources } from '@/store/file/slices/resource/hooks';
 import { pageActions } from '@/store/page';
 
 import { LibrarySurface, PersonalLibraryScope } from './LibrarySurface';
-import { ManageDocumentActions } from './ManageDocumentActions';
 import { PrivateCatalogue } from './PrivateCatalogue';
 import { PrivateItemSkeleton } from './PrivateLibrarySkeleton';
 
@@ -28,7 +26,6 @@ const ChunkDrawer = lazy(() =>
 
 const PrivateLibrary = () => {
   const { t } = useTranslation(['common', 'file']);
-  const mobile = useIsMobileWeb();
   const { allowed: canCreate } = usePermission('create_content');
   const { allowed: canEdit } = usePermission('edit_own_content');
   const [params, setParams] = useSearchParams();
@@ -50,79 +47,75 @@ const PrivateLibrary = () => {
     );
 
   return (
-    <LibrarySurface
-      title={title}
-      right={
-        <Flexbox horizontal gap={8}>
-          <Button
-            aria-label={createPageLabel}
-            disabled={!canCreate}
-            icon={FilePenLine}
-            loading={creating}
-            size={'small'}
-            onClick={async () => {
-              setCreating(true);
-              try {
-                const document = await pageActions.createPage({
-                  title: t('pageList.untitled', { ns: 'file' }),
-                });
-                setParams((current) => {
-                  const next = new URLSearchParams(current);
-                  next.set('item', document.id);
-                  return next;
-                });
-                void revalidateResources();
-              } catch {
-                toast.error(t('operationFailed'));
-              } finally {
-                setCreating(false);
-              }
-            }}
-          >
-            {!mobile && createPageLabel}
-          </Button>
-          <Button
-            aria-label={uploadLabel}
-            disabled={!canCreate}
-            icon={FileUp}
-            loading={uploading}
-            size={'small'}
-            variant={'primary'}
-            onClick={() => uploadInput.current?.click()}
-          >
-            {!mobile && uploadLabel}
-          </Button>
-          <input
-            hidden
-            multiple
-            disabled={!canCreate || uploading}
-            ref={uploadInput}
-            type={'file'}
-            onChange={async (event) => {
-              const files = Array.from(event.currentTarget.files ?? []);
-              event.currentTarget.value = '';
-              if (!files.length) return;
-
-              setUploading(true);
-              try {
-                await upload(files, undefined, undefined, undefined, {
-                  numberDuplicateNames: true,
-                  skipChunking: true,
-                });
-                await revalidateResources();
-              } catch {
-                toast.error(t('operationFailed'));
-              } finally {
-                setUploading(false);
-              }
-            }}
-          />
-        </Flexbox>
-      }
-    >
+    <LibrarySurface title={title}>
       <PrivateCatalogue
-        actions={canEdit ? (row) => <ManageDocumentActions key={row.id} row={row} /> : undefined}
+        canEdit={canEdit}
         label={title}
+        actions={
+          <Flexbox horizontal gap={8} wrap={'wrap'}>
+            <Button
+              aria-label={createPageLabel}
+              disabled={!canCreate}
+              icon={FilePenLine}
+              loading={creating}
+              onClick={async () => {
+                setCreating(true);
+                try {
+                  const document = await pageActions.createPage({
+                    title: t('pageList.untitled', { ns: 'file' }),
+                  });
+                  setParams((current) => {
+                    const next = new URLSearchParams(current);
+                    next.set('item', document.id);
+                    return next;
+                  });
+                  void revalidateResources();
+                } catch {
+                  toast.error(t('operationFailed'));
+                } finally {
+                  setCreating(false);
+                }
+              }}
+            >
+              {createPageLabel}
+            </Button>
+            <Button
+              aria-label={uploadLabel}
+              disabled={!canCreate}
+              icon={FileUp}
+              loading={uploading}
+              variant={'primary'}
+              onClick={() => uploadInput.current?.click()}
+            >
+              {uploadLabel}
+            </Button>
+            <input
+              hidden
+              multiple
+              disabled={!canCreate || uploading}
+              ref={uploadInput}
+              type={'file'}
+              onChange={async (event) => {
+                const files = Array.from(event.currentTarget.files ?? []);
+                event.currentTarget.value = '';
+                if (!files.length) return;
+
+                setUploading(true);
+                try {
+                  await upload(files, undefined, undefined, undefined, {
+                    numberDuplicateNames: true,
+                    skipChunking: true,
+                  });
+                  await revalidateResources();
+                } catch {
+                  toast.error(t('operationFailed'));
+                } finally {
+                  setUploading(false);
+                }
+              }}
+            />
+          </Flexbox>
+        }
       />
       {chunkOpen && (
         <Suspense>

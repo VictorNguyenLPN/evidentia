@@ -1,72 +1,45 @@
 'use client';
 
+import { exportFile } from '@lobechat/utils/client/exportFile';
 import { Button, confirmModal, Flexbox, toast } from '@lobehub/ui';
+import { DownloadIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { openRenameModal } from '@/components/RenameModal';
-import { ChunksBadge } from '@/features/ResourceManager/components/Explorer/ListView/ListItem/ChunkTag';
-import { isChunkingSupported } from '@/libs/document-loaders/loaderType';
+import { documentService } from '@/services/document';
 import { fileService } from '@/services/file';
 import { useDocumentStore } from '@/store/document';
 import { documentDetailResource } from '@/store/document/slices/document/projection';
 import { useFileStore } from '@/store/file';
-import type { AsyncTaskStatus } from '@/types/asyncTask';
 import type { ResourceItem } from '@/types/resource';
+import { downloadFile } from '@/utils/client/downloadFile';
+import { exportFileName } from '@/utils/exportTextFile';
+
+import { PrivateRerunButton } from './PrivateRerunButton';
 
 export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
   const { t } = useTranslation(['common', 'components']);
-  const [indexing, setIndexing] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const [removing, setRemoving] = useState(false);
   const file = row.sourceType === 'file';
   const id = file ? (row.fileId ?? row.id) : row.id;
-  const indexable = file && isChunkingSupported({ fileType: row.fileType, name: row.name });
-  const parse = useFileStore((s) => s.parseFilesToChunks);
   const update = useFileStore((s) => s.updateResource);
   const remove = useFileStore((s) => s.deleteResource);
   const refresh = useFileStore((s) => s.refreshFileList);
   const optimisticDocumentDetail = useDocumentStore((s) => s.optimisticDocumentDetail);
   const adoptDocumentDetail = useDocumentStore((s) => s.internal_adoptDocumentDetail);
+  const disabled = removing || row._optimistic?.isPending;
 
   return (
-    <Flexbox horizontal align={'center'} gap={4} wrap={'wrap'}>
-      {indexable && row.chunkingStatus && (
-        <ChunksBadge
-          chunkCount={row.chunkCount}
-          chunkingError={row.chunkingError}
-          chunkingStatus={row.chunkingStatus as AsyncTaskStatus}
-          embeddingError={row.embeddingError}
-          embeddingStatus={row.embeddingStatus as AsyncTaskStatus | null}
-          finishEmbedding={row.finishEmbedding}
-          id={id}
-        />
-      )}
-      {indexable && !row.chunkingStatus && (
-        <Button
-          disabled={row._optimistic?.isPending}
-          loading={indexing}
-          outdent={'start'}
-          size={'small'}
-          type={'text'}
-          onClick={async () => {
-            setIndexing(true);
-            try {
-              await parse([id]);
-            } catch {
-              toast.error(t('operationFailed'));
-            } finally {
-              setIndexing(false);
-            }
-          }}
-        >
-          {t('FileManager.actions.chunking', { ns: 'components' })}
-        </Button>
-      )}
+    <Flexbox horizontal align={'center'} gap={4} wrap={'nowrap'}>
       <Button
-        disabled={removing || row._optimistic?.isPending}
-        outdent={!indexable}
+        aria-label={t('rename')}
+        disabled={disabled}
+        icon={PencilIcon}
         size={'small'}
-        type={'text'}
+        title={t('rename')}
+        variant={'ghost'}
         onClick={() =>
           openRenameModal({
             defaultValue: row.name,
@@ -89,15 +62,42 @@ export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
             },
           })
         }
-      >
-        {t('rename')}
-      </Button>
+      />
+      <Button
+        aria-label={t('download')}
+        disabled={disabled}
+        icon={DownloadIcon}
+        loading={downloading}
+        size={'small'}
+        title={t('download')}
+        variant={'ghost'}
+        onClick={async () => {
+          setDownloading(true);
+          try {
+            if (file) {
+              await downloadFile(await fileService.getReadableUrl(id), row.name, false);
+            } else {
+              const page = await documentService.getDocumentById(id);
+              if (!page) throw new Error('Page not found');
+              exportFile(page.content ?? '', exportFileName(row.name, 'md'));
+            }
+          } catch {
+            toast.error(t('FileManager.actions.downloadError', { ns: 'components' }));
+          } finally {
+            setDownloading(false);
+          }
+        }}
+      />
+      <PrivateRerunButton disabled={disabled} row={row} />
       <Button
         danger
-        disabled={row._optimistic?.isPending}
+        aria-label={t('delete')}
+        disabled={disabled}
+        icon={Trash2Icon}
         loading={removing}
         size={'small'}
-        type={'text'}
+        title={t('delete')}
+        variant={'ghost'}
         onClick={() =>
           confirmModal({
             content: t('FileManager.actions.confirmDelete', { ns: 'components' }),
@@ -120,9 +120,7 @@ export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
             title: row.name,
           })
         }
-      >
-        {t('delete')}
-      </Button>
+      />
     </Flexbox>
   );
 };

@@ -1,10 +1,12 @@
 import { Flexbox } from '@lobehub/ui';
+import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
 import { ArticleSkeleton } from '@/components/Skeleton/Article';
 import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { NavHeader } from '@/features/NavHeader';
+import { catalogueLayout } from '@/features/SharedLegal/catalogueLayout';
 import { DocumentList } from '@/features/SharedLegal/DocumentList';
 import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
@@ -14,11 +16,30 @@ import { densityVars } from '@/styles/densityVars';
 
 import { LibrarySurface } from './LibrarySurface';
 
+export const getPrivateDocumentsListBreakpoint = (canEdit: boolean) => (canEdit ? 960 : 760);
+
 export const privateDocumentColumns = {
   title: { key: 'title', titleKey: 'docs.home.columns.title' },
-  type: { key: 'identity', titleKey: 'libraries.documentType', width: 150 },
-  updated: { key: 'status', titleKey: 'docs.home.columns.updatedAt' },
-  actions: { key: 'actions', listSlot: 'actions', titleKey: 'libraries.actions', width: 232 },
+  type: { key: 'identity', titleKey: 'libraries.documentType', width: 86 },
+  updated: { key: 'date', titleKey: 'docs.home.columns.updatedAt', width: '15%' },
+  chunking: {
+    key: 'chunking',
+    listSlot: 'extra',
+    titleKey: 'libraries.chunkingStatus',
+    width: 164,
+  },
+  embedding: {
+    key: 'embedding',
+    listSlot: 'extra',
+    titleKey: 'libraries.embeddingStatus',
+    width: 210,
+  },
+  actions: {
+    key: 'actions',
+    listSlot: 'actions',
+    titleKey: 'libraries.actions',
+    width: 160,
+  },
 } as const;
 
 export const PrivateFileSkeleton = () => (
@@ -106,23 +127,21 @@ export const PrivateLibrarySkeleton = ({ chrome }: RouteSkeletonProps) => {
       title: t(titleKey, { ns: 'file' }),
     }));
   return (
-    <LibrarySurface
-      header={chrome !== 'body'}
-      title={title}
-      right={
-        <Flexbox horizontal gap={8}>
-          <SkeletonBar height={24} width={mobile ? 24 : 82} />
-          <SkeletonBar height={24} width={mobile ? 24 : 72} />
-        </Flexbox>
-      }
-    >
+    <LibrarySurface header={chrome !== 'body'} title={title}>
       <Flexbox gap={16}>
-        <Flexbox style={{ maxWidth: 520 }}>
-          <SkeletonBar height={32} />
-        </Flexbox>
+        <div {...stylex.props(catalogueLayout.toolbar)}>
+          <Flexbox style={{ flex: '1 1 240px', maxWidth: 520, minWidth: 0 }}>
+            <SkeletonBar height={32} />
+          </Flexbox>
+          <Flexbox horizontal gap={8}>
+            <SkeletonBar height={32} width={92} />
+            <SkeletonBar height={32} width={88} />
+          </Flexbox>
+        </div>
         <DocumentList
           loading
           columns={columns}
+          compactAt={getPrivateDocumentsListBreakpoint(canEdit)}
           empty={null}
           label={title}
           mobile={mobile}
