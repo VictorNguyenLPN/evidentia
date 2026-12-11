@@ -1,4 +1,6 @@
 export default {
+  'FileManager.actions.openItem': 'Open',
+  'FileManager.actions.previewItem': 'Preview',
   'ArgsInput.addArgument': 'Add Argument',
   'ArgsInput.argumentPlaceholder': 'Argument {{index}}',
   'ArgsInput.enterFirstArgument': 'Enter first argument...',

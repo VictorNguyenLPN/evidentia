@@ -99,7 +99,8 @@ const styles = createStaticStyles(({ css }) => ({
 
     transition: all ${cssVar.motionDurationMid};
 
-    &:hover {
+    &:hover,
+    &:focus-within {
       border-color: ${cssVar.colorPrimary};
       box-shadow: ${cssVar.boxShadowTertiary};
 
@@ -116,6 +117,14 @@ const styles = createStaticStyles(({ css }) => ({
       }
 
       .floatingChunkBadge {
+        opacity: 1;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .actions,
+      .checkbox,
+      .dropdown {
         opacity: 1;
       }
     }
@@ -364,6 +373,8 @@ const MasonryFileItem = memo<MasonryFileItemProps>(
       filename: name,
       id,
       libraryId: knowledgeBaseId,
+      onOpen: isFolder ? undefined : handleItemDoubleClick,
+      onPreview: isFolder || knowledgeBaseId ? undefined : handleItemClick,
       size,
       sourceType,
       url,

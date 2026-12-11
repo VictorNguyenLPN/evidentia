@@ -57,6 +57,8 @@
   "FileManager.actions.moveToOtherLibrary": "Chuyển sang cơ sở tri thức khác",
   "FileManager.actions.moveToRoot": "Di chuyển đến thư mục gốc",
   "FileManager.actions.moving": "Đang di chuyển...",
+  "FileManager.actions.openItem": "Mở",
+  "FileManager.actions.previewItem": "Xem trước",
   "FileManager.actions.removeFromLibrary": "Xóa khỏi cơ sở tri thức",
   "FileManager.actions.removeFromLibrarySuccess": "Đã xóa tệp thành công.",
   "FileManager.actions.rename": "Đổi tên",

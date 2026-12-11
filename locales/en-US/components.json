@@ -57,6 +57,8 @@
   "FileManager.actions.moveToOtherLibrary": "Move to another Knowledge Base",
   "FileManager.actions.moveToRoot": "Move to root directory",
   "FileManager.actions.moving": "Moving...",
+  "FileManager.actions.openItem": "Open",
+  "FileManager.actions.previewItem": "Preview",
   "FileManager.actions.removeFromLibrary": "Remove from Knowledge Base",
   "FileManager.actions.removeFromLibrarySuccess": "File removed successfully.",
   "FileManager.actions.rename": "Rename",

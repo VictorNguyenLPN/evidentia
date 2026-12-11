@@ -57,6 +57,8 @@
   "FileManager.actions.moveToOtherLibrary": "移动到其他知识库",
   "FileManager.actions.moveToRoot": "移动到根目录",
   "FileManager.actions.moving": "正在移动...",
+  "FileManager.actions.openItem": "打开",
+  "FileManager.actions.previewItem": "预览",
   "FileManager.actions.removeFromLibrary": "从知识库中移除",
   "FileManager.actions.removeFromLibrarySuccess": "文件移除成功。",
   "FileManager.actions.rename": "重命名",
