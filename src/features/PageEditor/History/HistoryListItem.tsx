@@ -89,6 +89,19 @@ const styles = createStaticStyles(({ css }) => ({
         opacity: 1;
       }
     }
+
+    @media (hover: none), (pointer: coarse) {
+      .history-actions {
+        pointer-events: auto;
+        position: static;
+        transform: none;
+        opacity: 1;
+      }
+
+      &:is(:hover, :focus-within) .history-source-tag {
+        opacity: 1;
+      }
+    }
   `,
   rowCurrent: css`
     cursor: default;
