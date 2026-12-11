@@ -11,7 +11,6 @@ import {
   Icon,
   Input,
   Select,
-  Table,
   type TableColumn,
   Tag,
   Tooltip,
@@ -20,6 +19,7 @@ import { Footprints, Play, RotateCcw, SearchIcon } from 'lucide-react';
 import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { InlineTable } from '@/components/InlineTable';
 import { SegmentBar } from '@/features/Eval/SegmentBar';
 import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { densityVars } from '@/styles/densityVars';
@@ -91,12 +91,11 @@ const styles = createStaticStyles(({ css }) => ({
   `,
   filterBar: css`
     padding-block: ${densityVars.contentGap};
-    padding-inline: 20px;
     border-block-end: 1px solid ${cssVar.colorBorderSecondary};
   `,
   summaryBar: css`
     padding-block: ${densityVars.cardPadding};
-    padding-inline: 20px;
+    padding-inline: 24px;
     border-block-end: 1px solid ${cssVar.colorBorderSecondary};
   `,
   summaryLabel: css`
@@ -597,38 +596,34 @@ const CaseResultsTable = memo<CaseResultsTableProps>(
             {statusChips.map((chip) => {
               const isActive = statusFilter === chip.value;
               return (
-                <span
+                <button
+                  aria-pressed={isActive}
                   className={`${styles.chip}${isActive ? ` ${styles.chipActive}` : ''}`}
                   key={chip.value}
-                  role={'button'}
-                  tabIndex={0}
+                  type={'button'}
                   onClick={() => setStatusFilter(isActive ? 'all' : chip.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setStatusFilter(isActive ? 'all' : chip.value);
-                    }
-                  }}
                 >
                   <span className={styles.chipDot} style={{ backgroundColor: chip.color }} />
                   {chip.label}
                   <span className={styles.chipCount}>{chip.count}</span>
-                </span>
+                </button>
               );
             })}
           </Flexbox>
         </Flexbox>
 
         {/* Filters */}
-        <Flexbox horizontal align="center" className={styles.filterBar} gap={8}>
+        <Flexbox horizontal align="center" className={styles.filterBar} gap={8} wrap="wrap">
           <Input
             allowClear
+            aria-label={t('table.search.placeholder')}
             placeholder={t('table.search.placeholder')}
             prefix={<Icon icon={SearchIcon} size={14} />}
-            style={{ width: 240 }}
+            style={{ maxWidth: '100%', width: 240 }}
             onChange={(e) => setSearchText(e.target.value)}
           />
           <Select
+            aria-label={t('table.columns.status')}
             style={{ width: 120 }}
             value={statusFilter}
             options={[
@@ -647,7 +642,7 @@ const CaseResultsTable = memo<CaseResultsTableProps>(
             {t('table.total', { count: filteredResults.length })}
           </span>
         </Flexbox>
-        <Table
+        <InlineTable
           columns={columns}
           dataSource={filteredResults}
           rowKey="testCaseId"
