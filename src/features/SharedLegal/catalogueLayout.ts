@@ -6,6 +6,8 @@ import { densityTokens } from '@/styles/density.stylex';
 
 import type { LegalDisplayPreferences } from './catalogue';
 
+export const EMBEDDING_DONUT_SIZE = 168;
+
 export const legalDocumentColumns = {
   title: { key: 'title', titleKey: 'sharedLegal.documentTitle' },
   identity: { key: 'identity', titleKey: 'sharedLegal.identity', width: 175 },
@@ -30,6 +32,16 @@ export const catalogueLayout = stylex.create({
       '@container (max-width: 920px)': 'minmax(0, 1fr)',
     },
     gap: densityTokens['--lobe-density-section-gap'],
+  },
+  embeddingPanel: { containerType: 'inline-size' },
+  embeddingBody: {
+    alignItems: 'center',
+    display: 'grid',
+    gap: densityTokens['--lobe-density-section-gap'],
+    gridTemplateColumns: {
+      'default': `${EMBEDDING_DONUT_SIZE}px minmax(0, 1fr)`,
+      '@container (max-width: 340px)': 'minmax(0, 1fr)',
+    },
   },
   toolbar: {
     display: 'flex',

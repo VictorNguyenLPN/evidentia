@@ -19,7 +19,12 @@ import {
   normalizeLegalDisplay,
   readCatalogueQuery,
 } from './catalogue';
-import { catalogueLayout, getCatalogueGridStyle, legalDocumentColumns } from './catalogueLayout';
+import {
+  catalogueLayout,
+  EMBEDDING_DONUT_SIZE,
+  getCatalogueGridStyle,
+  legalDocumentColumns,
+} from './catalogueLayout';
 import { DocumentList } from './DocumentList';
 import { DocumentReaderSkeleton } from './DocumentReaderSkeleton';
 
@@ -69,7 +74,7 @@ export const CatalogueOverviewSkeleton = () => (
         </Flexbox>
       </Flexbox>
     </Flexbox>
-    <Flexbox gap={12} {...stylex.props(styles.panel)}>
+    <Flexbox gap={12} {...stylex.props(styles.panel, catalogueLayout.embeddingPanel)}>
       <SkeletonBar height={18} width={'50%'} />
       <EmbeddingSummarySkeleton />
     </Flexbox>
@@ -77,12 +82,16 @@ export const CatalogueOverviewSkeleton = () => (
 );
 
 export const EmbeddingSummarySkeleton = () => (
-  <Flexbox aria-busy gap={10}>
-    <SkeletonBar height={24} width={'26%'} />
-    <SkeletonBar height={8} />
-    <SkeletonBar height={16} width={'65%'} />
-    <SkeletonBar height={14} width={'45%'} />
-  </Flexbox>
+  <div aria-busy {...stylex.props(catalogueLayout.embeddingBody)}>
+    <SkeletonBar height={EMBEDDING_DONUT_SIZE} radius={'50%'} width={EMBEDDING_DONUT_SIZE} />
+    <Flexbox gap={10}>
+      <SkeletonBar height={16} width={'65%'} />
+      <SkeletonBar height={12} width={'85%'} />
+      <SkeletonBar height={6} />
+      <SkeletonBar height={12} width={'72%'} />
+      <SkeletonBar height={6} />
+    </Flexbox>
+  </div>
 );
 
 export const CatalogueResultsSkeleton = () => (

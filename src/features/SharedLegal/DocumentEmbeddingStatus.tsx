@@ -11,6 +11,7 @@ import { legalDocumentSelectors } from '@/store/legalDocument/selectors';
 import { useLegalDocumentStore } from '@/store/legalDocument/store';
 import { densityTokens } from '@/styles/density.stylex';
 
+import { catalogueLayout, EMBEDDING_DONUT_SIZE } from './catalogueLayout';
 import { EmbeddingSummarySkeleton } from './CatalogueSkeleton';
 
 const styles = stylex.create({
@@ -28,38 +29,66 @@ const styles = stylex.create({
     gap: densityTokens['--lobe-density-content-gap'],
     marginBlockStart: densityTokens['--lobe-density-content-gap'],
   },
-  coverage: { display: 'grid', gap: 2 },
-  total: { fontSize: 26, fontVariantNumeric: 'tabular-nums', fontWeight: 600, lineHeight: 1.15 },
-  secondary: { color: cssVar.colorTextSecondary, fontSize: 12 },
-  counts: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: densityTokens['--lobe-density-content-gap'],
-  },
-  count: { fontVariantNumeric: 'tabular-nums', fontWeight: 600 },
-  recommended: { display: 'grid', gap: 2, minWidth: 0 },
-  models: { display: 'grid', gap: 8, listStyle: 'none', margin: 0, padding: 0 },
-  model: {
-    borderColor: cssVar.colorBorderSecondary,
-    borderTopStyle: 'solid',
-    borderTopWidth: 1,
+  donut: { justifySelf: 'center' },
+  coverage: {
     display: 'grid',
     gap: 4,
-    overflowWrap: 'anywhere',
-    paddingBlockStart: 8,
+    justifyItems: 'center',
+    lineHeight: 1.2,
+    maxWidth: 136,
+    textAlign: 'center',
+    whiteSpace: 'normal',
   },
-  modelName: { fontSize: 13, overflowWrap: 'anywhere' },
+  total: { fontSize: 32, fontVariantNumeric: 'tabular-nums', fontWeight: 600 },
+  secondary: { color: cssVar.colorTextSecondary, fontSize: 12 },
+  modelPanel: {
+    display: 'grid',
+    gap: densityTokens['--lobe-density-content-gap'],
+    minWidth: 0,
+  },
+  modelHeading: { fontSize: 13, fontWeight: 600, margin: 0 },
+  models: {
+    columnGap: 8,
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr) auto auto',
+    listStyle: 'none',
+    margin: 0,
+    padding: 0,
+    rowGap: 10,
+  },
+  model: {
+    alignItems: 'center',
+    display: 'grid',
+    gridColumnEnd: '-1',
+    gridColumnStart: '1',
+    gridTemplateColumns: 'subgrid',
+    rowGap: 4,
+  },
+  modelName: { fontSize: 13, gridColumnEnd: '-1', gridColumnStart: '1', overflowWrap: 'anywhere' },
+  value: { fontSize: 12, fontVariantNumeric: 'tabular-nums', textAlign: 'end' },
+  share: { fontWeight: 600 },
 });
 
 export const DocumentEmbeddingStatus = () => {
   const { i18n, t } = useTranslation('file');
   const headingId = useId();
+  const modelsHeadingId = useId();
   const sync = legalDocumentActions.useFetchEmbeddingSummary();
   const summary = useLegalDocumentStore(legalDocumentSelectors.embeddingSummary);
   const number = new Intl.NumberFormat(i18n.resolvedLanguage);
+  const percent = new Intl.NumberFormat(i18n.resolvedLanguage, {
+    maximumFractionDigits: 1,
+    style: 'percent',
+  });
+  const total = summary ? summary.eligibleDocumentCount + summary.metadataOnlyDocumentCount : 0;
+  const ratio = (count: number) => (total ? count / total : 0);
+  const coverage = ratio(summary?.documentCount ?? 0);
 
   return (
-    <section aria-labelledby={headingId} {...stylex.props(styles.panel)}>
+    <section
+      aria-labelledby={headingId}
+      {...stylex.props(styles.panel, catalogueLayout.embeddingPanel)}
+    >
       <h2 id={headingId} {...stylex.props(styles.heading)}>
         {t('sharedLegal.embeddingTitle')}
       </h2>
@@ -76,81 +105,63 @@ export const DocumentEmbeddingStatus = () => {
               {!!sync.error && (
                 <AsyncError error={sync.error} variant={'inline'} onRetry={sync.revalidate} />
               )}
-              <div {...stylex.props(styles.coverage)}>
-                <span {...stylex.props(styles.total)}>
-                  {number.format(summary.documentCount)} /{' '}
-                  {number.format(summary.eligibleDocumentCount)}
-                </span>
-                <div aria-hidden>
+              <div {...stylex.props(catalogueLayout.embeddingBody)}>
+                <div {...stylex.props(styles.donut)}>
                   <Progress
-                    showInfo={false}
-                    size={'small'}
-                    percent={
-                      summary.eligibleDocumentCount
-                        ? (summary.documentCount / summary.eligibleDocumentCount) * 100
-                        : 0
-                    }
+                    aria-label={t('sharedLegal.embeddingCoverage')}
+                    aria-valuetext={`${percent.format(coverage)} (${number.format(summary.documentCount)} / ${number.format(total)})`}
+                    percent={coverage * 100}
+                    size={EMBEDDING_DONUT_SIZE}
+                    strokeColor={coverage ? cssVar.colorSuccess : 'transparent'}
+                    strokeWidth={12}
+                    type={'circle'}
+                    format={() => (
+                      <span {...stylex.props(styles.coverage)}>
+                        <strong {...stylex.props(styles.total)}>{percent.format(coverage)}</strong>
+                        <span {...stylex.props(styles.secondary)}>
+                          {t('sharedLegal.embeddingCompleted')}
+                        </span>
+                        <span {...stylex.props(styles.secondary, styles.value)}>
+                          {number.format(summary.documentCount)} / {number.format(total)}
+                        </span>
+                      </span>
+                    )}
                   />
                 </div>
-              </div>
-              {/* <div {...stylex.props(styles.counts)}>
-                <span {...stylex.props(styles.secondary)}>
-                  {t('sharedLegal.embeddingVectors')}{' '}
-                  <strong {...stylex.props(styles.count)}>
-                    {number.format(summary.vectorCount)}
-                  </strong>
-                </span>
-                <span {...stylex.props(styles.secondary)}>
-                  {t('sharedLegal.embeddingMetadataOnly')}{' '}
-                  <strong {...stylex.props(styles.count)}>
-                    {number.format(summary.metadataOnlyDocumentCount)}
-                  </strong>
-                </span>
-              </div> */}
-              <div {...stylex.props(styles.recommended)}>
-                <div>
-                  <code {...stylex.props(styles.modelName)}>{summary.recommendedModel.model}</code>
-                  <span {...stylex.props(styles.secondary)}>
-                    {' '}
-                    · {summary.recommendedModel.provider}
-                  </span>
+                <div {...stylex.props(styles.modelPanel)}>
+                  <h3 id={modelsHeadingId} {...stylex.props(styles.modelHeading)}>
+                    {t('sharedLegal.embeddingModels')}
+                  </h3>
+                  {summary.models.length ? (
+                    <ul aria-labelledby={modelsHeadingId} {...stylex.props(styles.models)}>
+                      {summary.models.map(({ documentCount, model }) => (
+                        <li key={model} {...stylex.props(styles.model)}>
+                          <code {...stylex.props(styles.modelName)}>
+                            {model.split('/').at(-1) || model}
+                          </code>
+                          <Progress
+                            aria-hidden
+                            percent={ratio(documentCount) * 100}
+                            showInfo={false}
+                            size={6}
+                            strokeColor={cssVar.colorSuccess}
+                          />
+                          <span {...stylex.props(styles.secondary, styles.value)}>
+                            {number.format(documentCount)}
+                          </span>
+                          <strong {...stylex.props(styles.value, styles.share)}>
+                            {percent.format(ratio(documentCount))}
+                          </strong>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <span {...stylex.props(styles.secondary)}>
+                      {t('sharedLegal.embeddingNoModels')}
+                    </span>
+                  )}
                 </div>
               </div>
-              {summary.models.length > 0 && (
-                <ul aria-label={t('sharedLegal.embeddingModels')} {...stylex.props(styles.models)}>
-                  {summary.models.map(
-                    ({ dimensions, documentCount, model, provider, vectorCount }) => (
-                      <li
-                        key={JSON.stringify([provider, model, dimensions])}
-                        {...stylex.props(styles.model)}
-                      >
-                        <div>
-                          <code {...stylex.props(styles.modelName)}>{model}</code>
-                          <span {...stylex.props(styles.secondary)}>
-                            {' '}
-                            · {provider} ·{' '}
-                            {t('sharedLegal.embeddingDimensions', { count: dimensions })}
-                          </span>
-                        </div>
-                        <div {...stylex.props(styles.counts)}>
-                          <span {...stylex.props(styles.secondary)}>
-                            {t('sharedLegal.embeddingCoverage')}{' '}
-                            <strong {...stylex.props(styles.count)}>
-                              {number.format(documentCount)}
-                            </strong>
-                          </span>
-                          <span {...stylex.props(styles.secondary)}>
-                            {t('sharedLegal.embeddingVectors')}{' '}
-                            <strong {...stylex.props(styles.count)}>
-                              {number.format(vectorCount)}
-                            </strong>
-                          </span>
-                        </div>
-                      </li>
-                    ),
-                  )}
-                </ul>
-              )}
             </>
           )}
         </AsyncBoundary>

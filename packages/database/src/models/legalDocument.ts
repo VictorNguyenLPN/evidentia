@@ -46,8 +46,7 @@ export class LegalDocumentModel {
         FROM ${legalDocumentChunks}
         GROUP BY ${legalDocumentChunks.documentId}
       ), coverage AS (
-        SELECT ${legalDocumentChunks.documentId} AS document_id, ${legalDocumentEmbeddings.provider} AS provider,
-          ${legalDocumentEmbeddings.model} AS model, ${legalDocumentEmbeddings.dimensions} AS dimensions,
+        SELECT ${legalDocumentChunks.documentId} AS document_id, ${legalDocumentEmbeddings.model} AS model,
           count(*) AS vector_count, corpus.eligible AND count(*) = chunk_counts.chunk_count AS complete
         FROM ${legalDocumentEmbeddings}
         JOIN ${legalDocumentChunks} ON ${legalDocumentChunks.id} = ${legalDocumentEmbeddings.chunkId}
@@ -56,17 +55,18 @@ export class LegalDocumentModel {
         GROUP BY ${legalDocumentChunks.documentId}, ${legalDocumentEmbeddings.provider},
           ${legalDocumentEmbeddings.model}, ${legalDocumentEmbeddings.dimensions}, corpus.eligible, chunk_counts.chunk_count
       ), models AS (
-        SELECT provider, model, dimensions,
-          count(*) FILTER (WHERE complete)::int AS "documentCount", sum(vector_count)::int AS "vectorCount"
+        SELECT model,
+          count(DISTINCT document_id) FILTER (WHERE complete)::int AS "documentCount",
+          sum(vector_count)::int AS "vectorCount"
         FROM coverage
-        GROUP BY provider, model, dimensions
+        GROUP BY model
       )
       SELECT
         (SELECT count(*) FILTER (WHERE eligible)::int FROM corpus) AS "eligibleDocumentCount",
         (SELECT count(*) FILTER (WHERE NOT eligible)::int FROM corpus) AS "metadataOnlyDocumentCount",
         (SELECT count(DISTINCT document_id) FILTER (WHERE complete)::int FROM coverage) AS "documentCount",
         (SELECT coalesce(sum(vector_count), 0)::int FROM coverage) AS "vectorCount",
-        (SELECT coalesce(jsonb_agg(models ORDER BY provider, model, dimensions), '[]'::jsonb) FROM models) AS models
+        (SELECT coalesce(jsonb_agg(models ORDER BY "documentCount" DESC, model), '[]'::jsonb) FROM models) AS models
     `);
     return stats;
   };

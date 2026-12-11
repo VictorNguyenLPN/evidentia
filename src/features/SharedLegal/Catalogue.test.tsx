@@ -152,44 +152,47 @@ beforeEach(() => {
 });
 
 describe('legal catalogue controls', () => {
-  it('shows zero coverage and the recommended model for the empty vector store', () => {
+  it('shows zero coverage and an empty model list state for the empty vector store', () => {
     open();
     const embedding = within(screen.getByRole('region', { name: 'Dense embedding' }));
-    expect(embedding.getByText('0 / 299')).toBeVisible();
-    expect(embedding.getByText('text-embedding-3-small')).toBeVisible();
+    expect(embedding.getByText('0 / 306')).toBeVisible();
+    expect(embedding.getByText('0%')).toBeVisible();
+    expect(embedding.getByText('No stored embeddings.')).toBeVisible();
+    expect(embedding.queryByText('text-embedding-3-small')).toBeNull();
     expect(embedding.queryByRole('list')).toBeNull();
   });
 
-  it('lists stored model and dimension groups separately below the recommended model', () => {
+  it('shows overall and per-model coverage against the full corpus and hides the org', () => {
     mocks.embeddingSummary = {
       ...mocks.embeddingSummary!,
-      documentCount: 1,
+      documentCount: 153,
       models: [
         {
-          dimensions: 1024,
-          documentCount: 1,
-          model: 'text-embedding-3-small',
-          provider: 'openai',
-          vectorCount: 3,
+          documentCount: 120,
+          model: 'example-org/dense-model',
+          vectorCount: 500,
         },
         {
-          dimensions: 768,
-          documentCount: 0,
+          documentCount: 61,
           model: 'local-example',
-          provider: 'ollama',
-          vectorCount: 1,
+          vectorCount: 250,
         },
       ],
-      vectorCount: 4,
+      vectorCount: 750,
     };
     open();
     const embedding = within(screen.getByRole('region', { name: 'Dense embedding' }));
-    const models = within(
-      embedding.getByRole('list', { name: 'Stored embeddings by model' }),
-    ).getAllByRole('listitem');
-    expect(embedding.getByText('1 / 299')).toBeVisible();
-    expect(models[0]).toHaveTextContent('text-embedding-3-small · openai · 1024 dimensions');
-    expect(models[1]).toHaveTextContent('local-example · ollama · 768 dimensions');
+    const models = within(embedding.getByRole('list', { name: 'Documents by model' }));
+    const [dense, local] = models.getAllByRole('listitem');
+    expect(embedding.getByText('153 / 306')).toBeVisible();
+    expect(embedding.getByText('50%')).toBeVisible();
+    expect(within(dense).getByText('dense-model')).toBeVisible();
+    expect(within(dense).getByText('120')).toBeVisible();
+    expect(within(dense).getByText('39.2%')).toBeVisible();
+    expect(within(local).getByText('local-example')).toBeVisible();
+    expect(within(local).getByText('61')).toBeVisible();
+    expect(within(local).getByText('19.9%')).toBeVisible();
+    expect(embedding.queryByText(/example-org/)).toBeNull();
   });
 
   it('shows the full catalogue status breakdown above search even when the results are filtered', () => {

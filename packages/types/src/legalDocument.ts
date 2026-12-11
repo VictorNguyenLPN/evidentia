@@ -26,9 +26,9 @@ export interface SharedLegalDocument extends SharedLegalDocumentSummary {
   sourceUrl: string;
   warningCount: number;
 }
-export interface SharedLegalEmbeddingModelStats extends FilesConfigItem {
-  dimensions: number;
+export interface SharedLegalEmbeddingModelStats {
   documentCount: number;
+  model: string;
   vectorCount: number;
 }
 
