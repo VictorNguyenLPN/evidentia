@@ -1,8 +1,9 @@
-import { SquarePen } from 'lucide-react';
+import { ShieldCheckIcon, SquarePen } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getRouteById } from '@/config/routes';
+import { hasAdminRole, useSession } from '@/libs/better-auth/authClient';
 import { SidebarTabKey } from '@/store/global/initialState';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 
@@ -37,6 +38,7 @@ export interface NavLayout {
 export const useNavLayout = (): NavLayout => {
   const { t } = useTranslation(['common', 'chat', 'topic']);
   const { hideGitHub } = useServerConfigStore(featureFlagsSelectors);
+  const { data: session, error } = useSession();
 
   const topNavItems: NavItem[] = [
     {
@@ -52,6 +54,14 @@ export const useNavLayout = (): NavLayout => {
       url: '/resource',
     },
   ];
+  if (!error && hasAdminRole(session?.user.role)) {
+    topNavItems.push({
+      icon: ShieldCheckIcon,
+      key: SidebarTabKey.Admin,
+      title: t('admin.title'),
+      url: '/admin',
+    });
+  }
   const bottomMenuItems: NavItem[] = [];
 
   const footer = useMemo(

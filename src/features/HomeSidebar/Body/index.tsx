@@ -25,13 +25,19 @@ const Body = memo(() => {
   const { panelPaddingInline } = useNavItemMetrics();
   const tab = useActiveTabKey();
   const { topNavItems } = useNavLayout();
-  const documents = topNavItems.find((item) => item.key === GroupKey.Resource)!;
+  const links = topNavItems.filter((item) => item.url && item.key !== 'home');
 
   return (
     <Flexbox gap={1} paddingInline={panelPaddingInline}>
-      <WorkspaceLink to={documents.url!}>
-        <NavItem active={tab === documents.key} icon={documents.icon} title={documents.title} />
-      </WorkspaceLink>
+      {links.map((item) => (
+        <WorkspaceLink
+          aria-current={tab === item.key ? 'page' : undefined}
+          key={item.key}
+          to={item.url!}
+        >
+          <NavItem active={tab === item.key} icon={item.icon} title={item.title} />
+        </WorkspaceLink>
+      ))}
       <LegalConversations />
     </Flexbox>
   );

@@ -16,6 +16,7 @@ describe('Evidentia surface policy', () => {
     'aiAgent.execAgent',
     'aiChat.decide',
     'agent.getBuiltinAgent',
+    'admin.status',
     'topic.updateTopicModel',
     'project.createProject',
   ])('keeps %s at the RPC boundary', (path) => {
@@ -23,6 +24,9 @@ describe('Evidentia surface policy', () => {
   });
   it.each([
     '/',
+    '/admin',
+    '/admin/users',
+    '/admin/database',
     '/agent/a',
     '/agent/a/topic-1',
     '/resource',
@@ -38,6 +42,10 @@ describe('Evidentia surface policy', () => {
     expect(isLegalPathAllowed(path)).toBe(true);
   });
   it.each([
+    '/acme/admin',
+    '/acme/admin/users',
+    '/admin/accounts',
+    '/admin/database/backup',
     '/tasks',
     '/task/t-1',
     '/goals',

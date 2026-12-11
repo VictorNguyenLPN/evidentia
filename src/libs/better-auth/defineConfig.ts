@@ -9,6 +9,7 @@ import { verifyPassword as defaultVerifyPassword } from 'better-auth/crypto';
 import { type BetterAuthOptions } from 'better-auth/minimal';
 import { betterAuth } from 'better-auth/minimal';
 import { admin, emailOTP, genericOAuth, magicLink } from 'better-auth/plugins';
+import { adminAc, userAc } from 'better-auth/plugins/admin/access';
 import { type BetterAuthPlugin } from 'better-auth/types';
 import { EnvHttpProxyAgent, setGlobalDispatcher } from 'undici';
 
@@ -311,7 +312,7 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
       changeEmailUniqueness(),
       emailWhitelist(),
       ...(process.env.DISABLE_MOBILE_AUTH === '1' ? [] : [expo()]),
-      admin(),
+      admin({ roles: { admin: adminAc, user: userAc } }),
       // Email OTP plugin for mobile verification
       emailOTP({
         expiresIn: OTP_EXPIRES_IN,

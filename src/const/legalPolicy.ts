@@ -64,6 +64,9 @@ const AGENT_SETTINGS = new Set([
 export const isLegalPathAllowed = (pathname: string): boolean => {
   const parts = pathname.split('/').filter(Boolean);
   if (!parts.length) return true;
+  if (parts[0] === 'admin') {
+    return parts.length === 1 || (parts.length === 2 && ['users', 'database'].includes(parts[1]));
+  }
   if (RETIRED_ROOTS.has(parts[0])) return false;
   const roots = new Set(['agent', 'eval', 'onboarding', 'page', 'resource', 'settings']);
   if (!roots.has(parts[0])) parts.shift();

@@ -21,6 +21,9 @@ const styles = stylex.create({
   },
   scroll: { flex: '1', minHeight: 0, overflowY: 'auto' },
   title: {
+    fontSize: 'inherit',
+    fontWeight: 'inherit',
+    marginBlock: 0,
     marginInlineStart: 8,
     overflow: 'hidden',
     textOverflow: 'ellipsis',
@@ -38,20 +41,24 @@ export const LibrarySurface = ({
   header?: boolean;
   right?: ReactNode;
   title: string;
-}) => (
-  <Flexbox height={'100%'}>
-    {header && (
-      <NavHeader
-        left={<span {...stylex.props(styles.title)}>{title}</span>}
-        right={right}
-        style={{ borderBlockEnd: `1px solid ${cssVar.colorBorderSecondary}` }}
-      />
-    )}
-    <div {...stylex.props(styles.scroll)}>
-      <div {...stylex.props(styles.content)}>{children}</div>
-    </div>
-  </Flexbox>
-);
+}) => {
+  const Content = header ? 'main' : 'div';
+  return (
+    <Flexbox height={'100%'}>
+      {header && (
+        <NavHeader
+          as="header"
+          left={<h1 {...stylex.props(styles.title)}>{title}</h1>}
+          right={right}
+          style={{ borderBlockEnd: `1px solid ${cssVar.colorBorderSecondary}` }}
+        />
+      )}
+      <Content {...stylex.props(styles.scroll)}>
+        <div {...stylex.props(styles.content)}>{children}</div>
+      </Content>
+    </Flexbox>
+  );
+};
 
 /** Account resources use the personal transport scope even after a workspace deep link. */
 export const PersonalLibraryScope = ({ children }: { children: ReactNode }) => {

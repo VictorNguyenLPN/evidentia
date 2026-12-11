@@ -11,6 +11,7 @@ import { type TopicGroupMode } from '@/types/topic';
 import { AsyncLocalStorage } from '@/utils/localStorage';
 
 export enum SidebarTabKey {
+  Admin = 'admin',
   Chat = 'chat',
   Community = 'community',
   Dashboard = 'dashboard',

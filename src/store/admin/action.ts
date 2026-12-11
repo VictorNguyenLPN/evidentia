@@ -1,0 +1,56 @@
+import { createReplicaSlice, identityOnlyScope, recordLens } from '@/libs/replica';
+import { normalizeAsyncError } from '@/libs/swr/normalizeError';
+import {
+  type AdminRole,
+  adminService,
+  type AdminStatus,
+  type AdminUserPage,
+} from '@/services/admin';
+
+import { adminStatusResource, type AdminUserPageParams, adminUserPageResource } from './projection';
+import { type AdminState, useAdminStore } from './store';
+
+class AdminActions {
+  readonly #pages = createReplicaSlice(adminUserPageResource, {
+    effects: {
+      onError: (error, _params, { key, scope }) => {
+        const { status } = normalizeAsyncError(error);
+        if (key !== undefined && (status === 401 || status === 403))
+          void this.#pages.remove(key, scope);
+      },
+    },
+    fetcher: ({ offset, search }) => adminService.listUsers(offset, search),
+    get: useAdminStore.getState,
+    set: useAdminStore.setState,
+    stateKey: 'replica',
+    view: recordLens<AdminState, AdminUserPage>('pages'),
+  });
+
+  readonly #status = createReplicaSlice(adminStatusResource, {
+    effects: {
+      onError: (error, _params, { key, scope }) => {
+        const { status } = normalizeAsyncError(error);
+        if (key !== undefined && (status === 401 || status === 403))
+          void this.#status.remove(key, scope);
+      },
+    },
+    fetcher: adminService.status,
+    get: useAdminStore.getState,
+    set: useAdminStore.setState,
+    stateKey: 'statusReplica',
+    view: recordLens<AdminState, AdminStatus>('statuses'),
+  });
+
+  useFetchStatus = (viewerId: string) => this.#status.useSync({ viewerId });
+
+  useFetchUsers = (params: AdminUserPageParams) => this.#pages.useSync(params);
+
+  updateRole = async (userId: string, role: AdminRole) => {
+    const scope = identityOnlyScope.get();
+    await adminService.setRole(userId, role);
+    await this.#pages.clearScope(scope);
+    if (scope === identityOnlyScope.get()) await this.#pages.revalidate();
+  };
+}
+
+export const adminActions = new AdminActions();
