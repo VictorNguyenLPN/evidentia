@@ -45,6 +45,14 @@ class AdminActions {
 
   useFetchUsers = (params: AdminUserPageParams) => this.#pages.useSync(params);
 
+  deleteUser = async (userId: string) => {
+    const scope = identityOnlyScope.get();
+    await adminService.deleteUser(userId);
+    await Promise.all([this.#pages.clearScope(scope), this.#status.clearScope(scope)]);
+    if (scope !== identityOnlyScope.get()) return;
+    await Promise.all([this.#pages.revalidate(), this.#status.revalidate()]);
+  };
+
   updateRole = async (userId: string, role: AdminRole) => {
     const scope = identityOnlyScope.get();
     await adminService.setRole(userId, role);

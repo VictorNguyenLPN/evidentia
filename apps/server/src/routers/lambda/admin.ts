@@ -1,12 +1,12 @@
 import { TRPCError } from '@trpc/server';
-import { asc, eq, or, sql } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 
-import { ADMIN_PAGE_SIZE, ADMIN_SEARCH_MAX_LENGTH } from '@/const/admin';
+import { ADMIN_SEARCH_MAX_LENGTH } from '@/const/admin';
 import { users } from '@/database/schemas';
-import { ilikeContains } from '@/database/utils/like';
 import { authedProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
+import { deleteAdminUser, listAdminUsers } from '@/server/services/admin/users';
 import { hasAdminRole } from '@/utils/adminRole';
 
 const systemAdminProcedure = authedProcedure.use(serverDatabase).use(async ({ ctx, next }) => {
@@ -24,6 +24,12 @@ const systemAdminProcedure = authedProcedure.use(serverDatabase).use(async ({ ct
 });
 
 export const adminRouter = router({
+  deleteUser: systemAdminProcedure
+    .input(z.object({ userId: z.string().min(1) }))
+    .mutation(async ({ ctx, input: { userId } }) => {
+      if (ctx.userId === userId) throw new TRPCError({ code: 'FORBIDDEN' });
+      await deleteAdminUser(ctx.serverDB, userId);
+    }),
   status: systemAdminProcedure.query(async ({ ctx }) => {
     const [accountCount, { rows }] = await Promise.all([
       ctx.serverDB.$count(users),
@@ -45,27 +51,5 @@ export const adminRouter = router({
         search: z.string().trim().max(ADMIN_SEARCH_MAX_LENGTH).default(''),
       }),
     )
-    .query(async ({ ctx, input: { offset, search } }) => {
-      const where = search
-        ? or(ilikeContains(users.fullName, search), ilikeContains(users.email, search))
-        : undefined;
-      const [total, rows] = await Promise.all([
-        ctx.serverDB.$count(users, where),
-        ctx.serverDB
-          .select({ email: users.email, id: users.id, name: users.fullName, role: users.role })
-          .from(users)
-          .where(where)
-          .orderBy(asc(users.email), asc(users.id))
-          .limit(ADMIN_PAGE_SIZE)
-          .offset(offset),
-      ]);
-
-      return {
-        total,
-        users: rows.map(({ email, id, name, role }) => {
-          const accountRole: 'admin' | 'user' = hasAdminRole(role) ? 'admin' : 'user';
-          return { email, id, name, role: accountRole };
-        }),
-      };
-    }),
+    .query(({ ctx, input: { offset, search } }) => listAdminUsers(ctx.serverDB, offset, search)),
 });

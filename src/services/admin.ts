@@ -5,9 +5,12 @@ export type AdminRole = 'admin' | 'user';
 
 export interface AdminUser {
   email: string | null;
+  fileCount: number;
   id: string;
+  messageCount: number;
   name: string | null;
   role: AdminRole;
+  tokenCount: number;
 }
 
 export interface AdminUserPage {
@@ -16,6 +19,8 @@ export interface AdminUserPage {
 }
 
 export const adminService = {
+  deleteUser: (userId: string) =>
+    lambdaClient.admin.deleteUser.mutate({ userId }, { context: { showNotification: false } }),
   listUsers: (offset: number, search: string): Promise<AdminUserPage> =>
     lambdaClient.admin.users.query({ offset, search }, { context: { showNotification: false } }),
   setRole: async (userId: string, role: AdminRole): Promise<void> => {
