@@ -95,6 +95,8 @@ export const QueryFileListSchema = z.object({
   category: z.string().optional(),
   /** Keep pages out of the listing: the drive lists uploaded files and their folders. */
   filesOnly: z.boolean().optional(),
+  /** List items across folders without including the folders themselves. */
+  flatDocuments: z.boolean().optional(),
   /** Return a bounded server-generated plain-text preview for preview surfaces. */
   includeContentPreview: z.boolean().optional(),
   knowledgeBaseId: z.string().optional(),
@@ -124,6 +126,7 @@ export type QueryFileListSchemaType = z.infer<typeof QueryFileListSchema>;
 export interface QueryFileListParams {
   category?: string;
   filesOnly?: boolean;
+  flatDocuments?: boolean;
   includeContentPreview?: boolean;
   knowledgeBaseId?: string;
   limit?: number;

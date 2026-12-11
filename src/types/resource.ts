@@ -82,6 +82,8 @@ export interface ResourceQueryParams {
   category?: FilesTabs;
   /** Drive listing: uploaded files and the folders that hold them, no pages. */
   filesOnly?: boolean;
+  /** List items across folders and omit the folders themselves. */
+  flatDocuments?: boolean;
   includeContentPreview?: boolean;
   libraryId?: string;
   limit?: number;

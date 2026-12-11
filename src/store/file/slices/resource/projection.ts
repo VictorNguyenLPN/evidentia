@@ -20,6 +20,7 @@ export interface ResourceListParams {
   category?: FilesTabs;
   /** Drive listing: uploaded files only, no pages or folders. */
   filesOnly?: boolean;
+  flatDocuments?: boolean;
   includeContentPreview?: boolean;
   libraryId?: string;
   /**
@@ -60,10 +61,11 @@ export const normalizeResourceListParams = (
   return {
     category: input.category,
     filesOnly: input.filesOnly || undefined,
+    flatDocuments: input.flatDocuments || undefined,
     includeContentPreview: input.includeContentPreview || undefined,
     libraryId: input.libraryId,
     pageSize: input.limit ?? DEFAULT_RESOURCE_PAGE_SIZE,
-    parentId: input.parentId ?? null,
+    parentId: input.flatDocuments ? undefined : (input.parentId ?? null),
     q: input.q?.trim() || undefined,
     showFilesInKnowledgeBase: input.showFilesInKnowledgeBase ?? false,
     sorter: input.sorter,
@@ -96,6 +98,7 @@ export const resourceListResource = definePagedReplica<
   query: ({
     category,
     filesOnly,
+    flatDocuments,
     includeContentPreview,
     libraryId,
     pageSize,
@@ -109,6 +112,7 @@ export const resourceListResource = definePagedReplica<
   }) => ({
     category,
     filesOnly,
+    flatDocuments,
     includeContentPreview,
     libraryId,
     pageSize,

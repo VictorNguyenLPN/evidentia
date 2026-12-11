@@ -561,6 +561,7 @@ export class KnowledgeRepo {
     includeContent = true,
     includeContentPreview = false,
     filesOnly,
+    flatDocuments,
     knowledgeBaseId,
     showFilesInKnowledgeBase,
     parentId,
@@ -570,10 +571,10 @@ export class KnowledgeRepo {
     visibility,
   }: KnowledgeQueryParams = {}): Promise<KnowledgeItem[]> {
     // If parentId is provided, check if it's a slug and resolve it to an ID
-    let resolvedParentId = parentId;
-    if (parentId) {
+    let resolvedParentId = flatDocuments ? undefined : parentId;
+    if (resolvedParentId) {
       // Try to find a document with this slug
-      const docBySlug = await this.documentModel.findBySlug(parentId);
+      const docBySlug = await this.documentModel.findBySlug(resolvedParentId);
       if (docBySlug) {
         resolvedParentId = docBySlug.id;
       }
@@ -600,6 +601,13 @@ export class KnowledgeRepo {
         }),
         this.fileCategoryFilter(category),
         this.fileSourceFilter(sourceFilter),
+        flatDocuments
+          ? notInArray(f.fileType, [
+              CUSTOM_DOCUMENT_FILE_TYPE,
+              CUSTOM_FOLDER_FILE_TYPE,
+              HTML_DOCUMENT_FILE_TYPE,
+            ])
+          : undefined,
         // Exclude files in knowledge base if needed
         !knowledgeBaseId && !showFilesInKnowledgeBase ? this.notInAnyKnowledgeBase() : undefined,
         !knowledgeBaseId && excludeKnowledgeBaseIds?.length
@@ -640,6 +648,7 @@ export class KnowledgeRepo {
         // nested file. Pages still live in their own sidebar sections, and this
         // filter is what keeps them out of the drive.
         filesOnly ? eq(d.fileType, CUSTOM_FOLDER_FILE_TYPE) : undefined,
+        flatDocuments ? ne(d.fileType, CUSTOM_FOLDER_FILE_TYPE) : undefined,
       ],
       includeContent,
       includeContentPreview,

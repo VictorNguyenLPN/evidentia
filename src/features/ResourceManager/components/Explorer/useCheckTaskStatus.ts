@@ -3,9 +3,13 @@ import { useEffect } from 'react';
 import { resourceService } from '@/services/resource';
 import { getChunkTargetId, useFileStore } from '@/store/file';
 import { AsyncTaskStatus } from '@/types/asyncTask';
-import { type FileListItem } from '@/types/files';
+import type { ResourceItem } from '@/types/resource';
 
-export const useCheckTaskStatus = (data: FileListItem[] | undefined) => {
+type IndexedItem = Pick<ResourceItem, 'chunkingStatus' | 'embeddingStatus' | 'fileId' | 'id'> & {
+  sourceType?: string;
+};
+
+export const useCheckTaskStatus = (data: IndexedItem[] | undefined) => {
   const processingFileIds =
     data
       ?.filter(
