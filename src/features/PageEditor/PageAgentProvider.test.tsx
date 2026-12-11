@@ -29,16 +29,6 @@ const operationState = { isInputLoading: false };
 let agentState: AgentState;
 let chatState: ChatState;
 
-vi.mock('@/components/Skeleton/Conversation/Segment', () => ({
-  ConversationSegmentSkeleton: () => <div data-testid="conversation-skeleton" />,
-}));
-
-vi.mock('@/components/Skeleton/Surface', () => ({
-  SurfaceSkeleton: ({ variant }: { variant?: string }) => (
-    <div data-testid="surface-skeleton" data-variant={variant} />
-  ),
-}));
-
 vi.mock('@/features/Conversation', () => ({
   ConversationProvider: (props: { children: ReactNode }) => {
     conversationProviderSpy(props);
@@ -106,18 +96,29 @@ beforeEach(() => {
 });
 
 describe('PageAgentProvider', () => {
-  it('keeps the editor skeleton while the page agent is initializing', () => {
-    agentState.activeAgentId = undefined;
+  it('opens the document even when the page agent is unavailable', () => {
     agentState.pageAgentId = '';
+    agentState.activeAgentId = 'inbox';
 
-    const { queryByTestId, getByTestId } = render(
-      <PageAgentProvider pageId="doc-1">
-        <div>child</div>
+    const { getByText } = render(
+      <PageAgentProvider pageId="docs_private">
+        <div>Editable document</div>
       </PageAgentProvider>,
     );
 
-    expect(getByTestId('surface-skeleton').dataset.variant).toBe('editor');
-    expect(queryByTestId('conversation-skeleton')).toBeNull();
+    expect(getByText('Editable document')).toBeVisible();
+    expect(conversationProviderSpy).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        composerTarget: { reason: 'no-composer', writable: false },
+        context: expect.objectContaining({
+          agentId: '',
+          documentId: 'docs_private',
+          topicId: null,
+        }),
+        skipFetch: true,
+      }),
+    );
+    expect(chatState.switchTopic).not.toHaveBeenCalled();
   });
 
   it('resets a stale page topic on initial scoped agent sync only', async () => {

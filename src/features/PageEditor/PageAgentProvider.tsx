@@ -3,9 +3,9 @@ import { isChatGroupSessionId } from '@lobechat/types';
 import type { ReactNode } from 'react';
 import { memo, useEffect, useMemo, useRef } from 'react';
 
-import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import type { ConversationContext } from '@/features/Conversation';
 import { ConversationProvider } from '@/features/Conversation';
+import type { ComposerTarget } from '@/features/Conversation/types';
 import { useOperationState } from '@/hooks/useOperationState';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
@@ -29,6 +29,8 @@ interface PageAgentProviderProps {
   syncActiveAgent?: boolean;
 }
 
+const NO_PAGE_COMPOSER: ComposerTarget = { reason: 'no-composer', writable: false };
+
 export const PageAgentProvider = memo<PageAgentProviderProps>(
   ({ children, pageId, syncActiveAgent = true }) => {
     const useInitBuiltinAgent = useAgentStore((s) => s.useInitBuiltinAgent);
@@ -48,10 +50,13 @@ export const PageAgentProvider = memo<PageAgentProviderProps>(
     // copilot: empty, a chat-group id, or a heterogeneous agent (e.g. Claude Code
     // / Codex). Heterogeneous agents run on external runtimes and must not leak
     // into the page-scoped conversation when navigating from their tab.
-    const selectedAgentId =
-      !activeAgentId || isChatGroupSessionId(activeAgentId) || isActiveAgentHeterogeneous
-        ? pageAgentId
-        : activeAgentId;
+    const activeAgentCanDrive =
+      activeAgentId && !isChatGroupSessionId(activeAgentId) && !isActiveAgentHeterogeneous;
+    const selectedAgentId = pageAgentId
+      ? activeAgentCanDrive
+        ? activeAgentId
+        : pageAgentId
+      : undefined;
 
     useEffect(() => {
       if (!selectedAgentId || !syncActiveAgent) return;
@@ -82,13 +87,13 @@ export const PageAgentProvider = memo<PageAgentProviderProps>(
 
     const context = useMemo<ConversationContext>(
       () => ({
-        agentId: selectedAgentId,
+        agentId: selectedAgentId ?? '',
         // Bind the conversation to the open document directly so page-scoped tool
         // calls don't depend on the `pageAgentRuntime` singleton, which can't
         // represent multiple tabs/documents and is cleared on tab switch.
         documentId: pageId,
         scope: 'page',
-        topicId: syncActiveAgent ? activeTopicId : null,
+        topicId: selectedAgentId && syncActiveAgent ? activeTopicId : null,
       }),
       [selectedAgentId, activeTopicId, pageId, syncActiveAgent],
     );
@@ -96,12 +101,14 @@ export const PageAgentProvider = memo<PageAgentProviderProps>(
     // Get operation state for reactive updates
     const operationState = useOperationState(context);
 
-    // This provider wraps the whole editor, so its wait has to keep the editor's
-    // shape; a conversation skeleton here replaces the page with a chat layout.
-    if (!pageAgentId) return <SurfaceSkeleton variant={'editor'} />;
-
+    // Editing stays available when Copilot has not initialized or is unavailable.
     return (
-      <ConversationProvider context={context} operationState={operationState}>
+      <ConversationProvider
+        composerTarget={selectedAgentId ? undefined : NO_PAGE_COMPOSER}
+        context={context}
+        operationState={operationState}
+        skipFetch={!selectedAgentId}
+      >
         {children}
       </ConversationProvider>
     );
