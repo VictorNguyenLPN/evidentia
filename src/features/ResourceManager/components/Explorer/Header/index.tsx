@@ -37,23 +37,15 @@ const Header = memo(() => {
   const activeWorkspaceId = useActiveWorkspaceId();
 
   // Get state and actions from store
-  const [
-    libraryId,
-    category,
-    onActionClick,
-    selectAllState,
-    selectFileIds,
-    selectionTotal,
-    viewMode,
-  ] = useResourceManagerStore((s) => [
-    s.libraryId,
-    s.category,
-    s.onActionClick,
-    s.selectAllState,
-    s.selectedFileIds,
-    s.selectionTotal,
-    s.viewMode,
-  ]);
+  const [libraryId, category, onActionClick, selectAllState, selectFileIds, selectionTotal] =
+    useResourceManagerStore((s) => [
+      s.libraryId,
+      s.category,
+      s.onActionClick,
+      s.selectAllState,
+      s.selectedFileIds,
+      s.selectionTotal,
+    ]);
   const { allowed: canEditResources, reason } = usePermission('edit_own_content');
   const isMobile = useIsMobile();
   const mobileWeb = useIsMobileWeb();
@@ -186,8 +178,7 @@ const Header = memo(() => {
   const divider = `1px solid ${cssVar.colorBorderSecondary}`;
   const tools = (
     <>
-      {/* Grid view already places the source filter on its item-count row. */}
-      {viewMode === 'list' && <SourceFilter />}
+      <SourceFilter />
       <SortDropdown />
       <BatchActionsDropdown selectCount={selectCount} onActionClick={onActionClick} />
       <ViewSwitcher />
