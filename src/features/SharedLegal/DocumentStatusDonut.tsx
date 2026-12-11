@@ -19,12 +19,6 @@ const styles = stylex.create({
     padding: densityTokens['--lobe-density-card-padding'],
   },
   heading: { fontSize: 16, fontWeight: 600, margin: 0 },
-  source: {
-    color: cssVar.colorTextSecondary,
-    fontSize: 12,
-    marginBlockStart: '2px',
-    marginBlockEnd: '0',
-  },
   body: {
     alignItems: 'center',
     display: 'grid',
@@ -139,7 +133,6 @@ export const DocumentStatusDonut = ({ documents }: { documents: SharedLegalDocum
       <h2 id={headingId} {...stylex.props(styles.heading)}>
         {t('sharedLegal.statusOverview')}
       </h2>
-      <p {...stylex.props(styles.source)}>{t('sharedLegal.statusSource')}</p>
       <div {...stylex.props(styles.body)}>
         <div {...sx(styles.ring, { width: diameter || 144 })}>
           <div
