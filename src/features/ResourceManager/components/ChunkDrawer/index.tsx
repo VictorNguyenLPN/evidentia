@@ -1,4 +1,6 @@
-import { cssVar, Drawer, Flexbox } from '@lobehub/ui';
+import { Drawer, Flexbox } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
 import { dynamic } from '@/libs/next/dynamic';
@@ -10,6 +12,30 @@ const FileViewer = dynamic(
   () => import('@/features/FileViewer').then((m) => ({ default: m.FileViewer })),
   { ssr: false },
 );
+
+const NARROW = '@container (max-width: 560px)';
+const styles = stylex.create({
+  container: { containerType: 'inline-size', height: '100%' },
+  layout: {
+    display: 'flex',
+    flexDirection: { default: 'row', [NARROW]: 'column' },
+    height: '100%',
+  },
+  preview: {
+    flex: { default: '2 1 0', [NARROW]: '1 1 0' },
+    minHeight: 0,
+    minWidth: 0,
+    overflow: 'auto',
+  },
+  chunks: { flexGrow: '1', flexShrink: '1', flexBasis: '0', minHeight: 0, minWidth: 0 },
+  chunksDivider: {
+    borderColor: cssVar.colorBorderSecondary,
+    borderStyle: 'solid',
+    borderWidth: 0,
+    borderBlockStartWidth: { default: 0, [NARROW]: 1 },
+    borderInlineStartWidth: { default: 1, [NARROW]: 0 },
+  },
+});
 
 /**
  * Showing the chunk info of a file
@@ -26,7 +52,7 @@ const ChunkDrawer = memo(() => {
     <Drawer
       open={open}
       title={file?.name}
-      width={736}
+      width={'min(100%, 736px)'}
       styles={{
         bodyContent: { height: '100%', padding: 0 },
       }}
@@ -34,16 +60,18 @@ const ChunkDrawer = memo(() => {
         closeChunkDrawer();
       }}
     >
-      <Flexbox horizontal height={'100%'} style={{ overflow: 'hidden' }}>
-        {file && (
-          <Flexbox flex={2} style={{ overflow: 'scroll' }}>
-            <FileViewer {...file} id={file.fileId ?? file.id} />
+      <div {...stylex.props(styles.container)}>
+        <div {...stylex.props(styles.layout)}>
+          {file && (
+            <div {...stylex.props(styles.preview)}>
+              <FileViewer {...file} id={file.fileId ?? file.id} />
+            </div>
+          )}
+          <Flexbox {...stylex.props(styles.chunks, !!file && styles.chunksDivider)}>
+            <Content />
           </Flexbox>
-        )}
-        <Flexbox flex={1} style={{ borderInlineStart: `1px solid ${cssVar.colorSplit}` }}>
-          <Content />
-        </Flexbox>
-      </Flexbox>
+        </div>
+      </div>
     </Drawer>
   );
 });

@@ -1,4 +1,5 @@
 import { isCollaborativeBuiltinAgentRow } from '@lobechat/builtin-agents';
+import { isHeterogeneousAgentModelId } from '@lobechat/const';
 import type {
   AgentItem,
   AgentModelOverride,
@@ -13,6 +14,7 @@ import { useChatStore } from '@/store/chat';
 import { topicMapKey } from '@/store/chat/utils/topicMapKey';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors, workspaceUserSettingsSelectors } from '@/store/user/selectors';
+import { getConfiguredChatLlm } from '@/store/user/slices/settings/selectors/systemAgent';
 import type { ChatTopic } from '@/types/topic';
 
 export interface EffectiveConversationModelConfig {
@@ -28,6 +30,7 @@ type EffectiveConversationModelContext = Pick<
 interface EffectiveConversationModelSources {
   agent?: Pick<Partial<AgentItem>, 'slug' | 'userId' | 'virtual' | 'visibility' | 'workspaceId'>;
   currentUserId?: string;
+  executorModel?: EffectiveConversationModelConfig;
   memberOverride?: AgentModelOverride;
   sharedConfig?: LobeAgentConfig;
   topic?: Pick<ChatTopic, 'model' | 'provider'>;
@@ -49,10 +52,23 @@ const getConversationTopic = (
 
 const resolveEffectiveConversationModelConfig = (
   modelAgentId: string | undefined,
-  { agent, currentUserId, memberOverride, sharedConfig, topic }: EffectiveConversationModelSources,
+  {
+    agent,
+    currentUserId,
+    executorModel,
+    memberOverride,
+    sharedConfig,
+    topic,
+  }: EffectiveConversationModelSources,
 ): EffectiveConversationModelConfig => {
   if (topic?.model) return { model: topic.model, provider: topic.provider || undefined };
   if (!modelAgentId || !sharedConfig) return {};
+  if (
+    executorModel &&
+    !sharedConfig.agencyConfig?.heterogeneousProvider &&
+    !isHeterogeneousAgentModelId(sharedConfig.model)
+  )
+    return executorModel;
 
   const isAuthor = !!currentUserId && agent?.userId === currentUserId;
   // Collaborative builtins have no author to speak of — the row belongs to
@@ -100,6 +116,14 @@ export const getEffectiveConversationModelConfig = (
   // Guard on topicDataMap: this runs inside UI actions whose tests build
   // partially-mocked chat stores, and a capability guard must never throw.
   const chatState = useChatStore.getState();
+  const pendingLlm = chatState.pendingNewTopicLlm;
+  if (
+    pendingLlm &&
+    !context.topicId &&
+    !context.subAgentId &&
+    pendingLlm.agentId === context.agentId
+  )
+    return { model: pendingLlm.model, provider: pendingLlm.provider };
   const topic = getConversationTopic(context, chatState.topicDataMap);
   const modelAgentId = context.subAgentId ?? context.agentId;
   const agentState = getAgentStoreState();
@@ -113,6 +137,7 @@ export const getEffectiveConversationModelConfig = (
   return resolveEffectiveConversationModelConfig(modelAgentId, {
     agent,
     currentUserId,
+    executorModel: getConfiguredChatLlm(userState),
     memberOverride,
     sharedConfig,
     topic,
@@ -124,19 +149,30 @@ export const useEffectiveConversationModelConfig = (
   context: EffectiveConversationModelContext,
 ): EffectiveConversationModelConfig => {
   const topic = useChatStore((state) => getConversationTopic(context, state.topicDataMap));
+  const pendingLlm = useChatStore((state) => state.pendingNewTopicLlm);
   const modelAgentId = context.subAgentId ?? context.agentId;
   const [agent, sharedConfig] = useAgentStore((state) => [
     agentByIdSelectors.getAgentById(modelAgentId)(state),
     agentSelectors.getAgentConfigById(modelAgentId)(state),
   ]);
-  const [currentUserId, memberOverride] = useUserStore((state) => [
+  const [currentUserId, memberOverride, executorModel] = useUserStore((state) => [
     userProfileSelectors.userId(state),
     workspaceUserSettingsSelectors.agentModelOverrideById(modelAgentId)(state),
+    getConfiguredChatLlm(state),
   ]);
+
+  if (
+    pendingLlm &&
+    !context.topicId &&
+    !context.subAgentId &&
+    pendingLlm.agentId === context.agentId
+  )
+    return { model: pendingLlm.model, provider: pendingLlm.provider };
 
   return resolveEffectiveConversationModelConfig(modelAgentId, {
     agent,
     currentUserId,
+    executorModel,
     memberOverride,
     sharedConfig,
     topic,

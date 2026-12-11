@@ -115,6 +115,35 @@ describe('stylexProxiedDevCssPlugin', () => {
     }
   });
 
+  it('does not make later modules wait through the same CSS outage', async () => {
+    vi.useFakeTimers();
+    let releaseCss: (response: Response) => void = () => {};
+    const fetchMock = vi
+      .fn()
+      .mockImplementationOnce(() => new Promise<Response>((resolve) => (releaseCss = resolve)))
+      .mockResolvedValueOnce(cssResponse(3, '.lh3{}'));
+    vi.stubGlobal('fetch', fetchMock);
+
+    try {
+      const { waitForStylexCss } = runShim();
+      const first = waitForStylexCss(1);
+      await vi.advanceTimersByTimeAsync(15_000);
+      await first;
+
+      const next = vi.fn();
+      void waitForStylexCss(2).then(next);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(next).toHaveBeenCalledOnce();
+
+      releaseCss(cssResponse(2, '.lh2{}'));
+      await vi.advanceTimersByTimeAsync(0);
+      await waitForStylexCss(3);
+      expect(appliedCss()).toContain('.lh3{}');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('does not wait again for rules already applied', async () => {
     const fetchMock = vi.fn(async () => cssResponse(4, '.lh1{}'));
     vi.stubGlobal('fetch', fetchMock);
@@ -142,13 +171,17 @@ describe('stylexProxiedDevCssPlugin', () => {
     expect(appliedCss()).toBe(`/*${stylexDevCssVersionMarker}7*/\n.lh-new{}`);
   });
 
-  it('serves dev CSS prefixed with the rule version it was collected at', () => {
+  it('reuses collected dev CSS until the rule version changes', () => {
     let version = 11;
-    const plugin = stylexProxiedDevCssPlugin({
-      collectCss: () => {
+    const collectCss = vi
+      .fn()
+      .mockImplementationOnce(() => {
         version += 1;
         return '.lh1{}';
-      },
+      })
+      .mockReturnValue('.lh2{}');
+    const plugin = stylexProxiedDevCssPlugin({
+      collectCss,
       getVersion: () => version,
     }) as Plugin & { configureServer: (server: unknown) => void };
     let middleware: (req: { url?: string }, res: unknown, next: () => void) => void = () => {};
@@ -156,10 +189,15 @@ describe('stylexProxiedDevCssPlugin', () => {
 
     const res = { end: vi.fn(), setHeader: vi.fn(), statusCode: 0 };
     middleware({ url: `${stylexDevCssPath}?t=1` }, res, () => {});
+    middleware({ url: `${stylexDevCssPath}?t=2` }, res, () => {});
+    middleware({ url: `${stylexDevCssPath}?t=3` }, res, () => {});
     const next = vi.fn();
     middleware({ url: '/src/main.tsx' }, res, next);
 
-    expect(res.end).toHaveBeenCalledWith(`/*${stylexDevCssVersionMarker}11*/\n.lh1{}`);
+    expect(collectCss).toHaveBeenCalledTimes(2);
+    expect(res.end).toHaveBeenNthCalledWith(1, `/*${stylexDevCssVersionMarker}11*/\n.lh1{}`);
+    expect(res.end).toHaveBeenNthCalledWith(2, `/*${stylexDevCssVersionMarker}12*/\n.lh2{}`);
+    expect(res.end).toHaveBeenNthCalledWith(3, `/*${stylexDevCssVersionMarker}12*/\n.lh2{}`);
     expect(res.setHeader).toHaveBeenCalledWith('Content-Type', 'text/css');
     expect(next).toHaveBeenCalledOnce();
   });

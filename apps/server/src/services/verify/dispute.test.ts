@@ -7,13 +7,10 @@ import type { LobeChatDatabase } from '@/database/types';
 import { fileCheckDispute } from './dispute';
 
 const mocks = vi.hoisted(() => ({
-  acceptance: vi.fn(),
-  document: vi.fn(),
   evidence: vi.fn(),
   generate: vi.fn(),
   listByAcceptance: vi.fn(),
   listByRuns: vi.fn(),
-  panel: vi.fn(),
   run: vi.fn(),
   runById: vi.fn(),
   findResult: vi.fn(),
@@ -44,26 +41,11 @@ vi.mock('@/database/models/verifyEvidence', () => ({
     return { listByCheckResult: mocks.evidence };
   }),
 }));
-vi.mock('@/database/models/acceptance', () => ({
-  AcceptanceModel: vi.fn(function () {
-    return { findById: mocks.acceptance };
-  }),
-}));
-vi.mock('@/database/models/document', () => ({
-  DocumentModel: vi.fn(function () {
-    return { findById: mocks.document };
-  }),
-}));
 vi.mock('@/server/services/aiGeneration', () => ({
   AiGenerationService: vi.fn(function () {
     return { generateObject: mocks.generate };
   }),
 }));
-vi.mock('./goalReviewModelConfig', () => ({
-  DISPUTE_PANEL_SIZE: 3,
-  resolveDisputePanelModelConfigs: mocks.panel,
-}));
-
 const db = {} as LobeChatDatabase;
 const item = {
   id: 'c2',
@@ -73,11 +55,6 @@ const item = {
   title: 'Exports a PDF',
   verifierType: 'agent',
 };
-const panel = [
-  { model: 'a', provider: 'pa' },
-  { model: 'b', provider: 'pb' },
-  { model: 'c', provider: 'pc' },
-];
 const file = (params: Partial<Parameters<typeof fileCheckDispute>[2]> = {}) =>
   fileCheckDispute(
     db,
@@ -91,13 +68,6 @@ const file = (params: Partial<Parameters<typeof fileCheckDispute>[2]> = {}) =>
     },
     'w1',
   );
-/** Answer each panel member (keyed by model) with a fixed ruling or a failure. */
-const rule = (rulings: Record<string, boolean | 'fail'>) =>
-  mocks.generate.mockImplementation(async ({ model }: { model: string }) => {
-    const ruling = rulings[model];
-    if (ruling === 'fail') throw new Error('provider down');
-    return { reason: `${model} says ${ruling}`, upheld: ruling };
-  });
 const savedDispute = () => mocks.write.mock.calls.at(-1)?.[1];
 
 beforeEach(() => {
@@ -112,63 +82,19 @@ beforeEach(() => {
   mocks.runById.mockImplementation(async () => mocks.run());
   mocks.listByAcceptance.mockResolvedValue([{ id: 'r1' }, { id: 'r2' }]);
   mocks.listByRuns.mockResolvedValue([]);
-  mocks.acceptance.mockResolvedValue({ config: {}, requirement: 'Show a sales report' });
   mocks.evidence.mockResolvedValue([{ id: 'e1' }]);
-  mocks.panel.mockResolvedValue(panel);
 });
 
 describe('fileCheckDispute — invalid criterion', () => {
-  it('waives the check when the panel majority upholds it', async () => {
-    rule({ a: true, b: true, c: false });
-
+  it('records the criterion dispute for the owner without calling a model', async () => {
     const result = await file();
 
     expect(result).toMatchObject({ success: true });
-    expect(mocks.generate).toHaveBeenCalledTimes(3);
-    expect(savedDispute()).toMatchObject({
-      arbitration: { outcome: 'upheld' },
-      kind: 'invalid_criterion',
-    });
-    // The check is claimed before the panel runs, and only that claim writes the ruling.
-    const [claimCall, rulingCall] = mocks.write.mock.calls;
-    expect(claimCall[1].arbitratingSince).toEqual(expect.any(String));
-    expect(rulingCall[2].holder).toBe(claimCall[1].arbitratingSince);
-    expect(rulingCall[1].arbitratingSince).toBeUndefined();
-    expect(result.message).toContain('waived');
-  });
-
-  it('keeps the check when the majority overrules it, even with a member down', async () => {
-    rule({ a: false, b: 'fail', c: false });
-
-    const result = await file();
-
-    expect(savedDispute().arbitration.outcome).toBe('overruled');
-    expect(savedDispute().arbitration.votes.find((v: any) => v.model === 'b')).toMatchObject({
-      status: 'errored',
-    });
-    expect(result.message).toContain('stands');
-  });
-
-  it('rules nothing without a majority, retrying a failed member only once', async () => {
-    rule({ a: true, b: false, c: 'fail' });
-
-    await file();
-
-    expect(savedDispute().arbitration.outcome).toBe('undecided');
-    const calls = mocks.generate.mock.calls.map(([params]) => params.model);
-    expect(calls.filter((model) => model === 'c')).toHaveLength(2);
-    expect(calls.filter((model) => model === 'a')).toHaveLength(1);
-  });
-
-  it("puts the builder's argument in front of the panel as data", async () => {
-    rule({ a: false, b: false, c: false });
-
-    await file();
-
-    const [{ messages }] = mocks.generate.mock.calls[0];
-    expect(messages[1].content).toContain('PDF export is never mentioned');
-    expect(messages[1].content).toContain('Show a sales report');
-    expect(messages[1].content).toContain('- Shows the report');
+    expect(result.message).toContain('The owner can review');
+    expect(savedDispute()).toMatchObject({ kind: 'invalid_criterion' });
+    expect(savedDispute()).not.toHaveProperty('arbitration');
+    expect(mocks.write).toHaveBeenCalledOnce();
+    expect(mocks.generate).not.toHaveBeenCalled();
   });
 
   /**
@@ -204,14 +130,6 @@ describe('fileCheckDispute — invalid criterion', () => {
     expect(await file()).toMatchObject({ success: true });
     expect(mocks.generate).not.toHaveBeenCalled();
     expect(savedDispute().arbitration).toEqual(upheld);
-  });
-
-  it('does not rule with fewer than three panel models', async () => {
-    mocks.panel.mockResolvedValue(panel.slice(0, 2));
-
-    expect(await file()).toMatchObject({ error: 'PANEL_UNAVAILABLE', success: false });
-    expect(mocks.generate).not.toHaveBeenCalled();
-    expect(savedDispute().arbitration).toBeUndefined();
   });
 
   it('never waives the whole-delivery check', async () => {
@@ -259,18 +177,12 @@ describe('fileCheckDispute — guards', () => {
     expect(mocks.generate).not.toHaveBeenCalled();
   });
 
-  /**
-   * Regression: the round settled while the panel was ruling, and the upheld
-   * ruling still landed on a failed, already-driven round.
-   */
-  it('reports a round that settled while the panel was ruling', async () => {
-    rule({ a: true, b: true, c: true });
-    // The claim lands; the ruling is refused because the round settled meanwhile.
-    mocks.write.mockResolvedValueOnce({ id: 'res2' }).mockResolvedValueOnce(undefined);
+  it('reports a round that settled before the guarded write', async () => {
+    mocks.write.mockResolvedValueOnce(undefined);
     mocks.runById.mockResolvedValue({ id: 'r2', status: 'failed' });
 
     expect(await file()).toMatchObject({ error: 'ROUND_SETTLED', success: false });
-    expect(mocks.generate).toHaveBeenCalledTimes(3);
+    expect(mocks.generate).not.toHaveBeenCalled();
   });
 
   it('accepts a dispute while the round is still being worked on or judged', async () => {
@@ -280,7 +192,6 @@ describe('fileCheckDispute — guards', () => {
       plan: [item],
       status: 'verifying',
     });
-    rule({ a: false, b: false, c: false });
 
     expect(await file()).toMatchObject({ success: true });
   });
@@ -304,7 +215,6 @@ describe('fileCheckDispute — guards', () => {
     });
 
     expect(await file()).toMatchObject({ error: 'ARBITRATION_IN_PROGRESS', success: false });
-    expect(mocks.panel).not.toHaveBeenCalled();
     expect(mocks.generate).not.toHaveBeenCalled();
   });
 
@@ -333,11 +243,10 @@ describe('fileCheckDispute — guards', () => {
         verifyRunId: 'r1',
       },
     ]);
-    rule({ a: true, b: true, c: true });
 
-    // Branch a's overruled ruling does not bind branch b: b gets its own panel.
+    // Branch a's ruling does not bind branch b.
     expect(await file()).toMatchObject({ success: true });
-    expect(savedDispute().arbitration.outcome).toBe('upheld');
+    expect(savedDispute()).not.toHaveProperty('arbitration');
   });
 
   it('still carries a ruling to the same flow occurrence in a later round', async () => {
@@ -361,60 +270,7 @@ describe('fileCheckDispute — guards', () => {
   });
 });
 
-describe('fileCheckDispute — the contract the panel rules on', () => {
-  const panelPrompt = () => mocks.generate.mock.calls[0][0].messages[1].content as string;
-
-  /**
-   * Regression: arbitration read only the live document, so a structured
-   * criterion without one reached the panel with no rules at all.
-   */
-  it("hands the panel a documentless structured check's frozen definition", async () => {
-    mocks.run.mockResolvedValue({
-      acceptanceId: 'a1',
-      id: 'r2',
-      plan: [{ ...item, definition: { expected: 'A PDF opens in the viewer' } }],
-    });
-    rule({ a: false, b: false, c: false });
-
-    await file();
-
-    expect(panelPrompt()).toContain('A PDF opens in the viewer');
-  });
-
-  /**
-   * Regression: an edited document made the panel arbitrate different text
-   * from the frozen payload the verifier enforced.
-   */
-  it('rules on the frozen definition, not a document edited after freezing', async () => {
-    mocks.run.mockResolvedValue({
-      acceptanceId: 'a1',
-      id: 'r2',
-      plan: [{ ...item, definition: { expected: 'frozen rule' }, documentId: 'doc-1' }],
-    });
-    mocks.document.mockResolvedValue({ content: 'edited rule' });
-    rule({ a: false, b: false, c: false });
-
-    await file();
-
-    expect(panelPrompt()).toContain('frozen rule');
-    expect(panelPrompt()).not.toContain('edited rule');
-    expect(mocks.document).not.toHaveBeenCalled();
-  });
-
-  it('still reads the linked document for a check without a frozen definition', async () => {
-    mocks.run.mockResolvedValue({
-      acceptanceId: 'a1',
-      id: 'r2',
-      plan: [{ ...item, documentId: 'doc-1' }],
-    });
-    mocks.document.mockResolvedValue({ content: 'document rule' });
-    rule({ a: false, b: false, c: false });
-
-    await file();
-
-    expect(panelPrompt()).toContain('document rule');
-  });
-
+describe('fileCheckDispute — check identity', () => {
   /**
    * Regression: two checks without provenance that shared a title shared a
    * ruling, so one sibling's ruling waived or blocked the other.
@@ -436,10 +292,9 @@ describe('fileCheckDispute — the contract the panel rules on', () => {
         verifyRunId: 'r2',
       },
     ]);
-    rule({ a: true, b: true, c: true });
 
     expect(await file()).toMatchObject({ success: true });
-    expect(savedDispute().arbitration.outcome).toBe('upheld');
+    expect(savedDispute()).not.toHaveProperty('arbitration');
   });
 });
 

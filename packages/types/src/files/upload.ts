@@ -82,6 +82,7 @@ export interface UploadFileItem {
   fileUrl?: string;
   id: string;
   knowledgeBaseId?: string;
+  libraryUploadId?: string;
   parentId?: string;
   /**
    * blob url for local preview
@@ -104,6 +105,8 @@ export interface UploadFileItem {
    * share-scoped endpoints instead of the visitor's own file API.
    */
   shareId?: string;
+  /** Keep upload-only behavior when the dock retries this item. */
+  skipChunking?: boolean;
   /**
    * marks a draft entry that references an already-persisted file still backing
    * an existing message (e.g. restored via "restore to input"). Removing such

@@ -1,7 +1,9 @@
+import { stripFileNameIndex } from '@lobechat/utils/fileName';
+
 export const getLanguageFromFilename = (fileName?: string | null): string => {
   if (!fileName) return 'txt';
 
-  const ext = fileName.toLowerCase().split('.').pop();
+  const ext = stripFileNameIndex(fileName).toLowerCase().split('.').pop();
   switch (ext) {
     case 'js':
     case 'mjs':

@@ -1,6 +1,7 @@
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
 
+import { stripFileNameIndex } from '@lobechat/utils/fileName';
 import debug from 'debug';
 
 import { isFileParseBudgetError } from './fileParseBudget';
@@ -27,7 +28,7 @@ export class UnsupportedFileTypeError extends Error {
  */
 const getFileType = (filePath: string): SupportedFileType | undefined => {
   log('Determining file type for:', filePath);
-  const extension = path.extname(filePath).toLowerCase().replace('.', '');
+  const extension = path.extname(stripFileNameIndex(filePath)).toLowerCase().slice(1);
 
   if (!extension) {
     log('No extension found, treating as txt');
@@ -107,7 +108,7 @@ export const loadFile = async (
 
   // Determine base file info from path and stats (if available)
   log('Determining base file info');
-  const fileExtension = path.extname(filePath).slice(1).toLowerCase();
+  const fileExtension = path.extname(stripFileNameIndex(filePath)).slice(1).toLowerCase();
   const baseFilename = path.basename(filePath);
 
   // Apply overrides from fileMetadata or use defaults

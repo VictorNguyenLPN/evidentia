@@ -1,7 +1,12 @@
 import { type BuiltinAgentSlug } from '@lobechat/builtin-agents';
-import { BUILTIN_AGENTS } from '@lobechat/builtin-agents';
+import { BUILTIN_AGENT_SLUGS, BUILTIN_AGENTS } from '@lobechat/builtin-agents';
 import { DEFAULT_PROVIDER } from '@lobechat/business-const';
-import { DEFAULT_MODEL, isAgentShareModelRestrictionExempt } from '@lobechat/const';
+import {
+  DEFAULT_MODEL,
+  isAgentShareModelRestrictionExempt,
+  isHeterogeneousAgentModelId,
+  RECOMMENDED_SERVICE_MODELS,
+} from '@lobechat/const';
 import { type LobeChatDatabase } from '@lobechat/database';
 import {
   type AgentItem,
@@ -270,6 +275,17 @@ export class AgentService {
       avatar: normalizeInboxAgentAvatar(config.avatar, identity),
       title: normalizeInboxAgentTitle(config.title, identity),
     };
+
+    if (slug === BUILTIN_AGENT_SLUGS.inbox) {
+      const { heterogeneousProvider, ...agencyConfig } = config.agencyConfig ?? {};
+      if (heterogeneousProvider) normalizedConfig.agencyConfig = agencyConfig;
+      if (
+        isHeterogeneousAgentModelId(config.model) ||
+        isHeterogeneousAgentModelId(config.provider)
+      ) {
+        Object.assign(normalizedConfig, RECOMMENDED_SERVICE_MODELS.llm);
+      }
+    }
 
     // Use builtin avatar as fallback only when DB has no custom avatar
     const builtinAgent = slug ? BUILTIN_AGENTS[slug as BuiltinAgentSlug] : undefined;

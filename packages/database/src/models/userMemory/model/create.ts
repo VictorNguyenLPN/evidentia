@@ -18,6 +18,7 @@ import {
   userMemoriesExperiences,
   userMemoriesPreferences,
 } from '../../../schemas';
+import { addEmbeddingModelKey } from '../embeddingModelKey';
 import type { UserMemoryModelContext } from './context';
 import type {
   CreateUserMemoryActivityParams,
@@ -49,7 +50,7 @@ export const createContextMemory = async (
 }> => {
   return ctx.db.transaction(async (tx) => {
     const baseValues = ctx.buildBaseMemoryInsertValues(params, {
-      metadata: params.context.metadata ?? null,
+      metadata: addEmbeddingModelKey(params.context.metadata, ctx.embeddingModelKey),
       tags: params.context.tags ?? null,
     });
 
@@ -65,7 +66,7 @@ export const createContextMemory = async (
       descriptionVector: params.context.descriptionVector ?? null,
       firstSeenAt: params.context.firstSeenAt ?? null,
       lastEvidenceAt: params.context.lastEvidenceAt ?? null,
-      metadata: params.context.metadata ?? null,
+      metadata: addEmbeddingModelKey(params.context.metadata, ctx.embeddingModelKey),
       nextSteps: params.context.nextSteps ?? null,
       now: params.context.now ?? null,
       openQuestions: params.context.openQuestions ?? null,
@@ -95,7 +96,7 @@ export const createExperienceMemory = async (
 }> => {
   return ctx.db.transaction(async (tx) => {
     const baseValues = ctx.buildBaseMemoryInsertValues(params, {
-      metadata: params.experience.metadata ?? null,
+      metadata: addEmbeddingModelKey(params.experience.metadata, ctx.embeddingModelKey),
       tags: params.experience.tags ?? null,
     });
 
@@ -108,7 +109,7 @@ export const createExperienceMemory = async (
       capturedAt: params.experience.capturedAt,
       keyLearning: params.experience.keyLearning ?? null,
       keyLearningVector: params.experience.keyLearningVector ?? null,
-      metadata: params.experience.metadata ?? null,
+      metadata: addEmbeddingModelKey(params.experience.metadata, ctx.embeddingModelKey),
       possibleOutcome: params.experience.possibleOutcome ?? null,
       reasoning: params.experience.reasoning ?? null,
       scoreConfidence: params.experience.scoreConfidence ?? null,
@@ -138,7 +139,7 @@ export const createActivityMemory = async (
 }> => {
   return ctx.db.transaction(async (tx) => {
     const baseValues = ctx.buildBaseMemoryInsertValues(params, {
-      metadata: params.activity.metadata ?? null,
+      metadata: addEmbeddingModelKey(params.activity.metadata, ctx.embeddingModelKey),
       status: params.activity.status ?? 'pending',
       tags: params.activity.tags ?? null,
     });
@@ -156,7 +157,7 @@ export const createActivityMemory = async (
       feedback: params.activity.feedback ?? null,
       feedbackVector: params.activity.feedbackVector ?? null,
       injectable: params.activity.injectable ?? true,
-      metadata: params.activity.metadata ?? null,
+      metadata: addEmbeddingModelKey(params.activity.metadata, ctx.embeddingModelKey),
       narrative: params.activity.narrative ?? null,
       narrativeVector: params.activity.narrativeVector ?? null,
       notes: params.activity.notes ?? null,
@@ -184,7 +185,7 @@ export const createPreferenceMemory = async (
 }> => {
   return ctx.db.transaction(async (tx) => {
     const baseValues = ctx.buildBaseMemoryInsertValues(params, {
-      metadata: params.preference.metadata ?? null,
+      metadata: addEmbeddingModelKey(params.preference.metadata, ctx.embeddingModelKey),
       tags: params.preference.tags ?? null,
     });
 
@@ -200,7 +201,7 @@ export const createPreferenceMemory = async (
       evidenceSource: params.preference.evidenceSource ?? null,
       holderEntityId: params.preference.holderEntityId ?? null,
       lastEvidenceAt: params.preference.lastEvidenceAt ?? null,
-      metadata: params.preference.metadata ?? null,
+      metadata: addEmbeddingModelKey(params.preference.metadata, ctx.embeddingModelKey),
       scorePriority: params.preference.scorePriority ?? null,
       scope: params.preference.scope ?? null,
       suggestions: params.preference.suggestions ?? null,

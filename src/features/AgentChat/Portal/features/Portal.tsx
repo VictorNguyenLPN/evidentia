@@ -41,6 +41,8 @@ const PortalPanel = memo(({ children }: PropsWithChildren) => {
     chatPortalSelectors.showStandalonePortal(s),
     portalThreadSelectors.showThread(s),
   ]);
+  const [hasOpened, setHasOpened] = useState(showPortal);
+  if (showPortal && !hasOpened) setHasOpened(true);
   const currentViewType = useTopicDrawerPortalHostViewType();
 
   // legacy threads live outside the view stack, so they surface as an empty stack
@@ -81,7 +83,7 @@ const PortalPanel = memo(({ children }: PropsWithChildren) => {
       onSizeChange={handleSizeChange}
     >
       <Activity mode={showPortal ? 'visible' : 'hidden'} name="AgentPortal">
-        {children}
+        {hasOpened && children}
       </Activity>
     </DraggablePanel>
   );

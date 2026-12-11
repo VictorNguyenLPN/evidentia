@@ -33,6 +33,8 @@ import { usePermission } from '@/hooks/usePermission';
 import { useChatStore } from '@/store/chat';
 import { useElectronStore } from '@/store/electron';
 import { useGlobalStore } from '@/store/global';
+import { useUserStore } from '@/store/user';
+import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
 interface UseDropdownMenuProps {
   agentId?: string;
@@ -54,6 +56,7 @@ export const useDropdownMenu = ({
   topicTitle,
 }: UseDropdownMenuProps): (() => DropdownItem[]) => {
   const { t } = useTranslation(['common', 'topic', 'chat']);
+  const chatUsageMode = useUserStore(userGeneralSettingsSelectors.chatUsageMode);
   const notifyPrivateAgentLink = usePrivateAgentLinkNotice();
 
   const appOrigin = useAppOrigin();
@@ -123,7 +126,7 @@ export const useDropdownMenu = ({
         {
           type: 'divider' as const,
         },
-        {
+        chatUsageMode !== 'economy' && {
           disabled: !canEditTopic,
           icon: <Icon icon={Wand2} />,
           key: 'autoRename',
@@ -263,6 +266,7 @@ export const useDropdownMenu = ({
       autoRenameTopicTitle,
       canCreateTopic,
       canEditTopic,
+      chatUsageMode,
       duplicateTopic,
       favoriteTopic,
       fav,

@@ -2,6 +2,7 @@ import { hasApiKeyScope, isFullAccessApiKey } from '@lobechat/const/apiKeyScope'
 import { MAX_ISLAND_DISMISSALS } from '@lobechat/const/goal';
 import type { UserSettings } from '@lobechat/types';
 import {
+  evidentiaServiceModelSelectionSchema,
   HETERO_PERMISSION_MODES,
   NotificationSettingsSchema,
   PERSONAL_SYSTEM_AGENT_KEYS,
@@ -12,8 +13,10 @@ import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
 import { RbacModel } from '@/database/models/rbac';
+import { WorkspaceModel } from '@/database/models/workspace';
 import { router } from '@/libs/trpc/lambda';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
+import { validateServiceModelRoles } from '@/server/services/systemAgent/serviceModels';
 
 import { userProcedure } from './procedures';
 
@@ -106,8 +109,40 @@ export const settingsRouter = router({
     .mutation(async ({ ctx, input }) => {
       return ctx.userModel.mergeSystemAgentItemSetting(input.key, input.value);
     }),
+  updateServiceModelRoles: userProcedure
+    .input(
+      z.object({
+        roles: evidentiaServiceModelSelectionSchema,
+        workspaceId: z.string().min(1).nullable(),
+      }),
+    )
+    .mutation(async ({ ctx, input: { roles, workspaceId } }) => {
+      if (workspaceId) {
+        const allowed =
+          workspaceId === ctx.workspaceId &&
+          (await new RbacModel(ctx.serverDB, ctx.userId).hasPermission(
+            WORKSPACE_UPDATE_PERMISSION,
+            { workspaceId },
+          ));
+        if (!allowed) throw new TRPCError({ code: 'FORBIDDEN' });
+      }
+      await validateServiceModelRoles(ctx.serverDB, ctx.userId, roles, workspaceId ?? undefined);
+
+      if (workspaceId) {
+        await new WorkspaceModel(ctx.serverDB, ctx.userId).mergeServiceModelRoles(
+          workspaceId,
+          roles,
+        );
+      } else {
+        await ctx.userModel.mergeServiceModelRoles(roles);
+      }
+    }),
   updateSettings: userProcedure.input(UserSettingsSchema).mutation(async ({ ctx, input }) => {
     const { keyVaults, ...res } = input as Partial<UserSettings>;
+    if (res.systemAgent) {
+      const { roles: _roles, ...legacy } = res.systemAgent;
+      res.systemAgent = legacy;
+    }
     // presence, not truthiness: `keyVaults: null` is an explicit credential clear
     const hasKeyVaultsUpdate = 'keyVaults' in (input as Partial<UserSettings>);
 

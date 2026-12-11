@@ -15,10 +15,17 @@ const { guard, state } = vi.hoisted(() => ({
           { abilities: { vision: true }, displayName: 'Mini', id: 'mini' },
           { abilities: { vision: true }, displayName: 'Opus', id: 'opus' },
         ],
-        id: 'lobehub',
-        name: 'LobeHub',
+        id: 'anthropic',
+        name: 'Anthropic',
       },
       { children: [{ abilities: {}, id: 'gpt' }], id: 'openai', name: 'OpenAI' },
+      { children: [{ abilities: {}, id: 'deepseek-chat' }], id: 'deepseek', name: 'DeepSeek' },
+      {
+        children: [{ abilities: { vision: true }, id: 'local-model' }],
+        id: 'my-endpoint',
+        name: 'My Endpoint',
+        source: 'custom',
+      },
     ],
   },
 }));
@@ -45,16 +52,21 @@ describe('useModelOptions', () => {
     guard.current = {};
   });
 
-  it('offers every enabled chat model without a hiding policy', () => {
-    expect(values('chat')).toEqual(['lobehub/mini', 'lobehub/opus', 'openai/gpt']);
+  it('offers enabled chat models from supported builtin and custom providers', () => {
+    expect(values('chat')).toEqual([
+      'anthropic/mini',
+      'anthropic/opus',
+      'openai/gpt',
+      'my-endpoint/local-model',
+    ]);
   });
 
   it('leaves out chat and vision models the business policy hides', () => {
     guard.current = {
-      isModelHidden: (model, provider) => provider === 'lobehub' && model === 'opus',
+      isModelHidden: (model, provider) => provider === 'anthropic' && model === 'opus',
     };
 
-    expect(values('chat')).toEqual(['lobehub/mini', 'openai/gpt']);
-    expect(values('vision')).toEqual(['lobehub/mini']);
+    expect(values('chat')).toEqual(['anthropic/mini', 'openai/gpt', 'my-endpoint/local-model']);
+    expect(values('vision')).toEqual(['anthropic/mini', 'my-endpoint/local-model']);
   });
 });

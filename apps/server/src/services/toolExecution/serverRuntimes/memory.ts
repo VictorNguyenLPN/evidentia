@@ -3,8 +3,7 @@ import {
   MemoryExecutionRuntime,
   type MemoryRuntimeService,
 } from '@lobechat/builtin-tool-memory/executionRuntime';
-import { BRANDING_PROVIDER, ENABLE_BUSINESS_FEATURES } from '@lobechat/business-const';
-import { DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
+import { getEmbeddingModelKey } from '@lobechat/const';
 import type { LobeChatDatabase } from '@lobechat/database';
 import type {
   ActivityMemoryItemSchema,
@@ -41,7 +40,6 @@ import {
   UserMemoryModel,
 } from '@/database/models/userMemory';
 import { userSettings } from '@/database/schemas';
-import { getServerDefaultFilesConfig } from '@/server/globalConfig';
 import {
   initModelRuntimeFromDB,
   initModelRuntimeWithUserPayload,
@@ -60,6 +58,7 @@ import {
   normalizeSearchMemoryParams,
   resolveMemorySearchTopK,
 } from '@/server/services/memory/userMemory/searchParams';
+import { resolveEmbeddingServiceModel } from '@/server/services/systemAgent/serviceModels';
 
 import type { ToolExecutionMemoryEmbeddingRuntime } from '../types';
 import type { ServerRuntimeRegistration } from './types';
@@ -71,22 +70,10 @@ const normalizeMemoryEffort = (value: unknown): MemoryEffort => {
   return 'medium';
 };
 
-const getEmbeddingRuntime = async (
-  serverDB: LobeChatDatabase,
-  userId: string,
-  workspaceId?: string,
-) => {
-  const { provider, model: embeddingModel } =
-    getServerDefaultFilesConfig().embeddingModel || DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM;
-
-  const agentRuntime = await initModelRuntimeFromDB(
-    serverDB,
-    userId,
-    ENABLE_BUSINESS_FEATURES ? BRANDING_PROVIDER : provider,
-    workspaceId,
-  );
-
-  return { agentRuntime, embeddingModel };
+const getEmbeddingRuntime = async (db: LobeChatDatabase, userId: string) => {
+  const { key, model: embeddingModel, provider } = await resolveEmbeddingServiceModel(db, userId);
+  const agentRuntime = await initModelRuntimeFromDB(db, userId, provider);
+  return { agentRuntime, embeddingModel, key };
 };
 
 const createEmbedder = (
@@ -207,8 +194,10 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
 
   searchMemory = async (params: SearchMemoryParams): Promise<SearchMemoryResult> => {
     const normalizedParams = normalizeSearchMemoryParams(params);
-    const defaultEmbeddingConfig =
-      getServerDefaultFilesConfig().embeddingModel || DEFAULT_USER_MEMORY_EMBEDDING_MODEL_ITEM;
+    const defaultEmbeddingConfig = await resolveEmbeddingServiceModel(this.serverDB, this.userId);
+    const key = this.memoryEmbeddingRuntime
+      ? getEmbeddingModelKey(this.memoryEmbeddingRuntime)
+      : defaultEmbeddingConfig.key;
     const embeddingModel = this.memoryEmbeddingRuntime?.model ?? defaultEmbeddingConfig.model;
     const modelRuntime = this.memoryEmbeddingRuntime
       ? initModelRuntimeWithUserPayload(
@@ -216,12 +205,7 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
           this.memoryEmbeddingRuntime.payload,
           { userId: this.userId },
         )
-      : await initModelRuntimeFromDB(
-          this.serverDB,
-          this.userId,
-          defaultEmbeddingConfig.provider,
-          this.workspaceId,
-        );
+      : await initModelRuntimeFromDB(this.serverDB, this.userId, defaultEmbeddingConfig.provider);
     const normalizedQueries = normalizeUserMemorySearchQueries(normalizedParams.queries);
 
     const queryEmbeddings =
@@ -246,10 +230,12 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
 
     const effectiveEffort = normalizeMemoryEffort(normalizedParams.effort ?? this.memoryEffort);
     const effortConstrainedLimits = resolveMemorySearchTopK(effectiveEffort, normalizedParams);
-    return this.memoryModel.searchMemory(
-      { ...normalizedParams, queries: normalizedQueries, topK: effortConstrainedLimits },
-      queryEmbeddings,
-    ) as Promise<SearchMemoryResult>;
+    return this.memoryModel
+      .withEmbeddingModelKey(key)
+      .searchMemory(
+        { ...normalizedParams, queries: normalizedQueries, topK: effortConstrainedLimits },
+        queryEmbeddings,
+      ) as Promise<SearchMemoryResult>;
   };
 
   queryTaxonomyOptions = async (
@@ -262,10 +248,9 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
     input: z.infer<typeof ContextMemoryItemSchema>,
   ): Promise<AddContextMemoryResult> => {
     try {
-      const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+      const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
         this.serverDB,
         this.userId,
-        this.workspaceId,
       );
       const embed = createEmbedder(agentRuntime, embeddingModel, this.userId, this.spendOrigin);
 
@@ -273,31 +258,33 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
       const detailsEmbedding = await embed(input.details);
       const contextDescriptionEmbedding = await embed(input.withContext.description);
 
-      const { context, memory } = await this.memoryModel.createContextMemory({
-        context: {
-          associatedObjects:
-            UserMemoryModel.parseAssociatedObjects(input.withContext.associatedObjects) ?? null,
-          associatedSubjects:
-            UserMemoryModel.parseAssociatedSubjects(input.withContext.associatedSubjects) ?? null,
-          currentStatus: input.withContext.currentStatus ?? null,
-          description: input.withContext.description ?? null,
-          descriptionVector: contextDescriptionEmbedding ?? null,
-          metadata: {},
-          scoreImpact: input.withContext.scoreImpact ?? null,
-          scoreUrgency: input.withContext.scoreUrgency ?? null,
-          tags: input.tags ?? [],
-          title: input.withContext.title ?? null,
-          type: input.withContext.type ?? null,
-        },
-        details: input.details || '',
-        detailsEmbedding,
-        memoryCategory: input.memoryCategory,
-        memoryLayer: LayersEnum.Context,
-        memoryType: input.memoryType,
-        summary: input.summary,
-        summaryEmbedding,
-        title: input.title,
-      });
+      const { context, memory } = await this.memoryModel
+        .withEmbeddingModelKey(key)
+        .createContextMemory({
+          context: {
+            associatedObjects:
+              UserMemoryModel.parseAssociatedObjects(input.withContext.associatedObjects) ?? null,
+            associatedSubjects:
+              UserMemoryModel.parseAssociatedSubjects(input.withContext.associatedSubjects) ?? null,
+            currentStatus: input.withContext.currentStatus ?? null,
+            description: input.withContext.description ?? null,
+            descriptionVector: contextDescriptionEmbedding ?? null,
+            metadata: {},
+            scoreImpact: input.withContext.scoreImpact ?? null,
+            scoreUrgency: input.withContext.scoreUrgency ?? null,
+            tags: input.tags ?? [],
+            title: input.withContext.title ?? null,
+            type: input.withContext.type ?? null,
+          },
+          details: input.details || '',
+          detailsEmbedding,
+          memoryCategory: input.memoryCategory,
+          memoryLayer: LayersEnum.Context,
+          memoryType: input.memoryType,
+          summary: input.summary,
+          summaryEmbedding,
+          title: input.title,
+        });
 
       await this.emitUserMemoryOutcome({
         apiName: 'addContextMemory',
@@ -334,10 +321,9 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
     input: z.infer<typeof ActivityMemoryItemSchema>,
   ): Promise<AddActivityMemoryResult> => {
     try {
-      const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+      const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
         this.serverDB,
         this.userId,
-        this.workspaceId,
       );
       const embed = createEmbedder(agentRuntime, embeddingModel, this.userId, this.spendOrigin);
 
@@ -346,37 +332,39 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
       const narrativeVector = await embed(input.withActivity.narrative);
       const feedbackVector = await embed(input.withActivity.feedback);
 
-      const { activity, memory } = await this.memoryModel.createActivityMemory({
-        activity: {
-          associatedLocations:
-            UserMemoryModel.parseAssociatedLocations(input.withActivity.associatedLocations) ??
-            null,
-          associatedObjects:
-            UserMemoryModel.parseAssociatedObjects(input.withActivity.associatedObjects) ?? [],
-          associatedSubjects:
-            UserMemoryModel.parseAssociatedSubjects(input.withActivity.associatedSubjects) ?? [],
-          endsAt: UserMemoryModel.parseDateFromString(input.withActivity.endsAt ?? undefined),
-          feedback: input.withActivity.feedback ?? null,
-          feedbackVector: feedbackVector ?? null,
-          metadata: input.withActivity.metadata ?? null,
-          narrative: input.withActivity.narrative ?? null,
-          narrativeVector: narrativeVector ?? null,
-          notes: input.withActivity.notes ?? null,
-          startsAt: UserMemoryModel.parseDateFromString(input.withActivity.startsAt ?? undefined),
-          status: input.withActivity.status ?? 'pending',
-          tags: input.withActivity.tags ?? input.tags ?? [],
-          timezone: input.withActivity.timezone ?? null,
-          type: input.withActivity.type ?? 'other',
-        },
-        details: input.details || '',
-        detailsEmbedding,
-        memoryCategory: input.memoryCategory,
-        memoryLayer: LayersEnum.Activity,
-        memoryType: input.memoryType,
-        summary: input.summary,
-        summaryEmbedding,
-        title: input.title,
-      });
+      const { activity, memory } = await this.memoryModel
+        .withEmbeddingModelKey(key)
+        .createActivityMemory({
+          activity: {
+            associatedLocations:
+              UserMemoryModel.parseAssociatedLocations(input.withActivity.associatedLocations) ??
+              null,
+            associatedObjects:
+              UserMemoryModel.parseAssociatedObjects(input.withActivity.associatedObjects) ?? [],
+            associatedSubjects:
+              UserMemoryModel.parseAssociatedSubjects(input.withActivity.associatedSubjects) ?? [],
+            endsAt: UserMemoryModel.parseDateFromString(input.withActivity.endsAt ?? undefined),
+            feedback: input.withActivity.feedback ?? null,
+            feedbackVector: feedbackVector ?? null,
+            metadata: input.withActivity.metadata ?? null,
+            narrative: input.withActivity.narrative ?? null,
+            narrativeVector: narrativeVector ?? null,
+            notes: input.withActivity.notes ?? null,
+            startsAt: UserMemoryModel.parseDateFromString(input.withActivity.startsAt ?? undefined),
+            status: input.withActivity.status ?? 'pending',
+            tags: input.withActivity.tags ?? input.tags ?? [],
+            timezone: input.withActivity.timezone ?? null,
+            type: input.withActivity.type ?? 'other',
+          },
+          details: input.details || '',
+          detailsEmbedding,
+          memoryCategory: input.memoryCategory,
+          memoryLayer: LayersEnum.Activity,
+          memoryType: input.memoryType,
+          summary: input.summary,
+          summaryEmbedding,
+          title: input.title,
+        });
 
       await this.emitUserMemoryOutcome({
         apiName: 'addActivityMemory',
@@ -413,10 +401,9 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
     input: z.infer<typeof ExperienceMemoryItemSchema>,
   ): Promise<AddExperienceMemoryResult> => {
     try {
-      const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+      const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
         this.serverDB,
         this.userId,
-        this.workspaceId,
       );
       const embed = createEmbedder(agentRuntime, embeddingModel, this.userId, this.spendOrigin);
 
@@ -426,30 +413,32 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
       const actionVector = await embed(input.withExperience.action);
       const keyLearningVector = await embed(input.withExperience.keyLearning);
 
-      const { experience, memory } = await this.memoryModel.createExperienceMemory({
-        details: input.details || '',
-        detailsEmbedding,
-        experience: {
-          action: input.withExperience.action ?? null,
-          actionVector: actionVector ?? null,
-          keyLearning: input.withExperience.keyLearning ?? null,
-          keyLearningVector: keyLearningVector ?? null,
-          metadata: {},
-          possibleOutcome: input.withExperience.possibleOutcome ?? null,
-          reasoning: input.withExperience.reasoning ?? null,
-          scoreConfidence: input.withExperience.scoreConfidence ?? null,
-          situation: input.withExperience.situation ?? null,
-          situationVector: situationVector ?? null,
-          tags: input.tags ?? [],
-          type: input.memoryType,
-        },
-        memoryCategory: input.memoryCategory,
-        memoryLayer: LayersEnum.Experience,
-        memoryType: input.memoryType,
-        summary: input.summary,
-        summaryEmbedding,
-        title: input.title,
-      });
+      const { experience, memory } = await this.memoryModel
+        .withEmbeddingModelKey(key)
+        .createExperienceMemory({
+          details: input.details || '',
+          detailsEmbedding,
+          experience: {
+            action: input.withExperience.action ?? null,
+            actionVector: actionVector ?? null,
+            keyLearning: input.withExperience.keyLearning ?? null,
+            keyLearningVector: keyLearningVector ?? null,
+            metadata: {},
+            possibleOutcome: input.withExperience.possibleOutcome ?? null,
+            reasoning: input.withExperience.reasoning ?? null,
+            scoreConfidence: input.withExperience.scoreConfidence ?? null,
+            situation: input.withExperience.situation ?? null,
+            situationVector: situationVector ?? null,
+            tags: input.tags ?? [],
+            type: input.memoryType,
+          },
+          memoryCategory: input.memoryCategory,
+          memoryLayer: LayersEnum.Experience,
+          memoryType: input.memoryType,
+          summary: input.summary,
+          summaryEmbedding,
+          title: input.title,
+        });
 
       await this.emitUserMemoryOutcome({
         apiName: 'addExperienceMemory',
@@ -486,10 +475,9 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
     input: z.infer<typeof AddIdentityActionSchema>,
   ): Promise<AddIdentityMemoryResult> => {
     try {
-      const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+      const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
         this.serverDB,
         this.userId,
-        this.workspaceId,
       );
       const embed = createEmbedder(agentRuntime, embeddingModel, this.userId, this.spendOrigin);
 
@@ -511,30 +499,32 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
         identityMetadata.sourceEvidence = input.withIdentity.sourceEvidence;
       }
 
-      const { identityId, userMemoryId } = await this.memoryModel.addIdentityEntry({
-        base: {
-          details: input.details,
-          detailsVector1024: detailsEmbedding ?? null,
-          memoryCategory: input.memoryCategory,
-          memoryLayer: LayersEnum.Identity,
-          memoryType: input.memoryType,
-          metadata: Object.keys(identityMetadata).length > 0 ? identityMetadata : undefined,
-          summary: input.summary,
-          summaryVector1024: summaryEmbedding ?? null,
-          tags: input.tags,
-          title: input.title,
-        },
-        identity: {
-          description: input.withIdentity.description,
-          descriptionVector: descriptionEmbedding ?? null,
-          episodicDate: input.withIdentity.episodicDate,
-          metadata: Object.keys(identityMetadata).length > 0 ? identityMetadata : undefined,
-          relationship: input.withIdentity.relationship,
-          role: input.withIdentity.role,
-          tags: input.tags,
-          type: input.withIdentity.type,
-        },
-      });
+      const { identityId, userMemoryId } = await this.memoryModel
+        .withEmbeddingModelKey(key)
+        .addIdentityEntry({
+          base: {
+            details: input.details,
+            detailsVector1024: detailsEmbedding ?? null,
+            memoryCategory: input.memoryCategory,
+            memoryLayer: LayersEnum.Identity,
+            memoryType: input.memoryType,
+            metadata: Object.keys(identityMetadata).length > 0 ? identityMetadata : undefined,
+            summary: input.summary,
+            summaryVector1024: summaryEmbedding ?? null,
+            tags: input.tags,
+            title: input.title,
+          },
+          identity: {
+            description: input.withIdentity.description,
+            descriptionVector: descriptionEmbedding ?? null,
+            episodicDate: input.withIdentity.episodicDate,
+            metadata: Object.keys(identityMetadata).length > 0 ? identityMetadata : undefined,
+            relationship: input.withIdentity.relationship,
+            role: input.withIdentity.role,
+            tags: input.tags,
+            type: input.withIdentity.type,
+          },
+        });
 
       await this.emitUserMemoryOutcome({
         apiName: 'addIdentityMemory',
@@ -571,10 +561,9 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
     input: z.infer<typeof PreferenceMemoryItemSchema>,
   ): Promise<AddPreferenceMemoryResult> => {
     try {
-      const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+      const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
         this.serverDB,
         this.userId,
-        this.workspaceId,
       );
       const embed = createEmbedder(agentRuntime, embeddingModel, this.userId, this.spendOrigin);
 
@@ -593,25 +582,27 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
         originContext: input.withPreference.originContext,
       } satisfies Record<string, unknown>;
 
-      const { memory, preference } = await this.memoryModel.createPreferenceMemory({
-        details: input.details || '',
-        detailsEmbedding,
-        memoryCategory: input.memoryCategory,
-        memoryLayer: LayersEnum.Preference,
-        memoryType: input.memoryType,
-        preference: {
-          conclusionDirectives: input.withPreference.conclusionDirectives || '',
-          conclusionDirectivesVector: conclusionVector ?? null,
-          metadata,
-          scorePriority: input.withPreference.scorePriority ?? null,
-          suggestions: suggestionsText,
-          tags: input.tags,
-          type: input.memoryType,
-        },
-        summary: input.summary,
-        summaryEmbedding,
-        title: input.title,
-      });
+      const { memory, preference } = await this.memoryModel
+        .withEmbeddingModelKey(key)
+        .createPreferenceMemory({
+          details: input.details || '',
+          detailsEmbedding,
+          memoryCategory: input.memoryCategory,
+          memoryLayer: LayersEnum.Preference,
+          memoryType: input.memoryType,
+          preference: {
+            conclusionDirectives: input.withPreference.conclusionDirectives || '',
+            conclusionDirectivesVector: conclusionVector ?? null,
+            metadata,
+            scorePriority: input.withPreference.scorePriority ?? null,
+            suggestions: suggestionsText,
+            tags: input.tags,
+            type: input.memoryType,
+          },
+          summary: input.summary,
+          summaryEmbedding,
+          title: input.title,
+        });
 
       await this.emitUserMemoryOutcome({
         apiName: 'addPreferenceMemory',
@@ -648,10 +639,9 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
     input: z.output<typeof UpdateIdentityToolInputSchema>,
   ): Promise<UpdateIdentityMemoryResult> => {
     try {
-      const { agentRuntime, embeddingModel } = await getEmbeddingRuntime(
+      const { agentRuntime, embeddingModel, key } = await getEmbeddingRuntime(
         this.serverDB,
         this.userId,
-        this.workspaceId,
       );
       const embed = createEmbedder(agentRuntime, embeddingModel, this.userId, this.spendOrigin);
 
@@ -730,7 +720,7 @@ export class MemoryServerRuntimeService implements MemoryRuntimeService {
         basePayload.metadata = metadataUpdates;
       }
 
-      const updated = await this.memoryModel.updateIdentityEntry({
+      const updated = await this.memoryModel.withEmbeddingModelKey(key).updateIdentityEntry({
         base: Object.keys(basePayload).length > 0 ? basePayload : undefined,
         identity: Object.keys(identityPayload).length > 0 ? identityPayload : undefined,
         identityId: input.id,

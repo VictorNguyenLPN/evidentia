@@ -18,7 +18,7 @@ import { fileService } from '../file';
 const mapToResourceItem = (item: FileListItem): ResourceItem => {
   return {
     chunkCount: item.chunkCount,
-    chunkTaskId: item.chunkingStatus ? 'placeholder' : null,
+    chunkTaskId: item.chunkTaskId ?? null,
     chunkingError: item.chunkingError,
     chunkingStatus: item.chunkingStatus,
     // Document-specific fields
@@ -29,11 +29,13 @@ const mapToResourceItem = (item: FileListItem): ResourceItem => {
 
     editorData: item.editorData,
 
+    embeddedChunkCount: item.embeddedChunkCount,
+
     embeddingError: item.embeddingError,
 
     embeddingStatus: item.embeddingStatus,
 
-    embeddingTaskId: item.embeddingStatus ? 'placeholder' : null,
+    embeddingTaskId: item.embeddingTaskId ?? null,
 
     fileId: item.fileId,
 
@@ -76,10 +78,13 @@ const mapToResourceItem = (item: FileListItem): ResourceItem => {
 type ResourceStatusItem = Pick<
   ResourceItem,
   | 'chunkCount'
+  | 'chunkTaskId'
   | 'chunkingError'
   | 'chunkingStatus'
+  | 'embeddedChunkCount'
   | 'embeddingError'
   | 'embeddingStatus'
+  | 'embeddingTaskId'
   | 'finishEmbedding'
   | 'id'
 >;
@@ -87,10 +92,13 @@ type ResourceStatusItem = Pick<
 const mapStatusToResourceItem = (item: KnowledgeItemStatus): ResourceStatusItem => {
   return {
     chunkCount: item.chunkCount,
+    chunkTaskId: item.chunkTaskId,
     chunkingError: item.chunkingError,
     chunkingStatus: item.chunkingStatus,
+    embeddedChunkCount: item.embeddedChunkCount,
     embeddingError: item.embeddingError,
     embeddingStatus: item.embeddingStatus,
+    embeddingTaskId: item.embeddingTaskId,
     finishEmbedding: item.finishEmbedding,
     id: item.id,
   };

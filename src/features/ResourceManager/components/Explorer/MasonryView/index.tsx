@@ -14,7 +14,6 @@ import type { ResourceQueryParams } from '@/types/resource';
 
 import { useExplorerSelectionActions } from '../hooks/useExplorerSelection';
 import { isQueryNavigation } from '../isQueryNavigation';
-import { SourceFilter } from '../ToolBar/SourceFilter';
 import { useContainerMasonryColumnCount } from '../useMasonryColumnCount';
 import { MasonryItemWrapper } from './MasonryItem/MasonryItemWrapper';
 import { SelectionToolbar } from './SelectionToolbar';
@@ -153,16 +152,8 @@ const MasonryView = memo(function MasonryView({
       }}
       onScroll={handleScroll}
     >
-      <div
-        ref={setContainer}
-        style={{ paddingBlockEnd: 24, paddingBlockStart: 12, paddingInline: 24 }}
-      >
-        <SelectionToolbar
-          data={data}
-          extra={<SourceFilter />}
-          hasMore={hasMore}
-          itemCount={resourceTotal || dataLength}
-        />
+      <div ref={setContainer} style={{ paddingBlockEnd: 24, paddingInline: 8 }}>
+        <SelectionToolbar data={data} hasMore={hasMore} itemCount={resourceTotal || dataLength} />
         <VirtuosoMasonry
           ItemContent={MasonryItemWrapper}
           columnCount={columnCount}

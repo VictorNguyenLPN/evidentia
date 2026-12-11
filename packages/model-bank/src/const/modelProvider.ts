@@ -1,3 +1,5 @@
+import type { AiProviderSourceType } from '../types/aiProvider';
+
 export enum ModelProvider {
   Ai21 = 'ai21',
   Ai302 = 'ai302',
@@ -94,3 +96,20 @@ export enum ModelProvider {
 
 /** lowercase key union of the ModelProvider enum, e.g. 'openai' | 'anthropic' | … */
 export type ModelProviderKey = Lowercase<keyof typeof ModelProvider>;
+
+const evidentiaModelProviders = new Set<string>([
+  ModelProvider.Anthropic,
+  ModelProvider.Google,
+  ModelProvider.Groq,
+  ModelProvider.OpenAI,
+  ModelProvider.OpenRouter,
+]);
+
+/** Providers offered for new selections in Evidentia. */
+export const isEvidentiaModelProvider = ({
+  id,
+  source,
+}: {
+  id: string;
+  source?: AiProviderSourceType;
+}) => source === 'custom' || evidentiaModelProviders.has(id);

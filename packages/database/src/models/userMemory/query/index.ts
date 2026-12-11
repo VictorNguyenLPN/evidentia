@@ -107,10 +107,12 @@ export class UserMemoryQueryModel {
     private readonly db: LobeChatDatabase,
     private readonly userId: string,
     private readonly ftsSearchCandidateSource?: FtsSearchCandidateSource,
+    embeddingModelKey?: string,
   ) {
     // eslint-disable-next-line @typescript-eslint/no-this-alias
     const model = this;
     this.context = {
+      embeddingModelKey,
       get db() {
         return model.db;
       },

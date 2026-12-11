@@ -95,6 +95,7 @@ export interface BrowserModelParamsContext {
   /** The answering agent; a group topic's pin only counts for it. */
   agentId?: string;
   chatConfig: LobeAgentChatConfig;
+  chatReasoningEffort?: ModelParamsRequest['chatReasoningEffort'];
   /** The group the run belongs to, when any. */
   groupId?: string;
   model: string;
@@ -120,6 +121,7 @@ export const resolveBrowserModelParams = (
         id: ctx.agentId,
         subAgentChatConfigOverride: ctx.subAgentChatConfigOverride,
       },
+      chatReasoningEffort: ctx.chatReasoningEffort,
       model: ctx.model,
       provider: ctx.provider,
       searchDecision: ctx.searchDecision,

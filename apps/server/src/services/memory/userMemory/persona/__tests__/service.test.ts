@@ -5,57 +5,16 @@ import { getTestDB } from '@lobechat/database/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { UserPersonaModel } from '@/database/models/userMemory/persona';
-import type * as AiInfraReposModule from '@/database/repositories/aiInfra';
-import { resolveRuntimeAgentConfig } from '@/server/services/memory/userMemory/extract';
+import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 
 import { UserPersonaService } from '../service';
 
-// Use vi.hoisted to ensure mocks are available when vi.mock factory runs
-const aiInfraMocks = vi.hoisted(() => ({
-  getAiProviderRuntimeState: vi.fn(),
-  tryMatchingModelFrom: vi.fn(),
-  tryMatchingProviderFrom: vi.fn(),
-}));
-
-vi.mock('@/database/repositories/aiInfra', () => {
-  const AiInfraRepos = vi.fn().mockImplementation(function () {
-    return {
-      getAiProviderRuntimeState: aiInfraMocks.getAiProviderRuntimeState,
-    };
-  }) as unknown as typeof AiInfraReposModule.AiInfraRepos;
-
-  (AiInfraRepos as any).tryMatchingModelFrom = aiInfraMocks.tryMatchingModelFrom;
-  (AiInfraRepos as any).tryMatchingProviderFrom = aiInfraMocks.tryMatchingProviderFrom;
-
-  return { AiInfraRepos };
-});
-
 vi.mock('@/server/globalConfig/parseMemoryExtractionConfig', () => ({
-  parseMemoryExtractionConfig: () => ({
-    agentLayerExtractor: {
-      apiKey: 'test-key',
-      baseURL: 'https://example.com',
-      language: 'English',
-      layers: { context: 'gpt-mock' },
-      model: 'gpt-mock',
-      provider: 'openai',
-    },
-    agentLayerExtractorPreferredModels: ['gpt-mock'],
-    agentLayerExtractorPreferredProviders: ['openai'],
-    agentPersonaWriter: {
-      apiKey: 'test-key',
-      baseURL: 'https://example.com',
-      language: 'English',
-      model: 'gpt-mock',
-      provider: 'openai',
-    },
-    agentPersonaWriterPreferredModels: ['gpt-mock'],
-    agentPersonaWriterPreferredProviders: ['openai'],
-  }),
+  parseMemoryExtractionConfig: () => ({ agentPersonaWriter: { language: 'English' } }),
 }));
 
-vi.mock('@/server/modules/KeyVaultsEncrypt', () => ({
-  KeyVaultsGateKeeper: { getUserKeyVaults: vi.fn() },
+vi.mock('@/server/modules/ModelRuntime', () => ({
+  initModelRuntimeFromDB: vi.fn(),
 }));
 
 const structuredResult = {
@@ -77,32 +36,12 @@ vi.mock('@lobechat/memory-user-memory', () => ({
   }),
 }));
 
-vi.mock('@/server/services/memory/userMemory/extract', () => ({
-  resolveRuntimeAgentConfig: vi.fn().mockResolvedValue({}),
-}));
-
 let db: LobeChatDatabase;
 const userId = 'user-persona-service';
 
 beforeEach(async () => {
   toolCall.mockClear();
-  aiInfraMocks.getAiProviderRuntimeState.mockReset();
-  aiInfraMocks.tryMatchingModelFrom.mockReset();
-  aiInfraMocks.tryMatchingProviderFrom.mockReset();
-  aiInfraMocks.tryMatchingModelFrom.mockResolvedValue('openai');
-  aiInfraMocks.tryMatchingProviderFrom.mockResolvedValue('openai');
-  aiInfraMocks.getAiProviderRuntimeState.mockResolvedValue({
-    enabledAiModels: [
-      { abilities: {}, enabled: true, id: 'gpt-mock', providerId: 'openai', type: 'chat' },
-    ],
-    enabledAiProviders: [],
-    enabledChatAiProviders: [],
-    enabledImageAiProviders: [],
-    enabledVideoAiProviders: [],
-    runtimeConfig: {
-      openai: { keyVaults: { apiKey: 'vault-key', baseURL: 'https://vault.example.com' } },
-    },
-  });
+  vi.mocked(initModelRuntimeFromDB).mockReset();
   db = await getTestDB();
 
   await db.delete(users);
@@ -145,62 +84,14 @@ describe('UserPersonaService', () => {
     );
   });
 
-  it('drops fallback credentials when persona writer provider is overridden', async () => {
+  it('uses the Flash provider the user picked for the persona writer', async () => {
     await db.insert(userSettings).values({
       id: userId,
-      systemAgent: {
-        userMemoryPersonaWriter: {
-          model: 'claude-mock',
-          provider: 'anthropic',
-        },
-      },
-    });
-    aiInfraMocks.tryMatchingProviderFrom.mockResolvedValue('anthropic');
-    aiInfraMocks.getAiProviderRuntimeState.mockResolvedValue({
-      enabledAiModels: [
-        { abilities: {}, enabled: true, id: 'claude-mock', providerId: 'anthropic', type: 'chat' },
-      ],
-      enabledAiProviders: [],
-      enabledChatAiProviders: [],
-      enabledImageAiProviders: [],
-      enabledVideoAiProviders: [],
-      runtimeConfig: {},
+      systemAgent: { roles: { flash: { model: 'claude-mock', provider: 'anthropic' } } },
     });
 
-    const service = new UserPersonaService(db);
-    await service.composeWriting({ userId, username: 'User' });
+    await new UserPersonaService(db).composeWriting({ userId, username: 'User' });
 
-    expect(resolveRuntimeAgentConfig).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        apiKey: undefined,
-        baseURL: undefined,
-        model: 'claude-mock',
-        provider: 'anthropic',
-      }),
-      expect.any(Object),
-      expect.objectContaining({
-        fallback: {
-          apiKey: undefined,
-          baseURL: undefined,
-        },
-      }),
-      undefined,
-    );
-  });
-
-  it('passes persona writer preferred lists to runtime resolution', async () => {
-    const service = new UserPersonaService(db);
-
-    await service.composeWriting({ userId, username: 'User' });
-
-    expect(aiInfraMocks.tryMatchingProviderFrom).toHaveBeenCalledWith(
-      expect.any(Object),
-      expect.objectContaining({
-        fallbackProvider: 'openai',
-        modelId: 'gpt-mock',
-        preferredModels: ['gpt-mock'],
-        preferredProviders: ['openai'],
-      }),
-    );
+    expect(initModelRuntimeFromDB).toHaveBeenCalledWith(db, userId, 'anthropic');
   });
 });

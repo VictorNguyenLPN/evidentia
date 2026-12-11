@@ -43,7 +43,7 @@ const COMMAND_ICONS: Record<string, any> = {
   newTopic: MessageSquarePlusIcon,
 };
 
-export const useSlashActionItems = (): SlashOptions['items'] => {
+export const useSlashActionItems = (enableAgentActions = true): SlashOptions['items'] => {
   const { t } = useTranslation('editor');
   const editorInstance = useChatInputStore((s) => s.editor);
   const activeTopicId = useChatStore((s) => s.activeTopicId);
@@ -82,12 +82,14 @@ export const useSlashActionItems = (): SlashOptions['items'] => {
     workspaceScoped,
   });
   const isDeviceMode = effectiveTarget === 'device' && !!agencyConfig?.boundDeviceId;
-  const remoteDeviceId = isDeviceMode ? agencyConfig.boundDeviceId : undefined;
+  const remoteDeviceId =
+    enableAgentActions && isDeviceMode ? agencyConfig.boundDeviceId : undefined;
 
   // Local desktop reads over IPC; a bound device reads over RPC. Either path
   // makes filesystem skills reachable even when this client isn't the desktop app
   // (previously gated on `isDesktop` alone, so remote/web runs got nothing).
-  const projectSkillsEnabled = (isDesktop || !!remoteDeviceId) && !!workingDirectory;
+  const projectSkillsEnabled =
+    enableAgentActions && (isDesktop || !!remoteDeviceId) && !!workingDirectory;
   const projectSkillsDirectory = projectSkillsEnabled ? workingDirectory : undefined;
   useToolStore((s) => s.useFetchProjectSkills)(projectSkillsDirectory, remoteDeviceId);
   const projectSkills = useToolStore(
@@ -98,15 +100,16 @@ export const useSlashActionItems = (): SlashOptions['items'] => {
   // Agent-document skill bundles (the "Agent skills" group in the working
   // sidebar). The registry is a per-agent replica, so a switch paints the
   // cached bundles at once.
-  useToolStore((s) => s.useFetchAgentDocumentSkills)(agentId);
+  const skillAgentId = enableAgentActions ? agentId : undefined;
+  useToolStore((s) => s.useFetchAgentDocumentSkills)(skillAgentId);
   const agentDocumentSkills = useToolStore(
-    agentDocumentSkillsSelectors.getAgentDocumentSkills(agentId),
+    agentDocumentSkillsSelectors.getAgentDocumentSkills(skillAgentId),
     isEqual,
   );
 
   // Installed skills shared with the @ mention menu (builtin / lobehub / market / user agent skills).
   // Tools intentionally stay out of slash — they remain @-mention only.
-  const installedSkillsAndTools = useInstalledSkillsAndTools();
+  const installedSkillsAndTools = useInstalledSkillsAndTools(enableAgentActions);
   const installedSkills = useMemo(
     () => installedSkillsAndTools.filter((item) => item.category === 'skill'),
     [installedSkillsAndTools],
@@ -235,19 +238,21 @@ export const useSlashActionItems = (): SlashOptions['items'] => {
 
       // Built-in commands — line-start only
       if (isAtLineStart) {
-        allItems.push({
-          icon: TargetIcon,
-          key: GOAL_COMMAND_TYPE,
-          label: t('slash.goal' as any),
-          metadata: {
-            category: 'command',
-            description: t('slash.goal.desc' as any, { defaultValue: '' }),
-            type: GOAL_COMMAND_TYPE,
-          },
-          // Unlike the other commands this one is not inserted at the caret —
-          // the chip has to lead the message. See `insertGoalTag`.
-          onSelect: (editor: IEditor) => insertGoalTag(editor, t('slash.goal' as any) as string),
-        } as SlashItem);
+        if (enableAgentActions) {
+          allItems.push({
+            icon: TargetIcon,
+            key: GOAL_COMMAND_TYPE,
+            label: t('slash.goal' as any),
+            metadata: {
+              category: 'command',
+              description: t('slash.goal.desc' as any, { defaultValue: '' }),
+              type: GOAL_COMMAND_TYPE,
+            },
+            // Unlike the other commands this one is not inserted at the caret —
+            // the chip has to lead the message. See `insertGoalTag`.
+            onSelect: (editor: IEditor) => insertGoalTag(editor, t('slash.goal' as any) as string),
+          } as SlashItem);
+        }
         for (const action of BUILTIN_COMMANDS) {
           if (action.type === 'newTopic' && !activeTopicId) continue;
           allItems.push(makeCommandItem(action) as SlashItem);
@@ -285,6 +290,14 @@ export const useSlashActionItems = (): SlashOptions['items'] => {
 
       return allItems;
     },
-    [t, editorInstance, activeTopicId, projectSkills, installedSkills, agentDocumentSkills],
+    [
+      t,
+      editorInstance,
+      activeTopicId,
+      enableAgentActions,
+      projectSkills,
+      installedSkills,
+      agentDocumentSkills,
+    ],
   );
 };

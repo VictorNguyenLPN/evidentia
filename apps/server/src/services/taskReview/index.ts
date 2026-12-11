@@ -1,13 +1,15 @@
 import type { EvaluateResult, RubricResult } from '@lobechat/eval-rubric';
 import { evaluate } from '@lobechat/eval-rubric';
-import type { EvalBenchmarkRubric, UserSystemAgentConfig } from '@lobechat/types';
+import type { EvalBenchmarkRubric } from '@lobechat/types';
 import debug from 'debug';
 
-import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/types';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 
-import { resolveSystemAgentModelConfig } from '../systemAgent/modelConfig';
+import {
+  resolveConfiguredServiceModel,
+  resolveScopedServiceModel,
+} from '../systemAgent/serviceModels';
 
 const log = debug('task-review');
 
@@ -110,22 +112,14 @@ export class TaskReviewService {
   private async resolveModelConfig(
     judge: ReviewJudge,
   ): Promise<{ model: string; provider: string }> {
-    if (judge.model && judge.provider) {
-      return resolveSystemAgentModelConfig({
-        override: judge,
-        taskKey: 'topic',
-      });
-    }
-
-    const userModel = new UserModel(this.db, this.userId);
-    const settings = await userModel.getUserSettings();
-    const systemAgent = settings?.systemAgent as Partial<UserSystemAgentConfig> | undefined;
-    const topicConfig = systemAgent?.topic;
-
-    return resolveSystemAgentModelConfig({
-      override: judge,
-      taskConfig: topicConfig,
-      taskKey: 'topic',
-    });
+    const auditor = await resolveConfiguredServiceModel(
+      this.db,
+      this.userId,
+      'auditor',
+      this.workspaceId,
+    );
+    if (auditor) return auditor;
+    if (judge.model && judge.provider) return { model: judge.model, provider: judge.provider };
+    return resolveScopedServiceModel(this.db, this.userId, 'auditor', this.workspaceId);
   }
 }

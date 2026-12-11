@@ -291,6 +291,18 @@ describe('resource actions', () => {
     expect(listIds()).toEqual(['r2']);
   });
 
+  it('removes the backing file for a parsed row and evicts its catalogue entry', async () => {
+    mockDeleteResource.mockResolvedValue(undefined);
+    seedList({ flatDocuments: true }, [
+      createResource({ fileId: 'file_upload', id: 'docs_parsed' }),
+    ]);
+
+    await useFileStore.getState().deleteResource('docs_parsed', 'file_upload');
+
+    expect(mockDeleteResource).toHaveBeenCalledWith('file_upload');
+    expect(listIds()).toEqual([]);
+  });
+
   it('optimistically renames a row and confirms it with the server response', async () => {
     const resource = createResource({ id: 'r1', name: 'Before' });
     const renamed = createResource({ id: 'r1', name: 'After' });
@@ -318,9 +330,10 @@ describe('resource actions', () => {
         chunkCount: 10,
         chunkingError: null,
         chunkingStatus: 'success',
+        embeddedChunkCount: 4,
         embeddingError: null,
-        embeddingStatus: 'success',
-        finishEmbedding: true,
+        embeddingStatus: 'processing',
+        finishEmbedding: false,
         id: 'file-1',
       },
     ]);
@@ -328,8 +341,9 @@ describe('resource actions', () => {
     expect(useFileStore.getState().resourceMap.get('docs-1')).toMatchObject({
       chunkCount: 10,
       chunkingStatus: 'success',
-      embeddingStatus: 'success',
-      finishEmbedding: true,
+      embeddedChunkCount: 4,
+      embeddingStatus: 'processing',
+      finishEmbedding: false,
       id: 'docs-1',
     });
   });

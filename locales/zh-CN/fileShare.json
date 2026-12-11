@@ -1,7 +1,7 @@
 {
   "popover.copyLink": "复制链接",
   "popover.copyLinkSuccess": "链接已复制",
-  "popover.linkHint": "拥有链接的任何人都可查看和下载此文件",
+  "popover.linkHint": "访问者无需登录即可打开并下载文件。",
   "popover.permissionLink": "拥有链接者",
   "popover.permissionPrivate": "私密",
   "popover.privateHint": "仅你可打开此文件",
@@ -11,5 +11,7 @@
   "popover.updateError": "更新分享设置失败",
   "popover.visibility": "可见性",
   "popover.visibilityUpdated": "可见性已更新",
+  "public.unavailableDescription": "请向发送者索取新的链接。",
+  "public.unavailableTitle": "此文件链接不可用",
   "shareButton.label": "分享"
 }

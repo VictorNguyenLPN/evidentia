@@ -7,7 +7,6 @@ import type { RouteObject } from 'react-router';
 import { BusinessDesktopRoutesWithoutMainLayout } from '@/business/client/BusinessDesktopRoutes';
 import { AppsSkeleton } from '@/components/Skeleton/Apps';
 import { AgentConversationLayoutSkeleton } from '@/components/Skeleton/Conversation/AgentLayout';
-import { ConversationLayoutSkeleton } from '@/components/Skeleton/Conversation/Layout';
 import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
 import { delayed } from '@/components/Skeleton/Delayed';
 import {
@@ -17,11 +16,6 @@ import {
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { agentChatDesktopRouteMeta } from '@/features/AgentChat/routeMeta';
 import { VAULT_TAB_SEARCH } from '@/features/EnvironmentsAndCreds/constants';
-import {
-  groupPermissionRouteMeta,
-  groupProfileRouteMeta,
-  groupRouteMeta,
-} from '@/features/GroupChat/routeMeta';
 import { pageRouteMeta } from '@/features/Pages/routeMeta';
 import { ResourceCategorySkeleton } from '@/features/ResourceHome/Skeleton';
 import {
@@ -48,7 +42,7 @@ import { legacyMemoryRedirects, settingsMemoryChildren } from '@/spa/router/memo
 import { onboardingRoute } from '@/spa/router/onboardingRoute';
 import { pageListLoader } from '@/spa/router/pageListLoader';
 import { projectWorkspaceRoute } from '@/spa/router/projectWorkspaceRoutes';
-import { agentAccessLoader, agentGroupAccessLoader } from '@/spa/router/resourceAccessLoader';
+import { agentAccessLoader } from '@/spa/router/resourceAccessLoader';
 import { resourceRoute } from '@/spa/router/resourceRoutes';
 import { NoRouteSkeleton, routeMeta } from '@/spa/router/routeMeta';
 import { settingsTabLoader } from '@/spa/router/statsPageLoader';
@@ -70,12 +64,6 @@ const agentChatElement = dynamicElement(
   { fallback: delayed(<ConversationSegmentSkeleton />), preloadId: 'agent' },
 );
 
-const groupChatElement = dynamicElement(
-  () => loadRouteWithBuiltinToolSurfaces(() => import('@/routes/(main)/group')),
-  'Desktop > Agent Group',
-  { fallback: delayed(<ConversationLayoutSkeleton />), preloadId: 'group' },
-);
-
 export interface MainAreaRouteOptions {
   /** Electron renders Home inside each tab router; Web renders it beside the router outlet. */
   createHomeElement?: () => ReactElement;
@@ -95,6 +83,11 @@ const deferPlatformElement = (factory?: () => ReactElement) =>
  * correctly under both `/` (→ `/`) and `/:workspaceSlug` (→ `/:workspaceSlug`).
  */
 export const sharedMainAreaChildren: RouteObject[] = [
+  // Reserve retired URLs so they cannot be interpreted as workspace slugs.
+  ...['agents', 'channels', 'group'].map((root) => ({
+    element: redirectElement('/'),
+    path: `${root}/*`,
+  })),
   // Chat routes (agent)
   {
     children: [
@@ -139,55 +132,6 @@ export const sharedMainAreaChildren: RouteObject[] = [
       },
     ],
     path: 'agent',
-  },
-
-  // Group chat routes
-  {
-    children: [
-      {
-        element: redirectElement('..'),
-        index: true,
-      },
-      {
-        children: [
-          {
-            element: groupChatElement,
-            handle: { meta: groupRouteMeta },
-            index: true,
-          },
-          {
-            element: dynamicElement(
-              () => import('@/routes/(main)/group/profile'),
-              'Desktop > Agent Group > Profile',
-            ),
-            handle: { meta: groupProfileRouteMeta },
-            path: 'profile',
-          },
-          {
-            element: dynamicElement(
-              () => import('@/routes/(main)/group/permission'),
-              'Desktop > Agent Group > Permission',
-            ),
-            handle: { meta: groupPermissionRouteMeta },
-            path: 'permission',
-          },
-          {
-            element: groupChatElement,
-            handle: { meta: groupRouteMeta },
-            path: ':topicId',
-          },
-        ],
-        element: dynamicLayout(
-          () => import('@/routes/(main)/group/_layout'),
-          'Desktop > Group > Layout',
-          { preloadId: 'group' },
-        ),
-        errorElement: <ErrorBoundary />,
-        loader: agentGroupAccessLoader,
-        path: ':gid',
-      },
-    ],
-    path: 'group',
   },
 
   // Marketplace (formerly Community) and its legacy `/community/*` redirect

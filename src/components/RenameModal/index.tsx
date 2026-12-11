@@ -5,6 +5,7 @@ import {
   createModal,
   Flexbox,
   Input,
+  ModalFooter,
   type ModalInstance,
   Text,
   useModalContext,
@@ -12,6 +13,8 @@ import {
 import { t } from 'i18next';
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { densityVars } from '@/styles/densityVars';
 
 interface RenameModalContentProps {
   defaultValue: string;
@@ -55,29 +58,28 @@ const RenameModalContent = memo<RenameModalContentProps>(
     }, [close, defaultValue, loading, onSave, value]);
 
     return (
-      <Flexbox gap={20}>
-        {description ? (
-          <Text style={{ marginTop: -8 }} type={'secondary'}>
-            {description}
-          </Text>
-        ) : null}
-        <Input
-          autoFocus
-          maxLength={maxLength}
-          ref={inputRef}
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          onPressEnter={handleSave}
-        />
-        <Flexbox horizontal gap={8} justify={'flex-end'}>
+      <>
+        <Flexbox gap={12} style={{ padding: densityVars.modalPadding }}>
+          {description ? <Text type={'secondary'}>{description}</Text> : null}
+          <Input
+            autoFocus
+            aria-label={tCommon('rename')}
+            maxLength={maxLength}
+            ref={inputRef}
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            onPressEnter={handleSave}
+          />
+        </Flexbox>
+        <ModalFooter>
           <Button disabled={loading} onClick={close}>
             {tCommon('cancel')}
           </Button>
           <Button loading={loading} type={'primary'} onClick={handleSave}>
             {tCommon('save')}
           </Button>
-        </Flexbox>
-      </Flexbox>
+        </ModalFooter>
+      </>
     );
   },
 );
@@ -111,7 +113,7 @@ export const openRenameModal = ({
     footer: null,
     maskClosable: true,
     styles: {
-      header: { borderBottom: 'none' },
+      content: { padding: 0 },
     },
     title: title ?? t('rename', { ns: 'common' }),
     width: 'min(90vw, 480px)',

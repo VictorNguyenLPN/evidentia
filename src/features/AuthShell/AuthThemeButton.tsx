@@ -4,6 +4,7 @@ import { ActionIcon, DropdownMenu, type DropdownMenuProps, Icon } from '@lobehub
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { useTheme as useNextThemesTheme } from 'next-themes';
 import { memo, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const themeIcons = {
   dark: Moon,
@@ -12,6 +13,7 @@ const themeIcons = {
 } as const;
 
 const AuthThemeButton = memo<{ size?: number }>((props) => {
+  const { t } = useTranslation('auth');
   const { setTheme, theme } = useNextThemesTheme();
 
   const items = useMemo<DropdownMenuProps['items']>(
@@ -19,30 +21,31 @@ const AuthThemeButton = memo<{ size?: number }>((props) => {
       {
         icon: <Icon icon={themeIcons.system} />,
         key: 'system',
-        label: 'Auto',
+        label: t('appearance.system'),
         onClick: () => setTheme('system'),
       },
       {
         icon: <Icon icon={themeIcons.light} />,
         key: 'light',
-        label: 'Light',
+        label: t('appearance.light'),
         onClick: () => setTheme('light'),
       },
       {
         icon: <Icon icon={themeIcons.dark} />,
         key: 'dark',
-        label: 'Dark',
+        label: t('appearance.dark'),
         onClick: () => setTheme('dark'),
       },
     ],
-    [setTheme],
+    [setTheme, t],
   );
 
   return (
     <DropdownMenu items={items}>
       <ActionIcon
+        aria-label={t('appearance.label')}
         icon={themeIcons[(theme as 'dark' | 'light' | 'system') || 'system']}
-        size={props.size || { blockSize: 32, size: 16 }}
+        size={{ blockSize: 32, size: props.size ?? 16 }}
       />
     </DropdownMenu>
   );

@@ -17,6 +17,7 @@ import {
 import type { LobeChatDatabase } from '../../types';
 import { INSERT_BATCH_SIZE } from '../../utils/batchInsert';
 import { ChunkModel } from '../chunk';
+import { EmbeddingModel } from '../embedding';
 import { codeEmbedding, designThinkingQuery, designThinkingQuery2 } from './fixtures/embedding';
 
 const serverDB: LobeChatDatabase = await getTestDB();
@@ -415,8 +416,60 @@ describe('ChunkModel', () => {
     });
   });
 
+  it('resumes with missing vectors and clears only the requested file and indexing stage', async () => {
+    const [stored, missing, otherFile] = await serverDB
+      .insert(chunks)
+      .values([
+        { text: 'Stored', userId },
+        { text: 'Missing', userId },
+        { text: 'Other file', userId },
+      ])
+      .returning();
+    await serverDB.insert(fileChunks).values([
+      { chunkId: stored.id, fileId: '1', userId },
+      { chunkId: missing.id, fileId: '1', userId },
+      { chunkId: otherFile.id, fileId: '2', userId },
+    ]);
+    await serverDB.insert(unstructuredChunks).values({ fileId: '1', text: 'Section', userId });
+    await serverDB.insert(embeddings).values([
+      { chunkId: stored.id, embeddings: codeEmbedding, model: 'existing', userId },
+      { chunkId: missing.id, embeddings: null, userId },
+      { chunkId: otherFile.id, embeddings: codeEmbedding, userId },
+    ]);
+
+    await expect(chunkModel.getChunksTextByFileId('1', true)).resolves.toEqual([
+      { id: missing.id, text: 'Missing' },
+    ]);
+    await new EmbeddingModel(serverDB, userId).bulkCreate([
+      { chunkId: missing.id, embeddings: codeEmbedding, model: 'resumed' },
+      { chunkId: stored.id, embeddings: codeEmbedding, model: 'resumed' },
+    ]);
+    await expect(chunkModel.getChunksTextByFileId('1', true)).resolves.toEqual([]);
+    expect(await serverDB.query.embeddings.findMany()).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ chunkId: stored.id, model: 'existing' }),
+        expect.objectContaining({ chunkId: missing.id, model: 'resumed' }),
+      ]),
+    );
+
+    await chunkModel.clearFileIndex('1', 'embedding');
+    expect(await chunkModel.countByFileId('1')).toBe(2);
+    expect(await chunkModel.getChunksTextByFileId('1', true)).toHaveLength(2);
+    expect(await serverDB.query.unstructuredChunks.findMany()).toHaveLength(1);
+
+    await new EmbeddingModel(serverDB, userId).bulkCreate([
+      { chunkId: stored.id, embeddings: codeEmbedding },
+    ]);
+    await chunkModel.clearFileIndex('1', 'chunk');
+    expect(await chunkModel.countByFileId('1')).toBe(0);
+    expect(await serverDB.query.unstructuredChunks.findMany()).toHaveLength(0);
+    expect(await serverDB.query.embeddings.findMany()).toEqual([
+      expect.objectContaining({ chunkId: otherFile.id }),
+    ]);
+  });
+
   describe('countByFileIds', () => {
-    it('should count chunks by file ids', async () => {
+    it('counts chunks and stored vectors by file in the current scope', async () => {
       const fileIds = ['1', '2'];
       const [chunk1, chunk2, chunk3] = await serverDB
         .insert(chunks)
@@ -432,12 +485,21 @@ describe('ChunkModel', () => {
         { fileId: '1', chunkId: chunk2.id, userId },
         { fileId: '2', chunkId: chunk3.id, userId },
       ]);
+      await serverDB.insert(embeddings).values([
+        { chunkId: chunk1.id, embeddings: codeEmbedding, userId },
+        { chunkId: chunk2.id, embeddings: null, userId },
+        { chunkId: chunk3.id, embeddings: codeEmbedding, userId, workspaceId },
+      ]);
 
       const result = await chunkModel.countByFileIds(fileIds);
 
       expect(result).toHaveLength(2);
-      expect(result.find((r) => r.id === '1')?.count).toBe(2);
-      expect(result.find((r) => r.id === '2')?.count).toBe(1);
+      expect(result).toEqual(
+        expect.arrayContaining([
+          { count: 2, embeddedChunkCount: 1, id: '1' },
+          { count: 1, embeddedChunkCount: 0, id: '2' },
+        ]),
+      );
     });
 
     it('should return empty array for empty file ids', async () => {
@@ -471,7 +533,7 @@ describe('ChunkModel', () => {
   describe('countByFileId', () => {
     it('should count chunks by file id', async () => {
       const fileId = '1';
-      const [chunk1, chunk2, chunk3] = await serverDB
+      const [chunk1, chunk2] = await serverDB
         .insert(chunks)
         .values([
           { text: 'Chunk 1', userId, index: 0 },

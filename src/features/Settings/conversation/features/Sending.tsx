@@ -10,6 +10,7 @@ import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { SendingSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useSaveState } from '@/hooks/useSaveState';
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
@@ -44,6 +45,7 @@ const SEND_KEY_OPTIONS = (['enter', 'modEnter'] as const).map((sendKey) => ({
 /** How messages get into the conversation: send key, paste handling, sending mid-run. */
 const Sending = memo(() => {
   const { t } = useTranslation(['setting', 'chat']);
+  const mobile = useIsMobileWeb();
   const enablePasteAutoConvert = useUserStore(userGeneralSettingsSelectors.enablePasteAutoConvert);
   const enableVoiceMessage = useUserStore(userGeneralSettingsSelectors.enableVoiceMessage);
   const followUpBehavior = useUserStore(userGeneralSettingsSelectors.followUpBehavior);
@@ -59,25 +61,26 @@ const Sending = memo(() => {
 
   // A touch keyboard has no modifier to pair with Enter, so the choice only
   // exists where hotkeys do.
-  const sendKeyItem: FormFieldProps | undefined = isMobileSurface()
-    ? undefined
-    : {
-        children: (
-          <Select
-            aria-label={t('hotkey.sendMessage.title')}
-            options={SEND_KEY_OPTIONS}
-            style={{ minWidth: 160 }}
-            value={sendKey}
-            onChange={(value: SendKey) => save(() => setSendKey(value))}
-          />
-        ),
-        desc: t('hotkey.sendMessage.desc'),
-        label: (
-          <SettingsSearchAnchor id={'conversation-send-key'}>
-            {t('hotkey.sendMessage.title')}
-          </SettingsSearchAnchor>
-        ),
-      };
+  const sendKeyItem: FormFieldProps | undefined =
+    mobile || isMobileSurface()
+      ? undefined
+      : {
+          children: (
+            <Select
+              aria-label={t('hotkey.sendMessage.title')}
+              options={SEND_KEY_OPTIONS}
+              style={{ minWidth: 160 }}
+              value={sendKey}
+              onChange={(value: SendKey) => save(() => setSendKey(value))}
+            />
+          ),
+          desc: t('hotkey.sendMessage.desc'),
+          label: (
+            <SettingsSearchAnchor id={'conversation-send-key'}>
+              {t('hotkey.sendMessage.title')}
+            </SettingsSearchAnchor>
+          ),
+        };
 
   const followUpBehaviorItem: FormFieldProps = {
     children: (

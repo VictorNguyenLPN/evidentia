@@ -6,6 +6,8 @@ import { openRenameModal } from '@/components/RenameModal';
 import { usePermission } from '@/hooks/usePermission';
 import { useChatStore } from '@/store/chat';
 import { useProjectDirectoryStore } from '@/store/projectWorkingDirectory';
+import { useUserStore } from '@/store/user';
+import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 import { isForbiddenError } from '@/utils/forbiddenError';
 
 import { useTopicListScope } from '../../TopicListScope';
@@ -28,6 +30,7 @@ export const useRenameTopic = (
 ) => {
   const { t } = useTranslation(['topic', 'common']);
   const { allowed: canRename } = usePermission('edit_own_content');
+  const chatUsageMode = useUserStore(userGeneralSettingsSelectors.chatUsageMode);
   const scope = useTopicListScope();
   const [updateTopicTitle, autoRenameTopicTitle] = useChatStore((s) => [
     s.updateTopicTitle,
@@ -72,5 +75,10 @@ export const useRenameTopic = (
     });
   }, [canRename, id, saveTitle, t, title]);
 
-  return { autoRename, canRename, openRename, saveTitle };
+  return {
+    autoRename: chatUsageMode === 'economy' ? undefined : autoRename,
+    canRename,
+    openRename,
+    saveTitle,
+  };
 };

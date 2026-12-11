@@ -1,11 +1,17 @@
 import { DEFAULT_PROVIDER } from '@lobechat/business-const';
-import { isAgentShareVisitorHeteroType, isHeterogeneousAgentModelId } from '@lobechat/const';
+import {
+  isAgentShareVisitorHeteroType,
+  isHeterogeneousAgentModelId,
+  resolveServiceModel,
+} from '@lobechat/const';
 import type {
   ChannelExecutionConfig,
   ChannelMemberConfig,
   ChannelSharedAgentAccess,
   ContactUserProfile,
   LobeAgentConfig,
+  ServiceModelSelection,
+  UserSettings,
 } from '@lobechat/types';
 import { agentDisplayName, isChannelRuntime } from '@lobechat/types';
 import { cleanObject } from '@lobechat/utils';
@@ -13,7 +19,14 @@ import { and, eq, ne } from 'drizzle-orm';
 import type { PartialDeep } from 'type-fest';
 
 import type { ChannelItem, ChannelMemberItem } from '../../schemas';
-import { agents, agentShares, channelMembers, users, userSettings } from '../../schemas';
+import {
+  agents,
+  agentShares,
+  channelMembers,
+  users,
+  userSettings,
+  workspaces,
+} from '../../schemas';
 import type { LobeChatDatabase, Transaction } from '../../types';
 import { agentUsableByWhere } from '../../utils/agentAccess';
 import { mergeAgentDefaultConfig } from '../../utils/agentConfig';
@@ -400,12 +413,27 @@ const mergeDefaults = async (
   const [settings] = workspaceId
     ? []
     : await tx
-        .select({ defaultAgent: userSettings.defaultAgent })
+        .select({ defaultAgent: userSettings.defaultAgent, systemAgent: userSettings.systemAgent })
         .from(userSettings)
         .where(eq(userSettings.id, userId));
-  return mergeAgentDefaultConfig(agent, {
+  const config = mergeAgentDefaultConfig(agent, {
     serverDefault,
     userDefault: settings?.defaultAgent,
     workspaceId,
   });
+  if (agentRuntime(config) !== 'native') return config;
+
+  const workspace = workspaceId
+    ? await tx.query.workspaces.findFirst({
+        columns: { settings: true },
+        where: eq(workspaces.id, workspaceId),
+      })
+    : undefined;
+  const roles = workspaceId
+    ? (workspace?.settings as { serviceModelRoles?: ServiceModelSelection } | undefined)
+        ?.serviceModelRoles
+    : (settings?.systemAgent as Partial<UserSettings['systemAgent']> | undefined)?.roles;
+  return roles?.executor === undefined
+    ? config
+    : { ...config, ...resolveServiceModel('executor', { systemAgent: { roles } }) };
 };

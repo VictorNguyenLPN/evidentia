@@ -24,7 +24,11 @@ import { LayersEnum } from '@/types/userMemory';
 import { trimEmbeddingInput } from '@/utils/tokenizer/embedding';
 
 import type { MemoryExtractionExecutorContext } from './context';
-import type { TopicPaginationJob, UserPaginationResult } from './types';
+import type {
+  EmbeddedMemoryExtractionJob,
+  TopicPaginationJob,
+  UserPaginationResult,
+} from './types';
 
 export async function listConversationsForTopic(
   ctx: MemoryExtractionExecutorContext,
@@ -68,7 +72,7 @@ export async function listConversationsForTopic(
 
 export async function listRelevantUserMemories(
   ctx: MemoryExtractionExecutorContext,
-  job: MemoryExtractionJob,
+  job: EmbeddedMemoryExtractionJob,
   runtime: ModelRuntime,
   embeddingModel: string,
   userId: string,
@@ -77,7 +81,7 @@ export async function listRelevantUserMemories(
 ): Promise<UserMemoryHybridSearchAggregatedResult> {
   const db = await ctx.db;
   const ftsSearchRepo = await createFtsSearchRepo({ db, userId, usage: 'memory_extraction' });
-  const userMemoryModel = new UserMemoryModel(db, userId, ftsSearchRepo);
+  const userMemoryModel = new UserMemoryModel(db, userId, ftsSearchRepo, job.embeddingModelKey);
   // TODO: make topK configurable
   const topK = 10;
   const aggregatedContent = await trimEmbeddingInput(

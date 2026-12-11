@@ -1,7 +1,7 @@
 {
   "popover.copyLink": "Sao chép liên kết",
   "popover.copyLinkSuccess": "Đã sao chép liên kết",
-  "popover.linkHint": "Bất kỳ ai có liên kết đều có thể xem và tải xuống tệp này",
+  "popover.linkHint": "Người nhận có thể mở và tải tệp mà không cần đăng nhập.",
   "popover.permissionLink": "Bất kỳ ai có liên kết",
   "popover.permissionPrivate": "Riêng tư",
   "popover.privateHint": "Chỉ bạn có thể mở tệp này",
@@ -11,5 +11,7 @@
   "popover.updateError": "Không thể cập nhật cài đặt chia sẻ",
   "popover.visibility": "Chế độ hiển thị",
   "popover.visibilityUpdated": "Đã cập nhật chế độ hiển thị",
+  "public.unavailableDescription": "Hãy xin liên kết mới từ người gửi.",
+  "public.unavailableTitle": "Liên kết tệp không còn khả dụng",
   "shareButton.label": "Chia sẻ"
 }

@@ -86,7 +86,7 @@ export class GoalSupervisorService {
   };
 
   private initialize = async (graph: GoalGraphSnapshot): Promise<GoalSupervisionState> => {
-    const config = await resolveGoalModelConfig(this.db, this.userId);
+    const config = await resolveGoalModelConfig(this.db, this.userId, undefined, this.workspaceId);
     return this.db.transaction(async (tx) => {
       const model = new GoalModel(tx, this.userId, this.workspaceId);
       const goal = await model.lockById(graph.goal.id);
@@ -236,7 +236,12 @@ export class GoalSupervisorService {
           });
           return null;
         }
-        const modelConfig = await resolveGoalModelConfig(this.db, this.userId);
+        const modelConfig = await resolveGoalModelConfig(
+          this.db,
+          this.userId,
+          undefined,
+          this.workspaceId,
+        );
         const result = await new AiAgentService(this.db, this.userId, {
           workspaceId: this.workspaceId,
         }).execAgent({

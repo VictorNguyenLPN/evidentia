@@ -207,7 +207,12 @@ export class GoalCriteriaGeneratorService {
     maxCriteria?: number;
   }): Promise<GoalPlanDraft | undefined> {
     const maxCriteria = params.maxCriteria ?? DEFAULT_MAX_CRITERIA;
-    const modelConfig = await resolveGoalModelConfig(this.db, this.userId);
+    const modelConfig = await resolveGoalModelConfig(
+      this.db,
+      this.userId,
+      undefined,
+      this.workspaceId,
+    );
     const ai = new AiGenerationService(this.db, this.userId, this.workspaceId);
 
     let plan: z.infer<typeof generatedCriteriaSchema> | undefined;
@@ -266,7 +271,12 @@ export class GoalCriteriaGeneratorService {
     goalConfig?: GoalConfig | null;
     requirement: string;
   }): Promise<GoalDecompositionDraft> {
-    const modelConfig = await resolveGoalModelConfig(this.db, this.userId, goalConfig);
+    const modelConfig = await resolveGoalModelConfig(
+      this.db,
+      this.userId,
+      goalConfig,
+      this.workspaceId,
+    );
     const ai = new AiGenerationService(this.db, this.userId, this.workspaceId);
     const raw = await ai.generateObject(
       {

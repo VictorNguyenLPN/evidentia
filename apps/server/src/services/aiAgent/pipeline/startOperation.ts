@@ -85,6 +85,7 @@ export interface StartOperationInput {
   queueRetryDelay?: string;
   /** See {@link InternalExecAgentParams.reservedOperationId}. */
   reservedOperation?: boolean;
+  resolveCompressionModel?: () => Promise<{ model: string; provider: string }>;
   signal?: AbortSignal;
   stream?: boolean;
   topicStartOwnerOperationId?: string;
@@ -382,7 +383,12 @@ export const startOperation = async (
           }
         : {}),
       maxSteps,
-      modelRuntimeConfig: { ...modelCapabilities, model, provider },
+      modelRuntimeConfig: {
+        ...modelCapabilities,
+        compressionModel: await input.resolveCompressionModel?.(),
+        model,
+        provider,
+      },
       hooks,
       operationId,
       parentOperationId,

@@ -1,11 +1,15 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { LegalDocumentState } from '@/store/legalDocument/initialState';
 import type * as AuthSelectors from '@/store/user/slices/auth/selectors';
-import type { SharedLegalDocument, SharedLegalDocumentSummary } from '@/types/legalDocument';
+import type {
+  SharedLegalDocument,
+  SharedLegalDocumentSummary,
+  SharedLegalEmbeddingSummary,
+} from '@/types/legalDocument';
 
 import fileLocale from '../../../packages/locales/src/default/file';
 import { SharedLegalPage } from './index';
@@ -14,7 +18,9 @@ const mocks = vi.hoisted(() => ({
   documents: undefined as SharedLegalDocumentSummary[] | undefined,
   details: {} as Record<string, SharedLegalDocument>,
   error: undefined as unknown,
+  embeddingSummary: undefined as SharedLegalEmbeddingSummary | undefined,
   validating: false,
+  mobile: false,
   retry: vi.fn(),
   userId: 'reader-a',
 }));
@@ -30,6 +36,7 @@ vi.mock('@/store/user/slices/auth/selectors', async (importOriginal) => {
 vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
   useActiveWorkspaceSlug: () => undefined,
 }));
+vi.mock('@/hooks/useIsMobileWeb', () => ({ useIsMobileWeb: () => mocks.mobile }));
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', async () => ({
   useWorkspaceAwareNavigate: (await import('react-router')).useNavigate,
 }));
@@ -38,11 +45,24 @@ vi.mock('@/features/NavHeader', () => ({
 }));
 vi.mock('@/store/legalDocument/store', () => ({
   useLegalDocumentStore: (
-    selector: (state: Pick<LegalDocumentState, 'lists' | 'detail'>) => unknown,
-  ) => selector({ lists: mocks.documents ? { all: mocks.documents } : {}, detail: mocks.details }),
+    selector: (
+      state: Pick<LegalDocumentState, 'lists' | 'detail' | 'embeddingSummaries'>,
+    ) => unknown,
+  ) =>
+    selector({
+      lists: mocks.documents ? { all: mocks.documents } : {},
+      detail: mocks.details,
+      embeddingSummaries: mocks.embeddingSummary ? { all: mocks.embeddingSummary } : {},
+    }),
 }));
 vi.mock('@/store/legalDocument/action', () => ({
   legalDocumentActions: {
+    useFetchEmbeddingSummary: () => ({
+      error: undefined,
+      isHydrated: true,
+      isValidating: false,
+      revalidate: mocks.retry,
+    }),
     useFetchList: () => ({
       error: mocks.error,
       isHydrated: true,
@@ -59,6 +79,7 @@ vi.mock('@/store/legalDocument/action', () => ({
 }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
+    i18n: { resolvedLanguage: 'en-US' },
     t: (key: string, values?: Record<string, unknown>) => {
       const text = (fileLocale as Record<string, string>)[key] ?? key;
       return text.replaceAll(/\{\{(\w+)\}\}/g, (_match, name: string) =>
@@ -93,9 +114,9 @@ const Location = () => {
 };
 const open = (search = '') =>
   render(
-    <MemoryRouter initialEntries={[`/resource/laws${search}`]}>
+    <MemoryRouter initialEntries={[`/resource/public${search}`]}>
       <Routes>
-        <Route element={<SharedLegalPage />} path={'/resource/laws/:lawId?'} />
+        <Route element={<SharedLegalPage />} path={'/resource/public/:lawId?'} />
       </Routes>
       <Location />
     </MemoryRouter>,
@@ -103,8 +124,17 @@ const open = (search = '') =>
 
 beforeEach(() => {
   localStorage.clear();
+  mocks.mobile = false;
   mocks.userId = 'reader-a';
   mocks.documents = docs;
+  mocks.embeddingSummary = {
+    documentCount: 0,
+    eligibleDocumentCount: 299,
+    metadataOnlyDocumentCount: 7,
+    models: [],
+    recommendedModel: { model: 'text-embedding-3-small', provider: 'openai' },
+    vectorCount: 0,
+  };
   mocks.details = Object.fromEntries(
     docs.map((doc) => [
       doc.id,
@@ -122,6 +152,80 @@ beforeEach(() => {
 });
 
 describe('legal catalogue controls', () => {
+  it('shows zero coverage and an empty model list state for the empty vector store', () => {
+    open();
+    const embedding = within(screen.getByRole('region', { name: 'Dense embedding' }));
+    expect(embedding.getByText('0 / 306')).toBeVisible();
+    expect(embedding.getByText('0%')).toBeVisible();
+    expect(embedding.getByText('No stored embeddings.')).toBeVisible();
+    expect(embedding.queryByText('text-embedding-3-small')).toBeNull();
+    expect(embedding.queryByRole('list')).toBeNull();
+  });
+
+  it('shows overall and per-model coverage against the full corpus and hides the org', () => {
+    mocks.embeddingSummary = {
+      ...mocks.embeddingSummary!,
+      documentCount: 153,
+      models: [
+        {
+          documentCount: 120,
+          model: 'example-org/dense-model',
+          vectorCount: 500,
+        },
+        {
+          documentCount: 61,
+          model: 'local-example',
+          vectorCount: 250,
+        },
+      ],
+      vectorCount: 750,
+    };
+    open();
+    const embedding = within(screen.getByRole('region', { name: 'Dense embedding' }));
+    const models = within(embedding.getByRole('list', { name: 'Documents by model' }));
+    const [dense, local] = models.getAllByRole('listitem');
+    expect(embedding.getByText('153 / 306')).toBeVisible();
+    expect(embedding.getByText('50%')).toBeVisible();
+    expect(within(dense).getByText('dense-model')).toBeVisible();
+    expect(within(dense).getByText('120')).toBeVisible();
+    expect(within(dense).getByText('39.2%')).toBeVisible();
+    expect(within(local).getByText('local-example')).toBeVisible();
+    expect(within(local).getByText('61')).toBeVisible();
+    expect(within(local).getByText('19.9%')).toBeVisible();
+    expect(embedding.queryByText(/example-org/)).toBeNull();
+  });
+
+  it('shows the full catalogue status breakdown above search even when the results are filtered', () => {
+    mocks.documents = [...docs.slice(0, 3), { ...docs[3], effectStatus: null }];
+    open('?q=no-such-law');
+    const summary = screen.getByRole('region', { name: 'Document status' });
+    const search = screen.getByRole('textbox', { name: 'Search by title or document number' });
+    expect(summary.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(summary).toHaveTextContent('4Total documents');
+    expect(summary).toHaveTextContent('Còn hiệu lực3 · 75%');
+    expect(summary).toHaveTextContent('Not specified1 · 25%');
+    expect(screen.getByText('No documents match these filters.')).toBeTruthy();
+  });
+
+  it('keeps mobile search and results visible while filters are collapsed', async () => {
+    mocks.mobile = true;
+    open('?view=grid');
+    const filters = screen.getByRole('button', { name: 'Filters' });
+    const list = screen.getByRole('list', { name: 'Laws' });
+    const results = within(list).getAllByRole('listitem');
+    expect(results).toHaveLength(3);
+    const [firstResult] = results;
+    expect(within(firstResult).getByRole('link', { name: 'Law 01' })).toBeVisible();
+    expect(firstResult).toHaveTextContent('2025-01-01 · Còn hiệu lực');
+    expect(screen.queryByRole('region', { name: 'Document status' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Grid' })).toBeNull();
+    expect(screen.queryByRole('combobox', { name: 'Status' })).toBeNull();
+    await userEvent.click(filters);
+    expect(screen.getByRole('combobox', { name: 'Status' })).toBeVisible();
+    await userEvent.click(filters);
+    expect(screen.queryByRole('combobox', { name: 'Status' })).toBeNull();
+  });
+
   it('opens the column menu with the keyboard, marks the selection and hides it in List', async () => {
     open();
     const user = userEvent.setup();
@@ -133,7 +237,7 @@ describe('legal catalogue controls', () => {
     trigger.focus();
     await user.keyboard('{Enter}');
     expect(
-      (await screen.findByRole('menuitemcheckbox', { name: 'Auto columns' })).getAttribute(
+      (await screen.findByRole('menuitemcheckbox', { name: 'Columns: 4' })).getAttribute(
         'aria-checked',
       ),
     ).toBe('true');
@@ -146,7 +250,7 @@ describe('legal catalogue controls', () => {
     expect(screen.queryByRole('menu')).toBeNull();
   });
 
-  it('defaults to grid and restores both display preferences on a fresh visit for the same user', async () => {
+  it('defaults to a four-column grid and restores saved display preferences for the same user', async () => {
     const user = userEvent.setup();
     const first = open('?page=2');
     expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
@@ -167,7 +271,7 @@ describe('legal catalogue controls', () => {
     open();
     expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button', { name: 'Columns per row' }).textContent).toContain(
-      'Auto columns',
+      'Columns: 4',
     );
   });
 
@@ -187,6 +291,25 @@ describe('legal catalogue controls', () => {
     expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
   });
 
+  it('shows three documents on the first list page and continues from the fourth', async () => {
+    mocks.documents = docs.slice(0, 24);
+    open('?view=list');
+    const user = userEvent.setup();
+    const table = within(screen.getByRole('table', { name: 'Laws' }));
+    const titles = () => table.getAllByRole('link').map((link) => link.textContent);
+    expect(titles()).toEqual(docs.slice(0, 3).map((doc) => doc.title));
+    expect(screen.getByText('Showing 1–3 of 24 documents')).toBeVisible();
+
+    await user.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(titles()).toEqual(docs.slice(3, 23).map((doc) => doc.title));
+    expect(screen.getByText('Showing 4–23 of 24 documents')).toBeVisible();
+
+    await user.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(titles()).toEqual(['Law 24']);
+    expect(screen.getByText('Showing 24–24 of 24 documents')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled();
+  });
+
   it('switches list/grid without losing pagination and keeps grid when returning from a document', async () => {
     open('?page=2&status=Còn+hiệu+lực');
     const user = userEvent.setup();
@@ -204,7 +327,8 @@ describe('legal catalogue controls', () => {
     expect(screen.getAllByRole('link')).toHaveLength(2);
     await user.click(screen.getByRole('button', { name: 'List' }));
     expect(screen.getByRole('table')).toBeTruthy();
-    expect(screen.getByText('Showing 41–42 of 42 documents')).toBeTruthy();
+    expect(screen.getByText('Showing 24–42 of 42 documents')).toBeTruthy();
+    expect(screen.getByTestId('location').textContent).toContain('page=3');
   });
 
   it('shows no-match feedback in grid and retains the view when clearing filters', () => {
@@ -212,12 +336,12 @@ describe('legal catalogue controls', () => {
     expect(screen.getByText('No documents match these filters.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(screen.getAllByRole('link')).toHaveLength(20);
-    expect(screen.getByTestId('location').textContent).toBe('/resource/laws?view=grid');
+    expect(screen.getByTestId('location').textContent).toBe('/resource/public?view=grid');
   });
 
   it('shows labelled legal metadata and the original document link in each list row', () => {
     open('?view=list');
-    const table = screen.getByRole('table', { name: 'Shared legal library' });
+    const table = screen.getByRole('table', { name: 'Laws' });
     expect(table.querySelectorAll('thead th')).toHaveLength(4);
     const firstRow = table.querySelector('tbody tr')!;
     expect(firstRow.textContent).toContain('Law 01');
@@ -226,7 +350,7 @@ describe('legal catalogue controls', () => {
     expect(firstRow.textContent).toContain('Còn hiệu lực');
     expect(screen.getByRole('link', { name: 'Law 01' })).toHaveAttribute(
       'href',
-      '/resource/laws/law-1?view=list',
+      '/resource/public/law-1?view=list',
     );
   });
 
@@ -270,9 +394,7 @@ describe('legal catalogue controls', () => {
     expect(screen.queryByRole('link', { name: 'Law 01' })).toBeNull();
     fireEvent.click(screen.getByRole('link', { name: 'Law 21' }));
     expect(screen.getByRole('heading', { name: 'Law 21' })).toBeTruthy();
-    expect(screen.queryByRole('banner')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Back to all laws' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Browser back' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Back to list' }));
     expect(screen.getByRole('banner')).toBeVisible();
     expect(screen.getByText('Showing 21–40 of 42 documents')).toBeTruthy();
     expect(screen.getByTestId('location').textContent).toContain('page=2');
@@ -291,7 +413,7 @@ describe('legal catalogue controls', () => {
     expect(screen.getByText('No documents match these filters.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(screen.getByText('Showing 1–20 of 42 documents')).toBeTruthy();
-    expect(screen.getByTestId('location').textContent).toBe('/resource/laws');
+    expect(screen.getByTestId('location').textContent).toBe('/resource/public');
   });
 
   it('filters the table using the actual document-type selector', async () => {

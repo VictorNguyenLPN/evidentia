@@ -2,7 +2,7 @@ import type { FileShareVisibility } from '@lobechat/types';
 import { useCallback } from 'react';
 
 import { mutate, useClientDataSWR } from '@/libs/swr';
-import { lambdaClient } from '@/libs/trpc/client';
+import { fileService } from '@/services/file';
 
 /**
  * One key for every entry to a file's share (generation share modal, resource
@@ -26,14 +26,14 @@ export const useFileShareSettings = (fileId: string | undefined) => {
     mutate: revalidate,
   } = useClientDataSWR(
     fileId ? fileShareSettingsKey(fileId) : null,
-    () => lambdaClient.fileShare.getShareSettings.query({ fileId: fileId! }),
+    () => (fileId ? fileService.getShareSettings(fileId) : undefined),
     { revalidateOnFocus: false },
   );
 
   const updateVisibility = useCallback(
     async (visibility: FileShareVisibility) => {
       if (!fileId) return null;
-      const next = await lambdaClient.fileShare.updateShareSettings.mutate({ fileId, visibility });
+      const next = await fileService.updateShareSettings(fileId, visibility);
       await mutate(fileShareSettingsKey(fileId), next, { revalidate: false });
       return next;
     },

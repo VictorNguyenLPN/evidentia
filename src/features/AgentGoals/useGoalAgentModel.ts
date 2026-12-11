@@ -12,6 +12,7 @@ import { homeAgentListSelectors } from '@/store/home/selectors';
 import { useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
 import { authSelectors, systemAgentSelectors, userProfileSelectors } from '@/store/user/selectors';
+import { getConfiguredServiceModel } from '@/store/user/slices/settings/selectors/systemAgent';
 
 type ModelConfig = { model: string; provider: string };
 
@@ -68,6 +69,7 @@ export const useGoalAgentModel = ({ goalId, routeAgentId }: UseGoalAgentModelPar
   const agentId = useGoalStore((s) => graph(s)?.goal.agentId) ?? undefined;
   // Unset means the main agent does the goal's Tasks itself.
   const taskAgentId = useGoalStore((s) => graph(s)?.goal.config?.taskAgentId);
+  const orchestrator = useUserStore((s) => getConfiguredServiceModel(s, 'orchestrator'));
   const planningModel = useGoalStore((s) => graph(s)?.goal.config?.model);
   const planningProvider = useGoalStore((s) => graph(s)?.goal.config?.provider);
   const taskModel = useGoalStore((s) => graph(s)?.goal.config?.taskModel);
@@ -170,14 +172,15 @@ export const useGoalAgentModel = ({ goalId, routeAgentId }: UseGoalAgentModelPar
       changeAgent,
       changeModel: (next: ModelConfig) =>
         run(async () => {
-          if (!plannerReady || planner.locked) return;
+          if (!plannerReady || planner.locked || orchestrator) return;
           await setGoalModel(goalId, viewerIsOwner ? overrideOf(next, plannerFallback) : next);
         }),
       heterogeneousType: planner.heterogeneousType,
-      modelLocked: planner.locked,
+      modelLocked: planner.locked || !!orchestrator,
+      usesOrchestratorRole: !!orchestrator,
       modelReady: plannerReady,
       providerIds: plannerProviderIds,
-      model: {
+      model: orchestrator ?? {
         model: planningModel || plannerFallback.model || '',
         provider: planningProvider || plannerFallback.provider || '',
       },

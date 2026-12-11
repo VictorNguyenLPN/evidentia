@@ -6,6 +6,7 @@ import {
   ordinaryFileAccessScope,
   SortType,
 } from '@lobechat/types';
+import { stripFileNameIndex } from '@lobechat/utils/fileName';
 import {
   and,
   asc,
@@ -57,6 +58,8 @@ import {
   notAgentShareFile,
   ownChatAttachment,
 } from '../utils/fileVisibility';
+import { escapeLike } from '../utils/like';
+import { isTrashed, notTrashed } from '../utils/softDelete';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 /**
@@ -98,9 +101,42 @@ export class FileModel {
    */
   static async getFileById(db: LobeChatDatabase, id: string): Promise<FileItem | undefined> {
     return db.query.files.findFirst({
-      where: eq(files.id, id),
+      where: and(eq(files.id, id), notTrashed(files.isDeleted)),
     });
   }
+
+  findLibraryUpload = (clientId: string, db: LobeChatDatabase | Transaction = this.db) =>
+    db.query.files.findFirst({
+      where: and(
+        eq(files.clientId, clientId),
+        this.ownership(),
+        libraryVisibleFile(files.source, files.metadata),
+      ),
+    });
+
+  prepareLibraryUpload = async (clientId: string, requestedName: string, tx: Transaction) => {
+    await tx.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtext(${`library-upload:${this.userId}`}))`,
+    );
+    const existing = await this.findLibraryUpload(clientId, tx);
+    if (existing) return { existing, name: existing.name };
+
+    const base = stripFileNameIndex(requestedName);
+    const rows = await tx
+      .select({ name: files.name })
+      .from(files)
+      .where(
+        and(
+          this.ownership(),
+          libraryVisibleFile(files.source, files.metadata),
+          or(eq(files.name, requestedName), like(files.name, `${escapeLike(base)} (%`)),
+        ),
+      );
+    const occupiedNames = new Set(rows.map((row) => row.name));
+    let name = requestedName;
+    for (let index = 2; occupiedNames.has(name); index++) name = `${base} (${index})`;
+    return { existing, name };
+  };
 
   create = async (
     params: Omit<NewFile, 'id' | 'userId'> & {
@@ -435,21 +471,30 @@ export class FileModel {
   deleteMany = async (
     ids: string[],
     removeGlobalFile: boolean = true,
-    options?: { restrictToCreator?: boolean },
+    options?: { restrictToCreator?: boolean; transaction?: Transaction; trashedOnly?: boolean },
   ) => {
     if (ids.length === 0) return [];
 
-    return await this.db.transaction(async (trx) => {
+    const ownership = buildWorkspaceWhere(
+      { includeTrashed: options?.trashedOnly, userId: this.userId, workspaceId: this.workspaceId },
+      files,
+    );
+    const remove = async (trx: Transaction) => {
       // 1. First get the file list to return the deleted files
-      const fileList = await trx.query.files.findMany({
-        where: and(
-          inArray(files.id, ids),
-          this.ownership(),
-          notAgentShareFile(files.metadata),
-          // Workspace bulk deletes from non-owner members only touch their own rows.
-          options?.restrictToCreator ? eq(files.userId, this.userId) : undefined,
-        ),
-      });
+      const fileList = await trx
+        .select()
+        .from(files)
+        .where(
+          and(
+            inArray(files.id, ids),
+            ownership,
+            options?.trashedOnly ? isTrashed(files.isDeleted) : undefined,
+            notAgentShareFile(files.metadata),
+            // Workspace bulk deletes from non-owner members only touch their own rows.
+            options?.restrictToCreator ? eq(files.userId, this.userId) : undefined,
+          ),
+        )
+        .for('update');
 
       if (fileList.length === 0) return [];
 
@@ -463,15 +508,20 @@ export class FileModel {
 
       // 3. Delete mirror documents (sourceType='file') so they don't linger as
       // orphans with fileId set to null after the file row is removed.
-      await trx
-        .delete(documents)
-        .where(
-          and(
-            inArray(documents.fileId, targetIds),
-            buildWorkspaceWhere({ userId: this.userId, workspaceId: this.workspaceId }, documents),
-            eq(documents.sourceType, 'file'),
-          ),
-        );
+      if (!options?.trashedOnly) {
+        await trx
+          .delete(documents)
+          .where(
+            and(
+              inArray(documents.fileId, targetIds),
+              buildWorkspaceWhere(
+                { userId: this.userId, workspaceId: this.workspaceId },
+                documents,
+              ),
+              eq(documents.sourceType, 'file'),
+            ),
+          );
+      }
 
       // 4. Delete chunk/embedding asyncTasks attached to these files.
       const taskIds = fileList
@@ -482,7 +532,7 @@ export class FileModel {
       }
 
       // 5. Delete file records
-      await trx.delete(files).where(and(inArray(files.id, targetIds), this.ownership()));
+      await trx.delete(files).where(and(inArray(files.id, targetIds), ownership));
 
       // If global files don't need to be deleted, no storage object should be removed.
       if (!removeGlobalFile || hashList.length === 0) return [];
@@ -511,7 +561,8 @@ export class FileModel {
 
       // Return only files whose backing global object became unreferenced.
       return fileList.filter((file) => file.fileHash && hashesToDeleteSet.has(file.fileHash));
-    });
+    };
+    return options?.transaction ? remove(options.transaction) : this.db.transaction(remove);
   };
 
   clear = async () => {
@@ -718,6 +769,20 @@ export class FileModel {
       ),
     });
   };
+
+  /** Serialize indexing changes while allowing foreign-key checks against the file. */
+  withIndexingLock = async <T>(
+    id: string,
+    run: (file: FileItem | undefined, tx: Transaction) => Promise<T>,
+  ): Promise<T> =>
+    this.db.transaction(async (tx) => {
+      const [file] = await tx
+        .select()
+        .from(files)
+        .where(and(eq(files.id, id), this.ownership(), notAgentShareFile(files.metadata)))
+        .for('no key update');
+      return run(file, tx);
+    });
 
   /**
    * Whether any of the given topics contains a user-owned file attached to a

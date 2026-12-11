@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { AsyncError } from '@/components/AsyncError';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
+import { densityVars } from '@/styles/densityVars';
 
 import { DisabledModels } from './DisabledModels';
 import { EmptyState as EmptyModels } from './EmptyModels';
@@ -159,7 +160,7 @@ const Content = memo<ContentProps>(({ id }) => {
         activeKey={currentActiveTab}
         items={tabs}
         size="small"
-        style={{ marginBottom: 12, marginLeft: -6 }}
+        style={{ marginBlockEnd: densityVars.contentGap, paddingInline: densityVars.contentGap }}
         variant="square"
         onChange={setActiveTab}
       />

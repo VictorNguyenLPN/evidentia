@@ -32,9 +32,6 @@ const ListView = ({ isLoading, isValidating, queryParams }: ListViewProps) => {
   const activeWorkspaceId = useActiveWorkspaceId();
   const showUploader = !!activeWorkspaceId && queryParams.visibility !== 'private';
 
-  if (showSkeleton)
-    return <ListViewSkeleton columnWidths={columnWidths} showUploader={showUploader} />;
-
   return (
     <Flexbox height={'100%'}>
       <div className={styles.scrollContainer}>
@@ -44,15 +41,19 @@ const ListView = ({ isLoading, isValidating, queryParams }: ListViewProps) => {
           hasMore={hasMore}
           showUploader={showUploader}
         />
-        <ListViewDropZone currentFolderId={currentFolderId} virtuosoRef={virtuosoRef}>
-          <VirtualizedFileList
-            columnWidths={columnWidths}
-            data={data}
-            hasMore={hasMore}
-            showUploader={showUploader}
-            virtuosoRef={virtuosoRef}
-          />
-        </ListViewDropZone>
+        {showSkeleton ? (
+          <ListViewSkeleton columnWidths={columnWidths} showUploader={showUploader} />
+        ) : (
+          <ListViewDropZone currentFolderId={currentFolderId} virtuosoRef={virtuosoRef}>
+            <VirtualizedFileList
+              columnWidths={columnWidths}
+              data={data}
+              hasMore={hasMore}
+              showUploader={showUploader}
+              virtuosoRef={virtuosoRef}
+            />
+          </ListViewDropZone>
+        )}
       </div>
     </Flexbox>
   );

@@ -74,6 +74,8 @@ function readVersion(css) {
 }
 
 let inflight;
+let requestedVersion = -1;
+let waitDeferred = false;
 
 async function fetchAndApply() {
   try {
@@ -107,7 +109,14 @@ async function fetchAndApply() {
 }
 
 function update() {
-  if (!inflight) inflight = fetchAndApply().finally(() => (inflight = undefined));
+  if (!inflight) {
+    inflight = fetchAndApply()
+      .then((applied) => {
+        if (applied && appliedVersion() >= requestedVersion) waitDeferred = false;
+        return applied;
+      })
+      .finally(() => (inflight = undefined));
+  }
   return inflight;
 }
 
@@ -118,14 +127,33 @@ function update() {
  * class names until the update event's CSS arrives.
  */
 export async function waitForStylexCss(version) {
+  if (appliedVersion() >= version) return;
+  requestedVersion = Math.max(requestedVersion, version);
+  if (waitDeferred) {
+    void update();
+    return;
+  }
+
   const deadline = Date.now() + WAIT_TIMEOUT;
-  while (appliedVersion() < version && Date.now() < deadline) {
+  while (!waitDeferred && appliedVersion() < version && Date.now() < deadline) {
     // A request already in flight may predate this version; await it, then
     // start a fresh one if the store is still ahead of the page. The race keeps
     // the cap even while a request is still pending.
-    const remaining = new Promise((resolve) => setTimeout(resolve, deadline - Date.now(), false));
+    let timer;
+    const remaining = new Promise((resolve) => {
+      timer = setTimeout(resolve, deadline - Date.now(), false);
+    });
     // A response without a version cannot prove progress; stop rather than poll.
-    if (!(await Promise.race([update(), remaining])) || appliedVersion() === -1) return;
+    const ready = await Promise.race([update(), remaining]).finally(() => clearTimeout(timer));
+    if (!ready || appliedVersion() === -1) break;
+  }
+
+  if (!waitDeferred && appliedVersion() < version) {
+    // Dependent modules share the outage instead of each blocking for another timeout.
+    waitDeferred = true;
+    void update().then(() => {
+      if (waitDeferred) void update();
+    });
   }
 }
 
@@ -155,17 +183,21 @@ export function stylexProxiedDevCssPlugin(options?: StylexDevCssOptions): Plugin
     apply: 'serve',
     configureServer(server) {
       if (!options) return;
+      let snapshot: { body: string; version: number } | undefined;
       // Serves the unplugin's dev CSS path ahead of its own handler, prefixed with
       // the store version the shim compares against. The version is read first,
       // so the CSS includes at least every rule up to it.
       server.middlewares.use((req, res, next) => {
         if (!req.url?.startsWith(stylexDevCssPath)) return next();
         const version = options.getVersion();
-        const css = options.collectCss() || '';
+        if (snapshot?.version !== version) {
+          const css = options.collectCss();
+          snapshot = { body: `/*${stylexDevCssVersionMarker}${version}*/\n${css}`, version };
+        }
         res.statusCode = 200;
         res.setHeader('Content-Type', 'text/css');
         res.setHeader('Cache-Control', 'no-store');
-        res.end(`/*${stylexDevCssVersionMarker}${version}*/\n${css}`);
+        res.end(snapshot.body);
       });
     },
     enforce: 'pre',

@@ -18,7 +18,7 @@ const styles = stylex.create({
     borderRadius: cssVar.borderRadiusLG,
   },
   // Mirrors the compact ModelItem row: 4px block padding, 40px floor, 24px icon.
-  containerCompact: { minHeight: '40px', paddingBlock: '4px', paddingInline: '12px' },
+  containerCompact: { minHeight: '40px', paddingBlock: '4px' },
   leftContent: { display: 'flex', flex: '1', gap: '8px', alignItems: 'center', minWidth: '0' },
   rightContent: { display: 'flex', gap: '4px', alignItems: 'center' },
   textContent: { display: 'flex', flex: '1', flexDirection: 'column', gap: '4px', minWidth: '0' },

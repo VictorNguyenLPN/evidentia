@@ -1,5 +1,9 @@
 // @vitest-environment node
-import { DEFAULT_FILE_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
+import {
+  DEFAULT_FILE_EMBEDDING_MODEL_ITEM,
+  getEmbeddingModelKey,
+  RECOMMENDED_SERVICE_MODELS,
+} from '@lobechat/const';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { UserModel } from '@/database/models/user';
@@ -7,6 +11,12 @@ import { getServerDefaultFilesConfig } from '@/server/globalConfig';
 
 import { resolveFileEmbeddingModel } from './fileEmbeddingModel';
 
+const workspace = vi.hoisted(() => ({ getSettings: vi.fn() }));
+vi.mock('@/database/models/workspace', () => ({
+  WorkspaceModel: class {
+    getSettings = workspace.getSettings;
+  },
+}));
 vi.mock('@/database/models/user', () => ({ UserModel: vi.fn() }));
 vi.mock('@/server/globalConfig', () => ({ getServerDefaultFilesConfig: vi.fn() }));
 
@@ -22,6 +32,7 @@ const withSettings = (systemAgent?: Record<string, unknown>) => {
 describe('resolveFileEmbeddingModel', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    workspace.getSettings.mockResolvedValue({});
     vi.mocked(getServerDefaultFilesConfig).mockReturnValue({
       embeddingModel: { model: 'bge-m3', provider: 'ollama' },
     } as any);
@@ -30,7 +41,7 @@ describe('resolveFileEmbeddingModel', () => {
   it('uses the model picked in Service Model over DEFAULT_FILES_CONFIG', async () => {
     withSettings({ fileEmbedding: { model: 'text-embedding-3-large', provider: 'azure' } });
 
-    await expect(resolveFileEmbeddingModel(serverDB, 'user-1')).resolves.toEqual({
+    await expect(resolveFileEmbeddingModel(serverDB, 'user-1')).resolves.toMatchObject({
       model: 'text-embedding-3-large',
       provider: 'azure',
     });
@@ -43,7 +54,7 @@ describe('resolveFileEmbeddingModel', () => {
       throw new Error('Invalid environment variable format.');
     });
 
-    await expect(resolveFileEmbeddingModel(serverDB, 'user-1')).resolves.toEqual({
+    await expect(resolveFileEmbeddingModel(serverDB, 'user-1')).resolves.toMatchObject({
       model: 'text-embedding-3-large',
       provider: 'azure',
     });
@@ -52,7 +63,7 @@ describe('resolveFileEmbeddingModel', () => {
   it('runs DEFAULT_FILES_CONFIG when nothing is picked, as before the setting existed', async () => {
     withSettings({ topic: { model: 'gpt-4o-mini', provider: 'openai' } });
 
-    await expect(resolveFileEmbeddingModel(serverDB, 'user-1')).resolves.toEqual({
+    await expect(resolveFileEmbeddingModel(serverDB, 'user-1')).resolves.toMatchObject({
       model: 'bge-m3',
       provider: 'ollama',
     });
@@ -65,14 +76,32 @@ describe('resolveFileEmbeddingModel', () => {
     withSettings({ fileEmbedding: { model: 'text-embedding-3-small', provider: 'openai' } });
     const searchModel = await resolveFileEmbeddingModel(serverDB, 'searcher', 'workspace-1');
 
-    expect(indexingModel).toEqual({ model: 'bge-m3', provider: 'ollama' });
+    expect(indexingModel).toMatchObject({ model: 'bge-m3', provider: 'ollama' });
     expect(searchModel).toEqual(indexingModel);
+  });
+
+  it('prefers one shared workspace role and assigns a provider-specific key', async () => {
+    const ref = { model: 'team-embedding', provider: 'team-provider' };
+    withSettings({ roles: { embedding: { model: 'personal', provider: 'google' } } });
+    workspace.getSettings.mockResolvedValue({ serviceModelRoles: { embedding: ref } });
+
+    const result = await resolveFileEmbeddingModel(serverDB, 'uploader', 'workspace-1');
+    expect(result).toEqual({ ...ref, key: getEmbeddingModelKey(ref), legacy: false });
+    expect(UserModel).not.toHaveBeenCalled();
+  });
+
+  it('uses OpenRouter on an explicit reset even when a deployment legacy model exists', async () => {
+    withSettings({ roles: { embedding: null } });
+    await expect(resolveFileEmbeddingModel(serverDB, 'user-1')).resolves.toMatchObject({
+      ...RECOMMENDED_SERVICE_MODELS.embedding,
+      legacy: false,
+    });
   });
 
   it('ignores a half-set pick', async () => {
     withSettings({ fileEmbedding: { model: 'text-embedding-3-large' } });
 
-    await expect(resolveFileEmbeddingModel(serverDB, 'user-1')).resolves.toEqual({
+    await expect(resolveFileEmbeddingModel(serverDB, 'user-1')).resolves.toMatchObject({
       model: 'bge-m3',
       provider: 'ollama',
     });
@@ -82,7 +111,7 @@ describe('resolveFileEmbeddingModel', () => {
     withSettings();
     vi.mocked(getServerDefaultFilesConfig).mockReturnValue({ queryMode: 'full_text' } as any);
 
-    await expect(resolveFileEmbeddingModel(serverDB, 'user-1')).resolves.toEqual(
+    await expect(resolveFileEmbeddingModel(serverDB, 'user-1')).resolves.toMatchObject(
       DEFAULT_FILE_EMBEDDING_MODEL_ITEM,
     );
   });

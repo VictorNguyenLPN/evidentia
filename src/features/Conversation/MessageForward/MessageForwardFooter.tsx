@@ -3,6 +3,8 @@
 import { Flexbox } from '@lobehub/ui';
 import { memo, type ReactNode } from 'react';
 
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
+
 import { messageStateSelectors, useConversationStore } from '../store';
 import { SelectionFooterBar } from './SelectionFooterBar';
 
@@ -17,10 +19,14 @@ interface MessageForwardFooterProps {
  */
 const MessageForwardFooter = memo<MessageForwardFooterProps>(({ children }) => {
   const isSelectionMode = useConversationStore(messageStateSelectors.isSelectionMode);
+  const mobile = useIsMobileWeb();
 
   return (
     <>
-      <Flexbox paddingBlock={'0 16px'} style={isSelectionMode ? { display: 'none' } : undefined}>
+      <Flexbox
+        paddingBlock={mobile ? undefined : '0 16px'}
+        style={isSelectionMode ? { display: 'none' } : undefined}
+      >
         {children}
       </Flexbox>
       {isSelectionMode && <SelectionFooterBar />}

@@ -6,7 +6,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type FileParsingTask } from '@/types/asyncTask';
-import { AsyncTaskStatus } from '@/types/asyncTask';
+import { AsyncTaskStatus, FILE_INDEXING_STOPPED } from '@/types/asyncTask';
 
 import { EmbeddingStatus } from './EmbeddingStatus';
 
@@ -23,6 +23,7 @@ const styles = stylex.create({
 
 interface FileParsingStatusProps extends FileParsingTask {
   className?: string;
+  errorLabel?: string;
   hideEmbeddingButton?: boolean;
   onClick?: (status: AsyncTaskStatus) => void;
   onEmbeddingClick?: () => void;
@@ -35,6 +36,7 @@ const FileParsingStatus = memo<FileParsingStatusProps>(
     chunkingStatus,
     onEmbeddingClick,
     chunkingError,
+    errorLabel,
     finishEmbedding,
     chunkCount,
     embeddingStatus,
@@ -45,9 +47,17 @@ const FileParsingStatus = memo<FileParsingStatusProps>(
     className,
     hideEmbeddingButton,
   }) => {
-    const { t } = useTranslation(['components', 'common']);
+    const { t } = useTranslation(['components', 'common', 'file']);
 
     switch (chunkingStatus) {
+      case FILE_INDEXING_STOPPED: {
+        return (
+          <Tag className={className} color={'gray'}>
+            {t('libraries.stopped', { ns: 'file' })}
+          </Tag>
+        );
+      }
+
       case AsyncTaskStatus.Processing: {
         return (
           <Tooltip
@@ -80,15 +90,15 @@ const FileParsingStatus = memo<FileParsingStatusProps>(
             }
           >
             <Tag className={className} color={'error'} variant={'filled'}>
-              {t('FileParsingStatus.chunks.status.error')}{' '}
-              <Icon
-                icon={RotateCwIcon}
-                style={{ cursor: 'pointer' }}
-                title={t('retry', { ns: 'common' })}
-                onClick={() => {
-                  onErrorClick?.('chunking');
-                }}
-              />
+              {errorLabel ?? t('FileParsingStatus.chunks.status.error')}
+              {onErrorClick && (
+                <Icon
+                  icon={RotateCwIcon}
+                  style={{ cursor: 'pointer' }}
+                  title={t('retry', { ns: 'common' })}
+                  onClick={() => onErrorClick('chunking')}
+                />
+              )}
             </Tag>
           </Tooltip>
         );

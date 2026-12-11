@@ -7,7 +7,6 @@ import {
   Flexbox,
   Input,
   Pagination,
-  Table,
   type TableColumn,
   Text,
 } from '@lobehub/ui';
@@ -15,6 +14,7 @@ import { Ellipsis, ExternalLink, FileUp, Pencil, Plus, Search, Trash2 } from 'lu
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { InlineTable } from '@/components/InlineTable';
 import { SegmentBar } from '@/features/Eval/SegmentBar';
 import { densityVars } from '@/styles/densityVars';
 
@@ -63,18 +63,19 @@ const styles = createStaticStyles(({ css }) => ({
     }
   `,
   filterContainer: css`
-    overflow: hidden;
     display: flex;
+    flex-wrap: wrap;
     border: 1px solid ${cssVar.colorBorderSecondary};
     border-radius: ${cssVar.borderRadiusSM};
   `,
   filtersRow: css`
     display: flex;
+    flex-wrap: wrap;
+    gap: ${densityVars.contentGap};
     align-items: center;
     justify-content: space-between;
 
     padding-block: ${densityVars.contentGap};
-    padding-inline: ${densityVars.cardPadding};
     border-block-end: 1px solid ${cssVar.colorBorderSecondary};
   `,
   // Summary strip — leads the table with the case total as a mono figure plus a
@@ -90,7 +91,7 @@ const styles = createStaticStyles(({ css }) => ({
     align-items: center;
 
     padding-block: ${densityVars.contentGap};
-    padding-inline: ${densityVars.cardPadding};
+    padding-inline: 24px;
     border-block-end: 1px solid ${cssVar.colorBorderSecondary};
   `,
   summaryValue: css`
@@ -338,12 +339,13 @@ const TestCaseTable = memo<TestCaseTableProps>(
           )}
         </div>
         <div className={styles.filtersRow}>
-          <Flexbox horizontal align="center" gap={8}>
+          <Flexbox horizontal align="center" gap={8} style={{ minWidth: 0 }} wrap="wrap">
             <Input
+              aria-label={t('testCase.search.placeholder')}
               placeholder={t('testCase.search.placeholder')}
               prefix={<Search size={14} />}
               size="small"
-              style={{ fontSize: 12, width: 192 }}
+              style={{ fontSize: 12, maxWidth: '100%', width: 192 }}
               value={search}
               onChange={(e) => {
                 onSearchChange(e.target.value);
@@ -352,20 +354,22 @@ const TestCaseTable = memo<TestCaseTableProps>(
             <div className={styles.filterContainer}>
               {(['all', 'easy', 'medium', 'hard'] as const).map((f) => (
                 <button
+                  aria-pressed={diffFilter === f}
                   className={styles.filterButton}
                   data-active={diffFilter === f}
                   key={f}
+                  type="button"
                   onClick={() => {
                     onDiffFilterChange(f);
                   }}
                 >
-                  {f}
+                  {f === 'all' ? t('table.filter.all') : t(`difficulty.${f}`)}
                 </button>
               ))}
             </div>
           </Flexbox>
           {!readOnly && (
-            <Flexbox horizontal gap={8}>
+            <Flexbox horizontal gap={8} wrap="wrap">
               <Button icon={FileUp} size="small" onClick={onImport}>
                 {t('testCase.actions.import')}
               </Button>
@@ -376,7 +380,7 @@ const TestCaseTable = memo<TestCaseTableProps>(
           )}
         </div>
         <div className={styles.table}>
-          <Table
+          <InlineTable
             classNames={{ header: { cell: styles.tableHeader } }}
             columns={columns}
             dataSource={testCases}
@@ -398,7 +402,7 @@ const TestCaseTable = memo<TestCaseTableProps>(
             horizontal
             align="center"
             justify="end"
-            style={{ paddingBlock: 12, paddingInline: 16 }}
+            style={{ paddingBlock: densityVars.contentGap, paddingInline: 24 }}
           >
             <Pagination
               current={pagination.current}

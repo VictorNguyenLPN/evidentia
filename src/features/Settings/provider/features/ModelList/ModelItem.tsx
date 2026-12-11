@@ -25,6 +25,7 @@ import { useIsMobile } from '@/hooks/useIsMobile';
 import { usePermission } from '@/hooks/usePermission';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 import { useInterfaceDensity } from '@/styles/density';
+import { densityVars } from '@/styles/densityVars';
 
 import { createModelConfigModal } from './ModelConfigModal';
 import { formatModelPricingLabels } from './pricingLabels';
@@ -166,7 +167,7 @@ const ModelItem = memo<ModelItemProps>(
         align={'center'}
         gap={12}
         justify={'space-between'}
-        padding={'12px 6px'}
+        style={{ paddingBlock: 12, paddingInline: densityVars.contentGap }}
         width={'100%'}
       >
         <Flexbox horizontal align={'center'} flex={1} gap={16} style={{ minWidth: 0 }}>
@@ -202,8 +203,7 @@ const ModelItem = memo<ModelItemProps>(
         gap={24}
         justify={'space-between'}
         paddingBlock={compact ? 4 : 12}
-        paddingInline={12}
-        style={compact ? { minHeight: 40 } : undefined}
+        style={{ minHeight: compact ? 40 : undefined, paddingInline: densityVars.contentGap }}
         width={'100%'}
       >
         <Flexbox horizontal align={'center'} flex={1} gap={8} style={{ minWidth: 0 }}>

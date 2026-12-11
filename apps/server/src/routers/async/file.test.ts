@@ -13,7 +13,12 @@ import { DocumentService } from '@/server/services/document';
 import { FileService } from '@/server/services/file';
 import { FileParseError } from '@/server/services/fileParse/errors';
 import { normalizeParseFileError } from '@/server/services/fileParse/normalizeError';
-import { AsyncTaskError, AsyncTaskErrorType, AsyncTaskStatus } from '@/types/asyncTask';
+import {
+  AsyncTaskError,
+  AsyncTaskErrorType,
+  AsyncTaskStatus,
+  AsyncTaskType,
+} from '@/types/asyncTask';
 
 import { fileRouter } from './file';
 
@@ -22,6 +27,11 @@ vi.mock('@/database/models/chunk', () => ({ ChunkModel: vi.fn() }));
 vi.mock('@/database/models/embedding', () => ({ EmbeddingModel: vi.fn() }));
 vi.mock('@/database/models/file', () => ({ FileModel: vi.fn() }));
 vi.mock('@/server/services/chunk', () => ({ ChunkService: vi.fn() }));
+vi.mock('@/server/services/chunk/indexingAttempt', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  createIndexingAttempt: (await import('@/server/services/chunk/indexingAttempt.testUtils'))
+    .mockIndexingAttempt,
+}));
 vi.mock('@/server/services/document', () => ({ DocumentService: vi.fn() }));
 vi.mock('@/server/services/file', () => ({ FileService: vi.fn() }));
 vi.mock('@/business/server/trpc-middlewares/async', () => ({
@@ -183,7 +193,6 @@ describe('fileRouter.parseFileToChunks — NoSuchKey + internal:// branches', ()
     });
 
     expect(AsyncTaskModel).toHaveBeenCalledWith(mockCtx.serverDB, userId, 'workspace-1');
-    expect(ChunkModel).toHaveBeenCalledWith(mockCtx.serverDB, userId, 'workspace-1');
     expect(ChunkService).toHaveBeenCalledWith(mockCtx.serverDB, userId, 'workspace-1');
     expect(DocumentService).toHaveBeenCalledWith(mockCtx.serverDB, userId, 'workspace-1');
     expect(FileModel).toHaveBeenCalledWith(mockCtx.serverDB, userId, 'workspace-1');
@@ -447,17 +456,23 @@ describe('fileRouter.parseFileToChunks — document parse fallback and late pers
   let chunkModelMock: any;
   let chunkServiceMock: any;
   let documentServiceMock: any;
+  const updateFile = vi.fn();
   let caller: ReturnType<typeof fileRouter.createCaller>;
 
   beforeEach(() => {
     vi.clearAllMocks();
-    asyncTaskModelMock = { findById: vi.fn().mockResolvedValue({ id: 'task' }), update: vi.fn() };
+    asyncTaskModelMock = {
+      create: vi.fn().mockResolvedValue('embedding_task'),
+      findById: vi.fn().mockResolvedValue({ id: 'task' }),
+      update: vi.fn(),
+    };
     chunkModelMock = { bulkCreate: vi.fn(), bulkCreateUnstructuredChunks: vi.fn() };
     chunkServiceMock = {
       asyncEmbeddingFileChunks: vi.fn(),
       chunkContent: vi.fn().mockResolvedValue({
         chunks: [{ index: 0, text: 'hello', type: 'DocumentChunk' }],
       }),
+      dispatchEmbeddingTask: vi.fn(),
     };
     documentServiceMock = { parseFile: vi.fn() };
     const fileModelMock = {
@@ -468,6 +483,7 @@ describe('fileRouter.parseFileToChunks — document parse fallback and late pers
         size: 10,
         url: 'https://example.com/book.xlsx',
       }),
+      update: updateFile,
     };
 
     vi.mocked(AsyncTaskModel).mockImplementation(function () {
@@ -496,6 +512,66 @@ describe('fileRouter.parseFileToChunks — document parse fallback and late pers
   });
 
   const run = () => caller.parseFileToChunks({ fileId: 'file', taskId: 'task_v' });
+
+  it('persists chunks and completes a manual chunk-only job without starting embedding', async () => {
+    await expect(
+      caller.parseFileToChunks({ fileId: 'file', skipEmbedding: true, taskId: 'task_v' }),
+    ).resolves.toMatchObject({ success: true });
+
+    expect(chunkModelMock.bulkCreate).toHaveBeenCalledOnce();
+    expect(asyncTaskModelMock.update).toHaveBeenLastCalledWith(
+      'task_v',
+      expect.objectContaining({ status: AsyncTaskStatus.Success }),
+    );
+    expect(chunkServiceMock.asyncEmbeddingFileChunks).not.toHaveBeenCalled();
+    expect(chunkServiceMock.dispatchEmbeddingTask).not.toHaveBeenCalled();
+  });
+
+  it('dispatches the requested embedding only after saving the new chunks and task', async () => {
+    chunkServiceMock.dispatchEmbeddingTask.mockImplementation(async () => {
+      expect(chunkModelMock.bulkCreate).toHaveBeenCalledOnce();
+      expect(asyncTaskModelMock.update).toHaveBeenLastCalledWith(
+        'task_v',
+        expect.objectContaining({ status: AsyncTaskStatus.Success }),
+      );
+      expect(updateFile).toHaveBeenCalledWith('file', { embeddingTaskId: 'embedding_task' });
+    });
+
+    await expect(
+      caller.parseFileToChunks({
+        embedAfterChunking: true,
+        fileId: 'file',
+        skipEmbedding: true,
+        taskId: 'task_v',
+      }),
+    ).resolves.toMatchObject({ success: true });
+
+    expect(asyncTaskModelMock.create).toHaveBeenCalledWith({
+      status: AsyncTaskStatus.Pending,
+      type: AsyncTaskType.Embedding,
+    });
+    expect(chunkServiceMock.dispatchEmbeddingTask).toHaveBeenCalledExactlyOnceWith(
+      'file',
+      'embedding_task',
+    );
+    expect(chunkServiceMock.asyncEmbeddingFileChunks).not.toHaveBeenCalled();
+  });
+
+  it('does not queue the requested embedding when chunking fails', async () => {
+    chunkServiceMock.chunkContent.mockResolvedValue({ chunks: [] });
+
+    await expect(
+      caller.parseFileToChunks({
+        embedAfterChunking: true,
+        fileId: 'file',
+        skipEmbedding: true,
+        taskId: 'task_v',
+      }),
+    ).resolves.toMatchObject({ success: false });
+
+    expect(asyncTaskModelMock.create).not.toHaveBeenCalled();
+    expect(chunkServiceMock.dispatchEmbeddingTask).not.toHaveBeenCalled();
+  });
 
   it.each([
     [

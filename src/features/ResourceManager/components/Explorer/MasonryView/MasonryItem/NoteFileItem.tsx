@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { isChunkingSupported } from '@/libs/document-loaders/loaderType';
 import { fileManagerSelectors, useFileStore } from '@/store/file';
 import { densityVars } from '@/styles/densityVars';
-import { type AsyncTaskStatus, type IAsyncTaskError } from '@/types/asyncTask';
+import { type FileParsingTask } from '@/types/asyncTask';
 
 import { ChunksBadge } from '../../ListView/ListItem/ChunkTag';
 
@@ -71,15 +71,9 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
   `,
 }));
 
-interface NoteFileItemProps {
-  chunkCount?: number | null;
-  chunkingError?: IAsyncTaskError | null;
-  chunkingStatus?: AsyncTaskStatus | null;
+interface NoteFileItemProps extends FileParsingTask {
   contentPreview?: string | null;
-  embeddingError?: IAsyncTaskError | null;
-  embeddingStatus?: AsyncTaskStatus | null;
   fileType?: string;
-  finishEmbedding?: boolean;
   id: string;
   metadata?: Record<string, any> | null;
   name: string;

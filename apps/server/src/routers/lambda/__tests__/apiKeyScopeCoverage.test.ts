@@ -13,9 +13,11 @@ import { toolsRouter } from '@/server/routers/tools';
  * If this test fails, add the new namespace to
  * `packages/const/src/apiKeyScope.ts`.
  */
-const namespacesOf = (router: { _def: { procedures: Record<string, unknown> } }) => {
+const namespacesOf = (router: {
+  _def: { lazy: Record<string, unknown>; procedures: Record<string, unknown> };
+}) => {
   const namespaces = new Set<string>();
-  for (const path of Object.keys(router._def.procedures)) {
+  for (const path of [...Object.keys(router._def.procedures), ...Object.keys(router._def.lazy)]) {
     namespaces.add(path.split('.')[0]);
   }
   return namespaces;

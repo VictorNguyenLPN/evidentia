@@ -142,7 +142,7 @@ export class KnowledgeBaseSearchService {
 
     // Path 1: vector search over file chunks
     const vectorPath = async (): Promise<ChatSemanticSearchChunk[]> => {
-      const { model, provider } = await resolveFileEmbeddingModel(
+      const { key, legacy, model, provider } = await resolveFileEmbeddingModel(
         this.serverDB,
         this.userId,
         this.workspaceId,
@@ -180,6 +180,7 @@ export class KnowledgeBaseSearchService {
 
       return this.chunkModel.semanticSearchForChat({
         embedding: embeddings![0],
+        models: legacy ? [key, model] : [key],
         fileIds: finalFileIds,
         query: input.query,
         topK,

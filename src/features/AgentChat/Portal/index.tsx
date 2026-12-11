@@ -1,9 +1,12 @@
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 
 import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 
 import { PortalPanel as Portal } from './features/Portal';
-import { PortalPanel } from './features/PortalPanel';
+
+const PortalPanel = lazy(() =>
+  import('./features/PortalPanel').then(({ PortalPanel }) => ({ default: PortalPanel })),
+);
 
 const ChatPortal = () => {
   return (

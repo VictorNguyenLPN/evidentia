@@ -2,13 +2,14 @@ import {
   Button,
   Center,
   createStaticStyles,
-  cssVar,
   FileTypeIcon,
   Flexbox,
   Icon,
   Text,
   Upload,
 } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import * as stylex from '@stylexjs/stylex';
 import { ArrowUpIcon, PlusIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -17,12 +18,29 @@ import { useCurrentFolderId } from '@/features/ResourceManager/hooks/useCurrentF
 import { useTopLevelFileUpload } from '@/features/ResourceManager/hooks/useTopLevelFileUpload';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { getResourceSourceFilter } from '@/features/ResourceManager/store/selectors';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { usePermission } from '@/hooks/usePermission';
 import { useFileStore } from '@/store/file';
 import { densityVars } from '@/styles/densityVars';
 import { ResourceSourceFilter } from '@/types/files';
 
 const ICON_SIZE = 80;
+
+const mobileStyles = stylex.create({
+  upload: {
+    alignItems: 'center',
+    borderColor: cssVar.colorBorderSecondary,
+    borderRadius: cssVar.borderRadius,
+    borderStyle: 'solid',
+    borderWidth: 1,
+    color: cssVar.colorText,
+    display: 'flex',
+    gap: 8,
+    justifyContent: 'center',
+    minHeight: 44,
+    width: '100%',
+  },
+});
 
 const styles = createStaticStyles(({ css, cssVar }) => ({
   actionTitle: css`
@@ -76,6 +94,7 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
 
 const EmptyPlaceholder = () => {
   const { t } = useTranslation('components');
+  const mobile = useIsMobileWeb();
 
   const pushDockFileList = useFileStore((s) => s.pushDockFileList);
   const uploadTopLevel = useTopLevelFileUpload();
@@ -113,13 +132,31 @@ const EmptyPlaceholder = () => {
     );
   }
 
+  const uploadFiles = (files: File[]) => void uploadTopLevel(files);
+  const uploadFolder = (files: File[]) => {
+    // A directory's contents inherit its root's visibility.
+    void pushDockFileList(files, libraryId, currentFolderId ?? undefined);
+  };
+
+  if (mobile) {
+    return (
+      <Center padding={16} width={'100%'}>
+        <Flexbox gap={8} style={{ maxWidth: 400 }} width={'100%'}>
+          <Upload multiple {...stylex.props(mobileStyles.upload)} onFiles={uploadFiles}>
+            <Icon icon={ArrowUpIcon} size={16} />
+            {t('FileManager.emptyStatus.actions.file')}
+          </Upload>
+        </Flexbox>
+      </Center>
+    );
+  }
+
   return (
     <Center gap={24} height={'100%'} style={{ paddingBottom: 100 }} width={'100%'}>
       <Flexbox justify={'center'} style={{ textAlign: 'center' }}>
         <Text as={'h4'}>{t('FileManager.emptyStatus.title')}</Text>
         <Text type={'secondary'}>{t('FileManager.emptyStatus.or')}</Text>
       </Flexbox>
-      {/* Wraps so the three 200px cards stack on a phone instead of clipping. */}
       <Flexbox horizontal gap={12} justify={'center'} paddingInline={16} wrap={'wrap'}>
         {!libraryId && (
           <Flexbox
@@ -142,7 +179,7 @@ const EmptyPlaceholder = () => {
             />
           </Flexbox>
         )}
-        <Upload multiple={true} onFiles={(files) => void uploadTopLevel(files)}>
+        <Upload multiple onFiles={uploadFiles}>
           <Flexbox className={styles.card} padding={16}>
             <span className={styles.actionTitle}>{t('FileManager.emptyStatus.actions.file')}</span>
             <div className={styles.glow} style={{ background: cssVar.gold }} />
@@ -154,16 +191,7 @@ const EmptyPlaceholder = () => {
             />
           </Flexbox>
         </Upload>
-        <Upload
-          directory
-          multiple={true}
-          onFiles={(files) => {
-            // Directory upload keeps its own path — the whole tree inherits
-            // its root's visibility, so we skip the mode-driven default and
-            // let the server infer from the parent chain.
-            void pushDockFileList(files, libraryId, currentFolderId ?? undefined);
-          }}
-        >
+        <Upload directory multiple onFiles={uploadFolder}>
           <Flexbox className={styles.card} padding={16}>
             <span className={styles.actionTitle}>
               {t('FileManager.emptyStatus.actions.folder')}

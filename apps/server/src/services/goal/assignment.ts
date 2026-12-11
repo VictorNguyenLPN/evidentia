@@ -13,7 +13,7 @@ import { assertAgentUsableBy } from '@/database/utils/agentAccess';
 
 import { isResourceAuthorOrAdmin } from '../resourcePermission';
 import { TaskService } from '../task';
-import { resolveMissingTaskModelConfig } from '../task/modelSnapshot';
+import { resolveMissingTaskModelConfig, resolveTaskExecutorSnapshot } from '../task/modelSnapshot';
 import { goalTaskAgentId } from './GoalService/utils';
 import { GoalManagerService } from './manager';
 import { assertGoalModelRunnable, goalTaskModelOverride } from './modelConfig';
@@ -356,9 +356,15 @@ export class GoalAssignmentService {
     owner: Pick<GoalItem, 'userId'>,
   ): Promise<Partial<ModelConfig> | undefined> => {
     const info = await this.agentModelFor(owner).getAgentSnapshotForTaskCreate(agentId);
-    return info?.snapshot
-      ? resolveMissingTaskModelConfig({}, info.snapshot, info.modelOverrideProvider)
-      : undefined;
+    if (!info?.snapshot) return;
+    const snapshot = await resolveTaskExecutorSnapshot(
+      this.db,
+      owner.userId,
+      this.workspaceId,
+      info.snapshot,
+      info.modelOverrideProvider,
+    );
+    return resolveMissingTaskModelConfig({}, snapshot, info.modelOverrideProvider);
   };
 
   /**

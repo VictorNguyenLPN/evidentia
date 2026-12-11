@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
   saveTopicAnalysis: vi.fn(),
   snapshotTopicUsage: vi.fn(),
   getUserSettings: vi.fn(),
-  resolveSystemAgentModelConfig: vi.fn(),
+  resolveScopedServiceModel: vi.fn(),
   markSummaryFailed: vi.fn(),
   updateSummaryIfCurrent: vi.fn(),
 }));
@@ -43,8 +43,8 @@ vi.mock('@/server/services/aiGeneration', () => ({
     generateObject = mocks.generateObject;
   },
 }));
-vi.mock('@/server/services/systemAgent/modelConfig', () => ({
-  resolveSystemAgentModelConfig: mocks.resolveSystemAgentModelConfig,
+vi.mock('@/server/services/systemAgent/serviceModels', () => ({
+  resolveScopedServiceModel: mocks.resolveScopedServiceModel,
 }));
 
 const createDb = (
@@ -81,7 +81,7 @@ describe('TopicAutoSummaryService', () => {
       systemAgent: { topicAutoSummary: { enabled: true } },
     });
     mocks.generateObject.mockResolvedValue({ description: 'Next steps', summary: 'Combined' });
-    mocks.resolveSystemAgentModelConfig.mockResolvedValue({
+    mocks.resolveScopedServiceModel.mockResolvedValue({
       model: 'deepseek-v4-flash',
       provider: 'deepseek',
     });
@@ -142,7 +142,7 @@ describe('TopicAutoSummaryService', () => {
 
     expect(result).toEqual({ reason: 'stale', summarized: false });
     expect(db.select).toHaveBeenCalledTimes(1);
-    expect(mocks.resolveSystemAgentModelConfig).not.toHaveBeenCalled();
+    expect(mocks.resolveScopedServiceModel).not.toHaveBeenCalled();
     expect(mocks.generateObject).not.toHaveBeenCalled();
     expect(mocks.updateSummaryIfCurrent).not.toHaveBeenCalled();
   });

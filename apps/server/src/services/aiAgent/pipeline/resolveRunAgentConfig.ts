@@ -1,5 +1,5 @@
 import { getUserDisabledToolIds, isOnDemandBuiltinTool } from '@lobechat/builtin-tools';
-import { resolveSubAgentChatConfig } from '@lobechat/const';
+import { isHeterogeneousAgentModelId, resolveSubAgentChatConfig } from '@lobechat/const';
 import type { LobeChatDatabase } from '@lobechat/database';
 import { type AgentConfigSnapshot, resolveAgentConfig } from '@lobechat/mecha';
 import type {
@@ -23,6 +23,7 @@ import { WorkspaceUserSettingsModel } from '@/database/models/workspaceUserSetti
 import type { AgentConfigWithId } from '@/server/services/agent';
 import { isResourceAuthorOrAdmin } from '@/server/services/resourcePermission';
 import { isSandboxAvailableForUser } from '@/server/services/sandbox/availability';
+import { resolveConfiguredServiceModel } from '@/server/services/systemAgent/serviceModels';
 
 import type { InternalExecAgentParams } from '../types';
 
@@ -271,6 +272,15 @@ export const resolveRunAgentConfig = async (
     userLocale,
   };
 
+  const serviceModel =
+    !input.agentConfigSnapshot &&
+    !row.agencyConfig?.heterogeneousProvider &&
+    !isHeterogeneousAgentModelId(row.model) &&
+    !modelOverride &&
+    !providerOverride
+      ? await resolveConfiguredServiceModel(deps.db, deps.userId, 'llm', deps.workspaceId)
+      : undefined;
+
   // --- shared rules ---
   const resolved = resolveAgentConfig(
     {
@@ -278,6 +288,7 @@ export const resolveRunAgentConfig = async (
       groupId: appContext?.groupId ?? undefined,
       isSubAgent: appContext?.isSubAgent,
       modelOverride: {
+        ...serviceModel,
         ...(modelOverride ? { model: modelOverride } : {}),
         ...(providerOverride ? { provider: providerOverride } : {}),
       },

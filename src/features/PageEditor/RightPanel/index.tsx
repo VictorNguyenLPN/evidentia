@@ -6,6 +6,7 @@ import * as m from 'motion/react-m';
 import { type ReactNode } from 'react';
 import { memo, useMemo, useRef } from 'react';
 
+import { useConversationStore } from '@/features/Conversation/store';
 import { RightPanel } from '@/features/RightPanel';
 import { usePermission } from '@/hooks/usePermission';
 import { useGlobalStore } from '@/store/global';
@@ -108,6 +109,7 @@ const PageEditorRightPanel = memo(() => {
   const { expand, toggle } = usePageAgentPanelControl();
   const rightPanelMode = usePageEditorStore(selectors.rightPanelMode);
   const { allowed: hasEditPermission } = usePermission('edit_own_content');
+  const copilotAvailable = useConversationStore((s) => s.composerTarget.writable);
   const [width, updateSystemStatus] = useGlobalStore((s) => [
     systemStatusSelectors.pageAgentPanelWidth(s),
     s.updateSystemStatus,
@@ -118,7 +120,8 @@ const PageEditorRightPanel = memo(() => {
   // than clobbering their edits, so there's no reason to hide it on a locked /
   // read-only page. We only hide it from members without edit permission (a
   // document-editing agent is useless to them); History stays available.
-  const effectiveExpand = expand && (rightPanelMode === 'history' || hasEditPermission);
+  const effectiveExpand =
+    expand && (rightPanelMode === 'history' || (hasEditPermission && copilotAvailable));
 
   return (
     <RightPanel

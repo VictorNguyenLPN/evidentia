@@ -6,6 +6,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
 
 import { ProviderCard as Card } from './Card';
@@ -21,6 +22,7 @@ type ListProps = {
 const List = memo((props: ListProps) => {
   const { onProviderSelect } = props;
   const { t } = useTranslation('modelProvider');
+  const columns = useIsMobileWeb() ? 1 : 3;
   const enabledList = useAiInfraStore(aiProviderSelectors.enabledAiProviderList, isEqual);
   const disabledList = useAiInfraStore(aiProviderSelectors.disabledAiProviderList, isEqual);
   const disabledCustomList = useAiInfraStore(
@@ -41,7 +43,7 @@ const List = memo((props: ListProps) => {
           {t('list.title.enabled')}
         </Text>
       </Flexbox>
-      <Grid gap={16} rows={3}>
+      <Grid gap={16} rows={columns}>
         {loadingArr.map((item) => (
           <Card
             loading
@@ -72,7 +74,7 @@ const List = memo((props: ListProps) => {
           </Text>
           <Tag>{enabledList.length}</Tag>
         </Flexbox>
-        <Grid gap={16} rows={3}>
+        <Grid gap={16} rows={columns}>
           {enabledList.map((item) => (
             <Card {...item} key={item.id} onProviderSelect={onProviderSelect} />
           ))}
@@ -86,7 +88,7 @@ const List = memo((props: ListProps) => {
             </Text>
             <Tag>{disabledCustomList.length}</Tag>
           </Flexbox>
-          <Grid gap={16} rows={3}>
+          <Grid gap={16} rows={columns}>
             {disabledCustomList.map((item) => (
               <Card {...item} key={item.id} onProviderSelect={onProviderSelect} />
             ))}
@@ -100,7 +102,7 @@ const List = memo((props: ListProps) => {
           </Text>
           <Tag>{disabledList.length}</Tag>
         </Flexbox>
-        <Grid gap={16} rows={3}>
+        <Grid gap={16} rows={columns}>
           {disabledList.map((item) => (
             <Card {...item} key={item.id} onProviderSelect={onProviderSelect} />
           ))}

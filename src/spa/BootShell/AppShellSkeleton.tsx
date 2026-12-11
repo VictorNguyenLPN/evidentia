@@ -19,6 +19,7 @@ import {
   getOuterCssVariables,
 } from '@/features/DesktopLayoutContainer/cssVariables';
 import { styles as containerStyles } from '@/features/DesktopLayoutContainer/style';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { electronStylish } from '@/styles/electron';
 import { sx } from '@/styles/sx';
 
@@ -165,6 +166,7 @@ interface AppShellSkeletonProps {
 
 const AppShellSkeleton = memo<AppShellSkeletonProps>(({ id }) => {
   const { isDark, navPanelBackground, navPanelWidth, showLeftPanel } = readBootShellGeometry();
+  const mobile = useIsMobileWeb();
   const hint = useLoadingHint();
 
   useLayoutEffect(retainSkeleton, []);
@@ -189,7 +191,7 @@ const AppShellSkeleton = memo<AppShellSkeletonProps>(({ id }) => {
         height={isDesktop ? `calc(100% - ${TITLE_BAR_HEIGHT}px)` : '100%'}
         width={'100%'}
       >
-        {showLeftPanel && (
+        {!mobile && showLeftPanel && (
           <div
             style={{
               background: navPanelBackground,
@@ -202,14 +204,18 @@ const AppShellSkeleton = memo<AppShellSkeletonProps>(({ id }) => {
         <Flexbox
           className={containerStyles.outerContainer}
           height={'100%'}
-          padding={8}
-          style={getOuterCssVariables({ expand: showLeftPanel })}
+          padding={mobile ? 0 : 8}
           width={'100%'}
+          style={
+            mobile
+              ? { paddingBlockStart: 0, paddingInlineStart: 0 }
+              : getOuterCssVariables({ expand: showLeftPanel })
+          }
         >
           <Flexbox
             className={containerStyles.innerContainer}
             height={'100%'}
-            style={getInnerCssVariables({ isDark })}
+            style={mobile ? { borderRadius: 0, borderWidth: 0 } : getInnerCssVariables({ isDark })}
             width={'100%'}
           >
             {brand}

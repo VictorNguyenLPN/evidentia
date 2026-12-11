@@ -40,7 +40,7 @@ export const aiProviderListResource = defineReplica<Record<string, never>, AiPro
   key: () => AI_PROVIDER_LIST_KEY,
   name: 'aiProviderList',
   storage: 'indexedDB',
-  version: 1,
+  version: 2,
 });
 
 /**

@@ -1,4 +1,4 @@
-import { build, type Plugin } from 'vite';
+import { build, createServer, type Plugin } from 'vite';
 import { describe, expect, it } from 'vitest';
 
 import { lobeUiImports, parseBarrel } from './lobeUiImports';
@@ -45,6 +45,27 @@ describe('parseBarrel', () => {
 });
 
 describe('lobeUiImports', () => {
+  it('rewrites UI imports from versioned dependency modules in dev', async () => {
+    const server = await createServer({
+      configFile: false,
+      logLevel: 'silent',
+      optimizeDeps: { noDiscovery: true },
+      plugins: [...lobeUiImports()],
+      server: { watch: null, ws: false },
+    });
+
+    try {
+      const avatar = await server.transformRequest(
+        '/node_modules/@lobehub/icons/es/features/IconAvatar/index.mjs?v=abc123',
+      );
+
+      expect(avatar?.code).toContain('/es/Flex/Center.mjs');
+      expect(avatar?.code).not.toMatch(/@lobehub\/ui\/es\/index\.mjs/);
+    } finally {
+      await server.close();
+    }
+  });
+
   it('rewrites barrel imports to deep imports', async () => {
     const result = await build({
       build: {

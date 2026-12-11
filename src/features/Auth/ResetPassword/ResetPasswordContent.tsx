@@ -38,8 +38,9 @@ export const ResetPasswordContent = ({
   return (
     <Form form={form} gap={0} layout="vertical">
       <Form.Field
+        label={t('betterAuth.resetPassword.newPasswordPlaceholder')}
         name="newPassword"
-        style={{ gap: 0, paddingBlock: '0 24px' }}
+        style={{ gap: 6, paddingBlock: '0 24px' }}
         validate={(value: string) => {
           if (!value) return t('betterAuth.errors.passwordRequired');
           if (value.length < 8) return t('betterAuth.errors.passwordMinLength');
@@ -48,7 +49,6 @@ export const ResetPasswordContent = ({
       >
         <InputPassword
           autoComplete="new-password"
-          placeholder={t('betterAuth.resetPassword.newPasswordPlaceholder')}
           size="large"
           prefix={
             <Icon
@@ -62,8 +62,9 @@ export const ResetPasswordContent = ({
       </Form.Field>
       <Form.Field
         deps={['newPassword']}
+        label={t('betterAuth.resetPassword.confirmPasswordPlaceholder')}
         name="confirmPassword"
-        style={{ gap: 0, paddingBlock: '0 24px' }}
+        style={{ gap: 6, paddingBlock: '0 24px' }}
         validate={(value: string, values: { newPassword: string }) => {
           if (!value) return t('betterAuth.resetPassword.confirmPasswordRequired');
           if (values.newPassword !== value) return t('betterAuth.resetPassword.passwordMismatch');
@@ -71,7 +72,6 @@ export const ResetPasswordContent = ({
       >
         <InputPassword
           autoComplete="new-password"
-          placeholder={t('betterAuth.resetPassword.confirmPasswordPlaceholder')}
           size="large"
           prefix={
             <Icon

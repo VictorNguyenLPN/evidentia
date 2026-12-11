@@ -147,7 +147,9 @@ export async function createChunkTask(
     const { ChunkService } = await import('@/server/services/chunk');
     const chunkService = new ChunkService(deps.db, deps.userId, deps.workspaceId);
 
-    const chunkTaskId = await chunkService.asyncParseFileToChunks(fileId, req.skipExist);
+    const chunkTaskId = await chunkService.asyncParseFileToChunks(fileId, {
+      skipExist: req.skipExist,
+    });
 
     let embeddingTaskId: string | null | undefined = null;
     if (req.autoEmbedding) {

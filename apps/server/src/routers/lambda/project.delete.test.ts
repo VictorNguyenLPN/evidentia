@@ -1,10 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const mocks = vi.hoisted(() => ({
-  deleteProject: vi.fn(),
-  deleteProjectKeepingChannels: vi.fn(),
-}));
+const { trashProject } = vi.hoisted(() => ({ trashProject: vi.fn() }));
 
 vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: vi.fn(function () {
@@ -18,21 +15,10 @@ vi.mock('@/business/server/trpc-middlewares/rbacPermission', () => ({
   }),
 }));
 
-vi.mock('@/database/repositories/project', () => ({
-  ProjectRepository: vi.fn(function () {
-    return { delete: mocks.deleteProject };
+vi.mock('@/server/services/trash', () => ({
+  TrashService: vi.fn(function () {
+    return { trashProject };
   }),
-}));
-
-vi.mock('@/database/repositories/projectCoordinator', () => ({
-  ProjectCoordinatorRepository: vi.fn(function () {
-    return {};
-  }),
-}));
-
-vi.mock('@/server/services/channel/projectMembership', () => ({
-  deleteProjectKeepingChannels: mocks.deleteProjectKeepingChannels,
-  leaveProjectChannels: vi.fn(),
 }));
 
 const { projectRouter } = await import('./project');
@@ -41,29 +27,21 @@ const caller = () => projectRouter.createCaller({ userId: 'owner', workspaceId: 
 
 describe('project.delete', () => {
   beforeEach(() => {
-    vi.clearAllMocks();
-    mocks.deleteProjectKeepingChannels.mockImplementation(
-      (_db: unknown, _id: string, remove: () => Promise<unknown>) => remove(),
-    );
+    trashProject.mockReset();
   });
 
-  it("deletes through the helper that tells the project's Channel members", async () => {
-    mocks.deleteProject.mockResolvedValue({ id: 'project-1' });
+  it('moves an accessible project to Trash', async () => {
+    trashProject.mockResolvedValue({ id: 'project-1' });
 
     await expect(caller().delete({ id: 'project-1' })).resolves.toMatchObject({
       data: { id: 'project-1' },
       success: true,
     });
-    expect(mocks.deleteProjectKeepingChannels).toHaveBeenCalledWith(
-      {},
-      'project-1',
-      expect.any(Function),
-    );
-    expect(mocks.deleteProject).toHaveBeenCalledWith('project-1');
+    expect(trashProject).toHaveBeenCalledWith('project-1');
   });
 
   it('reports a project the caller cannot delete as not found', async () => {
-    mocks.deleteProject.mockResolvedValue(null);
+    trashProject.mockResolvedValue(null);
 
     await expect(caller().delete({ id: 'project-1' })).rejects.toMatchObject({
       code: 'NOT_FOUND',

@@ -24,8 +24,7 @@ const ResourceHomePage = memo(() => {
 
   const view = resolveResourceRoute(location.pathname, searchParams);
   const redirectTo = view.kind === 'redirect' ? view.to : null;
-  // The bare /resource route is the home dashboard (an opened page or file is
-  // overlaid on it); the drive lists files by category under /resource/drive.
+  // Legacy item URLs still open over the original dashboard.
   const categoryParam = view.kind === 'drive' ? view.category : FilesTabs.Home;
 
   useLayoutEffect(() => {
@@ -60,6 +59,7 @@ const ResourceHomePage = memo(() => {
   // the drive explorer's own `?file=` preview.
   useInitFileCheck(view.kind === 'file' || view.kind === 'page' ? view.id : null);
 
+  if (redirectTo) return null;
   if (view.kind === 'works') return <WorkGallery galleryKey={view.galleryKey} />;
 
   return <ResourceManager content={view.kind === 'drive' ? undefined : <HomeDashboard />} />;

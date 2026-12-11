@@ -298,7 +298,7 @@ export default {
   'acceptance.dispute.kind.invalid_criterion': 'Check is invalid',
   'acceptance.dispute.kind.missed_evidence': 'Evidence already proves it',
   'acceptance.dispute.outcome.overruled': 'Overruled · check stands',
-  'acceptance.dispute.outcome.pending': 'Awaiting arbitration',
+  'acceptance.dispute.outcome.pending': 'Awaiting owner review',
   'acceptance.dispute.outcome.undecided': 'No majority · check stands',
   'acceptance.dispute.outcome.upheld': 'Upheld · check waived',
   'acceptance.dispute.tally': '{{upheld}}/{{judged}} upheld',

@@ -1,12 +1,10 @@
 'use client';
 
-import { Accordion, Block, Button, Flexbox, FluentEmoji } from '@lobehub/ui';
-import { lazy, Suspense, useState } from 'react';
+import { Accordion, Block, Button, CopyButton, Flexbox, FluentEmoji } from '@lobehub/ui';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MAX_WIDTH } from '@/const/layoutTokens';
-
-const Highlighter = lazy(() => import('@lobehub/ui/es/Highlighter/index'));
 
 export type ErrorType = Error & { digest?: string };
 
@@ -18,9 +16,10 @@ interface ErrorCaptureProps {
 
 const ErrorCapture = ({ error, resetPath = '/' }: ErrorCaptureProps) => {
   const { t } = useTranslation('error');
-  const hasStack = !!error?.stack;
-  const defaultExpandedKeys: string[] = typeof __CI__ !== 'undefined' && __CI__ ? ['stack'] : [];
-  const [expandedKeys, setExpandedKeys] = useState<string[]>(defaultExpandedKeys);
+  const stack = error?.stack;
+  const [expandedKeys, setExpandedKeys] = useState<string[]>(
+    import.meta.env.DEV || (typeof __CI__ !== 'undefined' && __CI__) ? ['stack'] : [],
+  );
   const isExpanded = expandedKeys.includes('stack');
 
   return (
@@ -49,7 +48,7 @@ const ErrorCapture = ({ error, resetPath = '/' }: ErrorCaptureProps) => {
           {t('error.backHome')}
         </Button>
       </Flexbox>
-      {hasStack && (
+      {stack && (
         <Block
           variant={isExpanded ? 'outlined' : 'filled'}
           style={{
@@ -69,11 +68,23 @@ const ErrorCapture = ({ error, resetPath = '/' }: ErrorCaptureProps) => {
                 key: 'stack',
                 title: t('error.stack'),
                 children: (
-                  <Suspense fallback={null}>
-                    <Highlighter language={'plaintext'} padding={12} variant={'borderless'}>
-                      {error.stack!}
-                    </Highlighter>
-                  </Suspense>
+                  <>
+                    <Flexbox align={'flex-end'} style={{ paddingInline: 12 }}>
+                      <CopyButton content={stack} />
+                    </Flexbox>
+                    <pre
+                      style={{
+                        margin: 0,
+                        maxHeight: '50vh',
+                        overflow: 'auto',
+                        overflowWrap: 'anywhere',
+                        padding: 12,
+                        whiteSpace: 'pre-wrap',
+                      }}
+                    >
+                      {stack}
+                    </pre>
+                  </>
                 ),
               },
             ]}

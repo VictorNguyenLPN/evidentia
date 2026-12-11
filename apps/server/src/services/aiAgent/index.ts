@@ -17,11 +17,7 @@ import type {
   ScheduleAgentRunParams,
   ScheduleAgentRunResult,
 } from '@lobechat/types';
-import {
-  agentShareFileAccessScope,
-  ordinaryFileAccessScope,
-  RequestTrigger,
-} from '@lobechat/types';
+import { agentShareFileAccessScope, ordinaryFileAccessScope } from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { sql } from 'drizzle-orm';
@@ -39,9 +35,9 @@ import { TaskModel } from '@/database/models/task';
 import { ThreadModel } from '@/database/models/thread';
 import { TopicModel } from '@/database/models/topic';
 import { UserModel } from '@/database/models/user';
-import { TopicRepository } from '@/database/repositories/topic';
 import { createStreamEventManager } from '@/server/modules/AgentRuntime/factory';
 import { AgentService } from '@/server/services/agent';
+import { resolveAgentReference } from '@/server/services/agent/resolveReference';
 import { AgentDocumentsService } from '@/server/services/agentDocuments';
 import type {
   AgentExecutionParams,
@@ -77,13 +73,8 @@ import { InterventionController } from './intervention/InterventionController';
 import type { ApprovalClaimState } from './pipeline/approvalResume';
 import { runDeferredOperationInit } from './pipeline/deferredInit';
 import { execAgentTurn, type ExecAgentTurnDeps } from './pipeline/execTurn';
-import {
-  createGroupMemberApprovalDeps,
-  rearmGroupMemberDeadline,
-  resolveGroupMemberApprovalContinuation,
-} from './pipeline/groupMemberApproval';
 import { resolveNewThread } from './pipeline/newThread';
-import { createGroupAgentTopic, type PrecreatedTopicDeps } from './pipeline/precreatedTopic';
+import type { PrecreatedTopicDeps } from './pipeline/precreatedTopic';
 import { releaseUnstartedRunFee, type RunFeeClaim } from './pipeline/runFee';
 import { releaseUnstartedRunSlot, type RunSlotClaim } from './pipeline/runSlot';
 import { scheduleAgentRun } from './pipeline/scheduleAgentRun';
@@ -526,33 +517,30 @@ export class AiAgentService {
    *   → AgentRuntimeService.createOperation(...)
    */
   async execAgent(inputParams: InternalExecAgentParams): Promise<ExecAgentResult> {
-    // An approval on a group member's tool continues that member, not the
-    // conversation's supervisor (see `resolveGroupMemberApprovalContinuation`).
-    const memberContinuation = await resolveGroupMemberApprovalContinuation(
-      createGroupMemberApprovalDeps({
-        agentRuntimeService: this.agentRuntimeService,
-        messageModel: this.messageModel,
-        threadModel: this.threadModel,
-      }),
-      inputParams,
-    );
-    if (memberContinuation) {
-      log(
-        'execAgent: approval targets group member %s, continuing it under supervisor op %s',
-        memberContinuation.agentId,
-        memberContinuation.parentOperationId,
-      );
-      const continuation = await this.execAgent(memberContinuation);
-      await rearmGroupMemberDeadline(
-        { agentRuntimeService: this.agentRuntimeService },
-        memberContinuation,
-        continuation,
-      );
-      return {
-        ...continuation,
-        groupMemberContinuation: true,
-        supervisorOperationId: memberContinuation.parentOperationId,
-      };
+    const { agentId, appContext, parentOperationId, slug } = inputParams;
+    const inboxSlug = BUILTIN_AGENT_SLUGS.inbox;
+    if (
+      (slug && slug !== inboxSlug) ||
+      appContext?.groupId ||
+      appContext?.orchestrationRole ||
+      appContext?.isSubAgent ||
+      parentOperationId ||
+      inputParams.topicStartOwnerOperationId
+    ) {
+      throw new TRPCError({ code: 'FORBIDDEN', message: 'Only Evid AI can run in Evidentia.' });
+    }
+
+    if (agentId || appContext?.topicId) {
+      const inbox = await resolveAgentReference(inboxSlug, this.db, this.userId, this.workspaceId);
+      if (agentId && agentId !== inbox.agentId) {
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'Agent not found' });
+      }
+      if (appContext?.topicId) {
+        const topic = await this.topicModel.findById(appContext.topicId);
+        if (!topic || topic.groupId || (topic.agentId && topic.agentId !== inbox.agentId)) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Conversation not found' });
+        }
+      }
     }
 
     // Creating the thread here (rather than inside the turn) means a run that
@@ -612,87 +600,11 @@ export class AiAgentService {
     }
   }
 
-  /**
-   * Execute Group Agent (Supervisor) in a single call
-   *
-   * This method handles Group-specific logic (topic with groupId) and delegates
-   * the core agent execution to execAgent.
-   *
-   * Flow:
-   * 1. Create topic with groupId (if needed)
-   * 2. Delegate to execAgent for the rest
-   */
   async execGroupAgent(
-    params: ExecGroupAgentParams &
+    _params: ExecGroupAgentParams &
       Pick<InternalExecAgentParams, 'clientIds' | 'fileIds' | 'interactiveStart'>,
   ): Promise<ExecGroupAgentResult> {
-    const {
-      agentId,
-      clientIds,
-      fileIds,
-      groupId,
-      interactiveStart,
-      message,
-      topicId: inputTopicId,
-      newTopic,
-    } = params;
-
-    log(
-      'execGroupAgent: agentId=%s, groupId=%s, message=%s',
-      agentId,
-      groupId,
-      message.slice(0, 50),
-    );
-
-    // 1. Create topic with groupId if needed
-    let topicId = inputTopicId;
-    let isCreateNewTopic = false;
-
-    // Create new topic when:
-    // - newTopic is explicitly provided, OR
-    // - no topicId is provided (default behavior for group chat)
-    if (newTopic || !inputTopicId) {
-      topicId = await createGroupAgentTopic(
-        {
-          ...this.precreatedTopicDeps(),
-          topicRepo: new TopicRepository(this.db, this.userId, this.workspaceId),
-        },
-        { agentId, groupId, message, newTopic },
-      );
-      isCreateNewTopic = true;
-      log('execGroupAgent: created new topic %s with groupId %s', topicId, groupId);
-    }
-
-    // 2. Delegate to execAgent with groupId in appContext.
-    // execGroupAgent always runs the group's supervisor, so stamp the
-    // orchestration role onto the run — it lands on the assistant message
-    // metadata and drives supervisor-flavored UI rendering.
-    const result = await this.execAgent({
-      agentId,
-      appContext: { groupId, orchestrationRole: 'supervisor', topicId },
-      autoStart: true,
-      clientIds,
-      fileIds,
-      interactiveStart,
-      prompt: message,
-      trigger: RequestTrigger.Chat,
-    });
-
-    log(
-      'execGroupAgent: delegated to execAgent, operationId=%s, success=%s',
-      result.operationId,
-      result.success,
-    );
-
-    return {
-      assistantMessageId: result.assistantMessageId,
-      error: result.error,
-      isCreateNewTopic,
-      operationId: result.operationId,
-      success: result.success,
-      topicId: result.topicId,
-      userMessageId: result.userMessageId,
-    };
+    throw new TRPCError({ code: 'NOT_FOUND', message: 'Group chat is unavailable in Evidentia.' });
   }
 
   /**

@@ -6,8 +6,10 @@ import type {
   ToolWorkRegistration,
 } from '@lobechat/agent-runtime';
 import { LobeActivatorIdentifier } from '@lobechat/builtin-tool-activator';
+import { isDesktop } from '@lobechat/const';
 import type { ChatToolPayload, CreateMessageParams } from '@lobechat/types';
 
+import { isLegalToolAllowed } from '@/const/legalPolicy';
 import { didToolMutateWorkView, workService } from '@/services/work';
 import type { ChatStore } from '@/store/chat/store';
 import { takeWorkIntent } from '@/utils/clientWorkIntentStash';
@@ -39,6 +41,9 @@ export class ClientToolTransport implements ToolTransport {
   }
 
   async run(call: ChatToolPayload, context: ToolRunContext): Promise<ToolRunExecution> {
+    if (!isDesktop && !isLegalToolAllowed(call.identifier, call.apiName, call.type)) {
+      throw new Error('This tool is unavailable in Evidentia.');
+    }
     const store = this.get();
     const rootOperation = store.operations[this.operationId];
     if (!rootOperation) throw new Error(`Operation not found: ${this.operationId}`);

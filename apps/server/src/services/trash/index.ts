@@ -9,6 +9,7 @@ import type {
 } from '@lobechat/types';
 import debug from 'debug';
 
+import { ProjectModel } from '@/database/models/project';
 import { TopicModel } from '@/database/models/topic';
 import { TrashModel } from '@/database/models/trash';
 import type { TrashItemRow } from '@/database/schemas';
@@ -16,6 +17,7 @@ import type { LobeChatDatabase, Transaction } from '@/database/types';
 import type { SoftDeleteOptions } from '@/database/utils/softDelete';
 import { FileService } from '@/server/services/file';
 import { removeByAgent, removeByTopics } from '@/server/services/inboundWebhook/lifecycle';
+import { dropPageRooms } from '@/server/services/pageCollab/notify';
 import { scheduleWorktreeCleanup } from '@/server/services/worktreeCleanup';
 
 import {
@@ -30,6 +32,11 @@ import {
   TrashPurgeBlockedError,
   TrashRestoreError,
 } from './handlers';
+import {
+  type LibraryTrashSelection,
+  softDeleteKnowledgeBases,
+  softDeleteLibraryItems,
+} from './handlers/libraryItems';
 
 const log = debug('lobe-server:trash');
 
@@ -144,6 +151,7 @@ export class TrashService {
   ): Promise<TrashItemRow[]> {
     const removedTopics: string[] = [];
     const removedAgents: string[] = [];
+    const removedDocuments: string[] = [];
     const result = await this.db.transaction(async (tx) => {
       const db = tx as unknown as LobeChatDatabase;
       const produced = await run(this.ctx(db));
@@ -154,6 +162,7 @@ export class TrashService {
         for (const entry of [cascade.root, ...cascade.children]) {
           if (entry.resourceType === 'topic') removedTopics.push(entry.resourceId);
           if (entry.resourceType === 'agent') removedAgents.push(entry.resourceId);
+          if (entry.resourceType === 'document') removedDocuments.push(entry.resourceId);
         }
       }
       // One chunked bulk write for the whole batch: a "clear all topics" over
@@ -170,6 +179,7 @@ export class TrashService {
       );
       return roots;
     });
+    if (this.workspaceId && removedDocuments.length) dropPageRooms(removedDocuments);
     // Do remote teardown after commit, for the actual rows stamped (including cascades).
     // A rollback never removes live subscriptions; a missing remote cannot undo the trash operation.
     // The worktrees the app created for these topics go with them; the branch
@@ -194,6 +204,36 @@ export class TrashService {
   }
 
   // ─────────────────────────── trash (soft delete) ───────────────────────────
+
+  trashLibraryItems = async (selection: LibraryTrashSelection, options?: TrashOptions) => {
+    const stamp = this.stampOptions(options);
+    return this.commit((ctx) => softDeleteLibraryItems(ctx, selection, stamp), stamp.deletedAt);
+  };
+
+  trashKnowledgeBases = async (ids: string[], options?: TrashOptions) => {
+    const stamp = this.stampOptions(options);
+    return this.commit((ctx) => softDeleteKnowledgeBases(ctx, ids, stamp), stamp.deletedAt);
+  };
+
+  trashProject = async (id: string) => {
+    const { deletedAt } = this.stampOptions();
+    const result: { project?: NonNullable<Awaited<ReturnType<ProjectModel['softDelete']>>> } = {};
+    await this.commit(async ({ db, userId, workspaceId }) => {
+      const project = await new ProjectModel(db, userId, workspaceId).softDelete(id, deletedAt);
+      if (!project) return null;
+      result.project = project;
+      return {
+        children: [],
+        root: {
+          projectId: null,
+          resourceId: project.id,
+          resourceType: 'project',
+          title: project.name,
+        },
+      };
+    }, deletedAt);
+    return result.project ?? null;
+  };
 
   trashTopics = async (ids: string[], options?: TrashOptions & { removeFiles?: boolean }) => {
     const stamp = this.stampOptions(options);

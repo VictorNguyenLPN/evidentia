@@ -19,8 +19,8 @@ import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { VerifyCriterionItem } from '@/database/schemas/verify';
 import type { LobeChatDatabase } from '@/database/types';
 import { AiGenerationService } from '@/server/services/aiGeneration';
+import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
 
-import { VERIFY_PLAN_MODEL_CONFIG } from './modelConfig';
 import { resolveVerifyResponseLanguage } from './responseLanguage';
 import { RawGeneratedCriteriaSchema } from './schema';
 
@@ -188,7 +188,12 @@ export class VerifyPlanGeneratorService {
           language: await resolveVerifyResponseLanguage(this.db, this.userId),
           maxCriteria,
         }),
-        ...VERIFY_PLAN_MODEL_CONFIG,
+        ...(await resolveScopedServiceModel(
+          this.db,
+          this.userId,
+          'orchestrator',
+          this.workspaceId,
+        )),
         schema: GENERATED_CRITERIA_JSON_SCHEMA,
         thinking: { type: 'disabled' },
       },
@@ -343,7 +348,12 @@ export class VerifyPlanGeneratorService {
     const raw = await ai.generateObject(
       {
         ...chain,
-        ...VERIFY_PLAN_MODEL_CONFIG,
+        ...(await resolveScopedServiceModel(
+          this.db,
+          this.userId,
+          'orchestrator',
+          this.workspaceId,
+        )),
         schema: GENERATED_CRITERIA_JSON_SCHEMA,
         thinking: { type: 'disabled' },
       },

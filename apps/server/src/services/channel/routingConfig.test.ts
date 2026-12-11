@@ -1,62 +1,56 @@
 // @vitest-environment node
-import { DEFAULT_SYSTEM_AGENT_CONFIG } from '@lobechat/const';
+import { RECOMMENDED_SERVICE_MODELS } from '@lobechat/const';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { resolveChannelRoutingConfig } from './routingConfig';
 
-const { settings, env } = vi.hoisted(() => ({
+const { settings, workspaceSettings } = vi.hoisted(() => ({
   settings: vi.fn(),
-  env: { SYSTEM_AGENT: '' },
+  workspaceSettings: vi.fn(),
 }));
 vi.mock('@/database/models/user', () => ({
   UserModel: class {
     getUserSettings = settings;
   },
 }));
-vi.mock('@/envs/app', () => ({ appEnv: env }));
-afterEach(() => {
-  env.SYSTEM_AGENT = '';
-  vi.resetAllMocks();
-});
+vi.mock('@/database/models/workspace', () => ({
+  WorkspaceModel: class {
+    getSettings = workspaceSettings;
+  },
+}));
+afterEach(() => vi.resetAllMocks());
 
 describe('Channel service model configuration', () => {
-  it('enables the distribution decision model by default', async () => {
-    const { model, provider } = DEFAULT_SYSTEM_AGENT_CONFIG.channelRouting;
-    expect(await resolveChannelRoutingConfig({} as never, 'user')).toEqual({ model, provider });
+  it('uses the recommended Decision Model by default', async () => {
+    expect(await resolveChannelRoutingConfig({} as never, 'user')).toEqual(
+      RECOMMENDED_SERVICE_MODELS.decision,
+    );
   });
-  it('uses the explicit Jev default when opted in', async () => {
-    settings.mockResolvedValue({ systemAgent: { channelRouting: { enabled: true } } });
-    expect(await resolveChannelRoutingConfig({} as never, 'user')).toEqual({
-      model: DEFAULT_SYSTEM_AGENT_CONFIG.channelRouting.model,
-      provider: DEFAULT_SYSTEM_AGENT_CONFIG.channelRouting.provider,
-    });
-  });
-  it('supports deployment selection and never inherits a generic chat default', async () => {
-    env.SYSTEM_AGENT = 'default=openai/gpt-5';
-    expect(await resolveChannelRoutingConfig({} as never, 'user')).toEqual({
-      model: DEFAULT_SYSTEM_AGENT_CONFIG.channelRouting.model,
-      provider: DEFAULT_SYSTEM_AGENT_CONFIG.channelRouting.provider,
-    });
-    env.SYSTEM_AGENT += ',channelRouting=openrouter/typesafe/jev-1.13';
-    expect(await resolveChannelRoutingConfig({} as never, 'user')).toEqual({
-      model: 'typesafe/jev-1.13',
-      provider: 'openrouter',
-    });
-  });
-  it('prefers a saved decision model over the deployment choice', async () => {
-    env.SYSTEM_AGENT = 'channelRouting=typesafe/jev-1.14.0';
+
+  it('uses the saved Decision Model instead of the Orchestrator or old channel model', async () => {
+    const decision = { model: 'fast-router', provider: 'custom' };
     settings.mockResolvedValue({
       systemAgent: {
-        channelRouting: { enabled: true, model: 'custom-decision', provider: 'custom' },
+        channelRouting: { enabled: true, model: 'old-decision', provider: 'legacy' },
+        roles: { decision, orchestrator: { model: 'orchestrator', provider: 'google' } },
       },
     });
-    expect(await resolveChannelRoutingConfig({} as never, 'user')).toEqual({
-      model: 'custom-decision',
-      provider: 'custom',
-    });
+
+    expect(await resolveChannelRoutingConfig({} as never, 'user')).toEqual(decision);
   });
-  it('honors an explicit user opt-out over deployment configuration', async () => {
-    env.SYSTEM_AGENT = 'channelRouting=typesafe/jev-1.14.0';
+
+  it('reads the workspace Decision Model for workspace channels', async () => {
+    const decision = { model: 'workspace-decision', provider: 'custom' };
+    workspaceSettings.mockResolvedValue({ serviceModelRoles: { decision } });
+    settings.mockResolvedValue({
+      systemAgent: { roles: { decision: { model: 'personal-decision', provider: 'google' } } },
+    });
+
+    expect(await resolveChannelRoutingConfig({} as never, 'user', 'workspace')).toEqual(decision);
+    expect(workspaceSettings).toHaveBeenCalledWith('workspace');
+  });
+
+  it('honors an explicit opt-out', async () => {
     settings.mockResolvedValue({ systemAgent: { channelRouting: { enabled: false } } });
     expect(await resolveChannelRoutingConfig({} as never, 'user')).toBeNull();
   });

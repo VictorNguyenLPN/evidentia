@@ -13,6 +13,7 @@ import { TopicItem } from '@/features/AgentSidebar/Topic/List/Item';
 import { TopicListScopeContext } from '@/features/AgentSidebar/Topic/TopicListScope';
 import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { useCloseMobileNavDrawer } from '@/features/NavPanel/MobileDrawerContext';
 import { useRevalidateWhileUnlisted } from '@/features/Projects/Conversation/useRevalidateWhileUnlisted';
 import { projectIcon } from '@/features/Projects/ProjectAvatar';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -108,8 +109,10 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
     <Flexbox>
       <NavItem
         aria-expanded={open}
+        aria-label={project.name}
         icon={project.avatar ? projectIcon(project) : open ? FolderOpen : Folder}
         iconColor={query.get('project') === project.id ? cssVar.colorText : undefined}
+        role="button"
         tabIndex={0}
         title={project.name}
         titleColor={query.get('project') === project.id ? cssVar.colorText : undefined}
@@ -142,9 +145,11 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
             </Center>
           )
         }
-        onClick={() => {
-          setOpen(!open);
-          if (!open) navigate(legalChatPath({ projectId: project.id }));
+        onClick={() => setOpen((value) => !value)}
+        onKeyDown={(event) => {
+          if (event.target !== event.currentTarget || !['Enter', ' '].includes(event.key)) return;
+          event.preventDefault();
+          setOpen((value) => !value);
         }}
       />
       <Collapsible contentStyle={{ paddingBlockStart: 1 }} open={open}>
@@ -158,19 +163,22 @@ export const LegalProjects = () => {
   const { t } = useTranslation('project');
   const { allowed } = usePermission('create_content');
   const projects = useLoadedProjectList();
+  const inDrawer = !!useCloseMobileNavDrawer();
   const sync = useProjectStore((s) => s.useFetchProjectList)();
   return (
     <SidebarSection
       title={t('legal.sidebarTitle')}
       actions={
-        <ActionIcon
-          aria-label={t('create.title')}
-          disabled={!allowed}
-          icon={Plus}
-          size="small"
-          title={t('create.title')}
-          onClick={() => openCreateLegalProjectModal()}
-        />
+        (!inDrawer || projects?.length !== 0) && (
+          <ActionIcon
+            aria-label={t('create.title')}
+            disabled={!allowed}
+            icon={Plus}
+            size="small"
+            title={t('create.title')}
+            onClick={() => openCreateLegalProjectModal()}
+          />
+        )
       }
     >
       <AsyncBoundary

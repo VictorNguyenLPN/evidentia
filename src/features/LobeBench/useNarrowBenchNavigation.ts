@@ -5,14 +5,14 @@ import { useLocation } from 'react-router';
 import { useGlobalStore } from '@/store/global';
 
 /** Keep desktop LobeBench usable in narrow windows, using the existing panel toggle. */
-export const useNarrowBenchNavigation = () => {
+export const useNarrowBenchNavigation = (enabled = true) => {
   const { md = true } = useResponsive();
   const isNarrow = !md;
   const { key } = useLocation();
   const isStatusInit = useGlobalStore((state) => state.isStatusInit);
   const previous = useRef<{ key: string; narrow: boolean } | undefined>(undefined);
   useEffect(() => {
-    if (!isStatusInit) return;
+    if (!enabled || !isStatusInit) return;
     const enteredNarrow = isNarrow && !previous.current?.narrow;
     const navigated = previous.current !== undefined && previous.current.key !== key;
     if (isNarrow && (enteredNarrow || navigated)) {
@@ -22,5 +22,5 @@ export const useNarrowBenchNavigation = () => {
       if (status.showLeftPanel) toggleLeftPanel(false);
     }
     previous.current = { key, narrow: isNarrow };
-  }, [isNarrow, isStatusInit, key]);
+  }, [enabled, isNarrow, isStatusInit, key]);
 };

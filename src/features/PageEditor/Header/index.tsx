@@ -3,6 +3,7 @@
 import {
   ActionIcon,
   Avatar,
+  Button,
   createStaticStyles,
   cssVar,
   DropdownMenu,
@@ -22,6 +23,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ShareButton from '@/business/client/features/PageShare/ShareButton';
+import { useConversationStore } from '@/features/Conversation/store';
 import { AutoSaveHint } from '@/features/EditorCanvas';
 import { FavoriteButton } from '@/features/Favorites';
 import { NavHeader } from '@/features/NavHeader';
@@ -47,7 +49,7 @@ const styles = createStaticStyles(({ css }) => ({
   `,
 }));
 
-const Header = memo(() => {
+const Header = memo(({ backLabel }: { backLabel?: string }) => {
   const headerActionSize = useHeaderActionSize(true);
   const { t } = useTranslation('file');
   const [documentId, emoji, title, parentId, onBack] = usePageEditorStore((s) => [
@@ -58,6 +60,7 @@ const Header = memo(() => {
     s.onBack,
   ]);
   const rightPanelMode = usePageEditorStore(selectors.rightPanelMode);
+  const copilotAvailable = useConversationStore((s) => s.composerTarget.writable);
   const isHtmlPage = useIsHtmlPage(documentId);
   const { allowed: hasEditPermission } = usePermission('edit_own_content');
   const { expand: showPageAgentPanel, toggle: togglePageAgentPanel } = usePageAgentPanelControl();
@@ -66,7 +69,8 @@ const Header = memo(() => {
   // surface, so viewers can't open it; History is read-only and stays available
   // to everyone. Without this guard the button toggles the store, then disappears
   // via `hideWhenExpanded` while the panel refuses to open — a no-op control.
-  const canExpandRightPanel = hasEditPermission || rightPanelMode === 'history';
+  const canExpandRightPanel =
+    (hasEditPermission && copilotAvailable) || rightPanelMode === 'history';
   // Comments exist only for workspace documents with a comments panel to show
   // them in; the provider is absent otherwise.
   const comments = useDocumentComments();
@@ -79,7 +83,14 @@ const Header = memo(() => {
     <NavHeader
       left={
         <>
-          {onBack && <ActionIcon icon={ArrowLeftIcon} size={headerActionSize} onClick={onBack} />}
+          {onBack &&
+            (backLabel ? (
+              <Button icon={ArrowLeftIcon} size={'small'} type={'text'} onClick={onBack}>
+                {backLabel}
+              </Button>
+            ) : (
+              <ActionIcon icon={ArrowLeftIcon} size={headerActionSize} onClick={onBack} />
+            ))}
           {/* Breadcrumb - show when page has a parent folder */}
           {parentId && <Breadcrumb />}
           {/* Show icon and title only when there's no parent folder */}

@@ -1,13 +1,14 @@
 'use client';
 
-import { Flexbox } from '@lobehub/ui';
-import { memo, useCallback, useEffect } from 'react';
-import { useSearchParams } from 'react-router';
+import type { ServiceModelSelection } from '@lobechat/types';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router';
 
 import { BrandTextLoading as Loading } from '@/components/Loading/BrandTextLoading';
-import { ClassicOnboardingPage } from '@/features/Onboarding/Classic';
-import { OnBoardingContainer as OnboardingContainer } from '@/features/Onboarding/Layout';
+import { OnBoardingContainer } from '@/features/Onboarding/Layout';
+import { FullNameStep } from '@/features/Onboarding/steps/FullNameStep';
 import { ResponseLanguageStep } from '@/features/Onboarding/steps/ResponseLanguageStep';
+import { ServiceModelsStep } from '@/features/Onboarding/steps/ServiceModelsStep';
 import { TelemetryStep } from '@/features/Onboarding/steps/TelemetryStep';
 import { useSingleton } from '@/hooks/useSingleton';
 import {
@@ -15,80 +16,100 @@ import {
   trackOnboardingStepViewed,
 } from '@/services/onboardingMetrics';
 import { useUserStore } from '@/store/user';
-import { onboardingSelectors } from '@/store/user/selectors';
-import { clearStaleOnboardingCallbackUrl } from '@/utils/onboardingRedirect';
+import { onboardingSelectors, userProfileSelectors } from '@/store/user/selectors';
+import {
+  clearStaleOnboardingCallbackUrl,
+  resolvePostOnboardingTargetUrl,
+} from '@/utils/onboardingRedirect';
 
 const COMMON_STEP_TRACKING = {
   1: { flow: 'common', step: 'telemetry', stepIndex: 1 },
   2: { flow: 'common', step: 'response_language', stepIndex: 2 },
 } as const;
 
-const OnboardingPage = memo(() => {
+type SetupStep = 1 | 2 | 3 | 4;
+
+const resolveStep = (
+  requested: string | null,
+  commonStepsCompleted: boolean,
+  hasName: boolean,
+): SetupStep => {
+  if (requested === '2') return 2;
+  if (!commonStepsCompleted || requested === '1') return 1;
+  return requested === '4' && hasName ? 4 : 3;
+};
+
+const OnboardingPage = () => {
   const isUserStateInit = useUserStore((s) => s.isUserStateInit);
   const commonStepsCompleted = useUserStore(onboardingSelectors.commonStepsCompleted);
+  const fullName = useUserStore(userProfileSelectors.fullName);
+  const finishOnboarding = useUserStore((s) => s.finishOnboarding);
+  const [modelDraft, setModelDraft] = useState<ServiceModelSelection>();
 
+  const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
-  const step: 1 | 2 = searchParams.get('step') === '2' ? 2 : 1;
-  const hasStepParam = searchParams.has('step');
+  const step = resolveStep(searchParams.get('step'), commonStepsCompleted, !!fullName?.trim());
   const viewedStepKeys = useSingleton(() => new Set<string>());
 
-  // This component only mounts on top-level entries to `/onboarding` (fresh
-  // signup landings and `?step` re-entries from the classic back button), so
-  // mount is the one safe point to drop a stale callback stashed by a
-  // previously abandoned attempt — later search changes are internal step
-  // navigations that must keep the stash.
+  const initialLocation = useSingleton(() => ({
+    pathname: location.pathname,
+    search: location.search,
+  }));
   useEffect(() => {
-    clearStaleOnboardingCallbackUrl(window.location.pathname, window.location.search);
-  }, []);
+    clearStaleOnboardingCallbackUrl(initialLocation.pathname, initialLocation.search);
+  }, [initialLocation]);
 
   useEffect(() => {
-    if (!isUserStateInit || (commonStepsCompleted && !hasStepParam)) return;
+    if (!isUserStateInit || (step !== 1 && step !== 2)) return;
 
     const payload = COMMON_STEP_TRACKING[step];
     if (viewedStepKeys.has(payload.step)) return;
 
     viewedStepKeys.add(payload.step);
     trackOnboardingStepViewed(payload);
-  }, [commonStepsCompleted, hasStepParam, isUserStateInit, step, viewedStepKeys]);
+  }, [isUserStateInit, step, viewedStepKeys]);
 
-  const goNextFromTelemetry = useCallback(() => {
-    trackOnboardingStepCompleted(COMMON_STEP_TRACKING[1]);
-    setSearchParams({ step: '2' }, { replace: true });
-  }, [setSearchParams]);
+  if (!isUserStateInit) return <Loading debugId="Onboarding/userState" />;
 
-  const goBackFromLanguage = useCallback(() => {
-    setSearchParams({ step: '1' }, { replace: true });
-  }, [setSearchParams]);
+  const goTo = (next: SetupStep) => setSearchParams({ step: String(next) }, { replace: true });
+  const complete = async () => {
+    await finishOnboarding();
+    navigate(resolvePostOnboardingTargetUrl());
+  };
 
-  const finishCommon = useCallback(() => {
-    trackOnboardingStepCompleted(COMMON_STEP_TRACKING[2]);
-    setSearchParams({}, { replace: true });
-  }, [setSearchParams]);
+  const steps = {
+    1: (
+      <TelemetryStep
+        onNext={() => {
+          trackOnboardingStepCompleted(COMMON_STEP_TRACKING[1]);
+          goTo(2);
+        }}
+      />
+    ),
+    2: (
+      <ResponseLanguageStep
+        onBack={() => goTo(1)}
+        onNext={() => {
+          trackOnboardingStepCompleted(COMMON_STEP_TRACKING[2]);
+          goTo(3);
+        }}
+      />
+    ),
+    3: <FullNameStep onBack={() => goTo(2)} onNext={() => goTo(4)} />,
+    4: (
+      <ServiceModelsStep
+        draft={modelDraft}
+        onComplete={complete}
+        onBack={(choices) => {
+          setModelDraft(choices);
+          goTo(3);
+        }}
+      />
+    ),
+  };
 
-  if (!isUserStateInit) {
-    return <Loading debugId="Onboarding/userState" />;
-  }
-
-  // With the shared prefix complete, `/onboarding` renders the classic branch
-  // inline — but an explicit `?step` (classic FullName back button) re-enters
-  // the prefix.
-  if (commonStepsCompleted && !hasStepParam) {
-    return <ClassicOnboardingPage />;
-  }
-
-  return (
-    <OnboardingContainer>
-      <Flexbox gap={24} style={{ maxWidth: 600, width: '100%' }}>
-        {step === 1 ? (
-          <TelemetryStep onNext={goNextFromTelemetry} />
-        ) : (
-          <ResponseLanguageStep onBack={goBackFromLanguage} onNext={finishCommon} />
-        )}
-      </Flexbox>
-    </OnboardingContainer>
-  );
-});
-
-OnboardingPage.displayName = 'OnboardingPage';
+  return <OnBoardingContainer step={step}>{steps[step]}</OnBoardingContainer>;
+};
 
 export { OnboardingPage };

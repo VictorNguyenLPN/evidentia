@@ -117,6 +117,50 @@ export const update = async (ctx: TopicModelContext, id: string, data: Partial<T
   return updated;
 };
 
+export const claimAutoTitle = async (
+  ctx: TopicModelContext,
+  id: string,
+  previous: string | null,
+) => {
+  const [claimed] = await ctx.db
+    .update(topics)
+    .set({
+      metadata: sql`jsonb_set(coalesce(${topics.metadata}, '{}'::jsonb), '{autoTitleAttempted}', 'true'::jsonb)`,
+    })
+    .where(
+      and(
+        eq(topics.id, id),
+        ctx.ownership(),
+        eq(topics.userId, ctx.userId),
+        sql`${topics.title} is not distinct from ${previous}`,
+        sql`not jsonb_exists(coalesce(${topics.metadata}, '{}'::jsonb), 'autoTitleAttempted')`,
+      ),
+    )
+    .returning({ id: topics.id });
+  return !!claimed;
+};
+
+export const updateAutoTitle = async (
+  ctx: TopicModelContext,
+  id: string,
+  previous: string | null,
+  title: string,
+) => {
+  const [saved] = await ctx.db
+    .update(topics)
+    .set({ title })
+    .where(
+      and(
+        eq(topics.id, id),
+        ctx.ownership(),
+        eq(topics.userId, ctx.userId),
+        sql`${topics.title} is not distinct from ${previous}`,
+      ),
+    )
+    .returning({ title: topics.title });
+  return saved?.title ?? null;
+};
+
 /**
  * Settle a topic out of `running` once its run has terminated server-side.
  *

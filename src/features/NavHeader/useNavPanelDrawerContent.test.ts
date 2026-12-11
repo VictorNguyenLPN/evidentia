@@ -70,4 +70,20 @@ describe('useNavPanelDrawerContent', () => {
 
     expect(renderHook(() => useNavPanelDrawerContent()).result.current).toBe('agent topics');
   });
+
+  it('uses home navigation on responsive Web until the route sidebar registers', () => {
+    const home = Symbol('home-sidebar');
+    const resource = Symbol('resource-sidebar');
+    mocks.pathname = '/resource/laws';
+    registerNavPanelContent('home', home, 'chat history');
+    const { result, rerender } = renderHook(() => useNavPanelDrawerContent(true));
+
+    expect(result.current).toBe('chat history');
+    act(() => registerNavPanelContent('resource', resource, 'document navigation'));
+    expect(result.current).toBe('document navigation');
+
+    mocks.pathname = '/';
+    rerender();
+    expect(result.current).toBe('chat history');
+  });
 });

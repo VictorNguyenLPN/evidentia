@@ -4,6 +4,7 @@ import { Flexbox } from '@lobehub/ui';
 import { type FC } from 'react';
 import { Outlet } from 'react-router';
 
+import { isDesktop } from '@/const/version';
 import { AGENT_PROFILE_TABS_CENTER_STYLE } from '@/features/AgentProfileTabs';
 import { AreaSwitch } from '@/features/LobeBench/AreaSwitch';
 import { Sidebar } from '@/features/LobeBench/Layout/Sidebar';
@@ -12,7 +13,7 @@ import { NavHeader } from '@/features/NavHeader';
 import { styles } from '@/routes/(main)/eval/_layout/style';
 
 const LobeBenchLayout: FC = () => {
-  useNarrowBenchNavigation();
+  useNarrowBenchNavigation(isDesktop);
   return (
     <>
       <Sidebar />

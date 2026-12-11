@@ -1,6 +1,7 @@
 import { stripAssistantReasoningForReplay } from '@lobechat/agent-runtime';
 import { getUnavailableBuiltinToolIds, getUserDisabledToolIds } from '@lobechat/builtin-tools';
 import {
+  INBOX_SESSION_ID,
   REQUEST_AGENT_ID_HEADER,
   REQUEST_OPERATION_ID_HEADER,
   REQUEST_TOPIC_ID_HEADER,
@@ -13,12 +14,14 @@ import type { ChatCompletionErrorPayload } from '@lobechat/model-runtime';
 import { isResponsesAPIModel } from '@lobechat/model-runtime/providers/openai/modelId';
 import { AgentRuntimeError } from '@lobechat/model-runtime/utils/createError';
 import {
+  CHAT_USAGE_MODE_EFFORT,
   ChatErrorType,
   type ChatMessageError,
   getAutoPluginIds,
   getBuiltinOverrides,
   getOptedInPluginIds,
   type RequestTrigger,
+  resolveChatUsageMode,
   type RuntimeAdditionalContextFragment,
   type RuntimeInitialContext,
   type RuntimeStepContext,
@@ -223,6 +226,12 @@ class ChatService {
     const modelParams = await resolveBrowserModelParams({
       agentId: targetAgentId,
       chatConfig,
+      chatReasoningEffort:
+        resolvedAgentConfig.slug === INBOX_SESSION_ID &&
+        !groupId &&
+        !resolvedAgentConfig.subAgentChatConfigOverride
+          ? CHAT_USAGE_MODE_EFFORT[resolveChatUsageMode(getUserStoreState().settings.general)]
+          : undefined,
       groupId,
       model: payload.model,
       provider: payload.provider!,

@@ -46,6 +46,32 @@ const chunkProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) =>
 });
 
 export const chunkRouter = router({
+  controlFileIndexing: chunkProcedure
+    .use(withScopedPermission('knowledge_base:update'))
+    .input(
+      z.object({
+        action: z.enum(['resume', 'restart', 'start', 'stop']),
+        embedAfterChunking: z.boolean().optional(),
+        expectedEmbeddingTaskId: z.string().uuid().nullable().optional(),
+        id: z.string(),
+        stage: z.enum(['chunk', 'embedding']),
+        taskId: z.string().uuid().nullable(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      await assertFileNotInRestrictedKnowledgeBase(ctx, input.id);
+      await ctx.chunkService.controlFileIndexing(
+        input.id,
+        input.stage,
+        input.action,
+        input.taskId,
+        {
+          embedAfterChunking: input.embedAfterChunking,
+          expectedEmbeddingTaskId: input.expectedEmbeddingTaskId,
+        },
+      );
+    }),
+
   createEmbeddingChunksTask: chunkProcedure
     .use(withScopedPermission('knowledge_base:update'))
     .input(
@@ -64,11 +90,15 @@ export const chunkRouter = router({
     .input(
       z.object({
         id: z.string(),
+        skipEmbedding: z.boolean().optional(),
         skipExist: z.boolean().optional(),
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      const asyncTaskId = await ctx.chunkService.asyncParseFileToChunks(input.id, input.skipExist);
+      const asyncTaskId = await ctx.chunkService.asyncParseFileToChunks(input.id, {
+        skipEmbedding: input.skipEmbedding,
+        skipExist: input.skipExist,
+      });
 
       return { id: asyncTaskId, success: true };
     }),
@@ -106,6 +136,7 @@ export const chunkRouter = router({
     .input(
       z.object({
         id: z.string(),
+        skipEmbedding: z.boolean().optional(),
       }),
     )
     .mutation(async ({ ctx, input }) => {
@@ -119,7 +150,9 @@ export const chunkRouter = router({
       }
 
       // 2. create a new asyncTask for chunking
-      const asyncTaskId = await ctx.chunkService.asyncParseFileToChunks(input.id);
+      const asyncTaskId = await ctx.chunkService.asyncParseFileToChunks(input.id, {
+        skipEmbedding: input.skipEmbedding,
+      });
 
       return { id: asyncTaskId, success: true };
     }),
@@ -133,7 +166,7 @@ export const chunkRouter = router({
     )
     .mutation(async ({ ctx, input }) => {
       const workspaceId = ctx.workspaceId ?? undefined;
-      const { model, provider } = await resolveFileEmbeddingModel(
+      const { key, legacy, model, provider } = await resolveFileEmbeddingModel(
         ctx.serverDB,
         ctx.userId,
         workspaceId,
@@ -157,6 +190,7 @@ export const chunkRouter = router({
 
       return ctx.chunkModel.semanticSearch({
         embedding: embeddings![0],
+        models: legacy ? [key, model] : [key],
         fileIds: input.fileIds,
         query: input.query,
       });

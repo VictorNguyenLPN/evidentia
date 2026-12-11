@@ -24,7 +24,7 @@ import { TopicStartReservationError } from '@/server/services/aiAgent/topicStart
 import { readDeviceDispatchRoute } from '@/server/services/aiAgent/utils/heteroErrors';
 import { deviceGateway } from '@/server/services/deviceGateway';
 
-import { goalModelOverride } from '../modelConfig';
+import { resolveGoalModelConfig } from '../modelConfig';
 import { countUnchargedRuns, DEFAULT_MANAGER_MAX_TURNS } from '../recoveryPolicy';
 import { goalPollDelay, scheduleGoalAdvance } from '../scheduler';
 import { recoveryEligibility } from '../supervisor/policy';
@@ -661,7 +661,12 @@ export class GoalManagerService {
       return {
         ...next,
         // Read under the lock, so a model picked just before this turn applies to it.
-        modelOverride: goalModelOverride(fresh.config),
+        modelOverride: await resolveGoalModelConfig(
+          this.db,
+          this.userId,
+          fresh.config,
+          this.workspaceId,
+        ),
         earlierFeedback: listed.filter((n) => !isNew(n)).map(note),
         newFeedback: listed.filter(isNew).map(note),
         verifiedTasks: verified,

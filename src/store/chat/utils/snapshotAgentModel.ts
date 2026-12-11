@@ -5,11 +5,13 @@ import {
 } from '@lobechat/types';
 
 import { getAgentStoreState } from '@/store/agent';
-import { agentByIdSelectors } from '@/store/agent/selectors';
+import { agentByIdSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { getAiInfraStoreState } from '@/store/aiInfra';
 import { aiModelSelectors } from '@/store/aiInfra/slices/aiModel/selectors';
 import { pendingHeteroPermissionModeMetadata } from '@/store/chat/heteroPermissionMode';
 import { pendingHeteroPlanModeMetadata } from '@/store/chat/heteroPlanMode';
+import { useUserStore } from '@/store/user';
+import { getConfiguredChatLlm } from '@/store/user/slices/settings/selectors/systemAgent';
 
 /**
  * Snapshot the given agent's current model/provider so a newly created topic
@@ -25,6 +27,10 @@ export const snapshotAgentModel = (
   if (!agentId) return {};
 
   const agentState = getAgentStoreState();
+  if (agentId === builtinAgentSelectors.inboxAgentId(agentState)) {
+    const llm = getConfiguredChatLlm(useUserStore.getState());
+    if (llm) return llm;
+  }
 
   // Heterogeneous topics snapshot the selector value that will be passed to the
   // CLI (including `default`) or the bound API model. This keeps a topic stable

@@ -14,6 +14,7 @@ import { ChatInputNotice } from '@/features/ChatInput/ChatInputNotice';
 import { ComposerExpandButton } from '@/features/ChatInput/components/ComposerExpandButton';
 import { useChatInputStore } from '@/features/ChatInput/store';
 import { LayoutContainerContext } from '@/features/DesktopLayoutContainer/LayoutContainerContext';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useChatStore } from '@/store/chat';
 import { chatSelectors } from '@/store/chat/selectors';
 import { useGlobalStore } from '@/store/global';
@@ -119,6 +120,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
     sendAreaPrefix,
   }) => {
     const { t } = useTranslation('chat');
+    const mobile = useIsMobileWeb();
 
     const layoutContainerRef = use(LayoutContainerContext);
     const [chatInputHeight, updateSystemStatus] = useGlobalStore((s) => [
@@ -160,9 +162,9 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
     };
 
     useEffect(() => {
-      if (editor) editor.focus();
+      if (editor && !mobile) editor.focus();
       setExpand(false);
-    }, [chatKey, editor, setExpand]);
+    }, [chatKey, editor, mobile, setExpand]);
 
     // Always mounted, at zero height while empty: mounting it with the first attachment
     // would skip its height transition (its first measurement never animates), and
@@ -234,7 +236,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
           fullscreen={expand}
           maxHeight={320}
           minHeight={36}
-          resize={true}
+          resize={!mobile}
           slashMenuRef={slashMenuRef}
           footer={
             compact ? undefined : (

@@ -43,6 +43,7 @@ interface UploadWithProgressParams {
    */
   fileMetadata?: Record<string, unknown>;
   knowledgeBaseId?: string;
+  libraryUploadId?: string;
   onStatusUpdate?: OnStatusUpdate;
   parentId?: string;
   /**
@@ -157,6 +158,7 @@ export class FileUploadActionImpl {
     file,
     onStatusUpdate,
     knowledgeBaseId,
+    libraryUploadId,
     skipCheckFileType,
     parentId,
     source,
@@ -165,8 +167,9 @@ export class FileUploadActionImpl {
     visibility,
     fileMetadata,
     conversationAgentId,
-    workspaceId,
+    workspaceId: requestedWorkspaceId,
   }: UploadWithProgressParams): Promise<UploadWithProgressResult | undefined> => {
+    const workspaceId = libraryUploadId ? null : requestedWorkspaceId;
     const statusId = uploadId ?? file.name;
     let uploadedPathname: string | undefined;
     /** Signed ahead and not yet handed to the upload, which then owns its cleanup. */
@@ -272,6 +275,7 @@ export class FileUploadActionImpl {
           conversationAgentId,
           fileType,
           hash,
+          ...(libraryUploadId && { libraryUploadId }),
           metadata: {
             ...fileMetadata,
             ...metadata,
@@ -304,7 +308,7 @@ export class FileUploadActionImpl {
         },
       });
 
-      return { ...data, dimensions, filename: normalizedFile.name };
+      return { ...data, dimensions, filename: data.name ?? normalizedFile.name };
     } catch (error) {
       if (signed) void uploadService.releaseSignedUpload(signed);
       if (uploadedPathname) await uploadService.releaseUpload(uploadedPathname, workspaceId);

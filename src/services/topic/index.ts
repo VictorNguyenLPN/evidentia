@@ -51,6 +51,8 @@ export interface TopicListItem extends ChatTopic {
 export type TopicBatchDeleteScope = 'own' | 'workspace';
 
 export class TopicService {
+  generateAutoTitle = (id: string) => lambdaClient.topic.generateAutoTitle.mutate({ id });
+
   cancelRateLimitContinuation = (id: string) =>
     lambdaClient.topic.cancelRateLimitContinuation.mutate({ id });
 

@@ -3,12 +3,11 @@ import { FilesTabs } from '@/types/files';
 import { getIdFromIdentifier, standardizeIdentifier } from '@/utils/identifier';
 
 /**
- * Docs (`/resource`) has five sections: the home dashboard, the drive (every
- * uploaded file by type), the cloud sandbox's storage, the library gallery and
- * the Works gallery. Paths are written without the workspace prefix;
- * navigation adds it.
+ * Paths for the library overview and the previous Docs views. Workspace
+ * navigation adds the prefix where needed.
  */
 export const RESOURCE_HOME_PATH = '/resource';
+export const PRIVATE_RESOURCE_PATH = '/resource/private';
 export const DRIVE_PATH = '/resource/drive';
 /** The cloud sandbox's drives (public / personal) and their usage. */
 export const SANDBOX_STORAGE_PATH = '/resource/sandbox-storage';
@@ -18,7 +17,7 @@ export const SANDBOX_STORAGE_PATH = '/resource/sandbox-storage';
  */
 export const SANDBOX_STORAGE_CLEANUP_PATH = `${SANDBOX_STORAGE_PATH}?view=cleanup`;
 export const LIBRARY_INDEX_PATH = '/resource/library';
-export const SHARED_LEGAL_PATH = '/resource/laws';
+export const SHARED_LEGAL_PATH = '/resource/public';
 export const WORKS_PATH = '/resource/works';
 
 /** Path segment → drive category: /resource/drive/documents, /resource/drive/images, … */
@@ -53,9 +52,10 @@ export const docsFilePath = (fileId: string): string =>
   `${RESOURCE_HOME_PATH}/file/${encodeURIComponent(fileId)}`;
 
 export type ResourceRouteView =
-  | { kind: 'home' }
   | { category: FilesTabs; kind: 'drive' }
+  | { kind: 'home' }
   | { galleryKey: WorkGalleryKey; kind: 'works' }
+  | { kind: 'overview' }
   /** A page or file opened over the Docs home; `id` is the full row id. */
   | { id: string; kind: 'file' | 'page' }
   | { kind: 'redirect'; to: string };
@@ -86,8 +86,6 @@ const legacyRedirect = (segments: string[], searchParams: URLSearchParams): stri
   if (segments.length !== 1) return null;
   const [segment] = segments;
   if (segment === 'all') return DRIVE_PATH;
-  // Pages left the drive: they live in the sidebar's My docs / Shared sections.
-  if (segment === 'page') return RESOURCE_HOME_PATH;
   if (DRIVE_CATEGORY_BY_SEGMENT[segment]) return `${DRIVE_PATH}/${segment}`;
 
   return null;
@@ -103,9 +101,11 @@ export const resolveResourceRoute = (
   const redirect = legacyRedirect(segments, searchParams);
   if (redirect) return { kind: 'redirect', to: redirect };
 
-  if (segments.length === 0) return { kind: 'home' };
+  if (segments.length === 0) return { kind: 'overview' };
 
   const [section, sub, ...rest] = segments;
+
+  if (section === 'page' && !sub) return { kind: 'home' };
 
   if (section === 'works' && !sub) {
     return { galleryKey: parseWorkGalleryKey(searchParams.get('works')) ?? 'all', kind: 'works' };
@@ -125,7 +125,8 @@ export const resolveResourceRoute = (
   return { kind: 'redirect', to: RESOURCE_HOME_PATH };
 };
 
-export type DocsSection = 'drive' | 'home' | 'library' | 'laws' | 'sandboxStorage' | 'works';
+export type DocsSection =
+  'drive' | 'laws' | 'library' | 'overview' | 'private' | 'sandboxStorage' | 'works';
 
 /**
  * Which top-level Docs section a pathname belongs to. Business routes under
@@ -138,11 +139,12 @@ export const resolveDocsSection = (
   const segments = resourceSegments(pathname);
   if (!segments) return null;
   const [section] = segments;
-  if (!section) return 'home';
+  if (!section || section === 'overview') return 'overview';
+  if (section === 'public' || section === 'laws') return 'laws';
+  if (section === 'private') return 'private';
   if (section === 'drive') return 'drive';
   if (section === 'sandbox-storage') return 'sandboxStorage';
   if (section === 'library') return 'library';
-  if (section === 'laws') return 'laws';
   if (section === 'works') return 'works';
   if (worksPaths.includes(`${RESOURCE_HOME_PATH}/${section}`)) return 'works';
   return null;

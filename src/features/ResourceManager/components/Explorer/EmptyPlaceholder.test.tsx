@@ -10,6 +10,7 @@ const mockOpen = vi.fn();
 const mockPushDockFileList = vi.fn();
 const mockSetSourceFilter = vi.fn();
 let canCreate = true;
+let mobile = false;
 let category: FilesTabs = FilesTabs.All;
 let libraryId: string | undefined;
 let sourceFilter: ResourceSourceFilter | undefined;
@@ -21,6 +22,8 @@ vi.mock('@/features/LibraryModal', () => ({
 vi.mock('@/hooks/usePermission', () => ({
   usePermission: () => ({ allowed: canCreate, reason: '' }),
 }));
+
+vi.mock('@/hooks/useIsMobileWeb', () => ({ useIsMobileWeb: () => mobile }));
 
 vi.mock('@/features/ResourceManager/hooks/useCurrentFolderId', () => ({
   useCurrentFolderId: () => undefined,
@@ -39,6 +42,7 @@ vi.mock('@/store/file', () => ({
 describe('EmptyPlaceholder', () => {
   beforeEach(() => {
     canCreate = true;
+    mobile = false;
     category = FilesTabs.All;
     libraryId = undefined;
     sourceFilter = undefined;
@@ -67,6 +71,16 @@ describe('EmptyPlaceholder', () => {
     expect(screen.getByText('FileManager.emptyStatus.actions.knowledgeBase')).toBeInTheDocument();
     expect(screen.getByText('FileManager.emptyStatus.actions.file')).toBeInTheDocument();
     expect(screen.getByText('FileManager.emptyStatus.actions.folder')).toBeInTheDocument();
+  });
+
+  it('keeps file upload as the only action in the empty mobile drive', () => {
+    mobile = true;
+    render(<EmptyPlaceholder />);
+
+    expect(
+      screen.getByRole('button', { name: 'FileManager.emptyStatus.actions.file' }),
+    ).toBeVisible();
+    expect(screen.getAllByRole('button')).toHaveLength(1);
   });
 
   it('should hide create actions when the user cannot create resources', () => {

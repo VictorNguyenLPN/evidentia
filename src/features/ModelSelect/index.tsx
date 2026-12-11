@@ -11,6 +11,7 @@ import {
   Tooltip,
   TooltipGroup,
 } from '@lobehub/ui';
+import { isEvidentiaModelProvider } from 'model-bank/modelProvider';
 import { type ReactNode } from 'react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -158,10 +159,10 @@ const ModelSelect = memo<ModelSelectProps>(
     // admin allows this member) are not offered; a saved selection of one shows
     // as `restricted` instead of its raw id or a "removed" warning.
     const { isModelHidden } = useBusinessModelListGuard();
-    const selectableList = useMemo(
-      () => (modelType === 'chat' ? filterHiddenModels(enabledList, isModelHidden) : enabledList),
-      [enabledList, isModelHidden, modelType],
-    );
+    const selectableList = useMemo(() => {
+      const providers = enabledList.filter(isEvidentiaModelProvider);
+      return modelType === 'chat' ? filterHiddenModels(providers, isModelHidden) : providers;
+    }, [enabledList, isModelHidden, modelType]);
     const builtinAiModelList = useAiInfraStore((s) => s.builtinAiModelList);
     const modelRedirects = useAiInfraStore((s) => s.modelRedirects);
     const enabledAiProviders = useAiInfraStore((s) => s.enabledAiProviders);
@@ -243,16 +244,18 @@ const ModelSelect = memo<ModelSelectProps>(
       value,
     ]);
 
+    const providerId = resolveEnableTargetProviderId(value, {
+      enabledAiProviders,
+      enabledList,
+      metaProviderId: staleState?.meta?.providerId,
+    });
+    const enableTarget =
+      enabledAiProviders?.find(({ id }) => id === providerId) ??
+      enabledList.find(({ id }) => id === providerId);
+    const canEnable = !!providerId && isEvidentiaModelProvider(enableTarget ?? { id: providerId });
+
     const handleEnable = useCallback(async () => {
-      // Prefer the provider the selection is persisted under so every surface
-      // referencing `${provider}/${model}` recovers at once; the builtin-bank
-      // provider is only a fallback for a persisted provider that no longer exists.
-      const providerId = resolveEnableTargetProviderId(value, {
-        enabledAiProviders,
-        enabledList,
-        metaProviderId: staleState?.meta?.providerId,
-      });
-      if (!providerId || !value) return;
+      if (!providerId || !canEnable || !value) return;
 
       setEnabling(true);
       try {
@@ -278,11 +281,11 @@ const ModelSelect = memo<ModelSelectProps>(
         setEnabling(false);
       }
     }, [
-      enabledAiProviders,
+      canEnable,
       enabledList,
       modelType,
       onChange,
-      staleState,
+      providerId,
       t,
       toggleProviderEnabled,
       toggleProviderModelEnabled,
@@ -315,7 +318,7 @@ const ModelSelect = memo<ModelSelectProps>(
                 {t(`ModelSelect.staleModel.${status}.tag`)}
               </Tag>
             </Tooltip>
-            {withPopupExtras && status === 'notEnabled' && (
+            {withPopupExtras && status === 'notEnabled' && canEnable && (
               <>
                 <span style={{ flex: 1 }} />
                 {/* The wrapper re-enables pointer events (the disabled option row
@@ -345,7 +348,7 @@ const ModelSelect = memo<ModelSelectProps>(
               </>
             )}
           </Flexbox>
-          {withPopupExtras && (
+          {withPopupExtras && (status !== 'notEnabled' || canEnable) && (
             <span className={styles.staleHint}>
               {t(`ModelSelect.staleModel.${status}.hint`, { successorName })}
             </span>
@@ -392,7 +395,7 @@ const ModelSelect = memo<ModelSelectProps>(
         },
         ...(options ?? []),
       ] as SelectProps['options'];
-    }, [enabling, handleEnable, options, staleState, t, value]);
+    }, [canEnable, enabling, handleEnable, options, staleState, t, value]);
 
     return (
       <TooltipGroup>

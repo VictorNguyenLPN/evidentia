@@ -1,5 +1,6 @@
 import type { LegalDocumentBody } from '@lobechat/types';
-import { index, integer, jsonb, pgTable, text } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+import { customType, index, integer, jsonb, pgTable, primaryKey, text } from 'drizzle-orm/pg-core';
 
 import { timestamps } from './_helpers';
 
@@ -32,4 +33,28 @@ export const legalDocumentChunks = pgTable(
     metadata: jsonb('metadata').$type<Record<string, unknown>>().notNull(),
   },
   (table) => [index('legal_document_chunks_document_id_idx').on(table.documentId)],
+);
+
+const denseVector = customType<{ data: number[]; driverData: string }>({
+  dataType: () => 'vector',
+  fromDriver: (value) => value.slice(1, -1).split(',').map(Number),
+  toDriver: (value) => JSON.stringify(value),
+});
+
+export const legalDocumentEmbeddings = pgTable(
+  'legal_document_embeddings',
+  {
+    chunkId: text('chunk_id')
+      .references(() => legalDocumentChunks.id, { onDelete: 'cascade' })
+      .notNull(),
+    provider: text('provider').notNull(),
+    model: text('model').notNull(),
+    embedding: denseVector('embedding').notNull(),
+    dimensions: integer('dimensions')
+      .generatedAlwaysAs(sql`vector_dims(embedding)`)
+      .notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.chunkId, table.provider, table.model, table.dimensions] }),
+  ],
 );

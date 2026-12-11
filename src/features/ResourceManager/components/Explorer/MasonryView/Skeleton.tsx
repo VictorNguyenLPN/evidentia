@@ -1,6 +1,7 @@
-import { createStaticStyles, keyframes } from '@lobehub/ui';
+import { createStaticStyles, Flexbox, keyframes } from '@lobehub/ui';
 import { memo } from 'react';
 
+import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { densityVars } from '@/styles/densityVars';
 
 const pulse = keyframes`
@@ -22,9 +23,7 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
   `,
   grid: css`
     display: grid;
-    gap: ${densityVars.sectionGap};
-    padding-block: ${densityVars.contentGap};
-    padding-inline: 24px;
+    gap: 16px;
   `,
 }));
 
@@ -43,22 +42,28 @@ const MasonryViewSkeleton = memo<MasonrySkeletonProps>(({ columnCount }) => {
   const getOpacity = (index: number) => 1 - (index / (itemCount - 1)) * 0.8;
 
   return (
-    <div
-      className={styles.grid}
-      style={{
-        gridTemplateColumns: `repeat(${columnCount}, 1fr)`,
-      }}
-    >
-      {Array.from({ length: itemCount }).map((_, index) => (
-        <div
-          className={styles.card}
-          key={index}
-          style={{
-            height: heights[index % heights.length],
-            opacity: getOpacity(index),
-          }}
-        />
-      ))}
+    <div aria-busy style={{ paddingInline: 8 }}>
+      <Flexbox horizontal align={'center'} gap={8} style={{ minHeight: densityVars.toolbarHeight }}>
+        <SkeletonBar height={16} width={16} />
+        <SkeletonBar height={14} width={92} />
+      </Flexbox>
+      <div
+        className={styles.grid}
+        style={{
+          gridTemplateColumns: `repeat(${columnCount}, 1fr)`,
+        }}
+      >
+        {Array.from({ length: itemCount }).map((_, index) => (
+          <div
+            className={styles.card}
+            key={index}
+            style={{
+              height: heights[index % heights.length],
+              opacity: getOpacity(index),
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 });

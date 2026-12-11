@@ -1,17 +1,32 @@
 'use client';
 
-import { ActionIcon, cssVar, Drawer } from '@lobehub/ui';
+import { ActionIcon, Drawer, DrawerTitle, Flexbox } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import * as stylex from '@stylexjs/stylex';
 import { MenuIcon } from 'lucide-react';
-import { memo, useCallback, useEffect, useState } from 'react';
+import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
 import { MOBILE_HEADER_ICON_SIZE } from '@/const/layoutTokens';
+import { Footer } from '@/features/HomeSidebar/Footer';
+import { NavPanelDensityContext } from '@/features/NavPanel/density';
 import { MobileNavDrawerContext } from '@/features/NavPanel/MobileDrawerContext';
+import { isMobileSurface } from '@/utils/mobileSurface';
 
 import { useNavPanelDrawerContent } from './useNavPanelDrawerContent';
 
-const DRAWER_WIDTH = 300;
+const styles = stylex.create({
+  body: { flex: '1', minHeight: 0 },
+  title: {
+    clipPath: 'inset(50%)',
+    height: 1,
+    overflow: 'hidden',
+    position: 'absolute',
+    whiteSpace: 'nowrap',
+    width: 1,
+  },
+});
 
 /**
  * Desktop pages publish their sidebar (section nav, lists, pickers) through
@@ -21,27 +36,29 @@ const DRAWER_WIDTH = 300;
  */
 const MobileNavPanelButton = memo(() => {
   const { t } = useTranslation('common');
-  const { pathname, search } = useLocation();
-  const [open, setOpen] = useState(false);
-  const close = useCallback(() => setOpen(false), []);
+  const { key } = useLocation();
+  const [openedAt, setOpenedAt] = useState<string | null>(null);
+  const open = openedAt === key;
+  const close = useCallback(() => setOpenedAt(null), []);
+  const includeHome = !isMobileSurface();
 
-  const content = useNavPanelDrawerContent();
+  const content = useNavPanelDrawerContent(includeHome);
 
   // Sidebar items navigate; picking one should reveal the page it opened.
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname, search]);
+  if (openedAt !== null && openedAt !== key) setOpenedAt(null);
 
   if (!content) return null;
 
   return (
     <>
       <ActionIcon
+        aria-expanded={open}
+        aria-haspopup="dialog"
         aria-label={t('navPanel.openMenu')}
         icon={MenuIcon}
-        size={MOBILE_HEADER_ICON_SIZE}
+        size={includeHome ? { blockSize: 44, size: 22 } : MOBILE_HEADER_ICON_SIZE}
         title={t('navPanel.openMenu')}
-        onClick={() => setOpen(true)}
+        onClick={() => setOpenedAt(key)}
       />
       <Drawer
         noHeader
@@ -49,14 +66,25 @@ const MobileNavPanelButton = memo(() => {
         open={open}
         placement={'left'}
         styles={{ bodyContent: { padding: 0 } }}
-        width={DRAWER_WIDTH}
+        width={'100%'}
         style={{
-          background: cssVar.colorBgLayout,
-          borderRight: `1px solid ${cssVar.colorSplit}`,
+          background: cssVar.colorBgContainer,
+          padding:
+            'env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)',
         }}
         onClose={close}
       >
-        <MobileNavDrawerContext value={close}>{content}</MobileNavDrawerContext>
+        <MobileNavDrawerContext value={close}>
+          <NavPanelDensityContext value="loose">
+            <DrawerTitle className={stylex.props(styles.title).className}>
+              {t('navPanel.title')}
+            </DrawerTitle>
+            <Flexbox height={'100%'}>
+              <div {...stylex.props(styles.body)}>{content}</div>
+              {includeHome && <Footer />}
+            </Flexbox>
+          </NavPanelDensityContext>
+        </MobileNavDrawerContext>
       </Drawer>
     </>
   );

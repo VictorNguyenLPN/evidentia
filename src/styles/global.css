@@ -154,6 +154,26 @@ html.desktop[data-window-fullscreen] body {
 
 @layer lobe-base, lobe-popup, lobe-ui, lobe-density;
 
+@media (width < 768px) {
+  :is(.lobe-form__group-header, .lobe-form-form__group-header) {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  :is(.lobe-form__group-title, .lobe-form-form__group-title) {
+    min-width: 0;
+    max-width: 100%;
+    color: var(--lobe-color-text);
+    opacity: 1;
+  }
+
+  :is(.lobe-form__group-desc, .lobe-form-form__group-desc) {
+    color: var(--lobe-color-text-secondary);
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
 /* lobe-ui ships its rules inside @layer lobe-ui; placing density overrides in @layer lobe-density
    beats @layer lobe-ui defaults without !important while letting unlayered app StyleX / static styles win. */
 @layer lobe-density {

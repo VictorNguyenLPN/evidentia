@@ -33,6 +33,18 @@ afterEach(() => {
 });
 
 describe('SystemAgentService.generateTopicTitle', () => {
+  it('can generate a title before the first assistant reply', async () => {
+    const generateObject = vi.fn().mockResolvedValue({ title: 'First question' });
+    vi.spyOn(ModelRuntimeModule, 'initModelRuntimeFromDB').mockResolvedValue({
+      generateObject,
+    } as unknown as ModelRuntime);
+    const service = new SystemAgentService({} as LobeChatDatabase, 'user-1');
+
+    expect(
+      await service.generateTopicTitle({ topicId: 'topic', userPrompt: 'First question text' }),
+    ).toBe('First question');
+    expect(generateObject).toHaveBeenCalledTimes(1);
+  });
   it('retains the requested topic identity across calls on a shared runtime', async () => {
     const generateObject = vi.fn().mockResolvedValue({ title: ' Generated title ' });
     vi.spyOn(ModelRuntimeModule, 'initModelRuntimeFromDB').mockResolvedValue({

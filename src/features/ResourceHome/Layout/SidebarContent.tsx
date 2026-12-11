@@ -7,8 +7,10 @@ import { useTranslation } from 'react-i18next';
 import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
+import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { pageActions, usePageStore } from '@/store/page';
 
+import { resolveDocsSection } from '../paths';
 import { SidebarBody } from './Body';
 import { PageSection } from './Body/PageSection';
 import { FullListDrawer } from './Body/PageSection/FullListDrawer';
@@ -44,18 +46,20 @@ export enum GroupKey {
 
 const DEFAULT_OPEN = [GroupKey.Library, GroupKey.MyDocs, GroupKey.Shared];
 
-/**
- * Docs sidebar: the four sections in the header, then shortcuts — recent
- * libraries, the caller's own pages and (in a workspace) pages teammates shared.
- */
+/** The previous explorer still uses its folder and page shortcuts on legacy URLs. */
 const ResourceSidebarContent = memo(() => {
   const workspaceId = useActiveWorkspaceId();
   const { panelPaddingInline } = useNavItemMetrics();
+  const section = resolveDocsSection(useActiveLocation().pathname);
+
+  if (section === 'overview' || section === 'laws' || section === 'private') {
+    return <SideBarLayout header={<Header />} />;
+  }
 
   return (
     <SideBarLayout
       contentStyle={{ height: 'auto' }}
-      header={<Header />}
+      header={<Header legacy />}
       body={
         <>
           <Flexbox paddingInline={panelPaddingInline}>

@@ -140,6 +140,7 @@ export const configRouter = router({
       }),
     )
     .query(async ({ input, ctx }) => {
+      if (input.slug !== INBOX_SESSION_ID) return null;
       const config = await ctx.agentService.getBuiltinAgent(input.slug);
       return config?.id ? protectAgentConfig(ctx, config.id, config) : config;
     }),

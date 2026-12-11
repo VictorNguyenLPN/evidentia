@@ -303,7 +303,11 @@ export class ChannelRoutingService {
           pool.some((judgement) => judgement.memberId === memberId),
         );
 
-        const config = await resolveChannelRoutingConfig(this.db, input.userId);
+        const config = await resolveChannelRoutingConfig(
+          this.db,
+          input.userId,
+          input.workspaceId ?? undefined,
+        );
         if (!config) {
           return claimed.length
             ? assignWithPrimary(
@@ -311,7 +315,7 @@ export class ChannelRoutingService {
                 ids(byOwnRules(claimed)),
                 wakes(claimed),
               )
-            : { reason: 'Channel decision model is disabled', status: 'unassigned' as const };
+            : { reason: 'Channel routing is disabled', status: 'unassigned' as const };
         }
         // A background worker has no initiating device tab. Never bypass the relay policy.
         if (

@@ -185,6 +185,10 @@ export class TopicModel {
   // **************** Update *************** //
 
   update = this.withContext(update.update);
+
+  claimAutoTitle = this.withContext(update.claimAutoTitle);
+
+  updateAutoTitle = this.withContext(update.updateAutoTitle);
   settleRunningStatus = this.withContext(update.settleRunningStatus);
   markRead = this.withContext(update.markRead);
   recomputeUsage = this.withContext(update.recomputeUsage);

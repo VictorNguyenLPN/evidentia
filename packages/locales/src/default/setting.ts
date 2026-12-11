@@ -1,4 +1,6 @@
 export default {
+  'serviceModel.chooseModelToSave': 'Choose a model to save this provider.',
+  'serviceModel.noProviderModels': 'This provider has no available models for this role.',
   'connectorMarket.action.connect': 'Connect',
   'connectorMarket.action.details': 'View details',
   'connectorMarket.action.install': 'Install',
@@ -18,6 +20,15 @@ export default {
   'connectorMarket.section.showAll': 'Show all',
   'connectorMarket.section.showLess': 'Show less',
   'connectorMarket.source': 'Source',
+  'chatUsageMode.balanced.desc': 'Medium reasoning effort. AI can generate a chat title.',
+  'chatUsageMode.balanced.label': 'Balanced',
+  'chatUsageMode.desc': 'Controls reasoning effort and automatic chat titles.',
+  'chatUsageMode.economy.desc':
+    'Low reasoning effort. Keeps the initial title from your first message.',
+  'chatUsageMode.economy.label': 'Economy',
+  'chatUsageMode.high.desc': 'High reasoning effort. AI can generate a chat title.',
+  'chatUsageMode.high.label': 'High',
+  'chatUsageMode.title': 'AI usage mode',
   'systemAgent.channelRouting.title': 'Channel decision model',
   'systemAgent.channelRouting.modelDesc':
     'Choose which Agents reply to messages without @mentions. When off, all eligible Agents reply.',
@@ -1922,7 +1933,7 @@ export default {
   'settingsSearch.tabKeywords.proxy': 'proxy, network, connection, proxy settings',
   'settingsSearch.tabKeywords.referral': 'referral, invite, rewards, bonus',
   'settingsSearch.tabKeywords.serviceModel':
-    'service model, model assignment, topic naming, translation, image, image generation, embedding, prompt rewrite, suggestion, search, search model',
+    'service model, model assignment, provider, LLM, flash, embedding, decision',
   'settingsSearch.tabKeywords.skill': 'skills, plugins, tools',
   'settingsSearch.tabKeywords.stats': 'analytics, statistics, stats',
   'settingsSearch.tabKeywords.storage':
@@ -1940,6 +1951,28 @@ export default {
   'settingSystem.oauth.signout.confirm': 'Confirm sign out?',
   'settingSystem.oauth.signout.success': 'Sign out successful',
   'settingSystem.title': 'System Settings',
+  'serviceModel.executorManaged': 'The default chat model is set in Service Models.',
+  'serviceModel.onboarding.error': 'Could not save your model choices. Try again.',
+  'serviceModel.onboarding.title': 'Set up your models',
+  'serviceModel.orchestratorManaged': 'The Orchestrator model is set in Service Model settings.',
+  'serviceModel.provider': 'Provider',
+  'serviceModel.role.auditor.desc':
+    'Reviews results and evaluates acceptance evidence, including screenshots.',
+  'serviceModel.role.auditor.title': 'Auditor',
+  'serviceModel.role.decision.desc':
+    'Optional model for classifying requests and choosing a processing step.',
+  'serviceModel.role.decision.title': 'Decision Model',
+  'serviceModel.role.embedding.desc':
+    'Indexes files and knowledge bases for semantic search. Reindex existing content after changing the model.',
+  'serviceModel.role.embedding.title': 'Embedding',
+  'serviceModel.role.executor.desc': 'Runs conversations, tasks, and sub-agents.',
+  'serviceModel.role.executor.title': 'Executor',
+  'serviceModel.role.flash.desc': 'Names chats and summarizes long conversations.',
+  'serviceModel.role.flash.title': 'Flash',
+  'serviceModel.role.llm.desc': 'Default model for Evid AI conversations.',
+  'serviceModel.role.llm.title': 'Chat LLM',
+  'serviceModel.role.orchestrator.desc': 'Plans goals and coordinates work.',
+  'serviceModel.role.orchestrator.title': 'Orchestrator',
   'serviceModel.advanced.collapse': 'Collapse',
   'serviceModel.advanced.expand': 'Expand',
   'serviceModel.advanced.restoreAll': 'Restore all',
@@ -2271,7 +2304,7 @@ When I am ___, I need ___
   'systemAgent.customPrompt.title': 'Custom Prompt',
   'systemAgent.followUpAction.label': 'Follow-up Suggestions Model',
   'systemAgent.followUpAction.modelDesc':
-    'Model used to suggest one-click follow-up replies under each assistant message',
+    'Shows follow-up suggestions from Flash below assistant replies.',
   'systemAgent.followUpAction.title': 'Follow-up Suggestions',
   'systemAgent.generationTopic.label': 'Model',
   'systemAgent.generationTopic.modelDesc': 'Model used to name AI image topics',
@@ -2279,8 +2312,7 @@ When I am ___, I need ___
   'systemAgent.helpInfo':
     'When creating a new agent, the default agent settings will be used as preset values.',
   'systemAgent.inputCompletion.label': 'Model',
-  'systemAgent.inputCompletion.modelDesc':
-    'Suggests text while you type. When enabled, this model generates the suggestions.',
+  'systemAgent.inputCompletion.modelDesc': 'Shows text suggestions from Flash as you type.',
   'systemAgent.inputCompletion.title': 'Input Suggestions',
   'systemAgent.userMemoryEmbedding.label': 'Model',
   'systemAgent.userMemoryEmbedding.modelDesc':
@@ -2389,6 +2421,7 @@ When I am ___, I need ___
   'trash.actions.loadMore': 'Load more',
   'trash.actions.purge': 'Delete forever',
   'trash.actions.restore': 'Restore',
+  'trash.columns.actions': 'Actions',
   'trash.columns.deletedAt': 'Deleted',
   'trash.columns.deletedBy': 'Deleted by',
   'trash.columns.expiresIn': 'Auto-deletes',
@@ -2446,6 +2479,10 @@ When I am ___, I need ___
   'trash.type.task': 'Task',
   'trash.type.topic': 'Topic',
   'trash.type.widget': 'Widget',
+  'trash.type.document': 'Document',
+  'trash.type.file': 'File',
+  'trash.type.knowledgeBase': 'Knowledge base',
+  'trash.type.project': 'Project',
   'trash.untitled': 'Untitled',
   'trash.workspaceDesc':
     'Public shows the shared content members deleted. Private shows only the private content you deleted, and no one else can see it. Deleted items stay here for {{days}} days and can be restored. After that they are removed permanently.',

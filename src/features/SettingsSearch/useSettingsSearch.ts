@@ -1,10 +1,12 @@
 import { isDesktop } from '@lobechat/const';
 import type { IconProps } from '@lobehub/ui';
+import { isEvidentiaModelProvider } from 'model-bank/modelProvider';
 import { DEFAULT_MODEL_PROVIDER_LIST } from 'model-bank/modelProviders';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SUPPORTED_MESSENGER_PLATFORMS } from '@/features/Messenger/constants';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { SettingsTabs } from '@/store/global/initialState';
 import {
   featureFlagsSelectors,
@@ -146,6 +148,8 @@ export const useSettingsSearch = (
     texts: null,
   });
 
+  const mobile = useIsMobileWeb() || isMobileSurface();
+
   // The translated index only depends on locale / visibility inputs — build it
   // once, not on every keystroke.
   const baseIndex = useMemo(() => {
@@ -159,7 +163,7 @@ export const useSettingsSearch = (
       hideDocs: !!hideDocs,
       isDesktop,
       isLogin: !!isLogin,
-      isMobile: isMobileSurface(),
+      isMobile: mobile,
       isWindows: getPlatform() === 'Windows',
       showAiImage: !!showAiImage,
     };
@@ -278,12 +282,12 @@ export const useSettingsSearch = (
         });
       }
 
-    // Model providers rank last: builtin names/ids (e.g. "OpenAI") link straight
-    // to the provider detail page. Custom providers need an async store fetch and
-    // are intentionally not indexed.
+    // Model providers rank last and link straight to the provider detail page.
     const providerTab = getItemTab(SettingsTabs.Provider);
     if (providerTab)
       for (const provider of DEFAULT_MODEL_PROVIDER_LIST) {
+        if (!isEvidentiaModelProvider(provider)) continue;
+
         entries.push({
           breadcrumb: `${providerTab.groupTitle} › ${providerTab.label}`,
           haystack: [provider.name.toLowerCase(), provider.id.toLowerCase()],
@@ -312,6 +316,7 @@ export const useSettingsSearch = (
     hasEmail,
     hideDocs,
     isLogin,
+    mobile,
     showAiImage,
   ]);
 

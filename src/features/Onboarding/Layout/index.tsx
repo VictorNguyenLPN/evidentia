@@ -1,21 +1,25 @@
 'use client';
 
-import { Center, cx, Divider, Flexbox, useTheme } from '@lobehub/ui';
-import { type FC, type PropsWithChildren, useEffect } from 'react';
+import { CLASSIC_ONBOARDING_MAX_STEP } from '@lobechat/types';
+import { cx, Divider, Flexbox, Text, useTheme } from '@lobehub/ui';
+import { type FC, type PropsWithChildren, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
 import { ProductLogo } from '@/components/Branding';
 import { LangButton } from '@/features/User/UserPanel/LangButton';
 import { ThemeButton } from '@/features/User/UserPanel/ThemeButton';
 import { useIsDark } from '@/hooks/useIsDark';
-import { useIsMobile } from '@/hooks/useIsMobile';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { stashOnboardingCallbackUrl } from '@/utils/onboardingRedirect';
 
 import { styles } from './style';
 
-const OnBoardingContainer: FC<PropsWithChildren> = ({ children }) => {
+const OnBoardingContainer: FC<PropsWithChildren<{ step: number }>> = ({ children, step }) => {
+  const { t } = useTranslation('onboarding');
+  const scrollRef = useRef<HTMLDivElement>(null);
   const isDarkMode = useIsDark();
-  const isMobile = useIsMobile();
+  const isMobile = useIsMobileWeb();
   const theme = useTheme();
   const { search } = useLocation();
 
@@ -25,15 +29,24 @@ const OnBoardingContainer: FC<PropsWithChildren> = ({ children }) => {
     stashOnboardingCallbackUrl(search);
   }, [search]);
 
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [step]);
+
   return (
     <Flexbox
       className={styles.outerContainer}
       height={'100%'}
-      padding={isMobile ? 0 : 8}
       width={'100%'}
+      padding={
+        isMobile
+          ? 'env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'
+          : 8
+      }
     >
       <Flexbox
         height={'100%'}
+        ref={scrollRef}
         width={'100%'}
         className={cx(
           isMobile
@@ -60,9 +73,14 @@ const OnBoardingContainer: FC<PropsWithChildren> = ({ children }) => {
             </Flexbox>
           </Flexbox>
         </Flexbox>
-        <Center height={'100%'} width={'100%'}>
-          {children}
-        </Center>
+        <Flexbox align="center" flex={1} paddingBlock={24} paddingInline={16}>
+          <Flexbox gap={16} style={{ marginBlock: 'auto', maxWidth: 600 }} width="100%">
+            <Text aria-live="polite" type="secondary">
+              {t('stepProgress', { current: step, total: CLASSIC_ONBOARDING_MAX_STEP })}
+            </Text>
+            {children}
+          </Flexbox>
+        </Flexbox>
       </Flexbox>
     </Flexbox>
   );

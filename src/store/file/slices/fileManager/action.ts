@@ -241,7 +241,7 @@ export class FileManageActionImpl {
 
   #buildOptimisticUploadResource = (
     file: File,
-    result: { id: string; url: string },
+    result: { filename?: string; id: string; url: string },
     knowledgeBaseId?: string,
     parentId?: string,
     visibility?: 'private' | 'public',
@@ -259,7 +259,7 @@ export class FileManageActionImpl {
       _optimistic: undefined,
       id: result.id,
       knowledgeBaseId,
-      name: file.name,
+      name: result.filename ?? file.name,
       parentId,
       size: file.size,
       updatedAt: new Date(),
@@ -355,6 +355,7 @@ export class FileManageActionImpl {
         abortController,
         file: item.file,
         knowledgeBaseId: item.knowledgeBaseId,
+        ...(item.libraryUploadId && { libraryUploadId: item.libraryUploadId }),
         onStatusUpdate: dispatchDockFileList,
         parentId: item.parentId,
         uploadId: id,
@@ -364,7 +365,10 @@ export class FileManageActionImpl {
       if (!result) return;
       await this.#get().refreshFileList({ revalidateResources: true });
 
-      if (isChunkingSupported({ fileType: item.file.type, name: item.file.name })) {
+      if (
+        !item.skipChunking &&
+        isChunkingSupported({ fileType: item.file.type, name: item.file.name })
+      ) {
         await this.#get().parseFilesToChunks([result.id], { skipExist: false });
       }
     } catch (error) {
@@ -398,9 +402,12 @@ export class FileManageActionImpl {
       }
     });
 
-    await Promise.all(pools);
-    await this.#get().refreshFileList();
-    this.#get().toggleEmbeddingIds(chunkTargetIds, false);
+    try {
+      await Promise.all(pools);
+      await this.#get().refreshFileList();
+    } finally {
+      this.#get().toggleEmbeddingIds(chunkTargetIds, false);
+    }
   };
 
   /**
@@ -422,7 +429,10 @@ export class FileManageActionImpl {
     await this.#get().refreshFileList();
   };
 
-  parseFilesToChunks = async (ids: string[], params?: { skipExist?: boolean }): Promise<void> => {
+  parseFilesToChunks = async (
+    ids: string[],
+    options?: { skipEmbedding?: boolean; skipExist?: boolean },
+  ): Promise<void> => {
     const chunkTargetIds = await this.#resolveChunkTargetIds(ids);
     // toggle file ids
     this.#get().toggleParsingIds(chunkTargetIds);
@@ -430,7 +440,7 @@ export class FileManageActionImpl {
     // parse files
     const pools = chunkTargetIds.map(async (id) => {
       try {
-        await ragService.createParseFileTask(id, params?.skipExist);
+        await ragService.createParseFileTask(id, options);
       } catch (e) {
         console.error(e);
       }
@@ -446,6 +456,7 @@ export class FileManageActionImpl {
     knowledgeBaseId?: string,
     parentId?: string,
     visibility?: 'private' | 'public',
+    options?: { numberDuplicateNames?: boolean; skipChunking?: boolean },
   ): Promise<void> => {
     const { dispatchDockFileList } = this.#get();
     const generateUploadId = createNanoId(12);
@@ -473,12 +484,15 @@ export class FileManageActionImpl {
     // 2. Create upload items with abort controllers
     const uploadFiles = files.map((file) => {
       const abortController = new AbortController();
+      const id = `upload_${generateUploadId()}`;
       return {
         abortController,
         file,
-        id: `upload_${generateUploadId()}`,
+        id,
         knowledgeBaseId,
+        ...(options?.numberDuplicateNames && { libraryUploadId: id }),
         parentId,
+        ...(options?.skipChunking && { skipChunking: true }),
         status: 'pending' as const,
         visibility,
       };
@@ -509,6 +523,9 @@ export class FileManageActionImpl {
           abortController: uploadFileItem.abortController,
           file: uploadFileItem.file,
           knowledgeBaseId,
+          ...(uploadFileItem.libraryUploadId && {
+            libraryUploadId: uploadFileItem.libraryUploadId,
+          }),
           onStatusUpdate: dispatchDockFileList,
           parentId,
           uploadId: uploadFileItem.id,
@@ -545,16 +562,18 @@ export class FileManageActionImpl {
       throw error;
     });
 
-    // 5. auto-embed files that support chunking
-    const fileIdsToEmbed = uploadResults
+    if (options?.skipChunking) return;
+
+    // 5. Start indexing files that support chunking.
+    const fileIdsToChunk = uploadResults
       .filter(
         ({ file, fileId }) =>
           fileId && isChunkingSupported({ fileType: file.type, name: file.name }),
       )
       .map(({ fileId }) => fileId!);
 
-    if (fileIdsToEmbed.length > 0) {
-      await this.#get().parseFilesToChunks(fileIdsToEmbed, { skipExist: false });
+    if (fileIdsToChunk.length > 0) {
+      await this.#get().parseFilesToChunks(fileIdsToChunk, { skipExist: false });
     }
   };
 
@@ -576,16 +595,21 @@ export class FileManageActionImpl {
     this.#get().toggleEmbeddingIds([chunkTargetId], false);
   };
 
-  reParseFile = async (id: string): Promise<void> => {
+  reParseFile = async (id: string, options?: { skipEmbedding?: boolean }): Promise<void> => {
     const chunkTargetId = await this.#resolveChunkTargetId(id);
-    // toggle file ids
+    if (fileManagerSelectors.isCreatingFileParseTask(chunkTargetId)(this.#get())) return;
     this.#get().toggleParsingIds([chunkTargetId]);
 
-    await ragService.retryParseFile(chunkTargetId);
+    try {
+      await ragService.retryParseFile(chunkTargetId, options);
+      await this.#get().refreshFileList();
+    } finally {
+      this.#get().toggleParsingIds([chunkTargetId], false);
+    }
+  };
 
-    await this.#get().refreshFileList();
-
-    this.#get().toggleParsingIds([chunkTargetId], false);
+  controlFileIndexing = async (input: Parameters<typeof ragService.controlFileIndexing>[0]) => {
+    await ragService.controlFileIndexing(input).finally(() => this.#get().refreshFileList());
   };
 
   refreshFileList = async (options?: RefreshFileListOptions): Promise<void> => {

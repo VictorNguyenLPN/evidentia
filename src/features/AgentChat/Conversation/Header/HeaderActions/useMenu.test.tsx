@@ -42,6 +42,7 @@ vi.mock('@/store/user/selectors', () => ({
   labPreferSelectors: {
     enableTopicBugReport: (state: typeof labState) => state.enableTopicBugReport,
   },
+  userGeneralSettingsSelectors: { chatUsageMode: () => 'balanced' },
 }));
 
 vi.mock('@/components/RenameModal', () => ({

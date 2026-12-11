@@ -51,16 +51,27 @@ vi.mock('@/store/global/utils', () => ({
       (mocks.globalStore?.getState() as { language: string } | undefined)?.language ?? 'en-US',
   },
 }));
-vi.mock('@/store/chat', () => ({ useChatStore: () => [] }));
+vi.mock('@/store/chat', () => ({
+  useChatStore: (selector: (s: { activeTopicId: string }) => unknown) =>
+    selector({ activeTopicId: 'active-topic' }),
+}));
 vi.mock('@/store/chat/selectors', () => ({
-  topicSelectors: { displayTopicsForSidebar: () => () => [] },
+  topicSelectors: {
+    displayTopicsForSidebar: () => () => [{ id: 'other-topic', title: 'Earlier conversation' }],
+  },
 }));
 vi.mock('../hooks/useAgentId', () => ({ useAgentId: () => 'agt_1' }));
 vi.mock('../store', () => ({
   useChatInputStore: (selector: (s: { mentionItems?: unknown }) => unknown) => selector({}),
 }));
 vi.mock('./ActionTag/useInstalledSkillsAndTools', () => ({
-  useInstalledSkillsAndTools: () => [],
+  useInstalledSkillsAndTools: (enabled = true) =>
+    enabled
+      ? [
+          { category: 'skill', label: 'LobeHub', type: 'lobehub' },
+          { category: 'tool', label: 'Example connector', type: 'example-connector' },
+        ]
+      : [],
 }));
 
 const agentKey = assistantListQueryKey(
@@ -103,6 +114,16 @@ describe('mention sources', () => {
     const keys = result.current.categories.flatMap((c) => c.items.map((item) => item.key));
     expect(keys.some((key) => String(key).includes('market-agent'))).toBe(true);
     expect(keys.some((key) => String(key).includes('market-skill'))).toBe(true);
+  });
+
+  it('keeps conversation references without offering skills, tools or Marketplace entries', () => {
+    const { result } = renderHook(() => useMentionCategories(false));
+
+    const keys = result.current.categories.flatMap((category) =>
+      category.items.map((item) => item.key),
+    );
+    expect(keys).toEqual(['topic-other-topic']);
+    expect(result.current.market).toMatchObject({ agents: false, skills: false });
   });
 
   it('starts the installed-skill and market syncs from the sync hook', () => {

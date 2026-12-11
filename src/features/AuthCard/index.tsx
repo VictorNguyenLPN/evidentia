@@ -30,8 +30,9 @@ export const AuthCard = memo<AuthCardProps>(
         <Flexbox align={centered ? 'center' : undefined} gap={embedded ? 8 : 16}>
           {title && (
             <Text
+              as={'h1'}
               fontSize={embedded ? 20 : 28}
-              style={{ lineHeight: 1.4, textAlign }}
+              style={{ lineHeight: 1.4, margin: 0, textAlign }}
               weight={embedded ? 600 : 'bold'}
             >
               {title}

@@ -187,6 +187,7 @@ export interface ExecuteGatewayAgentParams {
   message: string;
   messageContext?: ConversationContext;
   metadata?: Pick<MessageMetadata, 'steer' | 'trigger'>;
+  newTopicLlm?: { model: string; provider: string };
   newTopicMetadata?: ChatTopicMetadata;
   onComplete?: () => void;
   onMessageAccepted?: () => void;

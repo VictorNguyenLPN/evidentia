@@ -14,9 +14,9 @@ const route = (pathname: string, search = '') =>
   resolveResourceRoute(pathname, new URLSearchParams(search));
 
 describe('resolveResourceRoute', () => {
-  it('renders the home dashboard at the Docs root', () => {
-    expect(route('/resource')).toEqual({ kind: 'home' });
-    expect(route('/team/resource/')).toEqual({ kind: 'home' });
+  it('renders the overview at the resource root', () => {
+    expect(route('/resource')).toEqual({ kind: 'overview' });
+    expect(route('/team/resource/')).toEqual({ kind: 'overview' });
   });
 
   it('lists every file at the drive root', () => {
@@ -47,7 +47,6 @@ describe('resolveResourceRoute', () => {
     ['/resource/all', '/resource/drive'],
     ['/resource/images', '/resource/drive/images'],
     ['/team/resource/documents', '/resource/drive/documents'],
-    ['/resource/page', '/resource'],
   ])('redirects the legacy %s path to %s', (pathname, to) => {
     expect(route(pathname)).toEqual({ kind: 'redirect', to });
   });
@@ -77,7 +76,12 @@ describe('driveCategoryPath', () => {
 
 describe('resolveDocsSection', () => {
   it.each([
-    ['/resource', 'home'],
+    ['/resource', 'overview'],
+    ['/team/resource', 'overview'],
+    ['/resource/overview', 'overview'],
+    ['/resource/public/law-1', 'laws'],
+    ['/resource/private', 'private'],
+    ['/resource/private/manage', 'private'],
     ['/team/resource/drive/images', 'drive'],
     ['/resource/library', 'library'],
     ['/resource/library/kb-1/folder', 'library'],
@@ -121,7 +125,7 @@ describe('resolveResourceRoute — opened items', () => {
     });
   });
 
-  it('keeps the bare legacy /resource/page going home', () => {
-    expect(route('/resource/page')).toEqual({ kind: 'redirect', to: '/resource' });
+  it('keeps the legacy Pages workspace reachable', () => {
+    expect(route('/resource/page')).toEqual({ kind: 'home' });
   });
 });

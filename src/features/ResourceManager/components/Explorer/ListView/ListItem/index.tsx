@@ -9,6 +9,7 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import { isEqual } from 'es-toolkit';
+import { Ellipsis } from 'lucide-react';
 import { memo, useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { shallow } from 'zustand/shallow';
@@ -98,7 +99,12 @@ const styles = createStaticStyles(({ css }) => {
       opacity: 0;
 
       &[data-popup-open],
-      .file-list-item-group:hover & {
+      .file-list-item-group:hover &,
+      .file-list-item-group:focus-within & {
+        opacity: 1;
+      }
+
+      @media (hover: none), (pointer: coarse) {
         opacity: 1;
       }
     `,
@@ -120,7 +126,9 @@ const styles = createStaticStyles(({ css }) => {
     menuPlaceholder: css`
       cursor: pointer;
 
+      display: grid;
       flex-shrink: 0;
+      place-items: center;
 
       width: 24px;
       height: 24px;
@@ -128,6 +136,7 @@ const styles = createStaticStyles(({ css }) => {
       border: none;
 
       background: transparent;
+      color: ${cssVar.colorTextSecondary};
     `,
     nameContainer: css`
       overflow: hidden;
@@ -323,6 +332,8 @@ const FileListItem = ({
       url={url}
       userId={userId}
       visibility={visibility}
+      onOpen={isFolder ? undefined : handleItemDoubleClick}
+      onPreview={isFolder || resourceManagerState.libraryId ? undefined : handleItemClick}
       onRenameStart={isFolder ? handleRenameStart : undefined}
     />
   ) : (
@@ -333,7 +344,9 @@ const FileListItem = ({
       type="button"
       onClick={activateMenuFromClick}
       onFocus={activateMenuFromFocus}
-    />
+    >
+      <Ellipsis aria-hidden size={16} />
+    </button>
   );
 
   const handleCheckboxClick = useCallback(

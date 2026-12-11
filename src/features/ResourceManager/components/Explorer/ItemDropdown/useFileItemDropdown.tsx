@@ -3,6 +3,7 @@ import type { SFSymbol } from '@lobechat/electron-client-ipc';
 import type { ItemType } from '@lobehub/ui';
 import { confirmModal, copyToClipboard, Icon, toast } from '@lobehub/ui';
 import {
+  ArrowUpRightIcon,
   BookMinusIcon,
   BookPlusIcon,
   DownloadIcon,
@@ -10,6 +11,7 @@ import {
   FolderInputIcon,
   GlobeIcon,
   LinkIcon,
+  PanelRightOpenIcon,
   PencilIcon,
   Trash,
 } from 'lucide-react';
@@ -58,6 +60,8 @@ interface UseFileItemDropdownParams {
    * still inspect what is about to be removed.
    */
   onDeleted?: () => void;
+  onOpen?: () => void;
+  onPreview?: () => void;
   onRenameStart?: () => void;
   /**
    * Folder id the row hangs off in the sidebar tree, when the caller knows it.
@@ -102,6 +106,8 @@ export const useFileItemDropdown = ({
   size,
   sourceType,
   onDeleted,
+  onOpen,
+  onPreview,
   onRenameStart,
   parentId,
   userId,
@@ -315,6 +321,24 @@ export const useFileItemDropdown = ({
 
     return (
       [
+        onOpen && {
+          icon: <Icon icon={ArrowUpRightIcon} />,
+          key: 'open',
+          label: t('FileManager.actions.openItem'),
+          onClick: ({ domEvent }) => {
+            domEvent.stopPropagation();
+            onOpen();
+          },
+        },
+        onPreview && {
+          icon: <Icon icon={PanelRightOpenIcon} />,
+          key: 'preview',
+          label: t('FileManager.actions.previewItem'),
+          onClick: ({ domEvent }) => {
+            domEvent.stopPropagation();
+            onPreview();
+          },
+        },
         canEditResources &&
           isOwnPrivateFile && {
             icon: <Icon icon={GlobeIcon} />,
@@ -541,6 +565,8 @@ export const useFileItemDropdown = ({
     libraryId,
     moveResource,
     onDeleted,
+    onOpen,
+    onPreview,
     onRenameStart,
     parentId,
     publishFileToWorkspace,

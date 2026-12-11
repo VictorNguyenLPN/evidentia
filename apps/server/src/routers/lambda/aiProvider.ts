@@ -7,6 +7,7 @@ import {
 } from '@lobechat/heterogeneous-agents';
 import { RequestTrigger } from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
+import { isEvidentiaModelProvider } from 'model-bank/modelProvider';
 import { DEFAULT_MODEL_PROVIDER_LIST } from 'model-bank/modelProviders';
 import { z } from 'zod';
 
@@ -209,7 +210,8 @@ export const aiProviderRouter = router({
     }),
 
   getAiProviderList: aiProviderProcedure.query(async ({ ctx }) => {
-    return await ctx.aiInfraRepos.getAiProviderList();
+    const providers = await ctx.aiInfraRepos.getAiProviderList();
+    return providers.filter(isEvidentiaModelProvider);
   }),
 
   getAiProviderRuntimeState: aiProviderProcedure

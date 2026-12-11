@@ -141,7 +141,7 @@ describe('agentBuilderRuntime', () => {
 
   describe('getAvailableModels', () => {
     it('does not query or expose models when access cannot be resolved', async () => {
-      mockGetAiProviderList.mockResolvedValue([{ enabled: true, id: 'lobehub', name: 'LobeHub' }]);
+      mockGetAiProviderList.mockResolvedValue([{ enabled: true, id: 'openai', name: 'OpenAI' }]);
 
       const result = await createRuntime().getAvailableModels({});
 
@@ -152,14 +152,20 @@ describe('agentBuilderRuntime', () => {
       expect(mockGetAiProviderModelList).not.toHaveBeenCalled();
     });
 
-    it('does not expose models hidden for the current user', async () => {
-      mockGetAiProviderList.mockResolvedValue([{ enabled: true, id: 'lobehub', name: 'LobeHub' }]);
-      mockGetAiProviderModelList.mockResolvedValue([
-        { displayName: 'Hidden Chat', id: 'hidden-chat' },
-        { displayName: 'Visible Chat', id: 'visible-chat' },
+    it('includes custom providers and leaves out legacy builtin providers and hidden models', async () => {
+      mockGetAiProviderList.mockResolvedValue([
+        { enabled: true, id: 'openai', name: 'OpenAI' },
+        { enabled: true, id: 'deepseek', name: 'DeepSeek' },
+        { enabled: true, id: 'my-endpoint', name: 'My Endpoint', source: 'custom' },
       ]);
+      mockGetAiProviderModelList
+        .mockResolvedValueOnce([
+          { displayName: 'Hidden Chat', id: 'hidden-chat' },
+          { displayName: 'Visible Chat', id: 'visible-chat' },
+        ])
+        .mockResolvedValueOnce([{ displayName: 'Local Model', id: 'local-model' }]);
       mockGetHiddenBuiltinModelsForUser.mockResolvedValue([
-        { id: 'hidden-chat', providerId: 'lobehub' },
+        { id: 'hidden-chat', providerId: 'openai' },
       ]);
 
       const result = await createRuntime().getAvailableModels({});
@@ -168,13 +174,18 @@ describe('agentBuilderRuntime', () => {
         state: {
           providers: [
             {
-              id: 'lobehub',
+              id: 'openai',
               models: [{ id: 'visible-chat', name: 'Visible Chat' }],
+            },
+            {
+              id: 'my-endpoint',
+              models: [{ id: 'local-model', name: 'Local Model' }],
             },
           ],
         },
         success: true,
       });
+      expect(mockGetAiProviderModelList).not.toHaveBeenCalledWith('deepseek', expect.anything());
     });
   });
 

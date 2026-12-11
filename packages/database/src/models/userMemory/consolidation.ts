@@ -11,6 +11,7 @@ import {
 } from '../../schemas';
 import type { LobeChatDatabase } from '../../types';
 import { notTrashed } from '../../utils/softDelete';
+import { addEmbeddingModelKey, updateEmbeddingModelKey } from './embeddingModelKey';
 
 /**
  * Memory consolidation: the per-topic context rows written by extraction are evidence. The
@@ -75,6 +76,7 @@ export interface ConsolidationContextPlan {
   /** Embedding of `now`, the context description semantic search ranks by. */
   descriptionVector?: number[] | null;
   dossiers: ConsolidationDossierPlan[];
+  embeddingModelKey?: string;
   /** Existing consolidated context to extend; omitted for a new one. */
   existingContextId?: string;
   nextSteps: string[];
@@ -483,7 +485,11 @@ export class UserMemoryConsolidationModel {
     const items = await this.getLegacyContextsByIds(memberIds);
     const byId = new Map(items.map((i) => [i.id, i]));
     const vectors = await this.db
-      .select({ id: userMemoriesContexts.id, vector: userMemoriesContexts.descriptionVector })
+      .select({
+        id: userMemoriesContexts.id,
+        key: sql<string | null>`${userMemoriesContexts.metadata}->>'embeddingModelKey'`,
+        vector: userMemoriesContexts.descriptionVector,
+      })
       .from(userMemoriesContexts)
       .where(
         and(
@@ -491,7 +497,7 @@ export class UserMemoryConsolidationModel {
           inArray(userMemoriesContexts.id, memberIds),
         ),
       );
-    const vectorById = new Map(vectors.map((v) => [v.id, v.vector]));
+    const vectorById = new Map(vectors.map((v) => [v.id, v]));
     const result: ConsolidationApplyResult = {
       activities: 0,
       dossierIds: [],
@@ -538,6 +544,9 @@ export class UserMemoryConsolidationModel {
             currentStatus: userMemoriesContexts.currentStatus,
             description: userMemoriesContexts.description,
             descriptionVector: userMemoriesContexts.descriptionVector,
+            embeddingModelKey: sql<
+              string | null
+            >`${userMemoriesContexts.metadata}->>'embeddingModelKey'`,
             firstSeenAt: userMemoriesContexts.firstSeenAt,
             lastEvidenceAt: userMemoriesContexts.lastEvidenceAt,
             nextSteps: userMemoriesContexts.nextSteps,
@@ -583,7 +592,13 @@ export class UserMemoryConsolidationModel {
                     description: plan.now,
                     // Without a fresh embedding, the old vector still ranks better than none.
                     ...(plan.descriptionVector
-                      ? { descriptionVector: plan.descriptionVector }
+                      ? {
+                          descriptionVector: plan.descriptionVector,
+                          metadata: updateEmbeddingModelKey(
+                            userMemoriesContexts.metadata,
+                            plan.embeddingModelKey,
+                          ),
+                        }
                       : {}),
                     nextSteps: plan.nextSteps,
                     now: plan.now,
@@ -634,7 +649,7 @@ export class UserMemoryConsolidationModel {
             descriptionVector: plan.descriptionVector ?? null,
             firstSeenAt: firstSeen,
             lastEvidenceAt: lastEvidence,
-            metadata: runTag(runId),
+            metadata: addEmbeddingModelKey(runTag(runId), plan.embeddingModelKey),
             nextSteps: plan.nextSteps,
             now: plan.now,
             openQuestions: plan.openQuestions,
@@ -791,9 +806,9 @@ export class UserMemoryConsolidationModel {
               capturedAt: m.capturedAt,
               dossierId,
               injectable: true,
-              metadata: meta,
+              metadata: addEmbeddingModelKey(meta, vectorById.get(m.id)?.key ?? undefined),
               narrative: m.description,
-              narrativeVector: vectorById.get(m.id) ?? null,
+              narrativeVector: vectorById.get(m.id)?.vector ?? null,
               status: 'completed',
               type: 'context_evidence',
               userId: this.userId,
@@ -890,6 +905,15 @@ export class UserMemoryConsolidationModel {
               currentStatus: (before.currentStatus as string) ?? null,
               description: (before.description as string) ?? null,
               descriptionVector: (before.descriptionVector as number[]) ?? null,
+              metadata:
+                'embeddingModelKey' in before
+                  ? typeof before.embeddingModelKey === 'string'
+                    ? updateEmbeddingModelKey(
+                        userMemoriesContexts.metadata,
+                        before.embeddingModelKey,
+                      )
+                    : sql`${userMemoriesContexts.metadata} - 'embeddingModelKey'`
+                  : undefined,
               lastEvidenceAt: before.lastEvidenceAt
                 ? new Date(before.lastEvidenceAt as string)
                 : null,

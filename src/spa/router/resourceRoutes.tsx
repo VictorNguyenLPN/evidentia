@@ -8,8 +8,11 @@ import {
   FolderIcon,
   HardDriveIcon,
   ImageIcon,
+  LayoutDashboardIcon,
   LibraryBigIcon,
+  LockIcon,
   Mic2,
+  ScaleIcon,
   ServerIcon,
   SquarePlay,
 } from 'lucide-react';
@@ -17,16 +20,25 @@ import type { RouteObject } from 'react-router';
 
 import { BusinessResourceRoutes } from '@/business/client/BusinessDesktopRoutes';
 import { ResourceHomeSkeleton } from '@/components/Skeleton/ResourceHome';
+import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
+import { RESOURCE_HOME_PATH } from '@/features/ResourceHome/paths';
 import { ResourceCategorySkeleton } from '@/features/ResourceHome/Skeleton';
+import { ResourceOverviewSkeleton } from '@/features/ResourceLibraries/OverviewLayout';
+import { PrivateLibrarySkeleton } from '@/features/ResourceLibraries/PrivateLibrarySkeleton';
 import {
   createDocsItemRouteMeta,
   createLibraryRouteMeta,
 } from '@/features/ResourceManager/routeMeta';
+import { SharedLegalSkeleton } from '@/features/SharedLegal/CatalogueSkeleton';
+import { LegacyPathRedirect } from '@/spa/router/LegacyPathRedirect';
 import { libraryTreeLoader } from '@/spa/router/libraryTreeLoader';
 import { routeMeta } from '@/spa/router/routeMeta';
 import { worksLoader } from '@/spa/router/worksLoader';
 import { dynamicElement, ErrorBoundary } from '@/utils/router';
+
+const resourceFallback = <RouteSegmentSkeleton />;
+const resourcePageOptions = { fallback: resourceFallback, preloadId: 'resource' };
 
 // Drive views share the Docs home page: /resource/drive, /resource/drive/images, …
 const resourceDriveRoutes: RouteObject[] = [
@@ -41,7 +53,7 @@ const resourceDriveRoutes: RouteObject[] = [
   element: dynamicElement(
     () => import('@/routes/(main)/resource/(home)'),
     `Desktop > Resource > Home > ${path}`,
-    { preloadId: 'resource' },
+    resourcePageOptions,
   ),
   handle: { meta: routeMeta({ icon, titleKey }) },
   path,
@@ -59,14 +71,14 @@ export const resourceRoute: RouteObject = {
       children: [
         {
           element: dynamicElement(
-            () => import('@/routes/(main)/resource/(home)'),
-            'Desktop > Resource > Home',
-            { preloadId: 'resource' },
+            () => import('@/routes/(main)/resource/(home)/overview'),
+            'Resource > Overview',
+            resourcePageOptions,
           ),
           handle: {
             meta: routeMeta({
-              icon: LibraryBigIcon,
-              Skeleton: ResourceHomeSkeleton,
+              icon: LayoutDashboardIcon,
+              Skeleton: ResourceOverviewSkeleton,
               titleKey: 'navigation.resources',
             }),
           },
@@ -75,12 +87,55 @@ export const resourceRoute: RouteObject = {
         ...BusinessResourceRoutes,
         ...resourceDriveRoutes,
         {
+          element: <LegacyPathRedirect to={RESOURCE_HOME_PATH} />,
+          path: 'overview',
+        },
+        {
+          element: dynamicElement(
+            () => import('@/routes/(main)/resource/(home)/private'),
+            'Resource > Private',
+            resourcePageOptions,
+          ),
+          handle: {
+            meta: routeMeta({
+              icon: LockIcon,
+              Skeleton: PrivateLibrarySkeleton,
+              titleKey: 'navigation.privateLibrary',
+            }),
+          },
+          path: 'private',
+        },
+        {
+          element: dynamicElement(
+            () => import('@/routes/(main)/resource/(home)/private/manage'),
+            'Resource > Private > Manage',
+            resourcePageOptions,
+          ),
+          handle: { meta: routeMeta({ Skeleton: PrivateLibrarySkeleton }) },
+          path: 'private/manage',
+        },
+        {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/(home)/laws'),
             'Desktop > Resource > Shared Laws',
-            { preloadId: 'resource' },
+            resourcePageOptions,
           ),
-          handle: { meta: routeMeta({ icon: LibraryBigIcon, titleKey: 'navigation.sharedLegal' }) },
+          handle: {
+            meta: routeMeta({
+              icon: ScaleIcon,
+              Skeleton: SharedLegalSkeleton,
+              titleKey: 'navigation.sharedLegal',
+            }),
+          },
+          path: 'public/:lawId?',
+        },
+        {
+          element: dynamicElement(
+            () => import('@/routes/(main)/resource/(home)/laws/legacy'),
+            'Resource > Legacy Shared Laws',
+            { fallback: resourceFallback },
+          ),
+          handle: { meta: routeMeta({ Skeleton: SharedLegalSkeleton }) },
           path: 'laws/:lawId?',
         },
         // The cloud sandbox's drives, beside the file drive (moved out of settings).
@@ -88,7 +143,7 @@ export const resourceRoute: RouteObject = {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/(home)/sandbox-storage'),
             'Desktop > Resource > Sandbox Storage',
-            { preloadId: 'resource' },
+            resourcePageOptions,
           ),
           handle: {
             meta: routeMeta({
@@ -103,7 +158,7 @@ export const resourceRoute: RouteObject = {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/(home)'),
             'Desktop > Resource > Home > Works',
-            { preloadId: 'resource' },
+            resourcePageOptions,
           ),
           handle: {
             meta: routeMeta({ icon: ClipboardListIcon, titleKey: 'navigation.resourceWorks' }),
@@ -117,25 +172,26 @@ export const resourceRoute: RouteObject = {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/(home)/library'),
             'Desktop > Resource > Library Gallery',
-            { preloadId: 'resource' },
+            resourcePageOptions,
           ),
           handle: {
             meta: routeMeta({ icon: LibraryBigIcon, titleKey: 'navigation.knowledgeBase' }),
           },
           path: 'library',
         },
-        // Legacy /resource/page (pages left the drive): a static segment, since
-        // the dynamic `:category` ties with the workspace mirror
-        // `/:workspaceSlug/page` on route score and would be swallowed into a
-        // slug 404. The page redirects to the Docs home.
+        // Legacy bookmarks for the Pages workspace still open its dashboard.
         {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/(home)'),
             'Desktop > Resource > Home > Pages',
-            { preloadId: 'resource' },
+            resourcePageOptions,
           ),
           handle: {
-            meta: routeMeta({ icon: FilePenIcon, titleKey: 'navigation.resourcePages' }),
+            meta: routeMeta({
+              icon: FilePenIcon,
+              Skeleton: ResourceHomeSkeleton,
+              titleKey: 'navigation.resourcePages',
+            }),
           },
           path: 'page',
         },
@@ -149,7 +205,7 @@ export const resourceRoute: RouteObject = {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/(home)'),
             `Desktop > Resource > Home > ${path}`,
-            { preloadId: 'resource' },
+            resourcePageOptions,
           ),
           handle: { meta: createDocsItemRouteMeta(icon, titleKey) },
           path,
@@ -160,7 +216,7 @@ export const resourceRoute: RouteObject = {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/(home)'),
             'Desktop > Resource > Home > Category',
-            { preloadId: 'resource' },
+            resourcePageOptions,
           ),
           handle: {
             meta: routeMeta({ icon: LibraryBigIcon, titleKey: 'navigation.resources' }),
@@ -172,7 +228,7 @@ export const resourceRoute: RouteObject = {
       element: dynamicElement(
         () => import('@/routes/(main)/resource/(home)/_layout'),
         'Desktop > Resource > Home > Layout',
-        { preloadId: 'resource' },
+        resourcePageOptions,
       ),
       handle: { meta: routeMeta({ Skeleton: ResourceCategorySkeleton }) },
     },
@@ -183,6 +239,7 @@ export const resourceRoute: RouteObject = {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/library'),
             'Desktop > Resource > Library',
+            { fallback: resourceFallback },
           ),
           handle: { meta: createLibraryRouteMeta({ icon: LibraryBigIcon }) },
           index: true,
@@ -191,6 +248,7 @@ export const resourceRoute: RouteObject = {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/library/permission'),
             'Desktop > Resource > Library > Permission',
+            { fallback: resourceFallback },
           ),
           handle: {
             meta: createLibraryRouteMeta({
@@ -212,6 +270,7 @@ export const resourceRoute: RouteObject = {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/library'),
             `Desktop > Resource > Library > ${path}`,
+            { fallback: resourceFallback },
           ),
           handle: { meta: createLibraryRouteMeta({ icon }) },
           path,
@@ -221,6 +280,7 @@ export const resourceRoute: RouteObject = {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/library/[slug]'),
             'Desktop > Resource > Library > Slug',
+            { fallback: resourceFallback },
           ),
           handle: { meta: createLibraryRouteMeta({ icon: LibraryBigIcon }) },
           path: ':slug',
@@ -229,6 +289,7 @@ export const resourceRoute: RouteObject = {
       element: dynamicElement(
         () => import('@/routes/(main)/resource/library/_layout'),
         'Desktop > Resource > Library > Layout',
+        { fallback: resourceFallback },
       ),
       loader: libraryTreeLoader,
       path: 'library/:id',
@@ -237,7 +298,7 @@ export const resourceRoute: RouteObject = {
   element: dynamicElement(
     () => import('@/routes/(main)/resource/_layout'),
     'Desktop > Resource > Layout',
-    { preloadId: 'resource' },
+    resourcePageOptions,
   ),
   errorElement: <ErrorBoundary />,
   handle: { meta: routeMeta({ Skeleton: createSurfaceSkeleton('list') }) },

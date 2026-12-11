@@ -19,6 +19,8 @@ interface FileListItemMenuProps extends Pick<
   | 'filename'
   | 'id'
   | 'libraryId'
+  | 'onOpen'
+  | 'onPreview'
   | 'onRenameStart'
   | 'size'
   | 'sourceType'
@@ -58,6 +60,8 @@ const FileListItemMenu = memo<FileListItemMenuProps>(
     isPage,
     libraryId,
     menuItemsRef,
+    onOpen,
+    onPreview,
     onRenameStart,
     size,
     sourceType,
@@ -71,6 +75,8 @@ const FileListItemMenu = memo<FileListItemMenuProps>(
       filename,
       id,
       libraryId,
+      onOpen,
+      onPreview,
       onRenameStart,
       size,
       sourceType,

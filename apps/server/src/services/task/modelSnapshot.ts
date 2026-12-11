@@ -1,5 +1,8 @@
 import { isHeterogeneousAgentModelId } from '@lobechat/const';
 
+import type { LobeChatDatabase } from '@/database/types';
+import { resolveConfiguredServiceModel } from '@/server/services/systemAgent/serviceModels';
+
 /**
  * Fills only missing Task model/provider fields from the assignee's snapshot.
  *
@@ -37,4 +40,17 @@ export const resolveMissingTaskModelConfig = (
   // Missing/server-default API bindings must remain unbound; dispatch applies its guard.
   if (modelOverrideProvider === null) return {};
   return { provider: modelOverrideProvider ?? snapshot.provider };
+};
+
+export const resolveTaskExecutorSnapshot = async (
+  db: LobeChatDatabase,
+  userId: string,
+  workspaceId: string | undefined,
+  snapshot: { model: string; provider: string },
+  modelOverrideProvider?: string | null,
+) => {
+  if (modelOverrideProvider !== undefined || isHeterogeneousAgentModelId(snapshot.model)) {
+    return snapshot;
+  }
+  return (await resolveConfiguredServiceModel(db, userId, 'executor', workspaceId)) ?? snapshot;
 };

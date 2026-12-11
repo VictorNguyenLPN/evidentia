@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { TopicItem } from '@/features/AgentSidebar/Topic/List/Item';
 import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
+import { useCloseMobileNavDrawer } from '@/features/NavPanel/MobileDrawerContext';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import type { ChatTopic } from '@/types/topic';
@@ -29,6 +30,7 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
   const { t } = useTranslation('topic');
   const navigate = useWorkspaceAwareNavigate();
   const { allowed } = usePermission('create_content');
+  const inDrawer = !!useCloseMobileNavDrawer();
   const startTopic = () => navigate('/');
   const pinned = topics.filter((topic) => !topic.projectId && topic.favorite);
   const chats = topics.filter((topic) => !topic.projectId && !topic.favorite);
@@ -36,7 +38,9 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
     <Flexbox gap={1}>
       {[
         ...(pinned.length ? [{ title: t('pinned'), topics: pinned, canCreate: false }] : []),
-        { title: t('sidebar.chats'), topics: chats, canCreate: true },
+        ...(!inDrawer || chats.length
+          ? [{ title: t('sidebar.chats'), topics: chats, canCreate: !inDrawer }]
+          : []),
       ].map((section) => (
         <SidebarSection
           key={section.title}

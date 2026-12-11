@@ -81,6 +81,8 @@ export interface ContextWindow {
 }
 
 export interface ChatInputFeature {
+  /** Offer agent, skill and tool suggestions and the Goal command. */
+  agentActions?: boolean;
   inputCompletion?: boolean;
   inputHistory?: boolean;
   mention?: boolean;
@@ -95,6 +97,7 @@ export interface InputCompletionError {
 }
 
 export const DEFAULT_CHAT_INPUT_FEATURE = {
+  agentActions: true,
   inputCompletion: true,
   inputHistory: true,
   mention: true,

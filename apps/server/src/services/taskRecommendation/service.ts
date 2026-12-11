@@ -7,7 +7,6 @@ import type {
   OnboardingTaskRecommendationError,
   OnboardingTaskRecommendationPollingResult,
   OnboardingTaskRecommendationSession,
-  UserSystemAgentConfig,
 } from '@lobechat/types';
 import {
   OnboardingTaskRecommendationSessionSchema,
@@ -16,14 +15,11 @@ import {
 
 import { AgentModel } from '@/database/models/agent';
 import { TopicModel } from '@/database/models/topic';
-import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/types';
-import { appEnv } from '@/envs/app';
-import { parseSystemAgent } from '@/server/globalConfig/parseSystemAgent';
 import { AiGenerationService } from '@/server/services/aiGeneration';
 import { ConnectorDataService } from '@/server/services/connectorData';
 import { OnboardingService } from '@/server/services/onboarding';
-import { resolveSystemAgentModelConfig } from '@/server/services/systemAgent/modelConfig';
+import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
 import { TaskRunnerService } from '@/server/services/taskRunner';
 
 import { TaskRecommendationConfigurator } from './config';
@@ -403,7 +399,6 @@ export const createTaskRecommendationService = async ({
   userId,
 }: CreateTaskRecommendationServiceOptions): Promise<TaskRecommendationService> => {
   const agentModel = new AgentModel(db, userId);
-  const userModel = new UserModel(db, userId);
   return new TaskRecommendationService({
     configurator: new TaskRecommendationConfigurator(),
     connectorData: new ConnectorDataService(db, userId),
@@ -419,15 +414,7 @@ export const createTaskRecommendationService = async ({
           BUILTIN_AGENT_SLUGS.onboardingTaskRecommender,
         );
         if (!writerAgent) throw new Error('Onboarding task recommendation agent is unavailable');
-        const settings = await userModel.getUserSettings();
-        const userSystemAgent = settings?.systemAgent as Partial<UserSystemAgentConfig> | undefined;
-        const userConfig = userSystemAgent?.onboardingTaskRecommender;
-        const serverConfig = parseSystemAgent(appEnv.SYSTEM_AGENT).onboardingTaskRecommender;
-        const modelConfig = await resolveSystemAgentModelConfig({
-          override: userConfig,
-          taskConfig: serverConfig,
-          taskKey: 'onboardingTaskRecommender',
-        });
+        const modelConfig = await resolveScopedServiceModel(db, userId, 'flash');
         return { ...modelConfig, id: writerAgent.id };
       },
     }),

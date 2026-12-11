@@ -9,6 +9,7 @@ import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { AppearanceSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Appearance';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useSaveState } from '@/hooks/useSaveState';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/slices/settings/selectors';
@@ -19,6 +20,7 @@ import { ThemeSwatchesNeutral, ThemeSwatchesPrimary } from './ThemeSwatches';
 
 const Appearance = memo(() => {
   const { t } = useTranslation('setting');
+  const mobile = useIsMobileWeb();
   const { general } = useUserStore(settingsSelectors.currentSettings, isEqual);
   const [setSettings, isUserStateInit] = useUserStore((s) => [s.setSettings, s.isUserStateInit]);
   const { status: saveStatus, lastSavedAt, save, retry } = useSaveState();
@@ -32,11 +34,15 @@ const Appearance = memo(() => {
 
   const theme: FormGroupItem<UserGeneralConfig> = {
     children: [
-      {
-        children: <Preview />,
-        label: t('settingAppearance.preview.title'),
-        minWidth: undefined,
-      },
+      ...(mobile
+        ? []
+        : [
+            {
+              children: <Preview />,
+              label: t('settingAppearance.preview.title'),
+              minWidth: undefined,
+            },
+          ]),
       {
         children: <ThemeSwatchesPrimary />,
         label: (

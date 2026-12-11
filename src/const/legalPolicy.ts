@@ -89,3 +89,34 @@ export const isLegalToolAllowed = (identifier: string, apiName: string, type?: s
   (!type || type === 'builtin' || type === 'default') &&
   identifier === 'lobe-knowledge-base' &&
   LEGAL_KNOWLEDGE_APIS.has(apiName);
+
+const retiredRpcNamespaces = new Set([
+  'acceptance',
+  'acceptanceComment',
+  'agentAccount',
+  'agentBotProvider',
+  'agentBotWake',
+  'agentSignal',
+  'channel',
+  'goal',
+  'group',
+  'task',
+  'verify',
+]);
+
+const retiredRpcProcedures = new Set([
+  'agent.createAgent',
+  'agent.createAgentOnly',
+  'agent.duplicateAgent',
+  'aiAgent.execAgents',
+  'aiAgent.execGroupAgent',
+  'aiAgent.execSubAgentTask',
+  'aiAgent.createClientGroupAgentTaskThread',
+  'aiAgent.createClientTaskThread',
+  'aiAgent.beginServerDefaultHeterogeneousOperation',
+  'aiAgent.scheduleAgentRun',
+  'session.createSession',
+]);
+
+export const isRetiredEvidentiaRpc = (path: string) =>
+  retiredRpcNamespaces.has(path.split('.', 1)[0]) || retiredRpcProcedures.has(path);

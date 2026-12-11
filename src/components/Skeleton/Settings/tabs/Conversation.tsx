@@ -1,6 +1,6 @@
 'use client';
 
-import { Flexbox } from '@lobehub/ui';
+import { cssVar, Flexbox, Text } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
 
 import { isMobileSurface } from '@/utils/mobileSurface';
@@ -20,7 +20,7 @@ const HALF_SELECT = (
   </Flexbox>
 );
 
-/** Replies: reply language, then the switches for what a running turn shows. */
+/** Replies: AI usage mode, reply language, and switches for what a running turn shows. */
 export const ReplySectionSkeleton = () => {
   const text = useSkeletonText('setting');
 
@@ -30,6 +30,23 @@ export const ReplySectionSkeleton = () => {
         {
           extra: SAVE_HINT,
           items: [
+            {
+              control: (
+                <Flexbox gap={8}>
+                  <Flexbox gap={6}>
+                    <Text fontSize={13} lineHeight={1.5} type={'secondary'} weight={500}>
+                      {text('chatUsageMode.title', 88, 13)}
+                    </Text>
+                    <SkeletonBar height={40} radius={cssVar.borderRadiusLG} />
+                  </Flexbox>
+                  <Flexbox height={22} justify={'center'}>
+                    <SkeletonBar height={12} width={'min(100%, 360px)'} />
+                  </Flexbox>
+                </Flexbox>
+              ),
+              label: null,
+              layout: 'vertical',
+            },
             { control: HALF_SELECT, label: text('settingCommon.responseLanguage.title', 64, 14) },
             {
               control: SWITCH_CONTROL,

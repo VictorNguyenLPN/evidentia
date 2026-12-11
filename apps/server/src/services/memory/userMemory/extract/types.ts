@@ -1,3 +1,4 @@
+import type { MemoryExtractionJob } from '@lobechat/memory-user-memory';
 import type { ModelRuntime } from '@lobechat/model-runtime';
 
 import type { ListTopicsForMemoryExtractorCursor } from '@/database/models/topic';
@@ -87,3 +88,5 @@ export interface UserPaginationResult {
 export type MemoryExtractionConfig = ReturnType<typeof parseMemoryExtractionConfig>;
 
 export type ServerConfig = Awaited<ReturnType<typeof getServerGlobalConfig>>;
+
+export type EmbeddedMemoryExtractionJob = MemoryExtractionJob & { embeddingModelKey?: string };

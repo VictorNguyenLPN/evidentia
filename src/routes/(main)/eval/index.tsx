@@ -10,6 +10,7 @@ import { BenchmarkCard } from '@/features/Eval/BenchmarkCard';
 import { createCreateBenchmarkModal } from '@/features/Eval/CreateBenchmarkModal';
 import { createExperimentModal, ExperimentSummaryCard } from '@/features/Eval/Experiments';
 import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import {
   benchmarkSelectors,
   datasetSelectors,
@@ -26,7 +27,7 @@ const styles = createStaticStyles(({ css }) => ({
   `,
   grid: css`
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(480px, 100%), 1fr));
     gap: 20px;
   `,
   datasetRow: css`
@@ -93,6 +94,7 @@ const SkeletonGrid = memo(() => (
 
 const EvalOverview = memo(() => {
   const { t } = useTranslation('eval');
+  const mobile = useIsMobileWeb();
   // The Evaluation Lab shows its own benchmarks, datasets and experiments;
   // Lobe Bench's live in the same tables and have their own pages.
   const benchmarkList = useEvalStore(benchmarkSelectors.agentBenchmarkList);
@@ -135,34 +137,44 @@ const EvalOverview = memo(() => {
   const experimentsEmptyState = (
     <Flexbox align={'center'} flex={1} justify={'center'}>
       <Empty description={t('experiment.empty')} icon={FlaskConical}>
-        <Button
-          icon={Plus}
-          style={{ marginTop: 16 }}
-          type={'primary'}
-          onClick={() => createExperimentModal()}
-        >
-          {t('overview.createExperiment')}
-        </Button>
+        {!mobile && (
+          <Button
+            icon={Plus}
+            style={{ marginTop: 16 }}
+            type={'primary'}
+            onClick={() => createExperimentModal()}
+          >
+            {t('overview.createExperiment')}
+          </Button>
+        )}
       </Empty>
     </Flexbox>
   );
+  const createBenchmark = benchmarkList.length > 0 && (
+    <Button icon={Plus} type={'primary'} onClick={() => createCreateBenchmarkModal()}>
+      {t('overview.createBenchmark')}
+    </Button>
+  );
 
   return (
-    <Flexbox className={styles.container} gap={32} height={'100%'} width={'100%'}>
-      {/* Header */}
-      <Flexbox horizontal align={'center'} gap={16} justify={'space-between'}>
-        <Flexbox gap={4} style={{ minWidth: 0 }}>
-          <Text ellipsis as={'h1'} className={styles.title} fontSize={30} weight={600}>
-            {t('overview.title')}
-          </Text>
-          <Text type={'secondary'}>{t('overview.subtitle')}</Text>
+    <Flexbox
+      className={styles.container}
+      gap={32}
+      height={'100%'}
+      style={mobile ? { paddingBlockStart: 56, paddingInline: 16 } : undefined}
+      width={'100%'}
+    >
+      {!mobile && (
+        <Flexbox horizontal align={'center'} gap={16} justify={'space-between'}>
+          <Flexbox gap={4} style={{ minWidth: 0 }}>
+            <Text ellipsis as={'h1'} className={styles.title} fontSize={30} weight={600}>
+              {t('overview.title')}
+            </Text>
+            <Text type={'secondary'}>{t('overview.subtitle')}</Text>
+          </Flexbox>
+          {createBenchmark}
         </Flexbox>
-        {benchmarkList.length > 0 && (
-          <Button icon={Plus} type={'primary'} onClick={() => createCreateBenchmarkModal()}>
-            {t('overview.createBenchmark')}
-          </Button>
-        )}
-      </Flexbox>
+      )}
 
       {/* Experiments */}
       <Flexbox gap={16}>
@@ -194,9 +206,12 @@ const EvalOverview = memo(() => {
 
       {/* Benchmarks */}
       <Flexbox gap={16}>
-        <Text as={'h2'} style={{ fontSize: 18, fontWeight: 600, margin: 0 }}>
-          {t('overview.sections.benchmarks.title')}
-        </Text>
+        <Flexbox horizontal align={'center'} gap={8} justify={'space-between'}>
+          <Text as={'h2'} style={{ fontSize: 18, fontWeight: 600, margin: 0 }}>
+            {t('overview.sections.benchmarks.title')}
+          </Text>
+          {mobile && createBenchmark}
+        </Flexbox>
         {/* Body: error / loading / empty / grid (error gated before empty) */}
         <AsyncBoundary
           data={data}

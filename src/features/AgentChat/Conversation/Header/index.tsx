@@ -1,13 +1,18 @@
 'use client';
 
-import { Flexbox } from '@lobehub/ui';
+import { ActionIcon, Flexbox } from '@lobehub/ui';
+import { SquarePen } from 'lucide-react';
 import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { AgentAvatar } from '@/components/AgentAvatar';
 import { useAgentAvatarActivity } from '@/features/AgentAvatarActivity/useAgentAvatarActivity';
 import { AgentMigrationBadge, useAgentTransferJob } from '@/features/AgentTransferMigration';
 import { useAgentContext } from '@/features/Conversation/useAgentContext';
 import { NavHeader } from '@/features/NavHeader';
+import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
+import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { useElectronStore } from '@/store/electron';
@@ -15,7 +20,11 @@ import { useElectronStore } from '@/store/electron';
 import { TitleTags as Tags } from './Tags';
 
 const Header = memo(() => {
-  const { agentId } = useAgentContext();
+  const { agentId, topicId } = useAgentContext();
+  const mobile = useIsMobileWeb();
+  const { t } = useTranslation('topic');
+  const navigate = useWorkspaceAwareNavigate();
+  const { allowed, reason } = usePermission('create_content');
   const splitView = useElectronStore((s) => s.splitView);
   const agentMeta = useAgentStore((s) =>
     agentId ? agentSelectors.getAgentMetaById(agentId)(s) : undefined,
@@ -28,7 +37,6 @@ const Header = memo(() => {
 
   return (
     <NavHeader
-      right={transferJob && agentId ? <AgentMigrationBadge agentId={agentId} /> : undefined}
       left={
         <Flexbox allowShrink horizontal align={'center'} gap={4} style={{ minWidth: 0 }}>
           {splitView && agentMeta && (
@@ -48,6 +56,21 @@ const Header = memo(() => {
           )}
           <Tags />
         </Flexbox>
+      }
+      right={
+        <>
+          {transferJob && agentId && <AgentMigrationBadge agentId={agentId} />}
+          {mobile && topicId && (
+            <ActionIcon
+              aria-label={t('actions.addNewTopic')}
+              disabled={!allowed}
+              icon={SquarePen}
+              size={{ blockSize: 44, size: 20 }}
+              title={allowed ? t('actions.addNewTopic') : reason}
+              onClick={() => navigate('/')}
+            />
+          )}
+        </>
       }
     />
   );

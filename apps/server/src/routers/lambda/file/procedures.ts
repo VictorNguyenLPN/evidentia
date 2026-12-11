@@ -12,7 +12,12 @@ import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { DocumentService } from '@/server/services/document';
 import { FileService } from '@/server/services/file';
 import { FileUploadService } from '@/server/services/fileUpload';
-import { AsyncTaskStatus, AsyncTaskType, type IAsyncTaskError } from '@/types/asyncTask';
+import {
+  AsyncTaskStatus,
+  AsyncTaskType,
+  type FileIndexingStatus,
+  type IAsyncTaskError,
+} from '@/types/asyncTask';
 import type { KnowledgeItemStatus } from '@/types/files';
 
 import type { KnowledgeBaseAccessCtx } from '../_helpers/knowledgeBaseAccess';
@@ -60,8 +65,7 @@ export const getKnowledgeItemStatusMap = async (
     ...new Set(fileItems.map((item) => item.embeddingTaskId).filter(Boolean)),
   ] as string[];
 
-  const [chunks, chunkTasks, embeddingTasks] = await Promise.all([
-    ctx.chunkModel.countByFileIds(fileIds),
+  const [chunkTasks, embeddingTasks] = await Promise.all([
     chunkTaskIds.length > 0
       ? ctx.asyncTaskModel.findByIds(chunkTaskIds, AsyncTaskType.Chunking)
       : Promise.resolve([]),
@@ -70,18 +74,19 @@ export const getKnowledgeItemStatusMap = async (
       : Promise.resolve([]),
   ]);
 
-  const chunkRows = chunks ?? [];
+  // A task reports success after its rows commit. Read the counts after the tasks
+  // so the last poll cannot show success with a count from before that commit.
+  const chunkRows = (await ctx.chunkModel.countByFileIds(fileIds)) ?? [];
   const chunkTaskRows = chunkTasks ?? [];
   const embeddingTaskRows = embeddingTasks ?? [];
 
-  const chunkCountMap = new Map(
-    chunkRows.filter((item) => item.id).map((item) => [item.id, item.count] as const),
-  );
+  const chunkCountMap = new Map(chunkRows.map((item) => [item.id, item] as const));
   const chunkTaskMap = new Map(chunkTaskRows.map((task) => [task.id, task] as const));
   const embeddingTaskMap = new Map(embeddingTaskRows.map((task) => [task.id, task] as const));
 
   return new Map(
     fileItems.map((item) => {
+      const counts = chunkCountMap.get(item.fileId ?? item.id);
       const chunkTask = item.chunkTaskId ? chunkTaskMap.get(item.chunkTaskId) : null;
       const embeddingTask = item.embeddingTaskId
         ? embeddingTaskMap.get(item.embeddingTaskId)
@@ -90,11 +95,14 @@ export const getKnowledgeItemStatusMap = async (
       return [
         item.id,
         {
-          chunkCount: chunkCountMap.get(item.fileId ?? item.id) ?? null,
+          chunkCount: counts?.count ?? null,
+          chunkTaskId: item.chunkTaskId ?? null,
           chunkingError: (chunkTask?.error as IAsyncTaskError | null | undefined) ?? null,
-          chunkingStatus: (chunkTask?.status as AsyncTaskStatus | null | undefined) ?? null,
+          chunkingStatus: (chunkTask?.status as FileIndexingStatus | null | undefined) ?? null,
+          embeddedChunkCount: counts?.embeddedChunkCount ?? 0,
           embeddingError: (embeddingTask?.error as IAsyncTaskError | null | undefined) ?? null,
-          embeddingStatus: (embeddingTask?.status as AsyncTaskStatus | null | undefined) ?? null,
+          embeddingStatus: (embeddingTask?.status as FileIndexingStatus | null | undefined) ?? null,
+          embeddingTaskId: item.embeddingTaskId ?? null,
           finishEmbedding: embeddingTask?.status === AsyncTaskStatus.Success,
           id: item.id,
         },

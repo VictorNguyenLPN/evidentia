@@ -9,7 +9,7 @@ import { ResourceModeToggle } from '@/features/ResourceManager/components/Resour
 
 import { CategoryMenu } from './CategoryMenu';
 
-const Header = memo(() => {
+const Header = memo(({ legacy = false }: { legacy?: boolean }) => {
   const { panelPaddingInline } = useNavItemMetrics();
 
   return (
@@ -17,7 +17,7 @@ const Header = memo(() => {
       <SideBarHeaderLayout
         left={<BackToHomeNavItem hoverTextOnly paddingInline={0} />}
         paddingInline={panelPaddingInline}
-        right={<ResourceModeToggle />}
+        right={legacy ? <ResourceModeToggle /> : undefined}
         showAccount={false}
       />
       <CategoryMenu />

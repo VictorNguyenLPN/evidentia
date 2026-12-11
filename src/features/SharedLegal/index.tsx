@@ -15,6 +15,7 @@ import { useLegalDocumentStore } from '@/store/legalDocument/store';
 
 import { Catalogue } from './Catalogue';
 import { DocumentReader } from './DocumentReader';
+import { DocumentReaderSkeleton } from './DocumentReaderSkeleton';
 
 const styles = stylex.create({
   page: { backgroundColor: cssVar.colorBgContainer },
@@ -24,6 +25,7 @@ const styles = stylex.create({
     flex: '1',
     overflowY: 'auto',
     overflowX: 'hidden',
+    scrollbarGutter: 'stable',
   },
 });
 
@@ -35,6 +37,7 @@ const Document = ({ id }: { id: string }) => {
       data={document}
       error={sync.error}
       isLoading={sync.isValidating || (!sync.isHydrated && !sync.error)}
+      loading={<DocumentReaderSkeleton />}
       onRetry={sync.revalidate}
     >
       {document && (

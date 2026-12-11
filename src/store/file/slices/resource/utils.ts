@@ -17,6 +17,7 @@ import { type ResourceListParams, type ResourceListValue } from './projection';
  */
 export const RESOURCE_POOL_KEYS = [
   'category',
+  'flatDocuments',
   'libraryId',
   'parentId',
   'sourceFilter',
@@ -33,6 +34,7 @@ export const getResourceQueryKey = (params?: ResourceQueryParams | null) => {
 
   return JSON.stringify({
     category: params.category ?? null,
+    flatDocuments: params.flatDocuments ?? null,
     libraryId: params.libraryId ?? null,
     parentId: params.parentId ?? null,
     q: params.q ?? null,
@@ -48,7 +50,7 @@ export const getResourceQueryKey = (params?: ResourceQueryParams | null) => {
  * key, but those switches clear the painted rows outright, so a surviving
  * client-only row only ever needs re-checking against these.
  */
-const OPTIMISTIC_POOL_FIELDS = ['category', 'libraryId', 'parentId'] as const;
+const OPTIMISTIC_POOL_FIELDS = ['category', 'flatDocuments', 'libraryId', 'parentId'] as const;
 
 /**
  * Whether a locally inserted row (an in-flight upload / create) belongs to the
@@ -175,6 +177,7 @@ export const listsMovedRowUnfiltered = (
   if (params.category && params.category !== 'all') return false;
   if (params.sourceFilter && params.sourceFilter !== 'all') return false;
   if (params.visibility) return false;
+  if (params.flatDocuments && resource.fileType === CUSTOM_FOLDER_FILE_TYPE) return false;
   if (!params.libraryId && !params.showFilesInKnowledgeBase && resource.knowledgeBaseId) {
     return false;
   }

@@ -31,6 +31,7 @@ import {
   assertCanPerformResourceAction,
   buildResourcePermissionState,
 } from '@/server/services/resourcePermission';
+import { TrashService } from '@/server/services/trash';
 import { hasWorkspaceScopedPermission } from '@/server/services/workspacePermission';
 import { TransferErrorCode } from '@/types/transferError';
 
@@ -230,14 +231,11 @@ export const documentRouter = router({
       if (!document) throw new TRPCError({ code: 'NOT_FOUND', message: 'Document not found' });
       await assertContentsNotInRestrictedKnowledgeBase(ctx, [input.id]);
 
-      const result = await ctx.documentService.deleteDocument(input.id);
-      if (ctx.workspaceId) {
-        await new ResourcePermissionModel(ctx.serverDB, ctx.workspaceId).removeAll(
-          'document',
-          input.id,
-        );
-      }
-      return result;
+      await new TrashService(
+        ctx.serverDB,
+        ctx.userId,
+        ctx.workspaceId ?? undefined,
+      ).trashLibraryItems({ documentIds: [input.id] });
     }),
 
   deleteDocuments: documentProcedure
@@ -255,12 +253,11 @@ export const documentRouter = router({
       }
       await assertContentsNotInRestrictedKnowledgeBase(ctx, ids);
 
-      const result = await ctx.documentService.deleteDocuments(ids);
-      if (ctx.workspaceId) {
-        const permissionModel = new ResourcePermissionModel(ctx.serverDB, ctx.workspaceId);
-        await Promise.all(ids.map((id) => permissionModel.removeAll('document', id)));
-      }
-      return result;
+      await new TrashService(
+        ctx.serverDB,
+        ctx.userId,
+        ctx.workspaceId ?? undefined,
+      ).trashLibraryItems({ documentIds: ids });
     }),
 
   getDocumentById: documentProcedure

@@ -26,6 +26,7 @@ import { getAbortError, throwIfAborted } from '@/server/services/agentRuntime/ab
 import type { ComposioService } from '@/server/services/composio';
 import { DocumentService } from '@/server/services/document';
 import type { MarketService } from '@/server/services/market';
+import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
 
 import { createRunFacts, type RunFacts } from '../runFacts';
 import { applyShareGateToAgentConfig } from '../shareGate';
@@ -894,6 +895,8 @@ export const execAgentTurn = async (
         approvalSourceToolMessageIds,
         autoSkillIds,
         autoStart,
+        resolveCompressionModel: () =>
+          resolveScopedServiceModel(deps.db, deps.userId, 'flash', deps.workspaceId),
         onOperationCreated,
         markTopicRunning: params.markTopicRunning,
         // From here the run's completion releases the slot and settles the

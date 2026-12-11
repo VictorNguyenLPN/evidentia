@@ -21,6 +21,11 @@ export enum AsyncTaskStatus {
   Success = 'success',
 }
 
+export const FILE_INDEXING_STOPPED = 'stopped';
+export type FileIndexingStatus = AsyncTaskStatus | typeof FILE_INDEXING_STOPPED;
+export type FileIndexingStage = 'chunk' | 'embedding';
+export type FileIndexingAction = 'resume' | 'restart' | 'start' | 'stop';
+
 export enum AsyncTaskErrorType {
   EmbeddingError = 'EmbeddingError',
 
@@ -131,9 +136,9 @@ export class AsyncTaskError implements IAsyncTaskError {
 export interface FileParsingTask {
   chunkCount?: number | null;
   chunkingError?: IAsyncTaskError | null;
-  chunkingStatus?: AsyncTaskStatus | null;
+  chunkingStatus?: FileIndexingStatus | null;
   embeddingError?: IAsyncTaskError | null;
-  embeddingStatus?: AsyncTaskStatus | null;
+  embeddingStatus?: FileIndexingStatus | null;
   finishEmbedding?: boolean;
 }
 

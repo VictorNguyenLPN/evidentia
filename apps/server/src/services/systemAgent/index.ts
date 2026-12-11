@@ -11,7 +11,6 @@ import {
   TOPIC_TITLE_JSON_SCHEMA,
   TOPIC_TITLE_PROMPT_VERSION,
 } from '@lobechat/prompts';
-import type { UserSystemAgentConfig, UserSystemAgentConfigKey } from '@lobechat/types';
 import { RequestTrigger } from '@lobechat/types';
 import debug from 'debug';
 
@@ -19,7 +18,7 @@ import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/types';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 
-import { resolveSystemAgentModelConfig } from './modelConfig';
+import { resolveScopedServiceModel } from './serviceModels';
 
 const log = debug('lobe-server:system-agent-service');
 
@@ -29,7 +28,6 @@ const log = debug('lobe-server:system-agent-service');
  * Encapsulates the common pattern: read user's systemAgent config → build chain prompt
  * → call LLM via generateObject → return structured result.
  *
- * Each public method corresponds to a `UserSystemAgentConfigKey` task type
  * (topic, translation, agentMeta, etc.).
  */
 export class SystemAgentService {
@@ -49,21 +47,28 @@ export class SystemAgentService {
    * @returns The generated title string, or null on failure
    */
   async generateTopicTitle(params: {
-    lastAssistantContent: string;
+    lastAssistantContent?: string;
     topicId: string;
     userPrompt: string;
   }): Promise<string | null> {
     const { userPrompt, lastAssistantContent, topicId } = params;
 
     try {
-      const { model, provider } = await this.getTaskModelConfig('topic');
+      const { model, provider } = await resolveScopedServiceModel(
+        this.db,
+        this.userId,
+        'flash',
+        this.workspaceId,
+      );
       const locale = await this.getUserLocale();
 
       log('generateTopicTitle: locale=%s, model=%s, provider=%s', locale, model, provider);
 
       const messages = [
         { content: userPrompt, role: 'user' as const },
-        { content: lastAssistantContent, role: 'assistant' as const },
+        ...(lastAssistantContent
+          ? [{ content: lastAssistantContent, role: 'assistant' as const }]
+          : []),
       ];
 
       const payload = chainSummaryTitle(messages, locale);
@@ -122,7 +127,12 @@ export class SystemAgentService {
     if (!content.trim()) return null;
 
     try {
-      const { model, provider } = await this.getTaskModelConfig('agentMeta');
+      const { model, provider } = await resolveScopedServiceModel(
+        this.db,
+        this.userId,
+        'flash',
+        this.workspaceId,
+      );
       const locale = await this.getUserLocale();
 
       log('generateSkillMeta: locale=%s, model=%s, provider=%s', locale, model, provider);
@@ -172,21 +182,6 @@ export class SystemAgentService {
   }
 
   // ============== Private Helpers ============== //
-
-  /**
-   * Get the model/provider config for a specific systemAgent task type.
-   * Falls back to DEFAULT_SYSTEM_AGENT_CONFIG when user has no custom settings.
-   */
-  private async getTaskModelConfig(
-    taskKey: UserSystemAgentConfigKey,
-  ): Promise<{ model: string; provider: string }> {
-    const userModel = new UserModel(this.db, this.userId);
-    const settings = await userModel.getUserSettings();
-    const systemAgent = settings?.systemAgent as Partial<UserSystemAgentConfig> | undefined;
-
-    const taskConfig = systemAgent?.[taskKey];
-    return resolveSystemAgentModelConfig({ taskConfig, taskKey });
-  }
 
   /**
    * Get the user's preferred response language (locale).

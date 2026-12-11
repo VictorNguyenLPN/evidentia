@@ -9,6 +9,7 @@ import { User } from '@/features/HomeSidebar/Header/components/User';
 import { useDensityTokens, useHeaderActionSize } from '@/styles/density';
 
 import { BackButton } from './components/BackButton';
+import { useCloseMobileNavDrawer } from './MobileDrawerContext';
 import { ToggleLeftPanelButton } from './ToggleLeftPanelButton';
 
 interface SideBarHeaderLayoutProps {
@@ -36,7 +37,8 @@ const SideBarHeaderLayout = memo<SideBarHeaderLayoutProps>(
     showTogglePanelButton = true,
   }) => {
     const { headerHeight } = useDensityTokens();
-    const topInset = getContainerTopInset();
+    const closeDrawer = useCloseMobileNavDrawer();
+    const topInset = closeDrawer ? 0 : getContainerTopInset();
     const headerActionSize = useHeaderActionSize(true);
 
     return (

@@ -4,6 +4,9 @@ import { memo } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { useAgentId } from '@/features/ChatInput/hooks/useAgentId';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
+import { useAgentStore } from '@/store/agent';
+import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { useUserStore } from '@/store/user';
 import { preferenceSelectors } from '@/store/user/selectors';
 
@@ -23,9 +26,11 @@ const Placeholder = memo<PlaceholderProps>(
     const wrapperShortcut = useCmdEnterToSend
       ? KeyEnum.Enter
       : combineKeys([KeyEnum.Mod, KeyEnum.Enter]);
-    const { t } = useTranslation('chat');
+    const { t } = useTranslation(['chat', 'home']);
+    const mobile = useIsMobileWeb();
 
     const agentId = useAgentId();
+    const inboxAgentId = useAgentStore(builtinAgentSelectors.inboxAgentId);
     const { isAgentRuntimeMode } = useEffectiveAgentMode(agentId);
 
     const isHeterogeneous = !!heterogeneousName;
@@ -37,6 +42,11 @@ const Placeholder = memo<PlaceholderProps>(
         </span>
       );
     }
+    if (!isHeterogeneous && !showAgentAssignmentHint && agentId && agentId === inboxAgentId)
+      return <span>{t('legal.placeholder', { ns: 'home' })}</span>;
+
+    if (mobile && !showAgentAssignmentHint && !isHeterogeneous)
+      return <span>{t('sendPlaceholderMobile')}</span>;
 
     const i18nKey = isHeterogeneous
       ? 'sendPlaceholderHeterogeneous'

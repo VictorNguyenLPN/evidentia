@@ -2,6 +2,8 @@ import { useEditor } from '@lobehub/editor/react';
 import type { ReactNode } from 'react';
 import { memo, useRef } from 'react';
 
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
+
 import { ReasoningConfigLoader } from './ReasoningConfigLoader';
 import { createStore, Provider } from './store';
 import { DEFAULT_CHAT_INPUT_FEATURE } from './store/initialState';
@@ -39,6 +41,8 @@ export const ChatInputProvider = memo<ChatInputProviderProps>(
     uploadContextKey,
   }) => {
     const editor = useEditor();
+    const mobileWeb = useIsMobileWeb();
+    const mobileLayout = mobile ?? mobileWeb;
     const slashMenuRef = useRef<HTMLDivElement>(null);
 
     return (
@@ -54,7 +58,7 @@ export const ChatInputProvider = memo<ChatInputProviderProps>(
             feature,
             leftActions,
             mentionItems,
-            mobile,
+            mobile: mobileLayout,
             rightActions,
             onVoiceMessageSend,
             sendButtonProps,
@@ -77,7 +81,7 @@ export const ChatInputProvider = memo<ChatInputProviderProps>(
           getMessages={getMessages}
           leftActions={leftActions}
           mentionItems={mentionItems}
-          mobile={mobile}
+          mobile={mobileLayout}
           queueSendWhileUploading={queueSendWhileUploading}
           resolveSendBlocked={resolveSendBlocked}
           rightActions={rightActions}

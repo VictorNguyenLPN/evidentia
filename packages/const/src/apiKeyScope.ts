@@ -350,6 +350,7 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   klavis: 'blocked',
   knowledge: rw('knowledge:read', 'knowledge:write'),
   knowledgeBase: rw('knowledge:read', 'knowledge:write'),
+  legalDocument: 'blocked',
   // Linear OAuth connections hold workspace tokens and are managed from Settings
   linear: 'blocked',
   llmGenerationTracing: 'blocked',
@@ -441,6 +442,7 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   workspaceCreds: 'blocked',
   workspaceData: 'blocked',
   workspaceMember: rw('workspace:read', null),
+  workspaceTeam: 'blocked',
   workspaceUsage: 'blocked',
   workspaceUserSettings: rw('workspace:read', 'workspace:write'),
 };

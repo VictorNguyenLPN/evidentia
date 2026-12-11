@@ -40,8 +40,9 @@ export const useHomeModelSwitch = (agentId: string | undefined) => {
   // wrong target. `canDisplayModel` settles once access and preference load.
   const isReady = !!agentId && isAgentLoaded && selection.canDisplayModel;
   // Same wording as the input's locked model trigger (`useModelLockTooltip`).
-  const lockTip =
-    selection.selectionLockReason === 'fixedByAgent'
+  const lockTip = selection.usesExecutorRole
+    ? t('setting:serviceModel.executorManaged')
+    : selection.selectionLockReason === 'fixedByAgent'
       ? t('chat:input.modelFixedTip')
       : selection.selectionLockReason === 'useOnly'
         ? t('setting:permission.accessTag.useOnlyTip')
@@ -49,7 +50,7 @@ export const useHomeModelSwitch = (agentId: string | undefined) => {
 
   const switchModel = async (target: ModelTarget): Promise<HomeModelSwitchResult> => {
     if (!agentId || !isReady) return 'loading';
-    if (!selection.canSelectModel) return 'locked';
+    if (!selection.canSelectModel || selection.usesExecutorRole) return 'locked';
 
     // The model-mode side effect (e.g. leaving Agent mode) only applies to the
     // Agent row; a member override stores the model alone.

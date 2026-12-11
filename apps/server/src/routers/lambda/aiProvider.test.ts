@@ -1,6 +1,6 @@
 // @vitest-environment node
 import type * as BusinessConst from '@lobechat/business-const';
-import { OFFICIAL_PROVIDER_DISABLE_ERROR } from '@lobechat/business-const';
+import { BRANDING_NAME, OFFICIAL_PROVIDER_DISABLE_ERROR } from '@lobechat/business-const';
 import { RequestTrigger } from '@lobechat/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -157,8 +157,7 @@ describe('aiProviderRouter', () => {
 
       // The type alone does not tell a CLI user what to do; the reason does.
       expect(result).toEqual({
-        error:
-          "ClientLlmExecutorUnavailable: ollama runs on the user's device, and no open LobeHub tab is attached to this request to run it.",
+        error: `ClientLlmExecutorUnavailable: ollama runs on the user's device, and no open ${BRANDING_NAME} tab is attached to this request to run it.`,
         model: 'qwen3:1.7b',
         ok: false,
       });
@@ -331,15 +330,26 @@ describe('aiProviderRouter', () => {
   });
 
   describe('getAiProviderList', () => {
-    it('should get AI provider list', async () => {
-      const mockList = [mockProviderDetail];
-      const mockGetList = vi.fn().mockResolvedValue(mockList);
+    it('lists supported builtin providers and existing custom providers', async () => {
+      const providers = ['openai', 'anthropic', 'google', 'groq', 'openrouter'].map((id) => ({
+        ...mockProviderDetail,
+        id,
+        source: 'builtin',
+      }));
+      const customProvider = { ...mockProviderDetail, enabled: false };
+      const mockGetList = vi
+        .fn()
+        .mockResolvedValue([
+          ...providers,
+          { ...mockProviderDetail, id: 'deepseek', source: 'builtin' },
+          customProvider,
+        ]);
       vi.mocked(AiInfraRepos).prototype.getAiProviderList = mockGetList;
 
       const caller = aiProviderRouter.createCaller(createMockContext());
       const result = await caller.getAiProviderList();
 
-      expect(result).toEqual(mockList);
+      expect(result).toEqual([...providers, customProvider]);
       expect(mockGetList).toHaveBeenCalled();
     });
   });

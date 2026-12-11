@@ -3,7 +3,7 @@ export interface NavHeaderLeadingInput {
   expand: boolean;
   /** macOS Electron, where the toggle lives in the titlebar. */
   isMacDesktop: boolean;
-  /** The mobile SPA bundle, which has no left panel. */
+  /** The header serves a mobile layout without a persistent left panel. */
   mobile: boolean;
   /** The header was given no left / right / center content. */
   noContent: boolean;

@@ -8,10 +8,10 @@ import {
   type UpdatePromptParams,
 } from '@lobechat/builtin-tool-agent-builder';
 import { builtinTools, isOnDemandBuiltinTool } from '@lobechat/builtin-tools';
-import { BRANDING_PROVIDER } from '@lobechat/business-const';
 import { legacyBuiltinSkillIds } from '@lobechat/mecha/builtinSkillGate';
 import { modelsResultsPrompt } from '@lobechat/prompts';
 import { parsePluginEntry, setBuiltinPluginMode, upsertConnectorEnabled } from '@lobechat/types';
+import { isEvidentiaModelProvider } from 'model-bank/modelProvider';
 
 import { getHiddenBuiltinModelsForUser } from '@/business/server/aiProvider';
 import { AgentModel } from '@/database/models/agent';
@@ -101,14 +101,13 @@ export const agentBuilderRuntime: ServerRuntimeRegistration = {
            * Keep the model tool empty until the user-scoped policy can be loaded.
            */
           const enabledProviders =
-            hiddenBuiltinModels === undefined ? [] : allProviders.filter((p) => p.enabled);
+            hiddenBuiltinModels === undefined
+              ? []
+              : allProviders.filter(
+                  (provider) => provider.enabled && isEvidentiaModelProvider(provider),
+                );
 
-          // LobeHub provider first, then by sort order
-          enabledProviders.sort((a, b) => {
-            if (a.id === BRANDING_PROVIDER) return -1;
-            if (b.id === BRANDING_PROVIDER) return 1;
-            return (a.sort ?? 999) - (b.sort ?? 999);
-          });
+          enabledProviders.sort((a, b) => (a.sort ?? 999) - (b.sort ?? 999));
 
           // Apply optional provider filter
           const filteredProviders = params.providerId

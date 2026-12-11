@@ -12,11 +12,11 @@ import { VerifyRunModel } from '@/database/models/verifyRun';
 import type { AcceptanceItem } from '@/database/schemas/verify';
 import { router } from '@/libs/trpc/lambda';
 import { notifyAcceptance } from '@/server/services/acceptanceReview/events';
+import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
 import {
   buildAcceptanceCheckUnion,
   mapWithConcurrency,
   REVIEW_PREDICT_CONCURRENCY,
-  REVIEW_PREDICT_MODEL_CONFIG,
   VerifyReviewPredictorService,
 } from '@/server/services/verify';
 import { acceptanceResponse } from '@/server/services/verify/acceptanceResponse';
@@ -252,9 +252,12 @@ export const reviewRouter = router({
         runs.map((run) => ({ results: resultsByRun.get(run.id) ?? [], run })),
       );
 
-      // Pinned, never the verifier's own model: the predictor reads screenshots,
-      // and a text-only verifier model silently judges frames it cannot see.
-      const modelConfig = REVIEW_PREDICT_MODEL_CONFIG;
+      const modelConfig = await resolveScopedServiceModel(
+        ctx.serverDB,
+        acceptance.userId,
+        'auditor',
+        acceptance.workspaceId ?? undefined,
+      );
 
       const predictor = new VerifyReviewPredictorService(
         ctx.serverDB,

@@ -32,6 +32,11 @@ const {
   mockParseFileToChunks: vi.fn(),
 }));
 
+vi.mock('./indexingAttempt', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  createIndexingAttempt: (await import('./indexingAttempt.testUtils')).mockIndexingAttempt,
+}));
+
 vi.mock('@/database/models/asyncTask', () => ({
   AsyncTaskModel: vi.fn(function () {
     return {
@@ -73,6 +78,7 @@ describe('ChunkService', () => {
     vi.clearAllMocks();
 
     mockAsyncTaskModelCreate.mockResolvedValue('task-1');
+    mockAsyncTaskModelFindById.mockResolvedValue(undefined);
     mockAsyncTaskModelUpdate.mockResolvedValue(undefined);
     mockChunkContent.mockResolvedValue({ chunks: [{ id: 'chunk-1', index: 0, text: 'chunk' }] });
     mockCreateAsyncCaller.mockResolvedValue({
@@ -92,6 +98,18 @@ describe('ChunkService', () => {
 
   afterEach(() => {
     consoleErrorSpy.mockRestore();
+  });
+
+  it.each(['stop', 'resume'] as const)('rejects %s for chunking', async (action) => {
+    await expect(
+      service.controlFileIndexing('file-1', 'chunk', action, 'task-1'),
+    ).rejects.toMatchObject({
+      code: 'BAD_REQUEST',
+    });
+
+    expect(mockAsyncTaskModelUpdate).not.toHaveBeenCalled();
+    expect(mockAsyncTaskModelCreate).not.toHaveBeenCalled();
+    expect(mockCreateAsyncCaller).not.toHaveBeenCalled();
   });
 
   describe('chunkContent', () => {
@@ -221,7 +239,9 @@ describe('ChunkService', () => {
     it('should skip creating a new task when skipExist is true and task already exists', async () => {
       mockFileModelFindById.mockResolvedValue({ chunkTaskId: 'existing-task', id: 'file-1' });
 
-      await expect(service.asyncParseFileToChunks('file-1', true)).resolves.toBeUndefined();
+      await expect(
+        service.asyncParseFileToChunks('file-1', { skipExist: true }),
+      ).resolves.toBeUndefined();
 
       expect(mockAsyncTaskModelCreate).not.toHaveBeenCalled();
       expect(mockFileModelUpdate).not.toHaveBeenCalled();
@@ -237,9 +257,25 @@ describe('ChunkService', () => {
         type: AsyncTaskType.Chunking,
       });
       expect(mockFileModelUpdate).toHaveBeenCalledWith('file-1', { chunkTaskId: 'task-1' });
+      await vi.waitFor(() =>
+        expect(mockParseFileToChunks).toHaveBeenCalledWith({ fileId: 'file-1', taskId: 'task-1' }),
+      );
       expect(mockCreateAsyncCaller).toHaveBeenCalledWith({ userId });
-      expect(mockParseFileToChunks).toHaveBeenCalledWith({ fileId: 'file-1', taskId: 'task-1' });
       expect(mockAsyncTaskModelUpdate).not.toHaveBeenCalled();
+    });
+
+    it('forwards the option for a chunk-only task to the async router', async () => {
+      await expect(service.asyncParseFileToChunks('file-1', { skipEmbedding: true })).resolves.toBe(
+        'task-1',
+      );
+
+      await vi.waitFor(() =>
+        expect(mockParseFileToChunks).toHaveBeenCalledWith({
+          fileId: 'file-1',
+          skipEmbedding: true,
+          taskId: 'task-1',
+        }),
+      );
     });
 
     it('should mark task as error when parse trigger fails asynchronously', async () => {

@@ -5,13 +5,11 @@ import type {
   EvalMemorySnapshot,
   EvalRunConfig,
   RubricType,
-  UserSystemAgentConfig,
 } from '@lobechat/types';
 
-import { UserModel } from '@/database/models/user';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 
-import { resolveSystemAgentModelConfig } from '../systemAgent/modelConfig';
+import { resolveScopedServiceModel } from '../systemAgent/serviceModels';
 import type { EvalRunDeps } from './types';
 
 /**
@@ -62,16 +60,10 @@ export const resolveEvalJudge = async (
     provider: (configured?.provider as string | undefined) || fromBenchmark.provider,
   };
   if (override.model && override.provider) {
-    return resolveSystemAgentModelConfig({ override, taskKey: 'topic' });
+    return { model: override.model, provider: override.provider };
   }
 
-  const settings = await new UserModel(deps.db, deps.userId).getUserSettings();
-  const systemAgent = settings?.systemAgent as Partial<UserSystemAgentConfig> | undefined;
-  return resolveSystemAgentModelConfig({
-    override,
-    taskConfig: systemAgent?.topic,
-    taskKey: 'topic',
-  });
+  return resolveScopedServiceModel(deps.db, deps.userId, 'auditor', deps.workspaceId);
 };
 
 /**

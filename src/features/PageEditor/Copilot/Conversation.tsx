@@ -16,6 +16,7 @@ import {
   conversationSelectors,
   useConversationStore,
 } from '@/features/Conversation';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors } from '@/store/agent/selectors';
 
@@ -31,6 +32,7 @@ const Search = actionMap['search'];
 const EMPTY_LEFT_ACTIONS: [] = [];
 
 const Conversation = memo(() => {
+  const mobile = useIsMobileWeb();
   const [setActiveAgentId, useFetchAgentConfig] = useAgentStore((s) => [
     s.setActiveAgentId,
     s.useFetchAgentConfig,
@@ -94,7 +96,7 @@ const Conversation = memo(() => {
           disableSend={lockedByOther}
           leftActions={EMPTY_LEFT_ACTIONS}
           leftContent={leftContent}
-          sendAreaPrefix={modelSelector}
+          sendAreaPrefix={mobile ? undefined : modelSelector}
           sendButtonProps={COMPACT_SEND_BUTTON_PROPS}
           showControlBar={false}
         />

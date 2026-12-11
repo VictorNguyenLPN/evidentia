@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
+import { useCloseMobileNavDrawer } from '@/features/NavPanel/MobileDrawerContext';
 
 export const SidebarSection = ({
   title,
@@ -27,6 +28,7 @@ export const SidebarSection = ({
   const id = useId();
   const headerStyle = useSectionTriggerStyle();
   const metrics = useNavItemMetrics();
+  const inDrawer = !!useCloseMobileNavDrawer();
   const label = t(open ? 'sidebar.collapseSection' : 'sidebar.expandSection', { name: title });
   return (
     <section aria-label={title}>
@@ -46,8 +48,12 @@ export const SidebarSection = ({
             </AccordionTrigger>
             {actions && (
               <div
-                className={cx(accordionStyles.action, accordionStyles.actionBorderless)}
                 style={{ paddingInlineEnd: metrics.paddingInline }}
+                className={cx(
+                  accordionStyles.action,
+                  accordionStyles.actionBorderless,
+                  inDrawer && accordionStyles.actionAlwaysVisible,
+                )}
               >
                 {actions}
               </div>

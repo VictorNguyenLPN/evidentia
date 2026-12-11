@@ -170,6 +170,7 @@ export interface ExecAgentTaskParams {
    * context so the supervisor run delegates to them instead of answering itself.
    */
   mentionedAgents?: RuntimeMentionedAgent[];
+  newTopicLlm?: { model: string; provider: string };
   /** @deprecated Mirror of `userMessage.metadata.pageSelections` for servers that predate it. */
   pageSelections?: PageSelection[];
   /** Parent message ID for regeneration/continue (skip user message creation, branch from this message) */

@@ -54,7 +54,7 @@ export class GoalExplorationPlanner {
     input: GoalExploreInput,
     goalConfig?: GoalConfig | null,
   ): Promise<GoalExplorationPlan> {
-    const model = await resolveGoalModelConfig(this.db, this.userId, goalConfig);
+    const model = await resolveGoalModelConfig(this.db, this.userId, goalConfig, this.workspaceId);
     const result = await new AiGenerationService(
       this.db,
       this.userId,

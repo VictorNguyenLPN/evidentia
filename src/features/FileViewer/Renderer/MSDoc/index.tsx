@@ -1,5 +1,6 @@
 'use client';
 
+import { stripFileNameIndex } from '@lobechat/utils/fileName';
 import { Center, Flexbox, Spin } from '@lobehub/ui';
 import { lazy, memo, Suspense } from 'react';
 
@@ -35,7 +36,10 @@ export const resolveContentType = (fileType?: string, fileName?: string): string
     if (OFFICE_MIME_TYPES[lowerFileType]) return OFFICE_MIME_TYPES[lowerFileType];
   }
 
-  const extension = fileName?.toLowerCase().split('.').at(-1);
+  const extension = stripFileNameIndex(fileName ?? '')
+    .toLowerCase()
+    .split('.')
+    .at(-1);
   return (extension && OFFICE_MIME_TYPES[extension]) || 'application/octet-stream';
 };
 

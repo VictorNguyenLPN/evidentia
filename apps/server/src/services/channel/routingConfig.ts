@@ -1,26 +1,21 @@
-import { DEFAULT_SYSTEM_AGENT_CONFIG } from '@lobechat/const';
-import type { SystemAgentItem, UserSystemAgentConfig } from '@lobechat/types';
+import { DEFAULT_SYSTEM_AGENT_CONFIG, resolveServiceModel } from '@lobechat/const';
+import type { UserSettings, UserSystemAgentConfig } from '@lobechat/types';
 
 import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/types';
-import { appEnv } from '@/envs/app';
-import { parseSystemAgent } from '@/server/globalConfig/parseSystemAgent';
+import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
 
-/**
- * Routing is enabled by default; enabled:false always opts out.
- * SYSTEM_AGENT=default=... never assigns a chat model to this decision-only slot.
- * Credentials still resolve as the actual message sender in the Channel's workspace.
- */
-export const resolveChannelRoutingConfig = async (db: LobeChatDatabase, userId: string) => {
+export const resolveChannelRoutingConfig = async (
+  db: LobeChatDatabase,
+  userId: string,
+  workspaceId?: string,
+) => {
   const settings = await new UserModel(db, userId).getUserSettings();
   const systemAgent = settings?.systemAgent as Partial<UserSystemAgentConfig> | undefined;
-  const task: Partial<SystemAgentItem> | undefined = systemAgent?.channelRouting;
-  const deployment = parseSystemAgent(appEnv.SYSTEM_AGENT).channelRouting;
-  const defaults = DEFAULT_SYSTEM_AGENT_CONFIG.channelRouting;
-  const enabled = task?.enabled ?? defaults.enabled;
-  if (!enabled) return null;
-  return {
-    model: task?.model || deployment?.model || defaults.model,
-    provider: task?.provider || deployment?.provider || defaults.provider,
-  };
+  if (!(systemAgent?.channelRouting?.enabled ?? DEFAULT_SYSTEM_AGENT_CONFIG.channelRouting.enabled))
+    return null;
+
+  return workspaceId
+    ? resolveScopedServiceModel(db, userId, 'decision', workspaceId)
+    : resolveServiceModel('decision', settings as Partial<UserSettings> | undefined);
 };

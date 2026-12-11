@@ -119,7 +119,7 @@ export const MentionSourceSync = memo<{ enabled: boolean }>(({ enabled }) => {
 
 MentionSourceSync.displayName = 'MentionSourceSync';
 
-export const useMentionCategories = (): MentionSource => {
+export const useMentionCategories = (enableAgentActions = true): MentionSource => {
   const { t } = useTranslation('chat');
   const currentAgentId = useAgentId();
   const pinnedAgents = useHomeStore(homeAgentListSelectors.pinnedAgents, isEqual);
@@ -140,10 +140,12 @@ export const useMentionCategories = (): MentionSource => {
   const externalMentionItems = useChatInputStore((s) => s.mentionItems);
   const isGroupChat = !!externalMentionItems;
 
-  const enabledSkills = useInstalledSkillsAndTools();
+  const enabledSkills = useInstalledSkillsAndTools(enableAgentActions);
 
   // `MentionSourceSync` keeps these lists synced; read only the stored rows.
-  const { agentsEnabled: marketAgentsEnabled, skillsEnabled: canInstall } = useMarketMentionScope();
+  const { agentsEnabled, skillsEnabled } = useMarketMentionScope();
+  const marketAgentsEnabled = enableAgentActions && agentsEnabled;
+  const canInstall = enableAgentActions && skillsEnabled;
   const marketAgentKey = marketAgentsEnabled
     ? assistantListQueryKey(normalizeAssistantListParams(MARKET_AGENT_QUERY))
     : undefined;
@@ -206,7 +208,7 @@ export const useMentionCategories = (): MentionSource => {
     // --- Agents (non-group only). Split private vs workspace so the picker
     // mirrors the sidebar's bucketing instead of mixing other members'
     // workspace agents with the caller's own private ones. ---
-    if (!isGroupChat) {
+    if (enableAgentActions && !isGroupChat) {
       // Compute the caller-owned private id set from the raw home-store
       // selectors BEFORE dedupe: dedupeAgents drops `currentAgentId` from the
       // candidate lists (so the picker never suggests self-mention), but the
@@ -464,6 +466,7 @@ export const useMentionCategories = (): MentionSource => {
     activeTopicId,
     isGroupChat,
     externalMentionItems,
+    enableAgentActions,
     enabledSkills,
     canInstall,
     marketAgentsEnabled,

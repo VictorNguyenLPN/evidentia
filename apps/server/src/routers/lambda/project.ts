@@ -19,12 +19,11 @@ import { ProjectOverviewRepository } from '@/database/repositories/projectOvervi
 import type { LobeChatDatabase } from '@/database/types';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
-import {
-  deleteProjectKeepingChannels,
-  leaveProjectChannels,
-} from '@/server/services/channel/projectMembership';
+import { AgentService } from '@/server/services/agent';
+import { leaveProjectChannels } from '@/server/services/channel/projectMembership';
 import { GoalService } from '@/server/services/goal';
 import { assertCanPerformResourceAction } from '@/server/services/resourcePermission';
+import { TrashService } from '@/server/services/trash';
 
 import { rethrowDuplicateProjectField } from './_helpers/projectConstraintErrors';
 import { projectModelOptions } from './_helpers/projectRights';
@@ -222,15 +221,25 @@ export const projectRouter = router({
     )
     .mutation(async ({ ctx, input }) => {
       try {
-        if (input.coordinatorAgentId) {
-          await assertResourceUsable(ctx, 'agent', input.coordinatorAgentId);
-        }
+        const inbox = await new AgentService(
+          ctx.serverDB,
+          ctx.userId,
+          ctx.workspaceId ?? undefined,
+        ).getBuiltinAgent('inbox');
+        if (!inbox?.id)
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Evid AI is unavailable.' });
+        const coordinatorAgentId = inbox.id;
+        if (input.coordinatorAgentId && input.coordinatorAgentId !== coordinatorAgentId)
+          throw new TRPCError({ code: 'BAD_REQUEST', message: 'Evidentia projects use Evid AI.' });
+        await assertResourceUsable(ctx, 'agent', coordinatorAgentId);
         // The repository owns the cross-aggregate transaction (main agent,
         // coordinator link and the optional repository environment). A taken
         // slug or identifier still surfaces as the field-level CONFLICT code.
         const project = await withMainAgent(
           ctx.projectModel,
-          await ctx.projectRepo.create(input).catch(rethrowDuplicateProjectField),
+          await ctx.projectRepo
+            .create({ ...input, coordinatorAgentId })
+            .catch(rethrowDuplicateProjectField),
         );
         return { data: project, message: 'Project created', success: true };
       } catch (error) {
@@ -242,9 +251,11 @@ export const projectRouter = router({
     try {
       return {
         data: requireResult(
-          await deleteProjectKeepingChannels(ctx.serverDB, input.id, () =>
-            ctx.projectRepo.delete(input.id),
-          ),
+          await new TrashService(
+            ctx.serverDB,
+            ctx.userId,
+            ctx.workspaceId ?? undefined,
+          ).trashProject(input.id),
         ),
         message: 'Project deleted',
         success: true,

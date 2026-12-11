@@ -1,3 +1,4 @@
+import { isDesktop } from '@lobechat/const';
 import { chainCompressContext } from '@lobechat/prompts';
 import { RequestTrigger } from '@lobechat/types';
 import { nanoid } from '@lobechat/utils';
@@ -15,6 +16,8 @@ import {
   getCompressionCandidateMessageIds,
 } from '@/store/chat/utils/compression';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
+import { getServiceModel } from '@/store/user/slices/settings/selectors/systemAgent';
+import { getUserStoreState } from '@/store/user/store';
 
 const isAbortError = (error: unknown, abortController?: AbortController) =>
   !!abortController?.signal.aborted ||
@@ -35,6 +38,16 @@ export interface ContextCompressionOptions {
 
 const createAbortError = () =>
   Object.assign(new Error('Compression cancelled'), { name: 'AbortError' });
+
+const resolveCompressionModel = (agentId: string, topicId: string, store: ChatStore) => {
+  if (!isDesktop) return getServiceModel(getUserStoreState(), 'flash');
+
+  const agentState = getAgentStoreState();
+  const topicModel = agentByIdSelectors.isAgentHeterogeneousById(agentId)(agentState)
+    ? undefined
+    : topicSelectors.getTopicModelById(topicId)(store);
+  return topicModel?.provider ? topicModel : agentSelectors.getAgentConfigById(agentId)(agentState);
+};
 
 export interface ContextCompressionParams extends ContextCompressionOptions {
   context: Record<string, any>;
@@ -108,18 +121,8 @@ export const executeContextCompression = async (
     get().replaceMessages(serverMessages, { context: context as any });
     get().associateMessageWithOperation(messageGroupId, operationId);
 
-    // 2. Generate summary via LLM. Match the runtime's auto-compression model resolution: a model
-    // pinned to the topic wins over the agent default (see streamingExecutor).
-    // The summary goes through the regular chat endpoint, so only an API pin is usable:
-    // heterogeneous topics pin the CLI runtime (e.g. `cursor/default`), and a model-only legacy
-    // pin has no provider to route to. Both keep the agent default.
-    const agentState = getAgentStoreState();
-    const topicModel = agentByIdSelectors.isAgentHeterogeneousById(agentId)(agentState)
-      ? undefined
-      : topicSelectors.getTopicModelById(topicId)(get());
-    const { model, provider } = topicModel?.provider
-      ? topicModel
-      : agentSelectors.getAgentConfigById(agentId)(agentState);
+    // 2. Generate the summary with the configured compression model.
+    const { model, provider } = resolveCompressionModel(agentId, topicId, get());
     const compressionPayload = chainCompressContext(messagesToSummarize);
     let summaryContent = '';
     let summaryError: Error | undefined;

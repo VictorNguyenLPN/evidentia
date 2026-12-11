@@ -84,7 +84,7 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
   useActiveWorkspaceSlug: () => workspaceMock.slug,
 }));
 
-const labState = vi.hoisted(() => ({ enableTopicBugReport: false }));
+const labState = vi.hoisted(() => ({ chatUsageMode: 'balanced', enableTopicBugReport: false }));
 const bugReportTargetMock = vi.hoisted(() => vi.fn());
 vi.mock('@/business/client/hooks/useTopicBugReportMenuItem', () => ({
   useTopicBugReportMenuItem: (target: unknown) => {
@@ -99,6 +99,7 @@ vi.mock('@/store/user/selectors', () => ({
   labPreferSelectors: {
     enableTopicBugReport: (state: typeof labState) => state.enableTopicBugReport,
   },
+  userGeneralSettingsSelectors: { chatUsageMode: (state: typeof labState) => state.chatUsageMode },
 }));
 
 vi.mock('@/components/RenameModal', () => ({
@@ -181,6 +182,7 @@ describe('useTopicItemDropdownMenu', () => {
     workspaceMock.id = null;
     workspaceMock.slug = null;
     labState.enableTopicBugReport = false;
+    labState.chatUsageMode = 'balanced';
     agentMapFixture.value = {};
   });
 
@@ -370,6 +372,16 @@ describe('useTopicItemDropdownMenu', () => {
     await item.onClick?.({} as never);
     expect(autoRenameMock).toHaveBeenCalledWith('topic-1', 'agent-other');
     expect(refreshProjectTopicsMock).toHaveBeenCalledWith('project-1');
+  });
+
+  it('keeps manual rename available and omits model-assisted rename in Economy', () => {
+    labState.chatUsageMode = 'economy';
+    const { result } = renderHook(() =>
+      useTopicItemDropdownMenu({ id: 'topic-1', title: 'Topic' }),
+    );
+    const menu = result.current.dropdownMenu();
+    expect(getMenuItem(menu, 'autoRename')).toBeUndefined();
+    expect(getMenuItem(menu, 'rename')).toBeDefined();
   });
 
   it('duplicates a Project topic without requiring an Agent sidebar cache', async () => {

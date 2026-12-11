@@ -1,3 +1,4 @@
+import { CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
 import debug from 'debug';
 import { useLayoutEffect } from 'react';
 
@@ -433,6 +434,8 @@ export class ResourceActionImpl {
       return true;
     }
 
+    if (queryParams.flatDocuments) return resource.fileType === CUSTOM_FOLDER_FILE_TYPE;
+
     const inFolderView = queryParams.parentId != null;
     if (!inFolderView) return !!resource.parentId;
     if (!resource.parentId) return true;
@@ -459,6 +462,8 @@ export class ResourceActionImpl {
       const candidate = `${resource.name} ${resource.title ?? ''}`.trim().toLowerCase();
       if (!candidate.includes(keyword)) return false;
     }
+
+    if (queryParams.flatDocuments) return resource.fileType !== CUSTOM_FOLDER_FILE_TYPE;
 
     if (queryParams.parentId == null) {
       return (resource.parentId ?? null) === null;
@@ -705,11 +710,11 @@ export class ResourceActionImpl {
     }
   };
 
-  deleteResource = async (id: string): Promise<void> => {
+  deleteResource = async (id: string, backingFileId = id): Promise<void> => {
     const token = this.#beginListOptimistic((data) => this.#removeRows(data, new Set([id])));
 
     try {
-      await resourceService.deleteResource(id);
+      await resourceService.deleteResource(backingFileId);
       this.#commitListOptimistic(token, 'deleteResource');
     } catch (error) {
       token?.rollback();
@@ -725,7 +730,7 @@ export class ResourceActionImpl {
     // The file manager's by-id detail replica persists, so a confirmed deletion
     // has to evict it as well: otherwise a direct visit to the deleted id
     // repaints it until a NOT_FOUND answer arrives, and offline it never does.
-    this.#get().forgetKnowledgeItems([id]);
+    this.#get().forgetKnowledgeItems(backingFileId === id ? [id] : [id, backingFileId]);
   };
 
   deleteResources = async (ids: string[]) => {
@@ -1021,10 +1026,13 @@ export class ResourceActionImpl {
         ResourceItem,
         | 'id'
         | 'chunkCount'
+        | 'chunkTaskId'
         | 'chunkingError'
         | 'chunkingStatus'
+        | 'embeddedChunkCount'
         | 'embeddingError'
         | 'embeddingStatus'
+        | 'embeddingTaskId'
         | 'finishEmbedding'
       >
     >,
@@ -1048,16 +1056,23 @@ export class ResourceActionImpl {
           return {
             ...resource,
             chunkCount: status.chunkCount !== undefined ? status.chunkCount : resource.chunkCount,
+            chunkTaskId:
+              status.chunkTaskId !== undefined ? status.chunkTaskId : resource.chunkTaskId,
             chunkingError:
               status.chunkingError !== undefined ? status.chunkingError : resource.chunkingError,
             chunkingStatus:
               status.chunkingStatus !== undefined ? status.chunkingStatus : resource.chunkingStatus,
+            embeddedChunkCount: status.embeddedChunkCount ?? resource.embeddedChunkCount,
             embeddingError:
               status.embeddingError !== undefined ? status.embeddingError : resource.embeddingError,
             embeddingStatus:
               status.embeddingStatus !== undefined
                 ? status.embeddingStatus
                 : resource.embeddingStatus,
+            embeddingTaskId:
+              status.embeddingTaskId !== undefined
+                ? status.embeddingTaskId
+                : resource.embeddingTaskId,
             finishEmbedding:
               status.finishEmbedding !== undefined
                 ? status.finishEmbedding

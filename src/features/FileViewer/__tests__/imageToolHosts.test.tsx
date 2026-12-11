@@ -3,12 +3,17 @@
  */
 import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { FileDocumentPreview } from '@/features/FileViewer/FileDocumentPreview';
+import { FilePreview as PortalFilePreview } from '@/features/Portal/FilePreview/Body';
+import { FilePreviewer } from '@/features/ResourceManager/components/Editor/FileContent';
+import { FilePreview } from '@/features/ResourceManager/components/Explorer/FileDetailPanel/FilePreview';
 import type { FileListItem } from '@/types/files';
 
 /** Records what each host hands to the shared viewer. */
 const viewerProps = vi.hoisted(() => [] as Array<Record<string, unknown>>);
+const useFetchKnowledgeItem = vi.hoisted(() => vi.fn());
 
 vi.mock('@/features/FileViewer', () => ({
   FileViewer: (props: { imageTools?: ReactNode } & Record<string, unknown>) => {
@@ -38,8 +43,7 @@ const file: FileListItem = {
 
 vi.mock('@/store/file', () => ({
   fileManagerSelectors: { getFileById: () => () => file },
-  useFileStore: (selector: (s: unknown) => unknown) =>
-    selector({ useFetchKnowledgeItem: () => ({ data: file }) }),
+  useFileStore: (selector: (s: unknown) => unknown) => selector({ useFetchKnowledgeItem }),
 }));
 
 vi.mock('@/store/chat', () => ({
@@ -55,9 +59,27 @@ vi.mock('@/store/chat/selectors', () => ({
 }));
 
 describe('image tool hosts', () => {
-  it('resource detail panel mounts the editing tools on the real file id', async () => {
-    const { FilePreview } =
-      await import('@/features/ResourceManager/components/Explorer/FileDetailPanel/FilePreview');
+  beforeEach(() => {
+    useFetchKnowledgeItem.mockReset().mockReturnValue({ data: file });
+  });
+
+  it('read-only file document preview uses the real file id without editing tools', () => {
+    viewerProps.length = 0;
+    render(<FileDocumentPreview fileId={'file_img'} />);
+
+    expect(screen.getByTestId('file-viewer')).toBeInTheDocument();
+    expect(screen.queryByTestId('image-edit-tools')).not.toBeInTheDocument();
+    expect(viewerProps.at(-1)).toMatchObject({ id: 'file_img' });
+  });
+
+  it('keeps the file preview when a background refresh fails temporarily', () => {
+    useFetchKnowledgeItem.mockReturnValue({ data: file, error: { status: 503 }, mutate: vi.fn() });
+    render(<FileDocumentPreview fileId={'file_img'} />);
+
+    expect(screen.getByTestId('file-viewer')).toBeInTheDocument();
+  });
+
+  it('resource detail panel mounts the editing tools on the real file id', () => {
     viewerProps.length = 0;
     render(<FilePreview file={file} />);
 
@@ -65,19 +87,16 @@ describe('image tool hosts', () => {
     expect(viewerProps.at(-1)).toMatchObject({ id: 'file_img' });
   });
 
-  it('full-screen resource editor mounts the tools and forwards close', async () => {
-    const { FilePreviewer: FileContent } =
-      await import('@/features/ResourceManager/components/Editor/FileContent');
+  it('full-screen resource editor mounts the tools and forwards close', () => {
     const onClose = vi.fn();
     viewerProps.length = 0;
-    render(<FileContent fileId={'file_img'} onClose={onClose} />);
+    render(<FilePreviewer fileId={'file_img'} onClose={onClose} />);
 
     expect(screen.getByTestId('image-edit-tools')).toBeInTheDocument();
     expect(viewerProps.at(-1)).toMatchObject({ onClose });
   });
 
-  it('conversation portal file preview mounts the tools', async () => {
-    const { FilePreview: PortalFilePreview } = await import('@/features/Portal/FilePreview/Body');
+  it('conversation portal file preview mounts the tools', () => {
     viewerProps.length = 0;
     render(<PortalFilePreview />);
 

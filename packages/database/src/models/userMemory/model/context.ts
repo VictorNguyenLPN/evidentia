@@ -34,6 +34,7 @@ export interface UserMemoryModelContext {
     },
   ) => UserMemoryInsert;
   readonly db: LobeChatDatabase;
+  readonly embeddingModelKey?: string;
   extractSourceMetadata: (metadata?: Record<string, unknown> | null) => {
     sourceId?: string;
     sourceType?: MemorySourceType;

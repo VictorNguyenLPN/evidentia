@@ -36,6 +36,7 @@ import {
   ForeignLiveRunError,
   TopicStartReservationError,
 } from '@/server/services/aiAgent/topicStartReservation';
+import { assertAvailableChatLlm } from '@/server/services/systemAgent/serviceModels';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 
 import type { ExecAgentInput } from './execSchemas';
@@ -306,7 +307,20 @@ export const execRouter = router({
       );
       if (bridged) return bridged;
 
-      const { supersedeLiveRun: _supersede, ...request } = foldLegacyUserMessageFields(input);
+      const {
+        newTopicLlm,
+        supersedeLiveRun: _supersede,
+        ...request
+      } = foldLegacyUserMessageFields(input);
+      if (newTopicLlm) {
+        if (appContext?.topicId || parentMessageId) {
+          throw new TRPCError({
+            code: 'BAD_REQUEST',
+            message: 'Switch the model on the existing conversation.',
+          });
+        }
+        await assertAvailableChatLlm(ctx.serverDB, ctx, newTopicLlm);
+      }
       const result = await startComposerRun(
         {
           aiAgentService: ctx.aiAgentService,
@@ -319,6 +333,7 @@ export const execRouter = router({
         },
         {
           ...request,
+          ...newTopicLlm,
           acceptsArtboardWorks: acceptsArtboardWorksOf(input.streamFeatures),
           acceptsFileWorks: acceptsFileWorksOf(input.streamFeatures),
           acceptsMemberRuntimeEnd: acceptsMemberRuntimeEndOf(input.streamFeatures),

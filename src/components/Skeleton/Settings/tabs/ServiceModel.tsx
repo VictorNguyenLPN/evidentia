@@ -1,65 +1,21 @@
-'use client';
+import { EVIDENTIA_SERVICE_MODEL_ROLES } from '@lobechat/types';
+import { Flexbox, Skeleton } from '@lobehub/ui';
+import { Form, useForm } from '@lobehub/ui/form';
+import * as stylex from '@stylexjs/stylex';
 
-import { Flexbox } from '@lobehub/ui';
-import { Form } from '@lobehub/ui/form';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { FORM_STYLE } from '@/const/layoutTokens';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
+import { densityVars } from '@/styles/densityVars';
 
-import {
-  featureFlagsSelectors,
-  serverConfigSelectors,
-  useServerConfigStore,
-} from '@/store/serverConfig';
-
-import { SkeletonBar } from '../../Bar';
 import { SettingsSectionSkeleton } from '../Section';
-import { sectionGroupStyles } from '../sectionGroupStyles';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
-/** Width of the settled tier picker (`PICKER_WIDTH` is the advanced column; the picker is close). */
-const PICKER = { height: 32, width: 260 };
+const styles = stylex.create({
+  model: { flexGrow: '2', flexShrink: '1', flexBasis: '210px', minWidth: 0 },
+  provider: { flexGrow: '1', flexShrink: '1', flexBasis: '150px', minWidth: 0 },
+});
 
-type Text = ReturnType<typeof useSkeletonText>;
-
-/** One model card: tier title + description head, the picker row, and optionally the 「高级」 line. */
-const TierGroup = ({
-  advanced,
-  desc,
-  label,
-  text,
-  title,
-}: {
-  advanced?: boolean;
-  desc: string;
-  label?: string;
-  text: Text;
-  title: string;
-}) => (
-  <Form.Group
-    className={sectionGroupStyles.group}
-    collapsible={false}
-    desc={text(desc, 220, 12)}
-    title={text(title, 80, 18)}
-    variant={'filled'}
-  >
-    <Flexbox paddingInline={16}>
-      <Flexbox horizontal align={'center'} height={64} justify={'space-between'}>
-        <span style={{ fontSize: 14 }}>{text(label ?? 'serviceModel.tierPicker', 32, 14)}</span>
-        <SkeletonBar height={PICKER.height} radius={cssVar.borderRadius} width={PICKER.width} />
-      </Flexbox>
-      {advanced && (
-        <Flexbox horizontal align={'center'} gap={8} height={24} style={{ marginBottom: 16 }}>
-          <span style={{ color: cssVar.colorTextSecondary, fontSize: 12, fontWeight: 500 }}>
-            {text('serviceModel.advanced.title', 28, 12)}
-          </span>
-          <SkeletonBar height={12} width={240} />
-        </Flexbox>
-      )}
-    </Flexbox>
-  </Form.Group>
-);
-
-/** The image-generation form below the model cards: one default-count slider row. */
 export const ImageSettingsSkeleton = () => {
   const text = useSkeletonText('setting');
 
@@ -77,53 +33,39 @@ export const ImageSettingsSkeleton = () => {
   );
 };
 
-/**
- * The service-model tab: one grouped form of model cards 16px apart (main and
- * flash carry a folded 「高级」 line), then the image form 36px below.
- */
 export const ServiceModelFormSkeleton = () => {
+  const form = useForm();
   const text = useSkeletonText('setting');
-  const enableChannels = useServerConfigStore(serverConfigSelectors.enableChannels);
+  const mobile = useIsMobileWeb();
 
   return (
-    <Flexbox aria-busy gap={16}>
-      {(['main', 'flash', 'verify', 'embedding'] as const).map((tier) => (
-        <TierGroup
-          advanced={tier === 'main' || tier === 'flash'}
-          desc={`serviceModel.tier.${tier}.desc`}
-          key={tier}
-          text={text}
-          title={`serviceModel.tier.${tier}.title`}
-        />
-      ))}
-      <TierGroup
-        desc={'serviceModel.voice.desc'}
-        label={'systemAgent.asr.title'}
-        text={text}
-        title={'serviceModel.voice.title'}
-      />
-      {enableChannels && (
-        <TierGroup
-          desc={'systemAgent.channelRouting.modelDesc'}
-          text={text}
-          title={'systemAgent.channelRouting.title'}
-        />
-      )}
-    </Flexbox>
+    <Form
+      aria-busy
+      collapsible={false}
+      form={form}
+      itemsType="group"
+      variant="filled"
+      items={EVIDENTIA_SERVICE_MODEL_ROLES.map((role) => ({
+        children: (
+          <Flexbox paddingBlock={12}>
+            <Flexbox horizontal gap={8} width="100%" wrap="wrap">
+              <Skeleton
+                className={stylex.props(styles.provider).className}
+                style={{ minHeight: mobile ? 44 : densityVars.controlHeight }}
+              />
+              <Skeleton
+                className={stylex.props(styles.model).className}
+                style={{ minHeight: mobile ? 48 : densityVars.controlHeight }}
+              />
+            </Flexbox>
+          </Flexbox>
+        ),
+        desc: text(`serviceModel.role.${role}.desc`, 200, 12),
+        title: text(`serviceModel.role.${role}.title`, 110, 18),
+      }))}
+      {...FORM_STYLE}
+    />
   );
 };
 
-const Body = () => {
-  const { showAiImage } = useServerConfigStore(featureFlagsSelectors);
-
-  return (
-    <>
-      <ServiceModelFormSkeleton />
-      {showAiImage && <ImageSettingsSkeleton />}
-    </>
-  );
-};
-
-const ServiceModelSkeleton: SettingsTabSkeleton = { Body };
-
-export { ServiceModelSkeleton };
+export const ServiceModelSkeleton: SettingsTabSkeleton = { Body: ServiceModelFormSkeleton };

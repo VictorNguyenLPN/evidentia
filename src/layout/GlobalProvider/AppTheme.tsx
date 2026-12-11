@@ -22,7 +22,7 @@ import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 import { useUserStore } from '@/store/user';
 import { preferenceSelectors, userGeneralSettingsSelectors } from '@/store/user/selectors';
-import { resolveEffectiveDensity } from '@/styles/density';
+import { useInterfaceDensity } from '@/styles/density';
 import { compactDensityTheme } from '@/styles/densityTheme';
 import { sx } from '@/styles/sx';
 import { setCookie } from '@/utils/client/cookie';
@@ -63,12 +63,12 @@ const AppTheme = memo<AppThemeProps>(
     customFontFamily,
   }) => {
     const language = useGlobalStore(systemStatusSelectors.language);
-    const [primaryColor, neutralColor, fontAntialiasing, interfaceDensity] = useUserStore((s) => [
+    const [primaryColor, neutralColor, fontAntialiasing] = useUserStore((s) => [
       userGeneralSettingsSelectors.primaryColor(s),
       userGeneralSettingsSelectors.neutralColor(s),
       userGeneralSettingsSelectors.fontAntialiasing(s),
-      userGeneralSettingsSelectors.interfaceDensity(s),
     ]);
+    const effectiveDensity = useInterfaceDensity();
     const [userFontFamily, userFontFamilyCode] = useUserStore((s) => [
       preferenceSelectors.fontFamily(s),
       preferenceSelectors.terminalFontFamily(s),
@@ -133,7 +133,6 @@ const AppTheme = memo<AppThemeProps>(
     }, [fontAntialiasing]);
 
     useEffect(() => {
-      const effectiveDensity = resolveEffectiveDensity(interfaceDensity);
       document.documentElement.dataset.density = effectiveDensity;
       if (effectiveDensity !== 'compact') return;
       const classes =
@@ -141,7 +140,7 @@ const AppTheme = memo<AppThemeProps>(
       if (classes.length === 0) return;
       document.documentElement.classList.add(...classes);
       return () => document.documentElement.classList.remove(...classes);
-    }, [interfaceDensity]);
+    }, [effectiveDensity]);
 
     return (
       <AppearanceMotion>

@@ -1,9 +1,17 @@
 import { createReplicaSlice, recordLens } from '@/libs/replica';
 import { legalDocumentService } from '@/services/legalDocument';
-import type { SharedLegalDocument, SharedLegalDocumentSummary } from '@/types/legalDocument';
+import type {
+  SharedLegalDocument,
+  SharedLegalDocumentSummary,
+  SharedLegalEmbeddingSummary,
+} from '@/types/legalDocument';
 
 import { initialState, type LegalDocumentState } from './initialState';
-import { legalDetailResource, legalListResource } from './projection';
+import {
+  legalDetailResource,
+  legalEmbeddingSummaryResource,
+  legalListResource,
+} from './projection';
 import { useLegalDocumentStore } from './store';
 
 export class LegalDocumentActions {
@@ -21,12 +29,21 @@ export class LegalDocumentActions {
     stateKey: 'detailReplica',
     view: recordLens<LegalDocumentState, SharedLegalDocument>('detail'),
   });
+  readonly #embeddingSummary = createReplicaSlice(legalEmbeddingSummaryResource, {
+    fetcher: () => legalDocumentService.embeddingSummary(),
+    get: useLegalDocumentStore.getState,
+    set: useLegalDocumentStore.setState,
+    stateKey: 'embeddingSummaryReplica',
+    view: recordLens<LegalDocumentState, SharedLegalEmbeddingSummary>('embeddingSummaries'),
+  });
 
   useFetchList = () => this.#list.useSync({});
+  useFetchEmbeddingSummary = () => this.#embeddingSummary.useSync({});
   useFetchDetail = (id?: string) => this.#detail.useSync(id ? { id } : null);
   reset = () => {
     void this.#list.clear();
     void this.#detail.clear();
+    void this.#embeddingSummary.clear();
     useLegalDocumentStore.setState(initialState);
   };
 }

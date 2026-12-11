@@ -12,14 +12,25 @@ vi.mock('@/database/models/user', () => ({
 }));
 
 describe('resolveGoalModelConfig', () => {
-  it("uses the goal's planning model without reading the system setting", async () => {
+  it("uses the goal's legacy planning model when its role has not been configured", async () => {
     await expect(
       resolveGoalModelConfig({} as never, 'user-1', {
         model: 'gemini-3.8-flash',
         provider: 'google',
       }),
     ).resolves.toEqual({ model: 'gemini-3.8-flash', provider: 'google' });
-    expect(getUserSettings).not.toHaveBeenCalled();
+    expect(getUserSettings).toHaveBeenCalledWith();
+  });
+
+  it('uses the role assignment before the legacy goal model', async () => {
+    const ref = { model: 'planner', provider: 'custom' };
+    getUserSettings.mockResolvedValue({ systemAgent: { roles: { orchestrator: ref } } });
+    await expect(
+      resolveGoalModelConfig({} as never, 'user-1', {
+        model: 'legacy',
+        provider: 'google',
+      }),
+    ).resolves.toEqual(ref);
   });
 
   it('falls back to the system goal model without a complete goal pick', async () => {

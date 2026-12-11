@@ -3,6 +3,12 @@ import { describe, expect, it } from 'vitest';
 import { getChunkingLoaderType, isChunkingSupported } from './loaderType';
 
 describe('getChunkingLoaderType', () => {
+  it('detects the original format from a numbered upload title', () => {
+    expect(getChunkingLoaderType('main.tex (2)')).toBe('latex');
+    expect(getChunkingLoaderType('report.pdf (10)')).toBe('pdf');
+    expect(getChunkingLoaderType('floor-plan.dwg (2)')).toBeUndefined();
+  });
+
   it('resolves the loader the chunker dispatches on', () => {
     expect(getChunkingLoaderType('Report.PDF')).toBe('pdf');
     expect(getChunkingLoaderType('slides.pptx')).toBe('ppt');

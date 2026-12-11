@@ -10,9 +10,9 @@ import { MobileNavPanelButton } from './MobileNavPanelButton';
  * toggle: a back button, and the route's sidebar as a drawer when it has one.
  * Use it in custom page headers that do not go through `NavHeader`.
  */
-const MobileHeaderNav = memo(() => (
+const MobileHeaderNav = memo(({ showBack = true }: { showBack?: boolean }) => (
   <>
-    <MobileBackButton />
+    {showBack && <MobileBackButton />}
     <MobileNavPanelButton />
   </>
 ));

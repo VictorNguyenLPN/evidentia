@@ -1,4 +1,6 @@
 export default {
+  'FileManager.actions.openItem': 'Open',
+  'FileManager.actions.previewItem': 'Preview',
   'ArgsInput.addArgument': 'Add Argument',
   'ArgsInput.argumentPlaceholder': 'Argument {{index}}',
   'ArgsInput.enterFirstArgument': 'Enter first argument...',
@@ -29,19 +31,17 @@ export default {
     'Split the file into multiple text chunks and embedding them for semantic search and file dialogue.',
   'FileManager.actions.chunkingUnsupported': 'This file does not support chunking.',
   'FileManager.actions.confirmDelete':
-    'You are about to delete this file. Once deleted, it cannot be recovered. Please confirm your action.',
+    'Move this item to Trash? You can restore it within 30 days.',
   'FileManager.actions.confirmDeleteFolder':
-    'You are about to delete this folder and all of its contents. This action cannot be undone. Please confirm your decision.',
-  'FileManager.actions.confirmDeleteAllFiles':
-    'You are about to delete all results in the current view. Once deleted, they cannot be recovered. Please confirm your action.',
+    'Move this folder and its contents to Trash? You can restore them within 30 days.',
+  'FileManager.actions.confirmDeleteAllFiles': 'Move all results in this view to Trash?',
   'FileManager.actions.confirmDeleteAllOwnFiles':
-    'You are about to delete all results you created in the current view. Items created by other Workspace members will remain. Once deleted, they cannot be recovered.',
+    'Move the items you created in this view to Trash? Items created by other members will stay here.',
   'FileManager.actions.confirmDeleteAllWorkspaceAcknowledge':
-    "I understand that this permanently deletes other members' data.",
+    'I understand this moves other members’ items to Trash.',
   'FileManager.actions.confirmDeleteAllWorkspaceFiles':
-    'You are about to delete every result in the current Workspace view, including items uploaded by other members. This action cannot be undone.',
-  'FileManager.actions.confirmDeleteMultiFiles':
-    'You are about to delete the selected {{count}} files. Once deleted, they cannot be recovered. Please confirm your action.',
+    'Move every result in this Workspace view to Trash, including items from other members?',
+  'FileManager.actions.confirmDeleteMultiFiles': 'Move the selected {{count}} items to Trash?',
   'FileManager.actions.confirmRemoveFromLibrary':
     "You're about to remove {{count}} selected file(s) from the knowledge base. They'll still be available in All Files. Confirm to continue.",
   'FileManager.actions.copyUrl': 'Copy Link',
@@ -50,7 +50,7 @@ export default {
   'FileManager.actions.createChunkingTask': 'Preparing...',
   'FileManager.actions.createFolderFailedRetry':
     "Couldn't create the folder. Check your network and try again.",
-  'FileManager.actions.deleteSuccess': 'File deleted successfully.',
+  'FileManager.actions.deleteSuccess': 'Moved to Trash.',
   'FileManager.actions.deleteAll': 'Delete All Items',
   'FileManager.actions.deleteAllOwn': 'Delete All Items I Created',
   'FileManager.actions.downloadError': 'Failed to download the file',

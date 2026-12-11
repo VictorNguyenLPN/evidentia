@@ -77,9 +77,16 @@ describe('legal project conversation membership', () => {
   });
   it('blocks the composer when loading the owning project fails', () => {
     fixture.topic = { id: 'chat', projectId: 'a' };
-    fixture.projectError = new Error('denied');
+    fixture.projectError = Object.assign(new Error('denied'), { status: 403 });
     open('/?project=a&topic=chat');
     expect(screen.getByText('Request failed')).toBeTruthy();
     expect(screen.queryByText('Composer')).toBeNull();
+  });
+  it('keeps the loaded chat when a background refresh fails', () => {
+    fixture.topic = { id: 'chat', projectId: 'a' };
+    fixture.topicError = new Error('offline');
+    open('/?project=a&topic=chat');
+    expect(screen.getByText('Request failed')).toBeTruthy();
+    expect(screen.getByText('Composer')).toBeTruthy();
   });
 });

@@ -3,24 +3,25 @@
 import { HotkeyScopeEnum } from '@lobechat/const/hotkeys';
 import { Flexbox } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
-import { type FC } from 'react';
-import { Suspense } from 'react';
+import { type FC, lazy, Suspense } from 'react';
 import { HotkeysProvider } from 'react-hotkeys-hook';
 import { Outlet } from 'react-router';
 
 import WorkspaceContextSlot from '@/business/client/WorkspaceContextSlot';
+import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
+import { delayed } from '@/components/Skeleton/Delayed';
 import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { BANNER_HEIGHT } from '@/features/AlertBanner/CloudBanner';
 import { DesktopLayoutContainer } from '@/features/DesktopLayoutContainer';
-import { LegalAgentSync } from '@/features/LegalChat';
+import { LegalAgentSync } from '@/features/LegalChat/LegalAgentSync';
 import { NavPanelShell } from '@/features/NavPanel/Shell';
 import { DndContextWrapper } from '@/features/ResourceManager/DndContextWrapper';
 import { RouteMetaBridge } from '@/features/RouteMeta';
 import { usePlatform } from '@/hooks/usePlatform';
 import { dynamic } from '@/libs/next/dynamic';
+import { loadRouteWithBuiltinToolSurfaces } from '@/spa/initialize/toolSurfaces';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 
-import DesktopHome from '../home';
 import DesktopHomeLayout from '../home/_layout';
 import ClientLlmWaitResume from './ClientLlmWaitResume';
 import GatewayMuxWarmup from './GatewayMuxWarmup';
@@ -29,6 +30,9 @@ import { styles } from './style';
 const CloudBanner = dynamic(() =>
   import('@/features/AlertBanner/CloudBanner').then((m) => ({ default: m.CloudBanner })),
 );
+
+const DesktopHome = lazy(() => loadRouteWithBuiltinToolSurfaces(() => import('../home')));
+
 const Layout: FC = () => {
   const { isPWA } = usePlatform();
   const { showCloudPromotion } = useServerConfigStore(featureFlagsSelectors);
@@ -51,7 +55,9 @@ const Layout: FC = () => {
             <NavPanelShell />
             <DesktopLayoutContainer>
               <DesktopHomeLayout>
-                <DesktopHome />
+                <Suspense fallback={delayed(<ConversationSegmentSkeleton />)}>
+                  <DesktopHome />
+                </Suspense>
               </DesktopHomeLayout>
               <Suspense fallback={<RouteSegmentSkeleton />}>
                 <Outlet />

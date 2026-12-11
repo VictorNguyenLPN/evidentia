@@ -8,7 +8,7 @@ import { FileIcon } from '@/components/FileIcon';
 import { isChunkingSupported } from '@/libs/document-loaders/loaderType';
 import { fileManagerSelectors, useFileStore } from '@/store/file';
 import { densityVars } from '@/styles/densityVars';
-import { type AsyncTaskStatus, type IAsyncTaskError } from '@/types/asyncTask';
+import { type FileParsingTask } from '@/types/asyncTask';
 import { formatSize } from '@/utils/format';
 
 import { ChunksBadge } from '../../ListView/ListItem/ChunkTag';
@@ -115,15 +115,9 @@ const styles = createStaticStyles(({ css, cssVar }) => ({
   `,
 }));
 
-interface MarkdownFileItemProps {
-  chunkCount?: number | null;
-  chunkingError?: IAsyncTaskError | null;
-  chunkingStatus?: AsyncTaskStatus | null;
+interface MarkdownFileItemProps extends FileParsingTask {
   contentPreview?: string | null;
-  embeddingError?: IAsyncTaskError | null;
-  embeddingStatus?: AsyncTaskStatus | null;
   fileType?: string;
-  finishEmbedding?: boolean;
   id: string;
   name: string;
   size: number;

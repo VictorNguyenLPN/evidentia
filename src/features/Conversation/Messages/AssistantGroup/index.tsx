@@ -2,7 +2,7 @@
 
 import { findLatestWorkRootOperationId } from '@lobechat/conversation-flow';
 import type { AssistantContentBlock, EmojiReaction, UISignalCallbacksBlock } from '@lobechat/types';
-import { Flexbox, Tag } from '@lobehub/ui';
+import { Flexbox, Tag, Text } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { memo, Suspense, useCallback, useMemo } from 'react';
@@ -331,6 +331,11 @@ const GroupMessage = memo<GroupMessageProps>(
               <Flexbox horizontal align={'center'} paddingInline={8}>
                 <Usage model={model} performance={performance} provider={provider!} usage={usage} />
               </Flexbox>
+            )}
+            {!showMessageUsage && model && (
+              <Text fontSize={12} type="secondary">
+                {model}
+              </Text>
             )}
           </>
         }

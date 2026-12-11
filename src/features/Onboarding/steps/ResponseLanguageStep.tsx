@@ -1,15 +1,16 @@
 'use client';
 
-import { SendButton } from '@lobehub/editor/react';
-import { Button, cssVar, Flexbox, Select, Text } from '@lobehub/ui';
-import { Undo2Icon } from 'lucide-react';
+import { resolveChatUsageMode } from '@lobechat/types';
+import { Flexbox, Select, Text } from '@lobehub/ui';
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ChatUsageModePicker } from '@/features/ServiceModel/ChatUsageModePicker';
 import { localeOptions } from '@/locales/resources';
 import { useUserStore } from '@/store/user';
 
 import { LobeMessage } from '../components/LobeMessage';
+import { StepNavigation } from '../components/StepNavigation';
 
 interface ResponseLanguageStepProps {
   onBack: () => void;
@@ -22,6 +23,9 @@ const ResponseLanguageStep = memo<ResponseLanguageStepProps>(({ onBack, onNext }
 
   const [value, setValue] = useState(
     () => useUserStore.getState().settings?.general?.responseLanguage || 'auto',
+  );
+  const [chatUsageMode, setChatUsageMode] = useState(() =>
+    resolveChatUsageMode(useUserStore.getState().settings?.general),
   );
   const [isNavigating, setIsNavigating] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -38,21 +42,16 @@ const ResponseLanguageStep = memo<ResponseLanguageStepProps>(({ onBack, onNext }
       // to fail: on error reset the navigating lock so the user can retry
       // instead of being stuck with both buttons permanently disabled
       //
-      await setSettings({ general: { responseLanguage: value === 'auto' ? '' : value } });
+      await setSettings({
+        general: { chatUsageMode, responseLanguage: value === 'auto' ? '' : value },
+      });
       await onNext();
     } catch {
       setHasError(true);
       isNavigatingRef.current = false;
       setIsNavigating(false);
     }
-  }, [value, setSettings, onNext]);
-
-  const handleBack = useCallback(() => {
-    if (isNavigatingRef.current) return;
-    isNavigatingRef.current = true;
-    setIsNavigating(true);
-    onBack();
-  }, [onBack]);
+  }, [chatUsageMode, value, setSettings, onNext]);
 
   const sentences = useMemo(
     () => [t('responseLanguage.title'), t('responseLanguage.title2'), t('responseLanguage.title3')],
@@ -62,62 +61,42 @@ const ResponseLanguageStep = memo<ResponseLanguageStepProps>(({ onBack, onNext }
   return (
     <Flexbox gap={16}>
       <LobeMessage sentences={sentences} />
-      <Flexbox horizontal align={'center'} gap={12}>
-        <Select
-          showSearch
-          size="large"
-          value={value}
-          optionRender={(item) => (
-            <Flexbox key={item.value}>
-              <Text>{item.label}</Text>
-              {item.value !== 'auto' && (
-                <Text fontSize={12} type={'secondary'}>
-                  {t(`lang.${item.value}` as any, { ns: 'common' })}
-                </Text>
-              )}
-            </Flexbox>
-          )}
-          options={[
-            { label: t('settingCommon.responseLanguage.auto', { ns: 'setting' }), value: 'auto' },
-            ...localeOptions,
-          ]}
-          style={{
-            fontSize: 20,
-            fontWeight: 'bold',
-            width: '100%',
-          }}
-          onChange={setValue}
-        />
-        <SendButton
-          disabled={isNavigating}
-          type="primary"
-          style={{
-            zoom: 1.5,
-          }}
-          onClick={handleNext}
-        />
-      </Flexbox>
+      <Select
+        showSearch
+        disabled={isNavigating}
+        size="large"
+        style={{ fontSize: 20, fontWeight: 'bold', width: '100%' }}
+        value={value}
+        optionRender={(item) => (
+          <Flexbox key={item.value}>
+            <Text>{item.label}</Text>
+            {item.value !== 'auto' && (
+              <Text fontSize={12} type={'secondary'}>
+                {t(`lang.${item.value}` as any, { ns: 'common' })}
+              </Text>
+            )}
+          </Flexbox>
+        )}
+        options={[
+          { label: t('settingCommon.responseLanguage.auto', { ns: 'setting' }), value: 'auto' },
+          ...localeOptions,
+        ]}
+        onChange={setValue}
+      />
       <Text style={{ fontSize: 12 }} type="secondary">
         {t('responseLanguage.hint')}
       </Text>
+      <ChatUsageModePicker
+        disabled={isNavigating}
+        value={chatUsageMode}
+        onChange={setChatUsageMode}
+      />
       {hasError && (
-        <Text style={{ color: cssVar.colorError, fontSize: 12 }}>
+        <Text role="alert" type="danger">
           {t('responseLanguage.saveFailed')}
         </Text>
       )}
-      <Flexbox horizontal justify={'flex-start'} style={{ marginTop: 32 }}>
-        <Button
-          disabled={isNavigating}
-          icon={Undo2Icon}
-          type={'text'}
-          style={{
-            color: cssVar.colorTextDescription,
-          }}
-          onClick={handleBack}
-        >
-          {t('back')}
-        </Button>
-      </Flexbox>
+      <StepNavigation saving={isNavigating} onBack={onBack} onNext={handleNext} />
     </Flexbox>
   );
 });

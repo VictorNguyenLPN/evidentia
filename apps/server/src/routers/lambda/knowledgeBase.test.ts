@@ -24,6 +24,12 @@ const routerMocks = vi.hoisted(() => ({
 const mockKnowledgeBaseModelCountFileUsage = vi.fn();
 const mockKnowledgeBaseModelAddFiles = vi.fn();
 const mockKnowledgeBaseModelCopyToWorkspace = vi.fn();
+const mockTrashKnowledgeBases = vi.fn();
+vi.mock('@/server/services/trash', () => ({
+  TrashService: vi.fn(function () {
+    return { trashKnowledgeBases: mockTrashKnowledgeBases };
+  }),
+}));
 const mockKnowledgeBaseModelDeleteWithFiles = vi.fn();
 const mockKnowledgeBaseModelFindById = vi.fn();
 const mockKnowledgeBaseModelQuery = vi.fn();
@@ -395,10 +401,8 @@ describe('knowledgeBaseRouter', () => {
 
       await caller.removeKnowledgeBase({ id: 'kb-1' });
 
-      expect(mockKnowledgeBaseModelDeleteWithFiles).toHaveBeenCalledWith(
-        'kb-1',
-        expect.any(Boolean),
-      );
+      expect(mockTrashKnowledgeBases).toHaveBeenCalledWith(['kb-1']);
+      expect(mockKnowledgeBaseModelDeleteWithFiles).not.toHaveBeenCalled();
     });
 
     it("refuses to delete an agent's dedicated space", async () => {
@@ -410,6 +414,7 @@ describe('knowledgeBaseRouter', () => {
       await expect(caller.removeKnowledgeBase({ id: 'kb-1' })).rejects.toMatchObject({
         code: 'FORBIDDEN',
       });
+      expect(mockTrashKnowledgeBases).not.toHaveBeenCalled();
       expect(mockKnowledgeBaseModelDeleteWithFiles).not.toHaveBeenCalled();
     });
   });

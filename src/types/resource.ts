@@ -31,6 +31,7 @@ export interface ResourceItem {
   createdAt: Date;
 
   editorData?: Record<string, any> | null;
+  embeddedChunkCount?: number;
   embeddingError?: any | null;
 
   embeddingStatus?: string | null;
@@ -82,6 +83,8 @@ export interface ResourceQueryParams {
   category?: FilesTabs;
   /** Drive listing: uploaded files and the folders that hold them, no pages. */
   filesOnly?: boolean;
+  /** List items across folders and omit the folders themselves. */
+  flatDocuments?: boolean;
   includeContentPreview?: boolean;
   libraryId?: string;
   limit?: number;

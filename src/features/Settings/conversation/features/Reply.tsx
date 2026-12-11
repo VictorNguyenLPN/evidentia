@@ -1,5 +1,6 @@
 'use client';
 
+import { resolveChatUsageMode } from '@lobechat/types';
 import { Flexbox, Select, Switch } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
 import isEqual from 'fast-deep-equal';
@@ -9,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { ReplySectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
 import { FORM_STYLE } from '@/const/layoutTokens';
+import { ChatUsageModePicker } from '@/features/ServiceModel/ChatUsageModePicker';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { useSaveState } from '@/hooks/useSaveState';
 import { localeOptions } from '@/locales/resources';
@@ -30,6 +32,21 @@ const Reply = memo(() => {
 
   const group: FormGroupItem = {
     children: [
+      {
+        children: (
+          <ChatUsageModePicker
+            disabled={saveStatus === 'saving'}
+            value={resolveChatUsageMode(general)}
+            label={
+              <SettingsSearchAnchor id={'conversation-chat-usage-mode'}>
+                {t('chatUsageMode.title')}
+              </SettingsSearchAnchor>
+            }
+            onChange={(chatUsageMode) => update({ chatUsageMode })}
+          />
+        ),
+        layout: 'vertical',
+      },
       {
         children: (
           <Flexbox horizontal justify={'flex-end'}>

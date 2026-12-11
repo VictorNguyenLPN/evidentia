@@ -10,15 +10,18 @@ import { useActiveLocation } from '@/hooks/useActiveLocation';
 
 /**
  * The sidebar the active route registered through `NavPanelPortal`, for the
- * mobile drawer. `home` is the desktop agent list, which mobile already shows
- * as its home page, so it never opens as a drawer.
+ * mobile drawer. The separate mobile SPA already shows its home navigation
+ * as a page. Responsive Web can fall back to the home sidebar.
  */
-export const useNavPanelDrawerContent = (): ReactNode | undefined => {
+export const useNavPanelDrawerContent = (includeHome = false): ReactNode | undefined => {
   const { pathname } = useActiveLocation();
   const navKey = resolveNavPanelKey(pathname, useActiveWorkspaceSlug());
 
-  const getContent = () =>
-    navKey === 'home' ? undefined : getNavPanelRegistrySnapshot().get(navKey)?.node;
+  const getContent = () => {
+    const registry = getNavPanelRegistrySnapshot();
+    if (navKey === 'home' && !includeHome) return;
+    return registry.get(navKey)?.node ?? (includeHome ? registry.get('home')?.node : undefined);
+  };
 
   return useSyncExternalStore(subscribeNavPanelRegistry, getContent, getContent);
 };

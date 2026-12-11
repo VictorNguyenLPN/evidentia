@@ -1,8 +1,26 @@
 import { describe, expect, it } from 'vitest';
 
-import { isLegalPathAllowed, isLegalToolAllowed } from './legalPolicy';
+import { isLegalPathAllowed, isLegalToolAllowed, isRetiredEvidentiaRpc } from './legalPolicy';
 
 describe('Evidentia surface policy', () => {
+  it.each([
+    'group.createGroup',
+    'channel.create',
+    'agent.createAgent',
+    'aiAgent.execSubAgentTask',
+    'session.createSession',
+  ])('retires %s at the RPC boundary', (path) => {
+    expect(isRetiredEvidentiaRpc(path)).toBe(true);
+  });
+  it.each([
+    'aiAgent.execAgent',
+    'aiChat.decide',
+    'agent.getBuiltinAgent',
+    'topic.updateTopicModel',
+    'project.createProject',
+  ])('keeps %s at the RPC boundary', (path) => {
+    expect(isRetiredEvidentiaRpc(path)).toBe(false);
+  });
   it.each([
     '/',
     '/agent/a',

@@ -1,43 +1,26 @@
-import type { GoalConfig, ProviderConfig, UserSystemAgentConfig } from '@lobechat/types';
+import type { GoalConfig, ProviderConfig } from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
 
-import { UserModel } from '@/database/models/user';
 import { AiInfraRepos } from '@/database/repositories/aiInfra';
 import type { LobeChatDatabase } from '@/database/types';
 import { getServerGlobalConfig } from '@/server/globalConfig';
 import { resolveProviderRelay } from '@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite';
 import { getUserScopedAiProviderRuntimeState } from '@/server/services/aiProviderAccess';
-import { resolveSystemAgentModelConfig } from '@/server/services/systemAgent/modelConfig';
+import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
 
-/**
- * The model the goal's own planning runs on: the goal's planning-model pick
- * when it has one, otherwise the user's system goal model. Callers that plan
- * for no particular goal (or diagnose rather than plan) omit `goalConfig`.
- */
+/** Goal planning follows Orchestrator. Saved goal pins are read for legacy settings. */
 export const resolveGoalModelConfig = async (
   db: LobeChatDatabase,
   userId: string,
   goalConfig?: GoalConfig | null,
+  workspaceId?: string,
 ) => {
-  if (goalConfig?.model && goalConfig.provider)
-    return { model: goalConfig.model, provider: goalConfig.provider };
-  const settings = await new UserModel(db, userId).getUserSettings();
-  const systemAgent = settings?.systemAgent as Partial<UserSystemAgentConfig> | undefined;
-
-  return resolveSystemAgentModelConfig({
-    taskConfig: systemAgent?.goal,
-    taskKey: 'goal',
-  });
+  const override =
+    goalConfig?.model && goalConfig.provider
+      ? { model: goalConfig.model, provider: goalConfig.provider }
+      : undefined;
+  return resolveScopedServiceModel(db, userId, 'orchestrator', workspaceId, override);
 };
-
-/**
- * The goal's own pick for its planning turns, as `execAgent` params. Empty when
- * the goal has none, so the run keeps the goal agent's model.
- */
-export const goalModelOverride = (config?: GoalConfig | null) => ({
-  ...(config?.model && { model: config.model }),
-  ...(config?.provider && { provider: config.provider }),
-});
 
 /**
  * The goal's own pick for its Tasks, as Task config. Empty when the goal has

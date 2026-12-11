@@ -9,17 +9,24 @@ interface ModelPin {
 }
 
 const state = vi.hoisted(() => ({
+  agentId: 'ordinary-agent',
   /** `undefined`: the host publishes no topic; `null`: its conversation has none. */
   composerTopicId: undefined as string | null | undefined,
   globalActiveTopicId: undefined as string | undefined,
+  pendingNewTopicLlm: undefined as (ModelPin & { agentId: string }) | undefined,
   selectModel: vi.fn(),
+  setPendingNewTopicLlm: vi.fn(),
   topicModels: {} as Record<string, ModelPin>,
   updateTopicModel: vi.fn(),
 }));
 
 vi.mock('../../store', () => ({
   useChatInputStore: (selector: (s: object) => unknown) =>
-    selector({ topicId: state.composerTopicId }),
+    selector({ agentId: state.agentId, topicId: state.composerTopicId }),
+}));
+
+vi.mock('@/store/agent', () => ({
+  useAgentStore: () => 'evid-ai',
 }));
 
 // Store boundary: the real topic selectors run against this state.
@@ -27,6 +34,8 @@ vi.mock('@/store/chat', () => ({
   useChatStore: (selector: (s: object) => unknown) =>
     selector({
       activeTopicId: state.globalActiveTopicId,
+      pendingNewTopicLlm: state.pendingNewTopicLlm,
+      setPendingNewTopicLlm: state.setPendingNewTopicLlm,
       topicDataMap: {},
       useFetchTopicDetail: () => {},
       topicDetailMap: Object.fromEntries(
@@ -38,17 +47,19 @@ vi.mock('@/store/chat', () => ({
 
 const picked = { model: 'picked-model', provider: 'picked' };
 
-const renderSwitch = (canSelectModel = true) =>
+const renderSwitch = (canSelectModel = true, usesExecutorRole = false) =>
   renderHook(() =>
     useTopicModelSwitch({
       canSelectModel,
       model: 'agent-model',
       provider: 'agent-provider',
       selectModel: state.selectModel,
+      usesExecutorRole,
     }),
   );
 
 beforeEach(() => {
+  state.agentId = 'ordinary-agent';
   state.composerTopicId = undefined;
   state.globalActiveTopicId = 'outer-topic';
   state.topicModels = {
@@ -56,10 +67,24 @@ beforeEach(() => {
     'own-topic': { model: 'own-model', provider: 'own-provider' },
   };
   state.selectModel.mockReset();
+  state.pendingNewTopicLlm = undefined;
+  state.setPendingNewTopicLlm.mockReset();
   state.updateTopicModel.mockReset();
 });
 
 describe('useTopicModelSwitch', () => {
+  it('chooses a draft LLM for Evid AI without altering the default LLM', async () => {
+    state.agentId = 'evid-ai';
+    state.composerTopicId = null;
+    const { result, rerender } = renderSwitch(true, true);
+    await act(() => result.current.switchModel(picked));
+    expect(state.setPendingNewTopicLlm).toHaveBeenCalledWith({ ...picked, agentId: 'evid-ai' });
+    expect(state.selectModel).not.toHaveBeenCalled();
+
+    state.pendingNewTopicLlm = { ...picked, agentId: 'evid-ai' };
+    rerender();
+    expect(result.current).toMatchObject(picked);
+  });
   // A page copilot embedded beside a chat runs with `topicId: null` while the
   // outer chat's topic is still the global active one.
   it('shows and switches the agent model when the composer conversation has no topic', async () => {

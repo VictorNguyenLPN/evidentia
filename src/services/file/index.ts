@@ -1,4 +1,5 @@
 import { CUSTOM_DOCUMENT_FILE_TYPE, DERIVED_DOCUMENT_SOURCE_TYPE } from '@lobechat/const';
+import type { FileShareVisibility } from '@lobechat/types';
 
 import { lambdaClient, scopedLambdaClient } from '@/libs/trpc/client';
 import {
@@ -14,6 +15,7 @@ import {
 interface CreateFileParams extends Omit<UploadFileParams, 'url'> {
   conversationAgentId?: string;
   knowledgeBaseId?: string;
+  libraryUploadId?: string;
   parentId?: string;
   url: string;
   visibility?: 'private' | 'public';
@@ -22,10 +24,17 @@ interface CreateFileParams extends Omit<UploadFileParams, 'url'> {
 export class FileService {
   rehostImage = async (url: string) => lambdaClient.file.rehostImage.mutate({ url });
 
+  getShareSettings = (fileId: string) =>
+    scopedLambdaClient(null).fileShare.getShareSettings.query({ fileId });
+
+  updateShareSettings = (fileId: string, visibility: FileShareVisibility) =>
+    scopedLambdaClient(null).fileShare.updateShareSettings.mutate({ fileId, visibility });
+
   createFile = async (
     params: UploadFileParams & {
       /** Agent whose conversation this upload is attached to; the server resolves its visibility. */
       conversationAgentId?: string;
+      libraryUploadId?: string;
       parentId?: string;
       /**
        * Workspace visibility for the new file. `undefined` lets the server
@@ -37,7 +46,7 @@ export class FileService {
     knowledgeBaseId?: string,
     /** Pins the scope the file is created in; `undefined` follows the active workspace. */
     workspaceId?: string | null,
-  ): Promise<{ id: string; url: string }> => {
+  ): Promise<{ id: string; name?: string; url: string }> => {
     return scopedLambdaClient(workspaceId).file.createFile.mutate({
       ...params,
       knowledgeBaseId,

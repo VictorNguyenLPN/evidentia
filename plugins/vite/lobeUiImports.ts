@@ -114,7 +114,8 @@ const includeModuleExtensions = (plugin: ReturnType<typeof transformImports>) =>
     ...plugin.transform,
     filter: {
       ...plugin.transform.filter,
-      id: /\.[cm]?[jt]sx?$/,
+      // Unoptimized dependencies carry Vite's cache version in their IDs.
+      id: /\.[cm]?[jt]sx?(?:\?.*)?$/,
     },
   };
 

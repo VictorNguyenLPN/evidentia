@@ -1,4 +1,8 @@
 export default {
+  'legal.askAboutApplicability': 'How do I check when a Vietnamese law takes effect?',
+  'legal.askForSources': 'Find official sources for the Vietnamese Criminal Code.',
+  'legal.chatWelcome':
+    'Ask about Vietnamese law, find relevant legal provisions, or check a source.',
   'agentSelection.empty': 'No agents available',
   'agentSelection.noAvailable': 'No agents can be added at the moment',
   'agentSelection.noSelected': 'No agents selected',

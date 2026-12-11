@@ -1,4 +1,5 @@
 import type {
+  ServiceModelSelection,
   WorkspaceApiKeyMemberCreation,
   WorkspaceConnectorMemberManage,
 } from '@lobechat/types';
@@ -248,6 +249,17 @@ export class WorkspaceModel {
       .set({ settings, updatedAt: new Date() })
       .where(eq(workspaces.id, id));
   };
+
+  mergeServiceModelRoles = async (id: string, roles: ServiceModelSelection) =>
+    this.db
+      .update(workspaces)
+      .set({
+        settings: sql`coalesce(${workspaces.settings}, '{}'::jsonb) ||
+          jsonb_build_object('serviceModelRoles', coalesce(nullif(${workspaces.settings}->'serviceModelRoles', 'null'::jsonb), '{}'::jsonb)
+            || ${JSON.stringify(roles)}::jsonb)`,
+        updatedAt: new Date(),
+      })
+      .where(eq(workspaces.id, id));
 
   updateApiKeyMemberCreation = async (
     id: string,

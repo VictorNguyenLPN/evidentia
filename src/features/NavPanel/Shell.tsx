@@ -1,6 +1,7 @@
 'use client';
 
 import { HomeNavPanelPortal } from '@/features/HomeSidebar';
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 
 import { BackOriginTracker } from './backOrigin/Tracker';
 import { NavPanel } from './index';
@@ -11,12 +12,16 @@ import { NavPanel } from './index';
 // Home layout only mounts inside a home tab — and `Activity` unmounts effects
 // for inactive tabs. Registering from the route layout leaves those tabs with
 // no `home` entry at all, so the panel is stuck on the loading skeleton.
-const NavPanelShell = () => (
-  <>
-    <BackOriginTracker />
-    <HomeNavPanelPortal />
-    <NavPanel />
-  </>
-);
+const NavPanelShell = () => {
+  const mobile = useIsMobileWeb();
+
+  return (
+    <>
+      <BackOriginTracker />
+      <HomeNavPanelPortal />
+      {!mobile && <NavPanel />}
+    </>
+  );
+};
 
 export { NavPanelShell };

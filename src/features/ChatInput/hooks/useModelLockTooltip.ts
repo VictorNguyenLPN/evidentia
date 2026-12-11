@@ -25,6 +25,8 @@ export const useModelLockTooltip = (
     displayName,
     lockReason === 'fixedByAgent'
       ? t('chat:input.modelFixedTip')
-      : t('setting:permission.accessTag.useOnlyTip'),
+      : lockReason === 'executorRole'
+        ? t('setting:serviceModel.executorManaged')
+        : t('setting:permission.accessTag.useOnlyTip'),
   );
 };

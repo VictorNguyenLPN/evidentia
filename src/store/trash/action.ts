@@ -210,6 +210,7 @@ export class TrashActionImpl {
    * successfully restored rows leave the list.
    */
   restore = async (ids: string[]) => {
+    const scope = cacheScope.get();
     let outcome: Awaited<ReturnType<typeof trashService.restore>> = { failed: [], restored: [] };
     await this.#withLoading(ids, async () => {
       outcome = await trashService.restore(ids);
@@ -218,11 +219,33 @@ export class TrashActionImpl {
       for (const failure of outcome.failed) if (failure.code === 'notFound') gone.add(failure.id);
       this.#dropRows(gone);
     });
+    if (cacheScope.get() !== scope) return outcome;
     const threadIds = outcome.restored
       .filter((item) => item.resourceType === 'channelThread')
       .map((item) => item.resourceId);
     // The Channel store keeps hiding deleted threads; a restored one keeps its ID.
     if (threadIds.length > 0) channelActions.forgetThreadRemovals(threadIds);
+    const kinds = new Set(outcome.restored.map((item) => item.resourceType));
+    if (kinds.has('file') || kinds.has('document') || kinds.has('knowledgeBase')) {
+      const [{ useFileStore }, { pageActions }, { useKnowledgeBaseStore }] = await Promise.all([
+        import('@/store/file'),
+        import('@/store/page'),
+        import('@/store/library'),
+      ]);
+      if (cacheScope.get() !== scope) return outcome;
+      await Promise.allSettled([
+        useFileStore.getState().evictResourceLists(),
+        pageActions.refreshDocuments(),
+        kinds.has('knowledgeBase')
+          ? useKnowledgeBaseStore.getState().refreshKnowledgeBaseList()
+          : undefined,
+      ]);
+    }
+    if (kinds.has('project')) {
+      const { useProjectStore } = await import('@/store/project');
+      if (cacheScope.get() !== scope) return outcome;
+      await Promise.allSettled([useProjectStore.getState().refreshProjectList()]);
+    }
     if (outcome.restored.length > 0) void this.revalidateRestoredScopes();
     return outcome;
   };

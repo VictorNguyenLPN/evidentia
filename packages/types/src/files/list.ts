@@ -1,8 +1,11 @@
 import { z } from 'zod';
 
-import type { AsyncTaskStatus, FileParsingTask } from '../asyncTask';
+import type { FileIndexingStatus, FileParsingTask } from '../asyncTask';
 
 export interface KnowledgeItemStatus extends FileParsingTask {
+  chunkTaskId?: string | null;
+  embeddedChunkCount?: number;
+  embeddingTaskId?: string | null;
   id: string;
 }
 
@@ -16,7 +19,8 @@ export interface FileUploader {
 export interface FileListItem {
   chunkCount: number | null;
   chunkingError: any | null;
-  chunkingStatus?: AsyncTaskStatus | null;
+  chunkingStatus?: FileIndexingStatus | null;
+  chunkTaskId?: string | null;
   /**
    * Text content of the document (for notes/documents)
    */
@@ -28,8 +32,10 @@ export interface FileListItem {
   contentPreview?: string | null;
   createdAt: Date;
   editorData?: Record<string, any> | null;
+  embeddedChunkCount?: number;
   embeddingError: any | null;
-  embeddingStatus?: AsyncTaskStatus | null;
+  embeddingStatus?: FileIndexingStatus | null;
+  embeddingTaskId?: string | null;
   fileId?: string | null;
   fileType: string;
   finishEmbedding: boolean;
@@ -95,6 +101,8 @@ export const QueryFileListSchema = z.object({
   category: z.string().optional(),
   /** Keep pages out of the listing: the drive lists uploaded files and their folders. */
   filesOnly: z.boolean().optional(),
+  /** List items across folders without including the folders themselves. */
+  flatDocuments: z.boolean().optional(),
   /** Return a bounded server-generated plain-text preview for preview surfaces. */
   includeContentPreview: z.boolean().optional(),
   knowledgeBaseId: z.string().optional(),
@@ -124,6 +132,7 @@ export type QueryFileListSchemaType = z.infer<typeof QueryFileListSchema>;
 export interface QueryFileListParams {
   category?: string;
   filesOnly?: boolean;
+  flatDocuments?: boolean;
   includeContentPreview?: boolean;
   knowledgeBaseId?: string;
   limit?: number;

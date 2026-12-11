@@ -5,6 +5,7 @@ import debug from 'debug';
 import { t } from 'i18next';
 
 import { LOADING_FLAT } from '@/const/message';
+import { topicService } from '@/services/topic';
 import { workService } from '@/services/work';
 import type { AgentRuntimeType } from '@/store/chat/slices/agentRun/actions/dispatch/agentDispatcher';
 import { emitClientAgentSignalSourceEvent } from '@/store/chat/slices/agentRun/actions/lifecycle/agentSignalBridge';
@@ -19,6 +20,8 @@ import {
   hasCompletedAssistantText,
   isAudioOnlyFirstUserMessage,
 } from '@/store/chat/utils/topicTitle';
+import { useUserStore } from '@/store/user';
+import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 import { toTitleText } from '@/utils/markdownToTxt';
 
 import { messageMapKey } from '../../../../utils/messageMapKey';
@@ -250,10 +253,24 @@ export const buildRunLifecycle = (
       // leg → fire-and-forget; it only patches topic metadata, idempotently.
       void snapshotTopicWorkingDirGit(get, { agentId, topicId }).catch(() => {});
 
+      if (userGeneralSettingsSelectors.chatUsageMode(useUserStore.getState()) === 'economy') return;
+
       // Dev-only fast path: slice the first user message instead of calling the
       // LLM. Only honored in non-production builds. Relocated verbatim.
       const shouldSliceTopicTitle =
         __DEV__ && process.env.NEXT_PUBLIC_DEV_DISABLE_AUTO_TOPIC === '1';
+
+      if (!isDesktop && !shouldSliceTopicTitle) {
+        const previous = topicSelectors.getTopicById(topicId)(get())?.title;
+        if (!isCreateNewTopic && previous) return;
+        const title = await topicService.generateAutoTitle(topicId);
+        if (!title) return;
+        const current = topicSelectors.getTopicById(topicId)(get());
+        if (!current) await get().refreshTopic();
+        else if (current.title === previous)
+          get().internal_updateTopicTitleInSummary(topicId, title);
+        return;
+      }
 
       const applyTopicTitle = async (tid: string, messages: UIChatMessage[]) => {
         if (!shouldSliceTopicTitle) {

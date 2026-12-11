@@ -172,6 +172,7 @@ export interface OptimisticTurnState {
   existingTopic: any;
   isOptimisticTopicActive: () => boolean;
   messages: UIChatMessage[];
+  newTopicModelOverride?: ChatStore['pendingNewTopicLlm'];
   newTopicModelSnapshot: { model?: string; provider?: ModelProvider | string } | undefined;
   operationId: string;
   optimisticTopic: OptimisticTopicPlaceholder | undefined;

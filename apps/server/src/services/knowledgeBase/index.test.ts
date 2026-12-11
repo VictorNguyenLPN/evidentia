@@ -296,6 +296,8 @@ describe('KnowledgeBaseSearchService', () => {
   describe('semanticSearchForChat', () => {
     beforeEach(() => {
       vi.mocked(resolveFileEmbeddingModel).mockResolvedValue({
+        key: '["openai","text-embedding-3-small"]',
+        legacy: false,
         model: 'text-embedding-3-small',
         provider: 'openai',
       });
@@ -306,6 +308,8 @@ describe('KnowledgeBaseSearchService', () => {
 
     it('embeds the query with the resolved workspace model', async () => {
       vi.mocked(resolveFileEmbeddingModel).mockResolvedValue({
+        key: '["azure","text-embedding-3-large"]',
+        legacy: false,
         model: 'text-embedding-3-large',
         provider: 'azure',
       });

@@ -24,7 +24,7 @@ import { armScheduleOnColumnWrite } from './armScheduleOnColumnWrite';
 import { armScheduleOnCreate } from './armScheduleOnCreate';
 import type { TaskServiceDeps } from './deps';
 import { TaskDetailService } from './detail';
-import { resolveMissingTaskModelConfig } from './modelSnapshot';
+import { resolveMissingTaskModelConfig, resolveTaskExecutorSnapshot } from './modelSnapshot';
 import {
   updateStatus,
   updateStatusCascade,
@@ -176,11 +176,18 @@ export class TaskService {
       const agentInfo = await this.agentModel.getAgentSnapshotForTaskCreate(input.assigneeAgentId);
       if (agentInfo) {
         if (agentInfo.snapshot) {
+          const snapshot = await resolveTaskExecutorSnapshot(
+            this.db,
+            this.userId,
+            this.workspaceId,
+            agentInfo.snapshot,
+            agentInfo.modelOverrideProvider,
+          );
           createData.config = {
             ...createData.config,
             ...resolveMissingTaskModelConfig(
               createData.config,
-              agentInfo.snapshot,
+              snapshot,
               agentInfo.modelOverrideProvider,
             ),
           };

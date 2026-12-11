@@ -5,7 +5,7 @@ import {
   nanoBananaProParameters,
 } from '../../const/imageParameters';
 import type { ModelParamsSchema } from '../../standard-parameters';
-import type { AIChatModelCard, AIImageModelCard } from '../../types';
+import type { AIChatModelCard, AIEmbeddingModelCard, AIImageModelCard } from '../../types';
 import { gemini25ChatModels } from './gemini25';
 import { googleTTSModels } from './tts';
 import { googleVideoModels } from './video';
@@ -1126,8 +1126,22 @@ const googleImageModels: AIImageModelCard[] = [
   },
 ];
 
+const googleEmbeddingModels: AIEmbeddingModelCard[] = [
+  {
+    contextWindowTokens: 8192,
+    description: 'Multilingual embeddings for semantic search.',
+    displayName: 'Gemini Embedding 2',
+    enabled: true,
+    id: 'gemini-embedding-2',
+    isOfficial: true,
+    maxDimension: 3072,
+    type: 'embedding',
+  },
+];
+
 export const allModels = [
   ...googleChatModels,
+  ...googleEmbeddingModels,
   ...googleImageModels,
   ...googleVideoModels,
   ...googleTTSModels,

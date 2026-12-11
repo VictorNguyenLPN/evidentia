@@ -1,4 +1,4 @@
-import { and, count, eq } from 'drizzle-orm';
+import { and, count, eq, isNull, sql } from 'drizzle-orm';
 
 import type { NewEmbeddingsItem } from '../schemas';
 import { embeddings } from '../schemas';
@@ -38,7 +38,9 @@ export class EmbeddingModel {
           workspaceId: this.workspaceId ?? null,
         })),
       )
-      .onConflictDoNothing({
+      .onConflictDoUpdate({
+        set: { embeddings: sql`excluded.embeddings`, model: sql`excluded.model` },
+        setWhere: and(isNull(embeddings.embeddings), this.ownership()),
         target: [embeddings.chunkId],
       });
   };
