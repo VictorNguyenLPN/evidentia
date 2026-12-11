@@ -17,7 +17,6 @@ import { GoalDetailSkeleton } from '@/components/Skeleton/GoalDetail';
 import { MemorySkeleton } from '@/components/Skeleton/Memory';
 import { ProfileSkeleton } from '@/components/Skeleton/Profile';
 import { ProjectHomeSkeleton } from '@/components/Skeleton/ProjectHome';
-import { ResourceHomeSkeleton } from '@/components/Skeleton/ResourceHome';
 import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { SettingsPageSkeleton } from '@/components/Skeleton/Settings/Page';
 import {
@@ -30,6 +29,9 @@ import { TasksSkeleton } from '@/components/Skeleton/Tasks';
 import { TopicsSkeleton } from '@/components/Skeleton/Topics';
 import { TaskDetailSkeleton } from '@/features/AgentTasks/AgentTaskDetail/TaskDetailSkeleton';
 import { DevicesPageSkeleton } from '@/features/DeviceManager/Skeleton';
+import { ResourceOverviewSkeleton } from '@/features/ResourceLibraries/OverviewLayout';
+import { PrivateLibrarySkeleton } from '@/features/ResourceLibraries/PrivateLibrarySkeleton';
+import { SharedLegalSkeleton } from '@/features/SharedLegal/CatalogueSkeleton';
 import { WORKSPACE_SETTINGS_TABS } from '@/features/Workspace/workspaceAwarePath';
 import { LegacyCommunityRedirect, LegacyPathRedirect } from '@/spa/router/LegacyPathRedirect';
 import { resolveRouteSkeleton } from '@/spa/router/useRouteSkeleton';
@@ -525,7 +527,10 @@ describe('desktop router shared definition', () => {
         ['/settings/provider/openai', ProviderSettingsSkeleton],
         ['/apps', AppsSkeleton],
         ['/memory', MemorySkeleton],
-        ['/resource', ResourceHomeSkeleton],
+        ['/resource', ResourceOverviewSkeleton],
+        ['/resource/private', PrivateLibrarySkeleton],
+        ['/resource/public', SharedLegalSkeleton],
+        ['/resource/public/law-1', SharedLegalSkeleton],
         ['/resource/drive', ResourceCategorySkeleton],
         ['/resource/drive/files', ResourceCategorySkeleton],
         ['/resource/drive/images', ResourceCategorySkeleton],
