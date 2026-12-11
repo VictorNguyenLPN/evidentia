@@ -1,5 +1,6 @@
 import { Button, Flexbox, Text } from '@lobehub/ui';
 import { DownloadIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
@@ -16,6 +17,7 @@ import { FileViewer } from './index';
 interface FileDocumentPreviewProps {
   /** Original files-table id, not the document-tree id. */
   fileId?: string | null;
+  loading?: ReactNode;
 }
 
 /**
@@ -30,12 +32,12 @@ interface FileDocumentPreviewProps {
  * Returns:
  * - A read-only file preview, never an editable copy of document content.
  */
-export const FileDocumentPreview = ({ fileId }: FileDocumentPreviewProps) => {
+export const FileDocumentPreview = ({ fileId, loading }: FileDocumentPreviewProps) => {
   const { t } = useTranslation('common');
   const useFetchKnowledgeItem = useFileStore((s) => s.useFetchKnowledgeItem);
   const { data, error, isLoading, mutate } = useFetchKnowledgeItem(fileId ?? undefined);
 
-  if (isLoading) return <Loading />;
+  if (isLoading) return loading ?? <Loading />;
   if (error) {
     const { retryable, status } = normalizeAsyncError(error);
     if (status === 404) return <FileNotFound />;

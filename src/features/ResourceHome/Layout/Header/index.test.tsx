@@ -1,44 +1,27 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { ReactNode } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { ResourceHomeDashboard } from '../../Home';
 import { Header } from './index';
 
-const mocks = vi.hoisted(() => ({ navigate: vi.fn(), setMode: vi.fn() }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string) => {
       const labels: Record<string, string> = {
-        'docs.section.overview': 'Overview',
         'navigation.backToHome': 'Back to home',
+        'navigation.privateLibrary': 'My documents',
+        'navigation.resourceOverview': 'Overview',
+        'navigation.sharedLegal': 'Laws',
       };
       return labels[key] ?? key;
     },
   }),
 }));
-vi.mock('@/business/client/features/ResourceCategories', () => ({
-  useBusinessResourceCategories: () => [],
-}));
-vi.mock('@/business/client/hooks/useActiveWorkspaceId', () => ({
-  useActiveWorkspaceId: () => 'workspace-a',
-}));
 vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
   useActiveWorkspaceSlug: () => 'team',
 }));
-vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
-  useWorkspaceAwareNavigate: () => mocks.navigate,
-}));
 vi.mock('@/hooks/useActiveLocation', () => ({
-  useActiveLocation: () => ({ pathname: '/team/resource' }),
-}));
-vi.mock('@/store/serverConfig', () => ({
-  serverConfigSelectors: { enableBusinessFeatures: () => false },
-  useServerConfigStore: () => false,
-}));
-vi.mock('@/features/ResourceManager/store', () => ({
-  useResourceManagerStore: () => mocks.setMode,
+  useActiveLocation: () => ({ pathname: '/team/resource/public/law-1' }),
 }));
 vi.mock('@/features/NavPanel/components/NavItem', () => ({
   NavItem: ({ title }: { title: string }) => <span>{title}</span>,
@@ -52,17 +35,6 @@ vi.mock('@/features/NavPanel/ToggleLeftPanelButton', () => ({
 vi.mock('@/features/ResourceManager/components/ResourceModeToggle', () => ({
   ResourceModeToggle: () => <button>Resource mode</button>,
 }));
-vi.mock('@/features/NavHeader', () => ({
-  NavHeader: ({ left }: { left: ReactNode }) => <h1>{left}</h1>,
-}));
-vi.mock('@/features/ResourceManager/components/Header/AddButton', () => ({
-  AddButton: () => null,
-}));
-vi.mock('@/store/home', () => ({ useHomeStore: () => vi.fn() }));
-vi.mock('../../Home/HomeList', () => ({ HomeList: () => null }));
-vi.mock('../../Home/QuickActions', () => ({ QuickActions: () => null }));
-
-beforeEach(() => vi.clearAllMocks());
 
 describe('resource sidebar navigation', () => {
   it('puts Back to home in the first row alongside the sidebar and resource controls', () => {
@@ -74,7 +46,7 @@ describe('resource sidebar navigation', () => {
     const firstRow = container.firstElementChild;
     expect(firstRow).toContainElement(screen.getByRole('link', { name: 'Back to home' }));
     expect(firstRow).toContainElement(screen.getByRole('button', { name: 'Toggle sidebar' }));
-    expect(firstRow).toContainElement(screen.getByRole('button', { name: 'Resource mode' }));
+    expect(screen.queryByRole('button', { name: 'Resource mode' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Account menu' })).toBeNull();
   });
 
@@ -92,33 +64,24 @@ describe('resource sidebar navigation', () => {
     expect(firstLink).toHaveAttribute('href', '/team/');
     fireEvent.click(firstLink);
     expect(screen.getByRole('heading', { name: 'Workspace home' })).toBeVisible();
-    expect(mocks.setMode).not.toHaveBeenCalled();
   });
 
-  it('does not expose a Works navigation button', () => {
+  it('links to the three library pages and keeps account documents out of the workspace scope', () => {
     render(
       <MemoryRouter>
         <Header />
       </MemoryRouter>,
     );
-    expect(screen.queryByRole('link', { name: 'docs.section.works' })).toBeNull();
-    expect(
-      screen.getAllByRole('link').some((link) => link.getAttribute('href')?.includes('/works')),
-    ).toBe(false);
-  });
-
-  it('names the resource landing page Overview in both navigation and content', () => {
-    render(
-      <MemoryRouter>
-        <Header />
-        <ResourceHomeDashboard />
-      </MemoryRouter>,
+    expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+      '/team/',
+      '/resource',
+      '/team/resource/public',
+      '/resource/private',
+    ]);
+    expect(screen.getByRole('link', { name: 'Laws' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'My documents' })).toHaveAttribute(
+      'href',
+      '/resource/private',
     );
-    const overview = screen.getByRole('link', { name: 'Overview' });
-    expect(overview).toHaveAttribute('href', '/team/resource');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Overview');
-    fireEvent.click(overview);
-    expect(mocks.setMode).toHaveBeenCalledWith('explorer');
-    expect(mocks.navigate).toHaveBeenCalledWith('/resource');
   });
 });

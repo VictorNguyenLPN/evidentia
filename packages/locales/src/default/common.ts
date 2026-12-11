@@ -1,5 +1,5 @@
 export default {
-  'navigation.sharedLegal': 'Shared legal library',
+  'navigation.sharedLegal': 'Laws',
   'about': 'About',
   'advanceSettings': 'Advanced Settings',
   'agentViewAll.groupBy.folder': 'Category',
@@ -750,6 +750,8 @@ export default {
   'navigation.profile': 'Agent Profile',
   'navigation.projects': 'Projects',
   'navigation.provider': 'Provider',
+  'navigation.resourceOverview': 'Overview',
+  'navigation.privateLibrary': 'My documents',
   'navigation.resources': 'Library',
   'navigation.resourceAudios': 'Audio',
   'navigation.resourceDocuments': 'Documents',

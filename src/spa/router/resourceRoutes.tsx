@@ -8,8 +8,11 @@ import {
   FolderIcon,
   HardDriveIcon,
   ImageIcon,
+  LayoutDashboardIcon,
   LibraryBigIcon,
+  LockIcon,
   Mic2,
+  ScaleIcon,
   ServerIcon,
   SquarePlay,
 } from 'lucide-react';
@@ -18,11 +21,13 @@ import type { RouteObject } from 'react-router';
 import { BusinessResourceRoutes } from '@/business/client/BusinessDesktopRoutes';
 import { ResourceHomeSkeleton } from '@/components/Skeleton/ResourceHome';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
+import { RESOURCE_HOME_PATH } from '@/features/ResourceHome/paths';
 import { ResourceCategorySkeleton } from '@/features/ResourceHome/Skeleton';
 import {
   createDocsItemRouteMeta,
   createLibraryRouteMeta,
 } from '@/features/ResourceManager/routeMeta';
+import { LegacyPathRedirect } from '@/spa/router/LegacyPathRedirect';
 import { libraryTreeLoader } from '@/spa/router/libraryTreeLoader';
 import { routeMeta } from '@/spa/router/routeMeta';
 import { worksLoader } from '@/spa/router/worksLoader';
@@ -59,13 +64,13 @@ export const resourceRoute: RouteObject = {
       children: [
         {
           element: dynamicElement(
-            () => import('@/routes/(main)/resource/(home)'),
-            'Desktop > Resource > Home',
+            () => import('@/routes/(main)/resource/(home)/overview'),
+            'Resource > Overview',
             { preloadId: 'resource' },
           ),
           handle: {
             meta: routeMeta({
-              icon: LibraryBigIcon,
+              icon: LayoutDashboardIcon,
               Skeleton: ResourceHomeSkeleton,
               titleKey: 'navigation.resources',
             }),
@@ -75,12 +80,50 @@ export const resourceRoute: RouteObject = {
         ...BusinessResourceRoutes,
         ...resourceDriveRoutes,
         {
+          element: <LegacyPathRedirect to={RESOURCE_HOME_PATH} />,
+          path: 'overview',
+        },
+        {
+          element: dynamicElement(
+            () => import('@/routes/(main)/resource/(home)/private'),
+            'Resource > Private',
+            { preloadId: 'resource' },
+          ),
+          handle: {
+            meta: routeMeta({
+              icon: LockIcon,
+              titleKey: 'navigation.privateLibrary',
+            }),
+          },
+          path: 'private',
+        },
+        {
+          element: dynamicElement(
+            () => import('@/routes/(main)/resource/(home)/private/manage'),
+            'Resource > Private > Manage',
+            { preloadId: 'resource' },
+          ),
+          path: 'private/manage',
+        },
+        {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/(home)/laws'),
             'Desktop > Resource > Shared Laws',
             { preloadId: 'resource' },
           ),
-          handle: { meta: routeMeta({ icon: LibraryBigIcon, titleKey: 'navigation.sharedLegal' }) },
+          handle: {
+            meta: routeMeta({
+              icon: ScaleIcon,
+              titleKey: 'navigation.sharedLegal',
+            }),
+          },
+          path: 'public/:lawId?',
+        },
+        {
+          element: dynamicElement(
+            () => import('@/routes/(main)/resource/(home)/laws/legacy'),
+            'Resource > Legacy Shared Laws',
+          ),
           path: 'laws/:lawId?',
         },
         // The cloud sandbox's drives, beside the file drive (moved out of settings).
@@ -124,10 +167,7 @@ export const resourceRoute: RouteObject = {
           },
           path: 'library',
         },
-        // Legacy /resource/page (pages left the drive): a static segment, since
-        // the dynamic `:category` ties with the workspace mirror
-        // `/:workspaceSlug/page` on route score and would be swallowed into a
-        // slug 404. The page redirects to the Docs home.
+        // Legacy bookmarks for the Pages workspace still open its dashboard.
         {
           element: dynamicElement(
             () => import('@/routes/(main)/resource/(home)'),
@@ -135,7 +175,10 @@ export const resourceRoute: RouteObject = {
             { preloadId: 'resource' },
           ),
           handle: {
-            meta: routeMeta({ icon: FilePenIcon, titleKey: 'navigation.resourcePages' }),
+            meta: routeMeta({
+              icon: FilePenIcon,
+              titleKey: 'navigation.resourcePages',
+            }),
           },
           path: 'page',
         },

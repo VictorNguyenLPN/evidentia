@@ -1,7 +1,7 @@
 /**
  * Docs home navigation helpers shared by the page step files.
  *
- * Pages live in Docs now (`/resource`). A returning user also gets the one-time
+ * These journeys exercise the Pages workspace at `/resource/page`. A returning user gets the one-time
  * "Pages and Resources are now Docs" notice, which is a modal and therefore
  * intercepts clicks on the quick actions underneath it — every page scenario
  * timed out on the create step until the notice was dismissed.
@@ -41,7 +41,7 @@ export async function dismissDocsMergeNotice(
 
 /** Load the Docs home with any one-time notice out of the way. */
 export async function openDocsHome(world: CustomWorld): Promise<void> {
-  await world.page.goto('/resource');
+  await world.page.goto('/resource/page');
   await world.page.waitForLoadState('domcontentloaded', { timeout: 15_000 });
   await dismissDocsMergeNotice(world);
 }

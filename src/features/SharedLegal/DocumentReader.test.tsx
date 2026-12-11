@@ -13,7 +13,7 @@ vi.mock('react-i18next', () => ({
     t: (key: string) =>
       (
         ({
-          'sharedLegal.back': 'Back to all laws',
+          'sharedLegal.back': 'Back to list',
           'sharedLegal.toc': 'On this page',
           'sharedLegal.searchToc': 'Search table of contents',
           'sharedLegal.noTocMatches': 'No matching headings.',
@@ -60,7 +60,7 @@ describe('legal document reader', () => {
 
   it('shows labelled metadata without a back control or source-review annotations', () => {
     render(<DocumentReader document={document} />);
-    expect(screen.queryByRole('button', { name: 'Back to all laws' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Back to list' })).toBeNull();
     for (const text of [
       'Document number',
       '1/2025',
@@ -120,6 +120,6 @@ describe('legal document reader', () => {
       />,
     );
     expect(screen.queryByRole('navigation', { name: 'On this page' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Back to all laws' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Back to list' })).toBeNull();
   });
 });

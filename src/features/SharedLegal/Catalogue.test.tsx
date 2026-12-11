@@ -114,9 +114,9 @@ const Location = () => {
 };
 const open = (search = '') =>
   render(
-    <MemoryRouter initialEntries={[`/resource/laws${search}`]}>
+    <MemoryRouter initialEntries={[`/resource/public${search}`]}>
       <Routes>
-        <Route element={<SharedLegalPage />} path={'/resource/laws/:lawId?'} />
+        <Route element={<SharedLegalPage />} path={'/resource/public/:lawId?'} />
       </Routes>
       <Location />
     </MemoryRouter>,
@@ -208,7 +208,7 @@ describe('legal catalogue controls', () => {
     mocks.mobile = true;
     open('?view=grid');
     const filters = screen.getByRole('button', { name: 'Filters' });
-    const list = screen.getByRole('list', { name: 'Shared legal library' });
+    const list = screen.getByRole('list', { name: 'Laws' });
     const firstResult = within(list).getAllByRole('listitem')[0];
     expect(within(firstResult).getByRole('link', { name: 'Law 01' })).toBeVisible();
     expect(firstResult).toHaveTextContent('2025-01-01 · Còn hiệu lực');
@@ -311,12 +311,12 @@ describe('legal catalogue controls', () => {
     expect(screen.getByText('No documents match these filters.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(screen.getAllByRole('link')).toHaveLength(20);
-    expect(screen.getByTestId('location').textContent).toBe('/resource/laws?view=grid');
+    expect(screen.getByTestId('location').textContent).toBe('/resource/public?view=grid');
   });
 
   it('shows labelled legal metadata and the original document link in each list row', () => {
     open('?view=list');
-    const table = screen.getByRole('table', { name: 'Shared legal library' });
+    const table = screen.getByRole('table', { name: 'Laws' });
     expect(table.querySelectorAll('thead th')).toHaveLength(4);
     const firstRow = table.querySelector('tbody tr')!;
     expect(firstRow.textContent).toContain('Law 01');
@@ -325,7 +325,7 @@ describe('legal catalogue controls', () => {
     expect(firstRow.textContent).toContain('Còn hiệu lực');
     expect(screen.getByRole('link', { name: 'Law 01' })).toHaveAttribute(
       'href',
-      '/resource/laws/law-1?view=list',
+      '/resource/public/law-1?view=list',
     );
   });
 
@@ -370,7 +370,7 @@ describe('legal catalogue controls', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Law 21' }));
     expect(screen.getByRole('heading', { name: 'Law 21' })).toBeTruthy();
     expect(screen.queryByRole('banner')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Back to all laws' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Back to list' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Browser back' }));
     expect(screen.getByRole('banner')).toBeVisible();
     expect(screen.getByText('Showing 21–40 of 42 documents')).toBeTruthy();
@@ -390,7 +390,7 @@ describe('legal catalogue controls', () => {
     expect(screen.getByText('No documents match these filters.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(screen.getByText('Showing 1–20 of 42 documents')).toBeTruthy();
-    expect(screen.getByTestId('location').textContent).toBe('/resource/laws');
+    expect(screen.getByTestId('location').textContent).toBe('/resource/public');
   });
 
   it('filters the table using the actual document-type selector', async () => {

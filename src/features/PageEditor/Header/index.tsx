@@ -3,6 +3,7 @@
 import {
   ActionIcon,
   Avatar,
+  Button,
   createStaticStyles,
   cssVar,
   DropdownMenu,
@@ -48,7 +49,7 @@ const styles = createStaticStyles(({ css }) => ({
   `,
 }));
 
-const Header = memo(() => {
+const Header = memo(({ backLabel }: { backLabel?: string }) => {
   const headerActionSize = useHeaderActionSize(true);
   const { t } = useTranslation('file');
   const [documentId, emoji, title, parentId, onBack] = usePageEditorStore((s) => [
@@ -82,7 +83,14 @@ const Header = memo(() => {
     <NavHeader
       left={
         <>
-          {onBack && <ActionIcon icon={ArrowLeftIcon} size={headerActionSize} onClick={onBack} />}
+          {onBack &&
+            (backLabel ? (
+              <Button icon={ArrowLeftIcon} size={'small'} type={'text'} onClick={onBack}>
+                {backLabel}
+              </Button>
+            ) : (
+              <ActionIcon icon={ArrowLeftIcon} size={headerActionSize} onClick={onBack} />
+            ))}
           {/* Breadcrumb - show when page has a parent folder */}
           {parentId && <Breadcrumb />}
           {/* Show icon and title only when there's no parent folder */}
