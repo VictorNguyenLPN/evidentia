@@ -1,8 +1,8 @@
 'use client';
 
 import { exportFile } from '@lobechat/utils/client/exportFile';
-import { Button, confirmModal, Flexbox, toast } from '@lobehub/ui';
-import { DownloadIcon, PencilIcon, Trash2Icon } from 'lucide-react';
+import { Button, confirmModal, createModal, Flexbox, toast } from '@lobehub/ui';
+import { DownloadIcon, PencilIcon, Share2Icon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -17,9 +17,10 @@ import { downloadFile } from '@/utils/client/downloadFile';
 import { exportFileName } from '@/utils/exportTextFile';
 
 import { PrivateRerunButton } from './PrivateRerunButton';
+import { ShareFilePanel } from './ShareFilePanel';
 
 export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
-  const { t } = useTranslation(['common', 'components']);
+  const { t } = useTranslation(['common', 'components', 'fileShare']);
   const [downloading, setDownloading] = useState(false);
   const [removing, setRemoving] = useState(false);
   const file = row.sourceType === 'file';
@@ -88,6 +89,24 @@ export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
           }
         }}
       />
+      {file && (
+        <Button
+          aria-label={t('shareButton.label', { ns: 'fileShare' })}
+          disabled={disabled}
+          icon={Share2Icon}
+          size={'small'}
+          title={t('shareButton.label', { ns: 'fileShare' })}
+          variant={'ghost'}
+          onClick={() =>
+            createModal({
+              content: <ShareFilePanel fileId={id} />,
+              footer: null,
+              title: t('popover.title', { ns: 'fileShare' }),
+              width: 'min(92vw, 440px)',
+            })
+          }
+        />
+      )}
       <PrivateRerunButton disabled={disabled} row={row} />
       <Button
         danger

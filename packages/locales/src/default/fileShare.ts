@@ -1,8 +1,9 @@
-// Cloud-only feature; namespace kept here so locale dictionary stays centralized.
 export default {
+  'public.unavailableDescription': 'Ask the sender for a new link.',
+  'public.unavailableTitle': 'This file link is unavailable',
   'popover.copyLink': 'Copy Link',
   'popover.copyLinkSuccess': 'Link copied',
-  'popover.linkHint': 'Anyone with the link can view and download this file',
+  'popover.linkHint': 'Visitors can open and download the file without signing in.',
   'popover.permissionLink': 'Anyone with the link',
   'popover.permissionPrivate': 'Private',
   'popover.privateHint': 'Only you can open this file',

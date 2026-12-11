@@ -1,4 +1,5 @@
 import { CUSTOM_DOCUMENT_FILE_TYPE, DERIVED_DOCUMENT_SOURCE_TYPE } from '@lobechat/const';
+import type { FileShareVisibility } from '@lobechat/types';
 
 import { lambdaClient, scopedLambdaClient } from '@/libs/trpc/client';
 import {
@@ -22,6 +23,12 @@ interface CreateFileParams extends Omit<UploadFileParams, 'url'> {
 
 export class FileService {
   rehostImage = async (url: string) => lambdaClient.file.rehostImage.mutate({ url });
+
+  getShareSettings = (fileId: string) =>
+    scopedLambdaClient(null).fileShare.getShareSettings.query({ fileId });
+
+  updateShareSettings = (fileId: string, visibility: FileShareVisibility) =>
+    scopedLambdaClient(null).fileShare.updateShareSettings.mutate({ fileId, visibility });
 
   createFile = async (
     params: UploadFileParams & {

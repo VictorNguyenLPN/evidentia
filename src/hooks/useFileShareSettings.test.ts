@@ -19,12 +19,12 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceId', () => ({
 }));
 
 vi.mock('@/libs/trpc/client', () => ({
-  lambdaClient: {
+  scopedLambdaClient: () => ({
     fileShare: {
       getShareSettings: { query: getShareSettingsMock },
       updateShareSettings: { mutate: updateShareSettingsMock },
     },
-  },
+  }),
 }));
 
 const settings = (visibility: 'link' | 'private') => ({

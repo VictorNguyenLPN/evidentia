@@ -49,7 +49,14 @@ export function defineConfig() {
   // `/oauth/connector` holds backend route handlers (custom connector OAuth callback
   // and client metadata document); the rest of `/oauth/*` (e.g. /oauth/callback/success)
   // are SPA pages, so scope the passthrough to the connector subtree only.
-  const backendApiEndpoints = ['/api', '/trpc', '/webapi', '/oidc', '/oauth/connector'];
+  const backendApiEndpoints = [
+    '/api',
+    '/trpc',
+    '/webapi',
+    '/oidc',
+    '/oauth/connector',
+    '/share/file/',
+  ];
 
   const defaultMiddleware = (request: NextRequest) => {
     const url = new URL(request.url);
