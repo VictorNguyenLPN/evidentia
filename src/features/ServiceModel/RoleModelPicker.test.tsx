@@ -86,6 +86,8 @@ it('lets Decision Model return to OpenRouter even when the enabled catalogue omi
     }),
   );
   await user.click(await screen.findByRole('option', { name: 'OpenRouter' }));
+  expect(screen.getByRole('status')).toHaveTextContent('serviceModel.chooseModelToSave');
+  expect(onChange).not.toHaveBeenCalled();
   await user.click(
     screen.getByRole('combobox', {
       name: 'serviceModel.role.decision.title · serviceModel.tierPicker',

@@ -1,6 +1,6 @@
 import { RECOMMENDED_SERVICE_MODELS } from '@lobechat/const';
 import type { ServiceModelRef, ServiceModelRole } from '@lobechat/types';
-import { Flexbox, Select } from '@lobehub/ui';
+import { Flexbox, Select, Text } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -157,6 +157,11 @@ export const RoleModelPicker = ({
           }
         }}
       />
+      {provider !== value.provider && (
+        <Text as={'div'} role="status" style={{ flexBasis: '100%' }} type={'secondary'}>
+          {t(options.length ? 'serviceModel.chooseModelToSave' : 'serviceModel.noProviderModels')}
+        </Text>
+      )}
     </Flexbox>
   );
 };

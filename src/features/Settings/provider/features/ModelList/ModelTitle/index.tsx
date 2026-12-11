@@ -19,6 +19,7 @@ import { usePermission } from '@/hooks/usePermission';
 import { useAiInfraStore } from '@/store/aiInfra';
 import { aiModelSelectors } from '@/store/aiInfra/selectors';
 import { useDensityTokens } from '@/styles/density';
+import { densityVars } from '@/styles/densityVars';
 
 import { createCreateNewModelModal } from '../CreateNewModelModal';
 import { ProviderSettingsContext } from '../ProviderSettingsContext';
@@ -69,17 +70,15 @@ const ModelTitle = memo<ModelFetcherProps>(
     return (
       <Flexbox
         gap={12}
-        paddingBlock={8}
         style={{
+          paddingBlock: densityVars.contentGap,
           background: cssVar.colorBgContainer,
-          marginTop: mobile ? 0 : -12,
-          paddingTop: mobile ? 0 : 20,
           position: 'sticky',
-          top: mobile ? -2 : -32,
+          top: 0,
           zIndex: 15,
         }}
       >
-        <Flexbox horizontal align={'center'} gap={0} justify={'space-between'}>
+        <Flexbox horizontal align={'center'} gap={8} justify={'space-between'} wrap={'wrap'}>
           <Flexbox horizontal align={'center'} gap={8}>
             <Text strong style={{ fontSize: pageTitleFontSize }}>
               {t('providerModels.list.title')}
@@ -106,7 +105,7 @@ const ModelTitle = memo<ModelFetcherProps>(
           {isLoading ? (
             <Skeleton height={28} width={120} />
           ) : isEmpty ? null : (
-            <Flexbox horizontal align={'center'} gap={8}>
+            <Flexbox horizontal align={'center'} gap={8} wrap={'wrap'}>
               {!mobile && (
                 <Search
                   value={searchKeyword}

@@ -1,9 +1,14 @@
 'use client';
 
 import { getServiceModelSelection, resolveServiceModel } from '@lobechat/const';
-import { EVIDENTIA_SERVICE_MODEL_ROLES, type ServiceModelSelection } from '@lobechat/types';
+import {
+  EVIDENTIA_SERVICE_MODEL_ROLES,
+  type ServiceModelRole,
+  type ServiceModelSelection,
+} from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
 import { Form, useForm } from '@lobehub/ui/form';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
@@ -33,6 +38,7 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
   const { t } = useTranslation('setting');
   const { allowed, reason } = usePermission('manage_settings');
   const { status, lastSavedAt, save, retry } = useSaveState();
+  const [saveRole, setSaveRole] = useState<ServiceModelRole>();
   const form = useForm();
   const systemAgent = useUserStore((s) => s.settings.systemAgent);
   const defaultAgent = useUserStore((s) => s.settings.defaultAgent);
@@ -65,6 +71,7 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
               role={role}
               value={resolveServiceModel(role, settings, legacyEmbedding)}
               onChange={(choice) => {
+                setSaveRole(role);
                 void save(() =>
                   write({ [role]: choice }, workspaceRoles ? 'workspace' : 'personal'),
                 );
@@ -78,14 +85,12 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
             {t(`serviceModel.role.${role}.title`)}
           </SettingsSearchAnchor>
         ),
-        ...(role === 'llm' && {
-          extra:
-            status === 'idle' ? (
-              reason
-            ) : (
-              <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={status} onRetry={retry} />
-            ),
-        }),
+        extra:
+          role === saveRole ? (
+            <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={status} onRetry={retry} />
+          ) : role === 'llm' ? (
+            reason
+          ) : undefined,
       }))}
       {...FORM_STYLE}
     />
