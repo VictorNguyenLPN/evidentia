@@ -6,6 +6,7 @@ import {
   ordinaryFileAccessScope,
   SortType,
 } from '@lobechat/types';
+import { stripFileNameIndex } from '@lobechat/utils/fileName';
 import {
   and,
   asc,
@@ -57,6 +58,7 @@ import {
   notAgentShareFile,
   ownChatAttachment,
 } from '../utils/fileVisibility';
+import { escapeLike } from '../utils/like';
 import { isTrashed, notTrashed } from '../utils/softDelete';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
@@ -102,6 +104,39 @@ export class FileModel {
       where: and(eq(files.id, id), notTrashed(files.isDeleted)),
     });
   }
+
+  findLibraryUpload = (clientId: string, db: LobeChatDatabase | Transaction = this.db) =>
+    db.query.files.findFirst({
+      where: and(
+        eq(files.clientId, clientId),
+        this.ownership(),
+        libraryVisibleFile(files.source, files.metadata),
+      ),
+    });
+
+  prepareLibraryUpload = async (clientId: string, requestedName: string, tx: Transaction) => {
+    await tx.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtext(${`library-upload:${this.userId}`}))`,
+    );
+    const existing = await this.findLibraryUpload(clientId, tx);
+    if (existing) return { existing, name: existing.name };
+
+    const base = stripFileNameIndex(requestedName);
+    const rows = await tx
+      .select({ name: files.name })
+      .from(files)
+      .where(
+        and(
+          this.ownership(),
+          libraryVisibleFile(files.source, files.metadata),
+          or(eq(files.name, requestedName), like(files.name, `${escapeLike(base)} (%`)),
+        ),
+      );
+    const occupiedNames = new Set(rows.map((row) => row.name));
+    let name = requestedName;
+    for (let index = 2; occupiedNames.has(name); index++) name = `${base} (${index})`;
+    return { existing, name };
+  };
 
   create = async (
     params: Omit<NewFile, 'id' | 'userId'> & {

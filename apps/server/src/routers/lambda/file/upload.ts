@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { businessFileUploadCheck } from '@/business/server/lambda-routers/file';
 import { checkFileStorageUsage } from '@/business/server/trpc-middlewares/lambda';
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';
+import type { FileItem } from '@/database/schemas';
 import { router } from '@/libs/trpc/lambda';
 import type { HeteroOperationCapability } from '@/libs/trpc/utils/internalJwt';
 import type { FileService } from '@/server/services/file';
@@ -98,6 +99,8 @@ export const uploadRouter = router({
       UploadFileSchema.omit({ url: true }).extend({
         /** Agent whose conversation this upload is attached to. */
         conversationAgentId: z.string().optional(),
+        /** A dock upload id that also opts into numbered names in the personal library. */
+        libraryUploadId: z.string().min(1).max(128).optional(),
         parentId: z.string().optional(),
         url: z.string(),
         visibility: z.enum(['private', 'public']).optional(),
@@ -107,6 +110,36 @@ export const uploadRouter = router({
       const input = ctx.heteroOperationScope
         ? scopeOperationTokenUpload(requested, ctx.heteroOperationCapabilities)
         : requested;
+      const { libraryUploadId } = input;
+      const existingUploadResult = (file: FileItem) => {
+        if (file.fileHash !== input.hash)
+          throw new TRPCError({
+            code: 'CONFLICT',
+            message: 'Upload ID already belongs to another file',
+          });
+        return { id: file.id, name: file.name, url: file.url };
+      };
+      if (libraryUploadId) {
+        if (
+          ctx.workspaceId ||
+          ctx.heteroOperationScope ||
+          input.knowledgeBaseId ||
+          input.parentId ||
+          input.conversationAgentId ||
+          input.source ||
+          !input.hash
+        )
+          throw new TRPCError({
+            code: 'BAD_REQUEST',
+            message: 'Numbered uploads are for personal library files',
+          });
+
+        const file = await ctx.fileModel.findLibraryUpload(libraryUploadId);
+        if (file) {
+          const { id, name, url } = existingUploadResult(file);
+          return { id, name, url: await ctx.fileService.getFileAccessUrl({ id, url }) };
+        }
+      }
       const metadata = stripAgentShareFileProvenance(input.metadata);
       const existingFile = await ctx.fileModel.checkHash(input.hash!);
       const { isExist } = existingFile;
@@ -171,9 +204,10 @@ export const uploadRouter = router({
         : undefined;
 
       if (latestUpload?.status === 'settled') {
-        const settledFile = latestUpload.fileId
-          ? await ctx.fileModel.findById(latestUpload.fileId)
-          : undefined;
+        const settledFile =
+          !libraryUploadId && latestUpload.fileId
+            ? await ctx.fileModel.findById(latestUpload.fileId)
+            : undefined;
         const isRetry =
           !!settledFile &&
           !input.knowledgeBaseId &&
@@ -262,7 +296,12 @@ export const uploadRouter = router({
           ? existingFile.url
           : undefined;
 
-      const { id } = await ctx.serverDB.transaction(async (trx) => {
+      const { id, name, url } = await ctx.serverDB.transaction(async (trx) => {
+        const numberedUpload = libraryUploadId
+          ? await ctx.fileModel.prepareLibraryUpload(libraryUploadId, input.name, trx)
+          : undefined;
+        if (numberedUpload?.existing) return existingUploadResult(numberedUpload.existing);
+
         // Apply a missing-object probe only to the pointer it observed, and decide whether to
         // insert the global row from the current mapping rather than the pre-transaction read.
         const currentFile = await ctx.fileModel.checkHash(input.hash!, trx);
@@ -277,14 +316,15 @@ export const uploadRouter = router({
           );
         }
 
-        const createFile = () =>
-          ctx.fileModel.create(
+        const createFile = async () => {
+          const file = await ctx.fileModel.create(
             {
+              ...(libraryUploadId && { clientId: libraryUploadId }),
               fileHash: input.hash,
               fileType: input.fileType,
               knowledgeBaseId: input.knowledgeBaseId,
               metadata,
-              name: input.name,
+              name: numberedUpload?.name ?? input.name,
               parentId: resolvedParentId,
               size: actualSize,
               // Attribution the caller supplied (e.g. a page-editor paste). The
@@ -299,6 +339,8 @@ export const uploadRouter = router({
             !currentFile.isExist,
             trx,
           );
+          return { id: file.id, name: numberedUpload?.name, url: input.url };
+        };
 
         if (activeUpload) {
           const lockedUpload = await ctx.fileUploadService.model.findLatestByPathnameForUpdate(
@@ -333,7 +375,11 @@ export const uploadRouter = router({
         return createFile();
       });
 
-      return { id, url: await ctx.fileService.getFileAccessUrl({ id, url: input.url }) };
+      return {
+        id,
+        ...(name === undefined ? {} : { name }),
+        url: await ctx.fileService.getFileAccessUrl({ id, url }),
+      };
     }),
   rehostImage: fileProcedure
     .use(withScopedPermission('file:upload'))

@@ -552,6 +552,33 @@ describe('FileManagerActions', () => {
       expect(parseSpy).toHaveBeenCalledWith(['file-1', 'file-2'], { skipExist: false });
     });
 
+    it('does not start chunking for an upload-only batch or when the dock retries it', async () => {
+      const { result } = renderHook(() => useStore());
+      const file = new File(['text content'], 'doc.txt', { type: 'text/plain' });
+      const upload = vi
+        .spyOn(result.current, 'uploadWithProgress')
+        .mockResolvedValueOnce(undefined)
+        .mockResolvedValueOnce({ id: 'file-1', url: 'http://example.com/file-1' });
+      const parse = vi.spyOn(result.current, 'parseFilesToChunks').mockResolvedValue();
+      vi.spyOn(result.current, 'refreshFileList').mockResolvedValue();
+
+      await act(async () => {
+        await result.current.pushDockFileList([file], undefined, undefined, undefined, {
+          skipChunking: true,
+        });
+        const [item] = useStore.getState().dockUploadFileList;
+        result.current.dispatchDockFileList({
+          id: item.id,
+          status: 'error',
+          type: 'updateFileStatus',
+        });
+        await result.current.retryDockUpload(item.id);
+      });
+
+      expect(upload).toHaveBeenCalledTimes(2);
+      expect(parse).not.toHaveBeenCalled();
+    });
+
     it('should skip auto-embed for unsupported file types (images/videos/audio)', async () => {
       const { result } = renderHook(() => useStore());
 

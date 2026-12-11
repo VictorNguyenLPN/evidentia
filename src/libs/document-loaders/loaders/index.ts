@@ -3,6 +3,7 @@ import {
   isFileParseBudgetError,
   scrubIpynbFallbackText,
 } from '@lobechat/file-loaders';
+import { stripFileNameIndex } from '@lobechat/utils/fileName';
 
 import { getChunkingLoaderType } from '../loaderType';
 import { type DocumentChunk } from '../types';
@@ -36,7 +37,8 @@ export class ChunkingLoader {
 
       switch (type) {
         case 'code': {
-          const extension = filename.slice(filename.lastIndexOf('.') + 1).toLowerCase();
+          const name = stripFileNameIndex(filename);
+          const extension = name.slice(name.lastIndexOf('.') + 1).toLowerCase();
           return await CodeLoader(text(), extension);
         }
 

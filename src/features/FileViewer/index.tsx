@@ -1,6 +1,7 @@
 'use client';
 
 import { MARKDOWN_MIME_TYPES } from '@lobechat/const';
+import { stripFileNameIndex } from '@lobechat/utils/fileName';
 import { Center, Spin } from '@lobehub/ui';
 import type { CSSProperties, JSXElementConstructor, ReactNode } from 'react';
 import { memo, useCallback, useEffect, useState } from 'react';
@@ -154,7 +155,8 @@ const usePDFRenderer = (enabled: boolean) => {
  */
 const FileViewer = memo<FileViewerProps>((props) => {
   const { id, style, fileType, url, name, imageTools, onClose, showChunkHighlights } = props;
-  const isPDF = isPdfFile({ fileName: name, fileType, path: url });
+  const formatName = stripFileNameIndex(name);
+  const isPDF = isPdfFile({ fileName: formatName, fileType, path: url });
   const { retry: retryPDFRenderer, state: pdfRendererState } = usePDFRenderer(isPDF);
 
   // PDF files
@@ -179,7 +181,7 @@ const FileViewer = memo<FileViewerProps>((props) => {
   }
 
   // Image files
-  if (matchesFileType(fileType, name, IMAGE_EXTENSIONS, IMAGE_MIME_TYPES)) {
+  if (matchesFileType(fileType, formatName, IMAGE_EXTENSIONS, IMAGE_MIME_TYPES)) {
     return (
       <ImageViewer
         // A document-coalesced item carries a `docs_*` id; the tools need the
@@ -195,34 +197,34 @@ const FileViewer = memo<FileViewerProps>((props) => {
   }
 
   // Audio files - checked before video so `audio/ogg` / `audio/webm` play as audio.
-  if (isAudioFile({ fileName: name, fileType })) {
+  if (isAudioFile({ fileName: formatName, fileType })) {
     return <AudioViewer fileId={id} fileName={name} key={url} url={url} />;
   }
 
   // Video files
-  if (matchesFileType(fileType, name, VIDEO_EXTENSIONS, VIDEO_MIME_TYPES)) {
+  if (matchesFileType(fileType, formatName, VIDEO_EXTENSIONS, VIDEO_MIME_TYPES)) {
     return <VideoViewer fileId={id} url={url} />;
   }
 
   // Archive files (zip, rar, 7z, etc.) - not supported for preview
   // Check before code files to avoid false matches
-  if (matchesFileType(fileType, name, ARCHIVE_EXTENSIONS, ARCHIVE_MIME_TYPES)) {
+  if (matchesFileType(fileType, formatName, ARCHIVE_EXTENSIONS, ARCHIVE_MIME_TYPES)) {
     return <NotSupport fileName={name} style={style} url={url} />;
   }
 
   // Microsoft Office documents - check before code files to avoid false matches
   // (e.g., 'doc' contains 'c' which would match CODE_EXTENSIONS)
-  if (matchesFileType(fileType, name, MSDOC_EXTENSIONS, MSDOC_MIME_TYPES)) {
+  if (matchesFileType(fileType, formatName, MSDOC_EXTENSIONS, MSDOC_MIME_TYPES)) {
     return <MSDocViewer fileId={id} fileName={name} fileType={fileType} url={url} />;
   }
 
   // HTML files should render as a sandboxed preview before the broader code-file fallback.
-  if (isHtmlFile({ fileName: name, fileType })) {
+  if (isHtmlFile({ fileName: formatName, fileType })) {
     return <HTMLViewer fileId={id} url={url} />;
   }
 
   // Markdown files render as rich text with a raw toggle.
-  if (matchesFileType(fileType, name, MARKDOWN_EXTENSIONS, MARKDOWN_FILE_MIME_TYPES)) {
+  if (matchesFileType(fileType, formatName, MARKDOWN_EXTENSIONS, MARKDOWN_FILE_MIME_TYPES)) {
     return <MarkdownViewer fileId={id} url={url} />;
   }
 

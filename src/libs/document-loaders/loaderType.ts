@@ -1,3 +1,5 @@
+import { stripFileNameIndex } from '@lobechat/utils/fileName';
+
 import { isChunkingUnsupported } from '@/utils/isChunkingUnsupported';
 
 import { SUPPORT_TEXT_LIST } from './file';
@@ -10,7 +12,7 @@ import { type FileLoaderType } from './types';
  * `undefined` means the chunking task is guaranteed to fail.
  */
 export const getChunkingLoaderType = (filename: string): FileLoaderType | undefined => {
-  const name = filename.split(/[/\\]/).at(-1) ?? '';
+  const name = stripFileNameIndex(filename.split(/[/\\]/).at(-1) ?? '');
   const dot = name.lastIndexOf('.');
   if (dot <= 0) return;
 

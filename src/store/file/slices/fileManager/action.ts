@@ -241,7 +241,7 @@ export class FileManageActionImpl {
 
   #buildOptimisticUploadResource = (
     file: File,
-    result: { id: string; url: string },
+    result: { filename?: string; id: string; url: string },
     knowledgeBaseId?: string,
     parentId?: string,
     visibility?: 'private' | 'public',
@@ -259,7 +259,7 @@ export class FileManageActionImpl {
       _optimistic: undefined,
       id: result.id,
       knowledgeBaseId,
-      name: file.name,
+      name: result.filename ?? file.name,
       parentId,
       size: file.size,
       updatedAt: new Date(),
@@ -364,7 +364,10 @@ export class FileManageActionImpl {
       if (!result) return;
       await this.#get().refreshFileList({ revalidateResources: true });
 
-      if (isChunkingSupported({ fileType: item.file.type, name: item.file.name })) {
+      if (
+        !item.skipChunking &&
+        isChunkingSupported({ fileType: item.file.type, name: item.file.name })
+      ) {
         await this.#get().parseFilesToChunks([result.id], { skipExist: false });
       }
     } catch (error) {
@@ -446,6 +449,7 @@ export class FileManageActionImpl {
     knowledgeBaseId?: string,
     parentId?: string,
     visibility?: 'private' | 'public',
+    options?: { numberDuplicateNames?: boolean; skipChunking?: boolean },
   ): Promise<void> => {
     const { dispatchDockFileList } = this.#get();
     const generateUploadId = createNanoId(12);
@@ -473,12 +477,15 @@ export class FileManageActionImpl {
     // 2. Create upload items with abort controllers
     const uploadFiles = files.map((file) => {
       const abortController = new AbortController();
+      const id = `upload_${generateUploadId()}`;
       return {
         abortController,
         file,
-        id: `upload_${generateUploadId()}`,
+        id,
         knowledgeBaseId,
+        ...(options?.numberDuplicateNames && { libraryUploadId: id }),
         parentId,
+        ...(options?.skipChunking && { skipChunking: true }),
         status: 'pending' as const,
         visibility,
       };
@@ -509,6 +516,9 @@ export class FileManageActionImpl {
           abortController: uploadFileItem.abortController,
           file: uploadFileItem.file,
           knowledgeBaseId,
+          ...(uploadFileItem.libraryUploadId && {
+            libraryUploadId: uploadFileItem.libraryUploadId,
+          }),
           onStatusUpdate: dispatchDockFileList,
           parentId,
           uploadId: uploadFileItem.id,
@@ -545,16 +555,18 @@ export class FileManageActionImpl {
       throw error;
     });
 
-    // 5. auto-embed files that support chunking
-    const fileIdsToEmbed = uploadResults
+    if (options?.skipChunking) return;
+
+    // 5. Start indexing files that support chunking.
+    const fileIdsToChunk = uploadResults
       .filter(
         ({ file, fileId }) =>
           fileId && isChunkingSupported({ fileType: file.type, name: file.name }),
       )
       .map(({ fileId }) => fileId!);
 
-    if (fileIdsToEmbed.length > 0) {
-      await this.#get().parseFilesToChunks(fileIdsToEmbed, { skipExist: false });
+    if (fileIdsToChunk.length > 0) {
+      await this.#get().parseFilesToChunks(fileIdsToChunk, { skipExist: false });
     }
   };
 

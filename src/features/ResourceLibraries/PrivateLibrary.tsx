@@ -105,7 +105,10 @@ const PrivateLibrary = () => {
 
               setUploading(true);
               try {
-                await upload(files);
+                await upload(files, undefined, undefined, undefined, {
+                  numberDuplicateNames: true,
+                  skipChunking: true,
+                });
                 await revalidateResources();
               } catch {
                 toast.error(t('operationFailed'));
