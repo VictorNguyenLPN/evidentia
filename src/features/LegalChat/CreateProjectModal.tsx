@@ -8,6 +8,7 @@ import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwar
 import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { useProjectStore } from '@/store/project';
+import { densityVars } from '@/styles/densityVars';
 
 import { legalChatPath } from './navigation';
 
@@ -39,7 +40,7 @@ export const CreateLegalProjectContent = () => {
   };
   return (
     <>
-      <Flexbox gap={12} padding={16}>
+      <Flexbox gap={12} style={{ padding: densityVars.modalPadding }}>
         <Input
           autoFocus
           aria-label={t('create.nameLabel')}

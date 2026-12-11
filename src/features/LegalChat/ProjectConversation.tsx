@@ -8,6 +8,7 @@ import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
 import { NavHeader } from '@/features/NavHeader';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
+import { normalizeAsyncError } from '@/libs/swr/normalizeError';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { useCurrentProjectDetail, useProjectStore } from '@/store/project';
@@ -28,6 +29,11 @@ const ConversationLoading = () => (
   </>
 );
 
+const canKeepLoadedContent = (error: unknown) => {
+  const { retryable, status } = normalizeAsyncError(error);
+  return retryable && status !== 404;
+};
+
 export const ProjectConversationGuard = ({ children }: { children: ReactNode }) => {
   const [query] = useSearchParams();
   const projectId = query.get('project') ?? undefined;
@@ -39,9 +45,11 @@ export const ProjectConversationGuard = ({ children }: { children: ReactNode }) 
     topicId ? topicSelectors.getTopicById(topicId)(s) : undefined,
   );
   const workspaceSlug = useActiveWorkspaceSlug();
+  const topicError = topicId ? topicSync.error : undefined;
+  const projectError = projectId ? projectSync.error : undefined;
 
-  if (topicId && topicSync.error)
-    return <AsyncError error={topicSync.error} variant="page" onRetry={topicSync.revalidate} />;
+  if (topicError && (!topic || !canKeepLoadedContent(topicError)))
+    return <AsyncError error={topicError} variant="page" onRetry={topicSync.revalidate} />;
   if (topicId && !topic)
     return topicSync.isHydrated && !topicSync.isValidating ? (
       <AsyncError variant="page" onRetry={topicSync.revalidate} />
@@ -59,14 +67,26 @@ export const ProjectConversationGuard = ({ children }: { children: ReactNode }) 
         )}
       />
     );
-  if (projectId && projectSync.error)
-    return <AsyncError error={projectSync.error} variant="page" onRetry={projectSync.revalidate} />;
+  if (projectError && (!project || !canKeepLoadedContent(projectError)))
+    return <AsyncError error={projectError} variant="page" onRetry={projectSync.revalidate} />;
   if (projectId && !project)
     return projectSync.isHydrated && !projectSync.isValidating ? (
       <AsyncError variant="page" onRetry={projectSync.revalidate} />
     ) : (
       <ConversationLoading />
     );
-  if (projectId && !topicId) return <ProjectDraft projectId={projectId}>{children}</ProjectDraft>;
-  return children;
+  return (
+    <>
+      {topicError ? (
+        <AsyncError error={topicError} variant="inline" onRetry={topicSync.revalidate} />
+      ) : projectError ? (
+        <AsyncError error={projectError} variant="inline" onRetry={projectSync.revalidate} />
+      ) : null}
+      {projectId && !topicId ? (
+        <ProjectDraft projectId={projectId}>{children}</ProjectDraft>
+      ) : (
+        children
+      )}
+    </>
+  );
 };

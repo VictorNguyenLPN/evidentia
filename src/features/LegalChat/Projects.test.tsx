@@ -269,6 +269,19 @@ describe('legal project section', () => {
     fireEvent.click(screen.getByText('Project A'));
     expect(screen.getByText('actions.addNewTopic')).toBeTruthy();
     expect(screen.queryByTestId('project-chat')).toBeNull();
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('expands a project with the keyboard without opening a draft', () => {
+    render(
+      <MemoryRouter>
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    const project = screen.getByRole('button', { name: 'Project A' });
+    fireEvent.keyDown(project, { key: 'Enter' });
+    expect(project).toHaveAttribute('aria-expanded', 'true');
+    expect(navigate).not.toHaveBeenCalled();
   });
 
   it('collapses an open project without leaving its active conversation', () => {

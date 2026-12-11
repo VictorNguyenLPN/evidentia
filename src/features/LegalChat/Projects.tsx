@@ -109,8 +109,10 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
     <Flexbox>
       <NavItem
         aria-expanded={open}
+        aria-label={project.name}
         icon={project.avatar ? projectIcon(project) : open ? FolderOpen : Folder}
         iconColor={query.get('project') === project.id ? cssVar.colorText : undefined}
+        role="button"
         tabIndex={0}
         title={project.name}
         titleColor={query.get('project') === project.id ? cssVar.colorText : undefined}
@@ -143,9 +145,11 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
             </Center>
           )
         }
-        onClick={() => {
-          setOpen(!open);
-          if (!open) navigate(legalChatPath({ projectId: project.id }));
+        onClick={() => setOpen((value) => !value)}
+        onKeyDown={(event) => {
+          if (event.target !== event.currentTarget || !['Enter', ' '].includes(event.key)) return;
+          event.preventDefault();
+          setOpen((value) => !value);
         }}
       />
       <Collapsible contentStyle={{ paddingBlockStart: 1 }} open={open}>
