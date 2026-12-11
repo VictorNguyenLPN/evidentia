@@ -33,6 +33,9 @@ import {
   channelThreads,
   chatGroups,
   dashboards,
+  documents,
+  files,
+  knowledgeBases,
   messages,
   projects,
   tasks,
@@ -78,6 +81,13 @@ const ROOT_TABLES: Record<TrashResourceType, { id: any; isDeleted: any; table: a
     table: channelThreads,
   },
   dashboard: { id: dashboards.id, isDeleted: dashboards.isDeleted, table: dashboards },
+  document: { id: documents.id, isDeleted: documents.isDeleted, table: documents },
+  file: { id: files.id, isDeleted: files.isDeleted, table: files },
+  knowledgeBase: {
+    id: knowledgeBases.id,
+    isDeleted: knowledgeBases.isDeleted,
+    table: knowledgeBases,
+  },
   message: { id: messages.id, isDeleted: messages.isDeleted, table: messages },
   task: { id: tasks.id, isDeleted: tasks.isDeleted, table: tasks },
   topic: { id: topics.id, isDeleted: topics.isDeleted, table: topics },
@@ -134,6 +144,18 @@ const livePrivateWhere = (): SQL =>
     and(eq(trashItems.resourceType, 'agent'), privateAgent(trashItems.resourceId)),
     and(eq(trashItems.resourceType, 'topic'), privateTopic(trashItems.resourceId)),
     and(eq(trashItems.resourceType, 'channel'), privateChannel(trashItems.resourceId)),
+    and(
+      eq(trashItems.resourceType, 'document'),
+      sql`EXISTS (SELECT 1 FROM ${documents} WHERE ${documents.id} = ${trashItems.resourceId} AND ${documents.visibility} = 'private')`,
+    ),
+    and(
+      eq(trashItems.resourceType, 'file'),
+      sql`EXISTS (SELECT 1 FROM ${files} WHERE ${files.id} = ${trashItems.resourceId} AND ${files.visibility} = 'private')`,
+    ),
+    and(
+      eq(trashItems.resourceType, 'knowledgeBase'),
+      sql`EXISTS (SELECT 1 FROM ${knowledgeBases} WHERE ${knowledgeBases.id} = ${trashItems.resourceId} AND ${knowledgeBases.visibility} = 'private')`,
+    ),
     and(
       eq(trashItems.resourceType, 'channelThread'),
       sql`EXISTS (SELECT 1 FROM ${channelThreads} WHERE ${channelThreads.id} = ${trashItems.resourceId} AND ${privateChannel(channelThreads.channelId)})`,

@@ -1,14 +1,7 @@
 /**
  * Entity kinds that can be moved to the recycle bin instead of being hard
- * deleted. Polymorphic on purpose (mirroring `resource_permissions` and
- * `resource_transfer_requests`): a new trash-aware entity only needs a new
- * literal here plus a handler in the server `TrashService` — never a new
- * table.
- *
- * Phase 1 wires up the chat domain (agent / topic / message); the remaining
- * content kinds (chat groups, pages, files, knowledge bases, projects, tasks,
- * generation topics) follow once the pattern has proven itself — see
- * docs/development/soft-delete-recycle-bin-design.md.
+ * deleted. Each kind shares the same registry and has a server handler for
+ * restoring and purging its source records.
  *
  * Only *root* kinds are user-visible in the recycle bin. Rows that were
  * trashed as part of a parent's cascade (e.g. a topic under a trashed agent)
@@ -24,6 +17,9 @@ export const TRASH_RESOURCE_TYPES = [
   'channel',
   'channelThread',
   'task',
+  'file',
+  'document',
+  'knowledgeBase',
 ] as const;
 export type TrashResourceType = (typeof TRASH_RESOURCE_TYPES)[number];
 
@@ -64,8 +60,7 @@ export interface TrashItemMeta {
   private?: boolean;
   /**
    * Topic-only: the user asked for the topic's attachments to go with it.
-   * Files are not trash-aware yet, so they stay live while the topic sits in
-   * the bin and are removed (with their storage objects) when it is purged.
+   * The topic's unshared attachments are also reclaimed when it is purged.
    */
   removeFiles?: boolean;
   /** Message-only: role of the trashed message, drives the list glyph. */

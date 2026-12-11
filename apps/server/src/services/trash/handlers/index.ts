@@ -4,6 +4,7 @@ import { agentHandler } from './agent';
 import { channelHandler } from './channel';
 import { channelThreadHandler } from './channelThread';
 import { dashboardHandler } from './dashboard';
+import { documentHandler, fileHandler, knowledgeBaseHandler } from './libraryItems';
 import { messageHandler } from './message';
 import { taskHandler } from './task';
 import { topicHandler } from './topic';
@@ -24,6 +25,9 @@ export const TRASH_HANDLERS: Partial<Record<TrashResourceType, TrashHandler>> = 
   channelThread: channelThreadHandler,
   message: messageHandler,
   dashboard: dashboardHandler,
+  document: documentHandler,
+  file: fileHandler,
+  knowledgeBase: knowledgeBaseHandler,
   task: taskHandler,
   topic: topicHandler,
   widget: widgetHandler,

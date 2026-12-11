@@ -210,9 +210,7 @@ vi.mock('@/database/models/chunk', () => ({
 
 const mockFileModelCheckHash = vi.fn();
 const mockFileModelCreate = vi.fn();
-const mockFileModelDelete = vi.fn();
 const mockFileModelDeleteUnreferenced = vi.fn();
-const mockFileModelDeleteMany = vi.fn();
 const mockFileModelFindById = vi.fn();
 const mockFileModelFindByIds = vi.fn();
 const mockFileModelFindKnowledgeBaseIds = vi.fn().mockResolvedValue([]);
@@ -228,9 +226,7 @@ vi.mock('@/database/models/file', () => ({
     return {
       checkHash: mockFileModelCheckHash,
       create: mockFileModelCreate,
-      delete: mockFileModelDelete,
       deleteUnreferenced: mockFileModelDeleteUnreferenced,
-      deleteMany: mockFileModelDeleteMany,
       findById: mockFileModelFindById,
       findByIds: mockFileModelFindByIds,
       findKnowledgeBaseIds: mockFileModelFindKnowledgeBaseIds,
@@ -300,7 +296,6 @@ vi.mock('@/server/services/fileUpload', () => ({
 }));
 
 const mockKnowledgeRepoQuery = vi.fn().mockResolvedValue([]);
-const mockDocumentServiceDeleteDocuments = vi.fn();
 const mockDocumentModelCountFileUsageInSubtree = vi.fn();
 const mockDocumentModelCopyToWorkspace = vi.fn();
 const mockDocumentModelFindById = vi.fn();
@@ -333,9 +328,7 @@ vi.mock('@/database/models/document', () => ({
 
 vi.mock('@/server/services/document', () => ({
   DocumentService: vi.fn(function () {
-    return {
-      deleteDocuments: mockDocumentServiceDeleteDocuments,
-    };
+    return {};
   }),
 }));
 
@@ -1280,33 +1273,6 @@ describe('fileRouter', () => {
     });
   });
 
-  describe('removeFile', () => {
-    it('should fail explicitly when file is not accessible', async () => {
-      mockFileModelFindById.mockResolvedValue(undefined);
-
-      await expect(caller.removeFile({ id: 'invalid-id' })).rejects.toMatchObject({
-        code: 'NOT_FOUND',
-      });
-
-      expect(ctx.fileService.deleteFile).not.toHaveBeenCalled();
-    });
-
-    it("lets a workspace member delete another creator's visible file", async () => {
-      ({ ctx, caller } = createCallerWithCtx({
-        workspaceId: 'workspace-active',
-        workspaceRole: 'member',
-      }));
-      mockFileModelFindById.mockResolvedValue({ id: 'shared-file', userId: 'other-member' });
-      mockFileModelDelete.mockResolvedValue({ url: 'files/shared.txt' });
-
-      await caller.removeFile({ id: 'shared-file' });
-
-      expect(mockFileModelDelete).toHaveBeenCalledWith('shared-file', {
-        removeGlobalFile: false,
-      });
-    });
-  });
-
   describe('removeUnreferencedFile', () => {
     /** @example A client retry after server-side cleanup succeeds without touching storage. */
     it('accepts cleanup of an already removed upload', async () => {
@@ -1338,18 +1304,6 @@ describe('fileRouter', () => {
       await caller.removeUnreferencedFile({ id: 'voice-file' });
 
       expect(mockFileServiceDeleteFile).toHaveBeenCalledWith('voice/file.webm');
-    });
-  });
-
-  describe('removeFiles', () => {
-    it('should fail the whole request when any file is inaccessible', async () => {
-      ctx.fileModel.deleteMany.mockResolvedValue([]);
-
-      await expect(caller.removeFiles({ ids: ['invalid-1', 'invalid-2'] })).rejects.toMatchObject({
-        code: 'NOT_FOUND',
-      });
-
-      expect(ctx.fileService.deleteFiles).not.toHaveBeenCalled();
     });
   });
 
@@ -1393,102 +1347,6 @@ describe('fileRouter', () => {
 
       expect(mockFileModelUpdate).toHaveBeenCalledWith('file-1', { metadata: { width: 100 } });
       expect(mockDocumentModelSyncFromFile).not.toHaveBeenCalled();
-    });
-  });
-
-  describe('deleteKnowledgeItemsByQuery', () => {
-    it('should delete page-backed knowledge items via documentService and plain files via fileModel', async () => {
-      mockKnowledgeRepoQuery.mockResolvedValue([
-        {
-          documentId: 'doc-1',
-          fileId: 'file-1',
-          fileType: 'custom/page',
-          id: 'doc-1',
-          sourceType: 'file',
-        },
-        {
-          documentId: null,
-          fileId: 'file-2',
-          fileType: 'text/plain',
-          id: 'file-2',
-          sourceType: 'file',
-        },
-      ]);
-      mockFileModelDeleteMany.mockResolvedValue([]);
-
-      const result = await caller.deleteKnowledgeItemsByQuery({});
-
-      expect(mockDocumentServiceDeleteDocuments).toHaveBeenCalledWith(['doc-1']);
-      expect(mockFileModelDeleteMany).toHaveBeenCalledWith(['file-2'], false);
-      expect(result).toEqual({ count: 2 });
-    });
-
-    it('should let members delete the full visible query scope while honoring exclusions', async () => {
-      ({ ctx, caller } = createCallerWithCtx({
-        workspaceId: 'workspace-active',
-        workspaceRole: 'member',
-      }));
-      mockKnowledgeRepoQuery.mockResolvedValue([
-        {
-          documentId: null,
-          fileId: 'file-keep',
-          fileType: 'text/plain',
-          id: 'file-keep',
-          sourceType: 'file',
-        },
-        {
-          documentId: null,
-          fileId: 'file-delete',
-          fileType: 'text/plain',
-          id: 'file-delete',
-          sourceType: 'file',
-        },
-      ]);
-      mockFileModelDeleteMany.mockResolvedValue([]);
-
-      const result = await caller.deleteKnowledgeItemsByQuery({
-        excludedIds: ['file-keep'],
-      });
-
-      expect(mockKnowledgeRepoQuery).toHaveBeenCalledWith({
-        excludeKnowledgeBaseIds: [],
-        includeContent: false,
-        includeContentPreview: false,
-        limit: 501,
-        offset: 0,
-        showFilesInKnowledgeBase: false,
-      });
-      expect(mockFileModelDeleteMany).toHaveBeenCalledWith(['file-delete'], false);
-      expect(result).toEqual({ count: 1 });
-    });
-
-    it('should let workspace owners delete the full query scope', async () => {
-      ({ ctx, caller } = createCallerWithCtx({
-        workspaceId: 'workspace-active',
-        workspaceRole: 'owner',
-      }));
-      mockKnowledgeRepoQuery.mockResolvedValue([
-        {
-          documentId: null,
-          fileId: 'member-file',
-          fileType: 'text/plain',
-          id: 'member-file',
-          sourceType: 'file',
-        },
-      ]);
-      mockFileModelDeleteMany.mockResolvedValue([]);
-
-      await caller.deleteKnowledgeItemsByQuery({});
-
-      expect(mockKnowledgeRepoQuery).toHaveBeenCalledWith({
-        excludeKnowledgeBaseIds: [],
-        includeContent: false,
-        includeContentPreview: false,
-        limit: 501,
-        offset: 0,
-        showFilesInKnowledgeBase: false,
-      });
-      expect(mockFileModelDeleteMany).toHaveBeenCalledWith(['member-file'], false);
     });
   });
 

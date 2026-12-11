@@ -14,8 +14,6 @@ const mocks = vi.hoisted(() => ({
   canPerformResourceAction: vi.fn(),
   countFileUsageInSubtree: vi.fn(),
   createDocument: vi.fn(),
-  deleteDocument: vi.fn(),
-  deleteDocuments: vi.fn(),
   findById: vi.fn(),
   findByIds: vi.fn(),
   findBySlug: vi.fn(),
@@ -27,6 +25,7 @@ const mocks = vi.hoisted(() => ({
   setAccessLevel: vi.fn(),
   subtreeHasForeignRows: vi.fn(),
   transferTo: vi.fn(),
+  trashLibraryItems: vi.fn(),
   updateDocument: vi.fn(),
 }));
 
@@ -86,12 +85,15 @@ vi.mock('@/server/services/document', () => ({
   DocumentService: vi.fn(function () {
     return {
       createDocument: mocks.createDocument,
-      deleteDocument: mocks.deleteDocument,
-      deleteDocuments: mocks.deleteDocuments,
       publishToWorkspace: mocks.publishToWorkspace,
       updateDocument: mocks.updateDocument,
     };
   }),
+}));
+vi.mock('@/server/services/trash', () => ({
+  TrashService: class {
+    trashLibraryItems = mocks.trashLibraryItems;
+  },
 }));
 vi.mock('@/server/services/resourcePermission', () => ({
   assertCanEditResource: mocks.assertCanEditResource,
@@ -241,7 +243,7 @@ describe('documentRouter transferDocument', () => {
 
     await caller.deleteDocument({ id: 'doc-1' });
 
-    expect(mocks.deleteDocument).toHaveBeenCalledWith('doc-1');
+    expect(mocks.trashLibraryItems).toHaveBeenCalledWith({ documentIds: ['doc-1'] });
     expect(mocks.assertCanPerformResourceAction).not.toHaveBeenCalled();
   });
 });

@@ -3,8 +3,8 @@ import { type LobeChatDatabase } from '@lobechat/database';
 import type { AgentDocumentSourceType } from '@/database/models/agentDocuments/types';
 import { DocumentModel } from '@/database/models/document';
 import { TopicDocumentModel } from '@/database/models/topicDocument';
-import { DocumentService } from '@/server/services/document';
 import { assertDocumentWriteWithinLimit } from '@/server/services/document/writeLimit';
+import { TrashService } from '@/server/services/trash';
 
 interface DocumentServiceResult {
   content: string | null;
@@ -56,8 +56,8 @@ const toServiceResult = (doc: {
 });
 
 export class NotebookRuntimeService {
-  private documentService: DocumentService;
   private documentModel: DocumentModel;
+  private trashService: TrashService;
   private topicDocumentModel: TopicDocumentModel;
   private callerAgentVisibility?: 'private' | 'public' | null;
   private userId: string;
@@ -67,12 +67,7 @@ export class NotebookRuntimeService {
     this.userId = options.userId;
     this.workspaceId = options.workspaceId;
     this.callerAgentVisibility = options.callerAgentVisibility;
-    this.documentService = new DocumentService(
-      options.serverDB,
-      options.userId,
-      options.workspaceId,
-      options.callerAgentVisibility,
-    );
+    this.trashService = new TrashService(options.serverDB, options.userId, options.workspaceId);
     this.documentModel = new DocumentModel(
       options.serverDB,
       options.userId,
@@ -118,8 +113,8 @@ export class NotebookRuntimeService {
   };
 
   deleteDocument = async (id: string, options?: { restrictToCreator?: boolean }): Promise<void> => {
-    await this.topicDocumentModel.deleteByDocumentId(id);
-    await this.documentService.deleteDocument(id, options);
+    if (!(await this.documentModel.findById(id))) return;
+    await this.trashService.trashLibraryItems({ documentIds: [id] }, options);
   };
 
   getDocument = async (id: string): Promise<DocumentServiceResult | undefined> => {

@@ -2479,6 +2479,9 @@ When I am ___, I need ___
   'trash.type.task': 'Task',
   'trash.type.topic': 'Topic',
   'trash.type.widget': 'Widget',
+  'trash.type.document': 'Document',
+  'trash.type.file': 'File',
+  'trash.type.knowledgeBase': 'Knowledge base',
   'trash.untitled': 'Untitled',
   'trash.workspaceDesc':
     'Public shows the shared content members deleted. Private shows only the private content you deleted, and no one else can see it. Deleted items stay here for {{days}} days and can be restored. After that they are removed permanently.',

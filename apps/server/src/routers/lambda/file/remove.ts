@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';
 import { serverDBEnv } from '@/config/db';
 import { router } from '@/libs/trpc/lambda';
+import { TrashService } from '@/server/services/trash';
 
 import { assertFileNotInRestrictedKnowledgeBase } from '../_helpers/knowledgeBaseAccess';
 import { fileProcedure } from './procedures';
@@ -40,14 +41,11 @@ export const removeRouter = router({
       if (!existing) throw new TRPCError({ code: 'NOT_FOUND', message: 'File not found' });
       await assertFileNotInRestrictedKnowledgeBase(ctx, input.id);
 
-      const file = await ctx.fileModel.delete(input.id, {
-        removeGlobalFile: serverDBEnv.REMOVE_GLOBAL_FILE,
-      });
-
-      if (!file) return;
-
-      // delete the file from S3 if it is not used by other files
-      await ctx.fileService.deleteFile(file.url!);
+      await new TrashService(
+        ctx.serverDB,
+        ctx.userId,
+        ctx.workspaceId ?? undefined,
+      ).trashLibraryItems({ fileIds: [input.id] });
     }),
   removeUnreferencedFile: fileProcedure
     .use(withScopedPermission('file:delete'))
@@ -94,14 +92,10 @@ export const removeRouter = router({
       assertAllFilesAccessible(ids, targets);
       await assertFilesNotInRestrictedKnowledgeBase(ctx, targets);
 
-      const needToRemoveFileList = await ctx.fileModel.deleteMany(
-        ids,
-        serverDBEnv.REMOVE_GLOBAL_FILE,
-      );
-
-      if (!needToRemoveFileList || needToRemoveFileList.length === 0) return;
-
-      // remove from S3
-      await ctx.fileService.deleteFiles(needToRemoveFileList.map((file) => file.url!));
+      await new TrashService(
+        ctx.serverDB,
+        ctx.userId,
+        ctx.workspaceId ?? undefined,
+      ).trashLibraryItems({ fileIds: ids });
     }),
 });

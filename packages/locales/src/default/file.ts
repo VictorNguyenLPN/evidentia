@@ -227,7 +227,7 @@ export default {
     'Fork this knowledge base into a workspace. Files are shared by reference; the original stays in your personal space.',
   'library.privateEmpty': 'Create a private knowledge base',
   'library.list.confirmRemoveLibrary':
-    'Deleting this knowledge base permanently deletes files used only by it. Files that also belong to other knowledge bases remain there. This action cannot be undone.',
+    'Move this knowledge base and the files used only by it to Trash? Files shared with other knowledge bases stay available.',
   'library.list.copyDescription':
     'You can copy to personal or workspaces that have permission to create a knowledge base.',
   'library.list.copyFailed': 'Failed to copy knowledge base',
@@ -469,11 +469,10 @@ export default {
   'pageEditor.likes.count_one': '{{count}} like',
   'pageEditor.likes.count_other': '{{count}} likes',
   'pageEditor.likes.more': '+{{count}} more',
-  'pageEditor.deleteConfirm.content':
-    'This page will be deleted and cannot be recovered. Please proceed with caution.',
+  'pageEditor.deleteConfirm.content': 'Move this page to Trash? You can restore it within 30 days.',
   'pageEditor.deleteConfirm.title': 'Delete Page',
   'pageEditor.deleteError': 'Failed to delete the page',
-  'pageEditor.deleteSuccess': 'Page deleted successfully',
+  'pageEditor.deleteSuccess': 'Page moved to Trash.',
   'pageEditor.duplicateError': 'Failed to duplicate the page',
   'pageEditor.duplicateSuccess': 'Page duplicated successfully',
   'pageEditor.editedAt': 'Last edited on {{time}}',

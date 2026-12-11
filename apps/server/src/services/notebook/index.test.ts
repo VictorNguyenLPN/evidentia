@@ -2,14 +2,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DocumentModel } from '@/database/models/document';
 import { TopicDocumentModel } from '@/database/models/topicDocument';
-import { DocumentService } from '@/server/services/document';
 import { assertDocumentWriteWithinLimit } from '@/server/services/document/writeLimit';
+import { TrashService } from '@/server/services/trash';
 
 import { NotebookRuntimeService } from './index';
 
 vi.mock('@/database/models/document');
 vi.mock('@/database/models/topicDocument');
-vi.mock('@/server/services/document');
+vi.mock('@/server/services/trash');
 vi.mock('@/server/services/document/writeLimit', () => ({
   assertDocumentWriteWithinLimit: vi.fn(),
 }));
@@ -19,7 +19,7 @@ describe('NotebookRuntimeService', () => {
   const mockDb = {} as any;
   const mockUserId = 'test-user';
   let mockDocumentModel: any;
-  let mockDocumentService: any;
+  let mockTrashService: any;
   let mockTopicDocumentModel: any;
 
   beforeEach(() => {
@@ -32,8 +32,8 @@ describe('NotebookRuntimeService', () => {
       update: vi.fn(),
     };
 
-    mockDocumentService = {
-      deleteDocument: vi.fn(),
+    mockTrashService = {
+      trashLibraryItems: vi.fn(),
     };
 
     mockTopicDocumentModel = {
@@ -45,8 +45,8 @@ describe('NotebookRuntimeService', () => {
     vi.mocked(DocumentModel).mockImplementation(function () {
       return mockDocumentModel;
     });
-    vi.mocked(DocumentService).mockImplementation(function () {
-      return mockDocumentService;
+    vi.mocked(TrashService).mockImplementation(function () {
+      return mockTrashService;
     });
     vi.mocked(TopicDocumentModel).mockImplementation(function () {
       return mockTopicDocumentModel;
@@ -256,14 +256,21 @@ describe('NotebookRuntimeService', () => {
   });
 
   describe('deleteDocument', () => {
-    it('should delete associations first then the document', async () => {
-      mockTopicDocumentModel.deleteByDocumentId.mockResolvedValue(undefined);
-      mockDocumentService.deleteDocument.mockResolvedValue(undefined);
+    it('moves the document into Trash without removing its topic links', async () => {
+      mockDocumentModel.findById.mockResolvedValue(mockDocument);
 
       await service.deleteDocument('doc-1');
 
-      expect(mockTopicDocumentModel.deleteByDocumentId).toHaveBeenCalledWith('doc-1');
-      expect(mockDocumentService.deleteDocument).toHaveBeenCalledWith('doc-1', undefined);
+      expect(mockTopicDocumentModel.deleteByDocumentId).not.toHaveBeenCalled();
+      expect(mockTrashService.trashLibraryItems).toHaveBeenCalledWith(
+        { documentIds: ['doc-1'] },
+        undefined,
+      );
+    });
+
+    it('does not move a document outside the notebook scope into Trash', async () => {
+      await service.deleteDocument('inaccessible');
+      expect(mockTrashService.trashLibraryItems).not.toHaveBeenCalled();
     });
   });
 

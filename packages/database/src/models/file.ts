@@ -57,6 +57,7 @@ import {
   notAgentShareFile,
   ownChatAttachment,
 } from '../utils/fileVisibility';
+import { isTrashed, notTrashed } from '../utils/softDelete';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 /**
@@ -98,7 +99,7 @@ export class FileModel {
    */
   static async getFileById(db: LobeChatDatabase, id: string): Promise<FileItem | undefined> {
     return db.query.files.findFirst({
-      where: eq(files.id, id),
+      where: and(eq(files.id, id), notTrashed(files.isDeleted)),
     });
   }
 
@@ -435,21 +436,30 @@ export class FileModel {
   deleteMany = async (
     ids: string[],
     removeGlobalFile: boolean = true,
-    options?: { restrictToCreator?: boolean },
+    options?: { restrictToCreator?: boolean; transaction?: Transaction; trashedOnly?: boolean },
   ) => {
     if (ids.length === 0) return [];
 
-    return await this.db.transaction(async (trx) => {
+    const ownership = buildWorkspaceWhere(
+      { includeTrashed: options?.trashedOnly, userId: this.userId, workspaceId: this.workspaceId },
+      files,
+    );
+    const remove = async (trx: Transaction) => {
       // 1. First get the file list to return the deleted files
-      const fileList = await trx.query.files.findMany({
-        where: and(
-          inArray(files.id, ids),
-          this.ownership(),
-          notAgentShareFile(files.metadata),
-          // Workspace bulk deletes from non-owner members only touch their own rows.
-          options?.restrictToCreator ? eq(files.userId, this.userId) : undefined,
-        ),
-      });
+      const fileList = await trx
+        .select()
+        .from(files)
+        .where(
+          and(
+            inArray(files.id, ids),
+            ownership,
+            options?.trashedOnly ? isTrashed(files.isDeleted) : undefined,
+            notAgentShareFile(files.metadata),
+            // Workspace bulk deletes from non-owner members only touch their own rows.
+            options?.restrictToCreator ? eq(files.userId, this.userId) : undefined,
+          ),
+        )
+        .for('update');
 
       if (fileList.length === 0) return [];
 
@@ -463,15 +473,20 @@ export class FileModel {
 
       // 3. Delete mirror documents (sourceType='file') so they don't linger as
       // orphans with fileId set to null after the file row is removed.
-      await trx
-        .delete(documents)
-        .where(
-          and(
-            inArray(documents.fileId, targetIds),
-            buildWorkspaceWhere({ userId: this.userId, workspaceId: this.workspaceId }, documents),
-            eq(documents.sourceType, 'file'),
-          ),
-        );
+      if (!options?.trashedOnly) {
+        await trx
+          .delete(documents)
+          .where(
+            and(
+              inArray(documents.fileId, targetIds),
+              buildWorkspaceWhere(
+                { userId: this.userId, workspaceId: this.workspaceId },
+                documents,
+              ),
+              eq(documents.sourceType, 'file'),
+            ),
+          );
+      }
 
       // 4. Delete chunk/embedding asyncTasks attached to these files.
       const taskIds = fileList
@@ -482,7 +497,7 @@ export class FileModel {
       }
 
       // 5. Delete file records
-      await trx.delete(files).where(and(inArray(files.id, targetIds), this.ownership()));
+      await trx.delete(files).where(and(inArray(files.id, targetIds), ownership));
 
       // If global files don't need to be deleted, no storage object should be removed.
       if (!removeGlobalFile || hashList.length === 0) return [];
@@ -511,7 +526,8 @@ export class FileModel {
 
       // Return only files whose backing global object became unreferenced.
       return fileList.filter((file) => file.fileHash && hashesToDeleteSet.has(file.fileHash));
-    });
+    };
+    return options?.transaction ? remove(options.transaction) : this.db.transaction(remove);
   };
 
   clear = async () => {

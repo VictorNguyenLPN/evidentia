@@ -8,8 +8,8 @@ import pMap from 'p-map';
 import { z } from 'zod';
 
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';
-import { serverDBEnv } from '@/config/db';
 import { router } from '@/libs/trpc/lambda';
+import { TrashService } from '@/server/services/trash';
 import { createResourceContentPreview } from '@/server/utils/resourceContentPreview';
 import type { FileListItem, KnowledgeItemStatus } from '@/types/files';
 import { QueryFileListSchema } from '@/types/files';
@@ -290,21 +290,11 @@ export const knowledgeItemsRouter = router({
 
       await assertContentsNotInRestrictedKnowledgeBase(ctx, [...documentIds, ...fileIds]);
 
-      if (documentIds.length > 0) {
-        await ctx.documentService.deleteDocuments(documentIds);
-      }
-
-      if (fileIds.length > 0) {
-        const needToRemoveFileList = await ctx.fileModel.deleteMany(
-          fileIds,
-          serverDBEnv.REMOVE_GLOBAL_FILE,
-        );
-
-        if (needToRemoveFileList && needToRemoveFileList.length > 0) {
-          await ctx.fileService.deleteFiles(needToRemoveFileList.map((file) => file.url!));
-        }
-      }
-
-      return { count: fileIds.length + documentIds.length };
+      const trashed = await new TrashService(
+        ctx.serverDB,
+        ctx.userId,
+        ctx.workspaceId ?? undefined,
+      ).trashLibraryItems({ documentIds, fileIds });
+      return { count: trashed.length };
     }),
 });
