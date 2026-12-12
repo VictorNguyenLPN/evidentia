@@ -18,7 +18,9 @@ beforeEach(() => {
   vi.resetAllMocks();
   db.query.users.findFirst.mockResolvedValue({ role: 'user' });
   db.$count.mockResolvedValue(12);
-  db.execute.mockResolvedValue({ rows: [{ sizeBytes: 1024 }] });
+  db.execute
+    .mockResolvedValueOnce({ rows: [{ '?column?': 1 }] })
+    .mockResolvedValueOnce({ rows: [{ ready: true }, { ready: false }] });
 });
 
 describe('system administration status', () => {
@@ -27,24 +29,48 @@ describe('system administration status', () => {
     expect(db.query.users.findFirst).not.toHaveBeenCalled();
   });
 
-  it('checks the current system role before reading counts or storage', async () => {
+  it('checks the current system role before reading overview data', async () => {
     const session = caller({ userId: 'viewer', workspaceId: 'workspace' });
     db.query.users.findFirst.mockResolvedValueOnce({ role: 'user,admin' });
 
     const status = await session.status();
-    expect(status).toMatchObject({ accountCount: 12, sizeBytes: 1024 });
+    expect(status).toMatchObject({
+      accountCount: 12,
+      databaseReachable: true,
+      vectorIndexesNeedingAttention: 1,
+    });
     expect(new Date(status.checkedAt).toISOString()).toBe(status.checkedAt);
 
     await expect(session.status()).rejects.toMatchObject({ code: 'FORBIDDEN' });
     expect(db.$count).toHaveBeenCalledOnce();
-    expect(db.execute).toHaveBeenCalledOnce();
+    expect(db.execute).toHaveBeenCalledTimes(2);
   });
 
-  it('keeps database size unavailable when the database role cannot read it', async () => {
+  it('keeps the database check visible when counts or index inventory cannot be read', async () => {
     db.query.users.findFirst.mockResolvedValue({ role: 'admin' });
-    db.execute.mockResolvedValue({ rows: [{ sizeBytes: null }] });
+    db.$count.mockRejectedValue(new Error('Count failed'));
+    db.execute.mockReset();
+    db.execute
+      .mockResolvedValueOnce({ rows: [{ '?column?': 1 }] })
+      .mockRejectedValueOnce(new Error('Index check failed'));
 
-    await expect(caller({ userId: 'viewer' }).status()).resolves.toMatchObject({ sizeBytes: null });
+    await expect(caller({ userId: 'viewer' }).status()).resolves.toMatchObject({
+      accountCount: null,
+      databaseReachable: true,
+      vectorIndexesNeedingAttention: null,
+    });
+  });
+
+  it('reports a failed database probe without substituting a successful one', async () => {
+    db.query.users.findFirst.mockResolvedValue({ role: 'admin' });
+    db.execute.mockReset();
+    db.execute.mockRejectedValueOnce(new Error('Probe failed')).mockResolvedValueOnce({ rows: [] });
+
+    await expect(caller({ userId: 'viewer' }).status()).resolves.toMatchObject({
+      accountCount: 12,
+      databaseReachable: false,
+      vectorIndexesNeedingAttention: 0,
+    });
   });
 
   it('denies API-key access to system administration', async () => {

@@ -120,5 +120,11 @@ describe('shared legal read model', () => {
       ],
       vectorCount: 8,
     });
+    expect((await model.getEmbeddingInventory()).configurations).toEqual([
+      { dimensions: 3, documentCount: 1, model: 'dense-a', provider: 'local', vectorCount: 2 },
+      { dimensions: 2, documentCount: 1, model: 'dense-a', provider: 'openai', vectorCount: 3 },
+      { dimensions: 3, documentCount: 1, model: 'dense-b', provider: 'local', vectorCount: 2 },
+      { dimensions: 3, documentCount: 0, model: 'dense-a', provider: 'openai', vectorCount: 1 },
+    ]);
   });
 });

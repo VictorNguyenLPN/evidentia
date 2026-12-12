@@ -6,11 +6,26 @@ import {
   type AdminStatus,
   type AdminUserPage,
 } from '@/services/admin';
+import type { AdminDatabaseSnapshot, AdminDatabaseTable } from '@/types/adminDatabase';
 
-import { adminStatusResource, type AdminUserPageParams, adminUserPageResource } from './projection';
+import {
+  adminApiCheckResource,
+  adminDatabaseResource,
+  adminStatusResource,
+  type AdminUserPageParams,
+  adminUserPageResource,
+} from './projection';
 import { type AdminState, useAdminStore } from './store';
 
 class AdminActions {
+  readonly #api = createReplicaSlice(adminApiCheckResource, {
+    fetcher: adminService.checkApi,
+    get: useAdminStore.getState,
+    set: useAdminStore.setState,
+    stateKey: 'apiCheckReplica',
+    view: recordLens<AdminState, string>('apiCheckedAt'),
+  });
+
   readonly #pages = createReplicaSlice(adminUserPageResource, {
     effects: {
       onError: (error, _params, { key, scope }) => {
@@ -40,6 +55,39 @@ class AdminActions {
     stateKey: 'statusReplica',
     view: recordLens<AdminState, AdminStatus>('statuses'),
   });
+
+  readonly #database = createReplicaSlice(adminDatabaseResource, {
+    effects: {
+      onError: (error, _params, { key, scope }) => {
+        const { status } = normalizeAsyncError(error);
+        if (key !== undefined && (status === 401 || status === 403))
+          void this.#database.remove(key, scope);
+      },
+    },
+    fetcher: adminService.database,
+    get: useAdminStore.getState,
+    set: useAdminStore.setState,
+    stateKey: 'databaseReplica',
+    view: recordLens<AdminState, AdminDatabaseSnapshot>('databases'),
+  });
+
+  useFetchDatabase = (viewerId: string) => this.#database.useSync({ viewerId });
+
+  analyzeTable = async (table: AdminDatabaseTable) => {
+    const scope = identityOnlyScope.get();
+    await adminService.analyzeTable(table);
+    if (scope === identityOnlyScope.get()) await this.#database.revalidate();
+  };
+
+  checkGraph = adminService.checkGraph;
+
+  checkVectorCoverage = adminService.checkVectorCoverage;
+
+  fetchPublicLawEmbeddingModels = adminService.fetchPublicLawEmbeddingModels;
+
+  ingestPublicLawBatch = adminService.ingestPublicLawBatch;
+
+  useFetchApiCheck = (viewerId: string) => this.#api.useSync({ viewerId });
 
   useFetchStatus = (viewerId: string) => this.#status.useSync({ viewerId });
 

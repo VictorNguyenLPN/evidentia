@@ -32,6 +32,11 @@ export interface SharedLegalEmbeddingModelStats {
   vectorCount: number;
 }
 
+export interface SharedLegalEmbeddingConfigurationStats extends SharedLegalEmbeddingModelStats {
+  dimensions: number;
+  provider: string;
+}
+
 export interface SharedLegalEmbeddingStats {
   documentCount: number;
   eligibleDocumentCount: number;

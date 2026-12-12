@@ -1,1 +1,1 @@
-export { DatabaseManagement as default } from '@/features/Admin/SystemStatus';
+export { DatabaseManagement as default } from '@/features/Admin/DatabaseManagement';

@@ -1,48 +1,93 @@
 import { TRPCError } from '@trpc/server';
-import { eq, sql } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 import { z } from 'zod';
 
-import { ADMIN_SEARCH_MAX_LENGTH } from '@/const/admin';
+import {
+  ADMIN_DATABASE_GRAPHS,
+  ADMIN_DATABASE_TABLES,
+  ADMIN_SEARCH_MAX_LENGTH,
+} from '@/const/admin';
 import { users } from '@/database/schemas';
 import { authedProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
+import { requireSystemAdmin } from '@/server/services/admin/authorization';
+import {
+  analyzeAdminTable,
+  checkAdminGraph,
+  checkAdminVectorCoverage,
+  readAdminDatabase,
+  readAdminVectorIndexes,
+} from '@/server/services/admin/database';
+import {
+  fetchPublicLawEmbeddingModels,
+  ingestPublicLawBatch,
+} from '@/server/services/admin/publicLawIngest';
 import { deleteAdminUser, listAdminUsers } from '@/server/services/admin/users';
-import { hasAdminRole } from '@/utils/adminRole';
 
 const systemAdminProcedure = authedProcedure.use(serverDatabase).use(async ({ ctx, next }) => {
-  // System administration belongs to the signed-in Web session, not API tokens.
-  if (ctx.apiKeyScopes !== undefined || ctx.oidcAuth) {
-    throw new TRPCError({ code: 'FORBIDDEN' });
-  }
-
-  const viewer = await ctx.serverDB.query.users.findFirst({
-    columns: { role: true },
-    where: eq(users.id, ctx.userId),
-  });
-  if (!hasAdminRole(viewer?.role)) throw new TRPCError({ code: 'FORBIDDEN' });
+  await requireSystemAdmin(ctx);
   return next();
 });
 
+const providerSchema = z.string().trim().min(1).max(80);
+const providerCredentialsSchema = z.object({
+  apiKey: z
+    .string()
+    .trim()
+    .min(1)
+    .max(8192)
+    .regex(/^[^\r\n]+$/),
+  baseURL: z.string().trim().min(1).max(2048).optional(),
+});
+
 export const adminRouter = router({
+  analyzeTable: systemAdminProcedure
+    .input(z.object({ table: z.enum(ADMIN_DATABASE_TABLES) }))
+    .mutation(({ ctx, input }) => analyzeAdminTable(ctx.serverDB, input.table)),
+  checkGraph: systemAdminProcedure
+    .input(z.object({ graph: z.enum(ADMIN_DATABASE_GRAPHS) }))
+    .mutation(({ ctx, input }) => checkAdminGraph(ctx.serverDB, input.graph)),
+  checkVectorCoverage: systemAdminProcedure.mutation(({ ctx }) =>
+    checkAdminVectorCoverage(ctx.serverDB),
+  ),
+  database: systemAdminProcedure.query(({ ctx }) => readAdminDatabase(ctx.serverDB)),
   deleteUser: systemAdminProcedure
     .input(z.object({ userId: z.string().min(1) }))
     .mutation(async ({ ctx, input: { userId } }) => {
       if (ctx.userId === userId) throw new TRPCError({ code: 'FORBIDDEN' });
       await deleteAdminUser(ctx.serverDB, userId);
     }),
+  fetchPublicLawEmbeddingModels: systemAdminProcedure
+    .input(providerCredentialsSchema.extend({ provider: providerSchema }))
+    .mutation(({ input }) => fetchPublicLawEmbeddingModels(input)),
+  ingestPublicLawBatch: systemAdminProcedure
+    .input(
+      z.object({
+        credentials: providerCredentialsSchema.optional(),
+        dimensions: z.number().int().min(1).max(16_000).optional(),
+        selection: z
+          .object({
+            model: z.string().trim().min(1).max(250),
+            provider: providerSchema,
+          })
+          .optional(),
+      }),
+    )
+    .mutation(({ ctx, input }) => ingestPublicLawBatch(ctx.serverDB, ctx.userId, input)),
   status: systemAdminProcedure.query(async ({ ctx }) => {
-    const [accountCount, { rows }] = await Promise.all([
+    const [accounts, database, indexes] = await Promise.allSettled([
       ctx.serverDB.$count(users),
-      ctx.serverDB.execute<{ sizeBytes: number | null }>(sql`
-        SELECT CASE
-          WHEN has_database_privilege(current_database(), 'CONNECT')
-            OR pg_has_role('pg_read_all_stats', 'MEMBER')
-          THEN pg_database_size(current_database())::double precision
-        END AS "sizeBytes"
-      `),
+      ctx.serverDB.execute(sql`SELECT 1`),
+      readAdminVectorIndexes(ctx.serverDB),
     ]);
 
-    return { accountCount, checkedAt: new Date().toISOString(), sizeBytes: rows[0].sizeBytes };
+    return {
+      accountCount: accounts.status === 'fulfilled' ? accounts.value : null,
+      checkedAt: new Date().toISOString(),
+      databaseReachable: database.status === 'fulfilled',
+      vectorIndexesNeedingAttention:
+        indexes.status === 'fulfilled' ? indexes.value.filter(({ ready }) => !ready).length : null,
+    };
   }),
   users: systemAdminProcedure
     .input(
