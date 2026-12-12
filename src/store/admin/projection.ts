@@ -1,5 +1,5 @@
 import { defineReplica, identityOnlyScope } from '@/libs/replica';
-import type { AdminStatus, AdminUserPage } from '@/services/admin';
+import type { AdminServiceModelSettings, AdminStatus, AdminUserPage } from '@/services/admin';
 import type { AdminDatabaseSnapshot } from '@/types/adminDatabase';
 
 export interface AdminUserPageParams {
@@ -38,6 +38,17 @@ export const adminApiCheckResource = defineReplica<{ viewerId: string }, string>
 export const adminDatabaseResource = defineReplica<{ viewerId: string }, AdminDatabaseSnapshot>({
   key: ({ viewerId }) => viewerId,
   name: 'adminDatabase',
+  scope: identityOnlyScope,
+  storage: 'memory',
+  version: 1,
+});
+
+export const adminServiceModelResource = defineReplica<
+  { viewerId: string },
+  AdminServiceModelSettings
+>({
+  key: ({ viewerId }) => viewerId,
+  name: 'adminServiceModelRecommendations',
   scope: identityOnlyScope,
   storage: 'memory',
   version: 1,

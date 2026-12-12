@@ -66,7 +66,10 @@ export const isLegalPathAllowed = (pathname: string): boolean => {
   if (!parts.length) return true;
   if (parts[0] === 'admin') {
     if (parts[1] === 'provider') return parts.length <= 3;
-    return parts.length === 1 || (parts.length === 2 && ['users', 'database'].includes(parts[1]));
+    return (
+      parts.length === 1 ||
+      (parts.length === 2 && ['users', 'database', 'service-model'].includes(parts[1]))
+    );
   }
   if (RETIRED_ROOTS.has(parts[0])) return false;
   const roots = new Set([

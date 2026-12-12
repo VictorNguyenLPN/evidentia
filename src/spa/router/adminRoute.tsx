@@ -3,6 +3,7 @@ import type { RouteObject } from 'react-router';
 
 import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { ProviderSettingsSkeleton } from '@/components/Skeleton/Settings/Provider';
+import { ServiceModelFormSkeleton } from '@/components/Skeleton/Settings/tabs/ServiceModel';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { adminSections } from '@/features/Admin/sections';
 import { routeMeta } from '@/spa/router/routeMeta';
@@ -32,6 +33,17 @@ export const adminRoute: RouteObject = {
         meta: routeMeta({ ...adminSections.provider, Skeleton: ProviderSettingsSkeleton }),
       },
       path: `${adminSections.provider.segment}/:providerId?`,
+    },
+    {
+      element: dynamicElement(
+        () => import('@/routes/(main)/admin/service-model'),
+        'AdminServiceModel',
+        {
+          fallback: <ServiceModelFormSkeleton />,
+        },
+      ),
+      handle: { meta: routeMeta(adminSections.serviceModel) },
+      path: adminSections.serviceModel.segment,
     },
     {
       element: dynamicElement(

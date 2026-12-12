@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
-import type { AdminStatus, AdminUserPage } from '@/services/admin';
+import type { AdminServiceModelSettings, AdminStatus, AdminUserPage } from '@/services/admin';
 import type { AdminDatabaseSnapshot } from '@/types/adminDatabase';
 
 import { adminUserPageKey, type AdminUserPageParams } from './projection';
@@ -13,6 +13,8 @@ export interface AdminState {
   databases: Record<string, AdminDatabaseSnapshot>;
   pages: Record<string, AdminUserPage>;
   replica: ReplicaState<AdminUserPage>;
+  serviceModelReplica: ReplicaState<AdminServiceModelSettings>;
+  serviceModels: Record<string, AdminServiceModelSettings>;
   statuses: Record<string, AdminStatus>;
   statusReplica: ReplicaState<AdminStatus>;
 }
@@ -24,6 +26,8 @@ export const useAdminStore = create<AdminState>(() => ({
   databases: {},
   pages: {},
   replica: createReplicaState(),
+  serviceModelReplica: createReplicaState(),
+  serviceModels: {},
   statuses: {},
   statusReplica: createReplicaState(),
 }));

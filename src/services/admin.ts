@@ -1,3 +1,5 @@
+import type { EVIDENTIA_SERVICE_MODEL_ROLES } from '@lobechat/types';
+
 import { authAdmin } from '@/libs/better-auth/authClient';
 import { lambdaClient } from '@/libs/trpc/client';
 import type {
@@ -66,12 +68,28 @@ export const adminService = {
     lambdaClient.admin.ingestPublicLawBatch.mutate(input, { context: { showNotification: false } }),
   listUsers: (offset: number, search: string): Promise<AdminUserPage> =>
     lambdaClient.admin.users.query({ offset, search }, { context: { showNotification: false } }),
+  serviceModelRecommendations: () =>
+    lambdaClient.admin.serviceModelRecommendations.query(undefined, {
+      context: { showNotification: false },
+    }),
   setRole: async (userId: string, role: AdminRole): Promise<void> => {
     const { error } = await authAdmin.setRole({ role, userId });
     if (error) throw error;
   },
+  setServiceModelRecommendation: (
+    role: (typeof EVIDENTIA_SERVICE_MODEL_ROLES)[number],
+    model: string | null,
+  ) =>
+    lambdaClient.admin.setServiceModelRecommendation.mutate(
+      { model, role },
+      { context: { showNotification: false } },
+    ),
   status: () =>
     lambdaClient.admin.status.query(undefined, { context: { showNotification: false } }),
 };
 
 export type AdminStatus = Awaited<ReturnType<typeof adminService.status>>;
+
+export type AdminServiceModelSettings = Awaited<
+  ReturnType<typeof adminService.serviceModelRecommendations>
+>;

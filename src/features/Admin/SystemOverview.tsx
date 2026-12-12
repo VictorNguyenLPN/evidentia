@@ -190,6 +190,7 @@ export const SystemOverview = () => {
                 : t('admin.accountsSummary', { count: number.format(snapshot.accountCount) }),
           },
           { ...adminSections.provider, summary: t('admin.providerSummary') },
+          { ...adminSections.serviceModel, summary: t('admin.serviceModelSummary') },
           { ...adminSections.database, summary: t('admin.databaseSummary') },
         ].map(({ icon, segment, summary, titleKey }) => (
           <Link key={segment} to={`/admin/${segment}`} {...stylex.props(styles.link)}>

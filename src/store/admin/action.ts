@@ -3,14 +3,17 @@ import { normalizeAsyncError } from '@/libs/swr/normalizeError';
 import {
   type AdminRole,
   adminService,
+  type AdminServiceModelSettings,
   type AdminStatus,
   type AdminUserPage,
 } from '@/services/admin';
+import { useUserStore } from '@/store/user';
 import type { AdminDatabaseSnapshot, AdminDatabaseTable } from '@/types/adminDatabase';
 
 import {
   adminApiCheckResource,
   adminDatabaseResource,
+  adminServiceModelResource,
   adminStatusResource,
   type AdminUserPageParams,
   adminUserPageResource,
@@ -72,6 +75,30 @@ class AdminActions {
   });
 
   useFetchDatabase = (viewerId: string) => this.#database.useSync({ viewerId });
+
+  readonly #serviceModels = createReplicaSlice(adminServiceModelResource, {
+    fetcher: adminService.serviceModelRecommendations,
+    get: useAdminStore.getState,
+    set: useAdminStore.setState,
+    stateKey: 'serviceModelReplica',
+    view: recordLens<AdminState, AdminServiceModelSettings>('serviceModels'),
+  });
+
+  useFetchServiceModelRecommendations = (viewerId: string) =>
+    this.#serviceModels.useSync({ viewerId });
+
+  setServiceModelRecommendation = async (
+    viewerId: string,
+    ...args: Parameters<typeof adminService.setServiceModelRecommendation>
+  ) => {
+    const scope = identityOnlyScope.get();
+    await adminService.setServiceModelRecommendation(...args);
+    if (scope !== identityOnlyScope.get()) return;
+    await Promise.all([
+      this.#serviceModels.revalidate(viewerId),
+      useUserStore.getState().refreshUserState(),
+    ]);
+  };
 
   analyzeTable = async (table: AdminDatabaseTable) => {
     const scope = identityOnlyScope.get();

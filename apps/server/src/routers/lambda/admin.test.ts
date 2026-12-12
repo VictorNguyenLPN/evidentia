@@ -81,3 +81,11 @@ describe('system administration status', () => {
     expect(db.$count).not.toHaveBeenCalled();
   });
 });
+
+it('prevents a non-admin from reading or changing system model recommendations', async () => {
+  const session = caller({ userId: 'member' });
+  await expect(session.serviceModelRecommendations()).rejects.toMatchObject({ code: 'FORBIDDEN' });
+  await expect(
+    session.setServiceModelRecommendation({ model: 'some-model', role: 'llm' }),
+  ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+});

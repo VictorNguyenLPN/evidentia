@@ -1,3 +1,4 @@
+import { EVIDENTIA_SERVICE_MODEL_ROLES } from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
 import { sql } from 'drizzle-orm';
 import { z } from 'zod';
@@ -23,6 +24,10 @@ import {
   ingestPublicLawBatch,
 } from '@/server/services/admin/publicLawIngest';
 import { deleteAdminUser, listAdminUsers } from '@/server/services/admin/users';
+import {
+  getServiceModelRecommendationSettings,
+  setServiceModelRecommendation,
+} from '@/server/services/systemAgent/serviceModels';
 
 const systemAdminProcedure = authedProcedure.use(serverDatabase).use(async ({ ctx, next }) => {
   await requireSystemAdmin(ctx);
@@ -74,6 +79,19 @@ export const adminRouter = router({
       }),
     )
     .mutation(({ ctx, input }) => ingestPublicLawBatch(ctx.serverDB, ctx.userId, input)),
+  serviceModelRecommendations: systemAdminProcedure.query(({ ctx }) =>
+    getServiceModelRecommendationSettings(ctx.serverDB),
+  ),
+  setServiceModelRecommendation: systemAdminProcedure
+    .input(
+      z.object({
+        model: z.string().trim().min(1).max(256).nullable(),
+        role: z.enum(EVIDENTIA_SERVICE_MODEL_ROLES),
+      }),
+    )
+    .mutation(({ ctx, input }) =>
+      setServiceModelRecommendation(ctx.serverDB, input.role, input.model),
+    ),
   status: systemAdminProcedure.query(async ({ ctx }) => {
     const [accounts, database, indexes] = await Promise.allSettled([
       ctx.serverDB.$count(users),

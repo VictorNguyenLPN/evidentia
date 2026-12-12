@@ -21,6 +21,7 @@ import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { SettingsPageSkeleton } from '@/components/Skeleton/Settings/Page';
 import { ProviderSettingsSkeleton } from '@/components/Skeleton/Settings/Provider';
 import { getSettingsTabSkeleton } from '@/components/Skeleton/Settings/tabs';
+import { ServiceModelFormSkeleton } from '@/components/Skeleton/Settings/tabs/ServiceModel';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { TasksSkeleton } from '@/components/Skeleton/Tasks';
 import { TopicsSkeleton } from '@/components/Skeleton/Topics';
@@ -453,6 +454,7 @@ describe('desktop router shared definition', () => {
           AgentConversationLayoutSkeleton,
           ConversationSegmentSkeleton,
           RouteSegmentSkeleton,
+          ServiceModelFormSkeleton,
         ]),
       );
     },
