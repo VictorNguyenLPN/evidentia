@@ -9,6 +9,7 @@ import { taskRouteMeta } from '@/features/AgentTasks/routeMeta';
 import { dashboardRouteMeta, dashboardsRouteMeta } from '@/features/Dashboard/routeMeta';
 import { pageRouteMeta } from '@/features/Pages/routeMeta';
 import { projectsRouteMeta } from '@/features/Projects/routeMeta';
+import { legalLibraryRoutes } from '@/spa/router/legalLibraryRoutes';
 import { memoryChildren } from '@/spa/router/memoryRoutes';
 import { pageListLoader } from '@/spa/router/pageListLoader';
 import { projectWorkspaceRoute } from '@/spa/router/projectWorkspaceRoutes';
@@ -228,6 +229,13 @@ export const mobileWorkspaceRoutes: RouteObject[] = [
   taskWorkspaceRoute,
   ...projectRoutes,
   resourceRoute,
+  {
+    children: legalLibraryRoutes,
+    element: dynamicLayout(
+      () => import('@/routes/(mobile)/resource/_layout'),
+      'Mobile > Laws and My Documents > Layout',
+    ),
+  },
   memoryRoute,
   pageRoute,
   dashboardRoute,

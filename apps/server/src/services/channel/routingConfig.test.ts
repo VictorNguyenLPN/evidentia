@@ -1,10 +1,12 @@
 // @vitest-environment node
 import { RECOMMENDED_SERVICE_MODELS } from '@lobechat/const';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { resolveChannelRoutingConfig } from './routingConfig';
 
-const { settings, workspaceSettings } = vi.hoisted(() => ({
+const { getManagedModelCatalog, recommendations, settings, workspaceSettings } = vi.hoisted(() => ({
+  getManagedModelCatalog: vi.fn(),
+  recommendations: vi.fn(),
   settings: vi.fn(),
   workspaceSettings: vi.fn(),
 }));
@@ -18,13 +20,32 @@ vi.mock('@/database/models/workspace', () => ({
     getSettings = workspaceSettings;
   },
 }));
-afterEach(() => vi.resetAllMocks());
+vi.mock('@/database/repositories/aiInfra/serviceModelRecommendations', () => ({
+  readServiceModelRecommendations: recommendations,
+}));
+vi.mock('@/server/services/managedAi', () => ({
+  getManagedModelCatalog,
+  MANAGED_PROVIDER_ID: 'evidentia',
+}));
+beforeEach(() => {
+  vi.resetAllMocks();
+  recommendations.mockResolvedValue({});
+});
 
 describe('Channel service model configuration', () => {
   it('uses the recommended Decision Model by default', async () => {
     expect(await resolveChannelRoutingConfig({} as never, 'user')).toEqual(
       RECOMMENDED_SERVICE_MODELS.decision,
     );
+  });
+
+  it('uses the administrator recommendation for a personal channel that follows the system', async () => {
+    recommendations.mockResolvedValue({ decision: 'managed-decision' });
+    getManagedModelCatalog.mockResolvedValue([{ id: 'managed-decision', type: 'decision' }]);
+    expect(await resolveChannelRoutingConfig({} as never, 'user')).toEqual({
+      model: 'managed-decision',
+      provider: 'evidentia',
+    });
   });
 
   it('uses the saved Decision Model instead of the Orchestrator or old channel model', async () => {
@@ -40,7 +61,8 @@ describe('Channel service model configuration', () => {
   });
 
   it('reads the workspace Decision Model for workspace channels', async () => {
-    const decision = { model: 'workspace-decision', provider: 'custom' };
+    const decision = { model: 'workspace-decision', provider: 'evidentia' };
+    getManagedModelCatalog.mockResolvedValue([{ id: decision.model, type: 'decision' }]);
     workspaceSettings.mockResolvedValue({ serviceModelRoles: { decision } });
     settings.mockResolvedValue({
       systemAgent: { roles: { decision: { model: 'personal-decision', provider: 'google' } } },

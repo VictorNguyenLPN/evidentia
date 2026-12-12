@@ -71,7 +71,6 @@ const injectSearchSettings = (providerId: string, item: any) => {
 };
 
 export class AiInfraRepos {
-  private userId: string;
   private db: LobeChatDatabase;
   aiProviderModel: AiProviderModel;
   private readonly providerConfigs: Record<string, ProviderConfig>;
@@ -80,11 +79,10 @@ export class AiInfraRepos {
 
   constructor(
     db: LobeChatDatabase,
-    userId: string,
+    userId: string | null,
     providerConfigs: Record<string, ProviderConfig>,
     workspaceId?: string,
   ) {
-    this.userId = userId;
     this.db = db;
     this.aiProviderModel = new AiProviderModel(db, userId, workspaceId);
     this.aiModelModel = new AiModelModel(db, userId, workspaceId);

@@ -2,9 +2,10 @@ import { Skeleton, Tooltip } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { type FC } from 'react';
 
-import { InstantSwitch } from '@/components/InstantSwitch';
 import { usePermission } from '@/hooks/usePermission';
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
+
+import { EnableSwitch } from '../EnableSwitch';
 
 const styles = stylex.create({
   switchLoading: {
@@ -21,8 +22,7 @@ interface SwitchProps {
 }
 
 const Switch = ({ id, Component }: SwitchProps) => {
-  const [toggleProviderEnabled, enabled, isLoading] = useAiInfraStore((s) => [
-    s.toggleProviderEnabled,
+  const [enabled, isLoading] = useAiInfraStore((s) => [
     aiProviderSelectors.isProviderEnabled(id)(s),
     aiProviderSelectors.isAiProviderConfigLoading(id)(s),
   ]);
@@ -34,16 +34,7 @@ const Switch = ({ id, Component }: SwitchProps) => {
   // slot for cloud
   if (Component) return <Component id={id} />;
 
-  const switchNode = (
-    <InstantSwitch
-      disabled={!canManageProvider}
-      enabled={enabled}
-      onChange={async (enabled) => {
-        if (!canManageProvider) return;
-        await toggleProviderEnabled(id as any, enabled);
-      }}
-    />
-  );
+  const switchNode = <EnableSwitch enabled={enabled} id={id} size={'default'} />;
 
   return canManageProvider ? switchNode : <Tooltip title={reason}>{switchNode}</Tooltip>;
 };

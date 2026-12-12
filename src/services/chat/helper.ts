@@ -1,3 +1,4 @@
+import { MANAGED_PROVIDER_ID } from '@lobechat/const';
 import type { EnabledAiModel } from 'model-bank';
 import { ModelProvider } from 'model-bank/modelProvider';
 
@@ -13,9 +14,12 @@ export const getEnabledRuntimeModel = (
     (item) => item.id === model && item.providerId === provider,
   );
 
-  if (exactModel || provider !== ModelProvider.LobeHub) return exactModel;
-
-  return state.enabledAiModels?.find((item) => item.id === model);
+  if (exactModel) return exactModel;
+  return state.enabledAiModels?.find(
+    (item) =>
+      item.id === model &&
+      (item.providerId === MANAGED_PROVIDER_ID || provider === ModelProvider.LobeHub),
+  );
 };
 
 const getModelAbilities = (model: string, provider: string) => {

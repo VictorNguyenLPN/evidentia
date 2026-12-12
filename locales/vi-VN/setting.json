@@ -1271,6 +1271,7 @@
   "serviceModel.customModel": "Chọn một mô hình",
   "serviceModel.desc": "Các mô hình Evidentia dùng cho tác vụ chạy nền. Theo mặc định, chúng tuân theo đề xuất của hệ thống và tự động nâng cấp khi có mô hình mới.",
   "serviceModel.executorManaged": "Model chat mặc định được thiết lập trong mục Model dịch vụ.",
+  "serviceModel.noEnabledModels": "Quản trị viên chưa bật mô hình phù hợp",
   "serviceModel.noProviderModels": "Nhà cung cấp này không có mô hình khả dụng cho vai trò này.",
   "serviceModel.off": "Tắt",
   "serviceModel.onboarding.error": "Không lưu được lựa chọn model. Hãy thử lại.",

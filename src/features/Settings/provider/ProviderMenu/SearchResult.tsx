@@ -1,6 +1,6 @@
 'use client';
 
-import { Flexbox } from '@lobehub/ui';
+import { AccordionRoot, Flexbox } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useAiInfraStore } from '@/store/aiInfra';
 
 import { ProviderItem } from './Item';
+import { ProviderSection } from './Section';
 
 const SearchResult = memo((props: { onProviderSelect?: (key: string) => void }) => {
   const { onProviderSelect = () => {} } = props;
@@ -29,17 +30,19 @@ const SearchResult = memo((props: { onProviderSelect?: (key: string) => void }) 
   }, [searchKeyword, aiProviderList]);
 
   return (
-    <Flexbox gap={4} padding={'0 12px'}>
-      {searchKeyword && filteredProviders.length === 0 ? (
-        <Flexbox align="center" justify="center" padding={16}>
-          {t('menu.notFound')}
-        </Flexbox>
-      ) : (
-        filteredProviders.map((item) => (
-          <ProviderItem {...item} key={item.id} onClick={onProviderSelect} />
-        ))
-      )}
-    </Flexbox>
+    <AccordionRoot defaultValue={['results']} indicatorPlacement={'inline'}>
+      <ProviderSection contextMenuItems={[]} title={t('menu.results')} value={'results'}>
+        {filteredProviders.length === 0 ? (
+          <Flexbox align="center" justify="center" padding={16}>
+            {t('menu.notFound')}
+          </Flexbox>
+        ) : (
+          filteredProviders.map((item) => (
+            <ProviderItem {...item} key={item.id} onClick={onProviderSelect} />
+          ))
+        )}
+      </ProviderSection>
+    </AccordionRoot>
   );
 });
 

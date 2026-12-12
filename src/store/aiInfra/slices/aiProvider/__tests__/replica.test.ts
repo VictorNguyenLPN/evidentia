@@ -26,7 +26,8 @@ vi.mock('@/services/aiProvider', () => ({
     getAiProviderList: vi.fn(),
     getAiProviderRuntimeState: vi.fn(),
     deleteAiProvider: vi.fn(async () => undefined),
-    toggleProviderEnabled: vi.fn(async () => undefined),
+    toggleProviderEnabled: vi.fn(async (id: string) => [{ id, sort: null }]),
+    updateAiProviderOrder: vi.fn(),
   },
 }));
 
@@ -172,8 +173,44 @@ describe('AiProviderSlice (replica)', () => {
   });
 
   describe('confirmed list writes', () => {
+    it('shows the dropped order before saving, rolls back on failure, and persists a retry', async () => {
+      const { aiProviderService } = await import('@/services/aiProvider');
+      const list = [
+        { ...makeProvider('first'), sort: 0 },
+        { ...makeProvider('second'), sort: 1 },
+      ];
+      await confirmList(list);
+      const request = Promise.withResolvers<void>();
+      vi.mocked(aiProviderService.updateAiProviderOrder).mockReturnValueOnce(request.promise);
+      const order = [
+        { id: 'second', sort: 0 },
+        { id: 'first', sort: 1 },
+      ];
+      const shownOrder = () =>
+        aiProviderSelectors.enabledAiProviderList(useStore.getState()).map(({ id }) => id);
+
+      const saving = useStore.getState().updateAiProviderSort(order);
+      const whileSaving = shownOrder();
+      request.reject(new Error('Save failed'));
+      await expect(saving).rejects.toThrow('Save failed');
+
+      expect(whileSaving).toEqual(['second', 'first']);
+      expect(shownOrder()).toEqual(['first', 'second']);
+      expect(await readPersistedList()).toEqual(list);
+
+      vi.mocked(aiProviderService.updateAiProviderOrder).mockResolvedValueOnce(undefined);
+      await useStore.getState().updateAiProviderSort(order);
+      expect(shownOrder()).toEqual(['second', 'first']);
+      await vi.waitFor(async () =>
+        expect(await readPersistedList()).toEqual([
+          { ...list[0], sort: 1 },
+          { ...list[1], sort: 0 },
+        ]),
+      );
+    });
+
     it('persists a confirmed enable toggle even when the list refresh does not land', async () => {
-      await confirmList([makeProvider('acme'), makeProvider('other')]);
+      await confirmList([{ ...makeProvider('acme'), sort: 0 }, makeProvider('other')]);
 
       // The refresh is a no-op here (the SWR driver is a recorder), standing in
       // for a revalidation that fails after the server confirmed the toggle.
@@ -185,6 +222,22 @@ describe('AiProviderSlice (replica)', () => {
           makeProvider('other'),
         ]),
       );
+    });
+
+    it('applies the returned ranks together when enabling a provider', async () => {
+      const { aiProviderService } = await import('@/services/aiProvider');
+      await confirmList([
+        { ...makeProvider('acme'), enabled: false, sort: 0 },
+        makeProvider('other'),
+      ]);
+      vi.mocked(aiProviderService.toggleProviderEnabled).mockResolvedValueOnce([
+        { id: 'other', sort: 0 },
+        { id: 'acme', sort: 1 },
+      ]);
+      await useStore.getState().toggleProviderEnabled('acme', true);
+      expect(
+        aiProviderSelectors.enabledAiProviderList(useStore.getState()).map(({ id }) => id),
+      ).toEqual(['other', 'acme']);
     });
 
     it('drops a deleted provider from the persisted list', async () => {

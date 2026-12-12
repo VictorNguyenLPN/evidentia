@@ -502,6 +502,7 @@ describe('AiProviderModel', () => {
 
     it('should toggle custom provider enabled status', async () => {
       const customId = 'custom-provider';
+      await aiProviderModel.updateOrder([{ id: customId, sort: 1 }]);
       await aiProviderModel.toggleProviderEnabled(customId, false);
 
       const provider = await serverDB.query.aiProviders.findFirst({
@@ -510,6 +511,7 @@ describe('AiProviderModel', () => {
 
       expect(provider?.enabled).toBe(false);
       expect(provider?.source).toBe('custom');
+      expect(provider?.sort).toBeNull();
     });
   });
 

@@ -1,36 +1,45 @@
-import { matchRoutes } from 'react-router';
+import { render, waitFor } from '@testing-library/react';
+import { createElement } from 'react';
+import { createMemoryRouter, matchRoutes, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
-import { resolveDocsSection } from '@/features/ResourceHome/paths';
-import { resourceRoute } from '@/spa/router/resourceRoutes';
+import { desktopRoutes } from '@/spa/router/desktopRouter.config';
+import { legalLibraryRoutes } from '@/spa/router/legalLibraryRoutes';
+import { mobileRoutes } from '@/spa/router/mobileRouter.config';
 
-describe('shared-law navigation', () => {
-  it('matches catalogue/detail and keeps the same sidebar section active', () => {
-    for (const path of [
-      '/resource/public',
-      '/resource/public/source-law-id',
-      '/resource/laws/source-law-id',
-    ]) {
-      const matches = matchRoutes([resourceRoute], path);
-      expect(matches).not.toBeNull();
-      expect(resolveDocsSection(path)).toBe('laws');
-    }
-    expect(
-      matchRoutes([resourceRoute], '/resource/public/source-law-id')?.at(-1)?.params.lawId,
-    ).toBe('source-law-id');
-    expect(resolveDocsSection('/workspace-slug/resource/public/source-law-id')).toBe('laws');
-  });
-
-  it('matches the library overview at the resource index', () => {
-    expect(matchRoutes([resourceRoute], '/resource')?.at(-1)?.route.index).toBe(true);
-  });
-
+describe.each([
+  ['desktop', desktopRoutes],
+  ['mobile', mobileRoutes],
+] as const)('%s library navigation', (_, routes) => {
   it.each([
-    ['/resource/overview', 'overview'],
-    ['/resource/public', 'public/:lawId?'],
-    ['/resource/private', 'private'],
-    ['/resource/private/manage', 'private/manage'],
-  ])('matches the dedicated route at %s', (url, path) => {
-    expect(matchRoutes([resourceRoute], url)?.at(-1)?.route.path).toBe(path);
+    ['/laws', 'laws/:lawId?', {}],
+    ['/laws/law-1', 'laws/:lawId?', { lawId: 'law-1' }],
+    ['/team/laws/law-1', 'laws/:lawId?', { lawId: 'law-1', workspaceSlug: 'team' }],
+    ['/private', 'private', {}],
+    ['/team/private', 'private', { workspaceSlug: 'team' }],
+  ])('mounts %s outside the resource subtree', (pathname, pattern, params) => {
+    const matches = matchRoutes(routes, pathname);
+
+    expect(matches?.at(-1)?.route.path).toBe(pattern);
+    expect(matches?.at(-1)?.params).toEqual(params);
+    expect(matches?.some(({ route }) => route.path === 'resource')).toBe(false);
+  });
+});
+
+it.each([
+  ['/public?view=list', '/laws?view=list'],
+  ['/team/public/law-1?q=tax#article', '/team/laws/law-1?q=tax#article'],
+])('redirects legacy bookmark %s', async (url, destination) => {
+  const routes = legalLibraryRoutes.map((route) =>
+    route.path === 'laws/:lawId?' ? { ...route, element: null } : route,
+  );
+  const router = createMemoryRouter([...routes, { children: routes, path: ':workspaceSlug' }], {
+    initialEntries: [url],
+  });
+  render(createElement(RouterProvider, { router }));
+
+  await waitFor(() => {
+    const { hash, pathname, search } = router.state.location;
+    expect(`${pathname}${search}${hash}`).toBe(destination);
   });
 });

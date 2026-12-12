@@ -1,9 +1,5 @@
-import { getServiceModelSelection, RECOMMENDED_SERVICE_MODELS } from '@lobechat/const';
-import {
-  EVIDENTIA_SERVICE_MODEL_ROLES,
-  type ServiceModelRole,
-  type ServiceModelSelection,
-} from '@lobechat/types';
+import { getServiceModelRecommendation, getServiceModelSelection } from '@lobechat/const';
+import { EVIDENTIA_SERVICE_MODEL_ROLES, type ServiceModelSelection } from '@lobechat/types';
 import { Flexbox, Text } from '@lobehub/ui';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,6 +20,7 @@ export const ServiceModelsStep = ({ draft, onBack, onComplete }: ServiceModelsSt
   const { t } = useTranslation('setting');
   const update = useUserStore((s) => s.updateServiceModelRoles);
   const existing = useUserStore((s) => s.settings.systemAgent?.roles);
+  const recommendations = useUserStore((s) => s.userState?.serviceModelRecommendations);
   const [selections, setSelections] = useState<ServiceModelSelection>(() => {
     if (draft) return draft;
     const choices: ServiceModelSelection = {};
@@ -36,14 +33,12 @@ export const ServiceModelsStep = ({ draft, onBack, onComplete }: ServiceModelsSt
     }
     return choices;
   });
-  const [pending, setPending] = useState<Partial<Record<ServiceModelRole, boolean>>>({});
-  const hasPendingModel = Object.values(pending).some(Boolean);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const submitting = useRef(false);
 
   const finish = async () => {
-    if (submitting.current || hasPendingModel) return;
+    if (submitting.current) return;
     submitting.current = true;
     setSaving(true);
     setFailed(false);
@@ -72,11 +67,8 @@ export const ServiceModelsStep = ({ draft, onBack, onComplete }: ServiceModelsSt
             disabled={saving}
             role={role}
             showRecommendation={false}
-            value={selections[role] ?? RECOMMENDED_SERVICE_MODELS[role]}
+            value={selections[role] ?? getServiceModelRecommendation(role, recommendations)}
             onChange={(choice) => setSelections((previous) => ({ ...previous, [role]: choice }))}
-            onPendingChange={(waiting) =>
-              setPending((previous) => ({ ...previous, [role]: waiting }))
-            }
           />
         </Flexbox>
       ))}
@@ -85,12 +77,7 @@ export const ServiceModelsStep = ({ draft, onBack, onComplete }: ServiceModelsSt
           {t('serviceModel.onboarding.error')}
         </Text>
       )}
-      <StepNavigation
-        nextDisabled={hasPendingModel}
-        saving={saving}
-        onBack={() => onBack(selections)}
-        onNext={finish}
-      />
+      <StepNavigation saving={saving} onBack={() => onBack(selections)} onNext={finish} />
     </Flexbox>
   );
 };

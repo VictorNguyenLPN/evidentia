@@ -10,7 +10,6 @@ vi.mock('react-i18next', () => ({
       const labels: Record<string, string> = {
         'navigation.backToHome': 'Back to home',
         'navigation.privateLibrary': 'My documents',
-        'navigation.resourceOverview': 'Overview',
         'navigation.sharedLegal': 'Laws',
       };
       return labels[key] ?? key;
@@ -19,9 +18,6 @@ vi.mock('react-i18next', () => ({
 }));
 vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
   useActiveWorkspaceSlug: () => 'team',
-}));
-vi.mock('@/hooks/useActiveLocation', () => ({
-  useActiveLocation: () => ({ pathname: '/team/resource/public/law-1' }),
 }));
 vi.mock('@/features/NavPanel/components/NavItem', () => ({
   NavItem: ({ title }: { title: string }) => <span>{title}</span>,
@@ -46,15 +42,15 @@ describe('resource sidebar navigation', () => {
     const firstRow = container.firstElementChild;
     expect(firstRow).toContainElement(screen.getByRole('link', { name: 'Back to home' }));
     expect(firstRow).toContainElement(screen.getByRole('button', { name: 'Toggle sidebar' }));
-    expect(screen.queryByRole('button', { name: 'Resource mode' })).toBeNull();
+    expect(firstRow).toContainElement(screen.getByRole('button', { name: 'Resource mode' }));
     expect(screen.queryByRole('button', { name: 'Account menu' })).toBeNull();
   });
 
   it('starts with a back-to-home link that opens the current workspace home', () => {
     render(
-      <MemoryRouter initialEntries={['/team/resource']}>
+      <MemoryRouter initialEntries={['/team/resource/page']}>
         <Routes>
-          <Route element={<Header />} path="/team/resource" />
+          <Route element={<Header />} path="/team/resource/page" />
           <Route element={<h1>Workspace home</h1>} path="/team/" />
         </Routes>
       </MemoryRouter>,
@@ -66,7 +62,7 @@ describe('resource sidebar navigation', () => {
     expect(screen.getByRole('heading', { name: 'Workspace home' })).toBeVisible();
   });
 
-  it('links to the three library pages and keeps account documents out of the workspace scope', () => {
+  it('links to Laws in the current workspace and My documents in the personal space', () => {
     render(
       <MemoryRouter>
         <Header />
@@ -74,14 +70,8 @@ describe('resource sidebar navigation', () => {
     );
     expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
       '/team/',
-      '/resource',
-      '/team/resource/public',
-      '/resource/private',
+      '/team/laws',
+      '/private',
     ]);
-    expect(screen.getByRole('link', { name: 'Laws' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'My documents' })).toHaveAttribute(
-      'href',
-      '/resource/private',
-    );
   });
 });

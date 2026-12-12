@@ -10,6 +10,7 @@ import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
 
 import { ProviderCard as Card } from './Card';
+import { SortableProviderGrid } from './SortableProviderGrid';
 
 const loadingArr = Array.from({ length: 12 })
   .fill('-')
@@ -17,10 +18,11 @@ const loadingArr = Array.from({ length: 12 })
 
 type ListProps = {
   onProviderSelect: (provider: string) => void;
+  showPriority?: boolean;
 };
 
 const List = memo((props: ListProps) => {
-  const { onProviderSelect } = props;
+  const { onProviderSelect, showPriority } = props;
   const { t } = useTranslation('modelProvider');
   const columns = useIsMobileWeb() ? 1 : 3;
   const enabledList = useAiInfraStore(aiProviderSelectors.enabledAiProviderList, isEqual);
@@ -74,11 +76,19 @@ const List = memo((props: ListProps) => {
           </Text>
           <Tag>{enabledList.length}</Tag>
         </Flexbox>
-        <Grid gap={16} rows={columns}>
-          {enabledList.map((item) => (
-            <Card {...item} key={item.id} onProviderSelect={onProviderSelect} />
-          ))}
-        </Grid>
+        {showPriority ? (
+          <SortableProviderGrid
+            columns={columns}
+            providers={enabledList}
+            onProviderSelect={onProviderSelect}
+          />
+        ) : (
+          <Grid gap={16} rows={columns}>
+            {enabledList.map((item) => (
+              <Card {...item} key={item.id} onProviderSelect={onProviderSelect} />
+            ))}
+          </Grid>
+        )}
       </Flexbox>
       {disabledCustomList.length > 0 && (
         <Flexbox gap={24}>

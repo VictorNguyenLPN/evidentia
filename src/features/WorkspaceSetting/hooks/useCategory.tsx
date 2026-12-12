@@ -3,7 +3,6 @@ import { Avatar } from '@lobehub/ui';
 import {
   AppWindowIcon,
   BellIcon,
-  Brain,
   BrainCircuit,
   Building2,
   ChartColumnBigIcon,
@@ -255,15 +254,7 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
         },
         {
           items: [
-            // AI provider config (keys/endpoints) is shared workspace infra —
-            // Admin-or-higher, hidden from members entirely.
-            canManageWorkspace && {
-              icon: Brain,
-              key: WorkspaceSettingsTabs.Provider,
-              label: t('tab.provider'),
-            },
-            // Service-model preferences steer the shared workspace model
-            // policy — Admin-or-higher, hidden from members like Provider.
+            // Workspace service-model preferences are shared across members.
             canManageWorkspace && {
               icon: Sparkles,
               key: WorkspaceSettingsTabs.ServiceModel,

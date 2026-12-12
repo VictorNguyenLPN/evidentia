@@ -63,7 +63,6 @@ const SettingsContent = ({ mobile, activeTab }: SettingsContentProps) => {
         SettingsTabs.About,
         SettingsTabs.Devices,
         SettingsTabs.ServiceModel,
-        SettingsTabs.Provider,
         SettingsTabs.Profile,
         SettingsTabs.Stats,
         SettingsTabs.Usage,

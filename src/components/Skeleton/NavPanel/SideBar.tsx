@@ -204,6 +204,7 @@ export const NavSideBarSkeleton = ({
 };
 
 export const NAV_SKELETON_SHAPES: Record<string, NavSkeletonShape> = {
+  'admin': { headerVariant: 'back', navRows: 3 },
   'agent': { groups: [0, 12], headerVariant: 'account-detail', navRows: 5 },
   'agent-docs': { groups: [6], headerVariant: 'account-detail' },
   'discover': { navRows: 6 },

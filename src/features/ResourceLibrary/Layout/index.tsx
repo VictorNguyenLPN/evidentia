@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Outlet, useParams } from 'react-router';
 
 import { AsyncError } from '@/components/AsyncError';
+import { LIBRARY_INDEX_PATH } from '@/features/ResourceHome/paths';
 import { recordLibraryVisit } from '@/features/ResourceHome/recentLibraries';
 import { RegisterHotkeys } from '@/features/ResourceLibrary/RegisterHotkeys';
 import { useKnowledgeBaseItem } from '@/features/ResourceManager/hooks/useKnowledgeItem';
@@ -38,7 +39,7 @@ const LibraryLayout: FC = () => {
         error={error}
         variant={'page'}
         action={
-          <Button size={'small'} onClick={() => navigate('/resource', { replace: true })}>
+          <Button size={'small'} onClick={() => navigate(LIBRARY_INDEX_PATH, { replace: true })}>
             {t('library.backToResources')}
           </Button>
         }

@@ -5,8 +5,9 @@ import {
   FolderKanbanIcon,
   LayoutDashboardIcon,
   LayoutGridPlus,
-  LibraryBigIcon,
   ListTodoIcon,
+  LockIcon,
+  ScaleIcon,
   Settings,
   TargetIcon,
 } from 'lucide-react';
@@ -58,13 +59,20 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
     pathPrefix: '/marketplace',
   },
   {
-    cmdkKey: 'cmdk.resource',
-    icon: LibraryBigIcon,
-    id: 'resource',
-    keywords: ['knowledge', 'files', 'library', 'documents'],
-    keywordsKey: 'cmdk.keywords.resources',
-    path: '/resource',
-    pathPrefix: '/resource',
+    cmdkKey: 'navigation.sharedLegal',
+    icon: ScaleIcon,
+    id: 'laws',
+    keywords: ['laws', 'legal', 'legislation'],
+    path: '/laws',
+    pathPrefix: '/laws',
+  },
+  {
+    cmdkKey: 'navigation.privateLibrary',
+    icon: LockIcon,
+    id: 'private',
+    keywords: ['files', 'documents'],
+    path: '/private',
+    pathPrefix: '/private',
   },
   {
     cmdkKey: 'cmdk.pages',
@@ -147,7 +155,7 @@ export const getRouteById = (id: string): NavigationRoute | undefined =>
  */
 export const getNavigableRoutes = (): NavigationRoute[] =>
   NAVIGATION_ROUTES.filter((r) =>
-    ['community', 'image', 'resource', 'page', 'memory'].includes(r.id),
+    ['community', 'image', 'laws', 'private', 'page', 'memory'].includes(r.id),
   ).map((r) =>
     r.id === 'image'
       ? {

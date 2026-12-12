@@ -15,6 +15,7 @@ export const config = {
     // /oauth stay matched below — their middleware pass is still load-bearing.)
     // include the /
     '/',
+    '/admin/:path*',
     '/acceptance',
     '/acceptance(.*)',
     '/apps',
@@ -43,6 +44,12 @@ export const config = {
     '/image',
     '/music',
     '/video',
+    '/laws/:path*',
+    '/public/:path*',
+    '/private',
+    '/:workspaceSlug/laws/:lawId?',
+    '/:workspaceSlug/public/:lawId?',
+    '/:workspaceSlug/private',
     '/resource',
     '/resource(.*)',
     '/profile(.*)',

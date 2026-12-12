@@ -9,30 +9,23 @@ import { AppsSkeleton } from '@/components/Skeleton/Apps';
 import { AgentConversationLayoutSkeleton } from '@/components/Skeleton/Conversation/AgentLayout';
 import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
 import { delayed } from '@/components/Skeleton/Delayed';
-import {
-  ProviderDetailSkeleton,
-  ProviderSettingsSkeleton,
-} from '@/components/Skeleton/Settings/Provider';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { agentChatDesktopRouteMeta } from '@/features/AgentChat/routeMeta';
 import { VAULT_TAB_SEARCH } from '@/features/EnvironmentsAndCreds/constants';
 import { pageRouteMeta } from '@/features/Pages/routeMeta';
 import { ResourceCategorySkeleton } from '@/features/ResourceHome/Skeleton';
-import {
-  createSettingsRouteMeta,
-  providerDetailRouteMeta,
-  settingsRouteMeta,
-} from '@/features/Settings/features/routeMeta';
+import { createSettingsRouteMeta, settingsRouteMeta } from '@/features/Settings/features/routeMeta';
 import { workspaceHomeRouteMeta } from '@/features/Workspace/routeMeta';
 import { WorkspaceProviderRedirect } from '@/features/WorkspaceSetting/ProviderRedirect';
-import { createWorkspaceSettingsRouteMeta } from '@/features/WorkspaceSetting/routeMeta';
 import { APP_SHELL_FALLBACK_ID, AppShellSkeleton } from '@/spa/BootShell/AppShellSkeleton';
 import { loadRouteWithBuiltinToolSurfaces } from '@/spa/initialize/toolSurfaces';
+import { adminRoute } from '@/spa/router/adminRoute';
 import { agentChatTopicListLoader } from '@/spa/router/agentChatTopicListLoader';
 import { agentPageChildren } from '@/spa/router/agentPageRoutes';
 import { evalRoute } from '@/spa/router/evalRoutes';
 import { homeInboxLoader } from '@/spa/router/homeInboxLoader';
 import { LegacySandboxStorageRedirect } from '@/spa/router/LegacySandboxStorageRedirect';
+import { legalLibraryRoutes } from '@/spa/router/legalLibraryRoutes';
 import {
   legacyCommunityRoutes,
   legacySettingsMarketplaceRedirects,
@@ -50,7 +43,6 @@ import { taskWorkspaceChildren } from '@/spa/router/taskWorkspaceRoutes';
 import { withSegmentFallback } from '@/spa/router/withSegmentFallback';
 import { workspaceSettingsContentRoute } from '@/spa/router/workspaceSettingsRoutes';
 import { SettingsTabs } from '@/store/global/initialState';
-import { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
 import { dynamicElement, dynamicLayout, ErrorBoundary, redirectElement } from '@/utils/router';
 
 import { collaborationRoutes } from './collaborationRoutes';
@@ -138,6 +130,7 @@ export const sharedMainAreaChildren: RouteObject[] = [
   marketplaceRoute,
   ...legacyCommunityRoutes,
 
+  ...legalLibraryRoutes,
   resourceRoute,
 
   // Memory moved under Settings; these forward its old URLs.
@@ -165,7 +158,7 @@ export const sharedMainAreaChildren: RouteObject[] = [
     ),
   },
 
-  // Pages live in Docs: /page → /resource, /page/:id → /resource/page/:id.
+  // Pages live in Docs: /page and /page/:id forward under /resource/page.
   ...(['page', 'page/:id'] as const).map((path) => ({
     element: dynamicElement(
       () => import('@/routes/(main)/page/redirect'),
@@ -199,6 +192,7 @@ export const sharedMainAreaChildren: RouteObject[] = [
 
 const createMainAreaChildrenDefinition = (options: MainAreaRouteOptions = {}): RouteObject[] => [
   ...sharedMainAreaChildren,
+  adminRoute,
 
   // Apps page (personal-only — never mirrored under /:workspaceSlug)
   {
@@ -222,37 +216,7 @@ const createMainAreaChildrenDefinition = (options: MainAreaRouteOptions = {}): R
         ),
         index: true,
       },
-      // Provider routes with nested structure
-      {
-        children: [
-          {
-            element: redirectElement('/settings/provider/all'),
-            index: true,
-          },
-          {
-            element: dynamicElement(
-              () => import('@/routes/(main)/settings/provider').then((m) => m.ProviderDetailPage),
-              'Desktop > Settings > Provider > Detail',
-              // Renders inside the provider layout, so only the detail body is pending.
-              { fallback: delayed(<ProviderDetailSkeleton />) },
-            ),
-            handle: { meta: providerDetailRouteMeta },
-            path: ':providerId',
-          },
-        ],
-        element: dynamicElement(
-          () => import('@/routes/(main)/settings/provider').then((m) => m.ProviderLayout),
-          'Desktop > Settings > Provider > Layout',
-        ),
-        handle: {
-          meta: routeMeta({
-            icon: Settings,
-            Skeleton: ProviderSettingsSkeleton,
-            titleKey: 'navigation.provider',
-          }),
-        },
-        path: 'provider',
-      },
+      { element: redirectElement('/settings/service-model'), path: 'provider/*' },
       {
         children: [
           {
@@ -373,29 +337,10 @@ const createMainAreaChildrenDefinition = (options: MainAreaRouteOptions = {}): R
             handle: { meta: routeMeta({ icon: Settings, titleKey: 'navigation.settings' }) },
             index: true,
           },
-          // Full-bleed tabs render directly inside the workspace settings
-          // shell (sidebar + outlet) — they own their internal layout.
-          {
-            element: dynamicElement(
-              () => import('@/routes/(main)/[workspaceSlug]/settings/provider'),
-              'Desktop > Workspace > Settings > Provider',
-            ),
-            handle: {
-              meta: createWorkspaceSettingsRouteMeta(
-                WorkspaceSettingsTabs.Provider,
-                createSurfaceSkeleton('list'),
-              ),
-            },
-            path: 'provider',
-          },
-          // Path-shaped provider deep-links (`/:slug/settings/provider/:id`)
-          // redirect to the query form the workspace provider page uses, so
-          // they don't fall through to the catch-all and leave the workspace.
-          // Static element: the redirect is tiny and lazy-loading it would
-          // flash the generic brand loader before redirecting.
           {
             element: <WorkspaceProviderRedirect />,
-            path: 'provider/:providerId',
+            handle: { meta: routeMeta({ titleKey: 'navigation.settings' }) },
+            path: 'provider/*',
           },
           // Moved to `/:slug/marketplace/skill/installed` and `/:slug/marketplace/connector`.
           ...legacySettingsMarketplaceRedirects,

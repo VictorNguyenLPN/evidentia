@@ -1,7 +1,7 @@
 import { BRANDING_PROVIDER } from '@lobechat/business-const';
 import { Avatar, cssVar, Divider, Flexbox, Skeleton, Tag, Text } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { BrandingProviderCard } from '@/business/client/features/BrandingProviderCard';
@@ -10,7 +10,7 @@ import { useIsDark } from '@/hooks/useIsDark';
 import { useDensityTokens } from '@/styles/density';
 import { type AiProviderListItem } from '@/types/aiProvider';
 
-import { Switch as EnableSwitch } from './EnableSwitch';
+import { EnableSwitch } from '../../features/EnableSwitch';
 import { styles } from './style';
 
 const isCodingPlanProvider = (id: string) => id.endsWith('codingplan');
@@ -25,11 +25,24 @@ const isCodingPlanProvider = (id: string) => id.endsWith('codingplan');
 const sharesVendorMark = (id: string) => id === 'chatgpt' || id === 'doubaospeech';
 
 interface ProviderCardProps extends AiProviderListItem {
+  dragHandle?: ReactNode;
   loading?: boolean;
   onProviderSelect: (provider: string) => void;
+  priorityBadge?: ReactNode;
 }
 const ProviderCard = memo<ProviderCardProps>(
-  ({ id, description, name, enabled, source, logo, loading, onProviderSelect }) => {
+  ({
+    description,
+    dragHandle,
+    enabled,
+    id,
+    loading,
+    logo,
+    name,
+    onProviderSelect,
+    priorityBadge,
+    source,
+  }) => {
     const { t } = useTranslation('providers');
     const isDarkMode = useIsDark();
     const { pageTitleFontSize } = useDensityTokens();
@@ -66,7 +79,7 @@ const ProviderCard = memo<ProviderCardProps>(
             }}
           >
             <Flexbox gap={12} width={'100%'}>
-              <Flexbox horizontal align={'center'} justify={'space-between'}>
+              <Flexbox horizontal align={'center'} gap={8} justify={'space-between'}>
                 {source === 'builtin' ? (
                   <Flexbox horizontal align={'center'} gap={8}>
                     {sharesVendorMark(id) ? (
@@ -108,6 +121,7 @@ const ProviderCard = memo<ProviderCardProps>(
                     </Text>
                   </Flexbox>
                 )}
+                {dragHandle}
               </Flexbox>
               <Text
                 className={stylex.props(styles.desc).className}
@@ -122,9 +136,9 @@ const ProviderCard = memo<ProviderCardProps>(
             </Flexbox>
           </div>
           <Divider style={{ margin: '4px 0' }} />
-          <Flexbox horizontal justify={'space-between'}>
-            <div />
-            <EnableSwitch enabled={enabled} id={id} />
+          <Flexbox horizontal align={'center'} justify={'space-between'}>
+            {priorityBadge ?? <div />}
+            <EnableSwitch enabled={enabled} id={id} name={name} />
           </Flexbox>
         </Flexbox>
       </Flexbox>

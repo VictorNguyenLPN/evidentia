@@ -6,7 +6,8 @@ import { lambdaRouter } from './index';
 
 it('serves cold lazy namespaces in one HTTP batch with their own access rules', async () => {
   const endpoint = '/trpc/lambda';
-  const path = 'config.getDefaultAgentConfig,auth.getScope,config.getDefaultAgentConfig';
+  const path =
+    'config.getDefaultAgentConfig,auth.getScope,admin.status,config.getDefaultAgentConfig';
   const response = await fetchRequestHandler({
     createContext: () => ({ userId: null }),
     endpoint,
@@ -15,8 +16,9 @@ it('serves cold lazy namespaces in one HTTP batch with their own access rules', 
   });
 
   expect(response.status).toBe(207);
-  const [first, protectedProcedure, second] = await response.json();
+  const [first, protectedProcedure, adminStatus, second] = await response.json();
   expect(first.result.data.json).toBeDefined();
   expect(second.result).toEqual(first.result);
   expect(protectedProcedure.error.json.data.code).toBe('UNAUTHORIZED');
+  expect(adminStatus.error.json.data.code).toBe('UNAUTHORIZED');
 }, 30_000);

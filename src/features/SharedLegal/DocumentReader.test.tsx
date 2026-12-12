@@ -51,14 +51,14 @@ const document: SharedLegalDocument = {
   ]),
 };
 
-const renderReader = (reader: ReactElement, entry = '/resource/public/law-one?q=test&page=2') =>
+const renderReader = (reader: ReactElement, entry = '/laws/law-one?q=test&page=2') =>
   render(<MemoryRouter initialEntries={[entry]}>{reader}</MemoryRouter>);
 
 describe('legal document reader', () => {
   it('preserves the catalogue query on the back link and keeps the TOC reachable', async () => {
     renderReader(<DocumentReader document={document} />);
     const back = screen.getByRole('link', { name: 'Back to list' });
-    expect(back).toHaveAttribute('href', '/resource/public?q=test&page=2');
+    expect(back).toHaveAttribute('href', '/laws?q=test&page=2');
     back.focus();
     await userEvent.setup().tab();
     expect(screen.getByPlaceholderText('Search table of contents')).toBe(

@@ -1,6 +1,19 @@
-import { Button, Flexbox, SortableList, toast } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import * as stylex from '@stylexjs/stylex';
+import {
+  closestCenter,
+  DndContext,
+  type DragEndEvent,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from '@dnd-kit/core';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
+import { Button, Flexbox, Text, toast } from '@lobehub/ui';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -10,17 +23,6 @@ import { useAiInfraStore } from '@/store/aiInfra';
 import { type AiProviderListItem } from '@/types/aiProvider';
 
 import { GroupItem } from './GroupItem';
-
-const styles = stylex.create({
-  container: {
-    height: '36px',
-    paddingInline: '8px',
-    borderRadius: cssVar.borderRadius,
-    transition: 'background 0.2s ease-in-out',
-    backgroundColor: { 'default': null, ':hover': cssVar.colorFillTertiary },
-    backgroundImage: { 'default': null, ':hover': 'none' },
-  },
-});
 
 interface ConfigGroupModalProps {
   defaultItems: AiProviderListItem[];
@@ -32,8 +34,21 @@ const ConfigGroupModal = memo<ConfigGroupModalProps>(({ open, onCancel, defaultI
   const { allowed: canManageProvider } = usePermission('manage_provider_key');
   const updateAiProviderSort = useAiInfraStore((s) => s.updateAiProviderSort);
   const [loading, setLoading] = useState(false);
-
   const [items, setItems] = useState(defaultItems);
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+
+  const reorder = ({ active, over }: DragEndEvent) => {
+    if (!canManageProvider || loading || !over || active.id === over.id) return;
+    setItems((current) => {
+      const from = current.findIndex(({ id }) => id === active.id);
+      const to = current.findIndex(({ id }) => id === over.id);
+      return from < 0 || to < 0 ? current : arrayMove(current, from, to);
+    });
+  };
+
   return (
     <ImperativeModal
       allowFullscreen
@@ -44,26 +59,16 @@ const ConfigGroupModal = memo<ConfigGroupModalProps>(({ open, onCancel, defaultI
       onCancel={onCancel}
     >
       <Flexbox gap={16}>
-        <SortableList
-          items={items}
-          renderItem={(item: AiProviderListItem) => (
-            <SortableList.Item
-              horizontal
-              align={'center'}
-              className={stylex.props(styles.container).className}
-              gap={4}
-              id={item.id}
-              justify={'space-between'}
-            >
-              <GroupItem {...item} disabled={!canManageProvider} />
-            </SortableList.Item>
-          )}
-          onChange={async (items: AiProviderListItem[]) => {
-            if (!canManageProvider) return;
-
-            setItems(items);
-          }}
-        />
+        <Text type="secondary">{t('sortModal.priorityDescription')}</Text>
+        <DndContext collisionDetection={closestCenter} sensors={sensors} onDragEnd={reorder}>
+          <SortableContext items={items} strategy={verticalListSortingStrategy}>
+            <Flexbox as={'ul'} gap={8} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+              {items.map((item) => (
+                <GroupItem {...item} disabled={!canManageProvider || loading} key={item.id} />
+              ))}
+            </Flexbox>
+          </SortableContext>
+        </DndContext>
         <Button
           block
           disabled={!canManageProvider}
@@ -78,10 +83,15 @@ const ConfigGroupModal = memo<ConfigGroupModalProps>(({ open, onCancel, defaultI
               sort: index,
             }));
             setLoading(true);
-            await updateAiProviderSort(sortMap);
-            setLoading(false);
-            toast.success(t('sortModal.success'));
-            onCancel();
+            try {
+              await updateAiProviderSort(sortMap);
+              toast.success(t('sortModal.success'));
+              onCancel();
+            } catch {
+              toast.error(t('list.reorderFailed'));
+            } finally {
+              setLoading(false);
+            }
           }}
         >
           {t('sortModal.update')}

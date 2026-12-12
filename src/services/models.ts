@@ -44,27 +44,7 @@ export class ModelsService {
   getModels = async (provider: string): Promise<ChatModelCard[] | undefined> => {
     const headers = await createServerHeaders(provider);
 
-    const runtimeProvider = resolveRuntimeProvider(provider);
-    /**
-     * A provider only this device reaches: within the LLM relay the server
-     * lists its models through this tab (one-shot relay); outside it, the
-     * legacy browser runtime asks the provider directly.
-     */
-    const enableFetchOnClient = isEnableFetchOnClient(provider);
-    const relayToThisTab = enableFetchOnClient && oneShotRelay.needsRelay(provider);
-    if (enableFetchOnClient && !relayToThisTab) {
-      const agentRuntime = await initializeWithClientStore({
-        provider,
-        runtimeProvider,
-      });
-      return agentRuntime.models();
-    }
-
-    const res = await oneShotRelay.run(relayToThisTab ? provider : undefined, (relay) =>
-      fetch(API_ENDPOINTS.models(provider), {
-        headers: relay ? { ...headers, ...relay.headers } : headers,
-      }),
-    );
+    const res = await fetch(API_ENDPOINTS.models(provider), { headers });
     if (!res.ok) {
       const error = await getMessageError(res);
       const message =

@@ -13,6 +13,10 @@ export const resolveNavPanelKey = (
   }
 
   switch (rootSegment) {
+    case 'admin': {
+      return 'admin';
+    }
+
     case 'agent': {
       return grandchildSegment === 'docs' ? 'agent-docs' : 'agent';
     }

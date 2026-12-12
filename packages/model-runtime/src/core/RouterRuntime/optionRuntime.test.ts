@@ -14,6 +14,20 @@ const createDeps = (id: string): RouterRuntimeDeps => ({
 });
 
 describe('createRuntimeFromOption', () => {
+  it('keeps the identity of a channel that supplies an already configured runtime', async () => {
+    const runtime = { chat: vi.fn() };
+    const createRuntime = vi.fn(async () => runtime);
+
+    await expect(
+      createRuntimeFromOption(
+        createDeps('evidentia'),
+        { apiType: 'openai', id: 'model', options: [] },
+        { createRuntime, id: 'backup' },
+      ),
+    ).resolves.toMatchObject({ channelId: 'backup', runtime });
+    expect(createRuntime).toHaveBeenCalledOnce();
+  });
+
   it('prices Vertex AI channels with the router provider id, like other channels', async () => {
     const credentials = JSON.stringify({
       client_email: 'probe@example.iam.gserviceaccount.com',

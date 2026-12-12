@@ -19,17 +19,14 @@ import { ProfileSkeleton } from '@/components/Skeleton/Profile';
 import { ProjectHomeSkeleton } from '@/components/Skeleton/ProjectHome';
 import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { SettingsPageSkeleton } from '@/components/Skeleton/Settings/Page';
-import {
-  ProviderDetailSkeleton,
-  ProviderSettingsSkeleton,
-} from '@/components/Skeleton/Settings/Provider';
+import { ProviderSettingsSkeleton } from '@/components/Skeleton/Settings/Provider';
 import { getSettingsTabSkeleton } from '@/components/Skeleton/Settings/tabs';
+import { ServiceModelFormSkeleton } from '@/components/Skeleton/Settings/tabs/ServiceModel';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { TasksSkeleton } from '@/components/Skeleton/Tasks';
 import { TopicsSkeleton } from '@/components/Skeleton/Topics';
 import { TaskDetailSkeleton } from '@/features/AgentTasks/AgentTaskDetail/TaskDetailSkeleton';
 import { DevicesPageSkeleton } from '@/features/DeviceManager/Skeleton';
-import { ResourceOverviewSkeleton } from '@/features/ResourceLibraries/OverviewLayout';
 import { PrivateLibrarySkeleton } from '@/features/ResourceLibraries/PrivateLibrarySkeleton';
 import { SharedLegalSkeleton } from '@/features/SharedLegal/CatalogueSkeleton';
 import { WORKSPACE_SETTINGS_TABS } from '@/features/Workspace/workspaceAwarePath';
@@ -456,8 +453,8 @@ describe('desktop router shared definition', () => {
         new Set([
           AgentConversationLayoutSkeleton,
           ConversationSegmentSkeleton,
-          ProviderDetailSkeleton,
           RouteSegmentSkeleton,
+          ServiceModelFormSkeleton,
         ]),
       );
     },
@@ -523,14 +520,13 @@ describe('desktop router shared definition', () => {
         ['/agent/agent-1/profile', ProfileSkeleton],
         ['/agent/agent-1/topic-1', AgentConversationLayoutSkeleton],
         ['/settings/profile', SettingsPageSkeleton],
-        ['/settings/provider/all', ProviderSettingsSkeleton],
-        ['/settings/provider/openai', ProviderSettingsSkeleton],
+        ['/admin/provider', ProviderSettingsSkeleton],
+        ['/admin/provider/openai', ProviderSettingsSkeleton],
         ['/apps', AppsSkeleton],
         ['/memory', MemorySkeleton],
-        ['/resource', ResourceOverviewSkeleton],
-        ['/resource/private', PrivateLibrarySkeleton],
-        ['/resource/public', SharedLegalSkeleton],
-        ['/resource/public/law-1', SharedLegalSkeleton],
+        ['/private', PrivateLibrarySkeleton],
+        ['/laws', SharedLegalSkeleton],
+        ['/laws/law-1', SharedLegalSkeleton],
         ['/resource/drive', ResourceCategorySkeleton],
         ['/resource/drive/files', ResourceCategorySkeleton],
         ['/resource/drive/images', ResourceCategorySkeleton],
@@ -599,17 +595,15 @@ describe('desktop router shared definition', () => {
   );
 
   it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
-    '%s keeps the provider detail chunk inside the provider layout skeleton',
+    '%s registers provider details only in system administration',
     (_, getRoutes) => {
-      const matches = matchRoutes(
-        getRoutes('/settings/provider/openai'),
-        '/settings/provider/openai',
-      );
-      const detail = matches?.at(-1)?.route.element as
-        ReactElement<{ fallback?: ReactElement<{ children?: ReactElement }> }> | undefined;
+      const routes = getRoutes('/admin/provider/openai');
+      const detail = matchRoutes(routes, '/admin/provider/openai')?.at(-1);
+      expect(detail?.route.path).toBe('provider/:providerId?');
+      expect(detail?.params.providerId).toBe('openai');
 
-      expect(detail?.props.fallback?.type).toBe(DelayedFallback);
-      expect(detail?.props.fallback?.props.children?.type).toBe(ProviderDetailSkeleton);
+      const oldRoute = matchRoutes(routes, '/settings/provider/openai')?.at(-1);
+      expect(oldRoute?.route.path).toBe('provider/*');
     },
   );
 
@@ -815,13 +809,13 @@ describe('desktop router shared definition', () => {
       const listMatches = matchRoutes(routes, '/acme/settings/provider');
       const detailMatches = matchRoutes(routes, '/acme/settings/provider/lobehub');
 
-      expect(listMatches?.at(-1)?.route.path).toBe('provider');
+      expect(listMatches?.at(-1)?.route.path).toBe('provider/*');
       // Before the redirect route existed, the detail path fell through to the
       // root catch-all (`*`) and kicked the user out of the workspace.
-      expect(detailMatches?.at(-1)?.route.path).toBe('provider/:providerId');
+      expect(detailMatches?.at(-1)?.route.path).toBe('provider/*');
       expect(detailMatches?.at(-1)?.params).toMatchObject({
-        providerId: 'lobehub',
-        workspaceSlug: 'acme',
+        '*': 'lobehub',
+        'workspaceSlug': 'acme',
       });
     },
   );

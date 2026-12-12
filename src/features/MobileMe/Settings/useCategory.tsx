@@ -1,7 +1,6 @@
 import { ENABLE_TOOL_CHANNEL_SETTINGS } from '@lobechat/business-const';
 import {
   AppWindowIcon,
-  Brain,
   BrainCircuit,
   ChartColumnBigIcon,
   ChartPieIcon,
@@ -57,7 +56,7 @@ export interface CategoryGroup {
 export const useCategory = (): CategoryGroup[] => {
   const navigate = useWorkspaceAwareNavigate();
   const { t } = useTranslation(['setting', 'auth', 'subscription']);
-  const { hideDocs, showApiKeyManage, showProvider } = useServerConfigStore(featureFlagsSelectors);
+  const { hideDocs, showApiKeyManage } = useServerConfigStore(featureFlagsSelectors);
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
   const codingPlansTab = useCodingPlansTab();
   // Advanced only holds gateway mode on mobile; without it the page is empty.
@@ -65,8 +64,7 @@ export const useCategory = (): CategoryGroup[] => {
   const enableOAuthApps = useUserStore(labPreferSelectors.enableOAuthApps);
 
   return useMemo(() => {
-    const navigateTo = (key: SettingsTabs) =>
-      navigate(key === SettingsTabs.Provider ? '/settings/provider/all' : `/settings/${key}`);
+    const navigateTo = (key: SettingsTabs) => navigate(`/settings/${key}`);
 
     const makeItem = (item: Omit<CategoryItem, 'onClick'>): CategoryItem => ({
       ...item,
@@ -105,10 +103,6 @@ export const useCategory = (): CategoryGroup[] => {
       : [];
 
     const agent: CategoryItem[] = [
-      // Provider settings should not depend on Advanced tools: new users may need
-      // non-LobeHub providers, and desktop users often bring their own API keys.
-      showProvider &&
-        makeItem({ icon: Brain, key: SettingsTabs.Provider, label: t('setting:tab.provider') }),
       makeItem({
         icon: Sparkles,
         key: SettingsTabs.ServiceModel,
@@ -174,7 +168,6 @@ export const useCategory = (): CategoryGroup[] => {
     codingPlansTab,
     hideDocs,
     showApiKeyManage,
-    showProvider,
     enableOAuthApps,
     enableGatewayMode,
     navigate,

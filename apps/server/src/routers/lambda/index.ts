@@ -10,6 +10,7 @@ export const lambdaRouter = router({
   acceptanceComment: lazy(() =>
     import('./acceptanceComment').then((m) => m.acceptanceCommentRouter),
   ),
+  admin: lazy(() => import('./admin').then((m) => m.adminRouter)),
   agent: lazy(() => import('./agent').then((m) => m.agentRouter)),
   agentAccount: lazy(() => import('./agentAccount').then((m) => m.agentAccountRouter)),
   agentBotProvider: lazy(() => import('./agentBotProvider').then((m) => m.agentBotProviderRouter)),

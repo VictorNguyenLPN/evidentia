@@ -20,30 +20,43 @@ import type { LobeChatDatabase } from '../types';
 import { buildWorkspacePayload, buildWorkspaceWhere } from '../utils/workspace';
 
 export class AiModelModel {
-  private userId: string;
+  private userId: string | null;
   private workspaceId?: string;
   private db: LobeChatDatabase;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
     this.userId = userId;
-    this.workspaceId = workspaceId;
+    this.workspaceId = userId === null ? undefined : workspaceId;
     this.db = db;
   }
 
+  // Only a server-created null scope can address the global model catalog.
   private scopeWhere = () =>
-    buildWorkspaceWhere({ userId: this.userId, workspaceId: this.workspaceId }, aiModels);
+    this.userId === null
+      ? and(isNull(aiModels.userId), isNull(aiModels.workspaceId))
+      : buildWorkspaceWhere({ userId: this.userId, workspaceId: this.workspaceId }, aiModels);
 
   /**
    * Personal scope regardless of the active workspace (userId + workspaceId IS NULL).
    * Used by the model-instance reasoning-config helpers, which are cross-workspace.
    */
-  private personalScopeWhere = () => buildWorkspaceWhere({ userId: this.userId }, aiModels);
+  private personalScopeWhere = () => {
+    if (this.userId === null) throw new Error('Model reasoning preferences require a user');
+    return buildWorkspaceWhere({ userId: this.userId }, aiModels);
+  };
 
   private values<T extends object>(base: T) {
-    return buildWorkspacePayload({ userId: this.userId, workspaceId: this.workspaceId }, base);
+    return this.userId === null
+      ? { ...base, userId: null, workspaceId: null }
+      : buildWorkspacePayload({ userId: this.userId, workspaceId: this.workspaceId }, base);
   }
 
   private conflictTarget() {
+    if (this.userId === null)
+      return {
+        target: [aiModels.id, aiModels.providerId],
+        targetWhere: and(isNull(aiModels.userId), isNull(aiModels.workspaceId)),
+      };
     return this.workspaceId
       ? {
           target: [aiModels.id, aiModels.providerId, aiModels.userId, aiModels.workspaceId],

@@ -4,7 +4,10 @@ import { createAuthClient } from 'better-auth/react';
 
 import { type auth } from '@/auth';
 
+export { hasAdminRole } from '@/utils/adminRole';
+
 export const {
+  admin: authAdmin,
   changeEmail,
   linkSocial,
   accountInfo,

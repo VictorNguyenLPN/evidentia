@@ -3,102 +3,121 @@ import { beforeEach, expect, it, vi } from 'vitest';
 
 import type { LobeChatDatabase } from '@/database/types';
 
-import { validateServiceModelRoles } from './serviceModels';
+import {
+  getActiveServiceModelRecommendations,
+  resolveScopedServiceModel,
+  setServiceModelRecommendation,
+  validateServiceModelRoles,
+} from './serviceModels';
 
-const mocks = vi.hoisted(() => ({
-  getAiProviderModelList: vi.fn(),
-  getServerGlobalConfig: vi.fn(),
-  resolveProviderRelay: vi.fn(),
+const { getManagedModelCatalog, getUserSettings, readRecommendations, writeRecommendation } =
+  vi.hoisted(() => ({
+    getManagedModelCatalog: vi.fn(),
+    getUserSettings: vi.fn(),
+    readRecommendations: vi.fn(),
+    writeRecommendation: vi.fn(),
+  }));
+vi.mock('@/server/services/managedAi', () => ({
+  getManagedModelCatalog,
+  MANAGED_PROVIDER_ID: 'evidentia',
 }));
-
-vi.mock('@/database/repositories/aiInfra', () => ({
-  AiInfraRepos: class {
-    getAiProviderModelList = mocks.getAiProviderModelList;
+vi.mock('@/database/models/user', () => ({
+  UserModel: class {
+    getUserSettings = getUserSettings;
   },
 }));
-
-vi.mock('@/server/globalConfig', () => ({
-  getServerGlobalConfig: mocks.getServerGlobalConfig,
-}));
-vi.mock('@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite', () => ({
-  resolveProviderRelay: mocks.resolveProviderRelay,
+vi.mock('@/database/repositories/aiInfra/serviceModelRecommendations', () => ({
+  readServiceModelRecommendations: readRecommendations,
+  writeServiceModelRecommendation: writeRecommendation,
 }));
 
 const db = {} as LobeChatDatabase;
 
 beforeEach(() => {
-  vi.resetAllMocks();
-  mocks.getServerGlobalConfig.mockResolvedValue({ aiProvider: {} });
-  mocks.getAiProviderModelList.mockImplementation(async (provider: string) => {
-    if (provider === 'embeddings') return [{ id: 'embedding', type: 'embedding' }];
-    return [
-      { abilities: { vision: true }, id: 'image-reader', type: 'chat' },
-      { abilities: { structuredOutput: true }, id: 'structured', type: 'chat' },
-      { id: 'native-decision', type: 'decision' },
-      { id: 'text-only', type: 'chat' },
-    ];
+  getUserSettings.mockReset().mockResolvedValue(undefined);
+  readRecommendations.mockReset().mockResolvedValue({});
+  writeRecommendation.mockReset().mockResolvedValue(undefined);
+  getManagedModelCatalog.mockReset().mockResolvedValue([
+    { abilities: { vision: true }, id: 'image-reader', type: 'chat' },
+    { abilities: { structuredOutput: true }, id: 'structured', type: 'chat' },
+    { id: 'native-decision', type: 'decision' },
+    { id: 'text-only', type: 'chat' },
+    { id: 'embedding', type: 'embedding' },
+  ]);
+});
+
+it('uses the saved recommendation for a missing or reset preference and preserves explicit picks', async () => {
+  readRecommendations.mockResolvedValue({ llm: 'structured' });
+  const recommended = { model: 'structured', provider: 'evidentia' };
+
+  await expect(resolveScopedServiceModel(db, 'member', 'llm')).resolves.toEqual(recommended);
+
+  getUserSettings.mockResolvedValueOnce({ systemAgent: { roles: { llm: null } } });
+  await expect(resolveScopedServiceModel(db, 'member', 'llm')).resolves.toEqual(recommended);
+
+  const explicit = { model: 'text-only', provider: 'evidentia' };
+  getUserSettings.mockResolvedValueOnce({ systemAgent: { roles: { llm: explicit } } });
+  await expect(resolveScopedServiceModel(db, 'member', 'llm')).resolves.toEqual(explicit);
+});
+
+it('publishes only available role-compatible recommendations', async () => {
+  readRecommendations.mockResolvedValue({
+    decision: 'text-only',
+    embedding: 'disabled-model',
+    llm: 'structured',
   });
+  await expect(getActiveServiceModelRecommendations(db)).resolves.toEqual({ llm: 'structured' });
 });
 
-it("validates the selected model within each role's own provider catalog", async () => {
-  await validateServiceModelRoles(db, 'user', {
-    auditor: { model: 'image-reader', provider: 'chat' },
-    embedding: { model: 'embedding', provider: 'embeddings' },
-    flash: { model: 'text-only', provider: 'chat' },
+it('validates the catalog before saving a recommendation and allows resetting it', async () => {
+  await expect(setServiceModelRecommendation(db, 'decision', 'text-only')).rejects.toMatchObject({
+    code: 'BAD_REQUEST',
   });
+  expect(writeRecommendation).not.toHaveBeenCalled();
 
-  expect(mocks.getAiProviderModelList.mock.calls).toEqual([['chat'], ['embeddings']]);
+  await setServiceModelRecommendation(db, 'decision', 'structured');
+  expect(writeRecommendation).toHaveBeenLastCalledWith(db, 'decision', 'structured');
+
+  getManagedModelCatalog.mockClear();
+  await setServiceModelRecommendation(db, 'decision', null);
+  expect(writeRecommendation).toHaveBeenLastCalledWith(db, 'decision', null);
+  expect(getManagedModelCatalog).not.toHaveBeenCalled();
 });
 
-it('rejects a text-only Auditor and a chat model in the Embedding role', async () => {
+it('validates model choices against the shared catalog for the requested role', async () => {
+  await validateServiceModelRoles(db, 'member', {
+    auditor: { model: 'image-reader', provider: 'evidentia' },
+    embedding: { model: 'embedding', provider: 'evidentia' },
+    flash: { model: 'text-only', provider: 'evidentia' },
+  });
+  expect(getManagedModelCatalog).toHaveBeenCalledExactlyOnceWith(db);
+});
+
+it.each([
+  ['auditor', 'text-only'],
+  ['decision', 'text-only'],
+  ['embedding', 'text-only'],
+  ['flash', 'disabled-model'],
+] as const)('rejects unsupported or disabled selections for %s', async (role, model) => {
   await expect(
-    validateServiceModelRoles(db, 'user', {
-      auditor: { model: 'text-only', provider: 'chat' },
-    }),
-  ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-  await expect(
-    validateServiceModelRoles(db, 'user', {
-      embedding: { model: 'text-only', provider: 'chat' },
-    }),
+    validateServiceModelRoles(db, 'member', { [role]: { model, provider: 'evidentia' } }),
   ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
 });
 
-it('allows server-accessible decision models and structured chat models for channel routing', async () => {
+it('allows native decision models and structured chat models for routing', async () => {
   for (const model of ['native-decision', 'structured']) {
-    await validateServiceModelRoles(db, 'user', { decision: { model, provider: 'chat' } }, 'ws');
+    await validateServiceModelRoles(
+      db,
+      'member',
+      {
+        decision: { model, provider: 'evidentia' },
+      },
+      'workspace',
+    );
   }
-  expect(mocks.resolveProviderRelay).toHaveBeenCalledWith({
-    db,
-    provider: 'chat',
-    userId: 'user',
-    workspaceId: 'ws',
-  });
 });
 
-it('rejects device-only Decision Models and chat models without structured output', async () => {
-  await expect(
-    validateServiceModelRoles(db, 'user', {
-      decision: { model: 'text-only', provider: 'chat' },
-    }),
-  ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-
-  mocks.resolveProviderRelay.mockResolvedValue({ runtimeProvider: 'chat' });
-  await expect(
-    validateServiceModelRoles(db, 'user', {
-      decision: { model: 'structured', provider: 'chat' },
-    }),
-  ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-});
-
-it('can save defaults without loading a provider catalog', async () => {
-  await validateServiceModelRoles(db, 'user', {
-    auditor: null,
-    decision: null,
-    embedding: null,
-    executor: null,
-    flash: null,
-    orchestrator: null,
-  });
-  expect(mocks.getServerGlobalConfig).not.toHaveBeenCalled();
-  expect(mocks.getAiProviderModelList).not.toHaveBeenCalled();
+it('can reset preferences without loading the catalog', async () => {
+  await validateServiceModelRoles(db, 'member', { decision: null, embedding: null });
+  expect(getManagedModelCatalog).not.toHaveBeenCalled();
 });

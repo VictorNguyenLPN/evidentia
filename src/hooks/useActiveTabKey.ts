@@ -1,3 +1,4 @@
+import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { usePathname, useSearchParams } from '@/libs/router/navigation';
 import { ProfileTabs, SettingsTabs, SidebarTabKey } from '@/store/global/initialState';
@@ -8,7 +9,9 @@ import { ProfileTabs, SettingsTabs, SidebarTabKey } from '@/store/global/initial
  */
 export const useActiveTabKey = () => {
   const { pathname } = useActiveLocation();
-  return (pathname.split('/').find(Boolean)! as SidebarTabKey) || SidebarTabKey.Home;
+  const workspaceSlug = useActiveWorkspaceSlug();
+  const [first, second] = pathname.split('/').filter(Boolean);
+  return ((first === workspaceSlug ? second : first) as SidebarTabKey) || SidebarTabKey.Home;
 };
 
 /**

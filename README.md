@@ -84,6 +84,7 @@
 
 ## References
 
+- [Evidentia Web system specification](docs/development/evidentia-system-specification.md)
 - [Development guide](AGENTS.md)
 - [UI principles](DESIGN.md)
 - [Contribution checks](CONTRIBUTING.md)

@@ -1,9 +1,16 @@
-import { DEFAULT_SYSTEM_AGENT_CONFIG, resolveServiceModel } from '@lobechat/const';
+import {
+  DEFAULT_SYSTEM_AGENT_CONFIG,
+  getServiceModelRecommendation,
+  resolveServiceModel,
+} from '@lobechat/const';
 import type { UserSettings, UserSystemAgentConfig } from '@lobechat/types';
 
 import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/types';
-import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
+import {
+  getActiveServiceModelRecommendations,
+  resolveScopedServiceModel,
+} from '@/server/services/systemAgent/serviceModels';
 
 export const resolveChannelRoutingConfig = async (
   db: LobeChatDatabase,
@@ -15,7 +22,11 @@ export const resolveChannelRoutingConfig = async (
   if (!(systemAgent?.channelRouting?.enabled ?? DEFAULT_SYSTEM_AGENT_CONFIG.channelRouting.enabled))
     return null;
 
-  return workspaceId
-    ? resolveScopedServiceModel(db, userId, 'decision', workspaceId)
-    : resolveServiceModel('decision', settings as Partial<UserSettings> | undefined);
+  if (workspaceId) return resolveScopedServiceModel(db, userId, 'decision', workspaceId);
+  return resolveServiceModel(
+    'decision',
+    settings as Partial<UserSettings> | undefined,
+    undefined,
+    getServiceModelRecommendation('decision', await getActiveServiceModelRecommendations(db)),
+  );
 };

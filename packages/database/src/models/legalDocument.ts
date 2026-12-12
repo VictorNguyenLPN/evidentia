@@ -1,4 +1,7 @@
-import type { SharedLegalEmbeddingStats } from '@lobechat/types';
+import type {
+  SharedLegalEmbeddingConfigurationStats,
+  SharedLegalEmbeddingStats,
+} from '@lobechat/types';
 import { asc, eq, sql } from 'drizzle-orm';
 
 import {
@@ -20,9 +23,13 @@ const summaryFields = {
   title: legalDocuments.title,
 };
 
+interface LegalEmbeddingInventory extends SharedLegalEmbeddingStats {
+  configurations: SharedLegalEmbeddingConfigurationStats[];
+}
+
 /** Global, curated read model. No user/private resource is joined or exposed here. */
 export class LegalDocumentModel {
-  constructor(private readonly db: LobeChatDatabase) {}
+  constructor(private readonly db: Pick<LobeChatDatabase, 'execute' | 'select'>) {}
 
   // shortcut: this corpus has 306 documents; add cursor pagination before exceeding 500.
   list = () =>
@@ -33,9 +40,14 @@ export class LegalDocumentModel {
       .limit(500);
 
   getEmbeddingStats = async (): Promise<SharedLegalEmbeddingStats> => {
+    const { configurations: _, ...stats } = await this.getEmbeddingInventory();
+    return stats;
+  };
+
+  getEmbeddingInventory = async (): Promise<LegalEmbeddingInventory> => {
     const {
       rows: [stats],
-    } = await this.db.execute<SharedLegalEmbeddingStats & Record<string, unknown>>(sql`
+    } = await this.db.execute<LegalEmbeddingInventory & Record<string, unknown>>(sql`
       WITH corpus AS (
         SELECT ${legalDocuments.id} AS id,
           coalesce(jsonb_array_length(${legalDocuments.body}->'preamble'), 0) > 0
@@ -47,6 +59,7 @@ export class LegalDocumentModel {
         GROUP BY ${legalDocumentChunks.documentId}
       ), coverage AS (
         SELECT ${legalDocumentChunks.documentId} AS document_id, ${legalDocumentEmbeddings.model} AS model,
+          ${legalDocumentEmbeddings.provider} AS provider, ${legalDocumentEmbeddings.dimensions} AS dimensions,
           count(*) AS vector_count, corpus.eligible AND count(*) = chunk_counts.chunk_count AS complete
         FROM ${legalDocumentEmbeddings}
         JOIN ${legalDocumentChunks} ON ${legalDocumentChunks.id} = ${legalDocumentEmbeddings.chunkId}
@@ -60,13 +73,21 @@ export class LegalDocumentModel {
           sum(vector_count)::int AS "vectorCount"
         FROM coverage
         GROUP BY model
+      ), configurations AS (
+        SELECT model, provider, dimensions,
+          count(*) FILTER (WHERE complete)::int AS "documentCount",
+          sum(vector_count)::int AS "vectorCount"
+        FROM coverage
+        GROUP BY model, provider, dimensions
       )
       SELECT
         (SELECT count(*) FILTER (WHERE eligible)::int FROM corpus) AS "eligibleDocumentCount",
         (SELECT count(*) FILTER (WHERE NOT eligible)::int FROM corpus) AS "metadataOnlyDocumentCount",
         (SELECT count(DISTINCT document_id) FILTER (WHERE complete)::int FROM coverage) AS "documentCount",
         (SELECT coalesce(sum(vector_count), 0)::int FROM coverage) AS "vectorCount",
-        (SELECT coalesce(jsonb_agg(models ORDER BY "documentCount" DESC, model), '[]'::jsonb) FROM models) AS models
+        (SELECT coalesce(jsonb_agg(models ORDER BY "documentCount" DESC, model), '[]'::jsonb) FROM models) AS models,
+        (SELECT coalesce(jsonb_agg(configurations ORDER BY "documentCount" DESC, model, provider, dimensions), '[]'::jsonb)
+          FROM configurations) AS configurations
     `);
     return stats;
   };

@@ -7,7 +7,6 @@ import { isProviderFetchOnClient } from 'model-bank/modelProviders';
 import { AiProviderModel } from '@/database/models/aiProvider';
 import type { LobeChatDatabase } from '@/database/types';
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
-import { getServerFetchOnClientOverride } from '@/server/globalConfig/serverFetchOnClient';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { resolveRuntimeProvider } from '@/server/modules/ModelRuntime';
 
@@ -45,30 +44,26 @@ export interface ResolveProviderRelayParams {
 }
 
 /**
- * Whether calls to `provider` must run on the user's device, i.e. be relayed:
- * the relay is on for the user, the provider is not platform-owned, and the
- * shared `fetchOnClient` rule — the one the client store applies, on the
- * user's config with this deployment's override (desktop, `OLLAMA_PROXY_URL`,
- * `MAGPIE_PROXY_URL`) as the default — sends it to the device. `undefined` keeps
- * it on the server.
+ * Device execution requires an explicit deployment setting for the provider.
+ * Without it, the shared provider runtime executes on the server.
  */
 export const resolveProviderRelay = async ({
   db,
   provider,
   userId,
-  workspaceId,
 }: ResolveProviderRelayParams): Promise<{ runtimeProvider: string } | undefined> => {
   if (provider === BRANDING_PROVIDER || provider === ModelProvider.LobeHub) return;
 
   const featureFlags = await getServerFeatureFlagsStateFromRuntimeConfig(userId);
   if (!featureFlags.enableLlmRelay) return;
 
-  const config = await new AiProviderModel(db, userId, workspaceId).getAiProviderById(
-    provider,
-    KeyVaultsGateKeeper.getUserKeyVaults,
-  );
+  // Existing user/workspace credentials never affect a deployment-managed provider.
+  const providers = new AiProviderModel(db, null);
+  const stored = await providers.findById(provider);
+  if (stored?.fetchOnClient !== true) return;
+  const config = await providers.getAiProviderById(provider, KeyVaultsGateKeeper.getUserKeyVaults);
   const fetchOnClient = isProviderFetchOnClient(provider, {
-    fetchOnClient: config?.fetchOnClient ?? getServerFetchOnClientOverride(provider),
+    fetchOnClient: stored.fetchOnClient,
     keyVaults: config?.keyVaults as { apiKey?: string; baseURL?: string } | undefined,
   });
 

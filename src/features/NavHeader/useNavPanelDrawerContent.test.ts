@@ -71,10 +71,20 @@ describe('useNavPanelDrawerContent', () => {
     expect(renderHook(() => useNavPanelDrawerContent()).result.current).toBe('agent topics');
   });
 
+  it('serves Administration navigation on its child routes', () => {
+    mocks.pathname = '/admin/database';
+    registerNavPanelContent('home', Symbol('home-sidebar'), 'agent list');
+    registerNavPanelContent('admin', Symbol('admin-sidebar'), 'administration sections');
+
+    expect(renderHook(() => useNavPanelDrawerContent(true)).result.current).toBe(
+      'administration sections',
+    );
+  });
+
   it('uses home navigation on responsive Web until the route sidebar registers', () => {
     const home = Symbol('home-sidebar');
     const resource = Symbol('resource-sidebar');
-    mocks.pathname = '/resource/laws';
+    mocks.pathname = '/resource/page';
     registerNavPanelContent('home', home, 'chat history');
     const { result, rerender } = renderHook(() => useNavPanelDrawerContent(true));
 

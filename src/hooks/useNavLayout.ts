@@ -1,8 +1,9 @@
-import { SquarePen } from 'lucide-react';
+import { ShieldCheckIcon, SquarePen } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getRouteById } from '@/config/routes';
+import { hasAdminRole, useSession } from '@/libs/better-auth/authClient';
 import { SidebarTabKey } from '@/store/global/initialState';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 
@@ -37,6 +38,7 @@ export interface NavLayout {
 export const useNavLayout = (): NavLayout => {
   const { t } = useTranslation(['common', 'chat', 'topic']);
   const { hideGitHub } = useServerConfigStore(featureFlagsSelectors);
+  const { data: session, error } = useSession();
 
   const topNavItems: NavItem[] = [
     {
@@ -45,13 +47,24 @@ export const useNavLayout = (): NavLayout => {
       title: t('actions.addNewTopic', { ns: 'topic' }),
       url: '/',
     },
-    {
-      icon: getRouteById('resource')!.icon,
-      key: SidebarTabKey.Resource,
-      title: t('tab.resource'),
-      url: '/resource',
-    },
+    ...(
+      [
+        [SidebarTabKey.Laws, 'navigation.sharedLegal'],
+        [SidebarTabKey.Private, 'navigation.privateLibrary'],
+      ] as const
+    ).map(([key, titleKey]) => {
+      const { icon, path } = getRouteById(key)!;
+      return { icon, key, title: t(titleKey), url: path };
+    }),
   ];
+  if (!error && hasAdminRole(session?.user.role)) {
+    topNavItems.push({
+      icon: ShieldCheckIcon,
+      key: SidebarTabKey.Admin,
+      title: t('admin.title'),
+      url: '/admin',
+    });
+  }
   const bottomMenuItems: NavItem[] = [];
 
   const footer = useMemo(

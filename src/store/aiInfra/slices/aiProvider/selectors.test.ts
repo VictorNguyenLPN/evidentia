@@ -5,6 +5,7 @@ import { aiProviderSelectors } from './selectors';
 describe('aiProviderSelectors', () => {
   const mockState: any = {
     aiProviderList: [
+      { id: 'unranked', enabled: true, source: 'builtin' },
       { id: 'provider1', enabled: true, sort: 1, source: 'builtin' },
       { id: 'provider2', enabled: false, sort: 2, source: 'builtin' },
       { id: 'provider3', enabled: true, sort: 0, source: 'builtin' },
@@ -56,11 +57,12 @@ describe('aiProviderSelectors', () => {
   };
 
   describe('enabledAiProviderList', () => {
-    it('should return enabled providers sorted by sort', () => {
+    it('puts unranked providers after enabled providers with saved priority', () => {
       const result = aiProviderSelectors.enabledAiProviderList(mockState);
       expect(result).toEqual([
         { id: 'provider3', enabled: true, sort: 0, source: 'builtin' },
         { id: 'provider1', enabled: true, sort: 1, source: 'builtin' },
+        { id: 'unranked', enabled: true, source: 'builtin' },
       ]);
     });
   });

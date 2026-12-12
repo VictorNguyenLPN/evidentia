@@ -33,4 +33,25 @@ export const styles = stylex.create({
     marginBlockEnd: '0 !important',
     color: cssVar.colorTextDescription,
   },
+  dragHandle: {
+    borderWidth: 0,
+    cursor: { 'default': 'grab', ':active': 'grabbing', ':disabled': 'default' },
+    flexShrink: 0,
+    paddingBlock: 0,
+    paddingInline: 0,
+    touchAction: 'none',
+  },
+  priorityBadge: {
+    backgroundColor: cssVar.colorFillSecondary,
+    color: cssVar.colorText,
+    fontVariantNumeric: 'tabular-nums',
+    fontWeight: 600,
+  },
+  sortableCard: {
+    minWidth: 0,
+    position: 'relative',
+  },
+  sortableCardDragging: {
+    zIndex: 1,
+  },
 });

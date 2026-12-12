@@ -15,11 +15,9 @@ import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { acceptanceRouteMeta } from '@/features/Acceptance/routeMeta';
 import { MARKETPLACE_SEGMENT } from '@/features/Marketplace/paths';
 import { communityDetailRouteMeta } from '@/features/RouteMeta/communityRouteMeta';
-import {
-  createSettingsTitleRouteMeta,
-  providerDetailRouteMeta,
-} from '@/features/Settings/features/routeMeta';
+import { createSettingsTitleRouteMeta } from '@/features/Settings/features/routeMeta';
 import { workspaceHomeRouteMeta } from '@/features/Workspace/routeMeta';
+import { adminRoute } from '@/spa/router/adminRoute';
 import { LegacySandboxStorageRedirect } from '@/spa/router/LegacySandboxStorageRedirect';
 import {
   legacyCommunityRoutes,
@@ -345,6 +343,7 @@ export const mobileRoutes: RouteObject[] = [
   {
     children: [
       ...sharedMainAreaChildren,
+      adminRoute,
 
       // Apps page (personal-only — never mirrored under /:workspaceSlug)
       {
@@ -368,30 +367,7 @@ export const mobileRoutes: RouteObject[] = [
             handle: { meta: routeMeta({ icon: Settings, titleKey: 'navigation.settings' }) },
             index: true,
           },
-          // Provider routes with nested structure
-          {
-            children: [
-              {
-                element: redirectElement('/settings/provider/all'),
-                index: true,
-              },
-              {
-                element: dynamicElement(
-                  () =>
-                    import('@/routes/(main)/settings/provider').then((m) => m.ProviderDetailPage),
-                  'Mobile > Settings > Provider > Detail',
-                ),
-                handle: { meta: providerDetailRouteMeta },
-                path: ':providerId',
-              },
-            ],
-            element: dynamicLayout(
-              () => import('@/routes/(mobile)/settings/provider/_layout'),
-              'Mobile > Settings > Provider > Layout',
-            ),
-            handle: { meta: routeMeta({ icon: Settings, titleKey: 'navigation.provider' }) },
-            path: 'provider',
-          },
+          { element: redirectElement('/settings/service-model'), path: 'provider/*' },
           {
             element: redirectElement('/settings/credential'),
             path: 'creds',

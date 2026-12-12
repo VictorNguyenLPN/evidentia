@@ -1,79 +1,42 @@
 import { isOfficialProvider, OFFICIAL_PROVIDER_DISABLE_ERROR } from '@lobechat/business-const';
-import { isFullAccessApiKey } from '@lobechat/const/apiKeyScope';
-import {
-  HETEROGENEOUS_PROVIDER_BINDING_AGENT_TYPES,
-  type HeterogeneousProviderBindingRuntime,
-  resolveHeterogeneousProviderBinding,
-} from '@lobechat/heterogeneous-agents';
+import type { HeterogeneousProviderBindingRuntime } from '@lobechat/heterogeneous-agents';
 import { RequestTrigger } from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
 import { isEvidentiaModelProvider } from 'model-bank/modelProvider';
 import { DEFAULT_MODEL_PROVIDER_LIST } from 'model-bank/modelProviders';
 import { z } from 'zod';
 
-import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';
-import {
-  requireWorkspaceRoleWhenScoped,
-  wsCompatProcedure,
-} from '@/business/server/trpc-middlewares/workspaceAuth';
 import { AiModelModel } from '@/database/models/aiModel';
 import { AiProviderModel } from '@/database/models/aiProvider';
-import { UserModel } from '@/database/models/user';
-import { AiInfraRepos } from '@/database/repositories/aiInfra';
-import { router } from '@/libs/trpc/lambda';
+import { authedProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
-import { getServerGlobalConfig } from '@/server/globalConfig';
-import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
-import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
-import { getUserScopedAiProviderRuntimeState } from '@/server/services/aiProviderAccess';
+import { initManagedProviderRuntime } from '@/server/modules/ModelRuntime';
+import { requireSystemAdmin } from '@/server/services/admin/authorization';
+import {
+  getManagedAiInfra,
+  getManagedAiRuntimeState,
+  MANAGED_PROVIDER_ID,
+  setManagedProviderEnabled,
+  updateManagedProviderOrder,
+} from '@/server/services/managedAi';
 import { type AiProviderDetailItem, type AiProviderRuntimeState } from '@/types/aiProvider';
 import {
   CreateAiProviderSchema,
   UpdateAiProviderConfigSchema,
   UpdateAiProviderSchema,
 } from '@/types/aiProvider';
-import { type ProviderConfig } from '@/types/user/settings';
 
-const aiProviderProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) => {
-  const { ctx } = opts;
-
-  const { aiProvider } = await getServerGlobalConfig();
-
-  const gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();
-  return opts.next({
+const aiProviderProcedure = authedProcedure.use(serverDatabase);
+const manageProvider = aiProviderProcedure.use(async ({ ctx, next }) => {
+  await requireSystemAdmin(ctx);
+  return next({
     ctx: {
-      aiInfraRepos: new AiInfraRepos(
-        ctx.serverDB,
-        ctx.userId,
-        aiProvider as Record<string, ProviderConfig>,
-        ctx.workspaceId ?? undefined,
-      ),
-      aiModelModel: new AiModelModel(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined),
-      aiProviderModel: new AiProviderModel(ctx.serverDB, ctx.userId, ctx.workspaceId ?? undefined),
-      gateKeeper,
-      userModel: new UserModel(ctx.serverDB, ctx.userId),
+      aiInfraRepos: await getManagedAiInfra(ctx.serverDB),
+      aiProviderModel: new AiProviderModel(ctx.serverDB, null),
     },
   });
 });
-
-const resolveProviderBindingAgentTypes = (
-  state: AiProviderRuntimeState,
-): Record<string, string[]> =>
-  Object.fromEntries(
-    state.enabledAiProviders.map(({ id }) => [
-      id,
-      HETEROGENEOUS_PROVIDER_BINDING_AGENT_TYPES.filter(
-        (agentType) =>
-          !!resolveHeterogeneousProviderBinding({
-            agentType,
-            apiConfig: { model: '__capability_probe__', providerId: id },
-            providerEnabled: true,
-            runtimeConfig: state.runtimeConfig[id],
-          }).resolution,
-      ),
-    ]),
-  );
 
 /**
  * A provider error keeps its reason under `error.message` (e.g. a device-only provider
@@ -90,8 +53,7 @@ const formatConnectivityError = (error: any): string => {
 };
 
 export const aiProviderRouter = router({
-  checkProviderConnectivity: aiProviderProcedure
-    .use(withScopedPermission('ai_provider:update'))
+  checkProviderConnectivity: manageProvider
     .input(
       z.object({
         id: z.string(),
@@ -113,12 +75,7 @@ export const aiProviderRouter = router({
       if (checkMode === 'credentials' && !input.model) {
         try {
           // Credential checks call the provider from the server; they are never relayed to a device.
-          const modelRuntime = await initModelRuntimeFromDB(
-            ctx.serverDB,
-            ctx.userId,
-            input.id,
-            ctx.workspaceId ?? undefined,
-          );
+          const modelRuntime = await initManagedProviderRuntime(ctx.serverDB, ctx.userId, input.id);
           const result = await modelRuntime.checkCredentials();
           if (!result) {
             return { error: 'This provider does not support a credential check.', ok: false };
@@ -137,11 +94,7 @@ export const aiProviderRouter = router({
       }
 
       try {
-        // A device-only provider is checked through the requesting tab
-        // (one-shot relay); from the CLI it has no tab and reports so.
-        const modelRuntime = await initModelRuntimeForRequest(ctx.serverDB, ctx.userId, input.id, {
-          workspaceId: ctx.workspaceId ?? undefined,
-        });
+        const modelRuntime = await initManagedProviderRuntime(ctx.serverDB, ctx.userId, input.id);
 
         const response = await modelRuntime.chat(
           {
@@ -173,12 +126,13 @@ export const aiProviderRouter = router({
       }
     }),
 
-  createAiProvider: aiProviderProcedure
-    .use(withScopedPermission('ai_provider:create'))
+  createAiProvider: manageProvider
     .input(CreateAiProviderSchema)
     .mutation(async ({ input, ctx }) => {
+      if (input.id === MANAGED_PROVIDER_ID) throw new TRPCError({ code: 'BAD_REQUEST' });
+      const gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();
       try {
-        const data = await ctx.aiProviderModel.create(input, ctx.gateKeeper.encrypt);
+        const data = await ctx.aiProviderModel.create(input, gateKeeper.encrypt);
         return data?.id;
       } catch (error: any) {
         const pgErrorCode = error?.cause?.cause?.code || error?.cause?.code || error?.code;
@@ -192,24 +146,23 @@ export const aiProviderRouter = router({
       }
     }),
 
-  getAiProviderById: aiProviderProcedure
+  getAiProviderById: manageProvider
     .input(z.object({ id: z.string() }))
-
     .query(async ({ input, ctx }): Promise<AiProviderDetailItem | undefined> => {
       const detail = await ctx.aiInfraRepos.getAiProviderDetail(
         input.id,
         KeyVaultsGateKeeper.getUserKeyVaults,
       );
-
-      // restricted API keys must not exfiltrate decrypted provider credentials
-      if (detail && ctx.apiKeyScopes !== undefined && !isFullAccessApiKey(ctx.apiKeyScopes)) {
-        return { ...detail, keyVaults: undefined };
-      }
-
-      return detail;
+      if (!detail?.id) return;
+      const { baseURL, endpoint } = detail.keyVaults ?? {};
+      return {
+        ...detail,
+        fetchOnClient: false,
+        keyVaults: { ...(baseURL && { baseURL }), ...(endpoint && { endpoint }) },
+      };
     }),
 
-  getAiProviderList: aiProviderProcedure.query(async ({ ctx }) => {
+  getAiProviderList: manageProvider.query(async ({ ctx }) => {
     const providers = await ctx.aiInfraRepos.getAiProviderList();
     return providers.filter(isEvidentiaModelProvider);
   }),
@@ -217,93 +170,24 @@ export const aiProviderRouter = router({
   getAiProviderRuntimeState: aiProviderProcedure
     .input(z.object({ isLogin: z.boolean().optional() }))
     .query(async ({ ctx }): Promise<AiProviderRuntimeState> => {
-      const [scopedState, modelReasoningConfigs] = await Promise.all([
-        getUserScopedAiProviderRuntimeState(ctx.userId, () =>
-          ctx.aiInfraRepos.getAiProviderRuntimeState(KeyVaultsGateKeeper.getUserKeyVaults),
-        ),
-        // Loaded here rather than in the shared runtime-state loader: only the
-        // client model list needs it, and server-side callers skip the query
-        ctx.aiModelModel.getAllModelReasoningConfigs(),
+      const [state, modelReasoningConfigs] = await Promise.all([
+        getManagedAiRuntimeState(ctx.serverDB),
+        new AiModelModel(ctx.serverDB, ctx.userId).getAllModelReasoningConfigs(),
       ]);
-      const state = { ...scopedState, modelReasoningConfigs };
-      const providerBindingAgentTypes = resolveProviderBindingAgentTypes(state);
-
-      // restricted API keys must not exfiltrate decrypted provider credentials
-      if (ctx.apiKeyScopes !== undefined && !isFullAccessApiKey(ctx.apiKeyScopes)) {
-        return {
-          ...state,
-          providerBindingAgentTypes,
-          runtimeConfig: Object.fromEntries(
-            Object.entries(state.runtimeConfig).map(([id, config]) => [
-              id,
-              { ...config, keyVaults: {} },
-            ]),
-          ),
-        };
-      }
-
-      return { ...state, providerBindingAgentTypes };
+      return { ...state, modelReasoningConfigs };
     }),
 
-  /**
-   * Narrow credential-bearing endpoint for Desktop-local heterogeneous-agent
-   * bindings. Desktop main calls this with the current OIDC identity and no
-   * workspace scope — provider binding is personal-agent/local-execution only
-   * (`selectRuntimeType` rejects API-mode runs for workspace agents, even for
-   * the author who can spawn them in-process) — and
-   * renderer IPC receives only the provider/model reference. `enabledModels`
-   * makes Desktop main the authority on model availability instead of the
-   * renderer's possibly stale store state.
-   */
   getProviderBindingRuntime: aiProviderProcedure
     .input(z.object({ id: z.string() }))
-    .mutation(async ({ input, ctx }): Promise<HeterogeneousProviderBindingRuntime> => {
-      const state = await getUserScopedAiProviderRuntimeState(ctx.userId, () =>
-        ctx.aiInfraRepos.getAiProviderRuntimeState(KeyVaultsGateKeeper.getUserKeyVaults),
-      );
-      const enabled = state.enabledAiProviders.some(({ id }) => id === input.id);
-      const runtimeConfig = state.runtimeConfig[input.id];
-      const enabledModels = state.enabledAiModels
-        .filter((model) => model.providerId === input.id)
-        .map(
-          ({ abilities, contextWindowTokens, displayName, id, maxOutput, providerId, type }) => ({
-            abilities: {
-              reasoning: abilities.reasoning,
-              vision: abilities.vision,
-            },
-            contextWindowTokens,
-            displayName,
-            id,
-            maxOutput,
-            providerId,
-            type,
-          }),
-        );
+    .mutation((): HeterogeneousProviderBindingRuntime => ({ enabled: false, enabledModels: [] })),
 
-      if (ctx.apiKeyScopes !== undefined && !isFullAccessApiKey(ctx.apiKeyScopes)) {
-        return {
-          enabled,
-          enabledModels,
-          runtimeConfig: runtimeConfig ? { ...runtimeConfig, keyVaults: {} } : undefined,
-        };
-      }
-
-      return { enabled, enabledModels, runtimeConfig };
-    }),
-
-  // Provider rows carry workspace-shared credentials and the model-layer where is
-  // workspace-wide, so destructive/config writes are Admin-or-higher in workspace mode
-  // (the workspace provider settings UI is likewise admin-only).
-  removeAiProvider: aiProviderProcedure
-    .use(withScopedPermission('ai_provider:delete'))
-    .use(requireWorkspaceRoleWhenScoped('admin'))
+  removeAiProvider: manageProvider
     .input(z.object({ id: z.string() }))
     .mutation(async ({ input, ctx }) => {
       return ctx.aiProviderModel.delete(input.id);
     }),
 
-  toggleProviderEnabled: aiProviderProcedure
-    .use(withScopedPermission('ai_provider:update'))
+  toggleProviderEnabled: manageProvider
     .input(
       z.object({
         enabled: z.boolean(),
@@ -318,12 +202,10 @@ export const aiProviderRouter = router({
         });
       }
 
-      return ctx.aiProviderModel.toggleProviderEnabled(input.id, input.enabled);
+      return setManagedProviderEnabled(ctx.serverDB, input.id, input.enabled);
     }),
 
-  updateAiProvider: aiProviderProcedure
-    .use(withScopedPermission('ai_provider:update'))
-    .use(requireWorkspaceRoleWhenScoped('admin'))
+  updateAiProvider: manageProvider
     .input(
       z.object({
         id: z.string(),
@@ -334,9 +216,7 @@ export const aiProviderRouter = router({
       return ctx.aiProviderModel.update(input.id, input.value);
     }),
 
-  updateAiProviderConfig: aiProviderProcedure
-    .use(withScopedPermission('ai_provider:update'))
-    .use(requireWorkspaceRoleWhenScoped('admin'))
+  updateAiProviderConfig: manageProvider
     .input(
       z.object({
         id: z.string(),
@@ -344,16 +224,21 @@ export const aiProviderRouter = router({
       }),
     )
     .mutation(async ({ input, ctx }) => {
+      const gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();
+      const keyVaults = { ...input.value.keyVaults };
+      // Password inputs are intentionally empty on read. Omitted secrets keep their saved values.
+      for (const [key, value] of Object.entries(keyVaults)) {
+        if (!value && key !== 'baseURL' && key !== 'endpoint') delete keyVaults[key];
+      }
       return ctx.aiProviderModel.updateConfig(
         input.id,
-        input.value,
-        ctx.gateKeeper.encrypt,
+        { ...input.value, fetchOnClient: false, keyVaults },
+        gateKeeper.encrypt,
         KeyVaultsGateKeeper.getUserKeyVaults,
       );
     }),
 
-  updateAiProviderOrder: aiProviderProcedure
-    .use(withScopedPermission('ai_provider:update'))
+  updateAiProviderOrder: manageProvider
     .input(
       z.object({
         sortMap: z.array(
@@ -365,7 +250,7 @@ export const aiProviderRouter = router({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      return ctx.aiProviderModel.updateOrder(input.sortMap);
+      return updateManagedProviderOrder(ctx.serverDB, input.sortMap);
     }),
 });
 

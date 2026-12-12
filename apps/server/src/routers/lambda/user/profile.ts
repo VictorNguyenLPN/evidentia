@@ -15,6 +15,7 @@ import { UserModel } from '@/database/models/user';
 import { router } from '@/libs/trpc/lambda';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { FileS3 } from '@/server/modules/S3';
+import { getActiveServiceModelRecommendations } from '@/server/services/systemAgent/serviceModels';
 import { after } from '@/server/utils/scheduleAfterResponse';
 
 import { userProcedure } from './procedures';
@@ -109,14 +110,21 @@ export const profileRouter = router({
     }
 
     // Run user state fetch and count queries in parallel
-    const [state, messageCount, hasExtraSession, referralStatus, subscriptionPlan] =
-      await Promise.all([
-        ctx.userModel.getUserState(KeyVaultsGateKeeper.getUserKeyVaults),
-        ctx.messageModel.countUpTo(5),
-        ctx.sessionModel.hasMoreThanN(1),
-        getReferralStatus(ctx.userId),
-        getSubscriptionPlan(ctx.userId),
-      ]);
+    const [
+      state,
+      messageCount,
+      hasExtraSession,
+      referralStatus,
+      subscriptionPlan,
+      recommendations,
+    ] = await Promise.all([
+      ctx.userModel.getUserState(KeyVaultsGateKeeper.getUserKeyVaults),
+      ctx.messageModel.countUpTo(5),
+      ctx.sessionModel.hasMoreThanN(1),
+      getReferralStatus(ctx.userId),
+      getSubscriptionPlan(ctx.userId),
+      getActiveServiceModelRecommendations(ctx.serverDB),
+    ]);
 
     const hasMoreThan4Messages = messageCount > 4;
     const hasAnyMessages = messageCount > 0;
@@ -150,6 +158,7 @@ export const profileRouter = router({
 
       // business features
       referralStatus,
+      serviceModelRecommendations: recommendations,
       subscriptionPlan,
       isFreePlan: !subscriptionPlan || subscriptionPlan === Plans.Free,
     } satisfies UserInitializationState;

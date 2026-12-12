@@ -16,6 +16,7 @@ import { RbacModel } from '@/database/models/rbac';
 import { WorkspaceModel } from '@/database/models/workspace';
 import { router } from '@/libs/trpc/lambda';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
+import { MANAGED_PROVIDER_ID } from '@/server/services/managedAi';
 import { validateServiceModelRoles } from '@/server/services/systemAgent/serviceModels';
 
 import { userProcedure } from './procedures';
@@ -127,6 +128,9 @@ export const settingsRouter = router({
         if (!allowed) throw new TRPCError({ code: 'FORBIDDEN' });
       }
       await validateServiceModelRoles(ctx.serverDB, ctx.userId, roles, workspaceId ?? undefined);
+      for (const role of Object.values(roles)) {
+        if (role) role.provider = MANAGED_PROVIDER_ID;
+      }
 
       if (workspaceId) {
         await new WorkspaceModel(ctx.serverDB, ctx.userId).mergeServiceModelRoles(
