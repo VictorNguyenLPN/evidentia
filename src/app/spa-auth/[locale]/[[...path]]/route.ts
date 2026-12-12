@@ -2,16 +2,14 @@ import { getServerFeatureFlagsValue } from '@/config/featureFlags';
 import { appEnv } from '@/envs/app';
 import { authEnv } from '@/envs/auth';
 import { buildAnalyticsConfig, fetchViteDevTemplate, renderSpaHtml } from '@/libs/spaHtml';
-import { type Locales, normalizeLocale } from '@/locales/resources';
+import { locales, normalizeLocale } from '@/locales/resources';
 import { getServerAuthConfig } from '@/server/globalConfig/getServerAuthConfig';
 import { type AuthSPAServerConfig } from '@/types/spaServerConfig';
 
 import { buildSeoMeta } from './seoMeta';
 
 export function generateStaticParams() {
-  const staticLocales: Locales[] = ['en-US', 'zh-CN'];
-
-  return staticLocales.map((locale) => ({ locale }));
+  return locales.map((locale) => ({ locale }));
 }
 
 const isDev = process.env.NODE_ENV === 'development';

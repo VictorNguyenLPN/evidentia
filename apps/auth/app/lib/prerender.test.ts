@@ -19,17 +19,18 @@ describe('documentPathFor', () => {
   });
 
   it('falls back to the SPA shell for param routes', () => {
-    expect(documentPathFor('/oauth/consent/abc', 'ja-JP')).toBe(SPA_FALLBACK_DOCUMENT);
+    expect(documentPathFor('/oauth/consent/abc', 'vi-VN')).toBe(SPA_FALLBACK_DOCUMENT);
   });
 });
 
 describe('resolveDocumentLocale', () => {
   it('keeps a prerendered locale', () => {
-    expect(resolveDocumentLocale('ja-JP')).toBe('ja-JP');
+    expect(resolveDocumentLocale('vi-VN')).toBe('vi-VN');
   });
 
   it('falls back to the default locale when the request is unknown', () => {
     expect(resolveDocumentLocale('klingon')).toBe(DEFAULT_PRERENDER_LOCALE);
+    expect(resolveDocumentLocale('ja-JP')).toBe(DEFAULT_PRERENDER_LOCALE);
   });
 });
 
@@ -44,7 +45,6 @@ describe('prerender matrix', () => {
   });
 
   it('covers every locale that ships auth dictionaries', () => {
-    expect(PRERENDER_LOCALES).toHaveLength(18);
-    expect(PRERENDER_LOCALES).toContain(DEFAULT_PRERENDER_LOCALE);
+    expect(PRERENDER_LOCALES).toEqual(['en-US', 'zh-CN', 'vi-VN']);
   });
 });

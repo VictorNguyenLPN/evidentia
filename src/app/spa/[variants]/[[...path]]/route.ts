@@ -8,18 +8,17 @@ import { fileEnv } from '@/envs/file';
 import { pythonEnv } from '@/envs/python';
 import { translation } from '@/libs/i18n/serverTranslation';
 import { buildAnalyticsConfig, fetchViteDevTemplate, renderSpaHtml } from '@/libs/spaHtml';
-import { type Locales } from '@/locales/resources';
+import { locales } from '@/locales/resources';
 import { getServerGlobalConfig } from '@/server/globalConfig';
 import { type SPAClientEnv, type SPAServerConfig } from '@/types/spaServerConfig';
 import { RouteVariants } from '@/utils/server/routeVariants';
 
 export function generateStaticParams() {
   const mobileOptions = isDesktop ? [false] : [true, false];
-  const staticLocales: Locales[] = ['en-US', 'zh-CN'];
 
   const variants: { variants: string }[] = [];
 
-  for (const locale of staticLocales) {
+  for (const locale of locales) {
     for (const isMobile of mobileOptions) {
       variants.push({
         variants: RouteVariants.serializeVariants({ isMobile, locale }),

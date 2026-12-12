@@ -27,8 +27,16 @@ const MOBILE_USER_AGENT =
 
 describe('defineConfig locale path-traversal hardening', () => {
   it('rewrites a normal locale into /spa-auth/<locale>', async () => {
-    const rewrite = await run('http://localhost:3010/signin?hl=ja-JP');
-    expect(new URL(rewrite!).pathname).toBe('/spa-auth/ja-JP/signin');
+    const rewrite = await run('http://localhost:3010/signin?hl=vi-VN');
+    expect(new URL(rewrite!).pathname).toBe('/spa-auth/vi-VN/signin');
+  });
+
+  it('falls back to English without saving a removed locale', async () => {
+    const response = await middleware(new NextRequest('http://localhost:3010/signin?hl=ja-JP'));
+    expect(new URL(response!.headers.get('x-middleware-rewrite')!).pathname).toBe(
+      '/spa-auth/en-US/signin',
+    );
+    expect(response?.headers.get('set-cookie')).toBeNull();
   });
 
   it('falls back to en-US for a traversal locale (plain)', async () => {

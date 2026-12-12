@@ -8,9 +8,9 @@ import { auth } from '@/auth';
 import { LOBE_LOCALE_COOKIE } from '@/const/locale';
 import { appEnv } from '@/envs/app';
 import { authEnv } from '@/envs/auth';
-import { type Locales } from '@/locales/resources';
+import { type Locales, matchLocale, normalizeLocale } from '@/locales/resources';
 import { parseBrowserLanguage } from '@/utils/locale';
-import { DEFAULT_LANG, locales, RouteVariants } from '@/utils/server/routeVariants';
+import { RouteVariants } from '@/utils/server/routeVariants';
 
 import { authSpaRoutes, nextjsOnlyRoutes } from '../nextjsOnlyRoutes';
 import { createRouteMatcher } from './createRouteMatcher';
@@ -22,19 +22,13 @@ const logBetterAuth = debug('middleware:better-auth');
 // Dev-only debug proxy route should bypass all middleware rewrites.
 const dangerousLocalDevProxyRoute = '/_dangerous_local_dev_proxy';
 
-// The locale is embedded raw into rewrite paths (/spa-auth/${locale}, /spa/${route}).
-// An unvalidated value (e.g. ?hl=../../api/dev) would let the URL parser collapse the
-// traversal and rewrite to a confused internal target, so allowlist it before use.
-const toSafeLocale = (locale: string): Locales =>
-  (locales as readonly string[]).includes(locale) ? (locale as Locales) : DEFAULT_LANG;
-
 const persistLocaleCookie = (
   response: NextResponse,
   request: NextRequest,
   explicitlyLocale: Locales | undefined,
 ) => {
   if (!explicitlyLocale) return;
-  const existingLocale = request.cookies.get(LOBE_LOCALE_COOKIE)?.value as Locales | undefined;
+  const existingLocale = request.cookies.get(LOBE_LOCALE_COOKIE)?.value;
   if (existingLocale) return;
   response.cookies.set(LOBE_LOCALE_COOKIE, explicitlyLocale, {
     // 90 days is a balanced persistence for locale preference
@@ -74,14 +68,13 @@ export function defineConfig() {
     // 3. browser
 
     // highest priority is explicitly in search params, like ?hl=zh-CN
-    const explicitlyLocale = (url.searchParams.get('hl') || undefined) as Locales | undefined;
+    const explicitlyLocale = url.searchParams.get('hl') || undefined;
 
     // if it's a new user, there's no cookie, So we need to use the fallback language parsed by accept-language
     const browserLanguage = parseBrowserLanguage(request.headers);
 
     const locale =
-      explicitlyLocale ||
-      ((request.cookies.get(LOBE_LOCALE_COOKIE)?.value || browserLanguage) as Locales);
+      explicitlyLocale || request.cookies.get(LOBE_LOCALE_COOKIE)?.value || browserLanguage;
 
     const ua = request.headers.get('user-agent');
 
@@ -96,7 +89,9 @@ export function defineConfig() {
       locale,
     });
 
-    const safeLocale = toSafeLocale(locale);
+    // Use supported locale tags only when building rewrite paths and preference cookies.
+    const safeLocale = normalizeLocale(locale);
+    const localeToPersist = matchLocale(explicitlyLocale);
 
     // 2. Create normalized preference values
     const route = RouteVariants.serializeVariants({
@@ -140,7 +135,7 @@ export function defineConfig() {
       url.pathname = authSpaPath;
 
       const response = NextResponse.rewrite(url);
-      persistLocaleCookie(response, request, explicitlyLocale);
+      persistLocaleCookie(response, request, localeToPersist);
 
       return response;
     }
@@ -154,7 +149,7 @@ export function defineConfig() {
       url.pathname = spaPath;
 
       const response = NextResponse.rewrite(url);
-      persistLocaleCookie(response, request, explicitlyLocale);
+      persistLocaleCookie(response, request, localeToPersist);
 
       return response;
     }
@@ -178,7 +173,7 @@ export function defineConfig() {
     // build rewrite response first
     const rewrite = NextResponse.rewrite(url, { status: 200 });
 
-    persistLocaleCookie(rewrite, request, explicitlyLocale);
+    persistLocaleCookie(rewrite, request, localeToPersist);
 
     return rewrite;
   };

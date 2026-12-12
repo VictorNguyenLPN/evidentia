@@ -7,13 +7,7 @@ import { locales, normalizeLocale } from '@/locales/resources';
 import { RouteVariants } from './server/routeVariants';
 
 const normalizeAcceptLanguageHeader = (acceptLanguage: string) =>
-  acceptLanguage
-    .replaceAll(/zh-Hans(?:-[a-z]{2})?/gi, 'zh-CN')
-    .replaceAll(/zh-Hant(?:-[a-z]{2})?/gi, 'zh-TW');
-
-const supportedAcceptLanguageLocales = locales.map((locale) =>
-  locale === 'ar' ? 'ar-EG' : locale,
-);
+  acceptLanguage.replaceAll(/zh-Hans(?:-[a-z]{2})?/gi, 'zh-CN');
 
 /**
  * Parse the browser language and return the fallback language
@@ -29,15 +23,11 @@ export const parseBrowserLanguage = (headers: Headers, defaultLang: string = DEF
    * 2) The available locales (they must contain the default locale).
    * 3) The default locale.
    */
-  let browserLang: string = resolveAcceptLanguage(
+  const browserLang = resolveAcceptLanguage(
     normalizeAcceptLanguageHeader(headers.get('accept-language') || ''),
-    //  Invalid locale identifier 'ar'. A valid locale should follow the BCP 47 'language-country' format.
-    supportedAcceptLanguageLocales,
+    [...locales],
     defaultLang,
   );
-
-  // if match the ar-EG then fallback to ar
-  if (browserLang === 'ar-EG') browserLang = 'ar';
 
   return normalizeLocale(browserLang);
 };

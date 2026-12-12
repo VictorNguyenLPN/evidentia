@@ -22,19 +22,19 @@ describe('getUILocaleAndResources', () => {
     expect(translateFromUILocaleResources(result.resources, 'form.submit')).toBe('提交');
   });
 
-  it('should merge en built-in fallback resources for non-en/zh partial business ui.json resources', async () => {
-    const result = await getUILocaleAndResources('de-DE');
+  it('merges Vietnamese UI copy with the built-in fallback resources', async () => {
+    const result = await getUILocaleAndResources('vi-VN');
 
-    expect(result.locale).toBe('de-DE');
+    expect(result.locale).toBe('vi-VN');
     expect(translateFromUILocaleResources(result.resources, 'image.copy')).toBe('Copy');
     expect(translateFromUILocaleResources(result.resources, 'hotkey.clear')).toBe('Clear binding');
     expect(translateFromUILocaleResources(result.resources, 'common.empty')).toBe('(empty)');
-    expect(translateFromUILocaleResources(result.resources, 'form.submit')).toBe('Absenden');
+    expect(translateFromUILocaleResources(result.resources, 'form.submit')).toBe('Gửi');
   });
 
-  it('should return zh-CN locale and zhCn resources for zh-TW', async () => {
-    const result = await getUILocaleAndResources('zh-TW');
-    expect(result.locale).toBe('zh-CN');
+  it.each(['zh-TW', 'ar', 'es-ES'])('falls back to English UI resources for %s', async (locale) => {
+    const result = await getUILocaleAndResources(locale);
+    expect(result.locale).toBe('en-US');
     expect(result.resources).toBeDefined();
   });
 
@@ -62,18 +62,6 @@ describe('getUILocaleAndResources', () => {
     } finally {
       document.documentElement.lang = previousLang;
     }
-  });
-
-  it('should return ar locale and custom resources for ar', async () => {
-    const result = await getUILocaleAndResources('ar');
-    expect(result.locale).toBe('ar');
-    expect(result.resources).toBeDefined();
-  });
-
-  it('should return es-ES locale and custom resources for es-ES', async () => {
-    const result = await getUILocaleAndResources('es-ES');
-    expect(result.locale).toBe('es-ES');
-    expect(result.resources).toBeDefined();
   });
 
   it('should fallback to @lobehub/ui builtin resources if business ui.json is missing', async () => {

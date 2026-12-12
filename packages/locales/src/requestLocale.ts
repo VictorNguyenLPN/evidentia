@@ -4,7 +4,6 @@ import { DEFAULT_LANG } from '@/const/locale';
 
 import { type Locales, locales } from './resources';
 
-// Shared with the lobehub gateway, so a request routed through it and one hitting a worker
-// directly pick the same locale.
+// Use the gateway's matcher with Evidentia's supported locales.
 export const resolveRequestLocale = (request: Request): Locales =>
-  resolveWithVocabulary(request, { fallback: DEFAULT_LANG as Locales, tags: locales });
+  resolveWithVocabulary(request, { fallback: DEFAULT_LANG, tags: locales });

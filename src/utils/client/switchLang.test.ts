@@ -30,14 +30,22 @@ describe('switchLang', () => {
   });
 
   it('should change language based on navigator.language when locale is "auto"', () => {
-    const navigatorLanguage = 'fr';
+    const navigatorLanguage = 'vi';
     vi.spyOn(navigator, 'language', 'get').mockReturnValue(navigatorLanguage);
 
     switchLang('auto');
 
-    expect(changeLanguage).toHaveBeenCalledWith(navigatorLanguage);
-    expect(document.documentElement.lang).toBe(navigatorLanguage);
+    expect(changeLanguage).toHaveBeenCalledWith('vi-VN');
+    expect(document.documentElement.lang).toBe('vi-VN');
     expect(setCookie).toHaveBeenCalledWith(LOBE_LOCALE_COOKIE, undefined, 365);
+  });
+
+  it('falls back to English for an unsupported system language', () => {
+    vi.spyOn(navigator, 'language', 'get').mockReturnValue('fr-FR');
+    switchLang('auto');
+
+    expect(changeLanguage).toHaveBeenCalledWith('en-US');
+    expect(document.documentElement.lang).toBe('en-US');
   });
 
   it('should prefer the desktop system language over a poisoned navigator.language', () => {

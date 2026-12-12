@@ -63,7 +63,7 @@ const CONCURRENCY =
 
 const buildPassAsync = async (locale, buildDir) => {
   const started = Date.now();
-  // Output is captured rather than inherited: eighteen interleaved vite logs
+  // Output is captured rather than inherited: interleaved vite logs
   // are unreadable, and a failure still surfaces through the rejection.
   await execFileAsync('node_modules/.bin/react-router', ['build', '-c', 'vite.config.rr.mts'], {
     cwd: appRoot,

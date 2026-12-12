@@ -12,26 +12,7 @@ export const PRERENDER_ROUTES = [
 // Hand-written: `react-router.config.ts` is loaded by plain Node and cannot
 // resolve the repo's path aliases, so this list cannot be imported from
 // `@/locales/resources`. `scripts/build.mjs` checks it against locales on disk.
-export const PRERENDER_LOCALES = [
-  'ar',
-  'bg-BG',
-  'de-DE',
-  'en-US',
-  'es-ES',
-  'fa-IR',
-  'fr-FR',
-  'it-IT',
-  'ja-JP',
-  'ko-KR',
-  'nl-NL',
-  'pl-PL',
-  'pt-BR',
-  'ru-RU',
-  'tr-TR',
-  'vi-VN',
-  'zh-CN',
-  'zh-TW',
-] as const;
+export const PRERENDER_LOCALES = ['en-US', 'zh-CN', 'vi-VN'] as const;
 
 export const prerenderOutputDir = (route: string) => route.replace(/^\//, '');
 

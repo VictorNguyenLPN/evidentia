@@ -9,6 +9,10 @@ describe('createAuthI18n', () => {
       'This email belongs to a recently deleted account and can be used again in about 4 days. To sign up now, use a different email.',
     ],
     ['zh-CN', '该邮箱属于刚注销的账号，约 4 天后才能再次使用。如需现在注册，请换一个邮箱。'],
+    [
+      'vi-VN',
+      'Email này thuộc về một tài khoản vừa bị xóa và có thể được sử dụng lại sau khoảng 4 ngày. Để đăng ký ngay bây giờ, vui lòng sử dụng một email khác.',
+    ],
   ])('loads the deleted-account retry copy for %s', async (locale, expected) => {
     const { init, instance } = createAuthI18n(locale);
 
