@@ -65,6 +65,7 @@ export const isLegalPathAllowed = (pathname: string): boolean => {
   const parts = pathname.split('/').filter(Boolean);
   if (!parts.length) return true;
   if (parts[0] === 'admin') {
+    if (parts[1] === 'provider') return parts.length <= 3;
     return parts.length === 1 || (parts.length === 2 && ['users', 'database'].includes(parts[1]));
   }
   if (RETIRED_ROOTS.has(parts[0])) return false;

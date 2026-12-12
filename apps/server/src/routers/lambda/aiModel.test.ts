@@ -6,6 +6,10 @@ import { AiInfraRepos } from '@/database/repositories/aiInfra';
 import { aiModelRouter } from './aiModel';
 
 const mockGetHiddenBuiltinModelsForUser = vi.hoisted(() => vi.fn());
+const systemRole = vi.hoisted(() => vi.fn());
+vi.mock('@/database/core/dbAdaptor', () => ({
+  getServerDB: async () => ({ query: { users: { findFirst: systemRole } } }),
+}));
 
 vi.mock('@/business/server/aiProvider', () => ({
   getHiddenBuiltinModelsForUser: mockGetHiddenBuiltinModelsForUser,
@@ -35,7 +39,19 @@ describe('aiModelRouter', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    systemRole.mockResolvedValue({ role: 'admin' });
     mockGetHiddenBuiltinModelsForUser.mockResolvedValue([]);
+  });
+
+  it('denies shared model writes from an ordinary member', async () => {
+    systemRole.mockResolvedValue({ role: 'user' });
+    await expect(
+      aiModelRouter.createCaller(mockCtx).toggleModelEnabled({
+        enabled: true,
+        id: 'model',
+        providerId: 'openai',
+      }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' });
   });
 
   it('should create ai model', async () => {

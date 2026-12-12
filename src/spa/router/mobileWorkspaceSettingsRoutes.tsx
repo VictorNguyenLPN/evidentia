@@ -4,11 +4,9 @@ import { Settings } from 'lucide-react';
 import type { RouteObject } from 'react-router';
 
 import { WorkspaceProviderRedirect } from '@/features/WorkspaceSetting/ProviderRedirect';
-import { createWorkspaceSettingsRouteMeta } from '@/features/WorkspaceSetting/routeMeta';
 import { legacySettingsMarketplaceRedirects } from '@/spa/router/marketplaceRoutes';
 import { routeMeta } from '@/spa/router/routeMeta';
 import { workspaceSettingsContentRoute } from '@/spa/router/workspaceSettingsRoutes';
-import { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
 import { dynamicElement } from '@/utils/router';
 
 /**
@@ -29,20 +27,10 @@ export const mobileWorkspaceSettingsChildren: RouteObject[] = [
   },
   ...(workspaceSettingsContentRoute.children ?? []),
   {
-    element: dynamicElement(
-      () =>
-        import('@/routes/(main)/[workspaceSlug]/settings/provider').then(
-          (m) => m.WorkspaceProviderSettingMobile,
-        ),
-      'Mobile > Workspace > Settings > Provider',
-    ),
-    handle: { meta: createWorkspaceSettingsRouteMeta(WorkspaceSettingsTabs.Provider) },
-    path: 'provider',
+    element: <WorkspaceProviderRedirect />,
+    handle: { meta: routeMeta({ titleKey: 'navigation.settings' }) },
+    path: 'provider/*',
   },
-  // Path-shaped provider deep-links (`/:slug/settings/provider/:id`) redirect
-  // to the query form the workspace provider page uses. Static element: the
-  // redirect is tiny and lazy-loading it would flash the brand loader first.
-  { element: <WorkspaceProviderRedirect />, path: 'provider/:providerId' },
   // Moved to `/:slug/marketplace/skill/installed` and `/:slug/marketplace/connector`.
   ...legacySettingsMarketplaceRedirects,
 ];

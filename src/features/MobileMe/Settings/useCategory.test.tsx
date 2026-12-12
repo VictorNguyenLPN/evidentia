@@ -63,34 +63,25 @@ afterEach(() => {
 });
 
 describe('mobile settings useCategory', () => {
-  it('keeps Provider visible and routes to the provider list when provider settings are enabled', () => {
-    const { result } = renderHook(() => useCategory(), {
-      wrapper: createWrapper(true),
-    });
+  it.each([true, false])(
+    'offers personal service models with showProvider set to %s',
+    (showProvider) => {
+      const { result } = renderHook(() => useCategory(), {
+        wrapper: createWrapper(showProvider),
+      });
 
-    const provider = result.current
-      .flatMap((group) => group.items)
-      .find((item) => item.key === SettingsTabs.Provider);
+      const items = result.current.flatMap((group) => group.items);
+      const keys = items.map((item) => item.key);
+      const serviceModel = items.find((item) => item.key === SettingsTabs.ServiceModel);
 
-    const keys = result.current.flatMap((group) => group.items.map((item) => item.key));
+      expect(serviceModel).toBeDefined();
+      expect(keys).not.toContain(SettingsTabs.Provider);
+      expect(keys).not.toContain(SettingsTabs.OAuthApps);
 
-    expect(provider).toBeDefined();
-    expect(keys).not.toContain(SettingsTabs.OAuthApps);
-
-    provider?.onClick?.();
-
-    expect(navigate).toHaveBeenCalledWith('/settings/provider/all');
-  });
-
-  it('hides Provider when provider settings are disabled', () => {
-    const { result } = renderHook(() => useCategory(), {
-      wrapper: createWrapper(false),
-    });
-
-    const keys = result.current.flatMap((group) => group.items.map((item) => item.key));
-
-    expect(keys).not.toContain(SettingsTabs.Provider);
-  });
+      serviceModel?.onClick?.();
+      expect(navigate).toHaveBeenCalledWith('/settings/service-model');
+    },
+  );
 
   it('shows OAuth Apps when the Labs preference is enabled', () => {
     useUserStore.setState({

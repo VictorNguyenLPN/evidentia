@@ -1711,6 +1711,7 @@
   "serviceModel.customModel": "Choose a model",
   "serviceModel.desc": "Models Evidentia uses for background tasks. They follow the system recommendation by default and upgrade automatically when new models arrive.",
   "serviceModel.executorManaged": "The default chat model is set in Service Models.",
+  "serviceModel.noEnabledModels": "No models enabled by your administrator",
   "serviceModel.noProviderModels": "This provider has no available models for this role.",
   "serviceModel.off": "Off",
   "serviceModel.onboarding.error": "Could not save your model choices. Try again.",

@@ -5,7 +5,7 @@ import type {
   CreateAiProviderParams,
   UpdateAiProviderConfigParams,
 } from '@lobechat/types';
-import { and, asc, desc, eq, isNotNull, isNull } from 'drizzle-orm';
+import { and, asc, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 import { isEmpty } from 'es-toolkit/compat';
 import { ModelProvider } from 'model-bank';
 import { DEFAULT_MODEL_PROVIDER_LIST } from 'model-bank/modelProviders';
@@ -22,27 +22,38 @@ type DecryptUserKeyVaults = (encryptKeyVaultsStr: string | null) => Promise<any>
 type EncryptUserKeyVaults = (keyVaults: string) => Promise<string>;
 
 export class AiProviderModel {
-  private userId: string;
+  private userId: string | null;
   private workspaceId?: string;
   private db: LobeChatDatabase;
 
-  constructor(db: LobeChatDatabase, userId: string, workspaceId?: string) {
+  constructor(db: LobeChatDatabase, userId: string | null, workspaceId?: string) {
     this.userId = userId;
-    this.workspaceId = workspaceId;
+    this.workspaceId = userId === null ? undefined : workspaceId;
     this.db = db;
   }
 
   private scopeWhere = () =>
-    buildWorkspaceWhere({ userId: this.userId, workspaceId: this.workspaceId }, aiProviders);
+    this.userId === null
+      ? and(isNull(aiProviders.userId), isNull(aiProviders.workspaceId))
+      : buildWorkspaceWhere({ userId: this.userId, workspaceId: this.workspaceId }, aiProviders);
 
   private modelScopeWhere = () =>
-    buildWorkspaceWhere({ userId: this.userId, workspaceId: this.workspaceId }, aiModels);
+    this.userId === null
+      ? and(isNull(aiModels.userId), isNull(aiModels.workspaceId))
+      : buildWorkspaceWhere({ userId: this.userId, workspaceId: this.workspaceId }, aiModels);
 
   private values<T extends object>(base: T) {
-    return buildWorkspacePayload({ userId: this.userId, workspaceId: this.workspaceId }, base);
+    return this.userId === null
+      ? { ...base, userId: null, workspaceId: null }
+      : buildWorkspacePayload({ userId: this.userId, workspaceId: this.workspaceId }, base);
   }
 
   private conflictTarget() {
+    if (this.userId === null)
+      return {
+        target: [aiProviders.id],
+        targetWhere: and(isNull(aiProviders.userId), isNull(aiProviders.workspaceId)),
+      };
     return this.workspaceId
       ? {
           target: [aiProviders.id, aiProviders.userId, aiProviders.workspaceId],
@@ -191,27 +202,20 @@ export class AiProviderModel {
   };
 
   updateOrder = async (sortMap: { id: string; sort: number }[]) => {
-    await this.db.transaction(async (tx) => {
-      const updates = sortMap.map(({ id, sort }) => {
-        return tx
-          .insert(aiProviders)
-          .values(
-            this.values({
-              enabled: true,
-              id,
-              sort,
-              source: this.getProviderSource(id),
-              updatedAt: new Date(),
-            }),
-          )
-          .onConflictDoUpdate({
-            set: { sort, updatedAt: new Date() },
-            ...this.conflictTarget(),
-          });
+    const order = new Map(sortMap.map(({ id, sort }) => [id, sort]));
+    if (!order.size) return;
+    const updatedAt = new Date();
+    await this.db
+      .insert(aiProviders)
+      .values(
+        Array.from(order, ([id, sort]) =>
+          this.values({ enabled: true, id, sort, source: this.getProviderSource(id), updatedAt }),
+        ),
+      )
+      .onConflictDoUpdate({
+        set: { sort: sql`excluded.sort`, updatedAt },
+        ...this.conflictTarget(),
       });
-
-      await Promise.all(updates);
-    });
   };
 
   getAiProviderById = async (
@@ -316,5 +320,6 @@ export class AiProviderModel {
 
   private isBuiltInProvider = (id: string) => Object.values(ModelProvider).includes(id as any);
 
-  private getProviderSource = (id: string) => (this.isBuiltInProvider(id) ? 'builtin' : 'custom');
+  private getProviderSource = (id: string): 'builtin' | 'custom' =>
+    this.isBuiltInProvider(id) ? 'builtin' : 'custom';
 }

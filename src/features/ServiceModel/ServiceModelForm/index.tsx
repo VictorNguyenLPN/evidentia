@@ -1,6 +1,10 @@
 'use client';
 
-import { getServiceModelSelection, resolveServiceModel } from '@lobechat/const';
+import {
+  getServiceModelRecommendation,
+  getServiceModelSelection,
+  resolveServiceModel,
+} from '@lobechat/const';
 import {
   EVIDENTIA_SERVICE_MODEL_ROLES,
   type ServiceModelRole,
@@ -43,6 +47,7 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
   const systemAgent = useUserStore((s) => s.settings.systemAgent);
   const defaultAgent = useUserStore((s) => s.settings.defaultAgent);
   const legacyEmbedding = useUserStore((s) => s.defaultSettings.systemAgent.fileEmbedding);
+  const recommendations = useUserStore((s) => s.userState?.serviceModelRecommendations);
   const ready = useUserStore((s) => s.isUserStateInit);
   const error = useUserStore((s) => s.isUserStateInitError);
   const refresh = useUserStore((s) => s.refreshUserState);
@@ -62,36 +67,48 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
       form={form}
       itemsType="group"
       variant="filled"
-      items={EVIDENTIA_SERVICE_MODEL_ROLES.map((role) => ({
-        children: (
-          <Flexbox paddingBlock={12}>
-            <RoleModelPicker
-              disabled={!allowed || status === 'saving'}
-              followsRecommendation={!getServiceModelSelection(role, settings)}
-              role={role}
-              value={resolveServiceModel(role, settings, legacyEmbedding)}
-              onChange={(choice) => {
-                setSaveRole(role);
-                void save(() =>
-                  write({ [role]: choice }, workspaceRoles ? 'workspace' : 'personal'),
-                );
-              }}
-            />
-          </Flexbox>
-        ),
-        desc: t(`serviceModel.role.${role}.desc`),
-        title: (
-          <SettingsSearchAnchor id={`service-model-${role}`}>
-            {t(`serviceModel.role.${role}.title`)}
-          </SettingsSearchAnchor>
-        ),
-        extra:
-          role === saveRole ? (
-            <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={status} onRetry={retry} />
-          ) : role === 'llm' ? (
-            reason
-          ) : undefined,
-      }))}
+      items={EVIDENTIA_SERVICE_MODEL_ROLES.map((role) => {
+        const recommendation = getServiceModelRecommendation(role, recommendations);
+        const value = resolveServiceModel(
+          role,
+          settings,
+          recommendations?.embedding ? undefined : legacyEmbedding,
+          recommendation,
+        );
+        return {
+          children: (
+            <Flexbox paddingBlock={12}>
+              <RoleModelPicker
+                disabled={!allowed || status === 'saving'}
+                recommendation={recommendation}
+                role={role}
+                value={value}
+                followsRecommendation={
+                  !getServiceModelSelection(role, settings) && value.model === recommendation.model
+                }
+                onChange={(choice) => {
+                  setSaveRole(role);
+                  void save(() =>
+                    write({ [role]: choice }, workspaceRoles ? 'workspace' : 'personal'),
+                  );
+                }}
+              />
+            </Flexbox>
+          ),
+          desc: t(`serviceModel.role.${role}.desc`),
+          title: (
+            <SettingsSearchAnchor id={`service-model-${role}`}>
+              {t(`serviceModel.role.${role}.title`)}
+            </SettingsSearchAnchor>
+          ),
+          extra:
+            role === saveRole ? (
+              <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={status} onRetry={retry} />
+            ) : role === 'llm' ? (
+              reason
+            ) : undefined,
+        };
+      })}
       {...FORM_STYLE}
     />
   );

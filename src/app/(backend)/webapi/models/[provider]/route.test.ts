@@ -5,7 +5,7 @@ import { ChatErrorType } from '@lobechat/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { auth } from '@/auth';
-import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
+import { initManagedProviderRuntime } from '@/server/modules/ModelRuntime';
 
 import { maxDuration as pullMaxDuration } from './pull/route';
 import { GET, maxDuration } from './route';
@@ -23,25 +23,17 @@ vi.mock('@/auth', () => ({
 }));
 
 vi.mock('@/server/modules/ModelRuntime', () => ({
-  initModelRuntimeFromDB: vi.fn(),
+  initManagedProviderRuntime: vi.fn(),
 }));
 
-const resolveProviderRelay = vi.hoisted(() => vi.fn());
-vi.mock('@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite', () => ({
-  resolveProviderRelay,
-}));
-// A deployment that can relay (Agent Gateway + Redis); one that cannot keeps
-// calling the provider from the server.
-vi.mock('@/server/modules/Redis/agentRuntime', () => ({ getAgentRuntimeRedisClient: () => ({}) }));
-vi.mock('@/server/modules/AgentRuntime/factory', async (importOriginal) => ({
-  ...(await importOriginal<Record<string, unknown>>()),
-  createStreamEventManager: () => ({ openLlmRelayChannel: vi.fn(), sendLlmExecute: vi.fn() }),
-}));
+const requireSystemAdmin = vi.hoisted(() => vi.fn());
+vi.mock('@/server/services/admin/authorization', () => ({ requireSystemAdmin }));
 
 let request: Request;
 
 beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {});
+  requireSystemAdmin.mockResolvedValue(undefined);
 
   request = new Request(new URL('https://test.com'), {
     method: 'GET',
@@ -60,20 +52,11 @@ afterEach(() => {
 });
 
 describe('GET handler', () => {
-  describe('one-shot relay', () => {
-    // The server cannot reach a device-only provider (Ollama on the user's
-    // machine): without a tab standing by to list its models, it says so.
-    it('answers ClientLlmExecutorUnavailable for a device-only provider with no tab attached', async () => {
-      resolveProviderRelay.mockResolvedValueOnce({ runtimeProvider: 'ollama' });
-
-      const response = await GET(request, { params: Promise.resolve({ provider: 'ollama' }) });
-
-      expect(initModelRuntimeFromDB).not.toHaveBeenCalled();
-      expect(await response.json()).toMatchObject({
-        body: { error: { reason: 'no_executor' }, provider: 'ollama' },
-        errorType: 'ClientLlmExecutorUnavailable',
-      });
-    });
+  it('denies a non-admin before requesting the remote model list', async () => {
+    requireSystemAdmin.mockRejectedValueOnce({ code: 'FORBIDDEN' });
+    const response = await GET(request, { params: Promise.resolve({ provider: 'openai' }) });
+    expect(response.status).toBe(403);
+    expect(initManagedProviderRuntime).not.toHaveBeenCalled();
   });
 
   describe('error handling', () => {
@@ -89,7 +72,7 @@ describe('GET handler', () => {
         chat: vi.fn(),
         models: vi.fn().mockRejectedValue(errorWithStack),
       };
-      vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime(mockRuntime));
+      vi.mocked(initManagedProviderRuntime).mockResolvedValue(new ModelRuntime(mockRuntime));
 
       const response = await GET(request, { params: mockParams });
       const responseBody = await response.json();
@@ -121,7 +104,7 @@ describe('GET handler', () => {
         chat: vi.fn(),
         models: vi.fn().mockRejectedValue(customError),
       };
-      vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime(mockRuntime));
+      vi.mocked(initManagedProviderRuntime).mockResolvedValue(new ModelRuntime(mockRuntime));
 
       const response = await GET(request, { params: mockParams });
       const responseBody = await response.json();
@@ -144,7 +127,7 @@ describe('GET handler', () => {
         chat: vi.fn(),
         models: vi.fn().mockRejectedValue(structuredError),
       };
-      vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime(mockRuntime));
+      vi.mocked(initManagedProviderRuntime).mockResolvedValue(new ModelRuntime(mockRuntime));
 
       const response = await GET(request, { params: mockParams });
       const responseBody = await response.json();
@@ -165,7 +148,7 @@ describe('GET handler', () => {
         chat: vi.fn(),
         models: vi.fn().mockRejectedValue(new Error('Failed')),
       };
-      vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime(mockRuntime));
+      vi.mocked(initManagedProviderRuntime).mockResolvedValue(new ModelRuntime(mockRuntime));
 
       const response = await GET(request, { params: mockParams });
       const responseBody = await response.json();
@@ -186,7 +169,7 @@ describe('GET handler', () => {
         chat: vi.fn(),
         models: vi.fn().mockRejectedValue(wrappedError),
       };
-      vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime(mockRuntime));
+      vi.mocked(initManagedProviderRuntime).mockResolvedValue(new ModelRuntime(mockRuntime));
 
       const response = await GET(request, { params: mockParams });
       const responseBody = await response.json();
@@ -201,7 +184,7 @@ describe('GET handler', () => {
     it('should return generic status code for setup errors', async () => {
       const mockParams = Promise.resolve({ provider: 'google' });
 
-      vi.mocked(initModelRuntimeFromDB).mockRejectedValue(new Error('Setup failed'));
+      vi.mocked(initManagedProviderRuntime).mockRejectedValue(new Error('Setup failed'));
 
       const response = await GET(request, { params: mockParams });
       const responseBody = await response.json();
@@ -214,7 +197,7 @@ describe('GET handler', () => {
     it('should preserve structured setup error type and message', async () => {
       const mockParams = Promise.resolve({ provider: 'githubcopilot' });
 
-      vi.mocked(initModelRuntimeFromDB).mockRejectedValue({
+      vi.mocked(initManagedProviderRuntime).mockRejectedValue({
         error: { message: 'Invalid GitHub Copilot API key' },
         errorType: AgentRuntimeErrorType.InvalidProviderAPIKey,
       });
@@ -232,7 +215,7 @@ describe('GET handler', () => {
     it('should return bad request for a persisted invalid provider baseURL', async () => {
       const mockParams = Promise.resolve({ provider: 'custom-provider' });
 
-      vi.mocked(initModelRuntimeFromDB).mockRejectedValue({
+      vi.mocked(initManagedProviderRuntime).mockRejectedValue({
         error: { message: 'Invalid provider baseURL' },
         errorType: ChatErrorType.BadRequest,
       });
@@ -254,7 +237,7 @@ describe('GET handler', () => {
         chat: vi.fn(),
         models: vi.fn().mockRejectedValue(new Error('Failed')),
       };
-      vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime(mockRuntime));
+      vi.mocked(initManagedProviderRuntime).mockResolvedValue(new ModelRuntime(mockRuntime));
 
       const response = await GET(request, { params: mockParams });
       const responseBody = await response.json();
@@ -277,7 +260,7 @@ describe('GET handler', () => {
         chat: vi.fn(),
         models: vi.fn().mockResolvedValue(mockModelList),
       };
-      vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime(mockRuntime));
+      vi.mocked(initManagedProviderRuntime).mockResolvedValue(new ModelRuntime(mockRuntime));
 
       const response = await GET(request, { params: mockParams });
       const responseBody = await response.json();

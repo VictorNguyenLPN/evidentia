@@ -1,10 +1,13 @@
 import type {
+  ServiceModelRecommendations,
   ServiceModelRef,
   ServiceModelRole,
   ServiceModels,
   UserSettings,
 } from '@lobechat/types';
 import type { PartialDeep } from 'type-fest';
+
+export const MANAGED_PROVIDER_ID = 'evidentia';
 
 export const RECOMMENDED_SERVICE_MODELS = {
   auditor: { model: 'gemini-3.8-flash', provider: 'google' },
@@ -15,6 +18,14 @@ export const RECOMMENDED_SERVICE_MODELS = {
   llm: { model: 'gemini-3.8-flash', provider: 'google' },
   orchestrator: { model: 'gemini-3.1-pro-preview', provider: 'google' },
 } satisfies ServiceModels;
+
+export const getServiceModelRecommendation = (
+  role: ServiceModelRole,
+  recommendations?: ServiceModelRecommendations,
+): ServiceModelRef => {
+  const model = recommendations?.[role];
+  return model ? { model, provider: MANAGED_PROVIDER_ID } : RECOMMENDED_SERVICE_MODELS[role];
+};
 
 type LegacySettings = Pick<PartialDeep<UserSettings>, 'defaultAgent' | 'systemAgent'>;
 
@@ -32,11 +43,12 @@ export const resolveServiceModel = (
   role: ServiceModelRole,
   settings?: LegacySettings,
   legacyFileEmbedding?: ServiceModelRef,
+  recommendation = RECOMMENDED_SERVICE_MODELS[role],
 ): ServiceModelRef => {
   const config = settings?.systemAgent;
   const choice = getServiceModelSelection(role, settings);
   // Null is an explicit reset. Missing means a pre-role settings record.
-  if (choice === null) return RECOMMENDED_SERVICE_MODELS[role];
+  if (choice === null) return recommendation;
   const model = asModelRef(choice);
   if (model) return model;
 
@@ -49,7 +61,7 @@ export const resolveServiceModel = (
     llm: settings?.defaultAgent?.config,
     orchestrator: asModelRef(config?.goal) ?? config?.tiers?.main,
   };
-  return asModelRef(legacy[role]) ?? RECOMMENDED_SERVICE_MODELS[role];
+  return asModelRef(legacy[role]) ?? recommendation;
 };
 
 export const getEmbeddingModelKey = ({ model, provider }: ServiceModelRef): string =>

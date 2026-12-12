@@ -21,9 +21,9 @@ import { t as i18nT } from 'i18next';
 import { BrainIcon } from 'lucide-react';
 import { memo, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 
 import { ProviderIcon } from '@/components/LobeIcons';
-import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useAiInfraStore } from '@/store/aiInfra/store';
 import { type AiProviderDetailItem, type UpdateAiProviderParams } from '@/types/aiProvider';
 
@@ -53,7 +53,7 @@ const SettingContent = memo<SettingContentProps>(({ initialValues, id }) => {
     s.deleteAiProvider,
   ]);
 
-  const navigate = useWorkspaceAwareNavigate();
+  const navigate = useNavigate();
   const { close } = useModalContext();
 
   const onFinish = async (values: UpdateAiProviderParams) => {
@@ -103,7 +103,7 @@ const SettingContent = memo<SettingContentProps>(({ initialValues, id }) => {
       okText: t('delete', { ns: 'common' }),
       onOk: async () => {
         await deleteAiProvider(id);
-        navigate('/settings/provider/all');
+        navigate('/admin/provider');
         close();
         toast.success(t('updateAiProvider.deleteSuccess'));
       },

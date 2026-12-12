@@ -1,5 +1,4 @@
 import {
-  Brain,
   Database,
   Info,
   KeyboardIcon,
@@ -41,7 +40,7 @@ export interface CategoryGroup {
 export const useCategory = (): CategoryGroup[] => {
   const { t } = useTranslation('setting');
   const mobile = useServerConfigStore((s) => s.isMobile);
-  const { hideDocs, showProvider } = useServerConfigStore(featureFlagsSelectors);
+  const { hideDocs } = useServerConfigStore(featureFlagsSelectors);
   const accountItems: CategoryItem[] = [
     { icon: UserCircle, key: SettingsTabs.Profile, label: t('group.profile') },
     { icon: PaletteIcon, key: SettingsTabs.Appearance, label: t('tab.appearance') },
@@ -49,10 +48,9 @@ export const useCategory = (): CategoryGroup[] => {
   ];
   if (!mobile)
     accountItems.push({ icon: KeyboardIcon, key: SettingsTabs.Hotkey, label: t('tab.hotkey') });
-  const agentItems: CategoryItem[] = [];
-  if (showProvider)
-    agentItems.push({ icon: Brain, key: SettingsTabs.Provider, label: t('tab.provider') });
-  agentItems.push({ icon: Sparkles, key: SettingsTabs.ServiceModel, label: t('tab.serviceModel') });
+  const agentItems: CategoryItem[] = [
+    { icon: Sparkles, key: SettingsTabs.ServiceModel, label: t('tab.serviceModel') },
+  ];
   const groups: CategoryGroup[] = [
     { key: SettingsGroupKey.Account, title: t('group.common'), items: accountItems },
     { key: SettingsGroupKey.Agent, title: t('group.aiConfig'), items: agentItems },

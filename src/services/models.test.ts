@@ -6,7 +6,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { aiProviderSelectors } from '@/store/aiInfra';
 
 import { createHeaderWithAuth } from './_auth';
-import { resolveRuntimeProvider } from './chat/helper';
 import { initializeWithClientStore } from './chat/mecha';
 import { ModelsService } from './models';
 
@@ -77,17 +76,17 @@ const modelsService = new ModelsService();
 
 const mockedCreateHeaderWithAuth = vi.mocked(createHeaderWithAuth);
 const mockedGetMessageError = vi.mocked(getMessageError);
-const mockedResolveRuntimeProvider = vi.mocked(resolveRuntimeProvider);
 const mockedInitializeWithClientStore = vi.mocked(initializeWithClientStore);
 
 describe('ModelsService', () => {
   beforeEach(() => {
-    (fetch as Mock).mockClear();
+    (fetch as Mock).mockReset();
+    getBusinessTrpcHeaders.mockReset().mockResolvedValue({});
     mockedCreateHeaderWithAuth.mockClear();
     mockedGetMessageError.mockClear();
-    mockedResolveRuntimeProvider.mockReset();
-    mockedResolveRuntimeProvider.mockImplementation((provider: string) => provider);
     mockedInitializeWithClientStore.mockClear();
+    oneShotRelay.needsRelay.mockReset().mockReturnValue(false);
+    oneShotRelay.run.mockClear();
   });
 
   describe('one-shot relay', () => {
@@ -103,40 +102,16 @@ describe('ModelsService', () => {
       };
     };
 
-    // Within the LLM relay the browser never dials a device-only provider:
-    // the server lists / downloads through this tab.
-    it('lists a device-only provider through the server with the relay headers', async () => {
+    it('sends workspace and relay headers with download requests', async () => {
+      getBusinessTrpcHeaders.mockResolvedValueOnce({ 'X-Workspace-Id': 'ws-1' });
       const restore = relayTo();
-      (fetch as Mock).mockResolvedValueOnce(new Response(JSON.stringify([{ id: 'qwen3:1.7b' }])));
 
-      const result = await modelsService.getModels('ollama');
-
-      expect(oneShotRelay.run).toHaveBeenCalledWith('ollama', expect.any(Function));
-      expect(fetch).toHaveBeenCalledWith('/webapi/models/ollama', { headers: RELAY.headers });
-      expect(mockedInitializeWithClientStore).not.toHaveBeenCalled();
-      expect(result).toEqual([{ id: 'qwen3:1.7b' }]);
-      restore();
-    });
-
-    // The server resolves the provider config (and so whether to relay) for
-    // the active workspace from `X-Workspace-Id`, which the cloud build adds.
-    it('sends the workspace headers with relayed model list and download requests', async () => {
-      getBusinessTrpcHeaders.mockResolvedValue({ 'X-Workspace-Id': 'ws-1' });
-      const restore = relayTo();
-      (fetch as Mock).mockResolvedValueOnce(new Response('[]'));
-      await modelsService.getModels('ollama');
-      expect(fetch).toHaveBeenLastCalledWith('/webapi/models/ollama', {
-        headers: { ...RELAY.headers, 'X-Workspace-Id': 'ws-1' },
-      });
-
-      oneShotRelay.run.mockImplementationOnce(async (_provider, request) => request(RELAY));
-      (fetch as Mock).mockResolvedValueOnce(new Response(''));
+      (fetch as Mock).mockResolvedValueOnce(new Response(null));
       await modelsService.downloadModel({ model: 'qwen3:1.7b', provider: 'ollama' });
       expect(fetch).toHaveBeenLastCalledWith(
         '/webapi/models/ollama/pull',
         expect.objectContaining({ headers: { ...RELAY.headers, 'X-Workspace-Id': 'ws-1' } }),
       );
-      getBusinessTrpcHeaders.mockResolvedValue({});
       restore();
     });
 
@@ -167,53 +142,27 @@ describe('ModelsService', () => {
   });
 
   describe('getModels', () => {
-    it('should call the endpoint for runtime provider when server fetching', async () => {
-      (fetch as Mock).mockResolvedValueOnce(
-        new Response(JSON.stringify({ models: [] }), { status: 200 }),
-      );
+    it.each(['openai', 'custom-provider', 'ollama'])(
+      'lists %s models through its server endpoint, even with client fetching configured',
+      async (provider) => {
+        const spyIsClient = vi
+          .spyOn(aiProviderSelectors, 'isProviderFetchOnClient')
+          .mockReturnValue(() => true);
+        oneShotRelay.needsRelay.mockReturnValue(true);
+        getBusinessTrpcHeaders.mockResolvedValueOnce({ 'X-Workspace-Id': 'ws-1' });
+        const models = [{ id: 'model-1' }];
+        (fetch as Mock).mockResolvedValueOnce(new Response(JSON.stringify(models)));
 
-      await modelsService.getModels('openai');
+        await expect(modelsService.getModels(provider)).resolves.toEqual(models);
 
-      expect(mockedResolveRuntimeProvider).toHaveBeenCalledWith('openai');
-      expect(fetch).toHaveBeenCalledWith('/webapi/models/openai', { headers: {} });
-      expect(mockedInitializeWithClientStore).not.toHaveBeenCalled();
-    });
-
-    it('should map custom provider to runtime provider endpoint', async () => {
-      mockedResolveRuntimeProvider.mockImplementation(() => 'openai');
-      (fetch as Mock).mockResolvedValueOnce(
-        new Response(JSON.stringify({ models: [] }), { status: 200 }),
-      );
-
-      await modelsService.getModels('custom-provider');
-
-      expect(mockedResolveRuntimeProvider).toHaveBeenCalledWith('custom-provider');
-      // API endpoint uses original provider, allowing server to query correct config
-      expect(fetch).toHaveBeenCalledWith('/webapi/models/custom-provider', { headers: {} });
-      expect(mockedInitializeWithClientStore).not.toHaveBeenCalled();
-    });
-
-    it('should fetch models on client when isProviderFetchOnClient is true', async () => {
-      // Mock isProviderFetchOnClient to return true
-      const spyIsClient = vi
-        .spyOn(aiProviderSelectors, 'isProviderFetchOnClient')
-        .mockReturnValue(() => true);
-      // Mock initializeWithClientStore to return a runtime with a models() method
-      const mockModels = vi.fn().mockResolvedValue({ models: ['model1', 'model2'] });
-      mockedInitializeWithClientStore.mockResolvedValue({ models: mockModels } as any);
-
-      const result = await modelsService.getModels('openai');
-
-      expect(spyIsClient).toHaveBeenCalledWith('openai');
-      expect(mockedInitializeWithClientStore).toHaveBeenCalledWith({
-        provider: 'openai',
-        runtimeProvider: 'openai',
-      });
-      expect(mockModels).toHaveBeenCalled();
-      expect(result).toEqual({ models: ['model1', 'model2'] });
-
-      spyIsClient.mockRestore();
-    });
+        expect(fetch).toHaveBeenCalledWith(`/webapi/models/${provider}`, {
+          headers: { 'X-Workspace-Id': 'ws-1' },
+        });
+        expect(oneShotRelay.run).not.toHaveBeenCalled();
+        expect(mockedInitializeWithClientStore).not.toHaveBeenCalled();
+        spyIsClient.mockRestore();
+      },
+    );
 
     it('should throw model fetch error details when server response is not ok', async () => {
       (fetch as Mock).mockResolvedValueOnce(
@@ -267,18 +216,6 @@ describe('ModelsService', () => {
       (fetch as Mock).mockRejectedValueOnce(new Error('network down'));
 
       await expect(modelsService.getModels('openai')).rejects.toThrow('network down');
-    });
-
-    it('should propagate client runtime model fetch errors', async () => {
-      const spyIsClient = vi
-        .spyOn(aiProviderSelectors, 'isProviderFetchOnClient')
-        .mockReturnValue(() => true);
-      const mockModels = vi.fn().mockRejectedValue(new Error('client runtime failed'));
-      mockedInitializeWithClientStore.mockResolvedValue({ models: mockModels } as any);
-
-      await expect(modelsService.getModels('openai')).rejects.toThrow('client runtime failed');
-
-      spyIsClient.mockRestore();
     });
   });
 });

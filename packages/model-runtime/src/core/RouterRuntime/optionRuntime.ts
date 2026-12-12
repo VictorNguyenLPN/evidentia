@@ -20,7 +20,13 @@ export const createRuntimeFromOption = async (
   optionItem: RouterOptionItem,
 ) => {
   const startedAt = Date.now();
-  const { apiType: optionApiType, id: channelId, remark, ...optionOverrides } = optionItem;
+  const {
+    apiType: optionApiType,
+    createRuntime,
+    id: channelId,
+    remark,
+    ...optionOverrides
+  } = optionItem;
   delete optionOverrides.weight;
   const resolvedApiType = optionApiType ?? router.apiType;
   const finalOptions = {
@@ -34,6 +40,12 @@ export const createRuntimeFromOption = async (
     provider: deps.id,
     routerId: router.id ?? deps.id,
   };
+
+  if (createRuntime) {
+    const runtime = await createRuntime();
+    setRuntimeSignatureScopeSource(runtime, signatureScopeSource);
+    return { channelId, id: resolvedApiType, remark, runtime };
+  }
 
   /**
    * Vertex AI uses GoogleGenAI credentials flow rather than API keys.

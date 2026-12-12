@@ -6,6 +6,7 @@ import { getReferralStatus, getSubscriptionPlan } from '@/business/server/user';
 import { MessageModel } from '@/database/models/message';
 import { SessionModel } from '@/database/models/session';
 import { UserModel } from '@/database/models/user';
+import { getActiveServiceModelRecommendations } from '@/server/services/systemAgent/serviceModels';
 
 import { userRouter } from '.';
 
@@ -21,6 +22,10 @@ vi.mock('@/database/models/session');
 vi.mock('@/database/models/user');
 vi.mock('@/server/modules/KeyVaultsEncrypt');
 vi.mock('@/server/modules/S3');
+vi.mock(import('@/server/services/systemAgent/serviceModels'), async (importOriginal) => ({
+  ...(await importOriginal()),
+  getActiveServiceModelRecommendations: vi.fn(),
+}));
 vi.mock('@/server/services/user');
 vi.mock('@/server/services/understanding/service', () => ({
   createUnderstandingService: vi.fn(),
@@ -44,6 +49,7 @@ describe('userRouter.getUserState with a run operation token', () => {
     vi.clearAllMocks();
     vi.mocked(getReferralStatus).mockResolvedValue(undefined);
     vi.mocked(getSubscriptionPlan).mockResolvedValue(Plans.Free);
+    vi.mocked(getActiveServiceModelRecommendations).mockResolvedValue({ llm: 'recommended-llm' });
     vi.mocked(UserModel).mockImplementation(function () {
       return {
         getUserSettings: vi.fn().mockResolvedValue(settings),
@@ -73,6 +79,7 @@ describe('userRouter.getUserState with a run operation token', () => {
     });
     expect(getSubscriptionPlan).not.toHaveBeenCalled();
     expect(getReferralStatus).not.toHaveBeenCalled();
+    expect(getActiveServiceModelRecommendations).not.toHaveBeenCalled();
   });
 
   it('still returns the full state, credentials included, to a user session', async () => {
@@ -82,5 +89,6 @@ describe('userRouter.getUserState with a run operation token', () => {
 
     expect(state.email).toBe('owner@example.com');
     expect(state.settings).toEqual(settings);
+    expect(state.serviceModelRecommendations).toEqual({ llm: 'recommended-llm' });
   });
 });

@@ -25,9 +25,6 @@ export const componentMap = {
       loading: loading('Settings > Conversation'),
     },
   ),
-  [SettingsTabs.Provider]: dynamic(() => import('../provider').then((m) => ({ default: m.Page })), {
-    loading: loading('Settings > Provider'),
-  }),
   [SettingsTabs.ServiceModel]: dynamic(
     () => import('../service-model').then((m) => ({ default: m.Page })),
     {

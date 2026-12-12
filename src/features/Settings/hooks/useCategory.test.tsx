@@ -70,14 +70,13 @@ describe('legal settings', () => {
       SettingsTabs.Appearance,
       SettingsTabs.Conversation,
       SettingsTabs.Hotkey,
-      SettingsTabs.Provider,
       SettingsTabs.ServiceModel,
       SettingsTabs.Storage,
       SettingsTabs.Trash,
       SettingsTabs.About,
     ]);
   });
-  it('respects deployment provider settings', () => {
+  it('keeps provider management out of personal settings', () => {
     const { result } = renderHook(() => useCategory(), { wrapper: createWrapper(false) });
     expect(result.current.flatMap((group) => group.items.map((item) => item.key))).not.toContain(
       SettingsTabs.Provider,

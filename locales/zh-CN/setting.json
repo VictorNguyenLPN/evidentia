@@ -1711,6 +1711,7 @@
   "serviceModel.customModel": "指定模型",
   "serviceModel.desc": "Evidentia 后台任务用的模型。默认跟随系统推荐，有新模型时自动升级。",
   "serviceModel.executorManaged": "默认聊天模型在服务模型设置中配置。",
+  "serviceModel.noEnabledModels": "管理员尚未启用适用的模型",
   "serviceModel.noProviderModels": "此提供商没有适用于此角色的可用模型。",
   "serviceModel.off": "不启用",
   "serviceModel.onboarding.error": "无法保存模型选择，请重试。",

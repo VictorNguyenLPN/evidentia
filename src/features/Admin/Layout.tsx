@@ -1,4 +1,4 @@
-import { Outlet, useMatches } from 'react-router';
+import { Outlet, useMatch, useMatches } from 'react-router';
 
 import { AsyncError } from '@/components/AsyncError';
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
@@ -13,6 +13,7 @@ import { AdminSidebar } from './Sidebar';
 const AdminLayout = () => {
   const { data, error, isPending, refetch } = useSession();
   const matches = useMatches();
+  const providerPage = useMatch('/admin/provider/:providerId?');
   const title = useRouteTitle(findRouteTitleKey(matches.map(({ handle }) => handle)));
   const user = data?.user;
   const isAdmin = hasAdminRole(user?.role);
@@ -33,7 +34,11 @@ const AdminLayout = () => {
   return (
     <>
       <AdminSidebar showSections={!isPending && !error && isAdmin} />
-      <LibrarySurface title={title ?? ''}>{content}</LibrarySurface>
+      {providerPage && isAdmin && !error && !isPending ? (
+        content
+      ) : (
+        <LibrarySurface title={title ?? ''}>{content}</LibrarySurface>
+      )}
     </>
   );
 };

@@ -246,15 +246,7 @@ export const VideoGenerationBatchItem = memo<VideoGenerationBatchItemProps>(
       generation.task.error?.name === AsyncTaskErrorType.InvalidProviderAPIKey;
 
     if (isInvalidApiKey) {
-      return (
-        <GenerationInvalidAPIKey
-          provider={batch.provider}
-          onNavigate={() => {
-            if (!activeTopicId) return;
-            removeGenerationBatch(batch.id, activeTopicId);
-          }}
-        />
-      );
+      return <GenerationInvalidAPIKey provider={batch.provider} />;
     }
 
     const renderContent = () => {

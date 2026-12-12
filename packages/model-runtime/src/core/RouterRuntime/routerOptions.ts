@@ -15,6 +15,7 @@ import type {
   HandleCreateVideoWebhookResult,
   ILobeAgentRuntimeErrorType,
 } from '../../types';
+import type { LobeRuntimeAI } from '../BaseAI';
 import type {
   CreateImageOptions,
   CreateVideoOptions,
@@ -45,6 +46,7 @@ export interface ProviderIniOptions extends Record<string, any> {
  */
 export interface RouterOptionItem extends ProviderIniOptions {
   apiType?: ApiType;
+  createRuntime?: () => Promise<LobeRuntimeAI>;
   id?: string;
   remark?: string;
   /** Relative share of new user bindings; zero keeps the channel as fallback only. */

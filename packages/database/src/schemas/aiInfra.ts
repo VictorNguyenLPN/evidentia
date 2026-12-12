@@ -1,7 +1,8 @@
-import type { AiProviderConfig, AiProviderSettings } from '@lobechat/types';
-import { isNotNull, isNull } from 'drizzle-orm';
+import type { AiProviderConfig, AiProviderSettings, ServiceModelRole } from '@lobechat/types';
+import { and, isNotNull, isNull, or } from 'drizzle-orm';
 import {
   boolean,
+  check,
   index,
   integer,
   jsonb,
@@ -31,9 +32,7 @@ export const aiProviders = pgTable(
      */
     _id: uuid('_id').defaultRandom().notNull().primaryKey(),
 
-    userId: text('user_id')
-      .references(() => users.id, { onDelete: 'cascade' })
-      .notNull(),
+    userId: text('user_id').references(() => users.id, { onDelete: 'cascade' }),
 
     sort: integer('sort'),
     enabled: boolean('enabled'),
@@ -58,6 +57,10 @@ export const aiProviders = pgTable(
     ...timestamps,
   },
   (table) => [
+    check('ai_providers_scope_check', or(isNotNull(table.userId), isNull(table.workspaceId))!),
+    uniqueIndex('ai_providers_managed_id_unique')
+      .on(table.id)
+      .where(and(isNull(table.userId), isNull(table.workspaceId))!),
     uniqueIndex('ai_providers_id_user_id_unique')
       .on(table.id, table.userId)
       .where(isNull(table.workspaceId)),
@@ -93,9 +96,7 @@ export const aiModels = pgTable(
     type: varchar('type', { length: 20 }).default('chat').notNull(),
     sort: integer('sort'),
 
-    userId: text('user_id')
-      .references(() => users.id, { onDelete: 'cascade' })
-      .notNull(),
+    userId: text('user_id').references(() => users.id, { onDelete: 'cascade' }),
     pricing: jsonb('pricing'),
     parameters: jsonb('parameters').default({}),
     config: jsonb('config'),
@@ -110,6 +111,10 @@ export const aiModels = pgTable(
     ...timestamps,
   },
   (table) => [
+    check('ai_models_scope_check', or(isNotNull(table.userId), isNull(table.workspaceId))!),
+    uniqueIndex('ai_models_managed_id_provider_id_unique')
+      .on(table.id, table.providerId)
+      .where(and(isNull(table.userId), isNull(table.workspaceId))!),
     uniqueIndex('ai_models_id_provider_id_user_id_unique')
       .on(table.id, table.providerId, table.userId)
       .where(isNull(table.workspaceId)),
@@ -123,3 +128,8 @@ export const aiModels = pgTable(
 
 export type NewAiModelItem = Omit<typeof aiModels.$inferInsert, 'userId'>;
 export type AiModelSelectItem = typeof aiModels.$inferSelect;
+
+export const serviceModelRecommendations = pgTable('service_model_recommendations', {
+  model: text('model').notNull(),
+  role: text('role').$type<ServiceModelRole>().primaryKey(),
+});

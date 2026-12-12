@@ -642,7 +642,7 @@ const ErrorMessageExtra = memo<ErrorExtraProps>(
         }
 
         case AgentRuntimeErrorType.NoOpenAIAPIKey: {
-          return <ChatInvalidAPIKey id={data.id} provider={data.error?.body?.provider} />;
+          return <ChatInvalidAPIKey provider={data.error?.body?.provider} />;
         }
 
         default: {
@@ -658,7 +658,7 @@ const ErrorMessageExtra = memo<ErrorExtraProps>(
     if (dedicatedCard) return dedicatedCard;
 
     if (error?.type?.toString().includes('Invalid')) {
-      return <ChatInvalidAPIKey id={data.id} provider={data.error?.body?.provider} />;
+      return <ChatInvalidAPIKey provider={data.error?.body?.provider} />;
     }
 
     // Show a report action for unknown or fallback-bucket traceable errors.

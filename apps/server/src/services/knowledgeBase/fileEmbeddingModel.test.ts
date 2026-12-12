@@ -12,6 +12,15 @@ import { getServerDefaultFilesConfig } from '@/server/globalConfig';
 import { resolveFileEmbeddingModel } from './fileEmbeddingModel';
 
 const workspace = vi.hoisted(() => ({ getSettings: vi.fn() }));
+const getManagedModelRoutes = vi.hoisted(() => vi.fn());
+const readRecommendations = vi.hoisted(() => vi.fn());
+vi.mock('@/database/repositories/aiInfra/serviceModelRecommendations', () => ({
+  readServiceModelRecommendations: readRecommendations,
+}));
+vi.mock('@/server/services/managedAi', () => ({
+  getManagedModelRoutes,
+  MANAGED_PROVIDER_ID: 'evidentia',
+}));
 vi.mock('@/database/models/workspace', () => ({
   WorkspaceModel: class {
     getSettings = workspace.getSettings;
@@ -32,10 +41,27 @@ const withSettings = (systemAgent?: Record<string, unknown>) => {
 describe('resolveFileEmbeddingModel', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    readRecommendations.mockResolvedValue({});
+    getManagedModelRoutes.mockResolvedValue(new Map());
     workspace.getSettings.mockResolvedValue({});
     vi.mocked(getServerDefaultFilesConfig).mockReturnValue({
       embeddingModel: { model: 'bge-m3', provider: 'ollama' },
     } as any);
+  });
+
+  it('uses the administrator recommendation with the upstream embedding key', async () => {
+    const ref = { model: 'recommended-embedding', provider: 'configured-upstream' };
+    withSettings();
+    readRecommendations.mockResolvedValue({ embedding: ref.model });
+    getManagedModelRoutes.mockResolvedValue(
+      new Map([[ref.model, [{ id: ref.model, providerId: ref.provider, type: 'embedding' }]]]),
+    );
+
+    await expect(resolveFileEmbeddingModel(serverDB, 'member')).resolves.toEqual({
+      ...ref,
+      key: getEmbeddingModelKey(ref),
+      legacy: false,
+    });
   });
 
   it('uses the model picked in Service Model over DEFAULT_FILES_CONFIG', async () => {
@@ -94,6 +120,24 @@ describe('resolveFileEmbeddingModel', () => {
     withSettings({ roles: { embedding: null } });
     await expect(resolveFileEmbeddingModel(serverDB, 'user-1')).resolves.toMatchObject({
       ...RECOMMENDED_SERVICE_MODELS.embedding,
+      legacy: false,
+    });
+  });
+
+  it('keeps the embedding key tied to the managed upstream that creates those vectors', async () => {
+    withSettings({ roles: { embedding: { model: 'managed-embedding', provider: 'evidentia' } } });
+    getManagedModelRoutes.mockResolvedValue(
+      new Map([
+        [
+          'managed-embedding',
+          [{ id: 'managed-embedding', providerId: 'configured-upstream', type: 'embedding' }],
+        ],
+      ]),
+    );
+    const ref = { model: 'managed-embedding', provider: 'configured-upstream' };
+    await expect(resolveFileEmbeddingModel(serverDB, 'member')).resolves.toEqual({
+      ...ref,
+      key: getEmbeddingModelKey(ref),
       legacy: false,
     });
   });

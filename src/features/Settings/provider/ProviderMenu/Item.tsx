@@ -18,10 +18,10 @@ const ProviderItem = memo<ProviderItemProps>(
   ({ id, name, source, enabled, logo, onClick = () => {} }) => {
     const location = useLocation();
 
-    // Extract providerId from pathname: /settings/provider/xxx -> xxx
+    // Extract providerId from pathname: /admin/provider/xxx -> xxx
     const activeKey = useMemo(() => {
       const pathParts = location.pathname.split('/');
-      // pathname is like /settings/provider/all or /settings/provider/openai
+      // pathname is like /admin/provider/all or /admin/provider/openai
       if (pathParts.length >= 4 && pathParts[2] === 'provider') {
         return pathParts[3];
       }

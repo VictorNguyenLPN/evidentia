@@ -4,6 +4,9 @@ import { SERVER_DEFAULT_HETEROGENEOUS_AGENT_TYPES } from '@lobechat/heterogeneou
 import {
   AgentRuntimeError,
   AgentRuntimeErrorType,
+  awaitFirstResponseChunk,
+  createRouterRuntime,
+  type LobeRuntimeAI,
   mergeModelRuntimeHooks,
   ModelRuntime,
   type ModelRuntimeHooks,
@@ -30,7 +33,6 @@ import { safeParseJSON } from '@lobechat/utils';
 import type { AiFullModelCard } from 'model-bank';
 import { isAiModelVisible, ModelProvider } from 'model-bank';
 import { AiProviderBaseURLSchema } from 'model-bank/aiProvider';
-import { DEFAULT_MODEL_PROVIDER_LIST } from 'model-bank/modelProviders';
 
 import { getBusinessModelRuntimeHooks } from '@/business/server/model-runtime';
 import { AiProviderModel } from '@/database/models/aiProvider';
@@ -38,7 +40,7 @@ import { type LobeChatDatabase } from '@/database/types';
 import { getLLMConfig } from '@/envs/llm';
 import { getServerAiProviderConfig } from '@/server/globalConfig';
 import { createLLMGenerationTracingHook } from '@/server/services/llmGenerationTracing/hook';
-import { ensureFreshOAuthToken } from '@/server/services/oauthDeviceFlow/refresh';
+import { getManagedModelRoutes, MANAGED_PROVIDER_ID } from '@/server/services/managedAi';
 
 import { KeyVaultsGateKeeper } from '../KeyVaultsEncrypt';
 import { apiKeyManager } from './apiKeyManager';
@@ -527,12 +529,11 @@ export const initModelRuntimeWithUserPayload = (
 /**
  * Async variant that resolves the provider runtime module dynamically before constructing the guarded instance.
  */
-export const initModelRuntimeWithUserPayloadAsync = async (
+const createGuardedProviderRuntime = async (
   provider: string,
   payload: ClientSecretPayload,
-  params: any = {},
-  hooks?: ModelRuntimeHooks,
-) => {
+  params: Record<string, unknown> = {},
+): Promise<LobeRuntimeAI> => {
   const { runtimeProvider, userEndpoints } = validateAndBuildGuardEndpoints(provider, payload);
 
   if (runtimeProvider === ModelProvider.VertexAI) {
@@ -548,7 +549,7 @@ export const initModelRuntimeWithUserPayloadAsync = async (
       provider,
     });
 
-    return new ModelRuntime(runtime, hooks);
+    return runtime;
   }
 
   const runtimeParams = {
@@ -563,82 +564,148 @@ export const initModelRuntimeWithUserPayloadAsync = async (
     provider,
   });
 
-  return new ModelRuntime(runtime, hooks);
+  return runtime;
 };
 
-/**
- * Initialize ModelRuntime by reading user's provider configuration from database
- *
- * This function replaces the pattern of passing userPayload from frontend.
- * It reads the user's AI provider configuration from the database, decrypts
- * the keyVaults, and initializes the ModelRuntime.
- *
- * @param db - The database instance
- * @param userId - The user ID
- * @param provider - The model provider (e.g., 'openai', 'azure')
- * @returns Promise<ModelRuntime> - The initialized ModelRuntime instance
- *
- * @example
- * ```typescript
- * const modelRuntime = await initModelRuntimeFromDB(db, userId, 'openai');
- * const response = await modelRuntime.chat({ messages, model });
- * ```
- */
+export const initModelRuntimeWithUserPayloadAsync = async (
+  provider: string,
+  payload: ClientSecretPayload,
+  params: Record<string, unknown> = {},
+  hooks?: ModelRuntimeHooks,
+) => new ModelRuntime(await createGuardedProviderRuntime(provider, payload, params), hooks);
+
+const getManagedProviderRuntime = async (
+  db: LobeChatDatabase,
+  userId: string,
+  provider: string,
+  workspaceId?: string,
+) => {
+  const config = await new AiProviderModel(db, null).getAiProviderById(
+    provider,
+    KeyVaultsGateKeeper.getUserKeyVaults,
+  );
+  const runtimeProvider = resolveRuntimeProvider(provider, config?.settings?.sdkType);
+  const payload = buildPayloadFromKeyVaults(
+    (config?.keyVaults ?? {}) as ProviderKeyVaults,
+    runtimeProvider,
+  );
+  const runtime = await createGuardedProviderRuntime(provider, payload, {
+    maxRetries: 0,
+    timeout: 25_000,
+    userId,
+    workspaceId,
+  });
+  return { mode: config?.config?.enableResponseApi, runtime };
+};
+
+/** Direct access is reserved for the Admin connection test and catalog import. */
+export const initManagedProviderRuntime = async (
+  db: LobeChatDatabase,
+  userId: string,
+  provider: string,
+) => new ModelRuntime((await getManagedProviderRuntime(db, userId, provider)).runtime);
+
+const withManagedChatOptions = (
+  { mode, runtime }: Awaited<ReturnType<typeof getManagedProviderRuntime>>,
+  provider: string,
+  deploymentName?: string,
+): LobeRuntimeAI => {
+  if (!runtime.chat) return runtime;
+  const chat = runtime.chat.bind(runtime);
+  return new Proxy(runtime, {
+    get(target, key) {
+      if (key !== 'chat') {
+        const value = Reflect.get(target, key, target);
+        return typeof value === 'function' ? value.bind(target) : value;
+      }
+      const managedChat: NonNullable<LobeRuntimeAI['chat']> = async (payload, options) => {
+        const controller = new AbortController();
+        const deadline = setTimeout(
+          () => controller.abort(new Error('Provider response timed out')),
+          25_000,
+        );
+        const signal = options?.signal
+          ? AbortSignal.any([options.signal, controller.signal])
+          : controller.signal;
+        try {
+          const response = await chat(
+            {
+              ...payload,
+              ...(typeof mode === 'boolean' && { apiMode: mode ? 'responses' : 'chatCompletion' }),
+              ...(deploymentName && { model: deploymentName }),
+            },
+            { ...options, signal },
+          );
+          if (!response.ok)
+            throw AgentRuntimeError.chat({
+              error: { message: 'Provider request failed', status: response.status },
+              errorType: AgentRuntimeErrorType.ProviderBizError,
+              provider,
+            });
+          return await awaitFirstResponseChunk(response);
+        } catch (error) {
+          if (options?.signal?.aborted || !controller.signal.aborted) throw error;
+          throw AgentRuntimeError.chat({
+            error: { message: 'Provider response timed out', status: 504 },
+            errorType: AgentRuntimeErrorType.ProviderBizError,
+            provider,
+          });
+        } finally {
+          clearTimeout(deadline);
+        }
+      };
+      return managedChat;
+    },
+  });
+};
+
 export const initModelRuntimeFromDB = async (
   db: LobeChatDatabase,
   userId: string,
   provider: string,
   workspaceId?: string,
 ): Promise<ModelRuntime> => {
-  // 1. Get user's provider configuration from database
-  const aiProviderModel = new AiProviderModel(db, userId, workspaceId);
-
-  // Use getAiProviderById with KeyVaultsGateKeeper.getUserKeyVaults as decryptor
-  const providerConfig = await aiProviderModel.getAiProviderById(
-    provider,
-    KeyVaultsGateKeeper.getUserKeyVaults,
+  const businessHooks = getBusinessModelRuntimeHooks(userId, MANAGED_PROVIDER_ID, workspaceId);
+  const tracingHooks = createLLMGenerationTracingHook(userId, MANAGED_PROVIDER_ID, workspaceId);
+  const ManagedRuntime = createRouterRuntime({
+    id: MANAGED_PROVIDER_ID,
+    onRouteAttemptFinished: async () => {},
+    routers: async (_, { model }) => {
+      const choices = model ? (await getManagedModelRoutes(db)).get(model) : undefined;
+      if (!choices?.length) return [];
+      const type = choices[0].type;
+      // An embedding index is tied to the provider that generated its vectors.
+      // Polling for an asynchronous media job likewise belongs to one provider.
+      const candidates =
+        type === 'embedding'
+          ? [
+              choices.find((choice) => choice.providerId === provider && choice.type === type) ??
+                choices[0],
+            ]
+          : choices.filter((choice) => choice.type === type);
+      return [
+        {
+          apiType: 'openai',
+          id: model,
+          models: model ? [model] : undefined,
+          options: candidates.map(({ config, providerId }) => ({
+            createRuntime: async () =>
+              withManagedChatOptions(
+                await getManagedProviderRuntime(db, userId, providerId, workspaceId),
+                providerId,
+                config?.deploymentName,
+              ),
+            id: providerId,
+          })),
+        },
+      ];
+    },
+    shouldFallbackChatAttempt: ({ outcome }) => outcome === 'empty' || outcome === 'interrupted',
+  });
+  return new ModelRuntime(
+    new ManagedRuntime({ apiKey: MANAGED_PROVIDER_ID, userId }),
+    mergeModelRuntimeHooks(businessHooks, tracingHooks),
   );
-
-  // 2. Resolve the runtime provider for custom providers
-  // For custom providers, use sdkType from settings (defaults to 'openai')
-  const sdkType = providerConfig?.settings?.sdkType;
-  const runtimeProvider = resolveRuntimeProvider(provider, sdkType);
-
-  // 3. Build ClientSecretPayload from keyVaults based on runtimeProvider
-  // This ensures provider-specific fields (e.g., cloudflareBaseURLOrAccountID) are included
-  let keyVaults = (providerConfig?.keyVaults || {}) as ProviderKeyVaults;
-
-  // 3.5. OAuth device-flow providers with rotating refresh tokens (e.g.
-  // SuperGrok): proactively refresh + persist the token pair before building
-  // the payload. Mounted here because every server-side LLM call path (webapi
-  // chat, agent runtime transport, async image/video, lambda routers)
-  // converges on this function.
-  const oauthDeviceFlowConfig = DEFAULT_MODEL_PROVIDER_LIST.find((p) => p.id === provider)?.settings
-    ?.oauthDeviceFlow;
-  if (oauthDeviceFlowConfig?.refreshTokenGrant) {
-    const freshKeyVaults = await ensureFreshOAuthToken({
-      config: oauthDeviceFlowConfig,
-      db,
-      keyVaults,
-      providerId: provider,
-      userId,
-      workspaceId,
-    });
-    keyVaults = { ...keyVaults, ...freshKeyVaults } as ProviderKeyVaults;
-  }
-
-  const payload = buildPayloadFromKeyVaults(keyVaults, runtimeProvider);
-
-  // 4. Get business hooks (billing in cloud, undefined in OSS)
-  const businessHooks = getBusinessModelRuntimeHooks(userId, provider, workspaceId);
-
-  // 5. Compose with the per-call llm_generation_tracing hook (no-op when the
-  //    service is unconfigured, so OSS / self-hosted setups pay nothing for it).
-  const tracingHooks = createLLMGenerationTracingHook(userId, provider, workspaceId);
-  const hooks = mergeModelRuntimeHooks(businessHooks, tracingHooks);
-
-  // 6. Initialize ModelRuntime with the payload and hooks using the lazy provider loader
-  return initModelRuntimeWithUserPayloadAsync(provider, payload, { userId, workspaceId }, hooks);
 };
 
 /**
@@ -657,26 +724,14 @@ export type ProviderResponseApiMode = 'responses' | 'chatCompletion';
 
 export const resolveProviderResponseApiMode = async (
   db: LobeChatDatabase,
-  userId: string,
+  _userId: string,
   provider: string,
-  workspaceId?: string,
+  _workspaceId?: string,
 ): Promise<ProviderResponseApiMode | undefined> => {
-  try {
-    const providerConfig = await new AiProviderModel(db, userId, workspaceId).getAiProviderById(
-      provider,
-    );
-
-    const enableResponseApi = providerConfig?.config?.enableResponseApi;
-
-    if (typeof enableResponseApi !== 'boolean') return undefined;
-
-    return enableResponseApi ? 'responses' : 'chatCompletion';
-  } catch (error) {
-    // A provider-config read must never fail a run: fall back to the model default.
-    console.error('[ModelRuntime] Failed to resolve provider response api mode:', error);
-
-    return undefined;
-  }
+  if (provider === MANAGED_PROVIDER_ID) return;
+  const config = await new AiProviderModel(db, null).findById(provider);
+  const enabled = config?.config?.enableResponseApi;
+  if (typeof enabled === 'boolean') return enabled ? 'responses' : 'chatCompletion';
 };
 
 export interface ServerDefaultHeterogeneousModelReference {

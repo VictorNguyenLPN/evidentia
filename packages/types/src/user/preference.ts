@@ -10,7 +10,7 @@ import type { UserAgentOnboarding } from './agentOnboarding';
 import type { UserOnboarding } from './onboarding';
 import type { UserSettings } from './settings';
 import type { NotificationSettings } from './settings/notification';
-import type { ServiceModelSelection } from './settings/serviceModels';
+import type { ServiceModelRecommendations, ServiceModelSelection } from './settings/serviceModels';
 
 /**
  * Per-agent override for the device execution decision. Stored on
@@ -478,6 +478,7 @@ export interface UserInitializationState {
    * Referral lifecycle status for the current user (invitee side).
    */
   referralStatus?: ReferralStatusString;
+  serviceModelRecommendations?: ServiceModelRecommendations;
   settings: PartialDeep<UserSettings>;
   subscriptionPlan?: Plans;
   userId?: string;

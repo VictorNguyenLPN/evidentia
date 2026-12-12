@@ -1,4 +1,4 @@
-import { Button, Flexbox, SortableList, toast } from '@lobehub/ui';
+import { Button, Flexbox, SortableList, Text, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useState } from 'react';
@@ -44,6 +44,7 @@ const ConfigGroupModal = memo<ConfigGroupModalProps>(({ open, onCancel, defaultI
       onCancel={onCancel}
     >
       <Flexbox gap={16}>
+        <Text type="secondary">{t('sortModal.priorityDescription')}</Text>
         <SortableList
           items={items}
           renderItem={(item: AiProviderListItem) => (

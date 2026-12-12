@@ -15,20 +15,16 @@ import {
 } from 'model-bank';
 import { z } from 'zod';
 
-import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';
-import {
-  requireWorkspaceRoleWhenScoped,
-  wsCompatProcedure,
-} from '@/business/server/trpc-middlewares/workspaceAuth';
+import { wsCompatProcedure } from '@/business/server/trpc-middlewares/workspaceAuth';
 import { AiModelModel } from '@/database/models/aiModel';
-import { UserModel } from '@/database/models/user';
-import { AiInfraRepos } from '@/database/repositories/aiInfra';
-import { router } from '@/libs/trpc/lambda';
+import { authedProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
-import { getServerGlobalConfig } from '@/server/globalConfig';
-import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
-import { getUserScopedAiProviderModelList } from '@/server/services/aiProviderAccess';
-import { type ProviderConfig } from '@/types/user/settings';
+import { requireSystemAdmin } from '@/server/services/admin/authorization';
+import {
+  getManagedAiInfra,
+  getManagedModelCatalog,
+  MANAGED_PROVIDER_ID,
+} from '@/server/services/managedAi';
 
 /**
  * Released clients still send the legacy effort extend params in model
@@ -68,7 +64,9 @@ const getPostgresErrorField = (error: unknown, field: 'code' | 'constraint') => 
 
 const isDuplicateAiModelError = (error: unknown) =>
   getPostgresErrorField(error, 'code') === '23505' &&
-  getPostgresErrorField(error, 'constraint') === AI_MODEL_UNIQUE_CONSTRAINT;
+  [AI_MODEL_UNIQUE_CONSTRAINT, 'ai_models_managed_id_provider_id_unique'].includes(
+    getPostgresErrorField(error, 'constraint') ?? '',
+  );
 
 const throwDuplicateAiModelError = (id: string): never => {
   throw new TRPCError({
@@ -77,31 +75,14 @@ const throwDuplicateAiModelError = (id: string): never => {
   });
 };
 
-const aiModelProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) => {
-  const { ctx } = opts;
-  const wsId = ctx.workspaceId ?? undefined;
-
-  const gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();
-  const { aiProvider } = await getServerGlobalConfig();
-
-  return opts.next({
-    ctx: {
-      aiInfraRepos: new AiInfraRepos(
-        ctx.serverDB,
-        ctx.userId,
-        aiProvider as Record<string, ProviderConfig>,
-        wsId,
-      ),
-      aiModelModel: new AiModelModel(ctx.serverDB, ctx.userId, wsId),
-      gateKeeper,
-      userModel: new UserModel(ctx.serverDB, ctx.userId),
-    },
-  });
+const aiModelProcedure = wsCompatProcedure.use(serverDatabase);
+const manageModels = authedProcedure.use(serverDatabase).use(async ({ ctx, next }) => {
+  await requireSystemAdmin(ctx);
+  return next({ ctx: { aiModelModel: new AiModelModel(ctx.serverDB, null) } });
 });
 
 export const aiModelRouter = router({
-  batchToggleAiModels: aiModelProcedure
-    .use(withScopedPermission('ai_model:update'))
+  batchToggleAiModels: manageModels
     .input(
       z.object({
         enabled: z.boolean(),
@@ -112,8 +93,7 @@ export const aiModelRouter = router({
     .mutation(async ({ input, ctx }) => {
       return ctx.aiModelModel.batchToggleAiModels(input.id, input.models, input.enabled);
     }),
-  batchUpdateAiModels: aiModelProcedure
-    .use(withScopedPermission('ai_model:update'))
+  batchUpdateAiModels: manageModels
     .input(
       z.object({
         id: z.string(),
@@ -134,23 +114,18 @@ export const aiModelRouter = router({
   // Model deletes are workspace-wide at the model layer (no per-user narrowing),
   // so they are Admin-or-higher in workspace mode, matching the provider
   // settings UI. Per-caller upserts (toggle/update/order) stay member-accessible.
-  clearModelsByProvider: aiModelProcedure
-    .use(withScopedPermission('ai_model:delete'))
-    .use(requireWorkspaceRoleWhenScoped('admin'))
+  clearModelsByProvider: manageModels
     .input(z.object({ providerId: z.string() }))
     .mutation(async ({ input, ctx }) => {
       return ctx.aiModelModel.clearModelsByProvider(input.providerId);
     }),
-  clearRemoteModels: aiModelProcedure
-    .use(withScopedPermission('ai_model:delete'))
-    .use(requireWorkspaceRoleWhenScoped('admin'))
+  clearRemoteModels: manageModels
     .input(z.object({ providerId: z.string() }))
     .mutation(async ({ input, ctx }) => {
       return ctx.aiModelModel.clearRemoteModels(input.providerId);
     }),
 
-  createAiModel: aiModelProcedure
-    .use(withScopedPermission('ai_model:create'))
+  createAiModel: manageModels
     .input(CreateAiModelWriteSchema)
     .mutation(async ({ input: rawInput, ctx }) => {
       const input = withCurrentSettings(rawInput, rawInput.providerId, rawInput.id);
@@ -185,7 +160,7 @@ export const aiModelRouter = router({
       }
     }),
 
-  getAiModelById: aiModelProcedure
+  getAiModelById: manageModels
     .input(z.object({ id: z.string() }))
 
     .query(async ({ input, ctx }) => {
@@ -198,7 +173,10 @@ export const aiModelRouter = router({
   getAiModelReasoningConfig: aiModelProcedure
     .input(z.object({ id: z.string(), providerId: z.string() }))
     .query(async ({ input, ctx }) => {
-      return await ctx.aiModelModel.getModelReasoningConfig(input.id, input.providerId);
+      return new AiModelModel(ctx.serverDB, ctx.userId).getModelReasoningConfig(
+        input.id,
+        input.providerId,
+      );
     }),
 
   getAiProviderModelList: aiModelProcedure
@@ -219,28 +197,31 @@ export const aiModelRouter = router({
         type: input.type,
       };
 
-      return getUserScopedAiProviderModelList(ctx.userId, input.id, options, (scopedOptions) =>
-        ctx.aiInfraRepos.getAiProviderModelList(input.id, scopedOptions),
-      );
+      if (input.id === MANAGED_PROVIDER_ID) {
+        const models = await getManagedModelCatalog(ctx.serverDB);
+        const offset = input.offset ?? 0;
+        return models
+          .filter((model) => input.enabled !== false && (!input.type || model.type === input.type))
+          .slice(offset, input.limit === undefined ? undefined : offset + input.limit)
+          .map(({ parameters: _parameters, ...model }) => model);
+      }
+      await requireSystemAdmin(ctx);
+      return (await getManagedAiInfra(ctx.serverDB)).getAiProviderModelList(input.id, options);
     }),
 
-  removeAiModel: aiModelProcedure
-    .use(withScopedPermission('ai_model:delete'))
-    .use(requireWorkspaceRoleWhenScoped('admin'))
+  removeAiModel: manageModels
     .input(z.object({ id: z.string(), providerId: z.string() }))
     .mutation(async ({ input, ctx }) => {
       return ctx.aiModelModel.delete(input.id, input.providerId);
     }),
 
-  toggleModelEnabled: aiModelProcedure
-    .use(withScopedPermission('ai_model:update'))
+  toggleModelEnabled: manageModels
     .input(ToggleAiModelEnableSchema)
     .mutation(async ({ input, ctx }) => {
       return ctx.aiModelModel.toggleModelEnabled(input);
     }),
 
-  updateAiModel: aiModelProcedure
-    .use(withScopedPermission('ai_model:update'))
+  updateAiModel: manageModels
     .input(
       z.object({
         id: z.string(),
@@ -271,11 +252,14 @@ export const aiModelRouter = router({
         model: input.id,
         provider: input.providerId,
       });
-      return ctx.aiModelModel.updateModelReasoningConfig(input.id, input.providerId, value);
+      return new AiModelModel(ctx.serverDB, ctx.userId).updateModelReasoningConfig(
+        input.id,
+        input.providerId,
+        value,
+      );
     }),
 
-  updateAiModelOrder: aiModelProcedure
-    .use(withScopedPermission('ai_model:update'))
+  updateAiModelOrder: manageModels
     .input(
       z.object({
         providerId: z.string(),

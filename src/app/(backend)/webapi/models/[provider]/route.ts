@@ -3,11 +3,10 @@ import { ChatErrorType } from '@lobechat/types';
 import { NextResponse } from 'next/server';
 
 import { checkAuth } from '@/app/(backend)/middleware/auth';
-import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
-import { runRouteWithLlmRelayRequest } from '@/server/modules/AgentRuntime/llmRelay/requestScope';
+import { LOBE_CHAT_OIDC_AUTH_HEADER } from '@/envs/auth';
+import { initManagedProviderRuntime } from '@/server/modules/ModelRuntime';
+import { requireSystemAdmin } from '@/server/services/admin/authorization';
 import { createErrorResponse } from '@/utils/errorResponse';
-
-import { resolveValidWorkspaceIdFromRequest } from '../../_utils/workspace';
 
 const getMessageFromError = (error: unknown): string | undefined => {
   if (error === null || error === undefined) return;
@@ -51,29 +50,25 @@ const createModelListErrorResponse = (provider: string, e: unknown) => {
   });
 };
 
-// A device-only provider is relayed through the requesting tab, which can take
-// the whole one-shot relay window (240 s).
 export const maxDuration = 300;
 
 export const GET = checkAuth(async (req, { params, userId, serverDB }) => {
   const provider = (await params)!.provider!;
-
   try {
-    const workspaceId = await resolveValidWorkspaceIdFromRequest({ req, serverDB, userId });
-
-    // A provider only the user's device reaches lists its models through the
-    // requesting tab (one-shot relay).
-    return await runRouteWithLlmRelayRequest(req, userId, async () => {
-      // Read user's provider config from database
-      const agentRuntime = await initModelRuntimeForRequest(serverDB, userId, provider, {
-        workspaceId,
-      });
-
-      const list = await agentRuntime.models();
-
-      return NextResponse.json(list);
+    await requireSystemAdmin({
+      oidcAuth: req.headers.get(LOBE_CHAT_OIDC_AUTH_HEADER),
+      serverDB,
+      userId,
     });
-  } catch (e) {
-    return createModelListErrorResponse(provider, e);
+    const runtime = await initManagedProviderRuntime(serverDB, userId, provider);
+    return NextResponse.json(await runtime.models());
+  } catch (error) {
+    if (error && typeof error === 'object' && 'code' in error && error.code === 'FORBIDDEN') {
+      return NextResponse.json(
+        { message: 'Only system administrators can list provider models.' },
+        { status: 403 },
+      );
+    }
+    return createModelListErrorResponse(provider, error);
   }
 });

@@ -11,6 +11,7 @@ const getAiProviderById = vi.hoisted(() => vi.fn(async () => providerRow.current
 
 vi.mock('@/database/models/aiProvider', () => ({
   AiProviderModel: vi.fn(function (this: any) {
+    this.findById = () => providerRow.current;
     this.getAiProviderById = getAiProviderById;
   }),
 }));
@@ -36,7 +37,7 @@ const resolve = (provider: string, state?: any) =>
 describe('resolveLlmExecutionSite', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    providerRow.current = { fetchOnClient: undefined, keyVaults: {} };
+    providerRow.current = { fetchOnClient: true, keyVaults: {} };
     vi.mocked(getServerFeatureFlagsStateFromRuntimeConfig).mockResolvedValue({
       enableLlmRelay: true,
     } as any);
@@ -61,7 +62,7 @@ describe('resolveLlmExecutionSite', () => {
     ).toEqual({ site: 'server' });
   });
 
-  it('relays Ollama (fetchOnClient by default) to the client that declared it', async () => {
+  it('relays a provider with explicit deployment opt-in to the declared client', async () => {
     expect(await resolve('ollama', executor(['ollama']))).toEqual({
       preferredClientId: 'tab-a',
       runtimeProvider: 'ollama',
@@ -101,16 +102,10 @@ describe('resolveLlmExecutionSite', () => {
     expect(await resolve('ollama', executor(['ollama']))).toEqual({ site: 'server' });
   });
 
-  it('keeps Ollama on the server when the deployment proxies it (OLLAMA_PROXY_URL)', async () => {
-    vi.stubEnv('OLLAMA_PROXY_URL', 'http://ollama.internal:11434');
-    try {
-      expect(await resolve('ollama', executor(['ollama']))).toEqual({ site: 'server' });
-
-      providerRow.current = { fetchOnClient: true, keyVaults: {} };
-      expect(await resolve('ollama', executor(['ollama']))).toMatchObject({ site: 'client' });
-    } finally {
-      vi.unstubAllEnvs();
-    }
+  it('does not read device credentials when no global provider config exists', async () => {
+    providerRow.current = undefined;
+    expect(await resolve('ollama', executor(['ollama']))).toEqual({ site: 'server' });
+    expect(getAiProviderById).not.toHaveBeenCalled();
   });
 
   it('relays a custom provider with client requests enabled, with its sdkType', async () => {
@@ -136,18 +131,9 @@ describe('resolveLlmExecutionSite', () => {
     expect(await resolve('my-local-llm', executor(['my-local-llm']))).toEqual({ site: 'server' });
   });
 
-  // The client store sends a provider with only a base URL from the device
-  // whatever `fetchOnClient` says; the server must relay it the same way, or the
-  // client prepares no executor and the call fails as `no_executor`.
-  it('relays a provider with only a base URL, like the client store does', async () => {
-    providerRow.current = {
-      fetchOnClient: false,
-      keyVaults: { baseURL: 'http://127.0.0.1:1234/v1' },
-    };
-
-    expect(await resolve('my-local-llm', executor(['my-local-llm']))).toMatchObject({
-      site: 'client',
-    });
+  it('keeps a provider with only an endpoint on the server', async () => {
+    providerRow.current = { keyVaults: { baseURL: 'http://127.0.0.1:1234/v1' } };
+    expect(await resolve('my-local-llm', executor(['my-local-llm']))).toEqual({ site: 'server' });
   });
 
   it('keeps a provider whose card disables browser requests on the server', async () => {

@@ -417,6 +417,7 @@ export default {
   'providerModels.tabs.text2music': 'Music',
   'providerModels.tabs.tts': 'TTS',
   'providerModels.tabs.video': 'Video',
+  'sortModal.priorityDescription': 'Each model uses the first available provider in this order.',
   'sortModal.success': 'Sort update successful',
   'sortModal.title': 'Custom Order',
   'sortModal.update': 'Update',

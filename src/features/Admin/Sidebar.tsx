@@ -26,7 +26,11 @@ const SidebarContent = ({ showSections }: { showSections: boolean }) => {
             paddingInline={panelPaddingInline}
           >
             {Object.values(adminSections).map(({ icon, segment, titleKey }) => (
-              <NavLink end key={titleKey} to={segment ? `/admin/${segment}` : '/admin'}>
+              <NavLink
+                end={segment !== adminSections.provider.segment}
+                key={titleKey}
+                to={segment ? `/admin/${segment}` : '/admin'}
+              >
                 {({ isActive }) => <NavItem active={isActive} icon={icon} title={t(titleKey)} />}
               </NavLink>
             ))}

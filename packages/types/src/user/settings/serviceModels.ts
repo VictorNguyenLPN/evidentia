@@ -27,3 +27,4 @@ export const serviceModelSelectionSchema = z.partialRecord(
 
 export type ServiceModelSelection = z.infer<typeof serviceModelSelectionSchema>;
 export type ServiceModels = Record<ServiceModelRole, ServiceModelRef>;
+export type ServiceModelRecommendations = Partial<Record<ServiceModelRole, string>>;

@@ -12,12 +12,12 @@ const All = memo((props: { onClick: (activeTab: string) => void }) => {
   const { t } = useTranslation('modelProvider');
   const location = useLocation();
 
-  // Extract providerId from pathname: /settings/provider/xxx -> xxx
+  // Extract providerId from pathname: /admin/provider/xxx -> xxx
   const activeKey = useMemo(() => {
     const pathParts = location.pathname.split('/');
-    // pathname is like /settings/provider/all or /settings/provider/openai
-    if (pathParts.length >= 4 && pathParts[2] === 'provider') {
-      return pathParts[3];
+    // pathname is like /admin/provider/all or /admin/provider/openai
+    if (pathParts.length >= 3 && pathParts[2] === 'provider') {
+      return pathParts[3] || PROVIDER_ALL_PATH;
     }
     return null;
   }, [location.pathname]);

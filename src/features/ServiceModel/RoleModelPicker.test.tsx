@@ -1,118 +1,79 @@
 import { RECOMMENDED_SERVICE_MODELS } from '@lobechat/const';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it, vi } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 
 import { RoleModelPicker } from './RoleModelPicker';
 
 const recommended = RECOMMENDED_SERVICE_MODELS.auditor;
-const otherModel = { model: 'vision-model', provider: 'google' };
+const options = vi.hoisted(() => ({
+  current: [] as { label: string; title: string; value: string }[],
+}));
 
 vi.mock('./ServiceModelForm/useModelCatalog', () => ({
-  toOptionValue: ({ model, provider }: { model: string; provider: string }) =>
-    `${provider}/${model}`,
-  useModelName:
-    () =>
-    ({ model }: { model: string }) =>
-      model === 'typesafe/jev-1.13' ? 'Jev 1.13' : 'Gemini 3.8 Flash',
   useModelOptions: () => ({
-    groups: [
-      {
-        options: [
-          {
-            label: 'Gemini 3.8 Flash',
-            title: 'Gemini 3.8 Flash',
-            value: 'google/gemini-3.8-flash',
-          },
-          { label: 'Vision Model', title: 'Vision Model', value: 'google/vision-model' },
-        ],
-        providerId: 'google',
-        providerName: 'Google',
-      },
-    ],
+    groups: [{ options: options.current }],
     parseValue: (value: string) => ({
-      model: value.slice(value.indexOf('/') + 1),
-      provider: 'google',
+      model: value.slice('evidentia/'.length),
+      provider: 'evidentia',
     }),
   }),
 }));
 
-const getModelSelect = () =>
-  screen.getByRole('combobox', {
-    name: 'serviceModel.role.auditor.title · serviceModel.tierPicker',
-  });
-
-it('shows the recommendation next to the selected model name', () => {
-  render(
-    <RoleModelPicker followsRecommendation role="auditor" value={recommended} onChange={vi.fn()} />,
-  );
-
-  const trigger = within(getModelSelect());
-  expect(trigger.getByText('Gemini 3.8 Flash')).toBeVisible();
-  expect(trigger.getByText('serviceModel.systemRecommended')).toBeVisible();
-  expect(
-    screen.queryByRole('button', { name: 'serviceModel.systemRecommended' }),
-  ).not.toBeInTheDocument();
+beforeEach(() => {
+  options.current = [
+    { label: 'Gemini', title: 'Gemini', value: `evidentia/${recommended.model}` },
+    { label: 'Vision model', title: 'Vision model', value: 'evidentia/vision-model' },
+  ];
 });
 
-it('lets a saved pin of the same model switch to the system recommendation', async () => {
+it('shows a single picker and lets the user save a model without choosing an upstream', async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();
   render(<RoleModelPicker role="auditor" value={recommended} onChange={onChange} />);
 
-  await user.click(getModelSelect());
-  const option = await screen.findByRole('option', {
-    name: /Gemini 3\.8 Flash.*systemRecommended/,
+  const select = screen.getByRole('combobox', { name: 'serviceModel.role.auditor.title' });
+  expect(screen.getAllByRole('combobox')).toHaveLength(1);
+  await user.click(select);
+  await user.click(await screen.findByRole('option', { name: 'Vision model' }));
+  expect(onChange).toHaveBeenCalledExactlyOnceWith({
+    model: 'vision-model',
+    provider: 'evidentia',
   });
-  await user.click(option);
-
-  expect(onChange).toHaveBeenCalledExactlyOnceWith(null);
 });
 
-it('lets Decision Model return to OpenRouter even when the enabled catalogue omits OpenRouter', async () => {
-  const user = userEvent.setup();
-  const onChange = vi.fn();
-  render(
-    <RoleModelPicker
-      role="decision"
-      value={{ model: 'gemini-3.1-flash-lite', provider: 'google' }}
-      onChange={onChange}
-    />,
-  );
-
-  await user.click(
-    screen.getByRole('combobox', {
-      name: 'serviceModel.role.decision.title · serviceModel.provider',
-    }),
-  );
-  await user.click(await screen.findByRole('option', { name: 'OpenRouter' }));
-  expect(screen.getByRole('status')).toHaveTextContent('serviceModel.chooseModelToSave');
-  expect(onChange).not.toHaveBeenCalled();
-  await user.click(
-    screen.getByRole('combobox', {
-      name: 'serviceModel.role.decision.title · serviceModel.tierPicker',
-    }),
-  );
-  await user.click(await screen.findByRole('option', { name: /Jev 1\.13.*systemRecommended/ }));
-
-  expect(onChange).toHaveBeenCalledExactlyOnceWith(null);
-});
-
-it('keeps the model picker without a recommendation control in onboarding', async () => {
-  const user = userEvent.setup();
-  const onChange = vi.fn();
+it('shows the currently enabled system recommendation when a saved model is no longer enabled', () => {
   render(
     <RoleModelPicker
       role="auditor"
-      showRecommendation={false}
-      value={otherModel}
-      onChange={onChange}
+      value={{ model: 'disabled', provider: 'old' }}
+      onChange={vi.fn()}
     />,
   );
+  const trigger = within(screen.getByRole('combobox'));
+  expect(trigger.getByText('Gemini')).toBeVisible();
+  expect(trigger.getByText('serviceModel.systemRecommended')).toBeVisible();
+});
 
-  await user.click(getModelSelect());
-  expect(screen.queryByText('serviceModel.systemRecommended')).not.toBeInTheDocument();
-  await user.click(await screen.findByRole('option', { name: 'Gemini 3.8 Flash' }));
+it('shows the administrator model when the user follows the system recommendation', () => {
+  const admin = { model: 'vision-model', provider: 'evidentia' };
+  render(
+    <RoleModelPicker
+      followsRecommendation
+      recommendation={admin}
+      role="auditor"
+      value={recommended}
+      onChange={vi.fn()}
+    />,
+  );
+  const trigger = within(screen.getByRole('combobox'));
+  expect(trigger.getByText('Vision model')).toBeVisible();
+  expect(trigger.getByText('serviceModel.systemRecommended')).toBeVisible();
+});
 
-  expect(onChange).toHaveBeenCalledExactlyOnceWith(recommended);
+it('has no selectable models before the administrator enables one', () => {
+  options.current = [];
+  render(<RoleModelPicker role="auditor" value={recommended} onChange={vi.fn()} />);
+  expect(screen.getByRole('combobox')).toBeDisabled();
+  expect(screen.getByText('serviceModel.noEnabledModels')).toBeVisible();
 });

@@ -1,5 +1,6 @@
 export default {
   'serviceModel.chooseModelToSave': 'Choose a model to save this provider.',
+  'serviceModel.noEnabledModels': 'No models enabled by your administrator',
   'serviceModel.noProviderModels': 'This provider has no available models for this role.',
   'connectorMarket.action.connect': 'Connect',
   'connectorMarket.action.details': 'View details',

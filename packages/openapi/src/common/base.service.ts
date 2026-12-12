@@ -572,7 +572,13 @@ export abstract class BaseService implements IBaseService {
           const providerList = await this.db.query.aiProviders.findMany({
             where: inArray(aiProviders.id, providerIds),
           });
-          userIds = providerList.map((p) => p.userId);
+          if (providerList.some((item) => item.userId === null)) {
+            return {
+              isPermitted: false,
+              message: 'Managed models and providers require system administration',
+            };
+          }
+          userIds = providerList.flatMap((item) => (item.userId === null ? [] : [item.userId]));
           break;
         }
         case !!targetInfoIds.targetUserIds?.length: {
@@ -604,7 +610,13 @@ export abstract class BaseService implements IBaseService {
           const modelList = await this.db.query.aiModels.findMany({
             where: inArray(aiModels.id, targetInfoIds.targetModelIds),
           });
-          userIds = modelList.map((m) => m.userId);
+          if (modelList.some((item) => item.userId === null)) {
+            return {
+              isPermitted: false,
+              message: 'Managed models and providers require system administration',
+            };
+          }
+          userIds = modelList.flatMap((item) => (item.userId === null ? [] : [item.userId]));
           break;
         }
         default: {

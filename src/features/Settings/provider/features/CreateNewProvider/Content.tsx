@@ -14,9 +14,9 @@ import { Form, useForm } from '@lobehub/ui/form';
 import { AiProviderBaseURLSchema } from 'model-bank/aiProvider';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 
 import { ProviderIcon } from '@/components/LobeIcons';
-import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useAiInfraStore } from '@/store/aiInfra/store';
 import { type CreateAiProviderParams } from '@/types/aiProvider';
 
@@ -29,7 +29,7 @@ const CreateNewProviderContent = memo(() => {
   const [loading, setLoading] = useState(false);
   const createNewAiProvider = useAiInfraStore((s) => s.createNewAiProvider);
 
-  const navigate = useWorkspaceAwareNavigate();
+  const navigate = useNavigate();
   const { close } = useModalContext();
 
   const onFinish = async (values: CreateAiProviderParams) => {
@@ -46,7 +46,7 @@ const CreateNewProviderContent = memo(() => {
 
       await createNewAiProvider(finalValues);
       setLoading(false);
-      navigate(`/settings/provider/${values.id}`);
+      navigate(`/admin/provider/${values.id}`);
       toast.success(t('createNewAiProvider.createSuccess'));
       close();
     } catch (e) {

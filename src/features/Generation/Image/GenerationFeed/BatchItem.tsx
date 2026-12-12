@@ -133,15 +133,7 @@ export const GenerationBatchItem = memo<GenerationBatchItemProps>(({ batch }) =>
   );
 
   if (isInvalidApiKey) {
-    return (
-      <GenerationInvalidAPIKey
-        provider={batch.provider}
-        onNavigate={() => {
-          if (!activeTopicId) return;
-          removeGenerationBatch(batch.id, activeTopicId);
-        }}
-      />
-    );
+    return <GenerationInvalidAPIKey provider={batch.provider} />;
   }
 
   if (shouldRenderBusinessBatchItem) {

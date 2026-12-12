@@ -1,4 +1,8 @@
-import { getServiceModelSelection, resolveServiceModel } from '@lobechat/const';
+import {
+  getServiceModelRecommendation,
+  getServiceModelSelection,
+  resolveServiceModel,
+} from '@lobechat/const';
 import type { ServiceModelRole, UserSystemAgentConfig } from '@lobechat/types';
 
 import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
@@ -25,12 +29,23 @@ const getScopedSettings = (s: UserStore) => {
 };
 
 export const getServiceModel = (s: UserStore, role: ServiceModelRole) =>
-  resolveServiceModel(role, getScopedSettings(s));
+  resolveServiceModel(
+    role,
+    getScopedSettings(s),
+    undefined,
+    getServiceModelRecommendation(role, s.userState?.serviceModelRecommendations),
+  );
 
 export const getConfiguredServiceModel = (s: UserStore, role: ServiceModelRole) => {
   const settings = getScopedSettings(s);
-  if (getServiceModelSelection(role, settings) === undefined) return;
-  return resolveServiceModel(role, settings);
+  const recommendations = s.userState?.serviceModelRecommendations;
+  if (getServiceModelSelection(role, settings) === undefined && !recommendations?.[role]) return;
+  return resolveServiceModel(
+    role,
+    settings,
+    undefined,
+    getServiceModelRecommendation(role, recommendations),
+  );
 };
 
 export const getConfiguredChatLlm = (s: UserStore) => getConfiguredServiceModel(s, 'llm');

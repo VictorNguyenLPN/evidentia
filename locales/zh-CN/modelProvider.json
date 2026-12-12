@@ -344,6 +344,7 @@
   "providerModels.tabs.text2music": "音乐",
   "providerModels.tabs.tts": "TTS",
   "providerModels.tabs.video": "视频",
+  "sortModal.priorityDescription": "每个模型按此顺序使用首个可用的服务商。",
   "sortModal.success": "排序更新成功",
   "sortModal.title": "自定义排序",
   "sortModal.update": "更新",
