@@ -31,6 +31,8 @@ const RESERVED_FIRST_SEGMENTS = new Set([
   'onboarding',
   'page',
   'projects',
+  'public',
+  'private',
   'resource',
   'settings',
   'share',

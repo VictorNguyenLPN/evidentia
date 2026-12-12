@@ -4,6 +4,7 @@ import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
 
 import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
+import { LIBRARY_INDEX_PATH } from '@/features/ResourceHome/paths';
 import { SortDropdown } from '@/features/ResourceManager/components/Explorer/ToolBar/SortDropdown';
 import { AddButton } from '@/features/ResourceManager/components/Header/AddButton';
 
@@ -17,7 +18,7 @@ const Header = memo(() => {
   return (
     <>
       <SideBarHeaderLayout
-        backTo="/resource"
+        backTo={LIBRARY_INDEX_PATH}
         left={<LibraryHead id={id} />}
         right={<LibraryFavoriteButton id={id} />}
       />

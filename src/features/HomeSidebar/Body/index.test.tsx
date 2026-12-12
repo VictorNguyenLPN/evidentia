@@ -10,10 +10,14 @@ vi.mock('@/features/LegalChat/Conversations', () => ({
 }));
 vi.mock('@/hooks/useNavLayout', () => ({
   useNavLayout: () => ({
-    topNavItems: [{ key: 'resource', url: '/resource', title: 'Documents' }],
+    topNavItems: [
+      { key: 'home', title: 'New chat', url: '/' },
+      { key: 'public', title: 'Public Laws', url: '/public' },
+      { key: 'private', title: 'My documents', url: '/private' },
+    ],
   }),
 }));
-vi.mock('@/hooks/useActiveTabKey', () => ({ useActiveTabKey: () => 'resource' }));
+vi.mock('@/hooks/useActiveTabKey', () => ({ useActiveTabKey: () => 'public' }));
 vi.mock('@/features/Workspace/WorkspaceLink', () => ({
   WorkspaceLink: ({ children, to }: { children: ReactNode; to: string }) => (
     <a href={to}>{children}</a>
@@ -25,13 +29,14 @@ vi.mock('@/features/NavPanel/components/NavItem', () => ({
   ),
 }));
 
-it('renders documents and legal conversations without loading or rewriting platform sidebar preferences', () => {
+it('renders Public Laws and My documents as separate links alongside legal conversations', () => {
   render(
     <MemoryRouter>
       <Body />
     </MemoryRouter>,
   );
-  expect(screen.getByRole('link', { name: 'Documents' })).toHaveAttribute('href', '/resource');
-  expect(screen.getByText('Documents')).toHaveAttribute('data-active', 'true');
+  expect(screen.getByRole('link', { name: 'Public Laws' })).toHaveAttribute('href', '/public');
+  expect(screen.getByRole('link', { name: 'My documents' })).toHaveAttribute('href', '/private');
+  expect(screen.getByText('Public Laws')).toHaveAttribute('data-active', 'true');
   expect(screen.getByText('Legal conversations')).toBeInTheDocument();
 });

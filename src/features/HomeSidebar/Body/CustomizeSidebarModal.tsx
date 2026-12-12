@@ -78,7 +78,6 @@ const ALL_SIDEBAR_ITEMS: SidebarItemConfig[] = [
   { id: 'channels', labelKey: 'title', labelNs: 'channel' },
   { id: 'image', labelKey: 'tab.generation', routeId: 'image' },
   { id: 'community', labelKey: 'tab.marketplace', routeId: 'community' },
-  { id: 'resource', labelKey: 'tab.resource', routeId: 'resource' },
 ];
 
 interface SidebarItemAvailability {

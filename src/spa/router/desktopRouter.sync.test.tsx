@@ -29,7 +29,6 @@ import { TasksSkeleton } from '@/components/Skeleton/Tasks';
 import { TopicsSkeleton } from '@/components/Skeleton/Topics';
 import { TaskDetailSkeleton } from '@/features/AgentTasks/AgentTaskDetail/TaskDetailSkeleton';
 import { DevicesPageSkeleton } from '@/features/DeviceManager/Skeleton';
-import { ResourceOverviewSkeleton } from '@/features/ResourceLibraries/OverviewLayout';
 import { PrivateLibrarySkeleton } from '@/features/ResourceLibraries/PrivateLibrarySkeleton';
 import { SharedLegalSkeleton } from '@/features/SharedLegal/CatalogueSkeleton';
 import { WORKSPACE_SETTINGS_TABS } from '@/features/Workspace/workspaceAwarePath';
@@ -527,10 +526,9 @@ describe('desktop router shared definition', () => {
         ['/settings/provider/openai', ProviderSettingsSkeleton],
         ['/apps', AppsSkeleton],
         ['/memory', MemorySkeleton],
-        ['/resource', ResourceOverviewSkeleton],
-        ['/resource/private', PrivateLibrarySkeleton],
-        ['/resource/public', SharedLegalSkeleton],
-        ['/resource/public/law-1', SharedLegalSkeleton],
+        ['/private', PrivateLibrarySkeleton],
+        ['/public', SharedLegalSkeleton],
+        ['/public/law-1', SharedLegalSkeleton],
         ['/resource/drive', ResourceCategorySkeleton],
         ['/resource/drive/files', ResourceCategorySkeleton],
         ['/resource/drive/images', ResourceCategorySkeleton],

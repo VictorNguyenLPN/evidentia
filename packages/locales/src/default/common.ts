@@ -1,5 +1,6 @@
 export default {
   'navigation.sharedLegal': 'Laws',
+  'navigation.publicLaws': 'Public Laws',
   'about': 'About',
   'admin.accessDenied': 'Only administrators can open this page.',
   'admin.accountCount': 'Total accounts',

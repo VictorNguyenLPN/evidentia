@@ -151,7 +151,7 @@ describe('pageActions — createNewPage', () => {
     expect(items()).toEqual([]);
     expect(usePageStore.getState().selectedPageId).toBeNull();
     expect(usePageStore.getState().isCreatingNew).toBe(false);
-    expect(navigate).toHaveBeenCalledWith('/resource');
+    expect(navigate).toHaveBeenCalledWith('/resource/page');
   });
 });
 
@@ -184,7 +184,7 @@ describe('pageActions — removePage', () => {
     await pageActions.removePage('docs_a');
 
     expect(usePageStore.getState().selectedPageId).toBeNull();
-    expect(navigate).toHaveBeenCalledWith('/resource');
+    expect(navigate).toHaveBeenCalledWith('/resource/page');
   });
 });
 

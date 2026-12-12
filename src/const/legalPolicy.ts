@@ -68,13 +68,28 @@ export const isLegalPathAllowed = (pathname: string): boolean => {
     return parts.length === 1 || (parts.length === 2 && ['users', 'database'].includes(parts[1]));
   }
   if (RETIRED_ROOTS.has(parts[0])) return false;
-  const roots = new Set(['agent', 'eval', 'onboarding', 'page', 'resource', 'settings']);
+  const roots = new Set([
+    'agent',
+    'eval',
+    'onboarding',
+    'page',
+    'private',
+    'public',
+    'resource',
+    'settings',
+  ]);
   if (!roots.has(parts[0])) parts.shift();
   if (!parts.length) return true;
   const [root, ...rest] = parts;
   if (root === 'agent') return rest.length >= 1 && rest.length <= 2 && !AGENT_SETTINGS.has(rest[1]);
   if (root === 'settings') return !rest.length || LEGAL_SETTINGS.has(rest[0]);
-  if (root === 'resource') return !['sandbox-storage', 'works'].includes(rest[0]);
+  if (root === 'public') return rest.length <= 1;
+  if (root === 'private') return !rest.length;
+  if (root === 'resource')
+    return (
+      !!rest.length &&
+      !['laws', 'overview', 'private', 'public', 'sandbox-storage', 'works'].includes(rest[0])
+    );
   return ['eval', 'onboarding', 'page'].includes(root);
 };
 

@@ -34,6 +34,7 @@ import { agentPageChildren } from '@/spa/router/agentPageRoutes';
 import { evalRoute } from '@/spa/router/evalRoutes';
 import { homeInboxLoader } from '@/spa/router/homeInboxLoader';
 import { LegacySandboxStorageRedirect } from '@/spa/router/LegacySandboxStorageRedirect';
+import { legalLibraryRoutes } from '@/spa/router/legalLibraryRoutes';
 import {
   legacyCommunityRoutes,
   legacySettingsMarketplaceRedirects,
@@ -129,6 +130,7 @@ export const sharedMainAreaChildren: RouteObject[] = [
         errorElement: <ErrorBoundary />,
         // Seed the persisted access record before the config gates decide.
         loader: agentAccessLoader,
+        ...legalLibraryRoutes,
         path: ':aid',
       },
     ],
@@ -166,7 +168,7 @@ export const sharedMainAreaChildren: RouteObject[] = [
     ),
   },
 
-  // Pages live in Docs: /page → /resource, /page/:id → /resource/page/:id.
+  // Pages live in Docs: /page and /page/:id forward under /resource/page.
   ...(['page', 'page/:id'] as const).map((path) => ({
     element: dynamicElement(
       () => import('@/routes/(main)/page/redirect'),

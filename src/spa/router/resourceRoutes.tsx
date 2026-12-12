@@ -8,11 +8,8 @@ import {
   FolderIcon,
   HardDriveIcon,
   ImageIcon,
-  LayoutDashboardIcon,
   LibraryBigIcon,
-  LockIcon,
   Mic2,
-  ScaleIcon,
   ServerIcon,
   SquarePlay,
 } from 'lucide-react';
@@ -22,20 +19,15 @@ import { BusinessResourceRoutes } from '@/business/client/BusinessDesktopRoutes'
 import { ResourceHomeSkeleton } from '@/components/Skeleton/ResourceHome';
 import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
-import { RESOURCE_HOME_PATH } from '@/features/ResourceHome/paths';
 import { ResourceCategorySkeleton } from '@/features/ResourceHome/Skeleton';
-import { ResourceOverviewSkeleton } from '@/features/ResourceLibraries/OverviewLayout';
-import { PrivateLibrarySkeleton } from '@/features/ResourceLibraries/PrivateLibrarySkeleton';
 import {
   createDocsItemRouteMeta,
   createLibraryRouteMeta,
 } from '@/features/ResourceManager/routeMeta';
-import { SharedLegalSkeleton } from '@/features/SharedLegal/CatalogueSkeleton';
-import { LegacyPathRedirect } from '@/spa/router/LegacyPathRedirect';
 import { libraryTreeLoader } from '@/spa/router/libraryTreeLoader';
 import { routeMeta } from '@/spa/router/routeMeta';
 import { worksLoader } from '@/spa/router/worksLoader';
-import { dynamicElement, ErrorBoundary } from '@/utils/router';
+import { dynamicElement, ErrorBoundary, redirectElement } from '@/utils/router';
 
 const resourceFallback = <RouteSegmentSkeleton />;
 const resourcePageOptions = { fallback: resourceFallback, preloadId: 'resource' };
@@ -60,7 +52,7 @@ const resourceDriveRoutes: RouteObject[] = [
 }));
 
 /**
- * Docs (`/resource`): the home dashboard, the drive, the library gallery and
+ * Docs: the page dashboard, the drive, the library gallery and
  * Works share one layout and sidebar; a library opens under `library/:id` with
  * its own sidebar. Shared by the root and the workspace route trees.
  */
@@ -69,75 +61,13 @@ export const resourceRoute: RouteObject = {
     // Home routes (resource list)
     {
       children: [
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/resource/(home)/overview'),
-            'Resource > Overview',
-            resourcePageOptions,
-          ),
-          handle: {
-            meta: routeMeta({
-              icon: LayoutDashboardIcon,
-              Skeleton: ResourceOverviewSkeleton,
-              titleKey: 'navigation.resources',
-            }),
-          },
-          index: true,
-        },
+        { element: redirectElement('/'), index: true },
         ...BusinessResourceRoutes,
         ...resourceDriveRoutes,
-        {
-          element: <LegacyPathRedirect to={RESOURCE_HOME_PATH} />,
-          path: 'overview',
-        },
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/resource/(home)/private'),
-            'Resource > Private',
-            resourcePageOptions,
-          ),
-          handle: {
-            meta: routeMeta({
-              icon: LockIcon,
-              Skeleton: PrivateLibrarySkeleton,
-              titleKey: 'navigation.privateLibrary',
-            }),
-          },
-          path: 'private',
-        },
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/resource/(home)/private/manage'),
-            'Resource > Private > Manage',
-            resourcePageOptions,
-          ),
-          handle: { meta: routeMeta({ Skeleton: PrivateLibrarySkeleton }) },
-          path: 'private/manage',
-        },
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/resource/(home)/laws'),
-            'Desktop > Resource > Shared Laws',
-            resourcePageOptions,
-          ),
-          handle: {
-            meta: routeMeta({
-              icon: ScaleIcon,
-              Skeleton: SharedLegalSkeleton,
-              titleKey: 'navigation.sharedLegal',
-            }),
-          },
-          path: 'public/:lawId?',
-        },
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/resource/(home)/laws/legacy'),
-            'Resource > Legacy Shared Laws',
-            { fallback: resourceFallback },
-          ),
-          handle: { meta: routeMeta({ Skeleton: SharedLegalSkeleton }) },
-          path: 'laws/:lawId?',
-        },
+        ...['overview', 'public/*', 'private/*', 'laws/*'].map((path) => ({
+          element: redirectElement('/'),
+          path,
+        })),
         // The cloud sandbox's drives, beside the file drive (moved out of settings).
         {
           element: dynamicElement(

@@ -4,14 +4,16 @@ import { Button, Flexbox, toast } from '@lobehub/ui';
 import { FilePenLine, FileUp } from 'lucide-react';
 import { lazy, Suspense, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router';
+import { Navigate, useLocation, useParams, useSearchParams } from 'react-router';
 
+import { PRIVATE_RESOURCE_PATH } from '@/features/ResourceHome/paths';
+import { useRegisterFilesHotkeys } from '@/hooks/useHotkeys';
 import { usePermission } from '@/hooks/usePermission';
 import { useFileStore } from '@/store/file';
 import { revalidateResources } from '@/store/file/slices/resource/hooks';
 import { pageActions } from '@/store/page';
 
-import { LibrarySurface, PersonalLibraryScope } from './LibrarySurface';
+import { LibrarySurface } from './LibrarySurface';
 import { PrivateCatalogue } from './PrivateCatalogue';
 import { PrivateItemSkeleton } from './PrivateLibrarySkeleton';
 
@@ -25,6 +27,7 @@ const ChunkDrawer = lazy(() =>
 );
 
 const PrivateLibrary = () => {
+  useRegisterFilesHotkeys();
   const { t } = useTranslation(['common', 'file']);
   const { allowed: canCreate } = usePermission('create_content');
   const { allowed: canEdit } = usePermission('edit_own_content');
@@ -126,8 +129,11 @@ const PrivateLibrary = () => {
   );
 };
 
-export const PrivateLibraryPage = () => (
-  <PersonalLibraryScope>
-    <PrivateLibrary />
-  </PersonalLibraryScope>
-);
+export const PrivateLibraryPage = () => {
+  const { hash, search } = useLocation();
+  const { workspaceSlug } = useParams();
+  if (workspaceSlug)
+    return <Navigate replace to={{ hash, pathname: PRIVATE_RESOURCE_PATH, search }} />;
+
+  return <PrivateLibrary />;
+};

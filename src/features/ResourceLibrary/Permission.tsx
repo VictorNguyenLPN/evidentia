@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
 import { RouteLoading } from '@/components/Skeleton/RouteSegment';
+import { LIBRARY_INDEX_PATH } from '@/features/ResourceHome/paths';
 import { useKnowledgeBaseItem } from '@/features/ResourceManager/hooks/useKnowledgeItem';
 import { ResourceAccessPage } from '@/features/ResourcePermission/ResourceAccessPage';
 
@@ -27,7 +28,7 @@ const LibraryPermission = memo(() => {
   return (
     <ResourceAccessPage
       showCollaborators
-      redirectPath={'/resource'}
+      redirectPath={LIBRARY_INDEX_PATH}
       resourceHomePath={`/resource/library/${id}`}
       resourceId={id}
       resourceName={data?.name}

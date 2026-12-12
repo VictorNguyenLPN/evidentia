@@ -5,7 +5,6 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
-import { Navigate, useLocation } from 'react-router';
 
 import { NavHeader } from '@/features/NavHeader';
 import { densityTokens } from '@/styles/density.stylex';
@@ -57,16 +56,5 @@ export const LibrarySurface = ({
         <div {...stylex.props(styles.content)}>{children}</div>
       </Content>
     </Flexbox>
-  );
-};
-
-/** Account resources use the personal transport scope even after a workspace deep link. */
-export const PersonalLibraryScope = ({ children }: { children: ReactNode }) => {
-  const { hash, pathname, search } = useLocation();
-  const personalPath = pathname.replace(/^\/[^/]+(?=\/resource(?:\/|$))/, '');
-  return personalPath === pathname ? (
-    children
-  ) : (
-    <Navigate replace to={{ hash, pathname: personalPath, search }} />
   );
 };

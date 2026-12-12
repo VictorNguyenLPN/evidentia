@@ -2,23 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import { FilesTabs } from '@/types/files';
 
-import {
-  docsFilePath,
-  docsPagePath,
-  driveCategoryPath,
-  resolveDocsSection,
-  resolveResourceRoute,
-} from './paths';
+import { docsFilePath, docsPagePath, driveCategoryPath, resolveResourceRoute } from './paths';
 
 const route = (pathname: string, search = '') =>
   resolveResourceRoute(pathname, new URLSearchParams(search));
 
 describe('resolveResourceRoute', () => {
-  it('renders the overview at the resource root', () => {
-    expect(route('/resource')).toEqual({ kind: 'overview' });
-    expect(route('/team/resource/')).toEqual({ kind: 'overview' });
-  });
-
   it('lists every file at the drive root', () => {
     expect(route('/resource/drive')).toEqual({ category: FilesTabs.All, kind: 'drive' });
   });
@@ -63,7 +52,7 @@ describe('resolveResourceRoute', () => {
   });
 
   it('sends an unknown section home', () => {
-    expect(route('/resource/bogus')).toEqual({ kind: 'redirect', to: '/resource' });
+    expect(route('/resource/bogus')).toEqual({ kind: 'redirect', to: '/resource/page' });
   });
 });
 
@@ -71,30 +60,6 @@ describe('driveCategoryPath', () => {
   it('maps the all-files view to the drive root', () => {
     expect(driveCategoryPath(FilesTabs.All)).toBe('/resource/drive');
     expect(driveCategoryPath(FilesTabs.Images)).toBe('/resource/drive/images');
-  });
-});
-
-describe('resolveDocsSection', () => {
-  it.each([
-    ['/resource', 'overview'],
-    ['/team/resource', 'overview'],
-    ['/resource/overview', 'overview'],
-    ['/resource/public/law-1', 'laws'],
-    ['/resource/private', 'private'],
-    ['/resource/private/manage', 'private'],
-    ['/team/resource/drive/images', 'drive'],
-    ['/resource/library', 'library'],
-    ['/resource/library/kb-1/folder', 'library'],
-    ['/resource/works', 'works'],
-    ['/resource/sandbox-storage', 'sandboxStorage'],
-    ['/team/resource/sandbox-storage', 'sandboxStorage'],
-  ])('maps %s to %s', (pathname, section) => {
-    expect(resolveDocsSection(pathname)).toBe(section);
-  });
-
-  it('treats business Works routes as part of Works', () => {
-    expect(resolveDocsSection('/team/resource/extra', ['/resource/extra'])).toBe('works');
-    expect(resolveDocsSection('/resource/extra')).toBeNull();
   });
 });
 

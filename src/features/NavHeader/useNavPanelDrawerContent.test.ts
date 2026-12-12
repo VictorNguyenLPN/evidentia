@@ -84,7 +84,7 @@ describe('useNavPanelDrawerContent', () => {
   it('uses home navigation on responsive Web until the route sidebar registers', () => {
     const home = Symbol('home-sidebar');
     const resource = Symbol('resource-sidebar');
-    mocks.pathname = '/resource/laws';
+    mocks.pathname = '/resource/page';
     registerNavPanelContent('home', home, 'chat history');
     const { result, rerender } = renderHook(() => useNavPanelDrawerContent(true));
 

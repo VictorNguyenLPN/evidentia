@@ -7,7 +7,6 @@ import { useNavLayout } from './useNavLayout';
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 
-vi.mock('@/config/routes', () => ({ getRouteById: (id: string) => ({ icon: () => id }) }));
 const useSession = vi.hoisted(() => vi.fn());
 vi.mock('@/libs/better-auth/authClient', async (importOriginal) => ({
   ...(await importOriginal<typeof AuthClient>()),
@@ -23,10 +22,13 @@ beforeEach(() => {
   useSession.mockReturnValue({ data: null });
 });
 
-it('always exposes only legal chat and documents without a product flag', () => {
+it('exposes legal chat and both libraries without a product flag', () => {
   const { result } = renderHook(() => useNavLayout());
-  expect(result.current.topNavItems.map((item) => item.key)).toEqual(['home', 'resource']);
-  expect(result.current.topNavItems[0]).toMatchObject({ title: 'actions.addNewTopic', url: '/' });
+  expect(result.current.topNavItems).toMatchObject([
+    { key: 'home', title: 'actions.addNewTopic', url: '/' },
+    { key: 'public', title: 'navigation.publicLaws', url: '/public' },
+    { key: 'private', title: 'navigation.privateLibrary', url: '/private' },
+  ]);
   expect(result.current.bottomMenuItems).toEqual([]);
   expect(result.current.footer.showSettingsEntry).toBe(true);
 });

@@ -3,11 +3,11 @@ import { FilesTabs } from '@/types/files';
 import { getIdFromIdentifier, standardizeIdentifier } from '@/utils/identifier';
 
 /**
- * Paths for the library overview and the previous Docs views. Workspace
+ * Paths for the libraries and Docs views. Workspace
  * navigation adds the prefix where needed.
  */
-export const RESOURCE_HOME_PATH = '/resource';
-export const PRIVATE_RESOURCE_PATH = '/resource/private';
+export const RESOURCE_HOME_PATH = '/resource/page';
+export const PRIVATE_RESOURCE_PATH = '/private';
 export const DRIVE_PATH = '/resource/drive';
 /** The cloud sandbox's drives (public / personal) and their usage. */
 export const SANDBOX_STORAGE_PATH = '/resource/sandbox-storage';
@@ -17,7 +17,7 @@ export const SANDBOX_STORAGE_PATH = '/resource/sandbox-storage';
  */
 export const SANDBOX_STORAGE_CLEANUP_PATH = `${SANDBOX_STORAGE_PATH}?view=cleanup`;
 export const LIBRARY_INDEX_PATH = '/resource/library';
-export const SHARED_LEGAL_PATH = '/resource/public';
+export const SHARED_LEGAL_PATH = '/public';
 export const WORKS_PATH = '/resource/works';
 
 /** Path segment → drive category: /resource/drive/documents, /resource/drive/images, … */
@@ -45,17 +45,16 @@ export const driveCategoryPath = (category: FilesTabs): string => {
  * Pages module used (`docs_` prefix dropped), so writing a page never leaves Docs.
  */
 export const docsPagePath = (pageId: string): string =>
-  `${RESOURCE_HOME_PATH}/page/${encodeURIComponent(standardizeIdentifier(pageId))}`;
+  `${RESOURCE_HOME_PATH}/${encodeURIComponent(standardizeIdentifier(pageId))}`;
 
 /** Where an uploaded file opens inside Docs: `/resource/file/<id>`. */
 export const docsFilePath = (fileId: string): string =>
-  `${RESOURCE_HOME_PATH}/file/${encodeURIComponent(fileId)}`;
+  `/resource/file/${encodeURIComponent(fileId)}`;
 
 export type ResourceRouteView =
   | { category: FilesTabs; kind: 'drive' }
   | { kind: 'home' }
   | { galleryKey: WorkGalleryKey; kind: 'works' }
-  | { kind: 'overview' }
   /** A page or file opened over the Docs home; `id` is the full row id. */
   | { id: string; kind: 'file' | 'page' }
   | { kind: 'redirect'; to: string };
@@ -101,8 +100,6 @@ export const resolveResourceRoute = (
   const redirect = legacyRedirect(segments, searchParams);
   if (redirect) return { kind: 'redirect', to: redirect };
 
-  if (segments.length === 0) return { kind: 'overview' };
-
   const [section, sub, ...rest] = segments;
 
   if (section === 'page' && !sub) return { kind: 'home' };
@@ -123,29 +120,4 @@ export const resolveResourceRoute = (
   }
 
   return { kind: 'redirect', to: RESOURCE_HOME_PATH };
-};
-
-export type DocsSection =
-  'drive' | 'laws' | 'library' | 'overview' | 'private' | 'sandboxStorage' | 'works';
-
-/**
- * Which top-level Docs section a pathname belongs to. Business routes under
- * Works are listed by the caller.
- */
-export const resolveDocsSection = (
-  pathname: string,
-  worksPaths: readonly string[] = [],
-): DocsSection | null => {
-  const segments = resourceSegments(pathname);
-  if (!segments) return null;
-  const [section] = segments;
-  if (!section || section === 'overview') return 'overview';
-  if (section === 'public' || section === 'laws') return 'laws';
-  if (section === 'private') return 'private';
-  if (section === 'drive') return 'drive';
-  if (section === 'sandbox-storage') return 'sandboxStorage';
-  if (section === 'library') return 'library';
-  if (section === 'works') return 'works';
-  if (worksPaths.includes(`${RESOURCE_HOME_PATH}/${section}`)) return 'works';
-  return null;
 };

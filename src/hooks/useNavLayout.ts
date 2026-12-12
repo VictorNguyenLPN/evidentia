@@ -47,12 +47,15 @@ export const useNavLayout = (): NavLayout => {
       title: t('actions.addNewTopic', { ns: 'topic' }),
       url: '/',
     },
-    {
-      icon: getRouteById('resource')!.icon,
-      key: SidebarTabKey.Resource,
-      title: t('tab.resource'),
-      url: '/resource',
-    },
+    ...(
+      [
+        [SidebarTabKey.Public, 'navigation.publicLaws'],
+        [SidebarTabKey.Private, 'navigation.privateLibrary'],
+      ] as const
+    ).map(([key, titleKey]) => {
+      const { icon, path } = getRouteById(key)!;
+      return { icon, key, title: t(titleKey), url: path };
+    }),
   ];
   if (!error && hasAdminRole(session?.user.role)) {
     topNavItems.push({
