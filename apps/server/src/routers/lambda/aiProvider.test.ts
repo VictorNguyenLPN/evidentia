@@ -16,12 +16,16 @@ import { aiProviderRouter } from './aiProvider';
 
 const systemRole = vi.hoisted(() => vi.fn());
 const mockManagedState = vi.hoisted(() => vi.fn());
+const mockSetManagedProviderEnabled = vi.hoisted(() => vi.fn());
+const mockUpdateManagedProviderOrder = vi.hoisted(() => vi.fn());
 vi.mock('@/database/core/dbAdaptor', () => ({
   getServerDB: async () => ({ query: { users: { findFirst: systemRole } } }),
 }));
 vi.mock('@/server/services/managedAi', async (original) => ({
   ...(await original<Record<string, unknown>>()),
   getManagedAiRuntimeState: mockManagedState,
+  setManagedProviderEnabled: mockSetManagedProviderEnabled,
+  updateManagedProviderOrder: mockUpdateManagedProviderOrder,
 }));
 vi.mock('@/server/globalConfig');
 vi.mock('@/server/modules/KeyVaultsEncrypt');
@@ -381,23 +385,22 @@ describe('aiProviderRouter', () => {
   });
 
   describe('toggleProviderEnabled', () => {
-    it('should toggle provider enabled state', async () => {
-      const mockToggle = vi.fn();
-      vi.mocked(AiProviderModel).prototype.toggleProviderEnabled = mockToggle;
-
+    it('returns the updated ranks after toggling a provider', async () => {
+      const ranks = [{ id: mockProviderId, sort: 2 }];
+      mockSetManagedProviderEnabled.mockResolvedValueOnce(ranks);
       const caller = aiProviderRouter.createCaller(createMockContext());
-      await caller.toggleProviderEnabled({
-        id: mockProviderId,
-        enabled: true,
-      });
+      await expect(
+        caller.toggleProviderEnabled({ enabled: true, id: mockProviderId }),
+      ).resolves.toEqual(ranks);
 
-      expect(mockToggle).toHaveBeenCalledWith(mockProviderId, true);
+      expect(mockSetManagedProviderEnabled).toHaveBeenCalledWith(
+        expect.anything(),
+        mockProviderId,
+        true,
+      );
     });
 
     it('should reject disabling the official provider', async () => {
-      const mockToggle = vi.fn();
-      vi.mocked(AiProviderModel).prototype.toggleProviderEnabled = mockToggle;
-
       const caller = aiProviderRouter.createCaller(createMockContext());
 
       await expect(
@@ -410,7 +413,7 @@ describe('aiProviderRouter', () => {
         message: OFFICIAL_PROVIDER_DISABLE_ERROR,
       });
 
-      expect(mockToggle).not.toHaveBeenCalled();
+      expect(mockSetManagedProviderEnabled).not.toHaveBeenCalled();
     });
   });
 
@@ -453,14 +456,11 @@ describe('aiProviderRouter', () => {
 
   describe('updateAiProviderOrder', () => {
     it('should update AI provider order', async () => {
-      const mockUpdateOrder = vi.fn();
-      vi.mocked(AiProviderModel).prototype.updateOrder = mockUpdateOrder;
-
       const sortMap = [{ id: mockProviderId, sort: 1 }];
       const caller = aiProviderRouter.createCaller(createMockContext());
       await caller.updateAiProviderOrder({ sortMap });
 
-      expect(mockUpdateOrder).toHaveBeenCalledWith(sortMap);
+      expect(mockUpdateManagedProviderOrder).toHaveBeenCalledWith(expect.anything(), sortMap);
     });
   });
 });

@@ -52,22 +52,24 @@ const styles = createStaticStyles(({ css }) => ({
 
     /* focus-visible, not focus-within: closing a dropdown hands focus back to its
        trigger, which would pin the actions open after the pointer has left. */
-    &:hover,
-    &:has(.${ACTION_CLASS_NAME} :focus-visible),
-    &:has([data-popup-open]) {
-      .${ACTION_CLASS_NAME} {
-        pointer-events: auto;
-        opacity: 1;
-      }
+    &:has(> .${ACTION_CLASS_NAME}) {
+      &:hover,
+      &:has(.${ACTION_CLASS_NAME} :focus-visible),
+      &:has([data-popup-open]) {
+        .${ACTION_CLASS_NAME} {
+          pointer-events: auto;
+          opacity: 1;
+        }
 
-      /* Fade the covered text itself instead of painting a row-colored plate over it,
-         so the overlay matches any row background (hover / active / none). */
-      .${CONTENT_CLASS_NAME} {
-        mask-image: linear-gradient(
-          to right,
-          black calc(100% - var(${NAV_ITEM_ACTIONS_INSET_VAR}) - ${NAV_ITEM_CONTENT_FADE}px),
-          transparent calc(100% - var(${NAV_ITEM_ACTIONS_INSET_VAR}))
-        );
+        /* Fade the covered text itself instead of painting a row-colored plate over it,
+           so the overlay matches any row background (hover / active / none). */
+        .${CONTENT_CLASS_NAME} {
+          mask-image: linear-gradient(
+            to right,
+            black calc(100% - var(${NAV_ITEM_ACTIONS_INSET_VAR}) - ${NAV_ITEM_CONTENT_FADE}px),
+            transparent calc(100% - var(${NAV_ITEM_ACTIONS_INSET_VAR}))
+          );
+        }
       }
     }
 

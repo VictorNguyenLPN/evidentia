@@ -1,16 +1,10 @@
 # Evidentia Web system specification
 
-Draft for review, covering Web development after `evidentia-v0.1.0-beta.1`.
-
-Evidentia supports Vietnamese legal research. A researcher can ask questions in a conversation, organize related work, read curated legal documents, and manage private materials. The first legal research milestone focuses on Vietnamese criminal law. Its intended outcome is a reader who can check a legal claim against the relevant provision and the version applicable to their facts.
-
-The baseline requirements below describe behavior present in the development checkout. The legal research milestone defines additional behavior to implement and verify. Each requirement has a stable ID and a check with an observable result.
-
 ## Scope and actors
 
 | Actor                | Tasks and access                                                                                                                                                                                                  |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Researcher           | Sign in, use the Legal Agent, browse Public Laws, manage their own documents, and select eligible service models. This includes both general and legally trained readers.                                         |
+| User                 | Sign in, use the Legal Agent, browse Public Laws, manage their own documents, and select eligible service models. This includes both general and legally trained readers.                                         |
 | System administrator | Manage platform accounts, provider credentials, enabled models and recommended service models. Inspect system and database status and run Public Laws indexing.                                                   |
 | Deployment operator  | Configure infrastructure and provider integrations, apply migrations, and run the audited pilot import against the intended local environment. Corpus review and publishing responsibilities still need an owner. |
 
@@ -38,7 +32,7 @@ The Web client uses the application API for authenticated data and model operati
 | Interface                                                                              | Contract                                                                                                            |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `/`                                                                                    | Opens the default Legal Agent conversation workspace for the active scope.                                          |
-| `/public`, `/public/:lawId`                                                            | Open the shared catalogue and law reader for signed-in users. Workspace-prefixed entry points read the same corpus. |
+| `/laws`, `/laws/:lawId`                                                                | Open the shared catalogue and law reader for signed-in users. Workspace-prefixed entry points read the same corpus. |
 | `/private`, `/private?item=<id>`                                                       | Open My documents and a selected item. A workspace-prefixed entry point resolves to the personal scope.             |
 | `/settings/service-model`                                                              | Lets a researcher choose eligible models or use the system recommendation.                                          |
 | `/admin`, `/admin/users`, `/admin/provider`, `/admin/service-model`, `/admin/database` | System administration surfaces. Privileged operations are authorized by the server.                                 |

@@ -61,10 +61,10 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
   {
     cmdkKey: 'navigation.sharedLegal',
     icon: ScaleIcon,
-    id: 'public',
+    id: 'laws',
     keywords: ['laws', 'legal', 'legislation'],
-    path: '/public',
-    pathPrefix: '/public',
+    path: '/laws',
+    pathPrefix: '/laws',
   },
   {
     cmdkKey: 'navigation.privateLibrary',
@@ -155,7 +155,7 @@ export const getRouteById = (id: string): NavigationRoute | undefined =>
  */
 export const getNavigableRoutes = (): NavigationRoute[] =>
   NAVIGATION_ROUTES.filter((r) =>
-    ['community', 'image', 'public', 'private', 'page', 'memory'].includes(r.id),
+    ['community', 'image', 'laws', 'private', 'page', 'memory'].includes(r.id),
   ).map((r) =>
     r.id === 'image'
       ? {

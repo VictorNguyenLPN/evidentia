@@ -49,7 +49,7 @@ export const useNavLayout = (): NavLayout => {
     },
     ...(
       [
-        [SidebarTabKey.Public, 'navigation.publicLaws'],
+        [SidebarTabKey.Laws, 'navigation.sharedLegal'],
         [SidebarTabKey.Private, 'navigation.privateLibrary'],
       ] as const
     ).map(([key, titleKey]) => {

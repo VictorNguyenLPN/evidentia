@@ -189,14 +189,20 @@ export class AiProviderModel {
       });
   };
 
-  toggleProviderEnabled = async (id: string, enabled: boolean) => {
-    return this.db
+  toggleProviderEnabled = async (id: string, enabled: boolean, sort: number | null = null) => {
+    await this.db
       .insert(aiProviders)
       .values(
-        this.values({ enabled, id, source: this.getProviderSource(id), updatedAt: new Date() }),
+        this.values({
+          enabled,
+          id,
+          sort,
+          source: this.getProviderSource(id),
+          updatedAt: new Date(),
+        }),
       )
       .onConflictDoUpdate({
-        set: { enabled },
+        set: { enabled, sort },
         ...this.conflictTarget(),
       });
   };

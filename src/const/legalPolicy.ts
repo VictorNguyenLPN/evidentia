@@ -75,6 +75,7 @@ export const isLegalPathAllowed = (pathname: string): boolean => {
   const roots = new Set([
     'agent',
     'eval',
+    'laws',
     'onboarding',
     'page',
     'private',
@@ -87,7 +88,7 @@ export const isLegalPathAllowed = (pathname: string): boolean => {
   const [root, ...rest] = parts;
   if (root === 'agent') return rest.length >= 1 && rest.length <= 2 && !AGENT_SETTINGS.has(rest[1]);
   if (root === 'settings') return !rest.length || LEGAL_SETTINGS.has(rest[0]);
-  if (root === 'public') return rest.length <= 1;
+  if (root === 'laws' || root === 'public') return rest.length <= 1;
   if (root === 'private') return !rest.length;
   if (root === 'resource')
     return (

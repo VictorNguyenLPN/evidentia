@@ -79,6 +79,9 @@ const EMPTY_COUNTS: TrashCountByType = {};
 const segmentedStyles = { item: { height: controlHeight.small } };
 
 const styles = stylex.create({
+  actionButton: {
+    borderWidth: 0,
+  },
   muted: {
     color: cssVar.colorTextSecondary,
   },
@@ -454,15 +457,22 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
         if (!canManageItem(item)) return null;
         const busy = loadingIds.includes(item.id);
         return (
-          <Flexbox horizontal gap={4} onClick={(e) => e.stopPropagation()}>
-            <Button loading={busy} size={'small'} type={'text'} onClick={() => handleRestore(item)}>
+          <Flexbox horizontal gap={16} onClick={(e) => e.stopPropagation()}>
+            <Button
+              className={stylex.props(styles.actionButton).className}
+              loading={busy}
+              size={'small'}
+              variant={'text'}
+              onClick={() => handleRestore(item)}
+            >
               {t('trash.actions.restore')}
             </Button>
             <Button
               danger
+              className={stylex.props(styles.actionButton).className}
               disabled={busy}
               size={'small'}
-              type={'text'}
+              variant={'text'}
               onClick={() => void handlePurge(item)}
             >
               {t('trash.actions.purge')}

@@ -784,20 +784,22 @@ export class AiProviderActionImpl {
   };
 
   toggleProviderEnabled = async (id: string, enabled: boolean): Promise<void> => {
+    if (this.#get().aiProviderLoadingIds.includes(id)) return;
     this.#get().internal_toggleAiProviderLoading(id, true);
-    await aiProviderService.toggleProviderEnabled(id, enabled);
-
-    // The server confirmed the toggle: write it to the list (memory and the
-    // persisted projection, which holds no credentials) before the refresh, so
-    // the switch does not wait for the round trip and a failed refresh cannot
-    // leave a reload painting the old enabled state.
-    this.#list.update(AI_PROVIDER_LIST_KEY, (items) =>
-      items?.map((item) => (item.id === id ? { ...item, enabled } : item)),
-    );
-
-    await this.#get().refreshAiProviderList();
-
-    this.#get().internal_toggleAiProviderLoading(id, false);
+    try {
+      const order = await aiProviderService.toggleProviderEnabled(id, enabled);
+      const sortById = new Map(order.map(({ id, sort }) => [id, sort]));
+      this.#list.update(AI_PROVIDER_LIST_KEY, (items) =>
+        items?.map((item) => {
+          const sort = sortById.get(item.id);
+          const next = sort === undefined ? item : { ...item, sort: sort ?? undefined };
+          return item.id === id ? { ...next, enabled } : next;
+        }),
+      );
+      await this.#get().refreshAiProviderList();
+    } finally {
+      this.#get().internal_toggleAiProviderLoading(id, false);
+    }
   };
 
   updateAiProvider = async (id: string, value: UpdateAiProviderParams): Promise<void> => {
@@ -879,7 +881,18 @@ export class AiProviderActionImpl {
   };
 
   updateAiProviderSort = async (items: AiProviderSortMap[]): Promise<void> => {
-    await aiProviderService.updateAiProviderOrder(items);
+    const sortById = new Map(items.map(({ id, sort }) => [id, sort]));
+    await this.#list.optimistic(
+      AI_PROVIDER_LIST_KEY,
+      (providers = []) =>
+        providers.map((provider) => {
+          const sort = sortById.get(provider.id);
+          return !provider.enabled || sort === undefined || sort === provider.sort
+            ? provider
+            : { ...provider, sort };
+        }),
+      () => aiProviderService.updateAiProviderOrder(items),
+    );
     await this.#get().refreshAiProviderList();
   };
 

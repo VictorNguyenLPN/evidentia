@@ -11,9 +11,9 @@ const AdminProvider = () => {
     navigate(id === 'all' ? '/admin/provider' : `/admin/provider/${id}`);
 
   return (
-    <Layout mobileList={providerId === 'all'} onProviderSelect={select}>
+    <Layout onProviderSelect={select}>
       <SettingsContextProvider value={{ showOpenAIApiKey: true, showOpenAIProxyUrl: true }}>
-        <ProviderDetailPage id={providerId} onProviderSelect={select} />
+        <ProviderDetailPage showPriority id={providerId} onProviderSelect={select} />
       </SettingsContextProvider>
     </Layout>
   );

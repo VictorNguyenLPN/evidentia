@@ -1,24 +1,11 @@
 'use client';
 
-import {
-  AccordionHeader,
-  AccordionItem,
-  AccordionPanel,
-  AccordionRoot,
-  accordionStyles,
-  AccordionTrigger,
-  ActionIcon,
-  ContextMenuTrigger,
-  cx,
-  type DropdownItem,
-  Flexbox,
-} from '@lobehub/ui';
+import { AccordionRoot, ActionIcon } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { ArrowDownUpIcon } from 'lucide-react';
-import { type ReactNode, useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { SectionTitle, useSectionTriggerStyle } from '@/features/NavPanel/components/SectionTitle';
 import { aiProviderSelectors } from '@/store/aiInfra';
 import { useAiInfraStore } from '@/store/aiInfra/store';
 import { useGlobalStore } from '@/store/global';
@@ -26,54 +13,9 @@ import { systemStatusSelectors } from '@/store/global/selectors';
 
 import { Actions } from './Actions';
 import { ProviderItem } from './Item';
+import { ProviderSection } from './Section';
 import { ConfigGroupModal as SortProviderModal } from './SortProviderModal';
 import { SortType, useProviderDropdownMenu } from './useDropdownMenu';
-
-interface ProviderSectionProps {
-  action?: ReactNode;
-  children: ReactNode;
-  contextMenuItems: DropdownItem[];
-  title: string;
-  value: string;
-}
-
-const ProviderSection = ({
-  action,
-  children,
-  contextMenuItems,
-  title,
-  value,
-}: ProviderSectionProps) => {
-  const sectionTriggerStyle = useSectionTriggerStyle();
-
-  return (
-    <AccordionItem value={value}>
-      <ContextMenuTrigger items={contextMenuItems}>
-        <AccordionHeader>
-          <AccordionTrigger style={sectionTriggerStyle}>
-            <SectionTitle>{title}</SectionTitle>
-          </AccordionTrigger>
-          {action && (
-            <div
-              className={cx(
-                'accordion-action',
-                accordionStyles.action,
-                accordionStyles.actionBorderless,
-              )}
-            >
-              {action}
-            </div>
-          )}
-        </AccordionHeader>
-      </ContextMenuTrigger>
-      <AccordionPanel>
-        <Flexbox gap={4} paddingBlock={1}>
-          {children}
-        </Flexbox>
-      </AccordionPanel>
-    </AccordionItem>
-  );
-};
 
 const ProviderList = (props: { onProviderSelect: (providerKey: string) => void }) => {
   const { onProviderSelect } = props;
@@ -143,7 +85,7 @@ const ProviderList = (props: { onProviderSelect: (providerKey: string) => void }
   const canSortDisabled = disabledModelProviderList.length > 1;
 
   return (
-    <Flexbox gap={4} paddingInline={4} style={{ paddingBottom: 32 }}>
+    <>
       {open && (
         <SortProviderModal
           defaultItems={enabledModelProviderList}
@@ -164,6 +106,7 @@ const ProviderList = (props: { onProviderSelect: (providerKey: string) => void }
           value="enabled"
           action={
             <ActionIcon
+              aria-label={t('menu.sort')}
               icon={ArrowDownUpIcon}
               size={'small'}
               title={t('menu.sort')}
@@ -195,7 +138,7 @@ const ProviderList = (props: { onProviderSelect: (providerKey: string) => void }
           ))}
         </ProviderSection>
       </AccordionRoot>
-    </Flexbox>
+    </>
   );
 };
 

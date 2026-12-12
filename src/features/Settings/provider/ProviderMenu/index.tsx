@@ -74,6 +74,8 @@ const Layout = memo(({ children, mobile }: ProviderMenuProps) => {
             styles={{
               input: {
                 paddingBlock: 3,
+                // Keep the clear button centered over the provider-row control column.
+                paddingInlineEnd: 5,
                 paddingLeft: 6,
               },
             }}
@@ -106,30 +108,28 @@ const ProviderMenu = ({
   //
   const { error, revalidate } = useFetchAiProviderList();
 
-  // Search overrides everything (matches prior behavior); otherwise gate the
-  // list on load/error via AsyncBoundary.
-  const Content = providerSearchKeyword ? (
-    <SearchResult onProviderSelect={onProviderSelect} />
-  ) : (
-    <AsyncBoundary
-      data={initAiProviderList ? true : undefined}
-      error={error}
-      errorVariant={'page'}
-      isLoading={!initAiProviderList && !error}
-      loading={<SkeletonList />}
-      onRetry={() => revalidate()}
-    >
-      <ProviderList onProviderSelect={onProviderSelect} />
-    </AsyncBoundary>
-  );
-
   return (
     <Layout mobile={mobile}>
       <Flexbox gap={4} padding={'0 4px 4px'}>
         {showAll && <All onClick={onProviderSelect} />}
         <AddNewProvider />
       </Flexbox>
-      {Content}
+      <Flexbox gap={4} paddingInline={4} style={{ paddingBottom: 32 }}>
+        <AsyncBoundary
+          data={initAiProviderList ? true : undefined}
+          error={error}
+          errorVariant={'page'}
+          isLoading={!initAiProviderList && !error}
+          loading={<SkeletonList />}
+          onRetry={() => revalidate()}
+        >
+          {providerSearchKeyword.trim() ? (
+            <SearchResult onProviderSelect={onProviderSelect} />
+          ) : (
+            <ProviderList onProviderSelect={onProviderSelect} />
+          )}
+        </AsyncBoundary>
+      </Flexbox>
     </Layout>
   );
 };

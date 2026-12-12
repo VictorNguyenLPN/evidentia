@@ -70,7 +70,7 @@ describe('resource sidebar navigation', () => {
     );
     expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
       '/team/',
-      '/team/public',
+      '/team/laws',
       '/private',
     ]);
   });

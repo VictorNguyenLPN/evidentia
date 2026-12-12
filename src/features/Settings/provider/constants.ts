@@ -20,3 +20,4 @@ export const LLMProviderBaseUrlKey = 'baseURL';
 export const LLMProviderModelListKey = 'enabledModels';
 
 export const PROVIDER_MENU_WIDTH = 280;
+export const PROVIDER_SWITCH_WIDTH = 28;

@@ -17,7 +17,7 @@ export const SANDBOX_STORAGE_PATH = '/resource/sandbox-storage';
  */
 export const SANDBOX_STORAGE_CLEANUP_PATH = `${SANDBOX_STORAGE_PATH}?view=cleanup`;
 export const LIBRARY_INDEX_PATH = '/resource/library';
-export const SHARED_LEGAL_PATH = '/public';
+export const SHARED_LEGAL_PATH = '/laws';
 export const WORKS_PATH = '/resource/works';
 
 /** Path segment → drive category: /resource/drive/documents, /resource/drive/images, … */

@@ -1,6 +1,7 @@
 import { BRANDING_NAME } from '@lobechat/business-const';
 import { MANAGED_PROVIDER_ID } from '@lobechat/const';
 import type { ProviderConfig } from '@lobechat/types';
+import { sql } from 'drizzle-orm';
 import { type EnabledAiModel, isAiModelVisible } from 'model-bank';
 import { isEvidentiaModelProvider } from 'model-bank/modelProvider';
 
@@ -14,6 +15,51 @@ export const getManagedAiInfra = async (db: LobeChatDatabase) => {
   const { aiProvider } = await getServerGlobalConfig();
   return new AiInfraRepos(db, null, aiProvider as Record<string, ProviderConfig>);
 };
+
+const withProviderOrder = <T>(db: LobeChatDatabase, write: (tx: LobeChatDatabase) => Promise<T>) =>
+  db.transaction(async (tx) => {
+    await tx.execute(
+      sql`SELECT pg_advisory_xact_lock(hashtext('evidentia.managed-provider-order'))`,
+    );
+    return write(tx);
+  });
+
+export const setManagedProviderEnabled = (db: LobeChatDatabase, id: string, enabled: boolean) =>
+  withProviderOrder(db, async (tx) => {
+    const repo = await getManagedAiInfra(tx);
+    if (!enabled) {
+      await repo.aiProviderModel.toggleProviderEnabled(id, false);
+      return [{ id, sort: null }];
+    }
+
+    const providers = (await repo.getAiProviderList())
+      .filter((provider) => provider.enabled && isEvidentiaModelProvider(provider))
+      .sort((a, b) => (a.sort ?? Infinity) - (b.sort ?? Infinity));
+    const current = providers.find((provider) => provider.id === id);
+    if (current) return [{ id, sort: current.sort ?? null }];
+
+    const changed = providers.flatMap((provider, sort) =>
+      sort === provider.sort ? [] : [{ id: provider.id, sort }],
+    );
+    await repo.aiProviderModel.updateOrder(changed);
+    const sort = providers.length;
+    await repo.aiProviderModel.toggleProviderEnabled(id, true, sort);
+    return [...changed, { id, sort }];
+  });
+
+export const updateManagedProviderOrder = (
+  db: LobeChatDatabase,
+  order: { id: string; sort: number }[],
+) =>
+  withProviderOrder(db, async (tx) => {
+    const repo = await getManagedAiInfra(tx);
+    const enabledIds = new Set(
+      (await repo.getAiProviderList())
+        .filter((provider) => provider.enabled && isEvidentiaModelProvider(provider))
+        .map(({ id }) => id),
+    );
+    await repo.aiProviderModel.updateOrder(order.filter(({ id }) => enabledIds.has(id)));
+  });
 
 export const getManagedModelRoutes = async (db: LobeChatDatabase) => {
   const repo = await getManagedAiInfra(db);

@@ -17,6 +17,8 @@ import {
   getManagedAiInfra,
   getManagedAiRuntimeState,
   MANAGED_PROVIDER_ID,
+  setManagedProviderEnabled,
+  updateManagedProviderOrder,
 } from '@/server/services/managedAi';
 import { type AiProviderDetailItem, type AiProviderRuntimeState } from '@/types/aiProvider';
 import {
@@ -200,7 +202,7 @@ export const aiProviderRouter = router({
         });
       }
 
-      return ctx.aiProviderModel.toggleProviderEnabled(input.id, input.enabled);
+      return setManagedProviderEnabled(ctx.serverDB, input.id, input.enabled);
     }),
 
   updateAiProvider: manageProvider
@@ -248,7 +250,7 @@ export const aiProviderRouter = router({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      return ctx.aiProviderModel.updateOrder(input.sortMap);
+      return updateManagedProviderOrder(ctx.serverDB, input.sortMap);
     }),
 });
 

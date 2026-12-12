@@ -1,6 +1,6 @@
 # Criminal-law pilot import
 
-For the shared legal corpus, use `shared.ts --source <JSON> --audit <audit-results.json> --apply` after applying migration 0233. This writes three curated laws and backend-only source units to the global legal tables; `/public` is the read-only authenticated catalogue. It requires the matching original archive from phase 2, refuses to replace changed records, and never requests embeddings. The personal importer below remains available for explicitly requested personal additions; the existing private pilot is retained for comparison.
+For the shared legal corpus, use `shared.ts --source <JSON> --audit <audit-results.json> --apply` after applying migration 0233. This writes three curated laws and backend-only source units to the global legal tables; `/laws` is the read-only authenticated catalogue. It requires the matching original archive from phase 2, refuses to replace changed records, and never requests embeddings. The personal importer below remains available for explicitly requested personal additions; the existing private pilot is retained for comparison.
 
 Local administrative import for three supplied source documents: `100/2015/QH13`, `12/2017/QH14`, and `86/2025/QH15`. Requires the phase 1 audit matching the exact source SHA-256 and an explicitly confirmed personal account. It does not infer an owner, target workspaces, or write to a remote/production database.
 

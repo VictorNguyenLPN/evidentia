@@ -24,6 +24,7 @@ const RESERVED_FIRST_SEGMENTS = new Set([
   'goals',
   'group',
   'image',
+  'laws',
   'marketplace',
   'me',
   'memory',

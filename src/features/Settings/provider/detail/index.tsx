@@ -67,14 +67,15 @@ const DefaultPage = dynamic(
 type ProviderDetailPageProps = {
   id?: string | null;
   onProviderSelect: (provider: string) => void;
+  showPriority?: boolean;
 };
 
 const ProviderDetailPage = (props: ProviderDetailPageProps) => {
-  const { id, onProviderSelect } = props;
+  const { id, onProviderSelect, showPriority } = props;
 
   switch (id) {
     case 'all': {
-      return <ProviderGrid onProviderSelect={onProviderSelect} />;
+      return <ProviderGrid showPriority={showPriority} onProviderSelect={onProviderSelect} />;
     }
     case 'azure': {
       return <Azure />;

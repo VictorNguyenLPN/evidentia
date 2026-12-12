@@ -26,7 +26,7 @@ it('exposes legal chat and both libraries without a product flag', () => {
   const { result } = renderHook(() => useNavLayout());
   expect(result.current.topNavItems).toMatchObject([
     { key: 'home', title: 'actions.addNewTopic', url: '/' },
-    { key: 'public', title: 'navigation.publicLaws', url: '/public' },
+    { key: 'laws', title: 'navigation.sharedLegal', url: '/laws' },
     { key: 'private', title: 'navigation.privateLibrary', url: '/private' },
   ]);
   expect(result.current.bottomMenuItems).toEqual([]);
