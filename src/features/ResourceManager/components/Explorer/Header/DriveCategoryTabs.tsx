@@ -4,7 +4,7 @@ import { Segmented } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { driveCategoryPath } from '@/features/ResourceHome/paths';
+import { driveCategoryPath } from '@/features/ResourceLibraries/paths';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { FilesTabs } from '@/types/files';

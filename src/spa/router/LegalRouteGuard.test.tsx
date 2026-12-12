@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
 import { LegalRouteGuard } from './LegalRouteGuard';
@@ -78,4 +78,22 @@ it('shows a retry action when deployment configuration fails to load', () => {
   expect(screen.getByRole('button')).toBeTruthy();
   state.loaded = true;
   state.initialized = false;
+});
+
+it.each([
+  ['/?project=p&topic=old#last', '/?project=p&chat=old#last'],
+  ['/team?topic=old&chat=new', '/team?chat=new'],
+])('replaces the legacy chat query on %s', (entry, expected) => {
+  const Address = () => {
+    const { pathname, search, hash } = useLocation();
+    return <output>{pathname + search + hash}</output>;
+  };
+  render(
+    <MemoryRouter initialEntries={[entry]}>
+      <LegalRouteGuard>
+        <Address />
+      </LegalRouteGuard>
+    </MemoryRouter>,
+  );
+  expect(screen.getByText(expected)).toBeTruthy();
 });

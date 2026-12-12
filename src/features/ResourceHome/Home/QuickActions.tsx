@@ -3,11 +3,10 @@
 import { Icon, toast } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { FilePlus2Icon, LibraryBigIcon, type LucideIcon, UploadIcon } from 'lucide-react';
+import { FilePlus2Icon, type LucideIcon, UploadIcon } from 'lucide-react';
 import { memo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useCreateNewModal } from '@/features/LibraryModal';
 import { useTopLevelFileUpload } from '@/features/ResourceManager/hooks/useTopLevelFileUpload';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
@@ -101,7 +100,6 @@ const QuickActions = memo<QuickActionsProps>(({ onCreated }) => {
   const navigate = useWorkspaceAwareNavigate();
   const { allowed: canCreate, reason } = usePermission('create_content');
   const upload = useTopLevelFileUpload();
-  const { open: openCreateLibrary } = useCreateNewModal();
   const inputRef = useRef<HTMLInputElement>(null);
   const [creatingPage, setCreatingPage] = useState(false);
 
@@ -136,15 +134,6 @@ const QuickActions = memo<QuickActionsProps>(({ onCreated }) => {
         icon={UploadIcon}
         title={t('docs.home.quick.upload.title')}
         onClick={() => inputRef.current?.click()}
-      />
-      <Action
-        desc={t('docs.home.quick.newKnowledgeBase.desc')}
-        disabled={!canCreate}
-        icon={LibraryBigIcon}
-        title={t('docs.home.quick.newKnowledgeBase.title')}
-        onClick={() =>
-          openCreateLibrary({ onSuccess: (id) => navigate(`/resource/library/${id}`) })
-        }
       />
       <input
         multiple

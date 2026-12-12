@@ -46,7 +46,7 @@ export const favoriteRouter = router({
         path: inAppPath,
         targetId: z.string().min(1).max(2048),
         title,
-        type: favoriteType,
+        type: favoriteType.exclude(['topic']),
       }),
     )
     .mutation(async ({ ctx, input }): Promise<FavoriteItem> => {

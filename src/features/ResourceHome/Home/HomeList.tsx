@@ -30,7 +30,7 @@ import { userProfileSelectors } from '@/store/user/slices/auth/selectors';
 import { densityTokens, sidebarRow } from '@/styles/density.stylex';
 
 import { isArtifactPage } from '../Layout/Body/PageSection/group';
-import { docsFilePath, docsPagePath, DRIVE_PATH, LIBRARY_INDEX_PATH } from '../paths';
+import { docsFilePath, docsPagePath, DRIVE_PATH } from '../paths';
 
 /** Title, location, owner, created, updated — the time columns stay fixed-width. */
 const COLUMNS = 'minmax(0, 3fr) minmax(0, 1.4fr) minmax(0, 1.1fr) 132px 132px';
@@ -185,8 +185,7 @@ LocationItem.displayName = 'DocsHomeLocationItem';
 
 /**
  * Where the row lives: its knowledge bases, else the drive (files) or a page
- * section. Knowledge bases and the drive open on click; My docs and Shared
- * are sidebar sections with no page of their own, so they stay plain text.
+ * section. Only the Drive label links to a page.
  */
 const Location = memo<LocationProps>(({ libraryNames, myId, onNavigate, row }) => {
   const { t } = useTranslation('file');
@@ -205,7 +204,6 @@ const Location = memo<LocationProps>(({ libraryNames, myId, onNavigate, row }) =
             <LocationItem
               icon={index === 0 ? <LibIcon size={14} /> : undefined}
               label={library.name}
-              path={`${LIBRARY_INDEX_PATH}/${library.id}`}
               onNavigate={onNavigate}
             />
           </Fragment>

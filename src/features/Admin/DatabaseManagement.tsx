@@ -9,9 +9,9 @@ import { useOutletContext, useSearchParams } from 'react-router';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AsyncError } from '@/components/AsyncError';
+import { DocumentList } from '@/components/DocumentList';
 import type { LiteTableColumn } from '@/components/LiteTable';
 import { catalogueLayout } from '@/features/SharedLegal/catalogueLayout';
-import { DocumentList } from '@/features/SharedLegal/DocumentList';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useSingleton } from '@/hooks/useSingleton';
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';

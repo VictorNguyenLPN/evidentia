@@ -91,6 +91,7 @@ export const TopicForwardContent = ({
       <Flexbox flex={1} gap={8} style={{ minWidth: 0 }}>
         <SearchBar
           allowClear
+          label={t('sessionGroup.searchAgents')}
           placeholder={t('messageForward.modal.searchPlaceholder')}
           value={keyword}
           onChange={(event) => setKeyword(event.target.value)}
@@ -142,6 +143,7 @@ export const TopicForwardContent = ({
         </Flexbox>
         <TextArea
           autoSize={{ maxRows: 4, minRows: 2 }}
+          label={t('messageForward.modal.noteLabel')}
           resize={false}
           value={note}
           placeholder={t(

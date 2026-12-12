@@ -10,7 +10,7 @@ import { useChatRouteSync } from './useChatRouteSync';
 
 const ChatHydration = memo(() => {
   const [searchParams] = useSearchParams();
-  const routeTopicId = searchParams.get('topic') ?? undefined;
+  const routeTopicId = searchParams.get('chat') ?? undefined;
 
   useClearActiveTopicUnread();
   useTopicCommentDeepLink(routeTopicId);

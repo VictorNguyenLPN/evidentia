@@ -13,19 +13,15 @@ import pMap from 'p-map';
 import { documents, files, knowledgeBaseFiles, knowledgeBases } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
 
-/**
- * Caller eligible to read managed content on surfaces that bypass the tRPC credential
- * middleware, such as the file proxy. Managed content is personal-scope: sessions,
- * ordinary OIDC and full-access or `file:read` API keys qualify; sandbox operation
- * tokens and any workspace-bound identity never do.
- */
-export const resolveManagedContentReader = (identity: {
+interface FileReaderIdentity {
   apiKeyScopes?: string[] | null;
   oidcAuth?: object | null;
   userId?: string | null;
   workspaceId?: string | null;
-}): string | undefined => {
-  if (!identity.userId || identity.workspaceId) return undefined;
+}
+
+export const resolveFileReader = (identity: FileReaderIdentity): string | undefined => {
+  if (!identity.userId) return undefined;
   const purpose = (identity.oidcAuth as { purpose?: unknown } | null | undefined)?.purpose;
   if (purpose === 'hetero-operation') return undefined;
   const scopes = identity.apiKeyScopes;
@@ -33,6 +29,9 @@ export const resolveManagedContentReader = (identity: {
     return undefined;
   return identity.userId;
 };
+
+export const resolveManagedContentReader = (identity: FileReaderIdentity) =>
+  identity.workspaceId ? undefined : resolveFileReader(identity);
 
 interface ContentAccessContext {
   serverDB: LobeChatDatabase;
@@ -148,7 +147,7 @@ const resolveContentNodeLevels = async (
 
 /**
  * Resolve exact enterprise file/document ids before signing URLs or reading bodies.
- * Non-enterprise ids keep the existing model scope (and public-by-id proxy behavior).
+ * Non-enterprise ids keep the existing model scope.
  * A granted library never grants access to its owner's unrelated personal content.
  */
 export const resolveEnterpriseContentScopes = async (

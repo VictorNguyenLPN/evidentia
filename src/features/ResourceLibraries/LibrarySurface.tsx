@@ -1,12 +1,11 @@
 'use client';
 
 import { Flexbox } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 
-import { NavHeader } from '@/features/NavHeader';
+import { PageHeader } from '@/features/NavHeader/PageHeader';
 import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({
@@ -19,39 +18,23 @@ const styles = stylex.create({
     width: '100%',
   },
   scroll: { flex: '1', minHeight: 0, overflowY: 'auto' },
-  title: {
-    fontSize: 'inherit',
-    fontWeight: 'inherit',
-    marginBlock: 0,
-    marginInlineStart: 8,
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
-  },
 });
 
 export const LibrarySurface = ({
   children,
-  header = true,
-  right,
+  header,
+  main = true,
   title,
 }: {
   children: ReactNode;
-  header?: boolean;
-  right?: ReactNode;
-  title: string;
+  header?: ReactNode;
+  main?: boolean;
+  title?: string;
 }) => {
-  const Content = header ? 'main' : 'div';
+  const Content = main ? 'main' : 'div';
   return (
     <Flexbox height={'100%'}>
-      {header && (
-        <NavHeader
-          as="header"
-          left={<h1 {...stylex.props(styles.title)}>{title}</h1>}
-          right={right}
-          style={{ borderBlockEnd: `1px solid ${cssVar.colorBorderSecondary}` }}
-        />
-      )}
+      {header ?? (title !== undefined && <PageHeader heading={title} />)}
       <Content {...stylex.props(styles.scroll)}>
         <div {...stylex.props(styles.content)}>{children}</div>
       </Content>

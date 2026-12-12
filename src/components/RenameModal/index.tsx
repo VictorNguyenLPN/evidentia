@@ -19,12 +19,13 @@ import { densityVars } from '@/styles/densityVars';
 interface RenameModalContentProps {
   defaultValue: string;
   description?: string;
+  label?: string;
   maxLength?: number;
   onSave: (newTitle: string) => void | Promise<void>;
 }
 
 const RenameModalContent = memo<RenameModalContentProps>(
-  ({ defaultValue, description, maxLength, onSave }) => {
+  ({ defaultValue, description, label, maxLength, onSave }) => {
     const { t: tCommon } = useTranslation('common');
     const { close } = useModalContext();
     const [value, setValue] = useState(defaultValue);
@@ -63,7 +64,8 @@ const RenameModalContent = memo<RenameModalContentProps>(
           {description ? <Text type={'secondary'}>{description}</Text> : null}
           <Input
             autoFocus
-            aria-label={tCommon('rename')}
+            aria-label={label ? undefined : tCommon('rename')}
+            label={label}
             maxLength={maxLength}
             ref={inputRef}
             value={value}
@@ -89,6 +91,7 @@ RenameModalContent.displayName = 'RenameModalContent';
 export interface OpenRenameModalProps {
   defaultValue: string;
   description?: string;
+  label?: string;
   maxLength?: number;
   onSave: (newTitle: string) => void | Promise<void>;
   title?: string;
@@ -97,6 +100,7 @@ export interface OpenRenameModalProps {
 export const openRenameModal = ({
   defaultValue,
   description,
+  label,
   maxLength,
   onSave,
   title,
@@ -106,6 +110,7 @@ export const openRenameModal = ({
       <RenameModalContent
         defaultValue={defaultValue}
         description={description}
+        label={label}
         maxLength={maxLength}
         onSave={onSave}
       />

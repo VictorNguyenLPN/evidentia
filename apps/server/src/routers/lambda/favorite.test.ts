@@ -44,6 +44,21 @@ describe('favoriteRouter', () => {
     expect(mockAdd).toHaveBeenCalledWith(input);
   });
 
+  it('rejects adding a chat to Favorites', async () => {
+    const caller = favoriteRouter.createCaller(ctx);
+
+    await expect(
+      caller.add({
+        ...input,
+        path: '/?chat=old_chat',
+        targetId: 'old_chat',
+        // @ts-expect-error Older clients can still send this value over HTTP.
+        type: 'topic',
+      }),
+    ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    expect(mockAdd).not.toHaveBeenCalled();
+  });
+
   it.each(['https://evil.example', '//evil.example/page', '/\\evil.example', 'page/docs_a'])(
     'refuses a link that leaves the app: %s',
     async (path) => {

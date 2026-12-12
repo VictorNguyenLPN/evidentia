@@ -55,10 +55,12 @@ export const resolveNavPanelKey = (
       return 'project';
     }
 
+    case 'spaces': {
+      return 'home';
+    }
+
     case 'resource': {
-      // `/resource/library` is the library gallery under the Docs sidebar; only
-      // a concrete library (`/resource/library/:id`) owns the library sidebar.
-      return childSegment === 'library' && grandchildSegment ? 'resourceLibrary' : 'resource';
+      return 'resource';
     }
 
     case 'video': {

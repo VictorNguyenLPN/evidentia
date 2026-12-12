@@ -122,6 +122,7 @@ export class FavoriteActionImpl {
     // snapshot comparisons on the same value.
     const params = { ...input, title: toFavoriteTitle(input.title) };
     const optimisticItem: FavoriteItem = {
+      ...(params.type === 'legalDocument' ? { documentNumber: params.title } : {}),
       icon: params.icon ?? null,
       id: `optimistic:${params.type}:${params.targetId}`,
       path: params.path,

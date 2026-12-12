@@ -69,6 +69,7 @@ export interface OpenEditorModalOptions {
   /** Runs whenever the modal closes, including confirm — clear caller-side editing flags here. */
   onClose?: () => void;
   onConfirm?: (value: string, editorData?: unknown) => Promise<void>;
+  title?: ReactNode;
   value?: string;
 }
 
@@ -78,6 +79,7 @@ export const openEditorModal = ({
   okText,
   onClose,
   onConfirm,
+  title,
   value,
 }: OpenEditorModalOptions) => {
   const editorBridge: EditorBridge = {};
@@ -113,6 +115,7 @@ export const openEditorModal = ({
       if (!open) onClose?.();
     },
     styles: { content: { overflow: 'hidden', padding: 0 } },
+    title,
     width: 'min(90vw, 920px)',
   });
 };

@@ -2,11 +2,9 @@ import { Button, Flexbox, Input, TextArea } from '@lobehub/ui';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { defaultCoverPreset, presetCoverValue } from '@/features/LibraryCover';
 import { CoverPicker } from '@/features/LibraryCover/CoverPicker';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
-import { buildLibraryPath } from '@/features/ResourceManager/utils/resourcePath';
 import { useKnowledgeBaseStore } from '@/store/library';
 
 import { resolveNewLibraryVisibility } from './resolveNewLibraryVisibility';
@@ -42,7 +40,6 @@ const CreateForm = memo<CreateFormProps>(
     // personal-mode create still resolves to 'public' — matching the pre-column
     // default and giving `buildWorkspaceWhere` nothing to filter on.
     const listVisibility = useResourceManagerStore((s) => s.listVisibility);
-    const activeWorkspaceSlug = useActiveWorkspaceSlug();
 
     const isEditMode = !!id;
 
@@ -74,15 +71,8 @@ const CreateForm = memo<CreateFormProps>(
           });
           setLoading(false);
 
-          if (onSuccess) {
-            onSuccess(newId);
-            onClose?.();
-          } else {
-            // Workspace routes are mounted under `/:workspaceSlug`, so the hard
-            // navigation must carry the active slug or it lands in the personal
-            // scope where the new library does not resolve.
-            window.location.href = buildLibraryPath(newId, activeWorkspaceSlug);
-          }
+          onSuccess?.(newId);
+          onClose?.();
         }
       } catch (e) {
         console.error(e);

@@ -85,7 +85,12 @@ export const useRecentItemDropdownMenu = (item: RecentItem) => {
         icon: <Icon icon={PencilLineIcon} />,
         key: 'rename',
         label: t('rename'),
-        onClick: () => openRenameModal({ defaultValue: item.title, onSave: handleRename }),
+        onClick: () =>
+          openRenameModal({
+            defaultValue: item.title,
+            label: item.type === 'topic' ? t('renameModal.nameLabel', { ns: 'topic' }) : undefined,
+            onSave: handleRename,
+          }),
         sfSymbol: 'pencil',
       },
       ...(transferMenuItems ?? []),
@@ -101,7 +106,7 @@ export const useRecentItemDropdownMenu = (item: RecentItem) => {
       },
     ];
     return items as DropdownItem[];
-  }, [canEdit, t, item.title, handleRename, handleDelete, transferMenuItems]);
+  }, [canEdit, t, item.title, item.type, handleRename, handleDelete, transferMenuItems]);
 
   return { dropdownMenu };
 };

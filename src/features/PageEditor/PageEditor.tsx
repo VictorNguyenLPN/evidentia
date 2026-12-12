@@ -105,6 +105,7 @@ interface PageEditorProps {
    */
   fullWidthHeader?: boolean;
   header?: PageEditorHeader;
+  hideDocumentTitle?: boolean;
   knowledgeBaseId?: string;
   /**
    * Make the page title/emoji read-only while keeping the body editable. Set for
@@ -139,11 +140,12 @@ interface PageEditorCanvasProps {
   askCopilotTarget?: ComposerTarget;
   fullWidthHeader?: boolean;
   header?: PageEditorHeader;
+  hideDocumentTitle?: boolean;
   rightPanel?: boolean;
 }
 
 const PageEditorCanvas = memo<PageEditorCanvasProps>((props) => {
-  const { askCopilotTarget, header, fullWidthHeader, rightPanel } = props;
+  const { askCopilotTarget, header, fullWidthHeader, hideDocumentTitle, rightPanel } = props;
   const showRightPanel = rightPanel !== false;
   const editable = usePageEditable();
   const editor = usePageEditorStore((s) => s.editor);
@@ -401,7 +403,7 @@ const PageEditorCanvas = memo<PageEditorCanvasProps>((props) => {
               style={styles.editorContent}
               {...{ [GUTTER_COLUMN_ATTRIBUTE]: true }}
             >
-              <TitleSection />
+              <TitleSection hideTitle={hideDocumentTitle} />
               <PageMetaBar />
               {/* Surfaces local heartbeat health (unstable/lost) for the holder.
                   Suppressed when LockedAlert is showing — see LockStatusBanner. */}
@@ -477,6 +479,7 @@ export const PageEditor: FC<PageEditorProps> = ({
   pageId,
   header,
   fullWidthHeader,
+  hideDocumentTitle,
   knowledgeBaseId,
   metaReadOnly,
   onDocumentIdChange,
@@ -537,6 +540,7 @@ export const PageEditor: FC<PageEditorProps> = ({
             askCopilotTarget={askCopilotTarget}
             fullWidthHeader={fullWidthHeader}
             header={header}
+            hideDocumentTitle={hideDocumentTitle}
             rightPanel={rightPanel}
           />
         </PageEditorProvider>

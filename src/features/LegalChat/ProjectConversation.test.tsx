@@ -65,27 +65,27 @@ describe('legal project conversation membership', () => {
   });
   it('canonicalizes a topic to its actual project instead of reassigning it', async () => {
     fixture.topic = { id: 'chat', projectId: 'a' };
-    open('/?project=b&topic=chat');
+    open('/?project=b&chat=chat');
     await waitFor(() =>
-      expect(screen.getByTestId('url').textContent).toBe('/team/?project=a&topic=chat'),
+      expect(screen.getByTestId('url').textContent).toBe('/team/?project=a&chat=chat'),
     );
   });
   it('keeps a standalone chat outside a requested project', async () => {
     fixture.topic = { id: 'chat' };
-    open('/?project=b&topic=chat');
-    await waitFor(() => expect(screen.getByTestId('url').textContent).toBe('/team/?topic=chat'));
+    open('/?project=b&chat=chat');
+    await waitFor(() => expect(screen.getByTestId('url').textContent).toBe('/team/?chat=chat'));
   });
   it('blocks the composer when loading the owning project fails', () => {
     fixture.topic = { id: 'chat', projectId: 'a' };
     fixture.projectError = Object.assign(new Error('denied'), { status: 403 });
-    open('/?project=a&topic=chat');
+    open('/?project=a&chat=chat');
     expect(screen.getByText('Request failed')).toBeTruthy();
     expect(screen.queryByText('Composer')).toBeNull();
   });
   it('keeps the loaded chat when a background refresh fails', () => {
     fixture.topic = { id: 'chat', projectId: 'a' };
     fixture.topicError = new Error('offline');
-    open('/?project=a&topic=chat');
+    open('/?project=a&chat=chat');
     expect(screen.getByText('Request failed')).toBeTruthy();
     expect(screen.getByText('Composer')).toBeTruthy();
   });

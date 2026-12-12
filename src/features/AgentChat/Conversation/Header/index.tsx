@@ -10,6 +10,7 @@ import { useAgentAvatarActivity } from '@/features/AgentAvatarActivity/useAgentA
 import { AgentMigrationBadge, useAgentTransferJob } from '@/features/AgentTransferMigration';
 import { useAgentContext } from '@/features/Conversation/useAgentContext';
 import { NavHeader } from '@/features/NavHeader';
+import { PageHeader } from '@/features/NavHeader/PageHeader';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { usePermission } from '@/hooks/usePermission';
@@ -19,7 +20,7 @@ import { useElectronStore } from '@/store/electron';
 
 import { TitleTags as Tags } from './Tags';
 
-const Header = memo(() => {
+const Header = memo(({ pageLayout = false }: { pageLayout?: boolean }) => {
   const { agentId, topicId } = useAgentContext();
   const mobile = useIsMobileWeb();
   const { t } = useTranslation('topic');
@@ -35,8 +36,10 @@ const Header = memo(() => {
 
   const avatarActivity = useAgentAvatarActivity(splitView ? agentId : undefined);
 
+  const Layout = pageLayout ? PageHeader : NavHeader;
+
   return (
-    <NavHeader
+    <Layout
       left={
         <Flexbox allowShrink horizontal align={'center'} gap={4} style={{ minWidth: 0 }}>
           {splitView && agentMeta && (

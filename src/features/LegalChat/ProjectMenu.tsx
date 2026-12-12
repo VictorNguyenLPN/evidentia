@@ -42,7 +42,7 @@ export const ProjectMenu = ({
       disabled: !allowed,
       icon: <Icon icon={SquarePen} />,
       key: 'newTopic',
-      label: t('actions.addNewTopic', { ns: 'topic' }),
+      label: t('management.actions.newChat', { ns: 'topic' }),
       onClick: onStartTopic,
     },
     {

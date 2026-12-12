@@ -80,21 +80,34 @@ export const isLegalPathAllowed = (pathname: string): boolean => {
     'page',
     'private',
     'public',
+    'public-documents',
     'resource',
     'settings',
+    'spaces',
   ]);
   if (!roots.has(parts[0])) parts.shift();
   if (!parts.length) return true;
   const [root, ...rest] = parts;
   if (root === 'agent') return rest.length >= 1 && rest.length <= 2 && !AGENT_SETTINGS.has(rest[1]);
   if (root === 'settings') return !rest.length || LEGAL_SETTINGS.has(rest[0]);
-  if (root === 'laws' || root === 'public') return rest.length <= 1;
+  if (['laws', 'public', 'public-documents'].includes(root)) return rest.length <= 1;
   if (root === 'private') return !rest.length;
+  if (root === 'spaces') {
+    if (!rest.length) return true;
+    if (rest[0] === 'pages')
+      return rest.length === 2 || (rest.length === 3 && rest[2] === 'permission');
+    return rest[0] === 'files' && rest.length === 2;
+  }
   if (root === 'resource')
-    return (
-      !!rest.length &&
-      !['laws', 'overview', 'private', 'public', 'sandbox-storage', 'works'].includes(rest[0])
-    );
+    return ![
+      'laws',
+      'library',
+      'overview',
+      'private',
+      'public',
+      'sandbox-storage',
+      'works',
+    ].includes(rest[0]);
   return ['eval', 'onboarding', 'page'].includes(root);
 };
 

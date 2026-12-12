@@ -38,11 +38,17 @@ import {
   createMainAreaChildren as createWebMainAreaChildren,
   desktopRoutes as webDesktopRoutes,
 } from './desktopRouter.config';
-import { createMainAreaRouteFactory, ResourceCategorySkeleton } from './desktopRouter.shared';
+import {
+  createMainAreaRouteFactory,
+  createSharedDesktopRoutes,
+  ResourceCategorySkeleton,
+} from './desktopRouter.shared';
 
 type MainAreaFactory = () => RouteObject[];
 
-const mainAreaVariants: Array<[string, MainAreaFactory]> = [['Web', createWebMainAreaChildren]];
+const tabbedMain = createMainAreaRouteFactory();
+const tabbedRoutes = createSharedDesktopRoutes({ mainAreaChildren: tabbedMain() });
+const mainAreaVariants: Array<[string, MainAreaFactory]> = [['Tabbed desktop', tabbedMain]];
 
 const createMainAreaRoutes = (factory: MainAreaFactory): RouteObject[] => [
   { children: factory(), path: '/' },
@@ -380,30 +386,24 @@ describe('desktop router shared definition', () => {
     expect(webSource).not.toContain('preloadId:');
   });
 
-  it('keeps platform differences limited to root composition and runtime-only routes', () => {
-    const webRoot = webDesktopRoutes.find((route) => route.path === '/');
-    const webPaths = webDesktopRoutes.map((route) => route.path);
-
-    expect(webRoot?.children).toHaveLength(createWebMainAreaChildren().length);
-    expect(webPaths).toContain('/verify-im');
-    expect(webPaths).not.toContain('/share/t');
-    expect(webPaths).not.toContain('/share/page');
-    // …and the agent-share visitor surface is no longer defined here: it runs
-    // a visitor's conversation on the creator's account, so it ships with the
-    // deployment that does that accounting and registers itself through
-    // `BusinessDesktopRoutesWithoutMainLayout`.
-    expect(webPaths).not.toContain('/a/:slugOrId/:topicId?');
-    expect(webPaths).not.toContain('/verify');
-    // Acceptance sits under a pathless layout that owns its workspace context,
-    // personal at `/acceptance` and mirrored at `/:workspaceSlug/acceptance`.
-    const acceptanceLayout = webDesktopRoutes.find((route) =>
-      route.children?.some((child) => child.path === '/acceptance'),
-    );
-    expect(acceptanceLayout?.path).toBeUndefined();
+  it('registers only supported Web surfaces and redirects retired document bookmarks before loading data', () => {
+    const roots = createWebMainAreaChildren().map((route) => route.path);
+    expect(roots).toContain('spaces');
+    expect(roots.some((path) => path?.startsWith('spaces/libraries'))).toBe(false);
+    for (const retired of ['resource', 'image', 'music', 'video', 'marketplace', 'project/:id']) {
+      expect(roots).not.toContain(retired);
+    }
+    for (const path of ['/resource/page/abc', '/team/resource/page/abc', '/page/abc']) {
+      const match = matchRoutes(webDesktopRoutes, path)?.at(-1)?.route;
+      expect(match?.handle?.legacyRedirect).toBe(true);
+      expect(match?.loader).toBeUndefined();
+    }
     expect(
-      acceptanceLayout?.children?.find((child) => child.path === ':workspaceSlug')?.children,
-    ).toMatchObject([{ path: 'acceptance' }]);
-    expect(webPaths).toContain('/onboarding');
+      matchRoutes(webDesktopRoutes, '/team/spaces/files/file_1')?.at(-1)?.params,
+    ).toMatchObject({ workspaceSlug: 'team', id: 'file_1' });
+    for (const retired of ['/spaces/libraries', '/team/spaces/libraries/kb1/file/file_1']) {
+      expect(matchRoutes(webDesktopRoutes, retired)?.at(-1)?.route.path).toBe('*');
+    }
   });
 
   it('Web holds the static loading screen instead of swapping to a second boot shell', () => {
@@ -442,7 +442,9 @@ describe('desktop router shared definition', () => {
     return fallbacks;
   };
 
-  it.each([['Web', () => webDesktopRoutes.find((route) => route.path === '/')?.children ?? []]])(
+  it.each([
+    ['Tabbed desktop', () => tabbedRoutes.find((route) => route.path === '/')?.children ?? []],
+  ])(
     '%s main-area routes load behind content or segment feedback, not branding',
     (_, getRoutes) => {
       const fallbacks = collectFallbacks(getRoutes());
@@ -460,7 +462,7 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
+  it.each([['Tabbed desktop', (_pathname: string) => tabbedRoutes]])(
     '%s selects the closest conversation segment feedback for each pending boundary',
     (_, createRuntimeRoutes) => {
       for (const [pathname, expectedFallbacks] of [
@@ -486,29 +488,28 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each([['Web', () => webDesktopRoutes.find((route) => route.path === '/')?.children ?? []]])(
-    '%s declares a skeleton on every lazy main-area page',
-    (_, getRoutes) => {
-      const undeclared: string[] = [];
-      const walk = (routes: RouteObject[], base: string, chain: RouteObject[]) => {
-        for (const route of routes) {
-          const pathname = route.index ? `${base}/(index)` : `${base}/${route.path ?? ''}`;
-          const nextChain = [...chain, route];
-          if (route.children?.length) {
-            walk(route.children, route.index ? base : pathname, nextChain);
-            continue;
-          }
-          const isLazyPage = isValidElement(route.element) && route.element.type === Suspense;
-          if (isLazyPage && !resolveRouteSkeleton(nextChain)) undeclared.push(pathname);
+  it.each([
+    ['Tabbed desktop', () => tabbedRoutes.find((route) => route.path === '/')?.children ?? []],
+  ])('%s declares a skeleton on every lazy main-area page', (_, getRoutes) => {
+    const undeclared: string[] = [];
+    const walk = (routes: RouteObject[], base: string, chain: RouteObject[]) => {
+      for (const route of routes) {
+        const pathname = route.index ? `${base}/(index)` : `${base}/${route.path ?? ''}`;
+        const nextChain = [...chain, route];
+        if (route.children?.length) {
+          walk(route.children, route.index ? base : pathname, nextChain);
+          continue;
         }
-      };
-      walk(getRoutes(), '', []);
+        const isLazyPage = isValidElement(route.element) && route.element.type === Suspense;
+        if (isLazyPage && !resolveRouteSkeleton(nextChain)) undeclared.push(pathname);
+      }
+    };
+    walk(getRoutes(), '', []);
 
-      expect(undeclared).toEqual([]);
-    },
-  );
+    expect(undeclared).toEqual([]);
+  });
 
-  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
+  it.each([['Tabbed desktop', (_pathname: string) => tabbedRoutes]])(
     '%s resolves specialized skeletons from the deepest route meta',
     (_, getRoutes) => {
       for (const [pathname, expectedSkeleton] of [
@@ -524,14 +525,13 @@ describe('desktop router shared definition', () => {
         ['/admin/provider/openai', ProviderSettingsSkeleton],
         ['/apps', AppsSkeleton],
         ['/memory', MemorySkeleton],
-        ['/private', PrivateLibrarySkeleton],
-        ['/laws', SharedLegalSkeleton],
-        ['/laws/law-1', SharedLegalSkeleton],
+        ['/spaces', PrivateLibrarySkeleton],
+        ['/public-documents', SharedLegalSkeleton],
+        ['/public-documents/law-1', SharedLegalSkeleton],
         ['/resource/drive', ResourceCategorySkeleton],
         ['/resource/drive/files', ResourceCategorySkeleton],
         ['/resource/drive/images', ResourceCategorySkeleton],
         ['/resource/works', ResourceCategorySkeleton],
-        ['/resource/library', ResourceCategorySkeleton],
       ] as const) {
         const matches = matchRoutes(getRoutes(pathname), pathname);
         expect(
@@ -542,7 +542,7 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
+  it.each([['Tabbed desktop', (_pathname: string) => tabbedRoutes]])(
     '%s gives section-stacked workspace settings tabs a sections skeleton without a second frame',
     (_, getRoutes) => {
       // Regression: these tabs used the generic avatar/detail surface, which
@@ -576,7 +576,7 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
+  it.each([['Tabbed desktop', (_pathname: string) => tabbedRoutes]])(
     '%s paints the resource skeleton on its first render, without a chunk wait',
     (_, getRoutes) => {
       const matches = matchRoutes(getRoutes('/resource/drive/files'), '/resource/drive/files');
@@ -623,7 +623,7 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
+  it.each([['Tabbed desktop', (_pathname: string) => tabbedRoutes]])(
     '%s keeps /apps on the route-segment fallback',
     (_, getRoutes) => {
       const matches = matchRoutes(getRoutes('/apps'), '/apps');

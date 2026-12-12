@@ -78,7 +78,7 @@ export default {
   'moreMenu.trigger': 'More actions',
   'notebook.confirmDelete': 'Delete this Page?',
   'notebook.delete': 'Delete',
-  'notebook.empty': 'No pages yet. Pages linked to this Topic will show up here.',
+  'notebook.empty': 'No pages yet. Pages linked to this Chat will show up here.',
   'notebook.title': 'Notebook',
   'openInPageEditor': 'Edit in Page',
   'title': 'Workspace',

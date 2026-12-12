@@ -1,6 +1,7 @@
 /**
  * @vitest-environment node
  */
+import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
 import { NextRequest } from 'next/server';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -189,4 +190,15 @@ describe('Evidentia Web on mobile', () => {
     const url = 'http://localhost:3010/agent/agt_1?hl=vi-VN';
     expect(await run(url, MOBILE_USER_AGENT)).toBe(await run(url));
   });
+});
+
+describe('public document deep links', () => {
+  it.each(['/public-documents', '/public-documents/law-1', '/team/public-documents/law-1'])(
+    'routes %s into the SPA on a direct request',
+    async (path) => {
+      const url = `http://localhost:3010${path}`;
+      expect(unstable_doesMiddlewareMatch({ config: proxyConfig, url })).toBe(true);
+      expect(new URL((await run(url))!).pathname).toMatch(new RegExp(`/spa/[^/]+${path}$`));
+    },
+  );
 });

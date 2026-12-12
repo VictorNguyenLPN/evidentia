@@ -272,14 +272,13 @@ const MasonryFileItem = memo<MasonryFileItemProps>(
       id,
       isFolder,
       isPage,
-      libraryId: knowledgeBaseId,
+
       onOpen,
       openInPanel: true,
     });
     const handleItemDoubleClick = useFileItemDoubleClick({
       id,
       isPage,
-      libraryId: knowledgeBaseId,
     });
 
     // Memoize drag data to prevent recreation

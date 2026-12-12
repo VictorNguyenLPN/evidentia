@@ -2,12 +2,12 @@ import { type LucideIcon } from 'lucide-react';
 import {
   BrainCircuit,
   FilePenIcon,
+  FilesIcon,
   FolderKanbanIcon,
+  FoldersIcon,
   LayoutDashboardIcon,
   LayoutGridPlus,
   ListTodoIcon,
-  LockIcon,
-  ScaleIcon,
   Settings,
   TargetIcon,
 } from 'lucide-react';
@@ -60,19 +60,19 @@ export const NAVIGATION_ROUTES: NavigationRoute[] = [
   },
   {
     cmdkKey: 'navigation.sharedLegal',
-    icon: ScaleIcon,
-    id: 'laws',
-    keywords: ['laws', 'legal', 'legislation'],
-    path: '/laws',
-    pathPrefix: '/laws',
+    icon: FilesIcon,
+    id: 'public-documents',
+    keywords: ['public documents', 'laws', 'legal', 'legislation'],
+    path: '/public-documents',
+    pathPrefix: '/public-documents',
   },
   {
     cmdkKey: 'navigation.privateLibrary',
-    icon: LockIcon,
-    id: 'private',
-    keywords: ['files', 'documents'],
-    path: '/private',
-    pathPrefix: '/private',
+    icon: FoldersIcon,
+    id: 'spaces',
+    keywords: ['spaces', 'files', 'documents'],
+    path: '/spaces',
+    pathPrefix: '/spaces',
   },
   {
     cmdkKey: 'cmdk.pages',
@@ -155,7 +155,7 @@ export const getRouteById = (id: string): NavigationRoute | undefined =>
  */
 export const getNavigableRoutes = (): NavigationRoute[] =>
   NAVIGATION_ROUTES.filter((r) =>
-    ['community', 'image', 'laws', 'private', 'page', 'memory'].includes(r.id),
+    ['community', 'image', 'public-documents', 'spaces', 'page', 'memory'].includes(r.id),
   ).map((r) =>
     r.id === 'image'
       ? {

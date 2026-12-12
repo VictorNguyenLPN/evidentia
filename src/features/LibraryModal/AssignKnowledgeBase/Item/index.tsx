@@ -6,7 +6,7 @@ import { memo, type ReactNode } from 'react';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { KnowledgeIcon } from '@/components/KnowledgeIcon';
-import { buildFilePath, buildLibraryPath } from '@/features/ResourceManager/utils/resourcePath';
+import { buildFilePath } from '@/features/ResourceManager/utils/resourcePath';
 import { useInterfaceDensity } from '@/styles/density';
 import { densityVars } from '@/styles/densityVars';
 import { type KnowledgeItem, KnowledgeType } from '@/types/knowledgeBase';
@@ -56,10 +56,7 @@ const PluginItem = memo<PluginItemProps>(
   }) => {
     const activeWorkspaceSlug = useActiveWorkspaceSlug();
     const isLibrary = type === KnowledgeType.KnowledgeBase;
-    // The name is the way into the library or file, so it opens it in a new tab.
-    const detailPath = isLibrary
-      ? buildLibraryPath(id, activeWorkspaceSlug)
-      : buildFilePath(id, activeWorkspaceSlug);
+    const detailPath = isLibrary ? undefined : buildFilePath(id, activeWorkspaceSlug);
     // Files carry no description; their size and last change tell similar documents apart.
     const meta = isLibrary
       ? description
@@ -102,17 +99,23 @@ const PluginItem = memo<PluginItemProps>(
               {visibility === 'private' && (
                 <Icon color={cssVar.colorTextDescription} icon={LockIcon} size={12} />
               )}
-              <a
-                className={styles.link}
-                href={detailPath}
-                rel={'noreferrer'}
-                target={'_blank'}
-                title={name}
-              >
+              {detailPath ? (
+                <a
+                  className={styles.link}
+                  href={detailPath}
+                  rel={'noreferrer'}
+                  target={'_blank'}
+                  title={name}
+                >
+                  <Text ellipsis className={styles.title}>
+                    {name}
+                  </Text>
+                </a>
+              ) : (
                 <Text ellipsis className={styles.title}>
                   {name}
                 </Text>
-              </a>
+              )}
             </Flexbox>
             {meta && (
               <Text ellipsis className={styles.desc}>

@@ -1,10 +1,9 @@
 import { Flexbox } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 
 import { ArticleSkeleton } from '@/components/Skeleton/Article';
 import { SkeletonBar } from '@/components/Skeleton/Bar';
-import { NavHeader } from '@/features/NavHeader';
+import { LibraryItemHeaderSkeleton } from '@/features/ResourceLibraries/LibraryItemHeader';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 
 import { documentReaderStyles as styles } from './documentReaderStyles';
@@ -13,13 +12,7 @@ export const DocumentReaderSkeleton = ({ header = true }: { header?: boolean }) 
   const mobile = useIsMobileWeb();
   return (
     <Flexbox aria-busy flex={1} style={{ minHeight: 0 }}>
-      {header && (
-        <NavHeader
-          left={<SkeletonBar height={16} width={94} />}
-          right={mobile ? <SkeletonBar height={28} width={88} /> : undefined}
-          style={{ borderBlockEnd: `1px solid ${cssVar.colorBorderSecondary}` }}
-        />
-      )}
+      {header && <LibraryItemHeaderSkeleton />}
       <div {...stylex.props(styles.container)}>
         <div {...stylex.props(styles.layout, !mobile && styles.withToc)}>
           {!mobile && (

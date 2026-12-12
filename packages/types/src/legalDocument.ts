@@ -24,6 +24,7 @@ export interface SharedLegalDocumentSummary {
 export interface SharedLegalDocument extends SharedLegalDocumentSummary {
   body: LegalDocumentBody;
   sourceUrl: string;
+  updatedAt: Date;
   warningCount: number;
 }
 export interface SharedLegalEmbeddingModelStats {

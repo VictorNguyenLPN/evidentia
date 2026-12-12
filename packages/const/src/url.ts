@@ -108,7 +108,7 @@ export const CHANNEL_URL = (
   return threadId ? `${path}/threads/${encodeURIComponent(threadId)}` : path;
 };
 
-export const LIBRARY_URL = (id: string) => urlJoin('/resource/library', id);
+export const LIBRARY_URL = (id: string) => urlJoin('/spaces/libraries', id);
 
 // Fixed product imagery is mirrored to the static origin; /app-images belongs to the App.
 export const imageUrl = (filename: string) => `/static/app-images/${filename}`;

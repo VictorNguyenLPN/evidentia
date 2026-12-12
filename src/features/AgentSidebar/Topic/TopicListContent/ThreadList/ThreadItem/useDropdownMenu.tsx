@@ -55,6 +55,7 @@ export const useThreadItemDropdownMenu = ({
         onClick: () => {
           openRenameModal({
             defaultValue: title,
+            label: t('renameModal.nameLabel'),
             onSave: (newTitle) => updateThreadTitle(id, newTitle),
           });
         },

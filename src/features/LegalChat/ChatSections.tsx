@@ -31,6 +31,7 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
   const navigate = useWorkspaceAwareNavigate();
   const { allowed } = usePermission('create_content');
   const inDrawer = !!useCloseMobileNavDrawer();
+  const newChatLabel = t('management.actions.newChat');
   const startTopic = () => navigate('/');
   const pinned = topics.filter((topic) => !topic.projectId && topic.favorite);
   const chats = topics.filter((topic) => !topic.projectId && !topic.favorite);
@@ -48,11 +49,11 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
           actions={
             section.canCreate ? (
               <ActionIcon
-                aria-label={t('actions.addNewTopic')}
+                aria-label={newChatLabel}
                 disabled={!allowed}
                 icon={SquarePen}
                 size="small"
-                title={t('actions.addNewTopic')}
+                title={newChatLabel}
                 onClick={startTopic}
               />
             ) : undefined
@@ -61,11 +62,7 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
           {section.topics.length ? (
             <Flexbox gap={1}>{section.topics.map(renderTopic)}</Flexbox>
           ) : (
-            <EmptyNavItem
-              disabled={!allowed}
-              title={t('actions.addNewTopic')}
-              onClick={startTopic}
-            />
+            <EmptyNavItem disabled={!allowed} title={newChatLabel} onClick={startTopic} />
           )}
         </SidebarSection>
       ))}

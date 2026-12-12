@@ -1,39 +1,56 @@
 'use client';
 
-import { Empty } from '@lobehub/ui';
+import { Empty, Markdown } from '@lobehub/ui';
+import * as stylex from '@stylexjs/stylex';
 import { lazy } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
-import { Header } from '@/features/PageEditor/Header';
+import { AsyncError } from '@/components/AsyncError';
+import { PageHeader } from '@/features/NavHeader/PageHeader';
+import { documentReaderStyles } from '@/features/SharedLegal/documentReaderStyles';
 import { invalidateDocumentMutation } from '@/services/document/invalidation';
 import { useDocumentStore } from '@/store/document';
+import { useUserStore } from '@/store/user';
+import { userProfileSelectors } from '@/store/user/selectors';
 
+import { LibraryItemHeader } from './LibraryItemHeader';
 import { LibrarySurface } from './LibrarySurface';
+import { PageSettingsButton } from './PageSettingsButton';
+import { scopedItemPath, spacesItemPath } from './paths';
 import { PrivateItemSkeleton } from './PrivateLibrarySkeleton';
+import { SpacesPageHeader } from './SpacesPageHeader';
+import { SpacesPageTitle } from './SpacesPageTitle';
 
 const PageEditor = lazy(() =>
   import('@/features/PageEditor').then(({ PageEditor }) => ({ default: PageEditor })),
 );
-const PrivateDocument = lazy(() =>
-  import('./PrivateDocument').then(({ PrivateDocument }) => ({ default: PrivateDocument })),
+const PrivateFileDocument = lazy(() =>
+  import('./PrivateFileDocument').then(({ PrivateFileDocument }) => ({
+    default: PrivateFileDocument,
+  })),
 );
 
 export const ManagedDocument = ({ canEdit, id }: { canEdit: boolean; id: string }) => {
-  const { t } = useTranslation(['common', 'file']);
-  const [params, setParams] = useSearchParams();
-  const list = new URLSearchParams(params);
-  list.delete('item');
-  const backLabel = t('libraries.backToList', { ns: 'file' });
-  const editingPage = canEdit && id.startsWith('docs_');
+  const { t } = useTranslation('file');
+  const [, setParams] = useSearchParams();
+  const { id: pathId, workspaceSlug } = useParams();
+  const navigate = useNavigate();
+  const userId = useUserStore(userProfileSelectors.userId);
+  const isPage = id.startsWith('docs_');
+  const itemPath = workspaceSlug
+    ? scopedItemPath(isPage ? 'page' : 'file', id)
+    : spacesItemPath(id);
   const { data, error, isLoading, mutate } = useDocumentStore((s) => s.useFetchDocumentDetail)(
-    editingPage ? id : undefined,
+    isPage ? id : undefined,
   );
 
-  if (editingPage && isLoading && !data) return <PrivateItemSkeleton canEdit={canEdit} id={id} />;
+  if (!isPage) return <PrivateFileDocument id={id} path={itemPath} />;
+  if (isLoading && !data) return <PrivateItemSkeleton canEdit={canEdit} id={id} />;
 
-  if (data && editingPage) {
+  if (data && canEdit) {
+    const isCreator = !!userId && data.userId === userId && !data.createdByAgentId;
     const refresh = () =>
       void invalidateDocumentMutation({
         documentId: id,
@@ -42,35 +59,71 @@ export const ManagedDocument = ({ canEdit, id }: { canEdit: boolean; id: string 
       });
     return (
       <PageEditor
-        header={<Header backLabel={backLabel} />}
+        hideDocumentTitle
         pageId={id}
         title={data.title || data.filename || undefined}
-        onBack={() => setParams(list)}
+        header={
+          <SpacesPageHeader
+            id={id}
+            isCreator={isCreator}
+            path={itemPath}
+            updatedAt={data.updatedAt}
+          />
+        }
         onEmojiChange={refresh}
         onSave={refresh}
         onTitleChange={refresh}
+        onDelete={() =>
+          pathId
+            ? navigate('/spaces', { replace: true })
+            : setParams((current) => {
+                const next = new URLSearchParams(current);
+                next.delete('item');
+                return next;
+              })
+        }
       />
     );
   }
 
+  const title = data?.title || data?.filename || t('pageEditor.titlePlaceholder');
   return (
     <LibrarySurface
-      right={<Link to={{ search: list.toString() }}>{backLabel}</Link>}
-      title={t('navigation.privateLibrary')}
+      header={
+        data ? (
+          <LibraryItemHeader
+            right={<PageSettingsButton title={title} updatedAt={data.updatedAt} />}
+            title={<SpacesPageTitle title={title} />}
+            updatedAt={data.updatedAt}
+            favorite={{
+              icon: typeof data.metadata?.emoji === 'string' ? data.metadata.emoji : undefined,
+              path: itemPath,
+              targetId: id,
+              title,
+              type: 'page',
+            }}
+          />
+        ) : (
+          <PageHeader />
+        )
+      }
     >
-      {editingPage ? (
-        <AsyncBoundary
-          data={data}
-          empty={<Empty description={t('libraries.privateDocumentMissing', { ns: 'file' })} />}
-          error={error}
-          isEmpty={!error && !isLoading}
-          onRetry={mutate}
-        >
-          {null}
-        </AsyncBoundary>
-      ) : (
-        <PrivateDocument id={id} />
-      )}
+      <AsyncBoundary
+        data={data}
+        empty={<Empty description={t('libraries.privateDocumentMissing')} />}
+        error={error}
+        isEmpty={!data && !error}
+        onRetry={mutate}
+      >
+        {data && (
+          <article
+            {...stylex.props(documentReaderStyles.article, documentReaderStyles.privateArticle)}
+          >
+            {!!error && <AsyncError error={error} variant="inline" onRetry={mutate} />}
+            <Markdown>{data.content ?? ''}</Markdown>
+          </article>
+        )}
+      </AsyncBoundary>
     </LibrarySurface>
   );
 };

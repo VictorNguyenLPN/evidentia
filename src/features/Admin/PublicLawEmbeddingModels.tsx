@@ -1,8 +1,8 @@
 import { Flexbox, Tag, Text } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 
+import { DocumentList } from '@/components/DocumentList';
 import type { LiteTableColumn } from '@/components/LiteTable';
-import { DocumentList } from '@/features/SharedLegal/DocumentList';
 import type { AdminLegalEmbeddingCoverage, AdminLegalEmbeddingModel } from '@/types/adminDatabase';
 
 type ModelRow = AdminLegalEmbeddingModel & { id: string };

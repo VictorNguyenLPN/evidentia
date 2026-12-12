@@ -138,7 +138,7 @@ When('用户点击另一个对话', async function (this: CustomWorld) {
   if (isOnHomePage) {
     // Click the second topic card in Recent Topics section
     // Cards are wrapped in Link components and contain "Hello! I am a mock AI" text from the mock
-    const recentTopicCards = this.page.locator('a[href*="topic="]');
+    const recentTopicCards = this.page.locator('a[href*="chat="]');
     const cardCount = await recentTopicCards.count();
     console.log(`   📍 Found ${cardCount} recent topic cards (by href)`);
 

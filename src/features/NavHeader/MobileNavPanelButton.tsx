@@ -57,6 +57,7 @@ const MobileNavPanelButton = memo(() => {
         aria-label={t('navPanel.openMenu')}
         icon={MenuIcon}
         size={includeHome ? { blockSize: 44, size: 22 } : MOBILE_HEADER_ICON_SIZE}
+        style={{ flexShrink: 0 }}
         title={t('navPanel.openMenu')}
         onClick={() => setOpenedAt(key)}
       />

@@ -17,13 +17,11 @@ const VALID_TYPES = [
   'topic',
   'message',
   'file',
-  'folder',
   'page',
   'memory',
   'mcp',
   'plugin',
   'communityAgent',
-  'knowledgeBase',
   'task',
   'goal',
 ] as const;
@@ -68,7 +66,7 @@ export function parseSearchQuery(query: string): ParsedQuery {
     const [fullMatch, , typeValue] = match;
     const normalizedType = typeValue.toLowerCase();
 
-    // Validate type (case-insensitive match for camelCase types like chatGroup, knowledgeBase)
+    // Validate type (case-insensitive match for camelCase types like chatGroup)
     const matchedType = VALID_TYPES.find((t) => t.toLowerCase() === normalizedType);
     if (matchedType) {
       typeFilter = matchedType;

@@ -9,6 +9,7 @@ import { FileNotFound } from '@/features/FileNotFound';
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';
 import { useFileStore } from '@/store/file';
 import { densityVars } from '@/styles/densityVars';
+import type { FileListItem } from '@/types/files';
 import { downloadFile } from '@/utils/client/downloadFile';
 import { formatSize } from '@/utils/format';
 
@@ -19,6 +20,8 @@ interface FileDocumentPreviewProps {
   /** Original files-table id, not the document-tree id. */
   fileId?: string | null;
   loading?: ReactNode;
+  /** Let a host move the loaded file name into its own header. */
+  renderLayout?: (body: ReactNode, file?: FileListItem, loading?: boolean) => ReactNode;
 }
 
 /**
@@ -33,21 +36,29 @@ interface FileDocumentPreviewProps {
  * Returns:
  * - A read-only file preview, never an editable copy of document content.
  */
-export const FileDocumentPreview = ({ fileId, loading }: FileDocumentPreviewProps) => {
+export const FileDocumentPreview = ({
+  fileId,
+  loading,
+  renderLayout,
+}: FileDocumentPreviewProps) => {
   const { t } = useTranslation('common');
   const useFetchKnowledgeItem = useFileStore((s) => s.useFetchKnowledgeItem);
   const { data, error, isLoading, mutate } = useFetchKnowledgeItem(fileId ?? undefined);
 
-  if (isLoading) return loading ?? <Loading />;
+  const wrap = (body: ReactNode, file?: FileListItem) =>
+    renderLayout ? renderLayout(body, file, isLoading) : body;
+
+  if (isLoading) return wrap(loading ?? <Loading />);
   if (error) {
     const { retryable, status } = normalizeAsyncError(error);
-    if (status === 404) return <FileNotFound />;
-    if (!data || !retryable) return <AsyncError error={error} variant={'block'} onRetry={mutate} />;
+    if (status === 404) return wrap(<FileNotFound />);
+    if (!data || !retryable)
+      return wrap(<AsyncError error={error} variant={'block'} onRetry={mutate} />);
   }
-  if (!data) return <FileNotFound />;
+  if (!data) return wrap(<FileNotFound />);
 
   const { name, size, url } = data;
-  return (
+  return wrap(
     <Flexbox flex={1} height={'100%'} style={{ minHeight: 0 }}>
       {!!error && <AsyncError error={error} variant={'inline'} onRetry={mutate} />}
       <Flexbox
@@ -59,7 +70,7 @@ export const FileDocumentPreview = ({ fileId, loading }: FileDocumentPreviewProp
         style={{ flexShrink: 0, minHeight: densityVars.headerHeight }}
       >
         <Text ellipsis type={'secondary'}>
-          {name} · {formatSize(size)}
+          {renderLayout ? formatSize(size) : `${name} · ${formatSize(size)}`}
         </Text>
         {url && (
           <Button
@@ -75,6 +86,7 @@ export const FileDocumentPreview = ({ fileId, loading }: FileDocumentPreviewProp
       <Flexbox flex={1} style={{ minHeight: 0, overflow: 'auto' }}>
         <FileViewer {...data} id={data.fileId ?? data.id} key={fileId} />
       </Flexbox>
-    </Flexbox>
+    </Flexbox>,
+    data,
   );
 };

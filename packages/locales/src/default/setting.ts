@@ -2006,7 +2006,7 @@ export default {
     'Turns voice messages into text for external agents that only accept text',
   'serviceModel.voice.title': 'Voice',
   'serviceModel.topicAutoSummary.desc':
-    'Summarizes topics created in the rolling 24-hour window after one hour without message activity.',
+    'Summarizes chats created in the rolling 24-hour window after one hour without message activity.',
   'settingSystemTools.appEnvironment.chromium.desc': 'Chromium browser engine version',
   'settingSystemTools.appEnvironment.desc': 'Built-in runtime versions in the desktop app',
   'settingSystemTools.appEnvironment.electron.desc': 'Electron framework version',
@@ -2431,7 +2431,7 @@ When I am ___, I need ___
   'trash.desc':
     'Deleted items stay here for {{days}} days and can be restored. After that they are removed permanently.',
   'trash.empty.desc':
-    'Topics, agents and messages you delete land here for {{days}} days before they are removed for good.',
+    'Chats, agents and messages you delete land here for {{days}} days before they are removed for good.',
   'trash.empty.title': 'Trash is empty',
   'trash.emptyConfirm.content': 'Permanently delete {{count}} item(s)? This cannot be undone.',
   'trash.emptyConfirm.filteredTitle': 'Empty filtered items',
@@ -2464,7 +2464,7 @@ When I am ___, I need ___
     'This message already has a newer thread. Move that thread to trash first, then restore this one.',
   'trash.restore.failed.notFound': 'This item no longer exists.',
   'trash.restore.failed.parentTrashed':
-    'Its agent, topic, channel or previous message is still in the trash. Restore that first.',
+    'Its agent, chat, channel or previous message is still in the trash. Restore that first.',
   'trash.restore.success': 'Restored',
   'trash.purge.blocked':
     '{{count}} item(s) are still finishing their work and stayed in the trash. Try again in a moment.',
@@ -2478,7 +2478,7 @@ When I am ___, I need ___
   'trash.type.dashboard': 'Dashboard',
   'trash.type.message': 'Message',
   'trash.type.task': 'Task',
-  'trash.type.topic': 'Topic',
+  'trash.type.topic': 'Chat',
   'trash.type.widget': 'Widget',
   'trash.type.document': 'Document',
   'trash.type.file': 'File',

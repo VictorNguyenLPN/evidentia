@@ -16,6 +16,8 @@ import { SharedLegalPage } from './index';
 
 const mocks = vi.hoisted(() => ({
   documents: undefined as SharedLegalDocumentSummary[] | undefined,
+  detailError: undefined as Error | undefined,
+  detailValidating: false,
   details: {} as Record<string, SharedLegalDocument>,
   error: undefined as unknown,
   embeddingSummary: undefined as SharedLegalEmbeddingSummary | undefined,
@@ -42,6 +44,9 @@ vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', async () => ({
 }));
 vi.mock('@/features/NavHeader', () => ({
   NavHeader: ({ left }: { left: React.ReactNode }) => <header>{left}</header>,
+}));
+vi.mock('@/features/Favorites', () => ({
+  FavoriteButton: () => <button aria-label="Favorite" />,
 }));
 vi.mock('@/store/legalDocument/store', () => ({
   useLegalDocumentStore: (
@@ -70,9 +75,9 @@ vi.mock('@/store/legalDocument/action', () => ({
       revalidate: mocks.retry,
     }),
     useFetchDetail: () => ({
-      error: undefined,
+      error: mocks.detailError,
       isHydrated: true,
-      isValidating: false,
+      isValidating: mocks.detailValidating,
       revalidate: mocks.retry,
     }),
   },
@@ -114,9 +119,9 @@ const Location = () => {
 };
 const open = (search = '') =>
   render(
-    <MemoryRouter initialEntries={[`/laws${search}`]}>
+    <MemoryRouter initialEntries={[`/public-documents${search}`]}>
       <Routes>
-        <Route element={<SharedLegalPage />} path={'/laws/:lawId?'} />
+        <Route element={<SharedLegalPage />} path={'/public-documents/:lawId?'} />
       </Routes>
       <Location />
     </MemoryRouter>,
@@ -142,12 +147,15 @@ beforeEach(() => {
         ...doc,
         body: { preamble: ['Legal text'], sections: [] },
         sourceUrl: 'https://vbpl.vn/example',
+        updatedAt: new Date('2025-01-02T00:00:00Z'),
         warningCount: 0,
       },
     ]),
   );
   mocks.error = undefined;
   mocks.validating = false;
+  mocks.detailError = undefined;
+  mocks.detailValidating = false;
   vi.clearAllMocks();
 });
 
@@ -211,7 +219,7 @@ describe('legal catalogue controls', () => {
     mocks.mobile = true;
     open('?view=grid');
     const filters = screen.getByRole('button', { name: 'Filters' });
-    const list = screen.getByRole('list', { name: 'Laws' });
+    const list = screen.getByRole('list', { name: 'Public documents' });
     const results = within(list).getAllByRole('listitem');
     expect(results).toHaveLength(3);
     const [firstResult] = results;
@@ -295,7 +303,7 @@ describe('legal catalogue controls', () => {
     mocks.documents = docs.slice(0, 24);
     open('?view=list');
     const user = userEvent.setup();
-    const table = within(screen.getByRole('table', { name: 'Laws' }));
+    const table = within(screen.getByRole('table', { name: 'Public documents' }));
     const titles = () => table.getAllByRole('link').map((link) => link.textContent);
     expect(titles()).toEqual(docs.slice(0, 3).map((doc) => doc.title));
     expect(screen.getByText('Showing 1–3 of 24 documents')).toBeVisible();
@@ -336,12 +344,12 @@ describe('legal catalogue controls', () => {
     expect(screen.getByText('No documents match these filters.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(screen.getAllByRole('link')).toHaveLength(20);
-    expect(screen.getByTestId('location').textContent).toBe('/laws?view=grid');
+    expect(screen.getByTestId('location').textContent).toBe('/public-documents?view=grid');
   });
 
   it('shows labelled legal metadata and the original document link in each list row', () => {
     open('?view=list');
-    const table = screen.getByRole('table', { name: 'Laws' });
+    const table = screen.getByRole('table', { name: 'Public documents' });
     expect(table.querySelectorAll('thead th')).toHaveLength(4);
     const firstRow = table.querySelector('tbody tr')!;
     expect(firstRow.textContent).toContain('Law 01');
@@ -350,7 +358,7 @@ describe('legal catalogue controls', () => {
     expect(firstRow.textContent).toContain('Còn hiệu lực');
     expect(screen.getByRole('link', { name: 'Law 01' })).toHaveAttribute(
       'href',
-      '/laws/law-1?view=list',
+      '/public-documents/law-1?view=list',
     );
   });
 
@@ -394,7 +402,7 @@ describe('legal catalogue controls', () => {
     expect(screen.queryByRole('link', { name: 'Law 01' })).toBeNull();
     fireEvent.click(screen.getByRole('link', { name: 'Law 21' }));
     expect(screen.getByRole('heading', { name: 'Law 21' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('link', { name: 'Back to list' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Browser back' }));
     expect(screen.getByRole('banner')).toBeVisible();
     expect(screen.getByText('Showing 21–40 of 42 documents')).toBeTruthy();
     expect(screen.getByTestId('location').textContent).toContain('page=2');
@@ -402,6 +410,24 @@ describe('legal catalogue controls', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
     expect(screen.getByText('Showing 41–42 of 42 documents')).toBeTruthy();
   });
+
+  it.each(['loading', 'error'])(
+    'keeps the header frame without detail controls while %s',
+    async (state) => {
+      mocks.details = {};
+      mocks.detailValidating = state === 'loading';
+      if (state === 'error') mocks.detailError = new Error('Temporary read failure');
+
+      open('?view=list');
+      const user = userEvent.setup();
+      await user.click(screen.getByRole('link', { name: 'Law 01' }));
+      const header = within(screen.getByRole('banner'));
+      expect(header.queryByRole('link')).not.toBeInTheDocument();
+      expect(header.queryByRole('button')).not.toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: 'Browser back' }));
+      expect(screen.getByRole('heading', { name: 'Public documents' })).toBeVisible();
+    },
+  );
 
   it('searches, resets page on change, reports no matches, and clears the URL filters', () => {
     open('?page=2');
@@ -413,7 +439,7 @@ describe('legal catalogue controls', () => {
     expect(screen.getByText('No documents match these filters.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(screen.getByText('Showing 1–20 of 42 documents')).toBeTruthy();
-    expect(screen.getByTestId('location').textContent).toBe('/laws');
+    expect(screen.getByTestId('location').textContent).toBe('/public-documents');
   });
 
   it('filters the table using the actual document-type selector', async () => {

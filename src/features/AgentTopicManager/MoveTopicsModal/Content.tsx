@@ -188,13 +188,18 @@ const MoveTopicsContent = memo<MoveTopicsContentProps>(({ onMoved, sourceAgentId
   if (step === 'pick') {
     return (
       <Flexbox>
-        <input
-          autoFocus
-          className={styles.searchInput}
-          placeholder={t('management.bulk.moveSearchPlaceholder')}
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+        <Flexbox as="label">
+          <Text fontSize={13} style={{ paddingInline: 10 }} weight={500}>
+            {t('sessionGroup.searchAgents', { ns: 'chat' })}
+          </Text>
+          <input
+            autoFocus
+            className={styles.searchInput}
+            placeholder={t('management.bulk.moveSearchPlaceholder')}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </Flexbox>
         {!isAgentListInit ? (
           <SkeletonList rows={6} />
         ) : privateAgents.length + workspaceAgents.length === 0 ? (

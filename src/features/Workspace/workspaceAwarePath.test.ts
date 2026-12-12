@@ -12,10 +12,10 @@ describe('buildWorkspaceAwarePath', () => {
     expect(buildWorkspaceAwarePath('/memory', 'acme')).toBe('/acme/memory');
     expect(buildWorkspaceAwarePath('/agent/inbox', 'acme')).toBe('/acme/agent/inbox');
     expect(buildWorkspaceAwarePath('/image?model=image-model', 'acme')).toBe(
-      '/acme/image?model=image-model',
+      '/image?model=image-model',
     );
     expect(buildWorkspaceAwarePath('/video?model=video-model', 'acme')).toBe(
-      '/acme/video?model=video-model',
+      '/video?model=video-model',
     );
     expect(buildWorkspaceAwarePath('/marketplace/agent/jailbreak', 'acme')).toBe(
       '/acme/marketplace/agent/jailbreak',

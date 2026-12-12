@@ -27,8 +27,9 @@ import { Link, useSearchParams } from 'react-router';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AsyncError } from '@/components/AsyncError';
+import { DocumentList } from '@/components/DocumentList';
 import type { LiteTableColumn } from '@/components/LiteTable';
-import { SHARED_LEGAL_PATH } from '@/features/ResourceHome/paths';
+import { SHARED_LEGAL_PATH } from '@/features/ResourceLibraries/paths';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
@@ -60,7 +61,6 @@ import {
   CatalogueResultsSkeleton,
 } from './CatalogueSkeleton';
 import { DocumentEmbeddingStatus } from './DocumentEmbeddingStatus';
-import { DocumentList } from './DocumentList';
 import { DocumentStatusDonut } from './DocumentStatusDonut';
 
 const mobileMetadata = ({ issueDate, effectStatus }: SharedLegalDocumentSummary) =>

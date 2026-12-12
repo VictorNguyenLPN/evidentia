@@ -13,7 +13,6 @@ import { LinkIcon, Trash2Icon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { KnowledgeIcon } from '@/components/KnowledgeIcon';
-import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import type { ProjectDetail } from '@/store/project';
 import { useProjectStore } from '@/store/project';
 import { useDensity, useDensityTokens } from '@/styles/density';
@@ -27,7 +26,6 @@ export function ProjectKnowledgeBaseSettings({ detail }: { detail: ProjectDetail
   const { t } = useTranslation('project');
   const { pageTitleFontSize } = useDensityTokens();
   const { compact, tokens } = useDensity();
-  const navigate = useWorkspaceAwareNavigate();
   const updateProjectKnowledgeBase = useProjectStore((s) => s.updateProjectKnowledgeBase);
   const removeProjectKnowledgeBase = useProjectStore((s) => s.removeProjectKnowledgeBase);
   const projectId = detail.project.id;
@@ -101,12 +99,7 @@ export function ProjectKnowledgeBaseSettings({ detail }: { detail: ProjectDetail
                 size={tokens.headerAvatarSize}
                 type={KnowledgeType.KnowledgeBase}
               />
-              <Flexbox
-                flex={1}
-                gap={2}
-                style={{ cursor: 'pointer', minWidth: 0 }}
-                onClick={() => navigate(`/resource/library/${item.knowledgeBase.id}`)}
-              >
+              <Flexbox flex={1} gap={2} style={{ minWidth: 0 }}>
                 <Text ellipsis weight={500}>
                   {item.knowledgeBase.name}
                 </Text>

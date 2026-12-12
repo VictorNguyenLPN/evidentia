@@ -36,7 +36,7 @@ export interface NavLayout {
 }
 
 export const useNavLayout = (): NavLayout => {
-  const { t } = useTranslation(['common', 'chat', 'topic']);
+  const { t } = useTranslation(['common', 'topic']);
   const { hideGitHub } = useServerConfigStore(featureFlagsSelectors);
   const { data: session, error } = useSession();
 
@@ -44,13 +44,13 @@ export const useNavLayout = (): NavLayout => {
     {
       icon: SquarePen,
       key: SidebarTabKey.Home,
-      title: t('actions.addNewTopic', { ns: 'topic' }),
+      title: t('management.actions.newChat', { ns: 'topic' }),
       url: '/',
     },
     ...(
       [
-        [SidebarTabKey.Laws, 'navigation.sharedLegal'],
-        [SidebarTabKey.Private, 'navigation.privateLibrary'],
+        [SidebarTabKey.PublicDocuments, 'navigation.law'],
+        [SidebarTabKey.Spaces, 'navigation.space'],
       ] as const
     ).map(([key, titleKey]) => {
       const { icon, path } = getRouteById(key)!;

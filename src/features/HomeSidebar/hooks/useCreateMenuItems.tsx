@@ -15,12 +15,13 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWRMutation from 'swr/mutation';
 
+import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useGroupTemplates } from '@/components/ChatGroupWizard/templates';
 import { DEFAULT_CHAT_GROUP_CHAT_CONFIG } from '@/const/settings';
 import { useOpenCreateAgentModal } from '@/features/AgentIdentityModal/useOpenCreateAgentModal';
 import { openConnectAgentModal } from '@/features/ConnectAgent';
 import { useOptionalAgentModal } from '@/features/HomeSidebar/Body/Agent/ModalProvider';
-import { docsPagePath } from '@/features/ResourceHome/paths';
+import { pageItemPath } from '@/features/ResourceManager/utils/resourcePath';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import type { GroupMemberConfig } from '@/services/chatGroup';
@@ -387,7 +388,7 @@ export const useCreateMenuItems = () => {
     const untitledTitle = tFile('pageList.untitled');
     try {
       const newPageId = await pageActions.createNewPage(untitledTitle);
-      navigate(docsPagePath(newPageId));
+      navigate(pageItemPath(newPageId, !!getActiveWorkspaceSlug()));
     } catch (error) {
       console.error('Failed to create page:', error);
       toast.error(tFile('pageList.createFailed'));

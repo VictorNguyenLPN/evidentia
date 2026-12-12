@@ -24,7 +24,7 @@ describe('resolveResourceRoute', () => {
   });
 
   it('sends an unknown drive category back to the drive root', () => {
-    expect(route('/resource/drive/bogus')).toEqual({ kind: 'redirect', to: '/resource/drive' });
+    expect(route('/resource/drive/bogus')).toEqual({ kind: 'redirect', to: '/spaces' });
   });
 
   it('resolves the Works gallery and its narrowing key', () => {
@@ -33,9 +33,9 @@ describe('resolveResourceRoute', () => {
   });
 
   it.each([
-    ['/resource/all', '/resource/drive'],
-    ['/resource/images', '/resource/drive/images'],
-    ['/team/resource/documents', '/resource/drive/documents'],
+    ['/resource/all', '/spaces'],
+    ['/resource/images', '/spaces?type=images'],
+    ['/team/resource/documents', '/spaces?type=documents'],
   ])('redirects the legacy %s path to %s', (pathname, to) => {
     expect(route(pathname)).toEqual({ kind: 'redirect', to });
   });
@@ -43,7 +43,7 @@ describe('resolveResourceRoute', () => {
   it('redirects legacy query parameters', () => {
     expect(route('/resource', 'category=images')).toEqual({
       kind: 'redirect',
-      to: '/resource/drive/images',
+      to: '/spaces?type=images',
     });
     expect(route('/resource', 'works=document')).toEqual({
       kind: 'redirect',
@@ -52,24 +52,24 @@ describe('resolveResourceRoute', () => {
   });
 
   it('sends an unknown section home', () => {
-    expect(route('/resource/bogus')).toEqual({ kind: 'redirect', to: '/resource/page' });
+    expect(route('/resource/bogus')).toEqual({ kind: 'redirect', to: '/spaces' });
   });
 });
 
 describe('driveCategoryPath', () => {
   it('maps the all-files view to the drive root', () => {
-    expect(driveCategoryPath(FilesTabs.All)).toBe('/resource/drive');
-    expect(driveCategoryPath(FilesTabs.Images)).toBe('/resource/drive/images');
+    expect(driveCategoryPath(FilesTabs.All)).toBe('/spaces');
+    expect(driveCategoryPath(FilesTabs.Images)).toBe('/spaces?type=images');
   });
 });
 
 describe('docsPagePath / docsFilePath', () => {
   it('opens a page at /resource/page/<short id> instead of the Pages module', () => {
-    expect(docsPagePath('docs_abc')).toBe('/resource/page/abc');
+    expect(docsPagePath('docs_abc')).toBe('/spaces?item=docs_abc');
   });
 
   it('opens a file at /resource/file/<id>', () => {
-    expect(docsFilePath('file_1')).toBe('/resource/file/file_1');
+    expect(docsFilePath('file_1')).toBe('/spaces?item=file_1');
   });
 });
 
@@ -86,7 +86,7 @@ describe('resolveResourceRoute — opened items', () => {
   it('moves the legacy ?file= home link to the file path', () => {
     expect(route('/resource', 'file=docs_abc')).toEqual({
       kind: 'redirect',
-      to: '/resource/file/docs_abc',
+      to: '/spaces?item=docs_abc',
     });
   });
 

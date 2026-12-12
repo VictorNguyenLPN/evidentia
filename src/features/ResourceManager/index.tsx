@@ -6,10 +6,8 @@ import { useLocation, useSearchParams } from 'react-router';
 
 import { DragUploadZone } from '@/components/DragUploadZone';
 import { PageEditor } from '@/features/PageEditor';
-import { RESOURCE_HOME_PATH } from '@/features/ResourceHome/paths';
-import { useLibraryItemBackPath } from '@/features/ResourceManager/hooks/useLibraryItemBackPath';
+import { PRIVATE_RESOURCE_PATH } from '@/features/ResourceLibraries/paths';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
-import { LIBRARY_ITEM_PATH } from '@/features/ResourceManager/utils/resourcePath';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import { dynamic } from '@/libs/next/dynamic';
@@ -72,11 +70,9 @@ interface ResourceManagerProps {
    * dashboard) while keeping the editor overlays, upload dock and drag zone.
    */
   content?: ReactNode;
-  /** Shown above the Explorer list, e.g. the library cover at a library's root. */
-  explorerHero?: ReactNode;
 }
 
-const ResourceManager = memo<ResourceManagerProps>(({ content, explorerHero }) => {
+const ResourceManager = memo<ResourceManagerProps>(({ content }) => {
   const theme = useTheme();
   const [, setSearchParams] = useSearchParams();
   const location = useLocation();
@@ -123,24 +119,12 @@ const ResourceManager = memo<ResourceManagerProps>(({ content, explorerHero }) =
   // persisted projection on the first frame and the network only confirms it.
   useFetchDocumentDetail(currentViewItemId);
 
-  const isLibraryItemRoute = LIBRARY_ITEM_PATH.test(location.pathname);
-  const libraryBackPath = useLibraryItemBackPath(
-    libraryId,
-    isLibraryItemRoute ? currentViewItemId : undefined,
-  );
-
   const handleBack = () => {
     setMode('explorer');
     setCurrentViewItemId(undefined);
     // An item opened by path (`/resource/{file,page}/:id`) goes back to the Docs home.
     if (OPENED_ITEM_PATH.test(location.pathname)) {
-      navigate(RESOURCE_HOME_PATH);
-      return;
-    }
-    // An item opened inside a library (`/resource/library/:id/{docs,file}/:itemId`)
-    // goes back to the folder that holds it.
-    if (isLibraryItemRoute && libraryBackPath) {
-      navigate(libraryBackPath);
+      navigate(PRIVATE_RESOURCE_PATH);
       return;
     }
     // Remove the file query parameter from URL
@@ -170,7 +154,7 @@ const ResourceManager = memo<ResourceManagerProps>(({ content, explorerHero }) =
         <Flexbox className={styles.container} height={'100%'} style={cssVariables}>
           {/* Explorer stays mounted to preserve its state, unless the caller
               swaps in its own base content (resource home dashboard) */}
-          {content ?? <Explorer hero={explorerHero} />}
+          {content ?? <Explorer />}
 
           {/* Editor overlay */}
           {mode === 'editor' && (

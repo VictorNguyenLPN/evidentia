@@ -8,7 +8,6 @@ import { useOpenCreateAgentModal } from '@/features/AgentIdentityModal/useOpenCr
 import { createTaskModal } from '@/features/AgentTasks/CreateTaskModal';
 import { taskDetailPath } from '@/features/AgentTasks/shared/taskDetailPath';
 import { useCreateMenuItems } from '@/features/HomeSidebar/hooks';
-import { useCreateNewModal } from '@/features/LibraryModal';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
 import { useGroupWizard } from '@/layout/GlobalProvider/GroupWizardProvider';
@@ -52,7 +51,6 @@ export const useCommandMenu = () => {
   const inboxAgentId = useAgentStore(builtinAgentSelectors.inboxAgentId);
   const { openGroupWizard } = useGroupWizard();
   const { createGroupWithMembers, createGroupFromTemplate, createPage } = useCreateMenuItems();
-  const { open: openCreateLibraryModal } = useCreateNewModal();
 
   // Debounce search input to reduce API calls
   const debouncedSearch = useDebounce(search, { wait: 600 });
@@ -183,17 +181,6 @@ export const useCommandMenu = () => {
     onClose();
   }, [canCreate, openNewTopicOrSaveTopic, onClose]);
 
-  const handleCreateLibrary = useCallback(() => {
-    if (!canCreate) return;
-
-    onClose();
-    openCreateLibraryModal({
-      onSuccess: (id) => {
-        navigate(`/resource/library/${id}`);
-      },
-    });
-  }, [canCreate, onClose, openCreateLibraryModal, navigate]);
-
   const handleCreatePage = useCallback(async () => {
     if (!canCreate) return;
 
@@ -234,7 +221,6 @@ export const useCommandMenu = () => {
     handleAskLobeAI,
     handleBack,
     handleCreateAgentTeam,
-    handleCreateLibrary,
     handleCreatePage,
     handleCreateSession,
     handleCreateTask,

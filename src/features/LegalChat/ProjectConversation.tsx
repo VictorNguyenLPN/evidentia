@@ -1,12 +1,10 @@
-import { Flexbox } from '@lobehub/ui';
 import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Navigate, useSearchParams } from 'react-router';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import { AsyncError } from '@/components/AsyncError';
-import { SkeletonBar } from '@/components/Skeleton/Bar';
-import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
-import { NavHeader } from '@/features/NavHeader';
+import { AsyncError, type AsyncErrorProps } from '@/components/AsyncError';
+import { PageHeader } from '@/features/NavHeader/PageHeader';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';
 import { useChatStore } from '@/store/chat';
@@ -15,19 +13,17 @@ import { useCurrentProjectDetail, useProjectStore } from '@/store/project';
 
 import { legalChatPath } from './navigation';
 import { ProjectDraft } from './ProjectDraft';
+import { LegalChatSkeleton } from './Skeleton';
 
-const ConversationLoading = () => (
-  <>
-    <NavHeader
-      left={
-        <Flexbox aria-hidden style={{ marginInlineStart: 8 }}>
-          <SkeletonBar height={14} width={120} />
-        </Flexbox>
-      }
-    />
-    <ConversationSegmentSkeleton />
-  </>
-);
+const ConversationError = ({ error, onRetry }: Pick<AsyncErrorProps, 'error' | 'onRetry'>) => {
+  const { t } = useTranslation('topic');
+  return (
+    <>
+      <PageHeader heading={t('sidebar.chats')} />
+      <AsyncError error={error} variant="page" onRetry={onRetry} />
+    </>
+  );
+};
 
 const canKeepLoadedContent = (error: unknown) => {
   const { retryable, status } = normalizeAsyncError(error);
@@ -37,7 +33,7 @@ const canKeepLoadedContent = (error: unknown) => {
 export const ProjectConversationGuard = ({ children }: { children: ReactNode }) => {
   const [query] = useSearchParams();
   const projectId = query.get('project') ?? undefined;
-  const topicId = query.get('topic') ?? undefined;
+  const topicId = query.get('chat') ?? undefined;
   const project = useCurrentProjectDetail(projectId);
   const projectSync = useProjectStore((s) => s.useFetchProjectDetail)(projectId);
   const topicSync = useChatStore((s) => s.useFetchTopicDetail)(topicId);
@@ -49,12 +45,12 @@ export const ProjectConversationGuard = ({ children }: { children: ReactNode }) 
   const projectError = projectId ? projectSync.error : undefined;
 
   if (topicError && (!topic || !canKeepLoadedContent(topicError)))
-    return <AsyncError error={topicError} variant="page" onRetry={topicSync.revalidate} />;
+    return <ConversationError error={topicError} onRetry={topicSync.revalidate} />;
   if (topicId && !topic)
     return topicSync.isHydrated && !topicSync.isValidating ? (
-      <AsyncError variant="page" onRetry={topicSync.revalidate} />
+      <ConversationError onRetry={topicSync.revalidate} />
     ) : (
-      <ConversationLoading />
+      <LegalChatSkeleton />
     );
   // The stored membership owns the URL; opening a different project never moves a conversation.
   if (topic && (topic.projectId ?? undefined) !== projectId)
@@ -68,12 +64,12 @@ export const ProjectConversationGuard = ({ children }: { children: ReactNode }) 
       />
     );
   if (projectError && (!project || !canKeepLoadedContent(projectError)))
-    return <AsyncError error={projectError} variant="page" onRetry={projectSync.revalidate} />;
+    return <ConversationError error={projectError} onRetry={projectSync.revalidate} />;
   if (projectId && !project)
     return projectSync.isHydrated && !projectSync.isValidating ? (
-      <AsyncError variant="page" onRetry={projectSync.revalidate} />
+      <ConversationError onRetry={projectSync.revalidate} />
     ) : (
-      <ConversationLoading />
+      <LegalChatSkeleton />
     );
   return (
     <>

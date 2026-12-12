@@ -1,9 +1,10 @@
 // @vitest-environment node
 import { FAVORITE_LIMIT } from '@lobechat/types';
+import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
-import { tasks, userFavorites, users, workspaces } from '../../schemas';
+import { legalDocuments, tasks, userFavorites, users, workspaces } from '../../schemas';
 import type { LobeChatDatabase } from '../../types';
 import { FavoriteLimitError, FavoriteModel } from '../favorite';
 
@@ -12,15 +13,16 @@ const serverDB: LobeChatDatabase = await getTestDB();
 const userId = 'favorite-test-user';
 const otherUserId = 'favorite-test-user-2';
 const workspaceId = 'favorite-test-ws';
+const lawId = 'favorite-test-law';
 
 const personalModel = new FavoriteModel(serverDB, userId);
 const workspaceModel = new FavoriteModel(serverDB, userId, workspaceId);
 
-const topic = (id: string, title = id) => ({
-  path: `/agent/agt_a/${id}`,
+const file = (id: string, title = id) => ({
+  path: `/spaces?item=${id}`,
   targetId: id,
   title,
-  type: 'topic' as const,
+  type: 'file' as const,
 });
 
 beforeEach(async () => {
@@ -33,6 +35,7 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
+  await serverDB.delete(legalDocuments).where(eq(legalDocuments.id, lawId));
   await serverDB.delete(userFavorites);
   await serverDB.delete(tasks);
   await serverDB.delete(users);
@@ -41,8 +44,8 @@ afterEach(async () => {
 
 describe('FavoriteModel', () => {
   it('puts each new favorite at the top', async () => {
-    await personalModel.add(topic('tpc_1'));
-    await personalModel.add(topic('tpc_2'));
+    await personalModel.add(file('file_1'));
+    await personalModel.add(file('file_2'));
     await personalModel.add({
       path: '/projects',
       targetId: '/projects',
@@ -51,36 +54,36 @@ describe('FavoriteModel', () => {
     });
 
     const items = await personalModel.query();
-    expect(items.map((item) => item.targetId)).toEqual(['/projects', 'tpc_2', 'tpc_1']);
-    expect(items[2]).toMatchObject({ icon: null, path: '/agent/agt_a/tpc_1', type: 'topic' });
+    expect(items.map((item) => item.targetId)).toEqual(['/projects', 'file_2', 'file_1']);
+    expect(items[2]).toMatchObject({ icon: null, path: '/spaces?item=file_1', type: 'file' });
   });
 
   it('keeps a dragged order and still puts the next favorite on top', async () => {
-    const a = await personalModel.add(topic('tpc_a'));
-    const b = await personalModel.add(topic('tpc_b'));
-    const c = await personalModel.add(topic('tpc_c'));
+    const a = await personalModel.add(file('file_a'));
+    const b = await personalModel.add(file('file_b'));
+    const c = await personalModel.add(file('file_c'));
 
     await personalModel.reorder([a.id, c.id, b.id]);
-    await personalModel.add(topic('tpc_d'));
+    await personalModel.add(file('file_d'));
     // Refreshing an existing favorite does not move it to the top.
-    await personalModel.add(topic('tpc_b', 'Renamed'));
+    await personalModel.add(file('file_b', 'Renamed'));
 
     const items = await personalModel.query();
-    expect(items.map((item) => item.targetId)).toEqual(['tpc_d', 'tpc_a', 'tpc_c', 'tpc_b']);
+    expect(items.map((item) => item.targetId)).toEqual(['file_d', 'file_a', 'file_c', 'file_b']);
     expect(items[3].title).toBe('Renamed');
   });
 
   it('refreshes an existing favorite in place instead of duplicating it', async () => {
-    await personalModel.add(topic('tpc_1', 'Old'));
-    await personalModel.add(topic('tpc_2'));
-    await personalModel.add({ ...topic('tpc_1', 'New'), icon: '🚀', path: '/group/cg_a/tpc_1' });
+    await personalModel.add(file('file_1', 'Old'));
+    await personalModel.add(file('file_2'));
+    await personalModel.add({ ...file('file_1', 'New'), icon: '🚀', path: '/spaces/files/file_1' });
 
     const items = await personalModel.query();
     expect(items).toHaveLength(2);
     expect(items[1]).toMatchObject({
       icon: '🚀',
-      path: '/group/cg_a/tpc_1',
-      targetId: 'tpc_1',
+      path: '/spaces/files/file_1',
+      targetId: 'file_1',
       title: 'New',
     });
   });
@@ -132,7 +135,7 @@ describe('FavoriteModel', () => {
     });
 
     expect(await personalModel.add(task('task_personal'))).toMatchObject({ status: 'running' });
-    await personalModel.add(topic('tpc_1'));
+    await personalModel.add(file('file_1'));
     // A task from another scope, or one that no longer exists, has no status to show.
     await personalModel.add(task('task_ws'));
     await personalModel.add(task('task_gone'));
@@ -147,7 +150,7 @@ describe('FavoriteModel', () => {
       ['task_trashed', undefined],
       ['task_gone', undefined],
       ['task_ws', undefined],
-      ['tpc_1', undefined],
+      ['file_1', undefined],
       ['task_personal', 'running'],
     ]);
 
@@ -158,23 +161,54 @@ describe('FavoriteModel', () => {
     expect(statusOf(await workspaceModel.query(), 'task_ws')).toBe('completed');
   });
 
-  it('keeps personal, workspace and other members’ favorites apart', async () => {
-    await personalModel.add(topic('tpc_personal'));
-    await workspaceModel.add(topic('tpc_ws'));
-    // The same target can be favorited in both sidebars.
-    await workspaceModel.add(topic('tpc_personal'));
-    await new FavoriteModel(serverDB, otherUserId, workspaceId).add(topic('tpc_other'));
+  it('reads the current document number for an existing law favorite', async () => {
+    const law = {
+      path: `/public-documents/${lawId}`,
+      targetId: lawId,
+      title: 'A previously saved full title',
+      type: 'legalDocument' as const,
+    };
+    await serverDB.insert(legalDocuments).values({
+      body: { preamble: [], sections: [] },
+      id: lawId,
+      identity: ' 01/2025/QH15 ',
+      metadata: {},
+      sourceSha256: 'a'.repeat(64),
+      sourceUrl: 'https://vbpl.vn/example',
+      title: law.title,
+      warningCount: 0,
+    });
+    await serverDB.insert(userFavorites).values({ ...law, userId });
+    await personalModel.add(file(lawId));
 
-    expect((await personalModel.query()).map((item) => item.targetId)).toEqual(['tpc_personal']);
+    const [fileFavorite, lawFavorite] = await personalModel.query();
+    expect(fileFavorite).not.toHaveProperty('documentNumber');
+    expect(lawFavorite).toMatchObject({ documentNumber: '01/2025/QH15', title: law.title });
+    expect(await workspaceModel.add(law)).toMatchObject({ documentNumber: '01/2025/QH15' });
+
+    await serverDB.delete(legalDocuments).where(eq(legalDocuments.id, lawId));
+    expect(await workspaceModel.query()).toEqual([
+      expect.objectContaining({ documentNumber: null }),
+    ]);
+  });
+
+  it('keeps personal, workspace and other members’ favorites apart', async () => {
+    await personalModel.add(file('file_personal'));
+    await workspaceModel.add(file('file_ws'));
+    // The same target can be favorited in both sidebars.
+    await workspaceModel.add(file('file_personal'));
+    await new FavoriteModel(serverDB, otherUserId, workspaceId).add(file('file_other'));
+
+    expect((await personalModel.query()).map((item) => item.targetId)).toEqual(['file_personal']);
     expect((await workspaceModel.query()).map((item) => item.targetId)).toEqual([
-      'tpc_personal',
-      'tpc_ws',
+      'file_personal',
+      'file_ws',
     ]);
   });
 
   it('removes only rows in the caller’s scope', async () => {
-    const own = await workspaceModel.add(topic('tpc_1'));
-    const other = await new FavoriteModel(serverDB, otherUserId, workspaceId).add(topic('tpc_1'));
+    const own = await workspaceModel.add(file('file_1'));
+    const other = await new FavoriteModel(serverDB, otherUserId, workspaceId).add(file('file_1'));
 
     await workspaceModel.remove(other.id);
     expect(await new FavoriteModel(serverDB, otherUserId, workspaceId).query()).toHaveLength(1);
@@ -195,7 +229,7 @@ describe('FavoriteModel', () => {
       })),
     );
 
-    await expect(personalModel.add(topic('tpc_over'))).rejects.toBeInstanceOf(FavoriteLimitError);
+    await expect(personalModel.add(file('file_over'))).rejects.toBeInstanceOf(FavoriteLimitError);
     await personalModel.add({
       path: '/page/docs_0',
       targetId: 'docs_0',
@@ -203,14 +237,14 @@ describe('FavoriteModel', () => {
       type: 'page',
     });
     // Another sidebar has its own allowance.
-    await workspaceModel.add(topic('tpc_ws'));
+    await workspaceModel.add(file('file_ws'));
 
     const items = await personalModel.query();
     expect(items).toHaveLength(FAVORITE_LIMIT);
     expect(items[0].title).toBe('Renamed');
   });
 
-  it('lets only one of two concurrent adds take the last free slot', async () => {
+  it('lets one concurrent add take the last active slot beside a retired chat favorite', async () => {
     await serverDB.insert(userFavorites).values(
       Array.from({ length: FAVORITE_LIMIT - 1 }, (_, index) => ({
         path: `/page/docs_${index}`,
@@ -222,9 +256,17 @@ describe('FavoriteModel', () => {
       })),
     );
 
+    await serverDB.insert(userFavorites).values({
+      path: '/?chat=old_chat',
+      targetId: 'old_chat',
+      title: 'An old favorite',
+      type: 'topic',
+      userId,
+    });
+
     const results = await Promise.allSettled([
-      personalModel.add(topic('tpc_first')),
-      personalModel.add(topic('tpc_second')),
+      personalModel.add(file('file_first')),
+      personalModel.add(file('file_second')),
     ]);
 
     expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
@@ -232,19 +274,19 @@ describe('FavoriteModel', () => {
   });
 
   it('removes by target', async () => {
-    await personalModel.add(topic('tpc_1'));
-    await personalModel.add(topic('tpc_2'));
+    await personalModel.add(file('file_1'));
+    await personalModel.add(file('file_2'));
 
-    await personalModel.removeByTarget('topic', 'tpc_1');
+    await personalModel.removeByTarget('file', 'file_1');
 
-    expect((await personalModel.query()).map((item) => item.targetId)).toEqual(['tpc_2']);
+    expect((await personalModel.query()).map((item) => item.targetId)).toEqual(['file_2']);
   });
 
   it('reorders, keeping favorites added since the caller read the list on top', async () => {
-    const a = await personalModel.add(topic('tpc_a'));
-    const b = await personalModel.add(topic('tpc_b'));
-    const c = await personalModel.add(topic('tpc_c'));
-    const foreign = await workspaceModel.add(topic('tpc_ws'));
+    const a = await personalModel.add(file('file_a'));
+    const b = await personalModel.add(file('file_b'));
+    const c = await personalModel.add(file('file_c'));
+    const foreign = await workspaceModel.add(file('file_ws'));
 
     await personalModel.reorder([c.id, foreign.id, a.id]);
 
@@ -253,16 +295,16 @@ describe('FavoriteModel', () => {
   });
 
   it('ignores a reorder while this sidebar holds no favorites', async () => {
-    const item = await personalModel.add(topic('tpc_keep'));
+    const item = await personalModel.add(file('file_keep'));
 
-    await expect(workspaceModel.reorder([item.id, 'tpc_missing'])).resolves.toBeUndefined();
+    await expect(workspaceModel.reorder([item.id, 'file_missing'])).resolves.toBeUndefined();
 
     expect(await workspaceModel.query()).toEqual([]);
     expect((await personalModel.query()).map((row) => row.id)).toEqual([item.id]);
   });
 
   it('leaves the scope untouched when it has no favorites to reorder', async () => {
-    const foreign = await workspaceModel.add(topic('tpc_ws'));
+    const foreign = await workspaceModel.add(file('file_ws'));
 
     await personalModel.reorder([foreign.id]);
 
@@ -271,7 +313,7 @@ describe('FavoriteModel', () => {
   });
 
   it('updates the snapshot of a favorite in scope', async () => {
-    const item = await personalModel.add(topic('tpc_1', 'Old'));
+    const item = await personalModel.add(file('file_1', 'Old'));
 
     await personalModel.update(item.id, { icon: '📄', title: 'Renamed' });
 

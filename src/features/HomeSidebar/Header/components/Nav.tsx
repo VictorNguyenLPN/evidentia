@@ -13,8 +13,6 @@ import { useActiveTabKey } from '@/hooks/useActiveTabKey';
 import { useNavLayout } from '@/hooks/useNavLayout';
 import { isModifierClick } from '@/utils/navigation';
 
-import { resolveHeaderItems } from '../headerItems';
-
 const Nav = memo(() => {
   const tab = useActiveTabKey();
   const navigate = useWorkspaceAwareNavigate();
@@ -30,39 +28,41 @@ const Nav = memo(() => {
 
   return (
     <Flexbox gap={1} paddingInline={panelPaddingInline}>
-      {resolveHeaderItems(items).rows.map((item) => {
-        const extra = item.isNew ? newBadge : undefined;
+      {items
+        .filter((item) => !item.hidden && item.key === 'home')
+        .map((item) => {
+          const extra = item.isNew ? newBadge : undefined;
 
-        const navItem = (
-          <NavItem
-            active={tab === item.key}
-            extra={extra}
-            hidden={item.hidden}
-            icon={item.icon as NavItemProps['icon']}
-            title={item.title}
-            onClick={item.onClick}
-          />
-        );
+          const navItem = (
+            <NavItem
+              active={tab === item.key}
+              extra={extra}
+              hidden={item.hidden}
+              icon={item.icon as NavItemProps['icon']}
+              title={item.title}
+              onClick={item.onClick}
+            />
+          );
 
-        if (!item.url) return <div key={item.key}>{navItem}</div>;
+          if (!item.url) return <div key={item.key}>{navItem}</div>;
 
-        return (
-          <WorkspaceLink
-            key={item.key}
-            to={item.url}
-            onClick={(e) => {
-              if (isModifierClick(e)) return;
-              e.preventDefault();
-              item?.onClick?.();
-              if (item.url) {
-                navigate(item.url);
-              }
-            }}
-          >
-            {navItem}
-          </WorkspaceLink>
-        );
-      })}
+          return (
+            <WorkspaceLink
+              key={item.key}
+              to={item.url}
+              onClick={(e) => {
+                if (isModifierClick(e)) return;
+                e.preventDefault();
+                item?.onClick?.();
+                if (item.url) {
+                  navigate(item.url);
+                }
+              }}
+            >
+              {navItem}
+            </WorkspaceLink>
+          );
+        })}
     </Flexbox>
   );
 });

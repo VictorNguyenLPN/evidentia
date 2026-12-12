@@ -8,16 +8,6 @@ export const READER_TOC_DRAWER_WIDTH = 800;
 const NARROW_READER = `@container (max-width: ${READER_TOC_DRAWER_WIDTH}px)`;
 
 export const documentReaderStyles = stylex.create({
-  back: {
-    alignItems: 'center',
-    borderRadius: cssVar.borderRadiusSM,
-    color: cssVar.colorTextSecondary,
-    display: 'inline-flex',
-    gap: 4,
-    height: 44,
-    paddingInline: 8,
-    whiteSpace: 'nowrap',
-  },
   container: { containerType: 'inline-size', height: '100%', minHeight: 0, flex: '1' },
   layout: {
     display: 'grid',
@@ -46,7 +36,6 @@ export const documentReaderStyles = stylex.create({
     backgroundColor: cssVar.colorBgContainer,
   },
   privateArticle: { marginInline: 'auto', maxWidth: 960, width: '100%' },
-  privateTitle: { textAlign: 'start' },
   title: {
     fontSize: { default: 24, [media.md]: 20 },
     fontWeight: 600,

@@ -9,10 +9,9 @@ import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspa
 import { useDocumentTransferMenuItem } from '@/business/client/hooks/useDocumentTransferMenuItem';
 import { isDesktop } from '@/const/version';
 import { useFavoriteMenuItem } from '@/features/Favorites';
-import { docsPagePath } from '@/features/ResourceHome/paths';
+import { buildPagePath, pageItemPath } from '@/features/ResourceManager/utils/resourcePath';
 import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
-import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { usePermission } from '@/hooks/usePermission';
 import { useElectronStore } from '@/store/electron';
 import { pageActions, pageSelectors, usePageStore } from '@/store/page';
@@ -80,7 +79,7 @@ export const useDropdownMenu = ({ pageId, toggleEditing }: ActionProps): (() => 
     document && !isTempPageId(pageId)
       ? {
           icon: document.metadata?.emoji ?? null,
-          path: `/page/${pageId}`,
+          path: pageItemPath(pageId, !!activeWorkspaceId),
           targetId: pageId,
           title: document.title || t('pageEditor.titlePlaceholder', { ns: 'file' }),
           type: 'page',
@@ -182,7 +181,7 @@ export const useDropdownMenu = ({ pageId, toggleEditing }: ActionProps): (() => 
                 key: 'openInNewTab',
                 label: t('pageList.actions.openInNewTab', { ns: 'file' }),
                 onClick: stopRowClick(() => {
-                  const url = buildWorkspaceAwarePath(docsPagePath(pageId), activeWorkspaceSlug);
+                  const url = buildPagePath(pageId, activeWorkspaceSlug);
                   addTab(url);
                   navigate(url, { escape: true });
                 }),

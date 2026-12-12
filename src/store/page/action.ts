@@ -1,7 +1,9 @@
 import { CUSTOM_DOCUMENT_FILE_TYPE } from '@lobechat/const';
 import type { DocumentItem } from '@lobechat/database/schemas';
 
-import { docsPagePath, RESOURCE_HOME_PATH } from '@/features/ResourceHome/paths';
+import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
+import { PRIVATE_RESOURCE_PATH } from '@/features/ResourceLibraries/paths';
+import { pageItemPath } from '@/features/ResourceManager/utils/resourcePath';
 import { type ReplicaSyncResult } from '@/libs/replica';
 import { documentService } from '@/services/document';
 import { useGlobalStore } from '@/store/global';
@@ -164,7 +166,9 @@ export class PageActionImpl {
   };
 
   navigateToPage = (pageId: string | null): void => {
-    this.#get().navigate?.(pageId ? docsPagePath(pageId) : RESOURCE_HOME_PATH);
+    this.#get().navigate?.(
+      pageId ? pageItemPath(pageId, !!getActiveWorkspaceSlug()) : PRIVATE_RESOURCE_PATH,
+    );
   };
 
   createNewPage = async (title: string, visibility?: 'private' | 'public'): Promise<string> => {
@@ -227,11 +231,13 @@ export class PageActionImpl {
   createPage = async ({
     title,
     content = '',
+    editorData = '{}',
     knowledgeBaseId,
     parentId,
     visibility,
   }: {
     content?: string;
+    editorData?: string;
     knowledgeBaseId?: string;
     parentId?: string;
     title: string;
@@ -239,7 +245,7 @@ export class PageActionImpl {
   }): Promise<DocumentItem> =>
     documentService.createDocument({
       content,
-      editorData: '{}',
+      editorData,
       fileType: CUSTOM_DOCUMENT_FILE_TYPE,
       knowledgeBaseId,
       metadata: { createdAt: Date.now() },

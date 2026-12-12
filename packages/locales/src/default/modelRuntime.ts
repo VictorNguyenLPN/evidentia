@@ -29,13 +29,13 @@ export default {
   ContextEnginePipelineError:
     'Failed to assemble the conversation context for this request. Please try again; if it persists, contact support.',
   ConversationParentMissing:
-    'The conversation context for this message could not be found. Reopen the conversation or start a new topic, then send the request again.',
+    'The conversation context for this message could not be found. Reopen the conversation or start a new chat, then send the request again.',
   DatabasePersistError:
     'A database operation failed while saving or loading this conversation. Please try again; if it persists, contact support.',
   ExceededContextWindow:
     'The current request content exceeds the length that the model can handle. Please reduce the amount of content and try again.',
   ExceededImageLimit:
-    'This conversation contains more images than the model provider allows in one request. Start a new topic or remove some images, then try again.',
+    'This conversation contains more images than the model provider allows in one request. Start a new chat or remove some images, then try again.',
   ExceededToolLimit:
     'This run reached its tool-call limit. Break the task into smaller steps, or ask the agent owner to adjust the tool-call limit.',
   HarnessJsonParseError:

@@ -218,12 +218,6 @@ export const NAV_SKELETON_SHAPES: Record<string, NavSkeletonShape> = {
   'page': { bodyGap: 1, groups: [12], navRows: 1 },
   'project': { bodyGap: 1, groups: [4], headerVariant: 'account-detail', leadingRows: 5 },
   'resource': { groupGap: 1, groups: [3, 3], headerVariant: 'back', navRows: 4 },
-  'resourceLibrary': {
-    bodyPaddingBlock: 8,
-    groups: [6],
-    headerVariant: 'account-detail',
-    search: true,
-  },
   'settings': {
     bodyGap: 4,
     groups: [5, 3, 3, 3, 0],

@@ -131,7 +131,6 @@ const TopicItem = memo<TopicItemProps>(({ id, title, active, threadId, status, u
   const dropdownMenu = useTopicItemDropdownMenu({
     id,
     status,
-    title,
     toggleEditing,
   });
 

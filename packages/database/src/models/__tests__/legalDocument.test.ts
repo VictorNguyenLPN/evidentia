@@ -22,6 +22,7 @@ afterEach(async () => {
 
 describe('shared legal read model', () => {
   it('reads only curated global documents and never returns source chunks or import metadata', async () => {
+    const updatedAt = new Date('2025-01-02T00:00:00Z');
     await db.insert(legalDocuments).values({
       id,
       title: 'Shared law',
@@ -35,6 +36,7 @@ describe('shared legal read model', () => {
         legal: { sourceMetadata: { document_type: 'Luật' } },
       },
       warningCount: 1,
+      updatedAt,
     });
     await db.insert(legalDocumentChunks).values({
       id: 'backend-only-test-unit',
@@ -59,6 +61,7 @@ describe('shared legal read model', () => {
       ...item,
       body: { preamble: [], sections: [] },
       sourceUrl: 'https://vbpl.vn/example',
+      updatedAt,
       warningCount: 1,
     });
     expect(detail).not.toHaveProperty('metadata');

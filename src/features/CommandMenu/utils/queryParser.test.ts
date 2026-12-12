@@ -56,10 +56,6 @@ describe('parseSearchQuery', () => {
       cleanQuery: 'search',
       typeFilter: 'chatGroup',
     });
-    expect(parseSearchQuery('type:KNOWLEDGEBASE search')).toEqual({
-      cleanQuery: 'search',
-      typeFilter: 'knowledgeBase',
-    });
     expect(parseSearchQuery('is:communityagent search')).toEqual({
       cleanQuery: 'search',
       typeFilter: 'communityAgent',
@@ -97,13 +93,11 @@ describe('parseSearchQuery', () => {
       'topic',
       'message',
       'file',
-      'folder',
       'page',
       'memory',
       'mcp',
       'plugin',
       'communityAgent',
-      'knowledgeBase',
       'task',
       'goal',
     ];

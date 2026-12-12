@@ -33,7 +33,7 @@ export const useTopicNavigation = () => {
   const activeWorkspaceSlug = useActiveWorkspaceSlug();
   const routeAgentId = params.aid ?? agentRoute?.agentId ?? activeAgentId;
   // Read the canonical query before chat state finishes hydrating.
-  const urlTopicId = new URLSearchParams(search).get('topic') ?? undefined;
+  const urlTopicId = new URLSearchParams(search).get('chat') ?? undefined;
   const routeTopicId = urlTopicId ?? activeTopicId ?? undefined;
   const focusTopicPopup = useFocusTopicPopup({ agentId: activeAgentId });
 

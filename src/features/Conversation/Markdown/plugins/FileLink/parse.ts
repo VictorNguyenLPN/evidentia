@@ -20,16 +20,12 @@ const OFFICIAL_APP_ORIGINS = new Set([
 // this plugin claims the anchor first and gives it its own preview affordance.
 const FILE_PROXY_PATH_REGEX = /^\/f\/([^/?#]+)\/?$/;
 
-// Where Docs opens an uploaded file: `/resource/file/:fileId` (what `lh` prints),
-// the pre-Docs `/resource?file=:fileId`, and a library item
-// `/resource/library/:libraryId?file=:fileId`.
-const DOCS_FILE_PATH_REGEX = /^\/resource\/file\/([^/?#]+)\/?$/;
-const DOCS_FILE_QUERY_PATH_REGEX = /^\/resource(?:\/library\/[^/?#]+)?\/?$/;
+// Both current and bookmarked file addresses can appear in persisted messages.
+const DOCS_FILE_PATH_REGEX =
+  /^\/(?:resource\/file|spaces\/files|(?:spaces\/libraries|resource\/library)\/[^/]+\/file)\/([^/?#]+)\/?$/;
+const DOCS_FILE_QUERY_PATH_REGEX =
+  /^\/(?:resource(?:\/library\/[^/]+)?|spaces\/libraries\/[^/]+)\/?$/;
 
-// Docs addresses also open pages (`docs_*`), which are not files: the legacy
-// `?file=docs_x` redirects to `/resource/file/docs_x`. Only an uploaded file
-// previews in the file panel; older uploads carry bare UUID ids, so pages are
-// excluded by prefix rather than files matched by one.
 const PAGE_ID_PREFIX = 'docs_';
 
 const asUploadedFileId = (id: string | null | undefined): string | null =>
@@ -38,9 +34,8 @@ const asUploadedFileId = (id: string | null | undefined): string | null =>
 export interface ParsedFileLink {
   fileId: string;
   /**
-   * The public `/f/:id` address of the same file, root-relative. A Docs link is
-   * a page of the app, readable only in the owner's scope; the proxy is what a
-   * share visitor can open. Root-relative keeps the first hop on the page's own
+   * The authenticated `/f/:id` address of the same file, root-relative. A Docs link is
+   * a page of the app, readable only in the owner's scope; the proxy checks the reader’s access. Root-relative keeps the first hop on the page's own
    * origin, so the redirect to storage keeps the Origin the bucket allows and
    * the preview can `fetch` text files (an absolute app address from another
    * origin taints it).
@@ -77,13 +72,13 @@ const matchDocsFile = (pathname: string, searchParams: URLSearchParams): string 
   const pathMatch = pathname.match(DOCS_FILE_PATH_REGEX);
   if (pathMatch) return asUploadedFileId(safeDecode(pathMatch[1]));
 
+  if (/^\/spaces\/?$/.test(pathname)) return asUploadedFileId(searchParams.get('item'));
   if (DOCS_FILE_QUERY_PATH_REGEX.test(pathname)) return asUploadedFileId(searchParams.get('file'));
 
   return null;
 };
 
-const isDocsPath = (pathname: string) =>
-  pathname === '/resource' || pathname.startsWith('/resource/');
+const isDocsPath = (pathname: string) => /^\/(?:resource|spaces)(?:\/|$)/.test(pathname);
 
 /**
  * Split a Docs link into its scope and its unprefixed Docs path, or null when
@@ -169,9 +164,7 @@ export type FileLinkOpenAction =
  * What a file link click opens.
  *
  * A share visitor (agent or topic share) does not own the creator's files, so the portal's
- * owner-scoped fetch by id finds nothing and shows "file unavailable"; the
- * `/f/:id` link itself is public by id, so the visitor previews straight from
- * it. That preview only knows the file through the link label (the FileViewer
+ * owner-scoped fetch by id finds nothing and shows "file unavailable"; the preview uses the authenticated file proxy. That preview only knows the file through the link label (the FileViewer
  * picks its renderer from the name's extension), so a label such as
  * "Download the deck" opens the public link in a new tab instead of a preview
  * that would render the file with the wrong viewer.
@@ -185,7 +178,7 @@ export const getFileLinkOpenAction = ({
   fileId: string;
   isShareVisitor: boolean;
   label: string;
-  /** The public `/f/:id` address; see {@link ParsedFileLink.proxyHref}. */
+  /** The authenticated `/f/:id` address; see {@link ParsedFileLink.proxyHref}. */
   proxyHref?: string;
 }): FileLinkOpenAction => {
   if (!isShareVisitor || !proxyHref) return { kind: 'preview', params: { fileId } };
@@ -209,7 +202,7 @@ export const isShareVisitorContext = (context: {
 
 /**
  * Where the link points for this reader: the address as written for the
- * owner, the public proxy for a share visitor (the Docs page is the owner's
+ * owner, the authenticated proxy for a share visitor (the Docs page is the owner's
  * scope). The anchor's own `href` uses it too, so a modifier or middle click
  * opens the same target an ordinary click previews.
  */

@@ -60,6 +60,10 @@ const styles = stylex.create({
     paddingInline: densityTokens['--lobe-density-content-gap'],
   },
   note: { backgroundColor: 'transparent', backgroundImage: 'none' },
+  noteLabel: {
+    paddingBlockStart: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--lobe-density-content-gap'],
+  },
   noteDivider: {
     blockSize: '1px',
     backgroundColor: cssVar.colorBorderSecondary,
@@ -127,6 +131,7 @@ const ForwardModalContent = memo(() => {
       <Flexbox flex={1} gap={8} style={{ minWidth: 0 }}>
         <SearchBar
           allowClear
+          label={t('sessionGroup.searchAgents')}
           placeholder={t('messageForward.modal.searchPlaceholder')}
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
@@ -195,6 +200,8 @@ const ForwardModalContent = memo(() => {
           <TextArea
             autoSize={{ maxRows: 4, minRows: 2 }}
             className={stylex.props(styles.note).className}
+            classNames={{ label: stylex.props(styles.noteLabel).className }}
+            label={t('messageForward.modal.noteLabel')}
             placeholder={t('messageForward.modal.notePlaceholder')}
             resize={false}
             value={note}

@@ -207,7 +207,7 @@ describe('PageEditor header menu', () => {
     renderHook(() => useMenu());
 
     expect(favoriteMenuItemMock).toHaveBeenCalledWith(
-      expect.objectContaining({ path: '/page/doc-1', targetId: 'doc-1', type: 'page' }),
+      expect.objectContaining({ path: '/spaces?item=docs_doc-1', targetId: 'doc-1', type: 'page' }),
     );
   });
 
@@ -240,7 +240,7 @@ describe('PageEditor header menu', () => {
     const item = getMenuItem(result.current.menuItems, 'member-permissions');
     expect(item).toMatchObject({ label: 'permission.page.entry' });
     (item as { onClick: () => void }).onClick();
-    expect(wsNavigateMock).toHaveBeenCalledWith('/page/doc-1/permission');
+    expect(wsNavigateMock).toHaveBeenCalledWith('/spaces/pages/doc-1/permission');
   });
 
   it('hides the member-permission entry for non-managers', () => {

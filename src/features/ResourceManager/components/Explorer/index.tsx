@@ -1,10 +1,10 @@
 'use client';
 
 import { Flexbox } from '@lobehub/ui';
-import { memo, type ReactNode, useMemo } from 'react';
+import { memo, useMemo } from 'react';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
-import { useFolderPath } from '@/features/ResourceManager/hooks/useFolderPath';
+import { useCurrentFolderId } from '@/features/ResourceManager/hooks/useCurrentFolderId';
 import { useResourceManagerUrlSync } from '@/features/ResourceManager/hooks/useResourceManagerUrlSync';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
 import {
@@ -32,12 +32,7 @@ import { useCheckTaskStatus } from './useCheckTaskStatus';
  * It's a un-reusable component for business logic only.
  * So we depend on context, not props.
  */
-interface ResourceExplorerProps {
-  /** Rendered between the toolbar and the list (a library's cover header). */
-  hero?: ReactNode;
-}
-
-const ResourceExplorer = memo<ResourceExplorerProps>(({ hero }) => {
+const ResourceExplorer = memo(() => {
   // Sync store state with URL query parameters
   useResourceManagerUrlSync();
 
@@ -63,7 +58,7 @@ const ResourceExplorer = memo<ResourceExplorerProps>(({ hero }) => {
   ]);
 
   // Get folder path for empty state check
-  const { currentFolderId } = useFolderPath();
+  const currentFolderId = useCurrentFolderId();
 
   // Build query params for SWR
   const queryParams = useMemo(
@@ -144,7 +139,6 @@ const ResourceExplorer = memo<ResourceExplorerProps>(({ hero }) => {
     <KnowledgeBaseListProvider>
       <Flexbox height={'100%'}>
         <Header />
-        {hero}
         <Flexbox horizontal flex={1} style={{ minHeight: 0, overflow: 'hidden' }}>
           <div style={{ flex: 1, overflow: 'hidden', position: 'relative', minWidth: 0 }}>
             {/*

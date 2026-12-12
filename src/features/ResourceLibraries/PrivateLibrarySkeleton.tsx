@@ -3,44 +3,23 @@ import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
+import { DocumentList } from '@/components/DocumentList';
 import { ArticleSkeleton } from '@/components/Skeleton/Article';
 import { SkeletonBar } from '@/components/Skeleton/Bar';
-import { NavHeader } from '@/features/NavHeader';
-import { catalogueLayout } from '@/features/SharedLegal/catalogueLayout';
-import { DocumentList } from '@/features/SharedLegal/DocumentList';
+import { PageHeader } from '@/features/NavHeader/PageHeader';
 import { WideScreenContainer } from '@/features/WideScreenContainer';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { usePermission } from '@/hooks/usePermission';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { densityVars } from '@/styles/densityVars';
 
+import { LibraryItemHeaderSkeleton } from './LibraryItemHeader';
 import { LibrarySurface } from './LibrarySurface';
-
-export const getPrivateDocumentsListBreakpoint = (canEdit: boolean) => (canEdit ? 960 : 760);
-
-export const privateDocumentColumns = {
-  title: { key: 'title', titleKey: 'docs.home.columns.title' },
-  type: { key: 'identity', titleKey: 'libraries.documentType', width: 86 },
-  updated: { key: 'date', titleKey: 'docs.home.columns.updatedAt', width: '15%' },
-  chunking: {
-    key: 'chunking',
-    listSlot: 'extra',
-    titleKey: 'libraries.chunkingStatus',
-    width: 164,
-  },
-  embedding: {
-    key: 'embedding',
-    listSlot: 'extra',
-    titleKey: 'libraries.embeddingStatus',
-    width: 210,
-  },
-  actions: {
-    key: 'actions',
-    listSlot: 'actions',
-    titleKey: 'libraries.actions',
-    width: 160,
-  },
-} as const;
+import { privateCatalogueLayout } from './privateCatalogueLayout';
+import {
+  getPrivateDocumentsListBreakpoint,
+  privateDocumentColumns,
+} from './privateDocumentColumns';
 
 export const PrivateFileSkeleton = () => (
   <Flexbox aria-busy gap={12} height={'min(75vh, 900px)'}>
@@ -52,7 +31,7 @@ export const PrivateFileSkeleton = () => (
       paddingInline={16}
       style={{ minHeight: densityVars.headerHeight }}
     >
-      <SkeletonBar height={14} width={'40%'} />
+      <SkeletonBar height={14} width={48} />
       <SkeletonBar height={28} width={92} />
     </Flexbox>
     <SkeletonBar height={320} />
@@ -61,17 +40,7 @@ export const PrivateFileSkeleton = () => (
 
 const PrivateEditorSkeleton = ({ header }: { header: boolean }) => (
   <Flexbox aria-busy flex={1} height={'100%'} style={{ overflow: 'hidden' }}>
-    {header && (
-      <NavHeader
-        right={<SkeletonBar height={26} width={26} />}
-        left={
-          <Flexbox horizontal align={'center'} gap={10}>
-            <SkeletonBar height={18} width={84} />
-            <SkeletonBar height={16} width={112} />
-          </Flexbox>
-        }
-      />
-    )}
+    {header && <LibraryItemHeaderSkeleton right={<SkeletonBar height={22} width={22} />} />}
     <WideScreenContainer>
       <Flexbox gap={12} paddingBlock={56} paddingInline={24}>
         <SkeletonBar height={38} width={'48%'} />
@@ -89,15 +58,17 @@ export const PrivateItemSkeleton = ({
   chrome,
   id,
 }: RouteSkeletonProps & { canEdit: boolean; id: string }) => {
-  const { t } = useTranslation('common');
   const isPage = id.startsWith('docs_');
   if (isPage && canEdit) return <PrivateEditorSkeleton header={chrome !== 'body'} />;
 
   return (
     <LibrarySurface
-      header={chrome !== 'body'}
-      right={<SkeletonBar height={16} width={88} />}
-      title={t('navigation.privateLibrary')}
+      main={chrome !== 'body'}
+      header={
+        chrome !== 'body' && (
+          <LibraryItemHeaderSkeleton right={isPage && <SkeletonBar height={22} width={22} />} />
+        )
+      }
     >
       {isPage ? <PrivatePageSkeleton /> : <PrivateFileSkeleton />}
     </LibrarySurface>
@@ -127,15 +98,25 @@ export const PrivateLibrarySkeleton = ({ chrome }: RouteSkeletonProps) => {
       title: t(titleKey, { ns: 'file' }),
     }));
   return (
-    <LibrarySurface header={chrome !== 'body'} title={title}>
+    <LibrarySurface
+      header={chrome !== 'body' && <PageHeader heading={title} />}
+      main={chrome !== 'body'}
+    >
       <Flexbox gap={16}>
-        <div {...stylex.props(catalogueLayout.toolbar)}>
-          <Flexbox style={{ flex: '1 1 240px', maxWidth: 520, minWidth: 0 }}>
+        <div {...stylex.props(privateCatalogueLayout.toolbar)}>
+          <div {...stylex.props(privateCatalogueLayout.search)}>
             <SkeletonBar height={32} />
-          </Flexbox>
-          <Flexbox horizontal gap={8}>
-            <SkeletonBar height={32} width={92} />
-            <SkeletonBar height={32} width={88} />
+          </div>
+          <div {...stylex.props(privateCatalogueLayout.filter)}>
+            <SkeletonBar height={32} />
+          </div>
+          <Flexbox horizontal {...stylex.props(privateCatalogueLayout.actions)}>
+            <div {...stylex.props(privateCatalogueLayout.createSkeleton)}>
+              <SkeletonBar height={32} />
+            </div>
+            <div {...stylex.props(privateCatalogueLayout.uploadSkeleton)}>
+              <SkeletonBar height={32} />
+            </div>
           </Flexbox>
         </div>
         <DocumentList

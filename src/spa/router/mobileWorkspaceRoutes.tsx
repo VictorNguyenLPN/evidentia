@@ -233,7 +233,7 @@ export const mobileWorkspaceRoutes: RouteObject[] = [
     children: legalLibraryRoutes,
     element: dynamicLayout(
       () => import('@/routes/(mobile)/resource/_layout'),
-      'Mobile > Laws and My Documents > Layout',
+      'Mobile > Public documents and Spaces > Layout',
     ),
   },
   memoryRoute,

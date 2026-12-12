@@ -70,6 +70,7 @@ export const useRenameTopic = (
     openRenameModal({
       defaultValue: title,
       description: t('renameModal.description', { ns: 'topic' }),
+      label: t('renameModal.nameLabel', { ns: 'topic' }),
       onSave: (newTitle) => saveTitle(newTitle, true),
       title: t('renameModal.title', { ns: 'topic' }),
     });

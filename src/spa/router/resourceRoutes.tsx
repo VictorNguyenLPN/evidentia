@@ -5,7 +5,6 @@ import {
   FilePenIcon,
   FilesIcon,
   FileText,
-  FolderIcon,
   HardDriveIcon,
   ImageIcon,
   LibraryBigIcon,
@@ -20,11 +19,7 @@ import { ResourceHomeSkeleton } from '@/components/Skeleton/ResourceHome';
 import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { ResourceCategorySkeleton } from '@/features/ResourceHome/Skeleton';
-import {
-  createDocsItemRouteMeta,
-  createLibraryRouteMeta,
-} from '@/features/ResourceManager/routeMeta';
-import { libraryTreeLoader } from '@/spa/router/libraryTreeLoader';
+import { createDocsItemRouteMeta } from '@/features/ResourceManager/routeMeta';
 import { routeMeta } from '@/spa/router/routeMeta';
 import { worksLoader } from '@/spa/router/worksLoader';
 import { dynamicElement, ErrorBoundary, redirectElement } from '@/utils/router';
@@ -52,9 +47,7 @@ const resourceDriveRoutes: RouteObject[] = [
 }));
 
 /**
- * Docs: the page dashboard, the drive, the library gallery and
- * Works share one layout and sidebar; a library opens under `library/:id` with
- * its own sidebar. Shared by the root and the workspace route trees.
+ * Docs dashboard, Drive and Works share a layout across the root and workspace routes.
  */
 export const resourceRoute: RouteObject = {
   children: [
@@ -95,19 +88,6 @@ export const resourceRoute: RouteObject = {
           },
           loader: worksLoader,
           path: 'works',
-        },
-        // Library gallery: every library as a cover card; a library itself
-        // opens under `library/:id` with its own sidebar.
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/resource/(home)/library'),
-            'Desktop > Resource > Library Gallery',
-            resourcePageOptions,
-          ),
-          handle: {
-            meta: routeMeta({ icon: LibraryBigIcon, titleKey: 'navigation.knowledgeBase' }),
-          },
-          path: 'library',
         },
         // Legacy bookmarks for the Pages workspace still open its dashboard.
         {
@@ -161,68 +141,6 @@ export const resourceRoute: RouteObject = {
         resourcePageOptions,
       ),
       handle: { meta: routeMeta({ Skeleton: ResourceCategorySkeleton }) },
-    },
-    // Library routes (knowledge base detail)
-    {
-      children: [
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/resource/library'),
-            'Desktop > Resource > Library',
-            { fallback: resourceFallback },
-          ),
-          handle: { meta: createLibraryRouteMeta({ icon: LibraryBigIcon }) },
-          index: true,
-        },
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/resource/library/permission'),
-            'Desktop > Resource > Library > Permission',
-            { fallback: resourceFallback },
-          ),
-          handle: {
-            meta: createLibraryRouteMeta({
-              icon: LibraryBigIcon,
-              Skeleton: createSurfaceSkeleton('form'),
-            }),
-          },
-          path: 'permission',
-        },
-        // A folder (`folder/<docs_id>`), page (`docs/<docs_id>`) or file
-        // (`file/<file_id>`) opened inside the library, all addressed by id.
-        ...(
-          [
-            { icon: FolderIcon, path: 'folder/:folderId' },
-            { icon: FilePenIcon, path: 'docs/:itemId' },
-            { icon: FilesIcon, path: 'file/:itemId' },
-          ] as const
-        ).map(({ icon, path }) => ({
-          element: dynamicElement(
-            () => import('@/routes/(main)/resource/library'),
-            `Desktop > Resource > Library > ${path}`,
-            { fallback: resourceFallback },
-          ),
-          handle: { meta: createLibraryRouteMeta({ icon }) },
-          path,
-        })),
-        // Legacy folder links (`/resource/library/<id>/<folderSlug>`) redirect to `folder/<id>`.
-        {
-          element: dynamicElement(
-            () => import('@/routes/(main)/resource/library/[slug]'),
-            'Desktop > Resource > Library > Slug',
-            { fallback: resourceFallback },
-          ),
-          handle: { meta: createLibraryRouteMeta({ icon: LibraryBigIcon }) },
-          path: ':slug',
-        },
-      ],
-      element: dynamicElement(
-        () => import('@/routes/(main)/resource/library/_layout'),
-        'Desktop > Resource > Library > Layout',
-        { fallback: resourceFallback },
-      ),
-      loader: libraryTreeLoader,
-      path: 'library/:id',
     },
   ],
   element: dynamicElement(

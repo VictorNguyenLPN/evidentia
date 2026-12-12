@@ -41,7 +41,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import { docsFilePath, docsPagePath } from '@/features/ResourceHome/paths';
+import { docsFilePath, docsPagePath } from '@/features/ResourceLibraries/paths';
 import { RightPanel } from '@/features/RightPanel';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import type { RuleGroup, RuleItem, UpdateRuleInput } from '@/services/expertise';

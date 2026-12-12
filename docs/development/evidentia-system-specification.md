@@ -4,11 +4,11 @@
 
 | Actor                | Tasks and access                                                                                                                                                                                                  |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| User                 | Sign in, use the Legal Agent, browse Public Laws, manage their own documents, and select eligible service models. This includes both general and legally trained readers.                                         |
+| User                 | Sign in, use the Legal Agent, browse Public documents, manage their own documents, and select eligible service models. This includes both general and legally trained readers.                                    |
 | System administrator | Manage platform accounts, provider credentials, enabled models and recommended service models. Inspect system and database status and run Public Laws indexing.                                                   |
 | Deployment operator  | Configure infrastructure and provider integrations, apply migrations, and run the audited pilot import against the intended local environment. Corpus review and publishing responsibilities still need an owner. |
 
-Public Laws is a read-only corpus shared across signed-in accounts. My documents is scoped to the personal account. The two surfaces have separate stores and access rules. Public Laws catalogue entries can include metadata without full text. An embedding inventory describes indexing coverage and has its own meaning independent of legal effect or corpus approval.
+Public documents shows a read-only legal corpus shared across signed-in accounts. The Spaces catalogue is personal. Workspace document links keep the active workspace scope when workspace integration is enabled. The two surfaces have separate stores and access rules. Public documents catalogue entries can include metadata without full text. An embedding inventory describes indexing coverage and has its own meaning independent of legal effect or corpus approval.
 
 Criminal procedure, expanded historical coverage, case law, and additional legal domains require a separate scope decision. General platform automation, device tools, media generation, and the marketplace are outside the Evidentia Web research scope.
 
@@ -31,9 +31,15 @@ The Web client uses the application API for authenticated data and model operati
 
 | Interface                                                                              | Contract                                                                                                            |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `/`                                                                                    | Opens the default Legal Agent conversation workspace for the active scope.                                          |
-| `/laws`, `/laws/:lawId`                                                                | Open the shared catalogue and law reader for signed-in users. Workspace-prefixed entry points read the same corpus. |
-| `/private`, `/private?item=<id>`                                                       | Open My documents and a selected item. A workspace-prefixed entry point resolves to the personal scope.             |
+| `/`, `/?chat=:id`, `/?project=:id`, `/?project=:id&chat=:id`                           | Opens a new or saved chat, optionally in a project. Old `?topic=` links redirect to `?chat=`.                       |
+| `/public-documents`, `/public-documents/:lawId`                                        | Open the shared catalogue and law reader for signed-in users. Workspace-prefixed entry points read the same corpus. |
+| `/spaces`, `/spaces?item=<id>`                                                         | Open Spaces and a selected item. A workspace-prefixed entry point resolves to the personal scope.                   |
+| `/spaces?type=:category`                                                               | Filters the personal file catalogue.                                                                                |
+| `/:workspaceSlug/spaces/pages/:id`, `files/:id` under the same Spaces prefix           | Scoped document and file views. Page permissions live under `pages/:id/permission`.                                 |
+| `/resource/*`, `/page/*`                                                               | Existing document bookmarks redirect into Spaces.                                                                   |
+| `/:workspaceSlug/settings`                                                             | Opens the supported workspace profile tab.                                                                          |
+| `/eval`                                                                                | Evaluations with experiment, dataset, case, benchmark and run detail views.                                         |
+| `/share/file/:shareId`, `/share/file/:shareId/download`                                | Read or download the explicitly shared file. Private `/f/:id` previews require file access.                         |
 | `/settings/service-model`                                                              | Lets a researcher choose eligible models or use the system recommendation.                                          |
 | `/admin`, `/admin/users`, `/admin/provider`, `/admin/service-model`, `/admin/database` | System administration surfaces. Privileged operations are authorized by the server.                                 |
 

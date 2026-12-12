@@ -1,7 +1,6 @@
 import { usePublishDynamicRouteMeta } from '@/features/RouteMeta/usePublishDynamicRouteMeta';
 import type { DynamicRouteMetaProps, RouteMetaParams } from '@/spa/router/routeMeta';
 import { documentSelectors, useFileStore } from '@/store/file';
-import { knowledgeBaseSelectors, useKnowledgeBaseStore } from '@/store/library';
 import { pageSelectors, usePageStore } from '@/store/page';
 import { getIdFromIdentifier } from '@/utils/identifier';
 
@@ -25,29 +24,6 @@ export const useDocsItemTitle = (params: RouteMetaParams): string | undefined =>
 
 export const DocsItemDynamicMeta = ({ onResolve, params }: DynamicRouteMetaProps) => {
   usePublishDynamicRouteMeta({ title: useDocsItemTitle(params) }, onResolve);
-
-  return null;
-};
-
-/**
- * Anywhere inside a library (`/resource/library/:id/...`): the opened page or
- * file, else the opened folder, else the library itself.
- */
-export const useLibraryTitle = (params: RouteMetaParams): string | undefined => {
-  const libraryName = useKnowledgeBaseStore(
-    knowledgeBaseSelectors.getKnowledgeBaseNameById(params.id ?? ''),
-  );
-  // The chain ends at the folder itself.
-  const folderName = useFileStore((s) =>
-    params.folderId ? s.folderBreadcrumbMap[params.folderId]?.at(-1)?.name : undefined,
-  );
-  const itemTitle = useResourceItemTitle(params.itemId);
-
-  return itemTitle || folderName || libraryName || undefined;
-};
-
-export const LibraryDynamicMeta = ({ onResolve, params }: DynamicRouteMetaProps) => {
-  usePublishDynamicRouteMeta({ title: useLibraryTitle(params) }, onResolve);
 
   return null;
 };

@@ -19,8 +19,8 @@ vi.mock('react-i18next', () => ({
         ? 'Pinned'
         : key === 'sidebar.chats'
           ? 'Chat'
-          : key === 'actions.addNewTopic'
-            ? 'Start New Topic'
+          : key === 'management.actions.newChat'
+            ? 'New chat'
             : `${key}:${options?.name}`,
   }),
 }));
@@ -104,23 +104,23 @@ describe('sidebar chat sections', () => {
 
   it('updates the empty state when the first chat is added or the last is removed', () => {
     const view = render(<ChatSections topics={[]} />);
-    expect(screen.getByText('Start New Topic')).toBeVisible();
+    expect(screen.getByText('New chat')).toBeVisible();
     view.rerender(<ChatSections topics={[topic('First chat')]} />);
-    expect(screen.queryByText('Start New Topic')).toBeNull();
+    expect(screen.queryByText('New chat')).toBeNull();
     expect(screen.getByText('First chat')).toBeVisible();
     view.rerender(<ChatSections topics={[]} />);
-    expect(screen.getByText('Start New Topic')).toBeVisible();
+    expect(screen.getByText('New chat')).toBeVisible();
   });
 
   it('shows the Chat empty state when only project chats exist', () => {
     render(<ChatSections topics={[{ ...topic('Project chat'), projectId: 'a' }]} />);
-    expect(screen.getByText('Start New Topic')).toBeVisible();
+    expect(screen.getByText('New chat')).toBeVisible();
     expect(screen.queryByText('Project chat')).toBeNull();
   });
 
   it('starts a chat from the empty action', () => {
     render(<ChatSections topics={[]} />);
-    fireEvent.click(screen.getByText('Start New Topic'));
+    fireEvent.click(screen.getByText('New chat'));
     expect(navigate).toHaveBeenCalledWith('/');
   });
 
@@ -135,18 +135,16 @@ describe('sidebar chat sections', () => {
     expect(screen.queryByRole('tooltip')).toBeNull();
     expect(document.querySelector('[data-popup-open]')).toBeNull();
     await user.unhover(heading);
-    await user.hover(screen.getByRole('button', { name: 'Start New Topic' }));
+    await user.hover(screen.getByRole('button', { name: 'New chat' }));
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 600));
     });
-    expect(screen.getByRole('button', { name: 'Start New Topic' })).toHaveAttribute(
-      'data-popup-open',
-    );
+    expect(screen.getByRole('button', { name: 'New chat' })).toHaveAttribute('data-popup-open');
   });
 
   it('starts a chat from the heading without collapsing the section', () => {
     render(<ChatSections topics={[topic('Existing chat')]} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Start New Topic' }));
+    fireEvent.click(screen.getByRole('button', { name: 'New chat' }));
     expect(navigate).toHaveBeenCalledWith('/');
     expect(screen.getByText('Existing chat')).toBeVisible();
     expect(screen.getByRole('button', { name: /sidebar.collapseSection/ })).toHaveAttribute(
@@ -159,12 +157,12 @@ describe('sidebar chat sections', () => {
     render(<ChatSections topics={[]} />);
     expect(screen.getByRole('heading', { name: 'Chat' })).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'Pinned' })).toBeNull();
-    expect(screen.getByText('Start New Topic')).toBeVisible();
+    expect(screen.getByText('New chat')).toBeVisible();
     fireEvent.click(
       within(screen.getByRole('region', { name: 'Chat' })).getByRole('button', {
         name: /sidebar.(collapse|expand)Section/,
       }),
     );
-    await waitFor(() => expect(screen.getByText('Start New Topic')).not.toBeVisible());
+    await waitFor(() => expect(screen.getByText('New chat')).not.toBeVisible());
   });
 });

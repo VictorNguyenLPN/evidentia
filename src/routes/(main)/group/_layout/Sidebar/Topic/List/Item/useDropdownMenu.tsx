@@ -20,7 +20,6 @@ import { useTranslation } from 'react-i18next';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { isDesktop } from '@/const/version';
 import { confirmRemoveTopic } from '@/features/DeleteTopicConfirm';
-import { useFavoriteMenuItem } from '@/features/Favorites';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useAppOrigin } from '@/hooks/useAppOrigin';
@@ -33,14 +32,12 @@ import { useGlobalStore } from '@/store/global';
 interface TopicItemDropdownMenuProps {
   id?: string;
   status?: ChatTopicStatus | null;
-  title: string;
   toggleEditing: (visible?: boolean) => void;
 }
 
 export const useTopicItemDropdownMenu = ({
   id,
   status,
-  title,
   toggleEditing,
 }: TopicItemDropdownMenuProps): (() => DropdownItem[]) => {
   const { t } = useTranslation(['topic', 'common']);
@@ -54,21 +51,6 @@ export const useTopicItemDropdownMenu = ({
   const activeGroupId = useAgentGroupStore((s) => s.activeGroupId);
   const addTab = useElectronStore((s) => s.addTab);
   const appOrigin = useAppOrigin();
-  // A favorite adds the topic to the home sidebar's Favorites section. A topic
-  // still titled `...` is being named, so it waits for its real title.
-  const favoriteMenuItem = useFavoriteMenuItem(
-    id && activeGroupId
-      ? {
-          path: GROUP_CHAT_TOPIC_URL(activeGroupId, id),
-          snapshotReady: !!title && title !== '...',
-          targetId: id,
-          title,
-          type: 'topic',
-        }
-      : undefined,
-    { showHotkey: false },
-  );
-
   const [
     autoRenameTopicTitle,
     duplicateTopic,
@@ -103,7 +85,6 @@ export const useTopicItemDropdownMenu = ({
         },
         sfSymbol: isCompleted ? 'tray.and.arrow.up' : 'archivebox',
       },
-      ...(favoriteMenuItem ? [favoriteMenuItem] : []),
       {
         type: 'divider' as const,
       },
@@ -221,7 +202,6 @@ export const useTopicItemDropdownMenu = ({
     appOrigin,
     autoRenameTopicTitle,
     duplicateTopic,
-    favoriteMenuItem,
     markTopicCompleted,
     unmarkTopicCompleted,
     removeTopic,

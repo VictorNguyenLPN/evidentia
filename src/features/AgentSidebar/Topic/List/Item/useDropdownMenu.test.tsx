@@ -9,11 +9,6 @@ import { TopicListScopeContext } from '../../TopicListScope';
 import { buildTopicPrompt } from './buildTopicPrompt';
 import { useTopicItemDropdownMenu } from './useDropdownMenu';
 
-const favoriteMenuItemMock = vi.hoisted(() =>
-  vi.fn((target?: unknown) => (target ? { key: 'toggleFavorite', label: 'favorite.add' } : null)),
-);
-vi.mock('@/features/Favorites', () => ({ useFavoriteMenuItem: favoriteMenuItemMock }));
-
 const locationFixture = vi.hoisted(() => ({ pathname: '/project/project-1/topic/topic-1' }));
 const removeMock = vi.hoisted(() => vi.fn());
 const confirmDeleteMock = vi.hoisted(() => vi.fn());
@@ -140,7 +135,11 @@ vi.mock('@/hooks/usePermission', () => ({
 const agentMapFixture = vi.hoisted(() => ({ value: {} as Record<string, unknown> }));
 vi.mock('@/store/agent', () => ({
   useAgentStore: (selector: (state: Record<string, unknown>) => unknown) =>
-    selector({ activeAgentId: 'agent-1', agentMap: agentMapFixture.value }),
+    selector({
+      activeAgentId: 'agent-1',
+      builtinAgentIdMap: { inbox: 'agent-1' },
+      agentMap: agentMapFixture.value,
+    }),
 }));
 
 vi.mock('@/store/chat', () => ({
@@ -193,7 +192,7 @@ describe('useTopicItemDropdownMenu', () => {
 
   it.each([
     ['copySessionId', 'topic-1'],
-    ['copyLink', 'https://example.com/agent/agent-1/topic-1'],
+    ['copyLink', 'https://example.com/?chat=topic-1'],
     ['copyTopicPrompt', buildTopicPrompt({ id: 'topic-1', title: 'Topic 1' })],
   ])('copies %s when the Clipboard API is unavailable', async (key, expected) => {
     vi.spyOn(navigator, 'clipboard', 'get').mockReturnValue(undefined as never);
@@ -336,7 +335,7 @@ describe('useTopicItemDropdownMenu', () => {
     const item = getMenuItem(result.current.dropdownMenu(), 'copyLink');
     if (!item || !('onClick' in item)) throw new Error('Missing copy link');
     await item.onClick?.({} as never);
-    expect(writeText).toHaveBeenCalledWith('https://example.com/lobehub/agent/agent-1/topic-1');
+    expect(writeText).toHaveBeenCalledWith('https://example.com/lobehub/?chat=topic-1');
   });
 
   it.each(['favorite', 'markCompleted'])(
@@ -416,7 +415,6 @@ describe('useTopicItemDropdownMenu', () => {
     expect(items.map((item) => (item && 'key' in item ? item.key : 'divider'))).toEqual([
       'markCompleted',
       'favorite',
-      'toggleFavorite',
       'divider',
       'autoRename',
       'rename',
@@ -550,36 +548,12 @@ describe('useTopicItemDropdownMenu', () => {
     expect(favoriteMock).toHaveBeenCalledWith('topic-1', !fav);
   });
 
-  it('offers Favorites beside Pin, linking to the chat in the home sidebar', () => {
+  it('offers Pin without allowing the chat to be added to Favorites', () => {
     const { result } = renderHook(() =>
       useTopicItemDropdownMenu({ fav: true, id: 'topic-1', title: 'Topic 1' }),
     );
-
-    const keys = result.current
-      .dropdownMenu()
-      .map((item) => (item && 'key' in item ? item.key : 'divider'));
-    expect(keys.slice(keys.indexOf('favorite'), keys.indexOf('favorite') + 2)).toEqual([
-      'favorite',
-      'toggleFavorite',
-    ]);
-    expect(favoriteMenuItemMock).toHaveBeenLastCalledWith(
-      {
-        path: '/?topic=topic-1',
-        snapshotReady: true,
-        targetId: 'topic-1',
-        title: 'Topic 1',
-        type: 'topic',
-      },
-      { showHotkey: false },
-    );
-  });
-
-  it('holds the favorite add until a placeholder topic title is replaced', () => {
-    renderHook(() => useTopicItemDropdownMenu({ id: 'topic-1', title: '...' }));
-
-    expect(favoriteMenuItemMock).toHaveBeenLastCalledWith(
-      expect.objectContaining({ snapshotReady: false }),
-      { showHotkey: false },
-    );
+    const items = result.current.dropdownMenu();
+    expect(getMenuItem(items, 'favorite')).toBeDefined();
+    expect(getMenuItem(items, 'toggleFavorite')).toBeUndefined();
   });
 });

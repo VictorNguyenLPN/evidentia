@@ -1,4 +1,4 @@
-import { useFolderPath } from './useFolderPath';
+import { useActiveRouteParams } from '@/hooks/useActiveRouteParams';
 
-/** The folder the URL (`/resource/library/<id>/folder/<folderId>`) points at. */
-export const useCurrentFolderId = () => useFolderPath().currentFolderId;
+export const useCurrentFolderId = () =>
+  useActiveRouteParams<{ folderId?: string }>().folderId ?? null;

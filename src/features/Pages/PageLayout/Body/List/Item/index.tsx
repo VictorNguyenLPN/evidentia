@@ -9,8 +9,7 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { isDesktop } from '@/const/version';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
-import { docsPagePath } from '@/features/ResourceHome/paths';
-import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
+import { buildPagePath, pageItemPath } from '@/features/ResourceManager/utils/resourcePath';
 import { useElectronStore } from '@/store/electron';
 import { pageActions, pageSelectors, usePageStore } from '@/store/page';
 
@@ -97,7 +96,7 @@ const PageListItem = memo<DocumentItemProps>(({ pageId, className }) => {
       clearTimeout(clickTimerRef.current);
       clickTimerRef.current = null;
     }
-    addTab(buildWorkspaceAwarePath(docsPagePath(pageId), activeWorkspaceSlug));
+    addTab(buildPagePath(pageId, activeWorkspaceSlug));
     pageActions.selectPage(pageId);
   }, [pageId, activeWorkspaceSlug, addTab]);
 
@@ -122,7 +121,7 @@ const PageListItem = memo<DocumentItemProps>(({ pageId, className }) => {
         className={className}
         contextMenuItems={dropdownMenu}
         disabled={editing}
-        href={docsPagePath(pageId)}
+        href={pageItemPath(pageId, !!activeWorkspaceSlug)}
         icon={icon}
         key={pageId}
         title={

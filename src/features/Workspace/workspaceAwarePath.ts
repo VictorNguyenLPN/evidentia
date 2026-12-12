@@ -19,7 +19,8 @@ export interface WorkspaceAwareNavigateOptions extends NavigateOptions {
  */
 const PERSONAL_PATH_REGEX = /^\/(?:apps|invite|onboarding|me|private|share|devtools)(?:[/?#]|$)/;
 
-const isPersonalPath = (to: string): boolean => PERSONAL_PATH_REGEX.test(to);
+const isPersonalPath = (to: string): boolean =>
+  PERSONAL_PATH_REGEX.test(to) || /^\/spaces\/?(?:[?#]|$)/.test(to);
 
 /**
  * Settings sub-paths that have a `/:workspaceSlug/settings/<tab>` mirror in
@@ -101,7 +102,7 @@ const SETTINGS_PREFIX_REGEX = /^\/settings\/([^/?#]+)/;
  * Returns `true` for `/settings/<tab>` where `<tab>` is NOT in
  * {@link WORKSPACE_SETTINGS_TABS} (llm, referral, system-tools, …).
  * `/settings` index (or with query/hash) gets prefixed too — workspace
- * `/${slug}/settings` redirects to `/${slug}/settings/general`, personal
+ * `/${slug}/settings` redirects to `/${slug}/settings/profile`, personal
  * `/settings` redirects to the personal space's first settings tab.
  */
 const isPersonalSettingsPath = (to: string): boolean => {

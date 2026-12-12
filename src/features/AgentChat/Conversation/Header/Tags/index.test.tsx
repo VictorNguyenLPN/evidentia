@@ -51,6 +51,7 @@ describe('chat header title', () => {
 
     const [modal] = mocks.openRenameModal.mock.lastCall!;
     expect(modal.defaultValue).toBe('Original title');
+    expect(modal.label).toBe('renameModal.nameLabel');
     await modal.onSave('Updated title');
     expect(mocks.updateTopicTitle).toHaveBeenCalledWith('topic-1', 'Updated title');
     expect(mocks.refreshProjectTopics).toHaveBeenCalledWith('project-1');

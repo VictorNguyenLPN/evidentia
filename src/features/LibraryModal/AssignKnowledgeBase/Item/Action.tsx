@@ -4,7 +4,7 @@ import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import { buildFilePath, buildLibraryPath } from '@/features/ResourceManager/utils/resourcePath';
+import { buildFilePath } from '@/features/ResourceManager/utils/resourcePath';
 import { useAgentStore } from '@/store/agent';
 import { KnowledgeType } from '@/types/knowledgeBase';
 
@@ -76,18 +76,18 @@ const Actions = memo<ActionsProps>(({ id, type, enabled }) => {
       <DropdownMenu
         placement={'bottomRight'}
         items={[
-          {
-            icon: <Icon icon={ExternalLinkIcon} />,
-            key: 'detail',
-            label: t('knowledgeBase.library.action.detail'),
-            onClick: () => {
-              window.open(
-                isLibrary
-                  ? buildLibraryPath(id, activeWorkspaceSlug)
-                  : buildFilePath(id, activeWorkspaceSlug),
-              );
-            },
-          },
+          ...(isLibrary
+            ? []
+            : [
+                {
+                  icon: <Icon icon={ExternalLinkIcon} />,
+                  key: 'detail',
+                  label: t('knowledgeBase.library.action.detail'),
+                  onClick: () => {
+                    window.open(buildFilePath(id, activeWorkspaceSlug));
+                  },
+                },
+              ]),
           {
             danger: true,
             icon: <Icon icon={Trash2} />,

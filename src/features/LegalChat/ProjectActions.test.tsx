@@ -30,6 +30,7 @@ beforeEach(() => {
 describe('legal project creation', () => {
   it('uses the existing Legal Agent and opens the new project', async () => {
     render(<CreateLegalProjectContent />);
+    expect(screen.getByText('create.nameLabel')).toBeVisible();
     fireEvent.change(screen.getByRole('textbox', { name: 'create.nameLabel' }), {
       target: { value: '  Research  ' },
     });

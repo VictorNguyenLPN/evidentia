@@ -1,7 +1,7 @@
 'use client';
 
 import { stripFileNameIndex } from '@lobechat/utils/fileName';
-import { Button, Empty, FileTypeIcon, Flexbox, Icon, SearchBar } from '@lobehub/ui';
+import { Avatar, Button, Empty, Flexbox, Icon, SearchBar, Select } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { useDebounce } from 'ahooks';
@@ -12,23 +12,24 @@ import { Link, useSearchParams } from 'react-router';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AsyncError } from '@/components/AsyncError';
-import { getFileTypeBadgeColor } from '@/components/FileIcon/config';
+import { DocumentList } from '@/components/DocumentList';
+import { FileIcon } from '@/components/FileIcon';
 import type { LiteTableColumn } from '@/components/LiteTable';
 import { useCheckTaskStatus } from '@/features/ResourceManager/components/Explorer/useCheckTaskStatus';
-import { catalogueLayout } from '@/features/SharedLegal/catalogueLayout';
-import { DocumentList } from '@/features/SharedLegal/DocumentList';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { isChunkingSupported } from '@/libs/document-loaders/loaderType';
 import { useFileStore } from '@/store/file';
 import type { ResourceItem } from '@/types/resource';
 
 import { ManageDocumentActions } from './ManageDocumentActions';
+import { driveCategories, driveCategory } from './paths';
+import { privateCatalogueLayout } from './privateCatalogueLayout';
 import { PrivateDocumentChunkingStatus } from './PrivateDocumentChunkingStatus';
-import { PrivateDocumentEmbeddingStatus } from './PrivateDocumentEmbeddingStatus';
 import {
   getPrivateDocumentsListBreakpoint,
   privateDocumentColumns,
-} from './PrivateLibrarySkeleton';
+} from './privateDocumentColumns';
+import { PrivateDocumentEmbeddingStatus } from './PrivateDocumentEmbeddingStatus';
 import { usePrivateDocuments } from './usePrivateDocuments';
 
 const styles = stylex.create({
@@ -53,14 +54,14 @@ interface PrivateCatalogueProps {
 }
 
 export const PrivateCatalogue = ({ actions, canEdit, label }: PrivateCatalogueProps) => {
-  const { t, i18n } = useTranslation('file');
+  const { t, i18n } = useTranslation(['file', 'common']);
   const mobile = useIsMobileWeb();
   const [params, setParams] = useSearchParams();
   const input = params.get('q') ?? '';
   const query = useDebounce(input.trim(), { wait: 250 });
   const loadMore = useFileStore((s) => s.loadMoreResources);
   const { documents, error, hasMore, isLoading, isLoadingMore, loadMoreError, revalidate } =
-    usePrivateDocuments(query);
+    usePrivateDocuments(query, driveCategory(params.get('type')));
   useCheckTaskStatus(documents);
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium' });
   const updated = (row: ResourceItem) => date.format(new Date(row.updatedAt));
@@ -95,22 +96,19 @@ export const PrivateCatalogue = ({ actions, canEdit, label }: PrivateCataloguePr
       ...titleColumn,
       render: (row) => {
         const isFile = row.sourceType === 'file';
-        const extension = isFile
-          ? stripFileNameIndex(row.name)
-              .match(/\.([^.]+)$/)?.[1]
-              ?.toLowerCase()
-          : undefined;
         const target = new URLSearchParams(params);
         target.set('item', isFile ? (row.fileId ?? row.id) : row.id);
         return (
           <Link to={`?${target}`} {...stylex.props(styles.title)}>
             <span aria-hidden {...stylex.props(styles.icon)}>
               {isFile ? (
-                <FileTypeIcon
-                  color={getFileTypeBadgeColor(extension, row.fileType)}
-                  filetype={extension?.toUpperCase()}
+                <FileIcon
+                  fileName={stripFileNameIndex(row.name)}
+                  fileType={row.fileType}
                   size={20}
                 />
+              ) : typeof row.metadata?.emoji === 'string' && row.metadata.emoji ? (
+                <Avatar avatar={row.metadata.emoji} size={20} />
               ) : (
                 <Icon icon={FileTextIcon} size={20} />
               )}
@@ -162,15 +160,34 @@ export const PrivateCatalogue = ({ actions, canEdit, label }: PrivateCataloguePr
 
   return (
     <Flexbox gap={16}>
-      <div {...stylex.props(catalogueLayout.toolbar)}>
+      <div {...stylex.props(privateCatalogueLayout.toolbar)}>
         <SearchBar
+          {...stylex.props(privateCatalogueLayout.search)}
           allowClear
           aria-label={t('libraries.searchPrivate')}
           enableShortKey={false}
-          placeholder={t('libraries.searchPrivate')}
-          style={{ flex: '1 1 240px', maxWidth: 520, minWidth: 0 }}
+          placeholder={mobile ? t('tab.search', { ns: 'common' }) : t('libraries.searchPrivate')}
           value={input}
           onChange={(event) => updateQuery(event.target.value)}
+        />
+        <Select
+          label={t('libraries.documentType')}
+          value={driveCategory(params.get('type')) ?? 'all'}
+          classNames={{
+            field: stylex.props(privateCatalogueLayout.filter).className,
+            label: stylex.props(privateCatalogueLayout.filterLabel).className,
+          }}
+          options={[
+            { label: t('tab.all'), value: 'all' },
+            ...driveCategories.map((value) => ({ label: t(`tab.${value}`), value })),
+          ]}
+          onChange={(value) => {
+            const next = new URLSearchParams(params);
+            const category = driveCategory(typeof value === 'string' ? value : null);
+            if (category) next.set('type', category);
+            else next.delete('type');
+            setParams(next);
+          }}
         />
         {actions}
       </div>

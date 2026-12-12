@@ -11,7 +11,7 @@ export const LegalChat = () => (
   <Flexbox flex={1} height="100%" style={{ minHeight: 0 }}>
     <ChatHydration />
     <ProjectConversationGuard>
-      <ConversationWorkspace header={<Header />}>
+      <ConversationWorkspace header={<Header pageLayout />}>
         <ChatConversation />
       </ConversationWorkspace>
     </ProjectConversationGuard>

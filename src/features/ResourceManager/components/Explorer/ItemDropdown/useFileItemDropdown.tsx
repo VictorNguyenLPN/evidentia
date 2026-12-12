@@ -404,7 +404,7 @@ export const useFileItemDropdown = ({
             // where the page does not resolve.
             try {
               const urlToCopy = isPage
-                ? `${appOrigin}${buildPagePath(id, activeWorkspaceSlug, libraryId)}`
+                ? `${appOrigin}${buildPagePath(id, activeWorkspaceSlug)}`
                 : await resolveFileUrl();
 
               await copyToClipboard(urlToCopy);

@@ -1,15 +1,12 @@
-import { Button, Drawer, Flexbox, Icon } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { Button, Drawer, Flexbox } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { useSize } from 'ahooks';
-import { ArrowLeftIcon, ListTreeIcon } from 'lucide-react';
+import { ListTreeIcon } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router';
 
-import { NavHeader } from '@/features/NavHeader';
-import { SHARED_LEGAL_PATH } from '@/features/ResourceHome/paths';
-import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
+import { LibraryItemHeader } from '@/features/ResourceLibraries/LibraryItemHeader';
+import { SHARED_LEGAL_PATH } from '@/features/ResourceLibraries/paths';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import type { SharedLegalDocument } from '@/types/legalDocument';
 
@@ -30,25 +27,18 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
   const items = legalToc(document.body.sections);
   const hasToc = items.length > 0;
   const tocTitle = t('sharedLegal.toc');
+  const headerTitle = document.identity.trim() || t('sharedLegal.unknown');
   return (
     <Flexbox flex={1} style={{ minHeight: 0 }}>
-      <NavHeader
-        left={<BackToCatalogue label={t('sharedLegal.back')} />}
-        style={{ borderBlockEnd: `1px solid ${cssVar.colorBorderSecondary}` }}
-        right={
-          useDrawer &&
-          hasToc && (
-            <Button
-              aria-expanded={tocOpen}
-              aria-haspopup="dialog"
-              icon={ListTreeIcon}
-              type="text"
-              onClick={() => setTocOpen(true)}
-            >
-              {tocTitle}
-            </Button>
-          )
-        }
+      <LibraryItemHeader
+        title={headerTitle}
+        updatedAt={document.updatedAt}
+        favorite={{
+          path: `${SHARED_LEGAL_PATH}/${encodeURIComponent(document.id)}`,
+          targetId: document.id,
+          title: headerTitle,
+          type: 'legalDocument',
+        }}
       />
       {useDrawer && hasToc && (
         <Drawer
@@ -74,6 +64,20 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
           )}
           <div {...stylex.props(styles.scroll)} id={LEGAL_SCROLL_ID}>
             <div {...stylex.props(styles.content)}>
+              {useDrawer && hasToc && (
+                <Flexbox horizontal justify="flex-end">
+                  <Button
+                    aria-expanded={tocOpen}
+                    aria-haspopup="dialog"
+                    icon={ListTreeIcon}
+                    size="small"
+                    variant="ghost"
+                    onClick={() => setTocOpen(true)}
+                  >
+                    {tocTitle}
+                  </Button>
+                </Flexbox>
+              )}
               <article {...stylex.props(styles.article)}>
                 <h1 {...stylex.props(styles.title)}>{document.title}</h1>
                 <dl {...stylex.props(styles.metadata)}>
@@ -135,15 +139,5 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
         </div>
       </div>
     </Flexbox>
-  );
-};
-
-const BackToCatalogue = ({ label }: { label: string }) => {
-  const { search } = useLocation();
-  return (
-    <WorkspaceLink to={`${SHARED_LEGAL_PATH}${search}`} {...stylex.props(styles.back)}>
-      <Icon aria-hidden icon={ArrowLeftIcon} size={18} />
-      {label}
-    </WorkspaceLink>
   );
 };

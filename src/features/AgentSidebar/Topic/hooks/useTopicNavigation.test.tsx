@@ -69,7 +69,7 @@ describe('useTopicNavigation', () => {
       ),
     });
     await act(async () => result.current.navigateToTopic('chat-a'));
-    expect(pushMock).toHaveBeenCalledWith('/?project=project-a&topic=chat-a', { replace: true });
+    expect(pushMock).toHaveBeenCalledWith('/?project=project-a&chat=chat-a', { replace: true });
     expect(switchTopicMock).not.toHaveBeenCalled();
   });
 
@@ -78,7 +78,7 @@ describe('useTopicNavigation', () => {
     workspaceStoreStateMock.activeWorkspaceId = 'workspace-1';
     const { result } = renderHook(() => useTopicNavigation());
     await act(async () => result.current.navigateToTopic('saved-topic'));
-    expect(pushMock).toHaveBeenCalledWith('/team/?topic=saved-topic', { replace: true });
+    expect(pushMock).toHaveBeenCalledWith('/team/?chat=saved-topic', { replace: true });
     expect(switchTopicMock).not.toHaveBeenCalled();
   });
 

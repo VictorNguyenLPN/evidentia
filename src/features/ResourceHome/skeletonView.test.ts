@@ -9,7 +9,6 @@ describe('resolveResourceSkeletonView', () => {
     ['/resource/drive/images', null, 'masonry'],
     ['/resource/drive/images', 'list', 'list'],
     ['/resource/works', null, 'works'],
-    ['/team/resource/library', null, 'libraries'],
   ])('uses the settled view for %s', (pathname, requestedView, expected) => {
     expect(resolveResourceSkeletonView(pathname, requestedView)).toBe(expected);
   });

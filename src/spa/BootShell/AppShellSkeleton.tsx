@@ -101,7 +101,7 @@ const styles = stylex.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: '6px',
-    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    fontFamily: cssVar.fontFamily,
     textAlign: 'center',
     animationName: { 'default': loadingPulse, '@media (prefers-reduced-motion: reduce)': 'none' },
     animationDuration: { 'default': '1.8s', '@media (prefers-reduced-motion: reduce)': '0s' },

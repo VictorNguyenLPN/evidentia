@@ -25,10 +25,7 @@ import { memo, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
-import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import { toFavoritePath } from '@/features/Favorites/path';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
-import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { useHomeStore } from '@/store/home';
 import { isOptimisticId } from '@/store/home/slices/favorite/action';
 
@@ -41,6 +38,7 @@ import {
 } from '../sortableRow';
 import { FavoriteItem } from './FavoriteItem';
 import { FavoriteItemIcon } from './FavoriteItemIcon';
+import { useFavoriteItemTitle } from './useFavoriteItemTitle';
 import { useTaskFavoritesRefresh } from './useTaskFavoritesRefresh';
 
 const styles = stylex.create({
@@ -52,35 +50,33 @@ const styles = stylex.create({
   },
 });
 
-const SortableFavoriteItem = memo<{ active: boolean; item: FavoriteItemType }>(
-  ({ active, item }) => {
-    const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
-      // A row still being added has no server id, so its position could not be saved.
-      disabled: isOptimisticId(item.id),
-      id: item.id,
-    });
+const SortableFavoriteItem = memo<{ item: FavoriteItemType }>(({ item }) => {
+  const { attributes, isDragging, listeners, setNodeRef, transform, transition } = useSortable({
+    // A row still being added has no server id, so its position could not be saved.
+    disabled: isOptimisticId(item.id),
+    id: item.id,
+  });
 
-    return (
-      <div
-        ref={setNodeRef}
-        style={{
-          // The floating copy follows the pointer; the row itself marks where it will land.
-          opacity: isDragging ? 0.4 : undefined,
-          transform: CSS.Translate.toString(transform),
-          transition,
-          // Holding the press before the drag starts would otherwise select the title.
-          userSelect: 'none',
-        }}
-        {...attributes}
-        {...listeners}
-        // Stop the browser's native link drag from hijacking the pointer.
-        onDragStart={(e) => e.preventDefault()}
-      >
-        <FavoriteItem active={active} item={item} />
-      </div>
-    );
-  },
-);
+  return (
+    <div
+      ref={setNodeRef}
+      style={{
+        // The floating copy follows the pointer; the row itself marks where it will land.
+        opacity: isDragging ? 0.4 : undefined,
+        transform: CSS.Translate.toString(transform),
+        transition,
+        // Holding the press before the drag starts would otherwise select the title.
+        userSelect: 'none',
+      }}
+      {...attributes}
+      {...listeners}
+      // Stop the browser's native link drag from hijacking the pointer.
+      onDragStart={(e) => e.preventDefault()}
+    >
+      <FavoriteItem item={item} />
+    </div>
+  );
+});
 
 SortableFavoriteItem.displayName = 'SortableFavoriteItem';
 
@@ -88,9 +84,6 @@ const SortableFavoriteList = memo<{ items: FavoriteItemType[] }>(({ items }) => 
   const { t } = useTranslation('common');
   const reorderFavorites = useHomeStore((s) => s.reorderFavorites);
   useTaskFavoritesRefresh();
-  const { pathname } = useActiveLocation();
-  const currentPath = toFavoritePath(pathname, useActiveWorkspaceSlug());
-
   const [activeId, setActiveId] = useState<string>();
   const ids = useMemo(() => items.map((item) => item.id), [items]);
 
@@ -102,6 +95,7 @@ const SortableFavoriteList = memo<{ items: FavoriteItemType[] }>(({ items }) => 
   );
 
   const activeItem = activeId ? items.find((item) => item.id === activeId) : undefined;
+  const activeTitle = useFavoriteItemTitle(activeItem);
 
   const handleDragStart = ({ active }: DragStartEvent) => setActiveId(String(active.id));
 
@@ -131,7 +125,7 @@ const SortableFavoriteList = memo<{ items: FavoriteItemType[] }>(({ items }) => 
       <SortableContext items={ids} strategy={verticalListSortingStrategy}>
         <Flexbox gap={1}>
           {items.map((item) => (
-            <SortableFavoriteItem active={item.path === currentPath} item={item} key={item.id} />
+            <SortableFavoriteItem item={item} key={item.id} />
           ))}
         </Flexbox>
       </SortableContext>
@@ -143,7 +137,7 @@ const SortableFavoriteList = memo<{ items: FavoriteItemType[] }>(({ items }) => 
                 icon={<FavoriteItemIcon item={activeItem} />}
                 // The card itself is the surface: no hover tint on top of the white.
                 style={{ backgroundColor: 'transparent' }}
-                title={activeItem.title}
+                title={activeTitle}
               />
             </div>
           ) : null}

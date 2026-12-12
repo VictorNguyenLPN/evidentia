@@ -1,14 +1,27 @@
+import {
+  docsFilePath,
+  driveCategoryPath,
+  PRIVATE_RESOURCE_PATH,
+} from '@/features/ResourceLibraries/paths';
 import { parseWorkGalleryKey, type WorkGalleryKey } from '@/features/WorkGallery/constants';
 import { FilesTabs } from '@/types/files';
-import { getIdFromIdentifier, standardizeIdentifier } from '@/utils/identifier';
+import { getIdFromIdentifier } from '@/utils/identifier';
 
 /**
- * Paths for the libraries and Docs views. Workspace
+ * Paths for the Docs views. Workspace
  * navigation adds the prefix where needed.
  */
-export const RESOURCE_HOME_PATH = '/resource/page';
-export const PRIVATE_RESOURCE_PATH = '/private';
-export const DRIVE_PATH = '/resource/drive';
+export {
+  docsFilePath,
+  docsPagePath,
+  driveCategoryPath,
+  PRIVATE_RESOURCE_PATH,
+  SHARED_LEGAL_PATH,
+  spacesItemPath,
+} from '@/features/ResourceLibraries/paths';
+
+export const RESOURCE_HOME_PATH = PRIVATE_RESOURCE_PATH;
+export const DRIVE_PATH = PRIVATE_RESOURCE_PATH;
 /** The cloud sandbox's drives (public / personal) and their usage. */
 export const SANDBOX_STORAGE_PATH = '/resource/sandbox-storage';
 /**
@@ -16,8 +29,6 @@ export const SANDBOX_STORAGE_PATH = '/resource/sandbox-storage';
  * drive over its quota: where every refusal of a write points.
  */
 export const SANDBOX_STORAGE_CLEANUP_PATH = `${SANDBOX_STORAGE_PATH}?view=cleanup`;
-export const LIBRARY_INDEX_PATH = '/resource/library';
-export const SHARED_LEGAL_PATH = '/laws';
 export const WORKS_PATH = '/resource/works';
 
 /** Path segment → drive category: /resource/drive/documents, /resource/drive/images, … */
@@ -29,27 +40,6 @@ export const DRIVE_CATEGORY_BY_SEGMENT: Record<string, FilesTabs> = {
   videos: FilesTabs.Videos,
   websites: FilesTabs.Websites,
 };
-
-const DRIVE_SEGMENT_BY_CATEGORY = Object.fromEntries(
-  Object.entries(DRIVE_CATEGORY_BY_SEGMENT).map(([segment, category]) => [category, segment]),
-) as Partial<Record<FilesTabs, string>>;
-
-/** Canonical drive path for a category; the drive root lists every file. */
-export const driveCategoryPath = (category: FilesTabs): string => {
-  const segment = DRIVE_SEGMENT_BY_CATEGORY[category];
-  return segment ? `${DRIVE_PATH}/${segment}` : DRIVE_PATH;
-};
-
-/**
- * Where a page opens inside Docs: `/resource/page/<id>`, with the short id the
- * Pages module used (`docs_` prefix dropped), so writing a page never leaves Docs.
- */
-export const docsPagePath = (pageId: string): string =>
-  `${RESOURCE_HOME_PATH}/${encodeURIComponent(standardizeIdentifier(pageId))}`;
-
-/** Where an uploaded file opens inside Docs: `/resource/file/<id>`. */
-export const docsFilePath = (fileId: string): string =>
-  `/resource/file/${encodeURIComponent(fileId)}`;
 
 export type ResourceRouteView =
   | { category: FilesTabs; kind: 'drive' }
@@ -85,7 +75,8 @@ const legacyRedirect = (segments: string[], searchParams: URLSearchParams): stri
   if (segments.length !== 1) return null;
   const [segment] = segments;
   if (segment === 'all') return DRIVE_PATH;
-  if (DRIVE_CATEGORY_BY_SEGMENT[segment]) return `${DRIVE_PATH}/${segment}`;
+  if (DRIVE_CATEGORY_BY_SEGMENT[segment])
+    return driveCategoryPath(DRIVE_CATEGORY_BY_SEGMENT[segment]);
 
   return null;
 };

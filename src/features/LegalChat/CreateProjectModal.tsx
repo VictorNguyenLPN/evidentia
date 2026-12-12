@@ -43,8 +43,8 @@ export const CreateLegalProjectContent = () => {
       <Flexbox gap={12} style={{ padding: densityVars.modalPadding }}>
         <Input
           autoFocus
-          aria-label={t('create.nameLabel')}
           disabled={pending}
+          label={t('create.nameLabel')}
           maxLength={255}
           placeholder={t('create.namePlaceholder')}
           value={name}

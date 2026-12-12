@@ -4,8 +4,9 @@ import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 import { useParams, useSearchParams } from 'react-router';
 
+import { DocumentList } from '@/components/DocumentList';
 import { SkeletonBar } from '@/components/Skeleton/Bar';
-import { NavHeader } from '@/features/NavHeader';
+import { PageHeader } from '@/features/NavHeader/PageHeader';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
@@ -25,7 +26,6 @@ import {
   getCatalogueGridStyle,
   legalDocumentColumns,
 } from './catalogueLayout';
-import { DocumentList } from './DocumentList';
 import { DocumentReaderSkeleton } from './DocumentReaderSkeleton';
 
 const styles = stylex.create({
@@ -111,12 +111,7 @@ const CataloguePageSkeleton = ({ header }: { header: boolean }) => {
   const title = t('sharedLegal.title');
   return (
     <Flexbox aria-busy height={'100%'} style={{ overflow: 'hidden' }}>
-      {header && (
-        <NavHeader
-          left={<Flexbox style={{ marginInlineStart: 8 }}>{title}</Flexbox>}
-          style={{ borderBlockEnd: `1px solid ${cssVar.colorBorderSecondary}` }}
-        />
-      )}
+      {header && <PageHeader heading={title} />}
       <div {...stylex.props(catalogueLayout.root)}>
         <Flexbox gap={16}>
           {!mobile && <CatalogueOverviewSkeleton />}

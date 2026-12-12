@@ -8,8 +8,6 @@ import {
   Brain,
   ChevronRight,
   FileText,
-  Folder,
-  Library,
   ListTodo,
   MessageCircle,
   MessageSquare,
@@ -22,14 +20,17 @@ import {
 import { memo, type ReactNode, useLayoutEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { AgentAvatar } from '@/components/AgentAvatar';
 import type { FtsSearchResult } from '@/database/repositories/ftsSearch';
 import { goalItemPath } from '@/features/AgentGoals/goalItemPath';
 import { taskDetailPath } from '@/features/AgentTasks/shared/taskDetailPath';
 import { useCommandMenuContext } from '@/features/CommandMenu/CommandMenuContext';
-import { docsFilePath, docsPagePath } from '@/features/ResourceHome/paths';
-import { libraryFolderPath, libraryItemPath } from '@/features/ResourceManager/utils/resourcePath';
+import { legalChatPath } from '@/features/LegalChat/navigation';
+import { buildFilePath, pageItemPath } from '@/features/ResourceManager/utils/resourcePath';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
+import { getAgentStoreState } from '@/store/agent';
+import { builtinAgentSelectors } from '@/store/agent/selectors';
 import { useImageStore } from '@/store/image';
 import { generationTopicSelectors as imageGenerationTopicSelectors } from '@/store/image/slices/generationTopic/selectors';
 import { useVideoStore } from '@/store/video';
@@ -89,6 +90,11 @@ const SearchResults = memo<SearchResultsProps>(
     const videoTopics = useVideoStore(videoGenerationTopicSelectors.generationTopics);
     const activeVideoTopicId = useVideoStore((s) => s.activeGenerationTopicId);
 
+    const chatPath = (agentId: string, topicId: string) =>
+      agentId === builtinAgentSelectors.inboxAgentId(getAgentStoreState())
+        ? legalChatPath({ topicId })
+        : AGENT_CHAT_TOPIC_URL(agentId, topicId);
+
     const handleNavigate = (result: FtsSearchResult, position: number) => {
       onResultClick({ position, resultType: result.type });
       switch (result.type) {
@@ -102,7 +108,7 @@ const SearchResults = memo<SearchResultsProps>(
         }
         case 'topic': {
           if (result.agentId) {
-            navigate(AGENT_CHAT_TOPIC_URL(result.agentId, result.id));
+            navigate(chatPath(result.agentId, result.id));
           } else if (result.groupId) {
             navigate(GROUP_CHAT_TOPIC_URL(result.groupId, result.id));
           } else {
@@ -113,7 +119,7 @@ const SearchResults = memo<SearchResultsProps>(
         case 'message': {
           // Navigate to the topic/agent (or group) where the message lives
           if (result.topicId && result.agentId) {
-            navigate(`${AGENT_CHAT_TOPIC_URL(result.agentId, result.topicId)}#${result.id}`);
+            navigate(`${chatPath(result.agentId, result.topicId)}#${result.id}`);
           } else if (result.topicId && result.groupId) {
             navigate(`${GROUP_CHAT_TOPIC_URL(result.groupId, result.topicId)}#${result.id}`);
           } else if (result.agentId) {
@@ -126,28 +132,11 @@ const SearchResults = memo<SearchResultsProps>(
           break;
         }
         case 'file': {
-          // Open the file inside its library, or over the Docs home
-          const fileUrl = result.knowledgeBaseId
-            ? libraryItemPath(result.knowledgeBaseId, result.id)
-            : docsFilePath(result.id);
-          console.info('[SearchResults] File navigation:', {
-            fileDetails: result,
-            url: fileUrl,
-          });
-          navigate(fileUrl);
-          break;
-        }
-        case 'folder': {
-          // Open the folder inside its library, or the library gallery without one
-          navigate(
-            result.knowledgeBaseId
-              ? libraryFolderPath(result.knowledgeBaseId, result.id)
-              : '/resource/library',
-          );
+          navigate(buildFilePath(result.id, getActiveWorkspaceSlug()));
           break;
         }
         case 'page': {
-          navigate(docsPagePath(result.id));
+          navigate(pageItemPath(result.id, !!getActiveWorkspaceSlug()));
           break;
         }
         case 'mcp': {
@@ -164,10 +153,6 @@ const SearchResults = memo<SearchResultsProps>(
         }
         case 'memory': {
           navigate(`/memory/preferences?preferenceId=${result.id}`);
-          break;
-        }
-        case 'knowledgeBase': {
-          navigate(`/resource/library/${result.id}`);
           break;
         }
         case 'task': {
@@ -201,9 +186,6 @@ const SearchResults = memo<SearchResultsProps>(
         case 'file': {
           return <FileText size={16} />;
         }
-        case 'folder': {
-          return <Folder size={16} />;
-        }
         case 'page': {
           return <FileText size={16} />;
         }
@@ -218,9 +200,6 @@ const SearchResults = memo<SearchResultsProps>(
         }
         case 'memory': {
           return <Brain size={16} />;
-        }
-        case 'knowledgeBase': {
-          return <Library size={16} />;
         }
         case 'task': {
           return <ListTodo size={16} />;
@@ -248,9 +227,6 @@ const SearchResults = memo<SearchResultsProps>(
         case 'file': {
           return t('cmdk.search.file');
         }
-        case 'folder': {
-          return t('cmdk.search.folder');
-        }
         case 'page': {
           return t('cmdk.search.page');
         }
@@ -265,9 +241,6 @@ const SearchResults = memo<SearchResultsProps>(
         }
         case 'memory': {
           return t('cmdk.search.memory');
-        }
-        case 'knowledgeBase': {
-          return t('cmdk.search.knowledgeBase');
         }
         case 'task': {
           return t('cmdk.search.task');
@@ -415,7 +388,6 @@ const SearchResults = memo<SearchResultsProps>(
             }))
         : [];
 
-    const hasResults = results.length > 0;
     const hasLocalTopicResults =
       localImageTopicResults.length > 0 || localVideoTopicResults.length > 0;
 
@@ -425,12 +397,10 @@ const SearchResults = memo<SearchResultsProps>(
     const agentResults = results.filter((r) => r.type === 'agent');
     const topicResults = results.filter((r) => r.type === 'topic');
     const fileResults = results.filter((r) => r.type === 'file');
-    const folderResults = results.filter((r) => r.type === 'folder');
     const pageResults = results.filter((r) => r.type === 'page');
     const memoryResults = results.filter((r) => r.type === 'memory');
     const mcpResults = results.filter((r) => r.type === 'mcp');
     const pluginResults = results.filter((r) => r.type === 'plugin');
-    const knowledgeBaseResults = results.filter((r) => r.type === 'knowledgeBase');
     const taskResults = results.filter((r) => r.type === 'task');
     const goalResults = results.filter((r) => r.type === 'goal');
     const assistantResults = results.filter((r) => r.type === 'communityAgent');
@@ -446,14 +416,13 @@ const SearchResults = memo<SearchResultsProps>(
         pageResults,
         memoryResults,
         fileResults,
-        folderResults,
-        knowledgeBaseResults,
         mcpResults,
         pluginResults,
         assistantResults,
       ],
       localResultCount,
     );
+    const hasResults = visibleResultPositions.size > 0;
     const visibleResultCount = localResultCount + visibleResultPositions.size;
 
     useLayoutEffect(() => {
@@ -685,20 +654,6 @@ const SearchResults = memo<SearchResultsProps>(
           <Command.Group forceMount>
             {fileResults.map((result) => renderResultItem(result))}
             {renderSearchMore('file', fileResults.length)}
-          </Command.Group>
-        )}
-
-        {folderResults.length > 0 && (
-          <Command.Group forceMount>
-            {folderResults.map((result) => renderResultItem(result))}
-            {renderSearchMore('folder', folderResults.length)}
-          </Command.Group>
-        )}
-
-        {knowledgeBaseResults.length > 0 && (
-          <Command.Group forceMount>
-            {knowledgeBaseResults.map((result) => renderResultItem(result))}
-            {renderSearchMore('knowledgeBase', knowledgeBaseResults.length)}
           </Command.Group>
         )}
 

@@ -33,7 +33,7 @@ import { isDesktop } from '@/const/version';
 import { createMoveTopicsModal } from '@/features/AgentTopicManager/MoveTopicsModal';
 import { createTopicForwardModal } from '@/features/Conversation/MessageForward/TopicForwardModal';
 import { confirmRemoveTopic } from '@/features/DeleteTopicConfirm';
-import { useFavoriteMenuItem } from '@/features/Favorites';
+import { isHomePathname } from '@/features/HomeLayout/isHomePathname';
 import { legalChatPath } from '@/features/LegalChat/navigation';
 import { usePrivateAgentLinkNotice } from '@/features/PrivateAgentLinkNotice';
 import { getProjectTopicPath } from '@/features/Projects/Layout/navigation';
@@ -46,7 +46,7 @@ import { useAppOrigin } from '@/hooks/useAppOrigin';
 import { usePermission } from '@/hooks/usePermission';
 import { topicService } from '@/services/topic';
 import { useAgentStore } from '@/store/agent';
-import { agentSelectors } from '@/store/agent/selectors';
+import { agentSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
 import { useElectronStore } from '@/store/electron';
 import { useGlobalStore } from '@/store/global';
@@ -83,13 +83,16 @@ export const useTopicItemDropdownMenu = ({
 
   const navigate = useWorkspaceAwareNavigate();
   const activeWorkspaceId = useActiveWorkspaceId();
-  const { pathname } = useActiveLocation();
-  const routeTopicId = pathname.match(/\/project\/[^/]+\/topic\/([^/]+)\/?$/)?.[1];
+  const activeWorkspaceSlug = useActiveWorkspaceSlug();
+  const { pathname, search } = useActiveLocation();
+  const inHome = isHomePathname(pathname, activeWorkspaceSlug);
+  const routeTopicId = inHome
+    ? new URLSearchParams(search).get('chat')
+    : pathname.match(/\/project\/[^/]+\/topic\/([^/]+)\/?$/)?.[1];
   // Read after awaits: the user may open another topic, or leave the project
   // (unmounting this sidebar), while an archive is in flight.
   const routeTopicIdRef = useLatest(routeTopicId);
   const unmountedRef = useUnmountedRef();
-  const activeWorkspaceSlug = useActiveWorkspaceSlug();
   const notifyPrivateAgentLink = usePrivateAgentLinkNotice();
   const { allowed: canCreateTopic } = usePermission('create_content');
   const { allowed: canEditTopic } = usePermission('edit_own_content');
@@ -98,8 +101,12 @@ export const useTopicItemDropdownMenu = ({
   const openTopicInPortal = useChatStore((s) => s.openTopicInPortal);
   const scopedTopic = useScopedTopic(id);
   const { scope, refresh } = useScopedTopics();
+  const projectHome =
+    scope &&
+    (inHome ? legalChatPath({ projectId: scope.projectId }) : `/project/${scope.projectId}`);
   const fallbackAgentId = useAgentStore((s) => s.activeAgentId);
   const activeAgentId = scopedTopic?.agentId ?? fallbackAgentId;
+  const inboxAgentId = useAgentStore(builtinAgentSelectors.inboxAgentId);
   // Project rows carry their agent's provider type, since a cold project visit
   // never loads each row agent's config into the store.
   const isHeterogeneous = useAgentStore(
@@ -112,22 +119,6 @@ export const useTopicItemDropdownMenu = ({
   const appOrigin = useAppOrigin();
   const enableTopicBugReport = useUserStore(labPreferSelectors.enableTopicBugReport);
   const bugReportItem = useTopicBugReportMenuItem({ agentId: activeAgentId, topicId: id });
-  // Pin (`fav`) orders the topic list; a favorite adds the topic to the home
-  // sidebar's Favorites section. A topic still titled `...` is being named, so
-  // it waits for its real title before it can be added.
-  const favoriteMenuItem = useFavoriteMenuItem(
-    id && activeAgentId
-      ? {
-          path: legalChatPath({ topicId: id }),
-          snapshotReady: !!title && title !== '...',
-          targetId: id,
-          title,
-          type: 'topic',
-        }
-      : undefined,
-    { showHotkey: false },
-  );
-
   const [duplicateTopic, removeTopic, favoriteTopic, markTopicCompleted, unmarkTopicCompleted] =
     useChatStore((s) => [
       s.duplicateTopic,
@@ -144,8 +135,8 @@ export const useTopicItemDropdownMenu = ({
     if (isCompleted) await unmarkTopicCompleted(id);
     else await markTopicCompleted(id);
     if (scope) {
-      if (!isCompleted && !unmountedRef.current && routeTopicIdRef.current === id)
-        navigate(`/project/${scope.projectId}`);
+      if (projectHome && !isCompleted && !unmountedRef.current && routeTopicIdRef.current === id)
+        navigate(projectHome);
       await refresh();
     }
   }, [
@@ -154,6 +145,7 @@ export const useTopicItemDropdownMenu = ({
     markTopicCompleted,
     unmarkTopicCompleted,
     scope,
+    projectHome,
     routeTopicIdRef,
     unmountedRef,
     navigate,
@@ -168,6 +160,10 @@ export const useTopicItemDropdownMenu = ({
 
   const dropdownMenu = useCallback(() => {
     if (!id) return [];
+    const chatPath =
+      activeAgentId && activeAgentId !== inboxAgentId
+        ? AGENT_CHAT_TOPIC_URL(activeAgentId, id)
+        : legalChatPath({ projectId: scope?.projectId, topicId: id });
 
     return [
       {
@@ -191,7 +187,6 @@ export const useTopicItemDropdownMenu = ({
         },
         sfSymbol: fav ? 'pin.slash' : 'pin',
       },
-      ...(favoriteMenuItem ? [favoriteMenuItem] : []),
       {
         type: 'divider' as const,
       },
@@ -222,10 +217,7 @@ export const useTopicItemDropdownMenu = ({
               label: t('actions.openInNewTab'),
               onClick: () => {
                 if (!activeAgentId) return;
-                const url = buildWorkspaceAwarePath(
-                  AGENT_CHAT_TOPIC_URL(activeAgentId, id),
-                  activeWorkspaceSlug,
-                );
+                const url = buildWorkspaceAwarePath(chatPath, activeWorkspaceSlug);
                 addTab(url);
                 navigate(url, { escape: true });
               },
@@ -270,10 +262,7 @@ export const useTopicItemDropdownMenu = ({
         label: t('actions.copyLink'),
         onClick: async () => {
           if (!activeAgentId) return;
-          const url = `${appOrigin}${buildWorkspaceAwarePath(
-            AGENT_CHAT_TOPIC_URL(activeAgentId, id),
-            activeWorkspaceSlug,
-          )}`;
+          const url = `${appOrigin}${buildWorkspaceAwarePath(chatPath, activeWorkspaceSlug)}`;
           await copyToClipboard(url);
           // A private agent's topic link opens for nobody else in the workspace.
           if (!(await notifyPrivateAgentLink(activeAgentId)))
@@ -306,7 +295,11 @@ export const useTopicItemDropdownMenu = ({
               t('duplicateTitle', { ns: 'chat', title }),
             );
             await refresh();
-            navigate(getProjectTopicPath(scope.projectId, newId));
+            navigate(
+              inHome
+                ? legalChatPath({ projectId: scope.projectId, topicId: newId })
+                : getProjectTopicPath(scope.projectId, newId),
+            );
             toast.success(t('duplicateSuccess', { ns: 'topic' }));
           } finally {
             loadingToast.close();
@@ -369,7 +362,7 @@ export const useTopicItemDropdownMenu = ({
               try {
                 await removeTopic(id, removeFiles);
                 if (scope) {
-                  if (routeTopicId === id) navigate(`/project/${scope.projectId}`);
+                  if (projectHome && routeTopicId === id) navigate(projectHome);
                   await refresh();
                 }
               } catch (error) {
@@ -388,6 +381,9 @@ export const useTopicItemDropdownMenu = ({
     ].filter(Boolean) as DropdownItem[];
   }, [
     routeTopicId,
+    inboxAgentId,
+    inHome,
+    projectHome,
     scope,
     refresh,
     id,
@@ -405,7 +401,6 @@ export const useTopicItemDropdownMenu = ({
     enableTopicBugReport,
     autoRename,
     duplicateTopic,
-    favoriteMenuItem,
     favoriteTopic,
     toggleCompleted,
     removeTopic,

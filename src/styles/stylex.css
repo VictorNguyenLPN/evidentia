@@ -1,5 +1,23 @@
-/* Gives the entry chunk a CSS asset. Production builds append the compiled StyleX
-   rules to it (plugins/vite/stylexEntryCss.ts); do not remove while it is empty. */
+/* Production builds append compiled StyleX rules to the entry asset. */
 :root {
   --lh-stylex: 1;
+}
+
+/* Keep the default UI stack on the document and in scoped themes. */
+html:root[lang],
+html:root [data-theme] {
+  --lobe-font-family: var(
+    --default-font-family,
+    -apple-system-body,
+    ui-sans-serif,
+    -apple-system,
+    system-ui,
+    'Segoe UI',
+    Helvetica,
+    'Apple Color Emoji',
+    Arial,
+    sans-serif,
+    'Segoe UI Emoji',
+    'Segoe UI Symbol'
+  );
 }

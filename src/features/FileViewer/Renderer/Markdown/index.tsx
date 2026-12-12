@@ -49,6 +49,7 @@ const styles = createStaticStyles(({ css }) => ({
     overflow: hidden auto;
     width: 100%;
     height: 100%;
+    padding-inline: 16px 16px;
   `,
 }));
 
