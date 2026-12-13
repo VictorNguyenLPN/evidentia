@@ -15,9 +15,10 @@ import { agentByIdSelectors, agentSelectors, builtinAgentSelectors } from '@/sto
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/slices/settings/selectors';
 
-const AgentInfo = memo(() => {
+const AgentInfo = memo(({ landing = false }: { landing?: boolean }) => {
   const { t } = useTranslation(['chat', 'home']);
   const mobile = useIsMobileWeb();
+  const centered = mobile || landing;
   // Scope the welcome to the conversation's agent, not the global
   // `activeAgentId`. In the multi-tab desktop app `activeAgentId` is shared and
   // can momentarily point at another tab's agent (or the inbox), which used to
@@ -46,8 +47,8 @@ const AgentInfo = memo(() => {
 
   if (isLoading) {
     return (
-      <Flexbox align={mobile ? 'center' : undefined} gap={12}>
-        {!mobile && <Skeleton.Avatar shape={'square'} size={64} />}
+      <Flexbox align={centered ? 'center' : undefined} gap={12}>
+        {!mobile && <Skeleton.Avatar shape={'square'} size={landing ? 52 : 64} />}
         <Skeleton height={32} width={200} />
         <Flexbox width={'min(100%, 640px)'}>
           <Skeleton.Text rows={2} />
@@ -58,9 +59,9 @@ const AgentInfo = memo(() => {
 
   return (
     <Flexbox
-      align={mobile ? 'center' : undefined}
+      align={centered ? 'center' : undefined}
       gap={12}
-      style={mobile ? { textAlign: 'center' } : undefined}
+      style={centered ? { textAlign: 'center' } : undefined}
     >
       {!mobile && (
         <AgentAvatar
@@ -69,12 +70,18 @@ const AgentInfo = memo(() => {
           background={meta.backgroundColor}
           name={displayTitle}
           shape={'square'}
-          size={64}
+          size={landing ? 52 : 64}
         />
       )}
-      <Text fontSize={24} weight={'bold'}>
-        {displayTitle}
-      </Text>
+      {landing ? (
+        <Text as="h1" fontSize={26} style={{ margin: 0 }} weight="bold">
+          {displayTitle}
+        </Text>
+      ) : (
+        <Text fontSize={24} weight="bold">
+          {displayTitle}
+        </Text>
+      )}
       <Flexbox width={'min(100%, 640px)'}>
         <Markdown fontSize={fontSize} variant={'chat'}>
           {message}

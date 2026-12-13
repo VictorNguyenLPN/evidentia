@@ -393,7 +393,7 @@
   "pageEditor.comments.title": "Comments",
   "pageEditor.comments.toggle": "Comments",
   "pageEditor.comments.updateFailed": "Failed to update comment. Try again.",
-  "pageEditor.copilot.toggle": "Ask Evid AI",
+  "pageEditor.copilot.toggle": "What's on agenda today?",
   "pageEditor.deleteConfirm.content": "Move this page to Trash? You can restore it within 30 days.",
   "pageEditor.deleteConfirm.title": "Delete Page",
   "pageEditor.deleteError": "Failed to delete the page",

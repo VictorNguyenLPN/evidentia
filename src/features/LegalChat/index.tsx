@@ -12,7 +12,7 @@ export const LegalChat = () => (
     <ChatHydration />
     <ProjectConversationGuard>
       <ConversationWorkspace header={<Header pageLayout />}>
-        <ChatConversation />
+        <ChatConversation home />
       </ConversationWorkspace>
     </ProjectConversationGuard>
   </Flexbox>

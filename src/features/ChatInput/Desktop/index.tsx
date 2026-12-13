@@ -65,6 +65,25 @@ const fallback = createStaticStyles(({ css }) => ({
   `,
 }));
 
+const inlineInputStyle = {
+  alignItems: 'center',
+  display: 'grid',
+  gridTemplateColumns: 'auto minmax(0, 1fr) fit-content(58%)',
+} as const;
+
+const inlineInputSlots: ChatInputProps['styles'] = {
+  body: {
+    display: 'flex',
+    flexDirection: 'column',
+    gridArea: '2 / 2',
+    justifyContent: 'safe center',
+    paddingBlock: 4,
+    paddingInlineStart: 4,
+  },
+  footer: { gridArea: '2 / 3', width: 'auto' },
+  header: { display: 'contents' },
+};
+
 interface DesktopChatInputProps extends ActionToolbarProps {
   actionBarStyle?: React.CSSProperties;
   /**
@@ -79,6 +98,7 @@ interface DesktopChatInputProps extends ActionToolbarProps {
    * When provided, used instead of `<ControlBar />` (ignores `showControlBar`).
    */
   controlBarSlot?: ReactNode;
+  editorRows?: number;
   extentHeaderContent?: ReactNode;
   hidden?: boolean;
   initialContent?: string;
@@ -89,6 +109,7 @@ interface DesktopChatInputProps extends ActionToolbarProps {
    * The editor itself stays usable. Wins over `leftContent` / `rightContent`.
    */
   isConfigLoading?: boolean;
+  leadingContent?: ReactNode;
   leftContent?: ReactNode;
   placeholder?: ReactNode;
   placeholderVariant?: PlaceholderVariant;
@@ -104,6 +125,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
     showControlBar = true,
     compact = false,
     controlBarSlot,
+    editorRows,
     inputContainerProps,
     extentHeaderContent,
     actionBarStyle,
@@ -113,6 +135,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
     hidden,
     initialContent,
     isConfigLoading = false,
+    leadingContent,
     leftContent,
     placeholder,
     placeholderVariant,
@@ -186,6 +209,10 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
       <Skeleton radius={999} style={{ height: 32, minWidth: 64, width: 64 }} />
     ) : null;
     const noticeNode = !isConfigLoading && <ChatInputNotice />;
+    const inline = Boolean(leadingContent);
+    const inputStyle = inline
+      ? { ...inlineInputStyle, ...inputContainerProps?.style }
+      : inputContainerProps?.style;
     // The action bar is `width: 100%`, so a sibling placed *inside* its
     // shrink-to-fit box is pushed past the bar's right edge and leaves a
     // one-slot hole between the last action and the expand toggle. Keep the
@@ -236,12 +263,11 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
           fullscreen={expand}
           maxHeight={320}
           minHeight={36}
-          resize={!mobile}
           slashMenuRef={slashMenuRef}
           footer={
             compact ? undefined : (
               <ChatInputActionBar
-                left={loadingLeftSlot ?? leftSlot}
+                left={inline ? noticeNode : (loadingLeftSlot ?? leftSlot)}
                 style={actionBarStyle ?? { paddingRight: 8 }}
                 right={
                   loadingRightSlot ??
@@ -253,22 +279,37 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
             )
           }
           header={
-            <Flexbox gap={0}>
-              {extentHeaderContent}
-              {showTypoBar && <TypoBar />}
-              {contextContainerNode}
-            </Flexbox>
+            <>
+              <Flexbox gap={0} style={inline ? { gridArea: '1 / 1 / 2 / -1' } : undefined}>
+                {extentHeaderContent}
+                {showTypoBar && <TypoBar />}
+                {contextContainerNode}
+              </Flexbox>
+              {inline && (
+                <Flexbox style={{ gridArea: '2 / 1', paddingInlineStart: 8 }}>
+                  {isConfigLoading ? (
+                    <Skeleton height={28} radius="50%" width={28} />
+                  ) : (
+                    leadingContent
+                  )}
+                </Flexbox>
+              )}
+            </>
           }
           onSizeChange={(height) => {
             updateSystemStatus({ chatInputHeight: height });
           }}
           {...inputContainerProps}
+          resize={inline ? false : (inputContainerProps?.resize ?? !mobile)}
+          style={inputStyle}
+          styles={inline ? inlineInputSlots : inputContainerProps?.styles}
           className={cx(
             stylex.props(expand && styles.inputFullscreen).className,
             inputContainerProps?.className,
           )}
         >
           <InputEditor
+            defaultRows={editorRows}
             initialContent={initialContent}
             placeholder={placeholder}
             placeholderVariant={placeholderVariant}

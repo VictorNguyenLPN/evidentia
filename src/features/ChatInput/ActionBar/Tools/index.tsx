@@ -23,6 +23,7 @@ const Tools = memo(() => {
     return (
       <ChatInputAction
         disabled
+        aria-label={t('tools.picker.title')}
         icon={Blocks}
         showTooltip={true}
         title={t('tools.picker.disabled')}
@@ -30,8 +31,18 @@ const Tools = memo(() => {
     );
 
   return (
-    <Suspense fallback={<ChatInputAction disabled icon={Blocks} title={t('tools.picker.title')} />}>
+    <Suspense
+      fallback={
+        <ChatInputAction
+          disabled
+          aria-label={t('tools.picker.title')}
+          icon={Blocks}
+          title={t('tools.picker.title')}
+        />
+      }
+    >
       <ChatInputAction
+        aria-label={t('tools.picker.title')}
         icon={Blocks}
         showTooltip={false}
         title={t('tools.picker.title')}

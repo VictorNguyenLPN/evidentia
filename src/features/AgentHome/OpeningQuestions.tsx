@@ -1,83 +1,93 @@
 'use client';
 
-import { Button, createStaticStyles, Flexbox, Tooltip } from '@lobehub/ui';
+import { Button, Flexbox, Text, toast, Tooltip } from '@lobehub/ui';
+import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useConversationStore } from '@/features/Conversation';
+import {
+  contextSelectors,
+  useConversationStore,
+  useConversationStoreApi,
+} from '@/features/Conversation/store';
 import { useResourceAccess } from '@/features/ResourcePermission/useResourceAccess';
+import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors } from '@/store/agent/selectors';
-import { densityVars } from '@/styles/densityVars';
+import { densityTokens } from '@/styles/density.stylex';
 
-const styles = createStaticStyles(({ css, cssVar }) => ({
-  card: css`
-    padding-block: 8px;
-    padding-inline: ${densityVars.cardPadding};
-    border-radius: 48px;
-  `,
-  container: css`
-    padding-block: 0;
-    padding-inline: 0;
-  `,
-  title: css`
-    color: ${cssVar.colorTextDescription};
-  `,
-}));
+const styles = stylex.create({
+  card: {
+    borderRadius: 48,
+    height: 'auto',
+    maxWidth: '100%',
+    paddingBlock: 8,
+    paddingInline: densityTokens['--lobe-density-card-padding'],
+    textAlign: 'start',
+    whiteSpace: 'normal',
+  },
+});
 
 interface OpeningQuestionsProps {
-  questions: string[];
+  landing?: boolean;
+  questions: { label: string; prompt: string }[];
 }
 
-const OpeningQuestions = memo<OpeningQuestionsProps>(({ questions }) => {
-  const { t } = useTranslation(['welcome', 'chat']);
-  const fillInputMessage = useConversationStore((s) => s.fillInputMessage);
-
-  // Same per-resource General-access gating as the chat input below (see
-  // useChatInputResourceAccess): inbox and private agents are never gated.
-  const agentId = useAgentStore((s) => s.activeAgentId);
+const OpeningQuestions = memo<OpeningQuestionsProps>(({ landing, questions }) => {
+  const { t } = useTranslation(['welcome', 'chat', 'home']);
+  const store = useConversationStoreApi();
+  const agentId = useConversationStore(contextSelectors.agentId);
   const inboxAgentId = useAgentStore(builtinAgentSelectors.inboxAgentId);
   const agentVisibility = useAgentStore((s) =>
-    s.activeAgentId ? s.agentMap[s.activeAgentId]?.visibility : undefined,
+    agentId ? s.agentMap[agentId]?.visibility : undefined,
   );
-  const gatedResourceId =
+  const resourceId =
     agentId && agentId !== inboxAgentId && agentVisibility !== 'private' ? agentId : undefined;
-  const { canUseResource } = useResourceAccess('agent', gatedResourceId);
+  const { canUseResource } = useResourceAccess('agent', resourceId);
+  const { allowed, reason } = usePermission('create_content');
+  const disabled = !canUseResource || !allowed;
+  const disabledHint = !allowed ? reason : t('input.viewOnlyAgent', { ns: 'chat' });
+
+  const insertQuestion = (prompt: string) => {
+    const { editor, fillInputMessage, inputMessage } = store.getState();
+    // The editor's debounced change callback can lag the live draft.
+    const current = editor?.getMarkdownContent?.() ?? inputMessage;
+    if (landing && current.trim()) {
+      toast.info(t('legal.suggestionNeedsEmptyDraft', { ns: 'home' }));
+      editor?.focus();
+      return;
+    }
+    fillInputMessage(prompt);
+  };
 
   return (
-    <div className={styles.container}>
-      <p className={styles.title}>{t('guide.questions.title')}</p>
-      <Flexbox horizontal gap={8} wrap={'wrap'}>
-        {questions.slice(0, 5).map((question) => {
+    <Flexbox aria-label={t('guide.questions.title')} gap={8} role="group">
+      {!landing && <Text type="secondary">{t('guide.questions.title')}</Text>}
+      <Flexbox horizontal gap={8} justify={landing ? 'center' : undefined} wrap="wrap">
+        {questions.slice(0, 5).map(({ label, prompt }) => {
           const card = (
             <Button
-              className={styles.card}
-              disabled={!canUseResource}
-              key={question}
-              style={{ height: 'auto', textAlign: 'start', whiteSpace: 'normal' }}
-              type={'fill'}
-              onClick={
-                canUseResource
-                  ? () => {
-                      fillInputMessage(question);
-                    }
-                  : undefined
-              }
+              className={stylex.props(styles.card).className}
+              disabled={disabled}
+              key={prompt}
+              size={landing ? 'small' : undefined}
+              type="fill"
+              onClick={() => insertQuestion(prompt)}
             >
-              {question}
+              {label}
             </Button>
           );
 
-          return canUseResource ? (
-            card
-          ) : (
-            <Tooltip key={question} title={t('input.viewOnlyAgent', { ns: 'chat' })}>
+          return disabled ? (
+            <Tooltip key={prompt} title={disabledHint}>
               {card}
             </Tooltip>
+          ) : (
+            card
           );
         })}
       </Flexbox>
-    </div>
+    </Flexbox>
   );
 });
 

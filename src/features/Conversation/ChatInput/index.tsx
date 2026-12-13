@@ -115,6 +115,7 @@ export interface ChatInputProps {
    * another member holds the page edit lock).
    */
   disableSend?: boolean;
+  editorRows?: number;
   /**
    * Extra action items to append to the ActionBar
    */
@@ -133,6 +134,7 @@ export interface ChatInputProps {
    * itself stays usable.
    */
   isConfigLoading?: boolean;
+  leadingContent?: ReactNode;
   /**
    * Left action buttons configuration
    */
@@ -158,6 +160,7 @@ export interface ChatInputProps {
    * Callback when editor instance is ready
    */
   onEditorReady?: (editor: any) => void;
+  placeholder?: ReactNode;
   /**
    * Right action buttons configuration
    */
@@ -194,8 +197,10 @@ const ChatInput = memo<ChatInputProps>(
     disableFollowUpVariant,
     disableQueue,
     disableSend,
+    editorRows,
     feature,
     inputContainerProps,
+    leadingContent,
     leftActions = [],
     leftContent,
     rightActions = [],
@@ -204,6 +209,7 @@ const ChatInput = memo<ChatInputProps>(
     isConfigLoading = false,
     mentionItems,
     notices,
+    placeholder,
     controlBarSlot,
     sendAreaPrefix,
     sendButtonProps: customSendButtonProps,
@@ -590,11 +596,14 @@ const ChatInput = memo<ChatInputProps>(
             borderRadius={12}
             compact={compact}
             controlBarSlot={controlBarSlot}
+            editorRows={editorRows}
             extraActionItems={extraActionItems}
             hidden={hasPendingInterventions}
             inputContainerProps={inputContainerProps}
             isConfigLoading={isConfigLoading}
+            leadingContent={leadingContent}
             leftContent={leftContent}
+            placeholder={placeholder}
             placeholderVariant={placeholderVariant}
             sendAreaPrefix={businessSendAreaPrefix}
             showControlBar={showControlBar}
