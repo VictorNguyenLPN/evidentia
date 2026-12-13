@@ -14,6 +14,7 @@ import { personalResourceShareRouter } from './personalResourceShare';
 
 const db = await getTestDB();
 vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: () => db }));
+vi.mock('@/server/modules/S3');
 
 const testUsers: string[] = [];
 afterEach(async () => {

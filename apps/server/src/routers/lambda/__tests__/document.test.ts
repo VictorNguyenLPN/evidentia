@@ -533,6 +533,11 @@ describe('documentRouter updateDocument mention notifications', () => {
   });
 
   it('does nothing outside a workspace', async () => {
+    mocks.getResourceMeta.mockResolvedValueOnce({
+      userId: 'member-1',
+      visibility: 'private',
+      workspaceId: null,
+    });
     mocks.updateDocument.mockResolvedValue({
       addedMentionUserIds: ['member-2'],
       historyAppended: true,
@@ -543,6 +548,7 @@ describe('documentRouter updateDocument mention notifications', () => {
     await createCaller(null).updateDocument({ id: 'doc-1', editorData: '{"root":{}}' });
     await flushAfterWork();
 
+    expect(mocks.updateDocument).toHaveBeenCalledOnce();
     expect(mocks.notifyDocumentMention).not.toHaveBeenCalled();
   });
 });
