@@ -34,7 +34,7 @@ describe('useTopicClick', () => {
   // double click that opened a new tab.
   it('switches to the topic on the first click without waiting', async () => {
     vi.useFakeTimers();
-    const { result } = renderHook(() => useTopicClick({ editing: false, id: 'tpc_test' }));
+    const { result } = renderHook(() => useTopicClick('tpc_test'));
 
     await act(async () => {
       void result.current();
@@ -48,7 +48,7 @@ describe('useTopicClick', () => {
   });
 
   it('switches on every click of a rapid repeat', async () => {
-    const { result } = renderHook(() => useTopicClick({ editing: false, id: 'tpc_test' }));
+    const { result } = renderHook(() => useTopicClick('tpc_test'));
 
     await act(async () => {
       await Promise.all([result.current(), result.current()]);
@@ -56,16 +56,5 @@ describe('useTopicClick', () => {
 
     expect(switchTopicMock).toHaveBeenCalledTimes(2);
     expect(switchTopicMock).toHaveBeenLastCalledWith('tpc_test');
-  });
-
-  it('ignores clicks while the topic is being renamed', async () => {
-    const { result } = renderHook(() => useTopicClick({ editing: true, id: 'tpc_test' }));
-
-    await act(async () => {
-      await result.current();
-    });
-
-    expect(focusTopicPopupMock).not.toHaveBeenCalled();
-    expect(switchTopicMock).not.toHaveBeenCalled();
   });
 });

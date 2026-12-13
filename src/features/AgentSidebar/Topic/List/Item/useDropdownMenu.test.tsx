@@ -1,6 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
+import type { DropdownItem } from '@lobehub/ui';
 import { renderHook } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -22,6 +23,7 @@ const scopeFixture = vi.hoisted(() => ({
 const refreshProjectMock = vi.hoisted(() => vi.fn());
 const navigateMock = vi.hoisted(() => vi.fn());
 const autoRenameMock = vi.hoisted(() => vi.fn());
+const updateTopicTitleMock = vi.hoisted(() => vi.fn());
 const refreshProjectTopicsMock = vi.hoisted(() => vi.fn());
 vi.mock('@/store/projectWorkingDirectory', () => ({
   useProjectDirectoryStore: {
@@ -97,9 +99,8 @@ vi.mock('@/store/user/selectors', () => ({
   userGeneralSettingsSelectors: { chatUsageMode: (state: typeof labState) => state.chatUsageMode },
 }));
 
-vi.mock('@/components/RenameModal', () => ({
-  openRenameModal: vi.fn(),
-}));
+const openRenameModal = vi.hoisted(() => vi.fn());
+vi.mock('@/components/RenameModal', () => ({ openRenameModal }));
 
 vi.mock('@/const/version', () => ({
   get isDesktop() {
@@ -151,7 +152,7 @@ vi.mock('@/store/chat', () => ({
       markTopicCompleted: completeMock,
       removeTopic: removeMock,
       unmarkTopicCompleted: completeMock,
-      updateTopicTitle: vi.fn(),
+      updateTopicTitle: updateTopicTitleMock,
     }),
 }));
 
@@ -165,10 +166,16 @@ vi.mock('@/store/global', () => ({
     selector({ openTopicInNewWindow: vi.fn() }),
 }));
 
-const getMenuItem = (
-  items: NonNullable<ReturnType<ReturnType<typeof useTopicItemDropdownMenu>['dropdownMenu']>>,
-  key: string,
-) => items.find((item) => item && 'key' in item && item.key === key);
+const getMenuItem = (items: DropdownItem[], key: string): DropdownItem | undefined => {
+  for (const item of items) {
+    if (!item) continue;
+    if ('key' in item && item.key === key) return item;
+    if ('children' in item && item.children) {
+      const nested = getMenuItem(item.children, key);
+      if (nested) return nested;
+    }
+  }
+};
 
 describe('useTopicItemDropdownMenu', () => {
   beforeEach(() => {
@@ -354,8 +361,7 @@ describe('useTopicItemDropdownMenu', () => {
 
   it('auto-renames using messages from the row Agent', async () => {
     scopeFixture.enabled = true;
-    // Auto-rename shares the inline editor's path, which refreshes every
-    // project projection through the store rather than the scoped SWR hook.
+    // Auto-rename refreshes the project projection through the store.
     const wrapper = ({ children }: { children: ReactNode }) =>
       createElement(
         TopicListScopeContext.Provider,
@@ -381,6 +387,24 @@ describe('useTopicItemDropdownMenu', () => {
     const menu = result.current.dropdownMenu();
     expect(getMenuItem(menu, 'autoRename')).toBeUndefined();
     expect(getMenuItem(menu, 'rename')).toBeDefined();
+  });
+
+  it('opens the shared rename dialog and persists the name from its Save action', async () => {
+    const { result } = renderHook(() =>
+      useTopicItemDropdownMenu({ id: 'topic-1', title: 'Original chat' }),
+    );
+    const rename = getMenuItem(result.current.dropdownMenu(), 'rename');
+    if (!rename || !('onClick' in rename)) throw new Error('Missing rename action');
+    await rename.onClick?.({} as never);
+
+    const [modal] = openRenameModal.mock.lastCall!;
+    expect(modal.defaultValue).toBe('Original chat');
+    expect(modal.label).toBe('renameModal.nameLabel');
+    expect(modal.description).toBeUndefined();
+    expect(updateTopicTitleMock).not.toHaveBeenCalled();
+
+    await modal.onSave('New chat name');
+    expect(updateTopicTitleMock).toHaveBeenCalledWith('topic-1', 'New chat name');
   });
 
   it('duplicates a Project topic without requiring an Agent sidebar cache', async () => {
@@ -413,29 +437,30 @@ describe('useTopicItemDropdownMenu', () => {
     const items = result.current.dropdownMenu();
 
     expect(items.map((item) => (item && 'key' in item ? item.key : 'divider'))).toEqual([
-      'markCompleted',
-      'favorite',
-      'divider',
-      'autoRename',
       'rename',
-      'divider',
-      'openInNewTab',
-      'openOnRight',
-      'openInNewWindow',
-      'divider',
-      'copySessionId',
-      'copyLink',
-      'copyTopicPrompt',
-      'divider',
+      'favorite',
+      'markCompleted',
       'duplicate',
-      'share',
-      'forwardToAgent',
-      'moveToAgent',
       'divider',
-      'diagnose',
+      'share',
+      'copyLink',
+      'divider',
+      'openOnRight',
+      'openInNewTab',
+      'openInNewWindow',
+      'advanced',
       'divider',
       'delete',
     ]);
+    expect(getMenuItem(items, 'advanced')).toMatchObject({
+      children: [
+        { key: 'autoRename' },
+        { key: 'copySessionId' },
+        { key: 'copyTopicPrompt' },
+        { type: 'divider' },
+        { key: 'diagnose' },
+      ],
+    });
     expect(getMenuItem(items, 'share')).toMatchObject({ label: 'shareModal.title' });
   });
 
@@ -445,11 +470,12 @@ describe('useTopicItemDropdownMenu', () => {
     const { result } = renderHook(() =>
       useTopicItemDropdownMenu({ id: 'topic-1', title: 'Topic 1' }),
     );
-    const keys = result.current
-      .dropdownMenu()
-      .map((item) => (item && 'key' in item ? item.key : 'divider'));
-
-    expect(keys.slice(-5)).toEqual(['divider', 'diagnose', 'reportProblem', 'divider', 'delete']);
+    const advanced = getMenuItem(result.current.dropdownMenu(), 'advanced');
+    if (!advanced || !('children' in advanced)) throw new Error('Missing advanced menu');
+    expect(advanced.children?.slice(-2)).toMatchObject([
+      { key: 'diagnose' },
+      { key: 'reportProblem' },
+    ]);
     expect(bugReportTargetMock).toHaveBeenCalledWith({ agentId: 'agent-1', topicId: 'topic-1' });
   });
 
@@ -468,7 +494,6 @@ describe('useTopicItemDropdownMenu', () => {
       'autoRename',
       'rename',
       'duplicate',
-      'moveToAgent',
       'share',
       'delete',
     ]) {

@@ -19,6 +19,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { isDesktop } from '@/const/version';
+import { useRenameTopic } from '@/features/AgentSidebar/Topic/List/Item/useRenameTopic';
 import { confirmRemoveTopic } from '@/features/DeleteTopicConfirm';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
@@ -32,13 +33,13 @@ import { useGlobalStore } from '@/store/global';
 interface TopicItemDropdownMenuProps {
   id?: string;
   status?: ChatTopicStatus | null;
-  toggleEditing: (visible?: boolean) => void;
+  title: string;
 }
 
 export const useTopicItemDropdownMenu = ({
   id,
   status,
-  toggleEditing,
+  title,
 }: TopicItemDropdownMenuProps): (() => DropdownItem[]) => {
   const { t } = useTranslation(['topic', 'common']);
 
@@ -51,6 +52,7 @@ export const useTopicItemDropdownMenu = ({
   const activeGroupId = useAgentGroupStore((s) => s.activeGroupId);
   const addTab = useElectronStore((s) => s.addTab);
   const appOrigin = useAppOrigin();
+  const { openRename } = useRenameTopic(id, title);
   const [
     autoRenameTopicTitle,
     duplicateTopic,
@@ -103,9 +105,7 @@ export const useTopicItemDropdownMenu = ({
         icon: <Icon icon={PencilLine} />,
         key: 'rename',
         label: t('rename', { ns: 'common' }),
-        onClick: () => {
-          toggleEditing(true);
-        },
+        onClick: openRename,
         sfSymbol: 'pencil',
       },
       {
@@ -208,7 +208,7 @@ export const useTopicItemDropdownMenu = ({
     openGroupTopicInNewWindow,
     addTab,
     navigate,
-    toggleEditing,
+    openRename,
     t,
   ]);
 };
