@@ -29,7 +29,14 @@ export const SignOutButton = () => {
 
   return (
     <Flexbox align="flex-start" gap={8}>
-      <Button danger disabled={pending} icon={LogOut} loading={pending} onClick={handleSignOut}>
+      <Button
+        danger
+        disabled={pending}
+        icon={LogOut}
+        loading={pending}
+        variant="ghost"
+        onClick={handleSignOut}
+      >
         {t('signout')}
       </Button>
       {!!error && (

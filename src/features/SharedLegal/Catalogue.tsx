@@ -31,6 +31,7 @@ import { AsyncError } from '@/components/AsyncError';
 import { DocumentList } from '@/components/DocumentList';
 import type { LiteTableColumn } from '@/components/LiteTable';
 import { FavoriteButton } from '@/features/Favorites';
+import { libraryContentStyles } from '@/features/ResourceLibraries/LibrarySurface';
 import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
@@ -293,7 +294,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
     },
   ];
   return (
-    <div ref={rootRef} {...stylex.props(catalogueLayout.root)}>
+    <div ref={rootRef} {...stylex.props(libraryContentStyles.width, catalogueLayout.root)}>
       <Flexbox gap={16}>
         <div {...stylex.props(catalogueLayout.toolbar)}>
           <SearchBar

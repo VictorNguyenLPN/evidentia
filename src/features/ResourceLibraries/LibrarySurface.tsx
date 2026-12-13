@@ -8,14 +8,14 @@ import type { ReactNode } from 'react';
 import { PageHeader } from '@/features/NavHeader/PageHeader';
 import { densityTokens } from '@/styles/density.stylex';
 
+export const libraryContentStyles = stylex.create({
+  width: { boxSizing: 'border-box', marginInline: 'auto', maxWidth: '1440px', width: '100%' },
+});
+
 const styles = stylex.create({
   content: {
-    boxSizing: 'border-box',
-    marginInline: 'auto',
-    maxWidth: '1440px',
     paddingBlock: densityTokens['--lobe-density-section-gap'],
     paddingInline: { default: 32, [media.md]: 16 },
-    width: '100%',
   },
   scroll: { flex: '1', minHeight: 0, overflowY: 'auto' },
 });
@@ -36,7 +36,7 @@ export const LibrarySurface = ({
     <Flexbox height={'100%'}>
       {header ?? (title !== undefined && <PageHeader heading={title} />)}
       <Content {...stylex.props(styles.scroll)}>
-        <div {...stylex.props(styles.content)}>{children}</div>
+        <div {...stylex.props(libraryContentStyles.width, styles.content)}>{children}</div>
       </Content>
     </Flexbox>
   );
