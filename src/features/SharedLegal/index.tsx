@@ -62,9 +62,15 @@ export const SharedLegalPage = () => {
   return (
     <Flexbox {...stylex.props(styles.page)} height={'100%'}>
       {!lawId && <PageHeader heading={t('sharedLegal.title')} />}
-      <div {...stylex.props(lawId ? styles.reader : styles.scroll)}>
-        {lawId ? <Document id={lawId} key={lawId} /> : <Catalogue />}
-      </div>
+      {lawId ? (
+        <div {...stylex.props(styles.reader)}>
+          <Document id={lawId} key={lawId} />
+        </div>
+      ) : (
+        <main {...stylex.props(styles.scroll)}>
+          <Catalogue />
+        </main>
+      )}
     </Flexbox>
   );
 };

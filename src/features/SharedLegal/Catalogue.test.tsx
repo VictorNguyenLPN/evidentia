@@ -1,8 +1,10 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import type * as LobeUI from '@lobehub/ui';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { FavoriteTarget } from '@/features/Favorites';
 import type { LegalDocumentState } from '@/store/legalDocument/initialState';
 import type * as AuthSelectors from '@/store/user/slices/auth/selectors';
 import type {
@@ -15,17 +17,26 @@ import fileLocale from '../../../packages/locales/src/default/file';
 import { SharedLegalPage } from './index';
 
 const mocks = vi.hoisted(() => ({
+  copyToClipboard: vi.fn(),
   documents: undefined as SharedLegalDocumentSummary[] | undefined,
   detailError: undefined as Error | undefined,
   detailValidating: false,
   details: {} as Record<string, SharedLegalDocument>,
   error: undefined as unknown,
+  exportTextFile: vi.fn(),
+  fetchDetail: vi.fn(),
   embeddingSummary: undefined as SharedLegalEmbeddingSummary | undefined,
   validating: false,
   mobile: false,
   retry: vi.fn(),
   userId: 'reader-a',
 }));
+
+vi.mock('@lobehub/ui', async (importOriginal) => ({
+  ...(await importOriginal<typeof LobeUI>()),
+  copyToClipboard: mocks.copyToClipboard,
+}));
+vi.mock('@/utils/exportTextFile', () => ({ exportTextFile: mocks.exportTextFile }));
 
 vi.mock('@/store/user/slices/auth/selectors', async (importOriginal) => {
   const original = await importOriginal<typeof AuthSelectors>();
@@ -46,7 +57,7 @@ vi.mock('@/features/NavHeader', () => ({
   NavHeader: ({ left }: { left: React.ReactNode }) => <header>{left}</header>,
 }));
 vi.mock('@/features/Favorites', () => ({
-  FavoriteButton: () => <button aria-label="Favorite" />,
+  FavoriteButton: ({ path }: FavoriteTarget) => <button aria-label="Favorite" data-path={path} />,
 }));
 vi.mock('@/store/legalDocument/store', () => ({
   useLegalDocumentStore: (
@@ -62,6 +73,7 @@ vi.mock('@/store/legalDocument/store', () => ({
 }));
 vi.mock('@/store/legalDocument/action', () => ({
   legalDocumentActions: {
+    fetchDetail: mocks.fetchDetail,
     useFetchEmbeddingSummary: () => ({
       error: undefined,
       isHydrated: true,
@@ -162,6 +174,7 @@ beforeEach(() => {
 describe('legal catalogue controls', () => {
   it('shows zero coverage and an empty model list state for the empty vector store', () => {
     open();
+    fireEvent.click(screen.getByRole('button', { name: 'Overview' }));
     const embedding = within(screen.getByRole('region', { name: 'Dense embedding' }));
     expect(embedding.getByText('0 / 306')).toBeVisible();
     expect(embedding.getByText('0%')).toBeVisible();
@@ -189,6 +202,7 @@ describe('legal catalogue controls', () => {
       vectorCount: 750,
     };
     open();
+    fireEvent.click(screen.getByRole('button', { name: 'Overview' }));
     const embedding = within(screen.getByRole('region', { name: 'Dense embedding' }));
     const models = within(embedding.getByRole('list', { name: 'Documents by model' }));
     const [dense, local] = models.getAllByRole('listitem');
@@ -203,12 +217,14 @@ describe('legal catalogue controls', () => {
     expect(embedding.queryByText(/example-org/)).toBeNull();
   });
 
-  it('shows the full catalogue status breakdown above search even when the results are filtered', () => {
+  it('lets readers open the full catalogue overview below search even when results are filtered', () => {
     mocks.documents = [...docs.slice(0, 3), { ...docs[3], effectStatus: null }];
     open('?q=no-such-law');
+    expect(screen.queryByRole('region', { name: 'Document status' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Overview' }));
     const summary = screen.getByRole('region', { name: 'Document status' });
     const search = screen.getByRole('textbox', { name: 'Search by title or document number' });
-    expect(summary.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(search.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(summary).toHaveTextContent('4Total documents');
     expect(summary).toHaveTextContent('Còn hiệu lực3 · 75%');
     expect(summary).toHaveTextContent('Not specified1 · 25%');
@@ -221,7 +237,7 @@ describe('legal catalogue controls', () => {
     const filters = screen.getByRole('button', { name: 'Filters' });
     const list = screen.getByRole('list', { name: 'Public documents' });
     const results = within(list).getAllByRole('listitem');
-    expect(results).toHaveLength(3);
+    expect(results).toHaveLength(20);
     const [firstResult] = results;
     expect(within(firstResult).getByRole('link', { name: 'Law 01' })).toBeVisible();
     expect(firstResult).toHaveTextContent('2025-01-01 · Còn hiệu lực');
@@ -299,23 +315,73 @@ describe('legal catalogue controls', () => {
     expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
   });
 
-  it('shows three documents on the first list page and continues from the fourth', async () => {
+  it('uses the same page size from the first list page onward', async () => {
     mocks.documents = docs.slice(0, 24);
     open('?view=list');
     const user = userEvent.setup();
     const table = within(screen.getByRole('table', { name: 'Public documents' }));
     const titles = () => table.getAllByRole('link').map((link) => link.textContent);
-    expect(titles()).toEqual(docs.slice(0, 3).map((doc) => doc.title));
-    expect(screen.getByText('Showing 1–3 of 24 documents')).toBeVisible();
+    expect(titles()).toEqual(docs.slice(0, 20).map((doc) => doc.title));
+    expect(screen.getByText('Showing 1–20 of 24 documents')).toBeVisible();
 
     await user.click(screen.getByRole('button', { name: 'Next page' }));
-    expect(titles()).toEqual(docs.slice(3, 23).map((doc) => doc.title));
-    expect(screen.getByText('Showing 4–23 of 24 documents')).toBeVisible();
-
-    await user.click(screen.getByRole('button', { name: 'Next page' }));
-    expect(titles()).toEqual(['Law 24']);
-    expect(screen.getByText('Showing 24–24 of 24 documents')).toBeVisible();
+    expect(titles()).toEqual(docs.slice(20, 24).map((doc) => doc.title));
+    expect(screen.getByText('Showing 21–24 of 24 documents')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled();
+  });
+
+  it('offers the same document favorite outside the card link, in list view, and in the reader', async () => {
+    mocks.documents = docs.slice(0, 1);
+    open('?q=Law');
+    const user = userEvent.setup();
+    const link = screen.getByRole('link', { name: 'Law 01' });
+    const favoritePath = '/public-documents/law-1';
+    expect(link).not.toContainElement(screen.getByRole('button', { name: 'Favorite' }));
+    expect(screen.getByRole('button', { name: 'Favorite' })).toHaveAttribute(
+      'data-path',
+      favoritePath,
+    );
+    await user.click(screen.getByRole('button', { name: 'List' }));
+    const table = within(screen.getByRole('table', { name: 'Public documents' }));
+    expect(table.getByRole('button', { name: 'Favorite' })).toHaveAttribute(
+      'data-path',
+      favoritePath,
+    );
+    await user.click(table.getByRole('link', { name: 'Law 01' }));
+    expect(screen.getByRole('button', { name: 'Favorite' })).toHaveAttribute(
+      'data-path',
+      favoritePath,
+    );
+  });
+
+  it('downloads the selected document text and copies its canonical link or number from the list', async () => {
+    mocks.documents = docs.slice(0, 1);
+    mocks.fetchDetail.mockResolvedValueOnce({ applied: true, data: mocks.details['law-1'] });
+    open('?view=list&q=Law');
+    const user = userEvent.setup();
+    const row = within(screen.getByRole('row', { name: /Law 01/ }));
+    expect(row.getByRole('button', { name: 'Favorite' })).toBeVisible();
+    await user.click(row.getByRole('button', { name: 'Download Markdown' }));
+    await waitFor(() => {
+      expect(mocks.fetchDetail).toHaveBeenCalledExactlyOnceWith('law-1');
+      expect(mocks.exportTextFile).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+          baseName: '1_2025',
+          content: '# Law 01\n\nLegal text\n\nhttps://vbpl.vn/example',
+          extension: 'md',
+        }),
+      );
+    });
+
+    const actions = row.getByRole('button', { name: 'Actions for 1/2025' });
+    await user.click(actions);
+    await user.click(screen.getByRole('menuitem', { name: 'popover.copyLink' }));
+    expect(mocks.copyToClipboard).toHaveBeenLastCalledWith(
+      `${window.location.origin}/public-documents/law-1`,
+    );
+    await user.click(actions);
+    await user.click(screen.getByRole('menuitem', { name: 'Copy document number' }));
+    expect(mocks.copyToClipboard).toHaveBeenLastCalledWith('1/2025');
   });
 
   it('switches list/grid without losing pagination and keeps grid when returning from a document', async () => {
@@ -335,7 +401,7 @@ describe('legal catalogue controls', () => {
     expect(screen.getAllByRole('link')).toHaveLength(2);
     await user.click(screen.getByRole('button', { name: 'List' }));
     expect(screen.getByRole('table')).toBeTruthy();
-    expect(screen.getByText('Showing 24–42 of 42 documents')).toBeTruthy();
+    expect(screen.getByText('Showing 41–42 of 42 documents')).toBeTruthy();
     expect(screen.getByTestId('location').textContent).toContain('page=3');
   });
 
@@ -350,7 +416,7 @@ describe('legal catalogue controls', () => {
   it('shows labelled legal metadata and the original document link in each list row', () => {
     open('?view=list');
     const table = screen.getByRole('table', { name: 'Public documents' });
-    expect(table.querySelectorAll('thead th')).toHaveLength(4);
+    expect(within(table).getByRole('columnheader', { name: 'Actions' })).toBeVisible();
     const firstRow = table.querySelector('tbody tr')!;
     expect(firstRow.textContent).toContain('Law 01');
     expect(firstRow.textContent).toContain('1/2025');
@@ -445,6 +511,7 @@ describe('legal catalogue controls', () => {
   it('filters the table using the actual document-type selector', async () => {
     open();
     const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Filters' }));
     await user.click(screen.getByRole('combobox', { name: 'Document type' }));
     await user.click(await screen.findByRole('option', { name: 'Nghị định' }));
     expect(screen.getByText('Showing 1–20 of 21 documents')).toBeTruthy();

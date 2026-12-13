@@ -56,12 +56,7 @@ const styles = stylex.create({
   narrowMeta: { display: { default: 'none', [NARROW]: 'block' }, marginBlockStart: 4 },
 });
 
-const ActionPlaceholders = () => (
-  <Flexbox horizontal gap={8}>
-    <SkeletonBar height={22} width={48} />
-    <SkeletonBar height={22} width={40} />
-  </Flexbox>
-);
+const ActionPlaceholder = () => <SkeletonBar height={22} width={'min(100%, 88px)'} />;
 
 export const DocumentList = <Document extends { id: string }>({
   columns,
@@ -105,7 +100,7 @@ export const DocumentList = <Document extends { id: string }>({
                   {extras.map((column) => (
                     <SkeletonBar height={18} key={column.key} width={96} />
                   ))}
-                  {actions && <ActionPlaceholders />}
+                  {actions && <ActionPlaceholder />}
                 </li>
               ))
             : documents.map((document, index) => {
@@ -167,7 +162,7 @@ export const DocumentList = <Document extends { id: string }>({
                   {columns.map((column) => (
                     <td key={column.key} {...stylex.props(styles.cell, ...cellStyle(column.key))}>
                       {column.listSlot === 'actions' ? (
-                        <ActionPlaceholders />
+                        <ActionPlaceholder />
                       ) : (
                         <SkeletonBar height={14} width={column.key === 'title' ? '76%' : '56%'} />
                       )}

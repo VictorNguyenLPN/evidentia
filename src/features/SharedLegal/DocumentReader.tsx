@@ -6,7 +6,7 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { LibraryItemHeader } from '@/features/ResourceLibraries/LibraryItemHeader';
-import { SHARED_LEGAL_PATH } from '@/features/ResourceLibraries/paths';
+import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import type { SharedLegalDocument } from '@/types/legalDocument';
 
@@ -34,7 +34,7 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
         title={headerTitle}
         updatedAt={document.updatedAt}
         favorite={{
-          path: `${SHARED_LEGAL_PATH}/${encodeURIComponent(document.id)}`,
+          path: publicDocumentPath(document.id),
           targetId: document.id,
           title: headerTitle,
           type: 'legalDocument',

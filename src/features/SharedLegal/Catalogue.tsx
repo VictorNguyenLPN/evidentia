@@ -13,6 +13,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
 import {
+  BarChart3Icon,
   BookOpenIcon,
   ChevronDownIcon,
   Columns3Icon,
@@ -20,7 +21,7 @@ import {
   ListIcon,
   SlidersHorizontalIcon,
 } from 'lucide-react';
-import { Fragment, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useSearchParams } from 'react-router';
 
@@ -29,7 +30,8 @@ import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AsyncError } from '@/components/AsyncError';
 import { DocumentList } from '@/components/DocumentList';
 import type { LiteTableColumn } from '@/components/LiteTable';
-import { SHARED_LEGAL_PATH } from '@/features/ResourceLibraries/paths';
+import { FavoriteButton } from '@/features/Favorites';
+import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
@@ -55,23 +57,23 @@ import {
   resetCatalogueQuery,
 } from './catalogue';
 import { catalogueLayout, getCatalogueGridStyle, legalDocumentColumns } from './catalogueLayout';
-import {
-  CatalogueGridSkeleton,
-  CatalogueOverviewSkeleton,
-  CatalogueResultsSkeleton,
-} from './CatalogueSkeleton';
+import { CatalogueGridSkeleton, CatalogueResultsSkeleton } from './CatalogueSkeleton';
 import { DocumentEmbeddingStatus } from './DocumentEmbeddingStatus';
 import { DocumentStatusDonut } from './DocumentStatusDonut';
+import { PublicDocumentActions } from './PublicDocumentActions';
 
 const mobileMetadata = ({ issueDate, effectStatus }: SharedLegalDocumentSummary) =>
   [issueDate, effectStatus].filter(Boolean).join(' · ');
 
 const styles = stylex.create({
+  cardFrame: { minWidth: 0, position: 'relative' },
   card: {
+    boxSizing: 'border-box',
     display: 'flex',
     flexDirection: 'column',
     gap: densityTokens['--lobe-density-gap'],
     minWidth: 0,
+    height: '100%',
     paddingBlock: densityTokens['--lobe-density-content-gap'],
     paddingInline: densityTokens['--lobe-density-card-padding'],
     borderWidth: 1,
@@ -88,9 +90,15 @@ const styles = stylex.create({
     outlineColor: { 'default': null, ':focus-visible': cssVar.colorPrimary },
     outlineOffset: { 'default': null, ':focus-visible': 2 },
   },
+  cardFavorite: {
+    insetBlockStart: densityTokens['--lobe-density-content-gap'],
+    insetInlineEnd: densityTokens['--lobe-density-card-padding'],
+    position: 'absolute',
+  },
   documentType: {
     alignSelf: 'flex-start',
-    maxWidth: '100%',
+    maxWidth: 'calc(100% - 36px)',
+    minHeight: '1.4em',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
@@ -157,7 +165,9 @@ const styles = stylex.create({
 const CatalogueContent = ({ userId }: { userId: string }) => {
   const { t } = useTranslation('file');
   const mobile = useIsMobileWeb();
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [panel, setPanel] = useState<'filters' | 'overview' | null>(null);
+  const filterPanelId = useId();
+  const overviewId = useId();
   const sync = legalDocumentActions.useFetchList();
   const documents = useLegalDocumentStore(legalDocumentSelectors.list);
   const workspaceSlug = useActiveWorkspaceSlug();
@@ -169,14 +179,18 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
   const display = normalizeLegalDisplay(savedDisplay);
   const savedQuery = readCatalogueQuery(params, display.view);
   const query = mobile ? { ...savedQuery, view: 'list' as const } : savedQuery;
-  const filtersActive = !!(query.type || query.status || query.sort !== 'issued-desc');
+  const activeFilterCount = [query.type, query.status, query.sort !== 'issued-desc'].filter(
+    Boolean,
+  ).length;
+  const filtersActive = activeFilterCount > 0;
   const rootRef = useRef<HTMLDivElement>(null);
   const [grid, setGrid] = useState<HTMLDivElement | null>(null);
   const [gridPageSize, setGridPageSize] = useState(LEGAL_PAGE_SIZE);
   useLayoutEffect(() => {
     const root = rootRef.current;
     const viewport = root?.parentElement;
-    if (mobile || !root || !grid || !viewport || typeof ResizeObserver === 'undefined') return;
+    if (panel || mobile || !root || !grid || !viewport || typeof ResizeObserver === 'undefined')
+      return;
 
     const measure = () => {
       const style = getComputedStyle(grid);
@@ -195,7 +209,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
     observer.observe(root);
     observer.observe(viewport);
     return () => observer.disconnect();
-  }, [grid, display.columns, mobile]);
+  }, [grid, display.columns, mobile, panel]);
   const pageSize = !mobile && query.view === 'grid' ? gridPageSize : LEGAL_PAGE_SIZE;
   const gridStyle = getCatalogueGridStyle(display.columns);
   const view = catalogueView(documents ?? [], query, pageSize);
@@ -209,10 +223,21 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
       .map((value) => ({ value, label: value === 'unknown' ? t('sharedLegal.unknown') : value })),
   ];
   const documentPath = (doc: SharedLegalDocumentSummary) =>
-    buildWorkspaceAwarePath(
-      `${SHARED_LEGAL_PATH}/${encodeURIComponent(doc.id)}${params.size ? `?${params}` : ''}`,
-      workspaceSlug,
-    );
+    buildWorkspaceAwarePath(publicDocumentPath(doc.id), workspaceSlug);
+  const documentLink = (doc: SharedLegalDocumentSummary) => ({
+    pathname: documentPath(doc),
+    search: params.toString(),
+  });
+  const favorite = (doc: SharedLegalDocumentSummary) => (
+    <FavoriteButton
+      enableHotkey={false}
+      path={publicDocumentPath(doc.id)}
+      size="small"
+      targetId={doc.id}
+      title={doc.identity.trim() || t('sharedLegal.unknown')}
+      type="legalDocument"
+    />
+  );
   const pageRows = view.rows.slice(Math.max(0, view.from - 1), view.to);
   const canClearFromEmpty = !!(
     documents?.length &&
@@ -227,18 +252,8 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
       icon={BookOpenIcon}
     />
   );
-  const { date, identity, status, title } = legalDocumentColumns;
-  const columns: LiteTableColumn<SharedLegalDocumentSummary>[] = [
-    {
-      ...title,
-      title: t(title.titleKey),
-      listSlot: 'title',
-      render: (doc) => (
-        <Link {...stylex.props(styles.title)} title={doc.title} to={documentPath(doc)}>
-          {doc.title}
-        </Link>
-      ),
-    },
+  const { actions, date, identity, status, title } = legalDocumentColumns;
+  const metadataColumns: LiteTableColumn<SharedLegalDocumentSummary>[] = [
     {
       ...identity,
       title: t(identity.titleKey),
@@ -255,66 +270,95 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
       render: (doc) => doc.effectStatus ?? '—',
     },
   ];
-  const overview = !mobile && !!documents?.length && (
-    <div {...stylex.props(catalogueLayout.overview)}>
-      <DocumentStatusDonut documents={documents} />
-      <DocumentEmbeddingStatus />
-    </div>
-  );
+  const columns: LiteTableColumn<SharedLegalDocumentSummary>[] = [
+    {
+      ...title,
+      title: t(title.titleKey),
+      listSlot: 'title',
+      render: (doc) => (
+        <Link {...stylex.props(styles.title)} title={doc.title} to={documentLink(doc)}>
+          {doc.title}
+        </Link>
+      ),
+    },
+    ...metadataColumns,
+    {
+      ...actions,
+      title: t(actions.titleKey),
+      render: (doc) => (
+        <PublicDocumentActions document={doc} path={documentPath(doc)}>
+          {favorite(doc)}
+        </PublicDocumentActions>
+      ),
+    },
+  ];
   return (
     <div ref={rootRef} {...stylex.props(catalogueLayout.root)}>
       <Flexbox gap={16}>
-        {overview || (!mobile && !documents && !sync.error && <CatalogueOverviewSkeleton />)}
         <div {...stylex.props(catalogueLayout.toolbar)}>
           <SearchBar
             allowClear
             aria-label={t('sharedLegal.search')}
             {...stylex.props(catalogueLayout.search, mobile && catalogueLayout.searchMobile)}
             enableShortKey={false}
-            placeholder={t('sharedLegal.search')}
+            placeholder={t(mobile ? 'sharedLegal.searchCompact' : 'sharedLegal.search')}
             value={query.q}
             onChange={(event) => update({ q: event.target.value })}
           />
-          {mobile ? (
+          <div {...stylex.props(catalogueLayout.toolbarActions)}>
             <Button
-              aria-expanded={filtersOpen}
+              aria-controls={filterPanelId}
+              aria-expanded={panel === 'filters'}
               icon={SlidersHorizontalIcon}
-              type={filtersActive ? 'default' : 'text'}
-              onClick={() => setFiltersOpen(!filtersOpen)}
+              onClick={() => setPanel(panel === 'filters' ? null : 'filters')}
             >
-              {t('sharedLegal.filters')}
+              {filtersActive
+                ? t('sharedLegal.filtersActive', { count: activeFilterCount })
+                : t('sharedLegal.filters')}
             </Button>
-          ) : (
-            <Flexbox horizontal align={'center'} gap={8} wrap={'wrap'}>
-              {query.view === 'grid' && (
-                <DropdownMenu
-                  placement={'bottomRight'}
-                  items={[
-                    {
-                      type: 'group',
-                      label: t('sharedLegal.columns'),
-                      children: LEGAL_GRID_COLUMNS.map((value) => ({
-                        key: value,
-                        type: 'checkbox',
-                        closeOnClick: true,
-                        checked: display.columns === value,
-                        label:
-                          value === 'auto'
-                            ? t('sharedLegal.columns.auto')
-                            : t('sharedLegal.columns.count', { count: Number(value) }),
-                        onCheckedChange: () => setSavedDisplay({ ...display, columns: value }),
-                      })),
-                    },
-                  ]}
-                >
-                  <Button aria-label={t('sharedLegal.columns')} icon={Columns3Icon} type={'text'}>
-                    {display.columns === 'auto'
-                      ? t('sharedLegal.columns.auto')
-                      : t('sharedLegal.columns.count', { count: Number(display.columns) })}
-                    <Icon icon={ChevronDownIcon} size={14} />
-                  </Button>
-                </DropdownMenu>
-              )}
+            {documents && documents.length > 0 && (
+              <Button
+                aria-controls={overviewId}
+                aria-expanded={panel === 'overview'}
+                aria-label={t('docs.section.overview')}
+                icon={BarChart3Icon}
+                title={t('docs.section.overview')}
+                variant="ghost"
+                onClick={() => setPanel(panel === 'overview' ? null : 'overview')}
+              >
+                {!mobile && t('docs.section.overview')}
+              </Button>
+            )}
+            {!mobile && query.view === 'grid' && (
+              <DropdownMenu
+                placement={'bottomRight'}
+                items={[
+                  {
+                    type: 'group',
+                    label: t('sharedLegal.columns'),
+                    children: LEGAL_GRID_COLUMNS.map((value) => ({
+                      key: value,
+                      type: 'checkbox',
+                      closeOnClick: true,
+                      checked: display.columns === value,
+                      label:
+                        value === 'auto'
+                          ? t('sharedLegal.columns.auto')
+                          : t('sharedLegal.columns.count', { count: Number(value) }),
+                      onCheckedChange: () => setSavedDisplay({ ...display, columns: value }),
+                    })),
+                  },
+                ]}
+              >
+                <Button aria-label={t('sharedLegal.columns')} icon={Columns3Icon} type={'text'}>
+                  {display.columns === 'auto'
+                    ? t('sharedLegal.columns.auto')
+                    : t('sharedLegal.columns.count', { count: Number(display.columns) })}
+                  <Icon icon={ChevronDownIcon} size={14} />
+                </Button>
+              </DropdownMenu>
+            )}
+            {!mobile && (
               <Segmented
                 value={query.view}
                 options={[
@@ -335,66 +379,67 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
                   update({ view });
                 }}
               />
-            </Flexbox>
+            )}
+          </div>
+        </div>
+        <div hidden={panel !== 'filters'} id={filterPanelId}>
+          {panel === 'filters' && (
+            <div {...stylex.props(catalogueLayout.filters)}>
+              <label {...stylex.props(styles.field)}>
+                {t('sharedLegal.documentType')}
+                <Select
+                  {...stylex.props(styles.control)}
+                  aria-label={t('sharedLegal.documentType')}
+                  options={filterOptions('documentType', t('sharedLegal.allTypes'))}
+                  value={query.type || 'all'}
+                  onChange={(value) =>
+                    update({ type: typeof value === 'string' && value !== 'all' ? value : '' })
+                  }
+                />
+              </label>
+              <label {...stylex.props(styles.field)}>
+                {t('sharedLegal.status')}
+                <Select
+                  {...stylex.props(styles.control)}
+                  aria-label={t('sharedLegal.status')}
+                  options={filterOptions('effectStatus', t('sharedLegal.allStatuses'))}
+                  value={query.status || 'all'}
+                  onChange={(value) =>
+                    update({ status: typeof value === 'string' && value !== 'all' ? value : '' })
+                  }
+                />
+              </label>
+              <label {...stylex.props(styles.field)}>
+                {t('sharedLegal.sort')}
+                <Select
+                  {...stylex.props(styles.control)}
+                  aria-label={t('sharedLegal.sort')}
+                  value={query.sort}
+                  options={LEGAL_SORTS.map((value) => ({
+                    value,
+                    label: t(`sharedLegal.sort.${value}`),
+                  }))}
+                  onChange={(value) =>
+                    update({ sort: LEGAL_SORTS.find((sort) => sort === value) ?? 'issued-desc' })
+                  }
+                />
+              </label>
+              {!canClearFromEmpty && (filtersActive || query.q) && (
+                <Button type={'text'} onClick={clear}>
+                  {t('sharedLegal.clearFilters')}
+                </Button>
+              )}
+            </div>
           )}
         </div>
-        {(!mobile || filtersOpen) && (
-          <div {...stylex.props(catalogueLayout.filters)}>
-            <label {...stylex.props(styles.field)}>
-              {t('sharedLegal.documentType')}
-              <Select
-                {...stylex.props(styles.control)}
-                aria-label={t('sharedLegal.documentType')}
-                options={filterOptions('documentType', t('sharedLegal.allTypes'))}
-                value={query.type || 'all'}
-                onChange={(value) =>
-                  update({ type: typeof value === 'string' && value !== 'all' ? value : '' })
-                }
-              />
-            </label>
-            <label {...stylex.props(styles.field)}>
-              {t('sharedLegal.status')}
-              <Select
-                {...stylex.props(styles.control)}
-                aria-label={t('sharedLegal.status')}
-                options={filterOptions('effectStatus', t('sharedLegal.allStatuses'))}
-                value={query.status || 'all'}
-                onChange={(value) =>
-                  update({ status: typeof value === 'string' && value !== 'all' ? value : '' })
-                }
-              />
-            </label>
-            <label {...stylex.props(styles.field)}>
-              {t('sharedLegal.sort')}
-              <Select
-                {...stylex.props(styles.control)}
-                aria-label={t('sharedLegal.sort')}
-                value={query.sort}
-                options={LEGAL_SORTS.map((value) => ({
-                  value,
-                  label: t(`sharedLegal.sort.${value}`),
-                }))}
-                onChange={(value) =>
-                  update({ sort: LEGAL_SORTS.find((sort) => sort === value) ?? 'issued-desc' })
-                }
-              />
-            </label>
-            <Button
-              style={canClearFromEmpty ? { visibility: 'hidden' } : undefined}
-              type={'text'}
-              disabled={
-                !query.q &&
-                !query.type &&
-                !query.status &&
-                query.sort === 'issued-desc' &&
-                query.page === 1
-              }
-              onClick={clear}
-            >
-              {t('sharedLegal.clearFilters')}
-            </Button>
-          </div>
-        )}
+        <div hidden={panel !== 'overview'} id={overviewId}>
+          {panel === 'overview' && !!documents?.length && (
+            <div {...stylex.props(catalogueLayout.overview)}>
+              <DocumentStatusDonut documents={documents} />
+              <DocumentEmbeddingStatus />
+            </div>
+          )}
+        </div>
       </Flexbox>
       <AsyncBoundary
         data={documents}
@@ -429,40 +474,43 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
           pageRows.length ? (
             <div ref={setGrid} {...sx(catalogueLayout.grid, gridStyle)}>
               {pageRows.map((doc) => (
-                <Link
-                  key={doc.id}
-                  to={documentPath(doc)}
-                  {...stylex.props(styles.card)}
-                  aria-label={doc.title}
-                >
-                  {doc.documentType && (
-                    <span {...stylex.props(styles.documentType)} title={doc.documentType}>
+                <div key={doc.id} {...stylex.props(styles.cardFrame)}>
+                  <Link
+                    to={documentLink(doc)}
+                    {...stylex.props(styles.card)}
+                    aria-label={doc.title}
+                  >
+                    <span
+                      {...stylex.props(styles.documentType)}
+                      title={doc.documentType ?? undefined}
+                    >
                       {doc.documentType}
                     </span>
-                  )}
-                  <h2 {...stylex.props(styles.title, styles.cardTitle)} title={doc.title}>
-                    {doc.title}
-                  </h2>
-                  <dl {...stylex.props(styles.cardMeta)}>
-                    {columns.slice(1).map((column) => {
-                      const value = column.render(doc, 0);
-                      return (
-                        <Fragment key={column.key}>
-                          <dt {...stylex.props(styles.label)}>{column.title}</dt>
-                          <dd
-                            {...stylex.props(
-                              styles.value,
-                              column.key === 'identity' && styles.identityValue,
-                            )}
-                            title={typeof value === 'string' ? value : undefined}
-                          >
-                            {value}
-                          </dd>
-                        </Fragment>
-                      );
-                    })}
-                  </dl>
-                </Link>
+                    <h2 {...stylex.props(styles.title, styles.cardTitle)} title={doc.title}>
+                      {doc.title}
+                    </h2>
+                    <dl {...stylex.props(styles.cardMeta)}>
+                      {metadataColumns.map((column) => {
+                        const value = column.render(doc, 0);
+                        return (
+                          <Fragment key={column.key}>
+                            <dt {...stylex.props(styles.label)}>{column.title}</dt>
+                            <dd
+                              {...stylex.props(
+                                styles.value,
+                                column.key === 'identity' && styles.identityValue,
+                              )}
+                              title={typeof value === 'string' ? value : undefined}
+                            >
+                              {value}
+                            </dd>
+                          </Fragment>
+                        );
+                      })}
+                    </dl>
+                  </Link>
+                  <div {...stylex.props(styles.cardFavorite)}>{favorite(doc)}</div>
+                </div>
               ))}
             </div>
           ) : (
@@ -478,7 +526,6 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
             mobileMetadata={mobileMetadata}
           />
         )}
-        {/* Count pages directly because the first list page is shorter. */}
         <Pagination
           {...stylex.props(styles.spaced)}
           hideOnSinglePage

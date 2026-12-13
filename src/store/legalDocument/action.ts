@@ -41,6 +41,7 @@ export class LegalDocumentActions {
   useFetchEmbeddingSummary = () => this.#embeddingSummary.useSync({});
   refreshEmbeddingSummary = () => this.#embeddingSummary.revalidate();
   useFetchDetail = (id?: string) => this.#detail.useSync(id ? { id } : null);
+  fetchDetail = (id: string) => this.#detail.fetch({ id });
   reset = () => {
     void this.#list.clear();
     void this.#detail.clear();

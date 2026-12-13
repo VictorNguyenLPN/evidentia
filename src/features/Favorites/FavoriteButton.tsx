@@ -15,41 +15,46 @@ import { useOwnsFavoriteHotkey } from './hotkeyOwner';
 import { type FavoriteTarget, useFavoriteToggle } from './useFavoriteToggle';
 
 interface FavoriteButtonProps extends FavoriteTarget {
+  enableHotkey?: boolean;
   size?: ActionIconSize;
 }
 
-/**
- * Header star that adds the open page to the sidebar Favorites. The most
- * recently mounted star also answers the favorite hotkey.
- */
-const FavoriteButton = memo<FavoriteButtonProps>(({ size, ...target }) => {
-  const { t } = useTranslation('common');
-  const headerActionSmallSize = useHeaderActionSize(true);
-  const { isFavorite, isReady, toggle } = useFavoriteToggle(target);
-  const hotkey = useUserStore(settingsSelectors.getHotkeyById(HotkeyEnum.ToggleFavorite));
+const FavoriteHotkey = ({ toggle }: { toggle: () => Promise<void> }) => {
   const ownsHotkey = useOwnsFavoriteHotkey();
-
-  // Typing in a field must not toggle the favorite, so the hotkey stays out of form tags.
   useHotkeyById(HotkeyEnum.ToggleFavorite, () => void toggle(), {
     enableOnFormTags: false,
     enabled: ownsHotkey,
   });
+  return null;
+};
+
+/**
+ * Adds an item to sidebar Favorites. Catalogue buttons leave hotkey ownership to headers.
+ */
+const FavoriteButton = memo<FavoriteButtonProps>(({ enableHotkey = true, size, ...target }) => {
+  const { t } = useTranslation('common');
+  const headerActionSmallSize = useHeaderActionSize(true);
+  const { isFavorite, isReady, toggle } = useFavoriteToggle(target);
+  const hotkey = useUserStore(settingsSelectors.getHotkeyById(HotkeyEnum.ToggleFavorite));
 
   const label = t(isFavorite ? 'favorite.remove' : 'favorite.add');
 
   return (
-    <ActionIcon
-      aria-label={label}
-      aria-pressed={isFavorite}
-      color={isFavorite ? cssVar.colorWarning : undefined}
-      disabled={!isReady}
-      fill={isFavorite ? cssVar.colorWarning : 'none'}
-      icon={StarIcon}
-      size={size ?? headerActionSmallSize}
-      title={label}
-      tooltipProps={{ hotkey, placement: 'bottom' }}
-      onClick={() => void toggle()}
-    />
+    <>
+      <ActionIcon
+        aria-label={label}
+        aria-pressed={isFavorite}
+        color={isFavorite ? cssVar.colorWarning : undefined}
+        disabled={!isReady}
+        fill={isFavorite ? cssVar.colorWarning : 'none'}
+        icon={StarIcon}
+        size={size ?? headerActionSmallSize}
+        title={label}
+        tooltipProps={{ hotkey: enableHotkey ? hotkey : undefined, placement: 'bottom' }}
+        onClick={() => void toggle()}
+      />
+      {enableHotkey && <FavoriteHotkey toggle={toggle} />}
+    </>
   );
 });
 

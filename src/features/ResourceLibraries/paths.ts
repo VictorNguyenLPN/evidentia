@@ -3,6 +3,8 @@ import { FilesTabs } from '@/types/files';
 export const PRIVATE_RESOURCE_PATH = '/spaces';
 export const SHARED_LEGAL_PATH = '/public-documents';
 
+export const publicDocumentPath = (id: string) => `${SHARED_LEGAL_PATH}/${encodeURIComponent(id)}`;
+
 export const driveCategories = [
   FilesTabs.Pages,
   FilesTabs.Documents,
