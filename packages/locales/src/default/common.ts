@@ -859,6 +859,7 @@ export default {
   'userPanel.inviteFriend': 'Invite a friend',
   'userPanel.moveGuide': 'The settings button has been moved here',
   'userPanel.myUsage': 'My Usage',
+  'userPanel.personalization': 'Personalization',
   'userPanel.plans': 'Subscription plans',
   'userPanel.quota': 'Quota',
   'userPanel.profile': 'Account',

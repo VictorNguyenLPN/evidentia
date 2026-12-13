@@ -17,12 +17,17 @@ vi.mock('react-i18next', () => ({
         'about': 'About',
         'userGuide.title': 'User guide',
         'getApp': 'Get App',
+        'plans.plan.pro.title': 'Pro',
+        'profile.title': 'Profile',
+        'signout': 'Sign Out',
         'userPanel.discord': 'Discord',
         'userPanel.docs': 'Docs',
         'userPanel.feedback': 'Feedback',
         'userPanel.help': 'Help',
         'userPanel.inviteFriend': 'Invite a friend',
+        'userPanel.personalization': 'Personalization',
         'userPanel.setting': 'Settings',
+        'userPanel.upgradePlan': 'Upgrade plan',
       })[key] || key,
   }),
 }));
@@ -38,6 +43,7 @@ interface RenderFooterOptions {
   githubUrl?: string;
   hideGitHub?: boolean;
   homeSidebar?: boolean;
+  signedIn?: boolean;
 }
 
 let mockServerConfigState: Record<string, unknown>;
@@ -54,6 +60,7 @@ const renderFooter = async ({
   githubUrl = 'https://github.com/example/repo',
   homeSidebar = false,
   hideGitHub = true,
+  signedIn = false,
 }: RenderFooterOptions = {}) => {
   vi.resetModules();
   analyticsTrack.mockReset();
@@ -69,8 +76,11 @@ const renderFooter = async ({
   };
   mockUserState = {
     defaultSettings: {},
+    isSignedIn: signedIn,
     preference: { lab: { enableTopicBugReport: bugReportLab } },
     settings: { general: {} },
+    subscriptionPlan: 'pro',
+    user: { fullName: 'Test Reader' },
   };
 
   vi.doMock('@lobechat/business-const', async (importOriginal) => {
@@ -181,6 +191,7 @@ const renderFooter = async ({
       <Routes>
         <Route element={<Footer />} path="/" />
         <Route element={<div>Onboarding route</div>} path="/onboarding" />
+        <Route element={<div>Profile settings page</div>} path="/settings/profile" />
       </Routes>
     </MemoryRouter>,
   );
@@ -212,7 +223,7 @@ describe('Footer settings entry', () => {
   // icon instead of burying it in the Help menu. It opens the `/settings`
   // index, which lands on the current space's own settings (Workspace ›
   // General, or the personal space's first tab), not account settings.
-  it('shows Settings as its own icon, not inside the Help menu', async () => {
+  it('keeps the standalone Settings icon available before sign-in', async () => {
     const user = userEvent.setup();
     await renderFooter({ hideGitHub: false });
 
@@ -226,6 +237,31 @@ describe('Footer settings entry', () => {
 
     expect(menu.textContent).not.toContain('Settings');
   }, 20000);
+});
+
+describe('Footer account menu', () => {
+  it.each([false, true])(
+    'shows the account plan and opens Profile with business features set to %s',
+    async (enableBusinessFeatures) => {
+      const user = userEvent.setup();
+      await renderFooter({ enableBusinessFeatures, signedIn: true });
+
+      await user.click(screen.getByRole('button', { name: 'Test Reader Pro' }));
+
+      expect(await screen.findByRole('menuitem', { name: 'Personalization' })).toBeVisible();
+      expect(screen.getByRole('menuitem', { name: 'Settings' })).toBeVisible();
+      expect(screen.getByRole('menuitem', { name: 'Help' })).toBeVisible();
+      expect(screen.getByRole('menuitem', { name: 'Sign Out' })).toBeVisible();
+      expect(screen.queryAllByRole('menuitem', { name: 'Upgrade plan' })).toHaveLength(
+        Number(enableBusinessFeatures),
+      );
+
+      await user.click(screen.getByRole('menuitem', { name: 'Profile', exact: true }));
+      expect(await screen.findByText('Profile settings page')).toBeVisible();
+      expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    },
+    20000,
+  );
 });
 
 describe('Footer help menu tracking', () => {

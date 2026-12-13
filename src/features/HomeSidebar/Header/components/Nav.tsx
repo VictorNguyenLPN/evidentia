@@ -1,68 +1,32 @@
 'use client';
 
-import { Flexbox, Tag } from '@lobehub/ui';
+import { Flexbox } from '@lobehub/ui';
 import { memo } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { NavItem } from '@/features/NavPanel/components/NavItem';
-import { type NavItemProps } from '@/features/NavPanel/components/NavItem';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
-import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
+import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { useActiveTabKey } from '@/hooks/useActiveTabKey';
 import { useNavLayout } from '@/hooks/useNavLayout';
-import { isModifierClick } from '@/utils/navigation';
 
 const Nav = memo(() => {
   const tab = useActiveTabKey();
-  const navigate = useWorkspaceAwareNavigate();
-  const { t } = useTranslation('common');
-  const { topNavItems: items } = useNavLayout();
+  const { search } = useActiveLocation();
+  const { topNavItems } = useNavLayout();
   const { panelPaddingInline } = useNavItemMetrics();
+  const item = topNavItems.find(({ hidden, key }) => !hidden && key === 'home');
 
-  const newBadge = (
-    <Tag color="blue" size="small">
-      {t('new')}
-    </Tag>
-  );
+  if (!item?.url) return null;
+
+  const query = new URLSearchParams(search);
+  const active = tab === item.key && !query.get('chat') && !query.get('project');
 
   return (
-    <Flexbox gap={1} paddingInline={panelPaddingInline}>
-      {items
-        .filter((item) => !item.hidden && item.key === 'home')
-        .map((item) => {
-          const extra = item.isNew ? newBadge : undefined;
-
-          const navItem = (
-            <NavItem
-              active={tab === item.key}
-              extra={extra}
-              hidden={item.hidden}
-              icon={item.icon as NavItemProps['icon']}
-              title={item.title}
-              onClick={item.onClick}
-            />
-          );
-
-          if (!item.url) return <div key={item.key}>{navItem}</div>;
-
-          return (
-            <WorkspaceLink
-              key={item.key}
-              to={item.url}
-              onClick={(e) => {
-                if (isModifierClick(e)) return;
-                e.preventDefault();
-                item?.onClick?.();
-                if (item.url) {
-                  navigate(item.url);
-                }
-              }}
-            >
-              {navItem}
-            </WorkspaceLink>
-          );
-        })}
+    <Flexbox paddingInline={panelPaddingInline}>
+      <WorkspaceLink aria-current={active ? 'page' : undefined} to={item.url}>
+        <NavItem active={active} icon={item.icon} title={item.title} />
+      </WorkspaceLink>
     </Flexbox>
   );
 });

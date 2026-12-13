@@ -32,7 +32,10 @@ import { useNavLayout } from '@/hooks/useNavLayout';
 import { useAnalytics } from '@/libs/analytics/client';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useUserStore } from '@/store/user';
+import { authSelectors } from '@/store/user/selectors';
 import { labPreferSelectors } from '@/store/user/slices/preference/selectors/labPrefer';
+
+import { AccountMenu } from './AccountMenu';
 
 type FooterMenuItems = NonNullable<DropdownItem[]>;
 
@@ -84,6 +87,7 @@ const Footer = memo(() => {
   const billboardMenuItems = useBillboardMenuItems();
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
   const enableBugReport = useUserStore(labPreferSelectors.enableTopicBugReport);
+  const signedIn = useUserStore(authSelectors.isLogin);
   const bugReportItem = useHelpMenuBugReportItem();
 
   const trackMenuClick = useCallback(
@@ -112,8 +116,7 @@ const Footer = memo(() => {
     helpMenuItems: DropdownItem[];
     trackedMenuKeys: string[];
   }>(() => {
-    // The compact footer gives Settings its own icon beside Help; only the
-    // expanded footer, which has no such icon, lists it in the menu.
+    // The compact footer has a dedicated Settings entry; the expanded footer puts it under Help.
     const settingsGroup: FooterMenuItems =
       footer.showSettingsEntry && footer.layout === 'expanded'
         ? [
@@ -295,6 +298,13 @@ const Footer = memo(() => {
           </Flexbox>
           <ThemeButton placement={'topCenter'} size={16} />
         </Flexbox>
+      ) : signedIn ? (
+        <AccountMenu
+          helpItems={helpMenuItems}
+          showSettings={footer.showSettingsEntry}
+          showUpgrade={enableBusinessFeatures}
+          onHelpOpenChange={handleMenuOpenChange}
+        />
       ) : (
         <Flexbox horizontal align={'center'} gap={2} padding={8}>
           <DropdownMenu
