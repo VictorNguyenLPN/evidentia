@@ -9,11 +9,13 @@ import { SettingsTabs } from '@/store/global/initialState';
 export const OWN_FRAME_TABS = new Set<string>([SettingsTabs.Provider]);
 
 /**
- * Width of the content column every in-frame tab shares, so switching tabs
+ * Default width of the in-frame content column, so switching tabs
  * keeps the content edges in place. Card grids such as Devices fit their
  * columns to this width instead of spanning the pane.
  */
 export const SETTINGS_CONTAINER_MAX_WIDTH = 1024;
+
+export const SETTINGS_PROFILE_MAX_WIDTH = 800;
 
 /**
  * Width of the Plans tab column. Its four plan cards side by side get about
@@ -29,10 +31,10 @@ export const SETTINGS_PLANS_MAX_WIDTH = 1280;
 const FULL_WIDTH_SETTINGS_TABS = new Set<string>([SettingsTabs.SubscriptionAccounts]);
 
 /**
- * Content column width for a tab. Every tab shares
- * `SETTINGS_CONTAINER_MAX_WIDTH` except the Plans tab and the full-width tabs.
+ * Content column width shared by the settings page and its loading frame.
  */
 export const getSettingsContainerMaxWidth = (tab: string): number | string => {
   if (FULL_WIDTH_SETTINGS_TABS.has(tab)) return '100%';
+  if (tab === SettingsTabs.Profile) return SETTINGS_PROFILE_MAX_WIDTH;
   return tab === SettingsTabs.Plans ? SETTINGS_PLANS_MAX_WIDTH : SETTINGS_CONTAINER_MAX_WIDTH;
 };

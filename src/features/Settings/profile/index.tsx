@@ -16,16 +16,15 @@ import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
 import { useUserStore } from '@/store/user';
 import { authSelectors, userProfileSelectors } from '@/store/user/selectors';
 
-import { AvatarRow } from './features/AvatarRow';
 import { ComposioAuthorizationList } from './features/ComposioAuthorizationList';
+import { openEditProfileModal } from './features/EditProfileModal';
 import { EmailRow } from './features/EmailRow';
-import { FullNameRow } from './features/FullNameRow';
 import { InterestsRow } from './features/InterestsRow';
 import { PasswordRow } from './features/PasswordRow';
+import { ProfileOverview } from './features/ProfileOverview';
 import { ProfileRow } from './features/ProfileRow';
 import { SignOutButton } from './features/SignOutButton';
 import { SSOProvidersList } from './features/SSOProvidersList';
-import { UsernameRow } from './features/UsernameRow';
 
 interface ProfileSettingProps {
   showSettingHeader?: boolean;
@@ -48,14 +47,7 @@ const ProfileSetting = ({ showSettingHeader = true }: ProfileSettingProps) => {
   ]);
   const connectedServers = servers.filter((s) => s.status === ComposioServerStatus.ACTIVE);
 
-  // Fetch Composio servers
   useFetchUserComposioConnections(enableComposio);
-
-  // Only the core profile rows (avatar / name / username / email) gate on the
-  // user record itself. Auth-providers (SSO) and Composio are independent, slower
-  // sub-sections that render their own rows when ready — folding them into one
-  // composite gate let a single slow/failed dependency skeleton the whole tab.
-  const isLoading = !isUserLoaded;
 
   useEffect(() => {
     if (isLogin) {
@@ -65,9 +57,7 @@ const ProfileSetting = ({ showSettingHeader = true }: ProfileSettingProps) => {
 
   const { t } = useTranslation('auth');
 
-  // Same account group the route and chunk fallbacks draw, so the tab never
-  // swaps between two differently shaped skeletons.
-  if (isLoading)
+  if (!isUserLoaded)
     return (
       <>
         {showSettingHeader && <SettingHeader title={t('profile.title')} />}
@@ -75,74 +65,49 @@ const ProfileSetting = ({ showSettingHeader = true }: ProfileSettingProps) => {
       </>
     );
 
+  const showEmail = Boolean(isLogin && userProfile?.email);
+  const showPassword = isLogin && !isDesktop && !disableEmailPassword;
+  const showSSO = isLogin && !isDesktop;
+  const showIntegrations = enableComposio && isServersInit && connectedServers.length > 0;
+
   return (
     <>
       {showSettingHeader && <SettingHeader title={t('profile.title')} />}
-      <Form.Group collapsible={false} title={t('profile.account')} variant={'filled'}>
-        <Flexbox>
-          <AvatarRow />
-
-          <Divider style={{ margin: 0 }} />
-
-          <FullNameRow />
-
-          <Divider style={{ margin: 0 }} />
-
-          <UsernameRow />
-
-          <Divider style={{ margin: 0 }} />
-
-          <InterestsRow />
-
-          {!isDesktop && isLogin && !disableEmailPassword && (
-            <>
-              <Divider style={{ margin: 0 }} />
-              <PasswordRow />
-            </>
-          )}
-
-          {isLogin && userProfile?.email && (
-            <>
-              <Divider style={{ margin: 0 }} />
-              <EmailRow />
-            </>
-          )}
-
-          {/* The row is known up front; only its provider list waits on the
-              slower auth-providers fetch, so the row does not pop in. */}
-          {isLogin && !isDesktop && (
-            <>
-              <Divider style={{ margin: 0 }} />
-              <ProfileRow anchor={'profile-connected-accounts'} label={t('profile.sso.providers')}>
-                {isLoadedAuthProviders ? (
-                  <SSOProvidersList />
-                ) : (
-                  <SkeletonBar height={22} width={120} />
-                )}
-              </ProfileRow>
-            </>
-          )}
-
-          {enableComposio && isServersInit && connectedServers.length > 0 && (
-            <>
-              <Divider style={{ margin: 0 }} />
-              <ProfileRow
-                anchor={'profile-authorizations'}
-                label={t('profile.authorizations.title')}
-              >
-                <ComposioAuthorizationList servers={connectedServers} />
-              </ProfileRow>
-            </>
-          )}
-
-          {isLogin && (
-            <>
-              <Divider style={{ margin: 0 }} />
-              <ProfileRow action={<SignOutButton />} />
-            </>
-          )}
-        </Flexbox>
-      </Form.Group>
+      <Flexbox gap={28}>
+        {isLogin && <ProfileOverview onEdit={openEditProfileModal} />}
+        {isLogin && <InterestsRow />}
+        {(showEmail || showPassword || showSSO) && (
+          <Form.Group collapsible={false} title={t('profile.accountSecurity')} variant="filled">
+            <Flexbox>
+              {showEmail && <EmailRow />}
+              {showEmail && (showPassword || showSSO) && <Divider style={{ margin: 0 }} />}
+              {showPassword && <PasswordRow />}
+              {showPassword && showSSO && <Divider style={{ margin: 0 }} />}
+              {showSSO && (
+                <ProfileRow anchor="profile-connected-accounts" label={t('profile.sso.providers')}>
+                  {isLoadedAuthProviders ? (
+                    <SSOProvidersList />
+                  ) : (
+                    <SkeletonBar height={22} width={120} />
+                  )}
+                </ProfileRow>
+              )}
+            </Flexbox>
+          </Form.Group>
+        )}
+        {showIntegrations && (
+          <Form.Group collapsible={false} title={t('profile.integrations')} variant="filled">
+            <ProfileRow anchor="profile-authorizations" label={t('profile.authorizations.title')}>
+              <ComposioAuthorizationList servers={connectedServers} />
+            </ProfileRow>
+          </Form.Group>
+        )}
+        {isLogin && (
+          <Flexbox align="flex-end">
+            <SignOutButton />
+          </Flexbox>
+        )}
+      </Flexbox>
     </>
   );
 };

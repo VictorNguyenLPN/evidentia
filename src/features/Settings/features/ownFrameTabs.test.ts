@@ -6,6 +6,7 @@ import {
   getSettingsContainerMaxWidth,
   SETTINGS_CONTAINER_MAX_WIDTH,
   SETTINGS_PLANS_MAX_WIDTH,
+  SETTINGS_PROFILE_MAX_WIDTH,
 } from './ownFrameTabs';
 
 describe('getSettingsContainerMaxWidth', () => {
@@ -18,7 +19,12 @@ describe('getSettingsContainerMaxWidth', () => {
     expect(getSettingsContainerMaxWidth(SettingsTabs.SubscriptionAccounts)).toBe('100%');
   });
 
-  it('keeps every other tab on the shared column', () => {
+  it('gives Profile a narrower column than the shared one', () => {
+    expect(getSettingsContainerMaxWidth(SettingsTabs.Profile)).toBe(SETTINGS_PROFILE_MAX_WIDTH);
+    expect(SETTINGS_PROFILE_MAX_WIDTH).toBeLessThan(SETTINGS_CONTAINER_MAX_WIDTH);
+  });
+
+  it('uses the shared column for Billing and Appearance', () => {
     expect(getSettingsContainerMaxWidth(SettingsTabs.Billing)).toBe(SETTINGS_CONTAINER_MAX_WIDTH);
     expect(getSettingsContainerMaxWidth(SettingsTabs.Appearance)).toBe(
       SETTINGS_CONTAINER_MAX_WIDTH,

@@ -13,14 +13,12 @@ interface ProfileRowProps {
   /** Settings-search anchor id; when set, the row becomes a scroll/highlight target */
   anchor?: string;
   children?: ReactNode;
-  label?: string;
-  labelSlot?: ReactNode;
+  label: string;
 }
 
 const styles = stylex.create({
   action: {
     flexShrink: 0,
-    // Keep action trailing even for action-only rows (AvatarRow / PasswordRow) where body has no children and space-between degenerates to flex-start.
     marginInlineStart: 'auto',
   },
   body: {
@@ -28,22 +26,23 @@ const styles = stylex.create({
     flex: '1',
     gap: densityTokens['--lobe-density-content-gap'],
     alignItems: 'center',
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
     minWidth: '0',
   },
-  label: { flexGrow: 0, flexShrink: 0, flexBasis: { default: '160px', [media.md]: 'auto' } },
+  label: { flexGrow: 0, flexShrink: 0, flexBasis: { default: '144px', [media.md]: 'auto' } },
   row: {
     display: 'flex',
-    gap: { default: '24px', [media.md]: '12px' },
+    gap: { default: '16px', [media.md]: '6px' },
     alignItems: { default: 'center', [media.md]: 'stretch' },
     minHeight: '48px',
-    paddingBlock: densityTokens['--lobe-density-card-padding'],
+    paddingBlock: '12px',
     flexDirection: { default: null, [media.md]: 'column' },
   },
 });
 
-const ProfileRow = ({ anchor, label, labelSlot, children, action }: ProfileRowProps) => {
-  const labelNode = labelSlot ?? (label && <Text strong>{label}</Text>);
+const ProfileRow = ({ anchor, label, children, action }: ProfileRowProps) => {
+  const labelNode = <Text strong>{label}</Text>;
 
   return (
     <div

@@ -114,6 +114,15 @@ describe('createCommonSlice', () => {
       expect(updateSpy).toHaveBeenCalledWith(['new']);
     });
 
+    it('restores the last saved interests when the write fails', async () => {
+      useUserStore.setState({ user: { id: 'u1', interests: ['old'] } as any });
+      const error = new Error('network failure');
+      vi.spyOn(userService, 'updateInterests').mockRejectedValueOnce(error);
+
+      await expect(useUserStore.getState().updateInterests(['new'])).rejects.toThrow(error);
+      expect(useUserStore.getState().user?.interests).toEqual(['old']);
+    });
+
     // Regression: interests stay out of the recommendation sync key, so an edit
     // must re-run every mounted recommendation read of the active scope.
     it('revalidates the task-template recommendation replica', async () => {

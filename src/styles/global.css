@@ -127,6 +127,17 @@ html.desktop[data-window-fullscreen] body {
   white-space: nowrap;
 }
 
+/* The profile heatmap's chart library renders the SVG inside a scroll viewport. */
+[data-profile-activity-heatmap] > div:has(> svg) {
+  padding-block: 0;
+}
+
+[data-profile-activity-heatmap] > div > svg {
+  inline-size: 100%;
+  min-inline-size: 768px;
+  block-size: auto;
+}
+
 .lobe-modal {
   --modal-inline-padding: var(--lobe-density-modal-padding, 16px);
 }
