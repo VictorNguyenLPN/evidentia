@@ -12,12 +12,12 @@ import { ChatSections } from './ChatSections';
 import { LegalConversations } from './Conversations';
 import { LegalProjects } from './Projects';
 
-const { create, settings, navigate, rename, confirmDelete, deleteProject, updateProject } =
+const { create, settings, navigate, copyToClipboard, confirmDelete, deleteProject, updateProject } =
   vi.hoisted(() => ({
     create: vi.fn(),
     settings: vi.fn(),
     navigate: vi.fn(),
-    rename: vi.fn(),
+    copyToClipboard: vi.fn().mockResolvedValue(undefined),
     confirmDelete: vi.fn(),
     deleteProject: vi.fn().mockResolvedValue(undefined),
     updateProject: vi.fn().mockResolvedValue(undefined),
@@ -63,6 +63,11 @@ vi.mock('@/store/serverConfig', () => ({
   useServerConfigStore: (selector: (state: { isMobile: boolean }) => unknown) =>
     selector({ isMobile: false }),
 }));
+vi.mock('@lobehub/ui', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  copyToClipboard,
+}));
+vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://evidentia.example' }));
 vi.mock('@/components/AsyncError', () => ({
   AsyncError: () => <div role="alert">Request failed</div>,
 }));
@@ -83,7 +88,6 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
 vi.mock('@/features/AgentSidebar/Topic/List', () => ({
   TopicList: () => <ChatSections topics={standaloneChats} />,
 }));
-vi.mock('@/features/Projects/RenameProjectModal', () => ({ openRenameProjectModal: rename }));
 vi.mock('@/features/Projects/DeleteProjectModal', () => ({
   createDeleteProjectModal: confirmDelete,
 }));
@@ -273,7 +277,7 @@ describe('legal project section', () => {
     fireEvent.click(screen.getByText('sidebar.emptyAction'));
     expect(create).toHaveBeenCalledOnce();
     expect(screen.queryByTestId('project-row')).toBeNull();
-    expect(screen.getByRole('button', { name: 'New project' })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'New project' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'sidebar.collapseSection' }));
     await waitFor(() => expect(screen.getByText('sidebar.emptyAction')).not.toBeVisible());
     expect(screen.getByRole('button', { name: 'New project' })).toBeVisible();
@@ -525,7 +529,7 @@ describe('legal project section', () => {
     fireEvent.click(screen.getByRole('button', { name: 'list.moreActions' }));
     const settingsItem = await screen.findByRole('menuitem', { name: 'settings.title' });
     expect(settings).not.toHaveBeenCalled();
-    expect(screen.getByRole('menuitem', { name: 'rename.action' })).toBeTruthy();
+    expect(screen.queryByRole('menuitem', { name: 'rename.action' })).not.toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'list.deleteAction' })).toBeTruthy();
     expect(screen.queryByRole('menuitem', { name: /favorite/i })).not.toBeInTheDocument();
     fireEvent.click(settingsItem);
@@ -535,7 +539,7 @@ describe('legal project section', () => {
     expect(screen.queryByTestId('project-chat')).toBeNull();
   });
 
-  it('opens rename from the project menu', async () => {
+  it('copies a direct link to the project without navigating', async () => {
     render(
       <MemoryRouter>
         <LegalProjects />
@@ -543,8 +547,8 @@ describe('legal project section', () => {
     );
     fireEvent.pointerEnter(screen.getAllByTestId('project-row')[0]);
     fireEvent.click(screen.getByRole('button', { name: 'list.moreActions' }));
-    fireEvent.click(await screen.findByRole('menuitem', { name: 'rename.action' }));
-    expect(rename).toHaveBeenCalledWith(expect.objectContaining({ id: 'a' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'list.copyLink' }));
+    expect(copyToClipboard).toHaveBeenCalledWith('https://evidentia.example/?project=a');
     expect(navigate).not.toHaveBeenCalled();
   });
 

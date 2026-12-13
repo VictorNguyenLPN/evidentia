@@ -124,6 +124,7 @@
   "knowledgeBases.enabled": "Có thể tìm kiếm trong các nhiệm vụ của dự án",
   "knowledgeBases.remove": "Hủy liên kết",
   "knowledgeBases.removeConfirmTitle": "Hủy liên kết {{name}}?",
+  "list.copyLink": "Sao chép liên kết dự án",
   "list.deleteAction": "Xóa dự án",
   "list.deleteError": "Không thể xóa dự án.",
   "list.deleteSuccess": "“{{name}}” đã được xóa",

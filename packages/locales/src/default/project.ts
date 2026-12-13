@@ -270,6 +270,7 @@ export default {
   'list.folder.taskProgress': '{{done}}/{{total}} tasks',
   'list.emptyDescription': 'Create your first project to organize goals, tasks, and resources.',
   'list.deleteAction': 'Delete project',
+  'list.copyLink': 'Copy project link',
   'list.deleteError': 'Could not delete the project.',
   'list.deleteSuccess': '“{{name}}” deleted',
   'list.moreActions': 'Project actions',

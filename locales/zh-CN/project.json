@@ -347,6 +347,7 @@
   "knowledgeBases.searchPlaceholder": "搜索知识库",
   "knowledgeBases.updateFailed": "更新知识库失败",
   "legal.sidebarTitle": "项目",
+  "list.copyLink": "复制项目链接",
   "list.deleteAction": "删除项目",
   "list.deleteError": "无法删除项目。",
   "list.deleteSuccess": "已删除“{{name}}”",

@@ -18,10 +18,12 @@ export const SidebarSection = ({
   title,
   actions,
   children,
+  showActionsWhenOpen = true,
 }: {
   title: string;
   actions?: ReactNode;
   children: ReactNode;
+  showActionsWhenOpen?: boolean;
 }) => {
   const { t } = useTranslation('topic');
   const [open, setOpen] = useState(true);
@@ -46,7 +48,7 @@ export const SidebarSection = ({
             <AccordionTrigger aria-label={label} style={headerStyle}>
               <SectionTitle>{title}</SectionTitle>
             </AccordionTrigger>
-            {actions && (
+            {actions && (!open || showActionsWhenOpen) && (
               <div
                 style={{ paddingInlineEnd: metrics.paddingInline }}
                 className={cx(

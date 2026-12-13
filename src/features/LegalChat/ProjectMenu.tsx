@@ -1,5 +1,5 @@
 import { ActionIcon, type DropdownItem, DropdownMenu, Icon, toast } from '@lobehub/ui';
-import { MoreHorizontalIcon, Pin, PinOff, SettingsIcon, SquarePen } from 'lucide-react';
+import { MoreHorizontalIcon, Pin, PinOff, SquarePen } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -8,6 +8,7 @@ import { useProjectMenuItems } from '@/features/Projects/List/useProjectMenuItem
 import { usePermission } from '@/hooks/usePermission';
 import { type ProjectListItem, useProjectStore } from '@/store/project';
 
+import { legalChatPath } from './navigation';
 import { openProjectSettingsModal } from './ProjectSettingsModal';
 
 export const ProjectMenu = ({
@@ -24,7 +25,11 @@ export const ProjectMenu = ({
   const [open, setOpen] = useState(false);
   const [pinning, setPinning] = useState(false);
   const portalProps = useOverlayDropdownPortalProps();
-  const { deleting, menuItems } = useProjectMenuItems(project, onDeleted);
+  const { deleting, menuItems } = useProjectMenuItems(project, {
+    onDeleted,
+    onOpenSettings: () => openProjectSettingsModal(project.id),
+    path: legalChatPath({ projectId: project.id }),
+  });
   const updateProject = useProjectStore((s) => s.updateProject);
   const pinned = !!project.pinnedAt;
   const togglePin = async () => {
@@ -52,13 +57,8 @@ export const ProjectMenu = ({
       label: t(pinned ? 'actions.unpin' : 'actions.pin', { ns: 'topic' }),
       onClick: togglePin,
     },
-    {
-      icon: <Icon icon={SettingsIcon} />,
-      key: 'settings',
-      label: t('settings.title'),
-      onClick: () => openProjectSettingsModal(project.id),
-    },
-    ...(menuItems.length ? [{ type: 'divider' as const }, ...menuItems] : []),
+    { type: 'divider' as const },
+    ...menuItems,
   ] satisfies DropdownItem[];
 
   return (

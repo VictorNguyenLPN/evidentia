@@ -21,7 +21,9 @@ vi.mock('react-i18next', () => ({
           ? 'Chat'
           : key === 'management.actions.newChat'
             ? 'New chat'
-            : `${key}:${options?.name}`,
+            : key === 'sidebar.chatsEmpty'
+              ? 'No chats yet'
+              : `${key}:${options?.name}`,
   }),
 }));
 vi.mock('@/features/NavPanel/components/SectionTitle', () => ({
@@ -104,24 +106,18 @@ describe('sidebar chat sections', () => {
 
   it('updates the empty state when the first chat is added or the last is removed', () => {
     const view = render(<ChatSections topics={[]} />);
-    expect(screen.getByText('New chat')).toBeVisible();
+    expect(screen.getByText('No chats yet')).toBeVisible();
     view.rerender(<ChatSections topics={[topic('First chat')]} />);
-    expect(screen.queryByText('New chat')).toBeNull();
+    expect(screen.queryByText('No chats yet')).toBeNull();
     expect(screen.getByText('First chat')).toBeVisible();
     view.rerender(<ChatSections topics={[]} />);
-    expect(screen.getByText('New chat')).toBeVisible();
+    expect(screen.getByText('No chats yet')).toBeVisible();
   });
 
   it('shows the Chat empty state when only project chats exist', () => {
     render(<ChatSections topics={[{ ...topic('Project chat'), projectId: 'a' }]} />);
-    expect(screen.getByText('New chat')).toBeVisible();
+    expect(screen.getByText('No chats yet')).toBeVisible();
     expect(screen.queryByText('Project chat')).toBeNull();
-  });
-
-  it('starts a chat from the empty action', () => {
-    render(<ChatSections topics={[]} />);
-    fireEvent.click(screen.getByText('New chat'));
-    expect(navigate).toHaveBeenCalledWith('/');
   });
 
   it('shows hover info only for the icon action, not the labeled heading', async () => {
@@ -153,16 +149,17 @@ describe('sidebar chat sections', () => {
     );
   });
 
-  it('keeps the Chat heading and create button for an empty history', async () => {
+  it('keeps an empty history without a duplicate New chat control', async () => {
     render(<ChatSections topics={[]} />);
     expect(screen.getByRole('heading', { name: 'Chat' })).toBeTruthy();
     expect(screen.queryByRole('heading', { name: 'Pinned' })).toBeNull();
-    expect(screen.getByText('New chat')).toBeVisible();
+    expect(screen.getByText('No chats yet')).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'New chat' })).toBeNull();
     fireEvent.click(
       within(screen.getByRole('region', { name: 'Chat' })).getByRole('button', {
         name: /sidebar.(collapse|expand)Section/,
       }),
     );
-    await waitFor(() => expect(screen.getByText('New chat')).not.toBeVisible());
+    await waitFor(() => expect(screen.getByText('No chats yet')).not.toBeVisible());
   });
 });

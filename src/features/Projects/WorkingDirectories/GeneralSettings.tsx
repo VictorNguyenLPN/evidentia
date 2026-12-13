@@ -77,7 +77,6 @@ const NameCard = ({ project }: CardProps) => {
 
   return (
     <SettingCard
-      hint={t('settings.nameHint')}
       title={t('create.nameLabel')}
       action={
         <SaveButton

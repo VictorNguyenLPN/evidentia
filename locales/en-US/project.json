@@ -347,6 +347,7 @@
   "knowledgeBases.searchPlaceholder": "Search knowledge bases",
   "knowledgeBases.updateFailed": "Could not update the knowledge base",
   "legal.sidebarTitle": "Project",
+  "list.copyLink": "Copy project link",
   "list.deleteAction": "Delete project",
   "list.deleteError": "Could not delete the project.",
   "list.deleteSuccess": "“{{name}}” deleted",
