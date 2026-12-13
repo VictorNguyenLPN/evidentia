@@ -59,7 +59,7 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
         <div {...stylex.props(styles.layout, !useDrawer && hasToc && styles.withToc)}>
           {!useDrawer && hasToc && (
             <aside {...stylex.props(styles.toc)}>
-              <DocumentToc items={items} scrollId={LEGAL_SCROLL_ID} />
+              <DocumentToc alignWithHeader items={items} scrollId={LEGAL_SCROLL_ID} />
             </aside>
           )}
           <div {...stylex.props(styles.scroll)} id={LEGAL_SCROLL_ID}>

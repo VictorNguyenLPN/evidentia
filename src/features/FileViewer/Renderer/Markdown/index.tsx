@@ -102,9 +102,7 @@ const MarkdownViewer = memo<MarkdownViewerProps>(({ url }) => {
         // `flex: none` keeps the article at its full height; as a shrinkable
         // flex item it was squeezed to the page and its `overflow: hidden` cut
         // the rest off, so the page had nothing to scroll.
-        <Markdown style={{ flex: 'none', paddingBlock: 16, paddingInline: 24 }}>
-          {fileData}
-        </Markdown>
+        <Markdown style={{ flex: 'none', paddingBlock: 16, paddingInline: 0 }}>{fileData}</Markdown>
       ) : (
         // The source scrolls inside the highlighter, so its horizontal scrollbar
         // stays in view; the inset matches `Renderer/Code`.

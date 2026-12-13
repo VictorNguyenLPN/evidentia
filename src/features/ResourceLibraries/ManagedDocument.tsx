@@ -49,7 +49,8 @@ export const ManagedDocument = ({ canEdit, id }: { canEdit: boolean; id: string 
   if (!isPage) return <PrivateFileDocument id={id} path={itemPath} />;
   if (isLoading && !data) return <PrivateItemSkeleton canEdit={canEdit} id={id} />;
 
-  if (data && canEdit) {
+  const sharedEditor = data?.personalAccess === 'edit';
+  if (data && canEdit && (sharedEditor || data.workspaceId || data.userId === userId)) {
     const isCreator = !!userId && data.userId === userId && !data.createdByAgentId;
     const refresh = () =>
       void invalidateDocumentMutation({
@@ -61,12 +62,15 @@ export const ManagedDocument = ({ canEdit, id }: { canEdit: boolean; id: string 
       <PageEditor
         hideDocumentTitle
         pageId={id}
+        rightPanel={!sharedEditor}
+        syncPageAgentActiveState={!sharedEditor}
         title={data.title || data.filename || undefined}
         header={
           <SpacesPageHeader
             id={id}
             isCreator={isCreator}
             path={itemPath}
+            sharedEditor={sharedEditor}
             updatedAt={data.updatedAt}
           />
         }

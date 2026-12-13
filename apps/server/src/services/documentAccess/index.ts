@@ -1,7 +1,9 @@
 import { TRPCError } from '@trpc/server';
 
+import { PersonalResourceViewerModel } from '@/database/models/personalResourceViewer';
 import type { DocumentItem } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
+import { resolveEnterpriseContentScopes } from '@/server/services/enterpriseKnowledge/contentAccess';
 import { assertContentsNotInRestrictedKnowledgeBase } from '@/server/services/knowledgeBaseAccess';
 import { canPerformResourceAction, getResourceMeta } from '@/server/services/resourcePermission';
 
@@ -53,9 +55,26 @@ interface DocumentViewerContext {
 export const getDocumentForViewer = async (
   ctx: DocumentViewerContext,
   id: string,
-): Promise<DocumentItem | undefined> => {
+): Promise<(DocumentItem & { personalAccess?: 'view' | 'edit' }) | undefined> => {
   const doc = await ctx.documentService.getDocumentById(id);
-  if (doc || !ctx.workspaceId) return doc;
+  if (doc) return doc;
+  if (!ctx.workspaceId) {
+    const page = await PersonalResourceViewerModel.findGrantedPage(ctx.serverDB, id, ctx.userId);
+    if (!page) return undefined;
+    await resolveEnterpriseContentScopes({ serverDB: ctx.serverDB }, [id]);
+    return {
+      ...page,
+      clientId: null,
+      editorData: page.personalAccess === 'edit' ? page.editorData : null,
+      fileId: null,
+      knowledgeBaseId: null,
+      metadata: null,
+      pages: null,
+      parentId: null,
+      slug: null,
+      source: '',
+    };
+  }
 
   const meta = await getResourceMeta(ctx.serverDB, 'document', id);
   if (!meta || meta.workspaceId !== ctx.workspaceId) return doc;

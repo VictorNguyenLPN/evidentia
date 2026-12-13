@@ -6,10 +6,15 @@ import {
 } from '@/store/file/slices/resource/projection';
 import { type FilesTabs, SortType } from '@/types/files';
 
-export const usePrivateDocuments = (query: string, category?: FilesTabs) => {
+export const usePrivateDocuments = (
+  query: string,
+  category: FilesTabs | undefined,
+  view: 'mine' | 'shared',
+) => {
   const params = {
     flatDocuments: true,
     category,
+    personalSharesOnly: view === 'shared',
     q: query,
     showFilesInKnowledgeBase: true,
     sortType: SortType.Desc,

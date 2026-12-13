@@ -65,10 +65,13 @@ describe('defineConfig locale path-traversal hardening', () => {
 });
 
 describe('defineConfig Web rewrite', () => {
-  it.each(['', '/download'])('serves file share URLs outside the SPA%s', async (suffix) => {
-    const url = `http://localhost:3010/share/file/some-token${suffix}`;
-    expect(await run(url)).toBeNull();
-  });
+  it.each(['file/some-token', 'file/some-token/download', 'document/some-token'])(
+    'serves %s outside the SPA',
+    async (path) => {
+      const url = `http://localhost:3010/share/${path}`;
+      expect(await run(url)).toBeNull();
+    },
+  );
 
   it('uses the Web shell for retired verify links', async () => {
     const mobileVerify = await run(

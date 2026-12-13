@@ -102,12 +102,14 @@ export const PrivateLibrarySkeleton = ({ chrome }: RouteSkeletonProps) => {
       header={chrome !== 'body' && <PageHeader heading={title} />}
       main={chrome !== 'body'}
     >
-      <Flexbox gap={16}>
+      <Flexbox gap={16} {...stylex.props(privateCatalogueLayout.container)}>
         <div {...stylex.props(privateCatalogueLayout.toolbar)}>
           <div {...stylex.props(privateCatalogueLayout.search)}>
             <SkeletonBar height={32} />
           </div>
-          <div {...stylex.props(privateCatalogueLayout.filter)}>
+          <div
+            {...stylex.props(privateCatalogueLayout.filter, privateCatalogueLayout.filterSkeleton)}
+          >
             <SkeletonBar height={32} />
           </div>
           <Flexbox horizontal {...stylex.props(privateCatalogueLayout.actions)}>
@@ -119,6 +121,10 @@ export const PrivateLibrarySkeleton = ({ chrome }: RouteSkeletonProps) => {
             </div>
           </Flexbox>
         </div>
+        <Flexbox horizontal align={'center'} gap={24} height={40}>
+          <SkeletonBar height={14} width={78} />
+          <SkeletonBar height={14} width={36} />
+        </Flexbox>
         <DocumentList
           loading
           columns={columns}

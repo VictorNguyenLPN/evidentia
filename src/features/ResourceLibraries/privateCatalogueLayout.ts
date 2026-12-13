@@ -3,32 +3,51 @@ import * as stylex from '@stylexjs/stylex';
 
 import { densityTokens } from '@/styles/density.stylex';
 
+const narrowToolbar = '@container (max-width: 920px)';
+
 export const privateCatalogueLayout = stylex.create({
   actions: {
-    flexShrink: 0,
     gap: 8,
+    gridColumnEnd: 'actions',
+    gridColumnStart: 'actions',
+    gridRowEnd: 'actions',
+    gridRowStart: 'actions',
     marginInlineStart: 'auto',
   },
   actionLabel: { display: { default: 'inline', [media.sm]: 'none' } },
   actionButton: { width: { default: 'auto', [media.sm]: 36 } },
   createSkeleton: { width: { default: 110, [media.sm]: 36 } },
+  container: { containerType: 'inline-size' },
   filter: {
-    flexShrink: 0,
-    width: { default: 136, [media.sm]: 'clamp(88px, 27.5vw, 106px)' },
+    gridColumnEnd: 'filter',
+    gridColumnStart: 'filter',
+    gridRowEnd: 'filter',
+    gridRowStart: 'filter',
+    minWidth: 0,
+    overflowX: 'auto',
+    paddingBlock: 3,
+    scrollbarWidth: 'thin',
   },
-  filterLabel: {
-    clipPath: 'inset(50%)',
-    height: 1,
-    overflow: 'hidden',
-    position: 'absolute',
-    whiteSpace: 'nowrap',
-    width: 1,
+  filterSkeleton: { width: { default: 520, [narrowToolbar]: '100%' } },
+  search: {
+    gridColumnEnd: 'search',
+    gridColumnStart: 'search',
+    gridRowEnd: 'search',
+    gridRowStart: 'search',
+    minWidth: 0,
   },
-  search: { flexBasis: '0%', flexGrow: 1, maxWidth: 520, minWidth: 0 },
   toolbar: {
     alignItems: 'center',
-    display: 'flex',
-    gap: { default: densityTokens['--lobe-density-content-gap'], [media.sm]: 8 },
+    display: 'grid',
+    gap: { default: densityTokens['--lobe-density-content-gap'], [narrowToolbar]: 8 },
+    gridTemplateAreas: {
+      default: '"search filter actions"',
+      [narrowToolbar]: '"search actions" "filter filter"',
+    },
+    gridTemplateColumns: {
+      default: 'minmax(120px, 520px) max-content 1fr',
+      [narrowToolbar]: 'minmax(0, 1fr) auto',
+    },
   },
   uploadSkeleton: { width: { default: 92, [media.sm]: 36 } },
 });

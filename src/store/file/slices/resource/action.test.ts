@@ -224,6 +224,22 @@ describe('resource actions', () => {
     expect(listIds()).toEqual(['temp-upload', 'existing']);
   });
 
+  it('keeps an owned upload out of Share with me while uploading and after completion', () => {
+    seedList({ flatDocuments: true, personalSharesOnly: true }, [createResource({ id: 'shared' })]);
+    const state = useFileStore.getState();
+    const id = state.insertLocalResource({
+      fileType: 'text/plain',
+      name: 'Upload',
+      size: 3,
+      sourceType: 'file',
+      url: '',
+    });
+    expect(listIds()).toEqual(['shared']);
+
+    state.replaceLocalResource(id, createResource({ id: 'file-a' }));
+    expect(listIds()).toEqual(['shared']);
+  });
+
   it('removes a root item from the visible list when moving it into a folder', async () => {
     const rootResource = createResource({ id: 'root-1', parentId: null });
     mockMoveResource.mockResolvedValue(createResource({ id: 'root-1', parentId: 'folder-a' }));

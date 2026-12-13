@@ -1,4 +1,4 @@
-import { lambdaClient } from '@/libs/trpc/client';
+import { lambdaClient, scopedLambdaClient } from '@/libs/trpc/client';
 
 export type PermissionResourceType = 'agent' | 'agentGroup' | 'document' | 'knowledgeBase';
 export type ResourceAccessLevel = 'edit' | 'use' | 'view';
@@ -80,3 +80,35 @@ class ResourcePermissionService {
 }
 
 export const resourcePermissionService = new ResourcePermissionService();
+
+export interface PersonalResourceRef {
+  id: string;
+  kind: 'document' | 'file';
+}
+
+export type PersonalShareAccess = 'view' | 'edit';
+
+export const personalResourceShareService = {
+  getSharing: (ref: PersonalResourceRef) =>
+    scopedLambdaClient(null).personalResourceShare.getSharing.query(ref),
+  grantViewer: (ref: PersonalResourceRef, email: string, accessLevel: PersonalShareAccess) =>
+    scopedLambdaClient(null).personalResourceShare.grantViewer.mutate({
+      ...ref,
+      accessLevel,
+      email,
+    }),
+  revokeViewer: (ref: PersonalResourceRef, viewerId: string) =>
+    scopedLambdaClient(null).personalResourceShare.revokeViewer.mutate({ ...ref, viewerId }),
+  setPageVisibility: (ref: PersonalResourceRef, visibility: 'private' | 'link') =>
+    scopedLambdaClient(null).personalResourceShare.setPageVisibility.mutate({ ...ref, visibility }),
+  setViewerAccess: (ref: PersonalResourceRef, viewerId: string, accessLevel: PersonalShareAccess) =>
+    scopedLambdaClient(null).personalResourceShare.setViewerAccess.mutate({
+      ...ref,
+      accessLevel,
+      viewerId,
+    }),
+};
+
+export type PersonalResourceSharing = Awaited<
+  ReturnType<typeof personalResourceShareService.getSharing>
+>;

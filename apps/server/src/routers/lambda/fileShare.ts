@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { FileShareModel } from '@/database/models/fileShare';
 import { authedProcedure, publicProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
-import { getPublicFileShare, getShareableFile } from '@/server/services/fileShare';
+import { getReadableFileShare, getShareableFile } from '@/server/services/fileShare';
 
 const fileShareProcedure = authedProcedure
   .use(({ ctx, next }) => {
@@ -47,9 +47,10 @@ export const fileShareRouter = router({
     .use(serverDatabase)
     .input(z.object({ shareId: z.string().min(1).max(128) }))
     .query(async ({ ctx, input }): Promise<SharedFileData> => {
-      const { downloadUrl, file, previewUrl, share } = await getPublicFileShare(
+      const { downloadUrl, file, previewUrl, share } = await getReadableFileShare(
         ctx.serverDB,
         input.shareId,
+        ctx.userId,
       );
       return {
         file: {

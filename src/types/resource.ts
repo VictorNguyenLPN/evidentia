@@ -53,8 +53,11 @@ export interface ResourceItem {
   name: string;
   // Hierarchy
   parentId?: string | null;
+  personalAccess?: 'view' | 'edit';
+  personalVisibility?: 'private' | 'public';
 
   // MIME type or custom/folder, custom/document
+  shareId?: string;
   size: number;
   slug?: string | null;
   // bytes for files, char count for documents
@@ -90,6 +93,7 @@ export interface ResourceQueryParams {
   limit?: number;
   offset?: number;
   parentId?: string | null;
+  personalSharesOnly?: boolean;
   q?: string;
   showFilesInKnowledgeBase?: boolean;
   sorter?: ResourceSorter;

@@ -1,14 +1,17 @@
+import { listEnterpriseKbIds } from '@lobechat/business-knowledge';
 import {
   CUSTOM_FOLDER_FILE_TYPE,
   DERIVED_DOCUMENT_SOURCE_TYPE,
   MARKDOWN_MIME_TYPES,
   RESOURCE_CONTENT_PREVIEW_SOURCE_LENGTH,
 } from '@lobechat/const';
+import { fileSharePath } from '@lobechat/utils/fileShare';
 import pMap from 'p-map';
 import { z } from 'zod';
 
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';
 import { router } from '@/libs/trpc/lambda';
+import { addPersonalSharingState } from '@/server/services/personalPageShare/catalogue';
 import { TrashService } from '@/server/services/trash';
 import { createResourceContentPreview } from '@/server/utils/resourceContentPreview';
 import type { FileListItem, KnowledgeItemStatus } from '@/types/files';
@@ -20,6 +23,11 @@ import {
   getRestrictedKnowledgeBaseIds,
 } from '../_helpers/knowledgeBaseAccess';
 import { fileProcedure, getKnowledgeItemStatusMap } from './procedures';
+
+const catalogueSchema = QueryFileListSchema.extend({
+  includePersonalShares: z.boolean().optional(),
+  personalSharesOnly: z.boolean().optional(),
+});
 
 const deleteKnowledgeItemsByQuerySchema = QueryFileListSchema.extend({
   excludedIds: z.array(z.string()).optional(),
@@ -71,7 +79,10 @@ export const knowledgeItemsRouter = router({
         return status ? [status] : [];
       });
     }),
-  getKnowledgeItems: fileProcedure.input(QueryFileListSchema).query(async ({ ctx, input }) => {
+  getKnowledgeItems: fileProcedure.input(catalogueSchema).query(async ({ ctx, input }) => {
+    const personalSharesAllowed = input.flatDocuments && !input.knowledgeBaseId && !ctx.workspaceId;
+    if (input.personalSharesOnly && !personalSharesAllowed) return { hasMore: false, items: [] };
+
     if (input.knowledgeBaseId) await assertKnowledgeBaseBrowsable(ctx, input.knowledgeBaseId);
     const excludeKnowledgeBaseIds = input.knowledgeBaseId
       ? undefined
@@ -88,6 +99,13 @@ export const knowledgeItemsRouter = router({
       excludeKnowledgeBaseIds,
       includeContent,
       includeContentPreview,
+      personalShares:
+        personalSharesAllowed && (input.personalSharesOnly || input.includePersonalShares)
+          ? {
+              excludedKnowledgeBaseIds: await listEnterpriseKbIds(ctx.serverDB),
+              only: input.personalSharesOnly,
+            }
+          : undefined,
       limit: limit + 1,
     });
 
@@ -101,7 +119,7 @@ export const knowledgeItemsRouter = router({
     const filteredItems = filterKnowledgeItems(itemsToProcess, input.knowledgeBaseId);
 
     // Process files (add chunk info and async task status)
-    const fileItems = filteredItems.filter((item) => item.sourceType === 'file');
+    const fileItems = filteredItems.filter((item) => item.sourceType === 'file' && !item.shareId);
     const statusMap = await getKnowledgeItemStatusMap(ctx, fileItems);
 
     // Resolve file access URLs and raw Markdown previews with bounded concurrency:
@@ -109,7 +127,26 @@ export const knowledgeItemsRouter = router({
     // Promise.all lets a caller fan out arbitrary object-storage reads.
     const resultItems = await pMap(
       filteredItems,
-      async (item) => {
+      async (item): Promise<FileListItem> => {
+        if (item.shareId) {
+          return {
+            chunkCount: null,
+            chunkingError: null,
+            embeddingError: null,
+            finishEmbedding: false,
+            createdAt: item.createdAt,
+            fileType: item.fileType,
+            id: item.id,
+            name: item.name,
+            shareId: item.shareId,
+            size: item.size,
+            sourceType: 'file',
+            updatedAt: item.updatedAt,
+            uploader: item.uploader,
+            url: fileSharePath(item.shareId),
+            userId: item.userId,
+          };
+        }
         let contentPreviewSource = item.contentPreviewSource;
         if (
           includeContentPreview &&
@@ -202,7 +239,9 @@ export const knowledgeItemsRouter = router({
 
     return {
       hasMore,
-      items: resultItems,
+      items: personalSharesAllowed
+        ? await addPersonalSharingState(ctx.serverDB, resultItems, ctx.userId)
+        : resultItems,
     };
   }),
   resolveKnowledgeItemIds: fileProcedure

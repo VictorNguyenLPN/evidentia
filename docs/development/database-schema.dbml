@@ -2844,6 +2844,41 @@ table knowledge_bases {
   }
 }
 
+table personal_resource_viewers {
+  access_level text [not null, default: 'view']
+  document_id varchar(255) [ref: > documents.id]
+  file_id text [ref: > files.id]
+  owner_id text [not null, ref: > users.id]
+  viewer_id text [not null, ref: > users.id]
+
+  indexes {
+    (document_id, viewer_id, owner_id) [unique]
+    (file_id, viewer_id, owner_id) [unique]
+    viewer_id [name: 'personal_resource_viewers_viewer_idx']
+    owner_id [name: 'personal_resource_viewers_owner_idx']
+  }
+}
+
+table document_share_viewers {
+  share_id uuid [not null, ref: > document_shares.id]
+  user_id text [not null, ref: > users.id]
+
+  indexes {
+    (user_id, share_id) [pk]
+    share_id [name: 'document_share_viewers_share_id_idx']
+  }
+}
+
+table file_share_viewers {
+  user_id text [not null]
+  share_id text [not null]
+
+  indexes {
+    (user_id, share_id) [pk]
+    share_id [name: 'file_share_viewers_share_id_idx']
+  }
+}
+
 table file_shares {
   id text [pk, not null]
   file_id text [not null]

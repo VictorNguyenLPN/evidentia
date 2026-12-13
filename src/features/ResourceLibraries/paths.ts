@@ -4,6 +4,7 @@ export const PRIVATE_RESOURCE_PATH = '/spaces';
 export const SHARED_LEGAL_PATH = '/public-documents';
 
 export const driveCategories = [
+  FilesTabs.Pages,
   FilesTabs.Documents,
   FilesTabs.Images,
   FilesTabs.Videos,

@@ -3,6 +3,7 @@ import { TRPCError } from '@trpc/server';
 import { and, eq, sql } from 'drizzle-orm';
 
 import { files, fileShares } from '../schemas';
+import { fileShareViewers } from '../schemas/fileShareViewer';
 import type { LobeChatDatabase } from '../types';
 import { notTrashed } from '../utils/softDelete';
 import { buildWorkspaceWhere } from '../utils/workspace';
@@ -143,6 +144,13 @@ export class FileShareModel {
       .limit(1);
 
     return result[0] || null;
+  };
+
+  recordVisit = async (shareId: string) => {
+    await this.db
+      .insert(fileShareViewers)
+      .values({ shareId, userId: this.userId })
+      .onConflictDoNothing();
   };
 
   /**

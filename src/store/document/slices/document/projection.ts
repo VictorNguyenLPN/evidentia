@@ -1,6 +1,5 @@
-import type { DocumentItem } from '@lobechat/database/schemas';
-
 import { defineReplica } from '@/libs/replica';
+import type { documentService } from '@/services/document';
 
 /**
  * The value of one document-detail entry.
@@ -12,7 +11,7 @@ import { defineReplica } from '@/libs/replica';
  */
 export interface DocumentDetail {
   /** The server row, or `null` when the server has no such document. */
-  document: DocumentItem | null;
+  document: NonNullable<Awaited<ReturnType<typeof documentService.getDocumentById>>> | null;
 }
 
 /** How many document rows survive a reload (`persist.maxEntries`). */

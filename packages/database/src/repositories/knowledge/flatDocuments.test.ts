@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { CUSTOM_DOCUMENT_FILE_TYPE, CUSTOM_FOLDER_FILE_TYPE } from '@lobechat/const';
-import { SortType } from '@lobechat/types';
+import { FilesTabs, SortType } from '@lobechat/types';
 import { expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
@@ -67,4 +67,10 @@ it('paginates nested documents and files without displaying folders or other use
   expect(await repo.query(query)).toMatchObject([{ id: 'docs_nested', sourceType: 'document' }]);
   expect((await repo.query({ ...query, offset: 1 })).map((row) => row.id)).toEqual(['file_nested']);
   expect(await repo.query({ ...query, offset: 2 })).toHaveLength(0);
+  expect(await repo.query({ ...query, category: FilesTabs.Pages })).toMatchObject([
+    { id: 'docs_nested' },
+  ]);
+  expect(await repo.query({ ...query, category: FilesTabs.Documents })).toMatchObject([
+    { id: 'file_nested' },
+  ]);
 }, 20_000);

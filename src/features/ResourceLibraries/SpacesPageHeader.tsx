@@ -20,11 +20,13 @@ export const SpacesPageHeader = ({
   isCreator,
   id,
   path,
+  sharedEditor,
   updatedAt,
 }: {
   id: string;
   isCreator: boolean;
   path: string;
+  sharedEditor?: boolean;
   updatedAt: Date;
 }) => {
   const { t } = useTranslation(['file', 'common']);
@@ -38,7 +40,7 @@ export const SpacesPageHeader = ({
   const saveStatus = useDocumentStore(editorSelectors.saveStatus(id));
   const workspace = useActiveWorkspaceSlug();
   const title = pageTitle || t('pageEditor.titlePlaceholder');
-  const canRename = isCreator && editable;
+  const canRename = (isCreator || sharedEditor) && editable;
   const rename = (next: string) => {
     setTitle(next);
     flushMetaSave();
@@ -74,10 +76,10 @@ export const SpacesPageHeader = ({
       }}
       right={
         <PageSettingsButton
-          actions={menuItems}
+          actions={sharedEditor ? undefined : menuItems}
           title={title}
           updatedAt={time}
-          onToggleCopilot={canUseCopilot ? () => toggle() : undefined}
+          onToggleCopilot={!sharedEditor && canUseCopilot ? () => toggle() : undefined}
         />
       }
       title={

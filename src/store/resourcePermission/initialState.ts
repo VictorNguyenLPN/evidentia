@@ -1,5 +1,9 @@
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
-import type { ResourceCollaborator, ResourceGeneralAccess } from '@/services/resourcePermission';
+import type {
+  PersonalResourceSharing,
+  ResourceCollaborator,
+  ResourceGeneralAccess,
+} from '@/services/resourcePermission';
 
 /**
  * What the server last answered for an access record during this page
@@ -19,6 +23,8 @@ export interface ResourcePermissionState {
   collaboratorsMap: Record<string, ResourceCollaborator[]>;
   /** Local-first bookkeeping for `collaboratorsMap`. */
   collaboratorsReplica: ReplicaState<ResourceCollaborator[]>;
+  personalSharingMap: Record<string, PersonalResourceSharing>;
+  personalSharingReplica: ReplicaState<PersonalResourceSharing>;
 }
 
 export const initialState: ResourcePermissionState = {
@@ -27,4 +33,6 @@ export const initialState: ResourcePermissionState = {
   accessSessionMap: {},
   collaboratorsMap: {},
   collaboratorsReplica: createReplicaState(),
+  personalSharingMap: {},
+  personalSharingReplica: createReplicaState(),
 };

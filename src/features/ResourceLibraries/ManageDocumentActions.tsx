@@ -1,5 +1,6 @@
 'use client';
 
+import { CUSTOM_DOCUMENT_FILE_TYPE } from '@lobechat/const';
 import { exportFile } from '@lobechat/utils/client/exportFile';
 import { Button, confirmModal, createModal, Flexbox, toast } from '@lobehub/ui';
 import { DownloadIcon, PencilIcon, Share2Icon, Trash2Icon } from 'lucide-react';
@@ -17,7 +18,7 @@ import { downloadFile } from '@/utils/client/downloadFile';
 import { exportFileName } from '@/utils/exportTextFile';
 
 import { PrivateRerunButton } from './PrivateRerunButton';
-import { ShareFilePanel } from './ShareFilePanel';
+import { ShareResourcePanel } from './ShareResourcePanel';
 
 export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
   const { t } = useTranslation(['common', 'components', 'fileShare']);
@@ -89,7 +90,7 @@ export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
           }
         }}
       />
-      {file && (
+      {(file || row.fileType === CUSTOM_DOCUMENT_FILE_TYPE) && (
         <Button
           aria-label={t('shareButton.label', { ns: 'fileShare' })}
           disabled={disabled}
@@ -99,9 +100,9 @@ export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
           variant={'ghost'}
           onClick={() =>
             createModal({
-              content: <ShareFilePanel fileId={id} />,
+              content: <ShareResourcePanel resource={{ id, kind: file ? 'file' : 'document' }} />,
               footer: null,
-              title: t('popover.title', { ns: 'fileShare' }),
+              title: t(file ? 'popover.title' : 'viewers.sharePage', { ns: 'fileShare' }),
               width: 'min(92vw, 440px)',
             })
           }

@@ -55,7 +55,10 @@ const mapToResourceItem = (item: FileListItem): ResourceItem => {
     name: item.name,
 
     parentId: item.parentId,
+    personalAccess: item.personalAccess,
+    personalVisibility: item.personalVisibility,
 
+    shareId: item.shareId,
     size: item.size,
 
     slug: item.slug,

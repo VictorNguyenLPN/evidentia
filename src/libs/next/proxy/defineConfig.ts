@@ -50,6 +50,7 @@ export function defineConfig() {
     '/oidc',
     '/oauth/connector',
     '/share/file/',
+    '/share/document/',
   ];
 
   const defaultMiddleware = (request: NextRequest) => {

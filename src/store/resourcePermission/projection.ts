@@ -1,6 +1,8 @@
 import { defineReplica } from '@/libs/replica';
 import type {
   PermissionResourceType,
+  PersonalResourceRef,
+  PersonalResourceSharing,
   ResourceCollaborator,
   ResourceGeneralAccess,
 } from '@/services/resourcePermission';
@@ -42,6 +44,15 @@ export const resourceAccessResource = defineReplica<ResourceRef, ResourceGeneral
 export const resourceCollaboratorsResource = defineReplica<ResourceRef, ResourceCollaborator[]>({
   key: resourceKey,
   name: 'resourceCollaborators',
+  storage: 'memory',
+  version: 1,
+});
+
+export const personalSharingKey = ({ kind, id }: PersonalResourceRef) => `${kind}:${id}`;
+
+export const personalSharingResource = defineReplica<PersonalResourceRef, PersonalResourceSharing>({
+  key: personalSharingKey,
+  name: 'personalResourceSharing',
   storage: 'memory',
   version: 1,
 });
