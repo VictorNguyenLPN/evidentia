@@ -33,10 +33,7 @@ const EditorCanvas: FC<EditorCanvasProps> = ({ defaultValue, editor, editorData 
   return (
     <>
       <TypoBar editor={editor} />
-      <Flexbox
-        padding={16}
-        style={{ cursor: 'text', maxHeight: '80vh', minHeight: '50vh', overflowY: 'auto' }}
-      >
+      <Flexbox style={{ cursor: 'text', maxHeight: '80vh', minHeight: '50vh', overflowY: 'auto' }}>
         <Editor
           autoFocus
           content={content}

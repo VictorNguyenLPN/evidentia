@@ -618,6 +618,7 @@ export default {
   'operationFailed': 'Operation failed, please try again',
   'addNew': 'Add new',
   'gotIt': 'Got it',
+  'modalContent': 'Content',
   'more': 'More',
   'navPanel.agent': 'Agents',
   'navPanel.privateTooltip': 'Private · only you can see this',

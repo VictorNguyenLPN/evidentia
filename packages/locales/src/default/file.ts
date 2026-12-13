@@ -584,6 +584,7 @@ export default {
   'pageEditor.saveFailed': 'Failed to save the page, please try again later',
   'pageEditor.saving': 'Saving...',
   'pageEditor.settings.actions': 'Page actions',
+  'pageEditor.settings.details': 'Page details',
   'pageEditor.settings.title': 'Page settings',
   'pageEditor.titlePlaceholder': 'Untitled',
   'pageEditor.toc.title': 'Contents',

@@ -127,6 +127,56 @@ html.desktop[data-window-fullscreen] body {
   white-space: nowrap;
 }
 
+.lobe-modal {
+  --modal-inline-padding: var(--lobe-density-modal-padding, 16px);
+}
+
+.lobe-modal :is(.lobe-modal__header, .lobe-modal__content, .lobe-modal__footer) {
+  padding-inline: var(--modal-inline-padding);
+}
+
+.lobe-modal__header > .lobe-modal__close {
+  position: static;
+  flex-shrink: 0;
+}
+
+.lobe-modal__header-actions {
+  flex-shrink: 0;
+  margin-inline-end: 0;
+}
+
+.lobe-modal__content:has(> [data-modal-body]) {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  min-height: 0;
+  padding: 0;
+}
+
+/* Imperative confirmations also render their footer inside the content slot. */
+.lobe-modal__content:has(> div:first-child + .lobe-modal__footer:last-child) {
+  padding-inline: 0;
+}
+
+.lobe-modal__content
+  > div:first-child:not([data-modal-body], .lobe-modal__footer):has(
+    + .lobe-modal__footer:last-child
+  ) {
+  padding-inline: var(--modal-inline-padding) !important;
+}
+
+.lobe-modal [data-modal-body] {
+  overflow: auto;
+  padding-block: 12px 20px;
+  padding-inline: var(--modal-inline-padding);
+}
+
+.lobe-modal__footer {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
 /* CONVERSATION_PRINT_ROOT_CLASS from @/features/Conversation/ChatList/constants */
 @media screen {
   .conversation-print-root {

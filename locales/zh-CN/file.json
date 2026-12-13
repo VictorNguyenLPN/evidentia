@@ -475,6 +475,7 @@
   "pageEditor.saveFailed": "页面保存失败，请稍后重试",
   "pageEditor.saving": "正在保存…",
   "pageEditor.settings.actions": "页面操作",
+  "pageEditor.settings.details": "页面详情",
   "pageEditor.settings.title": "页面设置",
   "pageEditor.titlePlaceholder": "无标题",
   "pageEditor.toc.title": "目录",

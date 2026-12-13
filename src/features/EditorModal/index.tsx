@@ -1,7 +1,10 @@
 import type { IEditor } from '@lobehub/editor';
 import { Button, createModal, ModalFooter, Text, useModalContext } from '@lobehub/ui';
+import { t as translate } from 'i18next';
 import { lazy, memo, type ReactNode, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { ModalBody, ModalSection } from '@/components/ModalLayout';
 
 import type { EditorBridge } from './types';
 import { useEditorBridgeReady } from './useEditorBridgeReady';
@@ -14,13 +17,12 @@ const EditorModalContent = lazy(() =>
 
 interface EditorModalFooterProps {
   editorBridge: EditorBridge;
-  notice?: ReactNode;
   okText?: ReactNode;
   onConfirm?: (value: string, editorData?: unknown) => Promise<void>;
 }
 
 const EditorModalFooter = memo<EditorModalFooterProps>((props) => {
-  const { editorBridge, notice, okText, onConfirm } = props;
+  const { editorBridge, okText, onConfirm } = props;
   const { t } = useTranslation('common');
   const { close } = useModalContext();
   const [confirmLoading, setConfirmLoading] = useState(false);
@@ -46,11 +48,6 @@ const EditorModalFooter = memo<EditorModalFooterProps>((props) => {
 
   return (
     <ModalFooter>
-      {notice && (
-        <Text fontSize={12} style={{ marginInlineEnd: 'auto' }} type={'secondary'}>
-          {notice}
-        </Text>
-      )}
       <Button onClick={close}>{t('cancel')}</Button>
       <Button disabled={!ready} loading={confirmLoading} type={'primary'} onClick={handleConfirm}>
         {okText ?? t('ok', { defaultValue: 'OK' })}
@@ -90,22 +87,20 @@ export const openEditorModal = ({
 
   return createModal({
     content: (
-      <Suspense fallback={<div style={{ minHeight: '50vh' }} />}>
-        <EditorModalContent
-          editorData={editorData}
-          value={value}
-          onEditorReady={handleEditorReady}
-        />
-      </Suspense>
+      <ModalBody>
+        <ModalSection heading={translate('modalContent', { ns: 'common' })}>
+          {notice && <Text type="secondary">{notice}</Text>}
+          <Suspense fallback={<div style={{ minHeight: '50vh' }} />}>
+            <EditorModalContent
+              editorData={editorData}
+              value={value}
+              onEditorReady={handleEditorReady}
+            />
+          </Suspense>
+        </ModalSection>
+      </ModalBody>
     ),
-    footer: (
-      <EditorModalFooter
-        editorBridge={editorBridge}
-        notice={notice}
-        okText={okText}
-        onConfirm={onConfirm}
-      />
-    ),
+    footer: <EditorModalFooter editorBridge={editorBridge} okText={okText} onConfirm={onConfirm} />,
     // NOT `onOpenChange`: that only fires for user dismissal, while the footer's
     // Cancel goes through `instance.close()`. Cancelling would then leave the
     // caller's editing flag set and the editor could never be reopened.
@@ -114,8 +109,7 @@ export const openEditorModal = ({
     onOpenChangeComplete: (open) => {
       if (!open) onClose?.();
     },
-    styles: { content: { overflow: 'hidden', padding: 0 } },
-    title,
+    title: title ?? translate('edit', { ns: 'common' }),
     width: 'min(90vw, 920px)',
   });
 };

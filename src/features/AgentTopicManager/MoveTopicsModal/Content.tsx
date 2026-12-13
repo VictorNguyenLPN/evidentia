@@ -8,17 +8,19 @@ import {
   cssVar,
   Flexbox,
   Icon,
+  ModalFooter,
   Spin,
   Text,
   useModalContext,
 } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { CircleCheck } from 'lucide-react';
-import { memo, useMemo, useState } from 'react';
+import { memo, useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
+import { ModalBody, ModalSection } from '@/components/ModalLayout';
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { AgentItem } from '@/features/PageEditor/Copilot/AgentSelector/AgentItem';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -75,6 +77,7 @@ const MoveTopicsContent = memo<MoveTopicsContentProps>(({ onMoved, sourceAgentId
 
   const [step, setStep] = useState<Step>('pick');
   const [search, setSearch] = useState('');
+  const searchId = useId();
   const [moveError, setMoveError] = useState<InlineErrorState | null>(null);
   const [target, setTarget] = useState<{ id: string; title: string } | null>(null);
 
@@ -187,89 +190,102 @@ const MoveTopicsContent = memo<MoveTopicsContentProps>(({ onMoved, sourceAgentId
 
   if (step === 'pick') {
     return (
-      <Flexbox>
-        <Flexbox as="label">
-          <Text fontSize={13} style={{ paddingInline: 10 }} weight={500}>
-            {t('sessionGroup.searchAgents', { ns: 'chat' })}
-          </Text>
-          <input
-            autoFocus
-            className={styles.searchInput}
-            placeholder={t('management.bulk.moveSearchPlaceholder')}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </Flexbox>
-        {!isAgentListInit ? (
-          <SkeletonList rows={6} />
-        ) : privateAgents.length + workspaceAgents.length === 0 ? (
-          <Flexbox align={'center'} justify={'center'} padding={24}>
-            <Text fontSize={12} type={'secondary'}>
-              {t('management.bulk.moveEmpty')}
-            </Text>
-          </Flexbox>
-        ) : (
-          <Flexbox
-            gap={4}
-            padding={8}
-            style={{ maxHeight: '50vh', overflowY: 'auto', width: '100%' }}
+      <>
+        <ModalBody>
+          <ModalSection
+            heading={t('sessionGroup.searchAgents', { ns: 'chat' })}
+            labelFor={searchId}
           >
-            {privateAgents.length > 0 ? (
-              <>
-                <div className={styles.sectionHeader}>
-                  {t('taskManager.agentSelector.privateGroup')}
-                </div>
-                {renderAgentItems(privateAgents)}
-                {workspaceAgents.length > 0 && (
-                  <div className={styles.sectionHeader}>
-                    {t('taskManager.agentSelector.workspaceGroup')}
-                  </div>
-                )}
-                {renderAgentItems(workspaceAgents)}
-              </>
+            <input
+              autoFocus
+              className={styles.searchInput}
+              id={searchId}
+              placeholder={t('management.bulk.moveSearchPlaceholder')}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            {!isAgentListInit ? (
+              <SkeletonList rows={6} />
+            ) : privateAgents.length + workspaceAgents.length === 0 ? (
+              <Flexbox align={'center'} justify={'center'} padding={24}>
+                <Text fontSize={12} type={'secondary'}>
+                  {t('management.bulk.moveEmpty')}
+                </Text>
+              </Flexbox>
             ) : (
-              renderAgentItems(workspaceAgents)
+              <Flexbox
+                gap={4}
+                padding={8}
+                style={{ maxHeight: '50vh', overflowY: 'auto', width: '100%' }}
+              >
+                {privateAgents.length > 0 ? (
+                  <>
+                    <div className={styles.sectionHeader}>
+                      {t('taskManager.agentSelector.privateGroup')}
+                    </div>
+                    {renderAgentItems(privateAgents)}
+                    {workspaceAgents.length > 0 && (
+                      <div className={styles.sectionHeader}>
+                        {t('taskManager.agentSelector.workspaceGroup')}
+                      </div>
+                    )}
+                    {renderAgentItems(workspaceAgents)}
+                  </>
+                ) : (
+                  renderAgentItems(workspaceAgents)
+                )}
+              </Flexbox>
             )}
-          </Flexbox>
-        )}
-      </Flexbox>
+          </ModalSection>
+        </ModalBody>
+        <ModalFooter>
+          <Button onClick={close}>{t('cancel', { ns: 'common' })}</Button>
+        </ModalFooter>
+      </>
     );
   }
 
   if (step === 'confirm') {
     return (
-      <Flexbox gap={20} padding={24}>
-        <Text>{t('management.moveModal.confirmContent', { count, title: target?.title })}</Text>
-        {moveError && (
-          <InlineErrorText detail={moveError.detail}>{moveError.summary}</InlineErrorText>
-        )}
-        <Flexbox horizontal gap={8} justify={'flex-end'}>
+      <>
+        <ModalBody>
+          <ModalSection
+            heading={t('management.moveModal.confirmContent', { count, title: target?.title })}
+          >
+            {moveError && (
+              <InlineErrorText detail={moveError.detail}>{moveError.summary}</InlineErrorText>
+            )}
+          </ModalSection>
+        </ModalBody>
+        <ModalFooter>
           <Button onClick={() => setStep('pick')}>{t('management.moveModal.back')}</Button>
           <Button type={'primary'} onClick={handleConfirm}>
             {t('management.moveModal.confirmOk')}
           </Button>
-        </Flexbox>
-      </Flexbox>
+        </ModalFooter>
+      </>
     );
   }
 
   if (step === 'moving') {
     return (
-      <Flexbox align={'center'} gap={16} justify={'center'} padding={48}>
-        <Spin size="large" />
-        <Text type={'secondary'}>{t('management.moveModal.moving')}</Text>
-      </Flexbox>
+      <ModalBody>
+        <ModalSection heading={t('management.moveModal.moving')}>
+          <Spin size="large" />
+        </ModalSection>
+      </ModalBody>
     );
   }
 
   // done
   return (
-    <Flexbox align={'center'} gap={20} justify={'center'} padding={48}>
-      <Flexbox align={'center'} gap={12}>
-        <Icon color={cssVar.colorSuccess} icon={CircleCheck} size={32} />
-        <Text weight={500}>{t('management.moveModal.done', { count })}</Text>
-      </Flexbox>
-      <Flexbox horizontal gap={8}>
+    <>
+      <ModalBody>
+        <ModalSection heading={t('management.moveModal.done', { count })}>
+          <Icon color={cssVar.colorSuccess} icon={CircleCheck} size={32} />
+        </ModalSection>
+      </ModalBody>
+      <ModalFooter>
         <Button onClick={close}>{t('management.moveModal.doneOk')}</Button>
         {target && (
           <Button
@@ -282,8 +298,8 @@ const MoveTopicsContent = memo<MoveTopicsContentProps>(({ onMoved, sourceAgentId
             {t('management.moveModal.goToTarget', { title: target.title })}
           </Button>
         )}
-      </Flexbox>
-    </Flexbox>
+      </ModalFooter>
+    </>
   );
 });
 

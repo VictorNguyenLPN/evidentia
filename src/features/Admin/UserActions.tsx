@@ -13,6 +13,7 @@ import * as stylex from '@stylexjs/stylex';
 import { CopyIcon, EllipsisIcon, ShieldMinusIcon, ShieldPlusIcon, Trash2Icon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { ModalBody, ModalSection } from '@/components/ModalLayout';
 import type { AdminRole, AdminUser } from '@/services/admin';
 
 import { UserIdentity, UserPlanBadge, UserRoleBadge } from './UserAccount';
@@ -40,37 +41,39 @@ const UserDetails = ({ user }: { user: AdminUser }) => {
 
   return (
     <>
-      <Flexbox gap={16} padding={16}>
-        <UserIdentity user={user} />
-        <dl {...stylex.props(styles.details)}>
-          <Text as="dt" type="secondary">
-            {t('admin.accountId')}
-          </Text>
-          <dd {...stylex.props(styles.value)}>
-            <Flexbox horizontal align="center" gap={4}>
-              <Text {...stylex.props(styles.accountId)}>{user.id}</Text>
-              <CopyButton
-                aria-label={t('admin.copyAccountId')}
-                content={user.id}
-                size="small"
-                title={t('admin.copyAccountId')}
-              />
-            </Flexbox>
-          </dd>
-          <Text as="dt" type="secondary">
-            {t('admin.columns.role')}
-          </Text>
-          <dd {...stylex.props(styles.value)}>
-            <UserRoleBadge role={user.role} />
-          </dd>
-          <Text as="dt" type="secondary">
-            {t('admin.columns.plan')}
-          </Text>
-          <dd {...stylex.props(styles.value)}>
-            <UserPlanBadge user={user} />
-          </dd>
-        </dl>
-      </Flexbox>
+      <ModalBody>
+        <ModalSection heading={t('admin.accountDetails')}>
+          <UserIdentity user={user} />
+          <dl {...stylex.props(styles.details)}>
+            <Text as="dt" type="secondary">
+              {t('admin.accountId')}
+            </Text>
+            <dd {...stylex.props(styles.value)}>
+              <Flexbox horizontal align="center" gap={4}>
+                <Text {...stylex.props(styles.accountId)}>{user.id}</Text>
+                <CopyButton
+                  aria-label={t('admin.copyAccountId')}
+                  content={user.id}
+                  size="small"
+                  title={t('admin.copyAccountId')}
+                />
+              </Flexbox>
+            </dd>
+            <Text as="dt" type="secondary">
+              {t('admin.columns.role')}
+            </Text>
+            <dd {...stylex.props(styles.value)}>
+              <UserRoleBadge role={user.role} />
+            </dd>
+            <Text as="dt" type="secondary">
+              {t('admin.columns.plan')}
+            </Text>
+            <dd {...stylex.props(styles.value)}>
+              <UserPlanBadge user={user} />
+            </dd>
+          </dl>
+        </ModalSection>
+      </ModalBody>
       <ModalFooter>
         <Button onClick={close}>{t('close')}</Button>
       </ModalFooter>
@@ -142,7 +145,6 @@ export const UserActions = ({
             content: <UserDetails user={user} />,
             footer: null,
             styles: {
-              content: { padding: 0 },
               popup: { height: '100dvh', width: '100dvw' },
             },
             title: detailAction,

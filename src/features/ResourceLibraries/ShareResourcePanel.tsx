@@ -6,16 +6,19 @@ import {
   copyToClipboard,
   Flexbox,
   Input,
+  ModalFooter,
   Skeleton,
   Switch,
   Text,
   toast,
+  useModalContext,
 } from '@lobehub/ui';
 import { CopyIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
+import { ModalBody, ModalSection } from '@/components/ModalLayout';
 import { useAppOrigin } from '@/hooks/useAppOrigin';
 import { useFileShareSettings } from '@/hooks/useFileShareSettings';
 import type { PersonalResourceRef } from '@/services/resourcePermission';
@@ -27,6 +30,7 @@ import { PersonalViewers } from './PersonalViewers';
 
 export const ShareResourcePanel = ({ resource }: { resource: PersonalResourceRef }) => {
   const { t } = useTranslation(['fileShare', 'common']);
+  const { close } = useModalContext();
   const origin = useAppOrigin();
   const isFile = resource.kind === 'file';
   const file = useFileShareSettings(isFile ? resource.id : undefined);
@@ -51,51 +55,46 @@ export const ShareResourcePanel = ({ resource }: { resource: PersonalResourceRef
   if (!sharing || (isFile && file.isLoading)) return <Skeleton.Text rows={3} />;
 
   return (
-    <Flexbox gap={16}>
-      <Text strong>{t('popover.generalAccess')}</Text>
-      <Flexbox horizontal align={'center'} gap={12} justify={'space-between'}>
-        <Flexbox gap={4}>
-          <Text strong>
-            {t(isPublic ? 'popover.permissionPublic' : 'popover.permissionPrivate')}
-          </Text>
-          <Text type={'secondary'}>
-            {t(isPublic ? 'popover.publicHint' : 'popover.restrictedHint')}
-          </Text>
-        </Flexbox>
-        <Switch
-          aria-label={t('popover.permissionLink')}
-          checked={isPublic}
-          disabled={saving}
-          loading={saving}
-          onChange={async (checked) => {
-            setSaving(true);
-            try {
-              const next = checked ? 'link' : 'private';
-              if (isFile) await file.updateVisibility(next);
-              else await resourcePermissionActions.setPersonalPageVisibility(resource, next);
-              await revalidateResources();
-            } catch {
-              toast.error(t('popover.updateError'));
-            } finally {
-              setSaving(false);
-            }
-          }}
-        />
-      </Flexbox>
-      {url && (
-        <Flexbox horizontal align={'center'} gap={8} style={{ minWidth: 0 }}>
-          <Input
-            readOnly
-            aria-label={t('popover.copyLink')}
-            style={{ flex: 1, minWidth: 0 }}
-            value={url}
-          />
+    <>
+      <ModalBody>
+        <ModalSection
+          heading={t(isPublic ? 'popover.permissionPublic' : 'popover.permissionPrivate')}
+        >
+          <Flexbox horizontal align={'center'} gap={12} justify={'space-between'}>
+            <Text type={'secondary'}>
+              {t(isPublic ? 'popover.publicHint' : 'popover.restrictedHint')}
+            </Text>
+            <Switch
+              aria-label={t('popover.permissionLink')}
+              checked={isPublic}
+              disabled={saving}
+              loading={saving}
+              onChange={async (checked) => {
+                setSaving(true);
+                try {
+                  const next = checked ? 'link' : 'private';
+                  if (isFile) await file.updateVisibility(next);
+                  else await resourcePermissionActions.setPersonalPageVisibility(resource, next);
+                  await revalidateResources();
+                } catch {
+                  toast.error(t('popover.updateError'));
+                } finally {
+                  setSaving(false);
+                }
+              }}
+            />
+          </Flexbox>
+          {url && <Input readOnly aria-label={t('popover.copyLink')} value={url} />}
+        </ModalSection>
+        <PersonalViewers resource={resource} viewers={sharing.viewers} onChange={revalidate} />
+      </ModalBody>
+      <ModalFooter>
+        <Button onClick={close}>{t('close', { ns: 'common' })}</Button>
+        {url && (
           <Button
-            aria-label={t('popover.copyLink')}
             disabled={saving}
             icon={CopyIcon}
-            style={{ flexShrink: 0 }}
-            title={t('popover.copyLink')}
+            variant="primary"
             onClick={async () => {
               try {
                 await copyToClipboard(url);
@@ -104,10 +103,11 @@ export const ShareResourcePanel = ({ resource }: { resource: PersonalResourceRef
                 toast.error(t('operationFailed', { ns: 'common' }));
               }
             }}
-          />
-        </Flexbox>
-      )}
-      <PersonalViewers resource={resource} viewers={sharing.viewers} onChange={revalidate} />
-    </Flexbox>
+          >
+            {t('popover.copyLink')}
+          </Button>
+        )}
+      </ModalFooter>
+    </>
   );
 };

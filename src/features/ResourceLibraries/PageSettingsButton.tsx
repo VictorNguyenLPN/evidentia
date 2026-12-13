@@ -6,13 +6,14 @@ import {
   Descriptions,
   type DropdownItem,
   DropdownMenu,
-  Flexbox,
+  ModalFooter,
   Switch,
   useModalContext,
 } from '@lobehub/ui';
 import { EllipsisIcon, Settings2Icon, SparklesIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { ModalBody, ModalSection } from '@/components/ModalLayout';
 import { formatPageEditorInfoTime } from '@/features/PageEditor/formatPageEditorInfoTime';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
@@ -32,7 +33,7 @@ const isPageAction = (item: DropdownItem): item is ActionIconGroupItemType =>
   'onClick' in item;
 
 const PageSettingsContent = ({ actions, onToggleCopilot, title, updatedAt }: PageSettingsProps) => {
-  const { i18n, t } = useTranslation(['file', 'chat']);
+  const { i18n, t } = useTranslation(['file', 'chat', 'common']);
   const { close } = useModalContext();
   const wide = useGlobalStore(systemStatusSelectors.wideScreen);
   const toggleWide = useGlobalStore((s) => s.toggleWideScreen);
@@ -44,60 +45,68 @@ const PageSettingsContent = ({ actions, onToggleCopilot, title, updatedAt }: Pag
   const widthLabel = t('viewMode.fullWidth', { ns: 'chat' });
 
   return (
-    <Flexbox gap={16}>
-      <Descriptions
-        colon={false}
-        column={1}
-        items={[
-          { children: title, key: 'title', label: t('docs.home.columns.title') },
-          ...(time
-            ? [{ children: time, key: 'updated', label: t('docs.sectionView.sortBy.updatedAt') }]
-            : []),
-        ]}
-      />
-      {showWidth && (
-        <Flexbox horizontal align="center" justify="space-between">
-          <span>{widthLabel}</span>
-          <Switch aria-label={widthLabel} checked={wide} onChange={toggleWide} />
-        </Flexbox>
-      )}
-      {(!!menu?.length || onToggleCopilot) && (
-        <Flexbox horizontal gap={8} wrap="wrap">
-          {onToggleCopilot && (
-            <Button
-              icon={SparklesIcon}
-              size="small"
-              onClick={() => {
-                close();
-                onToggleCopilot();
-              }}
-            >
-              {t('pageEditor.copilot.toggle')}
+    <>
+      <ModalBody>
+        <ModalSection heading={t('pageEditor.settings.details')}>
+          <Descriptions
+            colon={false}
+            column={1}
+            items={[
+              { children: title, key: 'title', label: t('docs.home.columns.title') },
+              ...(time
+                ? [
+                    {
+                      children: time,
+                      key: 'updated',
+                      label: t('docs.sectionView.sortBy.updatedAt'),
+                    },
+                  ]
+                : []),
+            ]}
+          />
+        </ModalSection>
+        {showWidth && (
+          <ModalSection heading={widthLabel}>
+            <Switch aria-label={widthLabel} checked={wide} onChange={toggleWide} />
+          </ModalSection>
+        )}
+      </ModalBody>
+      <ModalFooter>
+        <Button onClick={close}>{t('close', { ns: 'common' })}</Button>
+        {onToggleCopilot && (
+          <Button
+            icon={SparklesIcon}
+            size="small"
+            onClick={() => {
+              close();
+              onToggleCopilot();
+            }}
+          >
+            {t('pageEditor.copilot.toggle')}
+          </Button>
+        )}
+        {!!menu?.length && (
+          <DropdownMenu
+            items={menu.map((item): DropdownItem => {
+              if (!isPageAction(item)) return item;
+              const onClick = item.onClick;
+              const action: ActionIconGroupItemType = {
+                ...item,
+                onClick: (event) => {
+                  close();
+                  onClick?.(event);
+                },
+              };
+              return action;
+            })}
+          >
+            <Button icon={EllipsisIcon} size="small">
+              {t('pageEditor.settings.actions')}
             </Button>
-          )}
-          {!!menu?.length && (
-            <DropdownMenu
-              items={menu.map((item): DropdownItem => {
-                if (!isPageAction(item)) return item;
-                const onClick = item.onClick;
-                const action: ActionIconGroupItemType = {
-                  ...item,
-                  onClick: (event) => {
-                    close();
-                    onClick?.(event);
-                  },
-                };
-                return action;
-              })}
-            >
-              <Button icon={EllipsisIcon} size="small">
-                {t('pageEditor.settings.actions')}
-              </Button>
-            </DropdownMenu>
-          )}
-        </Flexbox>
-      )}
-    </Flexbox>
+          </DropdownMenu>
+        )}
+      </ModalFooter>
+    </>
   );
 };
 

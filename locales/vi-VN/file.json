@@ -475,6 +475,7 @@
   "pageEditor.saveFailed": "Không thể lưu trang, vui lòng thử lại sau",
   "pageEditor.saving": "Đang lưu...",
   "pageEditor.settings.actions": "Thao tác với trang",
+  "pageEditor.settings.details": "Thông tin trang",
   "pageEditor.settings.title": "Cài đặt trang",
   "pageEditor.titlePlaceholder": "Chưa có tiêu đề",
   "pageEditor.toc.title": "Mục lục",

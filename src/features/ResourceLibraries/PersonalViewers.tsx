@@ -4,6 +4,7 @@ import { XIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ModalSection } from '@/components/ModalLayout';
 import type {
   PersonalResourceRef,
   PersonalResourceSharing,
@@ -66,8 +67,7 @@ export const PersonalViewers = ({
   };
 
   return (
-    <Flexbox gap={8}>
-      <Text strong>{t('viewers.title')}</Text>
+    <ModalSection heading={t('viewers.title')}>
       {viewers.map((viewer) => (
         <Flexbox horizontal align={'center'} gap={8} key={viewer.id}>
           <Flexbox flex={1} style={{ minWidth: 0 }}>
@@ -146,6 +146,6 @@ export const PersonalViewers = ({
           </Flexbox>
         </Flexbox>
       </form>
-    </Flexbox>
+    </ModalSection>
   );
 };
