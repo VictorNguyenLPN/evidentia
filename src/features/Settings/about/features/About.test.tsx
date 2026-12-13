@@ -8,16 +8,14 @@ vi.mock('./Version', () => ({
 }));
 
 describe('About', () => {
-  it('renders GitHub as an active link, 4 disabled placeholder social cards, and support email', () => {
+  it('shows configured social and support links', () => {
     render(<About />);
 
-    const githubLink = screen.getByText('GitHub', { selector: 'div' }).closest('a');
+    const githubLink = screen.getByRole('link', { name: 'GitHub' });
     expect(githubLink).toHaveAttribute('href', 'https://github.com/VictorNguyenLPN/evidentia');
 
     for (const label of ['officialSite', 'Discord', 'YouTube', 'Hugging Face']) {
-      const card = screen.getByText(label, { selector: 'div' });
-      expect(card).toHaveAttribute('aria-disabled', 'true');
-      expect(card.closest('a')).toBeNull();
+      expect(screen.queryByText(label)).not.toBeInTheDocument();
     }
 
     const supportLink = screen.getByRole('link', { name: 'mail.support' });

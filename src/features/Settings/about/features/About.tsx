@@ -2,7 +2,6 @@
 
 import SiDiscord from '@icons-pack/react-simple-icons/icons/SiDiscord';
 import SiGithub from '@icons-pack/react-simple-icons/icons/SiGithub';
-import SiHuggingface from '@icons-pack/react-simple-icons/icons/SiHuggingface';
 import SiYoutube from '@icons-pack/react-simple-icons/icons/SiYoutube';
 import { BRANDING_EMAIL, BRANDING_NAME, SOCIAL_URL } from '@lobechat/business-const';
 import { Divider, Flexbox } from '@lobehub/ui';
@@ -25,6 +24,7 @@ const styles = stylex.create({
   title: {
     fontSize: densityTokens['--lobe-density-font-size'],
     fontWeight: 'bold',
+    margin: 0,
     color: cssVar.colorTextSecondary,
   },
 });
@@ -41,7 +41,7 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
     },
     {
       href: ABOUT,
-      icon: Globe as any,
+      icon: Globe,
       iconFill: false,
       label: t('officialSite'),
       value: 'officialSite',
@@ -58,13 +58,7 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
       label: 'YouTube',
       value: 'youtube',
     },
-    {
-      href: '',
-      icon: SiHuggingface,
-      label: 'Hugging Face',
-      value: 'huggingface',
-    },
-  ];
+  ].filter((item) => Boolean(item.href));
 
   const contactItems = [
     {
@@ -104,20 +98,20 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
         {socialItems.length > 0 && (
           <>
             <Divider style={{ marginBlock: 0 }} />
-            <AboutList grid ItemRender={ItemCard} items={socialItems} />
+            <AboutList ItemRender={ItemCard} gap={8} items={socialItems} />
           </>
         )}
         {contactItems.length > 0 && (
           <>
             <Divider style={{ marginBlock: 0 }} />
-            <div {...stylex.props(styles.title)}>{t('contact')}</div>
+            <h3 {...stylex.props(styles.title)}>{t('contact')}</h3>
             <AboutList ItemRender={ItemLink} items={contactItems} />
           </>
         )}
         {legalItems.length > 0 && (
           <>
             <Divider style={{ marginBlock: 0 }} />
-            <div {...stylex.props(styles.title)}>{t('legal')}</div>
+            <h3 {...stylex.props(styles.title)}>{t('legal')}</h3>
             <AboutList ItemRender={ItemLink} items={legalItems} />
           </>
         )}

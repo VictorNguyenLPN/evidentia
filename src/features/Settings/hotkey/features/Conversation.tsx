@@ -1,7 +1,7 @@
 'use client';
 
 import { HotkeyGroupEnum } from '@lobechat/const/hotkeys';
-import { HotkeyInput } from '@lobehub/ui';
+import { Hotkey, HotkeyInput } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
 import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
@@ -39,6 +39,14 @@ const HotkeySetting = memo(() => {
   };
 
   const mapHotkeyItem = (item: HotkeyItem) => {
+    const label = t(`${item.id}.title`, { ns: 'hotkey' });
+    if (item.nonEditable) {
+      return {
+        children: <Hotkey compact justify="flex-end" keys={hotkey[item.id] || item.keys} />,
+        label,
+      };
+    }
+
     const hotkeyConflicts = Object.entries(hotkey)
       .map(([key, value]) => {
         if (key === item.id) return false;
@@ -49,8 +57,7 @@ const HotkeySetting = memo(() => {
     return {
       children: (
         <HotkeyInput
-          allowClear={!item.nonEditable}
-          disabled={item.nonEditable}
+          allowClear
           hotkeyConflicts={hotkeyConflicts}
           placeholder={t('hotkey.record')}
           resetValue={item.keys}
@@ -58,7 +65,7 @@ const HotkeySetting = memo(() => {
           onClear={() => void clearHotkeyBinding(item.id)}
         />
       ),
-      label: t(`${item.id}.title`, { ns: 'hotkey' }),
+      label,
       name: item.id,
     };
   };

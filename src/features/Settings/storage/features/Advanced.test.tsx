@@ -1,4 +1,5 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { ModalHost } from '@lobehub/ui';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { type ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -72,7 +73,32 @@ describe('AdvancedActions', () => {
     render(<AdvancedActions />, { wrapper: createWrapper(false) });
 
     expect(screen.queryByText('analytics.title')).toBeNull();
-    expect(screen.getByText('storage.actions.title')).toBeDefined();
+    expect(screen.getByText('storage.transfer.title')).toBeDefined();
+  });
+
+  it('keeps the reset confirmation open on failure and allows a retry', async () => {
+    const resetSettings = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('Offline'))
+      .mockResolvedValueOnce(undefined);
+    useUserStore.setState({ resetSettings });
+    render(
+      <>
+        <AdvancedActions />
+        <ModalHost />
+      </>,
+      { wrapper: createWrapper(false) },
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'danger.reset.action' }));
+    const dialog = await screen.findByRole('dialog');
+    const button = within(dialog).getByRole('button', { name: 'danger.reset.action' });
+    fireEvent.click(button);
+    await waitFor(() => expect(button).toBeEnabled());
+    expect(dialog).toBeVisible();
+    fireEvent.click(button);
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(resetSettings).toHaveBeenCalledTimes(2);
   });
 
   it('shows telemetry as a fallback when About settings are hidden', () => {
