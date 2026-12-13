@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 
 import { InlineErrorText } from '@/components/InlineErrorText';
 import { type InlineErrorState, toInlineError } from '@/components/InlineErrorText/errorDetail';
+import { openRenameModal } from '@/components/RenameModal';
 import { createDataset, renameDataset } from '@/features/LobeBench/datasetCases';
 import { type LobeBenchCase } from '@/features/LobeBench/useLobeBench';
 
@@ -106,69 +107,22 @@ export const openCreateDatasetModal = (props: CreateDatasetFormProps) =>
     width: 480,
   });
 
-interface RenameDatasetFormProps {
-  dataset: PicksDatasetOption;
-  onSaved?: () => Promise<unknown> | void;
-}
-
-const RenameDatasetForm = memo<RenameDatasetFormProps>(({ dataset, onSaved }) => {
-  const { t } = useTranslation('eval');
-  const { close } = useModalContext();
-  const [name, setName] = useState(dataset.name);
-  const [saving, setSaving] = useState(false);
-  /** Rename failure shown above the buttons; the modal stays open with the user's input. */
-  const [error, setError] = useState<InlineErrorState | null>(null);
-
-  const submit = async () => {
-    const trimmed = name.trim();
-    if (!trimmed) return;
-    setError(null);
-    setSaving(true);
-    try {
-      await renameDataset(dataset, trimmed);
-      await onSaved?.();
-      close();
-    } catch (cause) {
-      console.error('Failed to rename Lobe Bench dataset:', cause);
-      setError(toInlineError(t('lobeBench.picks.renameFailedRetry'), cause));
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  return (
-    <Flexbox gap={16}>
-      <Input
-        autoFocus
-        id={'lobe-bench-dataset-name'}
-        value={name}
-        onPressEnter={submit}
-        onChange={(e) => {
-          setName(e.target.value);
-          setError(null);
-        }}
-      />
-      {error && <InlineErrorText detail={error.detail}>{error.summary}</InlineErrorText>}
-      <Flexbox horizontal gap={8} justify={'flex-end'}>
-        <Button onClick={close}>{t('common.cancel')}</Button>
-        <Button disabled={!name.trim()} loading={saving} type={'primary'} onClick={submit}>
-          {t('common.save')}
-        </Button>
-      </Flexbox>
-    </Flexbox>
-  );
-});
-
-RenameDatasetForm.displayName = 'LobeBenchRenameDatasetForm';
-
 /** Opens the dialog that renames a dataset made of library cases. */
 export const openRenameDatasetModal = (
   dataset: PicksDatasetOption,
   onSaved?: () => Promise<unknown> | void,
 ) =>
-  createModal({
-    content: <RenameDatasetForm dataset={dataset} onSaved={onSaved} />,
-    footer: null,
+  openRenameModal({
+    defaultValue: dataset.name,
+    label: translate('lobeBench.picks.name', { ns: 'eval' }),
+    onSave: async (name) => {
+      try {
+        await renameDataset(dataset, name);
+        await onSaved?.();
+      } catch (cause) {
+        console.error('Failed to rename Lobe Bench dataset:', cause);
+        return toInlineError(translate('lobeBench.picks.renameFailedRetry', { ns: 'eval' }), cause);
+      }
+    },
     title: translate('lobeBench.picks.rename', { ns: 'eval' }),
-    width: 420,
   });

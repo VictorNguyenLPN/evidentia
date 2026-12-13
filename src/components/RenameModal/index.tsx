@@ -3,7 +3,6 @@
 import {
   Button,
   createModal,
-  Flexbox,
   Input,
   ModalFooter,
   type ModalInstance,
@@ -11,115 +10,119 @@ import {
   useModalContext,
 } from '@lobehub/ui';
 import { t } from 'i18next';
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { densityVars } from '@/styles/densityVars';
+import { InlineErrorText } from '@/components/InlineErrorText';
+import type { InlineErrorState } from '@/components/InlineErrorText/errorDetail';
+import { ModalBody, ModalSection } from '@/components/ModalLayout';
 
-interface RenameModalContentProps {
-  defaultValue: string;
-  description?: string;
-  label?: string;
-  maxLength?: number;
-  onSave: (newTitle: string) => void | Promise<void>;
-}
-
-const RenameModalContent = memo<RenameModalContentProps>(
-  ({ defaultValue, description, label, maxLength, onSave }) => {
-    const { t: tCommon } = useTranslation('common');
-    const { close } = useModalContext();
-    const [value, setValue] = useState(defaultValue);
-    const [loading, setLoading] = useState(false);
-    const inputRef = useRef<HTMLInputElement>(null);
-
-    useEffect(() => {
-      queueMicrotask(() => {
-        inputRef.current?.focus();
-        inputRef.current?.select();
-      });
-    }, []);
-
-    const handleSave = useCallback(async () => {
-      if (loading) return;
-      const next = value.trim();
-      if (!next || next === defaultValue) {
-        close();
-        return;
-      }
-      setLoading(true);
-      try {
-        await onSave(next);
-        close();
-      } catch {
-        // A rejected save keeps the dialog open so the typed title can be
-        // retried; `onSave` owns reporting the failure.
-      } finally {
-        setLoading(false);
-      }
-    }, [close, defaultValue, loading, onSave, value]);
-
-    return (
-      <>
-        <Flexbox gap={12} style={{ padding: densityVars.modalPadding }}>
-          {description ? <Text type={'secondary'}>{description}</Text> : null}
-          <Input
-            autoFocus
-            aria-label={label ? undefined : tCommon('rename')}
-            label={label}
-            maxLength={maxLength}
-            ref={inputRef}
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            onPressEnter={handleSave}
-          />
-        </Flexbox>
-        <ModalFooter>
-          <Button disabled={loading} onClick={close}>
-            {tCommon('cancel')}
-          </Button>
-          <Button loading={loading} type={'primary'} onClick={handleSave}>
-            {tCommon('save')}
-          </Button>
-        </ModalFooter>
-      </>
-    );
-  },
-);
-
-RenameModalContent.displayName = 'RenameModalContent';
+type RenameFeedback = string | InlineErrorState | void;
 
 export interface OpenRenameModalProps {
+  allowEmpty?: boolean;
   defaultValue: string;
   description?: string;
   label?: string;
   maxLength?: number;
-  onSave: (newTitle: string) => void | Promise<void>;
+  onSave: (newTitle: string) => RenameFeedback | Promise<RenameFeedback>;
+  placeholder?: string;
+  submitLabel?: string;
   title?: string;
+  validate?: (newTitle: string) => string | undefined;
 }
 
-export const openRenameModal = ({
+const RenameModalContent = ({
+  allowEmpty,
   defaultValue,
   description,
   label,
   maxLength,
   onSave,
-  title,
-}: OpenRenameModalProps): ModalInstance =>
+  placeholder,
+  submitLabel,
+  validate,
+}: OpenRenameModalProps) => {
+  const { t } = useTranslation('common');
+  const { close } = useModalContext();
+  const id = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [value, setValue] = useState(defaultValue);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<InlineErrorState>();
+  const next = value.trim();
+  const canSave = (allowEmpty || !!next) && next !== defaultValue.trim();
+
+  useEffect(() => {
+    queueMicrotask(() => {
+      inputRef.current?.focus();
+      inputRef.current?.select();
+    });
+  }, []);
+
+  const handleSave = async () => {
+    if (loading || !canSave) return;
+    const validationError = validate?.(next);
+    if (validationError) {
+      setError({ summary: validationError });
+      return;
+    }
+
+    setError(undefined);
+    setLoading(true);
+    try {
+      const feedback = await onSave(next);
+      if (feedback) {
+        setError(typeof feedback === 'string' ? { summary: feedback } : feedback);
+        return;
+      }
+      close();
+    } catch {
+      // Callers that reject report the failure themselves. Keep the typed name available to retry.
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <ModalBody>
+        <ModalSection heading={label ?? t('renameName')} labelFor={id}>
+          {description && <Text type="secondary">{description}</Text>}
+          <Input
+            autoFocus
+            id={id}
+            maxLength={maxLength}
+            placeholder={placeholder}
+            readOnly={loading}
+            ref={inputRef}
+            value={value}
+            onPressEnter={handleSave}
+            onChange={(event) => {
+              setValue(event.target.value);
+              setError(undefined);
+            }}
+          />
+          {error && <InlineErrorText detail={error.detail}>{error.summary}</InlineErrorText>}
+        </ModalSection>
+      </ModalBody>
+      <ModalFooter>
+        <Button disabled={loading} onClick={close}>
+          {t('cancel')}
+        </Button>
+        <Button disabled={!canSave} loading={loading} type="primary" onClick={handleSave}>
+          {submitLabel ?? t('save')}
+        </Button>
+      </ModalFooter>
+    </>
+  );
+};
+
+export const openRenameModal = (props: OpenRenameModalProps): ModalInstance =>
   createModal({
-    content: (
-      <RenameModalContent
-        defaultValue={defaultValue}
-        description={description}
-        label={label}
-        maxLength={maxLength}
-        onSave={onSave}
-      />
-    ),
+    content: <RenameModalContent {...props} />,
     footer: null,
     maskClosable: true,
-    styles: {
-      content: { padding: 0 },
-    },
-    title: title ?? t('rename', { ns: 'common' }),
+    title: props.title ?? t('rename', { ns: 'common' }),
     width: 'min(90vw, 480px)',
   });

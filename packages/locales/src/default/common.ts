@@ -660,6 +660,7 @@ export default {
   'regenerate': 'Regenerate',
   'releaseNotes': 'Version Details',
   'rename': 'Rename',
+  'renameName': 'Name',
   'reset': 'Reset',
   'resourceUnavailable': 'This resource is unavailable or you no longer have access',
   'restoreToInput': 'Restore to input',

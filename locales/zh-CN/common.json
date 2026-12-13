@@ -644,6 +644,7 @@
   "regenerate": "重新生成",
   "releaseNotes": "版本详情",
   "rename": "重命名",
+  "renameName": "名称",
   "reset": "重置",
   "resourceUnavailable": "此资源已失效或您无权访问",
   "restartToUpdate": "重启以更新",
