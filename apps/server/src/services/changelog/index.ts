@@ -30,7 +30,7 @@ export class ChangelogService {
             {
               date: release.published_at.slice(0, 10),
               id: release.tag_name,
-              versionRange: [release.tag_name.replace(/^v/, '')],
+              versionRange: [release.tag_name.replace(/^(?:evidentia-)?v/, '')],
             },
           ],
     );

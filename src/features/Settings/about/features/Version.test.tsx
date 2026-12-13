@@ -9,6 +9,7 @@ const state = vi.hoisted(() => ({
   recheck: vi.fn(),
 }));
 
+vi.mock('./appVersion', () => ({ APP_VERSION: '0.2.0-beta.7' }));
 vi.mock('@/components/Branding', () => ({ ProductLogo: () => null }));
 vi.mock('@/const/url', () => ({
   ABOUT: '',
@@ -44,9 +45,9 @@ describe('Web About version', () => {
     state.recheck.mockReset();
   });
 
-  it('shows the product identity and attribution', () => {
+  it('shows the installed Web build version and product attribution', () => {
     render(<Version />);
-    expect(screen.getByText('v1.0.0')).toBeInTheDocument();
+    expect(screen.getByText('v0.2.0-beta.7')).toBeInTheDocument();
     expect(
       screen.getByText(/Vietnamese Legal AI Agentic System · Developed from LobeHub/),
     ).toBeInTheDocument();
