@@ -177,6 +177,8 @@ const AccountMenu = ({
         open={open}
         placement="topLeft"
         popupProps={stylex.props(styles.popup)}
+        // Keep the leading edge anchored even when it lands inside the collision padding.
+        positionerProps={{ collisionAvoidance: { align: 'shift', fallbackAxisSide: 'none' } }}
         onOpenChange={(nextOpen, details) => {
           setOpen(nextOpen);
           if (!nextOpen && details.reason === 'item-press') closeDrawer?.();

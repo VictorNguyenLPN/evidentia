@@ -34,6 +34,44 @@ const settleBox = async (world: CustomWorld, target: Locator) => {
 const settleRail = (world: CustomWorld) =>
   settleBox(world, world.page.locator('[data-testid="home-rail"]:visible'));
 
+Then(
+  "opening the account menu from a wide sidebar keeps it at the avatar button's left edge",
+  async function (this: CustomWorld) {
+    const { page } = this;
+    await page.goto('/settings/profile', { waitUntil: 'domcontentloaded' });
+    const sidebar = page.locator('aside[data-placement="left"]');
+    const resizeHandle = sidebar.getByRole('separator').filter({ visible: true });
+    await resizeHandle.press('End');
+    await expect(resizeHandle).toHaveAttribute('aria-valuenow', '400');
+
+    await page.evaluate(() => {
+      // Zoom puts the trigger inside the collision padding, where it used to flip.
+      document.documentElement.style.zoom = '0.8';
+    });
+    const account = sidebar.locator('button[data-billboard-anchor][aria-haspopup="menu"]');
+    await settleBox(this, account);
+    await account.click();
+
+    const menu = page.getByRole('menu');
+    await expect(menu).toBeVisible();
+    const offset = await menu.evaluate(async (popup) => {
+      const anchor = document.querySelector(
+        'aside[data-placement="left"] button[data-billboard-anchor][aria-expanded="true"]',
+      )!;
+      let maxOffset = 0;
+      for (let frame = 0; frame < 12; frame++) {
+        await new Promise(requestAnimationFrame);
+        maxOffset = Math.max(
+          maxOffset,
+          Math.abs(popup.getBoundingClientRect().left - anchor.getBoundingClientRect().left),
+        );
+      }
+      return maxOffset;
+    });
+    expect(offset).toBeLessThanOrEqual(2);
+  },
+);
+
 /**
  * Drive the dashboard scroller back to the top and prove it landed. Steps that
  * measure pinned chrome against the columns only hold at scrollTop 0, and an
