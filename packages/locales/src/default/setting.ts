@@ -1753,6 +1753,8 @@ export default {
   'settingConversation.display.title': 'Message Display',
   'settingConversation.input.title': 'Input & Sending',
   'settingConversation.reply.title': 'Replies',
+  'settingConversation.themes.title': 'Message Styles',
+  'settingConversation.themes.preview': 'Preview',
   'settingConversation.voiceMessage.desc':
     'Show the voice message button in the chat input to record and send voice messages.',
   'settingConversation.voiceMessage.title': 'Voice Message',

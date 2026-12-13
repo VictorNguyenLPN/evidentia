@@ -169,7 +169,9 @@ const FontSettings = memo(() => {
         minWidth: undefined,
       },
     ],
-    extra: <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />,
+    extra: saveStatus !== 'idle' && (
+      <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />
+    ),
     title: t('settingAppearance.font.title'),
   };
 
