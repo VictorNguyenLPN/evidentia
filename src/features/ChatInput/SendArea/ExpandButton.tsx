@@ -14,7 +14,7 @@ const styles = stylex.create({
   revealOnComposerHover: {
     opacity: {
       default: null,
-      [stylex.when.ancestor(':not(:hover)', composerHoverMarker)]: 0,
+      [stylex.when.ancestor(':not(:hover):not(:focus-within)', composerHoverMarker)]: 0,
       [stylex.when.ancestor(':hover', composerHoverMarker)]: 1,
     },
   },
@@ -25,18 +25,18 @@ const ExpandButton = memo(() => {
   const mobile = useIsMobileWeb();
   const [expand, setExpand, editor] = useChatInputStore((s) => [s.expand, s.setExpand, s.editor]);
   const { allowed: canUseChatInputAction, reason } = usePermission('create_content');
+  const label = t(expand ? 'actions.expand.off' : 'actions.expand.on');
   return (
     <ActionIcon
+      aria-label={label}
       className={stylex.props(!mobile && !expand && styles.revealOnComposerHover).className}
       disabled={!canUseChatInputAction}
       icon={expand ? Minimize2Icon : Maximize2Icon}
       size={{ blockSize: 32, size: 16, strokeWidth: 2.3 }}
+      title={canUseChatInputAction ? label : reason}
       style={{
         zIndex: 10,
       }}
-      title={
-        canUseChatInputAction ? t(expand ? 'actions.expand.off' : 'actions.expand.on') : reason
-      }
       onClick={() => {
         if (!canUseChatInputAction) return;
         setExpand?.(!expand);

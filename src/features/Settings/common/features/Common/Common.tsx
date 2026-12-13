@@ -15,6 +15,7 @@ import { CommonSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Appea
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { imageUrl } from '@/const/url';
 import { isDesktop } from '@/const/version';
+import { fieldLabelStyles } from '@/features/Settings/features/fieldLabel';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useSaveState } from '@/hooks/useSaveState';
@@ -119,28 +120,35 @@ const Common = memo(() => {
     },
     {
       children: (
-        <Flexbox horizontal justify={'flex-end'}>
-          <Select
-            defaultValue={language}
-            options={[{ label: t('settingCommon.lang.autoMode'), value: 'auto' }, ...localeOptions]}
-            optionRender={(option) => (
-              <span
-                style={{
-                  flex: 1,
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap',
-                }}
-                onMouseEnter={() => preloadLang(option.value as LocaleMode)}
-              >
-                {option.label}
-              </span>
-            )}
-            style={{
-              width: '50%',
-            }}
-            onChange={handleLangChange}
-          />
+        <Flexbox align="flex-end">
+          <Flexbox width="min(100%, 240px)">
+            <Select
+              classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
+              label={t('settingCommon.lang.title')}
+              value={language}
+              optionRender={(option) => (
+                <span
+                  style={{
+                    flex: 1,
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}
+                  onMouseEnter={() => preloadLang(option.value as LocaleMode)}
+                >
+                  {option.label}
+                </span>
+              )}
+              options={[
+                { label: t('settingCommon.lang.autoMode'), value: 'auto' },
+                ...localeOptions,
+              ]}
+              style={{
+                width: '100%',
+              }}
+              onChange={handleLangChange}
+            />
+          </Flexbox>
         </Flexbox>
       ),
       label: (
@@ -212,7 +220,9 @@ const Common = memo(() => {
 
   const themeFormGroup: FormGroupItem<UserGeneralConfig> = {
     children: mobile ? fields.filter((field) => field.name !== 'interfaceDensity') : fields,
-    extra: <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />,
+    extra: saveStatus !== 'idle' && (
+      <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />
+    ),
     title: t('settingCommon.title'),
   };
 

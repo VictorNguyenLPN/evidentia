@@ -20,6 +20,12 @@
 
 ![Evidentia legal research on desktop and mobile](docs/images/evidentia-preview.webp)
 
+## Evidentia 0.1.0-beta.2
+
+Start a legal question in Chat or switch to Work to continue in a project. Public documents lets you find a law by title or number and download it as Markdown. In Spaces, you can share files for reading and invite others to edit a page. Administrators can now manage model providers and monitor legal document indexing.
+
+See the [beta.2 release notes](docs/releases/0.1.0-beta.2.md) for changes since beta.1, local startup measurements, and database upgrade instructions.
+
 ## Local development
 
 1. Use the versions in `package.json` and `.github/actions/setup-env/action.yml`.

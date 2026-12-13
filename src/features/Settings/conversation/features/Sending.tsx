@@ -157,7 +157,9 @@ const Sending = memo(() => {
       followUpBehaviorItem,
       restartUnsteerableItem,
     ].filter((item): item is FormFieldProps => !!item),
-    extra: <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />,
+    extra: saveStatus !== 'idle' && (
+      <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />
+    ),
     title: t('settingConversation.input.title'),
   };
 

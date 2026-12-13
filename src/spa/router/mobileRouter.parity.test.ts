@@ -2,8 +2,10 @@ import type { RouteObject } from 'react-router';
 import { matchRoutes } from 'react-router';
 import { describe, expect, it } from 'vitest';
 
-import { mainAreaMetaRoutes } from './desktopRouter.config';
+import { createMainAreaRouteFactory } from './desktopRouter.shared';
 import { mobileRoutes } from './mobileRouter.config';
+
+const mainAreaMetaRoutes = [{ children: createMainAreaRouteFactory()(), path: '/' }];
 
 /** Every leaf path pattern of a route tree, joined from the root. */
 const collectLeafPatterns = (routes: RouteObject[], prefix = ''): string[] =>
@@ -43,7 +45,8 @@ const MOBILE_UNSUPPORTED = [
 ];
 
 const desktopUrls = [...new Set(collectLeafPatterns(mainAreaMetaRoutes).map(toSampleUrl))]
-  .filter((url) => url !== '/rest')
+  // Desktop redirects these wildcard aliases. Mobile owns an explicit group detail and its own fallback.
+  .filter((url) => url !== '/rest' && !/^\/(?:acme\/)?(?:agents|group)\/rest$/.test(url))
   .sort();
 
 describe('mobile router parity with the desktop main area', () => {

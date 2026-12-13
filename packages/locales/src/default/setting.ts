@@ -1137,7 +1137,7 @@ export default {
   'danger.reset.action': 'Reset Now',
   'danger.reset.confirm': 'Reset all settings?',
   'danger.reset.currentVersion': 'Current Version',
-  'danger.reset.desc': 'Restore all settings to defaults. Your data wont be deleted.',
+  'danger.reset.desc': 'Restore all settings to defaults and keep your data.',
   'danger.reset.success': 'All settings have been reset',
   'danger.reset.title': 'Reset All Settings',
   'defaultAgent.model.desc': 'Model used when creating new agents',
@@ -1177,6 +1177,7 @@ export default {
   'hotkey.group.conversation': 'Conversation',
   'hotkey.group.desktop': 'Desktop',
   'hotkey.group.essential': 'Essential',
+  'hotkey.group.essentialDesc': 'Select a shortcut and press a key combination to change it.',
   'hotkey.invalidCombination':
     'The hotkey must include at least one modifier key (Ctrl, Alt, Shift) and one regular key',
   'hotkey.record': 'Press a key to record the hotkey',
@@ -1753,6 +1754,8 @@ export default {
   'settingConversation.display.title': 'Message Display',
   'settingConversation.input.title': 'Input & Sending',
   'settingConversation.reply.title': 'Replies',
+  'settingConversation.themes.title': 'Message Styles',
+  'settingConversation.themes.preview': 'Preview',
   'settingConversation.voiceMessage.desc':
     'Show the voice message button in the chat input to record and send voice messages.',
   'settingConversation.voiceMessage.title': 'Voice Message',
@@ -2006,7 +2009,7 @@ export default {
     'Turns voice messages into text for external agents that only accept text',
   'serviceModel.voice.title': 'Voice',
   'serviceModel.topicAutoSummary.desc':
-    'Summarizes topics created in the rolling 24-hour window after one hour without message activity.',
+    'Summarizes chats created in the rolling 24-hour window after one hour without message activity.',
   'settingSystemTools.appEnvironment.chromium.desc': 'Chromium browser engine version',
   'settingSystemTools.appEnvironment.desc': 'Built-in runtime versions in the desktop app',
   'settingSystemTools.appEnvironment.electron.desc': 'Electron framework version',
@@ -2184,6 +2187,8 @@ When I am ___, I need ___
   'storage.actions.import.button': 'Import',
   'storage.actions.import.title': 'Import Data',
   'storage.actions.title': 'Advanced Operations',
+  'storage.maintenance.title': 'Settings Maintenance',
+  'storage.transfer.title': 'Data Transfer',
   'storage.desc': 'Current storage usage in the browser',
   'storage.embeddings.used': 'Vector Storage',
   'storage.migration.title': 'Data Migration',
@@ -2431,7 +2436,7 @@ When I am ___, I need ___
   'trash.desc':
     'Deleted items stay here for {{days}} days and can be restored. After that they are removed permanently.',
   'trash.empty.desc':
-    'Topics, agents and messages you delete land here for {{days}} days before they are removed for good.',
+    'Chats, agents and messages you delete land here for {{days}} days before they are removed for good.',
   'trash.empty.title': 'Trash is empty',
   'trash.emptyConfirm.content': 'Permanently delete {{count}} item(s)? This cannot be undone.',
   'trash.emptyConfirm.filteredTitle': 'Empty filtered items',
@@ -2464,7 +2469,7 @@ When I am ___, I need ___
     'This message already has a newer thread. Move that thread to trash first, then restore this one.',
   'trash.restore.failed.notFound': 'This item no longer exists.',
   'trash.restore.failed.parentTrashed':
-    'Its agent, topic, channel or previous message is still in the trash. Restore that first.',
+    'Its agent, chat, channel or previous message is still in the trash. Restore that first.',
   'trash.restore.success': 'Restored',
   'trash.purge.blocked':
     '{{count}} item(s) are still finishing their work and stayed in the trash. Try again in a moment.',
@@ -2478,7 +2483,7 @@ When I am ___, I need ___
   'trash.type.dashboard': 'Dashboard',
   'trash.type.message': 'Message',
   'trash.type.task': 'Task',
-  'trash.type.topic': 'Topic',
+  'trash.type.topic': 'Chat',
   'trash.type.widget': 'Widget',
   'trash.type.document': 'Document',
   'trash.type.file': 'File',

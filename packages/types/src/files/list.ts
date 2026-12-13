@@ -53,6 +53,10 @@ export interface FileListItem {
    * Parent folder ID (for folder hierarchy)
    */
   parentId?: string | null;
+  /** Grant to the Spaces viewer, independently of public-link visibility. */
+  personalAccess?: 'view' | 'edit';
+  personalVisibility?: 'private' | 'public';
+  shareId?: string;
   size: number;
   slug?: string | null;
   sourceType: string;

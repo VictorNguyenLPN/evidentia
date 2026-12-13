@@ -3,47 +3,49 @@
 import { isDesktop } from '@lobechat/const';
 import { Flexbox } from '@lobehub/ui';
 
+import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
+
 import { SkeletonBar } from '../../Bar';
 import { SettingsFormSkeleton, SWITCH_CONTROL } from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
-/** The idle auto-save hint ("loaded the latest version") on the right of a group head. */
-const SAVE_HINT = <SkeletonBar height={20} width={102} />;
-
-/** A `Select` at 50% of the 335px control column, right-aligned as the loaded one. */
-const HALF_SELECT = (
+const LANGUAGE_SELECT = (
   <Flexbox horizontal justify={'flex-end'} width={'100%'}>
-    <SkeletonBar height={32} width={'50%'} />
+    <SkeletonBar height={32} width={'min(100%, 240px)'} />
   </Flexbox>
 );
 
 /** General: theme picker, language, motion and density. */
 export const CommonSectionSkeleton = () => {
   const text = useSkeletonText('setting');
+  const mobile = useIsMobileWeb();
 
   return (
     <SettingsFormSkeleton
       groups={[
         {
-          extra: SAVE_HINT,
           items: [
             {
-              control: { height: 86, radius: 8, width: 332 },
+              control: mobile ? { height: 44, width: 128 } : { height: 86, radius: 8, width: 332 },
               label: text('settingCommon.themeMode.title', 32, 14),
               minWidth: undefined,
             },
-            { control: HALF_SELECT, label: text('settingCommon.lang.title', 32, 14) },
+            { control: LANGUAGE_SELECT, label: text('settingCommon.lang.title', 32, 14) },
             {
               control: { height: 38, radius: 8, width: 230 },
               label: text('settingAppearance.animationMode.title', 64, 14),
               minWidth: undefined,
             },
-            {
-              control: { height: 38, radius: 8, width: 165 },
-              label: text('settingAppearance.density.title', 64, 14),
-              minWidth: undefined,
-            },
+            ...(mobile
+              ? []
+              : [
+                  {
+                    control: { height: 38, radius: 8, width: 165 },
+                    label: text('settingAppearance.density.title', 64, 14),
+                    minWidth: undefined,
+                  },
+                ]),
           ],
           title: text('settingCommon.title', 72),
         },
@@ -52,21 +54,16 @@ export const CommonSectionSkeleton = () => {
   );
 };
 
-/** Theme: the 332x200 preview, then the primary and neutral swatch rows. */
+/** Theme: primary and neutral swatches, followed by the desktop preview. */
 export const AppearanceSectionSkeleton = () => {
   const text = useSkeletonText('setting');
+  const mobile = useIsMobileWeb();
 
   return (
     <SettingsFormSkeleton
       groups={[
         {
-          extra: SAVE_HINT,
           items: [
-            {
-              control: { height: 200, radius: 8, width: 332 },
-              label: text('settingAppearance.preview.title', 48, 14),
-              minWidth: undefined,
-            },
             {
               control: { height: 24, radius: 12, width: 425 },
               label: text('settingAppearance.primaryColor.title', 48, 14),
@@ -77,6 +74,15 @@ export const AppearanceSectionSkeleton = () => {
               label: text('settingAppearance.neutralColor.title', 48, 14),
               minWidth: undefined,
             },
+            ...(mobile
+              ? []
+              : [
+                  {
+                    control: { height: 200, radius: 8, width: 332 },
+                    label: text('settingAppearance.preview.title', 48, 14),
+                    minWidth: undefined,
+                  },
+                ]),
           ],
           title: text('settingAppearance.title', 72),
         },
@@ -122,7 +128,6 @@ export const FontSectionSkeleton = () => {
     <SettingsFormSkeleton
       groups={[
         {
-          extra: SAVE_HINT,
           items: [
             ...(isDesktop
               ? ['fontFamily', 'fallback', 'monospace', 'monospaceFallback'].map(fontRow)

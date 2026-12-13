@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { buildAgentDocumentPath } from '@/features/AgentDocumentPage/navigation';
-import { docsPagePath } from '@/features/ResourceHome/paths';
+import { pageItemPath } from '@/features/ResourceManager/utils/resourcePath';
 import { useAppOrigin } from '@/hooks/useAppOrigin';
 import { useSingleton } from '@/hooks/useSingleton';
 import { documentService } from '@/services/document';
@@ -114,10 +114,11 @@ export const resolvePortalDocumentPath = (
   documentId: string | undefined,
   agentId: string | undefined,
   agentDocumentId: string | undefined,
+  workspace = false,
 ): string | undefined => {
   if (!documentId) return undefined;
   if (agentId && agentDocumentId) return buildAgentDocumentPath(agentId, documentId);
-  return docsPagePath(documentId);
+  return pageItemPath(documentId, workspace);
 };
 
 /**
@@ -133,7 +134,12 @@ export const usePortalDocumentHeaderActions = () => {
   const appOrigin = useAppOrigin();
   const activeWorkspaceSlug = useActiveWorkspaceSlug();
 
-  const path = resolvePortalDocumentPath(documentId, agentId, agentDocumentId);
+  const path = resolvePortalDocumentPath(
+    documentId,
+    agentId,
+    agentDocumentId,
+    !!activeWorkspaceSlug,
+  );
   const workspacePrefix = activeWorkspaceSlug ? `/${activeWorkspaceSlug}` : '';
   const url =
     path && appOrigin ? `${appOrigin.replace(/\/+$/, '')}${workspacePrefix}${path}` : undefined;

@@ -91,7 +91,9 @@ export class FileService {
   };
 
   // V2.0 Migrate from getFiles to getKnowledgeItems
-  getKnowledgeItems = async (params: QueryFileListParams) => {
+  getKnowledgeItems = async (
+    params: QueryFileListParams & { includePersonalShares?: boolean; personalSharesOnly?: boolean },
+  ) => {
     return lambdaClient.file.getKnowledgeItems.query(params as QueryFileListSchemaType);
   };
 

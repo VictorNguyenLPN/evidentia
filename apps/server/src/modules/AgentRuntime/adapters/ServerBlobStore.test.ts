@@ -2,11 +2,12 @@ import type { LobeChatDatabase } from '@lobechat/database';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FileService } from '@/server/services/file';
+import { findReadableFile } from '@/server/services/file/readableFile';
 
 import { ServerBlobStore } from './ServerBlobStore';
 
-const { getFileAccessUrl, uploadBase64 } = vi.hoisted(() => ({
-  getFileAccessUrl: vi.fn().mockResolvedValue('https://files.example/access'),
+const { createCachedPreSignedUrlForPreview, uploadBase64 } = vi.hoisted(() => ({
+  createCachedPreSignedUrlForPreview: vi.fn().mockResolvedValue('https://files.example/access'),
   uploadBase64: vi.fn().mockResolvedValue({
     fileId: 'file-1',
     key: 'files/image.png',
@@ -14,9 +15,13 @@ const { getFileAccessUrl, uploadBase64 } = vi.hoisted(() => ({
   }),
 }));
 
+vi.mock('@/server/services/file/readableFile', () => ({
+  findReadableFile: vi.fn().mockResolvedValue({ url: 'files/image.png' }),
+}));
+
 vi.mock('@/server/services/file', () => ({
   FileService: vi.fn().mockImplementation(function () {
-    return { getFileAccessUrl, uploadBase64 };
+    return { createCachedPreSignedUrlForPreview, uploadBase64 };
   }),
 }));
 
@@ -35,7 +40,17 @@ describe('ServerBlobStore', () => {
 
     expect(FileService).toHaveBeenCalledTimes(1);
     expect(uploadBase64).toHaveBeenCalledWith('BASE64', 'files/image.png');
-    expect(getFileAccessUrl).toHaveBeenCalledWith({ id: 'file-1' });
+    expect(createCachedPreSignedUrlForPreview).toHaveBeenCalledWith('files/image.png');
+  });
+
+  it('does not sign a caller-supplied object or a file the reader cannot access', async () => {
+    const store = new ServerBlobStore({} as LobeChatDatabase, 'user-1');
+    vi.mocked(findReadableFile).mockResolvedValueOnce(undefined);
+    expect(await store.resolveUrl({ url: 'another-account/private.png' })).toBe('');
+    expect(await store.resolveUrl({ id: 'unreadable', url: 'another-account/private.png' })).toBe(
+      '',
+    );
+    expect(createCachedPreSignedUrlForPreview).not.toHaveBeenCalled();
   });
 
   it('surfaces missing storage configuration only when blob IO is requested', async () => {

@@ -38,10 +38,10 @@ describe('RouteVariants', () => {
     it('should serialize variants with different locales', () => {
       const variants: IRouteVariants = {
         isMobile: false,
-        locale: 'ja-JP',
+        locale: 'vi-VN',
       };
       const result = RouteVariants.serializeVariants(variants);
-      expect(result).toBe('ja-JP__0');
+      expect(result).toBe('vi-VN__0');
     });
 
     it('should serialize variants with custom colors', () => {
@@ -88,7 +88,7 @@ describe('RouteVariants', () => {
     });
 
     it('should handle invalid locale by falling back to default', () => {
-      const serialized = 'invalid-locale__0';
+      const serialized = 'ja-JP__0';
       const result = RouteVariants.deserializeVariants(serialized);
       expect(result).toEqual({
         isMobile: false,
@@ -184,10 +184,10 @@ describe('RouteVariants', () => {
 
     it('should extract different locale from props', async () => {
       const props: DynamicLayoutProps = {
-        params: Promise.resolve({ variants: 'ja-JP__1' }),
+        params: Promise.resolve({ variants: 'vi-VN__1' }),
       };
       const result = await RouteVariants.getLocale(props);
-      expect(result).toBe('ja-JP');
+      expect(result).toBe('vi-VN');
     });
 
     it('should return default locale for invalid props', async () => {
@@ -232,11 +232,11 @@ describe('RouteVariants', () => {
     it('should create variants with multiple custom options', () => {
       const result = RouteVariants.createVariants({
         isMobile: true,
-        locale: 'ja-JP',
+        locale: 'vi-VN',
       });
       expect(result).toEqual({
         isMobile: true,
-        locale: 'ja-JP',
+        locale: 'vi-VN',
       });
     });
 
@@ -286,11 +286,11 @@ describe('RouteVariants', () => {
     });
 
     it('should maintain data integrity for various locales', () => {
-      const locales = ['en-US', 'zh-CN', 'ja-JP', 'ko-KR', 'fr-FR'];
+      const locales = ['en-US', 'zh-CN', 'vi-VN'] as const;
       locales.forEach((locale) => {
         const original: IRouteVariants = {
           isMobile: false,
-          locale: locale as any,
+          locale,
         };
         const serialized = RouteVariants.serializeVariants(original);
         const deserialized = RouteVariants.deserializeVariants(serialized);

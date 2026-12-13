@@ -183,7 +183,7 @@ describe('NavPanel', () => {
     expect(screen.getByTestId('nav-sidebar-skeleton-nav')).toBeInTheDocument();
   });
 
-  it.each(['/project/example', '/resource/library/example'])(
+  it.each(['/project/example'])(
     'reserves the second sidebar header row for %s while mounting',
     (path) => {
       pathname = path;

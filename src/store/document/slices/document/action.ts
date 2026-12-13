@@ -73,7 +73,7 @@ export interface UseFetchDocumentOptions {
  * frame and the network only confirms it.
  */
 export interface UseFetchDocumentResult {
-  data: DocumentItem | null | undefined;
+  data: DocumentDetail['document'] | undefined;
   error: unknown;
   /** SWR's `isLoading` semantics: no value yet and no error. */
   isLoading: boolean;

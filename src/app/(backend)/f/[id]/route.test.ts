@@ -1,10 +1,12 @@
 // @vitest-environment node
 import type { LobeChatDatabase } from '@lobechat/database';
+import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FileModel } from '@/database/models/file';
 import type { FileItem } from '@/database/schemas';
 import { getServerDB } from '@/database/server';
+import { createLambdaContext } from '@/libs/trpc/lambda/context';
 import { FileService } from '@/server/services/file';
 
 import { GET } from './route';
@@ -24,6 +26,7 @@ const fileServiceMocks = vi.hoisted(() => {
   };
 });
 
+vi.mock('@/libs/trpc/lambda/context', () => ({ createLambdaContext: vi.fn() }));
 vi.mock('@/database/models/file', () => ({
   FileModel: {
     getFileById: vi.fn(),
@@ -43,6 +46,9 @@ describe('file proxy route', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(createLambdaContext).mockResolvedValue({ userId: 'owner-user-id' } as Awaited<
+      ReturnType<typeof createLambdaContext>
+    >);
 
     vi.mocked(getServerDB).mockResolvedValue(db);
     vi.mocked(FileModel.getFileById).mockResolvedValue({
@@ -60,7 +66,7 @@ describe('file proxy route', () => {
   });
 
   it('should redirect to a cached presigned preview URL instead of a public full file URL', async () => {
-    const response = await GET(new Request('https://lobehub.com/f/file-id'), {
+    const response = await GET(new NextRequest('https://lobehub.com/f/file-id'), {
       params: Promise.resolve({ id: 'file-id' }),
     });
 
@@ -74,8 +80,19 @@ describe('file proxy route', () => {
     expect(fileServiceMocks.instance.getFullFileUrl).not.toHaveBeenCalled();
   });
 
+  it.each([null, 'another-user'])('requires a grant before issuing a URL to %s', async (userId) => {
+    vi.mocked(createLambdaContext).mockResolvedValue({ userId } as Awaited<
+      ReturnType<typeof createLambdaContext>
+    >);
+    const response = await GET(new NextRequest('http://localhost/f/file-id'), {
+      params: Promise.resolve({ id: 'file-id' }),
+    });
+    expect(response.status).toBe(404);
+    expect(fileServiceMocks.instance.createCachedPreSignedUrlForPreview).not.toHaveBeenCalled();
+  });
+
   it('should redirect download requests to a content-disposition attachment URL', async () => {
-    const response = await GET(new Request('https://lobehub.com/f/file-id?download=1'), {
+    const response = await GET(new NextRequest('https://lobehub.com/f/file-id?download=1'), {
       params: Promise.resolve({ id: 'file-id' }),
     });
 

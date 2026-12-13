@@ -105,6 +105,9 @@ export const useChatMarkdown = ({
         // @deprecated Inline HTML preview and streaming are superseded by Canvas; kept for existing messages.
         enableHtmlPreview: true,
         enableStream,
+        headerMultiple: 0.4,
+        lineHeight: 1.75,
+        marginMultiple: 1.5,
         rehypePlugins,
         remarkPlugins,
         showFootnotes: !citations?.length || citations.every((item) => item.title !== item.url),

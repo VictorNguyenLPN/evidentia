@@ -25,6 +25,9 @@ export const lambdaRouter = router({
   agentLabel: lazy(() => import('./agentLabel').then((m) => m.agentLabelRouter)),
   agentSkills: lazy(() => import('./agentSkills').then((m) => m.agentSkillsRouter)),
   environment: lazy(() => import('./environment').then((m) => m.environmentRouter)),
+  personalResourceShare: lazy(() =>
+    import('./personalResourceShare').then((m) => m.personalResourceShareRouter),
+  ),
   favorite: lazy(() => import('./favorite').then((m) => m.favoriteRouter)),
   sandboxStorage: lazy(() => import('./sandboxStorage').then((m) => m.sandboxStorageRouter)),
   agentTrace: lazy(() => import('./agentTrace').then((m) => m.agentTraceRouter)),

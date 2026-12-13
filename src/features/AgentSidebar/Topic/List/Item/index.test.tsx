@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { Pin } from 'lucide-react';
 import type { KeyboardEvent, MouseEvent, ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -29,10 +29,8 @@ const currentUserIdMock = vi.hoisted(() => ({ value: 'user-1' as string | undefi
 const hasDraftMock = vi.hoisted(() => ({ value: false }));
 const isDesktopMock = vi.hoisted(() => ({ value: false }));
 const renameMock = vi.hoisted(() => ({
-  autoRename: vi.fn(),
   canRename: true,
   openRename: vi.fn(),
-  saveTitle: vi.fn(),
 }));
 const electronTabMocks = vi.hoisted(() => ({
   activateTab: vi.fn(),
@@ -218,16 +216,8 @@ vi.mock('./metaCardData', async (importOriginal) => {
   };
 });
 vi.mock('./Actions', () => ({
-  Actions: ({
-    onRename,
-    showInlineArchive,
-  }: {
-    onRename?: () => void;
-    showInlineArchive?: boolean;
-  }) => (
-    <div data-show-inline-archive={String(!!showInlineArchive)} data-testid="topic-actions">
-      <button data-testid="menu-rename" type="button" onClick={onRename} />
-    </div>
+  Actions: ({ showInlineArchive }: { showInlineArchive?: boolean }) => (
+    <div data-show-inline-archive={String(!!showInlineArchive)} data-testid="topic-actions" />
   ),
 }));
 vi.mock('./useRenameTopic', () => ({ useRenameTopic: () => renameMock }));
@@ -347,7 +337,7 @@ describe('TopicItem active state', () => {
       }
       expect(screen.getByTestId('nav-item')).toHaveAttribute(
         'data-href',
-        '/team/?project=project-1&topic=project-topic',
+        '/team/?project=project-1&chat=project-topic',
       );
       expect(screen.getByTestId('nav-item')).toHaveAttribute('data-active', 'true');
     },
@@ -398,7 +388,7 @@ describe('TopicItem active state', () => {
   it('prefixes the cmd-click href with the active workspace slug', () => {
     render(<TopicItem id="tpc_test" title="Topic" />);
 
-    expect(screen.getByTestId('nav-item')).toHaveAttribute('data-href', '/team/?topic=tpc_test');
+    expect(screen.getByTestId('nav-item')).toHaveAttribute('data-href', '/team/?chat=tpc_test');
   });
 
   it('shows running elapsed time in the nav item extra slot', () => {
@@ -721,100 +711,20 @@ describe('TopicItem double click on desktop', () => {
   });
 });
 
-describe('TopicItem inline rename', () => {
+describe('TopicItem rename', () => {
   beforeEach(() => {
     renameMock.canRename = true;
-    renameMock.autoRename.mockClear();
-    renameMock.saveTitle.mockClear();
-    useTopicNavigationMock.mockReturnValue({
-      focusTopicPopup: vi.fn().mockResolvedValue(false),
-      isInAgentSubRoute: false,
-      isInTopicContextRoute: false,
-      navigateToTopic: vi.fn(),
-      routeTopicId: undefined,
-      urlTopicId: undefined,
-    });
+    renameMock.openRename.mockClear();
   });
 
-  const startEditing = () => {
+  it('opens the modal on double click and keeps the sidebar row visible', () => {
     render(<TopicItem id="tpc_test" title="Topic" />);
+
     fireEvent.doubleClick(screen.getByTestId('nav-item-title'));
-    return screen.getByRole('textbox') as HTMLInputElement;
-  };
 
-  it('turns the title into a selected input in place on double click', () => {
-    const input = startEditing();
-
-    expect(input.value).toBe('Topic');
-    expect(document.activeElement).toBe(input);
-    expect([input.selectionStart, input.selectionEnd]).toEqual([0, 'Topic'.length]);
-    expect(screen.queryByTestId('nav-item')).not.toBeInTheDocument();
-  });
-
-  it('saves the trimmed title on Enter and leaves edit mode', () => {
-    const input = startEditing();
-
-    fireEvent.change(input, { target: { value: '  Renamed  ' } });
-    fireEvent.keyDown(input, { key: 'Enter' });
-
-    expect(renameMock.saveTitle).toHaveBeenCalledTimes(1);
-    expect(renameMock.saveTitle).toHaveBeenCalledWith('Renamed');
-    expect(screen.queryByTestId('topic-title-editor')).not.toBeInTheDocument();
-  });
-
-  it('saves when the input loses focus', () => {
-    const input = startEditing();
-
-    fireEvent.change(input, { target: { value: 'Renamed' } });
-    fireEvent.blur(input);
-
-    expect(renameMock.saveTitle).toHaveBeenCalledWith('Renamed');
-  });
-
-  it('discards the edit on Escape', () => {
-    const input = startEditing();
-
-    fireEvent.change(input, { target: { value: 'Renamed' } });
-    fireEvent.keyDown(input, { key: 'Escape' });
-
-    expect(renameMock.saveTitle).not.toHaveBeenCalled();
-    expect(screen.getByTestId('nav-item')).toBeInTheDocument();
-  });
-
-  it('saves nothing for an empty title', () => {
-    const input = startEditing();
-
-    fireEvent.change(input, { target: { value: '   ' } });
-    fireEvent.keyDown(input, { key: 'Enter' });
-
-    expect(renameMock.saveTitle).not.toHaveBeenCalled();
-  });
-
-  it('saves nothing for an unchanged title', () => {
-    const input = startEditing();
-
-    fireEvent.keyDown(input, { key: 'Enter' });
-
-    expect(renameMock.saveTitle).not.toHaveBeenCalled();
-  });
-
-  it('generates a title with the auto-rename button instead of saving the typed one', () => {
-    const input = startEditing();
-    fireEvent.change(input, { target: { value: 'Typed' } });
-
-    fireEvent.click(screen.getByRole('button'));
-
-    expect(renameMock.autoRename).toHaveBeenCalledTimes(1);
-    expect(renameMock.saveTitle).not.toHaveBeenCalled();
-    expect(screen.queryByTestId('topic-title-editor')).not.toBeInTheDocument();
-  });
-
-  it('edits in place from the menu Rename', () => {
-    render(<TopicItem id="tpc_test" title="Topic" />);
-
-    fireEvent.click(screen.getByTestId('menu-rename'));
-
-    expect(screen.getByTestId('topic-title-editor')).toBeInTheDocument();
+    expect(renameMock.openRename).toHaveBeenCalledOnce();
+    expect(screen.getByTestId('nav-item-title')).toHaveTextContent('Topic');
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
   });
 
   it('ignores a double click on the trailing actions', () => {
@@ -822,16 +732,16 @@ describe('TopicItem inline rename', () => {
 
     fireEvent.doubleClick(screen.getByTestId('topic-actions'));
 
-    expect(screen.queryByTestId('topic-title-editor')).not.toBeInTheDocument();
+    expect(renameMock.openRename).not.toHaveBeenCalled();
   });
 
-  it('does not edit without edit permission', () => {
+  it('does not open the modal without edit permission', () => {
     renameMock.canRename = false;
     render(<TopicItem id="tpc_test" title="Topic" />);
 
     fireEvent.doubleClick(screen.getByTestId('nav-item-title'));
 
-    expect(screen.queryByTestId('topic-title-editor')).not.toBeInTheDocument();
+    expect(renameMock.openRename).not.toHaveBeenCalled();
   });
 });
 
@@ -840,7 +750,7 @@ describe('TopicItem keyboard', () => {
 
   beforeEach(() => {
     renameMock.canRename = true;
-    renameMock.saveTitle.mockClear();
+    renameMock.openRename.mockClear();
     navigateToTopic.mockClear();
     useTopicNavigationMock.mockReturnValue({
       focusTopicPopup: vi.fn().mockResolvedValue(false),
@@ -864,24 +774,12 @@ describe('TopicItem keyboard', () => {
     expect(focusRow()).toHaveFocus();
   });
 
-  it('renames on F2 and returns focus to the row on Enter', () => {
+  it.each(['F2', 'Enter'])('opens rename on %s', (key) => {
     render(<TopicItem id="tpc_test" title="Topic" />);
-    fireEvent.keyDown(focusRow(), { key: 'F2' });
 
-    const input = screen.getByRole('textbox') as HTMLInputElement;
-    expect(input).toHaveFocus();
-    fireEvent.change(input, { target: { value: 'Renamed' } });
-    fireEvent.keyDown(input, { key: 'Enter' });
+    fireEvent.keyDown(focusRow(), { key });
 
-    expect(renameMock.saveTitle).toHaveBeenCalledWith('Renamed');
-    expect(screen.getByTestId('nav-item')).toHaveFocus();
-  });
-
-  it('renames on Enter', () => {
-    render(<TopicItem id="tpc_test" title="Topic" />);
-    fireEvent.keyDown(focusRow(), { key: 'Enter' });
-
-    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(renameMock.openRename).toHaveBeenCalledOnce();
     expect(navigateToTopic).not.toHaveBeenCalled();
   });
 
@@ -890,32 +788,7 @@ describe('TopicItem keyboard', () => {
     fireEvent.keyDown(focusRow(), { key: ' ' });
 
     expect(navigateToTopic).toHaveBeenCalledTimes(1);
-    expect(screen.queryByTestId('topic-title-editor')).not.toBeInTheDocument();
-  });
-
-  it('returns focus to the row after Escape', () => {
-    render(<TopicItem id="tpc_test" title="Topic" />);
-    fireEvent.keyDown(focusRow(), { key: 'F2' });
-
-    fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Escape' });
-
-    expect(screen.getByTestId('nav-item')).toHaveFocus();
-  });
-
-  it('leaves focus where a blur moved it', () => {
-    render(
-      <>
-        <TopicItem id="tpc_test" title="Topic" />
-        <input data-testid="elsewhere" />
-      </>,
-    );
-    fireEvent.keyDown(focusRow(), { key: 'F2' });
-
-    // Moving focus blurs the editor, which saves and closes it.
-    act(() => screen.getByTestId('elsewhere').focus());
-
-    expect(screen.queryByTestId('topic-title-editor')).not.toBeInTheDocument();
-    expect(screen.getByTestId('elsewhere')).toHaveFocus();
+    expect(renameMock.openRename).not.toHaveBeenCalled();
   });
 
   it('does not rename on F2 without edit permission', () => {
@@ -924,7 +797,7 @@ describe('TopicItem keyboard', () => {
 
     fireEvent.keyDown(focusRow(), { key: 'F2' });
 
-    expect(screen.queryByTestId('topic-title-editor')).not.toBeInTheDocument();
+    expect(renameMock.openRename).not.toHaveBeenCalled();
   });
 
   it('opens the default topic row on Enter', () => {

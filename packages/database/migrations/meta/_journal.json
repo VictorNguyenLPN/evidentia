@@ -1666,6 +1666,27 @@
       "when": 1797050718941,
       "tag": "0237_service_model_recommendations",
       "breakpoints": true
+    },
+    {
+      "idx": 238,
+      "version": "7",
+      "when": 1797135827016,
+      "tag": "0238_file_share_viewers",
+      "breakpoints": true
+    },
+    {
+      "idx": 239,
+      "version": "7",
+      "when": 1797136921723,
+      "tag": "0239_personal_resource_viewers",
+      "breakpoints": true
+    },
+    {
+      "idx": 240,
+      "version": "7",
+      "when": 1797140214619,
+      "tag": "0240_personal_page_sharing",
+      "breakpoints": true
     }
   ],
   "version": "6"

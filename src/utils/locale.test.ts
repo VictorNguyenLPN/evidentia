@@ -10,9 +10,8 @@ describe('normalizeLocale', () => {
     expect(normalizeLocale('zh-Hans-CN')).toBe('zh-CN');
   });
 
-  it('should normalize traditional Chinese script locales to zh-TW', () => {
-    expect(normalizeLocale('zh-Hant')).toBe('zh-TW');
-    expect(normalizeLocale('zh-Hant-TW')).toBe('zh-TW');
+  it('falls back to English for a removed locale', () => {
+    expect(normalizeLocale('zh-Hant-TW')).toBe('en-US');
   });
 });
 
@@ -37,19 +36,12 @@ describe('parseBrowserLanguage', () => {
       expect(parseBrowserLanguage(headers)).toBe('en-US');
     });
 
-    it('should handle Arabic language special case', () => {
-      const headers = createHeaders('ar-SA,ar;q=0.9');
-      expect(parseBrowserLanguage(headers)).toBe('ar');
-    });
-
-    it('should convert ar-EG to ar', () => {
-      const headers = createHeaders('ar-EG,ar;q=0.9');
-      expect(parseBrowserLanguage(headers)).toBe('ar');
+    it('skips an unsupported language when the browser also requests Vietnamese', () => {
+      expect(parseBrowserLanguage(createHeaders('ar-EG,vi-VN;q=0.9'))).toBe('vi-VN');
     });
 
     it('should handle multiple language preferences', () => {
       const headers = createHeaders('zh-CN,zh;q=0.9,en;q=0.8');
-      // This expectation might need to be adjusted based on your locales configuration
       expect(parseBrowserLanguage(headers)).toBe('zh-CN');
     });
 
@@ -58,9 +50,9 @@ describe('parseBrowserLanguage', () => {
       expect(parseBrowserLanguage(headers)).toBe('zh-CN');
     });
 
-    it('should normalize traditional Chinese script language preferences', () => {
+    it('uses the next supported preference for a removed Chinese locale', () => {
       const headers = createHeaders('zh-Hant-TW,zh-Hant;q=0.9,en;q=0.8');
-      expect(parseBrowserLanguage(headers)).toBe('zh-TW');
+      expect(parseBrowserLanguage(headers)).toBe('en-US');
     });
   });
 

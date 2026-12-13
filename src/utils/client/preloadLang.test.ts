@@ -37,24 +37,24 @@ describe('preloadLang', () => {
   });
 
   it('should resolve "auto" to the system language so the preloaded bundle matches switchLang', () => {
-    vi.stubGlobal('lobeEnv', { systemLanguage: 'ja-JP' });
+    vi.stubGlobal('lobeEnv', { systemLanguage: 'vi' });
 
     preloadLang('auto');
     vi.runAllTimers();
 
-    expect(load).toHaveBeenCalledWith('ja-JP', ['common', 'chat', 'setting'], expect.any(Function));
+    expect(load).toHaveBeenCalledWith('vi-VN', ['common', 'chat', 'setting'], expect.any(Function));
 
     vi.unstubAllGlobals();
   });
 
   it('should only preload the last hovered locale when moving across items', () => {
-    preloadLang('de-DE');
-    preloadLang('fr-FR');
-    preloadLang('ko-KR');
+    preloadLang('en-US');
+    preloadLang('zh-CN');
+    preloadLang('vi-VN');
 
     vi.runAllTimers();
 
     expect(load).toHaveBeenCalledTimes(1);
-    expect(load).toHaveBeenCalledWith('ko-KR', ['common', 'chat', 'setting'], expect.any(Function));
+    expect(load).toHaveBeenCalledWith('vi-VN', ['common', 'chat', 'setting'], expect.any(Function));
   });
 });

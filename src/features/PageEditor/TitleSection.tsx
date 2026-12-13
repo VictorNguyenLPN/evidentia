@@ -18,7 +18,7 @@ export const getTitleTextAreaInteractionProps = (canEdit: boolean) => ({
   readOnly: !canEdit,
 });
 
-const TitleSection = memo(() => {
+const TitleSection = memo<{ hideTitle?: boolean }>(({ hideTitle }) => {
   const { t } = useTranslation('file');
   const locale = useGlobalStore(globalGeneralSelectors.currentLanguage);
 
@@ -78,28 +78,29 @@ const TitleSection = memo(() => {
       )}
 
       {/* Title Input */}
-      {showTitleSkeleton ? (
-        <Skeleton height={44} width={320} />
-      ) : (
-        <TextArea
-          autoSize={{ minRows: 1 }}
-          placeholder={t('pageEditor.titlePlaceholder')}
-          {...getTitleTextAreaInteractionProps(canEdit)}
-          {...{ [PAGE_TITLE_INPUT_ATTRIBUTE]: true }}
-          value={title}
-          variant={'borderless'}
-          style={{
-            fontSize: 36,
-            fontWeight: 600,
-            padding: 0,
-            resize: 'none',
-            width: '100%',
-            borderRadius: '0px',
-          }}
-          onChange={handleTitleChange}
-          onKeyDown={handleTitleKeyDown}
-        />
-      )}
+      {!hideTitle &&
+        (showTitleSkeleton ? (
+          <Skeleton height={44} width={320} />
+        ) : (
+          <TextArea
+            autoSize={{ minRows: 1 }}
+            placeholder={t('pageEditor.titlePlaceholder')}
+            {...getTitleTextAreaInteractionProps(canEdit)}
+            {...{ [PAGE_TITLE_INPUT_ATTRIBUTE]: true }}
+            value={title}
+            variant={'borderless'}
+            style={{
+              fontSize: 36,
+              fontWeight: 600,
+              padding: 0,
+              resize: 'none',
+              width: '100%',
+              borderRadius: '0px',
+            }}
+            onChange={handleTitleChange}
+            onKeyDown={handleTitleKeyDown}
+          />
+        ))}
     </Flexbox>
   );
 });

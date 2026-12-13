@@ -3,6 +3,7 @@ import { TRPCError } from '@trpc/server';
 
 import { FileModel } from '@/database/models/file';
 import { FileShareModel } from '@/database/models/fileShare';
+import { PersonalResourceViewerModel } from '@/database/models/personalResourceViewer';
 import type { LobeChatDatabase } from '@/database/types';
 import { resolveEnterpriseContentScopes } from '@/server/services/enterpriseKnowledge/contentAccess';
 
@@ -16,12 +17,27 @@ export const getShareableFile = async (db: LobeChatDatabase, ownerId: string, fi
   return file;
 };
 
-export const getPublicFileShare = async (db: LobeChatDatabase, shareId: string) => {
+export const getReadableFileShare = async (
+  db: LobeChatDatabase,
+  shareId: string,
+  viewerId?: string | null,
+) => {
   const share = await FileShareModel.findByShareId(db, shareId);
-  if (share?.visibility !== 'link')
+  if (
+    !share ||
+    (share.visibility !== 'link' &&
+      !(
+        viewerId &&
+        (await PersonalResourceViewerModel.hasFileGrant(db, share.fileId, share.ownerId, viewerId))
+      ))
+  ) {
     throw new TRPCError({ code: 'NOT_FOUND', message: 'Share not found' });
+  }
 
   const file = await getShareableFile(db, share.ownerId, share.fileId);
+  if (share.visibility === 'link' && viewerId && viewerId !== share.ownerId) {
+    await new FileShareModel(db, viewerId).recordVisit(shareId);
+  }
   const previewUrl = fileSharePath(shareId);
   return { downloadUrl: `${previewUrl}/download`, file, previewUrl, share };
 };

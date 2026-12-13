@@ -18,6 +18,7 @@ import { useActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspace
 import { useAuthorInfo } from '@/business/client/hooks/useAuthorInfo';
 import { useDocumentTransferMenuItem } from '@/business/client/hooks/useDocumentTransferMenuItem';
 import { useFavoriteMenuItem } from '@/features/Favorites';
+import { pageItemPath } from '@/features/ResourceManager/utils/resourcePath';
 import { useResourcePermission } from '@/features/ResourcePermission/useResourcePermission';
 import { VisibilityConfirmContent } from '@/features/VisibilityConfirmContent';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -40,13 +41,14 @@ import { usePageEditorStore, useStoreApi } from '../store';
  * Action menu for the page editor.
  */
 interface UseMenuOptions {
+  includeFavorite?: boolean;
   onCopyLink?: () => void;
   onDeleted?: () => void;
   onOpenHistory?: () => void;
 }
 
-export const useMenu = (options: UseMenuOptions = {}): { menuItems: any[] } => {
-  const { onCopyLink, onDeleted, onOpenHistory } = options;
+export const useMenu = (options: UseMenuOptions = {}): { menuItems: DropdownItem[] } => {
+  const { includeFavorite = true, onCopyLink, onDeleted, onOpenHistory } = options;
   const { i18n, t } = useTranslation(['file', 'common', 'chat', 'setting']);
 
   const storeApi = useStoreApi();
@@ -58,13 +60,15 @@ export const useMenu = (options: UseMenuOptions = {}): { menuItems: any[] } => {
     s.title,
     s.emoji,
   ]);
+  const activeWorkspaceId = useActiveWorkspaceId();
+  const openedFromLibraryId = usePageEditorStore((s) => s.knowledgeBaseId);
   const favoriteMenuItem = useFavoriteMenuItem(
-    documentId
+    includeFavorite && documentId
       ? {
           icon: pageEmoji ?? null,
           // The canonical link: this menu also opens in the document modal,
           // which leaves the location on whatever page is underneath.
-          path: `/page/${documentId}`,
+          path: pageItemPath(documentId, !!activeWorkspaceId),
           targetId: documentId,
           snapshotReady: pageTitle !== undefined,
           title: pageTitle || t('pageEditor.titlePlaceholder'),
@@ -90,7 +94,6 @@ export const useMenu = (options: UseMenuOptions = {}): { menuItems: any[] } => {
 
   const duplicateDocument = useFileStore((s) => s.duplicateDocument);
   const setRightPanelMode = usePageEditorStore((s) => s.setRightPanelMode);
-  const activeWorkspaceId = useActiveWorkspaceId();
   const currentUserId = useUserStore(userProfileSelectors.userId);
   // Visibility toggles are creator-only — the backend rejects non-owner writes,
   // but the menu entry itself is the wrong affordance on someone else's page.
@@ -103,7 +106,6 @@ export const useMenu = (options: UseMenuOptions = {}): { menuItems: any[] } => {
 
   // Set when the page is open from the library overlay; the metadata stamp
   // covers the same page reached from the Pages route.
-  const openedFromLibraryId = usePageEditorStore((s) => s.knowledgeBaseId);
   const isInLibrary = Boolean(openedFromLibraryId || pageDocument?.metadata?.knowledgeBaseId);
 
   const canPublish = Boolean(
@@ -128,7 +130,7 @@ export const useMenu = (options: UseMenuOptions = {}): { menuItems: any[] } => {
             key: 'member-permissions',
             label: t('permission.page.entry', { ns: 'setting' }),
             onClick: () => {
-              wsNavigate(`/page/${documentId}/permission`);
+              wsNavigate(`/spaces/pages/${encodeURIComponent(documentId)}/permission`);
             },
           }
         : null,

@@ -8,12 +8,12 @@ import { HotkeysProvider } from 'react-hotkeys-hook';
 import { Outlet } from 'react-router';
 
 import WorkspaceContextSlot from '@/business/client/WorkspaceContextSlot';
-import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
 import { delayed } from '@/components/Skeleton/Delayed';
 import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { BANNER_HEIGHT } from '@/features/AlertBanner/CloudBanner';
 import { DesktopLayoutContainer } from '@/features/DesktopLayoutContainer';
 import { LegalAgentSync } from '@/features/LegalChat/LegalAgentSync';
+import { LegalChatSkeleton } from '@/features/LegalChat/Skeleton';
 import { NavPanelShell } from '@/features/NavPanel/Shell';
 import { DndContextWrapper } from '@/features/ResourceManager/DndContextWrapper';
 import { RouteMetaBridge } from '@/features/RouteMeta';
@@ -55,7 +55,7 @@ const Layout: FC = () => {
             <NavPanelShell />
             <DesktopLayoutContainer>
               <DesktopHomeLayout>
-                <Suspense fallback={delayed(<ConversationSegmentSkeleton />)}>
+                <Suspense fallback={delayed(<LegalChatSkeleton />)}>
                   <DesktopHome />
                 </Suspense>
               </DesktopHomeLayout>

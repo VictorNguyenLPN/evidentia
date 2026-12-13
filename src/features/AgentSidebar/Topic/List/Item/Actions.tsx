@@ -14,10 +14,10 @@ interface ActionsProps extends TopicItemDropdownMenuProps {
 }
 
 const Actions = memo<ActionsProps>(
-  ({ completionLabel, fav, id, onRename, showInlineArchive, status, title }) => {
+  ({ completionLabel, fav, id, showInlineArchive, status, title }) => {
     const { t } = useTranslation('topic');
     const { canInlineArchive, dropdownMenu, isCompleted, toggleCompleted } =
-      useTopicItemDropdownMenu({ completionLabel, fav, id, onRename, status, title });
+      useTopicItemDropdownMenu({ completionLabel, fav, id, status, title });
     const dropdownPortalProps = useOverlayDropdownPortalProps();
     const inDrawer = !!useCloseMobileNavDrawer();
 

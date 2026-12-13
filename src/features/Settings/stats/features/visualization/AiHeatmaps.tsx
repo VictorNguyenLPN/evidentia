@@ -1,5 +1,4 @@
 import { type HeatmapsProps } from '@lobehub/charts';
-import { Heatmaps } from '@lobehub/charts';
 import { cssVar, Flexbox, Icon, Tabs, Tag } from '@lobehub/ui';
 import { CoinsIcon, FlameIcon, MessageSquareIcon } from 'lucide-react';
 import { memo, useState } from 'react';
@@ -7,10 +6,10 @@ import { useTranslation } from 'react-i18next';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { statsActions, statsSelectors, useStatsStore } from '@/store/stats';
-import { formatIntergerNumber, formatShortenNumber } from '@/utils/format';
 
 import { HeatmapType } from '../../types';
 import { StatsFormGroup } from '../components/StatsFormGroup';
+import { ActivityHeatmap } from './ActivityHeatmap';
 import { HeatmapStats } from './HeatmapStats';
 
 const AiHeatmaps = memo<
@@ -33,44 +32,13 @@ const AiHeatmaps = memo<
 
   const content = (
     <AsyncBoundary data={data} error={error} errorVariant={'block'} onRetry={() => revalidate()}>
-      <Heatmaps
+      <ActivityHeatmap
         blockMargin={mobile ? 3 : undefined}
         blockRadius={mobile ? 2 : undefined}
         blockSize={mobile ? 6 : 14}
         data={data || []}
-        hideTotalCount={isTokens}
         loading={loading}
-        maxLevel={4}
-        customTooltip={(activity) =>
-          t(isTokens ? 'heatmaps.tooltipTokens' : 'heatmaps.tooltip', {
-            count: isTokens
-              ? formatShortenNumber(activity.count)
-              : formatIntergerNumber(activity.count),
-            date: activity.date,
-          })
-        }
-        labels={{
-          legend: {
-            less: t('heatmaps.legend.less'),
-            more: t('heatmaps.legend.more'),
-          },
-          months: [
-            t('heatmaps.months.jan'),
-            t('heatmaps.months.feb'),
-            t('heatmaps.months.mar'),
-            t('heatmaps.months.apr'),
-            t('heatmaps.months.may'),
-            t('heatmaps.months.jun'),
-            t('heatmaps.months.jul'),
-            t('heatmaps.months.aug'),
-            t('heatmaps.months.sep'),
-            t('heatmaps.months.oct'),
-            t('heatmaps.months.nov'),
-            t('heatmaps.months.dec'),
-          ],
-          tooltip: isTokens ? t('heatmaps.tooltipTokens') : t('heatmaps.tooltip'),
-          totalCount: isTokens ? t('heatmaps.totalCountTokens') : t('heatmaps.totalCount'),
-        }}
+        tokens={isTokens}
         style={{
           alignSelf: 'center',
         }}

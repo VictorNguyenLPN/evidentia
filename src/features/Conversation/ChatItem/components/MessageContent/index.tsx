@@ -71,7 +71,7 @@ const MessageContent = memo<MessageContentProps>(
       (s) => dataSelectors.getDisplayMessageById(id)(s)?.editorData,
     );
 
-    const { t } = useTranslation('common');
+    const { t } = useTranslation(['common', 'chat']);
     const { allowed: canCreate } = usePermission('create_content');
     const { allowed: canEdit } = usePermission('edit_own_content');
 
@@ -99,6 +99,7 @@ const MessageContent = memo<MessageContentProps>(
         editorData,
         notice,
         okText: shouldSendOnConfirm ? t('send') : t('save'),
+        title: t('editMessage.title', { ns: 'chat' }),
         value: message ? String(message) : '',
         onClose: () => onEditingChange(false),
         onConfirm: (value, data) => onConfirm(value, data as Record<string, unknown> | undefined),

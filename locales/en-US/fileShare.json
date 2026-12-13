@@ -1,10 +1,14 @@
 {
   "popover.copyLink": "Copy Link",
   "popover.copyLinkSuccess": "Link copied",
+  "popover.generalAccess": "General access",
   "popover.linkHint": "Visitors can open and download the file without signing in.",
   "popover.permissionLink": "Anyone with the link",
   "popover.permissionPrivate": "Private",
+  "popover.permissionPublic": "Public",
   "popover.privateHint": "Only you can open this file",
+  "popover.publicHint": "Anyone with the link can view without signing in.",
+  "popover.restrictedHint": "Only the owner and people granted access can open this item.",
   "popover.sectionViews_one": "{{count}} view",
   "popover.sectionViews_other": "{{count}} views",
   "popover.title": "Share File",
@@ -13,5 +17,16 @@
   "popover.visibilityUpdated": "Visibility updated",
   "public.unavailableDescription": "Ask the sender for a new link.",
   "public.unavailableTitle": "This file link is unavailable",
-  "shareButton.label": "Share"
+  "shareButton.label": "Share",
+  "viewers.accountUnavailable": "No eligible account was found for that email.",
+  "viewers.editor": "Editor",
+  "viewers.email": "Account email",
+  "viewers.grant": "Grant view access",
+  "viewers.grantAccess": "Grant access",
+  "viewers.permission": "Permission",
+  "viewers.permissionFor": "Permission for {{name}}",
+  "viewers.readOnly": "Read-only",
+  "viewers.revoke": "Remove access for {{name}}",
+  "viewers.sharePage": "Share page",
+  "viewers.title": "People with access"
 }

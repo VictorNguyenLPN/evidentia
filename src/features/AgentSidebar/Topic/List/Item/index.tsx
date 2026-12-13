@@ -68,10 +68,9 @@ import { useTopicListScope } from '../../TopicListScope';
 import { useScopedTopic } from '../../useScopedTopics';
 import { Actions } from './Actions';
 import { TopicItemContextMenu } from './ContextMenu';
-import { InlineTitleEditor } from './InlineTitleEditor';
 import { getTopicMetaCard } from './metaCardData';
 import { MetaHoverCard } from './MetaHoverCard';
-import { focusTopicRow, handleTopicRowKeyDown, TOPIC_ROW_ATTR } from './topicRowKeyboard';
+import { handleTopicRowKeyDown } from './topicRowKeyboard';
 import { useRenameTopic } from './useRenameTopic';
 
 // Base UI Popover plays an opacity/scale enter+exit transition driven by these
@@ -345,48 +344,23 @@ const TopicItemRow = memo<TopicItemRowProps>(
       void navRef.current.navigateToTopic(id);
     }, [id, navRef]);
 
-    // Double clicking the row, or the menu's Rename, turns the title into an
-    // input in place. The first click of a double click has already switched
-    // to the topic.
-    const [editing, setEditing] = useState(false);
-    const { autoRename, canRename, saveTitle } = useRenameTopic(id, title, activeAgentId);
-    const startEditing = useCallback(() => setEditing(true), []);
-    const stopEditing = useCallback(() => setEditing(false), []);
+    const { canRename, openRename } = useRenameTopic(id, title, activeAgentId);
     const handleKeyDown = useCallback(
       (event: KeyboardEvent<HTMLElement>) =>
         handleTopicRowKeyDown(event, {
           onOpen: handleClick,
-          onRename: id && canRename ? startEditing : undefined,
+          onRename: id && canRename ? openRename : undefined,
         }),
-      [canRename, handleClick, id, startEditing],
+      [canRename, handleClick, id, openRename],
     );
 
-    // Leaving the editor (Enter, Escape, the auto-rename button) unmounts the
-    // focused input; hand focus back to the row so the keyboard user stays in
-    // the list. A blur that moved focus somewhere else keeps it there.
-    const containerRef = useRef<HTMLDivElement>(null);
-    const wasEditingRef = useRef(false);
-    useEffect(() => {
-      if (editing) {
-        wasEditingRef.current = true;
-        return;
-      }
-      if (!wasEditingRef.current) return;
-      wasEditingRef.current = false;
-
-      const container = containerRef.current;
-      const focused = container?.ownerDocument.activeElement;
-      if (focused && focused !== container?.ownerDocument.body && !container?.contains(focused))
-        return;
-      focusTopicRow(container?.querySelector<HTMLElement>(`[${TOPIC_ROW_ATTR}]`));
-    }, [editing]);
-
-    const handleDoubleClick = useCallback((event: MouseEvent) => {
-      // The trailing actions (complete, archive, more) stop click propagation
-      // but not double clicks; a fast double click on them must not rename.
-      if ((event.target as HTMLElement).closest('[data-nav-item-actions]')) return;
-      setEditing(true);
-    }, []);
+    const handleDoubleClick = useCallback(
+      (event: MouseEvent) => {
+        // The trailing actions stop click propagation but still emit double clicks.
+        if (!(event.target as HTMLElement).closest('[data-nav-item-actions]')) openRename();
+      },
+      [openRename],
+    );
 
     const isFailed = status === 'failed';
     const isRunning = status === 'running';
@@ -629,7 +603,7 @@ const TopicItemRow = memo<TopicItemRowProps>(
       );
 
     const navItem = (
-      <TopicItemContextMenu fav={fav} id={id} status={status} title={title} onRename={startEditing}>
+      <TopicItemContextMenu fav={fav} id={id} status={status} title={title}>
         <NavItem
           draggable
           titleMarquee
@@ -651,7 +625,6 @@ const TopicItemRow = memo<TopicItemRowProps>(
               showInlineArchive={!shouldShowRunningIcon}
               status={status}
               title={title}
-              onRename={startEditing}
             />
           )}
           extra={
@@ -692,19 +665,10 @@ const TopicItemRow = memo<TopicItemRowProps>(
       <Flexbox
         data-testid="topic-item"
         data-topic-id={id}
-        ref={containerRef}
         style={{ position: 'relative' }}
         {...hoverPrefetchHandlers}
       >
-        {editing ? (
-          <InlineTitleEditor
-            icon={hideIcon ? <span aria-hidden /> : leadingIconNode}
-            title={title}
-            onAutoRename={autoRename}
-            onClose={stopEditing}
-            onSave={saveTitle}
-          />
-        ) : metaCard ? (
+        {metaCard ? (
           <Popover
             arrow={false}
             content={<MetaHoverCard metadata={metadata} title={title} />}

@@ -290,13 +290,12 @@ const FileListItem = ({
     id,
     isFolder,
     isPage,
-    libraryId: resourceManagerState.libraryId,
+
     openInPanel: true,
   });
   const handleItemDoubleClick = useFileItemDoubleClick({
     id,
     isPage,
-    libraryId: resourceManagerState.libraryId,
   });
 
   // The row menu (its hooks plus a Base UI menu tree) mounts on first hover or

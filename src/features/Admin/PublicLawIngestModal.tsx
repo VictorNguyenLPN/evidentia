@@ -18,10 +18,10 @@ import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
 import { ProviderIcon } from '@/components/LobeIcons';
+import { ModalBody, ModalSection } from '@/components/ModalLayout';
 import { ADMIN_PUBLIC_LAW_CUSTOM_PROVIDER } from '@/const/admin';
 import { adminActions } from '@/store/admin/action';
 import { densityTokens } from '@/styles/density.stylex';
-import { densityVars } from '@/styles/densityVars';
 import type {
   AdminPublicLawIngestConfig,
   AdminPublicLawProviderCredentials,
@@ -91,39 +91,41 @@ const PublicLawIngestForm = ({ initial, onStart, providers }: PublicLawIngestFor
 
   return (
     <>
-      <Flexbox gap={12} style={{ padding: densityVars.modalPadding }}>
-        <Select
-          showSearch
-          disabled={loading}
-          label={t('admin.db.embeddingProvider')}
-          options={providerOptions}
-          placeholder={t('admin.db.selectEmbeddingProvider')}
-          value={provider || null}
-          optionRender={({ label, value }) => (
-            <Flexbox horizontal align="center" gap={8}>
-              {value !== ADMIN_PUBLIC_LAW_CUSTOM_PROVIDER && (
-                <ProviderIcon provider={value} size={16} />
-              )}
-              {label}
+      <ModalBody>
+        <ModalSection heading={t('admin.db.embeddingProvider')}>
+          <Select
+            showSearch
+            aria-label={t('admin.db.embeddingProvider')}
+            disabled={loading}
+            options={providerOptions}
+            placeholder={t('admin.db.selectEmbeddingProvider')}
+            value={provider || null}
+            optionRender={({ label, value }) => (
+              <Flexbox horizontal align="center" gap={8}>
+                {value !== ADMIN_PUBLIC_LAW_CUSTOM_PROVIDER && (
+                  <ProviderIcon provider={value} size={16} />
+                )}
+                {label}
+              </Flexbox>
+            )}
+            onSelect={selectProvider}
+          />
+          {!custom && (
+            <Flexbox horizontal>
+              <Button
+                disabled={loading}
+                icon={PlusIcon}
+                size="small"
+                variant="text"
+                onClick={() => selectProvider(ADMIN_PUBLIC_LAW_CUSTOM_PROVIDER)}
+              >
+                {customLabel}
+              </Button>
             </Flexbox>
           )}
-          onSelect={selectProvider}
-        />
-        {!custom && (
-          <Flexbox horizontal>
-            <Button
-              disabled={loading}
-              icon={PlusIcon}
-              size="small"
-              variant="text"
-              onClick={() => selectProvider(ADMIN_PUBLIC_LAW_CUSTOM_PROVIDER)}
-            >
-              {customLabel}
-            </Button>
-          </Flexbox>
-        )}
+        </ModalSection>
         {provider && (
-          <>
+          <ModalSection heading={t('admin.db.embeddingModel')}>
             {custom && (
               <label>
                 {t('admin.db.customProviderURL')}
@@ -173,7 +175,7 @@ const PublicLawIngestForm = ({ initial, onStart, providers }: PublicLawIngestFor
               (models.length ? (
                 <Select
                   showSearch
-                  label={t('admin.db.embeddingModel')}
+                  aria-label={t('admin.db.embeddingModel')}
                   options={models.map((id) => ({ label: id, value: id }))}
                   placeholder={t('admin.db.selectFetchedModel')}
                   value={model || null}
@@ -182,9 +184,9 @@ const PublicLawIngestForm = ({ initial, onStart, providers }: PublicLawIngestFor
               ) : (
                 <Text type="secondary">{t('admin.db.noFetchedModels')}</Text>
               ))}
-          </>
+          </ModalSection>
         )}
-      </Flexbox>
+      </ModalBody>
       <ModalFooter>
         <Button onClick={close}>{t('cancel')}</Button>
         <Button
@@ -206,7 +208,6 @@ export const openPublicLawIngestModal = (props: PublicLawIngestFormProps) =>
   createModal({
     content: <PublicLawIngestForm {...props} />,
     footer: null,
-    styles: { content: { padding: 0 } },
     title: translate('admin.db.ingestModelTitle', { ns: 'common' }),
     width: 460,
   });

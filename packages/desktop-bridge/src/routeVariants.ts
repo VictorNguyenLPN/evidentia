@@ -3,26 +3,7 @@
 export const DEFAULT_LANG = 'en-US';
 
 // Supported locales (keep aligned with web resources)
-export const locales = [
-  'ar',
-  'bg-BG',
-  'de-DE',
-  'en-US',
-  'es-ES',
-  'fr-FR',
-  'ja-JP',
-  'ko-KR',
-  'pt-BR',
-  'ru-RU',
-  'tr-TR',
-  'zh-CN',
-  'zh-TW',
-  'vi-VN',
-  'fa-IR',
-  'it-IT',
-  'pl-PL',
-  'nl-NL',
-] as const;
+export const locales = ['en-US', 'zh-CN', 'vi-VN'] as const;
 
 export type Locales = (typeof locales)[number];
 

@@ -35,9 +35,7 @@ const ROUTE_HINTS: [label: string, path: string][] = [
   ['agent chat', '/agent/<agentId>'],
   ['agent task detail', '/agent/<agentId>/task/<taskIdentifier>'],
   ['agent document', '/agent/<agentId>/docs/<docId>'],
-  ['page (workspace document)', '/resource/page/<documentId>'],
-  ['uploaded file', '/resource/file/<fileId>'],
-  ['knowledge base', '/resource/library/<knowledgeBaseId>'],
+  ['knowledge base', '/spaces/libraries/<knowledgeBaseId>'],
 ];
 
 /**
@@ -90,6 +88,8 @@ export const workspaceContextPrompt = ({ appUrl, workspace }: WorkspaceContextIn
 
   lines.push(
     `  <routes>`,
+    `    page (workspace document): ${linkBase}${escapedSlug ? '/spaces/pages/<documentId>' : '/spaces?item=<documentId>'}`,
+    `    uploaded file: ${linkBase}${escapedSlug ? '/spaces/files/<fileId>' : '/spaces?item=<fileId>'}`,
     ...ROUTE_HINTS.map(([label, path]) => `    ${label}: ${linkBase}${path}`),
     `  </routes>`,
     `  <link_rules>These rules apply only to links into this ${BRANDING_NAME} app (agents, tasks, documents, pages, knowledge bases, files, settings). When a tool result already contains such a URL, reuse it verbatim. Compose one yourself only from the routes above with an id you actually hold; never invent hosts, paths, slugs, or ids, and never place in-app resources under the marketing site lobehub.com. Links to other websites, including the LobeHub homepage itself, are not affected.</link_rules>`,

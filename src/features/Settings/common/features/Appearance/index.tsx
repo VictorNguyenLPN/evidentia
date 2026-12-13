@@ -34,15 +34,6 @@ const Appearance = memo(() => {
 
   const theme: FormGroupItem<UserGeneralConfig> = {
     children: [
-      ...(mobile
-        ? []
-        : [
-            {
-              children: <Preview />,
-              label: t('settingAppearance.preview.title'),
-              minWidth: undefined,
-            },
-          ]),
       {
         children: <ThemeSwatchesPrimary />,
         label: (
@@ -63,8 +54,19 @@ const Appearance = memo(() => {
         minWidth: undefined,
         name: 'neutralColor',
       },
+      ...(mobile
+        ? []
+        : [
+            {
+              children: <Preview />,
+              label: t('settingAppearance.preview.title'),
+              minWidth: undefined,
+            },
+          ]),
     ],
-    extra: <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />,
+    extra: saveStatus !== 'idle' && (
+      <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />
+    ),
     title: t('settingAppearance.title'),
   };
 

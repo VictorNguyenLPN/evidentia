@@ -1,20 +1,33 @@
-import { type DropdownItem, Icon, toast } from '@lobehub/ui';
-import { PencilIcon, TrashIcon } from 'lucide-react';
+import { copyToClipboard, type DropdownItem, Icon, toast } from '@lobehub/ui';
+import { Link2, SettingsIcon, TrashIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { createDeleteProjectModal } from '@/features/Projects/DeleteProjectModal';
-import { openRenameProjectModal } from '@/features/Projects/RenameProjectModal';
 import { useCanManageProject } from '@/features/Projects/useCanManageProject';
+import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
+import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
+import { useAppOrigin } from '@/hooks/useAppOrigin';
 import { useProjectStore } from '@/store/project';
 import type { ProjectListItem } from '@/store/project/store';
 
-/** Rename and delete a project from its sidebar row, list row, or folder card. */
-export const useProjectMenuItems = (project: ProjectListItem, onDeleted?: () => void) => {
+export const useProjectMenuItems = (
+  project: ProjectListItem,
+  {
+    onDeleted,
+    onOpenSettings,
+    path,
+  }: { onDeleted?: () => void; onOpenSettings?: () => void; path?: string } = {},
+) => {
   const { t } = useTranslation(['project', 'common']);
   const [deleting, setDeleting] = useState(false);
   const deleteProject = useProjectStore((s) => s.deleteProject);
   const canManage = useCanManageProject();
+  const navigate = useWorkspaceAwareNavigate();
+  const workspaceSlug = useActiveWorkspaceSlug();
+  const origin = useAppOrigin();
+  const projectPath = `/project/${project.slug ?? project.id}`;
 
   const handleDelete = async () => {
     setDeleting(true);
@@ -29,15 +42,31 @@ export const useProjectMenuItems = (project: ProjectListItem, onDeleted?: () => 
     toast.success(t('list.deleteSuccess', { name: project.name }));
   };
 
-  const menuItems = (
-    canManage
+  const menuItems = [
+    {
+      icon: <Icon icon={SettingsIcon} />,
+      key: 'settings',
+      label: t('settings.title'),
+      onClick: onOpenSettings ?? (() => navigate(`${projectPath}/settings/general`)),
+    },
+    {
+      icon: <Icon icon={Link2} />,
+      key: 'copyLink',
+      label: t('list.copyLink'),
+      onClick: async () => {
+        try {
+          await copyToClipboard(
+            `${origin}${buildWorkspaceAwarePath(path ?? projectPath, workspaceSlug)}`,
+          );
+          toast.success(t('copySuccess', { ns: 'common' }));
+        } catch {
+          toast.error(t('copyFail', { ns: 'common' }));
+        }
+      },
+    },
+    ...(canManage
       ? [
-          {
-            icon: <Icon icon={PencilIcon} />,
-            key: 'rename',
-            label: t('rename.action'),
-            onClick: () => openRenameProjectModal(project),
-          },
+          { type: 'divider' as const },
           {
             danger: true,
             icon: <Icon icon={TrashIcon} />,
@@ -51,8 +80,8 @@ export const useProjectMenuItems = (project: ProjectListItem, onDeleted?: () => 
             },
           },
         ]
-      : []
-  ) satisfies DropdownItem[];
+      : []),
+  ] satisfies DropdownItem[];
 
   return { deleting, menuItems };
 };

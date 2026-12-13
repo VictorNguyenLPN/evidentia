@@ -33,11 +33,16 @@ const AdvancedActions = () => {
   const handleReset = useCallback(() => {
     confirmModal({
       cancelText: t('cancel', { ns: 'common' }),
-      content: t('danger.reset.confirm'),
+      content: t('danger.reset.desc'),
       okButtonProps: { danger: true },
       okText: t('danger.reset.action'),
-      onOk: () => {
-        resetSettings();
+      onOk: async () => {
+        try {
+          await resetSettings();
+        } catch (error) {
+          toast.error(t('operationFailed', { ns: 'common' }));
+          throw error;
+        }
         toast.success(t('danger.reset.success'));
       },
       title: t('danger.reset.title'),
@@ -77,9 +82,15 @@ const AdvancedActions = () => {
         minWidth: undefined,
       },
       ...(enableBusinessFeatures ? [renderExportButtonFormItem()] : []),
+    ],
+    title: t('storage.transfer.title'),
+  };
+
+  const maintenance: FormGroupItem = {
+    children: [
       {
         children: (
-          <Button danger type={'primary'} onClick={handleReset}>
+          <Button danger onClick={handleReset}>
             {t('danger.reset.action')}
           </Button>
         ),
@@ -93,7 +104,7 @@ const AdvancedActions = () => {
         minWidth: undefined,
       },
     ],
-    title: t('storage.actions.title'),
+    title: t('storage.maintenance.title'),
   };
 
   const analytics: FormGroupItem = {
@@ -137,6 +148,7 @@ const AdvancedActions = () => {
           ...(hideDocs ? [analytics] : []),
           ...(dataMigration ? [dataMigration] : []),
           system,
+          maintenance,
         ]}
         {...FORM_STYLE}
       />

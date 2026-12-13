@@ -209,7 +209,7 @@ export class DocumentService {
     return serializeHistoryComparison(result);
   }
 
-  async getDocumentById(id: string, uniqueKey?: string): Promise<DocumentItem | undefined> {
+  async getDocumentById(id: string, uniqueKey?: string) {
     if (uniqueKey) {
       // Use fixed key so switching documents cancels the previous request
       // This prevents race conditions where old document's data overwrites new document's editor

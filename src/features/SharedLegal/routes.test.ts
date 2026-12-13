@@ -12,11 +12,15 @@ describe.each([
   ['mobile', mobileRoutes],
 ] as const)('%s library navigation', (_, routes) => {
   it.each([
-    ['/laws', 'laws/:lawId?', {}],
-    ['/laws/law-1', 'laws/:lawId?', { lawId: 'law-1' }],
-    ['/team/laws/law-1', 'laws/:lawId?', { lawId: 'law-1', workspaceSlug: 'team' }],
-    ['/private', 'private', {}],
-    ['/team/private', 'private', { workspaceSlug: 'team' }],
+    ['/public-documents', 'public-documents/:lawId?', {}],
+    ['/public-documents/law-1', 'public-documents/:lawId?', { lawId: 'law-1' }],
+    [
+      '/team/public-documents/law-1',
+      'public-documents/:lawId?',
+      { lawId: 'law-1', workspaceSlug: 'team' },
+    ],
+    ['/spaces', 'spaces', {}],
+    ['/team/spaces', 'spaces', { workspaceSlug: 'team' }],
   ])('mounts %s outside the resource subtree', (pathname, pattern, params) => {
     const matches = matchRoutes(routes, pathname);
 
@@ -27,11 +31,15 @@ describe.each([
 });
 
 it.each([
-  ['/public?view=list', '/laws?view=list'],
-  ['/team/public/law-1?q=tax#article', '/team/laws/law-1?q=tax#article'],
+  ['/public?view=list', '/public-documents?view=list'],
+  ['/team/public/law-1?q=tax#article', '/team/public-documents/law-1?q=tax#article'],
+  ['/laws/law-1?q=tax#article', '/public-documents/law-1?q=tax#article'],
+  ['/team/laws/law-1?q=tax#article', '/team/public-documents/law-1?q=tax#article'],
+  ['/private?item=file-1#preview', '/spaces?item=file-1#preview'],
+  ['/team/private?item=file-1#preview', '/spaces?item=file-1#preview'],
 ])('redirects legacy bookmark %s', async (url, destination) => {
   const routes = legalLibraryRoutes.map((route) =>
-    route.path === 'laws/:lawId?' ? { ...route, element: null } : route,
+    route.handle?.legacyRedirect ? route : { ...route, element: null },
   );
   const router = createMemoryRouter([...routes, { children: routes, path: ':workspaceSlug' }], {
     initialEntries: [url],

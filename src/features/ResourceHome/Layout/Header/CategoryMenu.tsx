@@ -1,7 +1,7 @@
 'use client';
 
 import { Flexbox } from '@lobehub/ui';
-import { LockIcon, ScaleIcon } from 'lucide-react';
+import { FilesIcon, FoldersIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { NavItem } from '@/features/NavPanel/components/NavItem';
@@ -11,11 +11,11 @@ import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { PRIVATE_RESOURCE_PATH, SHARED_LEGAL_PATH } from '../../paths';
 
 const items = [
-  { icon: ScaleIcon, key: 'laws', label: 'sharedLegal', url: SHARED_LEGAL_PATH },
+  { icon: FilesIcon, key: 'public-documents', label: 'law', url: SHARED_LEGAL_PATH },
   {
-    icon: LockIcon,
-    key: 'private',
-    label: 'privateLibrary',
+    icon: FoldersIcon,
+    key: 'spaces',
+    label: 'space',
     url: PRIVATE_RESOURCE_PATH,
   },
 ] as const;

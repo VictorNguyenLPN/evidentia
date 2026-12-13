@@ -13,6 +13,7 @@ export const legalDocumentColumns = {
   identity: { key: 'identity', titleKey: 'sharedLegal.identity', width: 175 },
   date: { key: 'date', titleKey: 'sharedLegal.issueDate', width: 120 },
   status: { key: 'status', titleKey: 'sharedLegal.status', width: 170 },
+  actions: { key: 'actions', listSlot: 'actions', titleKey: 'libraries.actions', width: 110 },
 } as const;
 
 export const catalogueLayout = stylex.create({
@@ -50,6 +51,7 @@ export const catalogueLayout = stylex.create({
     flexWrap: 'wrap',
     gap: densityTokens['--lobe-density-content-gap'],
   },
+  toolbarActions: { alignItems: 'center', display: 'flex', flexWrap: 'wrap', gap: 8 },
   filters: {
     display: 'grid',
     gridTemplateColumns: {

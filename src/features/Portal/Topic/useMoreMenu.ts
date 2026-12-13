@@ -81,7 +81,7 @@ export const useTopicMoreMenu = (): PortalMoreMenuConfig | undefined => {
       ? () =>
           openRenameModal({
             defaultValue: title ?? '',
-            description: t('renameModal.description'),
+            label: t('renameModal.nameLabel'),
             onSave: async (next) => {
               try {
                 await updateTopicTitle(topicId, next);

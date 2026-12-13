@@ -3,7 +3,6 @@ import { type LucideIcon } from 'lucide-react';
 import { memo } from 'react';
 
 export interface ItemCardProps {
-  disabled?: boolean;
   href: string;
   icon?: LucideIcon;
   iconFill?: boolean;
@@ -11,35 +10,21 @@ export interface ItemCardProps {
   value: string;
 }
 
-const ItemCard = memo<ItemCardProps>(({ disabled, label, icon, iconFill = true, href }) => {
-  const isDisabled = disabled || !href;
-  const content = (
-    <Block
-      horizontal
-      aria-disabled={isDisabled || undefined}
-      clickable={!isDisabled}
-      gap={12}
-      paddingBlock={12}
-      paddingInline={18}
-      style={isDisabled ? { cursor: 'not-allowed', opacity: 0.5 } : undefined}
-    >
-      {icon &&
-        (iconFill ? (
-          <Icon fill={cssVar.colorText} icon={icon} size={18} />
-        ) : (
-          <Icon color={cssVar.colorText} icon={icon} size={18} />
-        ))}
+const ItemCard = memo<ItemCardProps>(({ label, icon, iconFill = true, href }) => (
+  <a href={href} rel="noreferrer" style={{ color: 'inherit' }} target="_blank">
+    <Block clickable horizontal gap={8} paddingBlock={8} paddingInline={12}>
+      {icon && (
+        <Icon
+          aria-hidden
+          color={cssVar.colorText}
+          fill={iconFill ? cssVar.colorText : undefined}
+          icon={icon}
+          size={16}
+        />
+      )}
       {label}
     </Block>
-  );
-
-  if (isDisabled) return content;
-
-  return (
-    <a href={href} rel="noreferrer" style={{ color: 'inherit' }} target="_blank">
-      {content}
-    </a>
-  );
-});
+  </a>
+));
 
 export { ItemCard };

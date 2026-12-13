@@ -24,10 +24,12 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('Evidentia release changelog', () => {
-  it('requests five releases and maps published tags to the modal index', async () => {
-    fetchMock.mockResolvedValue(Response.json([release, { ...release, draft: true }]));
+  it('keeps the published tag as the link target and shows its version in the modal', async () => {
+    const beta = { ...release, tag_name: 'evidentia-v0.1.0-beta.2' };
+    fetchMock.mockResolvedValue(Response.json([beta, release, { ...release, draft: true }]));
 
     await expect(service.getChangelogIndex()).resolves.toEqual([
+      { date: '2026-12-06', id: beta.tag_name, versionRange: ['0.1.0-beta.2'] },
       { date: '2026-12-06', id: 'v2.3.6', versionRange: ['2.3.6'] },
     ]);
     expect(fetchMock).toHaveBeenCalledWith(`${RELEASES_URL}?per_page=5`, {

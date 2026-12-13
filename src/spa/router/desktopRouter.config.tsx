@@ -1,90 +1,113 @@
 'use client';
 
+import { HomeIcon } from 'lucide-react';
 import type { RouteObject } from 'react-router';
 
-import { acceptanceRouteMeta } from '@/features/Acceptance/routeMeta';
+import { settingsRouteMeta } from '@/features/Settings/features/routeMeta';
+import { workspaceHomeRouteMeta } from '@/features/Workspace/routeMeta';
+import { WorkspaceProviderRedirect } from '@/features/WorkspaceSetting/ProviderRedirect';
 import { StaticLoadingHold } from '@/spa/StaticLoadingHold';
-import { dynamicElement, dynamicLayout, ErrorBoundary } from '@/utils/router';
+import { dynamicElement, dynamicLayout, ErrorBoundary, redirectElement } from '@/utils/router';
 
-import { createMainAreaRouteFactory, createSharedDesktopRoutes } from './desktopRouter.shared';
+import { adminRoute } from './adminRoute';
+import { evalRoute } from './evalRoutes';
+import { LegacyDocumentRedirect } from './LegacyDocumentRedirect';
+import { legalLibraryRoutes } from './legalLibraryRoutes';
 import { LegalRouteGuard } from './LegalRouteGuard';
+import { onboardingRoute } from './onboardingRoute';
+import { NoRouteSkeleton, routeMeta } from './routeMeta';
+import { webWorkspaceSettings } from './webWorkspaceSettings';
+import { withSegmentFallback } from './withSegmentFallback';
 
-export { sharedMainAreaChildren } from './desktopRouter.shared';
-
-export const createMainAreaChildren = createMainAreaRouteFactory();
-
-// Electron consumers resolve tab metadata against the same complete content
-// tree. The Web root also renders this tree directly.
-export const mainAreaMetaRoutes: RouteObject[] = [
-  { children: createMainAreaChildren(), path: '/' },
+const sharedChildren: RouteObject[] = [
+  ...legalLibraryRoutes,
+  evalRoute,
+  {
+    path: 'agent/:aid/:topicId?',
+    element: dynamicElement(() => import('@/routes/(main)/agent/_layout'), 'Legacy chat'),
+    handle: { legacyRedirect: true },
+  },
+  ...['resource/*', 'page/*'].map((path) => ({
+    path,
+    element: <LegacyDocumentRedirect />,
+    handle: { legacyRedirect: true },
+  })),
 ];
 
-const acceptanceRoute = (path: string): RouteObject => ({
+const personalSettings: RouteObject = {
+  path: 'settings',
+  element: dynamicLayout(() => import('@/routes/(main)/settings/_layout'), 'Web > Settings'),
+  handle: { meta: settingsRouteMeta },
   children: [
     {
-      element: dynamicElement(
-        () => import('@/routes/(main)/acceptance/empty'),
-        'Desktop > Acceptance Empty',
-      ),
       index: true,
-    },
-    {
       element: dynamicElement(
-        () => import('@/routes/acceptance/[acceptanceId]'),
-        'Desktop > AcceptanceReport',
+        () => import('@/routes/(main)/settings/_index'),
+        'Web > Settings > Index',
       ),
-      handle: { meta: acceptanceRouteMeta },
-      path: ':acceptanceId',
     },
+    { path: 'provider/*', element: redirectElement('/settings/service-model') },
     {
-      element: dynamicElement(
-        () => import('@/routes/acceptance/[acceptanceId]'),
-        'Desktop > AcceptanceCheck',
-      ),
-      handle: { meta: acceptanceRouteMeta },
-      path: ':acceptanceId/check/:checkId',
+      path: ':tab/:sub?',
+      element: dynamicElement(() => import('@/routes/(main)/settings'), 'Web > Settings > Tab'),
+      handle: { meta: settingsRouteMeta },
     },
   ],
-  element: dynamicElement(() => import('@/routes/(main)/acceptance'), 'Desktop > Acceptance'),
-  errorElement: <ErrorBoundary />,
-  handle: { meta: acceptanceRouteMeta },
-  path,
-});
+};
 
-const webOnlyRoutes: RouteObject[] = [
+const routes: RouteObject[] = [
   {
-    element: dynamicElement(() => import('@/routes/verify-im'), 'Desktop > VerifyIm'),
-    errorElement: <ErrorBoundary />,
-    path: '/verify-im',
+    index: true,
+    handle: {
+      meta: routeMeta({
+        icon: HomeIcon,
+        Skeleton: NoRouteSkeleton,
+        tabTitleKey: 'navigation.home',
+        titleKey: 'navigation.home',
+      }),
+    },
   },
-
-  // Acceptance renders outside the main layout, so it brings its own workspace
-  // context: `/acceptance` is personal, `/:workspaceSlug/acceptance` is scoped.
+  ...sharedChildren,
+  personalSettings,
+  adminRoute,
   {
+    path: ':workspaceSlug',
+    element: dynamicLayout(
+      () => import('@/routes/(main)/[workspaceSlug]/_layout'),
+      'Web > Workspace',
+    ),
     children: [
-      acceptanceRoute('/acceptance'),
+      { index: true, handle: { meta: workspaceHomeRouteMeta } },
+      ...sharedChildren,
       {
-        children: [acceptanceRoute('acceptance')],
+        path: 'settings',
         element: dynamicLayout(
-          () => import('@/routes/(main)/[workspaceSlug]/_layout'),
-          'Desktop > Workspace > Acceptance Layout',
+          () => import('@/routes/(main)/[workspaceSlug]/settings/_layout'),
+          'Web > Workspace > Settings',
         ),
-        errorElement: <ErrorBoundary />,
-        path: ':workspaceSlug',
+        handle: { meta: settingsRouteMeta },
+        children: [
+          { index: true, element: redirectElement('profile') },
+          { path: 'provider/*', element: <WorkspaceProviderRedirect /> },
+          webWorkspaceSettings,
+        ],
       },
     ],
-    element: dynamicLayout(
-      () => import('@/routes/(main)/acceptance/_layout'),
-      'Desktop > Acceptance Layout',
-    ),
   },
+  { path: '*', element: redirectElement('/') },
 ];
 
-export const desktopRoutes: RouteObject[] = createSharedDesktopRoutes({
-  mainAreaChildren: createMainAreaChildren(),
-  platformRoutes: webOnlyRoutes,
-  rootFallback: <StaticLoadingHold />,
-}).map((route) => ({
-  ...route,
-  element: <LegalRouteGuard>{route.element}</LegalRouteGuard>,
-}));
+export const createMainAreaChildren = () => [...routes];
+export const mainAreaMetaRoutes: RouteObject[] = [{ children: routes, path: '/' }];
+
+export const desktopRoutes: RouteObject[] = [
+  {
+    path: '/',
+    children: withSegmentFallback(routes),
+    element: dynamicLayout(() => import('@/routes/(main)/_layout'), 'Web > Main', {
+      fallback: <StaticLoadingHold />,
+    }),
+    errorElement: <ErrorBoundary />,
+  },
+  onboardingRoute,
+].map((route) => ({ ...route, element: <LegalRouteGuard>{route.element}</LegalRouteGuard> }));

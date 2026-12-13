@@ -4,8 +4,9 @@ import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
 import { useParams, useSearchParams } from 'react-router';
 
+import { DocumentList } from '@/components/DocumentList';
 import { SkeletonBar } from '@/components/Skeleton/Bar';
-import { NavHeader } from '@/features/NavHeader';
+import { PageHeader } from '@/features/NavHeader/PageHeader';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
@@ -25,7 +26,6 @@ import {
   getCatalogueGridStyle,
   legalDocumentColumns,
 } from './catalogueLayout';
-import { DocumentList } from './DocumentList';
 import { DocumentReaderSkeleton } from './DocumentReaderSkeleton';
 
 const styles = stylex.create({
@@ -61,26 +61,6 @@ export const CatalogueGridSkeleton = ({
   </div>
 );
 
-export const CatalogueOverviewSkeleton = () => (
-  <div aria-busy {...stylex.props(catalogueLayout.overview)}>
-    <Flexbox gap={12} {...stylex.props(styles.panel)}>
-      <SkeletonBar height={18} width={'44%'} />
-      <Flexbox horizontal align={'center'} gap={16}>
-        <SkeletonBar height={96} radius={'50%'} width={96} />
-        <Flexbox flex={1} gap={8} style={{ minWidth: 0 }}>
-          <SkeletonBar height={14} />
-          <SkeletonBar height={14} width={'78%'} />
-          <SkeletonBar height={14} width={'86%'} />
-        </Flexbox>
-      </Flexbox>
-    </Flexbox>
-    <Flexbox gap={12} {...stylex.props(styles.panel, catalogueLayout.embeddingPanel)}>
-      <SkeletonBar height={18} width={'50%'} />
-      <EmbeddingSummarySkeleton />
-    </Flexbox>
-  </div>
-);
-
 export const EmbeddingSummarySkeleton = () => (
   <div aria-busy {...stylex.props(catalogueLayout.embeddingBody)}>
     <SkeletonBar height={EMBEDDING_DONUT_SIZE} radius={'50%'} width={EMBEDDING_DONUT_SIZE} />
@@ -111,15 +91,9 @@ const CataloguePageSkeleton = ({ header }: { header: boolean }) => {
   const title = t('sharedLegal.title');
   return (
     <Flexbox aria-busy height={'100%'} style={{ overflow: 'hidden' }}>
-      {header && (
-        <NavHeader
-          left={<Flexbox style={{ marginInlineStart: 8 }}>{title}</Flexbox>}
-          style={{ borderBlockEnd: `1px solid ${cssVar.colorBorderSecondary}` }}
-        />
-      )}
+      {header && <PageHeader heading={title} />}
       <div {...stylex.props(catalogueLayout.root)}>
         <Flexbox gap={16}>
-          {!mobile && <CatalogueOverviewSkeleton />}
           <div {...stylex.props(catalogueLayout.toolbar)}>
             <div {...stylex.props(catalogueLayout.search, mobile && catalogueLayout.searchMobile)}>
               <SkeletonBar height={32} />
@@ -129,17 +103,6 @@ const CataloguePageSkeleton = ({ header }: { header: boolean }) => {
               <SkeletonBar height={32} width={mobile ? 74 : 144} />
             </Flexbox>
           </div>
-          {!mobile && (
-            <div {...stylex.props(catalogueLayout.filters)}>
-              {[0, 1, 2].map((index) => (
-                <Flexbox gap={6} key={index}>
-                  <SkeletonBar height={12} width={'35%'} />
-                  <SkeletonBar height={32} />
-                </Flexbox>
-              ))}
-              <SkeletonBar height={32} width={'65%'} />
-            </div>
-          )}
         </Flexbox>
         <CatalogueResultsSkeleton />
         {grid ? (

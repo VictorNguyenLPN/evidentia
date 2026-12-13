@@ -1,7 +1,6 @@
 import {
   Button,
   createModal,
-  Flexbox,
   ModalFooter,
   RadioGroup,
   Text,
@@ -12,6 +11,7 @@ import { RotateCwIcon } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ModalBody, ModalSection } from '@/components/ModalLayout';
 import { isChunkingSupported } from '@/libs/document-loaders/loaderType';
 import { lambdaQuery } from '@/libs/trpc/client';
 import { useFileStore } from '@/store/file';
@@ -69,25 +69,27 @@ const RerunDialog = ({
 
   return (
     <>
-      <Flexbox gap={12} padding={16}>
-        {!retryStage && (
-          <RadioGroup
-            aria-label={t('libraries.restart')}
-            disabled={pending}
-            horizontal={false}
-            value={selection ?? ''}
-            options={Object.entries(rerunOptions).map(([value, option]) => ({
-              disabled: value === 'embedding' ? !canEmbed : !canChunk,
-              label: t(option.label),
-              value,
-            }))}
-            onChange={(value) => setSelection(value as keyof typeof rerunOptions)}
-          />
-        )}
-        {selection && (
-          <Text type={'secondary'}>{t(rerunOptions[selection].confirm, { name: row.name })}</Text>
-        )}
-      </Flexbox>
+      <ModalBody>
+        <ModalSection heading={t('libraries.restart')}>
+          {!retryStage && (
+            <RadioGroup
+              aria-label={t('libraries.restart')}
+              disabled={pending}
+              horizontal={false}
+              value={selection ?? ''}
+              options={Object.entries(rerunOptions).map(([value, option]) => ({
+                disabled: value === 'embedding' ? !canEmbed : !canChunk,
+                label: t(option.label),
+                value,
+              }))}
+              onChange={(value) => setSelection(value as keyof typeof rerunOptions)}
+            />
+          )}
+          {selection && (
+            <Text type={'secondary'}>{t(rerunOptions[selection].confirm, { name: row.name })}</Text>
+          )}
+        </ModalSection>
+      </ModalBody>
       <ModalFooter>
         <Button disabled={pending} onClick={close}>
           {t('cancel', { ns: 'common' })}
@@ -100,7 +102,7 @@ const RerunDialog = ({
   );
 };
 
-export const PrivateRerunButton = ({
+export const usePrivateRerunAction = ({
   disabled,
   retryStage,
   row,
@@ -132,32 +134,38 @@ export const PrivateRerunButton = ({
         : canChunk || canEmbed;
   const title = retryStage ? t('retry', { ns: 'common' }) : t('libraries.restart');
 
+  return {
+    disabled: disabled || !canRun,
+    icon: RotateCwIcon,
+    key: 'rerun-indexing',
+    label: title,
+    onClick: () =>
+      createModal({
+        content: (
+          <RerunDialog canChunk={canChunk} canEmbed={canEmbed} retryStage={retryStage} row={row} />
+        ),
+        footer: null,
+        title,
+        width: 'min(92vw, 400px)',
+      }),
+  };
+};
+
+export const PrivateRerunButton = (props: Parameters<typeof usePrivateRerunAction>[0]) => {
+  const action = usePrivateRerunAction(props);
+  if (!action) return null;
+
   return (
     <Button
-      aria-label={title}
-      disabled={disabled || !canRun}
-      icon={RotateCwIcon}
+      aria-label={action.label}
+      disabled={action.disabled}
+      icon={action.icon}
       size={'small'}
-      title={title}
+      title={action.label}
       variant={'ghost'}
-      onClick={() =>
-        createModal({
-          content: (
-            <RerunDialog
-              canChunk={canChunk}
-              canEmbed={canEmbed}
-              retryStage={retryStage}
-              row={row}
-            />
-          ),
-          footer: null,
-          styles: { content: { padding: 0 } },
-          title,
-          width: 'min(92vw, 400px)',
-        })
-      }
+      onClick={action.onClick}
     >
-      {retryStage ? title : undefined}
+      {props.retryStage ? action.label : undefined}
     </Button>
   );
 };

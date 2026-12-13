@@ -25,7 +25,9 @@ describe('shouldDeferOnboardingRedirect', () => {
     expect(shouldDeferOnboardingRedirect('/agent')).toBe(false);
     expect(shouldDeferOnboardingRedirect('/projects')).toBe(false);
     expect(shouldDeferOnboardingRedirect('/laws/law-1')).toBe(false);
+    expect(shouldDeferOnboardingRedirect('/public-documents/law-1')).toBe(false);
     expect(shouldDeferOnboardingRedirect('/private')).toBe(false);
+    expect(shouldDeferOnboardingRedirect('/spaces')).toBe(false);
     expect(shouldDeferOnboardingRedirect('/settings/profile')).toBe(false);
     expect(shouldDeferOnboardingRedirect('/verify-im')).toBe(false);
   });

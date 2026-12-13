@@ -1,12 +1,14 @@
 'use client';
 
 import { Button, Flexbox, toast } from '@lobehub/ui';
+import * as stylex from '@stylexjs/stylex';
 import { FilePenLine, FileUp } from 'lucide-react';
 import { lazy, Suspense, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useLocation, useParams, useSearchParams } from 'react-router';
 
-import { PRIVATE_RESOURCE_PATH } from '@/features/ResourceHome/paths';
+import { PageHeader } from '@/features/NavHeader/PageHeader';
+import { PRIVATE_RESOURCE_PATH } from '@/features/ResourceLibraries/paths';
 import { useRegisterFilesHotkeys } from '@/hooks/useHotkeys';
 import { usePermission } from '@/hooks/usePermission';
 import { useFileStore } from '@/store/file';
@@ -15,6 +17,7 @@ import { pageActions } from '@/store/page';
 
 import { LibrarySurface } from './LibrarySurface';
 import { PrivateCatalogue } from './PrivateCatalogue';
+import { privateCatalogueLayout } from './privateCatalogueLayout';
 import { PrivateItemSkeleton } from './PrivateLibrarySkeleton';
 
 const ManagedDocument = lazy(() =>
@@ -50,22 +53,27 @@ const PrivateLibrary = () => {
     );
 
   return (
-    <LibrarySurface title={title}>
+    <LibrarySurface header={<PageHeader heading={title} />}>
       <PrivateCatalogue
         canEdit={canEdit}
         label={title}
         actions={
-          <Flexbox horizontal gap={8} wrap={'wrap'}>
+          <Flexbox horizontal {...stylex.props(privateCatalogueLayout.actions)}>
             <Button
+              {...stylex.props(privateCatalogueLayout.actionButton)}
               aria-label={createPageLabel}
               disabled={!canCreate}
               icon={FilePenLine}
               loading={creating}
+              title={createPageLabel}
               onClick={async () => {
                 setCreating(true);
                 try {
+                  const title = t('pageList.untitled', { ns: 'file' });
+                  const { createPageTemplate } = await import('./createPageTemplate');
                   const document = await pageActions.createPage({
-                    title: t('pageList.untitled', { ns: 'file' }),
+                    ...createPageTemplate(title),
+                    title,
                   });
                   setParams((current) => {
                     const next = new URLSearchParams(current);
@@ -80,17 +88,19 @@ const PrivateLibrary = () => {
                 }
               }}
             >
-              {createPageLabel}
+              <span {...stylex.props(privateCatalogueLayout.actionLabel)}>{createPageLabel}</span>
             </Button>
             <Button
+              {...stylex.props(privateCatalogueLayout.actionButton)}
               aria-label={uploadLabel}
               disabled={!canCreate}
               icon={FileUp}
               loading={uploading}
+              title={uploadLabel}
               variant={'primary'}
               onClick={() => uploadInput.current?.click()}
             >
-              {uploadLabel}
+              <span {...stylex.props(privateCatalogueLayout.actionLabel)}>{uploadLabel}</span>
             </Button>
             <input
               hidden

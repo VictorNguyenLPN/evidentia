@@ -44,11 +44,20 @@ export const buildLegacyCommunityRedirectPath = (
 };
 
 /** Redirects a retired path to `to` (absolute, without the workspace prefix). */
-export const LegacyPathRedirect = memo<{ to: string }>(({ to }) => {
+export const LegacyPathRedirect = memo<{ escape?: boolean; to: string }>(({ escape, to }) => {
   const { hash, search } = useLocation();
   const { workspaceSlug } = useParams();
 
-  return <Navigate replace to={buildLegacyRedirectPath(to, { hash, search, workspaceSlug })} />;
+  return (
+    <Navigate
+      replace
+      to={buildLegacyRedirectPath(to, {
+        hash,
+        search,
+        workspaceSlug: escape ? undefined : workspaceSlug,
+      })}
+    />
+  );
 });
 
 LegacyPathRedirect.displayName = 'LegacyPathRedirect';

@@ -1,9 +1,9 @@
-import { ActionIcon, Flexbox } from '@lobehub/ui';
+import { ActionIcon, Flexbox, Text } from '@lobehub/ui';
 import { SquarePen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { TopicItem } from '@/features/AgentSidebar/Topic/List/Item';
-import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
+import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useCloseMobileNavDrawer } from '@/features/NavPanel/MobileDrawerContext';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { usePermission } from '@/hooks/usePermission';
@@ -31,6 +31,8 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
   const navigate = useWorkspaceAwareNavigate();
   const { allowed } = usePermission('create_content');
   const inDrawer = !!useCloseMobileNavDrawer();
+  const { paddingInline } = useNavItemMetrics();
+  const newChatLabel = t('management.actions.newChat');
   const startTopic = () => navigate('/');
   const pinned = topics.filter((topic) => !topic.projectId && topic.favorite);
   const chats = topics.filter((topic) => !topic.projectId && !topic.favorite);
@@ -39,7 +41,7 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
       {[
         ...(pinned.length ? [{ title: t('pinned'), topics: pinned, canCreate: false }] : []),
         ...(!inDrawer || chats.length
-          ? [{ title: t('sidebar.chats'), topics: chats, canCreate: !inDrawer }]
+          ? [{ title: t('sidebar.chats'), topics: chats, canCreate: !inDrawer && chats.length > 0 }]
           : []),
       ].map((section) => (
         <SidebarSection
@@ -48,11 +50,11 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
           actions={
             section.canCreate ? (
               <ActionIcon
-                aria-label={t('actions.addNewTopic')}
+                aria-label={newChatLabel}
                 disabled={!allowed}
                 icon={SquarePen}
                 size="small"
-                title={t('actions.addNewTopic')}
+                title={newChatLabel}
                 onClick={startTopic}
               />
             ) : undefined
@@ -61,11 +63,9 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
           {section.topics.length ? (
             <Flexbox gap={1}>{section.topics.map(renderTopic)}</Flexbox>
           ) : (
-            <EmptyNavItem
-              disabled={!allowed}
-              title={t('actions.addNewTopic')}
-              onClick={startTopic}
-            />
+            <Text fontSize={12} style={{ paddingBlock: 6, paddingInline }} type="secondary">
+              {t('sidebar.chatsEmpty')}
+            </Text>
           )}
         </SidebarSection>
       ))}

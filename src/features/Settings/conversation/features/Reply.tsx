@@ -3,6 +3,7 @@
 import { resolveChatUsageMode } from '@lobechat/types';
 import { Flexbox, Select, Switch } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
+import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +12,7 @@ import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { ReplySectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { ChatUsageModePicker } from '@/features/ServiceModel/ChatUsageModePicker';
+import { fieldLabelStyles } from '@/features/Settings/features/fieldLabel';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { useSaveState } from '@/hooks/useSaveState';
 import { localeOptions } from '@/locales/resources';
@@ -49,18 +51,22 @@ const Reply = memo(() => {
       },
       {
         children: (
-          <Flexbox horizontal justify={'flex-end'}>
-            <Select
-              value={general.responseLanguage || 'auto'}
-              options={[
-                { label: t('settingCommon.responseLanguage.auto'), value: 'auto' },
-                ...localeOptions,
-              ]}
-              style={{
-                width: '50%',
-              }}
-              onChange={(value) => update({ responseLanguage: value === 'auto' ? '' : value })}
-            />
+          <Flexbox align="flex-end">
+            <Flexbox width="min(100%, 240px)">
+              <Select
+                classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
+                label={t('settingCommon.responseLanguage.title')}
+                value={general.responseLanguage || 'auto'}
+                options={[
+                  { label: t('settingCommon.responseLanguage.auto'), value: 'auto' },
+                  ...localeOptions,
+                ]}
+                style={{
+                  width: '100%',
+                }}
+                onChange={(value) => update({ responseLanguage: value === 'auto' ? '' : value })}
+              />
+            </Flexbox>
           </Flexbox>
         ),
         label: (
@@ -113,7 +119,9 @@ const Reply = memo(() => {
         minWidth: undefined,
       },
     ],
-    extra: <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />,
+    extra: saveStatus !== 'idle' && (
+      <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />
+    ),
     title: t('settingConversation.reply.title'),
   };
 

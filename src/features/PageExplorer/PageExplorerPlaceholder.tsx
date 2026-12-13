@@ -14,9 +14,10 @@ import { ArrowUpIcon, PlusIcon } from 'lucide-react';
 import React, { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { NavHeader } from '@/features/NavHeader';
-import { docsPagePath } from '@/features/ResourceHome/paths';
 import { useNotionImport } from '@/features/ResourceManager/components/Header/hooks/useNotionImport';
+import { buildPagePath } from '@/features/ResourceManager/utils/resourcePath';
 import { usePermission } from '@/hooks/usePermission';
 import { useFileStore } from '@/store/file';
 import { pageActions } from '@/store/page';
@@ -224,7 +225,11 @@ const PageExplorerPlaceholder = memo<PageExplorerPlaceholderProps>(
             pageActions.setSelectedPageId(parsedDocument.id, false);
 
             // Update URL with stripped ID (without prefix)
-            window.history.replaceState({}, '', docsPagePath(parsedDocument.id));
+            window.history.replaceState(
+              {},
+              '',
+              buildPagePath(parsedDocument.id, getActiveWorkspaceSlug()),
+            );
           } catch (error) {
             console.error('Failed to upload and parse file:', error);
             // Remove temp document on error

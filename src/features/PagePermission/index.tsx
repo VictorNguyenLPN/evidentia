@@ -4,7 +4,7 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 
-import { docsPagePath } from '@/features/ResourceHome/paths';
+import { pageItemPath } from '@/features/ResourceManager/utils/resourcePath';
 import { ResourceAccessPage } from '@/features/ResourcePermission/ResourceAccessPage';
 import { pageActions, pageSelectors, usePageStore } from '@/store/page';
 
@@ -16,7 +16,7 @@ import { pageActions, pageSelectors, usePageStore } from '@/store/page';
  */
 const PagePermission = memo(() => {
   const { t } = useTranslation('setting');
-  const { id } = useParams<{ id: string }>();
+  const { id, workspaceSlug } = useParams();
   // The page detail replica: the title paints from the page list or the
   // persisted detail row and revalidates in the background.
   pageActions.useFetchPageDetail(id);
@@ -24,10 +24,11 @@ const PagePermission = memo(() => {
 
   if (!id) return null;
 
+  const path = pageItemPath(id, !!workspaceSlug);
   return (
     <ResourceAccessPage
-      redirectPath={docsPagePath(id)}
-      resourceHomePath={docsPagePath(id)}
+      redirectPath={path}
+      resourceHomePath={path}
       resourceId={id}
       resourceName={title}
       resourceType={'document'}

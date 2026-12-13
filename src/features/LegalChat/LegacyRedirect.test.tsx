@@ -21,7 +21,8 @@ const Target = () => {
 
 describe('legacy Evidentia chat URLs', () => {
   it.each([
-    ['/agent/inbox-agent/saved?thread=thread-1', '/?thread=thread-1&topic=saved'],
+    ['/agent/inbox/saved?thread=thread-1', '/?thread=thread-1&chat=saved'],
+    ['/agent/inbox-agent/saved?thread=thread-1', '/?thread=thread-1&chat=saved'],
     ['/agent/inbox-agent?message=hello', '/?message=hello'],
     ['/agent/another-agent/saved?message=hello', '/'],
   ])('redirects %s to %s', (url, target) => {

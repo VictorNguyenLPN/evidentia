@@ -13,7 +13,7 @@ import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
 /**
- * The storage tab: the actions group (import, export on Cloud, reset), the
+ * The storage tab: data transfer, settings maintenance, the
  * analytics group when docs are hidden, and on Cloud the account-deletion group
  * 16px below. Group titles and row labels are static copy.
  */
@@ -22,16 +22,21 @@ const Body = () => {
   const enableBusinessFeatures = useServerConfigStore(serverConfigSelectors.enableBusinessFeatures);
   const { hideDocs } = useServerConfigStore(featureFlagsSelectors);
 
-  const actions: SettingsSectionSkeletonGroup = {
+  const transfer: SettingsSectionSkeletonGroup = {
     control: { height: 32, width: 88 },
     labels: [
       text('storage.actions.import.title', 64),
       ...(enableBusinessFeatures ? [text('storage.actions.export.title', 64)] : []),
-      text('danger.reset.title', 96),
     ],
-    rows: enableBusinessFeatures ? 3 : 2,
-    title: text('storage.actions.title', 64, 18),
-    withDesc: enableBusinessFeatures ? [false, false, true] : [false, true],
+    rows: enableBusinessFeatures ? 2 : 1,
+    title: text('storage.transfer.title', 80, 18),
+  };
+  const maintenance: SettingsSectionSkeletonGroup = {
+    control: { height: 32, width: 88 },
+    labels: [text('danger.reset.title', 96)],
+    rows: 1,
+    title: text('storage.maintenance.title', 112, 18),
+    withDesc: [true],
   };
   const analytics: SettingsSectionSkeletonGroup = {
     control: { height: 22, width: 44 },
@@ -42,7 +47,10 @@ const Body = () => {
 
   return (
     <Flexbox aria-busy gap={16}>
-      <SettingsSectionSkeleton gap={16} groups={[...(hideDocs ? [analytics] : []), actions]} />
+      <SettingsSectionSkeleton
+        gap={16}
+        groups={[...(hideDocs ? [analytics] : []), transfer, maintenance]}
+      />
       {enableBusinessFeatures && <AccountDeletionSkeleton />}
     </Flexbox>
   );

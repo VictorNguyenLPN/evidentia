@@ -7,6 +7,7 @@ import {
 import { toast } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { t } from 'i18next';
+import { type StoreApi, useStore } from 'zustand';
 
 import { cacheScope, createReplicaSlice, recordLens, revalidateReplica } from '@/libs/replica';
 import { subscribeCacheScope } from '@/libs/replica/cacheScopeEvents';
@@ -23,7 +24,6 @@ import type { SaveStatus } from '@/types/saveState';
 import { isTrpcErrorCode } from '@/utils/trpcError';
 
 import type { TaskStore } from '../../store';
-import { useTaskStore } from '../../store';
 import { hasInFlightActivity, TASK_DETAIL_POLL_INTERVAL } from './inFlight';
 import {
   appendOptimisticPropertyActivity,
@@ -115,8 +115,11 @@ const toTaskNotFound = (error: unknown): never => {
 const cachedTaskId = (ref: string | undefined, index: Record<string, string>) =>
   ref?.trim().startsWith('task_') ? ref.trim() : ref ? index[ref] : undefined;
 
-export const createTaskDetailSlice = (set: Setter, get: () => TaskStore, _api?: unknown) =>
-  new TaskDetailSliceActionImpl(set, get, _api);
+export const createTaskDetailSlice = (
+  set: Setter,
+  get: () => TaskStore,
+  api: StoreApi<TaskStore>,
+) => new TaskDetailSliceActionImpl(set, get, api);
 
 export class TaskDetailSliceActionImpl {
   readonly #get: () => TaskStore;
@@ -132,8 +135,10 @@ export class TaskDetailSliceActionImpl {
   /** Mounted task-detail surfaces, oldest first — see `claimActiveTask`. */
   readonly #activeTaskClaims: { ref: string }[] = [];
 
-  constructor(set: Setter, get: () => TaskStore, _api?: unknown) {
-    void _api;
+  readonly #api: StoreApi<TaskStore>;
+
+  constructor(set: Setter, get: () => TaskStore, api: StoreApi<TaskStore>) {
+    this.#api = api;
     this.#set = set;
     this.#get = get;
     this.#detail = createReplicaSlice(taskDetailResource, {
@@ -839,13 +844,13 @@ export class TaskDetailSliceActionImpl {
 
   useFetchTaskDetail = (taskRef?: string) => {
     const scope = cacheScope.use();
-    const knownId = useTaskStore((state) => cachedTaskId(taskRef, state.taskRefIndex));
+    const knownId = useStore(this.#api, (state) => cachedTaskId(taskRef, state.taskRefIndex));
     const resolution = useClientDataSWR(
       taskRef && !knownId ? ['taskRef', scope, taskRef] : null,
       () => this.#resolveViaDetail(taskRef!),
     );
     const taskId = knownId;
-    const shouldPoll = useTaskStore((state) =>
+    const shouldPoll = useStore(this.#api, (state) =>
       hasInFlightActivity(taskId ? state.taskDetailMap[taskId] : undefined),
     );
     const sync = this.#detail.useSync(taskId, {

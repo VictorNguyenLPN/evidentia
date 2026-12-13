@@ -1,7 +1,6 @@
 'use client';
 
 import { cssVar, Flexbox, Text } from '@lobehub/ui';
-import { Form } from '@lobehub/ui/form';
 
 import { isMobileSurface } from '@/utils/mobileSurface';
 
@@ -10,13 +9,9 @@ import { SettingsFormSkeleton, SWITCH_CONTROL } from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
-/** The idle auto-save hint ("loaded the latest version") on the right of a group head. */
-const SAVE_HINT = <SkeletonBar height={20} width={102} />;
-
-/** A `Select` at 50% of the 335px control column, right-aligned as the loaded one. */
-const HALF_SELECT = (
+const LANGUAGE_SELECT = (
   <Flexbox horizontal justify={'flex-end'} width={'100%'}>
-    <SkeletonBar height={32} width={'50%'} />
+    <SkeletonBar height={32} width={'min(100%, 240px)'} />
   </Flexbox>
 );
 
@@ -28,7 +23,6 @@ export const ReplySectionSkeleton = () => {
     <SettingsFormSkeleton
       groups={[
         {
-          extra: SAVE_HINT,
           items: [
             {
               control: (
@@ -47,7 +41,10 @@ export const ReplySectionSkeleton = () => {
               label: null,
               layout: 'vertical',
             },
-            { control: HALF_SELECT, label: text('settingCommon.responseLanguage.title', 64, 14) },
+            {
+              control: LANGUAGE_SELECT,
+              label: text('settingCommon.responseLanguage.title', 64, 14),
+            },
             {
               control: SWITCH_CONTROL,
               label: text('settingChatAppearance.autoScrollOnStreaming.title', 120, 14),
@@ -101,7 +98,6 @@ export const SendingSectionSkeleton = () => {
     <SettingsFormSkeleton
       groups={[
         {
-          extra: SAVE_HINT,
           items: [
             ...(isMobileSurface()
               ? []
@@ -140,7 +136,6 @@ export const DisplaySectionSkeleton = () => {
     <SettingsFormSkeleton
       groups={[
         {
-          extra: SAVE_HINT,
           items: [
             {
               control: (
@@ -189,36 +184,27 @@ export const DisplaySectionSkeleton = () => {
   );
 };
 
-/** The three preview blocks: response transition, code and Mermaid themes. */
 export const ThemesSectionSkeleton = () => {
   const text = useSkeletonText('setting');
 
   return (
-    <>
-      <Form.Group
-        collapsible={false}
-        extra={<SkeletonBar height={38} radius={8} width={151} />}
-        title={text('settingChatAppearance.transitionMode.title', 64)}
-        variant={'filled'}
-      >
-        <SkeletonBar height={182} radius={8} />
-      </Form.Group>
-      <Form.Group
-        collapsible={false}
-        extra={<SkeletonBar height={32} width={240} />}
-        title={text('settingChatAppearance.highlighterTheme.title', 96)}
-        variant={'filled'}
-      >
-        <SkeletonBar height={167} radius={8} />
-      </Form.Group>
-      <Form.Group
-        extra={<SkeletonBar height={32} width={240} />}
-        title={text('settingChatAppearance.mermaidTheme.title', 96)}
-        variant={'filled'}
-      >
-        <SkeletonBar height={295} radius={8} />
-      </Form.Group>
-    </>
+    <SettingsFormSkeleton
+      groups={[
+        {
+          items: ['transitionMode', 'highlighterTheme', 'mermaidTheme'].map((key) => ({
+            control: (
+              <Flexbox align="flex-start" gap={4}>
+                <SkeletonBar height={32} width={key === 'transitionMode' ? 151 : 240} />
+                {text('settingConversation.themes.preview', 48, 18)}
+              </Flexbox>
+            ),
+            label: text(`settingChatAppearance.${key}.title`, 96),
+            layout: 'vertical',
+          })),
+          title: text('settingConversation.themes.title', 96),
+        },
+      ]}
+    />
   );
 };
 

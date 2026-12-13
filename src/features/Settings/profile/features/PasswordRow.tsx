@@ -25,6 +25,7 @@ const PasswordRow = () => {
           disabled={sending}
           icon={KeyRoundIcon}
           loading={sending}
+          size="small"
           type="default"
           onClick={requestReset}
         >

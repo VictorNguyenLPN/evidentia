@@ -20,7 +20,7 @@ describe('AboutSkeleton', () => {
     render(<AboutSkeleton.Body />);
 
     expect(screen.getByText('Evidentia')).toBeInTheDocument();
-    expect(screen.getByTestId('about-skeleton-social-grid').children).toHaveLength(5);
+    expect(screen.getByTestId('about-skeleton-social-links').children).toHaveLength(1);
     expect(screen.getByText('contact')).toBeInTheDocument();
     expect(screen.getByText('mail.support')).toBeInTheDocument();
     expect(screen.queryByText('officialSite')).toBeNull();

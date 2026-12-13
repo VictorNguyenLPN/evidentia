@@ -81,10 +81,10 @@ const Content = memo<ContentProps>(({ project, onConfirm }) => {
         />
       </Flexbox>
 
-      <Flexbox horizontal align="center" distribution="space-between">
-        <Button disabled={loading} onClick={close}>
+      <Flexbox horizontal align="center" justify="flex-end" width="100%">
+        {/* <Button disabled={loading} onClick={close}>
           {t('cancel', { ns: 'common' })}
-        </Button>
+        </Button> */}
         <Button
           danger
           disabled={!canContinue}

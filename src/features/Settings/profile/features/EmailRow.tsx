@@ -1,7 +1,7 @@
 'use client';
 
 import { isDesktop } from '@lobechat/const';
-import { Button, Flexbox, Icon, Input, Text, toast } from '@lobehub/ui';
+import { Button, Flexbox, Input, Text, toast } from '@lobehub/ui';
 import { ExternalLinkIcon } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -42,7 +42,7 @@ const EmailRow = () => {
 
   const handleSave = useCallback(async () => {
     const trimmed = editValue.trim();
-    if (!trimmed) return;
+    if (saving || !trimmed) return;
 
     if (!EMAIL_REGEX.test(trimmed)) {
       setError(t('profile.emailInvalid'));
@@ -81,7 +81,7 @@ const EmailRow = () => {
     } finally {
       setSaving(false);
     }
-  }, [editValue, email, t]);
+  }, [editValue, email, saving, t]);
 
   // Desktop OIDC and Better Auth sessions are not bridged, so change-email can only
   // be completed on the web app.
@@ -91,21 +91,23 @@ const EmailRow = () => {
         anchor={'profile-email'}
         label={t('profile.email')}
         action={
-          <Text
-            style={{ cursor: 'pointer', fontSize: 13 }}
+          <Button
+            disabled={!appOrigin}
+            icon={ExternalLinkIcon}
+            size="small"
             onClick={() => {
-              if (!appOrigin) return;
-              void electronSystemService.openExternalLink(urlJoin(appOrigin, '/settings/profile'));
+              if (appOrigin) {
+                void electronSystemService.openExternalLink(
+                  urlJoin(appOrigin, '/settings/profile'),
+                );
+              }
             }}
           >
-            <Flexbox horizontal align={'center'} gap={4}>
-              {t('profile.updateEmail')}
-              <Icon icon={ExternalLinkIcon} size={12} />
-            </Flexbox>
-          </Text>
+            {t('profile.updateEmail')}
+          </Button>
         }
       >
-        <Text>{email || '--'}</Text>
+        <Text style={{ overflowWrap: 'anywhere' }}>{email || '--'}</Text>
       </ProfileRow>
     );
 
@@ -114,19 +116,10 @@ const EmailRow = () => {
       anchor={'profile-email'}
       label={t('profile.email')}
       action={
-        isEditing ? (
-          <Flexbox horizontal gap={8}>
-            <Button disabled={saving} size="small" onClick={handleCancel}>
-              {t('profile.cancel')}
-            </Button>
-            <Button loading={saving} size="small" type="primary" onClick={handleSave}>
-              {t('profile.save')}
-            </Button>
-          </Flexbox>
-        ) : (
-          <Text style={{ cursor: 'pointer', fontSize: 13 }} onClick={handleStartEdit}>
+        !isEditing && (
+          <Button size="small" onClick={handleStartEdit}>
             {t('profile.updateEmail')}
-          </Text>
+          </Button>
         )
       }
     >
@@ -135,10 +128,12 @@ const EmailRow = () => {
           <Input
             autoFocus
             aria-invalid={!!error}
+            aria-label={t('profile.email')}
             autoComplete="email"
             data-invalid={error ? '' : undefined}
             inputMode="email"
             placeholder={t('profile.emailPlaceholder')}
+            readOnly={saving}
             size="small"
             style={{ flex: 1, minWidth: 0, width: '100%' }}
             type="email"
@@ -155,9 +150,23 @@ const EmailRow = () => {
               {error}
             </Text>
           )}
+          <Flexbox horizontal gap={8} justify="flex-end">
+            <Button disabled={saving} size="small" onClick={handleCancel}>
+              {t('profile.cancel')}
+            </Button>
+            <Button
+              disabled={!editValue.trim()}
+              loading={saving}
+              size="small"
+              type="primary"
+              onClick={handleSave}
+            >
+              {t('profile.save')}
+            </Button>
+          </Flexbox>
         </Flexbox>
       ) : (
-        <Text>{email || '--'}</Text>
+        <Text style={{ overflowWrap: 'anywhere' }}>{email || '--'}</Text>
       )}
     </ProfileRow>
   );

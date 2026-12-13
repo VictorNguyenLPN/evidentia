@@ -10,10 +10,9 @@ import {
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { ArrowUpIcon, PlusIcon } from 'lucide-react';
+import { ArrowUpIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { useCreateNewModal } from '@/features/LibraryModal';
 import { useCurrentFolderId } from '@/features/ResourceManager/hooks/useCurrentFolderId';
 import { useTopLevelFileUpload } from '@/features/ResourceManager/hooks/useTopLevelFileUpload';
 import { useResourceManagerStore } from '@/features/ResourceManager/store';
@@ -106,7 +105,6 @@ const EmptyPlaceholder = () => {
   ]);
   const currentFolderId = useCurrentFolderId();
 
-  const { open } = useCreateNewModal();
   const { allowed: canCreate } = usePermission('create_content');
 
   // A narrowed source can empty a category that is not actually empty — the
@@ -158,27 +156,6 @@ const EmptyPlaceholder = () => {
         <Text type={'secondary'}>{t('FileManager.emptyStatus.or')}</Text>
       </Flexbox>
       <Flexbox horizontal gap={12} justify={'center'} paddingInline={16} wrap={'wrap'}>
-        {!libraryId && (
-          <Flexbox
-            className={styles.card}
-            padding={16}
-            onClick={() => {
-              open();
-            }}
-          >
-            <span className={styles.actionTitle}>
-              {t('FileManager.emptyStatus.actions.knowledgeBase')}
-            </span>
-            <div className={styles.glow} style={{ background: cssVar.purple }} />
-            <FileTypeIcon
-              className={styles.icon}
-              color={cssVar.purple}
-              icon={<Icon color={'#fff'} icon={PlusIcon} />}
-              size={ICON_SIZE}
-              type={'folder'}
-            />
-          </Flexbox>
-        )}
         <Upload multiple onFiles={uploadFiles}>
           <Flexbox className={styles.card} padding={16}>
             <span className={styles.actionTitle}>{t('FileManager.emptyStatus.actions.file')}</span>

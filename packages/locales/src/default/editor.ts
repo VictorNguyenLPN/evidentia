@@ -69,7 +69,7 @@ export default {
   'slash.h2': 'Heading 2',
   'slash.h3': 'Heading 3',
   'slash.hr': 'Divider',
-  'slash.newTopic': 'Send in new topic',
+  'slash.newTopic': 'Send in new chat',
   'slash.rewrite': 'Rewrite',
   'slash.summarize': 'Summarize',
   'slash.table': 'Table',

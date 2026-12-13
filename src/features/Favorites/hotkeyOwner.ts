@@ -1,10 +1,8 @@
 import { useEffect, useId, useSyncExternalStore } from 'react';
 
 /**
- * A page can show two favorite stars at once (a chat header and a task opened
- * in its side panel). The favorite hotkey belongs to the star mounted last —
- * the surface the member opened most recently — so one press never toggles
- * two favorites.
+ * When several favorite buttons are mounted, the hotkey belongs to the most
+ * recently opened surface so a keypress toggles a single favorite.
  */
 let owners: string[] = [];
 const listeners = new Set<() => void>();

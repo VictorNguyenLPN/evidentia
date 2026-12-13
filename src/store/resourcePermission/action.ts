@@ -1,10 +1,16 @@
 import { cacheScope, createReplicaSlice, recordLens, type ReplicaSyncResult } from '@/libs/replica';
 import type {
+  PersonalResourceRef,
+  PersonalResourceSharing,
+  PersonalShareAccess,
   ResourceAccessLevel,
   ResourceCollaborator,
   ResourceGeneralAccess,
 } from '@/services/resourcePermission';
-import { resourcePermissionService } from '@/services/resourcePermission';
+import {
+  personalResourceShareService,
+  resourcePermissionService,
+} from '@/services/resourcePermission';
 import type { StoreSetter } from '@/store/types';
 import { setNamespace } from '@/utils/storeDebug';
 import { isTrpcErrorCode } from '@/utils/trpcError';
@@ -15,6 +21,7 @@ import {
   type ResourcePermissionState,
 } from './initialState';
 import {
+  personalSharingResource,
   resourceAccessResource,
   resourceCollaboratorsResource,
   resourceKey,
@@ -39,6 +46,7 @@ export const isAccessDenialError = (error: unknown): boolean =>
 export class ResourcePermissionActionImpl {
   readonly #access;
   readonly #collaborators;
+  readonly #personalSharing;
   readonly #set: Setter;
 
   constructor(set: Setter, get: () => ResourcePermissionState) {
@@ -83,6 +91,21 @@ export class ResourcePermissionActionImpl {
       set,
       stateKey: 'collaboratorsReplica',
       view: recordLens<ResourcePermissionState, ResourceCollaborator[]>('collaboratorsMap'),
+    });
+    this.#personalSharing = createReplicaSlice(personalSharingResource, {
+      actionPrefix: 'personalResourceSharing',
+      effects: {
+        onError: (error, _params, { key, scope }) => {
+          if (key !== undefined && isAccessDenialError(error)) {
+            void this.#personalSharing.remove(key, scope);
+          }
+        },
+      },
+      fetcher: (ref) => personalResourceShareService.getSharing(ref),
+      get,
+      set,
+      stateKey: 'personalSharingReplica',
+      view: recordLens<ResourcePermissionState, PersonalResourceSharing>('personalSharingMap'),
     });
   }
 
@@ -148,6 +171,34 @@ export class ResourcePermissionActionImpl {
   useFetchCollaborators = (ref: ResourceRef | null): ReplicaSyncResult =>
     this.#collaborators.useSync(ref);
 
+  useFetchPersonalSharing = (ref: PersonalResourceRef): ReplicaSyncResult =>
+    this.#personalSharing.useSync(ref);
+
+  grantPersonalViewer = async (
+    ref: PersonalResourceRef,
+    email: string,
+    accessLevel: PersonalShareAccess,
+  ) => {
+    await personalResourceShareService.grantViewer(ref, email, accessLevel);
+  };
+
+  revokePersonalViewer = async (ref: PersonalResourceRef, viewerId: string) => {
+    await personalResourceShareService.revokeViewer(ref, viewerId);
+  };
+
+  setPersonalViewerAccess = async (
+    ref: PersonalResourceRef,
+    viewerId: string,
+    accessLevel: PersonalShareAccess,
+  ) => {
+    await personalResourceShareService.setViewerAccess(ref, viewerId, accessLevel);
+  };
+
+  setPersonalPageVisibility = async (ref: PersonalResourceRef, visibility: 'private' | 'link') => {
+    await personalResourceShareService.setPageVisibility(ref, visibility);
+    await this.#personalSharing.fetch(ref, { fresh: true });
+  };
+
   setAccessLevel = async (ref: ResourceRef, accessLevel: ResourceAccessLevel): Promise<void> => {
     const scope = cacheScope.get();
     const key = resourceKey(ref);
@@ -208,6 +259,7 @@ export class ResourcePermissionActionImpl {
     // persisted access rows, which that context wrote.
     void this.#access.clear();
     void this.#collaborators.clear();
+    void this.#personalSharing.clear();
     this.#set(initialState, false, n('reset'));
   };
 }

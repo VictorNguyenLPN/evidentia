@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
 
+import { SETTINGS_PROFILE_MAX_WIDTH } from '@/features/Settings/features/ownFrameTabs';
+
 import { WorkspaceSettingsContentLayout, WorkspaceSettingsLayout } from './Layout';
 
 vi.mock('@/features/NavHeader', () => ({
@@ -95,7 +97,13 @@ describe('WorkspaceSettingsContentLayout', () => {
     expect(html).toContain('<div>Page content</div></main>');
   });
 
-  it('keeps the devices tab in the shared 1024 column and spans only the account list', () => {
+  it('uses the same narrow Profile column in workspace settings', () => {
+    expect(renderLayout('profile')).toContain(
+      `<main data-max-width="${SETTINGS_PROFILE_MAX_WIDTH}">`,
+    );
+  });
+
+  it('keeps devices and members on the shared column and spans the account list', () => {
     expect(renderLayout('devices')).toContain('<main data-max-width="1024">');
     expect(renderLayout('members')).toContain('<main data-max-width="1024">');
     expect(renderLayout('subscription-accounts')).toContain('<main data-max-width="100%">');

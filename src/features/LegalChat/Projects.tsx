@@ -1,7 +1,7 @@
 import { ActionIcon, Center, Collapsible, Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { Folder, FolderOpen, Pin, Plus, SquarePen } from 'lucide-react';
+import { FolderOpen, Pin, Plus, SquarePen } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
@@ -13,7 +13,6 @@ import { TopicItem } from '@/features/AgentSidebar/Topic/List/Item';
 import { TopicListScopeContext } from '@/features/AgentSidebar/Topic/TopicListScope';
 import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
-import { useCloseMobileNavDrawer } from '@/features/NavPanel/MobileDrawerContext';
 import { useRevalidateWhileUnlisted } from '@/features/Projects/Conversation/useRevalidateWhileUnlisted';
 import { projectIcon } from '@/features/Projects/ProjectAvatar';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -40,7 +39,7 @@ const ProjectChats = ({ projectId }: { projectId: string }) => {
   const sync = useProjectDirectoryStore((s) => s.useFetchProjectTopics)(projectId);
   const topics = useProjectTopics(projectId);
   const [query] = useSearchParams();
-  const activeTopicId = query.get('topic') ?? undefined;
+  const activeTopicId = query.get('chat') ?? undefined;
   useRevalidateWhileUnlisted(
     sync.hasData &&
       query.get('project') === projectId &&
@@ -67,7 +66,7 @@ const ProjectChats = ({ projectId }: { projectId: string }) => {
       empty={
         <EmptyNavItem
           disabled={!allowed}
-          title={t('actions.addNewTopic', { ns: 'topic' })}
+          title={t('management.actions.newChat', { ns: 'topic' })}
           onClick={() => navigate(legalChatPath({ projectId }))}
         />
       }
@@ -110,7 +109,7 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
       <NavItem
         aria-expanded={open}
         aria-label={project.name}
-        icon={project.avatar ? projectIcon(project) : open ? FolderOpen : Folder}
+        icon={project.avatar ? projectIcon(project) : FolderOpen}
         iconColor={query.get('project') === project.id ? cssVar.colorText : undefined}
         role="button"
         tabIndex={0}
@@ -163,22 +162,20 @@ export const LegalProjects = () => {
   const { t } = useTranslation('project');
   const { allowed } = usePermission('create_content');
   const projects = useLoadedProjectList();
-  const inDrawer = !!useCloseMobileNavDrawer();
   const sync = useProjectStore((s) => s.useFetchProjectList)();
   return (
     <SidebarSection
+      showActionsWhenOpen={projects?.length !== 0}
       title={t('legal.sidebarTitle')}
       actions={
-        (!inDrawer || projects?.length !== 0) && (
-          <ActionIcon
-            aria-label={t('create.title')}
-            disabled={!allowed}
-            icon={Plus}
-            size="small"
-            title={t('create.title')}
-            onClick={() => openCreateLegalProjectModal()}
-          />
-        )
+        <ActionIcon
+          aria-label={t('create.title')}
+          disabled={!allowed}
+          icon={Plus}
+          size="small"
+          title={t('create.title')}
+          onClick={() => openCreateLegalProjectModal()}
+        />
       }
     >
       <AsyncBoundary

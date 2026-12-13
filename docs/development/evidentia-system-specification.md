@@ -4,11 +4,11 @@
 
 | Actor                | Tasks and access                                                                                                                                                                                                  |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| User                 | Sign in, use the Legal Agent, browse Public Laws, manage their own documents, and select eligible service models. This includes both general and legally trained readers.                                         |
+| User                 | Sign in, use the Legal Agent, browse Public documents, manage their own documents, and select eligible service models. This includes both general and legally trained readers.                                    |
 | System administrator | Manage platform accounts, provider credentials, enabled models and recommended service models. Inspect system and database status and run Public Laws indexing.                                                   |
 | Deployment operator  | Configure infrastructure and provider integrations, apply migrations, and run the audited pilot import against the intended local environment. Corpus review and publishing responsibilities still need an owner. |
 
-Public Laws is a read-only corpus shared across signed-in accounts. My documents is scoped to the personal account. The two surfaces have separate stores and access rules. Public Laws catalogue entries can include metadata without full text. An embedding inventory describes indexing coverage and has its own meaning independent of legal effect or corpus approval.
+Public documents shows a read-only legal corpus shared across signed-in accounts. Spaces lists owned content in My documents. Shared with me lists files and pages granted directly or opened by the signed-in user through an active public link. Anyone with a public link can view the item. A direct Editor grant allows the recipient to change a web page's title and content. Uploaded files support Full for the owner and Read-only for recipients. Workspace document links keep the active workspace scope when workspace integration is enabled. Public documents catalogue entries can include metadata without full text. An embedding inventory describes indexing coverage and has its own meaning independent of legal effect or corpus approval.
 
 Criminal procedure, expanded historical coverage, case law, and additional legal domains require a separate scope decision. General platform automation, device tools, media generation, and the marketplace are outside the Evidentia Web research scope.
 
@@ -31,9 +31,15 @@ The Web client uses the application API for authenticated data and model operati
 
 | Interface                                                                              | Contract                                                                                                            |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `/`                                                                                    | Opens the default Legal Agent conversation workspace for the active scope.                                          |
-| `/laws`, `/laws/:lawId`                                                                | Open the shared catalogue and law reader for signed-in users. Workspace-prefixed entry points read the same corpus. |
-| `/private`, `/private?item=<id>`                                                       | Open My documents and a selected item. A workspace-prefixed entry point resolves to the personal scope.             |
+| `/`, `/?chat=:id`, `/?project=:id`, `/?project=:id&chat=:id`                           | Opens a new or saved chat, optionally in a project. Old `?topic=` links redirect to `?chat=`.                       |
+| `/public-documents`, `/public-documents/:lawId`                                        | Open the shared catalogue and law reader for signed-in users. Workspace-prefixed entry points read the same corpus. |
+| `/spaces`, `/spaces?item=<id>`                                                         | Open Spaces and a selected item. A workspace-prefixed entry point resolves to the personal scope.                   |
+| `/spaces?type=:category`                                                               | Filters My documents by type. Add `view=shared` to filter the Shared with me tab.                                   |
+| `/:workspaceSlug/spaces/pages/:id`, `files/:id` under the same Spaces prefix           | Scoped document and file views. Page permissions live under `pages/:id/permission`.                                 |
+| `/resource/*`, `/page/*`                                                               | Existing document bookmarks redirect into Spaces.                                                                   |
+| `/:workspaceSlug/settings`                                                             | Opens the supported workspace profile tab.                                                                          |
+| `/eval`                                                                                | Evaluations with experiment, dataset, case, benchmark and run detail views.                                         |
+| `/share/file/:shareId`, `/share/file/:shareId/download`                                | Read or download the explicitly shared file. Private `/f/:id` previews require file access.                         |
 | `/settings/service-model`                                                              | Lets a researcher choose eligible models or use the system recommendation.                                          |
 | `/admin`, `/admin/users`, `/admin/provider`, `/admin/service-model`, `/admin/database` | System administration surfaces. Privileged operations are authorized by the server.                                 |
 
@@ -41,15 +47,15 @@ The Web client uses the application API for authenticated data and model operati
 
 ### Research workspace and libraries
 
-| ID      | Requirement                                                                                                                                                | How to verify                                                                                                                                      |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CHAT-01 | Open the default Legal Agent at the root and let a researcher reopen, search, rename, archive, and pin their conversations.                                | Send a message, reload, reopen it from history, then exercise each history action.                                                                 |
-| CHAT-02 | Let a researcher group conversations into optional projects. A project's first message creates its conversation.                                           | Create a project, send its first message, and verify the conversation appears in that project while existing conversations retain their locations. |
-| LAW-01  | Let signed-in researchers find shared documents by title or identifier, filter by type or effect status, and open a law by its stable document ID.         | Search and filter the catalogue, open a result, and revisit the same link with a second signed-in account.                                         |
-| LAW-02  | Show the stored legal structure, available dates, effect metadata, and source link in the reader. Display missing information as unknown or unavailable.   | Open a document with full text and one with incomplete metadata. Verify the source link and available section navigation for the first.            |
-| DOC-01  | Let authorized researchers upload files, create pages, and open personal documents. Allow chunking and embedding to be started independently after upload. | Upload a file and create a page. Confirm the upload is available before indexing. Start chunking, then embedding, and inspect each state.          |
-| DOC-02  | Move deleted files, pages, knowledge bases, and projects to Trash with a restore path.                                                                     | Delete and restore a fixture of each type under its original account or scope.                                                                     |
-| DOC-03  | Limit private document access to the permitted account or an explicitly shared item.                                                                       | Request a private item with a second account. Then check that an active share link opens only the item it grants access to.                        |
+| ID      | Requirement                                                                                                                                                | How to verify                                                                                                                             |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| CHAT-01 | Open the default Legal Agent at the root and let a researcher reopen, search, rename, archive, and pin their conversations.                                | Send a message, reload, reopen it from history, then exercise each history action.                                                        |
+| CHAT-02 | Let a researcher switch a draft between Chat and Work and send the first message to the selected project.                                                  | Switch modes with a draft, select a project in Work, send, and verify the new conversation belongs to that project.                       |
+| LAW-01  | Find public documents by title or number, filter by type or effect status, save favorites, and export available text as Markdown.                          | Search and filter, reopen a copied link by ID, toggle a favorite, and compare the Markdown download with the selected record.             |
+| LAW-02  | Show the stored legal structure, available dates, effect metadata, and source link in the reader. Display missing information as unknown or unavailable.   | Open a document with full text and one with incomplete metadata. Verify the source link and available section navigation for the first.   |
+| DOC-01  | Let authorized researchers upload files, create pages, and open personal documents. Allow chunking and embedding to be started independently after upload. | Upload a file and create a page. Confirm the upload is available before indexing. Start chunking, then embedding, and inspect each state. |
+| DOC-02  | Move deleted files, pages, knowledge bases, and projects to Trash with a restore path.                                                                     | Delete and restore a fixture of each type under its original account or scope.                                                            |
+| DOC-03  | Limit private items to owners and authorized recipients. Support read access to shared files and direct editor grants for pages.                           | Try a private item as a second user, grant and revoke access, and verify that only a page editor can edit another user's page.            |
 
 ### Administration and model operation
 
@@ -115,7 +121,7 @@ git show <release-tag>:docs/development/evidentia-system-specification.md
 git show evidentia-v0.1.0-beta.1:docs/development/evidentia-product-scope.md
 ```
 
-The existing beta tag contains the earlier product scope. The new specification first applies to a future tag that includes this file.
+Beta.1 preserves the earlier product scope. The [beta.2 release notes](../releases/0.1.0-beta.2.md) cover the workspace, administration, and database changes described in this specification.
 
 ## References
 

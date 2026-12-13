@@ -7,7 +7,7 @@ import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { TabLocationReporter } from '@/features/Electron/TabHost/TabLocationReporter';
 import { ErrorBoundary } from '@/utils/router';
 
-import { createMainAreaChildren } from './desktopRouter.config';
+import { createMainAreaRouteFactory } from './desktopRouter.shared';
 import { withSegmentFallback } from './withSegmentFallback';
 
 const TabRootLayout = () => (
@@ -16,6 +16,8 @@ const TabRootLayout = () => (
     <TabLocationReporter />
   </Suspense>
 );
+
+const createMainAreaChildren = createMainAreaRouteFactory();
 
 export const createTabRouter = (initialUrl: string) =>
   createMemoryRouter(

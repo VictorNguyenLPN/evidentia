@@ -86,6 +86,19 @@ describe('parseFileLinkHref', () => {
 });
 
 describe('parseFileLinkHref Docs file links', () => {
+  it.each(['/spaces?item=file_x', '/spaces/files/file_x', '/spaces/libraries/kb/file/file_x'])(
+    'opens a Spaces file reference at %s',
+    (path) =>
+      expect(parseFileLinkHref(path, ORIGIN)).toEqual({
+        fileId: 'file_x',
+        proxyHref: '/f/file_x',
+        scope: 'active',
+      }),
+  );
+  it('keeps workspace files in scope and leaves page links to the router', () => {
+    expect(parseFileLinkHref('/team/spaces/files/file_x', ORIGIN)?.scope).toBe('foreign');
+    expect(parseFileLinkHref('/spaces?item=docs_x', ORIGIN)).toBeNull();
+  });
   // Regression: `lh file upload` prints `/resource/file/<id>` (and printed
   // `/resource?file=<id>` before), which left the chat for the Docs page
   // instead of previewing beside the conversation.
@@ -110,7 +123,7 @@ describe('parseFileLinkHref Docs file links', () => {
     expect(parseFileLinkHref('https://lobehub.com/resource?file=file_ynz', ORIGIN)?.fileId).toBe(
       'file_ynz',
     );
-    expect(parseFileLinkHref('/resource/library/kb_1?file=file_ynz', ORIGIN)).toEqual({
+    expect(parseFileLinkHref('/spaces/libraries/kb_1?file=file_ynz', ORIGIN)).toEqual({
       fileId: 'file_ynz',
       proxyHref: '/f/file_ynz',
       scope: 'active',

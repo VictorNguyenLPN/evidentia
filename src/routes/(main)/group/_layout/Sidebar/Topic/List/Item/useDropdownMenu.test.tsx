@@ -6,15 +6,17 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useTopicItemDropdownMenu } from './useDropdownMenu';
 
-const favoriteMenuItemMock = vi.hoisted(() =>
-  vi.fn((target?: unknown) => (target ? { key: 'toggleFavorite', label: 'favorite.add' } : null)),
-);
-vi.mock('@/features/Favorites', () => ({ useFavoriteMenuItem: favoriteMenuItemMock }));
-
 const permissionMock = vi.hoisted(() => ({
   create_content: true,
   edit_own_content: true,
 }));
+const { openRenameModal, updateTopicTitle } = vi.hoisted(() => ({
+  openRenameModal: vi.fn(),
+  updateTopicTitle: vi.fn(),
+}));
+
+vi.mock('@/components/RenameModal', () => ({ openRenameModal }));
+
 const workspaceMock = vi.hoisted(() => ({ slug: null as string | null }));
 
 vi.mock('antd', async (importOriginal) => ({
@@ -73,6 +75,7 @@ vi.mock('@/store/chat', () => ({
       markTopicCompleted: vi.fn(),
       removeTopic: vi.fn(),
       unmarkTopicCompleted: vi.fn(),
+      updateTopicTitle,
     }),
 }));
 
@@ -98,6 +101,20 @@ describe('group useTopicItemDropdownMenu', () => {
     workspaceMock.slug = null;
   });
 
+  it('opens the shared rename modal for the group topic', async () => {
+    const { result } = renderHook(() =>
+      useTopicItemDropdownMenu({ id: 'topic-1', title: 'Group topic' }),
+    );
+    const rename = getMenuItem(result.current(), 'rename');
+    if (!rename || !('onClick' in rename)) throw new Error('Missing rename action');
+    await rename.onClick?.({} as never);
+
+    const [modal] = openRenameModal.mock.lastCall!;
+    expect(modal.defaultValue).toBe('Group topic');
+    await modal.onSave('Updated group topic');
+    expect(updateTopicTitle).toHaveBeenCalledWith('topic-1', 'Updated group topic');
+  });
+
   it('disables topic management actions for workspace viewers', () => {
     permissionMock.create_content = false;
     permissionMock.edit_own_content = false;
@@ -105,8 +122,7 @@ describe('group useTopicItemDropdownMenu', () => {
     const { result } = renderHook(() =>
       useTopicItemDropdownMenu({
         id: 'topic-1',
-        title: 'Topic 1',
-        toggleEditing: vi.fn(),
+        title: 'Group topic',
       }),
     );
     const items = result.current();
@@ -129,7 +145,7 @@ describe('group useTopicItemDropdownMenu', () => {
     const writeText = vi.fn();
     vi.spyOn(navigator, 'clipboard', 'get').mockReturnValue({ writeText } as unknown as Clipboard);
     const { result } = renderHook(() =>
-      useTopicItemDropdownMenu({ id: 'topic-1', title: 'Topic 1', toggleEditing: vi.fn() }),
+      useTopicItemDropdownMenu({ id: 'topic-1', title: 'Group topic' }),
     );
 
     copyLink(result.current());
@@ -142,7 +158,7 @@ describe('group useTopicItemDropdownMenu', () => {
     const writeText = vi.fn();
     vi.spyOn(navigator, 'clipboard', 'get').mockReturnValue({ writeText } as unknown as Clipboard);
     const { result } = renderHook(() =>
-      useTopicItemDropdownMenu({ id: 'topic-1', title: 'Topic 1', toggleEditing: vi.fn() }),
+      useTopicItemDropdownMenu({ id: 'topic-1', title: 'Group topic' }),
     );
 
     copyLink(result.current());
@@ -150,23 +166,13 @@ describe('group useTopicItemDropdownMenu', () => {
     expect(writeText).toHaveBeenCalledWith('https://example.com/lobehub/group/group-1/topic-1');
   });
 
-  it('favorites the topic by its group chat link', () => {
+  it('omits the Favorites action for a group chat', () => {
     const { result } = renderHook(() =>
-      useTopicItemDropdownMenu({ id: 'topic-1', title: 'Topic 1', toggleEditing: vi.fn() }),
+      useTopicItemDropdownMenu({ id: 'topic-1', title: 'Group topic' }),
     );
 
-    expect(result.current().map((item) => item && 'key' in item && item.key)).toContain(
+    expect(result.current().map((item) => item && 'key' in item && item.key)).not.toContain(
       'toggleFavorite',
-    );
-    expect(favoriteMenuItemMock).toHaveBeenLastCalledWith(
-      {
-        path: '/group/group-1/topic-1',
-        snapshotReady: true,
-        targetId: 'topic-1',
-        title: 'Topic 1',
-        type: 'topic',
-      },
-      { showHotkey: false },
     );
   });
 });

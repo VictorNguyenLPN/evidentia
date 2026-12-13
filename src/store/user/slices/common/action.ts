@@ -186,7 +186,19 @@ export class CommonActionImpl {
     if (previousUser) {
       this.#set({ user: { ...previousUser, interests } }, false, n('updateInterests/optimistic'));
     }
-    await userService.updateInterests(interests);
+    try {
+      await userService.updateInterests(interests);
+    } catch (error) {
+      const user = this.#get().user;
+      if (previousUser && user?.id === previousUser.id && user?.interests === interests) {
+        this.#set(
+          { user: { ...user, interests: previousUser.interests } },
+          false,
+          n('updateInterests/rollback'),
+        );
+      }
+      throw error;
+    }
     // Recommendations are ranked by interests, which stay out of their sync key.
     void revalidateReplica({
       name: TASK_TEMPLATE_DAILY_RECOMMEND_REPLICA,

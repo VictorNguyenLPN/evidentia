@@ -37,16 +37,25 @@ import { alias, type AnyPgColumn, unionAll } from 'drizzle-orm/pg-core';
 import { DocumentModel } from '../../models/document';
 import { FileModel } from '../../models/file';
 import {
+  personalPageAccess,
+  shareablePage,
+  viewerGrant,
+} from '../../models/personalResourceViewer';
+import {
   DOCUMENT_FOLDER_TYPE,
   documents,
   files,
+  fileShares,
   knowledgeBaseFiles,
   knowledgeBases,
   users,
 } from '../../schemas';
+import { fileShareViewers } from '../../schemas/fileShareViewer';
+import { personalResourceViewers } from '../../schemas/personalResourceViewer';
 import type { LobeChatDatabase } from '../../types';
 import { buildDocumentCategoryFilter, buildFileCategoryFilter } from '../../utils/fileTypeCategory';
 import { notAgentShareFile, ownChatAttachment } from '../../utils/fileVisibility';
+import { notTrashed } from '../../utils/softDelete';
 import { buildWorkspaceWhere } from '../../utils/workspace';
 import { naturalNameKey } from './naturalSort';
 
@@ -114,6 +123,7 @@ const fileArmColumns = {
   metadata: sql<Record<string, any> | null>`COALESCE(${d.metadata}, ${f.metadata})`.as('metadata'),
   name: f.name,
   naturalNameKey: naturalNameKey(f.name),
+  shareId: sql<string | null>`NULL::text`.as('share_id'),
   size: f.size,
   slug: d.slug,
   sortOrder: sql<
@@ -167,6 +177,7 @@ const documentArmColumns = {
   metadata: d.metadata,
   name: sql<string>`COALESCE(${d.title}, ${d.filename}, 'Untitled')`.as('name'),
   naturalNameKey: naturalNameKey(sql`COALESCE(${d.title}, ${d.filename}, 'Untitled')`),
+  shareId: sql<string | null>`NULL::text`.as('share_id'),
   size: sql<number>`${d.totalCharCount}`.as('size'),
   slug: d.slug,
   sortOrder: sql<
@@ -216,6 +227,7 @@ interface KnowledgeRow {
   metadata: Record<string, any> | null;
   name: string;
   naturalNameKey: string;
+  shareId: string | null;
   size: number;
   slug: string | null;
   sortOrder: number | null;
@@ -270,6 +282,7 @@ export interface KnowledgeItem {
   knowledgeBaseIds?: string[];
   metadata?: Record<string, any> | null;
   name: string;
+  shareId?: string;
   size: number;
   slug?: string | null;
   /**
@@ -314,6 +327,8 @@ interface KnowledgeQueryParams extends QueryFileListParams {
   includeContent?: boolean;
   /** Select a bounded content prefix for server-side preview generation. */
   includeContentPreview?: boolean;
+  /** Only a personal Spaces read can supply this. Personal shares cannot grant enterprise access. */
+  personalShares?: { excludedKnowledgeBaseIds: string[]; only?: boolean };
 }
 
 /**
@@ -349,6 +364,7 @@ const toKnowledgeItem = (row: KnowledgeRow): KnowledgeItem => ({
   knowledgeBaseIds: row.knowledgeBaseIds ?? [],
   metadata: toJson(row.metadata),
   name: row.name,
+  ...(row.shareId && { shareId: row.shareId }),
   size: Number(row.size),
   slug: row.slug,
   sourceType: row.sourceType,
@@ -548,12 +564,99 @@ export class KnowledgeRepo {
         ),
       );
 
+  private sharedFileArm = (
+    q: string | null | undefined,
+    category: string | undefined,
+    excludedKnowledgeBaseIds: string[],
+  ) =>
+    this.db
+      .select({
+        ...fileArmSummaryColumns(false),
+        chunkTaskId: sql<string | null>`NULL::uuid`.as('chunk_task_id'),
+        documentId: sql<string | null>`NULL::text`.as('document_id'),
+        embeddingTaskId: sql<string | null>`NULL::uuid`.as('embedding_task_id'),
+        hasChildren: sql<boolean>`false`.as('has_children'),
+        id: f.id,
+        knowledgeBaseIds: sql<string[]>`ARRAY[]::text[]`.as('knowledge_base_ids'),
+        metadata: sql<Record<string, unknown> | null>`NULL::jsonb`.as('metadata'),
+        shareId: sql<string | null>`${fileShares.id}`.as('share_id'),
+        slug: sql<string | null>`NULL::text`.as('slug'),
+        sortOrder: sql<number | null>`NULL::double precision`.as('sort_order'),
+        url: sql<string>`''::text`.as('url'),
+      })
+      .from(fileShares)
+      .leftJoin(
+        fileShareViewers,
+        and(eq(fileShareViewers.shareId, fileShares.id), eq(fileShareViewers.userId, this.userId)),
+      )
+      .innerJoin(f, and(eq(f.id, fileShares.fileId), eq(f.userId, fileShares.userId)))
+      .innerJoin(users, eq(users.id, f.userId))
+      .leftJoin(personalResourceViewers, viewerGrant('file', f.id, f.userId, this.userId))
+      .where(
+        and(
+          ne(f.userId, this.userId),
+          or(
+            and(eq(fileShareViewers.userId, this.userId), eq(fileShares.visibility, 'link')),
+            eq(personalResourceViewers.viewerId, this.userId),
+          ),
+          isNull(f.workspaceId),
+          notTrashed(f.isDeleted),
+          notAgentShareFile(f.metadata),
+          ne(f.url, ''),
+          sql`${f.url} NOT LIKE 'internal://%'`,
+          this.fileCategoryFilter(category),
+          q ? ilike(f.name, `%${q}%`) : undefined,
+          excludedKnowledgeBaseIds.length
+            ? this.notInKnowledgeBases(excludedKnowledgeBaseIds)
+            : undefined,
+        ),
+      );
+
+  private sharedPageArm = (
+    q: string | null | undefined,
+    category: string | undefined,
+    excludedKnowledgeBaseIds: string[],
+  ) =>
+    this.db
+      .select({
+        ...documentArmSummaryColumns(false),
+        fileId: sql<string | null>`NULL::text`.as('file_id'),
+        hasChildren: sql<boolean>`false`.as('has_children'),
+        knowledgeBaseIds: sql<string[]>`ARRAY[]::text[]`.as('knowledge_base_ids'),
+        metadata: sql<Record<string, unknown> | null>`NULL::jsonb`.as('metadata'),
+        slug: sql<string | null>`NULL::text`.as('slug'),
+        sortOrder: sql<number | null>`NULL::double precision`.as('sort_order'),
+        url: sql<string>`''::text`.as('url'),
+      })
+      .from(d)
+      .leftJoin(personalResourceViewers, viewerGrant('document', d.id, d.userId, this.userId))
+      .innerJoin(users, eq(users.id, d.userId))
+      .where(
+        and(
+          ne(d.userId, this.userId),
+          shareablePage(this.db, d),
+          personalPageAccess(this.db, d.id, d.userId, this.userId),
+          this.documentCategoryFilter(category),
+          q ? or(ilike(d.title, `%${q}%`), ilike(d.filename, `%${q}%`)) : undefined,
+          excludedKnowledgeBaseIds.length
+            ? and(
+                or(
+                  isNull(d.knowledgeBaseId),
+                  notInArray(d.knowledgeBaseId, excludedKnowledgeBaseIds),
+                ),
+                this.notInKnowledgeBases(excludedKnowledgeBaseIds, d.fileId),
+              )
+            : undefined,
+        ),
+      );
+
   /**
    * Query combined results from files and documents tables
    */
   async query({
     category,
     creatorUserId,
+    personalShares,
     q,
     sortType,
     sorter,
@@ -656,9 +759,25 @@ export class KnowledgeRepo {
     );
 
     // COLLATE is an ORDER BY expression, so sort outside the UNION.
+    const sharedArms =
+      personalShares &&
+      flatDocuments &&
+      !this.workspaceId &&
+      !knowledgeBaseId &&
+      (!sourceFilter || sourceFilter === ResourceSourceFilter.All)
+        ? ([
+            this.sharedFileArm(q, category, personalShares.excludedKnowledgeBaseIds),
+            this.sharedPageArm(q, category, personalShares.excludedKnowledgeBaseIds),
+          ] as const)
+        : undefined;
+    if (personalShares?.only && !sharedArms) return [];
+    const catalogue =
+      personalShares?.only && sharedArms
+        ? unionAll(...sharedArms)
+        : unionAll(fileArm, documentArm, ...(sharedArms ?? []));
     const rows = await this.db
       .select()
-      .from(unionAll(fileArm, documentArm).as('resources'))
+      .from(catalogue.as('resources'))
       .orderBy(...this.resourceOrderBy(sortType, sorter, Boolean(knowledgeBaseId)))
       .limit(limit)
       .offset(offset);
@@ -845,14 +964,14 @@ export class KnowledgeRepo {
    * belongs to an open KB is still dropped — hiding slightly more beats
    * leaking a restricted KB's content through a shared membership.
    */
-  private notInKnowledgeBases = (knowledgeBaseIds: string[]) =>
+  private notInKnowledgeBases = (knowledgeBaseIds: string[], fileId: AnyPgColumn = f.id) =>
     notExists(
       this.db
         .select()
         .from(knowledgeBaseFiles)
         .where(
           and(
-            eq(knowledgeBaseFiles.fileId, f.id),
+            eq(knowledgeBaseFiles.fileId, fileId),
             inArray(knowledgeBaseFiles.knowledgeBaseId, knowledgeBaseIds),
           ),
         ),

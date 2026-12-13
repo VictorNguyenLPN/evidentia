@@ -5,7 +5,6 @@ import {
   Bot,
   FeatherIcon,
   FilePen,
-  LibraryBig,
   ListTodo,
   MessageSquarePlusIcon,
   Monitor,
@@ -40,7 +39,6 @@ const MainMenu = memo(() => {
   const {
     handleCreateSession,
     handleCreateTopic,
-    handleCreateLibrary,
     handleCreatePage,
     handleCreateTask,
     handleNavigate,
@@ -102,16 +100,6 @@ const MainMenu = memo(() => {
           onSelect={handleCreateTask}
         >
           {t('cmdk.newTask')}
-        </CommandItem>
-
-        <CommandItem
-          disabled={!canCreate}
-          icon={<LibraryBig />}
-          unpinned={menuContext !== 'resource'}
-          value="create new library"
-          onSelect={handleCreateLibrary}
-        >
-          {t('cmdk.newLibrary')}
         </CommandItem>
 
         {menuContext !== 'settings' &&

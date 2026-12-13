@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Outlet, useMatch } from 'react-router';
 
 import { NavHeader } from '@/features/NavHeader';
+import { SETTINGS_PROFILE_MAX_WIDTH } from '@/features/Settings/features/ownFrameTabs';
 import { useSettingsAnchorScroll } from '@/features/SettingsSearch/anchor';
 import { RouteSkeletonChromeProvider } from '@/spa/router/routeSkeletonChrome';
 import { WorkspaceSettingsTabs } from '@/types/workspaceSettings';
@@ -45,11 +46,10 @@ const COMPACT_HEADER_TABS = new Set<string>([
   WorkspaceSettingsTabs.Usage,
 ]);
 
-/**
- * Tabs whose content spans the full pane instead of the centered 1024 column:
- * the subscription account list, whose usage columns need the room.
- */
-const FULL_WIDTH_TABS = new Set<string>([WorkspaceSettingsTabs.SubscriptionAccounts]);
+const TAB_MAX_WIDTH: Record<string, number | string> = {
+  [WorkspaceSettingsTabs.Profile]: SETTINGS_PROFILE_MAX_WIDTH,
+  [WorkspaceSettingsTabs.SubscriptionAccounts]: '100%',
+};
 
 const outletContainerStyle: CSSProperties = { overflow: 'hidden', position: 'relative' };
 
@@ -97,7 +97,7 @@ const WorkspaceSettingsContentLayout: FC = memo(() => {
 
   const content = (
     <Container
-      maxWidth={activeTab && FULL_WIDTH_TABS.has(activeTab) ? '100%' : 1024}
+      maxWidth={TAB_MAX_WIDTH[activeTab ?? ''] ?? 1024}
       paddingBlock={'24px 128px'}
       paddingInline={24}
     >

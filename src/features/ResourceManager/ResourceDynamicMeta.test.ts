@@ -2,13 +2,11 @@ import { renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { useFileStore } from '@/store/file';
-import { useKnowledgeBaseStore } from '@/store/library';
 import { usePageStore } from '@/store/page';
 import type { LobeDocument } from '@/types/document';
 import type { FileListItem } from '@/types/files';
-import type { KnowledgeBaseItem } from '@/types/knowledgeBase';
 
-import { useDocsItemTitle, useLibraryTitle } from './ResourceDynamicMeta';
+import { useDocsItemTitle } from './ResourceDynamicMeta';
 
 const seedPage = (id: string, title: string) =>
   usePageStore.setState({ pageDetailMap: { [id]: { id, title } as LobeDocument } });
@@ -53,39 +51,5 @@ describe('useDocsItemTitle', () => {
     const { result } = renderHook(() => useDocsItemTitle({ id: 'abc' }));
 
     expect(result.current).toBeUndefined();
-  });
-});
-
-describe('useLibraryTitle', () => {
-  afterEach(() => {
-    useKnowledgeBaseStore.setState({ knowledgeBaseDetailMap: {} });
-    useFileStore.setState({ documentMap: {}, folderBreadcrumbMap: {} });
-  });
-
-  const seedLibrary = () => {
-    useKnowledgeBaseStore.setState({
-      knowledgeBaseDetailMap: { kb_1: { id: 'kb_1', name: 'Research' } as KnowledgeBaseItem },
-    });
-    useFileStore.setState({
-      folderBreadcrumbMap: {
-        docs_folder: [
-          { id: 'docs_parent', name: 'Archive', slug: 'docs_parent' },
-          { id: 'docs_folder', name: 'Q3 Notes', slug: 'docs_folder' },
-        ],
-      },
-    });
-    seedDocument('docs_item', 'Interview summary');
-  };
-
-  it.each([
-    ['the library', { id: 'kb_1' }, 'Research'],
-    ['the opened folder', { folderId: 'docs_folder', id: 'kb_1' }, 'Q3 Notes'],
-    ['the opened item', { id: 'kb_1', itemId: 'docs_item' }, 'Interview summary'],
-  ])('titles a library route after %s', (_, params, title) => {
-    seedLibrary();
-
-    const { result } = renderHook(() => useLibraryTitle(params));
-
-    expect(result.current).toBe(title);
   });
 });

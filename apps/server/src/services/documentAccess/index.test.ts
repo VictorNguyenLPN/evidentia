@@ -2,10 +2,15 @@
 import { TRPCError } from '@trpc/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { PersonalResourceViewerModel } from '@/database/models/personalResourceViewer';
 import type { LobeChatDatabase } from '@/database/types';
 import { canPerformResourceAction, getResourceMeta } from '@/server/services/resourcePermission';
 
 import { getDocumentForViewer } from './index';
+
+vi.mock('@/database/models/personalResourceViewer', () => ({
+  PersonalResourceViewerModel: { findGrantedPage: vi.fn() },
+}));
 
 vi.mock('@/server/services/resourcePermission', () => ({
   canPerformResourceAction: vi.fn(),
@@ -91,8 +96,14 @@ describe('getDocumentForViewer', () => {
     await expect(getDocumentForViewer(createContext(), 'doc-1')).resolves.toBeUndefined();
   });
 
-  it('never probes other rows in personal mode', async () => {
-    await expect(getDocumentForViewer(createContext(null), 'doc-1')).resolves.toBeUndefined();
+  it('checks only the signed-in viewer’s explicit grant in personal mode', async () => {
+    const ctx = createContext(null);
+    await expect(getDocumentForViewer(ctx, 'doc-1')).resolves.toBeUndefined();
+    expect(PersonalResourceViewerModel.findGrantedPage).toHaveBeenCalledWith(
+      ctx.serverDB,
+      'doc-1',
+      'viewer',
+    );
     expect(getResourceMeta).not.toHaveBeenCalled();
   });
 });

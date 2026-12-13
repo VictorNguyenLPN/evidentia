@@ -80,6 +80,7 @@ export const useThreadMoreMenu = (): PortalMoreMenuConfig | undefined => {
       ? () =>
           openRenameModal({
             defaultValue: thread.title,
+            label: t('renameModal.nameLabel'),
             onSave: (next) => updateThreadTitle(threadId, next),
           })
       : undefined,

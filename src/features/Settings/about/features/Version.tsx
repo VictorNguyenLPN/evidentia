@@ -7,7 +7,6 @@ import { useTranslation } from 'react-i18next';
 
 import { ProductLogo } from '@/components/Branding';
 import { ABOUT, CHANGELOG_URL, MANUAL_UPGRADE_URL } from '@/const/url';
-import { CURRENT_VERSION } from '@/const/version';
 import { useNewVersion } from '@/features/User/UserPanel/useNewVersion';
 import { useGlobalStore } from '@/store/global';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
@@ -17,7 +16,8 @@ import {
   toggleDevDockUnlocked,
 } from '@/utils/devDockUnlock';
 
-const EVIDENTIA_VERSION = '1.0.0';
+import { APP_VERSION } from './appVersion';
+
 const styles = stylex.create({
   legacyNote: {
     color: cssVar.colorTextDescription,
@@ -52,7 +52,7 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
     mutate: recheckUpdate,
   } = useCheckLatestVersion(enableCheckUpdates);
 
-  const showServerVersion = serverVersion && serverVersion !== CURRENT_VERSION;
+  const showServerVersion = serverVersion && serverVersion !== APP_VERSION;
   const devDockGestureEnabled = import.meta.env.PROD && canAccessDevDock;
 
   const handleVersionClick = () => {
@@ -124,7 +124,7 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
               style={{ cursor: devDockGestureEnabled ? 'pointer' : 'default' }}
               onClick={handleVersionClick}
             >
-              v{EVIDENTIA_VERSION}
+              v{APP_VERSION}
             </Tag>
 
             {showServerVersion && (

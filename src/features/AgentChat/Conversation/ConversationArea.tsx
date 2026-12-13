@@ -1,8 +1,11 @@
 'use client';
 
-import { cssVar, Flexbox } from '@lobehub/ui';
-import { memo, Suspense, useMemo } from 'react';
+import { cssVar, Flexbox, Icon, Segmented } from '@lobehub/ui';
+import * as stylex from '@stylexjs/stylex';
+import { BriefcaseBusiness, MessageCircle } from 'lucide-react';
+import { memo, Suspense, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router';
 
 import { useBusinessConversationAnalytics } from '@/business/client/hooks/useBusinessConversationAnalytics';
 import { RenderProfiler } from '@/components/RenderProfiler';
@@ -42,15 +45,31 @@ import { MessageFromUrl } from './MainChatInput/MessageFromUrl';
 import { ThreadHydration } from './ThreadHydration';
 import { useActionsBarConfig } from './useActionsBarConfig';
 
+const styles = stylex.create({
+  body: { display: 'flex', flex: '1', flexDirection: 'column', minHeight: 0 },
+  landing: {
+    alignSelf: 'center',
+    flex: 'none',
+    marginBlock: 'auto',
+    paddingBlock: 16,
+    width: 'min(100%, 760px)',
+  },
+  landingScroll: { overflowY: 'auto' },
+});
+const pillRadius = { borderRadius: 999 };
+
 /**
  * ConversationArea
  *
  * Main conversation area component using the new ConversationStore architecture.
  * Uses ChatList from @/features/Conversation and MainChatInput for custom features.
  */
-const Conversation = memo(() => {
-  const { t } = useTranslation('chat');
+const Conversation = memo(({ home }: { home?: boolean }) => {
+  const { t } = useTranslation(['chat', 'home']);
   const context = useAgentContext();
+  const [query] = useSearchParams();
+  const [mode, setMode] = useState<'chat' | 'work'>('chat');
+  const openWork = useCallback(() => setMode('work'), []);
   const messageDeepLink = useMessageDeepLink();
 
   // Get raw dbMessages from ChatStore for this context
@@ -69,6 +88,8 @@ const Conversation = memo(() => {
   const isHeterogeneousAgent = useAgentStore(
     agentByIdSelectors.isAgentHeterogeneousById(context.agentId),
   );
+  const landing = Boolean(home && !context.topicId && !query.get('chat') && !query.get('project'));
+  const landingMode = landing && !isHeterogeneousAgent ? mode : undefined;
 
   // Subagent threads (spawned by an external agent's subagent tool call) are
   // read-only — the parent agent drives their execution, so hide the input.
@@ -131,66 +152,110 @@ const Conversation = memo(() => {
       hooks={hooks}
       operationState={operationState}
     >
-      <SplitDropZone>
-        <Flexbox
-          flex={1}
-          width={'100%'}
-          style={{
-            overflowX: 'hidden',
-            overflowY: 'auto',
-            position: 'relative',
-          }}
-        >
-          {topicPending ? (
-            <TopicMigrationPlaceholder agentId={context.agentId} topicId={context.topicId} />
-          ) : (
-            <RenderProfiler region={'messages'}>
-              <ChatList
-                printable
-                messageDeepLink={messageDeepLink}
-                welcome={<AgentHome />}
-                footerSlot={
-                  isSubagentThread ? (
-                    <Flexbox
-                      horizontal
-                      align={'center'}
-                      justify={'center'}
-                      paddingBlock={6}
-                      paddingInline={16}
-                    >
-                      <span
-                        style={{
-                          color: cssVar.colorTextDescription,
-                          fontSize: 12,
-                          textAlign: 'center',
-                        }}
-                      >
-                        {t('thread.subagentReadOnlyHint')}
-                      </span>
-                    </Flexbox>
-                  ) : undefined
-                }
-              />
-            </RenderProfiler>
+      <div {...stylex.props(styles.body, landing && styles.landingScroll)}>
+        {landingMode && (
+          <Flexbox horizontal align="center" flex="none" justify="center" paddingBlock={8}>
+            <Segmented<'chat' | 'work'>
+              size="middle"
+              styles={{ indicator: pillRadius, item: pillRadius, root: pillRadius }}
+              value={landingMode}
+              variant="outlined"
+              options={[
+                {
+                  icon: <Icon icon={MessageCircle} />,
+                  label: t('home:legal.mode.chat'),
+                  value: 'chat',
+                },
+                {
+                  icon: <Icon icon={BriefcaseBusiness} />,
+                  label: t('home:legal.mode.work'),
+                  value: 'work',
+                },
+              ]}
+              onChange={setMode}
+            />
+          </Flexbox>
+        )}
+        <div {...stylex.props(styles.body, landing && styles.landing)}>
+          <SplitDropZone>
+            <Flexbox
+              flex={1}
+              width={'100%'}
+              style={{
+                overflowX: 'hidden',
+                overflowY: 'auto',
+                position: 'relative',
+              }}
+            >
+              {topicPending ? (
+                <TopicMigrationPlaceholder agentId={context.agentId} topicId={context.topicId} />
+              ) : (
+                <RenderProfiler region={'messages'}>
+                  <ChatList
+                    printable
+                    fitWelcome={landing}
+                    messageDeepLink={messageDeepLink}
+                    welcome={<AgentHome landing={landing} simple={landingMode === 'chat'} />}
+                    footerSlot={
+                      isSubagentThread ? (
+                        <Flexbox
+                          horizontal
+                          align={'center'}
+                          justify={'center'}
+                          paddingBlock={6}
+                          paddingInline={16}
+                        >
+                          <span
+                            style={{
+                              color: cssVar.colorTextDescription,
+                              fontSize: 12,
+                              textAlign: 'center',
+                            }}
+                          >
+                            {t('thread.subagentReadOnlyHint')}
+                          </span>
+                        </Flexbox>
+                      ) : undefined
+                    }
+                  />
+                </RenderProfiler>
+              )}
+            </Flexbox>
+          </SplitDropZone>
+          {!isSubagentThread && !topicPending && (
+            <MessageForwardFooter>
+              {isHeterogeneousAgent ? (
+                <HeterogeneousChatInput />
+              ) : (
+                <MainChatInput
+                  landingMode={landingMode}
+                  showAttachment={home}
+                  onOpenWork={openWork}
+                />
+              )}
+            </MessageForwardFooter>
           )}
-        </Flexbox>
-      </SplitDropZone>
-      {!isSubagentThread && !topicPending && (
-        <MessageForwardFooter>
-          {isHeterogeneousAgent ? <HeterogeneousChatInput /> : <MainChatInput />}
-        </MessageForwardFooter>
-      )}
-      {topicPending && (
-        <Flexbox horizontal align={'center'} justify={'center'} paddingBlock={6} paddingInline={16}>
-          <span style={{ color: cssVar.colorTextDescription, fontSize: 12, textAlign: 'center' }}>
-            {t(
-              migrationJob?.type === 'copy'
-                ? 'transferMigration.inputDisabledHintCopy'
-                : 'transferMigration.inputDisabledHint',
-            )}
-          </span>
-        </Flexbox>
-      )}
+          {topicPending && (
+            <Flexbox
+              horizontal
+              align={'center'}
+              justify={'center'}
+              paddingBlock={6}
+              paddingInline={16}
+            >
+              <span
+                style={{ color: cssVar.colorTextDescription, fontSize: 12, textAlign: 'center' }}
+              >
+                {t(
+                  migrationJob?.type === 'copy'
+                    ? 'transferMigration.inputDisabledHintCopy'
+                    : 'transferMigration.inputDisabledHint',
+                )}
+              </span>
+            </Flexbox>
+          )}
+        </div>
+      </div>
       <ExposeMainEditor />
       <ComposerDraftReceiver />
       <ThreadHydration />

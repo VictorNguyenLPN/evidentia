@@ -94,6 +94,8 @@ export interface ChatListProps {
    * scrolls with the messages instead of being pinned to the viewport bottom.
    * Used e.g. for the SubAgent read-only hint after the last message.
    */
+  /** Let a draft's welcome size to its contents so it can share a layout with the composer. */
+  fitWelcome?: boolean;
   footerSlot?: ReactNode;
   /**
    * Optional content rendered as the first item inside the virtualized list.
@@ -153,6 +155,7 @@ const ChatListContent = memo<ChatListProps>(
     defaultWorkflowExpandLevel,
     disableActionsBar,
     filterItem,
+    fitWelcome,
     footerSlot,
     headerSlot,
     hideBackgroundRunHint,
@@ -448,44 +451,44 @@ const ChatListContent = memo<ChatListProps>(
       );
     }
 
-    const content =
-      (showWelcome || displayMessageIds.length === 0) && welcome ? (
-        <WideScreenContainer
-          style={{
-            boxSizing: 'border-box',
-            height: '100%',
-            paddingBottom: overlayHeight > 0 ? overlayHeight + 12 : undefined,
-          }}
-          wrapperStyle={{
-            minHeight: '100%',
-            overflowY: 'auto',
-          }}
-        >
-          {welcome}
-        </WideScreenContainer>
-      ) : (
-        <MessageActionProvider withSingletonActionsBar={!disableActionsBar}>
-          <BackgroundRunHintContext value={!hideBackgroundRunHint}>
-            <CompressedHistoryInlineContext value>
-              <VirtualizedList
-                dataSource={rowIds}
-                footerSlot={footerSlot}
-                headerSlot={headerSlot}
-                initialScrollPosition={initialScrollPosition}
-                itemContent={renderItem}
-                messageDeepLink={resolvedMessageDeepLink}
-                paging={paging}
-                printable={printable}
-                rememberReadingPosition={rememberReadingPosition}
-                resolveMessageRow={resolveMessageRow}
-              />
-            </CompressedHistoryInlineContext>
-          </BackgroundRunHintContext>
-        </MessageActionProvider>
-      );
+    const showingWelcome = (showWelcome || displayMessageIds.length === 0) && !!welcome;
+    const fitContent = fitWelcome && showingWelcome;
+    const content = showingWelcome ? (
+      <WideScreenContainer
+        wrapperStyle={fitContent ? undefined : { minHeight: '100%', overflowY: 'auto' }}
+        style={{
+          boxSizing: 'border-box',
+          height: fitContent ? undefined : '100%',
+          paddingBottom: overlayHeight > 0 ? overlayHeight + 12 : undefined,
+        }}
+      >
+        {welcome}
+      </WideScreenContainer>
+    ) : (
+      <MessageActionProvider withSingletonActionsBar={!disableActionsBar}>
+        <BackgroundRunHintContext value={!hideBackgroundRunHint}>
+          <CompressedHistoryInlineContext value>
+            <VirtualizedList
+              dataSource={rowIds}
+              footerSlot={footerSlot}
+              headerSlot={headerSlot}
+              initialScrollPosition={initialScrollPosition}
+              itemContent={renderItem}
+              messageDeepLink={resolvedMessageDeepLink}
+              paging={paging}
+              printable={printable}
+              rememberReadingPosition={rememberReadingPosition}
+              resolveMessageRow={resolveMessageRow}
+            />
+          </CompressedHistoryInlineContext>
+        </BackgroundRunHintContext>
+      </MessageActionProvider>
+    );
 
     return (
-      <Flexbox style={{ height: '100%', minHeight: 0, position: 'relative' }}>
+      <Flexbox
+        style={{ height: fitContent ? undefined : '100%', minHeight: 0, position: 'relative' }}
+      >
         {messageAuthorAgentIds.map((agentId) => (
           <MessageAuthorConfigLoader
             agentId={agentId}

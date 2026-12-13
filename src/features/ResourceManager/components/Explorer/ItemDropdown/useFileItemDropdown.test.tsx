@@ -130,21 +130,21 @@ describe('useFileItemDropdown — copy link', () => {
     mocks.activeWorkspaceId = 'ws-1';
     mocks.activeWorkspaceSlug = 'acme';
     await expect(copyLink({ id: 'docs_abc' })).resolves.toBe(
-      'https://app.example.com/acme/resource/page/abc',
+      'https://app.example.com/acme/spaces/pages/docs_abc',
     );
   });
 
-  it('keeps the library page link inside the workspace', async () => {
+  it('opens a page associated with a library inside the workspace', async () => {
     mocks.activeWorkspaceId = 'ws-1';
     mocks.activeWorkspaceSlug = 'acme';
     await expect(copyLink({ id: 'docs_abc', libraryId: 'kb_1' })).resolves.toBe(
-      'https://app.example.com/acme/resource/library/kb_1/docs/docs_abc',
+      'https://app.example.com/acme/spaces/pages/docs_abc',
     );
   });
 
   it('leaves the personal-scope page link unprefixed', async () => {
     await expect(copyLink({ id: 'docs_abc' })).resolves.toBe(
-      'https://app.example.com/resource/page/abc',
+      'https://app.example.com/spaces?item=docs_abc',
     );
   });
 

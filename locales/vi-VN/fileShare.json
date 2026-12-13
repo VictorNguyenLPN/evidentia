@@ -1,10 +1,14 @@
 {
   "popover.copyLink": "Sao chép liên kết",
   "popover.copyLinkSuccess": "Đã sao chép liên kết",
+  "popover.generalAccess": "Quyền truy cập chung",
   "popover.linkHint": "Người nhận có thể mở và tải tệp mà không cần đăng nhập.",
   "popover.permissionLink": "Bất kỳ ai có liên kết",
   "popover.permissionPrivate": "Riêng tư",
+  "popover.permissionPublic": "Công khai",
   "popover.privateHint": "Chỉ bạn có thể mở tệp này",
+  "popover.publicHint": "Bất kỳ ai có liên kết đều có thể xem mà không cần đăng nhập.",
+  "popover.restrictedHint": "Chỉ chủ sở hữu và người được cấp quyền mới có thể mở mục này.",
   "popover.sectionViews_one": "{{count}} lượt xem",
   "popover.sectionViews_other": "{{count}} lượt xem",
   "popover.title": "Chia sẻ tệp",
@@ -13,5 +17,16 @@
   "popover.visibilityUpdated": "Đã cập nhật chế độ hiển thị",
   "public.unavailableDescription": "Hãy xin liên kết mới từ người gửi.",
   "public.unavailableTitle": "Liên kết tệp không còn khả dụng",
-  "shareButton.label": "Chia sẻ"
+  "shareButton.label": "Chia sẻ",
+  "viewers.accountUnavailable": "Không tìm thấy tài khoản phù hợp với email này.",
+  "viewers.editor": "Editor",
+  "viewers.email": "Email tài khoản",
+  "viewers.grant": "Cấp quyền xem",
+  "viewers.grantAccess": "Cấp quyền",
+  "viewers.permission": "Quyền",
+  "viewers.permissionFor": "Quyền của {{name}}",
+  "viewers.readOnly": "Read-only",
+  "viewers.revoke": "Thu hồi quyền của {{name}}",
+  "viewers.sharePage": "Chia sẻ trang",
+  "viewers.title": "Người có quyền truy cập"
 }

@@ -1,4 +1,4 @@
-import { type AddFavoriteParams, FAVORITE_LIMIT, type FavoriteType } from '@lobechat/types';
+import { type AddFavoriteParams, FAVORITE_LIMIT } from '@lobechat/types';
 import { toast } from '@lobehub/ui';
 import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -27,7 +27,7 @@ export interface FavoriteTarget {
   snapshotReady?: boolean;
   targetId: string;
   title: string;
-  type: FavoriteType;
+  type: AddFavoriteParams['type'];
 }
 
 /**

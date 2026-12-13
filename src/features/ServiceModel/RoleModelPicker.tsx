@@ -68,6 +68,7 @@ export const RoleModelPicker = ({
                 name={effectiveRecommendation.title}
               />
             ),
+            title: `${effectiveRecommendation.title} ${t('serviceModel.systemRecommended')}`,
             value: SYSTEM_RECOMMENDATION_VALUE,
           },
           ...models,
@@ -80,11 +81,16 @@ export const RoleModelPicker = ({
         {t(`serviceModel.role.${role}.title`)}
       </label>
       <Select
+        showSearch
         disabled={disabled || !options.length}
         id={id}
         options={options}
         placeholder={t(options.length ? 'serviceModel.tierPicker' : 'serviceModel.noEnabledModels')}
         style={{ minHeight: mobile ? 48 : undefined, minWidth: 0 }}
+        filterOption={(input, option) => {
+          const query = input.trim().toLowerCase();
+          return `${option.title ?? ''} ${option.value}`.toLowerCase().includes(query);
+        }}
         value={
           showRecommendation && effectiveRecommendation && (followsRecommendation || !current)
             ? SYSTEM_RECOMMENDATION_VALUE

@@ -115,6 +115,7 @@ interface TestBaseUIButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElem
   danger?: boolean;
   fill?: string;
   ghost?: boolean;
+  href?: string;
   htmlType?: NativeButtonType;
   icon?: TestButtonIcon;
   iconPosition?: 'end' | 'start';
@@ -164,6 +165,7 @@ const TestBaseUIButton = (props: TestBaseUIButtonProps) => {
     disabled,
     fill: _fill,
     ghost: _ghost,
+    href,
     htmlType,
     icon,
     iconPosition = 'start',
@@ -179,12 +181,16 @@ const TestBaseUIButton = (props: TestBaseUIButtonProps) => {
   const nativeType = htmlType ?? getNativeButtonType(type);
 
   return React.createElement(
-    'button',
+    href === undefined ? 'button' : 'a',
     {
       ...buttonProps,
       'aria-busy': loading || undefined,
-      'disabled': disabled || loading,
-      'type': nativeType,
+      ...(href === undefined
+        ? { disabled: disabled || loading, type: nativeType }
+        : {
+            'aria-disabled': disabled || loading || undefined,
+            'href': disabled || loading ? undefined : href,
+          }),
     },
     iconPosition === 'end' ? children : renderedIcon,
     iconPosition === 'end' ? renderedIcon : children,
@@ -234,7 +240,7 @@ const TestBaseUISwitch = (props: TestBaseUISwitchProps) => {
 };
 
 // base-ui Button requires the app-level motion provider. Unit tests exercise
-// consuming components, so a native button keeps interaction behavior stable.
+// consuming components, so native buttons and links keep interaction behavior stable.
 vi.mock('@lobehub/ui', async (importOriginal) => {
   const actual = (await importOriginal()) as Record<string, unknown>;
 

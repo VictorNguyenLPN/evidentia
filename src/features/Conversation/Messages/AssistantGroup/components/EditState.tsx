@@ -1,4 +1,5 @@
 import { memo, useEffect, useEffectEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { openEditorModal } from '@/features/EditorModal';
 
@@ -11,6 +12,7 @@ export interface EditStateProps {
 }
 
 const EditState = memo<EditStateProps>(({ id, content, editorData }) => {
+  const { t } = useTranslation('chat');
   const [toggleMessageEditing, updateMessageContent] = useConversationStore((s) => [
     s.toggleMessageEditing,
     s.modifyMessageContent,
@@ -22,6 +24,7 @@ const EditState = memo<EditStateProps>(({ id, content, editorData }) => {
   const openEditor = useEffectEvent(() =>
     openEditorModal({
       editorData,
+      title: t('editMessage.title'),
       value: content ? String(content) : '',
       onClose: () => toggleMessageEditing(id, false),
       onConfirm: async (value, newEditorData) => {

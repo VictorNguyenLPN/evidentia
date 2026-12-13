@@ -31,29 +31,10 @@ const ResourceHomePage = memo(() => {
     if (redirectTo) navigate(redirectTo, { replace: true });
   }, [redirectTo, navigate]);
 
-  // Clear libraryId when on home route using useLayoutEffect
-  // useLayoutEffect runs synchronously before browser paint, ensuring state is cleared
-  // before child components' useEffects run, while avoiding React's setState-in-render error
-  // IMPORTANT: Only depend on location.pathname, NOT currentLibraryId to avoid feedback loop
-  // When location changes to /resource, clear libraryId
-  // Don't clear when location is /library/* (even if this component is still mounted)
   useLayoutEffect(() => {
-    const isOnHomeRoute =
-      location.pathname === '/resource' || !location.pathname.includes('/library/');
-    if (isOnHomeRoute) {
-      setLibraryId(undefined);
-    }
-  }, [setLibraryId, location.pathname]);
-
-  // Sync category from URL using useLayoutEffect
-  // IMPORTANT: Only sync if we're actually on the home route (not transitioning to library)
-  useLayoutEffect(() => {
-    const isOnHomeRoute =
-      location.pathname === '/resource' || !location.pathname.includes('/library/');
-    if (isOnHomeRoute) {
-      setCategory(categoryParam);
-    }
-  }, [categoryParam, setCategory, location.pathname]);
+    setLibraryId(undefined);
+    setCategory(categoryParam);
+  }, [categoryParam, setCategory, setLibraryId]);
 
   // Sync the open item from the URL: `/resource/{file,page}/:id` paths, or
   // the drive explorer's own `?file=` preview.

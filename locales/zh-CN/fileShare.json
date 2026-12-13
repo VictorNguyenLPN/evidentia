@@ -1,10 +1,14 @@
 {
   "popover.copyLink": "复制链接",
   "popover.copyLinkSuccess": "链接已复制",
+  "popover.generalAccess": "常规访问权限",
   "popover.linkHint": "访问者无需登录即可打开并下载文件。",
   "popover.permissionLink": "拥有链接者",
   "popover.permissionPrivate": "私密",
+  "popover.permissionPublic": "公开",
   "popover.privateHint": "仅你可打开此文件",
+  "popover.publicHint": "知道链接的任何人均可查看，无需登录。",
+  "popover.restrictedHint": "只有所有者和获得授权的人可以打开此项目。",
   "popover.sectionViews_one": "{{count}} 次浏览",
   "popover.sectionViews_other": "{{count}} 次浏览",
   "popover.title": "分享文件",
@@ -13,5 +17,16 @@
   "popover.visibilityUpdated": "可见性已更新",
   "public.unavailableDescription": "请向发送者索取新的链接。",
   "public.unavailableTitle": "此文件链接不可用",
-  "shareButton.label": "分享"
+  "shareButton.label": "分享",
+  "viewers.accountUnavailable": "未找到与此邮箱对应的可用账户。",
+  "viewers.editor": "编辑者",
+  "viewers.email": "账户邮箱",
+  "viewers.grant": "授予查看权限",
+  "viewers.grantAccess": "授权",
+  "viewers.permission": "权限",
+  "viewers.permissionFor": "{{name}} 的权限",
+  "viewers.readOnly": "只读",
+  "viewers.revoke": "移除 {{name}} 的权限",
+  "viewers.sharePage": "分享页面",
+  "viewers.title": "有访问权限的人员"
 }

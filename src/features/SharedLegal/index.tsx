@@ -8,7 +8,7 @@ import { useParams } from 'react-router';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AsyncError } from '@/components/AsyncError';
-import { NavHeader } from '@/features/NavHeader';
+import { PageHeader } from '@/features/NavHeader/PageHeader';
 import { legalDocumentActions } from '@/store/legalDocument/action';
 import { legalDocumentSelectors } from '@/store/legalDocument/selectors';
 import { useLegalDocumentStore } from '@/store/legalDocument/store';
@@ -32,23 +32,27 @@ const styles = stylex.create({
 const Document = ({ id }: { id: string }) => {
   const sync = legalDocumentActions.useFetchDetail(id);
   const document = useLegalDocumentStore(legalDocumentSelectors.detail(id));
+  const isLoading = sync.isValidating || (!sync.isHydrated && !sync.error);
   return (
-    <AsyncBoundary
-      data={document}
-      error={sync.error}
-      isLoading={sync.isValidating || (!sync.isHydrated && !sync.error)}
-      loading={<DocumentReaderSkeleton />}
-      onRetry={sync.revalidate}
-    >
-      {document && (
-        <>
-          {!!sync.error && (
-            <AsyncError error={sync.error} variant={'inline'} onRetry={sync.revalidate} />
-          )}
-          <DocumentReader document={document} />
-        </>
-      )}
-    </AsyncBoundary>
+    <>
+      {!document && !isLoading && !!sync.error && <PageHeader />}
+      <AsyncBoundary
+        data={document}
+        error={sync.error}
+        isLoading={isLoading}
+        loading={<DocumentReaderSkeleton />}
+        onRetry={sync.revalidate}
+      >
+        {document && (
+          <>
+            {!!sync.error && (
+              <AsyncError error={sync.error} variant={'inline'} onRetry={sync.revalidate} />
+            )}
+            <DocumentReader document={document} />
+          </>
+        )}
+      </AsyncBoundary>
+    </>
   );
 };
 
@@ -57,15 +61,16 @@ export const SharedLegalPage = () => {
   const { lawId } = useParams<{ lawId: string }>();
   return (
     <Flexbox {...stylex.props(styles.page)} height={'100%'}>
-      {!lawId && (
-        <NavHeader
-          left={<Flexbox style={{ marginLeft: 8 }}>{t('sharedLegal.title')}</Flexbox>}
-          style={{ borderBottom: `1px solid ${cssVar.colorBorderSecondary}` }}
-        />
+      {!lawId && <PageHeader heading={t('sharedLegal.title')} />}
+      {lawId ? (
+        <div {...stylex.props(styles.reader)}>
+          <Document id={lawId} key={lawId} />
+        </div>
+      ) : (
+        <main {...stylex.props(styles.scroll)}>
+          <Catalogue />
+        </main>
       )}
-      <div {...stylex.props(lawId ? styles.reader : styles.scroll)}>
-        {lawId ? <Document id={lawId} key={lawId} /> : <Catalogue />}
-      </div>
     </Flexbox>
   );
 };

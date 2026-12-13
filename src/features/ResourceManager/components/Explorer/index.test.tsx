@@ -21,8 +21,8 @@ const mocks = vi.hoisted(() => ({
   useFetchResources: vi.fn(),
 }));
 
-vi.mock('@/features/ResourceManager/hooks/useFolderPath', () => ({
-  useFolderPath: () => ({ currentFolderId: null }),
+vi.mock('@/features/ResourceManager/hooks/useCurrentFolderId', () => ({
+  useCurrentFolderId: () => null,
 }));
 
 vi.mock('@/features/ResourceManager/hooks/useResourceManagerUrlSync', () => ({

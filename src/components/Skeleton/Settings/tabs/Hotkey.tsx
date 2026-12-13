@@ -52,6 +52,7 @@ const groupKeys = (group: (typeof HotkeyGroupEnum)[keyof typeof HotkeyGroupEnum]
 
 export const EssentialHotkeysSkeleton = () => (
   <HotkeyGroupSkeleton
+    desc={'hotkey.group.essentialDesc'}
     labelKeys={groupKeys(HotkeyGroupEnum.Essential)}
     titleKey={'hotkey.group.essential'}
   />

@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { matchRouteMeta } from '@/features/Electron/titlebar/TabBar/resolveRouteMeta';
 
 import { mainAreaMetaRoutes } from './desktopRouter.config';
+import { createMainAreaRouteFactory } from './desktopRouter.shared';
 import { mobileRoutes } from './mobileRouter.config';
 import { getRouteMetaFromHandle, type RouteMeta } from './routeMeta';
 
@@ -58,8 +59,14 @@ const UNTITLED_ALLOWED = [
 const unexpectedUntitled = (routes: RouteObject[]) =>
   collectUntitledLeaves(routes).filter((path) => !UNTITLED_ALLOWED.some((re) => re.test(path)));
 
+const tabbedRoutes: RouteObject[] = [{ children: createMainAreaRouteFactory()(), path: '/' }];
+
 describe('route document titles', () => {
   it('gives every desktop page a title', () => {
+    expect(unexpectedUntitled(tabbedRoutes)).toEqual([]);
+  });
+
+  it('gives every Evidentia Web page a title', () => {
     expect(unexpectedUntitled(mainAreaMetaRoutes)).toEqual([]);
   });
 
@@ -72,10 +79,6 @@ describe('route document titles', () => {
   const entityUrls = [
     '/resource/page/abc',
     '/resource/file/file_1',
-    '/resource/library/kb_1',
-    '/resource/library/kb_1/folder/docs_1',
-    '/resource/library/kb_1/docs/docs_2',
-    '/resource/library/kb_1/file/file_2',
     '/team/resource/page/abc',
     '/marketplace/agent/some-agent',
     '/marketplace/group_agent/some-group',
@@ -91,7 +94,7 @@ describe('route document titles', () => {
   ];
 
   it.each(entityUrls)('resolves %s to a dynamic title on desktop', (url) => {
-    expect(matchRouteMeta(mainAreaMetaRoutes, url).meta?.DynamicMeta).toBeDefined();
+    expect(matchRouteMeta(tabbedRoutes, url).meta?.DynamicMeta).toBeDefined();
   });
 
   it.each(entityUrls)('resolves %s to a dynamic title on mobile', (url) => {

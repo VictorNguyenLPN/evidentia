@@ -14,7 +14,7 @@ import {
 import { HashIcon, MessageSquareDashed } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
-import { memo, Suspense, useCallback, useMemo } from 'react';
+import { memo, Suspense, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
@@ -33,7 +33,6 @@ import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 
 import ThreadList from '../../TopicListContent/ThreadList';
 import Actions from './Actions';
-import Editing from './Editing';
 import { useTopicItemDropdownMenu } from './useDropdownMenu';
 import { useTopicClick } from './useTopicClick';
 
@@ -110,29 +109,18 @@ const TopicItem = memo<TopicItemProps>(({ id, title, active, threadId, status, u
     return buildWorkspaceAwarePath(GROUP_CHAT_TOPIC_URL(activeGroupId, id), activeWorkspaceSlug);
   }, [activeGroupId, activeWorkspaceSlug, id]);
 
-  const [editing, isLoading] = useChatStore((s) => [
-    id ? s.topicRenamingId === id : false,
-    id ? operationSelectors.isTopicVisiblyRunning(id)(s) : false,
-  ]);
+  const isLoading = useChatStore(id ? operationSelectors.isTopicVisiblyRunning(id) : () => false);
 
   const isUnreadCompleted = useChatStore(
     id ? operationSelectors.isTopicUnreadCompleted(id) : () => false,
   );
 
-  const toggleEditing = useCallback(
-    (visible?: boolean) => {
-      useChatStore.setState({ topicRenamingId: visible && id ? id : '' });
-    },
-    [id],
-  );
-
-  const handleClick = useTopicClick({ editing, id });
+  const handleClick = useTopicClick(id);
 
   const dropdownMenu = useTopicItemDropdownMenu({
     id,
     status,
     title,
-    toggleEditing,
   });
 
   const isCompleted = status === 'completed';
@@ -274,12 +262,11 @@ const TopicItem = memo<TopicItemProps>(({ id, title, active, threadId, status, u
         actions={<Actions dropdownMenu={dropdownMenu} />}
         active={active && !threadId}
         contextMenuItems={dropdownMenu}
-        disabled={editing}
         // A conversation whose history is still being migrated/copied stays
         // listed (hiding it would read as data loss) and shows a spinner;
         // opening it jumps it to the front of the backfill queue.
         extra={<TopicMigrationIndicator groupId={activeGroupId} topicId={id} />}
-        href={!editing ? href : undefined}
+        href={href}
         title={title === '...' ? <DotsLoading gap={3} size={4} /> : title}
         titleColor={cssVar.colorText}
         icon={
@@ -300,7 +287,6 @@ const TopicItem = memo<TopicItemProps>(({ id, title, active, threadId, status, u
         }}
         onClick={() => void handleClick()}
       />
-      <Editing id={id} title={title} toggleEditing={toggleEditing} />
       {active && (
         <Suspense
           fallback={

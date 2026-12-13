@@ -17,7 +17,7 @@ export const useChatRouteSync = () => {
   const params = useParams<{ aid?: string; topicId?: string }>();
   const [searchParams] = useSearchParams();
   const [thread, setThread] = useQueryState('thread', { history: 'replace', throttleMs: 500 });
-  const routeTopicId = searchParams.get('topic') ?? undefined;
+  const routeTopicId = searchParams.get('chat') ?? undefined;
 
   useLayoutEffect(() => {
     const target = routeTopicId ?? null;
@@ -46,7 +46,7 @@ export const useChatRouteSync = () => {
       (state) => state.activeTopicId,
       (state) => {
         const { aid } = paramsRef.current;
-        const topicId = searchParamsRef.current.get('topic') ?? undefined;
+        const topicId = searchParamsRef.current.get('chat') ?? undefined;
         const routeAgentId = aid || useChatStore.getState().activeAgentId;
 
         if (!routeAgentId || state === topicId) return;
@@ -61,8 +61,8 @@ export const useChatRouteSync = () => {
         }
 
         const nextSearchParams = new URLSearchParams(searchParamsRef.current);
-        nextSearchParams.delete('topic');
-        if (state) nextSearchParams.set('topic', state);
+        nextSearchParams.delete('chat');
+        if (state) nextSearchParams.set('chat', state);
         // `?message=` is a one-shot send for the conversation the link opened.
         // Carried onto the topic that send created, a reload would send it again.
         nextSearchParams.delete('message');

@@ -25,6 +25,7 @@ const law: SharedLegalDocument = {
   effectStatus: null,
   issueDate: null,
   sourceUrl: 'https://vbpl.vn/example',
+  updatedAt: new Date('2025-01-02T00:00:00Z'),
   warningCount: 0,
   body: { preamble: [], sections: [] },
 };

@@ -115,22 +115,7 @@ describe('Metadata', () => {
         type: 'article',
         url: 'https://example.com/og',
         siteName: BRANDING_NAME,
-        alternateLocale: expect.arrayContaining([
-          'ar',
-          'bg-BG',
-          'de-DE',
-          'en-US',
-          'es-ES',
-          'fr-FR',
-          'ja-JP',
-          'ko-KR',
-          'pt-BR',
-          'ru-RU',
-          'tr-TR',
-          'zh-CN',
-          'zh-TW',
-          'vi-VN',
-        ]),
+        alternateLocale: ['en-US', 'zh-CN', 'vi-VN'],
       });
     });
   });

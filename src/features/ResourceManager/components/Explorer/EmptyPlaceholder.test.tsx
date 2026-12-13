@@ -6,7 +6,6 @@ import { FilesTabs, ResourceSourceFilter } from '@/types/files';
 
 import { EmptyPlaceholder } from './EmptyPlaceholder';
 
-const mockOpen = vi.fn();
 const mockPushDockFileList = vi.fn();
 const mockSetSourceFilter = vi.fn();
 let canCreate = true;
@@ -14,10 +13,6 @@ let mobile = false;
 let category: FilesTabs = FilesTabs.All;
 let libraryId: string | undefined;
 let sourceFilter: ResourceSourceFilter | undefined;
-
-vi.mock('@/features/LibraryModal', () => ({
-  useCreateNewModal: () => ({ open: mockOpen }),
-}));
 
 vi.mock('@/hooks/usePermission', () => ({
   usePermission: () => ({ allowed: canCreate, reason: '' }),
@@ -56,19 +51,19 @@ describe('EmptyPlaceholder', () => {
     render(<EmptyPlaceholder />);
 
     expect(screen.getByText('FileManager.emptyStatus.filteredTitle')).toBeInTheDocument();
-    expect(
-      screen.queryByText('FileManager.emptyStatus.actions.knowledgeBase'),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText('FileManager.emptyStatus.actions.file')).not.toBeInTheDocument();
 
     await userEvent.click(screen.getByText('FileManager.emptyStatus.actions.showAllSources'));
 
     expect(mockSetSourceFilter).toHaveBeenCalledWith(ResourceSourceFilter.All);
   });
 
-  it('should render create actions when the user can create resources', () => {
+  it('offers file and folder uploads in the empty desktop drive', () => {
     render(<EmptyPlaceholder />);
 
-    expect(screen.getByText('FileManager.emptyStatus.actions.knowledgeBase')).toBeInTheDocument();
+    expect(
+      screen.queryByText('FileManager.emptyStatus.actions.knowledgeBase'),
+    ).not.toBeInTheDocument();
     expect(screen.getByText('FileManager.emptyStatus.actions.file')).toBeInTheDocument();
     expect(screen.getByText('FileManager.emptyStatus.actions.folder')).toBeInTheDocument();
   });
@@ -88,9 +83,6 @@ describe('EmptyPlaceholder', () => {
 
     render(<EmptyPlaceholder />);
 
-    expect(
-      screen.queryByText('FileManager.emptyStatus.actions.knowledgeBase'),
-    ).not.toBeInTheDocument();
     expect(screen.queryByText('FileManager.emptyStatus.actions.file')).not.toBeInTheDocument();
     expect(screen.queryByText('FileManager.emptyStatus.actions.folder')).not.toBeInTheDocument();
   });

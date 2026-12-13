@@ -4,7 +4,6 @@ import { Tag, Tooltip } from '@lobehub/ui';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { knowledgeBaseSelectors, useKnowledgeBaseStore } from '@/store/library';
 
 interface LibraryTagsProps {
@@ -20,7 +19,6 @@ const stopPropagation = (e: { stopPropagation: () => void }) => e.stopPropagatio
  */
 const LibraryTags = memo<LibraryTagsProps>(({ knowledgeBaseIds }) => {
   const { t } = useTranslation('file');
-  const navigate = useWorkspaceAwareNavigate();
   const libraries = useKnowledgeBaseStore(knowledgeBaseSelectors.getKnowledgeBaseList());
 
   const names = useMemo(() => {
@@ -40,12 +38,9 @@ const LibraryTags = memo<LibraryTagsProps>(({ knowledgeBaseIds }) => {
     <Tooltip title={t('docs.drive.inLibraries', { names: names.map((n) => n.name).join(', ') })}>
       <Tag
         size={'small'}
-        style={{ cursor: 'pointer', flex: 'none', maxWidth: 160 }}
+        style={{ flex: 'none', maxWidth: 160 }}
+        onClick={stopPropagation}
         onPointerDown={stopPropagation}
-        onClick={(e) => {
-          e.stopPropagation();
-          navigate(`/resource/library/${first.id}`);
-        }}
       >
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {first.name}

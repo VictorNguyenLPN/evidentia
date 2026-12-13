@@ -46,7 +46,7 @@ const TopicListContent = memo(() => {
       {topicLength === 0 && (
         <EmptyNavItem
           disabled={!canCreateTopic}
-          title={t('actions.addNewTopic')}
+          title={t('management.actions.newChat')}
           onClick={() => {
             if (!canCreateTopic) return;
             router.push(urlJoin('/agent', agentId));

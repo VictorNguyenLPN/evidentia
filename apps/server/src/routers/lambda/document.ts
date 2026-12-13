@@ -27,9 +27,11 @@ import { FileService } from '@/server/services/file';
 import { resolvePageAccess } from '@/server/services/pageCollab';
 import { snapshotPageThroughRoom } from '@/server/services/pageCollab/bodyWriter';
 import { dropPageRooms } from '@/server/services/pageCollab/notify';
+import { updatePersonalPageAsEditor } from '@/server/services/personalPageShare';
 import {
   assertCanPerformResourceAction,
   buildResourcePermissionState,
+  getResourceMeta,
 } from '@/server/services/resourcePermission';
 import { TrashService } from '@/server/services/trash';
 import { hasWorkspaceScopedPermission } from '@/server/services/workspacePermission';
@@ -478,6 +480,12 @@ export const documentRouter = router({
     )
     .mutation(async ({ ctx, input }) => {
       const { operationId, ...updateInput } = input;
+      if (!ctx.workspaceId) {
+        const meta = await getResourceMeta(ctx.serverDB, 'document', input.id);
+        if (!meta || meta.workspaceId) throw new TRPCError({ code: 'NOT_FOUND' });
+        if (meta.userId !== ctx.userId)
+          return updatePersonalPageAsEditor(ctx.serverDB, ctx.userId, updateInput);
+      }
       const result = await updateDocumentFromInput(ctx, updateInput);
 
       // Only a change to what the document says is a new deliverable version;

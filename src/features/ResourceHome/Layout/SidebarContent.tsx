@@ -9,7 +9,6 @@ import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
 import { pageActions, usePageStore } from '@/store/page';
 
-import { SidebarBody } from './Body';
 import { PageSection } from './Body/PageSection';
 import { FullListDrawer } from './Body/PageSection/FullListDrawer';
 import { Header } from './Header';
@@ -37,12 +36,11 @@ const FullListDrawerHost = memo(() => {
 FullListDrawerHost.displayName = 'DocsFullListDrawerHost';
 
 export enum GroupKey {
-  Library = 'library',
   MyDocs = 'my-docs',
   Shared = 'shared-docs',
 }
 
-const DEFAULT_OPEN = [GroupKey.Library, GroupKey.MyDocs, GroupKey.Shared];
+const DEFAULT_OPEN = [GroupKey.MyDocs, GroupKey.Shared];
 
 /** The previous explorer still uses its folder and page shortcuts on legacy URLs. */
 const ResourceSidebarContent = memo(() => {
@@ -61,7 +59,6 @@ const ResourceSidebarContent = memo(() => {
               indicatorPlacement="inline"
               style={{ gap: 1 }}
             >
-              <SidebarBody itemKey={GroupKey.Library} />
               <PageSection itemKey={GroupKey.MyDocs} scope={'mine'} />
               {workspaceId && <PageSection itemKey={GroupKey.Shared} scope={'shared'} />}
             </AccordionRoot>

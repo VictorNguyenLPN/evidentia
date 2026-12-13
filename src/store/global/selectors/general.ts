@@ -1,12 +1,15 @@
 import { DEFAULT_LANG } from '@/const/locale';
-import { type Locales } from '@/locales/resources';
+import { normalizeLocale } from '@/locales/resources';
 import { getSystemLanguage } from '@/utils/client/systemLanguage';
 import { isOnServerSide } from '@/utils/env';
 
 import { type GlobalState } from '../initialState';
 import { systemStatus } from './systemStatus';
 
-const language = (s: GlobalState) => systemStatus(s).language || 'auto';
+const language = (s: GlobalState) => {
+  const locale = systemStatus(s).language || 'auto';
+  return locale === 'auto' ? locale : normalizeLocale(locale);
+};
 
 const currentLanguage = (s: GlobalState) => {
   const locale = language(s);
@@ -14,10 +17,10 @@ const currentLanguage = (s: GlobalState) => {
   if (locale === 'auto') {
     if (isOnServerSide) return DEFAULT_LANG;
 
-    return getSystemLanguage() as Locales;
+    return normalizeLocale(getSystemLanguage());
   }
 
-  return locale as Locales;
+  return locale;
 };
 
 export const globalGeneralSelectors = {

@@ -17,6 +17,10 @@ const mocks = vi.hoisted(() => ({
   updateDocument: vi.fn(),
 }));
 vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: vi.fn().mockResolvedValue({}) }));
+vi.mock(import('@/server/services/resourcePermission'), async (importOriginal) => ({
+  ...(await importOriginal()),
+  getResourceMeta: vi.fn().mockResolvedValue({ userId: 'user-1', workspaceId: null }),
+}));
 vi.mock('@/database/models/agentOperation', () => ({
   AgentOperationModel: vi.fn().mockImplementation(function () {
     return { findOwnOperationById: mocks.findOwnOperationById };

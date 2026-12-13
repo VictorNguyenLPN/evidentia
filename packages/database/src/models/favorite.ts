@@ -5,9 +5,9 @@ import {
   type FavoriteType,
   type TaskStatus,
 } from '@lobechat/types';
-import { and, asc, eq, inArray, isNull, or, type SQL, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNull, ne, or, type SQL, sql } from 'drizzle-orm';
 
-import { tasks, userFavorites } from '../schemas';
+import { legalDocuments, tasks, userFavorites } from '../schemas';
 import type { LobeChatDatabase } from '../types';
 import { notTrashed } from '../utils/softDelete';
 import { normalizeWorkspaceId } from '../utils/workspace';
@@ -26,10 +26,16 @@ export interface UpdateFavoriteParams {
   title?: string;
 }
 
-const toFavoriteItem = (
-  row: typeof userFavorites.$inferSelect,
-  status?: string | null,
-): FavoriteItem => ({
+const toFavoriteItem = ({
+  documentNumber,
+  favorite: row,
+  status,
+}: {
+  documentNumber?: string | null;
+  favorite: typeof userFavorites.$inferSelect;
+  status?: string | null;
+}): FavoriteItem => ({
+  ...(row.type === 'legalDocument' ? { documentNumber: documentNumber?.trim() || null } : {}),
   icon: row.icon,
   id: row.id,
   path: row.path,
@@ -55,12 +61,14 @@ export class FavoriteModel {
     this.workspaceId = normalizeWorkspaceId(workspaceId);
   }
 
-  private scope = (): SQL =>
+  // Old chat favorites can still be removed, but don't take space in the active list.
+  private scope = (includeRetired = false): SQL =>
     and(
       eq(userFavorites.userId, this.userId),
       this.workspaceId
         ? eq(userFavorites.workspaceId, this.workspaceId)
         : isNull(userFavorites.workspaceId),
+      includeRetired ? undefined : ne(userFavorites.type, 'topic'),
     ) as SQL;
 
   /**
@@ -82,15 +90,26 @@ export class FavoriteModel {
         : and(isNull(tasks.workspaceId), eq(tasks.createdByUserId, this.userId)),
     ) as SQL;
 
-  query = async (): Promise<FavoriteItem[]> => {
-    const rows = await this.db
-      .select({ favorite: userFavorites, status: tasks.status })
+  private selectItems = (db: Pick<LobeChatDatabase, 'select'>) =>
+    db
+      .select({
+        documentNumber: legalDocuments.identity,
+        favorite: userFavorites,
+        status: tasks.status,
+      })
       .from(userFavorites)
       .leftJoin(tasks, this.taskJoin())
+      .leftJoin(
+        legalDocuments,
+        and(eq(userFavorites.type, 'legalDocument'), eq(legalDocuments.id, userFavorites.targetId)),
+      );
+
+  query = async (): Promise<FavoriteItem[]> => {
+    const rows = await this.selectItems(this.db)
       .where(this.scope())
       .orderBy(asc(userFavorites.sortOrder), asc(userFavorites.createdAt));
 
-    return rows.map((row) => toFavoriteItem(row.favorite, row.status));
+    return rows.map(toFavoriteItem);
   };
 
   /**
@@ -157,26 +176,24 @@ export class FavoriteModel {
         })
         .returning();
 
-      if (row.type !== 'task') return toFavoriteItem(row);
+      if (row.type !== 'task' && row.type !== 'legalDocument')
+        return toFavoriteItem({ favorite: row });
 
-      const [task] = await tx
-        .select({ status: tasks.status })
-        .from(userFavorites)
-        .innerJoin(tasks, this.taskJoin())
-        .where(eq(userFavorites.id, row.id))
-        .limit(1);
+      const [item] = await this.selectItems(tx).where(eq(userFavorites.id, row.id)).limit(1);
 
-      return toFavoriteItem(row, task?.status);
+      return toFavoriteItem(item);
     });
 
   remove = async (id: string): Promise<void> => {
-    await this.db.delete(userFavorites).where(and(eq(userFavorites.id, id), this.scope()));
+    await this.db.delete(userFavorites).where(and(eq(userFavorites.id, id), this.scope(true)));
   };
 
   removeByTarget = async (type: FavoriteType, targetId: string): Promise<void> => {
     await this.db
       .delete(userFavorites)
-      .where(and(eq(userFavorites.type, type), eq(userFavorites.targetId, targetId), this.scope()));
+      .where(
+        and(eq(userFavorites.type, type), eq(userFavorites.targetId, targetId), this.scope(true)),
+      );
   };
 
   /**

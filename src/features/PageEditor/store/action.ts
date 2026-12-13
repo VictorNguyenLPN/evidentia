@@ -186,8 +186,8 @@ export const store: (initState?: Partial<State>) => StateCreator<Store> =
           await useDocumentStore.getState().performSave(
             documentId,
             {
-              emoji,
-              title,
+              ...(emoji !== lastSavedEmoji && { emoji }),
+              ...(title !== lastSavedTitle && { title }),
             },
             { metadataOnly: true, saveSource: 'autosave' },
           );

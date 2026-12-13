@@ -20,7 +20,7 @@ const wrapperStyle: React.CSSProperties = {
   width: '100%',
 };
 
-const ChatConversation = memo(() => {
+const ChatConversation = memo(({ home }: { home?: boolean }) => {
   const context = useAgentContext();
   const { agentId, topicId } = context;
   const model = useAgentStore(agentByIdSelectors.getAgentModelById(agentId));
@@ -48,7 +48,7 @@ const ChatConversation = memo(() => {
   const content = (
     <Flexbox flex={1} height={'100%'} style={{ minWidth: 0 }}>
       <TooltipGroup>
-        <ConversationArea />
+        <ConversationArea home={home} />
       </TooltipGroup>
     </Flexbox>
   );

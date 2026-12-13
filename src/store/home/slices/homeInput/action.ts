@@ -2,7 +2,8 @@ import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
 import { CUSTOM_DOCUMENT_FILE_TYPE } from '@lobechat/const';
 import type { ContextSelection, PageSelection } from '@lobechat/types';
 
-import { docsPagePath } from '@/features/ResourceHome/paths';
+import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
+import { pageItemPath } from '@/features/ResourceManager/utils/resourcePath';
 import { stableWorkspaceAwareNavigate } from '@/features/Workspace/stableWorkspaceAwareNavigate';
 import { chatGroupService } from '@/services/chatGroup';
 import { documentService } from '@/services/document';
@@ -341,7 +342,7 @@ export class HomeInputActionImpl {
       });
 
       // 3. Navigate to Page
-      stableWorkspaceAwareNavigate(docsPagePath(newDoc.id));
+      stableWorkspaceAwareNavigate(pageItemPath(newDoc.id, !!getActiveWorkspaceSlug()));
 
       // 4. Send the initial page-agent message. Hydrate first to avoid the same
       // race the agent/group flows hit.

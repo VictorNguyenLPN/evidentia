@@ -1,6 +1,7 @@
 /**
  * @vitest-environment node
  */
+import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
 import { NextRequest } from 'next/server';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -27,8 +28,16 @@ const MOBILE_USER_AGENT =
 
 describe('defineConfig locale path-traversal hardening', () => {
   it('rewrites a normal locale into /spa-auth/<locale>', async () => {
-    const rewrite = await run('http://localhost:3010/signin?hl=ja-JP');
-    expect(new URL(rewrite!).pathname).toBe('/spa-auth/ja-JP/signin');
+    const rewrite = await run('http://localhost:3010/signin?hl=vi-VN');
+    expect(new URL(rewrite!).pathname).toBe('/spa-auth/vi-VN/signin');
+  });
+
+  it('falls back to English without saving a removed locale', async () => {
+    const response = await middleware(new NextRequest('http://localhost:3010/signin?hl=ja-JP'));
+    expect(new URL(response!.headers.get('x-middleware-rewrite')!).pathname).toBe(
+      '/spa-auth/en-US/signin',
+    );
+    expect(response?.headers.get('set-cookie')).toBeNull();
   });
 
   it('falls back to en-US for a traversal locale (plain)', async () => {
@@ -56,10 +65,13 @@ describe('defineConfig locale path-traversal hardening', () => {
 });
 
 describe('defineConfig Web rewrite', () => {
-  it.each(['', '/download'])('serves file share URLs outside the SPA%s', async (suffix) => {
-    const url = `http://localhost:3010/share/file/some-token${suffix}`;
-    expect(await run(url)).toBeNull();
-  });
+  it.each(['file/some-token', 'file/some-token/download', 'document/some-token'])(
+    'serves %s outside the SPA',
+    async (path) => {
+      const url = `http://localhost:3010/share/${path}`;
+      expect(await run(url)).toBeNull();
+    },
+  );
 
   it('uses the Web shell for retired verify links', async () => {
     const mobileVerify = await run(
@@ -181,4 +193,15 @@ describe('Evidentia Web on mobile', () => {
     const url = 'http://localhost:3010/agent/agt_1?hl=vi-VN';
     expect(await run(url, MOBILE_USER_AGENT)).toBe(await run(url));
   });
+});
+
+describe('public document deep links', () => {
+  it.each(['/public-documents', '/public-documents/law-1', '/team/public-documents/law-1'])(
+    'routes %s into the SPA on a direct request',
+    async (path) => {
+      const url = `http://localhost:3010${path}`;
+      expect(unstable_doesMiddlewareMatch({ config: proxyConfig, url })).toBe(true);
+      expect(new URL((await run(url))!).pathname).toMatch(new RegExp(`/spa/[^/]+${path}$`));
+    },
+  );
 });

@@ -1,19 +1,20 @@
 'use client';
 
 import { validateVideoFileSize } from '@lobechat/utils/client';
-import { Icon, toast, Upload } from '@lobehub/ui';
+import { Icon, type MenuInfo, toast, Upload } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import {
   CheckIcon,
   FileUp,
+  Folder,
   LibraryBig,
   PlusIcon,
   Settings2Icon,
   TargetIcon,
   TypeIcon,
 } from 'lucide-react';
-import { memo, Suspense, useCallback, useMemo } from 'react';
+import { createContext, memo, Suspense, use, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useInRouterContext, useLocation } from 'react-router';
 
@@ -73,16 +74,10 @@ const styles = stylex.create({
     backgroundColor: cssVar.colorFillSecondary,
     backgroundImage: 'none',
   },
-  hotArea: {
-    '::before': {
-      content: '""',
-      position: 'absolute',
-      inset: 0,
-      backgroundColor: 'transparent',
-    },
-  },
   labelWithChip: { display: 'inline-flex', gap: '8px', alignItems: 'center' },
 });
+
+const ChooseProjectContext = createContext<(() => void) | undefined>(undefined);
 
 const usePlusMenuItemsBase = ({
   close,
@@ -91,11 +86,12 @@ const usePlusMenuItemsBase = ({
   close: () => void;
   toolsMenuItem: ActionDropdownMenuItems[number];
 }): ActionDropdownMenuItems => {
-  const { t } = useTranslation('chat');
+  const { t } = useTranslation(['chat', 'home']);
   const { t: tEditor } = useTranslation('editor');
   const { t: tSetting } = useTranslation('setting');
   const agentId = useAgentId();
   const { canConfigureResource } = useChatInputResourceAccess();
+  const onChooseProject = use(ChooseProjectContext);
 
   const upload = useChatInputUpload();
   const { enableKnowledgeBase } = useServerConfigStore(featureFlagsSelectors);
@@ -170,39 +166,49 @@ const usePlusMenuItemsBase = ({
         icon: <Icon icon={FileUp} size={20} />,
         key: 'upload-file-or-image',
         label: (
-          <Upload
-            multiple
-            beforeUpload={(file) => {
-              if (file.type.startsWith('image') && !canUploadImage) return false;
-              if (file.type.startsWith('video') && !canUploadVideo) return false;
-              if (file.type.startsWith('audio') && !canUploadAudio) return false;
-              const validation = validateVideoFileSize(file);
-              if (!validation.isValid) {
-                toast.error(
-                  t('upload.validation.videoSizeExceeded', {
-                    actualSize: validation.actualSize,
-                    maxSize: validation.maxSize,
-                  }),
-                );
-                return false;
-              }
-              return true;
-            }}
-            onFiles={async (files) => {
-              close();
-              editor?.focus();
-              const filesToUpload = routeLargeFilesToLocalPaths(files);
-              if (filesToUpload.length > 0) await upload(filesToUpload, agentId);
-            }}
-          >
-            <div {...stylex.props(styles.hotArea)}>{t('upload.action.fileOrImageUpload')}</div>
-          </Upload>
+          <>
+            {t('upload.action.fileOrImageUpload')}
+            <Upload
+              multiple
+              openFileDialogOnClick={false}
+              style={{ display: 'none' }}
+              beforeUpload={(file) => {
+                if (file.type.startsWith('image') && !canUploadImage) return false;
+                if (file.type.startsWith('video') && !canUploadVideo) return false;
+                if (file.type.startsWith('audio') && !canUploadAudio) return false;
+                const validation = validateVideoFileSize(file);
+                if (!validation.isValid) {
+                  toast.error(
+                    t('upload.validation.videoSizeExceeded', {
+                      actualSize: validation.actualSize,
+                      maxSize: validation.maxSize,
+                    }),
+                  );
+                  return false;
+                }
+                return true;
+              }}
+              onFiles={async (files) => {
+                close();
+                editor?.focus();
+                const filesToUpload = routeLargeFilesToLocalPaths(files);
+                if (filesToUpload.length > 0) await upload(filesToUpload, agentId);
+              }}
+            />
+          </>
         ),
+        onClick: ({ domEvent }: MenuInfo) => {
+          // The menu row is the file picker trigger for both pointer and keyboard activation.
+          const item = domEvent.currentTarget;
+          if (!(item instanceof HTMLElement)) return;
+          const input = item.querySelector<HTMLInputElement>('input[type="file"]');
+          if (domEvent.target !== input) input?.click();
+        },
       },
     ];
 
     const toolsItems: ActionDropdownMenuItems =
-      isAgentModeEnabled && enableFC ? [toolsMenuItem] : [];
+      (onChooseProject || isAgentModeEnabled) && enableFC ? [toolsMenuItem] : [];
 
     // Memory and web search are activation entries of the Tools popover now: they
     // live in its "Auto" group, can be disabled there, and carry their own settings,
@@ -239,38 +245,38 @@ const usePlusMenuItemsBase = ({
         : []),
     ];
 
-    // "Add Attachments..." merges file upload with the knowledge base (libraries / files).
-    // When the knowledge base is disabled there is no submenu, so Upload stays a top-level entry.
-    const attachmentsItems: ActionDropdownMenuItems = enableKnowledgeBase
-      ? [
-          {
-            children: [
-              ...uploadItems,
-              ...(canConfigureResource && knowledgeItems.length > 0
-                ? [{ type: 'divider' as const }, ...knowledgeItems]
-                : canConfigureResource
-                  ? [
-                      {
-                        disabled: true,
-                        key: 'knowledge-empty',
-                        label: t('knowledgeBase.related.empty'),
-                      },
-                    ]
-                  : []),
-            ],
-            // Trailing chevron (replaces base-ui's default triangle submenu arrow,
-            // which is hidden via the .lobe-submenu-chevron rule in ActionDropdown).
-            extra: <SubmenuChevron />,
-            footer: canConfigureResource ? knowledgeFooter : undefined,
-            icon: LibraryBig,
-            key: 'attachments',
-            label: renderLabelWithCount(
-              t('plus.addAttachments'),
-              canConfigureResource ? knowledgeEnabledCount : 0,
-            ),
-          } as ActionDropdownMenuItems[number],
-        ]
-      : uploadItems;
+    const relatedItems: ActionDropdownMenuItems = canConfigureResource
+      ? knowledgeItems.length > 0
+        ? knowledgeItems
+        : [{ disabled: true, key: 'knowledge-empty', label: t('knowledgeBase.related.empty') }]
+      : [];
+    const attachmentsItems: ActionDropdownMenuItems =
+      enableKnowledgeBase && (!onChooseProject || canConfigureResource)
+        ? [
+            ...(onChooseProject ? uploadItems : []),
+            {
+              children: onChooseProject
+                ? relatedItems
+                : [
+                    ...uploadItems,
+                    ...(canConfigureResource && knowledgeItems.length > 0
+                      ? [{ type: 'divider' as const }]
+                      : []),
+                    ...relatedItems,
+                  ],
+              // Trailing chevron (replaces base-ui's default triangle submenu arrow,
+              // which is hidden via the .lobe-submenu-chevron rule in ActionDropdown).
+              extra: <SubmenuChevron />,
+              footer: canConfigureResource ? knowledgeFooter : undefined,
+              icon: LibraryBig,
+              key: 'attachments',
+              label: renderLabelWithCount(
+                t(onChooseProject ? 'knowledgeBase.title' : 'plus.addAttachments'),
+                canConfigureResource ? knowledgeEnabledCount : 0,
+              ),
+            } as ActionDropdownMenuItems[number],
+          ]
+        : uploadItems;
 
     // Goal creation has one canonical entry: drop the goal chip at the head of
     // the composer. The agent then plans and calls builtin-goal.createGoal,
@@ -288,14 +294,25 @@ const usePlusMenuItemsBase = ({
       },
     ];
 
-    // Grouped with a single divider only between non-empty groups:
-    // [attachments] | [tools · skills] | [set goal] | [formatting · params]
-    const menuGroups: ActionDropdownMenuItems[] = [
-      attachmentsItems,
-      coreItems,
-      goalItems,
-      formatItems,
-    ];
+    const menuGroups: ActionDropdownMenuItems[] = onChooseProject
+      ? [
+          attachmentsItems,
+          [
+            {
+              icon: Folder,
+              key: 'choose-project',
+              label: t('home:legal.mode.workInProject'),
+              onClick: () => {
+                close();
+                onChooseProject();
+              },
+            },
+            ...coreItems,
+            ...goalItems,
+          ],
+          formatItems,
+        ]
+      : [attachmentsItems, coreItems, goalItems, formatItems];
     return menuGroups
       .filter((group) => group.length > 0)
       .flatMap((group, index) => (index === 0 ? group : [{ type: 'divider' as const }, ...group]));
@@ -316,6 +333,7 @@ const usePlusMenuItemsBase = ({
     showTypoBar,
     knowledgeItems,
     knowledgeFooter,
+    onChooseProject,
     t,
     tEditor,
     tSetting,
@@ -343,26 +361,29 @@ const usePopupPlusMenuItems = ({ close }: { close: () => void }): ActionDropdown
   return usePlusMenuItemsBase({ close, toolsMenuItem });
 };
 
-/**
- * The trigger stays hook-free: every store subscription and the whole item tree
- * live in `useMainPlusMenuItems` / `usePopupPlusMenuItems`, which ActionDropdown
- * only invokes from inside the popup — so opening a conversation no longer pays
- * for a menu nobody opened.
- */
+/** Menu data subscriptions and items mount inside the popup when opened. */
 const PlusActionBase = memo<{ isPopup: boolean }>(({ isPopup }) => {
   const { t } = useTranslation('chat');
   const { controlHeight, iconSize } = useDensityTokens();
+  const onChooseProject = use(ChooseProjectContext);
+  const composerRef = useChatInputStore((s) => s.slashMenuRef);
+  const anchor = onChooseProject && typeof composerRef === 'object' ? composerRef : undefined;
 
   return (
     <ChatInputAction
+      aria-label={t('plus.contextTooltip')}
       icon={PlusIcon}
       size={{ blockSize: controlHeight, borderRadius: controlHeight / 2, size: iconSize }}
       title={t('plus.contextTooltip')}
       tooltipProps={{ placement: 'top' }}
       dropdown={{
-        menu: { useItems: isPopup ? usePopupPlusMenuItems : useMainPlusMenuItems },
-        minWidth: 196,
-        placement: 'topLeft',
+        menu: {
+          style: anchor ? { width: 'min(var(--anchor-width), var(--available-width))' } : undefined,
+          useItems: isPopup ? usePopupPlusMenuItems : useMainPlusMenuItems,
+        },
+        minWidth: anchor ? undefined : 196,
+        placement: onChooseProject ? 'bottomLeft' : 'topLeft',
+        positionerProps: anchor ? { align: 'start', anchor, sideOffset: 8 } : undefined,
       }}
     />
   );
@@ -386,7 +407,7 @@ const PlusAction = memo(() => {
 
 PlusAction.displayName = 'PlusAction';
 
-const Plus = () => {
+const Plus = ({ onChooseProject }: { onChooseProject?: () => void }) => {
   const { controlHeight, iconSize } = useDensityTokens();
 
   return (
@@ -400,7 +421,9 @@ const Plus = () => {
         />
       }
     >
-      <PlusAction />
+      <ChooseProjectContext value={onChooseProject}>
+        <PlusAction />
+      </ChooseProjectContext>
     </Suspense>
   );
 };

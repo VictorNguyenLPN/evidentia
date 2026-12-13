@@ -43,7 +43,7 @@ const Favorites = memo<FavoritesProps>(({ itemKey }) => {
   const { t } = useTranslation('common');
   const sectionTriggerStyle = useSectionTriggerStyle();
   const { error, revalidate } = useFetchFavorites();
-  const list = useHomeStore(favoriteSelectors.favoriteList);
+  const list = useHomeStore(favoriteSelectors.favoriteList)?.filter(({ type }) => type !== 'topic');
   const loadFailed = list === undefined && !!error;
   const menuItems = useSidebarSectionMenuItems(itemKey);
 

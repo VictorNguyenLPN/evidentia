@@ -26,9 +26,8 @@ export const SettingsSkeletonHeader = ({ tab }: { tab: string }) => {
 };
 
 /**
- * Same header + padded content column (1024px, wider for Plans)
- * `SettingsContent` draws around a tab body, with the page-action placeholders
- * in the same row at the top of the content column.
+ * Mirrors the header and tab-specific width of `SettingsContent`, with
+ * page-action placeholders in the same row above the tab body.
  */
 export const SettingsSkeletonFrame = ({
   actions,

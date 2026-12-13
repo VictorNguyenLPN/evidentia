@@ -1,6 +1,5 @@
 'use client';
 
-import { TRASH_RETENTION_DAYS } from '@lobechat/const';
 import type {
   TrashCountByType,
   TrashItem,
@@ -82,6 +81,7 @@ const styles = stylex.create({
   actionButton: {
     borderWidth: 0,
   },
+  hidden: { display: 'none' },
   muted: {
     color: cssVar.colorTextSecondary,
   },
@@ -494,15 +494,20 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
     })),
   ];
 
+  const hasFilters = Boolean(visibility || typeOptions.length > 1 || projectsEnabled);
+  const showEmptyAction = (!isPublicSide || isManager) && !(isEmpty && filterCount === 0);
+
   const emptyDescription = () => {
     if (filter.projectId !== undefined) return t('trash.emptyFilter.desc');
     if (activeType) return t('trash.emptyType.desc', { type: typeLabel(activeType) });
-    return t('trash.empty.desc', { days: TRASH_RETENTION_DAYS });
+    return undefined;
   };
 
   return (
     <div {...stylex.props(trashListLayout.container)} ref={containerRef}>
-      <div {...stylex.props(trashListLayout.toolbar)}>
+      <div
+        {...stylex.props(trashListLayout.toolbar, !hasFilters && !showEmptyAction && styles.hidden)}
+      >
         <Flexbox horizontal align={'center'} gap={8} style={{ flexWrap: 'wrap', minWidth: 0 }}>
           {visibility && (
             <Segmented
@@ -519,20 +524,22 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
               }
             />
           )}
-          <Segmented
-            options={typeOptions}
-            size={'small'}
-            style={{ flexWrap: 'wrap', maxWidth: '100%' }}
-            styles={compact ? undefined : segmentedStyles}
-            value={activeType ?? 'all'}
-            onChange={(value) =>
-              changeFilter({
-                projectId,
-                resourceType: value === 'all' ? undefined : (value as TrashResourceType),
-                visibility,
-              })
-            }
-          />
+          {typeOptions.length > 1 && (
+            <Segmented
+              options={typeOptions}
+              size={'small'}
+              style={{ flexWrap: 'wrap', maxWidth: '100%' }}
+              styles={compact ? undefined : segmentedStyles}
+              value={activeType ?? 'all'}
+              onChange={(value) =>
+                changeFilter({
+                  projectId,
+                  resourceType: value === 'all' ? undefined : (value as TrashResourceType),
+                  visibility,
+                })
+              }
+            />
+          )}
           {projectsEnabled && (
             <ProjectFilter
               error={projectSync.error}
@@ -548,7 +555,7 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
             />
           )}
         </Flexbox>
-        {(!isPublicSide || isManager) && (
+        {showEmptyAction && (
           <Flexbox align={'flex-end'} gap={4}>
             <Button
               danger
@@ -559,16 +566,6 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
             >
               {emptyLabel(filter, filterCount)}
             </Button>
-            {/* {(filter.projectId !== undefined || filter.resourceType) && (
-              <Text type={'secondary'}>
-                {t('trash.emptyConfirm.scope', {
-                  project: projectLabel(filter.projectId),
-                  type: filter.resourceType
-                    ? typeLabel(filter.resourceType)
-                    : t('trash.filter.type.all'),
-                })}
-              </Text>
-            )} */}
           </Flexbox>
         )}
       </div>

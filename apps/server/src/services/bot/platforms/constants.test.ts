@@ -34,7 +34,7 @@ describe('normalizeBotReplyLocale', () => {
   });
 
   it('normalizes Telegram-style lowercase to project Locales', () => {
-    expect(normalizeBotReplyLocale('pt-br')).toBe('pt-BR');
+    expect(normalizeBotReplyLocale('vi-vn')).toBe('vi-VN');
     expect(normalizeBotReplyLocale('zh-cn')).toBe('zh-CN');
     expect(normalizeBotReplyLocale('en')).toBe('en-US');
   });
@@ -53,14 +53,12 @@ describe('normalizeBotReplyLocale', () => {
     expect(normalizeBotReplyLocale('xx-yy')).toBe('en-US');
   });
 
-  it('maps Chinese script subtags to the matching regional locale', () => {
-    // Telegram emits these lowercase shapes for Chinese users — without
-    // explicit script handling they fall through to en-US.
+  it('uses the supported Chinese locale for simplified script tags', () => {
     expect(normalizeBotReplyLocale('zh-hans')).toBe('zh-CN');
-    expect(normalizeBotReplyLocale('zh-hant')).toBe('zh-TW');
+    expect(normalizeBotReplyLocale('zh-hant')).toBe('en-US');
     expect(normalizeBotReplyLocale('zh-Hans-CN')).toBe('zh-CN');
-    expect(normalizeBotReplyLocale('zh-Hant-TW')).toBe('zh-TW');
-    expect(normalizeBotReplyLocale('zh_Hant_HK')).toBe('zh-TW');
+    expect(normalizeBotReplyLocale('zh-Hant-TW')).toBe('en-US');
+    expect(normalizeBotReplyLocale('zh_Hant_HK')).toBe('en-US');
   });
 });
 

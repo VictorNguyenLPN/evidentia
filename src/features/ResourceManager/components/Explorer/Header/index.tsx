@@ -171,7 +171,7 @@ const Header = memo(() => {
     </Flexbox>
   ) : (
     <Flexbox horizontal align={'center'} gap={4} style={{ marginLeft: 8 }}>
-      <Breadcrumb category={category} knowledgeBaseId={libraryId} />
+      <Breadcrumb category={category} />
     </Flexbox>
   );
 

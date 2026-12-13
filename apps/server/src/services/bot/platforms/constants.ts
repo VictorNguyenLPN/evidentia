@@ -126,8 +126,8 @@ export function getBotReplyLocale(platform: string | undefined): BotReplyLocale 
  * Coerce a platform-reported locale string to one of the project `Locales`.
  *
  * Different IM platforms emit different shapes for the same tag:
- * - Telegram: lowercase BCP 47 (`pt-br`, `zh-hans`)
- * - Discord / Slack: mixed case (`pt-BR`, `zh-CN`)
+ * - Telegram: lowercase BCP 47 (`vi-vn`, `zh-hans`)
+ * - Discord / Slack: mixed case (`vi-VN`, `zh-CN`)
  * - Feishu / Lark: underscored (`zh_CN`)
  *
  * We re-format to `lang-REGION` and then defer to the project's
@@ -142,16 +142,6 @@ export function normalizeBotReplyLocale(
   if (!raw) return undefined;
   const parts = raw.replaceAll('_', '-').split('-');
   const lang = parts[0].toLowerCase();
-
-  // BCP 47 script subtags for Chinese (Telegram emits `zh-hans` / `zh-hant`,
-  // some web platforms emit `zh-Hans-CN` / `zh-Hant-TW`). `normalizeLocale`
-  // only knows region tags, so a `zh-HANS` shape silently falls back to
-  // en-US — map scripts to the closest regional locale before delegating.
-  if (lang === 'zh' && parts.length >= 2) {
-    const scriptOrRegion = parts[1].toLowerCase();
-    if (scriptOrRegion === 'hans') return 'zh-CN';
-    if (scriptOrRegion === 'hant') return 'zh-TW';
-  }
 
   const formatted = parts.length === 1 ? lang : `${lang}-${parts[1].toUpperCase()}`;
   return normalizeLocale(formatted);

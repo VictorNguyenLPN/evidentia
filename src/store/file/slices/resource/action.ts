@@ -187,6 +187,8 @@ export class ResourceActionImpl {
   // ---- row helpers --------------------------------------------------------
 
   #insertRow = (data: ResourceListValue, resource: ResourceItem): ResourceListValue => {
+    if (data.queryParams?.personalSharesOnly) return data;
+
     const items = data.items.filter((item) => item.id !== resource.id);
     const added = items.length === data.items.length ? 1 : 0;
 

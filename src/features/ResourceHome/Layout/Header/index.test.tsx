@@ -9,8 +9,8 @@ vi.mock('react-i18next', () => ({
     t: (key: string) => {
       const labels: Record<string, string> = {
         'navigation.backToHome': 'Back to home',
-        'navigation.privateLibrary': 'My documents',
-        'navigation.sharedLegal': 'Laws',
+        'navigation.law': 'Law',
+        'navigation.space': 'Space',
       };
       return labels[key] ?? key;
     },
@@ -62,16 +62,16 @@ describe('resource sidebar navigation', () => {
     expect(screen.getByRole('heading', { name: 'Workspace home' })).toBeVisible();
   });
 
-  it('links to Laws in the current workspace and My documents in the personal space', () => {
+  it('links to Law in the current workspace and Space in the personal scope', () => {
     render(
       <MemoryRouter>
         <Header />
       </MemoryRouter>,
     );
-    expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
-      '/team/',
-      '/team/laws',
-      '/private',
-    ]);
+    expect(screen.getByRole('link', { name: 'Law' })).toHaveAttribute(
+      'href',
+      '/team/public-documents',
+    );
+    expect(screen.getByRole('link', { name: 'Space' })).toHaveAttribute('href', '/spaces');
   });
 });

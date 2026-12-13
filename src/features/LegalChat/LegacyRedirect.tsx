@@ -1,3 +1,4 @@
+import { INBOX_SESSION_ID } from '@lobechat/const';
 import { Navigate, useLocation, useParams } from 'react-router';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
@@ -10,9 +11,10 @@ export const LegacyLegalChatRedirect = () => {
   const { search, hash } = useLocation();
   const workspaceSlug = useActiveWorkspaceSlug();
   const inboxAgentId = useAgentStore(builtinAgentSelectors.inboxAgentId);
-  if (!inboxAgentId) return null;
-  const query = new URLSearchParams(aid === inboxAgentId ? search : '');
-  if (aid === inboxAgentId && topicId) query.set('topic', topicId);
+  const isInbox = aid === INBOX_SESSION_ID || (!!inboxAgentId && aid === inboxAgentId);
+  if (!isInbox && !inboxAgentId) return null;
+  const query = new URLSearchParams(isInbox ? search : '');
+  if (isInbox && topicId) query.set('chat', topicId);
   const suffix = query.size ? `?${query}` : '';
   return <Navigate replace to={buildWorkspaceAwarePath(`/${suffix}${hash}`, workspaceSlug)} />;
 };

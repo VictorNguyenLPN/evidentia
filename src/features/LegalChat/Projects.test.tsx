@@ -12,12 +12,12 @@ import { ChatSections } from './ChatSections';
 import { LegalConversations } from './Conversations';
 import { LegalProjects } from './Projects';
 
-const { create, settings, navigate, rename, confirmDelete, deleteProject, updateProject } =
+const { create, settings, navigate, copyToClipboard, confirmDelete, deleteProject, updateProject } =
   vi.hoisted(() => ({
     create: vi.fn(),
     settings: vi.fn(),
     navigate: vi.fn(),
-    rename: vi.fn(),
+    copyToClipboard: vi.fn().mockResolvedValue(undefined),
     confirmDelete: vi.fn(),
     deleteProject: vi.fn().mockResolvedValue(undefined),
     updateProject: vi.fn().mockResolvedValue(undefined),
@@ -63,13 +63,17 @@ vi.mock('@/store/serverConfig', () => ({
   useServerConfigStore: (selector: (state: { isMobile: boolean }) => unknown) =>
     selector({ isMobile: false }),
 }));
+vi.mock('@lobehub/ui', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  copyToClipboard,
+}));
+vi.mock('@/hooks/useAppOrigin', () => ({ useAppOrigin: () => 'https://evidentia.example' }));
 vi.mock('@/components/AsyncError', () => ({
   AsyncError: () => <div role="alert">Request failed</div>,
 }));
 vi.mock('@/features/Favorites', async () => ({
   ...(await import('@/features/Favorites/FavoriteIcon')),
   useFetchFavorites: () => ({ revalidate: vi.fn() }),
-  useFavoriteMenuItem: () => ({ key: 'toggleFavorite', label: 'favorite.add' }),
 }));
 vi.mock('@/store/home', () => ({
   useHomeStore: (selector: (state: unknown) => unknown) =>
@@ -84,7 +88,6 @@ vi.mock('@/business/client/hooks/useActiveWorkspaceSlug', () => ({
 vi.mock('@/features/AgentSidebar/Topic/List', () => ({
   TopicList: () => <ChatSections topics={standaloneChats} />,
 }));
-vi.mock('@/features/Projects/RenameProjectModal', () => ({ openRenameProjectModal: rename }));
 vi.mock('@/features/Projects/DeleteProjectModal', () => ({
   createDeleteProjectModal: confirmDelete,
 }));
@@ -96,6 +99,7 @@ vi.mock('react-i18next', () => {
     'favorite.section': 'Favorites',
     'legal.sidebarTitle': 'Project',
     'pinned': 'Pinned',
+    'sharedLegal.unknown': 'Not specified',
     'sidebar.chats': 'Chat',
   };
   return { useTranslation: () => ({ t: (key: string) => labels[key] ?? key }) };
@@ -146,9 +150,9 @@ vi.mock('@/features/NavPanel/components/NavItem', async (importOriginal) => {
 });
 
 describe('legal project section', () => {
-  it('adds a chat-only Favorites section above Project without moving any conversation', () => {
+  it('shows document favorites and leaves legacy chat favorites in the conversation sections', () => {
     const sidebar = () => (
-      <MemoryRouter initialEntries={['/?project=a&topic=regular']}>
+      <MemoryRouter initialEntries={['/?project=a&chat=regular']}>
         <LegalConversations />
       </MemoryRouter>
     );
@@ -174,6 +178,47 @@ describe('legal project section', () => {
       },
       {
         icon: null,
+        id: 'page',
+        path: '/resource/page/one',
+        targetId: 'docs_one',
+        title: 'Favorite Page',
+        type: 'page',
+      },
+      {
+        icon: null,
+        id: 'file',
+        path: '/spaces?item=file_one',
+        targetId: 'file_one',
+        title: 'Favorite File',
+        type: 'file',
+      },
+      {
+        documentNumber: '01/2025/QH15',
+        icon: null,
+        id: 'law',
+        path: '/public-documents/law-one',
+        targetId: 'law-one',
+        title: 'Favorite Law',
+        type: 'legalDocument',
+      },
+      {
+        icon: null,
+        id: 'law-no-number',
+        path: '/public-documents/law-no-number',
+        targetId: 'law-no-number',
+        title: 'Cached law title without number',
+        type: 'legalDocument',
+      },
+      {
+        icon: null,
+        id: 'library',
+        path: '/spaces/libraries/kb_1',
+        targetId: 'kb_1',
+        title: 'Retired library favorite',
+        type: 'library',
+      },
+      {
+        icon: null,
         id: 'project',
         path: '/project/a',
         targetId: 'a',
@@ -190,8 +235,21 @@ describe('legal project section', () => {
       within(section)
         .getAllByRole('link')
         .map((link) => link.getAttribute('href')),
-    ).toEqual(['/?topic=standalone-pin', '/?topic=standalone-chat', '/?topic=regular']);
+    ).toEqual([
+      '/spaces?item=docs_one',
+      '/spaces?item=file_one',
+      '/public-documents/law-one',
+      '/public-documents/law-no-number',
+    ]);
+    expect(within(section).getByRole('link', { name: '01/2025/QH15' })).toBeVisible();
+    expect(within(section).getByRole('link', { name: 'Not specified' })).toBeVisible();
+    expect(within(section).queryByText('Favorite Law')).not.toBeInTheDocument();
+    expect(within(section).queryByText('Cached law title without number')).not.toBeInTheDocument();
+    expect(within(section).queryByText('Regular chat')).not.toBeInTheDocument();
+    expect(within(section).queryByText('Standalone pinned')).not.toBeInTheDocument();
+    expect(within(section).queryByText('Standalone chat')).not.toBeInTheDocument();
     expect(within(section).queryByText('Legacy project favorite')).not.toBeInTheDocument();
+    expect(within(section).queryByText('Retired library favorite')).not.toBeInTheDocument();
     expect(
       within(screen.getByRole('region', { name: 'Project' })).getByText('Regular chat'),
     ).toBeVisible();
@@ -202,7 +260,7 @@ describe('legal project section', () => {
       within(screen.getByRole('region', { name: 'Chat' })).getByText('Standalone chat'),
     ).toBeVisible();
 
-    favorites.rows = favorites.rows.filter((item) => item.type !== 'topic');
+    favorites.rows = favorites.rows.filter(({ type }) => type === 'project' || type === 'topic');
     view.rerender(sidebar());
     expect(screen.queryByRole('region', { name: 'Favorites' })).not.toBeInTheDocument();
     expect(screen.getByText('Standalone chat')).toBeVisible();
@@ -219,7 +277,7 @@ describe('legal project section', () => {
     fireEvent.click(screen.getByText('sidebar.emptyAction'));
     expect(create).toHaveBeenCalledOnce();
     expect(screen.queryByTestId('project-row')).toBeNull();
-    expect(screen.getByRole('button', { name: 'New project' })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'New project' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'sidebar.collapseSection' }));
     await waitFor(() => expect(screen.getByText('sidebar.emptyAction')).not.toBeVisible());
     expect(screen.getByRole('button', { name: 'New project' })).toBeVisible();
@@ -265,9 +323,9 @@ describe('legal project section', () => {
         <LegalProjects />
       </MemoryRouter>,
     );
-    expect(screen.queryByText('actions.addNewTopic')).toBeNull();
+    expect(screen.queryByText('management.actions.newChat')).toBeNull();
     fireEvent.click(screen.getByText('Project A'));
-    expect(screen.getByText('actions.addNewTopic')).toBeTruthy();
+    expect(screen.getByText('management.actions.newChat')).toBeTruthy();
     expect(screen.queryByTestId('project-chat')).toBeNull();
     expect(navigate).not.toHaveBeenCalled();
   });
@@ -286,7 +344,7 @@ describe('legal project section', () => {
 
   it('collapses an open project without leaving its active conversation', () => {
     render(
-      <MemoryRouter initialEntries={['/?project=a&topic=regular']}>
+      <MemoryRouter initialEntries={['/?project=a&chat=regular']}>
         <LegalProjects />
       </MemoryRouter>,
     );
@@ -302,7 +360,7 @@ describe('legal project section', () => {
         <LegalProjects />
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByText('actions.addNewTopic'));
+    fireEvent.click(screen.getByText('management.actions.newChat'));
     expect(navigate).toHaveBeenCalledWith('/?project=a');
     expect(screen.queryByTestId('project-chat')).toBeNull();
   });
@@ -323,7 +381,7 @@ describe('legal project section', () => {
         <LegalProjects />
       </MemoryRouter>,
     );
-    expect(screen.getByText('actions.addNewTopic')).toBeTruthy();
+    expect(screen.getByText('management.actions.newChat')).toBeTruthy();
     expect(screen.queryByTestId('project-chat')).toBeNull();
   });
 
@@ -338,7 +396,7 @@ describe('legal project section', () => {
           <LegalProjects />
         </MemoryRouter>,
       );
-      expect(screen.queryByText('actions.addNewTopic')).toBeNull();
+      expect(screen.queryByText('management.actions.newChat')).toBeNull();
       if (error) expect(screen.getByRole('alert')).toHaveTextContent('Request failed');
     },
   );
@@ -350,14 +408,14 @@ describe('legal project section', () => {
         <LegalProjects />
       </MemoryRouter>,
     );
-    expect(screen.getByText('actions.addNewTopic')).toBeTruthy();
+    expect(screen.getByText('management.actions.newChat')).toBeTruthy();
     chats.topics = [{ id: 'first', title: 'First chat', favorite: false, agentId: 'legal-agent' }];
     view.rerender(
       <MemoryRouter initialEntries={['/?project=a']}>
         <LegalProjects />
       </MemoryRouter>,
     );
-    expect(screen.queryByText('actions.addNewTopic')).toBeNull();
+    expect(screen.queryByText('management.actions.newChat')).toBeNull();
     expect(screen.getByTestId('project-chat')).toHaveTextContent('First chat');
   });
 
@@ -443,7 +501,7 @@ describe('legal project section', () => {
 
   it('keeps the action trigger inside an inactive project row when its chat is open', () => {
     render(
-      <MemoryRouter initialEntries={['/?project=a&topic=regular']}>
+      <MemoryRouter initialEntries={['/?project=a&chat=regular']}>
         <LegalProjects />
       </MemoryRouter>,
     );
@@ -471,7 +529,7 @@ describe('legal project section', () => {
     fireEvent.click(screen.getByRole('button', { name: 'list.moreActions' }));
     const settingsItem = await screen.findByRole('menuitem', { name: 'settings.title' });
     expect(settings).not.toHaveBeenCalled();
-    expect(screen.getByRole('menuitem', { name: 'rename.action' })).toBeTruthy();
+    expect(screen.queryByRole('menuitem', { name: 'rename.action' })).not.toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'list.deleteAction' })).toBeTruthy();
     expect(screen.queryByRole('menuitem', { name: /favorite/i })).not.toBeInTheDocument();
     fireEvent.click(settingsItem);
@@ -481,7 +539,7 @@ describe('legal project section', () => {
     expect(screen.queryByTestId('project-chat')).toBeNull();
   });
 
-  it('opens rename from the project menu', async () => {
+  it('copies a direct link to the project without navigating', async () => {
     render(
       <MemoryRouter>
         <LegalProjects />
@@ -489,8 +547,8 @@ describe('legal project section', () => {
     );
     fireEvent.pointerEnter(screen.getAllByTestId('project-row')[0]);
     fireEvent.click(screen.getByRole('button', { name: 'list.moreActions' }));
-    fireEvent.click(await screen.findByRole('menuitem', { name: 'rename.action' }));
-    expect(rename).toHaveBeenCalledWith(expect.objectContaining({ id: 'a' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'list.copyLink' }));
+    expect(copyToClipboard).toHaveBeenCalledWith('https://evidentia.example/?project=a');
     expect(navigate).not.toHaveBeenCalled();
   });
 

@@ -1,7 +1,15 @@
 import { isDesktop } from '@lobechat/const';
 import { type DropdownItem } from '@lobehub/ui';
-import { ActionIcon, confirmModal, DropdownMenu, Flexbox, Text, Tooltip } from '@lobehub/ui';
-import { ArrowRight, Plus, Unlink } from 'lucide-react';
+import {
+  ActionIcon,
+  Button,
+  confirmModal,
+  DropdownMenu,
+  Flexbox,
+  Text,
+  Tooltip,
+} from '@lobehub/ui';
+import { Plus, Unlink } from 'lucide-react';
 import { type CSSProperties } from 'react';
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -70,7 +78,7 @@ export const SSOProvidersList = memo(() => {
     const { linkSocial } = await import('@/libs/better-auth/authClient');
 
     await linkSocial({
-      callbackURL: '/profile',
+      callbackURL: '/settings/profile',
       provider: normalizedProvider,
     });
   };
@@ -84,7 +92,8 @@ export const SSOProvidersList = memo(() => {
   }));
 
   return (
-    <Flexbox gap={8}>
+    <Flexbox align="flex-start" flex={1} gap={8} style={{ minWidth: 0 }}>
+      {providers.length === 0 && <Text type="secondary">{t('profile.sso.empty')}</Text>}
       {providers.map((item) => (
         <Flexbox
           horizontal
@@ -92,12 +101,13 @@ export const SSOProvidersList = memo(() => {
           gap={8}
           justify={'space-between'}
           key={[item.provider, item.providerAccountId].join('-')}
+          style={{ width: '100%' }}
         >
-          <Flexbox horizontal align={'center'} gap={6} style={{ fontSize: 12 }}>
+          <Flexbox horizontal align="center" gap={6} style={{ minWidth: 0 }} wrap="wrap">
             {AuthIcons(item.provider, 16)}
             <span style={providerNameStyle}>{item.provider}</span>
             {item.email && (
-              <Text fontSize={11} type="secondary">
+              <Text fontSize={12} style={{ overflowWrap: 'anywhere' }} type="secondary">
                 · {item.email}
               </Text>
             )}
@@ -106,6 +116,7 @@ export const SSOProvidersList = memo(() => {
             <Tooltip title={!allowUnlink ? t('profile.sso.unlink.forbidden') : undefined}>
               <span>
                 <ActionIcon
+                  aria-label={t('profile.sso.unlink.action', { provider: item.provider })}
                   disabled={!allowUnlink || !item.accountId}
                   icon={Unlink}
                   size={'small'}
@@ -117,20 +128,11 @@ export const SSOProvidersList = memo(() => {
         </Flexbox>
       ))}
 
-      {!isDesktop && !allowUnlink && (
-        <Text fontSize={11} type="secondary">
-          {t('profile.sso.unlink.forbidden')}
-        </Text>
-      )}
-
-      {/* Link Account Button - Only show for logged in users with available providers */}
       {enableAuthActions && availableProviders.length > 0 && (
         <DropdownMenu items={linkMenuItems} popupProps={{ style: { maxWidth: '200px' } }}>
-          <Flexbox horizontal align={'center'} gap={6} style={{ cursor: 'pointer', fontSize: 12 }}>
-            <Plus size={14} />
-            <span>{t('profile.sso.link.button')}</span>
-            <ArrowRight size={14} />
-          </Flexbox>
+          <Button icon={Plus} size="small">
+            {t('profile.sso.link.button')}
+          </Button>
         </DropdownMenu>
       )}
     </Flexbox>

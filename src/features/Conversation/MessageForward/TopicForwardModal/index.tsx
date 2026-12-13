@@ -11,7 +11,6 @@ export const createTopicForwardModal = (props: TopicForwardContentProps) =>
     content: <TopicForwardContent {...props} />,
     footer: null,
     maskClosable: true,
-    styles: { content: { overflow: 'hidden', padding: 16 } },
     // A handoff moves the work and stops the source's own continuation, so it
     // gets its own wording; a plain forward only shares a copy of the context.
     title: t(

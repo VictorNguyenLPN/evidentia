@@ -8,8 +8,10 @@ import type { TaskStatus } from './task';
 export const FAVORITE_TYPES = [
   'agent',
   'dashboard',
+  'file',
   'goal',
   'group',
+  'legalDocument',
   'library',
   'page',
   'project',
@@ -34,11 +36,13 @@ export const toFavoriteTitle = (title: string): string =>
   Array.from(title.trim()).slice(0, FAVORITE_TITLE_MAX_LENGTH).join('');
 
 export interface FavoriteItem {
+  /** Number from the public corpus for a `legalDocument` favorite, or null if unavailable. */
+  documentNumber?: string | null;
   /** Emoji or avatar URL captured when the item was favorited; null falls back to the type icon. */
   icon: string | null;
   id: string;
   /**
-   * In-app path without the workspace slug, e.g. `/agent/agt_x/tpc_y`. The
+   * In-app path without the workspace slug, e.g. `/spaces?item=docs_1`. The
    * client adds the active workspace prefix when it navigates.
    */
   path: string;
@@ -56,5 +60,5 @@ export interface AddFavoriteParams {
   path: string;
   targetId: string;
   title: string;
-  type: FavoriteType;
+  type: Exclude<FavoriteType, 'topic'>;
 }

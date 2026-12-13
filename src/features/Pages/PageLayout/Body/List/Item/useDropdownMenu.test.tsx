@@ -273,7 +273,7 @@ describe('Page list item dropdown menu', () => {
     expect(useFavoriteMenuItemMock).toHaveBeenLastCalledWith(
       {
         icon: '📄',
-        path: '/page/page-1',
+        path: '/spaces?item=docs_page-1',
         targetId: 'page-1',
         title: 'Roadmap',
         type: 'page',

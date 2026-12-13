@@ -14,7 +14,7 @@ const styles = createStaticStyles(({ css }) => ({
   page: css`
     width: 100%;
     height: 100%;
-    padding-inline: 24px 4px;
+    padding-inline: 16px 16px;
   `,
 }));
 

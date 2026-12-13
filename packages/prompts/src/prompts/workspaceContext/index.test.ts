@@ -22,7 +22,7 @@ describe('workspaceContextPrompt', () => {
       'agent task detail: https://app.lobehub.com/lobehub/agent/<agentId>/task/<taskIdentifier>',
     );
     expect(result).toContain(
-      'knowledge base: https://app.lobehub.com/lobehub/resource/library/<knowledgeBaseId>',
+      'knowledge base: https://app.lobehub.com/lobehub/spaces/libraries/<knowledgeBaseId>',
     );
     expect(result).toContain('reuse it verbatim');
     expect(result).toContain(`apply only to links into this ${BRANDING_NAME} app`);
@@ -46,7 +46,7 @@ describe('workspaceContextPrompt', () => {
     expect(result).toContain('<workspace_slug>acme</workspace_slug>');
     expect(result).not.toContain('<app_url>');
     expect(result).toContain('<link_base>/acme</link_base>');
-    expect(result).toContain('page (workspace document): /acme/resource/page/<documentId>');
+    expect(result).toContain('page (workspace document): /acme/spaces/pages/<documentId>');
   });
 
   it('describes the personal scope when there is no workspace', () => {

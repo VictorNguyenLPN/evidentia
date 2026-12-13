@@ -13,8 +13,7 @@ import { SkeletonBar } from './Bar';
  * the placeholder never swaps shape between chunk load and data load.
  */
 export const RESOURCE_HOME_SECTIONS = {
-  libraries: { count: 4, itemHeight: 52, minItemWidth: 200 },
-  quickActions: { count: 3, itemHeight: 66, minItemWidth: 220 },
+  quickActions: { count: 2, itemHeight: 66, minItemWidth: 220 },
 } as const;
 
 interface SectionSkeletonProps {

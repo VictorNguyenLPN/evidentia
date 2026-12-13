@@ -16,8 +16,8 @@ export default {
   'editMessage.desc': 'Enter edit mode by holding Alt and double-clicking the message',
   'editMessage.title': 'Edit Message',
   'findInTopic.desc':
-    'Search every message of the current topic in the right panel, or find text on the open task page',
-  'findInTopic.title': 'Find in Topic or Task',
+    'Search every message of the current chat in the right panel, or find text on the open task page',
+  'findInTopic.title': 'Find in Chat or Task',
   'navigateToChat.desc': 'Switch to the Chat tab and enter Evid AI',
   'navigateToChat.title': 'Switch to Default Chat',
   'nextTab.desc':
@@ -34,8 +34,8 @@ export default {
   'regenerateMessage.title': 'Regenerate Message',
   'saveDocument.desc': 'Save all changes to the current page immediately',
   'saveDocument.title': 'Save Page',
-  'saveTopic.desc': 'Save the current topic and open a new one',
-  'saveTopic.title': 'Start a New Topic',
+  'saveTopic.desc': 'Save the current chat and open a new one',
+  'saveTopic.title': 'Start a New Chat',
   'search.desc': 'Activate the main search box on the current page',
   'search.title': 'Search',
   'showApp.desc': 'Quickly open the main application window',

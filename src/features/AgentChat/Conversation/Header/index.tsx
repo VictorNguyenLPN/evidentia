@@ -19,7 +19,7 @@ import { useElectronStore } from '@/store/electron';
 
 import { TitleTags as Tags } from './Tags';
 
-const Header = memo(() => {
+const Header = memo(({ pageLayout = false }: { pageLayout?: boolean }) => {
   const { agentId, topicId } = useAgentContext();
   const mobile = useIsMobileWeb();
   const { t } = useTranslation('topic');
@@ -37,6 +37,7 @@ const Header = memo(() => {
 
   return (
     <NavHeader
+      as={pageLayout ? 'header' : undefined}
       left={
         <Flexbox allowShrink horizontal align={'center'} gap={4} style={{ minWidth: 0 }}>
           {splitView && agentMeta && (

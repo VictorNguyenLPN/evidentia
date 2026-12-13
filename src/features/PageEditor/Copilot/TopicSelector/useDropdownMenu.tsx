@@ -144,7 +144,7 @@ export const useDropdownMenu = ({
           onClick: () => {
             openRenameModal({
               defaultValue: topicTitle,
-              description: t('renameModal.description', { ns: 'topic' }),
+              label: t('renameModal.nameLabel', { ns: 'topic' }),
               onSave: async (newTitle) => {
                 await updateTopicTitle(topicId, newTitle);
               },

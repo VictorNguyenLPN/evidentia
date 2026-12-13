@@ -1,15 +1,17 @@
 'use client';
 
 import { Flexbox, highlighterThemes, mermaidThemes, Select, Tabs } from '@lobehub/ui';
-import { Form } from '@lobehub/ui/form';
-import isEqual from 'fast-deep-equal';
-import { memo, useState } from 'react';
+import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import * as stylex from '@stylexjs/stylex';
+import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { ThemesSectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
+import { FORM_STYLE } from '@/const/layoutTokens';
+import { fieldLabelStyles } from '@/features/Settings/features/fieldLabel';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
-import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useSaveState } from '@/hooks/useSaveState';
 import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
@@ -19,134 +21,147 @@ import { ChatTransitionPreview } from './ChatTransitionPreview';
 import { HighlighterPreview } from './HighlighterPreview';
 import { MermaidPreview } from './MermaidPreview';
 
-type ThemeKey = keyof Pick<
-  UserGeneralConfig,
-  'highlighterTheme' | 'mermaidTheme' | 'transitionMode'
->;
+const styles = stylex.create({
+  disclosure: { minWidth: 0, width: '100%' },
+  preview: { marginBlockStart: 12, overflowX: 'auto' },
+  summary: {
+    color: cssVar.colorTextSecondary,
+    cursor: 'pointer',
+    fontSize: cssVar.fontSizeSM,
+    paddingBlock: 4,
+    width: 'fit-content',
+  },
+});
 
-/** The previewed choices: reply transition, code highlight and Mermaid themes. */
-const Themes = memo(() => {
+const ThemePreview = ({ children }: { children: ReactNode }) => {
   const { t } = useTranslation('setting');
-  const mobile = useIsMobileWeb();
-  const { general } = useUserStore(settingsSelectors.currentSettings, isEqual);
+  const [open, setOpen] = useState(false);
+
+  return (
+    <details
+      {...stylex.props(styles.disclosure)}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary {...stylex.props(styles.summary)}>{t('settingConversation.themes.preview')}</summary>
+      {open && <div {...stylex.props(styles.preview)}>{children}</div>}
+    </details>
+  );
+};
+
+const Themes = () => {
+  const { t } = useTranslation('setting');
+  const [transitionMode, highlighterTheme, mermaidTheme] = useUserStore((s) => {
+    const { general } = settingsSelectors.currentSettings(s);
+    return [general.transitionMode, general.highlighterTheme, general.mermaidTheme] as const;
+  });
   const [setSettings, isUserStateInit] = useUserStore((s) => [s.setSettings, s.isUserStateInit]);
-  const { status: saveStatus, lastSavedAt, save, retry } = useSaveState();
-  const [savingKey, setSavingKey] = useState<ThemeKey>();
+  const { status, lastSavedAt, save, retry } = useSaveState();
+  const form = useForm();
 
   if (!isUserStateInit) return <ThemesSectionSkeleton />;
 
-  const handleChange = <K extends ThemeKey>(key: K, value: UserGeneralConfig[K]) => {
-    setSavingKey(key);
-    save(() => setSettings({ general: { [key]: value } }));
-  };
-
-  // Show the shared save-state hint only on the control the user last touched.
-  const renderSaveHint = (key: ThemeKey) =>
-    savingKey === key && (
-      <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />
-    );
-
-  return (
-    <>
-      <Form.Group
-        collapsible={false}
-        variant={'filled'}
-        extra={
-          <Flexbox horizontal align={'center'} gap={8}>
-            {renderSaveHint('transitionMode')}
+  const update = (settings: Partial<UserGeneralConfig>) =>
+    save(() => setSettings({ general: settings }));
+  const group: FormGroupItem = {
+    children: [
+      {
+        children: (
+          <Flexbox align="flex-start" gap={4}>
             <Tabs
-              activeKey={general.transitionMode}
+              activeKey={transitionMode}
               items={[
                 {
                   key: 'none',
                   label: t('settingChatAppearance.transitionMode.options.none.value'),
                 },
-                {
-                  key: 'fadeIn',
-                  label: t('settingChatAppearance.transitionMode.options.fadeIn'),
-                },
-                {
-                  key: 'smooth',
-                  label: t('settingChatAppearance.transitionMode.options.smooth'),
-                },
+                { key: 'fadeIn', label: t('settingChatAppearance.transitionMode.options.fadeIn') },
+                { key: 'smooth', label: t('settingChatAppearance.transitionMode.options.smooth') },
               ]}
               onChange={(key) =>
-                handleChange('transitionMode', key as UserGeneralConfig['transitionMode'])
+                update({ transitionMode: key as UserGeneralConfig['transitionMode'] })
               }
             />
+            <ThemePreview>
+              <ChatTransitionPreview key={transitionMode} mode={transitionMode} />
+            </ThemePreview>
           </Flexbox>
-        }
-        title={
-          <SettingsSearchAnchor id={'conversation-transition'}>
+        ),
+        label: (
+          <SettingsSearchAnchor id="conversation-transition">
             {t('settingChatAppearance.transitionMode.title')}
           </SettingsSearchAnchor>
-        }
-      >
-        {!mobile && (
-          <ChatTransitionPreview key={general.transitionMode} mode={general.transitionMode} />
-        )}
-      </Form.Group>
-
-      <Form.Group
-        collapsible={false}
-        variant={'filled'}
-        extra={
-          <Flexbox horizontal align={'center'} gap={8}>
-            {renderSaveHint('highlighterTheme')}
+        ),
+        layout: 'vertical',
+      },
+      {
+        children: (
+          <Flexbox align="flex-start" gap={4}>
             <Select
-              value={general.highlighterTheme}
-              options={highlighterThemes.map((item) => ({
-                label: item.displayName,
-                value: item.id,
+              classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
+              label={t('settingChatAppearance.highlighterTheme.title')}
+              style={{ width: 'min(100%, 240px)' }}
+              value={highlighterTheme}
+              options={highlighterThemes.map(({ displayName, id }) => ({
+                label: displayName,
+                value: id,
               }))}
-              style={{
-                width: 240,
-              }}
-              onChange={(value) => handleChange('highlighterTheme', value)}
+              onChange={(value) => update({ highlighterTheme: value })}
             />
+            <ThemePreview>
+              <HighlighterPreview key={highlighterTheme} theme={highlighterTheme} />
+            </ThemePreview>
           </Flexbox>
-        }
-        title={
-          <SettingsSearchAnchor id={'conversation-highlighter-theme'}>
+        ),
+        label: (
+          <SettingsSearchAnchor id="conversation-highlighter-theme">
             {t('settingChatAppearance.highlighterTheme.title')}
           </SettingsSearchAnchor>
-        }
-      >
-        {!mobile && (
-          <HighlighterPreview key={general.highlighterTheme} theme={general.highlighterTheme} />
-        )}
-      </Form.Group>
-
-      <Form.Group
-        variant={'filled'}
-        extra={
-          <Flexbox horizontal align={'center'} gap={8}>
-            {renderSaveHint('mermaidTheme')}
+        ),
+        layout: 'vertical',
+      },
+      {
+        children: (
+          <Flexbox align="flex-start" gap={4}>
             <Select
-              value={general.mermaidTheme}
-              options={mermaidThemes.map((item) => ({
-                label: item.displayName,
-                value: item.id,
+              classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
+              label={t('settingChatAppearance.mermaidTheme.title')}
+              style={{ width: 'min(100%, 240px)' }}
+              value={mermaidTheme}
+              options={mermaidThemes.map(({ displayName, id }) => ({
+                label: displayName,
+                value: id,
               }))}
-              style={{
-                width: 240,
-              }}
-              onChange={(value) => handleChange('mermaidTheme', value)}
+              onChange={(value) => update({ mermaidTheme: value })}
             />
+            <ThemePreview>
+              <MermaidPreview key={mermaidTheme} theme={mermaidTheme} />
+            </ThemePreview>
           </Flexbox>
-        }
-        title={
-          <SettingsSearchAnchor id={'conversation-mermaid-theme'}>
+        ),
+        label: (
+          <SettingsSearchAnchor id="conversation-mermaid-theme">
             {t('settingChatAppearance.mermaidTheme.title')}
           </SettingsSearchAnchor>
-        }
-      >
-        {!mobile && <MermaidPreview key={general.mermaidTheme} theme={general.mermaidTheme} />}
-      </Form.Group>
-    </>
-  );
-});
+        ),
+        layout: 'vertical',
+      },
+    ],
+    extra: status !== 'idle' && (
+      <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={status} onRetry={retry} />
+    ),
+    title: t('settingConversation.themes.title'),
+  };
 
-Themes.displayName = 'ConversationThemes';
+  return (
+    <Form
+      collapsible={false}
+      form={form}
+      items={[group]}
+      itemsType="group"
+      variant="filled"
+      {...FORM_STYLE}
+    />
+  );
+};
 
 export { Themes };

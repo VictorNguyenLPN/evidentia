@@ -20,6 +20,7 @@ export const RESOURCE_POOL_KEYS = [
   'flatDocuments',
   'libraryId',
   'parentId',
+  'personalSharesOnly',
   'sourceFilter',
   'visibility',
 ] as const satisfies readonly (keyof ResourceQueryParams)[];
@@ -37,6 +38,7 @@ export const getResourceQueryKey = (params?: ResourceQueryParams | null) => {
     flatDocuments: params.flatDocuments ?? null,
     libraryId: params.libraryId ?? null,
     parentId: params.parentId ?? null,
+    personalSharesOnly: params.personalSharesOnly ?? null,
     q: params.q ?? null,
     showFilesInKnowledgeBase: params.showFilesInKnowledgeBase ?? null,
     sorter: params.sorter ?? null,
@@ -50,7 +52,13 @@ export const getResourceQueryKey = (params?: ResourceQueryParams | null) => {
  * key, but those switches clear the painted rows outright, so a surviving
  * client-only row only ever needs re-checking against these.
  */
-const OPTIMISTIC_POOL_FIELDS = ['category', 'flatDocuments', 'libraryId', 'parentId'] as const;
+const OPTIMISTIC_POOL_FIELDS = [
+  'category',
+  'flatDocuments',
+  'libraryId',
+  'parentId',
+  'personalSharesOnly',
+] as const;
 
 /**
  * Whether a locally inserted row (an in-flight upload / create) belongs to the
@@ -173,6 +181,7 @@ export const listsMovedRowUnfiltered = (
   params: ResourceListParams,
   resource: ResourceItem,
 ): boolean => {
+  if (resource.shareId || params.personalSharesOnly) return false;
   if (params.q?.trim()) return false;
   if (params.category && params.category !== 'all') return false;
   if (params.sourceFilter && params.sourceFilter !== 'all') return false;

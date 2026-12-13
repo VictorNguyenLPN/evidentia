@@ -1,20 +1,22 @@
 'use client';
 
-import { BRANDING_EMAIL, BRANDING_NAME } from '@lobechat/business-const';
+import { BRANDING_EMAIL, BRANDING_NAME, SOCIAL_URL } from '@lobechat/business-const';
 import { isDesktop } from '@lobechat/const';
-import { Divider, Flexbox, Grid } from '@lobehub/ui';
+import { Divider, Flexbox } from '@lobehub/ui';
 import { Form } from '@lobehub/ui/form';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { useTranslation } from 'react-i18next';
 
-import { CHANGELOG_URL, PRIVACY_URL, TERMS_URL } from '@/const/url';
+import { ABOUT, CHANGELOG_URL, PRIVACY_URL, TERMS_URL } from '@/const/url';
 
 import { SkeletonBar } from '../../Bar';
 import { SettingsFormSkeleton, SWITCH_CONTROL } from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
-const SOCIAL_COUNT = 5;
+const socialCount = [SOCIAL_URL.github, ABOUT, SOCIAL_URL.discord, SOCIAL_URL.youtube].filter(
+  Boolean,
+).length;
 
 const contactKeys = [
   BRANDING_EMAIL.support && 'mail.support',
@@ -95,18 +97,16 @@ const Body = () => {
               <SkeletonBar height={32} radius={8} width={200} />
             </Flexbox>
           )}
-          <Divider style={{ marginBlock: 0 }} />
-          <Grid
-            data-testid={'about-skeleton-social-grid'}
-            gap={8}
-            maxItemWidth={160}
-            rows={SOCIAL_COUNT}
-            width={'100%'}
-          >
-            {Array.from({ length: SOCIAL_COUNT }, (_, index) => (
-              <SkeletonBar height={46} key={index} radius={8} />
-            ))}
-          </Grid>
+          {socialCount > 0 && (
+            <>
+              <Divider style={{ marginBlock: 0 }} />
+              <Flexbox horizontal data-testid="about-skeleton-social-links" gap={8} wrap="wrap">
+                {Array.from({ length: socialCount }, (_, index) => (
+                  <SkeletonBar height={34} key={index} radius={8} width={96} />
+                ))}
+              </Flexbox>
+            </>
+          )}
           {contactKeys.length > 0 && (
             <>
               <Divider style={{ marginBlock: 0 }} />

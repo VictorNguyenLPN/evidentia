@@ -1,11 +1,10 @@
-import { docsPagePath } from '@/features/ResourceHome/paths';
-import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
+import { buildPagePath } from '@/features/ResourceManager/utils/resourcePath';
 
 export const buildDocumentModalUrl = (
   appOrigin: string,
   documentId: string,
   activeWorkspaceSlug?: string | null,
 ) => {
-  const path = buildWorkspaceAwarePath(docsPagePath(documentId), activeWorkspaceSlug);
+  const path = buildPagePath(documentId, activeWorkspaceSlug);
   return `${appOrigin}${path}`;
 };

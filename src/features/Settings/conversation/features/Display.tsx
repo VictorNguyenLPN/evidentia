@@ -86,7 +86,9 @@ const Display = memo(() => {
         minWidth: undefined,
       },
     ],
-    extra: <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />,
+    extra: saveStatus !== 'idle' && (
+      <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />
+    ),
     title: t('settingConversation.display.title'),
   };
 

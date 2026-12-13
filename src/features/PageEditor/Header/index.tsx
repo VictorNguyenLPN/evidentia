@@ -3,7 +3,6 @@
 import {
   ActionIcon,
   Avatar,
-  Button,
   createStaticStyles,
   cssVar,
   DropdownMenu,
@@ -23,10 +22,12 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ShareButton from '@/business/client/features/PageShare/ShareButton';
+import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useConversationStore } from '@/features/Conversation/store';
 import { AutoSaveHint } from '@/features/EditorCanvas';
 import { FavoriteButton } from '@/features/Favorites';
 import { NavHeader } from '@/features/NavHeader';
+import { pageItemPath } from '@/features/ResourceManager/utils/resourcePath';
 import { ToggleRightPanelButton } from '@/features/RightPanel/ToggleRightPanelButton';
 import { usePermission } from '@/hooks/usePermission';
 import { useHeaderActionSize } from '@/styles/density';
@@ -49,7 +50,7 @@ const styles = createStaticStyles(({ css }) => ({
   `,
 }));
 
-const Header = memo(({ backLabel }: { backLabel?: string }) => {
+const Header = memo(() => {
   const headerActionSize = useHeaderActionSize(true);
   const { t } = useTranslation('file');
   const [documentId, emoji, title, parentId, onBack] = usePageEditorStore((s) => [
@@ -59,6 +60,7 @@ const Header = memo(({ backLabel }: { backLabel?: string }) => {
     s.parentId,
     s.onBack,
   ]);
+  const workspace = useActiveWorkspaceSlug();
   const rightPanelMode = usePageEditorStore(selectors.rightPanelMode);
   const copilotAvailable = useConversationStore((s) => s.composerTarget.writable);
   const isHtmlPage = useIsHtmlPage(documentId);
@@ -83,14 +85,7 @@ const Header = memo(({ backLabel }: { backLabel?: string }) => {
     <NavHeader
       left={
         <>
-          {onBack &&
-            (backLabel ? (
-              <Button icon={ArrowLeftIcon} size={'small'} type={'text'} onClick={onBack}>
-                {backLabel}
-              </Button>
-            ) : (
-              <ActionIcon icon={ArrowLeftIcon} size={headerActionSize} onClick={onBack} />
-            ))}
+          {onBack && <ActionIcon icon={ArrowLeftIcon} size={headerActionSize} onClick={onBack} />}
           {/* Breadcrumb - show when page has a parent folder */}
           {parentId && <Breadcrumb />}
           {/* Show icon and title only when there's no parent folder */}
@@ -107,7 +102,7 @@ const Header = memo(({ backLabel }: { backLabel?: string }) => {
           {documentId && (
             <FavoriteButton
               icon={emoji ?? null}
-              path={`/page/${documentId}`}
+              path={pageItemPath(documentId, !!workspace)}
               // An untitled page is loaded too; only `undefined` means still loading.
               snapshotReady={title !== undefined}
               targetId={documentId}

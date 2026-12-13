@@ -8,10 +8,10 @@ import { useOutletContext, useSearchParams } from 'react-router';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AsyncError } from '@/components/AsyncError';
+import { DocumentList } from '@/components/DocumentList';
 import type { LiteTableColumn } from '@/components/LiteTable';
 import { ADMIN_PAGE_SIZE, ADMIN_SEARCH_MAX_LENGTH } from '@/const/admin';
 import { catalogueLayout } from '@/features/SharedLegal/catalogueLayout';
-import { DocumentList } from '@/features/SharedLegal/DocumentList';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';
 import type { AdminRole, AdminUser } from '@/services/admin';

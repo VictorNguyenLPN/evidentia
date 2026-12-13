@@ -35,7 +35,14 @@ const FavoriteItemIcon = memo<{ item: FavoriteItem }>(({ item }) => {
     return <TaskStatusIcon size={ICON_SIZE} status={status} />;
   }
 
-  return <FavoriteIcon icon={item.icon} size={ICON_SIZE} title={item.title} type={item.type} />;
+  return (
+    <FavoriteIcon
+      icon={item.icon}
+      size={ICON_SIZE}
+      title={item.type === 'legalDocument' ? (item.documentNumber ?? undefined) : item.title}
+      type={item.type}
+    />
+  );
 });
 
 FavoriteItemIcon.displayName = 'FavoriteItemIcon';

@@ -98,6 +98,7 @@ export class LegalDocumentModel {
         ...summaryFields,
         body: legalDocuments.body,
         sourceUrl: legalDocuments.sourceUrl,
+        updatedAt: legalDocuments.updatedAt,
         warningCount: legalDocuments.warningCount,
       })
       .from(legalDocuments)

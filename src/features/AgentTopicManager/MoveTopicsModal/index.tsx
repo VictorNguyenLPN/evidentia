@@ -10,9 +10,6 @@ export const createMoveTopicsModal = (props: MoveTopicsContentProps): ModalInsta
     content: <MoveTopicsContent {...props} />,
     footer: null,
     maskClosable: true,
-    styles: {
-      content: { overflow: 'hidden', padding: 0 },
-    },
     title: t('management.moveModal.title', { ns: 'topic' }),
     width: 'min(90%, 420px)',
   });

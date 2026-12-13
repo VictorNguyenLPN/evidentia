@@ -30,6 +30,7 @@ export interface ResourceListParams {
    */
   pageSize?: number;
   parentId?: string | null;
+  personalSharesOnly?: boolean;
   q?: string;
   showFilesInKnowledgeBase?: boolean;
   sorter?: ResourceSorter;
@@ -66,6 +67,7 @@ export const normalizeResourceListParams = (
     libraryId: input.libraryId,
     pageSize: input.limit ?? DEFAULT_RESOURCE_PAGE_SIZE,
     parentId: input.flatDocuments ? undefined : (input.parentId ?? null),
+    personalSharesOnly: input.personalSharesOnly || undefined,
     q: input.q?.trim() || undefined,
     showFilesInKnowledgeBase: input.showFilesInKnowledgeBase ?? false,
     sorter: input.sorter,
@@ -103,6 +105,7 @@ export const resourceListResource = definePagedReplica<
     libraryId,
     pageSize,
     parentId,
+    personalSharesOnly,
     q,
     showFilesInKnowledgeBase,
     sorter,
@@ -117,6 +120,7 @@ export const resourceListResource = definePagedReplica<
     libraryId,
     pageSize,
     parentId,
+    personalSharesOnly,
     q,
     showFilesInKnowledgeBase,
     sorter,
