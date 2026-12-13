@@ -27,7 +27,7 @@ beforeEach(() => {
   ];
 });
 
-it('shows a single picker and lets the user save a model without choosing an upstream', async () => {
+it('searches by model ID and lets the user choose a matching model', async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();
   render(<RoleModelPicker role="auditor" value={recommended} onChange={onChange} />);
@@ -35,6 +35,8 @@ it('shows a single picker and lets the user save a model without choosing an ups
   const select = screen.getByRole('combobox', { name: 'serviceModel.role.auditor.title' });
   expect(screen.getAllByRole('combobox')).toHaveLength(1);
   await user.click(select);
+  await user.type(await screen.findByRole('textbox'), 'vision-model');
+  expect(screen.queryByRole('option', { name: /Gemini/ })).not.toBeInTheDocument();
   await user.click(await screen.findByRole('option', { name: 'Vision model' }));
   expect(onChange).toHaveBeenCalledExactlyOnceWith({
     model: 'vision-model',
