@@ -1,9 +1,9 @@
-import { Flexbox, useTheme } from '@lobehub/ui';
-import { Activity, type FC, type ReactNode, useEffect, useMemo, useState } from 'react';
+import { Flexbox } from '@lobehub/ui';
+import * as stylex from '@stylexjs/stylex';
+import { Activity, type FC, type ReactNode, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import { useIsDark } from '@/hooks/useIsDark';
 
 import { isHomePathname } from './isHomePathname';
 import { styles } from './style';
@@ -13,8 +13,6 @@ interface LayoutProps {
 }
 
 const Layout: FC<LayoutProps> = ({ children }) => {
-  const isDarkMode = useIsDark();
-  const theme = useTheme(); // Keep for colorBgContainerSecondary (not in cssVar)
   const { pathname } = useLocation();
   const activeSlug = useActiveWorkspaceSlug();
   const isHomeRoute = isHomePathname(pathname, activeSlug);
@@ -24,14 +22,6 @@ const Layout: FC<LayoutProps> = ({ children }) => {
   useEffect(() => {
     if (isHomeRoute) setHasActivated(true);
   }, [isHomeRoute]);
-
-  // CSS variable for dynamic background color (colorBgContainerSecondary is not in cssVar)
-  const cssVariables = useMemo<Record<string, string>>(
-    () => ({
-      '--content-bg-secondary': theme.colorBgContainerSecondary,
-    }),
-    [theme.colorBgContainerSecondary],
-  );
 
   if (!hasActivated) return null;
 
@@ -43,17 +33,12 @@ const Layout: FC<LayoutProps> = ({ children }) => {
       {/* `position: absolute; inset: 0` keeps overlaying the outlet when Activity is hidden,
           because Activity preserves state but doesn't visually hide the DOM. Force-hide here. */}
       <Flexbox
-        className={styles.absoluteContainer}
+        className={stylex.props(styles.absoluteContainer).className}
         height={'100%'}
         style={isHomeRoute ? undefined : { display: 'none' }}
         width={'100%'}
       >
-        <Flexbox
-          className={isDarkMode ? styles.contentDark : styles.contentLight}
-          flex={1}
-          height={'100%'}
-          style={cssVariables}
-        >
+        <Flexbox className={stylex.props(styles.content).className} flex={1} height={'100%'}>
           {content}
         </Flexbox>
       </Flexbox>

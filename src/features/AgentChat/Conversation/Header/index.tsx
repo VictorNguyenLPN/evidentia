@@ -10,7 +10,6 @@ import { useAgentAvatarActivity } from '@/features/AgentAvatarActivity/useAgentA
 import { AgentMigrationBadge, useAgentTransferJob } from '@/features/AgentTransferMigration';
 import { useAgentContext } from '@/features/Conversation/useAgentContext';
 import { NavHeader } from '@/features/NavHeader';
-import { PageHeader } from '@/features/NavHeader/PageHeader';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { usePermission } from '@/hooks/usePermission';
@@ -36,10 +35,9 @@ const Header = memo(({ pageLayout = false }: { pageLayout?: boolean }) => {
 
   const avatarActivity = useAgentAvatarActivity(splitView ? agentId : undefined);
 
-  const Layout = pageLayout ? PageHeader : NavHeader;
-
   return (
-    <Layout
+    <NavHeader
+      as={pageLayout ? 'header' : undefined}
       left={
         <Flexbox allowShrink horizontal align={'center'} gap={4} style={{ minWidth: 0 }}>
           {splitView && agentMeta && (

@@ -53,6 +53,7 @@ const ToggleLeftPanelButton = memo<ToggleLeftPanelButtonProps>(
     const closeMobileDrawer = useCloseMobileNavDrawer();
 
     const { t } = useTranslation(['common', 'hotkey']);
+    const label = t('toggleLeftPanel.title', { ns: 'hotkey' });
 
     if (isMacDesktop && !forceVisible) return null;
 
@@ -72,10 +73,12 @@ const ToggleLeftPanelButton = memo<ToggleLeftPanelButtonProps>(
     return (
       <ActionIcon
         active={showActive ? expand : undefined}
+        aria-expanded={expand}
+        aria-label={typeof title === 'string' ? title : label}
         icon={icon || (expand ? PanelLeftClose : PanelLeftOpen)}
         id={id ?? undefined}
         size={size || headerActionSize}
-        title={title || t('toggleLeftPanel.title', { ns: 'hotkey' })}
+        title={title || label}
         tooltipProps={{
           hotkey,
           placement: 'bottom',

@@ -1,52 +1,54 @@
 import type { ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
 import { Navigate, useSearchParams } from 'react-router';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { AsyncError, type AsyncErrorProps } from '@/components/AsyncError';
-import { PageHeader } from '@/features/NavHeader/PageHeader';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { normalizeAsyncError } from '@/libs/swr/normalizeError';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { useCurrentProjectDetail, useProjectStore } from '@/store/project';
 
+import { ChatNavigation } from './ChatNavigation';
 import { legalChatPath } from './navigation';
 import { ProjectDraft } from './ProjectDraft';
 import { LegalChatSkeleton } from './Skeleton';
 
-const ConversationError = ({ error, onRetry }: Pick<AsyncErrorProps, 'error' | 'onRetry'>) => {
-  const { t } = useTranslation('topic');
-  return (
-    <>
-      <PageHeader heading={t('sidebar.chats')} />
-      <AsyncError error={error} variant="page" onRetry={onRetry} />
-    </>
-  );
-};
+const ConversationError = ({ error, onRetry }: Pick<AsyncErrorProps, 'error' | 'onRetry'>) => (
+  <>
+    <ChatNavigation />
+    <AsyncError error={error} variant="page" onRetry={onRetry} />
+  </>
+);
 
 const canKeepLoadedContent = (error: unknown) => {
   const { retryable, status } = normalizeAsyncError(error);
   return retryable && status !== 404;
 };
 
-export const ProjectConversationGuard = ({ children }: { children: ReactNode }) => {
+export const ProjectConversationGuard = ({
+  children,
+}: {
+  children: (hasSavedTopic: boolean) => ReactNode;
+}) => {
   const [query] = useSearchParams();
   const projectId = query.get('project') ?? undefined;
   const topicId = query.get('chat') ?? undefined;
   const project = useCurrentProjectDetail(projectId);
   const projectSync = useProjectStore((s) => s.useFetchProjectDetail)(projectId);
-  const topicSync = useChatStore((s) => s.useFetchTopicDetail)(topicId);
+  const isCreatingTopic = useChatStore((s) => !!topicId && s.creatingTopicIds.includes(topicId));
+  const savedTopicId = isCreatingTopic ? undefined : topicId;
+  const topicSync = useChatStore((s) => s.useFetchTopicDetail)(savedTopicId);
   const topic = useChatStore((s) =>
     topicId ? topicSelectors.getTopicById(topicId)(s) : undefined,
   );
   const workspaceSlug = useActiveWorkspaceSlug();
-  const topicError = topicId ? topicSync.error : undefined;
+  const topicError = savedTopicId ? topicSync.error : undefined;
   const projectError = projectId ? projectSync.error : undefined;
 
   if (topicError && (!topic || !canKeepLoadedContent(topicError)))
     return <ConversationError error={topicError} onRetry={topicSync.revalidate} />;
-  if (topicId && !topic)
+  if (savedTopicId && !topic)
     return topicSync.isHydrated && !topicSync.isValidating ? (
       <ConversationError onRetry={topicSync.revalidate} />
     ) : (
@@ -71,6 +73,7 @@ export const ProjectConversationGuard = ({ children }: { children: ReactNode }) 
     ) : (
       <LegalChatSkeleton />
     );
+  const conversation = children(Boolean(savedTopicId));
   return (
     <>
       {topicError ? (
@@ -79,9 +82,9 @@ export const ProjectConversationGuard = ({ children }: { children: ReactNode }) 
         <AsyncError error={projectError} variant="inline" onRetry={projectSync.revalidate} />
       ) : null}
       {projectId && !topicId ? (
-        <ProjectDraft projectId={projectId}>{children}</ProjectDraft>
+        <ProjectDraft projectId={projectId}>{conversation}</ProjectDraft>
       ) : (
-        children
+        conversation
       )}
     </>
   );
