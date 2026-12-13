@@ -9,7 +9,7 @@ import {
   Flexbox,
   Icon,
   SearchBar,
-  Segmented,
+  Select,
   TabsIndicator,
   TabsList,
   TabsPanel,
@@ -19,12 +19,13 @@ import {
   Text,
 } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { useDebounce } from 'ahooks';
 import { FileTextIcon, GlobeIcon, LockIcon } from 'lucide-react';
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AsyncError } from '@/components/AsyncError';
@@ -32,6 +33,7 @@ import { DocumentList } from '@/components/DocumentList';
 import { FileIcon } from '@/components/FileIcon';
 import type { LiteTableColumn } from '@/components/LiteTable';
 import { UserAvatar } from '@/components/UserAvatar';
+import { FavoriteButton } from '@/features/Favorites';
 import { useCheckTaskStatus } from '@/features/ResourceManager/components/Explorer/useCheckTaskStatus';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { isChunkingSupported } from '@/libs/document-loaders/loaderType';
@@ -41,11 +43,12 @@ import { userProfileSelectors } from '@/store/user/selectors';
 import type { ResourceItem } from '@/types/resource';
 
 import { ManageDocumentActions } from './ManageDocumentActions';
-import { driveCategories, driveCategory } from './paths';
+import { driveCategories, driveCategory, scopedItemPath, spacesItemPath } from './paths';
 import { privateCatalogueLayout } from './privateCatalogueLayout';
 import { PrivateDocumentChunkingStatus } from './PrivateDocumentChunkingStatus';
 import {
   getPrivateDocumentsListBreakpoint,
+  privateDocumentActionColumn,
   privateDocumentColumns,
 } from './privateDocumentColumns';
 import { PrivateDocumentEmbeddingStatus } from './PrivateDocumentEmbeddingStatus';
@@ -54,7 +57,7 @@ import { usePrivateDocuments } from './usePrivateDocuments';
 const styles = stylex.create({
   icon: { display: 'flex', flexShrink: 0 },
   modeIndicator: { backgroundColor: cssVar.magenta9 },
-  modeList: { boxShadow: 'none', gap: 24 },
+  modeList: { boxShadow: 'none', gap: { default: 24, [media.sm]: 12 } },
   modeTab: {
     color: {
       'default': cssVar.colorTextSecondary,
@@ -75,6 +78,14 @@ const styles = stylex.create({
     overflowWrap: 'anywhere',
     textDecoration: { 'default': 'none', ':hover': 'underline' },
   },
+  hiddenLabel: {
+    clipPath: 'inset(50%)',
+    height: 1,
+    overflow: 'hidden',
+    position: 'absolute',
+    whiteSpace: 'nowrap',
+    width: 1,
+  },
 });
 
 interface PrivateCatalogueProps {
@@ -87,21 +98,12 @@ export const PrivateCatalogue = ({ actions, canEdit, label }: PrivateCataloguePr
   const { t, i18n } = useTranslation(['file', 'common', 'fileShare']);
   const mobile = useIsMobileWeb();
   const userId = useUserStore(userProfileSelectors.userId);
+  const { workspaceSlug } = useParams();
   const [params, setParams] = useSearchParams();
-  const view = params.get('view') === 'mine' ? 'mine' : 'shared';
+  const view = params.get('view') === 'shared' ? 'shared' : 'mine';
+  const shared = view === 'shared';
   const input = params.get('q') ?? '';
   const category = driveCategory(params.get('type'));
-  const filter = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const track = filter.current;
-    const selected = track?.querySelector('[aria-pressed="true"]');
-    if (!track || !selected) return;
-
-    const { left, right } = track.getBoundingClientRect();
-    const active = selected.getBoundingClientRect();
-    if (active.left < left) track.scrollBy({ left: active.left - left });
-    else if (active.right > right) track.scrollBy({ left: active.right - right });
-  }, [category]);
   const query = useDebounce(input.trim(), { wait: 250 });
   const loadMore = useFileStore((s) => s.loadMoreResources);
   const { documents, error, hasMore, isLoading, isLoadingMore, loadMoreError, revalidate } =
@@ -114,29 +116,41 @@ export const PrivateCatalogue = ({ actions, canEdit, label }: PrivateCataloguePr
     !row.shareId &&
     row.sourceType === 'file' &&
     isChunkingSupported({ fileType: row.fileType, name: row.name });
+  const showIndexing = !shared && (documents?.some(supportsChunking) ?? true);
+  const canManageDocuments = !shared && canEdit;
   const updateQuery = (value: string) => {
     const next = new URLSearchParams(params);
     if (value) next.set('q', value);
     else next.delete('q');
     setParams(next, { replace: true });
   };
-  const emptyLabel =
-    query || category
-      ? t('libraries.noMatches')
-      : view === 'shared'
-        ? t('libraries.sharedWithMeEmpty')
-        : t('docs.home.empty.recent');
+  const filtered = !!(input || category);
+  const emptyLabel = filtered
+    ? t('libraries.noMatches')
+    : shared
+      ? t('libraries.sharedWithMeEmpty')
+      : t('libraries.privateEmpty');
   const empty = (
     <Empty
       description={emptyLabel}
-      icon={LockIcon}
+      icon={FileTextIcon}
       action={
-        query && <Button onClick={() => updateQuery('')}>{t('sharedLegal.clearFilters')}</Button>
+        filtered && (
+          <Button
+            onClick={() => {
+              const next = new URLSearchParams(params);
+              next.delete('q');
+              next.delete('type');
+              setParams(next, { replace: true });
+            }}
+          >
+            {t('sharedLegal.clearFilters')}
+          </Button>
+        )
       }
     />
   );
   const {
-    actions: actionColumn,
     chunking: chunkingColumn,
     embedding: embeddingColumn,
     owner: ownerColumn,
@@ -145,6 +159,7 @@ export const PrivateCatalogue = ({ actions, canEdit, label }: PrivateCataloguePr
     type: typeColumn,
     updated: updatedColumn,
   } = privateDocumentColumns;
+  const actionColumn = privateDocumentActionColumn(canManageDocuments);
   const columns: LiteTableColumn<ResourceItem>[] = [
     {
       ...titleColumn,
@@ -187,7 +202,7 @@ export const PrivateCatalogue = ({ actions, canEdit, label }: PrivateCataloguePr
               >
                 <Icon
                   aria-hidden
-                  color={isPublic ? cssVar.colorTextTertiary : cssVar.colorError}
+                  color={cssVar.colorTextTertiary}
                   icon={isPublic ? GlobeIcon : LockIcon}
                   size={14}
                 />
@@ -199,82 +214,117 @@ export const PrivateCatalogue = ({ actions, canEdit, label }: PrivateCataloguePr
       title: t(titleColumn.titleKey),
     },
     { ...typeColumn, render: kind, title: t(typeColumn.titleKey) },
+    ...(shared
+      ? [
+          {
+            ...ownerColumn,
+            listLabel: t(ownerColumn.titleKey),
+            title: t(ownerColumn.titleKey),
+            render: ({ uploader }: ResourceItem) => {
+              const name =
+                uploader?.fullName ||
+                uploader?.username ||
+                t('userPanel.anonymousNickName', { ns: 'common' });
+              return (
+                <Flexbox
+                  horizontal
+                  align={'center'}
+                  gap={8}
+                  style={{ minWidth: 0, maxWidth: '100%' }}
+                >
+                  <UserAvatar
+                    aria-hidden
+                    avatar={uploader?.avatar}
+                    name={name}
+                    shape={'circle'}
+                    size={24}
+                  />
+                  <Text ellipsis title={name}>
+                    {name}
+                  </Text>
+                </Flexbox>
+              );
+            },
+          },
+          {
+            ...permissionColumn,
+            listLabel: t(permissionColumn.titleKey),
+            render: (row: ResourceItem) => (
+              <Tag>
+                {t(
+                  canEdit && userId && row.userId === userId
+                    ? 'libraries.permission.full'
+                    : row.personalAccess === 'edit'
+                      ? 'libraries.permission.editor'
+                      : 'libraries.permission.readOnly',
+                )}
+              </Tag>
+            ),
+            title: t(permissionColumn.titleKey),
+          },
+        ]
+      : []),
+    { ...updatedColumn, render: updated, title: t(updatedColumn.titleKey) },
+    ...(showIndexing
+      ? [
+          {
+            ...chunkingColumn,
+            listLabel: t(chunkingColumn.titleKey),
+            render: (row: ResourceItem) =>
+              supportsChunking(row) ? (
+                <PrivateDocumentChunkingStatus canEdit={canEdit} row={row} />
+              ) : null,
+            title: t(chunkingColumn.titleKey),
+          },
+          {
+            ...embeddingColumn,
+            listLabel: t(embeddingColumn.titleKey),
+            render: (row: ResourceItem) =>
+              supportsChunking(row) ? (
+                <PrivateDocumentEmbeddingStatus canEdit={canEdit} row={row} />
+              ) : null,
+            title: t(embeddingColumn.titleKey),
+          },
+        ]
+      : []),
     {
-      ...ownerColumn,
-      listLabel: t(ownerColumn.titleKey),
-      title: t(ownerColumn.titleKey),
-      render: ({ uploader }) => {
-        const name =
-          uploader?.fullName ||
-          uploader?.username ||
-          t('userPanel.anonymousNickName', { ns: 'common' });
+      ...actionColumn,
+      title: t(actionColumn.titleKey),
+      render: (row) => {
+        const type = row.sourceType === 'file' ? 'file' : 'page';
+        const id = type === 'file' ? (row.fileId ?? row.id) : row.id;
+        const path = row.shareId
+          ? fileSharePath(row.shareId)
+          : workspaceSlug
+            ? scopedItemPath(type, id)
+            : spacesItemPath(id);
+        const canManage =
+          canManageDocuments && !row.shareId && (!row.userId || row.userId === userId);
         return (
-          <Flexbox horizontal align={'center'} gap={8} style={{ minWidth: 0, maxWidth: '100%' }}>
-            <UserAvatar
-              aria-hidden
-              avatar={uploader?.avatar}
-              name={name}
-              shape={'circle'}
-              size={24}
+          <Flexbox horizontal align="center" gap={2}>
+            <FavoriteButton
+              enableHotkey={false}
+              path={path}
+              size="small"
+              snapshotReady={!row._optimistic?.isPending}
+              targetId={id}
+              title={row.name.trim() || t('pageList.untitled')}
+              type={type}
+              icon={
+                type === 'page' && typeof row.metadata?.emoji === 'string'
+                  ? row.metadata.emoji
+                  : undefined
+              }
             />
-            <Text ellipsis title={name}>
-              {name}
-            </Text>
+            {canManage && <ManageDocumentActions row={row} />}
           </Flexbox>
         );
       },
     },
-    {
-      ...permissionColumn,
-      listLabel: t(permissionColumn.titleKey),
-      render: (row) => (
-        <Tag>
-          {t(
-            canEdit && userId && row.userId === userId
-              ? 'libraries.permission.full'
-              : row.personalAccess === 'edit'
-                ? 'libraries.permission.editor'
-                : 'libraries.permission.readOnly',
-          )}
-        </Tag>
-      ),
-      title: t(permissionColumn.titleKey),
-    },
-    { ...updatedColumn, render: updated, title: t(updatedColumn.titleKey) },
-    {
-      ...chunkingColumn,
-      listLabel: t(chunkingColumn.titleKey),
-      render: (row) =>
-        supportsChunking(row) ? (
-          <PrivateDocumentChunkingStatus canEdit={canEdit} row={row} />
-        ) : null,
-      title: t(chunkingColumn.titleKey),
-    },
-    {
-      ...embeddingColumn,
-      listLabel: t(embeddingColumn.titleKey),
-      render: (row) =>
-        supportsChunking(row) ? (
-          <PrivateDocumentEmbeddingStatus canEdit={canEdit} row={row} />
-        ) : null,
-      title: t(embeddingColumn.titleKey),
-    },
-    ...(canEdit
-      ? [
-          {
-            ...actionColumn,
-            render: (row: ResourceItem) =>
-              row.shareId || (row.userId && row.userId !== userId) ? null : (
-                <ManageDocumentActions row={row} />
-              ),
-            title: t(actionColumn.titleKey),
-          },
-        ]
-      : []),
   ];
   const listProps = {
     columns,
-    compactAt: getPrivateDocumentsListBreakpoint(canEdit),
+    compactAt: getPrivateDocumentsListBreakpoint(canManageDocuments),
     empty,
     label,
     mobile,
@@ -282,83 +332,83 @@ export const PrivateCatalogue = ({ actions, canEdit, label }: PrivateCataloguePr
   };
 
   return (
-    <Flexbox gap={16} {...stylex.props(privateCatalogueLayout.container)}>
-      <div {...stylex.props(privateCatalogueLayout.toolbar)}>
-        <SearchBar
-          {...stylex.props(privateCatalogueLayout.search)}
-          allowClear
-          aria-label={t('libraries.searchPrivate')}
-          enableShortKey={false}
-          placeholder={mobile ? t('tab.search', { ns: 'common' }) : t('libraries.searchPrivate')}
-          value={input}
-          onChange={(event) => updateQuery(event.target.value)}
-        />
-        <div
-          aria-label={t('libraries.documentType')}
-          ref={filter}
-          role={'group'}
-          {...stylex.props(privateCatalogueLayout.filter)}
-        >
-          <Segmented
-            size={'small'}
-            value={category ?? 'all'}
-            options={[
-              { label: t('tab.all'), value: 'all' },
-              ...driveCategories.map((value) => ({ label: t(`tab.${value}`), value })),
-            ]}
-            onChange={(value) => {
-              setParams((current) => {
-                const next = new URLSearchParams(current);
-                if (value === 'all') next.delete('type');
-                else next.set('type', value);
-                return next;
-              });
-            }}
-          />
-        </div>
-        {actions}
-      </div>
+    <Flexbox>
       <TabsRoot
         value={view}
         variant={'square'}
         onValueChange={(value) => {
           const next = new URLSearchParams(params);
-          if (value === 'mine') next.set('view', value);
+          if (value === 'shared') next.set('view', value);
           else next.delete('view');
           setParams(next);
         }}
       >
-        <TabsList aria-label={label} {...stylex.props(styles.modeList)}>
-          <TabsIndicator {...stylex.props(styles.modeIndicator)} />
-          <TabsTab value={'mine'} {...stylex.props(styles.modeTab)}>
-            {t('libraries.myDocuments')}
-          </TabsTab>
-          <TabsTab value={'shared'} {...stylex.props(styles.modeTab)}>
-            {t('libraries.sharedWithMe')}
-          </TabsTab>
-        </TabsList>
+        <div {...stylex.props(privateCatalogueLayout.modeBar)}>
+          <TabsList aria-label={label} {...stylex.props(styles.modeList)}>
+            <TabsIndicator {...stylex.props(styles.modeIndicator)} />
+            <TabsTab value={'mine'} {...stylex.props(styles.modeTab)}>
+              {t('libraries.myDocuments')}
+            </TabsTab>
+            <TabsTab value={'shared'} {...stylex.props(styles.modeTab)}>
+              {t('libraries.sharedWithMe')}
+            </TabsTab>
+          </TabsList>
+          {!shared && actions}
+        </div>
         <TabsPanel value={view}>
-          <AsyncBoundary
-            data={documents}
-            error={error}
-            isLoading={isLoading}
-            loading={<DocumentList loading {...listProps} />}
-            onRetry={revalidate}
-          >
-            {!!error && <AsyncError error={error} variant={'inline'} onRetry={revalidate} />}
-            <DocumentList {...listProps} documents={documents} empty={hasMore ? null : empty} />
-            {loadMoreError ? (
-              <AsyncError error={loadMoreError} variant={'inline'} onRetry={loadMore} />
-            ) : (
-              hasMore && (
-                <Flexbox align={'flex-end'}>
-                  <Button loading={isLoadingMore} onClick={loadMore}>
-                    {t('loadMore')}
-                  </Button>
-                </Flexbox>
-              )
-            )}
-          </AsyncBoundary>
+          <Flexbox {...stylex.props(privateCatalogueLayout.panel)}>
+            <div {...stylex.props(privateCatalogueLayout.toolbar)}>
+              <SearchBar
+                {...stylex.props(privateCatalogueLayout.search)}
+                allowClear
+                aria-label={t('libraries.searchPrivate')}
+                enableShortKey={false}
+                value={input}
+                placeholder={
+                  mobile ? t('tab.search', { ns: 'common' }) : t('libraries.searchPrivate')
+                }
+                onChange={(event) => updateQuery(event.target.value)}
+              />
+              <Select
+                classNames={{ label: stylex.props(styles.hiddenLabel).className }}
+                label={t('libraries.documentType')}
+                value={category ?? 'all'}
+                options={[
+                  { label: t('sharedLegal.allTypes'), value: 'all' },
+                  ...driveCategories.map((value) => ({ label: t(`tab.${value}`), value })),
+                ]}
+                onChange={(value) => {
+                  setParams((current) => {
+                    const next = new URLSearchParams(current);
+                    if (typeof value !== 'string' || value === 'all') next.delete('type');
+                    else next.set('type', value);
+                    return next;
+                  });
+                }}
+              />
+            </div>
+            <AsyncBoundary
+              data={documents}
+              error={error}
+              isLoading={isLoading}
+              loading={<DocumentList loading {...listProps} />}
+              onRetry={revalidate}
+            >
+              {!!error && <AsyncError error={error} variant={'inline'} onRetry={revalidate} />}
+              <DocumentList {...listProps} documents={documents} empty={hasMore ? null : empty} />
+              {loadMoreError ? (
+                <AsyncError error={loadMoreError} variant={'inline'} onRetry={loadMore} />
+              ) : (
+                hasMore && (
+                  <Flexbox align={'flex-end'}>
+                    <Button loading={isLoadingMore} onClick={loadMore}>
+                      {t('loadMore')}
+                    </Button>
+                  </Flexbox>
+                )
+              )}
+            </AsyncBoundary>
+          </Flexbox>
         </TabsPanel>
       </TabsRoot>
     </Flexbox>

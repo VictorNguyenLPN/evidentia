@@ -241,6 +241,7 @@
   "imageViewer.zoomIn": "放大",
   "imageViewer.zoomOut": "缩小",
   "libraries.actions": "操作",
+  "libraries.actionsFor": "{{name}}的操作",
   "libraries.chunkingNotStarted": "未开始",
   "libraries.chunkingQueued": "等待分块",
   "libraries.chunkingStatus": "分块状态",

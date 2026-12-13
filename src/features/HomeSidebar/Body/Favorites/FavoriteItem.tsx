@@ -50,7 +50,11 @@ const FavoriteItem = memo<{ item: FavoriteItemType }>(({ item }) => {
   ];
 
   return (
-    <WorkspaceLink aria-current={active ? 'page' : undefined} to={path}>
+    <WorkspaceLink
+      aria-current={active ? 'page' : undefined}
+      reloadDocument={target.pathname?.startsWith('/share/file/')}
+      to={path}
+    >
       <NavItem
         active={active}
         contextMenuItems={menuItems}

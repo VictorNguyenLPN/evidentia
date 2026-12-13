@@ -18,6 +18,7 @@ import { LibrarySurface } from './LibrarySurface';
 import { privateCatalogueLayout } from './privateCatalogueLayout';
 import {
   getPrivateDocumentsListBreakpoint,
+  privateDocumentActionColumn,
   privateDocumentColumns,
 } from './privateDocumentColumns';
 
@@ -89,11 +90,17 @@ export const PrivateLibrarySkeleton = ({ chrome }: RouteSkeletonProps) => {
   const item = params.get('item') ?? params.get('file');
   if (item) return <PrivateItemSkeleton canEdit={canEdit} chrome={chrome} id={item} />;
 
+  const shared = params.get('view') === 'shared';
+  const canManageDocuments = !shared && canEdit;
   const title = t('navigation.privateLibrary');
   const columns = Object.values(privateDocumentColumns)
-    .filter(({ key }) => key !== 'actions' || canEdit)
+    .filter(({ key }) => {
+      if (key === 'owner' || key === 'permission') return shared;
+      if (key === 'chunking' || key === 'embedding') return !shared;
+      return true;
+    })
     .map(({ titleKey, ...column }) => ({
-      ...column,
+      ...(column.key === 'actions' ? privateDocumentActionColumn(canManageDocuments) : column),
       render: () => null,
       title: t(titleKey, { ns: 'file' }),
     }));
@@ -102,38 +109,38 @@ export const PrivateLibrarySkeleton = ({ chrome }: RouteSkeletonProps) => {
       header={chrome !== 'body' && <PageHeader heading={title} />}
       main={chrome !== 'body'}
     >
-      <Flexbox gap={16} {...stylex.props(privateCatalogueLayout.container)}>
-        <div {...stylex.props(privateCatalogueLayout.toolbar)}>
-          <div {...stylex.props(privateCatalogueLayout.search)}>
-            <SkeletonBar height={32} />
-          </div>
-          <div
-            {...stylex.props(privateCatalogueLayout.filter, privateCatalogueLayout.filterSkeleton)}
-          >
-            <SkeletonBar height={32} />
-          </div>
-          <Flexbox horizontal {...stylex.props(privateCatalogueLayout.actions)}>
-            <div {...stylex.props(privateCatalogueLayout.createSkeleton)}>
-              <SkeletonBar height={32} />
-            </div>
-            <div {...stylex.props(privateCatalogueLayout.uploadSkeleton)}>
-              <SkeletonBar height={32} />
-            </div>
+      <Flexbox>
+        <div {...stylex.props(privateCatalogueLayout.modeBar)}>
+          <Flexbox horizontal align={'center'} gap={24} height={40}>
+            <SkeletonBar height={14} width={78} />
+            <SkeletonBar height={14} width={73} />
           </Flexbox>
+          {!shared && (
+            <Flexbox horizontal {...stylex.props(privateCatalogueLayout.actions)}>
+              <div {...stylex.props(privateCatalogueLayout.createSkeleton)}>
+                <SkeletonBar height={32} />
+              </div>
+              <div {...stylex.props(privateCatalogueLayout.uploadSkeleton)}>
+                <SkeletonBar height={32} />
+              </div>
+            </Flexbox>
+          )}
         </div>
-        <Flexbox horizontal align={'center'} gap={24} height={40}>
-          <SkeletonBar height={14} width={78} />
-          <SkeletonBar height={14} width={36} />
+        <Flexbox {...stylex.props(privateCatalogueLayout.panel)}>
+          <div {...stylex.props(privateCatalogueLayout.toolbar)}>
+            <SkeletonBar height={32} />
+            <SkeletonBar height={32} />
+          </div>
+          <DocumentList
+            loading
+            columns={columns}
+            compactAt={getPrivateDocumentsListBreakpoint(canManageDocuments)}
+            empty={null}
+            label={title}
+            mobile={mobile}
+            mobileMetadata={() => null}
+          />
         </Flexbox>
-        <DocumentList
-          loading
-          columns={columns}
-          compactAt={getPrivateDocumentsListBreakpoint(canEdit)}
-          empty={null}
-          label={title}
-          mobile={mobile}
-          mobileMetadata={() => null}
-        />
       </Flexbox>
     </LibrarySurface>
   );

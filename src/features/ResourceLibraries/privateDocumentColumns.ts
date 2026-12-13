@@ -1,4 +1,5 @@
-export const getPrivateDocumentsListBreakpoint = (canEdit: boolean) => (canEdit ? 1040 : 840);
+export const getPrivateDocumentsListBreakpoint = (canManageDocuments: boolean) =>
+  canManageDocuments ? 900 : 760;
 
 export const privateDocumentColumns = {
   title: { key: 'title', titleKey: 'docs.home.columns.title' },
@@ -27,6 +28,11 @@ export const privateDocumentColumns = {
     key: 'actions',
     listSlot: 'actions',
     titleKey: 'libraries.actions',
-    width: 160,
+    width: 56,
   },
 } as const;
+
+export const privateDocumentActionColumn = (canManageDocuments: boolean) => ({
+  ...privateDocumentColumns.actions,
+  width: canManageDocuments ? 110 : privateDocumentColumns.actions.width,
+});
