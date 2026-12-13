@@ -51,13 +51,13 @@ describe('createTabRouter', () => {
 
   it('creates independent instances for different URLs', () => {
     const first = createTabRouter('/agent/abc');
-    const second = createTabRouter('/image');
+    const second = createTabRouter('/spaces');
 
     expect(first.state.location.pathname).toBe('/agent/abc');
-    expect(second.state.location.pathname).toBe('/image');
+    expect(second.state.location.pathname).toBe('/spaces');
     expect(first.state.location.pathname).not.toBe(second.state.location.pathname);
     expect(matchedPaths(first)).toContain('agent');
-    expect(matchedPaths(second)).toContain('image');
+    expect(matchedPaths(second)).toContain('spaces');
   });
 });
 
