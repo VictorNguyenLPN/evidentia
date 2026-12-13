@@ -91,6 +91,7 @@ const MessageContent = memo<MessageContentProps>(
           <MarkdownMessage
             {...markdownProps}
             className={stylex.props(isToolSingleLine && styles.pWithTool).className}
+            data-assistant-markdown=""
           >
             {message}
           </MarkdownMessage>

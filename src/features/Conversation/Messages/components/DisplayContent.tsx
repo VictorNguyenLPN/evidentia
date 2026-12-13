@@ -41,7 +41,9 @@ const DisplayContent = memo<{
     return contentParts ? (
       <RichContentRenderer parts={contentParts} />
     ) : (
-      <MarkdownMessage {...markdownProps}>{message}</MarkdownMessage>
+      <MarkdownMessage data-assistant-markdown="" {...markdownProps}>
+        {message}
+      </MarkdownMessage>
     );
   },
 );

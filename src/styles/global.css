@@ -177,6 +177,34 @@ html.desktop[data-window-fullscreen] body {
   flex-wrap: wrap;
 }
 
+/* The Markdown renderers own these child elements, including the streaming wrapper. */
+:is([data-assistant-markdown], [data-assistant-markdown] > .streamdown-animated) {
+  & > :is(p, ol, ul, blockquote, h1, h2, h3, h4, h5, h6) {
+    max-inline-size: 82ch;
+  }
+
+  & > :is(h1, h2, h3, h4, h5, h6) {
+    margin-block: 1.4em 0.45em;
+  }
+
+  & > :is(h1, h2, h3, h4, h5, h6):first-child {
+    margin-block-start: 0.15em;
+  }
+
+  & > blockquote {
+    padding-block: 0.35em;
+    padding-inline: 0.85em;
+    border-inline-start-width: 3px;
+    border-radius: var(--lobe-border-radius);
+
+    background-color: var(--lobe-color-fill-quaternary);
+  }
+
+  & > .lobe-markdown-table {
+    margin-block: 0.75em;
+  }
+}
+
 /* CONVERSATION_PRINT_ROOT_CLASS from @/features/Conversation/ChatList/constants */
 @media screen {
   .conversation-print-root {
