@@ -1,0 +1,14 @@
+schemaVersion: '2.2'
+description: Deploy a published Evidentia image digest on EC2
+parameters:
+  Digest:
+    type: String
+    interpolationType: ENV_VAR
+    allowedPattern: '^sha256:[0-9a-f]{64}$'
+mainSteps:
+  - action: aws:runShellScript
+    name: deploy
+    inputs:
+      timeoutSeconds: '900'
+      runCommand:
+        - 'exec /usr/local/sbin/evidentia-deploy "$SSM_Digest"'

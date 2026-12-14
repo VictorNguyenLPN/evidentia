@@ -137,6 +137,13 @@ COPY --from=builder /deps/node_modules/@neondatabase /app/node_modules/@neondata
 COPY --from=builder /app/scripts/serverLauncher/startServer.js /app/startServer.js
 COPY --from=builder /app/scripts/_shared /app/scripts/_shared
 
+COPY --from=builder /app/docker-compose/deploy/docker-compose.yml \
+  /app/docker-compose/deploy/docker-compose.host-proxy.yml \
+  /app/docker-compose/deploy/Caddyfile \
+  /app/docker-compose/deploy/evidentia.caddy \
+  /app/docker-compose/deploy/searxng-settings.yml /app/evidentia-deploy/
+COPY --from=builder /app/docker-compose/deploy/elasticsearch/ /app/evidentia-deploy/elasticsearch/
+
 # /app/.elasticsearch-reindex is the default checkpoint directory of the Elasticsearch reindex
 # command. Creating it here lets a Docker named volume mounted on it inherit nextjs ownership so
 # the one-off Compose service can write checkpoints without running as root.

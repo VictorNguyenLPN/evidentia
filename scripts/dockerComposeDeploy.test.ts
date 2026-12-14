@@ -16,6 +16,7 @@ const compose = parse(readFileSync(path.join(deployDirectory, 'docker-compose.ym
       environment?: string[];
       healthcheck?: { start_period?: string; test: string[] };
       image: string;
+      networks?: string[];
       ports?: string[];
       profiles?: string[];
       restart?: string;
@@ -36,11 +37,11 @@ const envExamples = ['.env.example', '.env.zh-CN.example'].map((file) =>
 
 const ELASTICSEARCH_PROFILES = ['elasticsearch', 'elasticsearch-reindex', 'elasticsearch-sync'];
 
-describe.each(['deploy', 'dev'])('%s docker-compose rustfs-init', (directory) => {
+describe('development docker-compose rustfs-init', () => {
   const rustfsInit = (
     parse(
       readFileSync(
-        path.resolve(import.meta.dirname, '../docker-compose', directory, 'docker-compose.yml'),
+        path.resolve(import.meta.dirname, '../docker-compose/dev/docker-compose.yml'),
         'utf8',
       ),
     ) as { services: Record<string, { command: string }> }
@@ -66,6 +67,58 @@ describe.each(['deploy', 'dev'])('%s docker-compose rustfs-init', (directory) =>
     expect(rustfsInit.command.indexOf('rc mb "rustfs/lobe"')).toBeLessThan(
       rustfsInit.command.indexOf('rc bucket cors set'),
     );
+  });
+});
+
+describe('deploy docker-compose security boundaries', () => {
+  it('publishes only the proxy and gives it no access to the data network', () => {
+    const services = Object.entries(compose.services);
+    expect(services.filter(([, service]) => service.ports?.length).map(([name]) => name)).toEqual([
+      'proxy',
+    ]);
+    expect(
+      services.filter(([, service]) => service.networks?.includes('edge')).map(([name]) => name),
+    ).toEqual(['proxy', 'lobe', 'gateway', 'rustfs']);
+    expect(compose.services.proxy.ports).toEqual(['80:80', '443:443']);
+  });
+
+  it('allows only loopback upstreams when the host already runs Caddy', () => {
+    const hostProxy = parse(
+      readFileSync(path.join(deployDirectory, 'docker-compose.host-proxy.yml'), 'utf8'),
+    ) as Pick<typeof compose, 'services'>;
+    expect(hostProxy.services.proxy.profiles).toEqual(['container-proxy']);
+    expect(
+      Object.entries(hostProxy.services).filter(([, service]) => service.ports?.length),
+    ).toEqual([
+      ['lobe', { ports: ['127.0.0.1:3210:3210'] }],
+      ['rustfs', { ports: ['127.0.0.1:9000:9000'] }],
+      ['gateway', { ports: ['127.0.0.1:8787:8787'] }],
+    ]);
+  });
+
+  it('waits for database migration before starting the app with restricted credentials', () => {
+    const { lobe, migrate } = compose.services;
+    expect(lobe.depends_on?.migrate.condition).toBe('service_completed_successfully');
+    expect(migrate.image).toBe(lobe.image);
+    expect(migrate.command).toEqual(['/app/docker.cjs']);
+    expect(migrate.environment).toContainEqual(
+      expect.stringMatching(/^DATABASE_URL=postgresql:\/\/postgres:/),
+    );
+    expect(lobe.environment).toContainEqual(
+      expect.stringMatching(/^DATABASE_URL=postgresql:\/\/evidentia_app:/),
+    );
+    expect(lobe.environment).toContain('POSTGRES_PASSWORD=');
+    expect(lobe.environment).toContain('SKIP_DB_MIGRATIONS=1');
+  });
+
+  it('revokes existing anonymous access and sets CORS on the configured bucket', () => {
+    const init = compose.services['rustfs-init'].command?.join('\n');
+    expect(init).toContain('bucket="rustfs/$$RUSTFS_LOBE_BUCKET"');
+    expect(init).toContain('rc anonymous set private "$$bucket"');
+    expect(init).toContain('rc bucket public-access-block set "$$bucket" -');
+    expect(init).toContain('<AllowedOrigin>%s</AllowedOrigin>');
+    expect(init).toMatch(/"\$\$APP_URL" \|\s*rc bucket cors set "\$\$bucket" -/);
+    expect(init).not.toMatch(/set -[a-z]*x|echo.*SECRET/);
   });
 });
 

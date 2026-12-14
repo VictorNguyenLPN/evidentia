@@ -1,0 +1,29 @@
+{
+	admin off
+	servers {
+		protocols h1 h2
+	}
+}
+
+import evidentia.caddy
+
+{$APP_URL} {
+	import evidentia_public
+	import evidentia_app lobe:3210
+}
+
+{$S3_ENDPOINT} {
+	import evidentia_public
+	import evidentia_files rustfs:9000 {$RUSTFS_LOBE_BUCKET}
+	handle {
+		respond 404
+	}
+}
+
+{$AGENT_GATEWAY_URL} {
+	import evidentia_public
+	import evidentia_gateway gateway:8787
+	handle {
+		respond 404
+	}
+}

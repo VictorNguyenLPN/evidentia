@@ -1,0 +1,13 @@
+# Use alongside docker-compose.yml when Caddy already runs on the host.
+services:
+  proxy:
+    profiles: [container-proxy]
+  lobe:
+    ports:
+      - '127.0.0.1:3210:3210'
+  rustfs:
+    ports:
+      - '127.0.0.1:9000:9000'
+  gateway:
+    ports:
+      - '127.0.0.1:8787:8787'
