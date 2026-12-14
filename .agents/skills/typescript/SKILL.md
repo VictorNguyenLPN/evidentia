@@ -5,7 +5,7 @@ description: Write or change Evidentia TypeScript types, imports, exports, async
 
 # Evidentia TypeScript
 
-- Let types infer where clear; use explicit public contracts and shared domain types at boundaries. Prefer `unknown` and validation for untrusted input over `any` or unchecked assertions.
+- Let local types infer where clear. Use explicit public contracts and shared domain types. Accept untrusted input as `unknown` and validate it at the boundary.
 - Search existing utilities before adding parsing, normalization or record guards. Reuse `@lobechat/utils` or installed libraries rather than duplicating helpers.
 - Prefer named exports for new modules, with framework/config/lazy-loader exceptions. Moving a file preserves existing exports and callers.
 - Let lint own import sorting and separate type imports. Prefer `interface` for object contracts, `type` for unions and `satisfies` when checking a literal without widening it.

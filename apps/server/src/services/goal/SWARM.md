@@ -1,13 +1,10 @@
 # Swarm Goals — design
 
-Status: design, not built. Builds on Goal marks (`marks.ts`, commit 0f5d9bb672a).
+**Status:** Design proposal. Swarm Goals compare parallel approaches against one evaluator using the existing Goal marks (`marks.ts`, commit `0f5d9bb672a`).
 
 ## Why
 
-A Goal today plans a task graph and verifies each Task. That fits building and migrating;
-it fits badly when the work is _optimising one score against an evaluator_ — tune a model,
-raise a benchmark, cut a latency — where progress is "submit, read the score, change,
-submit again".
+Existing Goals plan a task graph and verify each Task. This design covers work that repeatedly measures one outcome, such as improving a benchmark score or reducing latency.
 
 We measured it on EdgeBench (`k12_math_recommendation`, Kimi Code, 2 h wall clock; harness
 and raw data in `~/CodeProjects/edgebench-eval`, see its `RESULTS.md`):

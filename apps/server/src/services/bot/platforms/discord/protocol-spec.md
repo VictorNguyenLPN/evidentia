@@ -8,7 +8,7 @@
 
 ## 1. 概述
 
-Discord Bot REST API v10 是 Discord 官方提供的 HTTP/JSON 协议，用于 Bot 对频道消息进行 CRUD 操作、表情反应、置顶、线程管理等。协议基座地址是 `https://discord.com/api/v10`。协议核心特征有四点：一是认证方式采用 `Authorization: Bot {token}` 头部；二是所有标识符均为 Snowflake（64 位整数的字符串表示）；三是速率限制通过响应头动态下发，客户端必须解析并遵守；四是需要 `MESSAGE_CONTENT` 特权意图（Privileged Intent）才能读取消息内容字段。
+服务端用 Discord Gateway 接收事件，再用 REST API 读写消息。保留 Snowflake ID 的字符串格式。排查收消息先看 Gateway，排查回复先看对应 REST 操作和限流响应。 [客户端](client.ts) · [连接设置](definition.ts)
 
 ## 2. 认证与公共请求规范
 
@@ -131,7 +131,7 @@ Discord 的速率限制分为全局和按路由两级。
 | `IS_VOICE_MESSAGE`       | `1 << 13` | 语音消息。                          |
 | `IS_COMPONENTS_V2`       | `1 << 15` | 使用 Components V2 布局（不可变）。 |
 
-### 3.3 MESSAGE_CONTENT 特权意图
+### 3.3 MESSAGE\_CONTENT 特权意图
 
 没有 `MESSAGE_CONTENT` 意图（`1 << 15`）的 Bot，收到的消息对象中 `content`、`embeds`、`attachments`、`components` 字段为空，`poll` 字段不会出现。
 

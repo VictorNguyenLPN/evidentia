@@ -1,8 +1,10 @@
 # MCP Apps 侧边栏验收场景与执行说明
 
-状态：F01–F31 的产品操作与证据检查已完成，正式报告已发布。独立复核支持 29 项，另 2 项缺口通过局部补证及主实现线程原图检查补齐。产品实现从 ece0023d7e 开始验收，按相关修复补验至 da8abab575；每项原始证据保留实际执行版本和时间，不将旧证据改标成最终版本。fixture 从 0679496f73 起补充至 97ca9029a3，覆盖模式、入口、上下文、旧 CSP 与生命周期事件。执行前确认当前分支全栈服务、认证与必要服务就绪。验收 surface 必须运行当前分支全栈；Debug Proxy 不作为证据。每个 UI 结论需保存操作步骤、截图和对应分支 / 构建信息，flag 开关对比使用相同账号、会话类型和视口。
+这是已完成的 F01–F31 验收记录，也是重跑这些场景的清单。
 
-验收报告：[MCP Apps 会话侧边面板](https://app.lobehub.com/acceptance/66e178d8-e660-4feb-b90b-a1d3a8e9a722)。发布结果为 `complete`，31 个场景、249 份证据，无缺失或上传失败的附件。执行时冻结的计划 SHA-256 为 `4ec313ca097b0b3a451b96c191b8a609a7591474818ede098018fc9e17bb71ad`；本次发布后仅补充状态和报告链接。
+- **结果：** 发布状态为 `complete`，共 31 个场景、249 份证据。独立复核支持 29 项，另两项以局部补证和原图检查补齐。 [已发布的验收报告](https://app.lobehub.com/acceptance/66e178d8-e660-4feb-b90b-a1d3a8e9a722)
+- **版本：** 产品从 `ece0023d7e` 验收到 `da8abab575`，fixture 从 `0679496f73` 更新至 `97ca9029a3`。原始证据保留各自的执行版本和时间。
+- **原计划 SHA-256：** `4ec313ca097b0b3a451b96c191b8a609a7591474818ede098018fc9e17bb71ad`。
 
 ## 前置条件
 
@@ -29,7 +31,7 @@
 | F12 | 上下文附加一次              | 点击 Add fixture context；读取随后持久化用户消息的 `metadata.contextSelections`，确认 marker 一次，并在模型 JSONL 的对应新用户内容中确认注入。下一轮不更新 context 时，新用户消息不再次附带；历史消息中保留此前内容符合预期                                                                                                                      | 两条持久化用户消息与对应模型请求；按新消息区分历史内容，模型回显仅辅助                                               |
 | F13 | 上下文可移除                | 添加 marker 后，在输入框 context-selection chip 上点移除；确认 chip 消失；发送下一轮，断言新用户消息 `metadata.contextSelections` 无该 marker，模型请求对应的新用户内容也未注入                                                                                                                                                                  | 移除前后输入框截图、对应模型 JSONL 请求原文                                                                          |
 | F14 | Topic 隔离                  | 在 topic A 添加标记；新建 / 切换 topic B 确认没有 A 的 context；回到 A 验证仅 A 的状态按产品定义保留                                                                                                                                                                                                                                             | A/B 两边截图和下一轮输入记录                                                                                         |
-| F15 | 禁用工具                    | 在工具设置禁用 `fixture_disabled_model_tool`；要求模型调用它，确认沿用既有行为：模型工具描述带 `[TOOL DISABLED]`、需要人工介入且未实际执行；执行 API 对禁用工具返回 403。再验证 `fixture_app_only_tool` 不进入模型 `tools`。从 thread entrypoint 进入时即使该工具声明 `visibility=['app']` 也可进入，但禁用状态与 agent rules 仍阻止模型工具执行 | 工具设置截图、JSONL 中 `request.tools` 与响应中的 tool_calls、entrypoint UI                                          |
+| F15 | 禁用工具                    | 在工具设置禁用 `fixture_disabled_model_tool`；要求模型调用它，确认沿用既有行为：模型工具描述带 `[TOOL DISABLED]`、需要人工介入且未实际执行；执行 API 对禁用工具返回 403。再验证 `fixture_app_only_tool` 不进入模型 `tools`。从 thread entrypoint 进入时即使该工具声明 `visibility=['app']` 也可进入，但禁用状态与 agent rules 仍阻止模型工具执行 | 工具设置截图、JSONL 中 `request.tools` 与响应中的 tool\_calls、entrypoint UI                                         |
 | F16 | App teardown 通知           | 点击 Request teardown；宿主处理 app 发出的 `ui/notifications/request-teardown`，向 view 发 `ui/resource-teardown`，收到确认后移除 iframe / 侧栏；随后可重新打开 app                                                                                                                                                                              | teardown 前、宿主请求与移除后截图 / 事件                                                                             |
 
 ### 补充覆盖项

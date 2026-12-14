@@ -1,15 +1,15 @@
 # CLI main Agent Goals
 
-`lh goal create "Research objective" --agent <agent-id> --task-agent <executor-id> --requirement "Delivery contract" --max-manager-turns 12 --max-rounds 10`
+Create a Goal with a supervising agent and, optionally, a separate task executor.
 
-The main Agent is the goal's own `agentId`: the agent that supervises the goal,
-owns its entry in the agent's goal list, and runs every planning turn. `--agent`
-defaults to `LOBEHUB_AGENT_ID` in the CLI and to `createdByAgentId` for the
-application tool. `config.manager` carries only the turn policy, never an
-identity. `--task-agent` (`config.taskAgentId`) routes the Tasks the coordinator
-creates to a dedicated executor; without it the goal agent does its own Tasks.
-`lh goal set-agent` hands supervision to another agent; `lh goal set-task-agent`
-changes the executor. Neither replaces the other.
+```sh
+lh goal create "Research objective" --agent <agent-id> --task-agent <executor-id> \
+  --requirement "Delivery contract" --max-manager-turns 12 --max-rounds 10
+```
+
+- The **supervisor** owns the Goal and runs planning turns. The CLI defaults to `LOBEHUB_AGENT_ID` and the application tool defaults to `createdByAgentId`. Use `lh goal set-agent` to hand off supervision.
+- Set the **task executor** with `--task-agent` (`config.taskAgentId`). Without a separate executor, the supervisor runs its Tasks. Use `lh goal set-task-agent` to change the executor.
+- Set the **turn policy** in `config.manager`.
 
 `lh goal bind-topic <goal-id> [--force] [--goal-only]`, run inside an agent
 topic, attaches an existing goal to that topic and leaves it where

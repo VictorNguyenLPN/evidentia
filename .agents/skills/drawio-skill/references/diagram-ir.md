@@ -1,7 +1,6 @@
 # Diagram IR and incremental synchronization
 
-Read this reference when a request involves `diagramctl build`, `sync`,
-`reconcile`, `views`, `query`, semantic metadata, or provenance.
+Diagram IR is the JSON model behind building, syncing, and querying diagrams. Use it to record stable identifiers and source provenance.
 
 ## Canonical model
 

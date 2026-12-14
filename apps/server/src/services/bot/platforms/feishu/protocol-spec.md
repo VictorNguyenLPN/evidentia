@@ -2,13 +2,13 @@
 
 > 适用对象：实现飞书 / Lark Bot 消息操作的 SDK、网关和独立 Bot。
 >
-> 整理依据：飞书开放平台官方文档（<https://open.feishu.cn/document）、仓库内> `packages/chat-adapter-feishu/src/api.ts` 客户端实现。
+> 整理依据：飞书开放平台官方文档（<https://open.feishu.cn/document>）和仓库内 `packages/chat-adapter-feishu/src/api.ts` 客户端实现。
 >
 > 说明：文中标注 "工程建议" 的内容来自现有客户端实现经验，用于提高兼容性；它们不是服务端返回字段本身的一部分。
 
 ## 1. 概述
 
-飞书（Feishu）/ Lark 开放平台提供 HTTP/JSON 风格的 RESTful API，用于自建应用（Custom App）与飞书 IM 系统交互。协议核心特征有三点：一是认证使用 `app_id` + `app_secret` 换取 `tenant_access_token`，有效期 2 小时，SDK 需主动缓存和刷新；二是消息体的 `content` 字段统一为 JSON 字符串序列化（`JSON.stringify`），不是裸对象；三是消息接收走事件订阅（Event Subscription）或长连接（WebSocket），不是轮询。
+本仓库支持 Webhook 和 WebSocket。客户端用应用凭证获取 `tenant_access_token`，发送消息时将 `content` 序列化成 JSON 字符串。表情值见第 5.1 节。 [客户端](client.ts) · [飞书开放平台](https://open.feishu.cn/document)
 
 ### 1.1 基座地址
 

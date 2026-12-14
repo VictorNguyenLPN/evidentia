@@ -1,8 +1,6 @@
 # De-rasterizing an image into an editable diagram
 
-Goal: turn a whiteboard photo, a legacy PNG export, or a Visio screenshot
-into an EDITABLE `.drawio` file. Claude's own vision does the extraction;
-`scripts/raster2drawio.py` only turns the extracted JSON into XML.
+Turn a sketch, screenshot, or PNG into an editable diagram. Read the shapes and connections from the image, then convert the extracted JSON with `scripts/raster2drawio.py`.
 
 ## Workflow
 

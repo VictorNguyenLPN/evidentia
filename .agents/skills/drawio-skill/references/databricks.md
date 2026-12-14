@@ -1,6 +1,6 @@
 # Databricks Diagrams
 
-How to draw Databricks architectures with real product icons.
+Use the Databricks icon resolver for product icons in architecture diagrams.
 
 ## Resolving icons
 

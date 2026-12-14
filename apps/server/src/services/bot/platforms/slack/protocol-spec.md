@@ -8,7 +8,7 @@
 
 ## 1. 概述
 
-Slack Web API 是 Slack 平台的 HTTP/JSON 接口。所有方法的基座地址统一为 `https://slack.com/api/{method}`。协议核心特征有三点：一是所有接口均使用 Bearer Token 认证；二是所有写操作（发消息、更新、删除、添加反应等）统一使用 `POST` 方法，读操作（查询历史、获取信息等）使用 `GET` 方法；三是每条消息由 `channel` + `ts`（时间戳）唯一标识，所有针对已有消息的操作都依赖这一对组合键。
+本仓库支持 Webhook 和 Socket Mode。客户端用 Bot Token 调用 Web API，并用 `channel` 与 `ts` 定位消息。权限和限流见第 10–11 节。 [客户端](client.ts) · [连接设置](definition.ts)
 
 ## 2. 认证与公共请求规范
 
@@ -1349,17 +1349,3 @@ sequenceDiagram
 4. **Pins 操作权限要求**：`pins.add`、`pins.list`、`pins.remove` 分别需要 `pins:write` 和 `pins:read` scope。需在 Slack App 配置的 Bot Token Scopes 中明确添加。
 
 5. **`conversations.list` 权限要求**：需要在 Bot Token Scopes（而非 User Token Scopes）中配置 `channels:read` scope。如果仅在 User Token Scopes 中配置，Bot Token 调用时会返回权限错误。
-
-## 13. 与其他平台对比
-
-| 维度           | Telegram Bot API        | 微信 iLink Bot API               | Slack Web API                        |
-| -------------- | ----------------------- | -------------------------------- | ------------------------------------ |
-| 收消息方式     | `getUpdates` 或 Webhook | `getupdates` 长轮询              | Events API / Socket Mode             |
-| 发送目标       | `chat_id`               | `to_user_id` + `context_token`   | `channel` (+ `thread_ts`)            |
-| 消息唯一标识   | `message_id`            | `message_id` / `seq`             | `channel` + `ts`                     |
-| 主动发消息能力 | 知道 `chat_id` 即可     | 依赖 `context_token`             | 有 scope 和 channel 即可             |
-| 认证方式       | URL 中嵌入 Bot Token    | `Authorization: Bearer` + 专用头 | `Authorization: Bearer` (OAuth)      |
-| 消息长度限制   | 4096 字符               | \~2000 字符（社区经验值）        | 40,000 字符硬限制，4,000 推荐        |
-| 速率限制       | 每秒 30 条（全局）      | 无公开限制文档                   | 按方法 / 工作空间分 Tier             |
-| 线程 / 回复    | `reply_to_message_id`   | 无线程概念                       | `thread_ts` 线程模型                 |
-| 媒体处理       | multipart/form-data     | 自行 AES-128-ECB 加密 + CDN 上传 | 平台托管，`files.upload` / Block Kit |

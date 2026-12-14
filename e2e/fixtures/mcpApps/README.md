@@ -1,8 +1,10 @@
 # MCP Apps acceptance fixture
 
-This local fixture serves an MCP Streamable HTTP endpoint and HTML MCP Apps resources. It uses the repository's installed `@modelcontextprotocol/server` package; it adds no dependencies.
+Use this local fixture to verify how the app opens MCP tools, passes context, and handles teardown. It serves both the Streamable HTTP endpoint and the HTML resources. [Acceptance scenarios](acceptance-plan.zh-CN.md)
 
-Run from the repository root:
+## Start the fixture
+
+Run the server from the repository root, then run the smoke in another terminal:
 
 ```sh
 bun e2e/fixtures/mcpApps/server.mts
@@ -11,13 +13,13 @@ bun e2e/fixtures/mcpApps/smoke.mts
 
 The default endpoint is `http://localhost:39742/mcp` (`MCP_APP_FIXTURE_PORT` overrides the port); readiness is at `/health`. Register the endpoint as a Streamable HTTP MCP server in the acceptance environment. A web server without a device gateway connects to it directly, and its SSRF policy refuses loopback addresses by default: start that server with `SSRF_ALLOW_IP_ADDRESS_LIST=127.0.0.1` (or `SSRF_ALLOW_PRIVATE_IP_ADDRESS=1`).
 
-The fixture provides inline/fullscreen tool preferences, a resource with both display modes and no tool preference, an empty thread entrypoint, the legacy `openai/outputTemplate`, conflicting `openai/ui` and `lobehub/ui` metadata, an app-only tool, and a model tool for disabled-tool coverage. Its HTML uses the MCP Apps JSON-RPC `postMessage` bridge directly. The teardown button sends the SDK-supported `ui/notifications/request-teardown`; the host's `ui/resource-teardown` request is acknowledged before removal.
+## Exercise fixture behavior
 
-The thread entrypoint is app-only (`ui.visibility: ['app']`), so opening it from the sidebar also exercises the rule that manual entrypoints ignore model visibility.
-
-Use **Replace with context B** to test overwrite semantics. To inspect teardown ordering, enable **Pause teardown acknowledgement**, request teardown, then acknowledge from the still-mounted App before the host timeout. **Request teardown in 3 seconds** lets you hide the pane before it notifies the host.
-
-The legacy output-template resource supplies CSP exclusively through `openai/widgetCSP`. Its **Probe blocked connection** button requests a disallowed `.invalid` domain and reports the browser's `securitypolicyviolation` event. Inspect the frame's effective CSP and this event together; a generic failed fetch alone does not prove CSP enforcement. This deliberate probe produces an expected CSP console error.
+- Try inline and fullscreen display preferences, the empty thread entrypoint, and conflicting UI metadata.
+- Open the app-only thread entrypoint manually to check that sidebar entrypoints work independently of model visibility.
+- Use **Replace with context B** to verify context replacement.
+- Use **Pause teardown acknowledgement** to inspect the order in which the host sends teardown and removes the App. **Request teardown in 3 seconds** lets you hide the pane first.
+- Use **Probe blocked connection** on the legacy output-template fixture. Check the effective frame policy and the `securitypolicyviolation` event together. An expected CSP console error accompanies the blocked request.
 
 `smoke.mts` exercises initialize/session negotiation, initialization notification, tool listing and metadata, a tool call, and resource read. It is a fixture protocol smoke only; it does not run the product acceptance cases.
 

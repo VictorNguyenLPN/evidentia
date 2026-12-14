@@ -1,6 +1,8 @@
 # LoCoMo Benchmark Ingest Guide
 
-This folder contains the LoCoMo benchmark ingestor (`run.ts`). It loads `locomo10.json` and posts each sample to `/api/webhooks/memory-extraction/benchmark-locomo`, creating one user per sample with the ID pattern `locomo-user-${sampleId}`.
+Load `locomo10.json` into a benchmark environment through the Memory extraction webhook. Each sample uses a separate `locomo-user-${sampleId}` account. [Ingest script](run.ts)
+
+> ⚠️ The reset step deletes benchmark data. Confirm the database is the intended disposable benchmark target before running it.
 
 ## 1. Seed benchmark users
 

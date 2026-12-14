@@ -5,7 +5,7 @@ description: Change Evidentia Zustand stores, action classes, selectors, replica
 
 # Evidentia Zustand state
 
-Inspect the owning store and its callers before changing its public API. Keep shared store types in `@lobechat/types`; avoid importing database types into client state.
+Inspect the store and its callers before changing its API. Keep shared client types in `@lobechat/types`.
 
 ## Current layout
 

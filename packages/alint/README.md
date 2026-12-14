@@ -1,8 +1,8 @@
 # LobeHub alint rules
 
-Model-backed lint rules for the judgement calls eslint cannot express. Each rule is a prompt plus a structured-output schema, run per file by [alint](https://github.com/moeru-ai/alint) and cached by file content, so a repeated run over unchanged files costs nothing.
+Alint checks repository rules that need judgment about code or prose. Each declarative rule uses a prompt and a structured result. Results are cached by file content.
 
-This is Phase 0: the rule set is a private workspace package (`@lobechat/alint`) of declarative `rule.alint.toml` files. Rules that prove generic move to `@lobehub/lint` as a published plugin later; repo-specific rules stay here.
+This workspace package holds Evidentia-specific rules. See [Setup and run](#setup-and-run) for local checks and [CI](#ci) for when they run.
 
 ## Rules
 

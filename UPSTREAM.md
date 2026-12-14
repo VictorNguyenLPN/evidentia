@@ -9,26 +9,16 @@ Evidentia is a Vietnamese legal AI CS capstone project developed from LobeHub.
 - Both commits have the same Git tree: `eb0299e088e1e214b464f74accde15532dccf4da`.
 - Original history remains on the `legacy` branch.
 
-Evidentia changes the product identity, Web experience, demo scope, and local
-configuration. The commit date is source provenance, not a separately verified
-fork date.
+Evidentia changes the product identity, Web experience, demo scope, and local configuration. The commit timestamp records the imported source revision.
 
 ## License and attribution
 
-The upstream [LICENSE](LICENSE) is retained unchanged, including its copyright
-notice and additional conditions. Evidentia does not relicense inherited code
-under MIT. Existing third-party licenses and source notices remain in place.
-The UI retains **Developed from LobeHub** as project attribution.
-
-Academic use and attribution are not a separate license grant. Review the
-inherited terms before distributing or commercializing a derivative. This file
-records provenance; it does not replace the license.
+- The upstream [LICENSE](LICENSE) retains its copyright notice and additional conditions.
+- Existing third-party licenses and notices apply. The UI credits the project as **Developed from LobeHub**.
+- The inherited terms govern distribution and commercialization, including academic derivatives. Read the license for the controlling terms.
 
 ## Compatibility names
 
-External `@lobehub/*` dependencies, internal `@lobechat/*` packages, environment
-variables, provider/tool IDs, OAuth contracts, cookies, browser storage keys,
-database names, Redis prefixes, and bucket names may retain upstream spellings.
-These are compatibility contracts. Renaming them requires a coordinated
-migration; existing data and applied database migrations are unchanged by the
-branding cleanup.
+Names inherited from upstream include `@lobehub/*` and `@lobechat/*` packages, environment keys, provider and tool IDs, OAuth contracts, cookies, browser keys, database names, Redis prefixes, and bucket names.
+
+Treat these names as compatibility contracts. Plan any rename as a migration that accounts for existing data and applied database migrations.

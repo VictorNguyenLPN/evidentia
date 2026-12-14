@@ -1,8 +1,6 @@
 # Prompt Cookbook
 
-Tested prompt patterns for the highest-quality results from this skill. Each
-recipe states what to include, why it matters, and what the skill does with it.
-Adapt the bracketed parts; keep the structural clauses.
+Choose a recipe for the diagram you need. Replace the bracketed values with your project details.
 
 ## General rules that always help
 

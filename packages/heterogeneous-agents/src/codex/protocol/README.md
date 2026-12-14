@@ -1,7 +1,6 @@
 # Codex app-server protocol
 
-`generated.ts` vendors the stable TypeScript protocol emitted by Codex at revision
-`5e32f728f1f86a967c6be057351f12505778df8f`.
+The [generated types](generated.ts) come from the stable Codex app-server protocol at revision `5e32f728f1f86a967c6be057351f12505778df8f`.
 
 Generate the upstream files with:
 

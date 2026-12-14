@@ -13,6 +13,8 @@
 
 ## 1. 概述
 
+钉钉通过 Stream 接收入站消息。服务端将事件转发给机器人 webhook，再用钉钉 API 回复。先查看第 11 节的接入说明。 [客户端](client.ts) · [凭证与连接设置](definition.ts)
+
 钉钉机器人能力挂在「企业内部应用」下：在开发者后台创建应用、开启机器人能力、发布即可使用，**企业内部应用发布无平台审核**。协议特征：
 
 1. **凭证**：应用的 Client ID（原 AppKey）+ Client Secret（原 AppSecret）。OpenAPI 用二者换 `accessToken`（2 小时），请求头 `x-acs-dingtalk-access-token`；Stream 建连直接用 Client ID/Secret。
@@ -409,19 +411,6 @@ sequenceDiagram
     D->>G: SYSTEM disconnect
     G->>D: 关闭 → 重新注册 → 新 ticket 重连
 ```
-
-## 9. 附录：与其他平台对比
-
-| 维度     | 飞书 / Lark                | QQ 开放平台                        | 钉钉                                                |
-| -------- | -------------------------- | ---------------------------------- | --------------------------------------------------- |
-| 收消息   | 长连接（SDK）或 HTTP 回调  | WebSocket 或 HTTP 回调             | **Stream（WebSocket）** 或 HTTP 回调                |
-| 建连     | SDK 内部完成               | `GET /gateway` → Identify/Resume   | `connections/open` → 一次性 ticket，无 session 恢复 |
-| 心跳     | SDK 内部                   | 客户端按 `heartbeat_interval` 发送 | 服务端发 `ping`，客户端回显                         |
-| ACK      | SDK 内部                   | HTTP 回调需回 op 12                | 每个 CALLBACK 帧都要回 ACK 帧                       |
-| 群聊触发 | @ 或群内全部（取决于权限） | 仅 @                               | 仅 @                                                |
-| 回复     | message API（可编辑）      | 被动回复需 `msg_id`                | `sessionWebhook`（临时）或 OpenAPI 主动发送         |
-| 编辑消息 | 支持                       | 不支持                             | 普通消息不支持（AI 卡片可流式更新）                 |
-| 认证     | app_id + app_secret        | appId + clientSecret               | Client ID + Client Secret（2h accessToken）         |
 
 ## 10. 实现与验证记录
 

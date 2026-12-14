@@ -1,6 +1,6 @@
 # Agent Chaos infrastructure
 
-Agent-domain chaos engineering packages use the temporary `@achaos/*` namespace:
+The `@achaos/*` packages support controlled failure tests for agent runtimes.
 
 - `@achaos/core` — portable experiment, effect, safety, oracle, receipt and result contracts.
 - `@achaos/runner` — validated fixture loading and deterministic lifecycle execution.
@@ -9,5 +9,4 @@ Agent-domain chaos engineering packages use the temporary `@achaos/*` namespace:
 - `@achaos/process` — ownership-checked destructive process injection.
 - `@achaos/testing` — deterministic test targets and scenario helpers.
 
-Application incidents and fixtures belong under `.agents/chaos`; package code contains mechanisms,
-not LobeHub business models. Goal, Agent Evals, CI and self-improvement workflows are consumers.
+Keep application incident scenarios and fixtures under `.agents/chaos`. Goal, Agent Evals, CI, and self-improvement workflows use the shared packages.

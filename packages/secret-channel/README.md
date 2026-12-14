@@ -1,8 +1,6 @@
 # @lobechat/secret-channel
 
-The Agent Secret Channel (ASC/1, `draft-asc-protocol-00`) crypto core: signed single-use
-requests, the canonical 14-field AAD, HPKE (RFC 9180) envelope seal/open and redaction
-placeholders.
+The Agent Secret Channel (ASC/1, `draft-asc-protocol-00`) core handles signed single-use requests, the canonical 14-field AAD, HPKE (RFC 9180) envelopes, and redaction placeholders.
 
 `src/asc/` is vendored unchanged from the reference implementation
 (`agent-secret-channel` → `packages/asc-core`): it equals `main` `442ae4d` with the fix branches

@@ -1,12 +1,6 @@
 # PR Diagram Bot — reviewing `.drawio` changes as pictures
 
-Goal: in CI, for every `.drawio` file a pull request touches, render the base
-version, the head version, and a colour-coded diff, then post them as a
-sticky PR comment (and the job summary) so reviewers see pictures instead of
-raw XML diffs.
-
-Read this when you're setting up (or troubleshooting) automated PR diagram
-review for a repo.
+Set up visual reviews for changes to `.drawio` files. The bot renders the base image, head image, and a color-coded diff for the PR comment and job summary.
 
 ## Pieces
 

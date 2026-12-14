@@ -1,14 +1,6 @@
 # @lobehub/sdk
 
-Official TypeScript SDK for the [LobeHub REST API](https://app.lobehub.com/api/v1/docs), generated from the OpenAPI spec in [`packages/openapi`](../openapi) via [@hey-api/openapi-ts](https://heyapi.dev).
-
-Resource-style methods with full typing — every path, parameter, request body, and response comes from `openapi.yml` — plus a hand-written layer for workspaces, retries, typed errors, pagination, streaming and uploads. The HTTP runtime is inlined (zero dependencies). See [`CHANGELOG.md`](./CHANGELOG.md) for release notes and [`examples/`](./examples) for runnable scripts.
-
-## Installation
-
-```bash
-npm install @lobehub/sdk
-```
+A typed TypeScript client for the REST API. It combines generated OpenAPI types with workspace scoping, retries, pagination, streaming, and uploads. This checkout uses it as a private workspace package. [OpenAPI specification](../openapi/openapi.yml)
 
 ## Usage
 
@@ -16,8 +8,8 @@ npm install @lobehub/sdk
 import { createLobeHub } from '@lobehub/sdk';
 
 const lobehub = createLobeHub({
-  // LobeHub API Key (`sk-lh-...`) or an OIDC JWT
   apiKey: process.env.LOBEHUB_API_KEY!,
+  baseURL: 'http://localhost:3010',
 });
 
 const me = await lobehub.users.me();
@@ -259,17 +251,12 @@ Refresh tokens rotate, so persist the one returned by every refresh. A `LobeHubO
 
 ## Development
 
-- `bun generate` — regenerate `src/generated/` from `../openapi/openapi.yml` (run after the spec changes). Names come from the spec's operationIds; the naming rule lives in `packages/openapi/src/common/operation-id.ts`.
-- `bun run build` — build ESM + d.ts to `dist/`
-- `bun run test` — unit tests (mock `fetch`) + the generated-output drift check
+Run these from `packages/sdk/`.
 
-PR CI runs this package's tests (it is in the `PACKAGES` list of [`test.yml`](../../.github/workflows/test.yml)), so a spec change without the regenerated SDK fails the PR.
+| Command            | Task                                                       |
+| ------------------ | ---------------------------------------------------------- |
+| `bun run generate` | Refresh the SDK after changes to the OpenAPI spec          |
+| `bun run test`     | Run SDK tests, including checks for generated-output drift |
+| `bun run build`    | Build JavaScript and type declarations                     |
 
-## Releasing
-
-[`release-sdk.yml`](../../.github/workflows/release-sdk.yml) publishes on every push to `canary` that touches `packages/sdk/**` or `packages/openapi/openapi.yml` (and on `workflow_dispatch`), after the drift check, tests and build. [`scripts/release-version.ts`](./scripts/release-version.ts) picks the version:
-
-- `package.json` `version` not on npm yet → published to `latest`. It needs a `## [x.y.z] - date` section in `CHANGELOG.md`, and the bump has to match the section: `### Breaking` → major, `### Added` → at least minor, `### Changed` / `### Fixed` → patch. A breaking change is expressed this way and cannot go out as a smaller bump.
-- Already on npm → `x.y.(z+1)-canary.<UTC timestamp>` under the `canary` dist-tag, so `latest` only moves on a changelogged release.
-
-To cut a release, bump `version` and add its CHANGELOG section in the PR that changes the SDK's surface.
+See the [changelog](CHANGELOG.md) for published changes and [examples](examples/README.md) for runnable scripts. The [version helper](scripts/releaseVersion.ts) documents how upstream distinguishes changelogged and canary releases.

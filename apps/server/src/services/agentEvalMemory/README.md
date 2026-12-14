@@ -1,12 +1,6 @@
 # Agent Eval Memory
 
-Isolated Memory for Agent Eval attempts. Every attempt (one test case in a run,
-or one pass\@k thread of it) has its own entries in `agent_eval_memories`: the
-case fixture seeded before the Agent runs, plus whatever the Agent writes. The
-Memory tool and the persona injection of an attempt read and write only those
-entries, so an attempt never touches the caller's own memories and attempts
-never see each other. Entries are evidence: nothing is deleted when the attempt
-ends; they go with their run.
+Each evaluation attempt gets its own memory rows in `agent_eval_memories`. The Memory tool and persona injection use only those rows. The case fixture and agent writes stay with the run as evidence.
 
 ## Files
 
@@ -50,9 +44,7 @@ rows coming from this table instead of `user_memories*`:
 - the same result shape per layer, `meta.layers` and `meta.ranking` included.
 
 Experience memory is retired in the account's search and is never returned here
-either. Without pg_search (PGlite in tests; a deployment that chose another FTS
-provider) the queried lexical pass is skipped; the semantic and filter-only
-passes still run.
+either. PGlite and deployments without `pg_search` skip the lexical pass. Semantic and filter-only searches still run.
 
 ## Lifecycle of one attempt
 

@@ -1,7 +1,6 @@
 # CI gates
 
-Two composite GitHub Actions ship with this repo. Both can be used from your
-own repository without copying code:
+Use the bundled GitHub Actions to check architecture rules or produce visual diffs in CI.
 
 ```yaml
 uses: Agents365-ai/drawio-skill/.github/actions/<action>@main

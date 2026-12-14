@@ -1,6 +1,6 @@
 # Authoring .drawio XML
 
-Read this **before hand-writing any `.drawio` XML** (workflow step 3). Skip it when a bundled generator writes the XML for you (`autolayout.py` + importers, `seqlayout.py`).
+Use this reference to hand-author `.drawio` XML. For generated diagrams, follow the [toolbox](toolbox.md) and validate the output.
 
 ### File skeleton
 

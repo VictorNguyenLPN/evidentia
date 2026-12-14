@@ -1,13 +1,6 @@
 # Tube-Map Mode — a graph as a metro map
 
-`scripts/tubemap.py` restyles a graph as a **London-Underground-style metro map**:
-thick coloured lines, octilinear routing (horizontal / vertical / 45° only), white
-interchange circles, small station stops, and offset labels — the instantly-readable
-transit-map aesthetic.
-
-Read this when the user asks for a "metro map", "subway map", "tube map", or wants a
-system / pipeline / journey drawn as coloured transit lines instead of a boxes-and-
-arrows diagram.
+Use `scripts/tubemap.py` to draw a system, pipeline, or journey as a transit map with colored lines, stops, and interchanges.
 
 ```bash
 python3 <this-skill-dir>/scripts/tubemap.py metro.json -o metro.drawio

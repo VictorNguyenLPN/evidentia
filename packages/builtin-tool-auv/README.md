@@ -1,6 +1,6 @@
 # Computer Use builtin tool
 
-Provides `lobe-computer-use/runCommand` for typed native computer commands on the active desktop device.
+Use `lobe-computer-use/runCommand` for native desktop commands on the active device.
 
 ## Activation
 

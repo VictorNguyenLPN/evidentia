@@ -9,7 +9,11 @@ The path is component → store action/sync hook → client service → backend.
 
 ## Reads
 
-New server-backed UI data uses the existing `@/libs/replica` layer. Define resources in the store's `projection.ts` with `defineReplica` / `definePagedReplica`, bind slices in the private action class, and expose a `useFetchXxx` hook through public actions. Read values through selectors. Consult the installed types and a neighboring resource before adding wiring.
+For new server-backed UI data, follow a nearby resource in `@/libs/replica`.
+
+1. Define the resource in `projection.ts` with `defineReplica` or `definePagedReplica`.
+2. Bind the slice in the private action class and expose `useFetchXxx` through public actions.
+3. Read values through selectors.
 
 Include every response-changing parameter: user/workspace scope, parent/entity ID, filters, sorting and pagination. Disable reads when required IDs are absent; this is not evidence of a missing record. Clear or isolate cached data when scope changes.
 

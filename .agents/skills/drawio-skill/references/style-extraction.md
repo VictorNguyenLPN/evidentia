@@ -1,6 +1,6 @@
 # Style Extraction — agent reference
 
-Loaded on demand by `SKILL.md` when the user asks to learn a style ("learn my style from `<path>` as `<name>`") or when the agent needs to render a sample after extraction.
+After extracting a style from a sample file, render the diagram below to confirm the preset before saving it.
 
 ## Sample diagram (for approval render)
 

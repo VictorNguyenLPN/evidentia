@@ -1,5 +1,7 @@
 # iMessage via BlueBubbles Desktop Bridge – Bot Integration Notes
 
+The desktop bridge receives BlueBubbles webhooks and sends replies through the linked Mac. Start with the desktop credentials and webhook lifecycle below. [Client](client.ts) · [Connection setup](definition.ts)
+
 Authoritative references:
 
 - BlueBubbles REST API and webhooks: <https://docs.bluebubbles.app/server/developer-guides/rest-api-and-webhooks>

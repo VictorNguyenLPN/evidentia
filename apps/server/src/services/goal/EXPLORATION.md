@@ -1,7 +1,6 @@
 # Goal graph exploration (MVP)
 
-Exploration is opt-in. An ordinary Goal still completes its existing task graph;
-an exploration Goal evaluates completed experiments and grows that same graph.
+Enable exploration when a Goal needs to compare experiments. Start with a baseline, then let the Goal add and evaluate experiments in the existing task graph.
 
 ```sh
 lh goal create 'Compare three candidate explanations' \

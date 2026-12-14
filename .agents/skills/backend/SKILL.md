@@ -7,9 +7,10 @@ description: Change Evidentia server services, tRPC procedures, Redis access, da
 
 ## Ownership and trust boundaries
 
-Business logic lives in `apps/server/src`; `src/app/(backend)` contains thin transport shells. Follow the domain's router/service/module separation. Add typed tRPC procedures to the existing owning router, not a parallel endpoint layer.
+Keep business logic in `apps/server/src` and transport shells in `src/app/(backend)`. Add typed tRPC procedures to the existing domain router.
 
-Validate request input and authenticate/authorize at the boundary. Scope reads and writes by the current user/workspace; never trust a caller-supplied owner ID. Preserve membership checks and test isolation. Keep secrets server-side and return actionable, typed errors without exposing sensitive details.
+- Validate input, identity, and permissions at the boundary. Scope reads and writes to the authenticated user or workspace, and test isolation.
+- Keep secrets server-side and return typed errors that support recovery.
 
 Business Redis access goes through domain methods in `apps/server/src/services/redis`. Its service owns keys, TTL and consistency. `modules/Redis` supplies transport; do not introduce direct business cache access or leak generic claim helpers across this boundary.
 

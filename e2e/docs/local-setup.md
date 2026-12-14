@@ -1,199 +1,40 @@
 # 本地运行 E2E 测试
 
-## 前置要求
+先在仓库根目录安装依赖，并确认 Docker 正在运行。Node.js、Bun 和 pnpm 版本见 [项目配置](../../README.md#local-development)。
 
-- Docker Desktop 已安装并**正在运行**
-- Node.js 18+
-- pnpm 已安装
-- 项目已 `pnpm install`
+## 新建独立的测试环境
 
-## 一键启动（推荐）
+在仓库根目录运行：
 
-使用 TypeScript 脚本自动完成环境设置：
-
-```bash
-# 在项目根目录运行
-
-# 仅设置数据库（启动 PostgreSQL + 运行迁移）
-bun e2e/scripts/setup.ts
-
-# 设置数据库并启动服务器
-bun e2e/scripts/setup.ts --start
-
-# 完整设置（数据库 + 构建 + 启动服务器）
+```sh
 bun e2e/scripts/setup.ts --build --start
-
-# 清理环境
-bun e2e/scripts/setup.ts --clean
 ```
 
-### 脚本选项
+脚本默认使用 `postgres-e2e` 容器（端口 `5433`）和应用端口 `3006`。如果应用已经构建，可以省略 `--build`。只准备数据库时，直接运行脚本。
 
-| 选项             | 说明                         |
-| ---------------- | ---------------------------- |
-| `--clean`        | 清理现有容器和进程           |
-| `--skip-db`      | 跳过数据库设置（使用已有的） |
-| `--skip-migrate` | 跳过数据库迁移               |
-| `--build`        | 启动前构建应用               |
-| `--start`        | 设置完成后启动服务器         |
-| `--port <port>`  | 服务器端口（默认 3006）      |
-| `--help`         | 显示帮助信息                 |
+| 选项             | 用途                     |
+| ---------------- | ------------------------ |
+| `--port <port>`  | 更改测试应用端口         |
+| `--skip-db`      | 使用已准备好的测试数据库 |
+| `--skip-migrate` | 跳过数据库迁移           |
+| `--help`         | 查看完整选项             |
 
-## 运行测试
+> ⚠️ `--clean` 会清理测试容器和相关进程。确认目标属于当前测试环境后再使用。
 
-```bash
-cd e2e
+## 连接已有的本地测试应用
 
-# 运行所有测试
-BASE_URL=http://localhost:3006 bun run test
+在 `e2e/` 目录安装 Chromium，并将 `BASE_URL` 设为应用实际地址：
 
-# 运行特定标签
-BASE_URL=http://localhost:3006 bun run test -- --tags "@conversation"
-
-# 调试模式（显示浏览器）
-HEADLESS=false BASE_URL=http://localhost:3006 bun run test -- --tags "@smoke"
+```sh
+bunx playwright install chromium
+BASE_URL=http://localhost:3006 bun run test:smoke
 ```
 
-## 手动启动流程
-
-如果需要手动控制各个步骤，可以按照以下流程操作：
-
-### Step 1: 环境清理
-
-```bash
-# 清理旧的 PostgreSQL 容器
-docker stop postgres-e2e 2> /dev/null
-docker rm postgres-e2e 2> /dev/null
-
-# 清理占用的端口
-lsof -ti:3006 | xargs kill -9 2> /dev/null
-lsof -ti:5433 | xargs kill -9 2> /dev/null
-```
-
-### Step 2: 启动数据库
-
-```bash
-# 启动 PostgreSQL (端口 5433)
-docker run -d --name postgres-e2e \
-  -e POSTGRES_PASSWORD=postgres \
-  -p 5433:5432 \
-  paradedb/paradedb:latest
-
-# 等待数据库就绪
-until docker exec postgres-e2e pg_isready; do sleep 2; done
-```
-
-### Step 3: 运行数据库迁移
-
-```bash
-DATABASE_URL=postgresql://postgres:postgres@localhost:5433/postgres \
-  DATABASE_DRIVER=node \
-  KEY_VAULTS_SECRET=LA7n9k3JdEcbSgml2sxfw+4TV1AzaaFU5+R176aQz4s= \
-  bun run db:migrate
-```
-
-### Step 4: 构建应用（首次或代码变更后）
-
-```bash
-DATABASE_URL=postgresql://postgres:postgres@localhost:5433/postgres \
-  DATABASE_DRIVER=node \
-  KEY_VAULTS_SECRET=LA7n9k3JdEcbSgml2sxfw+4TV1AzaaFU5+R176aQz4s= \
-  AUTH_SECRET=e2e-test-secret-key-for-better-auth-32chars! \
-  SKIP_LINT=1 \
-  bun run build
-```
-
-### Step 5: 启动应用服务器
-
-**重要**: 必须在**项目根目录**运行！
-
-```bash
-DATABASE_URL=postgresql://postgres:postgres@localhost:5433/postgres \
-  DATABASE_DRIVER=node \
-  KEY_VAULTS_SECRET=LA7n9k3JdEcbSgml2sxfw+4TV1AzaaFU5+R176aQz4s= \
-  AUTH_SECRET=e2e-test-secret-key-for-better-auth-32chars! \
-  NEXT_PUBLIC_AUTH_EMAIL_VERIFICATION=0 \
-  S3_ACCESS_KEY_ID=e2e-mock-access-key \
-  S3_SECRET_ACCESS_KEY=e2e-mock-secret-key \
-  S3_BUCKET=e2e-mock-bucket \
-  S3_ENDPOINT=https://e2e-mock-s3.localhost \
-  bunx next start -p 3006
-```
-
-## 环境变量参考
-
-### 服务器启动环境变量
-
-| 变量                                  | 值                                                       | 说明           |
-| ------------------------------------- | -------------------------------------------------------- | -------------- |
-| `DATABASE_URL`                        | `postgresql://postgres:postgres@localhost:5433/postgres` | 数据库连接     |
-| `DATABASE_DRIVER`                     | `node`                                                   | 数据库驱动     |
-| `KEY_VAULTS_SECRET`                   | `LA7n9k3JdEcbSgml2sxfw+4TV1AzaaFU5+R176aQz4s=`           | 密钥保险库密钥 |
-| `AUTH_SECRET`                         | `e2e-test-secret-key-for-better-auth-32chars!`           | 认证密钥       |
-| `NEXT_PUBLIC_AUTH_EMAIL_VERIFICATION` | `0`                                                      | 禁用邮箱验证   |
-
-### S3 Mock 变量（必需）
-
-| 变量                   | 值                              |
-| ---------------------- | ------------------------------- |
-| `S3_ACCESS_KEY_ID`     | `e2e-mock-access-key`           |
-| `S3_SECRET_ACCESS_KEY` | `e2e-mock-secret-key`           |
-| `S3_BUCKET`            | `e2e-mock-bucket`               |
-| `S3_ENDPOINT`          | `https://e2e-mock-s3.localhost` |
-
-### 测试运行时环境变量
-
-| 变量           | 值                                                       | 说明                   |
-| -------------- | -------------------------------------------------------- | ---------------------- |
-| `BASE_URL`     | `http://localhost:3006`                                  | 测试服务器地址         |
-| `DATABASE_URL` | `postgresql://postgres:postgres@localhost:5433/postgres` | 数据库连接             |
-| `HEADLESS`     | `true`(默认)/`false`                                     | 是否显示浏览器执行过程 |
+指定的应用应使用测试数据库和测试账号。更多测试命令见 [E2E 指南](../README.md)。
 
 ## 常见问题
 
-### Docker daemon is not running
-
-**症状**: `Cannot connect to the Docker daemon`
-
-**解决**: 启动 Docker Desktop 应用
-
-### PostgreSQL 容器已存在
-
-**症状**: `The container name "/postgres-e2e" is already in use`
-
-**解决**: `bun e2e/scripts/setup.ts --clean` 或手动执行：
-
-```bash
-docker stop postgres-e2e && docker rm postgres-e2e
-```
-
-### S3 environment variables are not set completely
-
-**原因**: 服务器启动时缺少 S3 环境变量
-
-**解决**: 使用 `bun e2e/scripts/setup.ts --start` 或确保手动设置所有 S3 mock 变量
-
-### Cannot find module './src/libs/next/config/define-config'
-
-**原因**: 在 e2e 目录下运行 `next start`
-
-**解决**: 必须在**项目根目录**运行服务器
-
-### EADDRINUSE: address already in use
-
-**原因**: 端口被占用
-
-**解决**: `bun e2e/scripts/setup.ts --clean` 或：
-
-```bash
-lsof -ti:3006 | xargs kill -9
-```
-
-### BeforeAll hook errored: net::ERR_CONNECTION_REFUSED
-
-**原因**: 服务器未启动或未就绪
-
-**解决**:
-
-1. 确认服务器已启动：`curl http://localhost:3006`
-2. 确认 `BASE_URL` 环境变量设置正确
+- **Docker 无法连接**：先确认 Docker 服务已启动。
+- **应用无法连接**：查看应用日志，确认端口与 `BASE_URL` 一致。
+- **端口被占用**：确认占用者，或用 `--port` 为测试应用选一个空闲端口。
+- **构建输出缺失**：重新运行 `--build --start`。应用启动所用的测试配置见 [setup.ts](../scripts/setup.ts)。

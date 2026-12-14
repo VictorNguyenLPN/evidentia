@@ -1,10 +1,6 @@
 # Auto-layout (Graphviz)
 
-Read this when a diagram is **large or layout-heavy** — dependency/call graphs, code/module structure, or roughly **more than \~15 nodes** — where hand-placing `x`/`y` coordinates is slow, error-prone, and overlap-prone.
-
-Instead of computing coordinates by hand in the Generate step, describe the graph as JSON and let `scripts/autolayout.py` place the nodes and route the edges with Graphviz, then continue the normal workflow (Export draft → Self-check → …) on the produced `.drawio`.
-
-For small or carefully-styled diagrams, keep hand-placing — auto-layout trades fine control for scale.
+Use Graphviz to place nodes and route edges in a large or layout-heavy graph. Describe the graph as JSON and run `scripts/autolayout.py`. Use manual placement when a small diagram needs precise layout.
 
 ## Dependency
 
