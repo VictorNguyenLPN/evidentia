@@ -190,8 +190,9 @@ describe('deploy docker-compose optional Elasticsearch', () => {
     expect(sync.ports).toBeUndefined();
   });
 
-  it('runs the app, backfill and continuous sync from the same local Evidentia image', () => {
-    expect(compose.services.lobe.image).toBe('evidentia:local');
+  it('runs the app, migrations, backfill and continuous sync from the same configurable image', () => {
+    expect(compose.services.lobe.image).toBe('${EVIDENTIA_IMAGE:-evidentia:local}');
+    expect(compose.services.migrate.image).toBe(compose.services.lobe.image);
     expect(reindex.image).toBe(compose.services.lobe.image);
     expect(reindex.restart).toBe('no');
     // The image ENTRYPOINT is `/bin/node`, and `docker compose run <service> <args>` replaces the
