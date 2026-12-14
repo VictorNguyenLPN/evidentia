@@ -188,9 +188,11 @@ const renderFooter = async ({
 
   render(
     <MemoryRouter initialEntries={['/']}>
+      <Footer />
       <Routes>
-        <Route element={<Footer />} path="/" />
+        <Route element={<div />} path="/" />
         <Route element={<div>Onboarding route</div>} path="/onboarding" />
+        <Route element={<div>Settings page</div>} path="/settings" />
         <Route element={<div>Profile settings page</div>} path="/settings/profile" />
       </Routes>
     </MemoryRouter>,
@@ -240,6 +242,24 @@ describe('Footer settings entry', () => {
 });
 
 describe('Footer account menu', () => {
+  it('removes the account popup when navigating to Settings with an exit animation', async () => {
+    const user = userEvent.setup();
+    await renderFooter({ signedIn: true });
+
+    await user.click(screen.getByRole('button', { name: 'Test Reader Pro' }));
+    const menu = await screen.findByRole('menu');
+    const exit = Promise.withResolvers<void>();
+    Object.defineProperty(menu, 'getAnimations', {
+      value: () => (menu.hasAttribute('data-ending-style') ? [{ finished: exit.promise }] : []),
+    });
+
+    await user.click(await screen.findByRole('menuitem', { name: 'Settings', exact: true }));
+
+    expect(await screen.findByText('Settings page')).toBeVisible();
+    expect(menu).not.toBeInTheDocument();
+    exit.resolve();
+  }, 20000);
+
   it.each([false, true])(
     'shows the account plan and opens Profile with business features set to %s',
     async (enableBusinessFeatures) => {

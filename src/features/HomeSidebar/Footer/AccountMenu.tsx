@@ -74,10 +74,13 @@ const AccountMenu = ({
   const closeDrawer = useCloseMobileNavDrawer();
   const signOut = useSignOut();
   const [open, setOpen] = useState(false);
+  const [navigationCount, setNavigationCount] = useState(0);
   const menuKey = useCloseOnNavigate(open, () => setOpen(false));
 
   const openSettings = (path: string, escape?: boolean) => {
+    // Remove the portaled popup before the settings route paints.
     setOpen(false);
+    setNavigationCount((count) => count + 1);
     closeDrawer?.();
     navigate(path, { escape });
   };
@@ -153,6 +156,7 @@ const AccountMenu = ({
       type: 'submenu',
     },
     {
+      danger: true,
       icon: LogOut,
       key: 'logout',
       label: t('signout', { ns: 'auth' }),
@@ -169,10 +173,12 @@ const AccountMenu = ({
       <DropdownMenu
         iconSpaceMode="group"
         items={items}
-        key={menuKey}
+        key={`${menuKey}:${navigationCount}`}
         open={open}
         placement="topLeft"
         popupProps={stylex.props(styles.popup)}
+        // Keep the leading edge anchored even when it lands inside the collision padding.
+        positionerProps={{ collisionAvoidance: { align: 'shift', fallbackAxisSide: 'none' } }}
         onOpenChange={(nextOpen, details) => {
           setOpen(nextOpen);
           if (!nextOpen && details.reason === 'item-press') closeDrawer?.();

@@ -18,10 +18,8 @@ export const legalDocumentColumns = {
 
 export const catalogueLayout = stylex.create({
   root: {
-    boxSizing: 'border-box',
     color: cssVar.colorText,
     containerType: 'inline-size',
-    width: '100%',
     paddingBlockStart: densityTokens['--lobe-density-section-gap'],
     paddingBlockEnd: densityTokens['--lobe-density-section-gap'],
     paddingInline: { default: 32, [media.md]: densityTokens['--lobe-density-section-gap'] },

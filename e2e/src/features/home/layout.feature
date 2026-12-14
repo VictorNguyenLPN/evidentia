@@ -14,3 +14,7 @@ Feature: Home Dashboard 双列布局
     And Home 右栏应保持卡片与页面边缘的分层间距
     And Home 右栏折叠控制应固定在页面右上角
     And Home 开合右栏不应改变主列纵向位置
+
+  @HOME-LAYOUT-ACCOUNT-001 @P1
+  Scenario: The account menu stays aligned while it opens near the window edge
+    Then opening the account menu from a wide sidebar keeps it at the avatar button's left edge

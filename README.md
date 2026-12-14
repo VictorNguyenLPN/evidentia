@@ -26,6 +26,13 @@ Start a legal question in Chat or switch to Work to continue in a project. Publi
 
 See the [beta.2 release notes](docs/releases/0.1.0-beta.2.md) for changes since beta.1, local startup measurements, and database upgrade instructions.
 
+## Evidentia Official
+
+The landing page for `evidentia.io.vn` lives in `apps/official` and links to Chat, Public documents, and Spaces on `app.evidentia.io.vn`. It shares the language and appearance menus with sign-in.
+
+- Run `bun run dev:official` to preview it locally.
+- Run `bun run build:official` to generate the static files in `apps/official/dist`. Serve that directory at the public domain.
+
 ## Local development
 
 1. Use the versions in `package.json` and `.github/actions/setup-env/action.yml`.

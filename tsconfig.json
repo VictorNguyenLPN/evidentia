@@ -58,6 +58,8 @@
     "tests/**/*.d.ts",
     "tests/**/*.ts",
     "tests/**/*.tsx",
+    "apps/official/**/*.mts",
+    "apps/official/**/*.tsx",
     "apps/server/**/*.ts",
     "apps/server/**/*.tsx",
     "scripts/elasticsearchReindex/**/*.ts",

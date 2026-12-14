@@ -7,6 +7,7 @@ import { useParams, useSearchParams } from 'react-router';
 import { DocumentList } from '@/components/DocumentList';
 import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { PageHeader } from '@/features/NavHeader/PageHeader';
+import { libraryContentStyles } from '@/features/ResourceLibraries/LibrarySurface';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useLocalStorageState } from '@/hooks/useLocalStorageState';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
@@ -92,7 +93,7 @@ const CataloguePageSkeleton = ({ header }: { header: boolean }) => {
   return (
     <Flexbox aria-busy height={'100%'} style={{ overflow: 'hidden' }}>
       {header && <PageHeader heading={title} />}
-      <div {...stylex.props(catalogueLayout.root)}>
+      <div {...stylex.props(libraryContentStyles.width, catalogueLayout.root)}>
         <Flexbox gap={16}>
           <div {...stylex.props(catalogueLayout.toolbar)}>
             <div {...stylex.props(catalogueLayout.search, mobile && catalogueLayout.searchMobile)}>
