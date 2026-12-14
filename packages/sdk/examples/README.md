@@ -1,10 +1,10 @@
 # @lobehub/sdk examples
 
-Runnable with Bun from `packages/sdk` (the `@lobehub/sdk` import resolves to `src/` through `tsconfig.json`):
+Run these examples from `packages/sdk/`. Set your API key and the intended API origin.
 
 ```bash
 export LOBEHUB_API_KEY=sk-lh-...
-# export LOBEHUB_BASE_URL=http://localhost:3010   # another deployment
+export LOBEHUB_BASE_URL=http://localhost:3010
 
 bun examples/quickstart.ts
 ```

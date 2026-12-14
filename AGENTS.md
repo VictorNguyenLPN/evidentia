@@ -1,16 +1,15 @@
 # Evidentia development guide
 
-Shared instructions for Codex and Google Antigravity, maintained for a team of 1–2 developers. This checkout and its tests are the source of truth.
+Shared rules for Codex and Google Antigravity. This checkout and its tests are the source of truth.
 
-## Agent setup
+## Working in this repo
 
-- Keep shared rules here and reusable task guidance in `.agents/skills/<name>/SKILL.md`. Both tools read `AGENTS.md` and discover that skill directory directly; do not copy the guidance into tool-specific folders.
-- Codex reads `AGENTS.md`; explicit skill invocation uses `$skill-name`. Antigravity reads workspace rules and exposes skills as `/<skill-name>`. Open the repository root as the workspace so both tools see the same files.
-- Keep skill frontmatter portable: `name` and `description`. Tool-specific metadata belongs in that tool's supported configuration only when needed. No repository model, permission, MCP, or global account settings are required for this setup.
-- Use the user's language in discussion; keep code identifiers and shared technical documentation in English.
-- Inspect status and callers before editing. Preserve unrelated work. Keep changes small, reuse existing code, and avoid new dependencies or abstractions for hypothetical needs.
-- Work directly on ordinary tasks. Do not require multi-agent reviews, formal plans, hosted reports, external design archives, or scheduled audits. Delegate only when requested.
-- Keep credentials and local artifacts in ignored files. Do not print secrets. Do not reset databases, delete user data, publish, push or merge without authorization.
+- Open the repository root. Keep shared rules here and task-specific guidance in `.agents/skills/<name>/SKILL.md`.
+- Invoke skills with `$skill-name` in Codex or `/<skill-name>` in Antigravity. Use portable `name` and `description` frontmatter. Keep tool-specific metadata in its own configuration when needed.
+- Use the user's language in discussion and English for code identifiers and shared technical docs.
+- Inspect status and callers before editing. Preserve unrelated work, reuse existing code, and keep changes small.
+- Work directly on ordinary tasks and delegate only when requested.
+- Keep credentials and local artifacts in ignored files. Keep secrets out of output. Get authorization before resetting databases, deleting user data, publishing, pushing, or merging.
 
 ## Product and code map
 
@@ -35,17 +34,11 @@ The Web SPA and auth shell use the shared server and packages. Optional integrat
 
 ## Local development
 
-Use `pnpm` for dependencies, `bun run` for scripts and `bunx` for executables. Node and package-manager versions come from `.github/actions/setup-env/action.yml` and `package.json`.
+Follow the [local quickstart](README.md#local-development) for versions, environment files, and startup. Use `pnpm` for dependencies, `bun run` for scripts, and `bunx` for executables.
 
-```bash
-pnpm install
-# Configure root and docker-compose/dev environment files from their examples.
-bun run dev:docker
-pnpm db:migrate
-bun run dev:evidentia
-```
-
-Reuse existing environment files. Docker starts PostgreSQL, Redis, RustFS and SearXNG; start only what the task needs. Use the local URL and ports printed by the dev runner. Frontend-only work can use `bun run dev:spa:evidentia` with the intended local backend already configured. The dev runner builds the file-parse worker; standalone server commands may need `build:file-parse-worker` and an absolute `FILE_PARSE_WORKER_PATH`.
+- Start only the services needed for the task and use the URL printed by the runner.
+- For frontend-only work, use `bun run dev:spa:evidentia` with the intended local backend.
+- The dev runner builds the file-parse worker. Standalone server commands may need `build:file-parse-worker` and an absolute `FILE_PARSE_WORKER_PATH`.
 
 ## Task guidance
 
@@ -62,9 +55,11 @@ Read the relevant skill, not the entire catalog:
 
 ## File layout
 
-Use PascalCase for components, `useXxx` for hooks, camelCase for other modules and kebab-case for packages. Prefer named exports; preserve framework-required defaults and existing exports when moving a module. Shared siblings are `constants.ts`, `types.ts`, `style.ts` and `utils.ts`; keep single-use values with their owner. Use `testUtils.ts` for shared test helpers, not a generic `helpers/` folder.
-
-Tests for one module belong beside it; integration tests and shared infrastructure can use `__tests__`. Keep source and test files at or below 1200 lines; an oversized file must not grow. Split at a meaningful boundary and preserve its public import path, exports, validation and error handling. Do not refactor neighboring code merely to match these conventions. The file-size gate exempts declarations, generated code, default locale tables and the six reviewed model metadata tables listed in `.agents/scripts/check/fileSize.ts`; other modules under `aiModels/` remain subject to the limit.
+- Use PascalCase for components, `useXxx` for hooks, camelCase for other modules, and kebab-case for packages.
+- Prefer named exports. Preserve required defaults and existing public imports when moving code.
+- Use `constants.ts`, `types.ts`, `style.ts`, `utils.ts`, and `testUtils.ts` for shared siblings. Keep single-use values with their owner.
+- Put module tests beside their source. Use `__tests__` for integration tests or shared test infrastructure.
+- Keep source and test files at or below 1,200 lines. An oversized file must not grow. Split at a meaningful boundary and preserve validation and error handling. See the [file-size gate](.agents/scripts/check/fileSize.ts) for declaration, generated, locale, and reviewed model-data exemptions.
 
 ## Checks and delivery
 

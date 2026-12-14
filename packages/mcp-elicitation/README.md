@@ -1,10 +1,6 @@
 # MCP elicitation
 
-This package adapts the installed MCP SDK 2.4 client without enabling automatic
-fulfilment, sampling, roots, or tasks. It preserves SDK tool header mirroring and
-output validation. Its protected non-complete-result hook retains the full
-`input_required` checkpoint; the SDK's ordinary unsupported-result exception
-only preserves the result type and method.
+The MCP client adapter preserves the full `input_required` checkpoint so the host can ask the user and resume the tool call. It keeps the installed SDK's tool header mirroring and output validation.
 
 - **2026-07-28 HTTP:** return the call stack to the host with opaque `requestState`
   and optional keyed `inputRequests` (a requestState-only wait stays pending and cancellable). On user resolution, issue the original tools/call

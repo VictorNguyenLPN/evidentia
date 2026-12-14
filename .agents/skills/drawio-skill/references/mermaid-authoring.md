@@ -1,6 +1,6 @@
 # Mermaid authoring → native .drawio
 
-Read this when the diagram is a **standard type with no custom styling needs** and the draw.io CLI is **version ≥ 30** — writing Mermaid text and letting the CLI convert it is faster and safer than hand-placing XML: you only get the _structure_ right, layout comes free.
+Use Mermaid for a standard diagram when draw.io Desktop is version 30 or newer. The CLI lays it out and saves an editable `.drawio` file.
 
 ```bash
 # .mmd in → laid-out, editable, native .drawio out (draw.io desktop ≥ 30)

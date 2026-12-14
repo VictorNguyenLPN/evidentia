@@ -7,36 +7,30 @@ description: Create and edit draw.io/diagrams.net diagrams as editable `.drawio`
 
 Bundled from [Agents365-ai/drawio-skill v3.5.0](https://github.com/agents365-ai/drawio-skill/tree/c82f4270f76695f670d3f899089964daedcae15f/skills/drawio-skill) under the [MIT license](LICENSE).
 
-Produce editable `.drawio` artifacts, not flattened pictures. The preferred
-entrypoint is `scripts/diagramctl.py`, which unifies generation, incremental
-sync, multi-view projection, semantic queries/tests/reviews, failure analysis,
-and accessible publishing over a shared Diagram IR.
+Use `scripts/diagramctl.py` to build, update, and review editable `.drawio` diagrams. Start with the route below, then validate and inspect a rendered preview.
 
 ## Choose the workflow
 
-| Request                                                                       | Route                                                                                            |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Natural-language diagram with precise styling                                 | Read `references/diagram-types.md`, then `references/xml-authoring.md` and author XML            |
-| Standard flowchart/mindmap/gantt/timeline/etc. with no special styling        | If draw.io >=30, read `references/mermaid-authoring.md` and convert Mermaid to native `.drawio`  |
-| Large graph (\~15+ nodes) that needs automatic layout                         | Use `autolayout.py`; read `references/autolayout.md` before passing any `--layout` value         |
-| Code, Terraform, K8s, compose, SQL, OpenAPI, AsyncAPI, or CI source           | Use `diagramctl.py build`; read `references/diagram-ir.md`                                       |
-| Protocol Buffers schema (.proto)                                              | Use `protoimports.py` or `diagramctl.py build`; read `references/toolbox.md`                     |
-| GraphQL SDL schema (.graphql/.gql) or introspection JSON                      | Use `graphqlerd.py` or `diagramctl.py build`; read `references/toolbox.md`                       |
-| Running cluster/stack/cloud (actual state, not declared config)               | Read `references/live-infra.md`, then use `tfstate.py`, `dockerimports.py`, or `k8simports.py -` |
-| Update a generated diagram without losing manual layout                       | Use `diagramctl.py sync`; read `references/diagram-ir.md`                                        |
-| Executive/system/deployment/data-flow/security views                          | Use `diagramctl.py views`; read `references/diagram-ir.md`                                       |
-| Query, architecture policy, review, what-if, or guided walkthrough            | Read `references/semantic-workflows.md`                                                          |
-| MCP host (Claude Desktop, Cursor, VS Code, Codex) should call these workflows | Register `scripts/diagramctl_mcp.py`; read `references/mcp.md`                                   |
-| Prompt phrasing for a diagram type or semantic workflow                       | Read `references/cookbook.md`                                                                    |
-| Enforce architecture rules or visual diffs in GitHub Actions CI               | Read `references/ci-gate.md`                                                                     |
-| Rendered before/after/diff images as a PR review comment                      | Use `prdiff.py`; read `references/pr-bot.md`                                                     |
-| Existing `.drawio` to HTML/PPTX/Mermaid/Markdown/animation/runbook            | Read `references/toolbox.md`; `diagramctl.py transform` exposes the existing tools               |
-| Pipeline, journey, or subsystem map drawn as a metro/subway map               | Use `tubemap.py`; read `references/tubemap.md`                                                   |
-| Shape, cloud/vendor, AI, or Databricks icon                                   | Read `references/shapes.md` or `references/databricks.md`; never guess shape names               |
-| Learn/apply/manage a visual style                                             | Read `references/style-presets.md`                                                               |
-| Extract a reusable style from an existing diagram or theme                    | Read `references/style-extraction.md`                                                            |
-| Existing image to editable diagram (screenshot, whiteboard photo, legacy PNG) | Read `references/derasterize.md`                                                                 |
-| Export/platform problem                                                       | Read `references/troubleshooting.md`; for access/network questions read `references/security.md` |
+| Task                                                        | Guide                                                                                               |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Hand-author a diagram with precise style                    | [Diagram types](references/diagram-types.md) and [XML authoring](references/xml-authoring.md)       |
+| Convert a standard Mermaid diagram with draw.io 30 or newer | [Mermaid authoring](references/mermaid-authoring.md)                                                |
+| Lay out a large graph                                       | [Graphviz autolayout](references/autolayout.md)                                                     |
+| Build from code, IaC, SQL, OpenAPI, or CI sources           | [Build from source with Diagram IR](references/diagram-ir.md)                                       |
+| Import Protobuf or GraphQL                                  | [`protoimports.py` and `graphqlerd.py`](references/toolbox.md)                                      |
+| Diagram deployed resources, containers, or clusters         | [Live infrastructure importers](references/live-infra.md)                                           |
+| Update a generated diagram and keep manual layout           | [Sync with Diagram IR](references/diagram-ir.md)                                                    |
+| Make executive, system, deployment, or security views       | [Diagram IR views](references/diagram-ir.md)                                                        |
+| Query, review, simulate, or tell a walkthrough              | [Semantic workflows](references/semantic-workflows.md)                                              |
+| Register a diagram tool in an MCP host                      | [MCP setup](references/mcp.md)                                                                      |
+| Adapt a request for a diagram or workflow                   | [Prompt cookbook](references/cookbook.md)                                                           |
+| Check diagrams or review visual diffs in CI                 | [CI gates](references/ci-gate.md) and [PR diagram bot](references/pr-bot.md)                        |
+| Transform a diagram to another format                       | [Toolbox](references/toolbox.md)                                                                    |
+| Draw a workflow as a transit map                            | [Tube-map mode](references/tubemap.md)                                                              |
+| Find a shape or vendor icon                                 | [Shape index](references/shapes.md) and [Databricks icons](references/databricks.md)                |
+| Save or apply a style                                       | [Style presets](references/style-presets.md) and [style extraction](references/style-extraction.md) |
+| Turn an image into an editable diagram                      | [Image to diagram](references/derasterize.md)                                                       |
+| Fix an export or check access                               | [Troubleshooting](references/troubleshooting.md) and [permissions](references/security.md)          |
 
 ## Unified CLI
 

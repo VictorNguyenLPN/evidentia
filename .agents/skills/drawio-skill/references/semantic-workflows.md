@@ -1,7 +1,6 @@
 # Semantic workflows
 
-Read this reference for architecture contracts, queries, reviews, failure
-simulation, story mode, accessibility, or multi-language delivery.
+Use these workflows to check architecture rules, query a diagram, simulate a failure, or publish an accessible walkthrough.
 
 ## Architecture contracts
 

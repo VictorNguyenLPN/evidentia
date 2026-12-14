@@ -1,14 +1,14 @@
 # Channel responder routing
 
-Unmentioned group messages can use a decision model to choose Agent **members**, not replace
-their configured reply models or runtimes. Explicit mentions, bound direct conversations and
-groups whose only active members are one person and one Agent still bypass classification; in
-the latter, every message from that person, including Thread replies, goes to the Agent. Agent
-replies never trigger another classification.
+The routing model picks an Agent member for an unmentioned group message. The selected Agent keeps its configured reply model and runtime.
+
+- Explicit mentions, direct conversations, and one-person/one-Agent groups bypass routing.
+- Agent replies do not trigger another routing decision.
+- Storage and transaction rules live in the [Channel repository guide](../../../../../packages/database/src/repositories/channel/README.md).
 
 ## Enable
 
-Configure a TypeSafe API key through the deployment's \`TYPESAFE\_API\_KEY\` environment variable,
+Configure a TypeSafe API key through the deployment's `TYPESAFE_API_KEY` environment variable,
 or in the sender's provider settings (workspace provider settings in workspace scope).
 Routing is enabled by default. Configure its switch and decision model in Settings → Service Models → Advanced → Channels:
 

@@ -1,10 +1,6 @@
 # MCP server mode
 
-`scripts/diagramctl_mcp.py` exposes the skill's semantic workflows as an MCP
-(Model Context Protocol) server over stdio, so MCP hosts (Claude Desktop,
-Cursor, VS Code, Codex, any MCP client) can drive them directly. It is
-stdlib-only: no `mcp` package, no network access, no GUI launch. Every tool
-call shells out to `scripts/diagramctl.py`, the same CLI the skill uses.
+`scripts/diagramctl_mcp.py` exposes the local diagram workflows to MCP clients over stdio. It uses the Python standard library and runs `diagramctl.py` for each call.
 
 ## Register with a host
 

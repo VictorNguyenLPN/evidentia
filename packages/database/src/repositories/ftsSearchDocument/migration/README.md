@@ -1,8 +1,6 @@
 # Search mapping history
 
-Each numbered directory is a source-history batch, not an executable SQL migration or an entity
-schema version. `0000-initial-search-indexes` contains all initial v1 indexes. Later batches contain
-complete physical definitions only for entities that change.
+Each numbered directory records a batch of search mappings. The first batch, `0000-initial-search-indexes`, contains the v1 indexes. Later batches include the full mapping for each changed entity.
 
 - `mapping.ts` binds the batch ID, entity definitions and analysis settings.
 - `fields.ts` owns fixed field presets and shared property fragments for that batch.

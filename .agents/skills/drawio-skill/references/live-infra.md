@@ -1,19 +1,6 @@
 # Live infrastructure — draw what's actually running
 
-The IaC importers (`tfimports.py`, `k8simports.py`, `composeimports.py`) draw the
-**declared** config. These three recipes draw the **real** state — the resources
-actually deployed, the containers actually running, the cluster as it is now.
-Every path ends the same way: an importer emits autolayout graph JSON, then
-`autolayout.py` renders an editable `.drawio` with the same official icons.
-
-Read this when the user says things like _"draw my running cluster / stack"_,
-_"diagram what's actually deployed"_, _"visualize my live AWS/Azure/GCP infra"_,
-or _"map the containers I have up right now"_.
-
-> The commands below read local tool state (`terraform`, `docker`, `kubectl`)
-> the user already has authenticated. The skill never reaches out to a cloud
-> account itself — it only parses the JSON those tools print. If a tool or its
-> auth is missing, say so and fall back to the declared-config importer.
+To diagram deployed resources or running containers, use an importer below and render its graph with `autolayout.py`. Use the IaC importers when you want the configuration declared in source.
 
 ## 1. Deployed cloud resources — Terraform state
 

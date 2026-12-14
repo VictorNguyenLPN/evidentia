@@ -1,8 +1,12 @@
 # @lobechat/openapi
 
-LobeHub's public REST API (`/api/v1`), built with Hono + zod. `openapi.yml` is generated from the routes — run `bun run --cwd packages/openapi generate:openapi`, never edit it by hand. The SDK in `packages/sdk` is generated from that file.
+The public REST API under `/api/v1` uses Hono and Zod.
 
-This file documents the conventions every route follows. The same text ships in the spec's `info.description`.
+1. Update the route or schema.
+2. Run `bun run --cwd packages/openapi generate:openapi` to generate the spec.
+3. Regenerate the [SDK](../sdk/README.md#development).
+
+The error, pagination, rate-limit, and idempotency conventions below also appear in the spec.
 
 ## Errors
 

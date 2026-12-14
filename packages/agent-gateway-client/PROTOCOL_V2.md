@@ -1,28 +1,12 @@
 # Agent Gateway protocol v2 — one WebSocket per user (multiplexed)
 
-Status: design contract shared by three codebases. Every implementer works from this file;
-if you must deviate, document the deviation at the top of your report.
-
-Repos:
-
-- `agent-gateway` (Cloudflare Worker, Durable Objects) — worktree `/Users/arvinxx/CodeProjects/LobeHub/agent-gateway-wt-user-hub`
-- `lobehub` server (`apps/server`) and client (`packages/agent-gateway-client`, `src/store/chat/.../gateway`) — worktree `/Users/arvinxx/CodeProjects/LobeHub/lobehub-wt-gateway-mux`
+Protocol contract for the Agent Gateway worker, application server, and browser client.
 
 ## 0. Why
 
-Today: one `AgentOperationDO` per operation AND one browser WebSocket per operation
-(`GET /ws?operationId=`). N running ops in a tab ⇒ N sockets, each with its own heartbeat,
-backoff, JWT. Member / sub-agent ops are never subscribed (server-side `mirrorToOperationId`
-hack copies member events onto the supervisor channel).
-
-Target: per browser tab, ONE WebSocket to a per-user `UserHubDO`; every operation is
-multiplexed over it with explicit `subscribe`/`unsubscribe`. `AgentOperationDO` stays the
-single writer of op state (seq, buffer, watchdog, confirmation long-polls) and forwards to
-the hub. v1 (`/ws?operationId=`) stays fully working and byte-for-byte unchanged for legacy
-clients (web without the Labs flag, CLI, desktop).
-
-Non-goals for this iteration: SharedWorker cross-tab sharing; removing `mirrorToOperationId`
-/ `subagent_progress`; migrating CLI; removing v1.
+- V2 multiplexes a tab's operation subscriptions on one WebSocket to the user's `UserHubDO`. Subscribe and unsubscribe explicitly.
+- Each `AgentOperationDO` still owns its operation state, sequence, buffer, watchdog, and confirmation polling.
+- Existing clients can continue using the V1 `/ws?operationId=` route. Cross-tab sharing, CLI migration, and retiring event mirroring are outside this version.
 
 ### Optional step state snapshots
 

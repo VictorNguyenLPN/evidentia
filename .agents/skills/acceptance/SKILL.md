@@ -5,9 +5,9 @@ description: Verify changed Evidentia behavior in the real local app and report 
 
 # Evidentia local acceptance
 
-First decide whether a product run is needed. Documentation/instruction-only changes, tooling-only changes and pure refactors without behavior changes do not require one. Reuse valid evidence; a new PR or rebase alone does not invalidate it.
+Run acceptance for changed product behavior. Reuse valid evidence after a rebase or PR change. Documentation, instructions, tooling, and refactors can use focused checks when behavior stays the same.
 
-For changed behavior, use this checkout's Evidentia preset or an explicitly selected deployment containing the change. Follow `AGENTS.md` for startup and use the printed local URL. Authenticate through the actual app with a designated test account. Check required services for the path being tested; a login redirect, disabled route or different backend is not a successful reproduction.
+Start the [local Evidentia preset](../../../README.md#local-development) or use an explicitly selected deployment containing the change. Sign in through the app with a test account and confirm the route and its required services are available.
 
 ## Verify only affected outcomes
 
@@ -19,4 +19,4 @@ For changed behavior, use this checkout's Evidentia preset or an explicitly sele
 
 Keep reports and captures under ignored `.local/acceptance/<task>/`. Record checkout revision/dirty state, preset, target URL, expected/observed results and the evidence that supports them. Avoid secrets and unrelated user data.
 
-Local reporting is sufficient; no account, paid model, independent reviewer, hosted upload or formal plan-approval stage is required merely to verify an authorized local task. External messages or publication need explicit authorization. Tests/lint/type checks remain separate quality gates.
+Report local evidence alongside tests, lint, and type checks. Obtain authorization before sending or publishing evidence externally.

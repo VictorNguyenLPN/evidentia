@@ -1,8 +1,17 @@
 # Criminal-law pilot import
 
-For the shared legal corpus, use `shared.ts --source <JSON> --audit <audit-results.json> --apply` after applying migration 0233. This writes three curated laws and backend-only source units to the global legal tables; `/laws` is the read-only authenticated catalogue. It requires the matching original archive from phase 2, refuses to replace changed records, and never requests embeddings. The personal importer below remains available for explicitly requested personal additions; the existing private pilot is retained for comparison.
+Import three curated laws into the shared catalogue or a confirmed local user's private library. Both paths require an audit that matches the source archive.
 
-Local administrative import for three supplied source documents: `100/2015/QH13`, `12/2017/QH14`, and `86/2025/QH15`. Requires the phase 1 audit matching the exact source SHA-256 and an explicitly confirmed personal account. It does not infer an owner, target workspaces, or write to a remote/production database.
+| Target           | Script                                                               | Result                                                    |
+| ---------------- | -------------------------------------------------------------------- | --------------------------------------------------------- |
+| Shared corpus    | `shared.ts --source <JSON> --audit <audit-results.json> --apply`     | Imports into the global legal tables after migration 0233 |
+| Personal library | `index.ts --source <JSON> --audit <audit-results.json> --owner <id>` | Previews a private Knowledge Base for one local account   |
+
+The shared import uses the original archive from phase 2 and rejects changed records. The authenticated catalogue is read-only. Neither import requests embeddings.
+
+## Run the personal pilot
+
+Use the phase 1 audit that matches the source SHA-256. The pilot covers `100/2015/QH13`, `12/2017/QH14`, and `86/2025/QH15`.
 
 ```bash
 bun run scripts/importCriminalLawsPilot/index.ts \

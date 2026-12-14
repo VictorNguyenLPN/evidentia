@@ -1,12 +1,8 @@
 # Local Database Architecture
 
-The local database is a runtime-neutral persistence boundary. Its consumer is the replica storage
-(`src/libs/replica/storage.ts`, collection `query-projections`), which persists the local copies
-of server data the UI paints. The database contract and adapters do not depend on any consumer.
+The local database stores replica copies of server data in `query-projections`. The same adapter contract serves IndexedDB on the Web and SQLite over IPC on desktop. [Replica storage](../replica/storage.ts)
 
-SWR does not persist anything: it keeps request state in memory only. The former SWR cache
-collection (`swr-cache`) and its `lobechat-swr-cache:*` localStorage entries are removed once
-per install by `src/spa/initialize/purgeLegacySWRCache.ts`.
+SWR keeps request state in memory. A one-time cleanup removes the old `swr-cache` collection and `lobechat-swr-cache:*` entries. [Legacy cleanup](../../spa/initialize/purgeLegacySWRCache.ts)
 
 ```text
 Repository / feature
@@ -55,9 +51,7 @@ IndexedDB          Electron IPC
 6. Add a migration-runner regression test for the observable schema or data transition.
 7. Run the desktop service tests, desktop type check, and main-process production build.
 
-During development, delete and regenerate the latest unreleased migration artifacts when the schema
-changes. Delete the local cache database when testing a replacement draft migration. After release,
-the migration becomes immutable and all changes require a new version.
+Regenerate the latest draft when its schema changes. Test a replacement draft with a disposable local cache. A released migration always needs a new version for corrections.
 
 ## Adding an IndexedDB migration
 

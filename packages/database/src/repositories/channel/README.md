@@ -1,9 +1,6 @@
 # Channel persistence boundary
 
-Channel owns a public collaboration timeline and triggers existing Agent conversations.
-This package provides the data contract; it does not activate Channel routers, runtime adapters,
-subscriptions or a details UI. Repository transactions lock the `channels` row before coordinating
-public messages, deliveries, topics and operations.
+Channel stores the collaboration timeline and links it to existing Agent conversations. Its repository transactions lock the `channels` row before updating public messages, deliveries, topics, or operations. [Responder routing](../../../../../apps/server/src/services/channel/README.md)
 
 ## Storage
 

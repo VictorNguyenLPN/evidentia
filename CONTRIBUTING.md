@@ -1,26 +1,21 @@
 # Contributing to Evidentia
 
-Source history and inherited terms are recorded in [UPSTREAM.md](UPSTREAM.md).
+Use the [local quickstart](README.md#local-development) to set up your checkout and the [development guide](AGENTS.md) for repository conventions.
 
-## Branching & PR Flow
+## Branch and pull request
 
-1. Create a branch from `main` using `codex/<type>-<name>` for Codex work.
-2. Keep commits clear and focused; open a PR targeting `main`.
-3. Fill in the short PR template (summary, changes, verification) and request review from a teammate when touching shared modules.
+1. Start from `main` and use the branch convention for your tool. [Branch conventions](AGENTS.md#checks-and-delivery)
+2. Keep commits focused and open a draft PR against `main`.
+3. Describe the change and its verification. Request review from a teammate when touching shared modules. [PR template](.github/PULL_REQUEST_TEMPLATE.md)
 
-## Local Checks Before Opening a PR
+## Check your changes
 
-- Static checks (same as CI):
-  - `bun run lint:ts`
-  - `bunx stylelint "{src,tests}/**/*.{css,less}" --allow-empty-input`
-  - `bun run type-check`
-  - `bun run lint:circular`
-- Targeted unit tests (avoid `bun run test`, which runs the entire monorepo suite):
-  - `bun run check --test <changed-file-path>`
-- Production web build (optional before major merges):
-  - `bun run build:evidentia`
+```sh
+bun run check path/to/changed-file.ts
+```
 
-## Git Hooks & CI
+- Add `--type` for the full type check or use `--test` for related tests only.
+- Review any changes made by the lint step.
+- Run `bun run build:evidentia` when you need to verify a production Web build.
 
-- `.githooks/pre-commit` runs `lint-staged` and the file-size gate on staged files (and `npm run type-check` if committing directly to `main`).
-- GitHub Actions (`.github/workflows/ci.yml`) runs `Lint & Type Check` and related tests automatically on PRs and pushes to `main`. A full `Web Build` job is available on demand via **Actions -> CI -> Run workflow**.
+The pre-commit hook checks staged files. The GitHub **CI** workflow runs lint, type checks, and related tests for eligible changes. Use **Actions → CI → Run workflow** to request the Web build. [Pre-commit hook](.githooks/pre-commit) · [CI workflow](.github/workflows/ci.yml)

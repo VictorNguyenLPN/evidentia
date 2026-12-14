@@ -1,8 +1,8 @@
 # @lobechat/i18n-extractor
 
-Static extraction of the translation keys a TypeScript program can reach. Starting from entry files, it follows runtime imports, finds calls to namespace-branded translators with the type checker, derives the key patterns each call can produce, and projects only the matching keys out of your catalogs.
+Extract the translation keys a TypeScript app can reach. The extractor follows runtime imports from the configured entry files, resolves branded translator calls, and selects matching keys from the catalogues.
 
-It fails instead of guessing: opaque keys, erased translator types, unresolved local imports, runtime code hidden behind declaration files, and forbidden imports all stop extraction.
+Extraction reports opaque keys, lost translator types, unresolved imports, and forbidden imports as errors.
 
 ## Marker convention
 

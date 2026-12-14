@@ -1,13 +1,6 @@
 # Style Presets — Learn, Apply, Manage
 
-A **style preset** is a named JSON file capturing a user's visual preferences — palette, shape vocabulary, fonts, edge style. When a preset is active, it fully replaces the built-in conventions in SKILL.md's color/shape/edge tables.
-
-Read this file when:
-
-- The user asks to "learn", "save", "remember", or "extract" a style from a file
-- The user wants to manage existing presets (list, set default, delete, rename)
-- You've resolved an active preset in Step 0 and need the application rules
-- You need to validate a preset file before loading it
+A style preset is a named JSON file with palette, font, shape, and edge settings. When active, it replaces the skill's default visual settings. Use this guide to save, apply, or manage presets.
 
 ## Locations and lookup order
 

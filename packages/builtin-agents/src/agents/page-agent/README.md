@@ -1,10 +1,10 @@
 # Page Agent - Architecture & Workflow
 
-This document explains how the Page Agent works, including context tracking, injection, and document manipulation.
+The Page Agent helps readers create and edit documents in PageEditor. The current page and selection supply the context for its document tools.
 
-## Overview
-
-The Page Agent is a specialized AI agent that helps users create, read, update, and edit documents in the PageEditor. It has access to the current page's content and structure through context injection.
+- **Context:** Read the editor state when the user changes the page or selection.
+- **Tools:** Send an edit through the Page tool and validate the result against the active document.
+- **Verification:** Exercise context changes, edits, and the editor state after a failure.
 
 ## Architecture Components
 

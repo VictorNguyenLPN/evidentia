@@ -7,7 +7,7 @@ description: Build or change Evidentia React UI, StyleX styles, route segments, 
 
 ## Components and styles
 
-- Read `DESIGN.md` and the affected component/callers. Reuse project wrappers whose behavior matters; otherwise prefer `@lobehub/ui/base-ui` primitives, then `@lobehub/ui` root exports. Do not rebuild an available component.
+- Read the [UI principles](../../../DESIGN.md) and inspect the component and its callers. Reuse project wrappers, then `@lobehub/ui/base-ui` primitives, then `@lobehub/ui` root exports.
 - New SPA styles use `stylex.create` and the installed `@lobehub/ui/stylex/cssVar.stylex` / media tokens. Use `stylex.props` for DOM or the existing `sx` utility when combining classes. Inspect nearby migrated files for the exact API.
 - Do not add Emotion helpers (`createStyles`, `createStaticStyles`, `css`, `keyframes`) or new plain CSS imports. Preserve unmigrated styles unless the task migrates the whole file. Migration allowlists under `scripts/stylexMigration` only shrink.
 - Keep runtime values in CSS variables/inline style where needed. Use props for library slots and existing CSS-module/structural fallbacks where StyleX cannot express a selector; preserve selector behavior when migrating.

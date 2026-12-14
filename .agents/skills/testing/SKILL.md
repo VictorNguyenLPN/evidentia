@@ -5,9 +5,9 @@ description: Run focused Evidentia Vitest or E2E checks, add regression coverage
 
 # Evidentia testing
 
-Use `bun run check [explicit-changed-paths...]` from the root. It selects owning configs and related tests. Inspect lint autofixes. Never run the full `bun run test` suite for a focused task.
+Run `bun run check --test <changed-path>` from the root for related tests. Add `--lint` when needed and inspect any autofixes. Reserve `bun run test` for the full suite.
 
-For a manual package test, run from that package with its Vitest config, for example `bunx vitest run --silent='passed-only' '<test-file>'`. Check `package.json` and the nearest config rather than assuming every package shares the root environment.
+For a manual run, use the package directory and its configured Vitest settings. Check the package scripts before using `bunx vitest run <test-file>`.
 
 ## Test the behavior
 

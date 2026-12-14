@@ -4,12 +4,7 @@ Reviewer record for `AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS` (`@lobechat/builti
 
 ## Denied builtins
 
-Rationale for every registered builtin identifier that is DENIED — i.e.
-absent from `AGENT_SHARE_ALLOWED_BUILTIN_IDENTIFIERS`. Under a denylist an
-identifier had to be explicitly proven dangerous to be blocked; under the
-allowlist an identifier has to be explicitly proven safe to be exposed, so
-this block exists purely to record the evidence trail for reviewers — the
-denial itself needs no code beyond "not in the Set".
+A registered built-in is denied unless its identifier appears in the allowlist. Record the reasons here so reviewers can verify the boundary when the tool changes.
 
 Confirmed leak paths (a concrete visitor→creator-data route was found):
 

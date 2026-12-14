@@ -1,5 +1,6 @@
 # Evidentia dark theme
 
-Follow [DESIGN.md](DESIGN.md). Light and dark themes use the same semantic token names; the runtime theme provider supplies their values.
+Light and dark themes use the same semantic tokens. The runtime provider supplies their values. [UI principles](DESIGN.md)
 
-Use the existing surface, border and text tokens rather than hardcoded dark colors or manual inversion. Inspect contrast, disabled/error states, popovers and dialogs on the affected dark-mode screen.
+- Use existing surface, border, and text tokens.
+- Check contrast, disabled and error states, dialogs, and popovers in the affected dark-mode view.

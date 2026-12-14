@@ -1,19 +1,6 @@
 # Shape vocabulary & search
 
-Read this when a diagram needs a **specific shape** — a cloud-provider icon
-(AWS/Azure/GCP), a network/Cisco/Kubernetes symbol, a UML/BPMN/ER element, an
-electrical or P\&ID part — or any time you'd otherwise _guess_ a `style=` string.
-
-There are two ways to get a style:
-
-1. **Search the official shape index** (`scripts/shapesearch.py`) — 10,446 real
-   draw.io palette shapes with their exact `style`, `w`, `h`. Use this for
-   branded/vendor icons and anything non-trivial. **Always prefer a searched
-   style over a hand-written `shape=mxgraph.*` guess** — guessed stencil names
-   silently render as a blank box if the name is wrong.
-2. **The cheatsheet below** — the common built-in shapes whose style strings are
-   short and stable enough to write by hand (rectangles, flowchart symbols,
-   UML primitives, containers, edges).
+Search the bundled shape index for vendor icons and specialized symbols. Use the cheatsheet for common built-in shapes. The index returns the exact style and dimensions.
 
 ## Searching shapes
 

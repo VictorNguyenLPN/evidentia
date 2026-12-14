@@ -7,9 +7,9 @@ description: Review an Evidentia diff or pull request for concrete correctness, 
 
 Read the requested diff and enough callers, contracts and tests to understand its actual behavior. Confirm the base branch and preserve the working tree. A review request produces findings; apply fixes only when requested or already authorized.
 
-Use a single focused reviewer by default. Do not create a multi-agent review process, impose a model budget or block ordinary delivery on an independent-review ritual. Follow the user's explicit review scope.
+Review directly by default and follow the scope the user requested.
 
-Check the dimensions relevant to the change:
+## What to check
 
 - Correctness: boundary cases, state transitions, races, cancellation and rejected operations.
 - Security/data: validation, authorization, user/workspace isolation, secrets, destructive writes and transactions.

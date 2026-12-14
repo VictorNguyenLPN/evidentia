@@ -1,9 +1,6 @@
 # Dataset ZIP packages
 
-LobeBench's Dataset import reuses the Eval Lab upload dialog. A package imports
-portable content into the current account or workspace; it never installs a
-system benchmark. Benchmark assets are distributed separately and are not bundled
-with this importer. The product does not provide example packages.
+Import an evaluation dataset, cases, and optional environments from a ZIP. Preview validates the package. Confirmation creates the new records atomically.
 
 ## Version 1
 
@@ -114,5 +111,4 @@ authentication on a new address is rejected, while explicit replacement is allow
   A private package's upload contains its supplied credentials until this cleanup
   or the temporary-upload expiry, so it remains an account-scoped temporary asset.
 
-Database migrations still create the evaluation tables. A content seed command is
-not needed to start using LobeBench: users import separately distributed packages.
+Apply the database migrations before importing a dataset. Import the evaluation content from a package.

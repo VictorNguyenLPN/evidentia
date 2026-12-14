@@ -2,13 +2,13 @@
 
 > 适用对象：实现微信 iLink Bot / ClawBot 协议的 SDK、网关和独立 Bot。
 >
-> 整理依据：仓库根目录 `PROTOCOL.md`、腾讯官方 `@tencent-weixin/openclaw-weixin` v1.0.2 源码、`m1heng/claude-plugin-weixin`、`hao-ji-xing/openclaw-weixin` 示例实现。
+> 整理依据：腾讯官方 `@tencent-weixin/openclaw-weixin` v1.0.2 源码、`m1heng/claude-plugin-weixin`、`hao-ji-xing/openclaw-weixin` 示例实现。
 >
 > 说明：文中标注 “工程建议” 的内容来自现有客户端实现经验，用于提高兼容性；它们不是服务端返回字段本身的一部分。
 
 ## 1. 概述
 
-微信 iLink Bot API 是腾讯微信 ClawBot 功能背后的 HTTP/JSON 协议。主业务基座地址是 `https://ilinkai.weixin.qq.com`，媒体 CDN 基座地址是 `https://novac2c.cdn.weixin.qq.com/c2c`。协议核心特征有三点：一是登录依赖二维码扫码确认；二是消息接收使用 `getupdates` 长轮询，不是 WebSocket，也不是双工流；三是每条会话消息都绑定 `context_token`，发送回复时必须回传该 token，才能把消息投递到正确的微信对话窗口。
+微信 iLink 通过扫码获取 Bot Token，通过 `getupdates` 长轮询接收消息。回复时保留对应会话的 `context_token`。 [客户端](client.ts) · [连接设置](definition.ts)
 
 ## 2. 认证流程
 
@@ -1276,18 +1276,3 @@ sequenceDiagram
 | CDN 上传   | HTTP 5xx                         | CDN 暂时故障。                           | 有限重试，建议最多 3 次。                                          |
 | CDN 上传   | `x-error-message`                | CDN 附带错误文本。                       | 直接记录到日志。                                                   |
 | 客户端本地 | `AbortError`                     | 本地超时；对长轮询来说通常不是协议错误。 | 直接发起下一轮轮询。                                               |
-
-## 12. 附录：与其他平台对比
-
-| 维度           | Telegram Bot API            | Slack API                    | 微信 iLink Bot API                                     |
-| -------------- | --------------------------- | ---------------------------- | ------------------------------------------------------ |
-| 收消息方式     | `getUpdates` 或 webhook     | Events API / Socket Mode     | 目前公开实现主要走 `getupdates` 长轮询                 |
-| 发送目标       | `chat_id`                   | `channel` / `thread_ts`      | `to_user_id` + `context_token`                         |
-| 对话关联主键   | `chat_id` 足够              | `channel` + `thread_ts`      | `context_token` 是关键；只有用户 ID 不够               |
-| 主动发消息能力 | 只要知道 `chat_id` 通常即可 | 只要有 scope 与 channel 即可 | 公开实现普遍依赖最近一次入站消息带来的 `context_token` |
-| 媒体上传       | 官方 multipart/form-data    | 官方 files/upload API        | 先 `getuploadurl`，再走 AES-128-ECB + 独立 CDN         |
-| 媒体加密       | 平台托管，调用方少管        | 平台托管，调用方少管         | 调用方自己负责本地加解密                               |
-| 输入状态       | sendChatAction              | typing indicator             | `getconfig` 取 `typing_ticket` 后 `sendtyping`         |
-| 协议特征       | 简洁、开放、生态成熟        | 企业协作导向、权限模型复杂   | 对微信会话强绑定，`context_token` 是微信特有设计       |
-
-总结：微信 iLink 的接收方式和 Telegram 的 `getUpdates` 很像，但它的回复模型更像 “每条会话消息都附带一次性的回复上下文令牌”。这一点决定了 SDK 设计不能只缓存 `user_id`，还必须缓存并正确回传 `context_token`。

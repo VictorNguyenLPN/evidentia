@@ -8,7 +8,7 @@
 
 ## 1. 概述
 
-QQ 开放平台机器人 API 是腾讯 QQ 机器人功能的 HTTP/JSON 协议。协议核心特征有四点：一是认证采用 `appId` + `clientSecret` 获取 `access_token`，鉴权头使用 `Authorization: QQBot {access_token}` 格式；二是消息发送覆盖四种场景 ——QQ 单聊（C2C）、QQ 群聊、文字子频道、频道私信（DMS）；三是消息接收支持 WebSocket 和 HTTP Webhook 回调两种模式，回调地址使用 Ed25519 签名验证；四是消息分为主动消息和被动回复，二者在频率限制和触发条件上差异显著。
+本仓库支持 WebSocket 和 HTTP Webhook。用应用凭证获取访问令牌，再按单聊、群聊或频道选择发送接口。Webhook 签名和错误码见第 8–10 节。 [客户端](client.ts) · [连接设置](definition.ts)
 
 **地址列表**
 
@@ -166,8 +166,8 @@ QQ 机器人消息分为两类：
 
 **主动消息**：机器人在无用户触发的情况下主动下发。**没有下线**，但受频率限制（QQ 官方文档 v2「发送群聊消息」接口，2026-10-28 更新）。
 
-- Bot 维度（发送方）：企业认证 / 个人身份证认证 60 条/分钟；未认证 30 条/分钟。
-- 单关系维度（接收方）：20 条/分钟，每个群 1 天最多接收 1000 条。
+- Bot 维度（发送方）：企业认证 / 个人身份证认证 60 条 / 分钟；未认证 30 条 / 分钟。
+- 单关系维度（接收方）：20 条 / 分钟，每个群 1 天最多接收 1000 条。
 - 超频控返回 `40034100`（主动消息发送超过频控限制）；无权限返回 `40034105`（主动消息发送失败，无权限）。
 - 频道主动消息：每日每子频道 20 条，每日最多推送 2 个子频道；频道私信：每日每用户 2 条，每日累计 200 条。
 - 用户可以在客户端关闭机器人的主动消息。
@@ -667,20 +667,20 @@ curl 'https://api.sgroup.qq.com/users/@me' \
 }
 ```
 
-| 字段                | 类型     | 说明                                              |
-| ------------------- | -------- | ------------------------------------------------- |
-| `id`                | `string` | 消息 ID。                                         |
-| `channel_id`        | `string` | 子频道 ID。                                       |
-| `guild_id`          | `string` | 频道 ID。                                         |
-| `content`           | `string` | 消息内容，@ 使用 `<@!userid>` 格式。              |
-| `timestamp`         | `string` | 消息创建时间，RFC 3339 格式。                     |
-| `author`            | `object` | 发送者信息（id、username、avatar、bot）。         |
-| `member`            | `object` | 成员信息（joined_at、roles）。                    |
-| `mentions`          | `array`  | 被 @ 的用户数组。                                 |
-| `seq`               | `number` | 消息序列号，用于排序。                            |
-| `seq_in_channel`    | `string` | 频道内序列号。                                    |
-| `attachments`       | `array`  | 附件数组（包含 url、content_type、filename 等）。 |
-| `message_reference` | `object` | 引用消息对象（包含 `message_id`）。               |
+| 字段                | 类型     | 说明                                               |
+| ------------------- | -------- | -------------------------------------------------- |
+| `id`                | `string` | 消息 ID。                                          |
+| `channel_id`        | `string` | 子频道 ID。                                        |
+| `guild_id`          | `string` | 频道 ID。                                          |
+| `content`           | `string` | 消息内容，@ 使用 `<@!userid>` 格式。               |
+| `timestamp`         | `string` | 消息创建时间，RFC 3339 格式。                      |
+| `author`            | `object` | 发送者信息（id、username、avatar、bot）。          |
+| `member`            | `object` | 成员信息（joined\_at、roles）。                    |
+| `mentions`          | `array`  | 被 @ 的用户数组。                                  |
+| `seq`               | `number` | 消息序列号，用于排序。                             |
+| `seq_in_channel`    | `string` | 频道内序列号。                                     |
+| `attachments`       | `array`  | 附件数组（包含 url、content\_type、filename 等）。 |
+| `message_reference` | `object` | 引用消息对象（包含 `message_id`）。                |
 
 ### 6.3 附件结构 `Attachment`
 
@@ -706,7 +706,7 @@ curl 'https://api.sgroup.qq.com/users/@me' \
 
 ## 7. 消息类型详解
 
-### 7.1 TEXT（msg_type = 0）
+### 7.1 TEXT（msg\_type = 0）
 
 最简单的消息类型，直接在 `content` 字段填入文本内容。
 
@@ -726,7 +726,7 @@ curl 'https://api.sgroup.qq.com/users/@me' \
 | `<#channel_id>` | 引用子频道 | `<#123456>`                |
 | `<emoji:id>`    | 表情       | `<emoji:4>`                |
 
-### 7.2 MARKDOWN（msg_type = 2）
+### 7.2 MARKDOWN（msg\_type = 2）
 
 Markdown 消息有两种使用方式：
 
@@ -787,7 +787,7 @@ Markdown 消息有两种使用方式：
 - 开通模板 MD 或原生 MD 后，主动 MD 默认生效，被动 MD 仍需单独申请。
 - Markdown 内的图片资源必须使用公网可访问的 URL。
 
-### 7.3 ARK（msg_type = 3）
+### 7.3 ARK（msg\_type = 3）
 
 Ark 是 QQ 机器人的模板卡片消息。平台默认提供三个模板：
 
@@ -838,7 +838,7 @@ Ark 是 QQ 机器人的模板卡片消息。平台默认提供三个模板：
 - 主动 Ark 消息默认可用，被动 Ark 消息需要达到准入条件并向平台申请。
 - 自定义 Ark 模板需在管理后台申请。
 
-### 7.4 EMBED（msg_type = 4）
+### 7.4 EMBED（msg\_type = 4）
 
 Embed 是一种特殊的 Ark 消息，仅在**频道子频道**和**频道私信**场景下可用。群聊和单聊不支持。
 
@@ -863,7 +863,7 @@ Embed 是一种特殊的 Ark 消息，仅在**频道子频道**和**频道私信
 }
 ```
 
-### 7.5 MEDIA（msg_type = 7）
+### 7.5 MEDIA（msg\_type = 7）
 
 富媒体消息（图片、视频、语音、文件）需要先上传到 QQ 服务器获取 `file_info`，再在发送消息时通过 `media` 字段引用。
 
@@ -1005,11 +1005,11 @@ curl 'https://api.sgroup.qq.com/v2/groups/A1B2C3D4E5F6/messages' \
 
 ### 8.2 操作码 OpCode
 
-| 代码 | 名称              | 方向             | 说明               |
-| ---- | ----------------- | ---------------- | ------------------ |
-| `0`  | DISPATCH          | 服务端 -> 客户端 | 事件推送。         |
-| `12` | HTTP_CALLBACK_ACK | 客户端 -> 服务端 | 确认收到事件回调。 |
-| `13` | CALLBACK_VERIFY   | 服务端 -> 客户端 | 回调地址验证请求。 |
+| 代码 | 名称                | 方向             | 说明               |
+| ---- | ------------------- | ---------------- | ------------------ |
+| `0`  | DISPATCH            | 服务端 -> 客户端 | 事件推送。         |
+| `12` | HTTP\_CALLBACK\_ACK | 客户端 -> 服务端 | 确认收到事件回调。 |
+| `13` | CALLBACK\_VERIFY    | 服务端 -> 客户端 | 回调地址验证请求。 |
 
 ### 8.3 回调地址验证（op = 13）
 
@@ -1212,23 +1212,6 @@ sequenceDiagram
     Q-->>B: {id, timestamp}
     Q-->>U: 用户在群内看到回复
 ```
-
-## 12. 附录：与其他平台对比
-
-| 维度           | Telegram Bot API            | 微信 iLink Bot API             | QQ 开放平台 Bot API                                       |
-| -------------- | --------------------------- | ------------------------------ | --------------------------------------------------------- |
-| 收消息方式     | `getUpdates` 或 Webhook     | `getupdates` 长轮询            | WebSocket 或 HTTP Webhook                                 |
-| 发送目标       | `chat_id`                   | `to_user_id` + `context_token` | `group_openid` / `openid` / `channel_id` / DMS `guild_id` |
-| 对话关联主键   | `chat_id` 足够              | `context_token` 是关键         | 路径参数中的 openid/channel_id 即可                       |
-| 主动发消息能力 | 只要知道 `chat_id` 通常即可 | 依赖最近入站 `context_token`   | 有严格月度 / 日度配额限制                                 |
-| 被动回复窗口   | 无限制                      | 无明确公开限制                 | 群聊 5 分钟 / 单聊 60 分钟                                |
-| 消息去重       | `message_id` 自动处理       | `client_id` 避免重复           | `msg_id` + `msg_seq` 去重                                 |
-| 媒体上传       | multipart/form-data         | AES-128-ECB + CDN 上传         | URL 转存或 base64 上传，返回 `file_info`                  |
-| 认证方式       | Bot Token（永久）           | 二维码扫码获取 Bot Token       | appId + clientSecret 获取 AccessToken（2h 过期）          |
-| 签名验证       | 无                          | 无                             | Ed25519 签名                                              |
-| 内容审核       | 无强制                      | 无公开审核                     | 平台内置审核，可能返回 `audit_id`                         |
-
-总结：QQ 开放平台的消息模型比 Telegram 更受限（主动消息有配额、被动回复有时间窗口），但比微信 iLink 更标准化（不需要维护 `context_token`，使用标准 RESTful 路径参数寻址）。签名验证使用 Ed25519 算法，是三者中安全机制最完整的。开发者应优先使用被动回复模式，合理管理 AccessToken 生命周期，并在消息发送时正确设置 `msg_id` + `msg_seq` 以避免去重拒绝。
 
 ## 13. 实测验证记录
 

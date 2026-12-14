@@ -1,6 +1,7 @@
 # LINE Messaging API – Bot Integration Notes
 
-Quick orientation map for engineers working on the LINE adapter.
+Configure the webhook in the LINE console. The channel secret verifies inbound events, and the channel access token sends replies or downloads attachments. [Client](client.ts) · [Connection setup](definition.ts)
+
 Authoritative documentation:
 
 - Messaging API overview: <https://developers.line.biz/en/docs/messaging-api/>

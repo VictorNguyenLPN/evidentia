@@ -1,10 +1,6 @@
 # @lobechat/agent-signal
 
-`@lobechat/agent-signal` is the shared Agent Signal domain package. It defines the language of Agent Signal nodes and source events, but it does not run policies, call model runtimes, read databases, trigger workflows, or import app server modules.
-
-Use this package when code needs browser-safe or server-safe source event types, source event constants, scope-key helpers, and the core Agent Signal node shapes.
-
-Do not add app integration here. Side effects belong in `apps/server/src/services/agentSignal` or the browser service facade.
+Shared types, event helpers, and node shapes for Agent Signal. Both browser and server can import this package. Keep model calls, policies, persistence, and workflow triggers in the app integration. [Server integration](../../apps/server/src/services/agentSignal)
 
 ## Public APIs
 

@@ -1,12 +1,12 @@
 # LLM Mock 实现
 
-## 核心原理
+## 工作原理
 
 LLM Mock 通过 Playwright 的 `page.route()` 拦截对 `/webapi/chat/openai` 的请求，返回预设的 SSE 流式响应。
 
 ## SSE 响应格式
 
-LobeHub 使用特定的 SSE 格式，必须严格匹配：
+测试流按以下顺序发送事件。流的实现见 [LLM mock](../src/mocks/llm/index.ts)。
 
 ```
 // 1. 初始 data 事件
@@ -59,10 +59,6 @@ llmMockManager.setResponse('你好', '你好！我是 Lobe AI，有什么可以�
 llmMockManager.clearResponses();
 ```
 
-## 常见问题
+## Mock 未生效
 
-### LLM Mock 未生效
-
-**原因**: 路由拦截设置在页面导航之后
-
-**解决**: 确保在 `page.goto()` 之前调用 `llmMockManager.setup(page)`
+先调用 `llmMockManager.setup(page)`，再用 `page.goto()` 导航。

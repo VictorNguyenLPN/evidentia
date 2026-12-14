@@ -1,6 +1,6 @@
 ## Summary
 
-<!-- Short summary of what changed and why -->
+<!-- What changed and why? -->
 
 ## Changes
 
@@ -8,12 +8,10 @@
 
 ## Verification
 
-- [ ] `bun run lint:ts` / `bun run type-check`
-- [ ] Related tests pass (or N/A)
-- [ ] Tested locally in browser (if UI changed)
+<!-- List commands and results. Include browser evidence when the UI changes and note any paths you could not verify. -->
 
-<!-- Optional: screenshots or screen recording for UI changes -->
+-
 
 ## Related Issue
 
-<!-- e.g., Closes #123 (optional) -->
+<!-- Closes #123, if applicable. -->

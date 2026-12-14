@@ -1,7 +1,6 @@
 # Security rule calibration
 
-These are lint-rule calibration results, not a product security audit or confirmation
-that an endpoint is exploitable. All twelve rules start at `warn`.
+Calibration evidence for twelve lint rules, all at `warn` severity. The results measure lint behavior on fixtures and sampled sources.
 
 ## Fixtures
 

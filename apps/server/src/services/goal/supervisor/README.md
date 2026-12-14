@@ -1,12 +1,9 @@
 # Goal supervision (experimental)
 
-Every new Goal is supervised: the server writes `config.supervision.enabled = true`
-at creation, so there is no unsupervised Goal to create and no opt-out to pass.
-`lh goal create <title>` and the `/goal` tool both get it; tune the incident cap
-with `--max-supervision-incidents` (default 10, maximum 100). Inspect the
-independent Topic, incidents, operation links and metrics with
-`lh goal supervision <id>`. Goals created before supervision became mandatory keep
-their original behavior.
+New Goals created through the CLI or `/goal` have supervision enabled. Existing Goals keep the behavior they were created with.
+
+- Set `--max-supervision-incidents` to tune the incident cap. The default is 10 and the maximum is 100.
+- Use `lh goal supervision <id>` to inspect the supervision Topic, incidents, operation links, and measurements.
 
 The first version covers confirmed transport failures of a failed Task's latest
 error operation. That includes provider capacity errors such as 429 or an

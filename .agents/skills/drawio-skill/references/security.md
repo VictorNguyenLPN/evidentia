@@ -1,7 +1,6 @@
 # Permissions, trust, and offline behavior
 
-Read this reference before live-infrastructure capture, icon embedding, remote
-publishing, or when an environment asks what the skill can access.
+Check this guide before reading live infrastructure, embedding remote icons, or publishing a diagram. It lists what runs locally and what needs network access.
 
 ## Default behavior
 
