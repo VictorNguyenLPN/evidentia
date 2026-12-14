@@ -178,3 +178,6 @@ docs/ryugi/
 # alint: local provider setup (holds the API key) and result cache
 .alint/
 .alintcache
+
+
+evidentia-ec2.pem

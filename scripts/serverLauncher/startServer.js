@@ -259,7 +259,10 @@ const runServer = async () => {
   console.log('-------------------------------------');
 
   const migrateElasticsearch = process.env.FTS_SEARCH_PROVIDER === 'elasticsearch';
-  if (process.env.DATABASE_DRIVER || migrateElasticsearch) {
+  if (
+    process.env.SKIP_DB_MIGRATIONS !== '1' &&
+    (process.env.DATABASE_DRIVER || migrateElasticsearch)
+  ) {
     try {
       await fs.access(DB_MIGRATION_SCRIPT_PATH);
 

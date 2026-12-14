@@ -1,0 +1,42 @@
+(evidentia_public) {
+	header Strict-Transport-Security "max-age=86400"
+	log {
+		format filter {
+			wrap json
+			fields {
+				request>uri regexp "[?].*" ""
+				request>headers delete
+				resp_headers delete
+			}
+		}
+	}
+}
+
+(evidentia_app) {
+	@internal path /trpc/async /trpc/async/* /api/dev /api/dev/* /api/agent/gateway/start
+	respond @internal 404
+
+	# Caddy flushes SSE and responses without a Content-Length as they arrive.
+	reverse_proxy {args[0]}
+}
+
+(evidentia_files) {
+	@object {
+		path /{args[1]}/*
+		method GET HEAD OPTIONS PUT
+	}
+	handle @object {
+		header {
+			Cache-Control "private, no-store"
+			defer
+		}
+		reverse_proxy {args[0]}
+	}
+}
+
+(evidentia_gateway) {
+	@stream path /ws /v2/ws
+	handle @stream {
+		reverse_proxy {args[0]}
+	}
+}

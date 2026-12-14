@@ -94,6 +94,7 @@ The landing page for `evidentia.io.vn` lives in `apps/official` and links to Cha
 
 - The local image is named `evidentia:local`.
 - A build does not deploy or migrate data.
+- See the [Docker Compose deployment guide](docker-compose/deploy/README.md) for HTTPS ingress and upgrades.
 
 ## References
 

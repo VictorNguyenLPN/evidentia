@@ -1,0 +1,48 @@
+name: Publish Docker image
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: evidentia-image-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      COMMIT: ${{ github.event.workflow_run.head_sha }}
+      ECR_REPOSITORY_URI: ${{ vars.ECR_REPOSITORY_URI }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_PUBLISH_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Build and publish the commit image
+        run: |
+          set -euo pipefail
+          registry=${ECR_REPOSITORY_URI%%/*}
+          repository=${ECR_REPOSITORY_URI#*/}
+          if digest=$(aws ecr describe-images --repository-name "$repository" \
+            --image-ids "imageTag=$COMMIT" --query 'imageDetails[0].imageDigest' --output text 2>ecr-error); then
+            [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+            printf '%s@%s\n' "$ECR_REPOSITORY_URI" "$digest" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if ! grep -q ImageNotFoundException ecr-error; then cat ecr-error >&2; exit 1; fi
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$registry"
+          docker build --platform linux/amd64 --build-arg APP_URL=https://app.evidentia.io.vn \
+            -t "$ECR_REPOSITORY_URI:$COMMIT" .
+          docker push "$ECR_REPOSITORY_URI:$COMMIT"
+          digest=$(aws ecr describe-images --repository-name "$repository" \
+            --image-ids "imageTag=$COMMIT" --query 'imageDetails[0].imageDigest' --output text)
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          printf '%s@%s\n' "$ECR_REPOSITORY_URI" "$digest" >> "$GITHUB_STEP_SUMMARY"
