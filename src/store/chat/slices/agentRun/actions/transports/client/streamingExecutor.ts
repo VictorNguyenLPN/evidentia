@@ -79,6 +79,7 @@ import { buildRunLifecycle } from '../../lifecycle/buildRunLifecycle';
 import { getFollowUpMode } from '../../lifecycle/followUpMode';
 import type { RunParkedReason, RunScope } from '../../lifecycle/types';
 import { buildViewedTaskPrompt } from '../viewedTaskPrompt';
+import { resolveClientChatModel } from './clientChatModel';
 import { steerQueuedFollowUps } from './clientSteer';
 import { deferClientSkillsTool } from './deferSkillsTool';
 import { buildRunManifestMap } from './discoverableManifests';
@@ -527,15 +528,13 @@ export class StreamingExecutorActionImpl {
       isSubAgent,
     } = params;
 
-    // Extract values from context
     const { agentId, topicId, threadId, subAgentId, groupId, scope } = context;
-    // Determine effectiveAgentId for agent config retrieval:
-    // - subAgentId is used when present (behavior depends on scope)
-    // - agentId: Default
     const effectiveAgentId = subAgentId || agentId;
-
-    // Generate message key from context
     const messageKey = messageMapKey(context);
+    const parentOperation = this.#get().operations[params.parentOperationId ?? ''];
+    const signal = parentOperation?.abortController?.signal;
+    const modelOverride = await resolveClientChatModel(params, signal);
+    signal?.throwIfAborted();
 
     // Create or use provided operation
     let operationId = params.operationId;
@@ -643,10 +642,6 @@ export class StreamingExecutorActionImpl {
     // them (bounded; the local lists stand in on a timeout or failure)
     await refreshRunConnectors({ agentId, topicId: topicId ?? undefined });
 
-    // ===========================================
-    // Step 1: Create Agent State (resolves config once)
-    // ===========================================
-    // agentConfig already has isSubAgent filtering applied and is passed to callLLM executor
     const createdRun = this.#get().internal_createAgentState({
       messages,
       parentMessageId: params.parentMessageId,
@@ -660,7 +655,7 @@ export class StreamingExecutorActionImpl {
       operationId,
       subAgentId, // Pass subAgentId for agent config retrieval (behavior depends on scope)
       isSubAgent, // Pass isSubAgent to filter out lobe-agent tool in sub-agent context
-      modelOverride: params.modelOverride,
+      modelOverride,
       chatConfigOverride: params.chatConfigOverride,
     });
     // A run with no skill to offer starts without the skill APIs of lobe-skills.

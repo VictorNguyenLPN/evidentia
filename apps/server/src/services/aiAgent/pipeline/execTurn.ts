@@ -11,6 +11,7 @@ import {
   deriveAgentInterventionContinuationMessageId,
   deriveAgentInterventionContinuationOperationId,
 } from '@/business/server/agent-run/agentInterventionIdentity';
+import { personalChatModelPin } from '@/const/personalChatApi';
 import type { AgentModel } from '@/database/models/agent';
 import type { AgentOperationModel } from '@/database/models/agentOperation';
 import type { ConnectorModel } from '@/database/models/connector';
@@ -487,6 +488,10 @@ export const execAgentTurn = async (
   // reaches here. The delegation *context* (which agents were mentioned) is
   // injected separately via `initialContext.mentionedAgents` below.
   const hasMentionedAgents = !appContext?.groupId && !!mentionedAgents?.length;
+  const approvalSource =
+    approvalSourceOperationId && !deps.workspaceId && !shareGate
+      ? await deps.agentOperationModel.findOwnOperationById(approvalSourceOperationId)
+      : null;
 
   // Stage 3 + shared turn setup — topic creation/reuse (with the pinned
   // model), device-access policy, hetero detection, attachment ingestion, and
@@ -523,6 +528,7 @@ export const execAgentTurn = async (
         modelOverride,
         operationTaskId,
         parentMessageId,
+        personalChatContinuation: approvalSource ? personalChatModelPin(approvalSource) : undefined,
         persistedUserMessageId:
           suppressUserMessage &&
           !effectiveResume &&
@@ -605,7 +611,7 @@ export const execAgentTurn = async (
     shareGate,
     topicEditingGroupId: turn.topicEditingGroupId,
     topicId,
-    trigger,
+    trigger: turn.trigger,
     userMessageId: turn.userMessageId,
     // Exactly what the user row was persisted with, so every stage reads the
     // message the way a later turn reads it back from history.

@@ -20,7 +20,7 @@ import {
   getAutoPluginIds,
   getBuiltinOverrides,
   getOptedInPluginIds,
-  type RequestTrigger,
+  RequestTrigger,
   resolveChatUsageMode,
   type RuntimeAdditionalContextFragment,
   type RuntimeInitialContext,
@@ -32,6 +32,7 @@ import {
 import { merge } from 'es-toolkit/compat';
 import { ModelProvider } from 'model-bank/modelProvider';
 
+import { isPersonalChatRoute } from '@/const/personalChatApi';
 import { DEFAULT_AGENT_CONFIG } from '@/const/settings';
 import { oneShotRelay } from '@/services/llmRelay';
 import { getAgentStoreState } from '@/store/agent';
@@ -349,9 +350,9 @@ class ChatService {
 
   getChatCompletion = async (params: Partial<ChatStreamPayload>, options?: FetchOptions) => {
     const { agentId, metadata, operationId, signal, responseAnimation, topicId } = options ?? {};
-    const requestTrigger = metadata?.trigger;
-
     const { provider = ModelProvider.OpenAI, ...res } = params;
+    const personalApi = isPersonalChatRoute(provider);
+    const requestTrigger = metadata?.trigger ?? (personalApi ? RequestTrigger.Chat : undefined);
 
     // =================== process model =================== //
     // ===================================================== //
@@ -413,7 +414,7 @@ class ChatService {
      * browser never dials the provider on its own. Outside it, the legacy
      * browser runtime calls the provider directly.
      */
-    const enableFetchOnClient = isEnableFetchOnClient(provider);
+    const enableFetchOnClient = !personalApi && isEnableFetchOnClient(provider);
     const relayToThisTab = enableFetchOnClient && oneShotRelay.needsRelay(provider);
 
     let fetcher: typeof fetch | undefined = undefined;

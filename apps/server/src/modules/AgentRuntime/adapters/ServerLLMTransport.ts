@@ -42,12 +42,14 @@ import {
 import { RequestTrigger, toAgentShareVisitorIds } from '@lobechat/types';
 import { type AiModelConfig, ModelProvider } from 'model-bank';
 
+import { isPersonalChatRoute, isPersonalChatScope } from '@/const/personalChatApi';
 import { AiModelModel } from '@/database/models/aiModel';
 import {
   initModelRuntimeFromDB,
   resolveProviderResponseApiMode,
   resolveServerModel,
 } from '@/server/modules/ModelRuntime';
+import { initPersonalChatRuntime } from '@/server/services/personalChatApi/runtime';
 import { redisService } from '@/server/services/redis';
 
 import type { RuntimeExecutorContext } from '../context';
@@ -78,6 +80,21 @@ const getErrorMessage = (error: unknown): string => {
 
 const SERVER_LLM_RETRY_POLICY = {
   noRetryProviders: [BRANDING_PROVIDER],
+};
+
+const assertPersonalChatExecution = (state?: LLMAttemptInput['state']) => {
+  const origin = state?.origin;
+  const actor = state?.principal?.actor;
+  if (
+    origin?.trigger !== RequestTrigger.Chat ||
+    !isPersonalChatScope(origin.scope) ||
+    origin.groupId ||
+    origin.taskId ||
+    origin.lineage?.isSubAgent ||
+    actor?.bot ||
+    actor?.shareVisitor
+  )
+    throw new Error('Personal API is available only for personal chat.');
 };
 
 /**
@@ -342,6 +359,19 @@ export class ServerLLMTransport implements LLMTransport {
   }
 
   async runAttempt(input: LLMAttemptInput): Promise<LLMAttemptExecution> {
+    if (isPersonalChatRoute(input.provider)) {
+      assertPersonalChatExecution(input.state);
+      const runtime = await initPersonalChatRuntime(
+        this.ctx.serverDB,
+        this.ctx.userId!,
+        input.provider,
+        input.model,
+        this.ctx.workspaceId,
+      );
+      return this.runAttemptWithRuntime(input, runtime, this.ctx, {
+        enforceInvocationDeadline: true,
+      });
+    }
     const site = await this.getExecutionSite(input.provider, input.state);
 
     if (site.site === 'unavailable') {

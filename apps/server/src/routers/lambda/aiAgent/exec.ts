@@ -261,6 +261,12 @@ export const execRouter = router({
     log('execAgent: identifier=%s, prompt=%s', agentId || slug, prompt.slice(0, 50));
 
     try {
+      if (appContext?.personalChatApi && (ctx.apiKeyScopes !== undefined || ctx.oidcAuth)) {
+        throw new TRPCError({
+          code: 'FORBIDDEN',
+          message: 'Personal API requests require a browser session.',
+        });
+      }
       await assertCanUseWorkspaceAgent({
         agentId,
         db: ctx.serverDB,
@@ -556,6 +562,10 @@ export const execRouter = router({
       } = task;
 
       try {
+        if (appContext?.personalChatApi) {
+          throw new TRPCError({ code: 'FORBIDDEN', message: 'Personal API requires a chat turn.' });
+        }
+
         await assertCanUseWorkspaceAgent({
           agentId,
           db: ctx.serverDB,

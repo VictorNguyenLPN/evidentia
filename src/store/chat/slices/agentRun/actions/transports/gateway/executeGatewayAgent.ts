@@ -141,6 +141,7 @@ export const executeGatewayAgentAction = async (
             initialTopicMetadata,
             messageContext,
             newTopicProject: isCreateNewTopic ? { projectId, projectWorkingDirectoryId } : {},
+            trigger: metadata?.trigger,
           }),
           clientIds,
           ...desktopDeviceHints,

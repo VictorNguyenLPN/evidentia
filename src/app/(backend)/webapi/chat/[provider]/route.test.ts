@@ -1,12 +1,14 @@
 // @vitest-environment node
-import { REQUEST_TOPIC_ID_HEADER } from '@lobechat/const';
+import { REQUEST_TOPIC_ID_HEADER, REQUEST_TRIGGER_HEADER } from '@lobechat/const';
 import { type LobeRuntimeAI } from '@lobechat/model-runtime';
 import { AgentRuntimeErrorType, ModelEmptyError, ModelRuntime } from '@lobechat/model-runtime';
-import { ChatErrorType } from '@lobechat/types';
+import { ChatErrorType, RequestTrigger } from '@lobechat/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { auth } from '@/auth';
+import { PERSONAL_CHAT_ROUTE_PREFIX } from '@/const/personalChatApi';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
+import { initPersonalChatRuntime } from '@/server/services/personalChatApi/runtime';
 
 import { POST } from './route';
 
@@ -18,6 +20,7 @@ vi.mock('@/server/modules/ModelRuntime', () => ({
   initModelRuntimeFromDB: vi.fn(),
   createTraceOptions: vi.fn().mockReturnValue({}),
 }));
+vi.mock('@/server/services/personalChatApi/runtime', () => ({ initPersonalChatRuntime: vi.fn() }));
 
 const resolveProviderRelay = vi.hoisted(() => vi.fn());
 vi.mock('@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite', () => ({
@@ -60,6 +63,40 @@ afterEach(() => {
 });
 
 describe('POST handler', () => {
+  describe('Personal API', () => {
+    const provider = `${PERSONAL_CHAT_ROUTE_PREFIX}pinned`;
+
+    it('uses the signed-in user’s pinned connection without initializing System API', async () => {
+      request.headers.set(REQUEST_TRIGGER_HEADER, RequestTrigger.Chat);
+      const chat = vi.fn().mockResolvedValue(new Response('event: text\ndata: "Hello"\n\n'));
+      vi.mocked(initPersonalChatRuntime).mockResolvedValue({
+        chat,
+        handleChatStreamError: vi.fn(),
+      });
+      const response = await POST(request, { params: Promise.resolve({ provider }) });
+      expect(await response.text()).toContain('Hello');
+      expect(initPersonalChatRuntime).toHaveBeenCalledWith(
+        expect.anything(),
+        'test-user-id',
+        provider,
+        'test-model',
+      );
+      expect(initModelRuntimeFromDB).not.toHaveBeenCalled();
+    });
+
+    it('blocks background requests before opening a personal connection', async () => {
+      const background = new Request('https://test.com', {
+        body: JSON.stringify({ model: 'test-model' }),
+        headers: { [REQUEST_TRIGGER_HEADER]: RequestTrigger.ContextCompression },
+        method: 'POST',
+      });
+      const response = await POST(background, { params: Promise.resolve({ provider }) });
+      expect(response.status).toBe(403);
+      expect(initPersonalChatRuntime).not.toHaveBeenCalled();
+      expect(initModelRuntimeFromDB).not.toHaveBeenCalled();
+    });
+  });
+
   describe('one-shot relay', () => {
     // A provider only the user's device reaches (Ollama, LM Studio, a private
     // base URL) is never dialed from the server: without a tab standing by to

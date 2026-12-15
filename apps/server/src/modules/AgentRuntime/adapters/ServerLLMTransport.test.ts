@@ -5,11 +5,13 @@ import { tracer as agentRuntimeTracer } from '@lobechat/observability-otel/modul
 import { RequestTrigger } from '@lobechat/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { PERSONAL_CHAT_ROUTE_PREFIX } from '@/const/personalChatApi';
 import {
   initModelRuntimeFromDB,
   resolveProviderResponseApiMode,
   resolveServerModel,
 } from '@/server/modules/ModelRuntime';
+import { initPersonalChatRuntime } from '@/server/services/personalChatApi/runtime';
 import { runWithInvocationDeadline } from '@/server/utils/invocationDeadline';
 
 import type { RuntimeExecutorContext } from '../context';
@@ -24,6 +26,9 @@ vi.mock('@/server/modules/ModelRuntime', () => ({
   initModelRuntimeFromDB: vi.fn(),
   resolveProviderResponseApiMode: vi.fn(async () => undefined),
   resolveServerModel: vi.fn(),
+}));
+vi.mock('@/server/services/personalChatApi/runtime', () => ({
+  initPersonalChatRuntime: vi.fn(),
 }));
 
 vi.mock('@/database/models/aiModel', () => ({
@@ -388,6 +393,35 @@ describe('ServerLLMTransport.runAttempt · deployment name without frozen model 
       provider: 'volcengine',
       state,
     }) as unknown as LLMAttemptInput;
+
+  describe('Personal API', () => {
+    const provider = `${PERSONAL_CHAT_ROUTE_PREFIX}pinned`;
+
+    it('routes a personal chat attempt to its pinned connection', async () => {
+      const chat = vi.fn().mockResolvedValue(new Response(''));
+      vi.mocked(initPersonalChatRuntime).mockResolvedValue(new ModelRuntime({ chat }));
+      const ctx = createAttemptCtx();
+      const input = createAttemptInput({ origin: { scope: 'main', trigger: RequestTrigger.Chat } });
+      await new ServerLLMTransport(ctx).runAttempt({ ...input, provider });
+      expect(initPersonalChatRuntime).toHaveBeenCalledWith(
+        ctx.serverDB,
+        ctx.userId,
+        provider,
+        input.model,
+        ctx.workspaceId,
+      );
+      expect(chat).toHaveBeenCalled();
+      expect(initModelRuntimeFromDB).not.toHaveBeenCalled();
+    });
+
+    it('denies a background attempt before loading a personal credential', async () => {
+      const input = createAttemptInput({ origin: { trigger: RequestTrigger.Cron } });
+      await expect(
+        new ServerLLMTransport(createAttemptCtx()).runAttempt({ ...input, provider }),
+      ).rejects.toThrow('Personal API is available only for personal chat.');
+      expect(initPersonalChatRuntime).not.toHaveBeenCalled();
+    });
+  });
 
   it('resolves the deployment catalog live when the operation has no modelFacts', async () => {
     const chat = vi.fn().mockImplementation(async () => new Response(''));
