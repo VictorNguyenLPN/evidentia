@@ -9,9 +9,9 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
 import { MOBILE_HEADER_ICON_SIZE } from '@/const/layoutTokens';
-import { Footer } from '@/features/HomeSidebar/Footer';
 import { NavPanelDensityContext } from '@/features/NavPanel/density';
 import { MobileNavDrawerContext } from '@/features/NavPanel/MobileDrawerContext';
+import { NavPanelFooter } from '@/features/NavPanel/NavPanelFooter';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
 import { useNavPanelDrawerContent } from './useNavPanelDrawerContent';
@@ -82,7 +82,7 @@ const MobileNavPanelButton = memo(() => {
             </DrawerTitle>
             <Flexbox height={'100%'}>
               <div {...stylex.props(styles.body)}>{content}</div>
-              {includeHome && <Footer />}
+              {includeHome && <NavPanelFooter />}
             </Flexbox>
           </NavPanelDensityContext>
         </MobileNavDrawerContext>
