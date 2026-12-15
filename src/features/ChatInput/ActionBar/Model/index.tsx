@@ -3,11 +3,15 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AGENT_SHARE_ALLOWED_PROVIDERS } from '@/business/agent-share';
+import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useBusinessModelListGuard } from '@/business/client/hooks/useBusinessModelListGuard';
 import { useAgentShareSupported } from '@/business/client/useAgentShareSupported';
 import { SkeletonBar } from '@/components/Skeleton';
+import { isDesktop } from '@/const/version';
 import { ModelSwitchPanel } from '@/features/ModelSwitchPanel';
 import { resolveModelDisabledReason } from '@/features/ModelSwitchPanel/utils';
+import { PersonalChatModelControl } from '@/features/PersonalChatApi/ChatModelControl';
+import { usePersonalChatApi } from '@/features/PersonalChatApi/usePersonalChatApi';
 import { useEnabledChatModels } from '@/hooks/useEnabledChatModels';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
@@ -23,7 +27,7 @@ import { SelectorMenu } from './SelectorMenu';
 import { useTopicModelSwitch } from './useTopicModelSwitch';
 
 const ModelSwitch = memo(() => {
-  const { t } = useTranslation(['chat', 'agent']);
+  const { t } = useTranslation(['chat', 'agent', 'setting']);
   const { dropdownPlacement } = useActionBarContext();
   const agentId = useAgentId();
   const selection = useAgentModelSelection(agentId);
@@ -77,6 +81,10 @@ const ModelSwitch = memo(() => {
   const usesChatUsageMode = useAgentStore(
     (s) => !!agentId && builtinAgentSelectors.inboxAgentId(s) === agentId,
   );
+  const workspaceSlug = useActiveWorkspaceSlug();
+  const { data: personalApi } = usePersonalChatApi(
+    !isDesktop && usesChatUsageMode && !workspaceSlug,
+  );
   const effort = usesChatUsageMode
     ? {
         ...reasoning,
@@ -94,7 +102,10 @@ const ModelSwitch = memo(() => {
   const effortLabel = effort.effortValue
     ? t(`reasoningEffort.levels.${effort.effortValue}`)
     : undefined;
-  const triggerText = effortLabel ? `${displayName} ${effortLabel}` : displayName;
+  const apiSource =
+    personalApi?.source === 'system' ? t('personalChatApi.system', { ns: 'setting' }) : undefined;
+  const detail = [effortLabel, apiSource].filter(Boolean).join(' · ') || undefined;
+  const triggerText = detail ? `${displayName} ${detail}` : displayName;
 
   const trigger = (
     <SelectorTrigger
@@ -103,11 +114,14 @@ const ModelSwitch = memo(() => {
       disabledReason={disabledReason}
       // A locked chip carries one tooltip that names the lock and this reason together.
       disabledReasonTooltip={interactive}
-      secondaryText={effortLabel}
+      secondaryText={detail}
       text={displayName}
       {...(interactive ? {} : { style: { cursor: 'default' } })}
     />
   );
+
+  if (personalApi?.source === 'personal')
+    return <PersonalChatModelControl settings={personalApi} />;
 
   // Hold the chip's footprint while access or the caller's preference loads, so
   // the trigger neither vanishes nor shifts the action bar when it resolves.
