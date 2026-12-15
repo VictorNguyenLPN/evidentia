@@ -2,7 +2,6 @@ import {
   ActionIcon,
   Button,
   confirmModal,
-  cssVar,
   DropdownMenu,
   Flexbox,
   Skeleton,
@@ -19,9 +18,9 @@ import { usePermission } from '@/hooks/usePermission';
 import { useAiInfraStore } from '@/store/aiInfra';
 import { aiModelSelectors } from '@/store/aiInfra/selectors';
 import { useDensityTokens } from '@/styles/density';
-import { densityVars } from '@/styles/densityVars';
 
 import { createCreateNewModelModal } from '../CreateNewModelModal';
+import { ProviderModelListToolbar } from '../Frame';
 import { ProviderSettingsContext } from '../ProviderSettingsContext';
 import { Search } from './Search';
 
@@ -68,16 +67,7 @@ const ModelTitle = memo<ModelFetcherProps>(
     }, [provider]);
 
     return (
-      <Flexbox
-        gap={12}
-        style={{
-          paddingBlock: densityVars.contentGap,
-          background: cssVar.colorBgContainer,
-          position: 'sticky',
-          top: 0,
-          zIndex: 15,
-        }}
-      >
+      <ProviderModelListToolbar>
         <Flexbox horizontal align={'center'} gap={8} justify={'space-between'} wrap={'wrap'}>
           <Flexbox horizontal align={'center'} gap={8}>
             <Text strong style={{ fontSize: pageTitleFontSize }}>
@@ -205,7 +195,7 @@ const ModelTitle = memo<ModelFetcherProps>(
             }}
           />
         )}
-      </Flexbox>
+      </ProviderModelListToolbar>
     );
   },
 );

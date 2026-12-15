@@ -1,94 +1,16 @@
 'use client';
 
-import { cssVar, Flexbox, Icon, SearchBar } from '@lobehub/ui';
-import { SearchIcon } from 'lucide-react';
-import { type ReactNode } from 'react';
-import { memo } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Flexbox } from '@lobehub/ui';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
-import { NavPanelDensityContext } from '@/features/NavPanel/density';
 import { useAiInfraStore } from '@/store/aiInfra/store';
-import { useInterfaceDensity } from '@/styles/density';
 
-import { PROVIDER_MENU_WIDTH } from '../constants';
 import { AddNewProvider } from './AddNew';
 import { All } from './All';
+import { ProviderMenuFrame } from './Frame';
 import { ProviderList } from './List';
 import { SearchResult } from './SearchResult';
-
-interface ProviderMenuProps {
-  children: ReactNode;
-  mobile?: boolean;
-}
-const Layout = memo(({ children, mobile }: ProviderMenuProps) => {
-  const { t } = useTranslation('modelProvider');
-
-  const providerSearchKeyword = useAiInfraStore((s) => s.providerSearchKeyword);
-  const interfaceDensity = useInterfaceDensity();
-
-  const width = mobile ? undefined : PROVIDER_MENU_WIDTH;
-  return (
-    <NavPanelDensityContext value={mobile ? null : interfaceDensity}>
-      <Flexbox
-        width={width}
-        style={{
-          background: cssVar.colorBgContainer,
-          borderInlineEnd: mobile ? undefined : `1px solid ${cssVar.colorBorderSecondary}`,
-          minWidth: width,
-          overflow: mobile ? undefined : 'scroll',
-        }}
-      >
-        <Flexbox
-          horizontal
-          align={'center'}
-          gap={8}
-          justify={'space-between'}
-          padding={8}
-          width={'100%'}
-          style={{
-            background: cssVar.colorBgContainer,
-            borderBottom: `1px solid ${cssVar.colorBorderSecondary}`,
-            marginBottom: 8,
-            position: 'sticky',
-            top: 0,
-            zIndex: 50,
-          }}
-        >
-          <SearchBar
-            allowClear
-            placeholder={t('menu.searchProviders')}
-            style={{ width: '100%' }}
-            value={providerSearchKeyword}
-            variant={'borderless'}
-            prefix={
-              <Icon
-                color={cssVar.colorTextDescription}
-                icon={SearchIcon}
-                style={{
-                  marginRight: 12,
-                }}
-              />
-            }
-            styles={{
-              input: {
-                paddingBlock: 3,
-                // Keep the clear button centered over the provider-row control column.
-                paddingInlineEnd: 5,
-                paddingLeft: 6,
-              },
-            }}
-            onInputChange={(v) => {
-              useAiInfraStore.setState({ providerSearchKeyword: v });
-            }}
-          />
-        </Flexbox>
-        {children}
-      </Flexbox>
-    </NavPanelDensityContext>
-  );
-});
 
 const ProviderMenu = ({
   mobile,
@@ -109,7 +31,11 @@ const ProviderMenu = ({
   const { error, revalidate } = useFetchAiProviderList();
 
   return (
-    <Layout mobile={mobile}>
+    <ProviderMenuFrame
+      keyword={providerSearchKeyword}
+      mobile={mobile}
+      onSearch={(providerSearchKeyword) => useAiInfraStore.setState({ providerSearchKeyword })}
+    >
       <Flexbox gap={4} padding={'0 4px 4px'}>
         {showAll && <All onClick={onProviderSelect} />}
         <AddNewProvider />
@@ -130,7 +56,7 @@ const ProviderMenu = ({
           )}
         </AsyncBoundary>
       </Flexbox>
-    </Layout>
+    </ProviderMenuFrame>
   );
 };
 

@@ -9,7 +9,6 @@ import {
   Text,
   toast,
 } from '@lobehub/ui';
-import { cssVar as sxVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { LucidePencil, TrashIcon } from 'lucide-react';
 import { type AiProviderModelListItem } from 'model-bank';
@@ -17,30 +16,22 @@ import { AiModelSourceEnum } from 'model-bank/aiModel';
 import React, { memo, use, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ModelIcon } from '@/components/LobeIcons';
 import { ModelInfoTags } from '@/components/ModelSelect';
 import { NewModelBadgeI18n as NewModelBadge } from '@/components/ModelSelect/NewModelBadge';
 import { RoutingBadge } from '@/components/ModelSelect/RoutingBadge';
-import { useIsMobile } from '@/hooks/useIsMobile';
 import { usePermission } from '@/hooks/usePermission';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 import { useInterfaceDensity } from '@/styles/density';
-import { densityVars } from '@/styles/densityVars';
 
 import { createModelConfigModal } from './ModelConfigModal';
 import { formatModelPricingLabels } from './pricingLabels';
 import { ProviderSettingsContext } from './ProviderSettingsContext';
+import { ProviderModelRow } from './Row';
 
 const styles = stylex.create({
   config: {
     opacity: { default: 0, [stylex.when.ancestor(':hover')]: 1 },
     transition: 'all 100ms ease-in-out',
-  },
-  container: {
-    position: 'relative',
-    borderRadius: `${sxVar.borderRadiusLG}px`,
-    transition: 'all 200ms ease-in-out',
-    backgroundColor: { 'default': null, ':hover': sxVar.colorFillTertiary },
   },
 });
 
@@ -90,8 +81,6 @@ const ModelItem = memo<ModelItemProps>(
       await copyToClipboard(id);
       toast.success(t('copySuccess', { ns: 'common' }));
     };
-
-    const isMobile = useIsMobile();
 
     const NewTag = <NewModelBadge releasedAt={releasedAt} />;
 
@@ -161,104 +150,39 @@ const ModelItem = memo<ModelItemProps>(
         </Flexbox>
       ));
 
-    const dom = isMobile ? (
-      <Flexbox
-        horizontal
-        align={'center'}
-        gap={12}
-        justify={'space-between'}
-        style={{ paddingBlock: 12, paddingInline: densityVars.contentGap }}
-        width={'100%'}
-      >
-        <Flexbox horizontal align={'center'} flex={1} gap={16} style={{ minWidth: 0 }}>
-          <ModelIcon model={id} size={32} />
-          <Flexbox flex={1} gap={4} style={{ minWidth: 0 }}>
-            <Flexbox horizontal align={'center'} gap={8}>
-              {displayName || id}
-              <RoutingBadge id={id} provider={activeAiProvider} />
-              <Flexbox horizontal align={'center'} gap={8}>
-                <ModelInfoTags
-                  placement={'top'}
-                  {...abilities}
-                  contextWindowTokens={contextWindowTokens}
-                />
-              </Flexbox>
-            </Flexbox>
-            <div>
-              {ModelIdTag}
-              {NewTag}
-            </div>
-          </Flexbox>
-        </Flexbox>
-        <Flexbox horizontal align={'center'} gap={4}>
-          {Actions && Actions({ opacity: 1 })}
-          {EnableSwitch}
-        </Flexbox>
-      </Flexbox>
-    ) : (
-      <Flexbox
-        horizontal
-        align={'center'}
-        className={stylex.props(styles.container, stylex.defaultMarker()).className}
-        gap={24}
-        justify={'space-between'}
-        paddingBlock={compact ? 4 : 12}
-        style={{ minHeight: compact ? 40 : undefined, paddingInline: densityVars.contentGap }}
-        width={'100%'}
-      >
-        <Flexbox horizontal align={'center'} flex={1} gap={8} style={{ minWidth: 0 }}>
-          <ModelIcon model={id} size={compact ? 24 : 32} />
-          <Flexbox flex={1} gap={compact ? 0 : 2} style={{ minWidth: 0 }}>
-            <Flexbox
-              horizontal
-              align={'center'}
-              gap={8}
-              style={compact ? { fontSize: 13 } : undefined}
+    return (
+      <ProviderModelRow
+        action={EnableSwitch}
+        desktopActions={Actions && Actions()}
+        inline={<RoutingBadge id={id} provider={activeAiProvider} />}
+        mobileActions={Actions && Actions({ opacity: 1 })}
+        model={id}
+        name={displayName || id}
+        description={
+          content.length > 0 && (
+            <Text
+              style={{
+                color: cssVar.colorTextSecondary,
+                fontSize: 12,
+                lineHeight: compact ? '16px' : undefined,
+                marginBottom: 0,
+              }}
             >
-              {displayName || id}
-              <RoutingBadge id={id} provider={activeAiProvider} />
-              {ModelIdTag}
-              {NewTag}
-              {Actions && Actions()}
-            </Flexbox>
-            <Flexbox horizontal align={'baseline'} gap={8}>
-              {content.length > 0 && (
-                <Text
-                  style={{
-                    color: cssVar.colorTextSecondary,
-                    fontSize: 12,
-                    lineHeight: compact ? '16px' : undefined,
-                    marginBottom: 0,
-                  }}
-                >
-                  {content.join(' · ')}
-                </Text>
-              )}
-            </Flexbox>
-          </Flexbox>
-        </Flexbox>
-        <Flexbox horizontal align={'center'} gap={8}>
-          <ModelInfoTags
-            placement={'top'}
-            {...abilities}
-            contextWindowTokens={contextWindowTokens}
-          />
-          {/*{removed && (*/}
-          {/*  <Tooltip*/}
-          {/*    overlayStyle={{ maxWidth: 300 }}*/}
-          {/*    placement={'top'}*/}
-          {/*    style={{ pointerEvents: 'none' }}*/}
-          {/*    title={t('ModelSelect.removed')}*/}
-          {/*  >*/}
-          {/*    <ActionIcon icon={Recycle} style={{ color: theme.colorWarning }} />*/}
-          {/*  </Tooltip>*/}
-          {/*)}*/}
-          {EnableSwitch}
-        </Flexbox>
-      </Flexbox>
+              {content.join(' · ')}
+            </Text>
+          )
+        }
+        info={
+          <ModelInfoTags placement="top" {...abilities} contextWindowTokens={contextWindowTokens} />
+        }
+        tags={
+          <>
+            {ModelIdTag}
+            {NewTag}
+          </>
+        }
+      />
     );
-
-    return dom;
   },
 );
 
