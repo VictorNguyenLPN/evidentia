@@ -71,16 +71,17 @@ describe('legal settings', () => {
       SettingsTabs.Conversation,
       SettingsTabs.Hotkey,
       SettingsTabs.ServiceModel,
+      SettingsTabs.Provider,
       SettingsTabs.Storage,
       SettingsTabs.Trash,
       SettingsTabs.About,
     ]);
   });
-  it('keeps provider management out of personal settings', () => {
+  it('lists personal provider connections under AI settings', () => {
     const { result } = renderHook(() => useCategory(), { wrapper: createWrapper(false) });
-    expect(result.current.flatMap((group) => group.items.map((item) => item.key))).not.toContain(
-      SettingsTabs.Provider,
-    );
+    expect(
+      result.current.find(({ key }) => key === SettingsGroupKey.Agent)?.items.map(({ key }) => key),
+    ).toContain(SettingsTabs.Provider);
   });
   it('omits hotkeys on mobile and the About entry when hidden', () => {
     const { result } = renderHook(() => useCategory(), {

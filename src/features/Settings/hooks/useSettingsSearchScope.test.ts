@@ -19,7 +19,10 @@ const groups: SettingsSearchCategoryGroup[] = [
     title: 'Account',
   },
   {
-    items: [{ key: SettingsTabs.ServiceModel, label: 'Service Model' }],
+    items: [
+      { key: SettingsTabs.ServiceModel, label: 'Service Model' },
+      { key: SettingsTabs.Provider, label: 'Personal providers' },
+    ],
     key: 'agent',
     title: 'Agent',
   },
@@ -46,6 +49,11 @@ const search = (query: string) => {
 };
 
 describe('personal settings search scope', () => {
+  it('links to providers from the personal catalogue', () => {
+    expect(search('OpenAI').map((result) => result.url)).toContain('/settings/provider/openai');
+    expect(search('Azure').map((result) => result.url)).not.toContain('/settings/provider/azure');
+  });
+
   it('finds the merged Usage & Balance page by the balance keywords', () => {
     for (const query of ['balance', 'recharge', 'top up']) {
       expect(search(query).map((result) => result.key)).toContain(

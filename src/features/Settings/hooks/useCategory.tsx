@@ -4,6 +4,7 @@ import {
   KeyboardIcon,
   MessagesSquareIcon,
   PaletteIcon,
+  PlugIcon,
   Sparkles,
   Trash2,
   UserCircle,
@@ -50,6 +51,7 @@ export const useCategory = (): CategoryGroup[] => {
     accountItems.push({ icon: KeyboardIcon, key: SettingsTabs.Hotkey, label: t('tab.hotkey') });
   const agentItems: CategoryItem[] = [
     { icon: Sparkles, key: SettingsTabs.ServiceModel, label: t('tab.serviceModel') },
+    { icon: PlugIcon, key: SettingsTabs.Provider, label: t('personalChatApi.manageProviders') },
   ];
   const groups: CategoryGroup[] = [
     { key: SettingsGroupKey.Account, title: t('group.common'), items: accountItems },

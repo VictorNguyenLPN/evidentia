@@ -590,6 +590,13 @@ describe('desktop router shared definition', () => {
     },
   );
 
+  it('resolves personal provider settings on Web and mobile', () => {
+    for (const routes of [webDesktopRoutes, mobileRoutes]) {
+      const match = matchRoutes(routes, '/settings/provider')?.at(-1);
+      expect(match?.route.path === 'provider' || match?.params.tab === 'provider').toBe(true);
+    }
+  });
+
   it.each([webDesktopRoutes, tabbedRoutes, mobileRoutes].map((routes) => ({ routes })))(
     'keeps Admin screens outside the main routers',
     ({ routes }) => {

@@ -54,11 +54,7 @@ const settingsTabSubElement = dynamicElement(
 // Skills and connectors moved to the Marketplace; their old tabs are redirects.
 // Credentials keep their own mobile page: mobile has no environments page to
 // share, while desktop redirects `/settings/credential` to it.
-const TABS_WITHOUT_SETTINGS_PAGE = new Set<string>([
-  SettingsTabs.Connector,
-  SettingsTabs.Provider,
-  SettingsTabs.Skill,
-]);
+const TABS_WITHOUT_SETTINGS_PAGE = new Set<string>([SettingsTabs.Connector, SettingsTabs.Skill]);
 
 const personalSettingsTabRoutes: RouteObject[] = [...new Set(Object.values(SettingsTabs))]
   .filter((tab) => !TABS_WITHOUT_SETTINGS_PAGE.has(tab))
@@ -365,7 +361,6 @@ export const mobileRoutes: RouteObject[] = [
             handle: { meta: routeMeta({ icon: Settings, titleKey: 'navigation.settings' }) },
             index: true,
           },
-          { element: redirectElement('/settings/service-model'), path: 'provider/*' },
           {
             element: redirectElement('/settings/credential'),
             path: 'creds',
