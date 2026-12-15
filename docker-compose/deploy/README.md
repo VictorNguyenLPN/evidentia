@@ -55,6 +55,25 @@ gateway.example.com {
 
 Validate the host Caddyfile before reloading. Caddy versions before 2.7 use `{args.0}` and `{args.1}` in place of `{args[0]}` and `{args[1]}` in the snippets. When upgrading a formerly public bucket, finish the RustFS initializer and confirm anonymous reads are denied before enabling the public file route.
 
+## Admin on EC2
+
+Set `ADMIN_URL=https://admin.evidentia.io.vn` in the production `.env` and point the Admin DNS record to the same HTTPS edge as the app. Install the matching `evidentia.caddy` snippet on the host as part of the configuration review required by [the CD setup](CD_SETUP.md). Publish the Docker image and deploy its digest through the existing ECR and SSM workflow. The image contains the separately built Admin SPA. Enable this site once the updated image is running:
+
+```caddyfile
+admin.evidentia.io.vn {
+    import evidentia_public
+    import evidentia_admin 127.0.0.1:3210
+}
+```
+
+Validate and reload Caddy. Both hosts use the existing loopback upstream. Admin uses a separate, host-only session and requires the system administrator role. If using OAuth, register the Admin callback URLs for the configured providers alongside their existing app callbacks. Use an enabled sign-in method and a system administrator account to verify access.
+
+Open Admin at the root of its subdomain. The application menu links directly to that origin. Legacy Admin bookmarks redirect to the corresponding path on the Admin host.
+
+Administrator accounts use the existing Better Auth user records. PostgreSQL stores the system role in `users.role`; an administrator has the `admin` role. Create the initial user through the ordinary app and grant that user the system role through a controlled database operation. Keep `AUTH_SECRET` and `ADMIN_URL` in the server environment.
+
+Verify that an anonymous Admin deep link such as `/database?view=vector` goes through sign-in and resumes the same page, and an ordinary account receives `403`. Verify that the admin session cannot authorize requests to the app host, `/trpc/async/*` and `/api/dev/*` return `404` from both hosts, and port 3210 is reachable only via loopback.
+
 ## Verify the rollout
 
 From outside the host, confirm the app loads over HTTPS, a private tRPC request without a session returns `401`, and the internal ports cannot be reached directly. With test accounts, check sign-in and any configured SSO, file upload and download including multipart, access to an existing private file, and the gateway's WebSocket connection. Recheck from both accounts that a file owned by one cannot be read by the other.
