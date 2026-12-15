@@ -4,10 +4,10 @@ import { context as otContext } from '@lobechat/observability-otel/api';
 import type { ClientSecretPayload } from '@lobechat/types';
 import { ChatErrorType } from '@lobechat/types';
 
-import { auth } from '@/auth';
 import { getServerDB } from '@/database/core/dbAdaptor';
 import type { LobeChatDatabase } from '@/database/types';
 import { LOBE_CHAT_OIDC_AUTH_HEADER } from '@/envs/auth';
+import { getRequestAuth } from '@/libs/better-auth/requestAuth';
 import { extractTraceContext, injectActiveTraceHeaders } from '@/libs/observability/traceparent';
 import { assertOIDCUserActive } from '@/libs/oidc-provider/accessControl';
 import { validateOIDCJWT } from '@/libs/oidc-provider/jwt';
@@ -115,7 +115,9 @@ export const checkAuth =
         }
       } else {
         // Better Auth session authentication (web)
-        const session = await auth.api.getSession({
+        const session = await (
+          await getRequestAuth(req.headers)
+        ).api.getSession({
           headers: req.headers,
         });
 

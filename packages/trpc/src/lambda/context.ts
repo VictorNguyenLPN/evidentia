@@ -7,7 +7,6 @@ import { parse } from 'cookie';
 import debug from 'debug';
 import { type NextRequest } from 'next/server';
 
-import { auth } from '@/auth';
 import { canUseWorkspaceApiKeys } from '@/business/server/workspaceApiKey';
 import { getServerDB } from '@/database/core/dbAdaptor';
 import { ApiKeyModel } from '@/database/models/apiKey';
@@ -15,6 +14,8 @@ import type { WorkTypeOptIn } from '@/database/models/work/registry';
 import { hasActiveWorkspaceMembership } from '@/database/models/workspace';
 import { normalizeWorkspaceId } from '@/database/utils/workspace';
 import { authEnv, LOBE_CHAT_OIDC_AUTH_HEADER } from '@/envs/auth';
+import { isAdminHost } from '@/libs/better-auth/adminOrigin';
+import { getRequestAuth } from '@/libs/better-auth/requestAuth';
 import { extractTraceContext } from '@/libs/observability/traceparent';
 import { assertOIDCUserActive, isOIDCUserInactiveError } from '@/libs/oidc-provider/accessControl';
 import { validateOIDCJWT } from '@/libs/oidc-provider/jwt';
@@ -94,6 +95,8 @@ export interface AuthContext {
    * pin its own action on somebody else's agent.
    */
   actingAgentId?: string | null;
+  /** True only for an HTTP request authenticated using the dedicated Admin session. */
+  adminSession?: boolean;
   /**
    * Set only when the request authenticated via an API key: the key's
    * capability scopes (`null` = full-access key). `undefined` means the
@@ -162,6 +165,7 @@ const readWorkTypeOptIn = (headers: Headers): WorkTypeOptIn => {
 export const createContextInner = async (params?: {
   /** See {@link AuthContext.actingAgentId} — server-side callers only. */
   actingAgentId?: string | null;
+  adminSession?: boolean;
   apiKeyScopes?: string[] | null;
   authFailure?: string;
   clientMetadata?: ClientMetadata;
@@ -186,6 +190,7 @@ export const createContextInner = async (params?: {
 
   return {
     actingAgentId: params?.actingAgentId,
+    ...(params?.adminSession !== undefined && { adminSession: params.adminSession }),
     apiKeyScopes: params?.apiKeyScopes,
     clientMetadata: params?.clientMetadata || { type: 'unknown' },
     clientIp: params?.clientIp,
@@ -225,6 +230,7 @@ export const createLambdaContext = async (request: NextRequest): Promise<LambdaC
 
   if (process.env.NODE_ENV === 'development' && (isDebugApi || isMockUser)) {
     return createContextInner({
+      adminSession: false,
       clientMetadata,
       userId: process.env.MOCK_DEV_USER_ID,
       workTypeOptIn,
@@ -253,6 +259,7 @@ export const createLambdaContext = async (request: NextRequest): Promise<LambdaC
   const isBatch = request.nextUrl.searchParams.get('batch') === '1';
 
   const commonContext = {
+    adminSession: false,
     clientMetadata,
     clientIp,
     llmRelay: isBatch ? undefined : readLlmRelayRequest(request.headers),
@@ -425,7 +432,9 @@ export const createLambdaContext = async (request: NextRequest): Promise<LambdaC
   // If OIDC is not enabled or validation fails, try Better Auth authentication
   log('Attempting Better Auth authentication');
   try {
-    const session = await auth.api.getSession({
+    const session = await (
+      await getRequestAuth(request.headers)
+    ).api.getSession({
       headers: request.headers,
     });
 
@@ -438,6 +447,7 @@ export const createLambdaContext = async (request: NextRequest): Promise<LambdaC
 
     return createContextInner({
       ...commonContext,
+      adminSession: !!session?.user?.id && isAdminHost(request.headers),
       authFailure,
       traceContext,
       userId,

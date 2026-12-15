@@ -1,3 +1,4 @@
+import { BRANDING_NAME } from '@lobechat/business-const';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => {
@@ -164,7 +165,7 @@ describe('defineConfig', () => {
       expect.objectContaining({
         origin: ['https://example.com'],
         rpID: 'example.com',
-        rpName: 'LobeHub',
+        rpName: BRANDING_NAME,
       }),
     );
   });
@@ -263,6 +264,27 @@ describe('defineConfig', () => {
     const [options] = mocks.betterAuth.mock.lastCall!;
 
     expect(options.advanced.cookiePrefix).toBe('example-app');
+  });
+
+  it('isolates Admin cookies, signing and trusted origin from the public app', async () => {
+    const { defineConfig } = await import('./defineConfig');
+    defineConfig({ plugins: [] });
+    const [appOptions] = mocks.betterAuth.mock.lastCall!;
+
+    const adminOrigin = 'https://admin.example.com';
+    defineConfig({ adminOrigin, cookiePrefix: 'evidentia-admin', plugins: [] });
+    const [options] = mocks.betterAuth.mock.lastCall!;
+
+    expect(options.baseURL).toBe(adminOrigin);
+    expect(options.trustedOrigins).toEqual([adminOrigin]);
+    expect(options.secret).not.toBe(appOptions.secret);
+    expect(options.advanced.crossSubDomainCookies).toBeUndefined();
+    expect(options.advanced.cookies.session_token.name).toBe(
+      '__Host-evidentia-admin.session_token',
+    );
+    expect(options.advanced.defaultCookieAttributes.secure).toBe(true);
+    expect(options.session.cookieCache.enabled).toBe(false);
+    expect(options.secondaryStorage).toBeUndefined();
   });
 
   it.each([['https://app.example.com'], ['https://example.com']])(

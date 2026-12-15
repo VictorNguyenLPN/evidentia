@@ -1,6 +1,7 @@
 import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
 import { type NextRequest } from 'next/server';
 
+import { getAdminOrigin, isAdminHost } from '@/libs/better-auth/adminOrigin';
 import { createLambdaContext } from '@/libs/trpc/lambda/context';
 import { createTRPCErrorLogger } from '@/libs/trpc/utils/errorLogger';
 import { prepareRequestForTRPC } from '@/libs/trpc/utils/requestAdapter';
@@ -8,6 +9,15 @@ import { createResponseMeta } from '@/libs/trpc/utils/responseMeta';
 import { lambdaRouter } from '@/server/routers/lambda';
 
 const handler = (req: NextRequest) => {
+  const adminOrigin = getAdminOrigin();
+  if (
+    isAdminHost(req.headers, adminOrigin) &&
+    req.method === 'POST' &&
+    req.headers.get('origin') !== adminOrigin
+  ) {
+    return Response.json({ message: 'Forbidden' }, { status: 403 });
+  }
+
   // Clone the request to avoid "Response body object should not be disturbed or locked" error
   // in Next.js 16 when the body stream has been consumed by Next.js internal mechanisms
   const preparedReq = prepareRequestForTRPC(req);
