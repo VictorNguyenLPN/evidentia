@@ -128,6 +128,8 @@
   "admin.lastCheck": "Lần kiểm tra gần nhất",
   "admin.makeRole.admin": "Cấp quyền quản trị",
   "admin.makeRole.user": "Chuyển thành người dùng",
+  "admin.navigationGroup.aiModels": "Mô hình AI",
+  "admin.navigationGroup.system": "Hệ thống",
   "admin.nextPage": "Trang sau",
   "admin.noMatches": "Không tìm thấy tài khoản phù hợp.",
   "admin.notChecked": "Chưa kiểm tra",

@@ -1,6 +1,5 @@
 import type { LegalSection } from '@/types/legalDocument';
-
-import { searchText } from './catalogue';
+import { normalizeSearchText } from '@/utils/normalizeSearchText';
 
 export interface LegalTocItem {
   children: LegalTocItem[];
@@ -21,11 +20,11 @@ export const legalToc = (sections: LegalSection[], parent: number[] = []): Legal
   });
 
 export const filterLegalToc = (items: LegalTocItem[], search: string): LegalTocItem[] => {
-  const keyword = searchText(search);
+  const keyword = normalizeSearchText(search);
   if (!keyword) return items;
   const filter = (list: LegalTocItem[]): LegalTocItem[] =>
     list.flatMap((item) => {
-      if (searchText(item.title).includes(keyword)) return [item];
+      if (normalizeSearchText(item.title).includes(keyword)) return [item];
       const children = filter(item.children);
       return children.length ? [{ ...item, children }] : [];
     });

@@ -128,6 +128,8 @@
   "admin.lastCheck": "Last check",
   "admin.makeRole.admin": "Make admin",
   "admin.makeRole.user": "Make user",
+  "admin.navigationGroup.aiModels": "AI models",
+  "admin.navigationGroup.system": "System",
   "admin.nextPage": "Next page",
   "admin.noMatches": "No accounts match your search.",
   "admin.notChecked": "Not checked yet",

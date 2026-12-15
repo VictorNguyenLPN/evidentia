@@ -1,4 +1,5 @@
 import type { SharedLegalDocumentSummary } from '@/types/legalDocument';
+import { normalizeSearchText } from '@/utils/normalizeSearchText';
 
 export const LEGAL_PAGE_SIZE = 20;
 export const LEGAL_SORTS = ['issued-desc', 'effective-desc', 'title-asc'] as const;
@@ -64,15 +65,6 @@ export const resetCatalogueQuery = (params: URLSearchParams) => {
   return next;
 };
 
-export const searchText = (value: string) =>
-  value
-    .normalize('NFD')
-    .replaceAll(/\p{M}/gu, '')
-    .replaceAll(/[đĐ]/g, 'd')
-    .toLocaleLowerCase('vi')
-    .replaceAll(/\s+/g, ' ')
-    .trim();
-
 export const catalogueGridPageSize = (
   height: number,
   rowHeight: number,
@@ -85,11 +77,11 @@ export const catalogueView = (
   query: CatalogueQuery,
   pageSize = LEGAL_PAGE_SIZE,
 ) => {
-  const needle = searchText(query.q);
+  const needle = normalizeSearchText(query.q);
   const rows = documents
     .filter(
       (doc) =>
-        (!needle || searchText(`${doc.title} ${doc.identity}`).includes(needle)) &&
+        (!needle || normalizeSearchText(`${doc.title} ${doc.identity}`).includes(needle)) &&
         (!query.type ||
           (query.type === 'unknown' ? !doc.documentType : doc.documentType === query.type)) &&
         (!query.status ||
