@@ -17,7 +17,6 @@ import { MARKETPLACE_SEGMENT } from '@/features/Marketplace/paths';
 import { communityDetailRouteMeta } from '@/features/RouteMeta/communityRouteMeta';
 import { createSettingsTitleRouteMeta } from '@/features/Settings/features/routeMeta';
 import { workspaceHomeRouteMeta } from '@/features/Workspace/routeMeta';
-import { adminRoute } from '@/spa/router/adminRoute';
 import { LegacySandboxStorageRedirect } from '@/spa/router/LegacySandboxStorageRedirect';
 import {
   legacyCommunityRoutes,
@@ -343,7 +342,6 @@ export const mobileRoutes: RouteObject[] = [
   {
     children: [
       ...sharedMainAreaChildren,
-      adminRoute,
 
       // Apps page (personal-only — never mirrored under /:workspaceSlug)
       {

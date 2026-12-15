@@ -5,10 +5,14 @@ import { UAParser } from 'ua-parser-js';
 import urlJoin from 'url-join';
 
 import { auth } from '@/auth';
+import { ADMIN_DEV_ORIGIN, isAdminPagePath } from '@/const/adminPaths';
 import { LOBE_LOCALE_COOKIE } from '@/const/locale';
 import { appEnv } from '@/envs/app';
 import { authEnv } from '@/envs/auth';
+import { getAdminOrigin, isAdminHost } from '@/libs/better-auth/adminOrigin';
+import { getRequestAuth } from '@/libs/better-auth/requestAuth';
 import { type Locales, matchLocale, normalizeLocale } from '@/locales/resources';
+import { hasAdminRole } from '@/utils/adminRole';
 import { parseBrowserLanguage } from '@/utils/locale';
 import { RouteVariants } from '@/utils/server/routeVariants';
 
@@ -21,6 +25,19 @@ const logBetterAuth = debug('middleware:better-auth');
 
 // Dev-only debug proxy route should bypass all middleware rewrites.
 const dangerousLocalDevProxyRoute = '/_dangerous_local_dev_proxy';
+
+const signInUrl = ({ nextUrl }: NextRequest, origin: string) => {
+  const destination = new URL('/signin', origin);
+  const callback = new URL(origin);
+  callback.pathname = nextUrl.pathname;
+  callback.search = nextUrl.search;
+  destination.searchParams.set('callbackUrl', callback.href);
+  for (const key of ['hl', 'utm_source']) {
+    const value = nextUrl.searchParams.get(key);
+    if (value) destination.searchParams.set(key, value);
+  }
+  return destination;
+};
 
 const persistLocaleCookie = (
   response: NextResponse,
@@ -253,6 +270,55 @@ export function defineConfig() {
   const betterAuthMiddleware = async (req: NextRequest) => {
     logBetterAuth('BetterAuth middleware processing request: %s %s', req.method, req.url);
 
+    const { pathname, search } = req.nextUrl;
+    const adminOrigin = getAdminOrigin();
+    const onAdminHost = isAdminHost(req.headers, adminOrigin);
+    if (pathname === '/_spa-admin/index.html') return new Response(null, { status: 404 });
+    if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+      const path = pathname.slice('/admin'.length) || '/';
+      if (!adminOrigin || !isAdminPagePath(path)) return new Response(null, { status: 404 });
+      return NextResponse.redirect(new URL(path + search, adminOrigin));
+    }
+
+    if (adminOrigin && onAdminHost && isAdminPagePath(pathname)) {
+      const headers = { 'Cache-Control': 'no-store' };
+      const session = await (
+        await getRequestAuth(req.headers)
+      ).api.getSession({ headers: req.headers });
+      if (!session?.user) {
+        return NextResponse.redirect(signInUrl(req, adminOrigin), { headers });
+      }
+      const role = 'role' in session.user ? session.user.role : undefined;
+      if (typeof role !== 'string' || !hasAdminRole(role)) {
+        return new Response('Forbidden', { headers, status: 403 });
+      }
+
+      if (process.env.NODE_ENV === 'development' && adminOrigin === ADMIN_DEV_ORIGIN) {
+        try {
+          // Vite serves its transformed entry outside the document proxy.
+          const entry = await fetch(new URL('/index.html', ADMIN_DEV_ORIGIN), {
+            cache: 'no-store',
+            signal: AbortSignal.timeout(5000),
+          });
+          if (entry.ok) {
+            return new Response(entry.body, {
+              headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' },
+            });
+          }
+        } catch (error) {
+          logBetterAuth('Admin dev entry failed: %O', error);
+        }
+        return new Response('The Admin page could not load. Reload to try again.', {
+          headers,
+          status: 503,
+        });
+      }
+
+      return NextResponse.rewrite(new URL('/_spa-admin/index.html', req.url), { headers });
+    }
+
+    if (onAdminHost && !isPublicRoute(req)) return new Response(null, { status: 404 });
+
     const response = defaultMiddleware(req);
 
     // when enable auth protection, only public route is not protected, others are all protected
@@ -275,30 +341,7 @@ export function defineConfig() {
       userId: session?.user?.id,
     });
 
-    if (!isLoggedIn) {
-      // If request a protected route, redirect to sign-in page
-      if (isProtected) {
-        logBetterAuth('Request a protected route, redirecting to sign-in page');
-
-        const callbackUrl = `${appEnv.APP_URL}${req.nextUrl.pathname}${req.nextUrl.search}`;
-        const signInUrl = new URL('/signin', appEnv.APP_URL);
-        signInUrl.searchParams.set('callbackUrl', callbackUrl);
-        const hl = req.nextUrl.searchParams.get('hl');
-        if (hl) {
-          signInUrl.searchParams.set('hl', hl);
-          logBetterAuth('Preserving locale to sign-in: hl=%s', hl);
-        }
-        // Preserve marketing attribution (e.g. sign-ups originating from Market)
-        // so it survives the auth detour and reaches the sign-up page.
-        const utmSource = req.nextUrl.searchParams.get('utm_source');
-        if (utmSource) {
-          signInUrl.searchParams.set('utm_source', utmSource);
-          logBetterAuth('Preserving utm_source to sign-in: %s', utmSource);
-        }
-        return Response.redirect(signInUrl);
-      }
-      logBetterAuth('Request a free route but not login, allow visit without auth header');
-    }
+    if (!isLoggedIn) return Response.redirect(signInUrl(req, appEnv.APP_URL));
 
     return response;
   };

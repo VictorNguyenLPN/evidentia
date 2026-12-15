@@ -6,12 +6,14 @@ import type { LobeChatDatabase } from '@/database/types';
 import { hasAdminRole } from '@/utils/adminRole';
 
 export const requireSystemAdmin = async (ctx: {
+  adminSession?: boolean;
   apiKeyScopes?: unknown;
   oidcAuth?: unknown;
   serverDB: LobeChatDatabase;
   userId: string;
 }) => {
-  if (ctx.apiKeyScopes !== undefined || ctx.oidcAuth) throw new TRPCError({ code: 'FORBIDDEN' });
+  if (ctx.adminSession === false || ctx.apiKeyScopes !== undefined || ctx.oidcAuth)
+    throw new TRPCError({ code: 'FORBIDDEN' });
   const viewer = await ctx.serverDB.query.users.findFirst({
     columns: { role: true },
     where: eq(users.id, ctx.userId),

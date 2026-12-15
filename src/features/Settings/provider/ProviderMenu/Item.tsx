@@ -1,8 +1,8 @@
 import { BRANDING_PROVIDER } from '@lobechat/business-const';
 import { Avatar, Badge } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
-import { memo, useMemo } from 'react';
-import { useLocation } from 'react-router';
+import { memo, type ReactNode } from 'react';
+import { useParams } from 'react-router';
 
 import { ProductLogo } from '@/components/Branding/ProductLogo';
 import { ProviderIcon } from '@/components/LobeIcons';
@@ -53,21 +53,12 @@ const styles = stylex.create({
 
 interface ProviderItemProps extends AiProviderListItem {
   onClick: (id: string) => void;
+  toggle?: ReactNode;
 }
 
 const ProviderItem = memo<ProviderItemProps>(
-  ({ id, name, source, enabled, logo, onClick = () => {} }) => {
-    const location = useLocation();
-
-    // Extract providerId from pathname: /admin/provider/xxx -> xxx
-    const activeKey = useMemo(() => {
-      const pathParts = location.pathname.split('/');
-      // pathname is like /admin/provider/all or /admin/provider/openai
-      if (pathParts.length >= 4 && pathParts[2] === 'provider') {
-        return pathParts[3];
-      }
-      return null;
-    }, [location.pathname]);
+  ({ id, name, source, enabled, logo, onClick = () => {}, toggle }) => {
+    const { providerId, sub } = useParams();
 
     const isCustom = source === AiProviderSourceEnum.Custom;
     const providerIcon =
@@ -93,7 +84,7 @@ const ProviderItem = memo<ProviderItemProps>(
 
     return (
       <NavItem
-        active={activeKey === id}
+        active={(providerId ?? sub) === id}
         className={stylex.props(providerRowMarker).className}
         icon={() => providerIcon}
         title={name}
@@ -108,7 +99,7 @@ const ProviderItem = memo<ProviderItemProps>(
               </span>
             )}
             <div {...stylex.props(styles.toggle)} onClick={(event) => event.stopPropagation()}>
-              <EnableSwitch enabled={enabled} id={id} name={name} />
+              {toggle ?? <EnableSwitch enabled={enabled} id={id} name={name} />}
             </div>
           </div>
         }

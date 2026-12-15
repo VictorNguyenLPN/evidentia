@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server';
 
 import { checkAuth } from '@/app/(backend)/middleware/auth';
 import { LOBE_CHAT_OIDC_AUTH_HEADER } from '@/envs/auth';
+import { isAdminHost } from '@/libs/better-auth/adminOrigin';
 import { initManagedProviderRuntime } from '@/server/modules/ModelRuntime';
 import { requireSystemAdmin } from '@/server/services/admin/authorization';
 import { createErrorResponse } from '@/utils/errorResponse';
@@ -56,6 +57,7 @@ export const GET = checkAuth(async (req, { params, userId, serverDB }) => {
   const provider = (await params)!.provider!;
   try {
     await requireSystemAdmin({
+      adminSession: isAdminHost(req.headers),
       oidcAuth: req.headers.get(LOBE_CHAT_OIDC_AUTH_HEADER),
       serverDB,
       userId,

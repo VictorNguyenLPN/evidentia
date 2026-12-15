@@ -15,7 +15,13 @@ export const config = {
     // /oauth stay matched below — their middleware pass is still load-bearing.)
     // include the /
     '/',
+    '/_spa-admin/index.html',
+    // These are administration pages on the Admin host only.
     '/admin/:path*',
+    '/users',
+    '/provider/:path*',
+    '/service-model',
+    '/database',
     '/acceptance',
     '/acceptance(.*)',
     '/apps',

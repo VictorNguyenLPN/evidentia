@@ -103,7 +103,7 @@ const SettingContent = memo<SettingContentProps>(({ initialValues, id }) => {
       okText: t('delete', { ns: 'common' }),
       onOk: async () => {
         await deleteAiProvider(id);
-        navigate('/admin/provider');
+        navigate('/provider');
         close();
         toast.success(t('updateAiProvider.deleteSuccess'));
       },

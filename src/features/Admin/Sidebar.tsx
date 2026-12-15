@@ -2,21 +2,21 @@ import { Flexbox } from '@lobehub/ui';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 
-import { BackToHomeNavItem } from '@/features/NavPanel/components/BackToHomeNavItem';
+import { SidebarBrand } from '@/features/HomeSidebar/Header/SidebarBrand';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { useNavItemMetrics } from '@/features/NavPanel/density';
-import { NavPanelPortal } from '@/features/NavPanel/NavPanelPortal';
-import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
 
 import { adminSections } from './sections';
 
-const SidebarContent = ({ showSections }: { showSections: boolean }) => {
+export const AdminSidebar = ({ showSections }: { showSections: boolean }) => {
   const { t } = useTranslation('common');
   const { panelPaddingInline } = useNavItemMetrics();
 
   return (
     <SideBarLayout
+      contentStyle={{ height: 'auto' }}
+      header={<SidebarBrand />}
       body={
         showSections && (
           <Flexbox
@@ -29,7 +29,7 @@ const SidebarContent = ({ showSections }: { showSections: boolean }) => {
               <NavLink
                 end={segment !== adminSections.provider.segment}
                 key={titleKey}
-                to={segment ? `/admin/${segment}` : '/admin'}
+                to={`/${segment}`}
               >
                 {({ isActive }) => <NavItem active={isActive} icon={icon} title={t(titleKey)} />}
               </NavLink>
@@ -37,19 +37,6 @@ const SidebarContent = ({ showSections }: { showSections: boolean }) => {
           </Flexbox>
         )
       }
-      header={
-        <SideBarHeaderLayout
-          left={<BackToHomeNavItem hoverTextOnly paddingInline={0} />}
-          paddingInline={4}
-          showAccount={false}
-        />
-      }
     />
   );
 };
-
-export const AdminSidebar = ({ showSections }: { showSections: boolean }) => (
-  <NavPanelPortal navKey="admin">
-    <SidebarContent showSections={showSections} />
-  </NavPanelPortal>
-);

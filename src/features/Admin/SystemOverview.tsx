@@ -142,10 +142,7 @@ export const SystemOverview = () => {
           type="warning"
           variant="outlined"
           action={
-            <Link
-              to="/admin/database?view=vector&indexes=attention"
-              {...stylex.props(styles.indexLink)}
-            >
+            <Link to="/database?view=vector&indexes=attention" {...stylex.props(styles.indexLink)}>
               {t('admin.viewAttentionIndexes')}
             </Link>
           }
@@ -193,7 +190,7 @@ export const SystemOverview = () => {
           { ...adminSections.serviceModel, summary: t('admin.serviceModelSummary') },
           { ...adminSections.database, summary: t('admin.databaseSummary') },
         ].map(({ icon, segment, summary, titleKey }) => (
-          <Link key={segment} to={`/admin/${segment}`} {...stylex.props(styles.link)}>
+          <Link key={segment} to={`/${segment}`} {...stylex.props(styles.link)}>
             <span aria-hidden="true" {...stylex.props(styles.quickLinkIcon)}>
               <Icon icon={icon} size={20} />
             </span>

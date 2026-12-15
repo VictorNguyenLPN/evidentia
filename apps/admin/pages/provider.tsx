@@ -7,8 +7,7 @@ import { ProviderDetailPage } from '@/features/Settings/provider/detail';
 const AdminProvider = () => {
   const { providerId = 'all' } = useParams();
   const navigate = useNavigate();
-  const select = (id: string) =>
-    navigate(id === 'all' ? '/admin/provider' : `/admin/provider/${id}`);
+  const select = (id: string) => navigate(id === 'all' ? '/provider' : `/provider/${id}`);
 
   return (
     <Layout onProviderSelect={select}>

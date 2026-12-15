@@ -34,19 +34,19 @@ flowchart LR
 - PostgreSQL stores accounts, conversations, documents, and vector indexes. Object storage keeps uploaded files.
 - The server manages provider configuration and sends eligible inputs to the configured AI provider.
 
-| Interface                                                                              | Contract                                                                                                            |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `/`, `/?chat=:id`, `/?project=:id`, `/?project=:id&chat=:id`                           | Opens a new or saved chat, optionally in a project. Old `?topic=` links redirect to `?chat=`.                       |
-| `/public-documents`, `/public-documents/:lawId`                                        | Open the shared catalogue and law reader for signed-in users. Workspace-prefixed entry points read the same corpus. |
-| `/spaces`, `/spaces?item=<id>`                                                         | Open Spaces and a selected item. A workspace-prefixed entry point resolves to the personal scope.                   |
-| `/spaces?type=:category`                                                               | Filters My documents by type. Add `view=shared` to filter the Shared with me tab.                                   |
-| `/:workspaceSlug/spaces/pages/:id`, `files/:id` under the same Spaces prefix           | Scoped document and file views. Page permissions live under `pages/:id/permission`.                                 |
-| `/resource/*`, `/page/*`                                                               | Existing document bookmarks redirect into Spaces.                                                                   |
-| `/:workspaceSlug/settings`                                                             | Opens the supported workspace profile tab.                                                                          |
-| `/eval`                                                                                | Evaluations with experiment, dataset, case, benchmark and run detail views.                                         |
-| `/share/file/:shareId`, `/share/file/:shareId/download`                                | Read or download the explicitly shared file. Private `/f/:id` previews require file access.                         |
-| `/settings/service-model`                                                              | Lets a researcher choose eligible models or use the system recommendation.                                          |
-| `/admin`, `/admin/users`, `/admin/provider`, `/admin/service-model`, `/admin/database` | System administration surfaces. Privileged operations are authorized by the server.                                 |
+| Interface                                                                     | Contract                                                                                                            |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `/`, `/?chat=:id`, `/?project=:id`, `/?project=:id&chat=:id`                  | Opens a new or saved chat, optionally in a project. Old `?topic=` links redirect to `?chat=`.                       |
+| `/public-documents`, `/public-documents/:lawId`                               | Open the shared catalogue and law reader for signed-in users. Workspace-prefixed entry points read the same corpus. |
+| `/spaces`, `/spaces?item=<id>`                                                | Open Spaces and a selected item. A workspace-prefixed entry point resolves to the personal scope.                   |
+| `/spaces?type=:category`                                                      | Filters My documents by type. Add `view=shared` to filter the Shared with me tab.                                   |
+| `/:workspaceSlug/spaces/pages/:id`, `files/:id` under the same Spaces prefix  | Scoped document and file views. Page permissions live under `pages/:id/permission`.                                 |
+| `/resource/*`, `/page/*`                                                      | Existing document bookmarks redirect into Spaces.                                                                   |
+| `/:workspaceSlug/settings`                                                    | Opens the supported workspace profile tab.                                                                          |
+| `/eval`                                                                       | Evaluations with experiment, dataset, case, benchmark and run detail views.                                         |
+| `/share/file/:shareId`, `/share/file/:shareId/download`                       | Read or download the explicitly shared file. Private `/f/:id` previews require file access.                         |
+| `/settings/service-model`                                                     | Lets a researcher choose eligible models or use the system recommendation.                                          |
+| `/`, `/users`, `/provider`, `/service-model`, `/database` on the Admin origin | System administration surfaces. Privileged operations are authorized by the server.                                 |
 
 ## Baseline requirements
 

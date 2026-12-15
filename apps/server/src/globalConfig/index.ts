@@ -15,6 +15,7 @@ import { imageEnv } from '@/envs/image';
 import { knowledgeEnv } from '@/envs/knowledge';
 import { langfuseEnv } from '@/envs/langfuse';
 import { toolsEnv } from '@/envs/tools';
+import { getAdminOrigin } from '@/libs/better-auth/adminOrigin';
 import { parseSSOProviders } from '@/libs/better-auth/utils/server';
 import { OIDC_ISSUER_PATH } from '@/libs/oidc-provider/routes';
 import { parseSystemAgent } from '@/server/globalConfig/parseSystemAgent';
@@ -170,7 +171,9 @@ export const getServerGlobalConfig = async () => {
   const enableGatewayMode =
     ENABLE_BUSINESS_FEATURES || (!!appEnv.ENABLE_AGENT_GATEWAY && !!appEnv.AGENT_GATEWAY_URL);
 
+  const adminUrl = getAdminOrigin();
   const config: GlobalServerConfig = {
+    ...(adminUrl && { adminUrl }),
     agentIdentityProviders:
       // A key alone cannot receive: the account secret is minted when
       // provisioning registers a webhook, so without either a public webhook
