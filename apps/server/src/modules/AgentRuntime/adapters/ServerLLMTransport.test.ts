@@ -11,7 +11,10 @@ import {
   resolveProviderResponseApiMode,
   resolveServerModel,
 } from '@/server/modules/ModelRuntime';
-import { initPersonalChatRuntime } from '@/server/services/personalChatApi/runtime';
+import {
+  initPersonalChatRuntime,
+  resolvePersonalTaskModel,
+} from '@/server/services/personalChatApi/runtime';
 import { runWithInvocationDeadline } from '@/server/utils/invocationDeadline';
 
 import type { RuntimeExecutorContext } from '../context';
@@ -29,6 +32,7 @@ vi.mock('@/server/modules/ModelRuntime', () => ({
 }));
 vi.mock('@/server/services/personalChatApi/runtime', () => ({
   initPersonalChatRuntime: vi.fn(),
+  resolvePersonalTaskModel: vi.fn(),
 }));
 
 vi.mock('@/database/models/aiModel', () => ({
@@ -420,6 +424,38 @@ describe('ServerLLMTransport.runAttempt · deployment name without frozen model 
         new ServerLLMTransport(createAttemptCtx()).runAttempt({ ...input, provider }),
       ).rejects.toThrow('Personal API is available only for personal chat.');
       expect(initPersonalChatRuntime).not.toHaveBeenCalled();
+    });
+
+    it('uses the configured personal Flash model for private context compression', async () => {
+      const ctx = createAttemptCtx();
+      const state = createAttemptInput({
+        origin: { scope: 'main', trigger: RequestTrigger.Chat },
+      }).state;
+      ctx.loadAgentState = vi.fn().mockResolvedValue(state);
+      const flash = {
+        model: 'gpt-4o-mini',
+        provider: `${PERSONAL_CHAT_ROUTE_PREFIX}flash`,
+        vendor: 'openai',
+      } as const;
+      vi.mocked(resolvePersonalTaskModel).mockResolvedValue(flash);
+      const chat = vi.fn().mockResolvedValue(new Response(''));
+      vi.mocked(initPersonalChatRuntime).mockResolvedValue(new ModelRuntime({ chat }));
+
+      await new ServerLLMTransport(ctx).stream({ messages: [], model: 'chat-llm', provider });
+
+      expect(initPersonalChatRuntime).toHaveBeenCalledWith(
+        ctx.serverDB,
+        ctx.userId,
+        flash.provider,
+        flash.model,
+        ctx.workspaceId,
+        'flash',
+      );
+      expect(chat).toHaveBeenCalledWith(
+        expect.objectContaining({ model: flash.model }),
+        expect.anything(),
+      );
+      expect(initModelRuntimeFromDB).not.toHaveBeenCalled();
     });
   });
 

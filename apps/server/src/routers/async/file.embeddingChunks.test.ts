@@ -26,7 +26,8 @@ vi.mock('@/server/services/chunk/indexingAttempt', async (importOriginal) => ({
 vi.mock('@/server/services/document', () => ({ DocumentService: vi.fn() }));
 vi.mock('@/server/services/file', () => ({ FileService: vi.fn() }));
 vi.mock('@/server/modules/ModelRuntime', () => ({ initModelRuntimeFromDB: vi.fn() }));
-vi.mock('@/server/services/knowledgeBase/fileEmbeddingModel', () => ({
+vi.mock('@/server/services/knowledgeBase/fileEmbeddingModel', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
   resolveFileEmbeddingModel: vi.fn(),
 }));
 vi.mock('@/business/server/trpc-middlewares/async', () => ({
@@ -189,7 +190,7 @@ describe('fileRouter.embeddingChunks model', () => {
       caller.embeddingChunks({ fileId: 'file-1', taskId: 'task-1', workspaceId: 'ws-1' }),
     ).resolves.toMatchObject({ success: true });
 
-    expect(resolveFileEmbeddingModel).toHaveBeenCalledWith(serverDB, 'user-1', 'ws-1');
+    expect(resolveFileEmbeddingModel).toHaveBeenCalledWith(serverDB, 'user-1', 'ws-1', true);
     expect(initModelRuntimeFromDB).toHaveBeenCalledWith(serverDB, 'user-1', 'azure', 'ws-1');
     expect(embeddings).toHaveBeenCalledWith(
       expect.objectContaining({ dimensions: 1024, model: 'text-embedding-3-large' }),

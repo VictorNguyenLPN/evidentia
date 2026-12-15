@@ -20,7 +20,10 @@ vi.mock('@/database/models/document', () => ({ DocumentModel: vi.fn() }));
 vi.mock('@/database/models/file', () => ({ FileModel: vi.fn() }));
 vi.mock('@/server/services/ftsSearch', () => ({ createFtsSearchRepo: vi.fn() }));
 vi.mock('../document', () => ({ DocumentService: vi.fn() }));
-vi.mock('./fileEmbeddingModel', () => ({ resolveFileEmbeddingModel: vi.fn() }));
+vi.mock('./fileEmbeddingModel', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  resolveFileEmbeddingModel: vi.fn(),
+}));
 vi.mock('@/server/modules/ModelRuntime', () => ({ initModelRuntimeFromDB: vi.fn() }));
 vi.mock('@/database/utils/workspace', () => ({
   buildWorkspaceWhere: vi.fn(function () {
@@ -321,7 +324,12 @@ describe('KnowledgeBaseSearchService', () => {
       const scopedService = new KnowledgeBaseSearchService(serverDB, userId, 'workspace-1');
       await scopedService.semanticSearchForChat({ fileIds: ['f1'], query: 'hello' });
 
-      expect(resolveFileEmbeddingModel).toHaveBeenCalledWith(serverDB, userId, 'workspace-1');
+      expect(resolveFileEmbeddingModel).toHaveBeenCalledWith(
+        serverDB,
+        userId,
+        'workspace-1',
+        false,
+      );
       expect(initModelRuntimeFromDB).toHaveBeenCalledWith(serverDB, userId, 'azure', 'workspace-1');
       expect(embeddings).toHaveBeenCalledWith(
         expect.objectContaining({ input: 'hello', model: 'text-embedding-3-large' }),

@@ -17,6 +17,10 @@ import debug from 'debug';
 import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/types';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
+import {
+  resolvePersonalTaskModel,
+  runPersonalTask,
+} from '@/server/services/personalChatApi/runtime';
 
 import { resolveScopedServiceModel } from './serviceModels';
 
@@ -48,18 +52,19 @@ export class SystemAgentService {
    */
   async generateTopicTitle(params: {
     lastAssistantContent?: string;
+    personal?: boolean;
     topicId: string;
     userPrompt: string;
   }): Promise<string | null> {
     const { userPrompt, lastAssistantContent, topicId } = params;
 
     try {
-      const { model, provider } = await resolveScopedServiceModel(
-        this.db,
-        this.userId,
-        'flash',
-        this.workspaceId,
-      );
+      const personal = params.personal
+        ? await resolvePersonalTaskModel(this.db, this.userId, 'flash', this.workspaceId)
+        : null;
+      const { model, provider } =
+        personal ??
+        (await resolveScopedServiceModel(this.db, this.userId, 'flash', this.workspaceId));
       const locale = await this.getUserLocale();
 
       log('generateTopicTitle: locale=%s, model=%s, provider=%s', locale, model, provider);
@@ -73,27 +78,25 @@ export class SystemAgentService {
 
       const payload = chainSummaryTitle(messages, locale);
 
-      // Relayed to the requesting tab for a device-only provider; a bot's
-      // topic title has no tab and falls back to the default title.
-      const modelRuntime = await initModelRuntimeForRequest(this.db, this.userId, provider, {
-        workspaceId: this.workspaceId,
-      });
-      const result = await modelRuntime.generateObject(
-        {
-          messages: payload.messages,
-          model,
-          schema: TOPIC_TITLE_JSON_SCHEMA,
-        },
-        {
-          metadata: { topicId, trigger: RequestTrigger.TopicTitle },
-          tracing: {
-            promptVersion: TOPIC_TITLE_PROMPT_VERSION,
-            scenario: TRACING_SCENARIOS.TopicTitle,
-            schemaName: TOPIC_TITLE_JSON_SCHEMA.name,
-            topicId,
-          } satisfies TracingOptions,
-        },
-      );
+      const request = { messages: payload.messages, model, schema: TOPIC_TITLE_JSON_SCHEMA };
+      const options = {
+        metadata: { topicId, trigger: RequestTrigger.TopicTitle },
+        tracing: {
+          promptVersion: TOPIC_TITLE_PROMPT_VERSION,
+          scenario: TRACING_SCENARIOS.TopicTitle,
+          schemaName: TOPIC_TITLE_JSON_SCHEMA.name,
+          topicId,
+        } satisfies TracingOptions,
+      };
+      const result = personal
+        ? await runPersonalTask(this.db, this.userId, 'flash', personal, (runtime) =>
+            runtime.generateObject(request, options),
+          )
+        : await (
+            await initModelRuntimeForRequest(this.db, this.userId, provider, {
+              workspaceId: this.workspaceId,
+            })
+          ).generateObject(request, options);
 
       const title = (result as { title?: string })?.title?.trim();
       if (!title) {

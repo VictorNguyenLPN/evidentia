@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   snapshotTopicUsage: vi.fn(),
   getUserSettings: vi.fn(),
   resolveScopedServiceModel: vi.fn(),
+  resolvePersonalTaskModel: vi.fn(),
   markSummaryFailed: vi.fn(),
   updateSummaryIfCurrent: vi.fn(),
 }));
@@ -46,6 +47,10 @@ vi.mock('@/server/services/aiGeneration', () => ({
 vi.mock('@/server/services/systemAgent/serviceModels', () => ({
   resolveScopedServiceModel: mocks.resolveScopedServiceModel,
 }));
+vi.mock('@/server/services/personalChatApi/runtime', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  resolvePersonalTaskModel: mocks.resolvePersonalTaskModel,
+}));
 
 const createDb = (
   results: unknown[][] = [
@@ -77,6 +82,7 @@ const createDb = (
 describe('TopicAutoSummaryService', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mocks.resolvePersonalTaskModel.mockResolvedValue(null);
     mocks.getUserSettings.mockResolvedValue({
       systemAgent: { topicAutoSummary: { enabled: true } },
     });
@@ -118,6 +124,35 @@ describe('TopicAutoSummaryService', () => {
 
     expect(result).toEqual({ reason: 'disabled', summarized: false });
     expect(mocks.generateObject).not.toHaveBeenCalled();
+  });
+
+  it('uses the selected Flash model for a personal topic summary', async () => {
+    const personal = {
+      model: 'gpt-4o-mini',
+      provider: 'evidentia-personal-chat:revision',
+      vendor: 'openai',
+    };
+    mocks.resolvePersonalTaskModel.mockResolvedValue(personal);
+    await expect(
+      new TopicAutoSummaryService(createDb(), 'user-1').summarize('topic-1'),
+    ).resolves.toEqual({ summarized: true });
+    expect(mocks.generateObject).toHaveBeenCalledWith(
+      expect.objectContaining({ model: personal.model, provider: personal.provider }),
+      expect.objectContaining({ personalFlash: true }),
+    );
+    expect(mocks.resolveScopedServiceModel).not.toHaveBeenCalled();
+  });
+
+  it('keeps a bot topic summary on System API even in a personal space', async () => {
+    const db = createDb([
+      [{ historySummary: null, senderId: null, trigger: 'bot' }],
+      [{ content: 'Bot topic', id: 'message-1', role: 'user', updatedAt: new Date() }],
+    ]);
+    await expect(new TopicAutoSummaryService(db, 'user-1').summarize('topic-1')).resolves.toEqual({
+      summarized: true,
+    });
+    expect(mocks.resolvePersonalTaskModel).not.toHaveBeenCalled();
+    expect(mocks.resolveScopedServiceModel).toHaveBeenCalledWith(db, 'user-1', 'flash', undefined);
   });
 
   it('skips a share-visitor topic without invoking generation', async () => {

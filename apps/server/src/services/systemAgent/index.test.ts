@@ -16,6 +16,17 @@ vi.mock('@/database/models/user', () => ({
 }));
 
 const resolveProviderRelay = vi.hoisted(() => vi.fn());
+const { resolvePersonalTaskModel, runPersonalTask } = vi.hoisted(() => ({
+  resolvePersonalTaskModel: vi.fn(),
+  runPersonalTask: vi.fn(),
+}));
+vi.mock('./serviceModels', () => ({
+  resolveScopedServiceModel: async () => ({ model: 'system-flash', provider: 'evidentia' }),
+}));
+vi.mock('@/server/services/personalChatApi/runtime', () => ({
+  resolvePersonalTaskModel,
+  runPersonalTask,
+}));
 vi.mock('@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite', () => ({
   resolveProviderRelay,
 }));
@@ -33,6 +44,22 @@ afterEach(() => {
 });
 
 describe('SystemAgentService.generateTopicTitle', () => {
+  it('uses the personal Flash model for an eligible title request', async () => {
+    const personal = { model: 'gpt-4o-mini', provider: 'evidentia-personal-chat:revision' };
+    const generateObject = vi.fn().mockResolvedValue({ title: 'Personal title' });
+    resolvePersonalTaskModel.mockResolvedValueOnce(personal);
+    runPersonalTask.mockImplementationOnce((_db, _userId, _role, _model, invoke) =>
+      invoke({ generateObject }),
+    );
+    const service = new SystemAgentService({} as LobeChatDatabase, 'user-1');
+    await expect(
+      service.generateTopicTitle({ personal: true, topicId: 'topic', userPrompt: 'Question' }),
+    ).resolves.toBe('Personal title');
+    expect(generateObject).toHaveBeenCalledWith(
+      expect.objectContaining({ model: personal.model }),
+      expect.anything(),
+    );
+  });
   it('can generate a title before the first assistant reply', async () => {
     const generateObject = vi.fn().mockResolvedValue({ title: 'First question' });
     vi.spyOn(ModelRuntimeModule, 'initModelRuntimeFromDB').mockResolvedValue({

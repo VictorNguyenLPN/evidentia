@@ -7,6 +7,7 @@ import { z } from 'zod';
 
 import { checkEmbeddingUsage } from '@/business/server/trpc-middlewares/async';
 import { FILE_PARSE_SIZE_LIMIT_ERROR_MESSAGE, MAX_FILE_PARSE_SIZE } from '@/const/file';
+import { isPersonalChatRoute } from '@/const/personalChatApi';
 import { AsyncTaskModel } from '@/database/models/asyncTask';
 import { ChunkModel } from '@/database/models/chunk';
 import { EmbeddingModel } from '@/database/models/embedding';
@@ -15,7 +16,6 @@ import { type NewChunkItem, type NewEmbeddingsItem } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
 import { fileEnv } from '@/envs/file';
 import { asyncAuthedProcedure, asyncRouter as router } from '@/libs/trpc/async';
-import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { ChunkService } from '@/server/services/chunk';
 import {
   createIndexingAttempt,
@@ -24,7 +24,10 @@ import {
 import { DocumentService } from '@/server/services/document';
 import { FileService } from '@/server/services/file';
 import { isSharedLimitFailure, toAsyncTaskErrorType } from '@/server/services/fileParse/failure';
-import { resolveFileEmbeddingModel } from '@/server/services/knowledgeBase/fileEmbeddingModel';
+import {
+  embedFileContent,
+  resolveFileEmbeddingModel,
+} from '@/server/services/knowledgeBase/fileEmbeddingModel';
 import { type IAsyncTaskError } from '@/types/asyncTask';
 import {
   AsyncTaskError,
@@ -162,11 +165,6 @@ export const fileRouter = router({
       if (!asyncTask) throw new TRPCError({ code: 'BAD_REQUEST', message: 'Async Task not found' });
       if (asyncTask.status === FILE_INDEXING_STOPPED) return { success: false };
 
-      const savedModel = fileEmbeddingMetadata.safeParse(asyncTask.metadata).data
-        ?.fileEmbeddingModel;
-      const { key, model, provider } =
-        savedModel ?? (await resolveFileEmbeddingModel(ctx.serverDB, ctx.userId, workspaceId));
-
       // `Promise.race` and `pMap` only stop waiting: without these, batches already running
       // keep calling the provider and writing vectors after the task is reported failed, which
       // is also when the vector quota stops reserving room for this task.
@@ -191,6 +189,19 @@ export const fileRouter = router({
         });
 
         const embeddingPromise = async () => {
+          const savedModel = fileEmbeddingMetadata.safeParse(asyncTask.metadata).data
+            ?.fileEmbeddingModel;
+          const personalResume = !!savedModel && isPersonalChatRoute(savedModel.provider);
+          const { key, model, provider } =
+            savedModel && !personalResume
+              ? savedModel
+              : await resolveFileEmbeddingModel(ctx.serverDB, ctx.userId, workspaceId, true);
+          if (personalResume && key !== savedModel.key) {
+            throw new AsyncTaskError(
+              AsyncTaskErrorType.EmbeddingError,
+              'The personal embedding model changed. Start indexing again with the current model.',
+            );
+          }
           if (
             !(await attempt.update({
               metadata: { fileEmbeddingModel: { key, model, provider } },
@@ -215,15 +226,11 @@ export const fileRouter = router({
                   const current = await asyncTaskModel.findById(input.taskId);
                   if (!current || current.status === FILE_INDEXING_STOPPED)
                     throw new FileIndexingStopped();
-                  // Read user's provider config from database
-                  const modelRuntime = await initModelRuntimeFromDB(
+                  const embeddings = await embedFileContent(
                     ctx.serverDB,
                     ctx.userId,
                     provider,
                     workspaceId,
-                  );
-
-                  const embeddings = await modelRuntime.embeddings(
                     {
                       dimensions: 1024,
                       input: chunks.map((c) => c.text),

@@ -34,6 +34,7 @@ export const updateRouter = router({
       return generateEvidentiaTopicTitle(
         ctx.serverDB,
         {
+          personal: !ctx.oidcAuth && ctx.apiKeyScopes === undefined,
           userId: ctx.userId,
           workspaceId: ctx.workspaceId ?? undefined,
         },

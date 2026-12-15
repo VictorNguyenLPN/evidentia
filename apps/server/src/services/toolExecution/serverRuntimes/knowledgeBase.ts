@@ -37,6 +37,7 @@ export const knowledgeBaseRuntime: ServerRuntimeRegistration = {
       agentVisibility,
       // A share visitor runs under the agent owner's scope but is not that owner.
       context.agentShareVisitor ? null : userId,
+      context.personalEmbedding && !context.agentShareVisitor && !context.botContext,
     );
     const agentModel = agentId ? new AgentModel(serverDB, userId, workspaceId) : null;
 

@@ -49,8 +49,12 @@ import {
   resolveProviderResponseApiMode,
   resolveServerModel,
 } from '@/server/modules/ModelRuntime';
-import { initPersonalChatRuntime } from '@/server/services/personalChatApi/runtime';
+import {
+  initPersonalChatRuntime,
+  resolvePersonalTaskModel,
+} from '@/server/services/personalChatApi/runtime';
 import { redisService } from '@/server/services/redis';
+import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
 
 import type { RuntimeExecutorContext } from '../context';
 import { log, sleep } from '../executorHelpers';
@@ -442,7 +446,16 @@ export class ServerLLMTransport implements LLMTransport {
     payload: LLMStreamPayload,
     handlers?: Parameters<LLMTransport['stream']>[1],
   ): Promise<LLMStreamResult> {
-    const { runtime, state } = await this.createStreamRuntime(payload.provider);
+    const state = (await this.ctx.loadAgentState?.(this.ctx.operationId)) ?? undefined;
+    if (isPersonalChatRoute(payload.provider)) {
+      assertPersonalChatExecution(state);
+      const { serverDB, userId, workspaceId } = this.ctx;
+      const flash =
+        (await resolvePersonalTaskModel(serverDB, userId!, 'flash', workspaceId)) ??
+        (await resolveScopedServiceModel(serverDB, userId!, 'flash', workspaceId));
+      payload = { ...payload, model: flash.model, provider: flash.provider };
+    }
+    const runtime = await this.createStreamRuntime(payload.provider, payload.model, state);
     // `stream()` only serves context compression. Deployment-catalog providers
     // (Azure, Volcengine Ark, Spark) address the request model by the card's
     // `config.deploymentName` — the same mapping `runAttemptWithRuntime`
@@ -465,7 +478,9 @@ export class ServerLLMTransport implements LLMTransport {
     const { provider: _provider, ...runtimePayload } = payload;
     // Compression shares the run's provider, so it must share the same wire protocol:
     // the browser resolved `apiMode` from the provider switch, a server run has to as well.
-    const apiMode = await this.getResponseApiMode(payload.provider);
+    const apiMode = isPersonalChatRoute(payload.provider)
+      ? undefined
+      : await this.getResponseApiMode(payload.provider);
     let content = '';
     let usage: LLMStreamResult['usage'];
     let streamError: unknown;
@@ -514,8 +529,15 @@ export class ServerLLMTransport implements LLMTransport {
    * the run's attempts; a relayed one gets its own call id outside the attempt
    * numbering.
    */
-  private async createStreamRuntime(provider: string) {
-    const state = (await this.ctx.loadAgentState?.(this.ctx.operationId)) ?? undefined;
+  private async createStreamRuntime(
+    provider: string,
+    model: string,
+    state?: LLMAttemptInput['state'],
+  ) {
+    if (isPersonalChatRoute(provider)) {
+      const { serverDB, userId, workspaceId } = this.ctx;
+      return initPersonalChatRuntime(serverDB, userId!, provider, model, workspaceId, 'flash');
+    }
     const site = await this.getExecutionSite(provider, state);
 
     if (site.site === 'unavailable') {
@@ -523,16 +545,13 @@ export class ServerLLMTransport implements LLMTransport {
     }
     if (site.site === 'client') {
       this.relayStreamCount += 1;
-      return {
-        runtime: this.createRelayRuntime(provider, site, {
-          attempt: 1,
-          callId: `${buildLlmRelayCallId(this.ctx.operationId, this.ctx.stepIndex, this.relayGeneration, 1)}:stream${this.relayStreamCount}`,
-        }),
-        state,
-      };
+      return this.createRelayRuntime(provider, site, {
+        attempt: 1,
+        callId: `${buildLlmRelayCallId(this.ctx.operationId, this.ctx.stepIndex, this.relayGeneration, 1)}:stream${this.relayStreamCount}`,
+      });
     }
 
-    return { runtime: await this.createModelRuntime(provider), state };
+    return this.createModelRuntime(provider);
   }
 
   /**

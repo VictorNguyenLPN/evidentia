@@ -24,6 +24,7 @@ import type { ChatToolPayload } from '@lobechat/types';
 import { RequestTrigger } from '@lobechat/types';
 
 import { isLegalToolAllowed } from '@/const/legalPolicy';
+import { isPersonalChatRoute } from '@/const/personalChatApi';
 import { AgentModel } from '@/database/models/agent';
 import { AgentOperationModel } from '@/database/models/agentOperation';
 import {
@@ -348,6 +349,9 @@ export class ServerToolTransport implements ToolTransport {
               memoryToolPermission: context.state.world?.agent?.chatConfig?.memory?.toolPermission,
               messageId: context.state.origin?.sourceMessageId,
               operationId,
+              ...(isPersonalChatRoute(context.state.modelRuntimeConfig?.provider ?? '') && {
+                personalEmbedding: true,
+              }),
               projectId: context.state.origin?.projectId,
               projectSkills: resolveRunProjectSkills(
                 context.state.plan,
