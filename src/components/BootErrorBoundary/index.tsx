@@ -1,7 +1,9 @@
 'use client';
 
 import { type ErrorInfo, type ReactNode } from 'react';
-import { Component } from 'react';
+import { Component, useLayoutEffect } from 'react';
+
+import { removeStaticLoadingScreen } from '@/spa/loadingScreen';
 
 export interface BootErrorBoundaryProps {
   children: ReactNode;
@@ -21,6 +23,20 @@ interface BootErrorBoundaryState {
 const DEFAULT_MAX_RELOADS = 1;
 const RELOAD_SESSION_KEY = 'lobe:boot:hard-reload-attempts';
 const FORCE_RELOAD_QUERY_KEY = '__lobe_force_reload';
+
+// Rendered before the app's locale and theme providers are available.
+const BootFailure = () => {
+  useLayoutEffect(() => removeStaticLoadingScreen({ force: true }), []);
+
+  return (
+    <main data-spa-boot-feedback>
+      <p role="alert">Something went wrong while loading this page.</p>
+      <button type="button" onClick={() => window.location.reload()}>
+        Reload
+      </button>
+    </main>
+  );
+};
 
 /**
  * BootErrorBoundary guards the SPA bootstrap process. If we hit an error before
@@ -150,4 +166,4 @@ class BootErrorBoundary extends Component<BootErrorBoundaryProps, BootErrorBound
   }
 }
 
-export { BootErrorBoundary };
+export { BootErrorBoundary, BootFailure };

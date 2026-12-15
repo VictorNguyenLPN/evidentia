@@ -20,6 +20,7 @@ import {
   sharedRendererDefine,
   sharedRendererPlugins,
 } from './plugins/vite/sharedRendererConfig';
+import { spaBootFeedback } from './plugins/vite/spaBootFeedback';
 import { vercelSkewProtection } from './plugins/vite/vercelSkewProtection';
 import { createViteWatchOptions } from './plugins/vite/watchOptions';
 
@@ -98,6 +99,7 @@ export default defineConfig({
   },
   plugins: [
     isDev && pnpmInstallCacheKey(__dirname),
+    spaBootFeedback(path.resolve(__dirname, 'index.html')),
     isMobile &&
       isDev && {
         name: 'mobile-runtime-html-dev-entry',
