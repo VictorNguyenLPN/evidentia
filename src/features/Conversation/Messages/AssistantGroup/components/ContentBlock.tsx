@@ -12,7 +12,7 @@ import { ErrorContent } from '../../../ChatItem/components/ErrorContent';
 import { ConversationStepDetailsContext } from '../../../components/ConversationStepDetailsContext';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../../store';
 import { ImageFileListViewer } from '../../components/ImageFileListViewer';
-import { PublicLawSearchStatus, PublicLawSources } from '../../components/PublicLawSources';
+import { PublicLawSearchStatus } from '../../components/PublicLawSources';
 import { hasRenderableReasoning, Reasoning } from '../../components/Reasoning';
 import { SearchGrounding } from '../../components/SearchGrounding';
 import { Tools } from '../Tools';
@@ -40,7 +40,6 @@ const ContentBlock = memo<ContentBlockProps>(
     disableMarkdownStreaming,
     hasToolsOverride,
     metadata,
-    projection,
     projectionKey,
     showTaskCompletionNotice,
   }) => {
@@ -174,10 +173,6 @@ const ContentBlock = memo<ContentBlockProps>(
               id={id}
             />
           </SafeBoundary>
-        )}
-
-        {publicLawSearch && (projection !== 'workflow' || hasContent) && (
-          <PublicLawSources messageId={id} search={publicLawSearch} />
         )}
 
         <AssistantMessageNotice finishType={finishType} />

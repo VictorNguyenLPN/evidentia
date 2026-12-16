@@ -3,7 +3,7 @@ import { Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRight, Search } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
@@ -15,6 +15,8 @@ import { legalDocumentSelectors } from '@/store/legalDocument/selectors';
 import { useLegalDocumentStore } from '@/store/legalDocument/store';
 
 import { useConversationStore } from '../../store';
+import { normalizeThinkTags, processWithArtifact } from '../../utils/markdown';
+import { selectCitedPublicLawSources } from './publicLawCitation';
 import { publicLawReferenceId, resolveReferenceArticle } from './publicLawReference';
 
 const styles = stylex.create({
@@ -132,28 +134,41 @@ const Reference = ({
 };
 
 export const PublicLawSources = ({
+  content,
+  hasWebCitations,
   messageId,
   search,
 }: {
+  content: string;
+  hasWebCitations: boolean;
   messageId: string;
   search: PublicLawSearch;
 }) => {
   const { t } = useTranslation('chat');
-  if (!search.references?.length && !search.sources?.length) return null;
+  const { references, sources } = useMemo(
+    () =>
+      selectCitedPublicLawSources(
+        normalizeThinkTags(processWithArtifact(content)),
+        search,
+        !hasWebCitations,
+      ),
+    [content, hasWebCitations, search],
+  );
+  if (!references?.length && !sources?.length) return null;
 
   const heading = t('publicLawSearch.sources');
   return (
     <section {...stylex.props(styles.section)} aria-label={heading}>
       <Text strong>{heading}</Text>
-      {search.references?.length ? (
+      {references?.length ? (
         <ol {...stylex.props(styles.references)}>
-          {search.references.map((reference) => (
+          {references.map((reference) => (
             <Reference key={reference.number} messageId={messageId} reference={reference} />
           ))}
         </ol>
       ) : (
         <ol {...stylex.props(styles.list)}>
-          {search.sources?.map(({ documentId, identity, title }) => (
+          {sources?.map(({ documentId, identity, title }) => (
             <li {...stylex.props(styles.entry)} key={documentId}>
               <Link to={publicDocumentPath(documentId)}>{title}</Link>
               {identity && identity !== title && (

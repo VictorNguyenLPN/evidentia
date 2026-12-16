@@ -4,7 +4,11 @@ import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
 import { describe, expect, it } from 'vitest';
 
-import { PUBLIC_LAW_CITATION_TAG, rehypePublicLawCitations } from './publicLawCitation';
+import {
+  PUBLIC_LAW_CITATION_TAG,
+  rehypePublicLawCitations,
+  selectCitedPublicLawSources,
+} from './publicLawCitation';
 
 const references: PublicLawReference[] = [2, 3].map((article, index) => ({
   articlePath: [`Điều ${article}`],
@@ -61,5 +65,45 @@ describe('public legal citations in assistant Markdown', () => {
         { properties: { referenceNumber: 2 }, tagName: PUBLIC_LAW_CITATION_TAG },
       ],
     });
+  });
+});
+
+describe('References in a public legal answer', () => {
+  it.each(['Điều 3 [2].', 'Điều 3 [2](/public-documents/blhs).'])(
+    'keeps only the cited article and preserves its number in %s',
+    (answer) => {
+      const search = { references, status: 'found' as const };
+      expect(selectCitedPublicLawSources(answer, search, true)).toEqual({
+        references: [references[1]],
+      });
+    },
+  );
+
+  it('does not show uncited document sources as a fallback for article references', () => {
+    const [source] = references;
+    const search = { references, sources: [source], status: 'found' as const };
+    expect(selectCitedPublicLawSources('No citation.', search, true)).toEqual({ references: [] });
+  });
+
+  it('ignores references in code, unrelated links, and bare web citations', () => {
+    const search = { references, status: 'found' as const };
+    expect(
+      selectCitedPublicLawSources('`[1]` [2](/public-documents/other) và [1].', search, false),
+    ).toEqual({ references: [] });
+  });
+
+  it('keeps legacy document sources only if the answer links to them', () => {
+    const cited = { documentId: 'blhs', identity: '100/2015/QH13', title: 'Bộ luật Hình sự' };
+    const unused = { documentId: 'other', identity: '2/2025', title: 'Văn bản khác' };
+    expect(
+      selectCitedPublicLawSources(
+        '[Bộ luật Hình sự](/public-documents/blhs)',
+        {
+          sources: [unused, cited],
+          status: 'found',
+        },
+        true,
+      ),
+    ).toEqual({ sources: [cited] });
   });
 });

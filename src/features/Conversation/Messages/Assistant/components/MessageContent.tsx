@@ -87,7 +87,14 @@ const MessageContent = memo<UIChatMessage>(
             tempDisplayContent={metadata?.tempDisplayContent}
           />
         )}
-        {publicLaw && <PublicLawSources messageId={id} search={publicLaw} />}
+        {publicLaw && (
+          <PublicLawSources
+            content={content}
+            hasWebCitations={!!search?.citations?.length}
+            messageId={id}
+            search={publicLaw}
+          />
+        )}
         {showImageItems && <ImageFileListViewer items={imageList} />}
       </Flexbox>
     );

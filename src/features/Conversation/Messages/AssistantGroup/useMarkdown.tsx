@@ -7,7 +7,7 @@ export const useMarkdown = (id: string, disableStreaming = false, content?: stri
   );
   const search = useConversationStore((s) => dataSelectors.getDbMessageById(id)(s)?.search);
 
-  return useChatMarkdown({
+  const markdown = useChatMarkdown({
     citations: search?.citations,
     enableStream: !disableStreaming,
     content,
@@ -15,4 +15,5 @@ export const useMarkdown = (id: string, disableStreaming = false, content?: stri
     isGenerating,
     legalReferences: search?.publicLaw?.references,
   });
+  return { ...markdown, search };
 };

@@ -1,8 +1,10 @@
-import type { PublicLawReference } from '@lobechat/types';
+import type { PublicLawReference, PublicLawSearch } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
-import type remarkRehype from 'remark-rehype';
+import { remark } from 'remark';
+import remarkGfm from 'remark-gfm';
+import remarkRehype from 'remark-rehype';
 import { SKIP, visit } from 'unist-util-visit';
 
 import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
@@ -18,6 +20,7 @@ export const PUBLIC_LAW_CITATION_TAG = 'public-law-citation';
 
 const numericLabel = /^(?:\[([1-9]\d*)\]|([1-9]\d*))$/;
 const inlineNumber = /(?<![\p{L}\p{N}_[])\[([1-9]\d*)\](?![\p{L}\p{N}_\]])/gu;
+const citationMarkdown = remark().use(remarkGfm).use(remarkRehype);
 
 const citationNode = (reference: PublicLawReference): Element => ({
   children: [{ type: 'text', value: `[${reference.number}]` }],
@@ -68,6 +71,33 @@ export const rehypePublicLawCitations = (
       parent.children.splice(index, 1, ...parts);
       return [SKIP, index + parts.length];
     });
+  };
+};
+
+export const selectCitedPublicLawSources = (
+  content: string,
+  { references, sources }: PublicLawSearch,
+  allowBareNumbers: boolean,
+) => {
+  if (!content || (!references?.length && !sources?.length)) return {};
+  const tree = citationMarkdown.runSync(citationMarkdown.parse(content));
+
+  if (references?.length) {
+    rehypePublicLawCitations(references, allowBareNumbers)(tree);
+    const cited = new Set<number>();
+    visit(tree, 'element', ({ tagName, properties }) => {
+      if (tagName === PUBLIC_LAW_CITATION_TAG && typeof properties.referenceNumber === 'number')
+        cited.add(properties.referenceNumber);
+    });
+    return { references: references.filter(({ number }) => cited.has(number)) };
+  }
+
+  const links = new Set<string>();
+  visit(tree, 'element', ({ tagName, properties }) => {
+    if (tagName === 'a' && typeof properties.href === 'string') links.add(properties.href);
+  });
+  return {
+    sources: sources?.filter(({ documentId }) => links.has(publicDocumentPath(documentId))),
   };
 };
 

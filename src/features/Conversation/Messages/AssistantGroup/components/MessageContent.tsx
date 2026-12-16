@@ -10,6 +10,7 @@ import {
   NoReplyNotice,
   resolveNoReplyReason,
 } from '@/features/Conversation/Messages/components/NoReplyNotice';
+import { PublicLawSources } from '@/features/Conversation/Messages/components/PublicLawSources';
 import { RichContentRenderer } from '@/features/Conversation/Messages/components/RichContentRenderer';
 
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../../store';
@@ -61,7 +62,11 @@ const MessageContent = memo<MessageContentProps>(
     // Once a tool call exists below this block's text, the text is already
     // finalized — skip the streaming/fade-in animation so settled content above
     // a tool doesn't keep re-animating.
-    const { drawer, markdownProps } = useMarkdown(id, disableStreaming || hasTools, content);
+    const { drawer, markdownProps, search } = useMarkdown(
+      id,
+      disableStreaming || hasTools,
+      content,
+    );
 
     if (!content && !hasTools) return <ContentLoading id={id} startTime={createdAt} />;
 
@@ -95,6 +100,14 @@ const MessageContent = memo<MessageContentProps>(
           >
             {message}
           </MarkdownMessage>
+          {search?.publicLaw && (
+            <PublicLawSources
+              content={content}
+              hasWebCitations={!!search.citations?.length}
+              messageId={id}
+              search={search.publicLaw}
+            />
+          )}
         </>
       )
     );
