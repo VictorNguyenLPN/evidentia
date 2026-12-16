@@ -1,20 +1,15 @@
 import { toNextJsHandler } from 'better-auth/next-js';
 import type { NextRequest } from 'next/server';
 
-import { getAdminOrigin, isAdminHost } from '@/libs/better-auth/adminOrigin';
 import { getRequestAuth } from '@/libs/better-auth/requestAuth';
 import { stripEmptyUntypedBody } from '@/libs/better-auth/requestBody';
 
 const jsonContentTypeRegex = /^application\/(?:[a-z0-9.+-]*\+)?json/i;
 
 const authHandler = async (request: Request) => {
-  const origin = getAdminOrigin();
   const { pathname } = new URL(request.url);
-  if (
-    pathname.startsWith('/api/auth/admin/') &&
-    (!isAdminHost(request.headers, origin) ||
-      (request.method === 'POST' && request.headers.get('origin') !== origin))
-  ) {
+  // The plugin supplies account/session schema and ban hooks. Admin writes use the Evidentia router.
+  if (pathname.startsWith('/api/auth/admin/')) {
     return Response.json({ message: 'Forbidden' }, { status: 403 });
   }
 
