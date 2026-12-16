@@ -505,6 +505,28 @@ describe('ErrorMessageExtra', () => {
     expect(screen.getByText('response.GoogleAIBlockReason.SAFETY')).toBeInTheDocument();
   });
 
+  it('renders the Google recitation guidance without technical details', () => {
+    const { container } = render(
+      <ErrorMessageWithContent
+        data={{
+          error: {
+            body: {
+              context: { finishReason: 'RECITATION' },
+              message: 'Gemini flagged the answer for recitation.',
+              provider: 'google',
+              traceId: 'trace-google-block',
+            },
+            type: 'ProviderContentPolicyViolation',
+          },
+          id: 'msg-google-recitation',
+        }}
+      />,
+    );
+
+    expect(screen.getByText('response.GoogleAIBlockReason.RECITATION')).toBeVisible();
+    expect(container.querySelector('pre')).toBeNull();
+  });
+
   it('renders the business rate-limit fallback for the canonical runtime code', () => {
     serverConfigMock.enableBusinessFeatures = true;
 

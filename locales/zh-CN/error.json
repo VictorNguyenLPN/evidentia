@@ -92,7 +92,7 @@
   "response.GoogleAIBlockReason.LANGUAGE": "请求的语言不受支持。请尝试使用支持的语言。",
   "response.GoogleAIBlockReason.OTHER": "内容因未知原因被屏蔽。请重新措辞后再试。",
   "response.GoogleAIBlockReason.PROHIBITED_CONTENT": "内容可能包含禁止内容。请调整后再试。",
-  "response.GoogleAIBlockReason.RECITATION": "内容因复述风险被屏蔽。请使用更原创的措辞后再试。",
+  "response.GoogleAIBlockReason.RECITATION": "Gemini 的回答与现有文本过于相似，生成已停止。请尝试请求简短摘要。",
   "response.GoogleAIBlockReason.SAFETY": "内容因安全原因被屏蔽。请调整后再试。",
   "response.GoogleAIBlockReason.SPII": "内容可能包含敏感个人信息（SPII）。请移除敏感信息后再试。",
   "response.GoogleAIBlockReason.default": "内容被屏蔽（{{blockReason}}）。请调整后再试。",

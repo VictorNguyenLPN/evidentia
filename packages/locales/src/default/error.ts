@@ -153,7 +153,7 @@ export default {
   'response.GoogleAIBlockReason.PROHIBITED_CONTENT':
     'The content may contain prohibited content. Please adjust it and try again.',
   'response.GoogleAIBlockReason.RECITATION':
-    'The content was blocked due to recitation risk. Please use more original wording and try again.',
+    'Gemini stopped because its answer closely matched existing text. Try asking for a short summary.',
   'response.GoogleAIBlockReason.SAFETY':
     'The content was blocked for safety reasons. Please adjust it and try again.',
   'response.GoogleAIBlockReason.SPII':
