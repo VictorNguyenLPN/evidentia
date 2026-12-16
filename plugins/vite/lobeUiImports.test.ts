@@ -1,7 +1,11 @@
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
 import { build, createServer, type Plugin } from 'vite';
 import { describe, expect, it } from 'vitest';
 
-import { lobeUiImports, parseBarrel } from './lobeUiImports';
+import { __testing, lobeUiImports, parseBarrel } from './lobeUiImports';
 
 const ENTRY_ID = '\0lobe-ui-imports-fixture.mjs';
 
@@ -45,6 +49,44 @@ describe('parseBarrel', () => {
 });
 
 describe('lobeUiImports', () => {
+  it('resolves the UI provider and modal host from the same install in a nested app', async () => {
+    const root = await mkdtemp(path.join(tmpdir(), 'lobe-ui-imports-'));
+    const nestedUi = path.join(root, 'node_modules/@lobehub/ui');
+    let server: Awaited<ReturnType<typeof createServer>> | undefined;
+
+    try {
+      await mkdir(path.join(nestedUi, 'es'), { recursive: true });
+      await Promise.all([
+        writeFile(
+          path.join(root, 'entry.mjs'),
+          "import { ConfigProvider, ModalHost } from '@lobehub/ui'; export { ConfigProvider, ModalHost };",
+        ),
+        writeFile(
+          path.join(nestedUi, 'package.json'),
+          JSON.stringify({ exports: { './es/*': './es/unused.mjs' }, name: '@lobehub/ui' }),
+        ),
+        writeFile(path.join(nestedUi, 'es/unused.mjs'), 'export {};'),
+      ]);
+      server = await createServer({
+        configFile: false,
+        logLevel: 'silent',
+        optimizeDeps: { noDiscovery: true },
+        plugins: [...lobeUiImports()],
+        root,
+        server: { watch: null, ws: false },
+      });
+
+      const entry = await server.transformRequest('/entry.mjs');
+      const host = await server.transformRequest(`${__testing.NAMED_EXPORT_PREFIX}:ModalHost`);
+
+      expect(entry?.code).toContain('/es/ConfigProvider/index.mjs');
+      expect(host?.code).toContain('/es/Modal/imperative.mjs');
+    } finally {
+      await server?.close();
+      await rm(root, { force: true, recursive: true });
+    }
+  });
+
   it('rewrites UI imports from versioned dependency modules in dev', async () => {
     const server = await createServer({
       configFile: false,

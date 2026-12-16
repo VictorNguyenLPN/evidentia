@@ -76,32 +76,27 @@ const namedExportProxy = (maps: Record<string, Barrel>): Plugin => ({
     if (!id.startsWith(RESOLVED_NAMED_EXPORT_PREFIX)) return;
 
     const [barrel, member] = id.slice(RESOLVED_NAMED_EXPORT_PREFIX.length).split(':');
+    const { file, members } = maps[barrel];
     const barrelIndex = `@lobehub/ui/es/${barrel ? `${barrel}/` : ''}index`;
-    // transform-imports rewrites `import()`, `export *` and side-effect imports
-    // with an empty member, so there is no single export to forward.
-    if (!member) return `export * from '${barrelIndex}';`;
+    const entry = members[member];
+    const specifier = entry?.source ?? barrelIndex;
+    // Resolve from the barrel that provided the map so nested app installs
+    // cannot split UI providers and their consumers across package copies.
+    const source = JSON.stringify((await this.resolve(specifier, file))?.id ?? specifier);
 
-    const entry = maps[barrel]?.members[member];
-    if (!entry) return `export { ${member} as default } from '${barrelIndex}';`;
-
-    // Bare specifiers such as react-error-boundary are dependencies of
-    // @lobehub/ui, not of the app, so they only resolve from the barrel's own
-    // location under pnpm's isolated node_modules.
-    const source = entry.source.startsWith('@lobehub/ui/es/')
-      ? entry.source
-      : ((await this.resolve(entry.source, maps[barrel].file))?.id ?? entry.source);
-
-    return `export { ${entry.imported} as default } from ${JSON.stringify(source)};`;
+    if (!member) return `export * from ${source};`;
+    return `export { ${entry?.imported ?? member} as default } from ${source};`;
   },
-  resolveId(id, importer) {
+  resolveId(id) {
     if (!id.startsWith(NAMED_EXPORT_PREFIX)) return;
 
     const [barrel, member] = id.slice(NAMED_EXPORT_PREFIX.length).split(':');
-    const entry = maps[barrel]?.members[member];
+    const { file, members } = maps[barrel];
+    const entry = members[member];
     // A default export needs no proxy module; pointing straight at the source
     // avoids one facade chunk per member shared between routes.
     if (entry?.imported === 'default' && entry.source.startsWith('@lobehub/ui/es/'))
-      return this.resolve(entry.source, importer);
+      return this.resolve(entry.source, file);
 
     return `\0${id}`;
   },
