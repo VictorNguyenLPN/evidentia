@@ -64,7 +64,7 @@ const LogoCard = ({ project }: CardProps) => {
         />
       }
     >
-      <ProjectIconPicker busy={busy} project={project} onSave={onIconChange} />
+      <ProjectIconPicker avatar={project.avatar} busy={busy} onSave={onIconChange} />
     </SettingCard>
   );
 };

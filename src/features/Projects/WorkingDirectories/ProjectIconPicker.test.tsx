@@ -46,7 +46,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
 
 const Picker = ({ project }: { project: ProjectDetail['project'] }) => {
   const { busy, onIconChange } = useProjectLogo(project);
-  return <ProjectIconPicker busy={busy} project={project} onSave={onIconChange} />;
+  return <ProjectIconPicker avatar={project.avatar} busy={busy} onSave={onIconChange} />;
 };
 const project = { id: 'p1', name: 'Research', avatar: null } as ProjectDetail['project'];
 beforeEach(() => {

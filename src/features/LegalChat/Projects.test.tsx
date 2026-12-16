@@ -91,8 +91,9 @@ vi.mock('@/features/AgentSidebar/Topic/List', () => ({
 vi.mock('@/features/Projects/DeleteProjectModal', () => ({
   createDeleteProjectModal: confirmDelete,
 }));
-vi.mock('./ProjectSettingsModal', () => ({ openProjectSettingsModal: settings }));
-vi.mock('./CreateProjectModal', () => ({ openCreateLegalProjectModal: create }));
+vi.mock('./ProjectSettingsModal', () => ({
+  openProjectSettingsModal: (id?: string) => (id ? settings(id) : create()),
+}));
 vi.mock('react-i18next', () => {
   const labels: Record<string, string> = {
     'create.title': 'New project',

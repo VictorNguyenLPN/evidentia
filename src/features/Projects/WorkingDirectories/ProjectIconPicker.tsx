@@ -1,8 +1,6 @@
 import { ActionIcon, Button, ColorPicker, Flexbox, Icon, primaryColors, Text } from '@lobehub/ui';
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import type { ProjectDetail } from '@/store/project';
 
 import { useCanManageProject } from '../useCanManageProject';
 import {
@@ -24,22 +22,32 @@ const PROJECT_ICON_COLORS = [
 ];
 
 export const ProjectIconPicker = ({
-  project,
+  avatar,
   busy,
+  onDraftChange,
   onSave,
 }: {
-  project: ProjectDetail['project'];
+  avatar?: string | null;
   busy: boolean;
-  onSave: (avatar: string) => Promise<unknown>;
+  onDraftChange?: (avatar: string) => void;
+  onSave?: (avatar: string) => Promise<unknown>;
 }) => {
   const { t } = useTranslation(['project', 'common']);
-  const saved = readProjectIconAppearance(project.avatar);
+  const saved = readProjectIconAppearance(avatar);
   const [iconId, setIconId] = useState(saved?.id ?? PROJECT_ICONS[0].id);
   const [color, setColor] = useState(saved?.color ?? DEFAULT_ICON_COLOR);
   const svgRef = useRef<SVGSVGElement>(null);
+  const draftChanged = useRef(false);
   const canManage = useCanManageProject();
   const SelectedIcon = (PROJECT_ICONS.find((item) => item.id === iconId) ?? PROJECT_ICONS[0]).icon;
   const changed = saved?.id !== iconId || saved?.color !== color;
+
+  useLayoutEffect(() => {
+    if (draftChanged.current && svgRef.current && onDraftChange) {
+      draftChanged.current = false;
+      onDraftChange(projectIconAvatar(svgRef.current));
+    }
+  });
 
   return (
     <Flexbox gap={12}>
@@ -55,7 +63,15 @@ export const ProjectIconPicker = ({
               icon={<Icon color={color} icon={option.icon} />}
               key={option.id}
               title={t(`settings.icons.${option.id}`)}
-              onClick={() => setIconId(option.id)}
+              onClick={() => {
+                draftChanged.current = !!onDraftChange;
+                if (option.id === iconId && svgRef.current && onDraftChange) {
+                  draftChanged.current = false;
+                  onDraftChange(projectIconAvatar(svgRef.current));
+                } else {
+                  setIconId(option.id);
+                }
+              }}
             />
           ))}
         </Flexbox>
@@ -67,18 +83,24 @@ export const ProjectIconPicker = ({
           presets={PROJECT_ICON_COLORS}
           trigger="field"
           value={color}
-          onChange={setColor}
-        />
-        <Button
-          disabled={!changed || busy || !canManage}
-          loading={busy}
-          type="primary"
-          onClick={() => {
-            if (svgRef.current) void onSave(projectIconAvatar(svgRef.current));
+          onChange={(next) => {
+            if (next === color) return;
+            draftChanged.current = !!onDraftChange;
+            setColor(next);
           }}
-        >
-          {t('save', { ns: 'common' })}
-        </Button>
+        />
+        {onSave && (
+          <Button
+            disabled={!changed || busy || !canManage}
+            loading={busy}
+            type="primary"
+            onClick={() => {
+              if (svgRef.current) void onSave(projectIconAvatar(svgRef.current));
+            }}
+          >
+            {t('save', { ns: 'common' })}
+          </Button>
+        )}
       </Flexbox>
     </Flexbox>
   );

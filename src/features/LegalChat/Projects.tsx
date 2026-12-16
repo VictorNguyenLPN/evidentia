@@ -23,9 +23,9 @@ import { compareTopicPins } from '@/store/chat/slices/topic/selectors';
 import { type ProjectListItem, useLoadedProjectList, useProjectStore } from '@/store/project';
 import { useProjectDirectoryStore, useProjectTopics } from '@/store/projectWorkingDirectory';
 
-import { openCreateLegalProjectModal } from './CreateProjectModal';
 import { legalChatPath } from './navigation';
 import { ProjectMenu } from './ProjectMenu';
+import { openProjectSettingsModal } from './ProjectSettingsModal';
 import { SidebarSection } from './SidebarSection';
 
 const styles = stylex.create({
@@ -174,7 +174,7 @@ export const LegalProjects = () => {
           icon={Plus}
           size="small"
           title={t('create.title')}
-          onClick={() => openCreateLegalProjectModal()}
+          onClick={() => openProjectSettingsModal()}
         />
       }
     >
@@ -188,7 +188,7 @@ export const LegalProjects = () => {
           <EmptyNavItem
             disabled={!allowed}
             title={t('sidebar.emptyAction')}
-            onClick={openCreateLegalProjectModal}
+            onClick={() => openProjectSettingsModal()}
           />
         }
         onRetry={sync.revalidate}

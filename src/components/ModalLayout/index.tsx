@@ -6,7 +6,7 @@ import { sx } from '@/styles/sx';
 
 const styles = stylex.create({
   body: { display: 'flex', flexDirection: 'column', gap: 16, minHeight: 0 },
-  heading: { color: cssVar.colorText, fontSize: 14, fontWeight: 600, lineHeight: 1.4, margin: 0 },
+  heading: { color: cssVar.colorText, fontSize: 14, fontWeight: 400, lineHeight: 1.4, margin: 0 },
   section: { display: 'flex', flexDirection: 'column', gap: 8, minWidth: 0 },
 });
 

@@ -7,6 +7,8 @@ import { useCanManageProject } from '@/features/Projects/useCanManageProject';
 import { ProjectProfileSettings } from '@/features/Projects/WorkingDirectories/GeneralSettings';
 import { useCurrentProjectDetail, useProjectStore } from '@/store/project';
 
+import { CreateLegalProjectContent } from './CreateProjectModal';
+
 export const ProjectSettingsContent = ({ projectId }: { projectId: string }) => {
   const { close } = useModalContext();
   const sync = useProjectStore((s) => s.useFetchProjectDetail)(projectId);
@@ -39,9 +41,13 @@ export const ProjectSettingsContent = ({ projectId }: { projectId: string }) => 
   );
 };
 
-export const openProjectSettingsModal = (projectId: string) =>
+export const openProjectSettingsModal = (projectId?: string) =>
   createModal({
-    content: <ProjectSettingsContent projectId={projectId} />,
+    content: projectId ? (
+      <ProjectSettingsContent projectId={projectId} />
+    ) : (
+      <CreateLegalProjectContent />
+    ),
     footer: null,
     title: t('settings.title', { ns: 'project' }),
     width: 640,

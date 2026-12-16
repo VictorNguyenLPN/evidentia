@@ -34,12 +34,18 @@ describe('legal project creation', () => {
     fireEvent.change(screen.getByRole('textbox', { name: 'create.nameLabel' }), {
       target: { value: '  Research  ' },
     });
+    fireEvent.change(screen.getByRole('textbox', { name: 'settings.description' }), {
+      target: { value: '  Case notes  ' },
+    });
     fireEvent.click(screen.getByRole('button', { name: 'create.action' }));
     await waitFor(() =>
-      expect(mocks.createProject).toHaveBeenCalledWith({
-        name: 'Research',
-        coordinatorAgentId: 'legal-agent',
-      }),
+      expect(mocks.createProject).toHaveBeenCalledWith(
+        expect.objectContaining({
+          name: 'Research',
+          description: 'Case notes',
+          coordinatorAgentId: 'legal-agent',
+        }),
+      ),
     );
     await waitFor(() => expect(mocks.navigate).toHaveBeenCalledWith('/?project=project-a'));
     expect(mocks.close).toHaveBeenCalledOnce();
