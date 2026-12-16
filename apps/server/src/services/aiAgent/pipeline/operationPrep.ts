@@ -15,6 +15,7 @@ import type { LobeChatDatabase } from '@lobechat/database';
 import type {
   EvalMemoryReference,
   LobeAgentAgencyConfig,
+  PublicLawSearch,
   WorkspaceInitResult,
 } from '@lobechat/types';
 import { getWorkingDirEffectivePath, RequestTrigger } from '@lobechat/types';
@@ -31,6 +32,7 @@ import type { AgentDocumentsService } from '@/server/services/agentDocuments';
 import { AgentEvalMemoryService } from '@/server/services/agentEvalMemory';
 import { deviceGateway } from '@/server/services/deviceGateway';
 import { FileService } from '@/server/services/file';
+import { resolvePublicLawChatContext } from '@/server/services/publicLaw/chatContext';
 import { redisService } from '@/server/services/redis';
 import { afterUnscoped } from '@/server/utils/scheduleAfterResponse';
 
@@ -234,6 +236,8 @@ export interface OperationPrepResult {
    * injects it.
    */
   projectInstructions?: ProjectInstructionFile[];
+  publicLawContext?: string;
+  publicLawSearch?: PublicLawSearch;
   userMemory?: ServerUserMemoryConfig;
 }
 
@@ -919,6 +923,18 @@ export const prepareOperation = async (
     }
   }
 
+  const publicLaw =
+    ctx.trigger === RequestTrigger.Chat && !shareGate
+      ? await resolvePublicLawChatContext({
+          agentId: resolvedAgentId,
+          db: deps.db,
+          messages: allMessages,
+          userId: deps.userId,
+          workspaceId: deps.workspaceId,
+        })
+      : undefined;
+  if (publicLaw) await throwIfExecutionAborted('public-document retrieval');
+
   return {
     activatableToolIds,
     allMessages,
@@ -928,6 +944,8 @@ export const prepareOperation = async (
     initialContext,
     operationSkillSet,
     projectInstructions,
+    publicLawContext: publicLaw?.context,
+    publicLawSearch: publicLaw?.search,
     userMemory,
   };
 };

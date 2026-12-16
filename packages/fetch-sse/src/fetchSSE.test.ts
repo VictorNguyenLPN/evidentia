@@ -381,6 +381,30 @@ describe('fetchSSE', () => {
     });
   });
 
+  it('keeps public document sources when the provider sends separate grounding', async () => {
+    const publicLaw = { status: 'skipped' };
+    const citations = [{ title: 'Web result', url: 'https://example.com' }];
+    const onMessageHandle = vi.fn();
+    const onFinish = vi.fn();
+    vi.mocked(fetchEventSource).mockImplementationOnce(async (_url, options) => {
+      await options.onopen?.(new Response());
+      options.onmessage?.({ data: JSON.stringify({ publicLaw }), event: 'grounding', id: '' });
+      options.onmessage?.({ data: JSON.stringify({ citations }), event: 'grounding', id: '' });
+      options.onmessage?.({ data: JSON.stringify('Reply'), event: 'text', id: '' });
+    });
+
+    await fetchSSE('/', { onFinish, onMessageHandle });
+
+    expect(onMessageHandle).toHaveBeenCalledWith({
+      grounding: { citations, publicLaw },
+      type: 'grounding',
+    });
+    expect(onFinish).toHaveBeenCalledWith(
+      'Reply',
+      expect.objectContaining({ grounding: { citations, publicLaw } }),
+    );
+  });
+
   it('should handle tool_calls event correctly', async () => {
     const mockOnMessageHandle = vi.fn();
     const mockOnFinish = vi.fn();

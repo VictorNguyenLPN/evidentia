@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { applyOperationInitSlots } from '@/server/services/agentRuntime/AgentRuntimeService/operationInitSlots';
+
 import { resolveOperationInitSlots } from './operationInitSlots';
 
 const discovery = (overrides: Record<string, unknown>) =>
@@ -10,6 +12,23 @@ const discovery = (overrides: Record<string, unknown>) =>
     ...overrides,
   }) as any;
 const prep = { deviceSystemInfo: { workingDirectory: '/srv/project' } } as any;
+
+it('preserves the public law evidence for every LLM step of the operation', async () => {
+  const slots = await resolveOperationInitSlots({
+    discovery: discovery({}),
+    initialContext: undefined as any,
+    prep: {
+      ...prep,
+      publicLawContext: 'Public document excerpt',
+      publicLawSearch: { status: 'found' },
+    },
+  });
+
+  expect(applyOperationInitSlots({}, slots).world?.publicLawContext).toBe(
+    'Public document excerpt',
+  );
+  expect(applyOperationInitSlots({}, slots).world?.publicLawSearch).toEqual({ status: 'found' });
+});
 
 describe('resolveOperationInitSlots — device binding', () => {
   it('binds a waking managed device to the operation', async () => {

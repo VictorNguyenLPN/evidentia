@@ -428,8 +428,10 @@ export const fetchSSE = async (url: string, options: RequestInit & FetchSSEOptio
         }
 
         case 'grounding': {
-          grounding = data;
-          options.onMessageHandle?.({ grounding: data, type: 'grounding' });
+          const publicLaw = grounding?.publicLaw;
+          const nextGrounding: GroundingSearch = publicLaw ? { ...data, publicLaw } : data;
+          grounding = nextGrounding;
+          options.onMessageHandle?.({ grounding: nextGrounding, type: 'grounding' });
           break;
         }
 

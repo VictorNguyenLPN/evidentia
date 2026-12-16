@@ -1,6 +1,7 @@
 // @vitest-environment node
 import {
   MANAGED_PROVIDER_ID,
+  REQUEST_AGENT_ID_HEADER,
   REQUEST_TOPIC_ID_HEADER,
   REQUEST_TRIGGER_HEADER,
 } from '@lobechat/const';
@@ -11,6 +12,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { auth } from '@/auth';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
+import { resolvePublicLawChatContext } from '@/server/services/publicLaw/chatContext';
 
 import { POST } from './route';
 
@@ -21,6 +23,11 @@ vi.mock('@/app/(backend)/middleware/auth/utils', () => ({
 vi.mock('@/server/modules/ModelRuntime', () => ({
   initModelRuntimeFromDB: vi.fn(),
   createTraceOptions: vi.fn().mockReturnValue({}),
+}));
+
+vi.mock('@/server/services/publicLaw/chatContext', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  resolvePublicLawChatContext: vi.fn(),
 }));
 
 const resolveProviderRelay = vi.hoisted(() => vi.fn());
@@ -100,6 +107,57 @@ describe('POST handler', () => {
   });
 
   describe('chat', () => {
+    it.each([RequestTrigger.Chat, RequestTrigger.FollowUp])(
+      'injects decision-selected evidence only for an interactive chat request (%s)',
+      async (trigger) => {
+        const publicLawDialogue = [{ content: 'Điều 123 quy định gì?', role: 'user' }];
+        const messages = [{ content: 'Prepared chat input', role: 'user' }];
+        request = new Request('https://test.com', {
+          body: JSON.stringify({ messages, model: 'test-model', publicLawDialogue }),
+          headers: { [REQUEST_AGENT_ID_HEADER]: 'inbox-agent', [REQUEST_TRIGGER_HEADER]: trigger },
+          method: 'POST',
+        });
+        const providerOutput = 'event: text\ndata: "reply"\n\n';
+        const chat = vi.fn().mockResolvedValue(
+          new Response(providerOutput, {
+            headers: { 'content-type': 'text/event-stream' },
+          }),
+        );
+        vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime({ chat }));
+        if (trigger === RequestTrigger.Chat)
+          vi.mocked(resolvePublicLawChatContext).mockResolvedValueOnce({
+            context: 'Public source [1]',
+            search: { status: 'found' },
+          });
+
+        const response = await POST(request, {
+          params: Promise.resolve({ provider: 'test-provider' }),
+        });
+
+        if (trigger === RequestTrigger.Chat) {
+          expect(resolvePublicLawChatContext).toHaveBeenCalledWith(
+            expect.objectContaining({
+              agentId: 'inbox-agent',
+              messages: publicLawDialogue,
+              userId: 'test-user-id',
+            }),
+          );
+          expect(chat.mock.calls[0][0].messages).toEqual([
+            { content: 'Public source [1]', role: 'system' },
+            ...messages,
+          ]);
+          expect(await response.text()).toBe(
+            'event: grounding\ndata: {"publicLaw":{"status":"found"}}\n\n' + providerOutput,
+          );
+        } else {
+          expect(resolvePublicLawChatContext).not.toHaveBeenCalled();
+          expect(chat.mock.calls[0][0].messages).toEqual(messages);
+          expect(await response.text()).toBe(providerOutput);
+        }
+        expect(chat.mock.calls[0][0]).not.toHaveProperty('publicLawDialogue');
+      },
+    );
+
     it.each([undefined, 'topic-123'])(
       'should pass topic %s to chat runtime metadata',
       async (topicId) => {

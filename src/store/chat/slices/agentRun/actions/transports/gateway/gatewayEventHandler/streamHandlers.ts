@@ -3,6 +3,7 @@ import type {
   LlmExecuteData,
   StreamChunkData,
 } from '@lobechat/agent-gateway-client';
+import { GroundingSearchSchema } from '@lobechat/types';
 import { pickNonEmptyString, toRecord } from '@lobechat/utils/object';
 
 import { llmRelayExecutor } from '@/services/llmRelay';
@@ -232,6 +233,20 @@ export const handleStreamChunk = (ctx: GatewayHandlerContext, event: AgentStream
             id: ctx.state.currentAssistantMessageId,
             type: 'updateMessage',
             value: { reasoning: { content: ctx.state.accumulatedReasoning } },
+          },
+          ctx.dispatchContext,
+        );
+      }
+    }
+
+    if (data.chunkType === 'grounding') {
+      const search = GroundingSearchSchema.safeParse(data.grounding);
+      if (search.success) {
+        ctx.get().internal_dispatchMessage(
+          {
+            id: ctx.state.currentAssistantMessageId,
+            type: 'updateMessage',
+            value: { search: search.data },
           },
           ctx.dispatchContext,
         );

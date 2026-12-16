@@ -39,6 +39,19 @@ describe('createGatewayEventHandler — stream lifecycle events', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
+
+  it('streams public document search metadata onto the live assistant message', async () => {
+    const store = createMockStore();
+    const handler = createHandler(store);
+    const grounding = { publicLaw: { status: 'empty' } };
+    handler(makeEvent('stream_chunk', { chunkType: 'grounding', grounding }));
+    await flush();
+
+    expect(store.internal_dispatchMessage).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'updateMessage', value: { search: grounding } }),
+      { operationId: 'op-1' },
+    );
+  });
   describe('stream_start', () => {
     it('should associate new message with operation and skip the DB refetch', async () => {
       const store = createMockStore();

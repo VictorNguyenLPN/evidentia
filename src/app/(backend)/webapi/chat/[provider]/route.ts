@@ -1,16 +1,22 @@
 import {
   MANAGED_PROVIDER_ID,
+  REQUEST_AGENT_ID_HEADER,
   REQUEST_TOPIC_ID_HEADER,
   REQUEST_TRIGGER_HEADER,
 } from '@lobechat/const';
 import { type ChatCompletionErrorPayload } from '@lobechat/model-runtime';
 import { AGENT_RUNTIME_ERROR_SET, awaitFirstResponseChunk } from '@lobechat/model-runtime';
-import { ChatErrorType, RequestTrigger } from '@lobechat/types';
+import { ChatErrorType, type PublicLawSearch, RequestTrigger } from '@lobechat/types';
+import { formatSSEEvent } from '@lobechat/utils/server';
 
 import { checkAuth } from '@/app/(backend)/middleware/auth';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 import { runRouteWithLlmRelayRequest } from '@/server/modules/AgentRuntime/llmRelay/requestScope';
 import { createTraceOptions } from '@/server/modules/ModelRuntime';
+import {
+  addPublicLawChatContext,
+  resolvePublicLawChatContext,
+} from '@/server/services/publicLaw/chatContext';
 import { type ChatStreamPayload } from '@/types/openai/chat';
 import { createErrorResponse } from '@/utils/errorResponse';
 import { getTracePayload } from '@/utils/trace';
@@ -20,6 +26,28 @@ import { resolveValidWorkspaceIdFromRequest } from '../../_utils/workspace';
 // If user don't use fluid compute, will build  failed
 // this enforce user to enable fluid compute
 export const maxDuration = 300;
+
+const attachPublicLawSearch = (response: Response, publicLaw: PublicLawSearch) => {
+  if (
+    !response.ok ||
+    !response.body ||
+    !response.headers.get('content-type')?.includes('text/event-stream')
+  )
+    return response;
+
+  const headers = new Headers(response.headers);
+  headers.delete('content-length');
+  const body = response.body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      start(controller) {
+        controller.enqueue(
+          new TextEncoder().encode(formatSSEEvent({ data: { publicLaw }, event: 'grounding' })),
+        );
+      },
+    }),
+  );
+  return new Response(body, { headers, status: response.status, statusText: response.statusText });
+};
 
 export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
   const provider = MANAGED_PROVIDER_ID;
@@ -36,8 +64,24 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
 
       // ============  2. create chat completion   ============ //
 
-      const data = (await req.json()) as ChatStreamPayload;
+      const { publicLawDialogue, ...data } = (await req.json()) as ChatStreamPayload & {
+        publicLawDialogue?: unknown;
+      };
       const trigger = req.headers.get(REQUEST_TRIGGER_HEADER) ?? RequestTrigger.Chat;
+      const publicLaw =
+        trigger === RequestTrigger.Chat &&
+        Array.isArray(publicLawDialogue) &&
+        Array.isArray(data.messages)
+          ? await resolvePublicLawChatContext({
+              agentId: req.headers.get(REQUEST_AGENT_ID_HEADER),
+              db: serverDB,
+              messages: publicLawDialogue,
+              signal: req.signal,
+              userId,
+              workspaceId,
+            })
+          : undefined;
+
       const tracePayload = getTracePayload(req);
 
       let traceOptions = {};
@@ -46,7 +90,10 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
         traceOptions = createTraceOptions(data, { provider, trace: tracePayload });
       }
 
-      const response = await modelRuntime.chat(data, {
+      const payload = publicLaw?.context
+        ? { ...data, messages: addPublicLawChatContext(data.messages, publicLaw.context) }
+        : data;
+      const response = await modelRuntime.chat(payload, {
         user: userId,
         ...traceOptions,
         metadata: {
@@ -58,7 +105,8 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
 
       // A routed chat can fail before its first byte (e.g. an empty completion); surface that
       // as the structured error below instead of the framework's 500 page.
-      return await awaitFirstResponseChunk(response);
+      const stream = await awaitFirstResponseChunk(response);
+      return publicLaw ? attachPublicLawSearch(stream, publicLaw.search) : stream;
     });
   } catch (e) {
     const {

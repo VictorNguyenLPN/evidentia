@@ -58,6 +58,8 @@ export const resolveOperationInitSlots = async ({
     operationCredentials: await discovery.credentialFactsPromise,
     operationSkillSet: prep.operationSkillSet,
     projectInstructions: prep.projectInstructions,
+    publicLawContext: prep.publicLawContext,
+    publicLawSearch: prep.publicLawSearch,
     searchDecision: discovery.searchDecision,
     toolSet: {
       activatableToolIds: prep.activatableToolIds,

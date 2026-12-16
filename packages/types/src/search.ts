@@ -32,10 +32,25 @@ export interface ImageCitationItem {
   title?: string;
 }
 
+const PublicLawSourceSchema = z.object({
+  documentId: z.string(),
+  identity: z.string(),
+  title: z.string(),
+  verificationStatus: z.string().nullable(),
+});
+
+export const PublicLawSearchSchema = z.object({
+  sources: z.array(PublicLawSourceSchema).optional(),
+  status: z.enum(['skipped', 'unavailable', 'failed', 'empty', 'found']),
+});
+
+export type PublicLawSearch = z.infer<typeof PublicLawSearchSchema>;
+
 export interface GroundingSearch {
   citations?: CitationItem[];
   imageResults?: ImageCitationItem[];
   imageSearchQueries?: string[];
+  publicLaw?: PublicLawSearch;
   searchQueries?: string[];
 }
 
@@ -59,5 +74,6 @@ export const GroundingSearchSchema = z.object({
     .optional(),
   imageResults: z.array(ImageCitationItemSchema).optional(),
   imageSearchQueries: z.array(z.string()).optional(),
+  publicLaw: PublicLawSearchSchema.optional(),
   searchQueries: z.array(z.string()).optional(),
 });

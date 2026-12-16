@@ -18,6 +18,7 @@ import type { ResolvedAgentConfig } from '@/services/chat/mecha';
 import type { FetchOptions } from '@/services/chat/types';
 import type { ChatStore } from '@/store/chat/store';
 import type { ChatStreamPayload } from '@/types/openai/chat';
+import { getPublicLawDialogue } from '@/utils/publicLawDialogue';
 
 export interface ClientLLMModelParameters {
   options: FetchOptions;
@@ -112,7 +113,7 @@ export class ClientContextBuilder implements ContextBuilder {
       }),
       messages: preparedMessages,
       modelParameters: {
-        options: prepared.options,
+        options: { ...prepared.options, publicLawDialogue: getPublicLawDialogue(messages) },
         params: {
           ...params,
           // The client transport builds the request from these params alone,
