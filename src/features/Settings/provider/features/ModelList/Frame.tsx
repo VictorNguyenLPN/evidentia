@@ -13,7 +13,7 @@ export const ProviderModelListFrame = ({ children }: PropsWithChildren) => {
       style={{
         background: mobile ? cssVar.colorBgContainer : undefined,
         paddingBottom: 16,
-        paddingTop: 8,
+        // paddingTop: 8,
       }}
     >
       {children}
@@ -26,7 +26,7 @@ export const ProviderModelListToolbar = ({ children }: PropsWithChildren) => (
     gap={12}
     style={{
       background: cssVar.colorBgContainer,
-      paddingBlock: densityVars.contentGap,
+      paddingBlock: 16,
       position: 'sticky',
       top: 0,
       zIndex: 15,
@@ -42,7 +42,7 @@ export const ProviderModelTabs = (
   <Tabs
     {...props}
     size="small"
-    style={{ marginBlockEnd: densityVars.contentGap, paddingInline: densityVars.contentGap }}
+    style={{ marginBlockEnd: densityVars.contentGap}}
     variant="square"
   />
 );

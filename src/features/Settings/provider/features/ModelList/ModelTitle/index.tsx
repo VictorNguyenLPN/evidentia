@@ -13,6 +13,7 @@ import { CircleX, EllipsisVertical, LucideRefreshCcwDot, PlusIcon } from 'lucide
 import { memo, use, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useIsAdminProviderSettings } from '@/features/Settings/Layout/ContextProvider';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { usePermission } from '@/hooks/usePermission';
 import { useAiInfraStore } from '@/store/aiInfra';
@@ -32,7 +33,8 @@ interface ModelFetcherProps {
 
 const ModelTitle = memo<ModelFetcherProps>(
   ({ provider, showAddNewModel = true, showModelFetcher = true }) => {
-    const { t } = useTranslation('modelProvider');
+    const { t } = useTranslation(['modelProvider', 'common']);
+    const systemAdmin = useIsAdminProviderSettings();
 
     const { allowed: canManageProvider, reason } = usePermission('manage_provider_key');
     const [
@@ -116,7 +118,27 @@ const ModelTitle = memo<ModelFetcherProps>(
                         if (!canManageProvider) return;
                         setFetchRemoteModelsLoading(true);
                         try {
-                          await fetchRemoteModelList(provider);
+                          await fetchRemoteModelList(
+                            provider,
+                            systemAdmin
+                              ? (changes, apply) => {
+                                  confirmModal({
+                                    content: (
+                                      <Flexbox gap={8}>
+                                        <Text>{t('common:admin.providerSyncCounts', changes)}</Text>
+                                        {!!changes.missing && (
+                                          <Text type="secondary">
+                                            {t('common:admin.providerSyncMissingHint')}
+                                          </Text>
+                                        )}
+                                      </Flexbox>
+                                    ),
+                                    onOk: apply,
+                                    title: t('common:admin.providerSyncPreview'),
+                                  });
+                                }
+                              : undefined,
+                          );
                         } catch (error) {
                           console.error(error);
 

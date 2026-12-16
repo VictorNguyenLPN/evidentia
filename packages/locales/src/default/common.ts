@@ -90,6 +90,11 @@ export default {
   'admin.providerImpactCounts':
     '{{users}} account settings · {{workspaces}} workspaces · {{pendingOperations}} open operations',
   'admin.providerImpactRoles': 'System recommendations: {{roles}}',
+  'admin.providerSyncCounts':
+    '{{added}} new · {{changed}} changed · {{missing}} absent from provider response',
+  'admin.providerSyncMissingHint':
+    'Missing entries remain available for a separate retirement decision.',
+  'admin.providerSyncPreview': 'Review catalog changes',
   'admin.routingConfirm': 'Apply this routing mode to eligible managed models?',
   'admin.routingEnabled': 'With routing on',
   'admin.routingNoProvider': 'No eligible provider',
