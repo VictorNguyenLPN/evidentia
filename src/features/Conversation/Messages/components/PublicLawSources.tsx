@@ -28,12 +28,7 @@ const styles = stylex.create({
   entry: { marginBlockStart: 4 },
   detail: { color: cssVar.colorTextSecondary },
   references: { listStyle: 'none', margin: 0, padding: 0 },
-  reference: {
-    // borderBottomColor: cssVar.colorBorderSecondary,
-    // borderBottomStyle: 'solid',
-    // borderBottomWidth: 1,
-    scrollMarginBlock: 16,
-  },
+  reference: { scrollMarginBlock: 16 },
   summary: {
     alignItems: 'start',
     backgroundColor: { 'default': 'transparent', ':hover': cssVar.colorFillTertiary },
@@ -44,7 +39,6 @@ const styles = stylex.create({
     gridTemplateColumns: 'auto minmax(0, 1fr) auto',
     listStyle: 'none',
     paddingBlock: 8,
-    // paddingInline: 6,
   },
   number: {
     color: cssVar.colorTextSecondary,
@@ -61,11 +55,6 @@ const styles = stylex.create({
   },
   chevronOpen: { transform: 'rotate(90deg)' },
   body: { paddingBlockEnd: 12, paddingInline: 12 },
-  referenceText: {
-    maxHeight: 'min(32vh, 18rem)',
-    overflowY: 'auto',
-    overscrollBehaviorY: 'contain',
-  },
   excerpt: { marginBlock: 6, overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' },
 });
 
@@ -125,25 +114,15 @@ const Reference = ({
         </summary>
         {open && (
           <div {...stylex.props(styles.body)}>
-            <div
-              {...stylex.props(styles.referenceText)}
-              aria-label={heading ?? title}
-              role="region"
-              tabIndex={0}
-            >
-              {article ? (
-                <LegalText
-                  body={{ preamble: [], sections: [article.section] }}
-                  showAnchors={false}
-                />
-              ) : (
-                excerpts.map((excerpt) => (
-                  <p {...stylex.props(styles.excerpt)} key={excerpt}>
-                    {excerpt}
-                  </p>
-                ))
-              )}
-            </div>
+            {article ? (
+              <LegalText body={{ preamble: [], sections: [article.section] }} showAnchors={false} />
+            ) : (
+              excerpts.map((excerpt) => (
+                <p {...stylex.props(styles.excerpt)} key={excerpt}>
+                  {excerpt}
+                </p>
+              ))
+            )}
             <Link to={href}>{t('publicLawSearch.openDocument')}</Link>
           </div>
         )}
