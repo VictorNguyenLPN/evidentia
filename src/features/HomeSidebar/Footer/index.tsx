@@ -25,8 +25,10 @@ import { openUserGuideModal } from '@/components/UserGuideModal';
 import { DOCUMENTS_REFER_URL, GITHUB } from '@/const/url';
 import { Billboard } from '@/features/Billboard';
 import { useBillboardMenuItems } from '@/features/Billboard/MenuItems';
+import { useCloseMobileNavDrawer } from '@/features/NavPanel/MobileDrawerContext';
 import { useActiveNavKey } from '@/features/NavPanel/useActiveNavKey';
 import { ThemeButton } from '@/features/User/UserPanel/ThemeButton';
+import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useNavLayout } from '@/hooks/useNavLayout';
 import { useAnalytics } from '@/libs/analytics/client';
@@ -80,6 +82,8 @@ const collectMenuKeys = (items: FooterMenuItems): string[] =>
 
 const Footer = memo(() => {
   const { t } = useTranslation('common');
+  const navigate = useWorkspaceAwareNavigate();
+  const closeDrawer = useCloseMobileNavDrawer();
   const { analytics } = useAnalytics();
   const { footer } = useNavLayout();
   const activeNavKey = useActiveNavKey();
@@ -179,7 +183,11 @@ const Footer = memo(() => {
       {
         icon: <Icon icon={Info} />,
         key: 'about',
-        label: <WorkspaceLink to="/settings/about">{t('about')}</WorkspaceLink>,
+        label: t('about'),
+        onClick: () => {
+          closeDrawer?.();
+          navigate('/settings/about');
+        },
       },
       ...(footer.showEvalEntry && footer.layout === 'compact'
         ? [
@@ -241,6 +249,8 @@ const Footer = memo(() => {
     };
   }, [
     trackMenuClick,
+    closeDrawer,
+    navigate,
     footer.showSettingsEntry,
     footer.layout,
     footer.hideGitHub,

@@ -193,6 +193,7 @@ const renderFooter = async ({
         <Route element={<div />} path="/" />
         <Route element={<div>Onboarding route</div>} path="/onboarding" />
         <Route element={<div>Settings page</div>} path="/settings" />
+        <Route element={<div>About settings page</div>} path="/settings/about" />
         <Route element={<div>Profile settings page</div>} path="/settings/profile" />
       </Routes>
     </MemoryRouter>,
@@ -242,6 +243,18 @@ describe('Footer settings entry', () => {
 });
 
 describe('Footer account menu', () => {
+  it('opens About from the signed-in Help submenu and dismisses the menu', async () => {
+    const user = userEvent.setup();
+    await renderFooter({ signedIn: true });
+    await user.click(screen.getByRole('button', { name: 'Test Reader Pro' }));
+    (await screen.findByRole('menuitem', { name: 'Help' })).focus();
+    await user.keyboard('{ArrowRight}');
+    await user.click(await screen.findByRole('menuitem', { name: 'About' }));
+
+    expect(await screen.findByText('About settings page')).toBeVisible();
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+  }, 20000);
+
   it('removes the account popup when navigating to Settings with an exit animation', async () => {
     const user = userEvent.setup();
     await renderFooter({ signedIn: true });
@@ -285,15 +298,11 @@ describe('Footer account menu', () => {
 });
 
 describe('Footer help menu tracking', () => {
-  it('opens the user guide and links About to its settings page', async () => {
+  it('opens the user guide from the help menu', async () => {
     const user = userEvent.setup();
     await renderFooter();
     await user.click(screen.getByRole('button', { name: 'Help' }));
-    expect(await screen.findByRole('link', { name: 'About' })).toHaveAttribute(
-      'href',
-      '/settings/about',
-    );
-    await user.click(screen.getByText('User guide'));
+    await user.click(await screen.findByRole('menuitem', { name: 'User guide' }));
     expect(openUserGuideModal).toHaveBeenCalledOnce();
   }, 20000);
 
