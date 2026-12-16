@@ -8,6 +8,7 @@ import type {
   TrashVisibility,
 } from '@lobechat/types';
 import {
+  ActionIcon,
   Button,
   Center,
   confirmModal,
@@ -27,7 +28,7 @@ import * as stylex from '@stylexjs/stylex';
 import { useSize } from 'ahooks';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
-import { Trash2Icon } from 'lucide-react';
+import { RotateCcwIcon, Trash2Icon } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -78,9 +79,6 @@ const EMPTY_COUNTS: TrashCountByType = {};
 const segmentedStyles = { item: { height: controlHeight.small } };
 
 const styles = stylex.create({
-  actionButton: {
-    borderWidth: 0,
-  },
   hidden: { display: 'none' },
   muted: {
     color: cssVar.colorTextSecondary,
@@ -457,31 +455,30 @@ const TrashList = ({ isWorkspace = false }: TrashListProps) => {
         if (!canManageItem(item)) return null;
         const busy = loadingIds.includes(item.id);
         return (
-          <Flexbox horizontal gap={16} onClick={(e) => e.stopPropagation()}>
-            <Button
-              className={stylex.props(styles.actionButton).className}
+          <Flexbox horizontal gap={4} onClick={(e) => e.stopPropagation()}>
+            <ActionIcon
+              outdent
+              aria-label={t('trash.actions.restore')}
+              icon={RotateCcwIcon}
               loading={busy}
-              size={'small'}
-              variant={'text'}
+              size="small"
+              title={t('trash.actions.restore')}
               onClick={() => handleRestore(item)}
-            >
-              {t('trash.actions.restore')}
-            </Button>
-            <Button
+            />
+            <ActionIcon
               danger
-              className={stylex.props(styles.actionButton).className}
+              aria-label={t('trash.actions.purge')}
               disabled={busy}
-              size={'small'}
-              variant={'text'}
+              icon={Trash2Icon}
+              size="small"
+              title={t('trash.actions.purge')}
               onClick={() => void handlePurge(item)}
-            >
-              {t('trash.actions.purge')}
-            </Button>
+            />
           </Flexbox>
         );
       },
       title: t('trash.columns.actions'),
-      width: 200,
+      width: 96,
     },
   ];
 
