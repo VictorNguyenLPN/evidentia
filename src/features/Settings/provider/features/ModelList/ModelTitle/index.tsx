@@ -80,6 +80,7 @@ const ModelTitle = memo<ModelFetcherProps>(
                 than holding a skeleton next to the title. */}
             {!isLoading && hasRemoteModels && (
               <ActionIcon
+                aria-label={t('providerModels.list.fetcher.clear')}
                 disabled={!canManageProvider}
                 icon={CircleX}
                 loading={clearRemoteModelsLoading}
@@ -88,8 +89,13 @@ const ModelTitle = memo<ModelFetcherProps>(
                 onClick={async () => {
                   if (!canManageProvider) return;
                   setClearRemoteModelsLoading(true);
-                  await clearObtainedModels(provider);
-                  setClearRemoteModelsLoading(false);
+                  try {
+                    await clearObtainedModels(provider);
+                  } catch {
+                    // The API client reports write errors.
+                  } finally {
+                    setClearRemoteModelsLoading(false);
+                  }
                 }}
               />
             )}
@@ -166,6 +172,7 @@ const ModelTitle = memo<ModelFetcherProps>(
                 {showAddNewModel && (
                   <Tooltip title={canManageProvider ? undefined : reason}>
                     <Button
+                      aria-label={t('providerModels.list.addNew')}
                       disabled={!canManageProvider}
                       icon={PlusIcon}
                       size={'small'}
@@ -201,7 +208,11 @@ const ModelTitle = memo<ModelFetcherProps>(
                     },
                   ]}
                 >
-                  <Button icon={EllipsisVertical} size={'small'} />
+                  <Button
+                    aria-label={t('more', { ns: 'common' })}
+                    icon={EllipsisVertical}
+                    size="small"
+                  />
                 </DropdownMenu>
               </Flexbox>
             </Flexbox>

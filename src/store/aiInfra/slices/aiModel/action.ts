@@ -355,10 +355,12 @@ export class AiModelActionImpl {
 
     this.#get().internal_toggleAiModelLoading(params.id, true);
 
-    await aiModelService.toggleModelEnabled({ ...params, providerId: activeAiProvider });
-    await this.#get().refreshAiModelList();
-
-    this.#get().internal_toggleAiModelLoading(params.id, false);
+    try {
+      await aiModelService.toggleModelEnabled({ ...params, providerId: activeAiProvider });
+      await this.#get().refreshAiModelList();
+    } finally {
+      this.#get().internal_toggleAiModelLoading(params.id, false);
+    }
   };
 
   /**

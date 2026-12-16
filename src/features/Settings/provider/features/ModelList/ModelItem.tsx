@@ -13,7 +13,7 @@ import * as stylex from '@stylexjs/stylex';
 import { LucidePencil, TrashIcon } from 'lucide-react';
 import { type AiProviderModelListItem } from 'model-bank';
 import { AiModelSourceEnum } from 'model-bank/aiModel';
-import React, { memo, use, useState } from 'react';
+import React, { memo, use } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ModelInfoTags } from '@/components/ModelSelect';
@@ -30,7 +30,12 @@ import { ProviderModelRow } from './Row';
 
 const styles = stylex.create({
   config: {
-    opacity: { default: 0, [stylex.when.ancestor(':hover')]: 1 },
+    opacity: {
+      'default': 0,
+      ':focus-within': 1,
+      [stylex.when.ancestor(':hover')]: 1,
+      '@media (hover: none)': 1,
+    },
     transition: 'all 100ms ease-in-out',
   },
 });
@@ -70,8 +75,6 @@ const ModelItem = memo<ModelItemProps>(
       ],
     );
 
-    const [checked, setChecked] = useState(enabled);
-
     const content = [
       releasedAt && t('providerModels.item.releasedAt', { releasedAt }),
       ...formatModelPricingLabels(type, pricing, t),
@@ -94,14 +97,18 @@ const ModelItem = memo<ModelItemProps>(
 
     const EnableSwitch = canToggle ? (
       <Switch
-        checked={checked}
-        disabled={!canManageProvider}
+        aria-label={t('providerModels.item.enable', { model: displayName || id })}
+        checked={enabled}
+        disabled={!canManageProvider || isModelLoading}
         loading={isModelLoading}
         size={'small'}
         onChange={async (e) => {
-          if (!canManageProvider) return;
-          setChecked(e);
-          await toggleModelEnabled({ enabled: e, id, source, type });
+          if (!canManageProvider || isModelLoading) return;
+          try {
+            await toggleModelEnabled({ enabled: e, id, source, type });
+          } catch {
+            // The API client reports write errors.
+          }
         }}
       />
     ) : null;
@@ -111,6 +118,7 @@ const ModelItem = memo<ModelItemProps>(
       ((style?: React.CSSProperties) => (
         <Flexbox horizontal className={stylex.props(styles.config).className} style={style}>
           <ActionIcon
+            aria-label={t('providerModels.item.config')}
             disabled={!canManageProvider}
             icon={LucidePencil}
             size={'small'}
@@ -123,6 +131,7 @@ const ModelItem = memo<ModelItemProps>(
           />
           {source !== AiModelSourceEnum.Builtin && (
             <ActionIcon
+              aria-label={t('providerModels.item.delete.title')}
               disabled={!canManageProvider}
               icon={TrashIcon}
               size={'small'}

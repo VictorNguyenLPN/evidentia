@@ -665,13 +665,16 @@ describe('AiModelAction', () => {
       expect(serviceSpy).not.toHaveBeenCalled();
     });
 
-    it('should handle service errors and throw without clearing loading state', async () => {
+    it('releases the model switch after a failed update and allows retry', async () => {
       const { result } = renderHook(() => useStore());
       const toggleLoadingSpy = vi
         .spyOn(result.current, 'internal_toggleAiModelLoading')
         .mockImplementation(() => {});
       vi.spyOn(result.current, 'refreshAiModelList').mockResolvedValue(undefined);
-      vi.spyOn(aiModelService, 'toggleModelEnabled').mockRejectedValue(new Error('Service error'));
+      const service = vi
+        .spyOn(aiModelService, 'toggleModelEnabled')
+        .mockRejectedValueOnce(new Error('Service error'))
+        .mockResolvedValue(undefined as any);
 
       await expect(async () => {
         await act(async () => {
@@ -680,8 +683,12 @@ describe('AiModelAction', () => {
       }).rejects.toThrow('Service error');
 
       expect(toggleLoadingSpy).toHaveBeenCalledWith('model-1', true);
-      // Loading state is not cleared when error occurs since there's no try-finally
-      expect(toggleLoadingSpy).toHaveBeenCalledTimes(1);
+      expect(toggleLoadingSpy).toHaveBeenLastCalledWith('model-1', false);
+      await act(async () => {
+        await result.current.toggleModelEnabled({ enabled: true, id: 'model-1' });
+      });
+      expect(service).toHaveBeenCalledTimes(2);
+      expect(toggleLoadingSpy).toHaveBeenLastCalledWith('model-1', false);
     });
   });
 
