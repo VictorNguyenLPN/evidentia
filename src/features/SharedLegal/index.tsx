@@ -79,7 +79,7 @@ export const SharedLegalPage = () => {
       ) : (
         <main {...stylex.props(styles.scroll)}>
           <div {...stylex.props(styles.mode)}>
-            {/* <Segmented
+            <Segmented
               label={t('sharedLegal.searchMode')}
               value={textMode ? 'text' : 'metadata'}
               options={[
@@ -94,7 +94,7 @@ export const SharedLegalPage = () => {
                   return next;
                 })
               }
-            /> */}
+            />
           </div>
           {textMode ? <TextSearch /> : <Catalogue />}
         </main>
