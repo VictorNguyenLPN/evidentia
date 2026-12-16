@@ -1929,6 +1929,8 @@ export default {
   'publicLawSearch.found': 'Searched public documents with vector search',
   'publicLawSearch.preparingAnswer': 'Preparing the answer…',
   'publicLawSearch.skipped': 'Public documents were not searched',
+  'publicLawSearch.openDocument': 'Open source document',
+  'publicLawSearch.openReference': 'Reference {{number}} · {{title}}',
   'publicLawSearch.sources': 'References',
   'publicLawSearch.unavailable': 'Public document search is unavailable',
   'publicLawSearch.unverified': 'Unverified source',

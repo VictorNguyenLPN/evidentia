@@ -39,7 +39,17 @@ const PublicLawSourceSchema = z.object({
   verificationStatus: z.string().nullable(),
 });
 
+const PublicLawReferenceSchema = PublicLawSourceSchema.extend({
+  articlePath: z.array(z.string()).min(1).optional(),
+  documentUpdatedAt: z.string().optional(),
+  excerpts: z.array(z.string()).min(1),
+  number: z.number().int().positive(),
+});
+
+export type PublicLawReference = z.infer<typeof PublicLawReferenceSchema>;
+
 export const PublicLawSearchSchema = z.object({
+  references: z.array(PublicLawReferenceSchema).optional(),
   sources: z.array(PublicLawSourceSchema).optional(),
   status: z.enum(['skipped', 'unavailable', 'failed', 'empty', 'found']),
 });

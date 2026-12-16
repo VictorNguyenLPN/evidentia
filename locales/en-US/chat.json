@@ -2175,6 +2175,8 @@
   "publicLawSearch.empty": "Vector search found no relevant public documents",
   "publicLawSearch.failed": "Public document search failed",
   "publicLawSearch.found": "Searched public documents with vector search",
+  "publicLawSearch.openDocument": "Open source document",
+  "publicLawSearch.openReference": "Reference {{number}} · {{title}}",
   "publicLawSearch.preparingAnswer": "Preparing the answer…",
   "publicLawSearch.skipped": "Public documents were not searched",
   "publicLawSearch.sources": "References",

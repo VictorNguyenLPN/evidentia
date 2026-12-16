@@ -87,6 +87,16 @@ describe('public document chat context', () => {
     expect(context).toContain('unverified');
     expect(context).not.toContain('Không liên quan');
     expect(result?.search).toEqual({
+      references: [
+        {
+          documentId: 'vb 123',
+          excerpts: ['Đoạn văn bản nguồn'],
+          identity: '123/2025',
+          number: 1,
+          title: 'Văn bản nguồn',
+          verificationStatus: 'unverified',
+        },
+      ],
       sources: [
         {
           documentId: 'vb 123',
@@ -100,6 +110,47 @@ describe('public document chat context', () => {
     const dialogue = [{ content: 'Existing persona', role: 'system' as const }];
     expect(addPublicLawChatContext(dialogue, context!)[0].content).toContain('Existing persona');
     expect(dialogue[0].content).toBe('Existing persona');
+  });
+
+  it('uses one numbered reference per article even when multiple clauses share a document', async () => {
+    mocks.decide.mockResolvedValue(decision(0.95));
+    const articles = [
+      { excerpt: 'Trích đoạn khoản 1', path: ['Điều 2. Cơ sở', 'Khoản 1'] },
+      { excerpt: 'Trích đoạn Điều 3', path: ['Điều 3. Nguyên tắc'] },
+      { excerpt: 'Trích đoạn khoản 2', path: ['Điều 2. Cơ sở', 'Khoản 2'] },
+      { excerpt: 'Trích đoạn Điều 5', path: ['Điều 5. Hiệu lực'] },
+    ];
+    mocks.retrieve.mockResolvedValue(
+      articles.map(({ excerpt, path }) => ({
+        documentId: 'blhs',
+        documentUpdatedAt: new Date('2026-01-01T00:00:00Z'),
+        excerpt,
+        hierarchyPath: ['Bộ luật Hình sự', 'Chương I', ...path],
+        identity: '100/2015/QH13',
+        score: 0.8,
+        title: 'Bộ luật Hình sự',
+        verificationStatus: null,
+      })),
+    );
+
+    const result = await resolvePublicLawChatContext(input);
+    expect(result?.search.references).toMatchObject([
+      {
+        articlePath: ['Chương I', 'Điều 2. Cơ sở'],
+        excerpts: ['Trích đoạn khoản 1', 'Trích đoạn khoản 2'],
+        number: 1,
+      },
+      {
+        articlePath: ['Chương I', 'Điều 3. Nguyên tắc'],
+        excerpts: ['Trích đoạn Điều 3'],
+        number: 2,
+      },
+      { articlePath: ['Chương I', 'Điều 5. Hiệu lực'], excerpts: ['Trích đoạn Điều 5'], number: 3 },
+    ]);
+    const context = JSON.parse(result!.context!.split('\n').at(-1)!);
+    expect(context.map(({ citation }: { citation: string }) => citation)).toEqual(
+      [1, 2, 1, 3].map((number) => `[${number}](/public-documents/blhs)`),
+    );
   });
 
   it('passes recent conversational text to the decision and skips unrelated agents and empty turns', async () => {

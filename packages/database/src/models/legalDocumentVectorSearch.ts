@@ -14,6 +14,7 @@ export const searchLegalDocumentVectors = async (
     const { rows } = await tx.execute<{
       chunkId: string;
       documentId: string;
+      documentUpdatedAt: Date | string;
       effectDate: string | null;
       effectStatus: string | null;
       excerpt: string;
@@ -33,6 +34,7 @@ export const searchLegalDocumentVectors = async (
         ORDER BY distance, chunk_id LIMIT 5
       )
       SELECT chunk.id AS "chunkId", law.id AS "documentId", law.identity, law.title,
+        law.updated_at AS "documentUpdatedAt",
         law.effect_date AS "effectDate", law.effect_status AS "effectStatus",
         law.metadata #>> '{quality,verificationStatus}' AS "verificationStatus",
         chunk.metadata #> '{legal,hierarchyPath}' AS "hierarchyPath",

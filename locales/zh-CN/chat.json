@@ -2175,6 +2175,8 @@
   "publicLawSearch.empty": "向量检索未找到相关公开文档",
   "publicLawSearch.failed": "公开文档检索失败",
   "publicLawSearch.found": "已通过向量检索搜索公开文档",
+  "publicLawSearch.openDocument": "打开源文档",
+  "publicLawSearch.openReference": "参考资料 {{number}} · {{title}}",
   "publicLawSearch.preparingAnswer": "正在准备回答…",
   "publicLawSearch.skipped": "未检索公开文档",
   "publicLawSearch.sources": "参考资料",

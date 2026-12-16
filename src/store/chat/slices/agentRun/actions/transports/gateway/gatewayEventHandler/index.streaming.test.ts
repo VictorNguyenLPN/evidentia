@@ -43,7 +43,22 @@ describe('createGatewayEventHandler — stream lifecycle events', () => {
   it('streams public document search metadata onto the live assistant message', async () => {
     const store = createMockStore();
     const handler = createHandler(store);
-    const grounding = { publicLaw: { status: 'empty' } };
+    const grounding = {
+      publicLaw: {
+        references: [
+          {
+            articlePath: ['Điều 2'],
+            documentId: 'law-1',
+            excerpts: ['Excerpt from article 2'],
+            identity: '1/2025',
+            number: 1,
+            title: 'Law 1',
+            verificationStatus: null,
+          },
+        ],
+        status: 'found',
+      },
+    };
     handler(makeEvent('stream_chunk', { chunkType: 'grounding', grounding }));
     await flush();
 

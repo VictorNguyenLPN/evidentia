@@ -21,7 +21,15 @@ const styles = stylex.create({
   },
 });
 
-const Section = ({ section, path }: { path: number[]; section: LegalSection }) => {
+const Section = ({
+  section,
+  path,
+  showAnchors,
+}: {
+  path: number[];
+  section: LegalSection;
+  showAnchors: boolean;
+}) => {
   const clause = /^(Khoản|Điểm)\s+(.+)$/u.exec(section.heading);
   const chapter = /^(Chương|Phần|Mục|Tiểu mục)\b/iu.test(section.heading);
   // Number clauses/points as a legal text, retaining any lead-in carried by the source heading.
@@ -34,7 +42,7 @@ const Section = ({ section, path }: { path: number[]; section: LegalSection }) =
   const alreadyNumbered =
     marker && new RegExp(`^\\s*${marker}[.)](?:\\s|$)`, 'u').test(section.paragraphs[0] ?? '');
   return (
-    <section id={legalSectionId(path)} {...stylex.props(styles.anchor)}>
+    <section id={showAnchors ? legalSectionId(path) : undefined} {...stylex.props(styles.anchor)}>
       {chapter ? (
         <h2 {...stylex.props(styles.chapter)}>{heading}</h2>
       ) : (
@@ -52,16 +60,27 @@ const Section = ({ section, path }: { path: number[]; section: LegalSection }) =
         </p>
       ))}
       {section.children.map((child, index) => (
-        <Section key={child.heading} path={[...path, index]} section={child} />
+        <Section
+          key={child.heading}
+          path={[...path, index]}
+          section={child}
+          showAnchors={showAnchors}
+        />
       ))}
     </section>
   );
 };
 
-export const LegalText = ({ body }: { body: LegalDocumentBody }) => (
+export const LegalText = ({
+  body,
+  showAnchors = true,
+}: {
+  body: LegalDocumentBody;
+  showAnchors?: boolean;
+}) => (
   <div {...stylex.props(styles.text)}>
     {!!body.preamble.length && (
-      <div id={LEGAL_PREAMBLE_ID} {...stylex.props(styles.anchor)}>
+      <div id={showAnchors ? LEGAL_PREAMBLE_ID : undefined} {...stylex.props(styles.anchor)}>
         {body.preamble.map((text, index) => (
           <p {...stylex.props(styles.paragraph)} key={index}>
             {text}
@@ -70,7 +89,7 @@ export const LegalText = ({ body }: { body: LegalDocumentBody }) => (
       </div>
     )}
     {body.sections.map((section, index) => (
-      <Section key={section.heading} path={[index]} section={section} />
+      <Section key={section.heading} path={[index]} section={section} showAnchors={showAnchors} />
     ))}
   </div>
 );

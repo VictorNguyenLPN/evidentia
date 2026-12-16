@@ -15,5 +15,6 @@ export const useMarkdown = (id: string, disableStreaming = false, content?: stri
     content,
     id,
     isGenerating,
+    legalReferences: item?.search?.publicLaw?.references,
   });
 };

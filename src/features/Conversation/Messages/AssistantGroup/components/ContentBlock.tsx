@@ -40,6 +40,7 @@ const ContentBlock = memo<ContentBlockProps>(
     disableMarkdownStreaming,
     hasToolsOverride,
     metadata,
+    projection,
     projectionKey,
     showTaskCompletionNotice,
   }) => {
@@ -175,7 +176,9 @@ const ContentBlock = memo<ContentBlockProps>(
           </SafeBoundary>
         )}
 
-        {publicLawSearch && <PublicLawSources search={publicLawSearch} />}
+        {publicLawSearch && (projection !== 'workflow' || hasContent) && (
+          <PublicLawSources messageId={id} search={publicLawSearch} />
+        )}
 
         <AssistantMessageNotice finishType={finishType} />
 
