@@ -33,6 +33,7 @@ export interface MessageMapKeyInput {
    * Used as subTopicId in group_agent scope
    */
   subAgentId?: string;
+  temporary?: boolean;
   /**
    * Thread ID (maps to subTopicId in thread scope)
    */
@@ -175,6 +176,7 @@ const generateKey = (context: MessageMapContext): string => {
  * - Otherwise: scope = 'main'
  */
 export const messageMapKey = (input: MessageMapKeyInput): string => {
+  if (input.temporary) return `temporary_${input.agentId}`;
   const context = toMessageMapContext(input);
   return generateKey(context);
 };

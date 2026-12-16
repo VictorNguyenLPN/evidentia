@@ -279,9 +279,13 @@ const ChatInput = memo<ChatInputProps>(
     }, [setChatInputOverlayHeight]);
 
     // Loading state from ConversationStore (bridged from ChatStore)
-    const isInputQueueBlocked = useChatStore((s) =>
+    const temporaryLoading = useConversationStore(
+      (s) => s.context.temporary && s.operationState.isInputLoading,
+    );
+    const isServerInputQueueBlocked = useChatStore((s) =>
       operationSelectors.isInputLoadingByContext(context)(s),
     );
+    const isInputQueueBlocked = temporaryLoading || isServerInputQueueBlocked;
     const isSendDispatchPending = useChatStore((s) =>
       operationSelectors.isSendDispatchPendingByContext(context)(s),
     );
@@ -345,7 +349,8 @@ const ChatInput = memo<ChatInputProps>(
 
       if (
         disableQueue &&
-        operationSelectors.isInputLoadingByContext(liveContext)(useChatStore.getState())
+        (storeApi.getState().operationState.isInputLoading ||
+          operationSelectors.isInputLoadingByContext(liveContext)(useChatStore.getState()))
       )
         return true;
 
@@ -432,7 +437,7 @@ const ChatInput = memo<ChatInputProps>(
         // normal path below: a rejected schedule (the picked time just went past,
         // the request failed) leaves no message row to recover the text from, so
         // an up-front clear would simply lose it.
-        if (storeApi.getState().scheduledSendAt) {
+        if (!sendContext.temporary && storeApi.getState().scheduledSendAt) {
           // The scheduled run is created server-side later and cannot switch
           // the picked branch or fork a worktree: refuse rather than drop them.
           if (needsSendTimeGit(snapshotDraftGit(sendContext, editorData))) {
@@ -620,7 +625,7 @@ const ChatInput = memo<ChatInputProps>(
         canRecordVoiceMessage={canRecordVoiceMessage}
         contextSelectionKey={contextKey}
         contextWindow={contextWindow}
-        draftKey={contextKey}
+        draftKey={context.temporary ? undefined : contextKey}
         feature={feature}
         getMessages={getMessages}
         leftActions={leftActions}

@@ -190,10 +190,6 @@ html.desktop[data-window-fullscreen] body {
 
 /* The Markdown renderers own these child elements, including the streaming wrapper. */
 :is([data-assistant-markdown], [data-assistant-markdown] > .streamdown-animated) {
-  & > :is(p, ol, ul, blockquote, h1, h2, h3, h4, h5, h6) {
-    max-inline-size: 82ch;
-  }
-
   & > :is(h1, h2, h3, h4, h5, h6) {
     margin-block: 1.4em 0.45em;
   }

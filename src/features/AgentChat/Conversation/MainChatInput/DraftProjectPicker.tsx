@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 
 import { useLoadedProjectList, useProjectStore } from '@/store/project';
 
-const noProject = '';
 const styles = stylex.create({
   label: {
     clipPath: 'inset(50%)',
@@ -41,11 +40,10 @@ export const DraftProjectPicker = ({
         popupMatchSelectWidth={220}
         prefix={Folder}
         size="small"
-        style={{ maxWidth: 164, minWidth: 0 }}
+        style={{ flex: 1, minWidth: 0 }}
         value={value}
         variant="borderless"
         options={[
-          { label: t('chat:taskProject.none'), value: noProject },
           ...(projects ?? []).map(({ id, name }) => ({ label: name, value: id })),
           ...(projects?.length === 0
             ? [{ disabled: true, label: t('chat:taskProject.empty'), value: '__empty__' }]
