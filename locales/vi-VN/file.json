@@ -248,6 +248,7 @@
   "libraries.chunkingStatus": "Trạng thái phân đoạn",
   "libraries.createPage": "Tạo trang",
   "libraries.documentType": "Loại",
+  "libraries.embeddingNoChunks": "Không có đoạn văn bản để tạo vector",
   "libraries.embeddingStatus": "Trạng thái nhúng",
   "libraries.embeddingWaitingForChunks": "Chờ phân đoạn",
   "libraries.failed": "Thất bại",

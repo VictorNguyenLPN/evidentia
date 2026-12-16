@@ -1,4 +1,5 @@
 export default {
+  'libraries.embeddingNoChunks': 'No text chunks to embed',
   'libraries.embeddingWaitingForChunks': 'Waiting for chunks',
   'sharedLegal.searchMode': 'Search mode',
   'sharedLegal.metadataMode': 'Title or number',

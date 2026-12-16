@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 
 import { resourceService } from '@/services/resource';
 import { getChunkTargetId, useFileStore } from '@/store/file';
+import { resourceListResource } from '@/store/file/slices/resource/projection';
 import { AsyncTaskStatus } from '@/types/asyncTask';
 import type { ResourceItem } from '@/types/resource';
 
@@ -23,21 +24,32 @@ export const useCheckTaskStatus = (data: IndexedItem[] | undefined) => {
             item.embeddingStatus === AsyncTaskStatus.Processing),
       )
       .map(getChunkTargetId) ?? [];
-  const activeKey = activeFileIds.join(',');
+  const activeKey = JSON.stringify([...new Set(activeFileIds)].sort());
+  const scope = resourceListResource.scope.use();
+  const origin = useFileStore.getState().getResourceListIdentity();
 
   // Poll every 5s to check if chunking/embedding status has changed
   useEffect(() => {
-    if (activeFileIds.length === 0) return;
+    const ids = JSON.parse(activeKey) as string[];
+    if (ids.length === 0) return;
     let current = true;
+    let pending = false;
+    const stillViewingList = () =>
+      current && useFileStore.getState().getResourceListIdentity() === origin;
 
     const interval = setInterval(() => {
+      if (pending || !stillViewingList()) return;
+      pending = true;
       void resourceService
-        .getResourceStatusesByIds(activeFileIds)
+        .getResourceStatusesByIds(ids)
         .then((items) => {
-          if (current) useFileStore.getState().patchLocalResourceStatuses(items);
+          if (stillViewingList()) useFileStore.getState().patchLocalResourceStatuses(items);
         })
         .catch((error) => {
-          console.error('Failed to sync knowledge item statuses:', error);
+          if (stillViewingList()) console.error('Failed to sync knowledge item statuses:', error);
+        })
+        .finally(() => {
+          pending = false;
         });
     }, 5000);
 
@@ -45,5 +57,5 @@ export const useCheckTaskStatus = (data: IndexedItem[] | undefined) => {
       current = false;
       clearInterval(interval);
     };
-  }, [activeKey]);
+  }, [activeKey, origin, scope]);
 };

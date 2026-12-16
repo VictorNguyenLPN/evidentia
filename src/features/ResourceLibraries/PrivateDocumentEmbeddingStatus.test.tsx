@@ -53,4 +53,15 @@ describe('private document embedding status', () => {
 
     expect(screen.getByText(/libraries\.stopped.*50%/)).toBeVisible();
   });
+
+  it('shows a terminal empty state when chunking completed with zero chunks', () => {
+    render(
+      <PrivateDocumentEmbeddingStatus
+        canEdit
+        row={{ ...row, chunkCount: 0, chunkingStatus: AsyncTaskStatus.Success }}
+      />,
+    );
+    expect(screen.getByText('libraries.embeddingNoChunks')).toBeVisible();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
 });

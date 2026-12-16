@@ -344,6 +344,8 @@ export class ResourceActionImpl {
   #currentListIdentity = (): string =>
     `${resourceListResource.scope.get()}\u0000${this.#requestedListStorageKey ?? ''}`;
 
+  getResourceListIdentity = this.#currentListIdentity;
+
   /** Query-scoped overlay: navigation cannot roll an old order onto a new folder. */
   reorderCurrentResources = (orderedIds: string[]) => {
     const order = new Map(orderedIds.map((id, index) => [id, (index + 1) * 1000]));

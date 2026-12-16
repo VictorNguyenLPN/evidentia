@@ -1135,7 +1135,15 @@ describe('FileUploadAction', () => {
         vi.spyOn(fileService, 'checkFileHash').mockResolvedValue(mockCheckResult);
         vi.spyOn(uploadService, 'uploadFileToS3').mockRejectedValue(new Error('Upload failed'));
 
-        await expect(uploadWithProgress({ file: mockFile })).rejects.toThrow('Upload failed');
+        const onStatusUpdate = vi.fn();
+        await expect(uploadWithProgress({ file: mockFile, onStatusUpdate })).rejects.toThrow(
+          'Upload failed',
+        );
+        expect(onStatusUpdate).toHaveBeenLastCalledWith({
+          id: mockFile.name,
+          type: 'updateFile',
+          value: expect.objectContaining({ status: 'error', uploadState: undefined }),
+        });
       });
 
       it('should handle createFile errors', async () => {

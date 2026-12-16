@@ -247,6 +247,7 @@
   "libraries.chunkingStatus": "Chunking status",
   "libraries.createPage": "New page",
   "libraries.documentType": "Type",
+  "libraries.embeddingNoChunks": "No text chunks to embed",
   "libraries.embeddingStatus": "Embedding status",
   "libraries.embeddingWaitingForChunks": "Waiting for chunks",
   "libraries.failed": "Failed",
