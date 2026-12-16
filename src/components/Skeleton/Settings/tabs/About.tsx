@@ -7,7 +7,7 @@ import { Form } from '@lobehub/ui/form';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { useTranslation } from 'react-i18next';
 
-import { ABOUT, CHANGELOG_URL, PRIVACY_URL, TERMS_URL } from '@/const/url';
+import { ABOUT, PRIVACY_URL, TERMS_URL } from '@/const/url';
 
 import { SkeletonBar } from '../../Bar';
 import { SettingsFormSkeleton, SWITCH_CONTROL } from '../Section';
@@ -77,12 +77,10 @@ const Body = () => {
                 </div>
               </Flexbox>
             </Flexbox>
-            {(CHANGELOG_URL || isDesktop) && (
-              <Flexbox horizontal gap={8}>
-                {CHANGELOG_URL && <SkeletonBar height={32} radius={8} width={80} />}
-                {isDesktop && <SkeletonBar height={32} radius={8} width={116} />}
-              </Flexbox>
-            )}
+            <Flexbox horizontal gap={8}>
+              <SkeletonBar height={32} radius={8} width={80} />
+              {isDesktop && <SkeletonBar height={32} radius={8} width={116} />}
+            </Flexbox>
           </Flexbox>
           {isDesktop && (
             <Flexbox horizontal align={'center'} gap={16} justify={'space-between'} width={'100%'}>

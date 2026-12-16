@@ -6,7 +6,8 @@ import { memo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ProductLogo } from '@/components/Branding';
-import { ABOUT, CHANGELOG_URL, MANUAL_UPGRADE_URL } from '@/const/url';
+import { openChangelogModal } from '@/components/ChangelogModal';
+import { ABOUT, MANUAL_UPGRADE_URL } from '@/const/url';
 import { useNewVersion } from '@/features/User/UserPanel/useNewVersion';
 import { useGlobalStore } from '@/store/global';
 import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
@@ -142,11 +143,9 @@ const Version = memo<{ mobile?: boolean }>(({ mobile }) => {
         </Flexbox>
       </Flexbox>
       <Flexbox horizontal flex={mobile ? 1 : undefined} gap={8}>
-        {CHANGELOG_URL && (
-          <a href={CHANGELOG_URL} rel="noreferrer" style={{ flex: 1 }} target="_blank">
-            <Button block={mobile}>{t('changelog')}</Button>
-          </a>
-        )}
+        <Button block={mobile} onClick={openChangelogModal}>
+          {t('changelog')}
+        </Button>
         {renderUpdateButton()}
       </Flexbox>
     </Flexbox>

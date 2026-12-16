@@ -44,7 +44,7 @@ export const MANUAL_UPGRADE_URL: string = '';
 
 export const BLOG: string = '';
 
-export const ABOUT: string = '';
+export const ABOUT: string = 'https://evidentia.io.vn/';
 export const FEEDBACK: string = '';
 export const PRIVACY_URL: string = '';
 export const TERMS_URL: string = '';
