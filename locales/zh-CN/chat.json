@@ -2181,7 +2181,6 @@
   "publicLawSearch.skipped": "未检索公开文档",
   "publicLawSearch.sources": "参考资料",
   "publicLawSearch.unavailable": "公开文档检索暂不可用",
-  "publicLawSearch.unverified": "来源未经核实",
   "qoderInstallGuide.actions.openDocs": "打开安装指南",
   "qoderInstallGuide.actions.openSystemTools": "打开系统工具",
   "qoderInstallGuide.afterInstall": "安装后，请运行 `qodercli login` 登录，然后重试消息或在系统工具中点击「重新检测」。",

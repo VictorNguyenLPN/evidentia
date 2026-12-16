@@ -36,7 +36,6 @@ const PublicLawSourceSchema = z.object({
   documentId: z.string(),
   identity: z.string(),
   title: z.string(),
-  verificationStatus: z.string().nullable(),
 });
 
 const PublicLawReferenceSchema = PublicLawSourceSchema.extend({

@@ -66,7 +66,6 @@ describe('public document chat context', () => {
         identity: '123/2025',
         score: 0.72,
         title: 'Văn bản nguồn',
-        verificationStatus: 'unverified',
       },
       { documentId: 'unrelated', excerpt: 'Không liên quan', score: 0.1 },
     ]);
@@ -84,7 +83,7 @@ describe('public document chat context', () => {
     expect(context).toContain('Đoạn văn bản nguồn');
     expect(context).toContain('in your own words');
     expect(context).toContain('link to the source for the full text');
-    expect(context).toContain('unverified');
+    expect(context).not.toContain('unverified');
     expect(context).not.toContain('Không liên quan');
     expect(result?.search).toEqual({
       references: [
@@ -94,7 +93,6 @@ describe('public document chat context', () => {
           identity: '123/2025',
           number: 1,
           title: 'Văn bản nguồn',
-          verificationStatus: 'unverified',
         },
       ],
       sources: [
@@ -102,7 +100,6 @@ describe('public document chat context', () => {
           documentId: 'vb 123',
           identity: '123/2025',
           title: 'Văn bản nguồn',
-          verificationStatus: 'unverified',
         },
       ],
       status: 'found',
@@ -129,7 +126,6 @@ describe('public document chat context', () => {
         identity: '100/2015/QH13',
         score: 0.8,
         title: 'Bộ luật Hình sự',
-        verificationStatus: null,
       })),
     );
 

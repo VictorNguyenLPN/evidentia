@@ -13,7 +13,6 @@ const references: PublicLawReference[] = [2, 3].map((article, index) => ({
   identity: '100/2015/QH13',
   number: index + 1,
   title: 'Bộ luật Hình sự',
-  verificationStatus: null,
 }));
 
 const render = async (markdown: string, allowBareNumbers = true) => {

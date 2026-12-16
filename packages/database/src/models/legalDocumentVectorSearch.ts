@@ -22,7 +22,6 @@ export const searchLegalDocumentVectors = async (
       identity: string;
       score: number;
       title: string;
-      verificationStatus: string | null;
     }>(sql`
       WITH compatible_vectors AS MATERIALIZED (
         SELECT chunk_id, embedding FROM legal_document_embeddings
@@ -36,7 +35,6 @@ export const searchLegalDocumentVectors = async (
       SELECT chunk.id AS "chunkId", law.id AS "documentId", law.identity, law.title,
         law.updated_at AS "documentUpdatedAt",
         law.effect_date AS "effectDate", law.effect_status AS "effectStatus",
-        law.metadata #>> '{quality,verificationStatus}' AS "verificationStatus",
         chunk.metadata #> '{legal,hierarchyPath}' AS "hierarchyPath",
         left(chunk.text, ${excerptLength}) AS excerpt,
         1 - nearest.distance AS score

@@ -401,9 +401,7 @@ describe('ServerLLMTransport.runAttempt · deployment name without frozen model 
     const ctx = createAttemptCtx();
     const publicLaw = {
       status: 'found',
-      sources: [
-        { documentId: 'law-1', identity: '1/2025', title: 'Law 1', verificationStatus: null },
-      ],
+      sources: [{ documentId: 'law-1', identity: '1/2025', title: 'Law 1' }],
     };
     const attempt = await new ServerLLMTransport(ctx).runAttempt(
       createAttemptInput({ world: { publicLawSearch: publicLaw } }),

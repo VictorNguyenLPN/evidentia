@@ -53,7 +53,6 @@ describe('createGatewayEventHandler — stream lifecycle events', () => {
             identity: '1/2025',
             number: 1,
             title: 'Law 1',
-            verificationStatus: null,
           },
         ],
         status: 'found',

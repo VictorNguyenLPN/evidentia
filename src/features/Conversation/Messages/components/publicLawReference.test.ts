@@ -36,7 +36,6 @@ const reference: PublicLawReference = {
   identity: document.identity,
   number: 1,
   title: document.title,
-  verificationStatus: null,
 };
 
 describe('resolveReferenceArticle', () => {

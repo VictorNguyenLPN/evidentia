@@ -1933,7 +1933,6 @@ export default {
   'publicLawSearch.openReference': 'Reference {{number}} · {{title}}',
   'publicLawSearch.sources': 'References',
   'publicLawSearch.unavailable': 'Public document search is unavailable',
-  'publicLawSearch.unverified': 'Unverified source',
   'search.mode.auto.desc': 'Search the web automatically when needed.',
   'search.mode.auto.title': 'Auto',
   'search.mode.off.desc': 'Disable web access.',

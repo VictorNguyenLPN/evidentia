@@ -91,15 +91,7 @@ const Reference = ({
   const { t } = useTranslation('chat');
   const [open, setOpen] = useState(false);
   const setScrollState = useConversationStore((s) => s.setScrollState);
-  const {
-    articlePath,
-    documentId,
-    documentUpdatedAt,
-    excerpts,
-    number,
-    title,
-    verificationStatus,
-  } = reference;
+  const { articlePath, documentId, documentUpdatedAt, excerpts, number, title } = reference;
   legalDocumentActions.useFetchDetail(
     open && articlePath && documentUpdatedAt ? documentId : undefined,
   );
@@ -153,9 +145,6 @@ const Reference = ({
               )}
             </div>
             <Link to={href}>{t('publicLawSearch.openDocument')}</Link>
-            {verificationStatus === 'unverified' && (
-              <span {...stylex.props(styles.detail)}> · {t('publicLawSearch.unverified')}</span>
-            )}
           </div>
         )}
       </details>
@@ -185,14 +174,11 @@ export const PublicLawSources = ({
         </ol>
       ) : (
         <ol {...stylex.props(styles.list)}>
-          {search.sources?.map(({ documentId, identity, title, verificationStatus }) => (
+          {search.sources?.map(({ documentId, identity, title }) => (
             <li {...stylex.props(styles.entry)} key={documentId}>
               <Link to={publicDocumentPath(documentId)}>{title}</Link>
               {identity && identity !== title && (
                 <span {...stylex.props(styles.detail)}> · {identity}</span>
-              )}
-              {verificationStatus === 'unverified' && (
-                <span {...stylex.props(styles.detail)}> · {t('publicLawSearch.unverified')}</span>
               )}
             </li>
           ))}

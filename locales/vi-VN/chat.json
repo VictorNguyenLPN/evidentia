@@ -1987,7 +1987,6 @@
   "publicLawSearch.skipped": "Không tra cứu văn bản công khai",
   "publicLawSearch.sources": "References",
   "publicLawSearch.unavailable": "Tra cứu văn bản công khai chưa khả dụng",
-  "publicLawSearch.unverified": "Nguồn chưa xác minh",
   "qoderInstallGuide.actions.openDocs": "Mở Hướng dẫn Cài đặt",
   "qoderInstallGuide.actions.openSystemTools": "Mở Công cụ Hệ thống",
   "qoderInstallGuide.afterInstall": "Sau khi cài đặt, chạy `qodercli login`, sau đó thử lại tin nhắn của bạn hoặc nhấp vào Phát hiện lại trong Công cụ Hệ thống.",

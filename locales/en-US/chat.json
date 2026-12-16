@@ -2181,7 +2181,6 @@
   "publicLawSearch.skipped": "Public documents were not searched",
   "publicLawSearch.sources": "References",
   "publicLawSearch.unavailable": "Public document search is unavailable",
-  "publicLawSearch.unverified": "Unverified source",
   "qoderInstallGuide.actions.openDocs": "Open Install Guide",
   "qoderInstallGuide.actions.openSystemTools": "Open System Tools",
   "qoderInstallGuide.afterInstall": "After installing, run `qodercli login`, then retry your message or click Re-detect in System Tools.",
