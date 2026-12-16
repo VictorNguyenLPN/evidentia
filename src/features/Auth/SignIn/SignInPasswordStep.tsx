@@ -40,20 +40,9 @@ export const SignInPasswordStep = ({
       title={t('betterAuth.signin.passwordStep.title')}
       footer={
         <Text align={'center'} fontSize={13} style={{ marginTop: 8 }} type={'secondary'}>
-          <a
-            role="button"
-            style={{ color: 'inherit', cursor: 'pointer', textDecoration: 'underline' }}
-            tabIndex={0}
-            onClick={onBackToEmail}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onBackToEmail();
-              }
-            }}
-          >
+          <Button size="small" type="link" onClick={onBackToEmail}>
             {t('betterAuth.signin.backToEmail')}
-          </a>
+          </Button>
         </Text>
       }
     >
@@ -79,27 +68,15 @@ export const SignInPasswordStep = ({
         </Button>
       </Form>
       <Text align={'center'} fontSize={13} style={{ marginTop: 16 }} type={'secondary'}>
-        <a
-          aria-disabled={forgotLoading}
-          role="button"
-          tabIndex={0}
-          style={{
-            color: 'inherit',
-            cursor: forgotLoading ? 'default' : 'pointer',
-            opacity: forgotLoading ? 0.5 : 1,
-            pointerEvents: forgotLoading ? 'none' : undefined,
-            textDecoration: 'underline',
-          }}
+        <Button
+          disabled={forgotLoading}
+          loading={forgotLoading}
+          size="small"
+          type="link"
           onClick={onForgotPassword}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              void onForgotPassword();
-            }
-          }}
         >
           {t('betterAuth.signin.forgotPassword')}
-        </a>
+        </Button>
       </Text>
       {sendError && <InlineErrorText style={{ marginTop: 12 }}>{sendError}</InlineErrorText>}
     </AuthCard>

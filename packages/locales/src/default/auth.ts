@@ -227,7 +227,7 @@ export default {
   'betterAuth.verifyEmail.resend.failed':
     'Could not resend the verification email. Try again in a minute, and check your spam folder for the earlier one.',
   'betterAuth.verifyEmail.resend.missingEmail':
-    'We do not know which email to send to. Go back and sign up again with your email address.',
+    'Return to sign in with the email address you want to verify.',
   'betterAuth.verifyEmail.resend.success': 'Verification email resent. Please check your inbox.',
   'betterAuth.verifyEmail.title': 'Verify Your Email',
   'date.prevMonth': 'Last Month',
