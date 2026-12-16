@@ -4,6 +4,8 @@ import type {
   SharedLegalDocument,
   SharedLegalDocumentSummary,
   SharedLegalEmbeddingSummary,
+  SharedLegalTextSearchInput,
+  SharedLegalTextSearchResult,
 } from '@/types/legalDocument';
 
 import { initialState, type LegalDocumentState } from './initialState';
@@ -11,6 +13,7 @@ import {
   legalDetailResource,
   legalEmbeddingSummaryResource,
   legalListResource,
+  legalTextSearchResource,
 } from './projection';
 import { useLegalDocumentStore } from './store';
 
@@ -36,8 +39,16 @@ export class LegalDocumentActions {
     stateKey: 'embeddingSummaryReplica',
     view: recordLens<LegalDocumentState, SharedLegalEmbeddingSummary>('embeddingSummaries'),
   });
+  readonly #textSearch = createReplicaSlice(legalTextSearchResource, {
+    fetcher: (input) => legalDocumentService.searchText(input),
+    get: useLegalDocumentStore.getState,
+    set: useLegalDocumentStore.setState,
+    stateKey: 'textSearchReplica',
+    view: recordLens<LegalDocumentState, SharedLegalTextSearchResult>('textSearches'),
+  });
 
   useFetchList = () => this.#list.useSync({});
+  useTextSearch = (input: SharedLegalTextSearchInput | null) => this.#textSearch.useSync(input);
   useFetchEmbeddingSummary = () => this.#embeddingSummary.useSync({});
   refreshEmbeddingSummary = () => this.#embeddingSummary.revalidate();
   useFetchDetail = (id?: string) => this.#detail.useSync(id ? { id } : null);
@@ -46,6 +57,7 @@ export class LegalDocumentActions {
     void this.#list.clear();
     void this.#detail.clear();
     void this.#embeddingSummary.clear();
+    void this.#textSearch.clear();
     useLegalDocumentStore.setState(initialState);
   };
 }

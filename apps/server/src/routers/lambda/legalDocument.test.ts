@@ -35,8 +35,21 @@ describe('shared legal API', () => {
   it('requires authentication', async () => {
     await expect(caller().list()).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
     await expect(caller().embeddingSummary()).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
+    await expect(caller().searchText({ query: 'legal phrase' })).rejects.toMatchObject({
+      code: 'UNAUTHORIZED',
+    });
     expect(list).not.toHaveBeenCalled();
     expect(getEmbeddingStats).not.toHaveBeenCalled();
+  });
+  it('rejects text queries outside the supported input bounds', async () => {
+    await expect(caller('first-user').searchText({ query: '  a  ' })).rejects.toMatchObject({
+      code: 'BAD_REQUEST',
+    });
+    await expect(
+      caller('first-user').searchText({ page: 101, query: 'legal phrase' }),
+    ).rejects.toMatchObject({
+      code: 'BAD_REQUEST',
+    });
   });
   it('uses the deployment embedding recommendation independently of the stored models', async () => {
     const recommendedModel = { provider: 'configured-provider', model: 'configured-model' };

@@ -1,34 +1,15 @@
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { useId, useRef } from 'react';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useNaturalHeight } from '@/components/CollapsibleContent/useNaturalHeight';
-import { densityTokens } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
 import type { SharedLegalDocumentSummary } from '@/types/legalDocument';
 
+import { catalogueLayout } from './catalogueLayout';
+
 const styles = stylex.create({
-  panel: {
-    borderColor: cssVar.colorBorderSecondary,
-    borderRadius: cssVar.borderRadiusLG,
-    borderStyle: 'solid',
-    borderWidth: 1,
-    containerType: 'inline-size',
-    minWidth: 0,
-    padding: densityTokens['--lobe-density-card-padding'],
-  },
-  heading: { fontSize: 16, fontWeight: 600, margin: 0 },
-  body: {
-    alignItems: 'center',
-    display: 'grid',
-    gap: densityTokens['--lobe-density-section-gap'],
-    gridTemplateColumns: {
-      'default': '42% minmax(0, 1fr)',
-      '@container (max-width: 400px)': 'minmax(0, 1fr)',
-    },
-    marginBlockStart: densityTokens['--lobe-density-content-gap'],
-  },
+  body: { marginBlockStart: 8 },
   ring: {
     aspectRatio: '1',
     display: 'grid',
@@ -57,12 +38,10 @@ const styles = stylex.create({
     overflowWrap: 'anywhere',
   },
   legend: {
-    alignContent: 'center',
     display: 'grid',
     gap: 4,
     listStyle: 'none',
     margin: 0,
-    minHeight: 112,
     padding: 0,
   },
   legendRow: {
@@ -99,8 +78,6 @@ const statusColors = new Map([
 export const DocumentStatusDonut = ({ documents }: { documents: SharedLegalDocumentSummary[] }) => {
   const { i18n, t } = useTranslation('file');
   const headingId = useId();
-  const legendRef = useRef<HTMLUListElement>(null);
-  const diameter = useNaturalHeight(legendRef);
   const counts = new Map<string | null, number>();
   for (const { effectStatus } of documents) {
     const status = effectStatus || null;
@@ -129,12 +106,12 @@ export const DocumentStatusDonut = ({ documents }: { documents: SharedLegalDocum
   }
 
   return (
-    <section aria-labelledby={headingId} {...stylex.props(styles.panel)}>
-      <h2 id={headingId} {...stylex.props(styles.heading)}>
+    <section aria-labelledby={headingId} {...stylex.props(catalogueLayout.overviewPanel)}>
+      <h2 id={headingId} {...stylex.props(catalogueLayout.overviewHeading)}>
         {t('sharedLegal.statusOverview')}
       </h2>
-      <div {...stylex.props(styles.body)}>
-        <div {...sx(styles.ring, { width: diameter || 144 })}>
+      <div {...stylex.props(catalogueLayout.overviewBody, styles.body)}>
+        <div {...stylex.props(styles.ring, catalogueLayout.overviewDonut)}>
           <div
             aria-hidden
             {...sx(styles.arcs, {
@@ -146,7 +123,7 @@ export const DocumentStatusDonut = ({ documents }: { documents: SharedLegalDocum
             <span {...stylex.props(styles.totalLabel)}>{t('sharedLegal.documentTotal')}</span>
           </div>
         </div>
-        <ul ref={legendRef} {...stylex.props(styles.legend)}>
+        <ul {...stylex.props(styles.legend)}>
           {segments.map(({ color, count, share, status }) => (
             <li key={status ?? ''} {...stylex.props(styles.legendRow)}>
               <span aria-hidden {...sx(styles.dot, { backgroundColor: color })} />

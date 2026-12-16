@@ -9,6 +9,7 @@ export interface LegalTocItem {
 }
 
 export const legalSectionId = (path: number[]) => `legal-section-${path.join('-')}`;
+export const LEGAL_PREAMBLE_ID = 'legal-preamble';
 
 export const legalToc = (sections: LegalSection[], parent: number[] = []): LegalTocItem[] =>
   sections.flatMap((section, index) => {

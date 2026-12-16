@@ -11,23 +11,14 @@ import { legalDocumentSelectors } from '@/store/legalDocument/selectors';
 import { useLegalDocumentStore } from '@/store/legalDocument/store';
 import { densityTokens } from '@/styles/density.stylex';
 
-import { catalogueLayout, EMBEDDING_DONUT_SIZE } from './catalogueLayout';
+import { catalogueLayout, OVERVIEW_DONUT_SIZE } from './catalogueLayout';
 import { EmbeddingSummarySkeleton } from './CatalogueSkeleton';
 
 const styles = stylex.create({
-  panel: {
-    borderColor: cssVar.colorBorderSecondary,
-    borderRadius: cssVar.borderRadiusLG,
-    borderStyle: 'solid',
-    borderWidth: 1,
-    minWidth: 0,
-    padding: densityTokens['--lobe-density-card-padding'],
-  },
-  heading: { fontSize: 16, fontWeight: 600, margin: 0 },
   body: {
     display: 'grid',
     gap: densityTokens['--lobe-density-content-gap'],
-    marginBlockStart: densityTokens['--lobe-density-content-gap'],
+    marginBlockStart: 8,
   },
   donut: { justifySelf: 'center' },
   coverage: {
@@ -85,11 +76,8 @@ export const DocumentEmbeddingStatus = () => {
   const coverage = ratio(summary?.documentCount ?? 0);
 
   return (
-    <section
-      aria-labelledby={headingId}
-      {...stylex.props(styles.panel, catalogueLayout.embeddingPanel)}
-    >
-      <h2 id={headingId} {...stylex.props(styles.heading)}>
+    <section aria-labelledby={headingId} {...stylex.props(catalogueLayout.overviewPanel)}>
+      <h2 id={headingId} {...stylex.props(catalogueLayout.overviewHeading)}>
         {t('sharedLegal.embeddingTitle')}
       </h2>
       <div {...stylex.props(styles.body)}>
@@ -105,13 +93,13 @@ export const DocumentEmbeddingStatus = () => {
               {!!sync.error && (
                 <AsyncError error={sync.error} variant={'inline'} onRetry={sync.revalidate} />
               )}
-              <div {...stylex.props(catalogueLayout.embeddingBody)}>
+              <div {...stylex.props(catalogueLayout.overviewBody)}>
                 <div {...stylex.props(styles.donut)}>
                   <Progress
                     aria-label={t('sharedLegal.embeddingCoverage')}
                     aria-valuetext={`${percent.format(coverage)} (${number.format(summary.documentCount)} / ${number.format(total)})`}
                     percent={coverage * 100}
-                    size={EMBEDDING_DONUT_SIZE}
+                    size={OVERVIEW_DONUT_SIZE}
                     strokeColor={coverage ? cssVar.colorSuccess : 'transparent'}
                     strokeWidth={12}
                     type={'circle'}

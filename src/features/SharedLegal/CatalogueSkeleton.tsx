@@ -23,9 +23,9 @@ import {
 } from './catalogue';
 import {
   catalogueLayout,
-  EMBEDDING_DONUT_SIZE,
   getCatalogueGridStyle,
   legalDocumentColumns,
+  OVERVIEW_DONUT_SIZE,
 } from './catalogueLayout';
 import { DocumentReaderSkeleton } from './DocumentReaderSkeleton';
 
@@ -63,8 +63,8 @@ export const CatalogueGridSkeleton = ({
 );
 
 export const EmbeddingSummarySkeleton = () => (
-  <div aria-busy {...stylex.props(catalogueLayout.embeddingBody)}>
-    <SkeletonBar height={EMBEDDING_DONUT_SIZE} radius={'50%'} width={EMBEDDING_DONUT_SIZE} />
+  <div aria-busy {...stylex.props(catalogueLayout.overviewBody)}>
+    <SkeletonBar height={OVERVIEW_DONUT_SIZE} radius={'50%'} width={OVERVIEW_DONUT_SIZE} />
     <Flexbox gap={10}>
       <SkeletonBar height={16} width={'65%'} />
       <SkeletonBar height={12} width={'85%'} />
@@ -97,7 +97,8 @@ const CataloguePageSkeleton = ({ header }: { header: boolean }) => {
         <Flexbox gap={16}>
           <div {...stylex.props(catalogueLayout.toolbar)}>
             <div {...stylex.props(catalogueLayout.search, mobile && catalogueLayout.searchMobile)}>
-              <SkeletonBar height={32} />
+              <SkeletonBar {...stylex.props(catalogueLayout.searchInput)} height={32} />
+              <SkeletonBar height={32} width={74} />
             </div>
             <Flexbox horizontal gap={8} wrap={'wrap'}>
               {grid && <SkeletonBar height={32} width={96} />}

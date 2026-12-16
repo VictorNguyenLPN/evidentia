@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 
 import type { LegalDocumentBody, LegalSection } from '@/types/legalDocument';
 
-import { legalSectionId } from './toc';
+import { LEGAL_PREAMBLE_ID, legalSectionId } from './toc';
 
 const styles = stylex.create({
   text: {
@@ -15,6 +15,10 @@ const styles = stylex.create({
   chapter: { fontSize: 18, fontWeight: 600, marginBlock: 28, textAlign: 'center' },
   article: { fontSize: 17, fontWeight: 600, marginBlockStart: 24, marginBlockEnd: 12 },
   paragraph: { marginBlock: 8, whiteSpace: 'pre-wrap' },
+  anchor: {
+    scrollMarginBlockStart: 16,
+    backgroundColor: { 'default': 'transparent', ':target': cssVar.colorFillTertiary },
+  },
 });
 
 const Section = ({ section, path }: { path: number[]; section: LegalSection }) => {
@@ -30,7 +34,7 @@ const Section = ({ section, path }: { path: number[]; section: LegalSection }) =
   const alreadyNumbered =
     marker && new RegExp(`^\\s*${marker}[.)](?:\\s|$)`, 'u').test(section.paragraphs[0] ?? '');
   return (
-    <section id={legalSectionId(path)}>
+    <section id={legalSectionId(path)} {...stylex.props(styles.anchor)}>
       {chapter ? (
         <h2 {...stylex.props(styles.chapter)}>{heading}</h2>
       ) : (
@@ -56,11 +60,15 @@ const Section = ({ section, path }: { path: number[]; section: LegalSection }) =
 
 export const LegalText = ({ body }: { body: LegalDocumentBody }) => (
   <div {...stylex.props(styles.text)}>
-    {body.preamble.map((text, index) => (
-      <p {...stylex.props(styles.paragraph)} key={index}>
-        {text}
-      </p>
-    ))}
+    {!!body.preamble.length && (
+      <div id={LEGAL_PREAMBLE_ID} {...stylex.props(styles.anchor)}>
+        {body.preamble.map((text, index) => (
+          <p {...stylex.props(styles.paragraph)} key={index}>
+            {text}
+          </p>
+        ))}
+      </div>
+    )}
     {body.sections.map((section, index) => (
       <Section key={section.heading} path={[index]} section={section} />
     ))}

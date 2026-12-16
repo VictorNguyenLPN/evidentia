@@ -1,15 +1,17 @@
-import { Button, Drawer, Flexbox } from '@lobehub/ui';
+import { Button, Drawer, Flexbox, Text } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { useSize } from 'ahooks';
 import { ListTreeIcon } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router';
 
 import { LibraryItemHeader } from '@/features/ResourceLibraries/LibraryItemHeader';
 import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import type { SharedLegalDocument } from '@/types/legalDocument';
 
+import { BackToCatalogue } from './BackToCatalogue';
 import { documentReaderStyles as styles, READER_TOC_DRAWER_WIDTH } from './documentReaderStyles';
 import { DocumentToc } from './DocumentToc';
 import { LegalText } from './LegalText';
@@ -21,6 +23,11 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
   const { t } = useTranslation('file');
   const mobile = useIsMobileWeb();
   const contentRef = useRef<HTMLDivElement>(null);
+  const { hash } = useLocation();
+  useLayoutEffect(() => {
+    if (!/^#legal-(preamble|section-\d+(?:-\d+)*)$/.test(hash)) return;
+    contentRef.current?.querySelector(hash)?.scrollIntoView?.({ block: 'start' });
+  }, [document.body, hash]);
   const width = useSize(contentRef)?.width;
   const useDrawer = mobile || (!!width && width <= READER_TOC_DRAWER_WIDTH);
   const [tocOpen, setTocOpen] = useState(false);
@@ -31,6 +38,7 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
   return (
     <Flexbox flex={1} style={{ minHeight: 0 }}>
       <LibraryItemHeader
+        right={<BackToCatalogue />}
         title={headerTitle}
         updatedAt={document.updatedAt}
         favorite={{
@@ -132,7 +140,11 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
                     </div>
                   ))}
                 </dl>
-                <LegalText body={document.body} />
+                {document.body.preamble.length || document.body.sections.length ? (
+                  <LegalText body={document.body} />
+                ) : (
+                  <Text type="secondary">{t('sharedLegal.metadataOnly')}</Text>
+                )}
               </article>
             </div>
           </div>

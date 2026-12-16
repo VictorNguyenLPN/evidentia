@@ -229,9 +229,10 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
     pathname: documentPath(doc),
     search: params.toString(),
   });
-  const favorite = (doc: SharedLegalDocumentSummary) => (
+  const favorite = (doc: SharedLegalDocumentSummary, outdent?: boolean) => (
     <FavoriteButton
       enableHotkey={false}
+      outdent={outdent}
       path={publicDocumentPath(doc.id)}
       size="small"
       targetId={doc.id}
@@ -288,25 +289,25 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
       title: t(actions.titleKey),
       render: (doc) => (
         <PublicDocumentActions document={doc} path={documentPath(doc)}>
-          {favorite(doc)}
+          {favorite(doc, true)}
         </PublicDocumentActions>
       ),
     },
   ];
   return (
     <div ref={rootRef} {...stylex.props(libraryContentStyles.width, catalogueLayout.root)}>
-      <Flexbox gap={16}>
+      <Flexbox gap={6}>
         <div {...stylex.props(catalogueLayout.toolbar)}>
-          <SearchBar
-            allowClear
-            aria-label={t('sharedLegal.search')}
-            {...stylex.props(catalogueLayout.search, mobile && catalogueLayout.searchMobile)}
-            enableShortKey={false}
-            placeholder={t(mobile ? 'sharedLegal.searchCompact' : 'sharedLegal.search')}
-            value={query.q}
-            onChange={(event) => update({ q: event.target.value })}
-          />
-          <div {...stylex.props(catalogueLayout.toolbarActions)}>
+          <div {...stylex.props(catalogueLayout.search, mobile && catalogueLayout.searchMobile)}>
+            <SearchBar
+              allowClear
+              aria-label={t('sharedLegal.search')}
+              {...stylex.props(catalogueLayout.searchInput)}
+              enableShortKey={false}
+              placeholder={t(mobile ? 'sharedLegal.searchCompact' : 'sharedLegal.search')}
+              value={query.q}
+              onChange={(event) => update({ q: event.target.value })}
+            />
             <Button
               aria-controls={filterPanelId}
               aria-expanded={panel === 'filters'}
@@ -317,6 +318,8 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
                 ? t('sharedLegal.filtersActive', { count: activeFilterCount })
                 : t('sharedLegal.filters')}
             </Button>
+          </div>
+          <div {...stylex.props(catalogueLayout.toolbarActions)}>
             {documents && documents.length > 0 && (
               <Button
                 aria-controls={overviewId}
