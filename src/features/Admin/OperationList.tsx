@@ -180,7 +180,7 @@ export const OperationList = () => {
           onSelect={(value) => change('state', value)}
         />
         <Button loading={sync.isValidating && !page} onClick={sync.revalidate}>
-          {t('admin.db.refresh')}
+          {t('admin.refresh')}
         </Button>
       </Flexbox>
       <AsyncBoundary

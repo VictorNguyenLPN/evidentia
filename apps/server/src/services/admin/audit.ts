@@ -14,20 +14,24 @@ export const listAdminEvents = async (
   filters: {
     action?: string;
     actorId?: string;
+    before?: string;
     from?: string;
     offset: number;
     target?: string;
     through?: string;
   },
 ) => {
+  const before = filters.before
+    ? new Date(filters.before)
+    : filters.through
+      ? new Date(new Date(filters.through).getTime() + 86_400_000)
+      : undefined;
   const where = and(
     filters.action ? eq(adminAuditEvents.action, filters.action) : undefined,
     filters.actorId ? eq(adminAuditEvents.actorId, filters.actorId) : undefined,
     filters.from ? gte(adminAuditEvents.createdAt, new Date(filters.from)) : undefined,
     filters.target ? eq(adminAuditEvents.target, filters.target) : undefined,
-    filters.through
-      ? lt(adminAuditEvents.createdAt, new Date(new Date(filters.through).getTime() + 86_400_000))
-      : undefined,
+    before ? lt(adminAuditEvents.createdAt, before) : undefined,
   );
   const rows = await db
     .select()

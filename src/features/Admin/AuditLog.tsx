@@ -1,4 +1,5 @@
 import { Button, CopyButton, Empty, Flexbox, Input, Text } from '@lobehub/ui';
+import * as stylex from '@stylexjs/stylex';
 import { useDebounce } from 'ahooks';
 import { useTranslation } from 'react-i18next';
 import { useOutletContext, useSearchParams } from 'react-router';
@@ -16,8 +17,20 @@ import { adminAuditPageResource } from '@/store/admin/projection';
 import { useAdminStore } from '@/store/admin/store';
 
 import { AdminAccessError } from './AccessError';
+import { getAuditTimeRange, readAuditDate } from './auditDates';
 
 type Event = AdminAuditPage['items'][number];
+
+const styles = stylex.create({
+  filters: {
+    alignItems: 'end',
+    display: 'grid',
+    gap: 12,
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
+    maxWidth: 720,
+  },
+  refresh: { justifySelf: 'start' },
+});
 
 export const AuditLog = () => {
   const { t, i18n } = useTranslation('common');
@@ -31,11 +44,9 @@ export const AuditLog = () => {
   const target = useDebounce(search.get('target')?.trim().slice(0, 255), { wait: 250 });
   const actorId = useDebounce(search.get('actorId')?.trim().slice(0, 255), { wait: 250 });
   const action = useDebounce(search.get('action')?.trim().slice(0, 100), { wait: 250 });
-  const dateFilter = (key: string) =>
-    /^\d{4}-\d{2}-\d{2}$/.test(search.get(key) ?? '') ? search.get(key)! : undefined;
-  const from = dateFilter('from');
-  const through = dateFilter('through');
-  const params = { action, actorId, from, offset, target, through, viewerId };
+  const from = readAuditDate(search.get('from'));
+  const through = readAuditDate(search.get('through'));
+  const params = { action, actorId, ...getAuditTimeRange(from, through), offset, target, viewerId };
   const sync = adminActions.useFetchAuditPage(params);
   const page = useAdminStore((s) => s.auditPageEntries[adminAuditPageResource.key(params)]);
   const { status } = normalizeAsyncError(sync.error);
@@ -113,7 +124,7 @@ export const AuditLog = () => {
   ];
   return (
     <Flexbox gap={16}>
-      <Flexbox horizontal gap={8} wrap="wrap">
+      <div {...stylex.props(styles.filters)}>
         {(
           [
             ['action', 'admin.auditAction'],
@@ -122,36 +133,35 @@ export const AuditLog = () => {
           ] as const
         ).map(([key, label]) => (
           <Input
-            aria-label={t(label)}
             key={key}
+            label={t(label)}
             maxLength={key === 'action' ? 100 : 255}
-            placeholder={t(label)}
             value={search.get(key) ?? ''}
             onChange={(event) => change(key, event.target.value)}
           />
         ))}
-        <Button loading={sync.isValidating} onClick={sync.revalidate}>
-          {t('admin.db.refresh')}
+        <Input
+          label={t('admin.auditFrom')}
+          max={through}
+          type="date"
+          value={from ?? ''}
+          onChange={(event) => change('from', event.target.value)}
+        />
+        <Input
+          label={t('admin.auditUntil')}
+          min={from}
+          type="date"
+          value={through ?? ''}
+          onChange={(event) => change('through', event.target.value)}
+        />
+        <Button
+          {...stylex.props(styles.refresh)}
+          loading={sync.isValidating}
+          onClick={sync.revalidate}
+        >
+          {t('admin.refresh')}
         </Button>
-      </Flexbox>
-      <Flexbox horizontal gap={8} wrap="wrap">
-        <label>
-          {t('admin.auditFrom')}{' '}
-          <input
-            type="date"
-            value={from ?? ''}
-            onChange={(event) => change('from', event.target.value)}
-          />
-        </label>
-        <label>
-          {t('admin.auditUntil')}{' '}
-          <input
-            type="date"
-            value={through ?? ''}
-            onChange={(event) => change('through', event.target.value)}
-          />
-        </label>
-      </Flexbox>
+      </div>
       <AsyncBoundary
         data={page}
         error={sync.error}

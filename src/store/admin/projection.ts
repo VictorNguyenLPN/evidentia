@@ -91,8 +91,8 @@ export const adminProviderRoutingResource = defineReplica<
 export type AdminAuditPageParams = { viewerId: string } & AdminAuditFilters;
 
 export const adminAuditPageResource = defineReplica<AdminAuditPageParams, AdminAuditPage>({
-  key: ({ viewerId, offset, action, actorId, target, from, through }) =>
-    JSON.stringify([viewerId, offset, action, actorId, target, from, through]),
+  key: ({ viewerId, offset, action, actorId, target, from, before, through }) =>
+    JSON.stringify([viewerId, offset, action, actorId, target, from, before, through]),
   name: 'adminAuditPage',
   scope: identityOnlyScope,
   storage: 'memory',

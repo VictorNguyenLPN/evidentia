@@ -70,7 +70,8 @@ export const adminRouter = router({
       z.object({
         action: z.string().trim().max(100).optional(),
         actorId: z.string().trim().max(255).optional(),
-        from: z.iso.date().optional(),
+        before: z.iso.datetime({ offset: true }).optional(),
+        from: z.union([z.iso.date(), z.iso.datetime({ offset: true })]).optional(),
         offset,
         target: z.string().trim().max(255).optional(),
         through: z.iso.date().optional(),

@@ -40,6 +40,7 @@ export interface AdminUserFilters {
 export interface AdminAuditFilters {
   action?: string;
   actorId?: string;
+  before?: string;
   from?: string;
   offset: number;
   target?: string;

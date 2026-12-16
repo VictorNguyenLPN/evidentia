@@ -107,8 +107,7 @@ class AdminActions {
     this.#operationPage.useSync(params, { refreshInterval: 5000 });
 
   readonly #auditPage = createReplicaSlice(adminAuditPageResource, {
-    fetcher: ({ offset, target, action, actorId, from, through }) =>
-      adminService.auditEvents({ offset, target, action, actorId, from, through }),
+    fetcher: ({ viewerId: _, ...filters }) => adminService.auditEvents(filters),
     get: useAdminStore.getState,
     set: useAdminStore.setState,
     stateKey: 'auditPageReplica',
