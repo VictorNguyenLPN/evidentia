@@ -190,8 +190,14 @@ export const aiProviderRouter = router({
     }),
 
   getAiProviderList: manageProvider.query(async ({ ctx }) => {
-    const providers = await ctx.aiInfraRepos.getAiProviderList();
-    return providers.filter(isEvidentiaModelProvider);
+    const providers = (await ctx.aiInfraRepos.getAiProviderList()).filter(isEvidentiaModelProvider);
+    const modelCounts = await ctx.aiInfraRepos.getAiProviderModelCounts(
+      providers.map(({ id }) => id),
+    );
+    return providers.map((provider) => ({
+      ...provider,
+      modelCounts: modelCounts.get(provider.id),
+    }));
   }),
 
   getAiProviderRuntimeState: aiProviderProcedure

@@ -145,6 +145,7 @@
   "menu.list.disabledActions.sortAlphabeticalDesc": "Sắp xếp theo thứ tự chữ cái ngược",
   "menu.list.disabledActions.sortDefault": "Sắp xếp mặc định",
   "menu.list.enabled": "Đã bật",
+  "menu.modelCounts": "Đã bật {{enabled}} trên {{total}} model",
   "menu.notFound": "Không tìm thấy kết quả tìm kiếm",
   "menu.results": "Kết quả",
   "menu.searchProviders": "Tìm kiếm nhà cung cấp...",

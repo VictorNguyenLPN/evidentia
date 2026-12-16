@@ -272,8 +272,7 @@ export class AiModelActionImpl {
    */
   refreshAiModelList = async (): Promise<void> => {
     await this.#list.revalidate();
-    // make refresh provide runtime state async, not block
-    this.#get().refreshAiProviderRuntimeState();
+    void this.#get().refreshAiProviderList();
   };
 
   removeAiModel = async (id: string, providerId: string): Promise<void> => {

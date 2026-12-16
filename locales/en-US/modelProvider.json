@@ -145,6 +145,7 @@
   "menu.list.disabledActions.sortAlphabeticalDesc": "Sort by Reverse Alphabetical Order",
   "menu.list.disabledActions.sortDefault": "Default Sort",
   "menu.list.enabled": "Enabled",
+  "menu.modelCounts": "{{enabled}} of {{total}} models enabled",
   "menu.notFound": "No search results found",
   "menu.results": "Results",
   "menu.searchProviders": "Search Providers...",

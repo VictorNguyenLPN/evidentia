@@ -322,6 +322,7 @@ export interface AiProviderListItem {
   enabled: boolean;
   id: string;
   logo?: string;
+  modelCounts?: { enabled: number; total: number };
   name?: string;
   sort?: number;
   source: AiProviderSourceType;

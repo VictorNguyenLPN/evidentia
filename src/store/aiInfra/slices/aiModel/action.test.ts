@@ -84,7 +84,7 @@ describe('AiModelAction', () => {
       useStore.setState({
         ...initialAIModelState,
         activeAiProvider: 'test-provider',
-        refreshAiProviderRuntimeState: vi.fn(),
+        refreshAiProviderList: vi.fn(),
       });
     });
   });
@@ -566,10 +566,10 @@ describe('AiModelAction', () => {
   });
 
   describe('refreshAiModelList', () => {
-    it('revalidates the aiModelList replica and triggers runtime state refresh', async () => {
+    it('revalidates the model list and refreshes provider model counts', async () => {
       const { result } = renderHook(() => useStore());
-      const refreshRuntimeSpy = vi
-        .spyOn(result.current, 'refreshAiProviderRuntimeState')
+      const refreshProviders = vi
+        .spyOn(result.current, 'refreshAiProviderList')
         .mockResolvedValue(undefined);
 
       await act(async () => {
@@ -598,7 +598,7 @@ describe('AiModelAction', () => {
         false,
       );
 
-      expect(refreshRuntimeSpy).toHaveBeenCalled();
+      expect(refreshProviders).toHaveBeenCalled();
     });
   });
 

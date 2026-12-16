@@ -25,6 +25,10 @@ import { AiProviderModel } from '../../models/aiProvider';
 import type { LobeChatDatabase } from '../../types';
 
 type DecryptUserKeyVaults = (encryptKeyVaultsStr: string | null) => Promise<any>;
+type ProviderModelEntry = Pick<
+  AiProviderModelListItem,
+  'contextWindowTokens' | 'displayName' | 'id' | 'releasedAt' | 'source' | 'visible'
+> & { enabled?: boolean };
 
 const normalizeProvider = (provider: string) => provider.toLowerCase();
 
@@ -351,6 +355,27 @@ export class AiInfraRepos {
     );
   }
 
+  getAiProviderModelCounts = async (providerIds: string[]) => {
+    const localModels = Map.groupBy(
+      await this.aiModelModel.getAllModels(),
+      (model) => model.providerId,
+    );
+    const counts = await Promise.all(
+      providerIds.map(async (providerId) => {
+        const models = this.mergeVisibleProviderModels<ProviderModelEntry>(
+          providerId,
+          (await this.fetchBuiltinModels(providerId)) ?? [],
+          localModels.get(providerId) ?? [],
+        );
+        return [
+          providerId,
+          { enabled: models.filter((model) => model.enabled).length, total: models.length },
+        ] as const;
+      }),
+    );
+    return new Map(counts);
+  };
+
   getAiProviderModelList = async (
     providerId: string,
     options?: {
@@ -364,8 +389,7 @@ export class AiInfraRepos {
 
     const defaultModels: AiProviderModelListItem[] =
       (await this.fetchBuiltinModels(providerId)) || [];
-    // Not modifying search settings here doesn't affect usage, but done for data consistency on get
-    let mergedModel = mergeArrayById(defaultModels, aiModels) as AiProviderModelListItem[];
+    const mergedModel = this.mergeVisibleProviderModels(providerId, defaultModels, aiModels);
 
     // Model type (chat/video/image/embedding/tts/stt) should always come from builtin config,
     // because remote-fetched models from provider API (e.g. OpenAI /v1/models) don't return
@@ -379,23 +403,6 @@ export class AiInfraRepos {
       // aren't in the builtin list and still carry the old value in the DB).
       m.type = normalizeAiModelType(m.type);
     }
-
-    // Filter out DB residual models that are no longer in the builtin list for branding provider
-    const builtinIds = new Set(defaultModels.map((m) => m.id));
-    if (providerId === BRANDING_PROVIDER) {
-      mergedModel = mergedModel.filter((m) => builtinIds.has(m.id));
-    }
-
-    // Preference-only shells — rows persisting just `config.chatConfig` (created
-    // by updateModelReasoningConfig, or left behind when clearRemoteModels
-    // demotes a remote row with a saved reasoning preference) — carry no
-    // user-visible identity. With no builtin card to merge onto, hide the
-    // ID-only entry instead of listing a ghost disabled model.
-    mergedModel = mergedModel.filter(
-      (m) => builtinIds.has(m.id) || !AiModelModel.isPreferenceOnlyRow(m),
-    );
-
-    mergedModel = mergedModel.filter(isAiModelVisible);
 
     let list = mergedModel.map((m) =>
       injectSearchSettings(providerId, m),
@@ -417,6 +424,20 @@ export class AiInfraRepos {
     }
 
     return list;
+  };
+
+  private mergeVisibleProviderModels = <T extends ProviderModelEntry>(
+    providerId: string,
+    builtinModels: T[],
+    localModels: T[],
+  ) => {
+    const builtinIds = new Set(builtinModels.map((model) => model.id));
+    return mergeArrayById(builtinModels, localModels).filter(
+      (model) =>
+        isAiModelVisible(model) &&
+        (builtinIds.has(model.id) ||
+          (providerId !== BRANDING_PROVIDER && !AiModelModel.isPreferenceOnlyRow(model))),
+    );
   };
 
   /**

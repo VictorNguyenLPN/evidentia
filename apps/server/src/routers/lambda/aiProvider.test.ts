@@ -337,11 +337,26 @@ describe('aiProviderRouter', () => {
           customProvider,
         ]);
       vi.mocked(AiInfraRepos).prototype.getAiProviderList = mockGetList;
+      const modelCounts = new Map([
+        ['google', { enabled: 2, total: 5 }],
+        [customProvider.id, { enabled: 0, total: 0 }],
+      ]);
+      const getModelCounts = vi.fn().mockResolvedValue(modelCounts);
+      vi.mocked(AiInfraRepos).prototype.getAiProviderModelCounts = getModelCounts;
 
       const caller = aiProviderRouter.createCaller(createMockContext());
       const result = await caller.getAiProviderList();
 
-      expect(result).toEqual([...providers, customProvider]);
+      expect(result).toEqual(
+        [...providers, customProvider].map((provider) => ({
+          ...provider,
+          modelCounts: modelCounts.get(provider.id),
+        })),
+      );
+      expect(getModelCounts).toHaveBeenCalledExactlyOnceWith([
+        ...providers.map(({ id }) => id),
+        customProvider.id,
+      ]);
       expect(mockGetList).toHaveBeenCalled();
     });
   });

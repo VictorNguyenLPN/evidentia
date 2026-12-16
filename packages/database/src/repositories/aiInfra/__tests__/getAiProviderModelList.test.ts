@@ -31,6 +31,36 @@ beforeEach(() => {
 });
 
 describe('AiInfraRepos', () => {
+  it('counts the merged visible models by provider, including providers with no models', async () => {
+    const localModels = [
+      { enabled: false, id: 'overridden', providerId: 'openai', type: 'chat' },
+      { enabled: true, id: 'custom', providerId: 'openai', type: 'embedding' },
+      { id: 'preference-only', providerId: 'openai', type: 'chat' },
+      { enabled: true, id: 'custom', providerId: 'anthropic', type: 'chat' },
+    ] as const;
+    const getAllModels = vi
+      .spyOn(repo.aiModelModel, 'getAllModels')
+      .mockResolvedValue(localModels.map((model) => ({ ...model, abilities: {} })));
+    vi.spyOn(repo as any, 'fetchBuiltinModels').mockImplementation(async (id) =>
+      id === 'openai'
+        ? [
+            { enabled: true, id: 'overridden' },
+            { enabled: true, id: 'default' },
+            { enabled: true, id: 'hidden', visible: false },
+          ]
+        : [],
+    );
+
+    expect(await repo.getAiProviderModelCounts(['openai', 'anthropic', 'empty'])).toEqual(
+      new Map([
+        ['openai', { enabled: 2, total: 3 }],
+        ['anthropic', { enabled: 1, total: 1 }],
+        ['empty', { enabled: 0, total: 0 }],
+      ]),
+    );
+    expect(getAllModels).toHaveBeenCalledTimes(1);
+  });
+
   describe('getAiProviderModelList', () => {
     it('should merge builtin and user models', async () => {
       const providerId = 'openai';
