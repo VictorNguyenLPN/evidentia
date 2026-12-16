@@ -33,8 +33,8 @@ const DisplayContent = memo<{
     const message = normalizeThinkTags(processWithArtifact(content));
     if (isToolCallGenerating) return;
 
-    if (content === LOADING_FLAT) return generating ? <ContentLoading id={id} /> : null;
-    if (!content && !hasImages) return <ContentLoading id={id} />;
+    if (content === LOADING_FLAT) return generating ? <ContentLoading active id={id} /> : null;
+    if (!content && !hasImages) return <ContentLoading active={generating} id={id} />;
 
     const contentParts = isMultimodal ? deserializeParts(tempDisplayContent || content) : null;
 

@@ -1,7 +1,7 @@
 import { getBuiltinRender } from '@lobechat/builtin-tools/renders';
 import { getBuiltinStreaming } from '@lobechat/builtin-tools/streamings';
 import { Accordion, Divider, Flexbox, Skeleton } from '@lobehub/ui';
-import { memo, useState } from 'react';
+import { memo, use, useState } from 'react';
 
 import { SafeBoundary } from '@/components/ErrorBoundary';
 import { getMcpAppFromState } from '@/libs/mcp/mcpApp';
@@ -15,6 +15,7 @@ import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 import { useDensity } from '@/styles/density';
 
+import { ConversationStepDetailsContext } from '../../../components/ConversationStepDetailsContext';
 import { STEP_TRIGGER_STYLES } from '../../../components/stepTriggerStyles';
 import { dataSelectors, useConversationStore } from '../../../store';
 import { isImageReadTool } from '../toolRenderRules';
@@ -38,6 +39,7 @@ export interface GroupToolProps {
 
 const Tool = memo<GroupToolProps>(({ assistantMessageId, disableEditing, id }) => {
   const { density } = useDensity();
+  const showStepDetails = use(ConversationStepDetailsContext);
   // Subscribe directly to this tool's data so a streaming chunk that only
   // updates a sibling tool does not push new props through this subtree.
   // `stabilizeReferences` keeps an unchanged tool's object across snapshots, so
@@ -76,7 +78,9 @@ const Tool = memo<GroupToolProps>(({ assistantMessageId, disableEditing, id }) =
   const isReject = intervention?.status === 'rejected';
   const isAbort = intervention?.status === 'aborted';
   const needExpand =
-    (renderDisplayControl !== 'collapsed' && !foldImageRead) || isPending || isMcpApp;
+    ((showStepDetails || renderDisplayControl !== 'collapsed') && !foldImageRead) ||
+    isPending ||
+    isMcpApp;
   const isAlwaysExpand = renderDisplayControl === 'alwaysExpand' && !foldImageRead;
 
   const { handleExpand, setShowDebug, showDebug, showToolRender } = useToolExpandState({

@@ -43,7 +43,7 @@ interface ProcessFoldProps {
   /** Formatted turn duration, e.g. "3m 37s". Hidden when absent. */
   durationText?: string;
   /** Number of steps in the turn = count of assistant (call_llm) messages. */
-  stepCount: number;
+  stepCount?: number;
 }
 
 /**
@@ -62,9 +62,11 @@ const ProcessFold = memo<ProcessFoldProps>(
     const title = (
       <Flexbox horizontal align={'center'} className={stylex.props(styles.title).className} gap={6}>
         <Text style={{ color: 'inherit', fontSize: compact ? 13 : undefined, minWidth: 0 }}>
-          {durationText
-            ? t('turnProcess.ranFor', { count: stepCount, duration: durationText })
-            : t('turnProcess.done', { count: stepCount })}
+          {stepCount === undefined
+            ? t('turnProcess.details')
+            : durationText
+              ? t('turnProcess.ranFor', { count: stepCount, duration: durationText })
+              : t('turnProcess.done', { count: stepCount })}
         </Text>
         <Icon
           icon={ChevronRight}

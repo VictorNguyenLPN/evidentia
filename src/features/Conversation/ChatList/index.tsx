@@ -21,6 +21,7 @@ import { authSelectors, labPreferSelectors } from '@/store/user/selectors';
 
 import { WideScreenContainer } from '../../WideScreenContainer';
 import { CompactConversationContext } from '../components/CompactConversationContext';
+import { ConversationStepDetailsContext } from '../components/ConversationStepDetailsContext';
 import { ConversationListSkeleton as SkeletonList } from '../components/SkeletonList';
 import { MessageItem } from '../Messages';
 import type { WorkflowExpandLevelDefault } from '../Messages/AssistantGroup/components/WorkflowCollapse';
@@ -139,6 +140,7 @@ export interface ChatListProps {
    * message deep link is present.
    */
   rememberReadingPosition?: boolean;
+  showStepDetails?: boolean;
   /**
    * Force showing welcome component even when messages exist
    */
@@ -555,11 +557,11 @@ const ChatListContent = memo<ChatListProps>(
 
 ChatListContent.displayName = 'ConversationChatListContent';
 
-const ChatList = memo<ChatListProps>((props) => (
-  <>
+const ChatList = memo<ChatListProps>(({ showStepDetails = false, ...props }) => (
+  <ConversationStepDetailsContext value={showStepDetails}>
     <ConversationContextLoader />
     <ChatListContent {...props} />
-  </>
+  </ConversationStepDetailsContext>
 ));
 
 ChatList.displayName = 'ConversationChatList';

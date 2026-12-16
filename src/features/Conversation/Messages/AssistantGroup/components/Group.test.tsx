@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { LOADING_FLAT } from '@/const/message';
+import { ConversationStepDetailsContext } from '@/features/Conversation/components/ConversationStepDetailsContext';
 import type { AssistantContentBlock } from '@/types/index';
 
 import { Group } from './Group';
@@ -109,13 +110,19 @@ vi.mock('./WorkflowCollapse', () => ({
 vi.mock('./ProcessFold', () => ({
   ProcessFold: ({
     children,
+    defaultExpanded,
     stepCount,
   }: {
     children?: ReactNode;
+    defaultExpanded?: boolean;
     durationText?: string;
     stepCount: number;
   }) => (
-    <div data-step-count={stepCount} data-testid="process-fold">
+    <div
+      data-default-expanded={String(!!defaultExpanded)}
+      data-step-count={stepCount}
+      data-testid="process-fold"
+    >
       {children}
     </div>
   ),
@@ -536,6 +543,25 @@ describe('Group', () => {
     expect(fold.contains(answer)).toBe(false);
     expect(fold.contains(screen.getByTestId('workflow-segment'))).toBe(true);
     expect(fold).toHaveAttribute('data-step-count', '2');
+  });
+
+  it('opens the completed process by default in detailed chat', () => {
+    render(
+      <ConversationStepDetailsContext value>
+        <Group
+          enableProcessFold
+          id="assistant-1"
+          isLatestItem={false}
+          messageIndex={0}
+          blocks={[
+            blk(runningChecksInput()),
+            blk({ content: 'Here is the final answer.', id: 'block-2' }),
+          ]}
+        />
+      </ConversationStepDetailsContext>,
+    );
+
+    expect(screen.getByTestId('process-fold')).toHaveAttribute('data-default-expanded', 'true');
   });
 
   it('folds as soon as the operation’s visible output ends, before terminal completion', () => {

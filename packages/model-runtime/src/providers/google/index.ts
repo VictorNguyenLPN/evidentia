@@ -5,6 +5,7 @@ import type {
   Tool as GoogleFunctionCallTool,
 } from '@google/genai';
 import { GoogleGenAI } from '@google/genai';
+import { RequestTrigger } from '@lobechat/types';
 import debug from 'debug';
 
 import type { LobeRuntimeAI } from '../../core/BaseAI';
@@ -186,10 +187,12 @@ export class LobeGoogleAI implements LobeRuntimeAI {
       // https://ai.google.dev/gemini-api/docs/thinking#set-budget
       // GoogleThinkingLevel uses the REST-style lowercase literals while the SDK
       // enum is uppercase; the API accepts both, so bridge the nominal gap
-      const thinkingConfig = resolveGoogleThinkingConfig(requestModel, {
-        thinkingBudget: shouldOmitDeprecatedGenerationParams ? undefined : thinkingBudget,
-        thinkingLevel,
-      }) as unknown as ThinkingConfig;
+      const thinkingConfig = normalizeThinkingConfig(
+        resolveGoogleThinkingConfig(requestModel, {
+          thinkingBudget: shouldOmitDeprecatedGenerationParams ? undefined : thinkingBudget,
+          thinkingLevel,
+        }) as unknown as ThinkingConfig,
+      );
 
       const contents = await buildGoogleMessages(payload.messages, {
         model: requestModel,
@@ -200,6 +203,14 @@ export class LobeGoogleAI implements LobeRuntimeAI {
         while (contents.at(-1)?.role === 'model') contents.pop();
       }
       const isImageResponseModel = isGoogleImageResponseModel(model);
+      // The Gemini API can return summaries using the provider's default thinking level.
+      const requestThoughtSummary =
+        options?.metadata?.trigger === RequestTrigger.Chat &&
+        !this.isVertexAi &&
+        !isImageResponseModel &&
+        !isGoogleImageResponseModel(requestModel) &&
+        isGemini3OrAbove(requestModel) &&
+        thinkingBudget !== 0;
 
       const controller = new AbortController();
       const originalSignal = options?.signal;
@@ -263,7 +274,7 @@ export class LobeGoogleAI implements LobeRuntimeAI {
             }),
         thinkingConfig: shouldDisableGoogleThinkingConfig(model)
           ? undefined
-          : normalizeThinkingConfig(thinkingConfig),
+          : (thinkingConfig ?? (requestThoughtSummary ? { includeThoughts: true } : undefined)),
         // https://ai.google.dev/gemini-api/docs/tool-combination
         // Vertex AI does not support includeServerSideToolInvocations
         toolConfig:

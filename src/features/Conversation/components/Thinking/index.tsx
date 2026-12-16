@@ -47,6 +47,7 @@ const fallback = createStaticStyles(({ css, cssVar }) => ({
 interface ThinkingProps {
   citations?: ChatCitationItem[];
   content?: string | ReactNode;
+  defaultExpanded?: boolean;
   duration?: number;
   error?: boolean;
   loading?: boolean;
@@ -60,6 +61,7 @@ interface ThinkingProps {
 const Thinking = memo<ThinkingProps>((props) => {
   const {
     content,
+    defaultExpanded = false,
     duration,
     error,
     loading,
@@ -70,7 +72,7 @@ const Thinking = memo<ThinkingProps>((props) => {
     thinkingAnimated,
   } = props;
   const { t } = useTranslation('common');
-  const [showDetail, setShowDetail] = useState(false);
+  const [showDetail, setShowDetail] = useState(defaultExpanded || !!thinking);
   const { density } = useDensity();
 
   const { ref, handleScroll } = useAutoScroll<HTMLDivElement>({
@@ -80,7 +82,7 @@ const Thinking = memo<ThinkingProps>((props) => {
   });
 
   useEffect(() => {
-    setShowDetail(!!thinking);
+    if (thinking) setShowDetail(true);
   }, [thinking]);
 
   return (

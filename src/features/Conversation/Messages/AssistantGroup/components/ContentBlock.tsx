@@ -1,6 +1,6 @@
 import { Flexbox } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
-import { memo, useCallback } from 'react';
+import { memo, use, useCallback } from 'react';
 
 import AssistantMessageNotice from '@/business/client/components/AssistantMessageNotice';
 import { SafeBoundary } from '@/components/ErrorBoundary';
@@ -9,9 +9,12 @@ import { ErrorMessageExtra, useErrorContent } from '@/features/Conversation/Erro
 import { useDensity } from '@/styles/density';
 
 import { ErrorContent } from '../../../ChatItem/components/ErrorContent';
+import { ConversationStepDetailsContext } from '../../../components/ConversationStepDetailsContext';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../../store';
 import { ImageFileListViewer } from '../../components/ImageFileListViewer';
+import { PublicLawSearchStatus, PublicLawSources } from '../../components/PublicLawSources';
 import { hasRenderableReasoning, Reasoning } from '../../components/Reasoning';
+import { SearchGrounding } from '../../components/SearchGrounding';
 import { Tools } from '../Tools';
 import { resolveTaskCompletionSource } from '../utils/taskCompletionSource';
 import { MessageContent } from './MessageContent';
@@ -41,6 +44,7 @@ const ContentBlock = memo<ContentBlockProps>(
     showTaskCompletionNotice,
   }) => {
     const errorContent = useErrorContent(error);
+    const showStepDetails = use(ConversationStepDetailsContext);
     const { compact } = useDensity();
     const showImageItems = !!imageList && imageList.length > 0;
     const [isReasoning, retryFailedAssistantStep] = useConversationStore((s) => [
@@ -56,6 +60,10 @@ const ContentBlock = memo<ContentBlockProps>(
     const persistedFinishType = useConversationStore(
       (s) => dataSelectors.getDbMessageById(id)(s)?.metadata?.finishType,
     );
+    const search = useConversationStore((s) => dataSelectors.getDbMessageById(id)(s)?.search);
+    const publicLawSearch = search?.publicLaw;
+    const showSearchGrounding =
+      showStepDetails && (!!search?.citations?.length || !!search?.imageResults?.length);
     const finishType = metadata?.finishType ?? persistedFinishType;
     // The call that launched the finished task can sit in an earlier step or
     // an earlier steered turn, so look it up across the topic's messages.
@@ -104,7 +112,13 @@ const ContentBlock = memo<ContentBlockProps>(
     // Nothing was streamed before the turn died: the error stands in for the
     // whole block. Reasoning streamed before the error (e.g. a call stopped at
     // its step deadline while thinking) was seen by the user and stays.
-    if (error && (content === LOADING_FLAT || !content) && !hasRenderableReasoning(reasoning)) {
+    if (
+      error &&
+      (content === LOADING_FLAT || !content) &&
+      !hasRenderableReasoning(reasoning) &&
+      !showSearchGrounding &&
+      !publicLawSearch
+    ) {
       return taskCompletionNotice ? (
         <Flexbox gap={8}>
           {taskCompletionNotice}
@@ -120,20 +134,36 @@ const ContentBlock = memo<ContentBlockProps>(
     // hasn't started. Mounting the wrapper anyway would consume a flex `gap`
     // slot in the parent block list, visibly pushing the next sibling (e.g. the
     // message footer) down a beat before the block's content appears.
-    if (!showReasoning && !showMessageContent && !showImageItems && !errorBlock && !finishType) {
+    if (
+      !showReasoning &&
+      !showMessageContent &&
+      !showImageItems &&
+      !errorBlock &&
+      !finishType &&
+      !showSearchGrounding &&
+      !publicLawSearch
+    ) {
       return null;
     }
 
     return (
       <Flexbox gap={compact ? 4 : 8} id={domId ?? id}>
         {taskCompletionNotice}
+        {publicLawSearch && <PublicLawSearchStatus search={publicLawSearch} />}
+        {showSearchGrounding && (
+          <SearchGrounding
+            citations={search?.citations}
+            imageResults={search?.imageResults}
+            imageSearchQueries={search?.imageSearchQueries}
+            searchQueries={search?.searchQueries}
+          />
+        )}
 
         {showReasoning && (
           <SafeBoundary>
             <Reasoning {...reasoning} id={id} />
           </SafeBoundary>
         )}
-
         {showMessageContent && (
           <SafeBoundary variant="alert">
             <MessageContent
@@ -144,6 +174,8 @@ const ContentBlock = memo<ContentBlockProps>(
             />
           </SafeBoundary>
         )}
+
+        {publicLawSearch && <PublicLawSources search={publicLawSearch} />}
 
         <AssistantMessageNotice finishType={finishType} />
 

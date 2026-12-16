@@ -1,14 +1,17 @@
 import { LOADING_FLAT } from '@lobechat/const';
 import { type UIChatMessage } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
-import { memo } from 'react';
+import { memo, use } from 'react';
 
+import { ConversationStepDetailsContext } from '../../../components/ConversationStepDetailsContext';
 import { messageStateSelectors, useConversationStore } from '../../../store';
 import { CollapsedMessage } from '../../AssistantGroup/components/CollapsedMessage';
+import { ProcessFold } from '../../AssistantGroup/components/ProcessFold';
 import { DisplayContent } from '../../components/DisplayContent';
 import { FileChunks } from '../../components/FileChunks';
 import { ImageFileListViewer } from '../../components/ImageFileListViewer';
 import { NoReplyNotice, resolveNoReplyReason } from '../../components/NoReplyNotice';
+import { PublicLawSearchStatus, PublicLawSources } from '../../components/PublicLawSources';
 import { hasRenderableReasoning, Reasoning } from '../../components/Reasoning';
 import { SearchGrounding } from '../../components/SearchGrounding';
 import { useMarkdown } from '../useMarkdown';
@@ -21,6 +24,7 @@ const MessageContent = memo<UIChatMessage>(
     const isCreating = useConversationStore(messageStateSelectors.isMessageCreating(id));
     const isCollapsed = useConversationStore(messageStateSelectors.isMessageCollapsed(id));
     const isReasoning = useConversationStore(messageStateSelectors.isMessageInReasoning(id));
+    const showStepDetails = use(ConversationStepDetailsContext);
 
     const isLoading = generating || isCreating;
     const isToolCallGenerating = isLoading && (content === LOADING_FLAT || !content) && !!tools;
@@ -43,9 +47,22 @@ const MessageContent = memo<UIChatMessage>(
 
     if (isCollapsed) return <CollapsedMessage content={content} id={id} />;
 
+    const publicLaw = search?.publicLaw;
+    const reasoning = showReasoning && <Reasoning {...props.reasoning} id={id} />;
+    const publicLawStep = publicLaw && <PublicLawSearchStatus search={publicLaw} />;
     return (
       <Flexbox gap={8} id={id}>
         {drawer}
+        {showStepDetails
+          ? (publicLaw || showReasoning) && (
+              <ProcessFold defaultExpanded>
+                <Flexbox gap={4}>
+                  {publicLawStep}
+                  {reasoning}
+                </Flexbox>
+              </ProcessFold>
+            )
+          : publicLawStep}
         {showSearch && (
           <SearchGrounding
             citations={search?.citations}
@@ -55,13 +72,13 @@ const MessageContent = memo<UIChatMessage>(
           />
         )}
         {showFileChunks && <FileChunks data={chunksList} />}
-        {showReasoning && <Reasoning {...props.reasoning} id={id} />}
+        {!showStepDetails && reasoning}
         {noReplyReason ? (
           <NoReplyNotice reason={noReplyReason} />
         ) : (
           <DisplayContent
             content={content}
-            generating={isLoading}
+            generating={isLoading && !isReasoning}
             hasImages={showImageItems}
             id={id}
             isMultimodal={metadata?.isMultimodal}
@@ -70,6 +87,7 @@ const MessageContent = memo<UIChatMessage>(
             tempDisplayContent={metadata?.tempDisplayContent}
           />
         )}
+        {publicLaw && <PublicLawSources search={publicLaw} />}
         {showImageItems && <ImageFileListViewer items={imageList} />}
       </Flexbox>
     );

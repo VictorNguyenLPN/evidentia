@@ -27,6 +27,7 @@ const DEDICATED_OPERATION_LABELS = new Set<OperationType>([
 ]);
 
 interface ContentLoadingProps {
+  active?: boolean;
   id: string;
   /**
    * Anchor the elapsed-time counter to this timestamp instead of the operation's
@@ -38,7 +39,7 @@ interface ContentLoadingProps {
   startTime?: number;
 }
 
-const ContentLoading = memo<ContentLoadingProps>(({ id, startTime: startTimeOverride }) => {
+const ContentLoading = memo<ContentLoadingProps>(({ active, id, startTime: startTimeOverride }) => {
   const { t } = useTranslation('chat');
   const runningOp = useChatStore(operationSelectors.getDeepestRunningOperationByMessage(id));
   const showBackgroundRunHint = useShowBackgroundRunHint();
@@ -141,7 +142,8 @@ const ContentLoading = memo<ContentLoadingProps>(({ id, startTime: startTimeOver
 
   const showElapsedTime = elapsedSeconds >= ELAPSED_TIME_THRESHOLD / 1000;
 
-  if (!runningOp) return null;
+  if (!runningOp)
+    return active ? <span role="status">{t('publicLawSearch.preparingAnswer')}</span> : null;
 
   if (operationType && NO_NEED_SHOW_DOT_OP_TYPES.has(operationType)) return null;
 

@@ -1,6 +1,6 @@
 import { type MessageContentPart, type ModelReasoning } from '@lobechat/types';
 import { deserializeParts } from '@lobechat/utils';
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, use, useCallback, useEffect, useRef, useState } from 'react';
 
 import { Thinking } from '@/features/Conversation/components/Thinking';
 import { cacheScope } from '@/libs/replica';
@@ -12,6 +12,7 @@ import {
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
+import { ConversationStepDetailsContext } from '../../components/ConversationStepDetailsContext';
 import { messageStateSelectors, useConversationStore } from '../../store';
 import { RichContentRenderer } from './RichContentRenderer';
 
@@ -40,6 +41,8 @@ interface ReasoningProps {
 const Reasoning = memo<ReasoningProps>(
   ({ content = '', contentOmitted, duration, id, isMultimodal, tempDisplayContent }) => {
     const isReasoning = useConversationStore(messageStateSelectors.isMessageInReasoning(id));
+    const showStepDetails = use(ConversationStepDetailsContext);
+    const temporary = useConversationStore((s) => s.context.temporary);
     const transitionMode = useUserStore(userGeneralSettingsSelectors.transitionMode);
 
     const scope = cacheScope.use();
@@ -68,6 +71,7 @@ const Reasoning = memo<ReasoningProps>(
     // if scope changes while the old message stays mounted, we never re-bind it
     // to the new scope and drop prewarming for that stream.
     useEffect(() => {
+      if (temporary) return;
       if (isReasoning) {
         if (streamOriginRef.current?.id !== id) {
           streamOriginRef.current = { id, scope };
@@ -91,12 +95,22 @@ const Reasoning = memo<ReasoningProps>(
 
       prewarmedRef.current = { content, isMultimodal, key: entryKey };
       void setCachedReasoning(id, { content, duration, isMultimodal });
-    }, [content, contentOmitted, duration, entryKey, id, isMultimodal, isReasoning, scope]);
+    }, [
+      content,
+      contentOmitted,
+      duration,
+      entryKey,
+      id,
+      isMultimodal,
+      isReasoning,
+      scope,
+      temporary,
+    ]);
 
     const loadedReasoning =
       loadedState?.key === entryKey
         ? loadedState.reasoning
-        : contentOmitted
+        : contentOmitted && !temporary
           ? getCachedReasoningSync(id)
           : undefined;
     const loading = loadingKey === entryKey;
@@ -134,11 +148,18 @@ const Reasoning = memo<ReasoningProps>(
 
     const handleOpenChange = useCallback(
       (open: boolean) => {
-        if (!open || !contentOmitted || content.trim() || loadedReasoning?.content) return;
+        if (temporary || !open || !contentOmitted || content.trim() || loadedReasoning?.content)
+          return;
         fetchReasoning();
       },
-      [content, contentOmitted, fetchReasoning, loadedReasoning?.content],
+      [content, contentOmitted, fetchReasoning, loadedReasoning?.content, temporary],
     );
+
+    useEffect(() => {
+      if (!showStepDetails) return;
+      const frame = requestAnimationFrame(() => handleOpenChange(true));
+      return () => cancelAnimationFrame(frame);
+    }, [entryKey, handleOpenChange, showStepDetails]);
 
     const resolvedContent = content || loadedReasoning?.content || '';
     const resolvedIsMultimodal = isMultimodal ?? loadedReasoning?.isMultimodal;
@@ -151,6 +172,7 @@ const Reasoning = memo<ReasoningProps>(
     return (
       <Thinking
         content={thinkingContent}
+        defaultExpanded={showStepDetails}
         duration={duration ?? loadedReasoning?.duration}
         error={hasError}
         loading={loading}

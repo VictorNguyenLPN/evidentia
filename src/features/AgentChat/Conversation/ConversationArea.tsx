@@ -202,6 +202,7 @@ const Conversation = memo(({ home }: { home?: boolean }) => {
                   <CompactConversationContext value={compactHome}>
                     <ChatList
                       printable
+                      showStepDetails
                       fitWelcome={landing}
                       messageDeepLink={messageDeepLink}
                       welcome={<AgentHome landing={landing} simple={compactHome} />}
