@@ -5,6 +5,10 @@ import { AiInfraRepos } from '@/database/repositories/aiInfra';
 
 import { aiModelRouter } from './aiModel';
 
+vi.mock('@/server/services/admin/aiChanges', () => ({
+  withAdminAiChange: (db: unknown, _event: unknown, write: (db: unknown) => unknown) => write(db),
+}));
+
 const mockGetHiddenBuiltinModelsForUser = vi.hoisted(() => vi.fn());
 const systemRole = vi.hoisted(() => vi.fn());
 vi.mock('@/database/core/dbAdaptor', () => ({

@@ -345,6 +345,8 @@
   "providerModels.tabs.tts": "TTS",
   "providerModels.tabs.video": "Video",
   "sortModal.priorityDescription": "Mỗi mô hình dùng nhà cung cấp khả dụng đầu tiên theo thứ tự này.",
+  "routing.description": "Yêu cầu bắt đầu với nhà cung cấp được bật đầu tiên của mô hình. Bật định tuyến để thử nhà cung cấp phù hợp tiếp theo khi gặp lỗi.",
+  "routing.title": "Định tuyến nhà cung cấp",
   "sortModal.success": "Cập nhật sắp xếp thành công",
   "sortModal.title": "Thứ tự tùy chỉnh",
   "sortModal.update": "Cập nhật",

@@ -1,169 +1,212 @@
 import {
   Button,
-  CopyButton,
-  copyToClipboard,
   createModal,
   Flexbox,
+  Input,
   ModalFooter,
   Text,
   toast,
   useModalContext,
 } from '@lobehub/ui';
-import * as stylex from '@stylexjs/stylex';
-import { CopyIcon, EllipsisIcon, ShieldMinusIcon, ShieldPlusIcon, Trash2Icon } from 'lucide-react';
+import { EllipsisIcon } from 'lucide-react';
+import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { ModalBody, ModalSection } from '@/components/ModalLayout';
-import type { AdminRole, AdminUser } from '@/services/admin';
+import { normalizeAsyncError } from '@/libs/swr/normalizeError';
+import type { AdminUser, AdminUserAction } from '@/services/admin';
+import { adminActions } from '@/store/admin/action';
+import { adminUserDetailsResource } from '@/store/admin/projection';
+import { useAdminStore } from '@/store/admin/store';
 
-import { UserIdentity, UserPlanBadge, UserRoleBadge } from './UserAccount';
+import { UserIdentity, UserRoleBadge } from './UserAccount';
 
-const styles = stylex.create({
-  accountId: { minWidth: 0, overflowWrap: 'anywhere' },
-  details: {
-    alignItems: 'center',
-    columnGap: 16,
-    display: 'grid',
-    gridTemplateColumns: 'auto minmax(0, 1fr)',
-    margin: 0,
-    rowGap: 12,
-  },
-  value: { margin: 0 },
-});
+type AccountAction = AdminUserAction | 'delete';
 
-const ACTION_ICON_SIZE = 16;
-const SMALL_ICON_BUTTON_WIDTH = 24;
-export const USER_ACTION_ICON_INSET = (SMALL_ICON_BUTTON_WIDTH - ACTION_ICON_SIZE) / 2;
-
-const UserDetails = ({ user }: { user: AdminUser }) => {
-  const { t } = useTranslation('common');
+const AccountDetails = ({ user, viewerId }: { user: AdminUser; viewerId: string }) => {
+  const { i18n, t } = useTranslation('common');
   const { close } = useModalContext();
+  const reasonId = useId();
+  const [action, setAction] = useState<AccountAction>();
+  const [reason, setReason] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [queued, setQueued] = useState(false);
+  const params = { userId: user.id, viewerId };
+  const sync = adminActions.useFetchUserDetails(params);
+  const details = useAdminStore((s) => s.userDetailsEntries[adminUserDetailsResource.key(params)]);
+  const deletionBlocked = details && (details.ownedWorkspaces > 0 || details.transferPending);
+
+  const submit = async () => {
+    if (!action || !reason.trim() || busy || (action === 'delete' && (!details || deletionBlocked)))
+      return;
+    setBusy(true);
+    try {
+      if (action === 'delete') {
+        await adminActions.deleteUser(user.id, reason);
+        setQueued(true);
+      } else {
+        await adminActions.updateUser(user.id, action, reason);
+        toast.success(t('admin.accountUpdated'));
+        close();
+      }
+    } catch (error) {
+      const { status } = normalizeAsyncError(error);
+      toast.error(
+        t(status === 409 || status === 412 ? 'admin.accountActionBlocked' : 'operationFailed'),
+      );
+      void sync.revalidate();
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
     <>
       <ModalBody>
         <ModalSection heading={t('admin.accountDetails')}>
           <UserIdentity user={user} />
-          <dl {...stylex.props(styles.details)}>
-            <Text as="dt" type="secondary">
-              {t('admin.accountId')}
+          <Text>{user.id}</Text>
+          <Flexbox horizontal gap={8} wrap="wrap">
+            <UserRoleBadge role={user.role} />
+            <Text>{t(user.blocked ? 'admin.accountBlocked' : 'admin.accountActive')}</Text>
+            <Text>{t(user.emailVerified ? 'admin.emailVerified' : 'admin.emailUnverified')}</Text>
+          </Flexbox>
+          <Text type="secondary">
+            {t('admin.accountCreated', {
+              date: new Intl.DateTimeFormat(i18n.resolvedLanguage).format(new Date(user.createdAt)),
+            })}
+          </Text>
+          <Flexbox horizontal gap={8} wrap="wrap">
+            <Text type="secondary">
+              {t('admin.columns.files')} · {user.fileCount}
             </Text>
-            <dd {...stylex.props(styles.value)}>
-              <Flexbox horizontal align="center" gap={4}>
-                <Text {...stylex.props(styles.accountId)}>{user.id}</Text>
-                <CopyButton
-                  aria-label={t('admin.copyAccountId')}
-                  content={user.id}
-                  size="small"
-                  title={t('admin.copyAccountId')}
-                />
-              </Flexbox>
-            </dd>
-            <Text as="dt" type="secondary">
-              {t('admin.columns.role')}
+            <Text type="secondary">
+              {t('admin.columns.messages')} · {user.messageCount}
             </Text>
-            <dd {...stylex.props(styles.value)}>
-              <UserRoleBadge role={user.role} />
-            </dd>
-            <Text as="dt" type="secondary">
-              {t('admin.columns.plan')}
+            <Text type="secondary">
+              {t('admin.chatTokens')} · {user.tokenCount}
             </Text>
-            <dd {...stylex.props(styles.value)}>
-              <UserPlanBadge user={user} />
-            </dd>
-          </dl>
+          </Flexbox>
         </ModalSection>
+        <AsyncBoundary
+          data={details}
+          error={sync.error}
+          isLoading={!details && !sync.error}
+          onRetry={sync.revalidate}
+        >
+          {details && (
+            <ModalSection heading={t('admin.accountAccess')}>
+              <Text>{t('admin.sessionCount', { count: details.sessions })}</Text>
+              {details.memberships.map(({ id, name, role }) => (
+                <Text key={id}>
+                  {name} · {role}
+                </Text>
+              ))}
+              {details.ownedWorkspaces > 0 && (
+                <Text type="warning">
+                  {t('admin.transferWorkspaceFirst', { count: details.ownedWorkspaces })}
+                </Text>
+              )}
+              {details.transferPending && <Text type="warning">{t('deleteHistoryMigrating')}</Text>}
+            </ModalSection>
+          )}
+        </AsyncBoundary>
+        {queued ? (
+          <Flexbox gap={4} role="status">
+            <Text>{t('admin.userDeletionQueued')}</Text>
+            <Link to="/operations?kind=deleteUser" onClick={close}>
+              {t('admin.operations')}
+            </Link>
+          </Flexbox>
+        ) : (
+          user.id !== viewerId && (
+            <ModalSection heading={t('admin.accountActions')}>
+              {action ? (
+                <Flexbox gap={8}>
+                  <Text strong>{t(`admin.accountAction.${action}`)}</Text>
+                  {action === 'delete' && (
+                    <Text>
+                      {t('admin.deleteUserConfirm', {
+                        account: user.email || user.name || user.id,
+                      })}
+                    </Text>
+                  )}
+                  <label htmlFor={reasonId}>{t('admin.changeReason')}</label>
+                  <Input
+                    id={reasonId}
+                    maxLength={300}
+                    value={reason}
+                    onChange={(event) => setReason(event.target.value)}
+                  />
+                </Flexbox>
+              ) : (
+                <Flexbox horizontal gap={8} wrap="wrap">
+                  {(
+                    [
+                      user.role === 'admin' ? 'user' : 'admin',
+                      user.blocked ? 'unban' : 'ban',
+                      'revoke',
+                      'delete',
+                    ] satisfies AccountAction[]
+                  ).map((item) => (
+                    <Button
+                      danger={item === 'delete'}
+                      disabled={item === 'delete' && (!details || !!deletionBlocked)}
+                      key={item}
+                      size="small"
+                      onClick={() => setAction(item)}
+                    >
+                      {t(`admin.accountAction.${item}`)}
+                    </Button>
+                  ))}
+                </Flexbox>
+              )}
+            </ModalSection>
+          )
+        )}
       </ModalBody>
       <ModalFooter>
-        <Button onClick={close}>{t('close')}</Button>
+        <Button
+          disabled={busy}
+          onClick={() => (action && !queued ? setAction(undefined) : close())}
+        >
+          {t(action && !queued ? 'cancel' : 'close')}
+        </Button>
+        {action && !queued && (
+          <Button
+            danger={action === 'delete'}
+            disabled={!reason.trim() || (action === 'delete' && (!details || !!deletionBlocked))}
+            loading={busy}
+            variant="primary"
+            onClick={submit}
+          >
+            {t(action === 'delete' ? 'admin.deletePermanently' : 'confirm')}
+          </Button>
+        )}
       </ModalFooter>
     </>
   );
 };
 
-export const UserActions = ({
-  canChangeRole,
-  changingRole,
-  disabled,
-  onChangeRole,
-  onDelete,
-  user,
-}: {
-  canChangeRole: boolean;
-  changingRole: boolean;
-  disabled: boolean;
-  onChangeRole: (user: AdminUser, role: AdminRole) => void;
-  onDelete?: () => void;
-  user: AdminUser;
-}) => {
+export const UserActions = ({ user, viewerId }: { user: AdminUser; viewerId: string }) => {
   const { t } = useTranslation('common');
-  const account = user.email || user.name || user.id;
-  const nextRole = user.role === 'admin' ? 'user' : 'admin';
-  const RoleIcon = nextRole === 'admin' ? ShieldPlusIcon : ShieldMinusIcon;
-  const roleAction = t(`admin.makeRole.${nextRole}`);
-  const detailAction = t('admin.accountDetails');
-
   return (
-    <Flexbox horizontal align="center" gap={4}>
-      <Button
-        aria-label={`${t('admin.copyEmail')} · ${account}`}
-        disabled={!user.email}
-        icon={<CopyIcon size={ACTION_ICON_SIZE} />}
-        size="small"
-        title={t('admin.copyEmail')}
-        variant="ghost"
-        onClick={async () => {
-          if (!user.email) return;
-          try {
-            await copyToClipboard(user.email);
-            toast.success(t('copySuccess'));
-          } catch {
-            toast.error(t('copyFail'));
-          }
-        }}
-      />
-      {canChangeRole && (
-        <Button
-          aria-label={`${roleAction} · ${account}`}
-          disabled={disabled}
-          icon={<RoleIcon size={ACTION_ICON_SIZE} />}
-          loading={changingRole}
-          size="small"
-          title={roleAction}
-          variant="ghost"
-          onClick={() => onChangeRole(user, nextRole)}
-        />
-      )}
-      <Button
-        aria-label={`${detailAction} · ${account}`}
-        icon={<EllipsisIcon size={ACTION_ICON_SIZE} />}
-        size="small"
-        title={detailAction}
-        variant="ghost"
-        onClick={() =>
-          createModal({
-            content: <UserDetails user={user} />,
-            footer: null,
-            styles: {
-              popup: { height: '100dvh', width: '100dvw' },
-            },
-            title: detailAction,
-            width: 'min(92vw, 560px)',
-          })
-        }
-      />
-      {onDelete && (
-        <Button
-          danger
-          aria-label={`${t('admin.deleteUser')} · ${account}`}
-          disabled={disabled}
-          icon={<Trash2Icon size={ACTION_ICON_SIZE} />}
-          size="small"
-          title={t('admin.deleteUser')}
-          variant="ghost"
-          onClick={onDelete}
-        />
-      )}
-    </Flexbox>
+    <Button
+      aria-label={`${t('admin.accountDetails')} · ${user.email || user.name || user.id}`}
+      icon={EllipsisIcon}
+      size="small"
+      title={t('admin.accountDetails')}
+      variant="ghost"
+      onClick={() =>
+        createModal({
+          content: <AccountDetails user={user} viewerId={viewerId} />,
+          footer: null,
+          title: t('admin.accountDetails'),
+          width: 'min(92vw, 560px)',
+        })
+      }
+    />
   );
 };

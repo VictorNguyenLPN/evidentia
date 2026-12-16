@@ -29,6 +29,11 @@ const adminSidebarGroups = [
     sections: [adminSections.provider, adminSections.serviceModel],
     titleKey: 'admin.navigationGroup.aiModels',
   },
+  {
+    key: 'operations',
+    sections: [adminSections.operations, adminSections.auditLog],
+    titleKey: 'admin.navigationGroup.operations',
+  },
 ] as const;
 
 const AdminSidebarNavigation = () => {

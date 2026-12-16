@@ -69,6 +69,16 @@ const adminRoute: RouteObject = {
       handle: { meta: routeMeta(adminSections.database) },
       path: adminSections.database.segment,
     },
+    {
+      element: adminPage(() => import('./pages/operations')),
+      handle: { meta: routeMeta(adminSections.operations) },
+      path: adminSections.operations.segment,
+    },
+    {
+      element: adminPage(() => import('./pages/audit-log')),
+      handle: { meta: routeMeta(adminSections.auditLog) },
+      path: adminSections.auditLog.segment,
+    },
   ],
   element: adminPage(() => import('./pages/_layout')),
   errorElement: <AdminRouteError />,

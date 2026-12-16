@@ -1,6 +1,8 @@
 import {
   BrainIcon,
+  ClipboardListIcon,
   DatabaseIcon,
+  HistoryIcon,
   LayoutDashboardIcon,
   SparklesIcon,
   UsersIcon,
@@ -12,4 +14,6 @@ export const adminSections = {
   provider: { icon: BrainIcon, segment: 'provider', titleKey: 'navigation.provider' },
   serviceModel: { icon: SparklesIcon, segment: 'service-model', titleKey: 'admin.serviceModel' },
   database: { icon: DatabaseIcon, segment: 'database', titleKey: 'admin.database' },
+  operations: { icon: ClipboardListIcon, segment: 'operations', titleKey: 'admin.operations' },
+  auditLog: { icon: HistoryIcon, segment: 'audit-log', titleKey: 'admin.auditLog' },
 } as const;

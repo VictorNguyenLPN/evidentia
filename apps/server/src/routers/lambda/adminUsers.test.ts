@@ -4,9 +4,18 @@ import { eq, inArray } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { ADMIN_PAGE_SIZE } from '@/const/admin';
-import { AGENT_TRANSFER_PENDING_OWNER_DELETE } from '@/database/models/agentTransferJob';
-import { UserModel } from '@/database/models/user';
-import { files, messages, session, topics, users } from '@/database/schemas';
+import { PERSONAL_CHAT_ROUTE_PREFIX } from '@/const/personalChatApi';
+import { AgentTransferJobModel } from '@/database/models/agentTransferJob';
+import {
+  adminOperations,
+  files,
+  messages,
+  session,
+  topics,
+  users,
+  workspaces,
+} from '@/database/schemas';
+import { runNextAdminOperation } from '@/server/services/admin/operations';
 
 import { adminRouter } from './admin';
 
@@ -27,7 +36,7 @@ const pagedAccounts = Array.from({ length: ADMIN_PAGE_SIZE + 1 }, (_, index) => 
 
 describe('Administration user deletion', () => {
   it('requires a system admin session and prevents self-deletion', async () => {
-    const input = { userId: regularId };
+    const input = { reason: 'Test account cleanup', userId: regularId };
     await expect(adminRouter.createCaller({}).deleteUser(input)).rejects.toMatchObject({
       code: 'UNAUTHORIZED',
     });
@@ -42,7 +51,7 @@ describe('Administration user deletion', () => {
       code: 'FORBIDDEN',
     });
     await expect(
-      adminRouter.createCaller({ userId: adminId }).deleteUser({ userId: adminId }),
+      adminRouter.createCaller({ userId: adminId }).deleteUser({ ...input, userId: adminId }),
     ).rejects.toMatchObject({
       code: 'FORBIDDEN',
     });
@@ -51,11 +60,13 @@ describe('Administration user deletion', () => {
 
   it('preserves the account if an agent transfer blocks deletion', async () => {
     const spy = vi
-      .spyOn(UserModel, 'deleteUser')
-      .mockRejectedValueOnce(new Error(AGENT_TRANSFER_PENDING_OWNER_DELETE));
+      .spyOn(AgentTransferJobModel, 'hasPendingJobTouchingUser')
+      .mockResolvedValueOnce(true);
     try {
       await expect(
-        adminRouter.createCaller({ userId: adminId }).deleteUser({ userId: regularId }),
+        adminRouter
+          .createCaller({ userId: adminId })
+          .deleteUser({ reason: 'Test account cleanup', userId: regularId }),
       ).rejects.toMatchObject({
         code: 'CONFLICT',
       });
@@ -77,20 +88,57 @@ describe('Administration user deletion', () => {
         .values({ expiresAt: new Date(Date.now() + 60_000), id: userId, token: userId, userId });
       await db.insert(topics).values({ id: visitorTopicId, senderId: userId, userId: regularId });
       const caller = adminRouter.createCaller({ userId: adminId });
-      await caller.deleteUser({ userId });
+      const job = await caller.deleteUser({ reason: 'Test account cleanup', userId });
+      await expect(caller.operations({ offset: 0 })).resolves.toMatchObject({
+        items: [{ id: job.id, state: 'queued' }],
+      });
+      await runNextAdminOperation(db);
       expect(await db.$count(users, eq(users.id, userId))).toBe(0);
       expect(await db.$count(messages, eq(messages.userId, userId))).toBe(0);
       expect(await db.$count(session, eq(session.userId, userId))).toBe(0);
       expect(await db.$count(topics, eq(topics.id, visitorTopicId))).toBe(0);
       expect(await db.$count(users, eq(users.id, regularId))).toBe(1);
       expect(deleteUserSessions).toHaveBeenCalledWith(userId);
-      await expect(caller.deleteUser({ userId })).resolves.toBeUndefined();
+      await expect(caller.operations({ offset: 0 })).resolves.toMatchObject({
+        items: [{ id: job.id, state: 'done' }],
+      });
+      await expect(caller.auditEvents({ offset: 0, target: userId })).resolves.toMatchObject({
+        items: [{ action: 'operation.done' }, { action: 'user.delete.queued' }],
+      });
     } finally {
+      await db.delete(adminOperations).where(eq(adminOperations.target, userId));
       await db.delete(topics).where(eq(topics.id, visitorTopicId));
       await db.delete(users).where(eq(users.id, userId));
     }
   });
 });
+describe('Admin account safeguards', () => {
+  it('protects the current administrator and blocks deletion before workspace transfer', async () => {
+    const caller = adminRouter.createCaller({ userId: adminId });
+    await expect(
+      caller.updateUser({ action: 'user', reason: 'Role change', userId: adminId }),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    const [workspace] = await db
+      .insert(workspaces)
+      .values({
+        name: 'Admin deletion fixture',
+        primaryOwnerId: regularId,
+        slug: 'admin-delete-fixture',
+      })
+      .returning({ id: workspaces.id });
+    try {
+      await expect(
+        caller.deleteUser({ reason: 'Request deletion', userId: regularId }),
+      ).rejects.toMatchObject({ code: 'PRECONDITION_FAILED' });
+      await expect(caller.userDetails({ userId: regularId })).resolves.toMatchObject({
+        ownedWorkspaces: 1,
+      });
+    } finally {
+      await db.delete(workspaces).where(eq(workspaces.id, workspace.id));
+    }
+  });
+});
+
 const accounts = [
   { fullName: 'EVID_lookup%42', id: adminId, role: 'admin' },
   { email: 'evid_lookup%42@example.test', id: regularId },
@@ -188,6 +236,30 @@ describe('Administration user search', () => {
       adminRouter.createCaller({ userId: regularId }).users(input),
     ).rejects.toMatchObject({
       code: 'FORBIDDEN',
+    });
+  });
+
+  it('groups only recorded chat usage in the selected period by API source', async () => {
+    await db.insert(messages).values([
+      {
+        provider: `${PERSONAL_CHAT_ROUTE_PREFIX}fixture`,
+        role: 'assistant',
+        usage: { cost: 0.03, totalTokens: 11 },
+        userId: regularId,
+      },
+      {
+        provider: `${PERSONAL_CHAT_ROUTE_PREFIX}fixture`,
+        role: 'assistant',
+        usage: { cost: 9, totalTokens: 500 },
+        userId: regularId,
+        createdAt: new Date(Date.now() - 8 * 86_400_000),
+      },
+    ]);
+    const result = await adminRouter.createCaller({ userId: adminId }).usage({ days: 7 });
+    expect(result.groups.find(({ scope }) => scope === 'personal')).toMatchObject({
+      cost: 0.03,
+      messageCount: 1,
+      tokenCount: 11,
     });
   });
 });

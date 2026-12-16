@@ -62,12 +62,7 @@ describe('database management', () => {
       code: 'FORBIDDEN',
     });
     await expect(member.checkVectorCoverage()).rejects.toMatchObject({ code: 'FORBIDDEN' });
-    await expect(member.ingestPublicLawBatch({})).rejects.toMatchObject({ code: 'FORBIDDEN' });
-    await expect(
-      member.fetchPublicLawEmbeddingModels({ apiKey: 'local-test', provider: 'openai' }),
-    ).rejects.toMatchObject({
-      code: 'FORBIDDEN',
-    });
+    await expect(member.startPublicLawIngest({})).rejects.toMatchObject({ code: 'FORBIDDEN' });
     await expect(member.checkGraph({ graph: 'memory' })).rejects.toMatchObject({
       code: 'FORBIDDEN',
     });

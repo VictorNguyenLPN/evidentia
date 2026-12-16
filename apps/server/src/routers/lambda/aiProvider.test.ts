@@ -14,6 +14,10 @@ import { type AiProviderDetailItem, type AiProviderRuntimeState } from '@/types/
 
 import { aiProviderRouter } from './aiProvider';
 
+vi.mock('@/server/services/admin/aiChanges', () => ({
+  withAdminAiChange: (db: unknown, _event: unknown, write: (db: unknown) => unknown) => write(db),
+}));
+
 const systemRole = vi.hoisted(() => vi.fn());
 const mockManagedState = vi.hoisted(() => vi.fn());
 const mockSetManagedProviderEnabled = vi.hoisted(() => vi.fn());
@@ -271,7 +275,7 @@ describe('aiProviderRouter', () => {
   });
 
   describe('createAiProvider', () => {
-    it('should create a new AI provider', async () => {
+    it('creates a new system provider disabled until it is ready to serve', async () => {
       const mockCreate = vi.fn().mockResolvedValue({ id: mockProviderId });
       vi.mocked(AiProviderModel).prototype.create = mockCreate;
 
@@ -285,6 +289,7 @@ describe('aiProviderRouter', () => {
       expect(result).toBe(mockProviderId);
       expect(mockCreate).toHaveBeenCalledWith(
         expect.objectContaining({
+          enabled: false,
           id: mockProviderId,
           name: 'Test Provider',
         }),

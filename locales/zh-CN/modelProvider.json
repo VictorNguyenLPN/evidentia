@@ -351,6 +351,8 @@
   "providerModels.tabs.tts": "TTS",
   "providerModels.tabs.video": "视频",
   "sortModal.priorityDescription": "每个模型按此顺序使用首个可用的服务商。",
+  "routing.description": "请求先使用该模型排在首位的已启用服务商。开启路由后，如果调用失败，会尝试下一个符合条件的服务商。",
+  "routing.title": "服务商路由",
   "sortModal.success": "排序更新成功",
   "sortModal.title": "自定义排序",
   "sortModal.update": "更新",

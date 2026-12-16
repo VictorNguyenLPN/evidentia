@@ -15,8 +15,12 @@ export const requireSystemAdmin = async (ctx: {
   if (ctx.adminSession === false || ctx.apiKeyScopes !== undefined || ctx.oidcAuth)
     throw new TRPCError({ code: 'FORBIDDEN' });
   const viewer = await ctx.serverDB.query.users.findFirst({
-    columns: { role: true },
+    columns: { banExpires: true, banned: true, role: true },
     where: eq(users.id, ctx.userId),
   });
-  if (!hasAdminRole(viewer?.role)) throw new TRPCError({ code: 'FORBIDDEN' });
+  if (
+    !hasAdminRole(viewer?.role) ||
+    (viewer?.banned && (!viewer.banExpires || viewer.banExpires > new Date()))
+  )
+    throw new TRPCError({ code: 'FORBIDDEN' });
 };

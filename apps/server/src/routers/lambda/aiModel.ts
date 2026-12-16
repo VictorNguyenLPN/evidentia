@@ -19,6 +19,7 @@ import { wsCompatProcedure } from '@/business/server/trpc-middlewares/workspaceA
 import { AiModelModel } from '@/database/models/aiModel';
 import { authedProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
+import { withAdminAiChange } from '@/server/services/admin/aiChanges';
 import { requireSystemAdmin } from '@/server/services/admin/authorization';
 import {
   getManagedAiInfra,
@@ -87,11 +88,22 @@ export const aiModelRouter = router({
       z.object({
         enabled: z.boolean(),
         id: z.string(),
-        models: z.array(z.string()),
+        models: z.array(z.string().min(1).max(256)).max(1000),
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      return ctx.aiModelModel.batchToggleAiModels(input.id, input.models, input.enabled);
+      return withAdminAiChange(
+        ctx.serverDB,
+        {
+          action: 'model.batchEnable',
+          actorId: ctx.userId,
+          details: { count: input.models.length, enabled: input.enabled },
+          target: input.id,
+        },
+        (db) =>
+          new AiModelModel(db, null).batchToggleAiModels(input.id, input.models, input.enabled),
+        !input.enabled,
+      );
     }),
   batchUpdateAiModels: manageModels
     .input(
@@ -108,7 +120,17 @@ export const aiModelRouter = router({
         });
         return settings ? { ...model, settings } : model;
       });
-      return ctx.aiModelModel.batchUpdateAiModels(input.id, models);
+      return withAdminAiChange(
+        ctx.serverDB,
+        {
+          action: 'model.sync',
+          actorId: ctx.userId,
+          details: { count: models.length },
+          target: input.id,
+        },
+        (db) => new AiModelModel(db, null).batchUpdateAiModels(input.id, models),
+        true,
+      );
     }),
 
   // Model deletes are workspace-wide at the model layer (no per-user narrowing),
@@ -117,12 +139,30 @@ export const aiModelRouter = router({
   clearModelsByProvider: manageModels
     .input(z.object({ providerId: z.string() }))
     .mutation(async ({ input, ctx }) => {
-      return ctx.aiModelModel.clearModelsByProvider(input.providerId);
+      return withAdminAiChange(
+        ctx.serverDB,
+        {
+          action: 'model.clear',
+          actorId: ctx.userId,
+          target: input.providerId,
+        },
+        (db) => new AiModelModel(db, null).clearModelsByProvider(input.providerId),
+        true,
+      );
     }),
   clearRemoteModels: manageModels
     .input(z.object({ providerId: z.string() }))
     .mutation(async ({ input, ctx }) => {
-      return ctx.aiModelModel.clearRemoteModels(input.providerId);
+      return withAdminAiChange(
+        ctx.serverDB,
+        {
+          action: 'model.clearRemote',
+          actorId: ctx.userId,
+          target: input.providerId,
+        },
+        (db) => new AiModelModel(db, null).clearRemoteModels(input.providerId),
+        true,
+      );
     }),
 
   createAiModel: manageModels
@@ -212,13 +252,33 @@ export const aiModelRouter = router({
   removeAiModel: manageModels
     .input(z.object({ id: z.string(), providerId: z.string() }))
     .mutation(async ({ input, ctx }) => {
-      return ctx.aiModelModel.delete(input.id, input.providerId);
+      return withAdminAiChange(
+        ctx.serverDB,
+        {
+          action: 'model.remove',
+          actorId: ctx.userId,
+          details: { model: input.id },
+          target: input.providerId,
+        },
+        (db) => new AiModelModel(db, null).delete(input.id, input.providerId),
+        true,
+      );
     }),
 
   toggleModelEnabled: manageModels
     .input(ToggleAiModelEnableSchema)
     .mutation(async ({ input, ctx }) => {
-      return ctx.aiModelModel.toggleModelEnabled(input);
+      return withAdminAiChange(
+        ctx.serverDB,
+        {
+          action: 'model.enable',
+          actorId: ctx.userId,
+          details: { enabled: input.enabled, model: input.id },
+          target: input.providerId,
+        },
+        (db) => new AiModelModel(db, null).toggleModelEnabled(input),
+        !input.enabled,
+      );
     }),
 
   updateAiModel: manageModels
@@ -231,7 +291,17 @@ export const aiModelRouter = router({
     )
     .mutation(async ({ input, ctx }) => {
       const value = withCurrentSettings(input.value, input.providerId, input.id);
-      return ctx.aiModelModel.update(input.id, input.providerId, value);
+      return withAdminAiChange(
+        ctx.serverDB,
+        {
+          action: 'model.update',
+          actorId: ctx.userId,
+          details: { model: input.id },
+          target: input.providerId,
+        },
+        (db) => new AiModelModel(db, null).update(input.id, input.providerId, value),
+        true,
+      );
     }),
 
   // Intentionally NOT gated by `ai_model:update`: this writes a personal

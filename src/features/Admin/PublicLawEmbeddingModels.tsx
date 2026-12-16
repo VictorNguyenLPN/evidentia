@@ -1,9 +1,12 @@
-import { Flexbox, Tag, Text } from '@lobehub/ui';
+import { Flexbox, Select, Tag, Text } from '@lobehub/ui';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { DocumentList } from '@/components/DocumentList';
 import type { LiteTableColumn } from '@/components/LiteTable';
 import type { AdminLegalEmbeddingCoverage, AdminLegalEmbeddingModel } from '@/types/adminDatabase';
+
+import { LegalRetrievalProbe } from './LegalRetrievalProbe';
 
 type ModelRow = AdminLegalEmbeddingModel & { id: string };
 
@@ -17,6 +20,15 @@ export const PublicLawEmbeddingModels = ({
   const { i18n, t } = useTranslation('common');
   const number = new Intl.NumberFormat(i18n.resolvedLanguage);
   const eligible = coverage.eligibleDocumentCount;
+  const [selectedId, setSelectedId] = useState<string>();
+  const rows = coverage.models.map((row) => ({
+    ...row,
+    id: JSON.stringify([row.provider, row.model, row.dimensions]),
+  }));
+  const selected =
+    rows.find(({ id }) => id === selectedId) ??
+    rows.find(({ recommended }) => recommended) ??
+    rows[0];
   const complete = (row: ModelRow) =>
     t('admin.db.modelDocuments', {
       completed: number.format(row.documentCount),
@@ -73,16 +85,33 @@ export const PublicLawEmbeddingModels = ({
       <Text as="h3" fontSize={14} style={{ margin: 0 }} weight={600}>
         {t('admin.db.coverageByModel')}
       </Text>
+      {selected && (
+        <Flexbox gap={8}>
+          <Select
+            label={t('admin.db.coverageSelected')}
+            value={selected.id}
+            options={rows.map((row) => ({
+              label: `${row.provider} / ${row.model}${row.dimensions ? ` · ${row.dimensions}` : ''}`,
+              value: row.id,
+            }))}
+            onSelect={setSelectedId}
+          />
+          <Text>{complete(selected)}</Text>
+          <Text type="secondary">
+            {t('admin.db.missingChunks', {
+              count: Math.max(0, coverage.eligibleChunkCount - selected.vectorCount),
+            })}
+          </Text>
+          <LegalRetrievalProbe key={selected.id} selection={selected} />
+        </Flexbox>
+      )}
       <DocumentList
         columns={columns}
         compactAt={720}
+        documents={rows}
         empty={null}
         label={t('admin.db.coverageByModel')}
         mobile={mobile}
-        documents={coverage.models.map((row) => ({
-          ...row,
-          id: JSON.stringify([row.provider, row.model, row.dimensions]),
-        }))}
         mobileMetadata={(row) =>
           t('admin.db.modelCoverage', {
             documents: complete(row),

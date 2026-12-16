@@ -424,6 +424,9 @@ export default {
   'providerModels.tabs.tts': 'TTS',
   'providerModels.tabs.video': 'Video',
   'sortModal.priorityDescription': 'Each model uses the first available provider in this order.',
+  'routing.description':
+    'Requests start with the first enabled provider for the model. Turn routing on to try the next eligible provider after a failure.',
+  'routing.title': 'Provider routing',
   'sortModal.success': 'Sort update successful',
   'sortModal.title': 'Custom Order',
   'sortModal.update': 'Update',

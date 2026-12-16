@@ -605,7 +605,7 @@ const getManagedProviderRuntime = async (
   return { mode: config?.config?.enableResponseApi, runtime };
 };
 
-/** Direct access is reserved for the Admin connection test and catalog import. */
+/** Use an exact managed provider for operations such as querying an existing embedding index. */
 export const initManagedProviderRuntime = async (
   db: LobeChatDatabase,
   userId: string,
