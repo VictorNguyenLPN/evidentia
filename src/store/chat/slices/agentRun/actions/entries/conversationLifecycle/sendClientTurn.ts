@@ -2,13 +2,10 @@ import { createCallAgentManifest } from '@lobechat/builtin-tool-agent-management
 import { isDesktop } from '@lobechat/const';
 import { formatSelectedSkillsContext, formatSelectedToolsContext } from '@lobechat/context-engine';
 import type { SendMessageServerResponse } from '@lobechat/types';
-import { RequestTrigger } from '@lobechat/types';
 
-import { isPersonalChatScope } from '@/const/personalChatApi';
 import { aiChatService } from '@/services/aiChat';
 import { resolveAgentConfig } from '@/services/chat/mecha/agentConfigResolver';
 import { messageService } from '@/services/message';
-import { personalChatApiService } from '@/services/personalChatApi';
 import { getAgentStoreState } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import {
@@ -75,7 +72,6 @@ export const executeClientTurn = async (
     pageSelections,
     requestMetadata,
     runtimeType,
-    sendOriginWorkspaceId,
     signal,
     stagedProjectId,
     topicListAgentId,
@@ -125,18 +121,8 @@ export const executeClientTurn = async (
         : isDesktop
           ? agentSelectors.getAgentConfigById(agentId)(getAgentStoreState())
           : resolveAgentConfig({ agentId, scope: operationContext.scope }).agentConfig;
-    const canUsePersonalApi =
-      !isDesktop &&
-      !sendOriginWorkspaceId &&
-      !operationContext.groupId &&
-      !directMentionRoute &&
-      isPersonalChatScope(operationContext.scope) &&
-      (!requestMetadata?.trigger || requestMetadata.trigger === RequestTrigger.Chat);
-    const personal = canUsePersonalApi
-      ? await personalChatApiService.resolveChat(abortController.signal)
-      : null;
-    const model = personal?.model ?? selection?.model ?? defaultLlm.model;
-    const provider = personal?.provider || selection?.provider || defaultLlm.provider;
+    const model = selection?.model ?? defaultLlm.model;
+    const provider = selection?.provider || defaultLlm.provider;
     if (!isDesktop && model && provider) runLlm = { model, provider };
 
     const previouslyMentionedSkills = new Set<string>();

@@ -363,7 +363,6 @@ export interface ToolExecutionContext {
   /** Agent runtime operation ID for structured tool outcome identity. */
   operationId?: string;
   /** The server pinned this run to its owner's personal chat configuration. */
-  personalEmbedding?: boolean;
   /** Project the run belongs to; scopes project knowledge and created tasks. */
   projectId?: string;
   /**

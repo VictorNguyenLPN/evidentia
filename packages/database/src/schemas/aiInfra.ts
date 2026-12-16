@@ -1,5 +1,5 @@
 import type { AiProviderConfig, AiProviderSettings, ServiceModelRole } from '@lobechat/types';
-import { and, isNotNull, isNull, or } from 'drizzle-orm';
+import { and, isNotNull, isNull, or, sql } from 'drizzle-orm';
 import {
   boolean,
   check,
@@ -131,5 +131,15 @@ export type AiModelSelectItem = typeof aiModels.$inferSelect;
 
 export const serviceModelRecommendations = pgTable('service_model_recommendations', {
   model: text('model').notNull(),
+  provider: text('provider'),
   role: text('role').$type<ServiceModelRole>().primaryKey(),
 });
+
+export const managedAiSettings = pgTable(
+  'managed_ai_settings',
+  {
+    id: integer('id').primaryKey(),
+    providerRoutingEnabled: boolean('provider_routing_enabled').default(false).notNull(),
+  },
+  (table) => [check('managed_ai_settings_singleton', sql`${table.id} = 1`)],
+);

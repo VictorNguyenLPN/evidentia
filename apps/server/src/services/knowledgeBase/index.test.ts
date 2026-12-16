@@ -324,12 +324,7 @@ describe('KnowledgeBaseSearchService', () => {
       const scopedService = new KnowledgeBaseSearchService(serverDB, userId, 'workspace-1');
       await scopedService.semanticSearchForChat({ fileIds: ['f1'], query: 'hello' });
 
-      expect(resolveFileEmbeddingModel).toHaveBeenCalledWith(
-        serverDB,
-        userId,
-        'workspace-1',
-        false,
-      );
+      expect(resolveFileEmbeddingModel).toHaveBeenCalledWith(serverDB, userId, 'workspace-1');
       expect(initModelRuntimeFromDB).toHaveBeenCalledWith(serverDB, userId, 'azure', 'workspace-1');
       expect(embeddings).toHaveBeenCalledWith(
         expect.objectContaining({ input: 'hello', model: 'text-embedding-3-large' }),

@@ -158,7 +158,6 @@ export const ExecAgentFieldsSchema = z.object({
   /** Application context for message storage */
   appContext: z
     .object({
-      personalChatApi: z.boolean().optional(),
       conversationAgentId: z.string().optional(),
       defaultTaskAssigneeAgentId: z.string().optional(),
       documentId: z.string().nullish(),

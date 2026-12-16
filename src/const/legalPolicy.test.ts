@@ -5,6 +5,7 @@ import { isLegalPathAllowed, isLegalToolAllowed, isRetiredEvidentiaRpc } from '.
 describe('Evidentia surface policy', () => {
   it.each([
     'group.createGroup',
+    'personalChatApi.connect',
     'channel.create',
     'agent.createAgent',
     'aiAgent.execSubAgentTask',
@@ -45,7 +46,6 @@ describe('Evidentia surface policy', () => {
     '/resource',
     '/acme/resource',
     '/acme/spaces/pages/docs_1/permission',
-    '/settings/provider/openai',
     '/eval',
     '/onboarding',
     '/acme/laws/law-1',
@@ -55,12 +55,13 @@ describe('Evidentia surface policy', () => {
     '/acme/spaces',
     '/acme/resource/page',
     '/acme/agent/a/topic-1',
-    '/acme/settings/provider',
     '/acme',
   ])('keeps %s reachable', (path) => {
     expect(isLegalPathAllowed(path)).toBe(true);
   });
   it.each([
+    '/settings/provider/openai',
+    '/acme/settings/provider',
     '/acme/admin',
     '/acme/admin/users',
     '/admin/accounts',

@@ -79,7 +79,6 @@ import { buildRunLifecycle } from '../../lifecycle/buildRunLifecycle';
 import { getFollowUpMode } from '../../lifecycle/followUpMode';
 import type { RunParkedReason, RunScope } from '../../lifecycle/types';
 import { buildViewedTaskPrompt } from '../viewedTaskPrompt';
-import { resolveClientChatModel } from './clientChatModel';
 import { steerQueuedFollowUps } from './clientSteer';
 import { deferClientSkillsTool } from './deferSkillsTool';
 import { buildRunManifestMap } from './discoverableManifests';
@@ -533,7 +532,7 @@ export class StreamingExecutorActionImpl {
     const messageKey = messageMapKey(context);
     const parentOperation = this.#get().operations[params.parentOperationId ?? ''];
     const signal = parentOperation?.abortController?.signal;
-    const modelOverride = await resolveClientChatModel(params, signal);
+    const { modelOverride } = params;
     signal?.throwIfAborted();
 
     // Create or use provided operation

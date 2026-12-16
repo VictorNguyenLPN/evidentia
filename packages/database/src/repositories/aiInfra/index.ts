@@ -162,7 +162,11 @@ export class AiInfraRepos {
 
             const mergedModel = {
               ...item,
-              abilities: !isEmpty(user.abilities) ? user.abilities : item.abilities || {},
+              abilities: {
+                // Older model records can omit the bundled structured-output capability.
+                ...(item.abilities?.structuredOutput && { structuredOutput: true }),
+                ...(!isEmpty(user.abilities) ? user.abilities : item.abilities),
+              },
               // Deep-merge instead of replacing: a user row holding only a
               // reasoning preference (`config.chatConfig`) must not drop the
               // builtin card's `config.deploymentName` (Azure/Volcengine-style
@@ -181,7 +185,8 @@ export class AiInfraRepos {
                 ? item.settings
                 : merge(item.settings || {}, user.settings || {}),
               sort: user.sort ?? undefined,
-              type: normalizeAiModelType(user.type || item.type),
+              // A remote catalog can label a known embedding model as chat when it omits the type.
+              type: normalizeAiModelType(item.type || user.type),
             };
             return injectSearchSettings(provider.id, mergedModel); // User modified local model, check search settings
           })

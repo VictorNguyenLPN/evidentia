@@ -13,8 +13,8 @@ export class AiProviderService {
    * `settings.checkMode: 'credentials'` verifies its key through the runtime credential
    * check instead of a chat request.
    */
-  checkProviderConnectivity = async (id: string, model?: string) => {
-    return lambdaClient.aiProvider.checkProviderConnectivity.mutate({ id, model });
+  checkProviderConnectivity = async (id: string, model?: string, kind?: 'embedding') => {
+    return lambdaClient.aiProvider.checkProviderConnectivity.mutate({ id, kind, model });
   };
 
   createAiProvider = async (params: CreateAiProviderParams) => {

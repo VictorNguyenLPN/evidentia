@@ -42,19 +42,13 @@ import {
 import { RequestTrigger, toAgentShareVisitorIds } from '@lobechat/types';
 import { type AiModelConfig, ModelProvider } from 'model-bank';
 
-import { isPersonalChatRoute, isPersonalChatScope } from '@/const/personalChatApi';
 import { AiModelModel } from '@/database/models/aiModel';
 import {
   initModelRuntimeFromDB,
   resolveProviderResponseApiMode,
   resolveServerModel,
 } from '@/server/modules/ModelRuntime';
-import {
-  initPersonalChatRuntime,
-  resolvePersonalTaskModel,
-} from '@/server/services/personalChatApi/runtime';
 import { redisService } from '@/server/services/redis';
-import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
 
 import type { RuntimeExecutorContext } from '../context';
 import { log, sleep } from '../executorHelpers';
@@ -84,21 +78,6 @@ const getErrorMessage = (error: unknown): string => {
 
 const SERVER_LLM_RETRY_POLICY = {
   noRetryProviders: [BRANDING_PROVIDER],
-};
-
-const assertPersonalChatExecution = (state?: LLMAttemptInput['state']) => {
-  const origin = state?.origin;
-  const actor = state?.principal?.actor;
-  if (
-    origin?.trigger !== RequestTrigger.Chat ||
-    !isPersonalChatScope(origin.scope) ||
-    origin.groupId ||
-    origin.taskId ||
-    origin.lineage?.isSubAgent ||
-    actor?.bot ||
-    actor?.shareVisitor
-  )
-    throw new Error('Personal API is available only for personal chat.');
 };
 
 /**
@@ -363,19 +342,6 @@ export class ServerLLMTransport implements LLMTransport {
   }
 
   async runAttempt(input: LLMAttemptInput): Promise<LLMAttemptExecution> {
-    if (isPersonalChatRoute(input.provider)) {
-      assertPersonalChatExecution(input.state);
-      const runtime = await initPersonalChatRuntime(
-        this.ctx.serverDB,
-        this.ctx.userId!,
-        input.provider,
-        input.model,
-        this.ctx.workspaceId,
-      );
-      return this.runAttemptWithRuntime(input, runtime, this.ctx, {
-        enforceInvocationDeadline: true,
-      });
-    }
     const site = await this.getExecutionSite(input.provider, input.state);
 
     if (site.site === 'unavailable') {
@@ -447,15 +413,7 @@ export class ServerLLMTransport implements LLMTransport {
     handlers?: Parameters<LLMTransport['stream']>[1],
   ): Promise<LLMStreamResult> {
     const state = (await this.ctx.loadAgentState?.(this.ctx.operationId)) ?? undefined;
-    if (isPersonalChatRoute(payload.provider)) {
-      assertPersonalChatExecution(state);
-      const { serverDB, userId, workspaceId } = this.ctx;
-      const flash =
-        (await resolvePersonalTaskModel(serverDB, userId!, 'flash', workspaceId)) ??
-        (await resolveScopedServiceModel(serverDB, userId!, 'flash', workspaceId));
-      payload = { ...payload, model: flash.model, provider: flash.provider };
-    }
-    const runtime = await this.createStreamRuntime(payload.provider, payload.model, state);
+    const runtime = await this.createStreamRuntime(payload.provider, state);
     // `stream()` only serves context compression. Deployment-catalog providers
     // (Azure, Volcengine Ark, Spark) address the request model by the card's
     // `config.deploymentName` — the same mapping `runAttemptWithRuntime`
@@ -478,9 +436,7 @@ export class ServerLLMTransport implements LLMTransport {
     const { provider: _provider, ...runtimePayload } = payload;
     // Compression shares the run's provider, so it must share the same wire protocol:
     // the browser resolved `apiMode` from the provider switch, a server run has to as well.
-    const apiMode = isPersonalChatRoute(payload.provider)
-      ? undefined
-      : await this.getResponseApiMode(payload.provider);
+    const apiMode = await this.getResponseApiMode(payload.provider);
     let content = '';
     let usage: LLMStreamResult['usage'];
     let streamError: unknown;
@@ -529,15 +485,7 @@ export class ServerLLMTransport implements LLMTransport {
    * the run's attempts; a relayed one gets its own call id outside the attempt
    * numbering.
    */
-  private async createStreamRuntime(
-    provider: string,
-    model: string,
-    state?: LLMAttemptInput['state'],
-  ) {
-    if (isPersonalChatRoute(provider)) {
-      const { serverDB, userId, workspaceId } = this.ctx;
-      return initPersonalChatRuntime(serverDB, userId!, provider, model, workspaceId, 'flash');
-    }
+  private async createStreamRuntime(provider: string, state?: LLMAttemptInput['state']) {
     const site = await this.getExecutionSite(provider, state);
 
     if (site.site === 'unavailable') {

@@ -5,6 +5,7 @@ import {
   AgentRuntimeError,
   AgentRuntimeErrorType,
   awaitFirstResponseChunk,
+  type ChatStreamPayload,
   createRouterRuntime,
   type LobeRuntimeAI,
   mergeModelRuntimeHooks,
@@ -25,6 +26,7 @@ import {
   type GithubCopilotKeyVault,
   type OAuthDeviceFlowKeyVault,
   type OpenAICompatibleKeyVault,
+  RequestTrigger,
   type ServerDefaultHeterogeneousModelDescriptor,
   type SuperGrokKeyVault,
   type VertexAIKeyVault,
@@ -40,7 +42,12 @@ import { type LobeChatDatabase } from '@/database/types';
 import { getLLMConfig } from '@/envs/llm';
 import { getServerAiProviderConfig } from '@/server/globalConfig';
 import { createLLMGenerationTracingHook } from '@/server/services/llmGenerationTracing/hook';
-import { getManagedModelRoutes, MANAGED_PROVIDER_ID } from '@/server/services/managedAi';
+import {
+  getManagedModelRoutes,
+  getManagedProviderRouting,
+  MANAGED_PROVIDER_ID,
+  selectManagedProviderCandidates,
+} from '@/server/services/managedAi';
 
 import { KeyVaultsGateKeeper } from '../KeyVaultsEncrypt';
 import { apiKeyManager } from './apiKeyManager';
@@ -609,9 +616,12 @@ const withManagedChatOptions = (
   { mode, runtime }: Awaited<ReturnType<typeof getManagedProviderRuntime>>,
   provider: string,
   deploymentName?: string,
+  defaultReasoningEffort?: ChatStreamPayload['reasoning_effort'] | 'no_think',
 ): LobeRuntimeAI => {
   if (!runtime.chat) return runtime;
   const chat = runtime.chat.bind(runtime);
+  const reasoningEffort =
+    defaultReasoningEffort === 'no_think' ? undefined : defaultReasoningEffort;
   return new Proxy(runtime, {
     get(target, key) {
       if (key !== 'chat') {
@@ -627,10 +637,18 @@ const withManagedChatOptions = (
         const signal = options?.signal
           ? AbortSignal.any([options.signal, controller.signal])
           : controller.signal;
+        const useDefaultReasoning =
+          options?.metadata?.trigger === RequestTrigger.Chat &&
+          reasoningEffort &&
+          !payload.reasoning_effort &&
+          !payload.thinking &&
+          !payload.thinkingLevel &&
+          typeof payload.thinkingBudget !== 'number';
         try {
           const response = await chat(
             {
               ...payload,
+              ...(useDefaultReasoning && { reasoning_effort: reasoningEffort }),
               ...(typeof mode === 'boolean' && { apiMode: mode ? 'responses' : 'chatCompletion' }),
               ...(deploymentName && { model: deploymentName }),
             },
@@ -665,42 +683,43 @@ export const initModelRuntimeFromDB = async (
   provider: string,
   workspaceId?: string,
 ): Promise<ModelRuntime> => {
+  const { enabled: providerRoutingEnabled } = await getManagedProviderRouting(db);
   const businessHooks = getBusinessModelRuntimeHooks(userId, MANAGED_PROVIDER_ID, workspaceId);
   const tracingHooks = createLLMGenerationTracingHook(userId, MANAGED_PROVIDER_ID, workspaceId);
   const ManagedRuntime = createRouterRuntime({
     id: MANAGED_PROVIDER_ID,
     onRouteAttemptFinished: async () => {},
     routers: async (_, { model }) => {
-      const choices = model ? (await getManagedModelRoutes(db)).get(model) : undefined;
-      if (!choices?.length) return [];
-      const type = choices[0].type;
-      // An embedding index is tied to the provider that generated its vectors.
-      // Polling for an asynchronous media job likewise belongs to one provider.
-      const candidates =
-        type === 'embedding'
-          ? [
-              choices.find((choice) => choice.providerId === provider && choice.type === type) ??
-                choices[0],
-            ]
-          : choices.filter((choice) => choice.type === type);
+      if (!model) return [];
+      const choices = (await getManagedModelRoutes(db)).get(model) ?? [];
+      const candidates = selectManagedProviderCandidates(choices, provider, providerRoutingEnabled);
+      if (!candidates.length) {
+        throw AgentRuntimeError.createError(ChatErrorType.BadRequest, {
+          message: 'Select an enabled model.',
+          provider,
+        });
+      }
       return [
         {
           apiType: 'openai',
           id: model,
-          models: model ? [model] : undefined,
-          options: candidates.map(({ config, providerId }) => ({
+          models: [model],
+          options: candidates.map(({ config, providerId, settings }) => ({
             createRuntime: async () =>
               withManagedChatOptions(
                 await getManagedProviderRuntime(db, userId, providerId, workspaceId),
                 providerId,
                 config?.deploymentName,
+                settings?.reasoningEffort?.default,
               ),
             id: providerId,
           })),
         },
       ];
     },
-    shouldFallbackChatAttempt: ({ outcome }) => outcome === 'empty' || outcome === 'interrupted',
+    shouldFallbackChatAttempt: providerRoutingEnabled
+      ? ({ outcome }) => outcome === 'empty' || outcome === 'interrupted'
+      : undefined,
   });
   return new ModelRuntime(
     new ManagedRuntime({ apiKey: MANAGED_PROVIDER_ID, userId }),

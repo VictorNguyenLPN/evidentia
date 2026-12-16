@@ -7,13 +7,6 @@ import { SettingsTabs } from '@/store/global/initialState';
 const loading = (_debugId: string) => () => createElement(SettingsChunkSkeleton);
 
 export const componentMap = {
-  [SettingsTabs.Provider]: dynamic(
-    () =>
-      import('@/features/PersonalChatApi/ProvidersPage').then((m) => ({
-        default: m.PersonalProvidersPage,
-      })),
-    { loading: loading('Settings > Provider') },
-  ),
   [SettingsTabs.Advanced]: dynamic(() => import('../advanced').then((m) => ({ default: m.Page })), {
     loading: loading('Settings > Advanced'),
   }),

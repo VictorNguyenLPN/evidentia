@@ -9,10 +9,8 @@ import type {
   PageSelection,
   RuntimeMentionedAgent,
 } from '@lobechat/types';
-import { RequestTrigger, resolveAgentAgencyConfig } from '@lobechat/types';
+import { resolveAgentAgencyConfig } from '@lobechat/types';
 
-import { getActiveWorkspaceId } from '@/business/client/hooks/useActiveWorkspaceId';
-import { isPersonalChatScope } from '@/const/personalChatApi';
 import { isDesktop } from '@/const/version';
 import type { QueuedFollowUpRequest } from '@/services/aiAgent';
 import { gatewayConnectionService } from '@/services/electron/gatewayConnection';
@@ -170,7 +168,6 @@ export const buildExecAppContext = (
     initialTopicMetadata,
     messageContext = executionContext,
     newTopicProject,
-    trigger,
   }: {
     executionContext: ConversationContext;
     /** Seed metadata for the topic this run creates. */
@@ -178,7 +175,6 @@ export const buildExecAppContext = (
     messageContext?: ConversationContext;
     /** The project directory — or, without one, the project — the topic this run creates is bound to. */
     newTopicProject?: NewTopicProjectInput;
-    trigger?: string;
   },
 ): ExecAgentAppContext => {
   const { projectId, projectWorkingDirectoryId }: NewTopicProjectInput = newTopicProject ?? {};
@@ -220,12 +216,6 @@ export const buildExecAppContext = (
     // supervisor turn loses its role on the step_start snapshot / refetch
     // and renders as a generic assistant.
     orchestrationRole: executionContext.orchestrationRole,
-    ...(!isDesktop &&
-      !getActiveWorkspaceId() &&
-      !executionContext.groupId &&
-      !executionContext.viewedTask &&
-      (!trigger || trigger === RequestTrigger.Chat) &&
-      isPersonalChatScope(executionContext.scope) && { personalChatApi: true }),
     ...(projectWorkingDirectoryId ? { projectWorkingDirectoryId } : projectId && { projectId }),
     scope: executionContext.scope,
     taskId:
@@ -269,7 +259,7 @@ export const buildQueuedFollowUpRequest = async (
 
   return {
     agentId: context.agentId,
-    appContext: buildExecAppContext(get, { executionContext: context, trigger: params.trigger }),
+    appContext: buildExecAppContext(get, { executionContext: context }),
     ...desktopDeviceHints,
     contextSelections: params.contextSelections?.length ? params.contextSelections : undefined,
     fileIds: params.fileIds?.length ? params.fileIds : undefined,

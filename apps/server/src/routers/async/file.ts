@@ -195,11 +195,11 @@ export const fileRouter = router({
           const { key, model, provider } =
             savedModel && !personalResume
               ? savedModel
-              : await resolveFileEmbeddingModel(ctx.serverDB, ctx.userId, workspaceId, true);
+              : await resolveFileEmbeddingModel(ctx.serverDB, ctx.userId, workspaceId);
           if (personalResume && key !== savedModel.key) {
             throw new AsyncTaskError(
               AsyncTaskErrorType.EmbeddingError,
-              'The personal embedding model changed. Start indexing again with the current model.',
+              'The embedding model changed. Start indexing again with the current model.',
             );
           }
           if (

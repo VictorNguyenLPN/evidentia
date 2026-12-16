@@ -8,18 +8,19 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { UserModel } from '@/database/models/user';
 import { getServerDefaultFilesConfig } from '@/server/globalConfig';
+import type * as ManagedAiModule from '@/server/services/managedAi';
 
 import { resolveFileEmbeddingModel } from './fileEmbeddingModel';
 
 const workspace = vi.hoisted(() => ({ getSettings: vi.fn() }));
-const getManagedModelRoutes = vi.hoisted(() => vi.fn());
+const getManagedProviderCatalog = vi.hoisted(() => vi.fn());
 const readRecommendations = vi.hoisted(() => vi.fn());
 vi.mock('@/database/repositories/aiInfra/serviceModelRecommendations', () => ({
   readServiceModelRecommendations: readRecommendations,
 }));
-vi.mock('@/server/services/managedAi', () => ({
-  getManagedModelRoutes,
-  MANAGED_PROVIDER_ID: 'evidentia',
+vi.mock('@/server/services/managedAi', async (importOriginal) => ({
+  ...(await importOriginal<typeof ManagedAiModule>()),
+  getManagedProviderCatalog,
 }));
 vi.mock('@/database/models/workspace', () => ({
   WorkspaceModel: class {
@@ -42,7 +43,7 @@ describe('resolveFileEmbeddingModel', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     readRecommendations.mockResolvedValue({});
-    getManagedModelRoutes.mockResolvedValue(new Map());
+    getManagedProviderCatalog.mockResolvedValue({ models: [], providers: [] });
     workspace.getSettings.mockResolvedValue({});
     vi.mocked(getServerDefaultFilesConfig).mockReturnValue({
       embeddingModel: { model: 'bge-m3', provider: 'ollama' },
@@ -52,10 +53,13 @@ describe('resolveFileEmbeddingModel', () => {
   it('uses the administrator recommendation with the upstream embedding key', async () => {
     const ref = { model: 'recommended-embedding', provider: 'configured-upstream' };
     withSettings();
-    readRecommendations.mockResolvedValue({ embedding: ref.model });
-    getManagedModelRoutes.mockResolvedValue(
-      new Map([[ref.model, [{ id: ref.model, providerId: ref.provider, type: 'embedding' }]]]),
-    );
+    readRecommendations.mockResolvedValue({ embedding: ref });
+    getManagedProviderCatalog.mockResolvedValue({
+      models: [
+        { id: ref.model, providerId: 'another-provider', type: 'embedding' },
+        { id: ref.model, providerId: ref.provider, type: 'embedding' },
+      ],
+    });
 
     await expect(resolveFileEmbeddingModel(serverDB, 'member')).resolves.toEqual({
       ...ref,
@@ -126,14 +130,9 @@ describe('resolveFileEmbeddingModel', () => {
 
   it('keeps the embedding key tied to the managed upstream that creates those vectors', async () => {
     withSettings({ roles: { embedding: { model: 'managed-embedding', provider: 'evidentia' } } });
-    getManagedModelRoutes.mockResolvedValue(
-      new Map([
-        [
-          'managed-embedding',
-          [{ id: 'managed-embedding', providerId: 'configured-upstream', type: 'embedding' }],
-        ],
-      ]),
-    );
+    getManagedProviderCatalog.mockResolvedValue({
+      models: [{ id: 'managed-embedding', providerId: 'configured-upstream', type: 'embedding' }],
+    });
     const ref = { model: 'managed-embedding', provider: 'configured-upstream' };
     await expect(resolveFileEmbeddingModel(serverDB, 'member')).resolves.toEqual({
       ...ref,

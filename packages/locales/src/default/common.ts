@@ -4,6 +4,12 @@ export default {
   'navigation.space': 'Space',
   'navigation.publicLaws': 'Public Laws',
   'about': 'About',
+  'admin.serviceModelApplied': 'Apply recommendation',
+  'admin.serviceModelApplySummary': 'Apply {{selection}} for {{role}}?',
+  'admin.serviceModelEffective': 'Effective system choice: {{selection}}',
+  'admin.serviceModelProbe': 'Check selected model',
+  'admin.serviceModelChoiceUnavailable':
+    'The saved choice is unavailable. Choose an enabled provider and model.',
   'admin.accessDenied': 'Only administrators can open this page.',
   'admin.accountCount': 'Total accounts',
   'admin.accountDetails': 'Account details',
@@ -154,7 +160,7 @@ export default {
   'admin.role.user': 'User',
   'admin.searchUsers': 'Search by name or email',
   'admin.service': 'Service',
-  'admin.serviceModel': 'Service models',
+  'admin.serviceModel': 'Models',
   'admin.serviceModelAutomatic': 'Automatic',
   'admin.serviceModelDescription':
     'Set the recommended model for each task. Users can choose their own.',

@@ -17,10 +17,6 @@ import debug from 'debug';
 import { UserModel } from '@/database/models/user';
 import type { LobeChatDatabase } from '@/database/types';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
-import {
-  resolvePersonalTaskModel,
-  runPersonalTask,
-} from '@/server/services/personalChatApi/runtime';
 
 import { resolveScopedServiceModel } from './serviceModels';
 
@@ -52,19 +48,18 @@ export class SystemAgentService {
    */
   async generateTopicTitle(params: {
     lastAssistantContent?: string;
-    personal?: boolean;
     topicId: string;
     userPrompt: string;
   }): Promise<string | null> {
     const { userPrompt, lastAssistantContent, topicId } = params;
 
     try {
-      const personal = params.personal
-        ? await resolvePersonalTaskModel(this.db, this.userId, 'flash', this.workspaceId)
-        : null;
-      const { model, provider } =
-        personal ??
-        (await resolveScopedServiceModel(this.db, this.userId, 'flash', this.workspaceId));
+      const { model, provider } = await resolveScopedServiceModel(
+        this.db,
+        this.userId,
+        'flash',
+        this.workspaceId,
+      );
       const locale = await this.getUserLocale();
 
       log('generateTopicTitle: locale=%s, model=%s, provider=%s', locale, model, provider);
@@ -88,15 +83,10 @@ export class SystemAgentService {
           topicId,
         } satisfies TracingOptions,
       };
-      const result = personal
-        ? await runPersonalTask(this.db, this.userId, 'flash', personal, (runtime) =>
-            runtime.generateObject(request, options),
-          )
-        : await (
-            await initModelRuntimeForRequest(this.db, this.userId, provider, {
-              workspaceId: this.workspaceId,
-            })
-          ).generateObject(request, options);
+      const runtime = await initModelRuntimeForRequest(this.db, this.userId, provider, {
+        workspaceId: this.workspaceId,
+      });
+      const result = await runtime.generateObject(request, options);
 
       const title = (result as { title?: string })?.title?.trim();
       if (!title) {

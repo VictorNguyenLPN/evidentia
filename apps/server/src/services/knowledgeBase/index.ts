@@ -108,7 +108,6 @@ export class KnowledgeBaseSearchService {
     workspaceId?: string,
     callerAgentVisibility?: 'private' | 'public' | null,
     private readonly askerId?: string | null,
-    private readonly allowPersonalEmbedding = false,
   ) {
     this.serverDB = serverDB;
     this.userId = userId;
@@ -146,7 +145,6 @@ export class KnowledgeBaseSearchService {
         this.serverDB,
         this.userId,
         this.workspaceId,
-        this.allowPersonalEmbedding,
       );
 
       // slice content to make sure in the context window limit

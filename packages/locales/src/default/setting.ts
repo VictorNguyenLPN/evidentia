@@ -1980,6 +1980,15 @@ export default {
   'personalChatApi.encryption': '<0>Your API key is encrypted using <1>AES-GCM</1>.</0>',
   'personalChatApi.fixedEndpoint': 'Official endpoint for this provider.',
   'personalChatApi.inUse': 'In use',
+  'personalChatApi.activate': 'Activate Personal API',
+  'personalChatApi.activationHelp':
+    'System API stays active until you activate your personal configuration.',
+  'personalChatApi.enabledProviderRequired': 'Add an API key to an enabled provider.',
+  'personalChatApi.reviewRoleModels':
+    'Choose an available chat model and review the selected task models below.',
+  'personalChatApi.modelUnavailable': 'This model is currently unavailable for this role.',
+  'personalChatApi.providerDisabled': 'This provider is paused.',
+  'personalChatApi.switchToSystem': 'Switch to System API',
   'personalChatApi.keyRequired': 'Personal API requires a provider API key.',
   'personalChatApi.manage': 'Manage',
   'personalChatApi.manageNamed': 'Manage {{provider}}',
@@ -2040,8 +2049,14 @@ export default {
   'serviceModel.desc':
     'Models Evidentia uses for background tasks. They follow the system recommendation by default and upgrade automatically when new models arrive.',
   'serviceModel.off': 'Off',
+  'serviceModel.selectProvider': 'Select a provider',
+  'serviceModel.chooseLegacyProvider':
+    'This model is available from multiple providers. Choose one to save your preference.',
+  'serviceModel.recommendationUnavailable':
+    'The recommended model ({{model}}) is unavailable for this role.',
   'serviceModel.systemRecommended': 'System recommended',
   'serviceModel.tierPicker': 'Model',
+  'serviceModel.unavailable': '{{name}} (unavailable)',
   'serviceModel.title': 'Service Model',
   'serviceModel.tier.embedding.desc':
     'Embeds memories for semantic search. Not used for files or knowledge bases (set via the DEFAULT_FILES_CONFIG env var)',

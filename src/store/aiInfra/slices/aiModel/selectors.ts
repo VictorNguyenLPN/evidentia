@@ -1,3 +1,4 @@
+import { MANAGED_PROVIDER_ID } from '@lobechat/const';
 import type { AiProviderModelListItem } from 'model-bank';
 import { AiModelSourceEnum, resolveReasoningEffortSettings } from 'model-bank/aiModel';
 
@@ -61,7 +62,11 @@ const getAiModelById = (id: string) => (s: AIProviderStoreState) =>
   activeProviderModelList(s).find((i) => i.id === id);
 
 const getEnabledModelById = (id: string, provider: string) => (s: AIProviderStoreState) =>
-  s.enabledAiModels?.find((i) => i.id === id && (provider ? provider === i.providerId : true));
+  s.enabledAiModels?.find(
+    (i) =>
+      i.id === id &&
+      (!provider || provider === i.providerId || i.providerId === MANAGED_PROVIDER_ID),
+  );
 
 const isModelSupportToolUse = (id: string, provider: string) => (s: AIProviderStoreState) => {
   const model = getEnabledModelById(id, provider)(s);

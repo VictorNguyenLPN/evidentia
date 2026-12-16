@@ -118,6 +118,7 @@ describe('aiProviderRouter', () => {
         },
         {
           metadata: { trigger: RequestTrigger.Api },
+          signal: expect.any(AbortSignal),
         },
       );
     });
@@ -137,7 +138,7 @@ describe('aiProviderRouter', () => {
       const result = await caller.checkProviderConnectivity({ id: mockProviderId });
 
       expect(result).toEqual({
-        error: '{"errorType":"OllamaServiceUnavailable"}',
+        error: 'Provider stream returned an error.',
         model: 'gpt-4',
         ok: false,
       });

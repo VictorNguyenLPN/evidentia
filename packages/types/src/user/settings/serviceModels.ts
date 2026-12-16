@@ -11,7 +11,7 @@ export const SERVICE_MODEL_ROLES = [
 ] as const;
 export type ServiceModelRole = (typeof SERVICE_MODEL_ROLES)[number];
 
-const serviceModelRefSchema = z
+export const serviceModelRefSchema = z
   .object({ model: z.string().trim().min(1).max(256), provider: z.string().trim().min(1).max(256) })
   .strict();
 
@@ -27,4 +27,4 @@ export const serviceModelSelectionSchema = z.partialRecord(
 
 export type ServiceModelSelection = z.infer<typeof serviceModelSelectionSchema>;
 export type ServiceModels = Record<ServiceModelRole, ServiceModelRef>;
-export type ServiceModelRecommendations = Partial<Record<ServiceModelRole, string>>;
+export type ServiceModelRecommendations = Partial<Record<ServiceModelRole, ServiceModelRef>>;

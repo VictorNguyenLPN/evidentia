@@ -8,7 +8,6 @@ import {
 } from '@lobechat/prompts';
 import type { SystemAgentItem, UserSystemAgentConfig } from '@lobechat/types';
 import { AgentRuntimeErrorType, ChatErrorType, RequestTrigger } from '@lobechat/types';
-import { TRPCError } from '@trpc/server';
 import debug from 'debug';
 import { and, desc, eq, isNull } from 'drizzle-orm';
 
@@ -20,10 +19,6 @@ import { messages, topics } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
 import { notTrashed } from '@/database/utils/softDelete';
 import { AiGenerationService } from '@/server/services/aiGeneration';
-import {
-  isPersonalFlashTopic,
-  resolvePersonalTaskModel,
-} from '@/server/services/personalChatApi/runtime';
 import { resolveScopedServiceModel } from '@/server/services/systemAgent/serviceModels';
 
 const log = debug('lobe-server:service:topic-auto-summary');
@@ -49,7 +44,6 @@ interface TopicContext {
   config: Partial<SystemAgentItem> | undefined;
   historySummary: string | null;
   latest: { id: string; updatedAt: Date };
-  personal: boolean;
   transcript: string;
 }
 
@@ -100,27 +94,14 @@ export class TopicAutoSummaryService {
   ): Promise<TopicAutoSummaryResult> => {
     const loaded = await this.loadContext(topicId, options.force);
     if ('reason' in loaded) return { reason: loaded.reason, summarized: false };
-    const { config, historySummary, latest, personal, transcript } = loaded.context;
+    const { config, historySummary, latest, transcript } = loaded.context;
 
-    const personalModel = personal
-      ? await resolvePersonalTaskModel(this.db, this.userId, 'flash').catch((error: unknown) => {
-          if (error instanceof TRPCError && error.code === 'PRECONDITION_FAILED')
-            return false as const;
-          throw error;
-        })
-      : null;
-    if (personalModel === false) {
-      await new TopicSummaryModel(this.db).markSummaryFailed({
-        lastMessageId: latest.id,
-        lastMessageUpdatedAt: latest.updatedAt,
-        reason: 'personal-model-unavailable',
-        topicId,
-      });
-      return { reason: 'provider-rejected', summarized: false };
-    }
-    const { model, provider } =
-      personalModel ??
-      (await resolveScopedServiceModel(this.db, this.userId, 'flash', this.workspaceId));
+    const { model, provider } = await resolveScopedServiceModel(
+      this.db,
+      this.userId,
+      'flash',
+      this.workspaceId,
+    );
     const ai = new AiGenerationService(this.db, this.userId, this.workspaceId);
     let output: { description?: string; summary?: string };
     try {
@@ -137,7 +118,6 @@ export class TopicAutoSummaryService {
         },
         {
           metadata: { trigger: RequestTrigger.TopicSummary },
-          ...(personalModel && { personalFlash: true }),
           tracing: {
             promptVersion: TOPIC_AUTO_SUMMARY_PROMPT_VERSION,
             scenario: TRACING_SCENARIOS.TopicAutoSummary,
@@ -325,7 +305,6 @@ export class TopicAutoSummaryService {
         config,
         historySummary: topic.historySummary ?? null,
         latest,
-        personal: !this.workspaceId && !topic.groupId && isPersonalFlashTopic(topic),
         transcript,
       },
     };

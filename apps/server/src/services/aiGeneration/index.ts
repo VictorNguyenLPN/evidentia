@@ -10,11 +10,9 @@ import type {
 } from '@lobechat/model-runtime';
 import type { ModelUsage, OpenAIChatMessage, RequestTrigger } from '@lobechat/types';
 
-import { isPersonalChatRoute } from '@/const/personalChatApi';
 import type { LobeChatDatabase } from '@/database/types';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
-import { runPersonalTask } from '@/server/services/personalChatApi/runtime';
 
 export interface AiGenerationObjectInput {
   messages: OpenAIChatMessage[] | GenerateObjectPayload['messages'];
@@ -57,7 +55,6 @@ export interface AiGenerationObjectOptions {
    * (e.g. `task`), not the prompt — the prompt goes in `tracing.scenario`.
    */
   metadata: Record<string, unknown> & { trigger: RequestTrigger };
-  personalFlash?: boolean;
   signal?: AbortSignal;
   /**
    * Structured tracing config (scenario / promptVersion / schemaName /
@@ -112,16 +109,6 @@ export class AiGenerationService {
       signal: options.signal,
       tracing: options.tracing,
     };
-    if (options.personalFlash && isPersonalChatRoute(input.provider)) {
-      return (await runPersonalTask(
-        this.db,
-        this.userId,
-        'flash',
-        input,
-        (runtime) => runtime.generateObject(payload, runtimeOptions),
-        this.workspaceId,
-      )) as T;
-    }
     const runtime = await initModelRuntimeForRequest(this.db, this.userId, input.provider, {
       workspaceId: this.workspaceId,
     });

@@ -5,7 +5,6 @@ export const LEGAL_SETTINGS = new Set([
   'conversation',
   'hotkey',
   'profile',
-  'provider',
   'security',
   'service-model',
   'storage',
@@ -136,6 +135,7 @@ const retiredRpcNamespaces = new Set([
   'channel',
   'goal',
   'group',
+  'personalChatApi',
   'task',
   'verify',
 ]);

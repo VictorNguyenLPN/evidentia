@@ -16,10 +16,6 @@ import { resolveProviderRelay } from '@/server/modules/AgentRuntime/llmRelay/res
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { createWakeClassify } from '@/server/services/conversationWake/classify';
 import { createWakeDutyJudge } from '@/server/services/conversationWake/dutyJudge';
-import {
-  resolvePersonalTaskModel,
-  runPersonalTask,
-} from '@/server/services/personalChatApi/runtime';
 import { redisService } from '@/server/services/redis';
 
 import { notifyChannel } from './notify';
@@ -321,15 +317,9 @@ export class ChannelRoutingService {
               )
             : { reason: 'Channel routing is disabled', status: 'unassigned' as const };
         }
-        const personal = await resolvePersonalTaskModel(
-          this.db,
-          input.userId,
-          'decision',
-          input.workspaceId,
-        );
         const request = {
           ...buildChannelRoutingDecision({ ...input, candidates }),
-          model: personal?.model ?? config.model,
+          model: config.model,
         };
         const options = {
           metadata: {
@@ -347,9 +337,7 @@ export class ChannelRoutingService {
           return runtime.decide(request, options);
         };
         controller.signal.throwIfAborted();
-        const response = personal
-          ? await runPersonalTask(this.db, input.userId, 'decision', personal, decide)
-          : await decide(await this.getDecisionRuntime(input, config.provider));
+        const response = await decide(await this.getDecisionRuntime(input, config.provider));
         trace.answers = response.answers;
         const quiet = new Set(
           judgements.filter((judgement) => judgement.quiet).map(({ memberId }) => memberId),
@@ -385,7 +373,7 @@ export class ChannelRoutingService {
             ...details,
             latencyMs: Date.now() - start,
             model: request.model,
-            provider: personal?.vendor ?? config.provider,
+            provider: config.provider,
             servedModel: response.model,
             probabilities: JSON.stringify(response.answers),
             wakeRules: summarizeJudgements(judgements),

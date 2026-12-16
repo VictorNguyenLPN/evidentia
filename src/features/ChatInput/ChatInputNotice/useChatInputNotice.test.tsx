@@ -1,4 +1,4 @@
-import { act, renderHook } from '@testing-library/react';
+import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useChatInputNotice, useChatInputNotices } from './useChatInputNotice';
@@ -76,7 +76,8 @@ const testState = vi.hoisted(() => ({
 
 type StoreSelector<T = unknown, S = Record<PropertyKey, unknown>> = (state: S) => T;
 
-vi.mock('@lobechat/const', () => ({
+vi.mock('@lobechat/const', async (original) => ({
+  ...(await original<Record<string, unknown>>()),
   get isDesktop() {
     return testState.isDesktop;
   },
@@ -330,132 +331,6 @@ describe('useChatInputNotice', () => {
     expect(result.current).toEqual({ key: 'input.modelUnavailable', type: 'warning' });
   });
 
-  it('offers to enable a model that still exists but is disabled', async () => {
-    testState.aiInfra.isInitAiProviderRuntimeState = true;
-    testState.aiInfra.builtinAiModelList = [{ id: 'gpt-4o', providerId: 'openai', type: 'chat' }];
-    testState.aiInfra.enabledChatModelList = [{ children: [{ id: 'gpt-4.1' }], id: 'openai' }];
-    testState.aiInfra.enabledAiProviders = [{ id: 'openai' }];
-
-    const { result } = renderHook(() => useChatInputNotice());
-
-    expect(result.current).toMatchObject({
-      action: 'enableModel',
-      actionLoading: false,
-      key: 'input.modelDisabled',
-      type: 'warning',
-    });
-
-    await act(async () => result.current?.onAction?.());
-
-    expect(testState.aiInfra.toggleProviderEnabled).not.toHaveBeenCalled();
-    expect(testState.aiInfra.toggleProviderModelEnabled).toHaveBeenCalledWith({
-      enabled: true,
-      id: 'gpt-4o',
-      providerId: 'openai',
-      type: 'chat',
-    });
-  });
-
-  it('disables Enable with the permission reason when the member cannot manage AI infrastructure', () => {
-    testState.permission.canManageAiInfra = false;
-    testState.permission.reason = 'Requires admin permission';
-    testState.aiInfra.isInitAiProviderRuntimeState = true;
-    testState.aiInfra.builtinAiModelList = [{ id: 'gpt-4o', providerId: 'openai', type: 'chat' }];
-    testState.aiInfra.enabledChatModelList = [{ children: [{ id: 'gpt-4.1' }], id: 'openai' }];
-    testState.aiInfra.enabledAiProviders = [{ id: 'openai' }];
-
-    const { result } = renderHook(() => useChatInputNotice());
-
-    expect(result.current).toEqual({
-      action: 'enableModel',
-      actionDisabled: true,
-      actionDisabledReason: 'Requires admin permission',
-      actionLoading: false,
-      key: 'input.modelDisabled',
-      onAction: undefined,
-      type: 'warning',
-    });
-  });
-
-  it('enables the owning provider before enabling its disabled model', async () => {
-    testState.aiInfra.isInitAiProviderRuntimeState = true;
-    testState.aiInfra.builtinAiModelList = [{ id: 'gpt-4o', providerId: 'openai', type: 'chat' }];
-
-    const { result } = renderHook(() => useChatInputNotice());
-
-    await act(async () => result.current?.onAction?.());
-
-    expect(testState.aiInfra.toggleProviderEnabled).toHaveBeenCalledWith('openai', true);
-    expect(testState.aiInfra.toggleProviderModelEnabled).toHaveBeenCalledWith({
-      enabled: true,
-      id: 'gpt-4o',
-      providerId: 'openai',
-      type: 'chat',
-    });
-  });
-
-  it('treats a disabled model as unavailable when a locked selection would require a provider fallback', () => {
-    testState.agent.provider = 'removed-provider';
-    testState.agentModelSelection.canSelectModel = false;
-    testState.aiInfra.isInitAiProviderRuntimeState = true;
-    testState.aiInfra.builtinAiModelList = [{ id: 'gpt-4o', providerId: 'openai', type: 'chat' }];
-
-    const { result } = renderHook(() => useChatInputNotice());
-
-    expect(result.current).toEqual({ key: 'input.modelUnavailable', type: 'warning' });
-  });
-
-  it('enables and selects a fallback provider when the selection is editable', async () => {
-    testState.agent.provider = 'removed-provider';
-    testState.aiInfra.isInitAiProviderRuntimeState = true;
-    testState.aiInfra.builtinAiModelList = [{ id: 'gpt-4o', providerId: 'openai', type: 'chat' }];
-
-    const { result } = renderHook(() => useChatInputNotice());
-
-    await act(async () => result.current?.onAction?.());
-
-    expect(testState.aiInfra.toggleProviderEnabled).toHaveBeenCalledWith('openai', true);
-    expect(testState.aiInfra.toggleProviderModelEnabled).toHaveBeenCalledWith({
-      enabled: true,
-      id: 'gpt-4o',
-      providerId: 'openai',
-      type: 'chat',
-    });
-    expect(testState.agentModelSelection.selectModel).toHaveBeenCalledWith({
-      model: 'gpt-4o',
-      provider: 'openai',
-    });
-  });
-
-  it('reports a provider selection failure separately after enabling the fallback model', async () => {
-    const selectionError = new Error('selection failed');
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-    testState.agent.provider = 'removed-provider';
-    testState.agentModelSelection.selectModel = vi.fn(async () => {
-      throw selectionError;
-    });
-    testState.aiInfra.isInitAiProviderRuntimeState = true;
-    testState.aiInfra.builtinAiModelList = [{ id: 'gpt-4o', providerId: 'openai', type: 'chat' }];
-
-    const { result } = renderHook(() => useChatInputNotice());
-
-    await act(async () => result.current?.onAction?.());
-
-    expect(testState.aiInfra.toggleProviderModelEnabled).toHaveBeenCalledWith({
-      enabled: true,
-      id: 'gpt-4o',
-      providerId: 'openai',
-      type: 'chat',
-    });
-    expect(toastError).toHaveBeenCalledWith(
-      expect.stringMatching(/selectionFailed|switching providers failed/),
-    );
-    expect(consoleError).toHaveBeenCalledWith(
-      'Failed to select the enabled chat model provider:',
-      selectionError,
-    );
-  });
-
   it('does not return unavailable model copy while the agent config is still loading', () => {
     // Cold page load: runtime config is ready but `agentMap` has no entry yet,
     // so the model selectors still report the DEFAULT_MODEL fallback.
@@ -566,47 +441,6 @@ describe('useChatInputNotice', () => {
     expect(result.current).toBeUndefined();
   });
 
-  it('offers to enable the disabled model a topic pinned over a live agent default', () => {
-    testState.aiInfra.isInitAiProviderRuntimeState = true;
-    testState.chat.activeTopicId = 'topic-1';
-    testState.chat.topics = { 'topic-1': { model: 'gpt-4-32k', provider: 'openai' } };
-    testState.aiInfra.builtinAiModelList = [
-      { id: 'gpt-4-32k', providerId: 'openai', type: 'chat' },
-    ];
-    testState.aiInfra.enabledAiProviders = [{ id: 'openai' }];
-    // The agent default is perfectly fine — only the topic pin is disabled.
-    testState.aiInfra.enabledChatModelList = [
-      { children: [{ abilities: { functionCall: true }, id: 'gpt-4o' }], id: 'openai' },
-    ];
-
-    const { result } = renderHook(() => useChatInputNotice());
-
-    expect(result.current).toMatchObject({ action: 'enableModel', key: 'input.modelDisabled' });
-  });
-
-  it('repairs the active topic instead of the agent when the fallback provider differs', async () => {
-    testState.aiInfra.isInitAiProviderRuntimeState = true;
-    testState.chat.activeTopicId = 'topic-1';
-    testState.chat.topics = { 'topic-1': { model: 'gpt-4o', provider: 'removed-provider' } };
-    testState.aiInfra.builtinAiModelList = [{ id: 'gpt-4o', providerId: 'openai', type: 'chat' }];
-
-    const { result } = renderHook(() => useChatInputNotice());
-
-    await act(async () => result.current?.onAction?.());
-
-    expect(testState.aiInfra.toggleProviderModelEnabled).toHaveBeenCalledWith({
-      enabled: true,
-      id: 'gpt-4o',
-      providerId: 'openai',
-      type: 'chat',
-    });
-    expect(testState.chat.updateTopicModel).toHaveBeenCalledWith('topic-1', {
-      model: 'gpt-4o',
-      provider: 'openai',
-    });
-    expect(testState.agentModelSelection.selectModel).not.toHaveBeenCalled();
-  });
-
   it('does not warn while the active topic row has not loaded yet', () => {
     // Cold load with a topic in the URL: the pin is unknown, so the agent
     // default must not be judged in its place.
@@ -641,26 +475,6 @@ describe('useChatInputNotice', () => {
     expect(result.current).toBeUndefined();
   });
 
-  it('repairs its own conversation topic rather than the global active one', async () => {
-    testState.aiInfra.isInitAiProviderRuntimeState = true;
-    testState.chatInput.topicId = 'own-topic';
-    testState.chat.activeTopicId = 'outer-topic';
-    testState.chat.topics = {
-      'outer-topic': { model: 'gpt-4o', provider: 'openai' },
-      'own-topic': { model: 'gpt-4o', provider: 'removed-provider' },
-    };
-    testState.aiInfra.builtinAiModelList = [{ id: 'gpt-4o', providerId: 'openai', type: 'chat' }];
-
-    const { result } = renderHook(() => useChatInputNotice());
-
-    await act(async () => result.current?.onAction?.());
-
-    expect(testState.chat.updateTopicModel).toHaveBeenCalledWith('own-topic', {
-      model: 'gpt-4o',
-      provider: 'openai',
-    });
-  });
-
   it('judges an unlisted conversation topic by its agent default instead of waiting on it', async () => {
     // A document's chat panel runs on a system topic the sidebar never lists,
     // so its row never lands in the store — waiting on it would hide the notice
@@ -674,17 +488,7 @@ describe('useChatInputNotice', () => {
 
     const { result } = renderHook(() => useChatInputNotice());
 
-    expect(result.current).toMatchObject({ action: 'enableModel', key: 'input.modelDisabled' });
-
-    await act(async () => result.current?.onAction?.());
-
-    // It judged the agent default, so the repair lands on the agent, not on a
-    // topic pin it never saw.
-    expect(testState.agentModelSelection.selectModel).toHaveBeenCalledWith({
-      model: 'gpt-4o',
-      provider: 'openai',
-    });
-    expect(testState.chat.updateTopicModel).not.toHaveBeenCalled();
+    expect(result.current).toMatchObject({ key: 'input.modelUnavailable' });
   });
 
   it('does not return a model notice for heterogeneous agents', () => {

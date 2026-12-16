@@ -1,4 +1,4 @@
-import { isHeterogeneousAgentModelId, LOADING_FLAT } from '@lobechat/const';
+import { isHeterogeneousAgentModelId, LOADING_FLAT, MANAGED_PROVIDER_ID } from '@lobechat/const';
 import type { LobeChatDatabase } from '@lobechat/database';
 import type { HeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
 import type {
@@ -15,7 +15,6 @@ import type {
 import {
   agentShareFileAccessScope,
   ordinaryFileAccessScope,
-  RequestTrigger,
   resolveHeterogeneousModelOverride,
   resolveHeterogeneousProviderTopicModel,
   resolveHeterogeneousTopicRuntimeSnapshot,
@@ -45,7 +44,6 @@ import type { AgentShareGate } from '../shareGate';
 import { reserveShareVisitorTopic, reserveShareVisitorTurn } from '../shareVisitorAbuseGuards';
 import type { InternalExecAgentParams } from '../types';
 import { buildNewTopicMetadata, resolveTopicOpenedBy } from './newTopicMetadata';
-import { resolvePersonalChatTurn } from './personalChatTurn';
 import { createUserTurnAnchor } from './resolveUserMessageParentId';
 import { createStageTracer, openStageMark } from './sendTracing';
 import { assertShareHeteroAllowed } from './shareHeteroGate';
@@ -367,7 +365,6 @@ export interface TurnSetupInput {
   operationTaskId?: string;
   parentMessageId?: string;
   persistedUserMessageId?: string;
-  personalChatContinuation?: { model: string; provider: string } | null;
   prompt: string;
   providerOverride?: string;
   requestedDeviceId?: string;
@@ -548,7 +545,6 @@ export const setupTurn = async (
   let model = agentConfig.model!;
   let provider = agentConfig.provider!;
   const heterogeneousProvider = agentConfig.agencyConfig?.heterogeneousProvider;
-  const personalChat = await resolvePersonalChatTurn(deps, input);
   let pinnedHeterogeneousTopicModel: HeterogeneousTopicPin | undefined;
   let pinnedHeterogeneousTopicSources: HeterogeneousRuntimePinSources | undefined;
   // TaskRunner forwards the Task's model snapshot on every run. For a
@@ -912,8 +908,6 @@ export const setupTurn = async (
 
   await throwIfExecutionAborted('topic setup');
 
-  if (personalChat) ({ model, provider } = personalChat);
-
   // Resolve device-tool access ONCE per turn, BEFORE the hetero early exit —
   // hetero dispatch routes the whole run to a user machine, so it must honour
   // the same policy as native device tools. Discord-only flows (no
@@ -938,8 +932,8 @@ export const setupTurn = async (
   const heteroProviderType = agentConfig.agencyConfig?.heterogeneousProvider?.type;
   const isHeteroAgent = !!heteroProviderType || isHeterogeneousAgentModelId(model);
   const heteroType = (heteroProviderType ?? model) as HeterogeneousAgentType;
+  if (!isHeteroAgent) provider = MANAGED_PROVIDER_ID;
 
-  const effectiveTrigger = personalChat ? RequestTrigger.Chat : trigger;
   // ── Shared turn setup (runs for BOTH hetero and normal agents) ──────────
   const requestTriggerMetadata = buildUserTurnMetadata({
     agentSender,
@@ -951,7 +945,7 @@ export const setupTurn = async (
     selectedSkillIds,
     selectedToolIds,
     steer,
-    trigger: effectiveTrigger,
+    trigger,
   });
 
   // Attachment ingestion: raw bot/IM `files` → S3, pre-uploaded
@@ -1192,7 +1186,7 @@ export const setupTurn = async (
     topicBoundDeviceId,
     topicEditingGroupId,
     topicId,
-    trigger: effectiveTrigger,
+    trigger,
     userMessageId: userMessageRecord?.id ?? persistedUserMessageId,
   };
 };

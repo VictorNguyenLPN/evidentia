@@ -7,14 +7,13 @@ import { messages } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
 import { resolveAgentReference } from '@/server/services/agent/resolveReference';
-import { isPersonalFlashTopic } from '@/server/services/personalChatApi/runtime';
 import { toTitleText } from '@/utils/markdownToTxt';
 
 import { SystemAgentService } from './index';
 
 export const generateEvidentiaTopicTitle = async (
   db: LobeChatDatabase,
-  scope: { personal?: boolean; userId: string; workspaceId?: string },
+  scope: { userId: string; workspaceId?: string },
   topicId: string,
 ) => {
   const { userId, workspaceId } = scope;
@@ -50,7 +49,6 @@ export const generateEvidentiaTopicTitle = async (
   if (!(await topicModel.claimAutoTitle(topicId, topic.title))) return null;
 
   const title = await new SystemAgentService(db, userId, workspaceId).generateTopicTitle({
-    ...(scope.personal && !workspaceId && isPersonalFlashTopic(topic) && { personal: true }),
     topicId,
     userPrompt: first.content,
   });

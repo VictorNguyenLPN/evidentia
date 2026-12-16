@@ -1,6 +1,11 @@
 {
   "about": "Giới thiệu",
   "addNew": "Thêm mới",
+  "admin.serviceModelApplied": "Áp dụng đề xuất",
+  "admin.serviceModelApplySummary": "Áp dụng {{selection}} cho {{role}}?",
+  "admin.serviceModelEffective": "Cặp model hệ thống có hiệu lực: {{selection}}",
+  "admin.serviceModelProbe": "Kiểm tra model đã chọn",
+  "admin.serviceModelChoiceUnavailable": "Cặp đã lưu hiện không khả dụng. Hãy chọn provider và model đang bật.",
   "admin.accessDenied": "Chỉ quản trị viên mới có thể truy cập trang này.",
   "admin.accountCount": "Tổng số tài khoản",
   "admin.accountDetails": "Chi tiết tài khoản",

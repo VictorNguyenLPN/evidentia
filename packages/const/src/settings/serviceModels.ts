@@ -22,10 +22,7 @@ export const RECOMMENDED_SERVICE_MODELS = {
 export const getServiceModelRecommendation = (
   role: ServiceModelRole,
   recommendations?: ServiceModelRecommendations,
-): ServiceModelRef => {
-  const model = recommendations?.[role];
-  return model ? { model, provider: MANAGED_PROVIDER_ID } : RECOMMENDED_SERVICE_MODELS[role];
-};
+): ServiceModelRef => recommendations?.[role] ?? RECOMMENDED_SERVICE_MODELS[role];
 
 type LegacySettings = Pick<PartialDeep<UserSettings>, 'defaultAgent' | 'systemAgent'>;
 

@@ -19,8 +19,6 @@ const mocks = vi.hoisted(() => ({
   relay: vi.fn(),
   resolve: vi.fn(),
   resolveConfig: vi.fn(),
-  resolvePersonalTaskModel: vi.fn(),
-  runPersonalTask: vi.fn(),
   wake: vi.fn(),
 }));
 vi.mock('@/database/repositories/channel', () => ({
@@ -39,10 +37,6 @@ vi.mock('@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite', () => 
   resolveProviderRelay: mocks.relay,
 }));
 vi.mock('./routingConfig', () => ({ resolveChannelRoutingConfig: mocks.resolveConfig }));
-vi.mock('@/server/services/personalChatApi/runtime', () => ({
-  resolvePersonalTaskModel: mocks.resolvePersonalTaskModel,
-  runPersonalTask: mocks.runPersonalTask,
-}));
 vi.mock('@/server/services/conversationWake/classify', () => ({
   createWakeClassify: () => mocks.classify,
 }));
@@ -326,30 +320,6 @@ describe('routing worker', () => {
         }),
       }),
     );
-  });
-
-  it('uses the selected Decision Model for personal channel messages', async () => {
-    const model = { model: 'typesafe/jev-1.13', provider: 'evidentia-personal-chat:revision' };
-    mocks.claim.mockResolvedValue({ ...input, workspaceId: null });
-    mocks.resolvePersonalTaskModel.mockResolvedValue(model);
-    mocks.runPersonalTask.mockImplementation((_db, _userId, _role, _model, invoke) =>
-      invoke({ decide: mocks.decide }),
-    );
-
-    await run();
-
-    expect(mocks.runPersonalTask).toHaveBeenCalledWith(
-      expect.anything(),
-      'sender',
-      'decision',
-      model,
-      expect.any(Function),
-    );
-    expect(mocks.decide).toHaveBeenCalledWith(
-      expect.objectContaining({ model: model.model }),
-      expect.anything(),
-    );
-    expect(mocks.init).not.toHaveBeenCalled();
   });
 
   it('defers every other confident member behind the primary and audits who led', async () => {

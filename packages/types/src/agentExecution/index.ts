@@ -195,8 +195,6 @@ export interface ExecAgentAppContext {
    * `metadata.orchestrationRole` so the role snapshot persists for rendering.
    */
   orchestrationRole?: 'supervisor' | 'member';
-  /** Use the caller's verified personal connection for this interactive turn. */
-  personalChatApi?: boolean;
   /**
    * Project the run belongs to. On a NEW topic it is written onto the row, so
    * a conversation started from the project home is born inside the project

@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 
-import { PERSONAL_CHAT_PROVIDER_IDS } from '@/const/personalChatApi';
 import type {
   SettingsSearchCategoryGroup,
   SettingsSearchScope,
@@ -32,7 +31,6 @@ export const usePersonalSettingsSearchScope = (
       categoryGroups,
       keywordOwnerTabs: KEYWORD_OWNER_TABS,
       mergedTabs: MERGED_TABS,
-      providerIds: PERSONAL_CHAT_PROVIDER_IDS,
     }),
     [categoryGroups],
   );

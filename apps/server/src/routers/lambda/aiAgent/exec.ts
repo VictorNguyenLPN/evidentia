@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
+import { MANAGED_PROVIDER_ID } from '@lobechat/const';
 import type { ExecAgentResult } from '@lobechat/types';
 import {
   ComposerUserMessageSchema,
@@ -261,12 +262,6 @@ export const execRouter = router({
     log('execAgent: identifier=%s, prompt=%s', agentId || slug, prompt.slice(0, 50));
 
     try {
-      if (appContext?.personalChatApi && (ctx.apiKeyScopes !== undefined || ctx.oidcAuth)) {
-        throw new TRPCError({
-          code: 'FORBIDDEN',
-          message: 'Personal API requests require a browser session.',
-        });
-      }
       await assertCanUseWorkspaceAgent({
         agentId,
         db: ctx.serverDB,
@@ -339,7 +334,7 @@ export const execRouter = router({
         },
         {
           ...request,
-          ...newTopicLlm,
+          ...(newTopicLlm && { ...newTopicLlm, provider: MANAGED_PROVIDER_ID }),
           acceptsArtboardWorks: acceptsArtboardWorksOf(input.streamFeatures),
           acceptsFileWorks: acceptsFileWorksOf(input.streamFeatures),
           acceptsMemberRuntimeEnd: acceptsMemberRuntimeEndOf(input.streamFeatures),
@@ -562,10 +557,6 @@ export const execRouter = router({
       } = task;
 
       try {
-        if (appContext?.personalChatApi) {
-          throw new TRPCError({ code: 'FORBIDDEN', message: 'Personal API requires a chat turn.' });
-        }
-
         await assertCanUseWorkspaceAgent({
           agentId,
           db: ctx.serverDB,

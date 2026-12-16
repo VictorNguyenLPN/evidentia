@@ -3,15 +3,11 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AGENT_SHARE_ALLOWED_PROVIDERS } from '@/business/agent-share';
-import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useBusinessModelListGuard } from '@/business/client/hooks/useBusinessModelListGuard';
 import { useAgentShareSupported } from '@/business/client/useAgentShareSupported';
 import { SkeletonBar } from '@/components/Skeleton';
-import { isDesktop } from '@/const/version';
 import { ModelSwitchPanel } from '@/features/ModelSwitchPanel';
 import { resolveModelDisabledReason } from '@/features/ModelSwitchPanel/utils';
-import { PersonalChatModelControl } from '@/features/PersonalChatApi/ChatModelControl';
-import { usePersonalChatApi } from '@/features/PersonalChatApi/usePersonalChatApi';
 import { useEnabledChatModels } from '@/hooks/useEnabledChatModels';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, builtinAgentSelectors } from '@/store/agent/selectors';
@@ -81,10 +77,6 @@ const ModelSwitch = memo(() => {
   const usesChatUsageMode = useAgentStore(
     (s) => !!agentId && builtinAgentSelectors.inboxAgentId(s) === agentId,
   );
-  const workspaceSlug = useActiveWorkspaceSlug();
-  const { data: personalApi } = usePersonalChatApi(
-    !isDesktop && usesChatUsageMode && !workspaceSlug,
-  );
   const effort = usesChatUsageMode
     ? {
         ...reasoning,
@@ -102,9 +94,7 @@ const ModelSwitch = memo(() => {
   const effortLabel = effort.effortValue
     ? t(`reasoningEffort.levels.${effort.effortValue}`)
     : undefined;
-  const apiSource =
-    personalApi?.source === 'system' ? t('personalChatApi.system', { ns: 'setting' }) : undefined;
-  const detail = [effortLabel, apiSource].filter(Boolean).join(' · ') || undefined;
+  const detail = effortLabel;
   const triggerText = detail ? `${displayName} ${detail}` : displayName;
 
   const trigger = (
@@ -119,9 +109,6 @@ const ModelSwitch = memo(() => {
       {...(interactive ? {} : { style: { cursor: 'default' } })}
     />
   );
-
-  if (personalApi?.source === 'personal')
-    return <PersonalChatModelControl settings={personalApi} />;
 
   // Hold the chip's footprint while access or the caller's preference loads, so
   // the trigger neither vanishes nor shifts the action bar when it resolves.

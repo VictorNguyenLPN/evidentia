@@ -76,12 +76,12 @@ export const ProviderConfigHelp = ({ provider }: { provider: string }) => {
   );
 };
 
-export const ProviderEncryptionNote = ({ personal }: { personal?: boolean }) => (
+export const ProviderEncryptionNote = () => (
   <div {...stylex.props(styles.encryption)}>
     <Icon icon={LockIcon} style={{ marginRight: 4 }} />
     <Trans
-      i18nKey={personal ? 'personalChatApi.encryption' : 'providerModels.config.aesGcm'}
-      ns={personal ? 'setting' : 'modelProvider'}
+      i18nKey={'providerModels.config.aesGcm'}
+      ns={'modelProvider'}
       components={[
         <span key="0" />,
         <a

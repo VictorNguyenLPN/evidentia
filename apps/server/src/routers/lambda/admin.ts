@@ -1,4 +1,4 @@
-import { EVIDENTIA_SERVICE_MODEL_ROLES } from '@lobechat/types';
+import { EVIDENTIA_SERVICE_MODEL_ROLES, serviceModelRefSchema } from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
 import { sql } from 'drizzle-orm';
 import { z } from 'zod';
@@ -85,12 +85,12 @@ export const adminRouter = router({
   setServiceModelRecommendation: systemAdminProcedure
     .input(
       z.object({
-        model: z.string().trim().min(1).max(256).nullable(),
         role: z.enum(EVIDENTIA_SERVICE_MODEL_ROLES),
+        selection: serviceModelRefSchema.nullable(),
       }),
     )
     .mutation(({ ctx, input }) =>
-      setServiceModelRecommendation(ctx.serverDB, input.role, input.model),
+      setServiceModelRecommendation(ctx.serverDB, input.role, input.selection),
     ),
   status: systemAdminProcedure.query(async ({ ctx }) => {
     const [accounts, database, indexes] = await Promise.allSettled([

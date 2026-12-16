@@ -21,5 +21,5 @@ it('serves cold lazy namespaces in one HTTP batch with their own access rules', 
   expect(second.result).toEqual(first.result);
   expect(protectedProcedure.error.json.data.code).toBe('UNAUTHORIZED');
   expect(adminStatus.error.json.data.code).toBe('UNAUTHORIZED');
-  expect(personalSettings.error.json.data.code).toBe('UNAUTHORIZED');
+  expect(personalSettings.error.json.data.code).toBe('NOT_FOUND');
 }, 30_000);

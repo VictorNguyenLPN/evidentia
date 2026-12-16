@@ -1,5 +1,6 @@
 import type { AgentState } from '@lobechat/agent-runtime';
 import { BRANDING_PROVIDER } from '@lobechat/business-const';
+import { MANAGED_PROVIDER_ID } from '@lobechat/const';
 import debug from 'debug';
 import { ModelProvider } from 'model-bank';
 import { isProviderFetchOnClient } from 'model-bank/modelProviders';
@@ -52,7 +53,12 @@ export const resolveProviderRelay = async ({
   provider,
   userId,
 }: ResolveProviderRelayParams): Promise<{ runtimeProvider: string } | undefined> => {
-  if (provider === BRANDING_PROVIDER || provider === ModelProvider.LobeHub) return;
+  if (
+    provider === MANAGED_PROVIDER_ID ||
+    provider === BRANDING_PROVIDER ||
+    provider === ModelProvider.LobeHub
+  )
+    return;
 
   const featureFlags = await getServerFeatureFlagsStateFromRuntimeConfig(userId);
   if (!featureFlags.enableLlmRelay) return;

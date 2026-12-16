@@ -1,4 +1,4 @@
-import type { EVIDENTIA_SERVICE_MODEL_ROLES } from '@lobechat/types';
+import type { EVIDENTIA_SERVICE_MODEL_ROLES, ServiceModelRef } from '@lobechat/types';
 
 import { authAdmin } from '@/libs/better-auth/authClient';
 import { lambdaClient } from '@/libs/trpc/client';
@@ -78,10 +78,10 @@ export const adminService = {
   },
   setServiceModelRecommendation: (
     role: (typeof EVIDENTIA_SERVICE_MODEL_ROLES)[number],
-    model: string | null,
+    selection: ServiceModelRef | null,
   ) =>
     lambdaClient.admin.setServiceModelRecommendation.mutate(
-      { model, role },
+      { role, selection },
       { context: { showNotification: false } },
     ),
   status: () =>

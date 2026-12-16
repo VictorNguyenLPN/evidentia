@@ -1,6 +1,11 @@
 {
   "about": "关于",
   "addNew": "新建",
+  "admin.serviceModelApplied": "应用推荐",
+  "admin.serviceModelApplySummary": "为 {{role}} 应用 {{selection}}？",
+  "admin.serviceModelEffective": "生效的系统选项：{{selection}}",
+  "admin.serviceModelProbe": "检查所选模型",
+  "admin.serviceModelChoiceUnavailable": "已保存的选项不可用，请选择已启用的供应商和模型。",
   "admin.accessDenied": "只有管理员可以访问此页面。",
   "admin.accountCount": "账号总数",
   "admin.accountDetails": "账号详情",

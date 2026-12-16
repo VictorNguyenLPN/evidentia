@@ -28,7 +28,6 @@ export const lambdaRouter = router({
   personalResourceShare: lazy(() =>
     import('./personalResourceShare').then((m) => m.personalResourceShareRouter),
   ),
-  personalChatApi: lazy(() => import('./personalChatApi').then((m) => m.personalChatApiRouter)),
   favorite: lazy(() => import('./favorite').then((m) => m.favoriteRouter)),
   sandboxStorage: lazy(() => import('./sandboxStorage').then((m) => m.sandboxStorageRouter)),
   agentTrace: lazy(() => import('./agentTrace').then((m) => m.agentTraceRouter)),

@@ -2,7 +2,6 @@
 
 import { useTranslation } from 'react-i18next';
 
-import { SourceSettings } from '@/features/PersonalChatApi/SourceSettings';
 import { ServiceModelForm } from '@/features/ServiceModel';
 import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 
@@ -16,14 +15,7 @@ const Page = ({ scope, showSettingHeader = true }: PageProps) => {
   return (
     <>
       {showSettingHeader && <SettingHeader title={t('tab.serviceModel')} />}
-      {scope === 'workspace' ? (
-        <ServiceModelForm scope={scope} />
-      ) : (
-        <SourceSettings>
-          <SettingHeader title={t('personalChatApi.systemModels')} />
-          <ServiceModelForm scope={scope} />
-        </SourceSettings>
-      )}
+      <ServiceModelForm scope={scope} />
     </>
   );
 };

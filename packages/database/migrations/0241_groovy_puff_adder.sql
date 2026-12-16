@@ -1,0 +1,1 @@
+ALTER TABLE "service_model_recommendations" ADD COLUMN "provider" text;

@@ -57,6 +57,7 @@ export const aiProviderRouter = router({
     .input(
       z.object({
         id: z.string(),
+        kind: z.literal('embedding').optional(),
         model: z.string().optional(),
       }),
     )
@@ -95,6 +96,16 @@ export const aiProviderRouter = router({
 
       try {
         const modelRuntime = await initManagedProviderRuntime(ctx.serverDB, ctx.userId, input.id);
+        if (input.kind === 'embedding') {
+          const vectors = await modelRuntime.embeddings(
+            { input: ['Connection check'], model },
+            { signal: AbortSignal.timeout(10_000) },
+          );
+          const dimensions = vectors?.[0]?.length;
+          return dimensions
+            ? { dimensions, model, ok: true }
+            : { error: 'The provider returned no vector.', model, ok: false };
+        }
 
         const response = await modelRuntime.chat(
           {
@@ -105,6 +116,7 @@ export const aiProviderRouter = router({
           },
           {
             metadata: { trigger: RequestTrigger.Api },
+            signal: AbortSignal.timeout(10_000),
           },
         );
 
@@ -114,13 +126,14 @@ export const aiProviderRouter = router({
         if (response.ok) {
           const body = await response.text();
           const relayedError = /^event: error\ndata: (.*)$/m.exec(body);
-          if (relayedError) return { error: relayedError[1], model, ok: false };
+          if (relayedError)
+            return { error: 'Provider stream returned an error.', model, ok: false };
 
           return { model, ok: true };
         }
 
-        const errorBody = await response.text();
-        return { error: errorBody, model, ok: false, status: response.status };
+        await response.body?.cancel();
+        return { error: 'Provider request failed.', model, ok: false, status: response.status };
       } catch (error: any) {
         return { error: formatConnectivityError(error), model, ok: false };
       }

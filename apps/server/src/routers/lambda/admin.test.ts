@@ -94,6 +94,9 @@ it('prevents a non-admin from reading or changing system model recommendations',
   const session = caller({ userId: 'member' });
   await expect(session.serviceModelRecommendations()).rejects.toMatchObject({ code: 'FORBIDDEN' });
   await expect(
-    session.setServiceModelRecommendation({ model: 'some-model', role: 'llm' }),
+    session.setServiceModelRecommendation({
+      role: 'llm',
+      selection: { model: 'some-model', provider: 'google' },
+    }),
   ).rejects.toMatchObject({ code: 'FORBIDDEN' });
 });

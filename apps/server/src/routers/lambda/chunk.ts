@@ -41,7 +41,6 @@ const chunkProcedure = wsCompatProcedure.use(serverDatabase).use(async (opts) =>
         wsId,
         undefined,
         ctx.userId,
-        !ctx.oidcAuth && ctx.apiKeyScopes === undefined,
       ),
       messageModel: new MessageModel(ctx.serverDB, ctx.userId, wsId),
     },
@@ -173,7 +172,6 @@ export const chunkRouter = router({
         ctx.serverDB,
         ctx.userId,
         workspaceId,
-        !ctx.oidcAuth && ctx.apiKeyScopes === undefined,
       );
       const embeddings = await embedFileContent(
         ctx.serverDB,

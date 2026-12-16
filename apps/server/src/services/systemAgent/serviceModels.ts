@@ -3,6 +3,7 @@ import {
   getEmbeddingModelKey,
   getServiceModelRecommendation,
   getServiceModelSelection,
+  MANAGED_PROVIDER_ID,
   resolveServiceModel,
 } from '@lobechat/const';
 import {
@@ -18,6 +19,7 @@ import { TRPCError } from '@trpc/server';
 import type { EnabledAiModel } from 'model-bank';
 import type { PartialDeep } from 'type-fest';
 
+import { isPersonalChatRoute } from '@/const/personalChatApi';
 import { UserModel } from '@/database/models/user';
 import { WorkspaceModel } from '@/database/models/workspace';
 import {
@@ -27,19 +29,20 @@ import {
 import type { LobeChatDatabase } from '@/database/types';
 import { normalizeWorkspaceId } from '@/database/utils/workspace';
 import { getServerDefaultFilesConfig } from '@/server/globalConfig';
-import {
-  getManagedModelCatalog,
-  getManagedModelRoutes,
-  MANAGED_PROVIDER_ID,
-} from '@/server/services/managedAi';
+import { findManagedModel, getManagedProviderCatalog } from '@/server/services/managedAi';
 
 export const assertAvailableChatLlm = async (
   db: LobeChatDatabase,
   _scope: { userId: string; workspaceId?: string | null },
   ref: ServiceModelRef,
 ) => {
-  const models = await getManagedModelCatalog(db);
-  if (!models.some((model) => model.id === ref.model && model.type === 'chat')) {
+  const { models } = await getManagedProviderCatalog(db);
+  if (
+    !findManagedModel(
+      models.filter(({ id, type }) => id === ref.model && type === 'chat'),
+      MANAGED_PROVIDER_ID,
+    )
+  ) {
     throw new TRPCError({ code: 'BAD_REQUEST', message: 'Select an enabled chat model.' });
   }
 };
@@ -75,52 +78,94 @@ const supportsRole = (model: EnabledAiModel, role: ServiceModelRole) => {
   return model.type === 'chat' && (role !== 'auditor' || model.abilities?.vision === true);
 };
 
-const isAvailableRecommendation = (
+const resolveManagedSelection = (
   models: EnabledAiModel[],
   role: ServiceModelRole,
-  model?: string,
-) => models.some((candidate) => candidate.id === model && supportsRole(candidate, role));
+  ref: ServiceModelRef,
+): ServiceModelRef | undefined => {
+  const model = findManagedModel(
+    models.filter((model) => model.id === ref.model && supportsRole(model, role)),
+    ref.provider,
+  );
+  return model && { model: model.id, provider: model.providerId };
+};
+
+const firstAvailableModel = (models: EnabledAiModel[], role: ServiceModelRole) =>
+  models
+    .filter((model) => supportsRole(model, role))
+    .toSorted((a, b) => a.id.localeCompare(b.id) || a.providerId.localeCompare(b.providerId))[0];
 
 export const getServiceModelRecommendationSettings = async (db: LobeChatDatabase) => {
-  const [recommendations, models] = await Promise.all([
+  const [recommendations, { models, providers }] = await Promise.all([
     readServiceModelRecommendations(db),
-    getManagedModelCatalog(db),
+    getManagedProviderCatalog(db),
   ]);
+  const providerNames = new Map(providers.map(({ id, name }) => [id, name]));
   return {
-    roles: EVIDENTIA_SERVICE_MODEL_ROLES.map((role) => ({
-      model: recommendations[role] ?? null,
-      options: models
-        .filter((model) => supportsRole(model, role))
-        .map(({ displayName, id }) => ({ id, name: displayName || id })),
-      role,
-    })),
+    roles: EVIDENTIA_SERVICE_MODEL_ROLES.map((role) => {
+      const saved = recommendations[role];
+      const preferred =
+        saved ??
+        (role === 'embedding'
+          ? (getServerDefaultFilesConfig().embeddingModel ?? DEFAULT_FILE_EMBEDDING_MODEL_ITEM)
+          : getServiceModelRecommendation(role));
+      const fallback =
+        !saved && role !== 'embedding' ? firstAvailableModel(models, role) : undefined;
+      const effective =
+        resolveManagedSelection(models, role, preferred) ??
+        (fallback ? { model: fallback.id, provider: fallback.providerId } : null);
+      return {
+        effective,
+        options: models
+          .filter((model) => supportsRole(model, role))
+          .map(({ displayName, id, providerId }) => ({
+            model: id,
+            name: displayName || id,
+            provider: providerId,
+            providerName: providerNames.get(providerId) || providerId,
+          })),
+        role,
+        selection: (saved && (resolveManagedSelection(models, role, saved) ?? saved)) ?? null,
+      };
+    }),
   };
 };
 
 export const setServiceModelRecommendation = async (
   db: LobeChatDatabase,
   role: (typeof EVIDENTIA_SERVICE_MODEL_ROLES)[number],
-  model: string | null,
+  selection: ServiceModelRef | null,
 ) => {
-  if (model !== null) {
-    const models = await getManagedModelCatalog(db);
-    if (!isAvailableRecommendation(models, role, model)) {
-      throw new TRPCError({ code: 'BAD_REQUEST', message: `Invalid model for ${role}` });
-    }
+  if (!selection) return writeServiceModelRecommendation(db, role, null);
+
+  const { models } = await getManagedProviderCatalog(db);
+  const resolved = resolveManagedSelection(models, role, selection);
+  if (!resolved) {
+    throw new TRPCError({
+      code: 'BAD_REQUEST',
+      message: `Select an enabled provider and model for ${role}`,
+    });
   }
-  await writeServiceModelRecommendation(db, role, model);
+  await writeServiceModelRecommendation(db, role, resolved);
 };
 
 export const getActiveServiceModelRecommendations = async (
   db: LobeChatDatabase,
 ): Promise<ServiceModelRecommendations> => {
-  const recommendations = await readServiceModelRecommendations(db);
-  if (!Object.keys(recommendations).length) return recommendations;
-  const models = await getManagedModelCatalog(db);
+  const [recommendations, { models }] = await Promise.all([
+    readServiceModelRecommendations(db),
+    getManagedProviderCatalog(db),
+  ]);
   return Object.fromEntries(
     EVIDENTIA_SERVICE_MODEL_ROLES.flatMap((role) => {
-      const model = recommendations[role];
-      return isAvailableRecommendation(models, role, model) ? [[role, model]] : [];
+      const saved = recommendations[role];
+      if (saved) return [[role, resolveManagedSelection(models, role, saved) ?? saved]];
+      if (role !== 'llm') return [];
+      const preferred = resolveManagedSelection(models, role, getServiceModelRecommendation(role));
+      const fallback = firstAvailableModel(models, role);
+      const selection =
+        preferred ?? (fallback && { model: fallback.id, provider: MANAGED_PROVIDER_ID });
+      return selection ? [[role, selection]] : [];
     }),
   );
 };
@@ -131,24 +176,48 @@ const resolveAvailableServiceModel = async (
   settings: PartialDeep<UserSettings> | undefined,
   legacyOverride?: ServiceModelRef,
 ) => {
-  const [catalog, recommendations] = await Promise.all([
-    getManagedModelCatalog(db),
+  const [{ models }, recommendations] = await Promise.all([
+    getManagedProviderCatalog(db),
     readServiceModelRecommendations(db),
   ]);
-  const models = catalog.filter((model) => supportsRole(model, role));
-  const configured = models.find(({ id }) => id === recommendations[role]);
-  const recommendation = getServiceModelRecommendation(
-    role,
-    configured ? recommendations : undefined,
-  );
+  const stored = getServiceModelSelection(role, settings);
+  const recommendation = getServiceModelRecommendation(role, recommendations);
   const preferred =
-    legacyOverride && getServiceModelSelection(role, settings) === undefined
+    legacyOverride && stored === undefined
       ? legacyOverride
       : resolveServiceModel(role, settings, undefined, recommendation);
-  const model = models.find(({ id }) => id === preferred.model) ?? configured ?? models[0];
+  const selected = resolveManagedSelection(
+    models,
+    role,
+    stored ? { model: preferred.model, provider: MANAGED_PROVIDER_ID } : preferred,
+  );
+  if (selected) return { preferred, selected };
+  if (stored && isPersonalChatRoute(stored.provider)) {
+    const system =
+      resolveManagedSelection(models, role, recommendation) ?? firstAvailableModel(models, role);
+    if (system)
+      return {
+        preferred: recommendation,
+        selected: 'id' in system ? { model: system.id, provider: system.providerId } : system,
+      };
+  }
+
+  const defaultRef = getServiceModelRecommendation(role);
+  if (
+    role !== 'decision' &&
+    (stored ||
+      recommendations[role] ||
+      preferred.model !== defaultRef.model ||
+      preferred.provider !== defaultRef.provider)
+  ) {
+    return { preferred, selected: preferred };
+  }
+
+  // Use a supported default for automatic decisions and unconfigured roles.
+  const fallback = firstAvailableModel(models, role);
   return {
-    preferred: { model: preferred.model, provider: MANAGED_PROVIDER_ID },
-    selected: model ? { model: model.id, provider: MANAGED_PROVIDER_ID } : undefined,
+    preferred,
+    selected: fallback && { model: fallback.id, provider: fallback.providerId },
   };
 };
 
@@ -181,21 +250,23 @@ export const resolveScopedServiceModel = async (
 
 export const validateServiceModelRoles = async (
   db: LobeChatDatabase,
-  _userId: string,
   roles: ServiceModelSelection,
-  _workspaceId?: string,
-): Promise<void> => {
+): Promise<ServiceModelSelection> => {
   const choices = SERVICE_MODEL_ROLES.flatMap((role) => {
     const ref = roles[role];
     return ref ? [{ ref, role }] : [];
   });
-  if (!choices.length) return;
-  const models = await getManagedModelCatalog(db);
+  if (!choices.length) return roles;
+  const { models } = await getManagedProviderCatalog(db);
+  const validated = { ...roles };
   for (const { ref, role } of choices) {
-    if (!isAvailableRecommendation(models, role, ref.model)) {
-      throw new TRPCError({ code: 'BAD_REQUEST', message: `Invalid model for ${role}` });
+    const choice = { model: ref.model, provider: MANAGED_PROVIDER_ID };
+    if (!resolveManagedSelection(models, role, choice)) {
+      throw new TRPCError({ code: 'BAD_REQUEST', message: `Select an enabled model for ${role}` });
     }
+    validated[role] = choice;
   }
+  return validated;
 };
 
 /** Scope is shared for files and private for user memories. */
@@ -207,31 +278,22 @@ export const resolveEmbeddingServiceModel = async (
   const settings = await loadServiceModelSettings(db, userId, workspaceId);
   const isLegacy = settings?.systemAgent?.roles?.embedding === undefined;
   const filePick = settings?.systemAgent?.fileEmbedding;
-  const [routes, recommendations] = await Promise.all([
-    getManagedModelRoutes(db),
+  const [{ models }, recommendations] = await Promise.all([
+    getManagedProviderCatalog(db),
     readServiceModelRecommendations(db),
   ]);
-  const recommendedModel = routes
-    .get(recommendations.embedding ?? '')
-    ?.find(({ type }) => type === 'embedding');
+  const recommended = recommendations.embedding;
   const hasLegacyPick = !!(filePick?.model && filePick.provider);
   const ref =
-    !isLegacy || hasLegacyPick || recommendedModel
+    !isLegacy || hasLegacyPick || recommended
       ? resolveServiceModel(
           'embedding',
           settings,
           undefined,
-          getServiceModelRecommendation(
-            'embedding',
-            recommendedModel ? recommendations : undefined,
-          ),
+          getServiceModelRecommendation('embedding', recommendations),
         )
       : (getServerDefaultFilesConfig().embeddingModel ?? DEFAULT_FILE_EMBEDDING_MODEL_ITEM);
-  const selected =
-    routes.get(ref.model)?.find(({ type }) => type === 'embedding') ??
-    recommendedModel ??
-    [...routes.values()].flat().find(({ type }) => type === 'embedding');
-  const activeRef = selected ? { model: selected.id, provider: selected.providerId } : ref;
-  const followsAdmin = recommendedModel && selected === recommendedModel && !hasLegacyPick;
+  const activeRef = resolveManagedSelection(models, 'embedding', ref) ?? ref;
+  const followsAdmin = recommended && !hasLegacyPick;
   return { ...activeRef, key: getEmbeddingModelKey(activeRef), legacy: isLegacy && !followsAdmin };
 };
