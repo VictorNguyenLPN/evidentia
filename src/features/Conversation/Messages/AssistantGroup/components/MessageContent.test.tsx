@@ -1,25 +1,35 @@
 /**
  * @vitest-environment happy-dom
  */
-import { cleanup, render, screen } from '@testing-library/react';
-import type { ReactNode } from 'react';
+import type { UIChatMessage } from '@lobechat/types';
+import type { MarkdownProps } from '@lobehub/ui';
+import { cleanup, render, screen, within } from '@testing-library/react';
+import { remark } from 'remark';
+import remarkGfm from 'remark-gfm';
+import remarkRehype from 'remark-rehype';
+import { visit } from 'unist-util-visit';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { MessageContent } from './MessageContent';
 
+let mockRehypePlugins: MarkdownProps['rehypePlugins'];
 let mockStoreContent = 'original full content';
 let mockStoreHasTools = true;
 let mockIsGenerating = false;
+let mockDisplayMessages: UIChatMessage[] = [];
 let mockStoreMessage:
   | { createdAt?: number; metadata?: { isMultimodal?: boolean; tempDisplayContent?: string } }
   | undefined = { createdAt: 1000 };
 
 vi.mock('@/features/Conversation/Markdown', () => ({
-  MarkdownMessage: ({ children, className }: { children?: ReactNode; className?: string }) => (
-    <div className={className} data-testid="markdown">
-      {children}
-    </div>
-  ),
+  MarkdownMessage: ({ children, className, ref, rehypePlugins }: MarkdownProps) => {
+    mockRehypePlugins = rehypePlugins;
+    return (
+      <div className={className} data-testid="markdown" ref={ref}>
+        {children}
+      </div>
+    );
+  },
 }));
 
 vi.mock('@/features/Conversation/Messages/components/ContentLoading', () => ({
@@ -46,7 +56,8 @@ vi.mock('../../../store', () => ({
   messageStateSelectors: {
     isAssistantGroupItemGenerating: () => () => mockIsGenerating,
   },
-  useConversationStore: (selector: (state: unknown) => unknown) => selector({}),
+  useConversationStore: (selector: (state: unknown) => unknown) =>
+    selector({ displayMessages: mockDisplayMessages }),
 }));
 
 type UseMarkdownArgs = [id: string, disableStreaming?: boolean, content?: string];
@@ -64,6 +75,8 @@ describe('MessageContent', () => {
     mockStoreContent = 'original full content';
     mockStoreHasTools = true;
     mockIsGenerating = false;
+    mockDisplayMessages = [];
+    mockRehypePlugins = undefined;
     mockStoreMessage = { createdAt: 1000 };
   });
 
@@ -80,6 +93,98 @@ describe('MessageContent', () => {
     render(<MessageContent id="block-1" />);
 
     expect(screen.getByTestId('markdown')).toHaveTextContent('original full content');
+  });
+
+  it('renders grouped and linked web citations with every cited source and no extra brackets', () => {
+    const profile = 'https://university.example/profile';
+    const other = 'https://university.example/other';
+    const later = 'https://university.example/later';
+    const results = [
+      'Official academic profile',
+      'Uncited result',
+      'Faculty board',
+      'Institute',
+      'Physics faculty',
+      'Specialty',
+      'Uncited news',
+    ].map((title, index) => ({
+      title,
+      url: index === 0 ? profile : index === 1 ? other : `https://university.example/${index + 1}`,
+    }));
+    const searchBlock = (id: string, results: { title: string; url: string }[]) => ({
+      content: '',
+      id,
+      tools: [
+        {
+          apiName: 'search',
+          arguments: '{}',
+          id: `call-${id}`,
+          identifier: 'lobe-web-browsing',
+          result: {
+            content: null,
+            id: `result-${id}`,
+            state: {
+              referenceSources: results.map((result, index) => ({
+                ...result,
+                citationNumber: index + 1,
+              })),
+            },
+          },
+          type: 'builtin' as const,
+        },
+      ],
+    });
+    mockDisplayMessages = [
+      {
+        children: [
+          searchBlock('search-before', results),
+          { content: '', id: 'block-1' },
+          searchBlock('search-after', [{ title: 'Later result', url: later }]),
+        ],
+        content: '',
+        createdAt: 1000,
+        id: 'group-1',
+        role: 'assistantGroup',
+      },
+    ];
+    mockStoreContent = `Academic profile [[1], [3]]. Specialty [[1], [4](${results[3].url}), [6]]. Physics [[5]]. Future [2](${later}).`;
+    mockStoreHasTools = false;
+
+    const { rerender } = render(<MessageContent id="block-1" />);
+
+    const references = within(screen.getByRole('region', { name: 'publicLawSearch.sources' }));
+    expect(
+      references
+        .getAllByRole('listitem')
+        .map((item) => item.querySelector('summary > span')?.textContent),
+    ).toEqual(['[1]', '[3]', '[4]', '[5]', '[6]']);
+
+    const parser = remark()
+      .use(remarkGfm)
+      .use(remarkRehype)
+      .use(mockRehypePlugins ?? []);
+    const tree = parser.runSync(parser.parse(mockStoreContent));
+    const numbers: number[] = [];
+    let visibleText = '';
+    visit(tree, 'element', (node) => {
+      if (node.tagName === 'web-source-citation')
+        numbers.push(Number(node.properties.referenceNumber));
+    });
+    visit(tree, 'text', (node) => {
+      visibleText += node.value;
+    });
+    expect(numbers).toEqual([1, 3, 1, 4, 6, 5]);
+    expect(visibleText).toBe(
+      'Academic profile [1], [3]. Specialty [1], [4], [6]. Physics [5]. Future 2.',
+    );
+
+    rerender(<MessageContent contentOverride="Answer with no inline citation." id="block-1" />);
+    expect(
+      screen.queryByRole('region', { name: 'publicLawSearch.sources' }),
+    ).not.toBeInTheDocument();
+    const fallback = screen.getByText('search.retrievedSources').closest('details');
+    expect(fallback?.querySelectorAll('a')).toHaveLength(7);
+    expect(fallback).not.toHaveTextContent('Later result');
   });
 
   it('disables markdown streaming when the block already has tools below the text', () => {

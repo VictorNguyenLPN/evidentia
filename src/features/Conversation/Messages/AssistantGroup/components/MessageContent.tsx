@@ -10,8 +10,8 @@ import {
   NoReplyNotice,
   resolveNoReplyReason,
 } from '@/features/Conversation/Messages/components/NoReplyNotice';
-import { PublicLawSources } from '@/features/Conversation/Messages/components/PublicLawSources';
 import { RichContentRenderer } from '@/features/Conversation/Messages/components/RichContentRenderer';
+import { useWebReferences } from '@/features/Conversation/Messages/components/WebReferences';
 
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../../store';
 import { normalizeThinkTags, processWithArtifact } from '../../../utils/markdown';
@@ -59,6 +59,7 @@ const MessageContent = memo<MessageContentProps>(
     );
 
     const message = normalizeThinkTags(processWithArtifact(content ?? ''));
+    const web = useWebReferences(isGenerating || hasTools ? undefined : id, message);
     // Once a tool call exists below this block's text, the text is already
     // finalized — skip the streaming/fade-in animation so settled content above
     // a tool doesn't keep re-animating.
@@ -88,7 +89,6 @@ const MessageContent = memo<MessageContentProps>(
 
     const isSingleLine = (message || '').split('\n').length <= 2;
     const isToolSingleLine = hasTools && isSingleLine;
-    const publicLaw = search?.publicLaw;
 
     return (
       content && (
@@ -98,16 +98,9 @@ const MessageContent = memo<MessageContentProps>(
             {...markdownProps}
             className={stylex.props(isToolSingleLine && styles.pWithTool).className}
             generating={isGenerating}
-            references={
-              publicLaw && (publicLaw.references?.length || publicLaw.sources?.length) ? (
-                <PublicLawSources
-                  content={content}
-                  hasWebCitations={!!search?.citations?.length}
-                  messageId={id}
-                  search={publicLaw}
-                />
-              ) : undefined
-            }
+            messageId={id}
+            publicLaw={search?.publicLaw}
+            web={web}
           >
             {message}
           </AnswerMarkdown>

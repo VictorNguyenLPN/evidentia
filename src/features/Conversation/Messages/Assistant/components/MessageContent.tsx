@@ -12,7 +12,7 @@ import { DisplayContent } from '../../components/DisplayContent';
 import { FileChunks } from '../../components/FileChunks';
 import { ImageFileListViewer } from '../../components/ImageFileListViewer';
 import { NoReplyNotice, resolveNoReplyReason } from '../../components/NoReplyNotice';
-import { PublicLawSearchStatus, PublicLawSources } from '../../components/PublicLawSources';
+import { PublicLawSearchStatus } from '../../components/PublicLawSources';
 import { hasRenderableReasoning, Reasoning } from '../../components/Reasoning';
 import { SearchGrounding } from '../../components/SearchGrounding';
 import { useMarkdown } from '../useMarkdown';
@@ -99,17 +99,8 @@ const MessageContent = memo<UIChatMessage>(
               isMultimodal={metadata?.isMultimodal}
               isToolCallGenerating={isToolCallGenerating}
               markdownProps={markdownProps}
+              publicLaw={publicLaw}
               tempDisplayContent={metadata?.tempDisplayContent}
-              references={
-                publicLaw && (publicLaw.references?.length || publicLaw.sources?.length) ? (
-                  <PublicLawSources
-                    content={content}
-                    hasWebCitations={!!search?.citations?.length}
-                    messageId={id}
-                    search={publicLaw}
-                  />
-                ) : undefined
-              }
             />
           ))}
         {showImageItems && <ImageFileListViewer items={imageList} />}

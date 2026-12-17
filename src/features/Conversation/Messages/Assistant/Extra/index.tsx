@@ -26,7 +26,7 @@ interface AssistantMessageExtraProps {
 
 export const AssistantMessageExtra = memo<AssistantMessageExtraProps>(
   ({ extra, id, content, performance, usage, tools, provider, model }) => {
-    const loading = useConversationStore(messageStateSelectors.isMessageGenerating(id));
+    const loading = useConversationStore(messageStateSelectors.isAssistantGroupItemGenerating(id));
     const isLogin = useUserStore(authSelectors.isLogin);
     const showMessageUsage = useUserStore(userGeneralSettingsSelectors.showMessageUsage);
 

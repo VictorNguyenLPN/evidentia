@@ -35,7 +35,11 @@ export const styles = stylex.create({
     color: cssVar.colorTextQuaternary,
     fontVariantNumeric: 'tabular-nums',
     whiteSpace: 'nowrap',
+    width: '100%',
   },
+  model: { maxWidth: '100%', minWidth: 0 },
+  modelName: { overflow: 'hidden', textOverflow: 'ellipsis' },
+  usage: { flexShrink: 0, marginInlineStart: 'auto' },
 });
 
 // Cheap messages don't need a cost callout — only surface it once it's
@@ -98,8 +102,10 @@ const Usage = memo<UsageProps>(({ model, usage, performance, provider }) => {
       horizontal
       align={'center'}
       className={stylex.props(styles.container).className}
+      data-message-usage=""
       gap={12}
       justify={'space-between'}
+      wrap="wrap"
     >
       {/* The speed describes how this model ran, so it sits with the model name
           rather than in the token/cost cluster. A spelled-out "tok/s" unit rather
@@ -107,12 +113,17 @@ const Usage = memo<UsageProps>(({ model, usage, performance, provider }) => {
           neighbouring coin, so the reader can't tell what the number measures.
           TTFT rides in the hover instead of taking a second inline slot — it's a
           diagnostic, not an at-a-glance metric. */}
-      <Center horizontal gap={6} style={{ fontSize: 12 }}>
-        <Center horizontal gap={4}>
+      <Center horizontal className={stylex.props(styles.model).className} gap={6}>
+        <Center horizontal className={stylex.props(styles.model).className} gap={4}>
           {heteroName || (
             <>
               <ModelIcon model={displayModel} type={'mono'} />
-              {modelCard?.displayName || displayModel}
+              <span
+                {...stylex.props(styles.modelName)}
+                title={modelCard?.displayName || displayModel}
+              >
+                {modelCard?.displayName || displayModel}
+              </span>
             </>
           )}
         </Center>
@@ -141,7 +152,7 @@ const Usage = memo<UsageProps>(({ model, usage, performance, provider }) => {
         )}
       </Center>
 
-      <Center horizontal gap={8}>
+      <Center horizontal className={stylex.props(styles.usage).className} gap={8}>
         {!!usage?.totalTokens && (
           <TokenDetail
             hideCost={hideCost}

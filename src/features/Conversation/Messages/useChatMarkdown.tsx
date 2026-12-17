@@ -1,7 +1,6 @@
 'use client';
 
 import { LOADING_FLAT } from '@lobechat/const';
-import type { PublicLawReference } from '@lobechat/types';
 import { type MarkdownProps } from '@lobehub/ui';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 
@@ -10,11 +9,6 @@ import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
 import { type MarkdownElement, markdownElements } from '../Markdown/plugins';
-import {
-  PUBLIC_LAW_CITATION_TAG,
-  PublicLawCitation,
-  rehypePublicLawCitations,
-} from './components/publicLawCitation';
 
 // Honor each plugin's declared `scope`: this hook renders assistant / grouped
 // messages, so user-only constructs (skill, tool, action, mention, …) must not
@@ -46,7 +40,6 @@ interface UseChatMarkdownOptions {
   enableStream?: boolean;
   id: string;
   isGenerating: boolean;
-  legalReferences?: PublicLawReference[];
 }
 
 export const useChatMarkdown = ({
@@ -55,7 +48,6 @@ export const useChatMarkdown = ({
   citations,
   enableStream: enableStreamOption = true,
   content,
-  legalReferences,
 }: UseChatMarkdownOptions): {
   drawer: ReactNode;
   markdownProps: Partial<MarkdownProps>;
@@ -79,27 +71,14 @@ export const useChatMarkdown = ({
   const [drawerContent, setDrawerContent] = useState<string | null>(null);
 
   const components = useMemo(
-    () => ({
-      ...Object.fromEntries(
+    () =>
+      Object.fromEntries(
         markdownElements.map((element: MarkdownElement) => {
           const Component = element.Component;
           return [element.tag, (props: any) => <Component {...props} id={id} />];
         }),
       ),
-      [PUBLIC_LAW_CITATION_TAG]: (
-        props: Omit<Parameters<typeof PublicLawCitation>[0], 'messageId'>,
-      ) => <PublicLawCitation {...props} messageId={id} />,
-    }),
     [id],
-  );
-
-  const hasWebCitations = !!citations?.length;
-  const rehypePlugins = useMemo<MarkdownProps['rehypePlugins']>(
-    () =>
-      legalReferences?.length
-        ? [[rehypePublicLawCitations, legalReferences, !hasWebCitations], ...assistantRehypePlugins]
-        : assistantRehypePlugins,
-    [hasWebCitations, legalReferences],
   );
 
   /**
@@ -129,11 +108,11 @@ export const useChatMarkdown = ({
         headerMultiple: 0.4,
         lineHeight: 1.75,
         marginMultiple: 1.5,
-        rehypePlugins,
+        rehypePlugins: assistantRehypePlugins,
         remarkPlugins,
         showFootnotes: !citations?.length || citations.every((item) => item.title !== item.url),
       }) satisfies Partial<MarkdownProps>,
-    [animated, citations, componentProps, components, enableStream, rehypePlugins],
+    [animated, citations, componentProps, components, enableStream],
   );
 
   const drawer = useMemo(

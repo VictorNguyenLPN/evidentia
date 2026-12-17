@@ -13,7 +13,6 @@ export const useMarkdown = (id: string, disableStreaming = false, content?: stri
     content,
     id,
     isGenerating,
-    legalReferences: search?.publicLaw?.references,
   });
   return { ...markdown, search };
 };

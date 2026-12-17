@@ -1,13 +1,16 @@
+import type { PublicLawSearch } from '@lobechat/types';
 import { deserializeParts } from '@lobechat/utils';
 import { type MarkdownProps } from '@lobehub/ui';
-import { memo, type ReactNode } from 'react';
+import { memo } from 'react';
 
 import { LOADING_FLAT } from '@/const/message';
 
 import { normalizeThinkTags, processWithArtifact } from '../../utils/markdown';
 import { AnswerMarkdown } from './AnswerMarkdown';
 import { ContentLoading } from './ContentLoading';
+import { AnswerSources } from './PublicLawSources';
 import { RichContentRenderer } from './RichContentRenderer';
+import { useWebReferences } from './WebReferences';
 
 const DisplayContent = memo<{
   addIdOnDOM?: boolean;
@@ -18,7 +21,7 @@ const DisplayContent = memo<{
   isMultimodal?: boolean;
   isToolCallGenerating?: boolean;
   markdownProps?: Omit<MarkdownProps, 'className' | 'style' | 'children'>;
-  references?: ReactNode;
+  publicLaw?: PublicLawSearch;
   tempDisplayContent?: string;
 }>(
   ({
@@ -28,11 +31,12 @@ const DisplayContent = memo<{
     isToolCallGenerating,
     hasImages,
     isMultimodal,
-    references,
+    publicLaw,
     tempDisplayContent,
     id,
   }) => {
     const message = normalizeThinkTags(processWithArtifact(content));
+    const web = useWebReferences(generating ? undefined : id, message);
     if (isToolCallGenerating) return;
 
     if (content === LOADING_FLAT) return generating ? <ContentLoading active id={id} /> : null;
@@ -43,10 +47,23 @@ const DisplayContent = memo<{
     return contentParts ? (
       <>
         <RichContentRenderer parts={contentParts} />
-        {!generating && references}
+        {!generating && publicLaw && (
+          <AnswerSources
+            content={message}
+            hasWebCitations={!!markdownProps?.citations?.length}
+            messageId={id}
+            publicLaw={publicLaw}
+          />
+        )}
       </>
     ) : (
-      <AnswerMarkdown {...markdownProps} generating={generating} references={references}>
+      <AnswerMarkdown
+        {...markdownProps}
+        generating={generating}
+        messageId={id}
+        publicLaw={publicLaw}
+        web={web}
+      >
         {message}
       </AnswerMarkdown>
     );

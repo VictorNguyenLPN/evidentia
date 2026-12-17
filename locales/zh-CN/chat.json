@@ -2345,6 +2345,8 @@
   "search.mode.on.desc": "始终搜索网络以获取最新信息。",
   "search.mode.on.title": "始终联网",
   "search.mode.useModelBuiltin": "使用模型内置的网络搜索",
+  "search.openSource": "打开来源页面",
+  "search.retrievedSources": "网页搜索结果",
   "search.searchModel.desc": "当前模型不支持工具调用，需搭配支持工具调用的模型用于联网搜索",
   "search.searchModel.title": "搜索辅助模型",
   "search.title": "联网搜索",
