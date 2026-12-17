@@ -8,10 +8,10 @@ import { TypewriterEffect } from '@lobehub/ui/awesome';
 import { LoadingDots } from '@lobehub/ui/chat';
 import { BrainIcon, HeartHandshakeIcon, PencilRulerIcon, ShieldCheck } from 'lucide-react';
 import { memo, useRef, useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 import { ProductLogo } from '@/components/Branding';
-import { PRIVACY_URL, TERMS_URL } from '@/const/url';
+import { AgreementText, hasAuthAgreement } from '@/features/AuthShell/AuthAgreement';
 import { useUserStore } from '@/store/user';
 
 import { StepNavigation } from '../components/StepNavigation';
@@ -147,13 +147,19 @@ const TelemetryStep = memo<TelemetryStepProps>(({ onNext }) => {
           {t('telemetry.rows.privacy.desc', { appName: BRANDING_NAME })}
         </Text>
         <Flexbox horizontal align="center" gap={8}>
-          <Switch checked={check} disabled={saving} size={'small'} onChange={(v) => setCheck(v)} />
+          <Switch
+            aria-label={t('telemetry.rows.privacy.title', { appName: BRANDING_NAME })}
+            checked={check}
+            disabled={saving}
+            size={'small'}
+            onChange={setCheck}
+          />
           <Text fontSize={12} type={check ? undefined : 'secondary'}>
             {t('telemetry.rows.privacy.title', { appName: BRANDING_NAME })}
           </Text>
         </Flexbox>
       </Flexbox>
-      {check && (
+      {check && hasAuthAgreement && (
         <Block horizontal align="flex-start" gap={8} variant={'borderless'}>
           <Icon
             icon={ShieldCheck}
@@ -161,33 +167,7 @@ const TelemetryStep = memo<TelemetryStepProps>(({ onNext }) => {
             style={{ color: cssVar.colorSuccess, flexShrink: 0 }}
           />
           <Text fontSize={12} type="secondary">
-            {/* New window: Desktop hands it to the system browser, Web keeps onboarding progress */}
-            <Trans
-              i18nKey={'telemetry.agreement'}
-              ns={'onboarding'}
-              components={{
-                privacy: (
-                  <a
-                    href={PRIVACY_URL}
-                    rel="noopener noreferrer"
-                    style={{ color: 'inherit', cursor: 'pointer', textDecoration: 'underline' }}
-                    target="_blank"
-                  >
-                    {t('telemetry.terms')}
-                  </a>
-                ),
-                terms: (
-                  <a
-                    href={TERMS_URL}
-                    rel="noopener noreferrer"
-                    style={{ color: 'inherit', cursor: 'pointer', textDecoration: 'underline' }}
-                    target="_blank"
-                  >
-                    {t('telemetry.privacy')}
-                  </a>
-                ),
-              }}
-            />
+            <AgreementText i18nKey={'telemetry.agreement'} namespace={'onboarding'} />
           </Text>
         </Block>
       )}

@@ -7,6 +7,12 @@ import { stylexPlugin, stylexTokenModules } from '../../plugins/vite/stylex';
 
 export default defineConfig({
   cacheDir: 'node_modules/.vite',
+  define: {
+    'process.env.NEXT_PUBLIC_PRIVACY_URL': JSON.stringify(
+      process.env.NEXT_PUBLIC_PRIVACY_URL ?? '',
+    ),
+    'process.env.NEXT_PUBLIC_TERMS_URL': JSON.stringify(process.env.NEXT_PUBLIC_TERMS_URL ?? ''),
+  },
   optimizeDeps: {
     exclude: [...stylexTokenModules, ...lobeUiImportSources, '@lobehub/icons'],
     include: [
