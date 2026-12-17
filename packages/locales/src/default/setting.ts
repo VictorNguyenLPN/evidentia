@@ -1759,6 +1759,9 @@ export default {
   'settingConversation.voiceMessage.desc':
     'Show the voice message button in the chat input to record and send voice messages.',
   'settingConversation.voiceMessage.title': 'Voice Message',
+  'settingConversation.webSearch.desc':
+    'Allow the Legal Agent to search the web in saved chats. For Vietnamese law, the legal library remains the primary source.',
+  'settingConversation.webSearch.title': 'Web Search',
   'settingGroup.description.placeholder': 'Enter Group description',
   'settingGroup.description.title': 'Group description',
   'settingGroup.name.placeholder': 'Enter Group name',

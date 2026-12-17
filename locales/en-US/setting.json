@@ -2137,6 +2137,8 @@
   "settingConversation.themes.title": "Message Styles",
   "settingConversation.voiceMessage.desc": "Show the voice message button in the chat input to record and send voice messages.",
   "settingConversation.voiceMessage.title": "Voice Message",
+  "settingConversation.webSearch.desc": "Allow the Legal Agent to search the web in saved chats. For Vietnamese law, the legal library remains the primary source.",
+  "settingConversation.webSearch.title": "Web Search",
   "settingGraphRuntime.enabled.desc": "Route this agent through the graph runtime using the snapshot stored below.",
   "settingGraphRuntime.enabled.title": "Enable Graph Runtime",
   "settingGraphRuntime.snapshot.desc": "Paste the complete AgentGraph JSON snapshot. It is stored with this agent and used directly at runtime.",

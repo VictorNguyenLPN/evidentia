@@ -2137,6 +2137,8 @@
   "settingConversation.themes.title": "消息样式",
   "settingConversation.voiceMessage.desc": "在聊天输入框中显示发送语音消息按钮，用于录制并发送语音消息。",
   "settingConversation.voiceMessage.title": "语音消息",
+  "settingConversation.webSearch.desc": "允许法律助手在已保存的对话中搜索网页。越南法律问题仍以法律资料库为主要来源。",
+  "settingConversation.webSearch.title": "网页搜索",
   "settingGraphRuntime.enabled.desc": "使用下方保存的快照，让该助理通过 Graph 运行时执行。",
   "settingGraphRuntime.enabled.title": "启用 Graph 运行时",
   "settingGraphRuntime.snapshot.desc": "粘贴完整的 AgentGraph JSON 快照。它与此代理一起存储，并直接在运行时使用。",

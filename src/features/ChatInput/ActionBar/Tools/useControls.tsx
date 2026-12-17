@@ -37,7 +37,6 @@ import { useFetchInstalledPlugins } from '@/hooks/useFetchInstalledPlugins';
 import { usePermission } from '@/hooks/usePermission';
 import { useAgentStore } from '@/store/agent';
 import { agentByIdSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
-import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useToolStore } from '@/store/tool';
 import {
@@ -51,7 +50,6 @@ import { ComposioServerStatus } from '@/store/tool/slices/composioStore';
 import { LobehubSkillStatus } from '@/store/tool/slices/lobehubSkillStore/types';
 
 import { useAgentId } from '../../hooks/useAgentId';
-import { useEffectiveModel } from '../../hooks/useEffectiveModel';
 import { useUpdateAgentConfig } from '../../hooks/useUpdateAgentConfig';
 import { closeToolDetailPopovers } from '../components/useDetailPopoverState';
 import { MemoryEffortControl } from '../Memory/Controls';
@@ -85,7 +83,6 @@ type SkillPolicyMode = 'auto' | 'disabled';
 // built-in search can never be turned off has no Disabled state to offer — the write
 // would be overridden by the runtime — so its search row keeps Pinned/Auto only.
 const CAPABILITY_MODES: SkillPolicyMode[] = ['auto', 'disabled'];
-const CAPABILITY_MODES_WITHOUT_DISABLE: SkillPolicyMode[] = ['auto'];
 
 interface SkillDeleteConfig {
   displayName: string;
@@ -187,17 +184,9 @@ export const useControls = ({
   // to — that same chatConfig. One source of truth keeps every other reader of it
   // (memory injection, the search wiring) in agreement with this list.
   const isMemoryCapabilityEnabled = useMemoryEnabled(agentId);
-  const { model, provider } = useEffectiveModel(agentId);
-  const searchMode = useAgentStore((s) => chatConfigByIdSelectors.getSearchModeById(agentId)(s));
-  const isModelBuiltinSearchInternal = useAiInfraStore(
-    aiModelSelectors.isModelBuiltinSearchInternal(model, provider),
+  const isSearchCapabilityEnabled = useAgentStore(
+    chatConfigByIdSelectors.isEnableSearchById(agentId),
   );
-  // A model whose built-in search can never be turned off has no Disabled state to
-  // offer — the action would write a config the runtime keeps overriding.
-  const isSearchCapabilityEnabled = isModelBuiltinSearchInternal || searchMode !== 'off';
-  const searchCapabilityModes = isModelBuiltinSearchInternal
-    ? CAPABILITY_MODES_WITHOUT_DISABLE
-    : CAPABILITY_MODES;
   const disabledCapabilityIds = useMemo(() => {
     const ids = new Set<string>();
     if (!isMemoryCapabilityEnabled) ids.add(MemoryManifest.identifier);
@@ -851,7 +840,7 @@ export const useControls = ({
           enabled: isSearchCapabilityEnabled,
           manifest: WebBrowsingManifest,
           panelExtra: <SearchAdvancedControls />,
-          supportedModes: searchCapabilityModes,
+          supportedModes: CAPABILITY_MODES,
         },
       ].map(({ enabled, manifest, panelExtra, supportedModes }) => {
         const { identifier } = manifest;
@@ -890,13 +879,7 @@ export const useControls = ({
           title,
         });
       }),
-    [
-      createManagedSkillItem,
-      isMemoryCapabilityEnabled,
-      isSearchCapabilityEnabled,
-      searchCapabilityModes,
-      t,
-    ],
+    [createManagedSkillItem, isMemoryCapabilityEnabled, isSearchCapabilityEnabled, t],
   );
 
   // Connector MCP rows (custom and marketplace). Toggling adds the identifier to

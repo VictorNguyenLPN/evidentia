@@ -1,5 +1,6 @@
 'use client';
 
+import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
 import { resolveChatUsageMode } from '@lobechat/types';
 import { Flexbox, Select, Switch } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
@@ -8,16 +9,22 @@ import isEqual from 'fast-deep-equal';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
+import { SkeletonBar } from '@/components/Skeleton/Bar';
+import { SWITCH_CONTROL } from '@/components/Skeleton/Settings/Section';
 import { ReplySectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { ChatUsageModePicker } from '@/features/ServiceModel/ChatUsageModePicker';
 import { fieldLabelStyles } from '@/features/Settings/features/fieldLabel';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { useSaveState } from '@/hooks/useSaveState';
+import { useCacheScope } from '@/libs/swr/useCacheScope';
 import { localeOptions } from '@/locales/resources';
+import { useAgentStore } from '@/store/agent';
+import { builtinAgentSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
 import { useUserStore } from '@/store/user';
-import { settingsSelectors } from '@/store/user/selectors';
+import { authSelectors, settingsSelectors } from '@/store/user/selectors';
 import { type UserGeneralConfig } from '@/types/user/settings';
 
 /** How the Agent replies: its language, and what a running turn shows. */
@@ -25,6 +32,14 @@ const Reply = memo(() => {
   const { t } = useTranslation('setting');
   const general = useUserStore((s) => settingsSelectors.currentSettings(s).general, isEqual);
   const [setSettings, isUserStateInit] = useUserStore((s) => [s.setSettings, s.isUserStateInit]);
+  const isLogin = useUserStore(authSelectors.isLogin);
+  const inboxId = useAgentStore(builtinAgentSelectors.inboxAgentId) ?? '';
+  const scope = useCacheScope();
+  const hasInboxConfig = useAgentStore((s) => !!inboxId && s.builtinAgentReplica.scope === scope);
+  const searchEnabled = useAgentStore(chatConfigByIdSelectors.isEnableSearchById(inboxId));
+  const useInitBuiltinAgent = useAgentStore((s) => s.useInitBuiltinAgent);
+  const updateAgentChatConfig = useAgentStore((s) => s.updateAgentChatConfigById);
+  const inbox = useInitBuiltinAgent(BUILTIN_AGENT_SLUGS.inbox, { isLogin });
   const { status: saveStatus, lastSavedAt, save, retry } = useSaveState();
   const form = useForm();
 
@@ -74,6 +89,40 @@ const Reply = memo(() => {
             {t('settingCommon.responseLanguage.title')}
           </SettingsSearchAnchor>
         ),
+      },
+      {
+        children: (
+          <AsyncBoundary
+            data={hasInboxConfig ? true : undefined}
+            error={inbox.error}
+            errorVariant={'inline'}
+            isLoading={!hasInboxConfig && inbox.isLoading}
+            loading={<SkeletonBar {...SWITCH_CONTROL} />}
+            onRetry={inbox.mutate}
+          >
+            <Switch
+              aria-label={t('settingConversation.webSearch.title')}
+              checked={searchEnabled}
+              disabled={!hasInboxConfig || saveStatus === 'saving'}
+              onChange={(checked) =>
+                save(() =>
+                  updateAgentChatConfig(
+                    inboxId,
+                    { searchMode: checked ? 'auto' : 'off' },
+                    { rethrow: true, showErrorMessage: false },
+                  ),
+                )
+              }
+            />
+          </AsyncBoundary>
+        ),
+        desc: t('settingConversation.webSearch.desc'),
+        label: (
+          <SettingsSearchAnchor id={'conversation-web-search'}>
+            {t('settingConversation.webSearch.title')}
+          </SettingsSearchAnchor>
+        ),
+        minWidth: undefined,
       },
       {
         children: (

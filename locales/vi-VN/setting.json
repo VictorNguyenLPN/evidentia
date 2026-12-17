@@ -1558,6 +1558,8 @@
   "settingCommon.title": "Cài đặt chung",
   "settingConversation.themes.preview": "Xem trước",
   "settingConversation.themes.title": "Kiểu hiển thị tin nhắn",
+  "settingConversation.webSearch.desc": "Cho phép Trợ lý Pháp lý tìm kiếm web trong cuộc trò chuyện có lưu. Với câu hỏi về luật Việt Nam, kho văn bản pháp luật vẫn là nguồn chính.",
+  "settingConversation.webSearch.title": "Tìm kiếm web",
   "settingGraphRuntime.enabled.desc": "Định tuyến tác nhân này qua thời gian chạy đồ thị bằng ảnh chụp nhanh được lưu trữ bên dưới.",
   "settingGraphRuntime.enabled.title": "Bật Thời gian chạy Đồ thị",
   "settingGraphRuntime.snapshot.desc": "Dán toàn bộ ảnh chụp JSON của AgentGraph. Nó được lưu trữ cùng với agent này và được sử dụng trực tiếp khi chạy.",

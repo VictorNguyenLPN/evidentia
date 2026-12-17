@@ -6,6 +6,11 @@ describe('resolveSearchDecision', () => {
   it.each([
     {
       expected: { application: false, model: false },
+      input: { modelSearchImpl: 'internal' as const },
+      name: 'defaults to off for a previously saved agent without a search mode',
+    },
+    {
+      expected: { application: false, model: false },
       input: { modelSearchImpl: 'internal' as const, searchMode: 'off' as const },
       name: 'disables every search route when search is off',
     },
@@ -29,7 +34,7 @@ describe('resolveSearchDecision', () => {
     },
     {
       expected: { application: true, model: false },
-      input: { searchMode: 'on' as const, useModelBuiltinSearch: true },
+      input: { searchMode: 'auto' as const, useModelBuiltinSearch: true },
       name: 'falls back to application search when native search is unsupported',
     },
     {
@@ -47,7 +52,7 @@ describe('resolveSearchDecision', () => {
 
     expect(result.useModelSearch).toBe(expected.model);
     expect(result.useApplicationBuiltinSearchTool).toBe(expected.application);
-    expect(result.enabledSearch).toBe(input.searchMode !== 'off');
+    expect(result.enabledSearch).toBe(expected.application || expected.model);
   });
 });
 

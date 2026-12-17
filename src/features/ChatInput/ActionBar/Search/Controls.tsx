@@ -4,7 +4,7 @@ import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { type LucideIcon } from 'lucide-react';
 import { SparkleIcon } from 'lucide-react';
-import { memo, useEffect } from 'react';
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { usePermission } from '@/hooks/usePermission';
@@ -94,7 +94,7 @@ export const useSearchAdvancedVisibility = () => {
   const { model, provider } = useEffectiveModel(agentId);
   const [useModelBuiltinSearch, searchMode] = useAgentStore((s) => [
     chatConfigByIdSelectors.getUseModelBuiltinSearchById(agentId)(s),
-    chatConfigByIdSelectors.getChatConfigById(agentId)(s).searchMode,
+    chatConfigByIdSelectors.getSearchModeById(agentId)(s),
   ]);
 
   const supportFC = useAiInfraStore(aiModelSelectors.isModelSupportToolUse(model, provider));
@@ -152,52 +152,20 @@ SearchAdvancedControls.displayName = 'SearchAdvancedControls';
 
 const Controls = memo(() => {
   const { t } = useTranslation('chat');
-  const agentId = useAgentId();
-  const { updateAgentChatConfig } = useUpdateAgentConfig();
-  const { allowed: canCreate } = usePermission('create_content');
-
-  const { model, provider } = useEffectiveModel(agentId);
-  const searchMode = useAgentStore(
-    (s) => chatConfigByIdSelectors.getChatConfigById(agentId)(s).searchMode,
-  );
-
-  const isModelBuiltinSearchInternal = useAiInfraStore(
-    aiModelSelectors.isModelBuiltinSearchInternal(model, provider),
-  );
-
-  useEffect(() => {
-    if (!canCreate) return;
-    if (isModelBuiltinSearchInternal && (searchMode ?? 'auto') === 'off') {
-      // Auto-correction for a model whose search can't be turned off — the user
-      // didn't touch the toggle, so a rejected write must stay silent instead of
-      // reporting a change they never made (automatic corrections must not trigger phantom save-error toasts).
-      updateAgentChatConfig({ searchMode: 'auto' }, { showErrorMessage: false });
-    }
-  }, [canCreate, isModelBuiltinSearchInternal, searchMode, updateAgentChatConfig]);
-
-  const options: NetworkOption[] = isModelBuiltinSearchInternal
-    ? [
-        {
-          description: t('search.mode.auto.desc'),
-          icon: SparkleIcon,
-          label: t('search.mode.auto.title'),
-          value: 'auto',
-        },
-      ]
-    : [
-        {
-          description: t('search.mode.off.desc'),
-          icon: GlobeOffIcon,
-          label: t('search.mode.off.title'),
-          value: 'off',
-        },
-        {
-          description: t('search.mode.auto.desc'),
-          icon: SparkleIcon,
-          label: t('search.mode.auto.title'),
-          value: 'auto',
-        },
-      ];
+  const options: NetworkOption[] = [
+    {
+      description: t('search.mode.off.desc'),
+      icon: GlobeOffIcon,
+      label: t('search.mode.off.title'),
+      value: 'off',
+    },
+    {
+      description: t('search.mode.auto.desc'),
+      icon: SparkleIcon,
+      label: t('search.mode.auto.title'),
+      value: 'auto',
+    },
+  ];
 
   return (
     <Flexbox gap={4}>

@@ -28,7 +28,7 @@ export const getToolContextRefreshKey = ({
   [
     agentId || '',
     enableAgentMode === false ? 'chat' : 'agent',
-    searchMode || 'auto',
+    searchMode ?? 'off',
     useModelBuiltinSearch ? 'model-search' : 'app-search',
     memoryEnabled ? 'memory-on' : 'memory-off',
     hasEnabledKnowledgeBases ? 'knowledge-on' : 'knowledge-off',

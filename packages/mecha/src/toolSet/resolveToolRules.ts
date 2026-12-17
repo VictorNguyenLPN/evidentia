@@ -61,7 +61,7 @@ export const resolveToolRules = (request: ToolRuleRequest): ResolvedToolRules =>
     (executionTarget === 'auto' && !!device);
   const deviceLocked = deviceAccess?.deviceLocked ?? false;
 
-  const searchMode = agent.chatConfig?.searchMode ?? 'auto';
+  const searchMode = agent.chatConfig?.searchMode ?? 'off';
   const isSearchEnabled = request.useApplicationBuiltinSearchTool ?? searchMode !== 'off';
   const kbEnabled = request.hasEnabledKnowledgeBases ?? false;
   // Oversized attachments are sent as previews that can be paged with `readAttachment`; only that
@@ -127,6 +127,7 @@ export const resolveToolRules = (request: ToolRuleRequest): ResolvedToolRules =>
   // Walls follow the policy and the plan, with or without a gateway; the
   // Computer Use opt-in is a gateway device's own report.
   const excludedIdentifiers = new Set(request.disabledPluginIds ?? []);
+  if (!isSearchEnabled) excludedIdentifiers.add(WebBrowsingManifest.identifier);
   // The flag and connector capability are authoritative, including explicit
   // activation and custom-mode pinning. Browser runtimes omit this server fact.
   if (!request.hasEventConnector) excludedIdentifiers.add(McpEventsManifest.identifier);

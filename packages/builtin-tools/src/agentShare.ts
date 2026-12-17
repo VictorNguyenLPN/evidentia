@@ -74,7 +74,7 @@ export const getShareTurnedOffToolIds = ({
 }: Pick<ShareAgentToolSource, 'chatConfig' | 'plugins'>): string[] => [
   ...getDisabledPluginIds(plugins),
   ...(chatConfig?.memory?.enabled ? [] : [MemoryIdentifier]),
-  ...((chatConfig?.searchMode || 'auto') === 'off' ? [WebBrowsingManifest.identifier] : []),
+  ...((chatConfig?.searchMode ?? 'off') === 'off' ? [WebBrowsingManifest.identifier] : []),
 ];
 
 /**

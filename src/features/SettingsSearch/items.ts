@@ -443,6 +443,13 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     tab: SettingsTabs.Conversation,
   },
   {
+    anchor: 'conversation-web-search',
+    descKey: 'settingConversation.webSearch.desc',
+    keywords: ['web search', 'internet', 'legal sources', 'tìm kiếm web'],
+    labelKey: 'settingConversation.webSearch.title',
+    tab: SettingsTabs.Conversation,
+  },
+  {
     anchor: 'conversation-auto-scroll',
     descKey: 'settingChatAppearance.autoScrollOnStreaming.desc',
     keywords: ['auto scroll', 'scroll', 'streaming'],

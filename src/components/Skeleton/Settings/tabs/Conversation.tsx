@@ -47,6 +47,12 @@ export const ReplySectionSkeleton = () => {
             },
             {
               control: SWITCH_CONTROL,
+              desc: text('settingConversation.webSearch.desc', 320, 12),
+              label: text('settingConversation.webSearch.title', 100, 14),
+              minWidth: undefined,
+            },
+            {
+              control: SWITCH_CONTROL,
               label: text('settingChatAppearance.autoScrollOnStreaming.title', 120, 14),
               minWidth: undefined,
             },
