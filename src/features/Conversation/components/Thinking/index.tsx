@@ -1,21 +1,12 @@
-import {
-  Accordion,
-  Button,
-  createStaticStyles,
-  cx,
-  Flexbox,
-  ScrollArea,
-  Skeleton,
-  Text,
-} from '@lobehub/ui';
+import { Accordion, Button, Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import type { CSSProperties, ReactNode, RefObject } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { memo, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ConversationTextLines } from '@/components/Skeleton/Conversation/TextLines';
 import { MarkdownMessage } from '@/features/Conversation/Markdown';
-import { useAutoScroll } from '@/hooks/useAutoScroll';
 import { useDensity } from '@/styles/density';
 import { type ChatCitationItem } from '@/types/index';
 
@@ -23,26 +14,19 @@ import { STEP_TRIGGER_STYLES } from '../stepTriggerStyles';
 import { ThinkingTitle as Title } from './Title';
 
 const styles = stylex.create({
-  contentScroll: {
-    maxHeight: 'min(40vh, 320px)',
-    paddingBlockEnd: '8px',
-    paddingInline: '8px',
-    color: cssVar.colorTextDescription,
+  content: {
+    borderInlineStartColor: cssVar.colorBorderSecondary,
+    borderInlineStartStyle: 'solid',
+    borderInlineStartWidth: 1,
+    color: cssVar.colorTextSecondary,
+    marginInlineStart: 16,
+    minWidth: 0,
+    overflowWrap: 'anywhere',
+    paddingBlock: 4,
+    paddingInlineStart: 17,
   },
-  scrollRoot: {
-    borderRadius: 0,
-    backgroundColor: 'transparent',
-    backgroundImage: 'none',
-  },
+  compact: { marginInlineStart: 8, paddingInlineStart: 13 },
 });
-
-const fallback = createStaticStyles(({ css, cssVar }) => ({
-  contentScroll: css`
-    article * {
-      color: ${cssVar.colorTextDescription};
-    }
-  `,
-}));
 
 interface ThinkingProps {
   citations?: ChatCitationItem[];
@@ -67,19 +51,14 @@ const Thinking = memo<ThinkingProps>((props) => {
     loading,
     onOpenChange,
     onRetry,
+    style,
     thinking,
     citations,
     thinkingAnimated,
   } = props;
   const { t } = useTranslation('common');
   const [showDetail, setShowDetail] = useState(defaultExpanded || !!thinking);
-  const { density } = useDensity();
-
-  const { ref, handleScroll } = useAutoScroll<HTMLDivElement>({
-    deps: [content, showDetail],
-    enabled: thinking && showDetail,
-    threshold: 120,
-  });
+  const { compact, density } = useDensity();
 
   useEffect(() => {
     if (thinking) setShowDetail(true);
@@ -87,25 +66,19 @@ const Thinking = memo<ThinkingProps>((props) => {
 
   return (
     <Accordion
-      gap={8}
       indicatorPlacement="inline"
-      styles={STEP_TRIGGER_STYLES[density]}
+      style={style}
+      styles={{ ...STEP_TRIGGER_STYLES[density], content: { padding: 0 } }}
       value={showDetail ? ['thinking'] : []}
       items={[
         {
           children: (
-            <ScrollArea
-              disableContentFit
-              scrollFade
-              className={stylex.props(styles.scrollRoot).className}
-              viewportProps={{
-                className: cx(stylex.props(styles.contentScroll).className, fallback.contentScroll),
-                ref: ref as RefObject<HTMLDivElement>,
-                onScroll: handleScroll,
-              }}
+            <div
+              aria-busy={(loading && !content) || undefined}
+              {...stylex.props(styles.content, compact && styles.compact)}
             >
               {loading && !content ? (
-                <Skeleton height={48} width={'100%'} />
+                <ConversationTextLines widths={['94%', '82%', '62%']} />
               ) : error && !content && onRetry ? (
                 <Flexbox horizontal align={'center'} gap={4} paddingBlock={4}>
                   <Text type={'secondary'}>{t('reasoningLoadFailed')}</Text>
@@ -117,9 +90,10 @@ const Thinking = memo<ThinkingProps>((props) => {
                 <MarkdownMessage
                   animated={thinkingAnimated}
                   citations={citations}
+                  enableStream={thinking}
                   variant={'chat'}
                   style={{
-                    overflow: 'unset',
+                    color: 'inherit',
                   }}
                 >
                   {content}
@@ -127,10 +101,10 @@ const Thinking = memo<ThinkingProps>((props) => {
               ) : (
                 content
               )}
-            </ScrollArea>
+            </div>
           ),
           key: 'thinking',
-          title: <Title duration={duration} showDetail={showDetail} thinking={thinking} />,
+          title: <Title duration={duration} thinking={thinking} />,
         },
       ]}
       onValueChange={(keys) => {

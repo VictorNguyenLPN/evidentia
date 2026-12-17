@@ -343,9 +343,9 @@ export default {
     'Alternatively, you can refer to the <1>Linux Manual Installation Guide</1> for a manual installation.',
   'OllamaSetupGuide.install.title': 'Install and Start the Ollama Application Locally',
   'OllamaSetupGuide.install.windowsTab': 'Windows (Preview)',
-  'Thinking.thinking': 'Deep Thinking...',
-  'Thinking.thought': 'Deeply Thought (in {{duration}} seconds)',
-  'Thinking.thoughtWithDuration': 'Deeply Thought',
+  'Thinking.thinking': 'Reasoning…',
+  'Thinking.thought': 'Reasoning · {{duration}} s',
+  'Thinking.thoughtWithDuration': 'Reasoning',
   'devTools.cache.empty': 'Cache is empty',
   'devTools.metadata.empty': 'No metadata available',
   'knowledgeBase.empty.description':

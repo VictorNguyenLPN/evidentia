@@ -3,7 +3,7 @@
 import { cssVar, Flexbox, Icon, Segmented } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { HatGlasses, MessageCircle } from 'lucide-react';
-import { type CSSProperties, memo, Suspense, useMemo, useState } from 'react';
+import { memo, Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
@@ -18,7 +18,10 @@ import {
 import { ChatMinimap as ChatMiniMap } from '@/features/ChatMiniMap';
 import { ChatList, ConversationProvider } from '@/features/Conversation';
 import { useMessageDeepLink } from '@/features/Conversation/ChatList/hooks/useMessageDeepLink';
-import { CompactConversationContext } from '@/features/Conversation/components/CompactConversationContext';
+import {
+  compactConversationColumnStyle,
+  CompactConversationContext,
+} from '@/features/Conversation/components/CompactConversationContext';
 import { ComposerDraftReceiver } from '@/features/Conversation/ComposerDraftReceiver';
 import { useChatFollowUp } from '@/features/Conversation/hooks/useChatFollowUp';
 import { useTopicDetailSendGuard } from '@/features/Conversation/hooks/useTopicDetailSendGuard';
@@ -34,7 +37,7 @@ import { useOperationState } from '@/hooks/useOperationState';
 import { useScheduledRunWatch } from '@/hooks/useScheduledRunWatch';
 import { useTopicRunEvents } from '@/hooks/useTopicRunEvents';
 import { useAgentStore } from '@/store/agent';
-import { agentByIdSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
+import { chatConfigByIdSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
 import { threadSelectors, topicSelectors } from '@/store/chat/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
@@ -57,8 +60,13 @@ const styles = stylex.create({
   },
   landingScroll: { overflowY: 'auto' },
 });
-const homeColumnWidth = { '--conversation-column-width': '760px' } as CSSProperties;
 const pillRadius = { borderRadius: 999 };
+
+interface ConversationAreaProps {
+  compactHome: boolean;
+  home?: boolean;
+  isHeterogeneousAgent: boolean;
+}
 
 /**
  * ConversationArea
@@ -66,16 +74,13 @@ const pillRadius = { borderRadius: 999 };
  * Main conversation area component using the new ConversationStore architecture.
  * Uses ChatList from @/features/Conversation and MainChatInput for custom features.
  */
-const Conversation = memo(({ home }: { home?: boolean }) => {
+const Conversation = memo<ConversationAreaProps>((props) => {
+  const { compactHome, home, isHeterogeneousAgent } = props;
   const { t } = useTranslation(['chat', 'home']);
   const agentContext = useAgentContext();
   const location = useLocation();
   const query = new URLSearchParams(location.search);
   const [temporaryLocation, setTemporaryLocation] = useState<string>();
-  const isHeterogeneousAgent = useAgentStore(
-    agentByIdSelectors.isAgentHeterogeneousById(agentContext.agentId),
-  );
-  const compactHome = Boolean(home && !query.get('project') && !isHeterogeneousAgent);
   const newChat = compactHome && !agentContext.topicId && !query.get('chat');
   const temporary = newChat && temporaryLocation === location.key;
   const context = temporary ? { ...agentContext, temporary: true } : agentContext;
@@ -158,7 +163,13 @@ const Conversation = memo(({ home }: { home?: boolean }) => {
       messages={temporary ? localChat.messages : undefined}
       operationState={temporary ? localChat.operationState : operationState}
     >
-      <div {...sx(styles.body, landing && styles.landingScroll, compactHome && homeColumnWidth)}>
+      <div
+        {...sx(
+          styles.body,
+          landing && styles.landingScroll,
+          compactHome && compactConversationColumnStyle,
+        )}
+      >
         {newChat && (
           <Flexbox horizontal align="center" flex="none" justify="center" paddingBlock={8}>
             <Segmented<'chat' | 'temporary'>
@@ -273,9 +284,9 @@ const Conversation = memo(({ home }: { home?: boolean }) => {
       <ChatMiniMap />
       {!temporary && <ForwardMessageDispatcher />}
       {/* Held back while the topic is still migrating: the composer above is
-          already disabled, and letting `?message=` through would send into the
-          not-yet-migrated history this screen is waiting for. The param stays
-          in the URL, so the send fires once the backfill lands. */}
+        already disabled, and letting `?message=` through would send into the
+        not-yet-migrated history this screen is waiting for. The param stays
+        in the URL, so the send fires once the backfill lands. */}
       {!topicPending && (
         <Suspense>
           <MessageFromUrl />
