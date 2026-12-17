@@ -25,6 +25,13 @@ const chatUsageSettingsSchema = z.object({ chatUsageMode: chatUsageModeSchema })
 export const resolveChatUsageMode = (general: unknown): ChatUsageMode =>
   chatUsageSettingsSchema.safeParse(general).data?.chatUsageMode ?? 'balanced';
 
+const autoChatTitleSettingsSchema = z.object({ enableAutoChatTitle: z.boolean() });
+
+/** Seed the title preference for users who set a usage mode before it had its own switch. */
+export const resolveAutoChatTitleEnabled = (general: unknown): boolean =>
+  autoChatTitleSettingsSchema.safeParse(general).data?.enableAutoChatTitle ??
+  resolveChatUsageMode(general) !== 'economy';
+
 export const CHAT_USAGE_MODE_EFFORT = {
   balanced: 'medium',
   economy: 'low',
@@ -35,6 +42,8 @@ export interface UserGeneralConfig {
   animationMode?: AnimationMode;
   chatUsageMode?: ChatUsageMode;
   costEstimateWarningThreshold?: number;
+  /** Use the Flash model to name new chats and rename existing chats on request. */
+  enableAutoChatTitle?: boolean;
   /**
    * Whether to auto-scroll during AI streaming output
    * @default true

@@ -90,7 +90,7 @@
   "response.GoogleAIBlockReason.LANGUAGE": "Ngôn ngữ yêu cầu không được hỗ trợ. Vui lòng thử lại bằng một ngôn ngữ được hỗ trợ.",
   "response.GoogleAIBlockReason.OTHER": "Nội dung đã bị chặn vì lý do không xác định. Vui lòng diễn đạt lại và thử lại.",
   "response.GoogleAIBlockReason.PROHIBITED_CONTENT": "Nội dung có thể chứa nội dung bị cấm. Vui lòng điều chỉnh và thử lại.",
-  "response.GoogleAIBlockReason.RECITATION": "Nội dung đã bị chặn do rủi ro sao chép. Vui lòng sử dụng cách diễn đạt nguyên bản hơn và thử lại.",
+  "response.GoogleAIBlockReason.RECITATION": "Gemini đã dừng vì câu trả lời quá giống văn bản có sẵn. Bạn có thể thử lại với yêu cầu tóm tắt ngắn.",
   "response.GoogleAIBlockReason.SAFETY": "Nội dung đã bị chặn vì lý do an toàn. Vui lòng điều chỉnh và thử lại.",
   "response.GoogleAIBlockReason.SPII": "Nội dung có thể bao gồm thông tin cá nhân nhạy cảm (SPII). Vui lòng xóa các chi tiết nhạy cảm và thử lại.",
   "response.GoogleAIBlockReason.default": "Nội dung đã bị chặn ({{blockReason}}). Vui lòng điều chỉnh và thử lại.",

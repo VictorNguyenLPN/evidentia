@@ -46,7 +46,10 @@ describe('resolveToolRules', () => {
   it('chat mode is a strict whitelist with no activator and no always-on tools', () => {
     const resolved = resolveToolRules(
       request({
-        agent: { chatConfig: { enableAgentMode: false }, plugins: ['my-plugin'] },
+        agent: {
+          chatConfig: { enableAgentMode: false, searchMode: 'auto' },
+          plugins: ['my-plugin'],
+        },
         hasEnabledKnowledgeBases: true,
       }),
     );
@@ -192,6 +195,13 @@ describe('resolveToolRules', () => {
     expect(bot.rules['lobe-web-browsing']).toBe(false);
     const off = resolveToolRules(request({ agent: { chatConfig: { searchMode: 'off' } } }));
     expect(off.rules['lobe-web-browsing']).toBe(false);
+  });
+
+  it('keeps web browsing out of discovery by default even if the tool was pinned', () => {
+    const resolved = resolveToolRules(
+      request({ agent: { chatConfig: { toolMode: 'custom' }, plugins: ['lobe-web-browsing'] } }),
+    );
+    expect(resolved.excludedIdentifiers.has('lobe-web-browsing')).toBe(true);
   });
 });
 

@@ -6,8 +6,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { FavoriteTarget } from '@/features/Favorites';
 import type { LegalDocumentState } from '@/store/legalDocument/initialState';
+import { legalCatalogueResource } from '@/store/legalDocument/projection';
 import type * as AuthSelectors from '@/store/user/slices/auth/selectors';
 import type {
+  SharedLegalCatalogueInput,
   SharedLegalDocument,
   SharedLegalDocumentSummary,
   SharedLegalEmbeddingSummary,
@@ -15,9 +17,11 @@ import type {
 
 import fileLocale from '../../../packages/locales/src/default/file';
 import { SharedLegalPage } from './index';
+import { catalogueView } from './testUtils';
 
 const mocks = vi.hoisted(() => ({
   copyToClipboard: vi.fn(),
+  input: undefined as SharedLegalCatalogueInput | undefined,
   documents: undefined as SharedLegalDocumentSummary[] | undefined,
   detailError: undefined as Error | undefined,
   detailValidating: false,
@@ -36,7 +40,7 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
   ...(await importOriginal<typeof LobeUI>()),
   copyToClipboard: mocks.copyToClipboard,
 }));
-vi.mock('@/utils/exportTextFile', () => ({ exportTextFile: mocks.exportTextFile }));
+vi.mock('@/utils/exportTextFile', () => ({ exportMarkdownFile: mocks.exportTextFile }));
 
 vi.mock('@/store/user/slices/auth/selectors', async (importOriginal) => {
   const original = await importOriginal<typeof AuthSelectors>();
@@ -62,14 +66,35 @@ vi.mock('@/features/Favorites', () => ({
 vi.mock('@/store/legalDocument/store', () => ({
   useLegalDocumentStore: (
     selector: (
-      state: Pick<LegalDocumentState, 'lists' | 'detail' | 'embeddingSummaries'>,
+      state: Pick<
+        LegalDocumentState,
+        'cataloguePages' | 'detail' | 'embeddingSummaries' | 'facets'
+      >,
     ) => unknown,
-  ) =>
-    selector({
-      lists: mocks.documents ? { all: mocks.documents } : {},
+  ) => {
+    const cataloguePages: LegalDocumentState['cataloguePages'] = {};
+    if (mocks.input && mocks.documents) {
+      const input = mocks.input;
+      const view = catalogueView(mocks.documents, input);
+      cataloguePages[legalCatalogueResource.key(input)] = {
+        page: view.page,
+        rows: view.rows.slice(view.from ? view.from - 1 : 0, view.to),
+        total: view.rows.length,
+      };
+    }
+    return selector({
+      cataloguePages,
       detail: mocks.details,
       embeddingSummaries: mocks.embeddingSummary ? { all: mocks.embeddingSummary } : {},
-    }),
+      facets: {
+        all: (mocks.documents ?? []).map(({ documentType, effectStatus }) => ({
+          count: 1,
+          documentType,
+          effectStatus,
+        })),
+      },
+    });
+  },
 }));
 vi.mock('@/store/legalDocument/action', () => ({
   legalDocumentActions: {
@@ -80,12 +105,16 @@ vi.mock('@/store/legalDocument/action', () => ({
       isValidating: false,
       revalidate: mocks.retry,
     }),
-    useFetchList: () => ({
-      error: mocks.error,
-      isHydrated: true,
-      isValidating: mocks.validating,
-      revalidate: mocks.retry,
-    }),
+    useCatalogue: (input: SharedLegalCatalogueInput) => {
+      mocks.input = input;
+      return {
+        error: mocks.error,
+        isHydrated: true,
+        isValidating: mocks.validating,
+        revalidate: mocks.retry,
+      };
+    },
+    useFacets: () => ({ isHydrated: true, isValidating: false }),
     useFetchDetail: () => ({
       error: mocks.detailError,
       isHydrated: true,
@@ -141,6 +170,7 @@ const open = (search = '') =>
 
 beforeEach(() => {
   localStorage.clear();
+  mocks.input = undefined;
   mocks.mobile = false;
   mocks.userId = 'reader-a';
   mocks.documents = docs;
@@ -172,6 +202,17 @@ beforeEach(() => {
 });
 
 describe('legal catalogue controls', () => {
+  it('uses the title and number search when opened from an old document-text search link', () => {
+    open('?searchMode=text&text=Legal+text&textPage=2&q=Law+03&view=list');
+
+    expect(screen.getAllByRole('textbox')).toHaveLength(1);
+    expect(screen.getByRole('textbox', { name: 'Search by title or document number' })).toHaveValue(
+      'Law 03',
+    );
+    expect(screen.getByRole('link', { name: 'Law 03' })).toBeVisible();
+    expect(screen.queryByRole('link', { name: 'Law 01' })).toBeNull();
+  });
+
   it('shows zero coverage and an empty model list state for the empty vector store', () => {
     open();
     fireEvent.click(screen.getByRole('button', { name: 'Overview' }));
@@ -365,11 +406,8 @@ describe('legal catalogue controls', () => {
     await waitFor(() => {
       expect(mocks.fetchDetail).toHaveBeenCalledExactlyOnceWith('law-1');
       expect(mocks.exportTextFile).toHaveBeenCalledExactlyOnceWith(
-        expect.objectContaining({
-          baseName: '1_2025',
-          content: '# Law 01\n\nLegal text\n\nhttps://vbpl.vn/example',
-          extension: 'md',
-        }),
+        '# Law 01\n\nLegal text\n\nhttps://vbpl.vn/example',
+        '1_2025',
       );
     });
 
@@ -391,7 +429,7 @@ describe('legal catalogue controls', () => {
     await user.click(screen.getByRole('button', { name: 'Grid' }));
     expect(screen.queryByRole('table')).toBeNull();
     expect(screen.getByText('Showing 21–40 of 42 documents')).toBeTruthy();
-    expect(screen.getAllByRole('link')).toHaveLength(20);
+    expect(await screen.findAllByRole('link')).toHaveLength(20);
     await user.click(screen.getByRole('link', { name: 'Law 21' }));
     await user.click(screen.getByRole('button', { name: 'Browser back' }));
     expect(screen.getByRole('button', { name: 'Grid' }).getAttribute('aria-pressed')).toBe('true');
@@ -405,11 +443,11 @@ describe('legal catalogue controls', () => {
     expect(screen.getByTestId('location').textContent).toContain('page=3');
   });
 
-  it('shows no-match feedback in grid and retains the view when clearing filters', () => {
+  it('shows no-match feedback in grid and retains the view when clearing filters', async () => {
     open('?view=grid&q=no-such-law');
     expect(screen.getByText('No documents match these filters.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
-    expect(screen.getAllByRole('link')).toHaveLength(20);
+    expect(await screen.findAllByRole('link')).toHaveLength(20);
     expect(screen.getByTestId('location').textContent).toBe('/public-documents?view=grid');
   });
 
@@ -495,16 +533,16 @@ describe('legal catalogue controls', () => {
     },
   );
 
-  it('searches, resets page on change, reports no matches, and clears the URL filters', () => {
+  it('searches, resets page on change, reports no matches, and clears the URL filters', async () => {
     open('?page=2');
     const input = screen.getByRole('textbox', { name: 'Search by title or document number' });
     fireEvent.change(input, { target: { value: '1/2025' } });
     expect(screen.getByTestId('location').textContent).not.toContain('page=2');
     expect(screen.getByRole('link', { name: 'Law 01' })).toBeTruthy();
-    fireEvent.change(input, { target: { value: 'no such law' } });
-    expect(screen.getByText('No documents match these filters.')).toBeTruthy();
+    fireEvent.change(input, { target: { value: 'Legal text' } });
+    expect(await screen.findByText('No documents match these filters.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
-    expect(screen.getByText('Showing 1–20 of 42 documents')).toBeTruthy();
+    expect(await screen.findByText('Showing 1–20 of 42 documents')).toBeTruthy();
     expect(screen.getByTestId('location').textContent).toBe('/public-documents');
   });
 

@@ -3,6 +3,7 @@ import { Avatar, cssVar, Divider, Flexbox, Skeleton, Tag, Text } from '@lobehub/
 import * as stylex from '@stylexjs/stylex';
 import { memo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 import { BrandingProviderCard } from '@/business/client/features/BrandingProviderCard';
 import { ProviderCombine, ProviderIcon } from '@/components/LobeIcons';
@@ -25,16 +26,20 @@ const isCodingPlanProvider = (id: string) => id.endsWith('codingplan');
 const sharesVendorMark = (id: string) => id === 'chatgpt' || id === 'doubaospeech';
 
 interface ProviderCardProps extends AiProviderListItem {
+  actions?: ReactNode;
   dragHandle?: ReactNode;
+  href?: string;
   loading?: boolean;
-  onProviderSelect: (provider: string) => void;
+  onProviderSelect?: (provider: string) => void;
   priorityBadge?: ReactNode;
 }
 const ProviderCard = memo<ProviderCardProps>(
   ({
+    actions,
     description,
     dragHandle,
     enabled,
+    href,
     id,
     loading,
     logo,
@@ -64,6 +69,58 @@ const ProviderCard = memo<ProviderCardProps>(
       return <BrandingProviderCard />;
     }
 
+    const summary = (
+      <Flexbox gap={12} width={'100%'}>
+        <Flexbox horizontal align={'center'} gap={8} justify={'space-between'}>
+          {source === 'builtin' ? (
+            <Flexbox horizontal align={'center'} gap={8}>
+              {sharesVendorMark(id) ? (
+                <Flexbox horizontal align={'center'} gap={12}>
+                  <ProviderIcon
+                    provider={id}
+                    size={24}
+                    style={{ borderRadius: 6 }}
+                    type={'avatar'}
+                  />
+                  <Text style={{ fontSize: pageTitleFontSize, fontWeight: 'bold' }}>
+                    {name || id}
+                  </Text>
+                </Flexbox>
+              ) : (
+                <ProviderCombine
+                  provider={id}
+                  size={24}
+                  style={{ color: cssVar.colorText }}
+                  title={name}
+                />
+              )}
+              {isCodingPlanProvider(id) && <Tag color={'geekblue'}>{'Coding Plan'}</Tag>}
+            </Flexbox>
+          ) : (
+            <Flexbox horizontal align={'center'} gap={12}>
+              {logo ? (
+                <Avatar alt={name || id} avatar={logo} size={28} />
+              ) : (
+                <ProviderIcon provider={id} size={24} style={{ borderRadius: 6 }} type={'avatar'} />
+              )}
+              <Text style={{ fontSize: pageTitleFontSize, fontWeight: 'bold' }}>{name || id}</Text>
+            </Flexbox>
+          )}
+          {dragHandle}
+        </Flexbox>
+        <Text
+          className={stylex.props(styles.desc).className}
+          ellipsis={{
+            rows: 2,
+          }}
+        >
+          {source === 'custom'
+            ? description
+            : description && t(`${id}.description`, { defaultValue: description })}
+        </Text>
+      </Flexbox>
+    );
+
     return (
       <Flexbox
         gap={24}
@@ -72,73 +129,19 @@ const ProviderCard = memo<ProviderCardProps>(
         }
       >
         <Flexbox gap={12} padding={16} width={'100%'}>
-          <div
-            style={{ cursor: 'pointer' }}
-            onClick={() => {
-              onProviderSelect(id);
-            }}
-          >
-            <Flexbox gap={12} width={'100%'}>
-              <Flexbox horizontal align={'center'} gap={8} justify={'space-between'}>
-                {source === 'builtin' ? (
-                  <Flexbox horizontal align={'center'} gap={8}>
-                    {sharesVendorMark(id) ? (
-                      <Flexbox horizontal align={'center'} gap={12}>
-                        <ProviderIcon
-                          provider={id}
-                          size={24}
-                          style={{ borderRadius: 6 }}
-                          type={'avatar'}
-                        />
-                        <Text style={{ fontSize: pageTitleFontSize, fontWeight: 'bold' }}>
-                          {name || id}
-                        </Text>
-                      </Flexbox>
-                    ) : (
-                      <ProviderCombine
-                        provider={id}
-                        size={24}
-                        style={{ color: cssVar.colorText }}
-                        title={name}
-                      />
-                    )}
-                    {isCodingPlanProvider(id) && <Tag color={'geekblue'}>{'Coding Plan'}</Tag>}
-                  </Flexbox>
-                ) : (
-                  <Flexbox horizontal align={'center'} gap={12}>
-                    {logo ? (
-                      <Avatar alt={name || id} avatar={logo} size={28} />
-                    ) : (
-                      <ProviderIcon
-                        provider={id}
-                        size={24}
-                        style={{ borderRadius: 6 }}
-                        type={'avatar'}
-                      />
-                    )}
-                    <Text style={{ fontSize: pageTitleFontSize, fontWeight: 'bold' }}>
-                      {name || id}
-                    </Text>
-                  </Flexbox>
-                )}
-                {dragHandle}
-              </Flexbox>
-              <Text
-                className={stylex.props(styles.desc).className}
-                ellipsis={{
-                  rows: 2,
-                }}
-              >
-                {source === 'custom'
-                  ? description
-                  : description && t(`${id}.description`, { defaultValue: description })}
-              </Text>
-            </Flexbox>
-          </div>
+          {href ? (
+            <Link aria-label={name || id} style={{ color: 'inherit' }} to={href}>
+              {summary}
+            </Link>
+          ) : (
+            <div style={{ cursor: 'pointer' }} onClick={() => onProviderSelect?.(id)}>
+              {summary}
+            </div>
+          )}
           <Divider style={{ margin: '4px 0' }} />
           <Flexbox horizontal align={'center'} justify={'space-between'}>
             {priorityBadge ?? <div />}
-            <EnableSwitch enabled={enabled} id={id} name={name} />
+            {actions ?? <EnableSwitch enabled={enabled} id={id} name={name} />}
           </Flexbox>
         </Flexbox>
       </Flexbox>

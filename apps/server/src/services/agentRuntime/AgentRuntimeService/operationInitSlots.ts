@@ -22,6 +22,8 @@ export type OperationInitSlots = Pick<
   | 'operationCredentials'
   | 'operationSkillSet'
   | 'projectInstructions'
+  | 'publicLawContext'
+  | 'publicLawSearch'
   | 'searchDecision'
   | 'toolSet'
   | 'userMemory'
@@ -200,6 +202,8 @@ export const pickOperationInitSlots = (params: OperationCreationParams): Operati
   operationCredentials: params.operationCredentials,
   operationSkillSet: params.operationSkillSet,
   projectInstructions: params.projectInstructions,
+  publicLawContext: params.publicLawContext,
+  publicLawSearch: params.publicLawSearch,
   searchDecision: params.searchDecision,
   toolSet: params.toolSet,
   userMemory: params.userMemory,
@@ -278,6 +282,8 @@ export const applyOperationInitSlots = (
       expertise: slots.expertise,
       group: slots.agentGroup,
       projectInstructions: slots.projectInstructions,
+      publicLawContext: slots.publicLawContext,
+      publicLawSearch: slots.publicLawSearch,
       searchDecision: slots.searchDecision,
       userMemory: slots.userMemory,
     },

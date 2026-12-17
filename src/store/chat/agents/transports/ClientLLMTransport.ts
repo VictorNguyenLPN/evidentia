@@ -17,12 +17,14 @@ import {
 import { BRANDING_PROVIDER } from '@lobechat/business-const';
 import {
   ERROR_CODE_SPECS,
+  extractErrorMessage,
   getErrorCodeSpec,
   isEmptyModelCompletion,
   ModelEmptyError,
 } from '@lobechat/model-runtime/errors';
 import type { ChatMessageError, MessageMetadata, ModelReasoning } from '@lobechat/types';
 import { ChatErrorType } from '@lobechat/types';
+import { toRecord } from '@lobechat/utils/object';
 import { t } from 'i18next';
 
 import { chatService } from '@/services/chat';
@@ -47,14 +49,19 @@ const classifyClientLLMError = createLLMErrorClassifier({
 const createStreamExecutionError = (errorData: unknown) => {
   if (errorData instanceof Error) return errorData;
 
-  const record =
-    errorData && typeof errorData === 'object' ? (errorData as Record<string, any>) : undefined;
-  const message =
-    (typeof record?.message === 'string' && record.message) ||
-    (typeof errorData === 'string' ? errorData : JSON.stringify(errorData));
-  const error = new Error(message || 'LLM stream failed');
+  const record = toRecord(errorData);
+  const message = extractErrorMessage(errorData) ?? 'LLM stream failed';
+  const error = new Error(message);
 
-  if (record) Object.assign(error, record);
+  if (record) {
+    const { message: _message, ...details } = record;
+    const errorType = record.errorType ?? record.type;
+    Object.assign(
+      error,
+      details,
+      typeof errorType === 'string' || typeof errorType === 'number' ? { errorType } : {},
+    );
+  }
   return error;
 };
 

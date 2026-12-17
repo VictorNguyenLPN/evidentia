@@ -11,17 +11,28 @@ interface EnableSwitchProps {
   size?: SwitchProps['size'];
 }
 
-export const EnableSwitch = ({ id, enabled, name, size = 'small' }: EnableSwitchProps) => {
+export const ProviderToggle = ({
+  provider,
+  size = 'small',
+  ...props
+}: Pick<SwitchProps, 'disabled' | 'loading' | 'onChange' | 'size' | 'value'> & {
+  provider: string;
+}) => {
+  const { t } = useTranslation('modelProvider');
+  return <Switch {...props} aria-label={t('menu.enableProvider', { provider })} size={size} />;
+};
+
+export const EnableSwitch = ({ id, enabled, name, size }: EnableSwitchProps) => {
   const { t } = useTranslation('modelProvider');
   const { allowed: canManageProvider } = usePermission('manage_provider_key');
   const toggleProviderEnabled = useAiInfraStore((s) => s.toggleProviderEnabled);
   const loading = useAiInfraStore(aiProviderSelectors.isProviderLoading(id));
 
   return (
-    <Switch
-      aria-label={t('menu.enableProvider', { provider: name || id })}
+    <ProviderToggle
       disabled={!canManageProvider}
       loading={loading}
+      provider={name || id}
       size={size}
       value={enabled}
       onChange={async (checked) => {

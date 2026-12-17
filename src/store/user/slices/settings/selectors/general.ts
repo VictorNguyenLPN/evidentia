@@ -2,7 +2,7 @@ import {
   DEFAULT_FOLLOW_UP_BEHAVIOR,
   type FollowUpBehavior,
   type InterfaceDensity,
-  resolveChatUsageMode,
+  resolveAutoChatTitleEnabled,
 } from '@lobechat/types';
 
 import { DEFAULT_LANG } from '@/const/locale';
@@ -22,7 +22,7 @@ const highlighterTheme = (s: UserStore) => generalConfig(s).highlighterTheme;
 const mermaidTheme = (s: UserStore) => generalConfig(s).mermaidTheme;
 const transitionMode = (s: UserStore) => generalConfig(s).transitionMode;
 const animationMode = (s: UserStore) => generalConfig(s).animationMode;
-const chatUsageMode = (s: UserStore) => resolveChatUsageMode(generalConfig(s));
+const enableAutoChatTitle = (s: UserStore) => resolveAutoChatTitleEnabled(generalConfig(s));
 const responseLanguage = (s: UserStore) => generalConfig(s).responseLanguage;
 const currentResponseLanguage = (s: UserStore): Locales => {
   const locale = responseLanguage(s);
@@ -71,8 +71,8 @@ const restartUnsteerableRun = (s: UserStore): boolean =>
 
 export const userGeneralSettingsSelectors = {
   animationMode,
-  chatUsageMode,
   config: generalConfig,
+  enableAutoChatTitle,
   enableAutoScrollOnStreaming,
   enableMessageLinkIcon,
   enablePasteAutoConvert,

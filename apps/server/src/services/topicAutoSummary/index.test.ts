@@ -120,6 +120,17 @@ describe('TopicAutoSummaryService', () => {
     expect(mocks.generateObject).not.toHaveBeenCalled();
   });
 
+  it('keeps a bot topic summary on System API even in a personal space', async () => {
+    const db = createDb([
+      [{ historySummary: null, senderId: null, trigger: 'bot' }],
+      [{ content: 'Bot topic', id: 'message-1', role: 'user', updatedAt: new Date() }],
+    ]);
+    await expect(new TopicAutoSummaryService(db, 'user-1').summarize('topic-1')).resolves.toEqual({
+      summarized: true,
+    });
+    expect(mocks.resolveScopedServiceModel).toHaveBeenCalledWith(db, 'user-1', 'flash', undefined);
+  });
+
   it('skips a share-visitor topic without invoking generation', async () => {
     // The topic row load returns a non-null senderId → visitor conversation.
     // These are creator-billed only through the share spend gate, so the

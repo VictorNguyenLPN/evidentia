@@ -31,6 +31,11 @@ describe('WebBrowsingExecutionRuntime', () => {
       expect(result.success).toBe(true);
       expect(result.content).toContain('searchResults');
       expect(result.content).toContain('Test');
+      expect(result.content).toContain('citationNumber="1"');
+      expect(result.state?.referenceSources).toEqual([
+        { citationNumber: 1, excerpt: 'Test content', title: 'Test', url: 'https://example.com' },
+      ]);
+      expect(result.content).toContain('Claim [1](https://example.org)');
     });
 
     it('should return success: false when response has errorDetail', async () => {

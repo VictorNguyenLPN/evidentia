@@ -1,6 +1,5 @@
 'use client';
 
-import { CLASSIC_ONBOARDING_MAX_STEP } from '@lobechat/types';
 import { cx, Divider, Flexbox, Text, useTheme } from '@lobehub/ui';
 import { type FC, type PropsWithChildren, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +14,11 @@ import { stashOnboardingCallbackUrl } from '@/utils/onboardingRedirect';
 
 import { styles } from './style';
 
-const OnBoardingContainer: FC<PropsWithChildren<{ step: number }>> = ({ children, step }) => {
+const OnBoardingContainer: FC<PropsWithChildren<{ step: number; total: number }>> = ({
+  children,
+  step,
+  total,
+}) => {
   const { t } = useTranslation('onboarding');
   const scrollRef = useRef<HTMLDivElement>(null);
   const isDarkMode = useIsDark();
@@ -76,7 +79,7 @@ const OnBoardingContainer: FC<PropsWithChildren<{ step: number }>> = ({ children
         <Flexbox align="center" flex={1} paddingBlock={24} paddingInline={16}>
           <Flexbox gap={16} style={{ marginBlock: 'auto', maxWidth: 600 }} width="100%">
             <Text aria-live="polite" type="secondary">
-              {t('stepProgress', { current: step, total: CLASSIC_ONBOARDING_MAX_STEP })}
+              {t('stepProgress', { current: step, total })}
             </Text>
             {children}
           </Flexbox>

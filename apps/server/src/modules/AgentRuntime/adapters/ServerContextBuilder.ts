@@ -5,6 +5,8 @@ import type {
 } from '@lobechat/agent-runtime';
 import { tryCountRequestPayloadTokens } from '@lobechat/context-engine';
 
+import { addPublicLawChatContext } from '@/server/services/publicLaw/chatContext';
+
 import type { RuntimeExecutorContext } from '../context';
 import { buildServerCallLlmContext } from './serverCallLlmContextBuilder';
 import { resolveServerCallLlmTooling } from './serverCallLlmTooling';
@@ -26,14 +28,18 @@ export class ServerContextBuilder implements ContextBuilder {
       state: input.state,
       tooling,
     });
+    const publicLawContext = input.state.world?.publicLawContext;
+    const messages = publicLawContext
+      ? addPublicLawChatContext(result.processedMessages, publicLawContext)
+      : result.processedMessages;
 
     return {
       // The attempt ships these messages and `resolved.tools` as-is.
       contextAccounting: tryCountRequestPayloadTokens({
-        messages: result.processedMessages,
+        messages,
         tools: tooling.resolved.tools,
       }),
-      messages: result.processedMessages,
+      messages,
       getToolActivationContext: result.getToolActivationContext,
       modelParameters: {
         ...result.resolvedExtendParams,

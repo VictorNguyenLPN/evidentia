@@ -1,5 +1,6 @@
 import { Flexbox, TooltipGroup } from '@lobehub/ui';
 import React, { memo, Suspense } from 'react';
+import { useSearchParams } from 'react-router';
 
 import { DragUploadZone, useUploadFiles } from '@/components/DragUploadZone';
 import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
@@ -23,8 +24,11 @@ const wrapperStyle: React.CSSProperties = {
 const ChatConversation = memo(({ home }: { home?: boolean }) => {
   const context = useAgentContext();
   const { agentId, topicId } = context;
+  const [query] = useSearchParams();
   const model = useAgentStore(agentByIdSelectors.getAgentModelById(agentId));
   const provider = useAgentStore(agentByIdSelectors.getAgentModelProviderById(agentId));
+  const isHeterogeneousAgent = useAgentStore(agentByIdSelectors.isAgentHeterogeneousById(agentId));
+  const compactHome = Boolean(home && !query.get('project') && !isHeterogeneousAgent);
 
   // Drag-drop upload bypasses the (view-only-disabled) input editor, so the
   // drop zone itself follows the same per-resource General-access rules as the
@@ -48,13 +52,17 @@ const ChatConversation = memo(({ home }: { home?: boolean }) => {
   const content = (
     <Flexbox flex={1} height={'100%'} style={{ minWidth: 0 }}>
       <TooltipGroup>
-        <ConversationArea home={home} />
+        <ConversationArea
+          compactHome={compactHome}
+          home={home}
+          isHeterogeneousAgent={isHeterogeneousAgent}
+        />
       </TooltipGroup>
     </Flexbox>
   );
 
   return (
-    <Suspense fallback={delayed(<ConversationSegmentSkeleton />)}>
+    <Suspense fallback={delayed(<ConversationSegmentSkeleton compact={compactHome} />)}>
       {canUseResource ? (
         <DragUploadZone
           enableLocalPathReference={enableLocalPathReference}

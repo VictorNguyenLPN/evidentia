@@ -44,10 +44,22 @@ export const MANUAL_UPGRADE_URL: string = '';
 
 export const BLOG: string = '';
 
-export const ABOUT: string = '';
+export const ABOUT: string = 'https://evidentia.io.vn/';
 export const FEEDBACK: string = '';
-export const PRIVACY_URL: string = '';
-export const TERMS_URL: string = '';
+const policyUrl = (value?: string): string => {
+  if (!value) return '';
+  try {
+    const url = new URL(value);
+    return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password
+      ? url.href
+      : '';
+  } catch {
+    return '';
+  }
+};
+
+export const PRIVACY_URL = policyUrl(process.env.NEXT_PUBLIC_PRIVACY_URL);
+export const TERMS_URL = policyUrl(process.env.NEXT_PUBLIC_TERMS_URL);
 
 export const PLUGINS_INDEX_URL = 'https://chat-plugins.lobehub.com';
 

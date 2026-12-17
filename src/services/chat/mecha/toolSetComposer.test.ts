@@ -48,6 +48,24 @@ describe('composeEnabledTools', () => {
     );
   });
 
+  it('keeps web search when enabled without adding other browsing APIs', () => {
+    const search = makeManifest('lobe-web-browsing', 'search');
+    const crawl = makeManifest('lobe-web-browsing', 'crawlSinglePage');
+    const browsing = { ...search, api: [...search.api, ...crawl.api] };
+
+    const result = composeEnabledTools({
+      context: {},
+      legalOnly: true,
+      toolsDetailed: makeToolsDetailed([browsing]),
+    });
+
+    expect(result.enabledToolIds).toEqual(['lobe-web-browsing']);
+    expect(result.enabledManifests[0].api.map(({ name }) => name)).toEqual(['search']);
+    expect(result.tools?.map((tool) => tool.function.name)).toEqual(
+      generateToolsFromManifest(search).map((tool) => tool.function.name),
+    );
+  });
+
   describe('mergeInjectedManifests', () => {
     it('returns base unchanged when no injection and no filter triggers', () => {
       const toolsDetailed = makeToolsDetailed([OTHER_MANIFEST]);

@@ -68,6 +68,7 @@ const FeatureNav = memo(() => {
             className={stylex.props(styles.link).className}
             data-testid={`mobile-feature-nav-${item.key}`}
             key={item.key}
+            reloadDocument={item.key === 'admin'}
             to={item.url!}
           >
             <span {...stylex.props(styles.chip)}>

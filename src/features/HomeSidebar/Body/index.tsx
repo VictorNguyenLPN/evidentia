@@ -33,6 +33,7 @@ const Body = memo(() => {
         <WorkspaceLink
           aria-current={tab === item.key ? 'page' : undefined}
           key={item.key}
+          reloadDocument={item.key === 'admin'}
           to={item.url!}
         >
           <NavItem active={tab === item.key} icon={item.icon} title={item.title} />

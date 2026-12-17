@@ -58,6 +58,7 @@
     "tests/**/*.d.ts",
     "tests/**/*.ts",
     "tests/**/*.tsx",
+    "apps/admin/**/*.tsx",
     "apps/official/**/*.mts",
     "apps/official/**/*.tsx",
     "apps/server/**/*.ts",

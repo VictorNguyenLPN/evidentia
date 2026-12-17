@@ -17,7 +17,7 @@ import type {
   AdminLegalEmbeddingModel,
 } from '@/types/adminDatabase';
 
-import { readPublicLawIngestConfig } from './publicLawIngest';
+import { readPublicLawIngestConfig, readPublicLawIngestMode } from './publicLawIngest';
 
 const graphStorage = {
   goals: {
@@ -83,8 +83,9 @@ const readTables = async (
 
 export const readAdminVectorIndexes = async (db: LobeChatDatabase) => {
   const { rows } = await db.execute<AdminDatabaseVectorIndex & Record<string, unknown>>(sql`
-      SELECT table_relation.relname AS "table", index_relation.relname AS name,
-        access.amname AS method, (indexes.indisvalid AND indexes.indisready) AS ready
+      WITH inventory AS (
+      SELECT table_relation.relname::text AS "table", index_relation.relname::text AS name,
+        access.amname::text AS method, (indexes.indisvalid AND indexes.indisready) AS ready, false AS missing
       FROM pg_index indexes
       JOIN pg_class table_relation ON table_relation.oid = indexes.indrelid
       JOIN pg_namespace schema ON schema.oid = table_relation.relnamespace
@@ -95,27 +96,44 @@ export const readAdminVectorIndexes = async (db: LobeChatDatabase) => {
           ADMIN_DATABASE_TABLES.map((name) => sql`${name}`),
           sql`, `,
         )})
+      )
+      SELECT * FROM inventory
+      UNION ALL
+      SELECT 'user_memories', expected.name, 'hnsw', false, true
+      FROM (VALUES ('user_memories_summary_vector_1024_index'), ('user_memories_details_vector_1024_index')) AS expected(name)
+      WHERE to_regclass('public.user_memories') IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM inventory WHERE inventory.name = expected.name)
       ORDER BY 1, 2
     `);
   return rows;
 };
 
 export const readAdminDatabase = async (db: LobeChatDatabase): Promise<AdminDatabaseSnapshot> => {
-  const [info, tables, indexes] = await Promise.all([
+  const [info, tables, indexes, publicLawIngestConfig] = await Promise.allSettled([
     readDatabaseInfo(db),
     readTables(db, ADMIN_DATABASE_TABLES),
     readAdminVectorIndexes(db),
+    readPublicLawIngestConfig(db),
   ]);
   return {
-    ...info,
+    ...(info.status === 'fulfilled'
+      ? info.value
+      : { postgresVersion: null, sizeBytes: null, vectorVersion: null }),
     checkedAt: new Date().toISOString(),
+    failedSections: [
+      ...(info.status === 'rejected' ? ['postgres' as const] : []),
+      ...(tables.status === 'rejected' ? ['tables' as const] : []),
+      ...(indexes.status === 'rejected' ? ['vector' as const] : []),
+      ...(publicLawIngestConfig.status === 'rejected' ? ['public-laws' as const] : []),
+    ],
     graphs: [
       { edges: graphStorage.memory.edges, kind: 'memory', nodes: graphStorage.memory.nodes },
       { edges: graphStorage.goals.edges, kind: 'goals', nodes: graphStorage.goals.nodes },
     ],
-    publicLawIngestConfig: readPublicLawIngestConfig(),
-    tables,
-    vectorIndexes: indexes,
+    publicLawIngestConfig:
+      publicLawIngestConfig.status === 'fulfilled' ? publicLawIngestConfig.value : null,
+    tables: tables.status === 'fulfilled' ? tables.value : [],
+    vectorIndexes: indexes.status === 'fulfilled' ? indexes.value : [],
   };
 };
 
@@ -143,9 +161,9 @@ export const checkAdminGraph = (db: LobeChatDatabase, graph: AdminDatabaseGraph)
         count(*) FILTER (WHERE source.id IS NULL OR target.id IS NULL)::double precision AS "brokenEdges"
       FROM ${publicTable(edges)} edge
       LEFT JOIN ${publicTable(nodes)} source ON source.id = edge.${sql.identifier(sourceColumn)}
-        ${sameGoal ? sql`AND source.goal_id = edge.goal_id` : sql``}
+        ${sameGoal ? sql`AND source.goal_id = edge.goal_id` : sql`AND source.user_id IS NOT DISTINCT FROM edge.user_id`}
       LEFT JOIN ${publicTable(nodes)} target ON target.id = edge.${sql.identifier(targetColumn)}
-        ${sameGoal ? sql`AND target.goal_id = edge.goal_id` : sql``}
+        ${sameGoal ? sql`AND target.goal_id = edge.goal_id` : sql`AND target.user_id IS NOT DISTINCT FROM edge.user_id`}
     `);
     return rows[0];
   });
@@ -153,11 +171,20 @@ export const checkAdminGraph = (db: LobeChatDatabase, graph: AdminDatabaseGraph)
 export const checkAdminVectorCoverage = async (
   db: LobeChatDatabase,
 ): Promise<AdminLegalEmbeddingCoverage> => {
-  const { configurations, ...stats } = await runBounded(db, (tx) =>
-    new LegalDocumentModel(tx).getEmbeddingInventory(),
-  );
+  const { configurations, eligibleChunkCount, ...stats } = await runBounded(db, async (tx) => {
+    const inventory = await new LegalDocumentModel(tx).getEmbeddingInventory();
+    const {
+      rows: [counts],
+    } = await tx.execute<{ count: number }>(sql`
+      SELECT count(*)::int AS count FROM legal_document_chunks chunk
+      JOIN legal_documents law ON law.id = chunk.document_id
+      WHERE coalesce(jsonb_array_length(law.body->'preamble'), 0) > 0
+        OR coalesce(jsonb_array_length(law.body->'sections'), 0) > 0
+    `);
+    return { ...inventory, eligibleChunkCount: counts.count };
+  });
   const recommended =
-    (readPublicLawIngestConfig().mode !== 'invalid' &&
+    (readPublicLawIngestMode().mode !== 'invalid' &&
       getServerDefaultFilesConfig().embeddingModel) ||
     DEFAULT_FILE_EMBEDDING_MODEL_ITEM;
   const models: AdminLegalEmbeddingModel[] = configurations.map((configuration) => ({
@@ -174,5 +201,5 @@ export const checkAdminVectorCoverage = async (
       vectorCount: 0,
     });
   }
-  return { ...stats, models };
+  return { ...stats, eligibleChunkCount, models };
 };

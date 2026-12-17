@@ -63,3 +63,12 @@ export const exportHtmlDocument = (content: string, title: string | null | undef
     filterName: 'HTML',
     mimeType: 'text/html',
   });
+
+export const exportMarkdownFile = (content: string, baseName: string) =>
+  exportTextFile({
+    baseName,
+    content,
+    extension: 'md',
+    filterName: 'Markdown',
+    mimeType: 'text/markdown;charset=utf-8',
+  });

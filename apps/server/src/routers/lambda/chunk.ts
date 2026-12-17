@@ -12,11 +12,13 @@ import { FileModel } from '@/database/models/file';
 import { MessageModel } from '@/database/models/message';
 import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
-import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { ChunkService } from '@/server/services/chunk';
 import { DocumentService } from '@/server/services/document';
 import { KnowledgeBaseSearchService } from '@/server/services/knowledgeBase';
-import { resolveFileEmbeddingModel } from '@/server/services/knowledgeBase/fileEmbeddingModel';
+import {
+  embedFileContent,
+  resolveFileEmbeddingModel,
+} from '@/server/services/knowledgeBase/fileEmbeddingModel';
 
 import { assertFileNotInRestrictedKnowledgeBase } from './_helpers/knowledgeBaseAccess';
 
@@ -171,15 +173,11 @@ export const chunkRouter = router({
         ctx.userId,
         workspaceId,
       );
-      // Read user's provider config from database
-      const agentRuntime = await initModelRuntimeFromDB(
+      const embeddings = await embedFileContent(
         ctx.serverDB,
         ctx.userId,
         provider,
         workspaceId,
-      );
-
-      const embeddings = await agentRuntime.embeddings(
         {
           dimensions: 1024,
           input: input.query,

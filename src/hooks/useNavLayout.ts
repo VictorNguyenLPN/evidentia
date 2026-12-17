@@ -38,6 +38,7 @@ export interface NavLayout {
 export const useNavLayout = (): NavLayout => {
   const { t } = useTranslation(['common', 'topic']);
   const { hideGitHub } = useServerConfigStore(featureFlagsSelectors);
+  const adminUrl = useServerConfigStore((state) => state.serverConfig.adminUrl);
   const { data: session, error } = useSession();
 
   const topNavItems: NavItem[] = [
@@ -57,12 +58,12 @@ export const useNavLayout = (): NavLayout => {
       return { icon, key, title: t(titleKey), url: path };
     }),
   ];
-  if (!error && hasAdminRole(session?.user.role)) {
+  if (adminUrl && !error && hasAdminRole(session?.user.role)) {
     topNavItems.push({
       icon: ShieldCheckIcon,
       key: SidebarTabKey.Admin,
       title: t('admin.title'),
-      url: '/admin',
+      url: adminUrl,
     });
   }
   const bottomMenuItems: NavItem[] = [];

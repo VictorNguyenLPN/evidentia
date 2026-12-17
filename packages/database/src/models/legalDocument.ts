@@ -10,18 +10,7 @@ import {
   legalDocuments,
 } from '../schemas/legalDocument';
 import type { LobeChatDatabase } from '../types';
-
-const summaryFields = {
-  documentType: sql<
-    string | null
-  >`${legalDocuments.metadata}->'legal'->'sourceMetadata'->>'document_type'`,
-  effectDate: legalDocuments.effectDate,
-  effectStatus: legalDocuments.effectStatus,
-  id: legalDocuments.id,
-  identity: legalDocuments.identity,
-  issueDate: legalDocuments.issueDate,
-  title: legalDocuments.title,
-};
+import { legalDocumentSummaryFields } from './legalDocumentCatalogue';
 
 interface LegalEmbeddingInventory extends SharedLegalEmbeddingStats {
   configurations: SharedLegalEmbeddingConfigurationStats[];
@@ -31,10 +20,10 @@ interface LegalEmbeddingInventory extends SharedLegalEmbeddingStats {
 export class LegalDocumentModel {
   constructor(private readonly db: Pick<LobeChatDatabase, 'execute' | 'select'>) {}
 
-  // shortcut: this corpus has 306 documents; add cursor pagination before exceeding 500.
+  /** Compatibility endpoint for existing callers. The catalogue uses `browseLegalDocuments`. */
   list = () =>
     this.db
-      .select(summaryFields)
+      .select(legalDocumentSummaryFields)
       .from(legalDocuments)
       .orderBy(asc(legalDocuments.title))
       .limit(500);
@@ -95,7 +84,7 @@ export class LegalDocumentModel {
   findById = async (id: string) => {
     const [document] = await this.db
       .select({
-        ...summaryFields,
+        ...legalDocumentSummaryFields,
         body: legalDocuments.body,
         sourceUrl: legalDocuments.sourceUrl,
         updatedAt: legalDocuments.updatedAt,

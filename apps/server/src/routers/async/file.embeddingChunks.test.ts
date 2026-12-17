@@ -26,7 +26,8 @@ vi.mock('@/server/services/chunk/indexingAttempt', async (importOriginal) => ({
 vi.mock('@/server/services/document', () => ({ DocumentService: vi.fn() }));
 vi.mock('@/server/services/file', () => ({ FileService: vi.fn() }));
 vi.mock('@/server/modules/ModelRuntime', () => ({ initModelRuntimeFromDB: vi.fn() }));
-vi.mock('@/server/services/knowledgeBase/fileEmbeddingModel', () => ({
+vi.mock('@/server/services/knowledgeBase/fileEmbeddingModel', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
   resolveFileEmbeddingModel: vi.fn(),
 }));
 vi.mock('@/business/server/trpc-middlewares/async', () => ({

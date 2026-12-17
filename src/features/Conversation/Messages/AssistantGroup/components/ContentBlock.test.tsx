@@ -2,6 +2,7 @@
  * @vitest-environment happy-dom
  */
 import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ipc';
+import type { PublicLawSearch } from '@lobechat/types';
 import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -16,6 +17,7 @@ const retryFailedAssistantStepMock = vi.fn();
 const navigateMock = vi.fn();
 let isInReasoningMock = false;
 let persistedFinishTypeMock: string | undefined;
+let publicLawSearchMock: PublicLawSearch | undefined;
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -134,7 +136,11 @@ vi.mock('../../../store', () => ({
       deleteDBMessage: deleteDBMessageMock,
       retryFailedAssistantStep: retryFailedAssistantStepMock,
       dbMessages: [
-        { id: 'block-1', metadata: { finishType: persistedFinishTypeMock } },
+        {
+          id: 'block-1',
+          metadata: { finishType: persistedFinishTypeMock },
+          search: { publicLaw: publicLawSearchMock },
+        },
         {
           id: 'launcher',
           tools: [
@@ -165,6 +171,76 @@ describe('AssistantGroup ContentBlock', () => {
     navigateMock.mockClear();
     isInReasoningMock = false;
     persistedFinishTypeMock = undefined;
+    publicLawSearchMock = undefined;
+  });
+
+  it('shows the LLM decision explanation before lookup and answer reasoning', () => {
+    const decisionExplanation = 'The request asks for a relevant public provision.';
+    publicLawSearchMock = { decisionExplanation, status: 'found' };
+
+    render(
+      <ContentBlock
+        assistantId="assistant-1"
+        content="Answer"
+        id="block-1"
+        reasoning={{ content: 'Reviewing the source returned by the search.' }}
+        tools={[
+          {
+            apiName: 'inspect',
+            arguments: '{}',
+            id: 'call-1',
+            identifier: 'fixture',
+            type: 'default',
+          },
+        ]}
+      />,
+    );
+
+    const ordered = [
+      screen.getByText('publicLawSearch.decision'),
+      screen.getByText(decisionExplanation),
+      screen.getByText('publicLawSearch.found'),
+      screen.getByText('reasoning'),
+      screen.getByText('tools'),
+    ];
+    for (const [index, next] of ordered.slice(1).entries()) {
+      expect(ordered[index].compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+    }
+  });
+
+  it.each(['skipped', 'unavailable'] as const)(
+    'shows only the reported status when %s',
+    (status) => {
+      publicLawSearchMock = { status };
+
+      render(<ContentBlock assistantId="assistant-1" content="Answer" id="block-1" />);
+
+      expect(screen.getByRole('status')).toHaveTextContent(`publicLawSearch.${status}`);
+      expect(screen.queryByText('publicLawSearch.decision')).not.toBeInTheDocument();
+    },
+  );
+
+  it('shows the skip decision and its explanation without a lookup', () => {
+    const decisionExplanation = 'The request is a greeting.';
+    publicLawSearchMock = { decisionExplanation, status: 'skipped' };
+
+    render(<ContentBlock assistantId="assistant-1" content="Hello" id="block-1" />);
+
+    expect(screen.getByRole('status')).toHaveTextContent('publicLawSearch.skipped');
+    expect(screen.getByText(decisionExplanation)).toBeVisible();
+  });
+
+  it('shows the web decision separately when the legal library was skipped', () => {
+    const explanation = 'Verify the current university affiliation.';
+    publicLawSearchMock = { status: 'skipped', webDecision: { explanation, selected: true } };
+
+    render(<ContentBlock assistantId="assistant-1" content="Public profile" id="block-1" />);
+
+    expect(screen.getByRole('status')).toHaveTextContent('publicLawSearch.skipped');
+    expect(screen.getByRole('status')).toHaveTextContent('publicLawSearch.webSelected');
+    expect(screen.getByText(explanation)).toBeVisible();
   });
 
   it('names the finished task above a wake-up step', () => {
@@ -371,6 +447,26 @@ describe('AssistantGroup ContentBlock', () => {
     render(<ContentBlock assistantId="assistant-1" content="" id="block-1" />);
 
     expect(screen.getByText('reasoning')).toBeInTheDocument();
+  });
+
+  it('shows answer content once the reasoning phase has ended', () => {
+    const block = () => (
+      <ContentBlock
+        assistantId="assistant-1"
+        content="Answer"
+        id="block-1"
+        reasoning={{ content: 'Reasoning' }}
+      />
+    );
+    isInReasoningMock = true;
+    const { rerender } = render(block());
+    expect(screen.getByText('reasoning')).toBeInTheDocument();
+    expect(screen.queryByText('message content')).not.toBeInTheDocument();
+
+    isInReasoningMock = false;
+    rerender(block());
+    expect(screen.getByText('reasoning')).toBeInTheDocument();
+    expect(screen.getByText('message content')).toBeInTheDocument();
   });
 
   it('renders the error below the content when a turn errors after streaming content', () => {

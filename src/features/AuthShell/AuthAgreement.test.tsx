@@ -42,6 +42,10 @@ const expectLinksToOpenInNewTabs = () => {
   }
 };
 
+const configuredUrls = {
+  PRIVACY_URL: 'https://example.com/privacy',
+  TERMS_URL: 'https://example.com/terms',
+};
 const loadAgreementWithUrls = async (urls: { PRIVACY_URL: string; TERMS_URL: string }) => {
   vi.resetModules();
   vi.doMock('@/const/url', async (importOriginal) => ({
@@ -53,7 +57,8 @@ const loadAgreementWithUrls = async (urls: { PRIVACY_URL: string; TERMS_URL: str
     import('./AuthAgreement').then((m) => ({ default: m.AuthAgreement })),
     import('./AuthFooterLinks').then((m) => ({ default: m.AuthFooterLinks })),
   ]);
-  return { BrandedAgreement, BrandedFooterLinks };
+  const { useAuthAgreement: useConfiguredAgreement } = await import('./AuthAgreement');
+  return { BrandedAgreement, BrandedFooterLinks, useConfiguredAgreement };
 };
 
 describe('AuthAgreement', () => {
@@ -61,7 +66,7 @@ describe('AuthAgreement', () => {
     render(<AuthAgreement />);
 
     expect(screen.queryByRole('checkbox')).toBeNull();
-    expect(screen.getByText('footer.agreement')).toBeTruthy();
+    expect(screen.queryByText('footer.agreement')).toBeNull();
     expect(screen.queryAllByRole('link')).toHaveLength(0);
   });
 
@@ -142,6 +147,7 @@ describe('SignInEmailStep', () => {
   );
 
   it('should confirm the agreement before social sign-in', async () => {
+    const { useConfiguredAgreement } = await loadAgreementWithUrls(configuredUrls);
     let confirmAgreement: (() => Promise<void>) | (() => void) | undefined;
     vi.spyOn(BaseUI, 'confirmModal').mockImplementation(({ onOk }) => {
       confirmAgreement = onOk;
@@ -151,7 +157,8 @@ describe('SignInEmailStep', () => {
 
     const TestSignInEmailStep = () => {
       const form = useForm<{ email: string }>();
-      const { agreementChecked, continueWithAgreement, setAgreementChecked } = useAuthAgreement();
+      const { agreementChecked, continueWithAgreement, setAgreementChecked } =
+        useConfiguredAgreement();
 
       return (
         <SignInEmailStep
@@ -206,10 +213,20 @@ describe('AuthFooterLinks', () => {
 });
 
 describe('useAuthAgreement', () => {
-  it('should keep the agreement unchecked when confirmation is cancelled', () => {
+  it('continues without asking for consent when policy URLs are absent', () => {
+    const confirm = vi.fn();
+    const proceed = vi.fn();
+    const { result } = renderHook(() => useAuthAgreement(confirm));
+    act(() => result.current.continueWithAgreement(proceed));
+    expect(proceed).toHaveBeenCalledOnce();
+    expect(confirm).not.toHaveBeenCalled();
+  });
+
+  it('should keep the agreement unchecked when confirmation is cancelled', async () => {
+    const { useConfiguredAgreement } = await loadAgreementWithUrls(configuredUrls);
     const requestConfirmation = vi.fn();
     const continueAction = vi.fn();
-    const { result } = renderHook(() => useAuthAgreement(requestConfirmation));
+    const { result } = renderHook(() => useConfiguredAgreement(requestConfirmation));
 
     act(() => {
       result.current.continueWithAgreement(continueAction);
@@ -220,10 +237,11 @@ describe('useAuthAgreement', () => {
     expect(continueAction).not.toHaveBeenCalled();
   });
 
-  it('should check the agreement and reuse consent after confirmation', () => {
+  it('should check the agreement and reuse consent after confirmation', async () => {
+    const { useConfiguredAgreement } = await loadAgreementWithUrls(configuredUrls);
     const requestConfirmation = vi.fn((onConfirm: () => void) => onConfirm());
     const continueAction = vi.fn();
-    const { result } = renderHook(() => useAuthAgreement(requestConfirmation));
+    const { result } = renderHook(() => useConfiguredAgreement(requestConfirmation));
 
     act(() => {
       result.current.continueWithAgreement(continueAction);
@@ -239,10 +257,11 @@ describe('useAuthAgreement', () => {
     expect(continueAction).toHaveBeenCalledTimes(2);
   });
 
-  it('should skip confirmation when the agreement is checked manually', () => {
+  it('should skip confirmation when the agreement is checked manually', async () => {
+    const { useConfiguredAgreement } = await loadAgreementWithUrls(configuredUrls);
     const requestConfirmation = vi.fn();
     const continueAction = vi.fn();
-    const { result } = renderHook(() => useAuthAgreement(requestConfirmation));
+    const { result } = renderHook(() => useConfiguredAgreement(requestConfirmation));
 
     act(() => {
       result.current.setAgreementChecked(true);
@@ -256,10 +275,11 @@ describe('useAuthAgreement', () => {
     expect(continueAction).toHaveBeenCalledOnce();
   });
 
-  it('should skip confirmation on later visits after consent was given once', () => {
+  it('should skip confirmation on later visits after consent was given once', async () => {
+    const { useConfiguredAgreement } = await loadAgreementWithUrls(configuredUrls);
     const requestConfirmation = vi.fn((onConfirm: () => void) => onConfirm());
     const continueAction = vi.fn();
-    const firstVisit = renderHook(() => useAuthAgreement(requestConfirmation));
+    const firstVisit = renderHook(() => useConfiguredAgreement(requestConfirmation));
 
     act(() => {
       firstVisit.result.current.continueWithAgreement(continueAction);
@@ -267,7 +287,7 @@ describe('useAuthAgreement', () => {
     firstVisit.unmount();
 
     // A fresh hook instance simulates the user returning to the sign-in page.
-    const secondVisit = renderHook(() => useAuthAgreement(requestConfirmation));
+    const secondVisit = renderHook(() => useConfiguredAgreement(requestConfirmation));
 
     expect(secondVisit.result.current.agreementChecked).toBe(true);
 
@@ -279,9 +299,10 @@ describe('useAuthAgreement', () => {
     expect(continueAction).toHaveBeenCalledTimes(2);
   });
 
-  it('should forget persisted consent once the agreement is unchecked', () => {
+  it('should forget persisted consent once the agreement is unchecked', async () => {
+    const { useConfiguredAgreement } = await loadAgreementWithUrls(configuredUrls);
     const requestConfirmation = vi.fn();
-    const firstVisit = renderHook(() => useAuthAgreement(requestConfirmation));
+    const firstVisit = renderHook(() => useConfiguredAgreement(requestConfirmation));
 
     act(() => {
       firstVisit.result.current.setAgreementChecked(true);
@@ -291,7 +312,7 @@ describe('useAuthAgreement', () => {
     });
     firstVisit.unmount();
 
-    const secondVisit = renderHook(() => useAuthAgreement(requestConfirmation));
+    const secondVisit = renderHook(() => useConfiguredAgreement(requestConfirmation));
 
     expect(secondVisit.result.current.agreementChecked).toBe(false);
   });

@@ -32,10 +32,43 @@ export interface ImageCitationItem {
   title?: string;
 }
 
+const PublicLawSourceSchema = z.object({
+  documentId: z.string(),
+  identity: z.string(),
+  title: z.string(),
+});
+
+const PublicLawReferenceSchema = PublicLawSourceSchema.extend({
+  articlePath: z.array(z.string()).min(1).optional(),
+  documentUpdatedAt: z.string().optional(),
+  excerpts: z.array(z.string()).min(1),
+  number: z.number().int().positive(),
+});
+
+export type PublicLawReference = z.infer<typeof PublicLawReferenceSchema>;
+
+export const PUBLIC_LAW_DECISION_EXPLANATION_MAX_LENGTH = 500;
+
+export const PublicLawSearchSchema = z.object({
+  decisionExplanation: z.string().min(1).max(PUBLIC_LAW_DECISION_EXPLANATION_MAX_LENGTH).optional(),
+  references: z.array(PublicLawReferenceSchema).optional(),
+  sources: z.array(PublicLawSourceSchema).optional(),
+  status: z.enum(['skipped', 'unavailable', 'failed', 'empty', 'found']),
+  webDecision: z
+    .object({
+      explanation: z.string().min(1).max(PUBLIC_LAW_DECISION_EXPLANATION_MAX_LENGTH).optional(),
+      selected: z.boolean(),
+    })
+    .optional(),
+});
+
+export type PublicLawSearch = z.infer<typeof PublicLawSearchSchema>;
+
 export interface GroundingSearch {
   citations?: CitationItem[];
   imageResults?: ImageCitationItem[];
   imageSearchQueries?: string[];
+  publicLaw?: PublicLawSearch;
   searchQueries?: string[];
 }
 
@@ -59,5 +92,6 @@ export const GroundingSearchSchema = z.object({
     .optional(),
   imageResults: z.array(ImageCitationItemSchema).optional(),
   imageSearchQueries: z.array(z.string()).optional(),
+  publicLaw: PublicLawSearchSchema.optional(),
   searchQueries: z.array(z.string()).optional(),
 });

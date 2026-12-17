@@ -17,7 +17,7 @@ const ChangelogModalContent = memo(() => {
   const data = useChangelogIndex();
 
   return (
-    <ScrollArea scrollFade style={{ height: SCROLL_HEIGHT }}>
+    <ScrollArea disableContentFit scrollFade style={{ height: SCROLL_HEIGHT }}>
       <AsyncBoundary
         data={data}
         empty={<Center style={{ height: SCROLL_HEIGHT }}>{t('empty')}</Center>}

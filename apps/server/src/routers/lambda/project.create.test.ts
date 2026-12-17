@@ -56,6 +56,12 @@ vi.mock('@/database/repositories/projectCoordinator', () => ({
   }),
 }));
 
+vi.mock('@/server/services/agent', () => ({
+  AgentService: vi.fn(function () {
+    return { getBuiltinAgent: vi.fn(async () => ({ id: 'agent-1' })) };
+  }),
+}));
+
 vi.mock('@/server/services/channel/defaultChannel', () => ({
   createDefaultChannel: mocks.createDefaultChannel,
 }));
@@ -102,7 +108,7 @@ describe('project.create with a picked main agent', () => {
   });
 
   it('refuses an agent the member cannot use and creates nothing', async () => {
-    mocks.assertCanPerformResourceAction.mockRejectedValue(
+    mocks.assertCanPerformResourceAction.mockRejectedValueOnce(
       new TRPCError({ code: 'FORBIDDEN', message: 'no use access' }),
     );
 
@@ -112,11 +118,21 @@ describe('project.create with a picked main agent', () => {
     expect(mocks.create).not.toHaveBeenCalled();
   });
 
-  it('skips the check in personal mode and when no agent is picked', async () => {
+  it('checks the built-in agent in workspaces and skips the workspace permission check in personal mode', async () => {
     await caller().create({ coordinatorAgentId: 'agent-1', name: 'Solo' });
-    await caller('ws-1').create({ name: 'Default lead' });
-
     expect(mocks.assertCanPerformResourceAction).not.toHaveBeenCalled();
+
+    await caller('ws-1').create({ name: 'Default lead' });
+    expect(mocks.assertCanPerformResourceAction).toHaveBeenCalledWith(
+      expect.objectContaining({ resourceId: 'agent-1', workspaceId: 'ws-1' }),
+    );
+  });
+
+  it('rejects an explicit coordinator outside the Evidentia preset', async () => {
+    await expect(
+      caller('ws-1').create({ coordinatorAgentId: 'another-agent', name: 'Launch' }),
+    ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    expect(mocks.create).not.toHaveBeenCalled();
   });
 });
 
@@ -207,23 +223,20 @@ describe('project.create with ids the create form reserved', () => {
     mocks.resolveCoordinatorAgents.mockImplementation(async (projects) => projects);
   });
 
-  it('passes the reserved project and agent ids on to the repository', async () => {
+  it('passes the reserved project id and the built-in coordinator to the repository', async () => {
     await caller('ws-1').create({
-      dedicatedAgentId: 'agt_reservedAgnt',
       id: 'prj_reservedProj',
       name: 'Launch',
     });
 
     expect(mocks.create).toHaveBeenCalledWith(
-      expect.objectContaining({ dedicatedAgentId: 'agt_reservedAgnt', id: 'prj_reservedProj' }),
+      expect.objectContaining({ coordinatorAgentId: 'agent-1', id: 'prj_reservedProj' }),
     );
   });
 
   it.each([
     { id: 'agt_reservedProj', name: 'Launch' },
     { id: 'prj_short', name: 'Launch' },
-    { dedicatedAgentId: 'prj_reservedAgnt', name: 'Launch' },
-    { dedicatedAgentId: 'agt_reserved-gnt', name: 'Launch' },
   ])('rejects an id outside the generated shape: %o', async (input) => {
     await expect(caller('ws-1').create(input)).rejects.toMatchObject({ code: 'BAD_REQUEST' });
     expect(mocks.create).not.toHaveBeenCalled();

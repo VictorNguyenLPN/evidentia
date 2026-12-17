@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { AgentModel } from '@/database/models/agent';
 import { MessageModel } from '@/database/models/message';
 import { ProjectModel } from '@/database/models/project';
 import { TopicRepository } from '@/database/repositories/topic';
@@ -14,6 +15,12 @@ vi.mock('@/server/routers/lambda/_helpers/resolveContext', () => ({
     agentId: input.agentId ?? null,
     sessionId: input.sessionId ?? null,
   })),
+}));
+vi.mock('@/server/services/agent/resolveReference', () => ({
+  resolveAgentReference: vi.fn(async () => ({ agentId: 'inbox' })),
+}));
+vi.mock('@/database/core/dbAdaptor', () => ({
+  getServerDB: () => ({ transaction: (write: (tx: object) => unknown) => write({}) }),
 }));
 vi.mock('@/database/models/agent');
 vi.mock('@/database/models/message');
@@ -38,6 +45,9 @@ const send = () =>
 describe('aiChatRouter.sendMessageInServer in a project', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(AgentModel).mockImplementation(function () {
+      return { touchUpdatedAt: vi.fn(async () => undefined) } as never;
+    });
     createTopic.mockResolvedValue({ id: 't1' });
     vi.mocked(TopicRepository).mockImplementation(function () {
       return { create: createTopic } as any;

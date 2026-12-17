@@ -13,11 +13,34 @@
 }
 
 (evidentia_app) {
-	@internal path /trpc/async /trpc/async/* /api/dev /api/dev/* /api/agent/gateway/start
+	@internal path /trpc/async /trpc/async/* /api/dev /api/dev/* /api/agent/gateway/start /_spa-admin /_spa-admin/*
 	respond @internal 404
 
 	# Caddy flushes SSE and responses without a Content-Length as they arrive.
 	reverse_proxy {args[0]}
+}
+
+(evidentia_admin) {
+	header {
+		Cache-Control "private, no-store"
+		Content-Security-Policy "frame-ancestors 'none'; object-src 'none'; base-uri 'self'"
+		Referrer-Policy same-origin
+		X-Content-Type-Options nosniff
+		X-Robots-Tag "noindex, nofollow"
+		defer
+	}
+	respond /_spa-admin/index.html 404
+	@frontend path / /users /users/ /provider /provider/* /service-model /service-model/ /database /database/ /admin /admin/* /signin /verify-email /reset-password /auth-error /favicon.ico /favicon-32x32.ico /logo.svg /not-compatible.html /_spa-admin/* /_spa-auth/* /app-icons/* /avatars/* /static/*
+	@backend path /api/auth/* /api/version /trpc/lambda/* /webapi/models/*
+	handle @frontend {
+		reverse_proxy {args[0]}
+	}
+	handle @backend {
+		reverse_proxy {args[0]}
+	}
+	handle {
+		respond 404
+	}
 }
 
 (evidentia_files) {

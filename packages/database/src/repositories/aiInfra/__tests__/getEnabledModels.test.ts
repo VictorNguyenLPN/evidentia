@@ -105,6 +105,38 @@ describe('AiInfraRepos', () => {
       );
     });
 
+    it('keeps the builtin embedding type when a remote model falls back to chat', async () => {
+      const id = 'text-embedding-3-small';
+      const result = await getMergedModels(
+        [{ enabled: true, id: 'openai', source: 'builtin' }],
+        [{ enabled: true, id, providerId: 'openai', type: 'chat' }],
+        [{ enabled: true, id, type: 'embedding' }],
+      );
+
+      expect(result).toEqual([
+        expect.objectContaining({ id, providerId: 'openai', type: 'embedding' }),
+      ]);
+    });
+
+    it.each([undefined, false])(
+      'inherits bundled structured output unless disabled (%s)',
+      async (structuredOutput) => {
+        const id = 'gemini-3.1-flash-lite';
+        const abilities =
+          structuredOutput === undefined ? { vision: true } : { structuredOutput, vision: true };
+        const result = await getMergedModels(
+          [{ enabled: true, id: 'google', source: 'builtin' }],
+          [{ abilities, enabled: true, id, providerId: 'google', type: 'chat' }],
+          [{ abilities: { structuredOutput: true }, enabled: true, id, type: 'chat' }],
+        );
+
+        expect(result[0].abilities).toEqual({
+          structuredOutput: structuredOutput ?? true,
+          vision: true,
+        });
+      },
+    );
+
     it('should keep the builtin deploymentName when the user row only stores chatConfig', async () => {
       const mockProviders = [
         {

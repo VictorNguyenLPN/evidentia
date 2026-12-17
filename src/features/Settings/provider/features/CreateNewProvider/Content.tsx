@@ -46,7 +46,7 @@ const CreateNewProviderContent = memo(() => {
 
       await createNewAiProvider(finalValues);
       setLoading(false);
-      navigate(`/admin/provider/${values.id}`);
+      navigate(`/provider/${values.id}`);
       toast.success(t('createNewAiProvider.createSuccess'));
       close();
     } catch (e) {

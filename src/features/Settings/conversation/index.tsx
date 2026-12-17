@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ChatAssistForm } from '@/features/ServiceModel';
 import { SettingHeader } from '@/features/Settings/features/SettingHeader';
 
+import { ChatTitles } from './features/ChatTitles';
 import { Display } from './features/Display';
 import { Reply } from './features/Reply';
 import { Sending } from './features/Sending';
@@ -23,6 +24,7 @@ const Page = ({ showSettingHeader = true }: PageProps) => {
     <>
       {showSettingHeader && <SettingHeader title={t('tab.conversation')} />}
       <Reply />
+      <ChatTitles />
       <ChatAssistForm />
       <Sending />
       <Display />

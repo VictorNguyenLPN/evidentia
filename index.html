@@ -10,6 +10,7 @@
     <link rel="shortcut icon" href="/favicon-32x32.ico" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <!--SEO_META-->
+    <!--SPA_LOADING_HEAD_START-->
     <style>
       html body {
         background: #f8f8f8;
@@ -176,12 +177,14 @@
           rtl.indexOf(locale.split('-')[0].toLowerCase()) >= 0 ? 'rtl' : 'ltr';
       })();
     </script>
+    <!--SPA_LOADING_HEAD_END-->
     <script>
       window.__SERVER_CONFIG__ = undefined; /* SERVER_CONFIG */
     </script>
   </head>
 
   <body>
+    <!--SPA_LOADING_SCREEN_START-->
     <div id="loading-screen">
       <div id="loading-brand" aria-label="Loading" role="status">
         <svg id="loading-brand-name" role="img" aria-label="Evidentia" width="177" height="34" viewBox="0 0 177 34">
@@ -217,6 +220,7 @@
         <span id="loading-powered-by">Developed from LobeHub</span>
       </div>
     </div>
+    <!--SPA_LOADING_SCREEN_END-->
     <div id="root" style="height: 100%"></div>
 
     <!--ANALYTICS_SCRIPTS-->

@@ -92,8 +92,18 @@ const parseJsonDetail = (detail: unknown) => {
   }
 };
 
+const isGoogleRecitationError = (error?: ChatMessageError | null) => {
+  const body = error?.body;
+  return (
+    isRecord(body) &&
+    body.provider === 'google' &&
+    isRecord(body.context) &&
+    body.context.finishReason === 'RECITATION'
+  );
+};
+
 const getErrorDetails = (error?: ChatMessageError | null) => {
-  if (!error) return;
+  if (!error || isGoogleRecitationError(error)) return;
 
   const rawErrorMessage = getRawErrorMessage(error);
   if (!rawErrorMessage) return error.body;
@@ -228,7 +238,7 @@ const shouldShowTraceIdError = (
   error?: ChatMessageError | null,
 ): error is ChatMessageError & { body: { traceId: string } } => {
   if (typeof error?.body?.traceId !== 'string') return false;
-  if (isGoogleBlockedProviderError(error)) return false;
+  if (isGoogleBlockedProviderError(error) || isGoogleRecitationError(error)) return false;
 
   const errorType = error.type;
   if (errorType === undefined || errorType === null) return true;
@@ -292,6 +302,11 @@ export const useErrorContent = (error: any) => {
 
   return useMemo<AlertProps | undefined>(() => {
     if (!error) return;
+    if (isGoogleRecitationError(error))
+      return {
+        message: t('response.GoogleAIBlockReason.RECITATION', { ns: 'error' }),
+        type: 'secondary',
+      };
     const messageError = error;
     const rawErrorMessage = getRawErrorMessage(messageError);
 

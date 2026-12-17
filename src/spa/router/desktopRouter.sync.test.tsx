@@ -19,9 +19,7 @@ import { ProfileSkeleton } from '@/components/Skeleton/Profile';
 import { ProjectHomeSkeleton } from '@/components/Skeleton/ProjectHome';
 import { RouteSegmentSkeleton } from '@/components/Skeleton/RouteSegment';
 import { SettingsPageSkeleton } from '@/components/Skeleton/Settings/Page';
-import { ProviderSettingsSkeleton } from '@/components/Skeleton/Settings/Provider';
 import { getSettingsTabSkeleton } from '@/components/Skeleton/Settings/tabs';
-import { ServiceModelFormSkeleton } from '@/components/Skeleton/Settings/tabs/ServiceModel';
 import { createSurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { TasksSkeleton } from '@/components/Skeleton/Tasks';
 import { TopicsSkeleton } from '@/components/Skeleton/Topics';
@@ -31,6 +29,7 @@ import { PrivateLibrarySkeleton } from '@/features/ResourceLibraries/PrivateLibr
 import { SharedLegalSkeleton } from '@/features/SharedLegal/CatalogueSkeleton';
 import { WORKSPACE_SETTINGS_TABS } from '@/features/Workspace/workspaceAwarePath';
 import { LegacyCommunityRedirect, LegacyPathRedirect } from '@/spa/router/LegacyPathRedirect';
+import { mobileRoutes } from '@/spa/router/mobileRouter.config';
 import { resolveRouteSkeleton } from '@/spa/router/useRouteSkeleton';
 import { StaticLoadingHold } from '@/spa/StaticLoadingHold';
 
@@ -456,7 +455,6 @@ describe('desktop router shared definition', () => {
           AgentConversationLayoutSkeleton,
           ConversationSegmentSkeleton,
           RouteSegmentSkeleton,
-          ServiceModelFormSkeleton,
         ]),
       );
     },
@@ -521,8 +519,6 @@ describe('desktop router shared definition', () => {
         ['/agent/agent-1/profile', ProfileSkeleton],
         ['/agent/agent-1/topic-1', AgentConversationLayoutSkeleton],
         ['/settings/profile', SettingsPageSkeleton],
-        ['/admin/provider', ProviderSettingsSkeleton],
-        ['/admin/provider/openai', ProviderSettingsSkeleton],
         ['/apps', AppsSkeleton],
         ['/memory', MemorySkeleton],
         ['/spaces', PrivateLibrarySkeleton],
@@ -594,16 +590,19 @@ describe('desktop router shared definition', () => {
     },
   );
 
-  it.each([['Web', (_pathname: string) => webDesktopRoutes]])(
-    '%s registers provider details only in system administration',
-    (_, getRoutes) => {
-      const routes = getRoutes('/admin/provider/openai');
-      const detail = matchRoutes(routes, '/admin/provider/openai')?.at(-1);
-      expect(detail?.route.path).toBe('provider/:providerId?');
-      expect(detail?.params.providerId).toBe('openai');
+  it('resolves personal provider settings on Web and mobile', () => {
+    for (const routes of [webDesktopRoutes, mobileRoutes]) {
+      const match = matchRoutes(routes, '/settings/provider')?.at(-1);
+      expect(match?.route.path === 'provider' || match?.params.tab === 'provider').toBe(true);
+    }
+  });
 
-      const oldRoute = matchRoutes(routes, '/settings/provider/openai')?.at(-1);
-      expect(oldRoute?.route.path).toBe('provider/*');
+  it.each([webDesktopRoutes, tabbedRoutes, mobileRoutes].map((routes) => ({ routes })))(
+    'keeps Admin screens outside the main routers',
+    ({ routes }) => {
+      const matches = matchRoutes(routes, '/admin/provider/openai');
+      expect(matches?.some(({ route }) => route.path === 'admin')).toBeFalsy();
+      expect(matches?.at(-1)?.params.providerId).toBeUndefined();
     },
   );
 

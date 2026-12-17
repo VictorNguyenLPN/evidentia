@@ -14,6 +14,10 @@ import { type AiProviderDetailItem, type AiProviderRuntimeState } from '@/types/
 
 import { aiProviderRouter } from './aiProvider';
 
+vi.mock('@/server/services/admin/aiChanges', () => ({
+  withAdminAiChange: (db: unknown, _event: unknown, write: (db: unknown) => unknown) => write(db),
+}));
+
 const systemRole = vi.hoisted(() => vi.fn());
 const mockManagedState = vi.hoisted(() => vi.fn());
 const mockSetManagedProviderEnabled = vi.hoisted(() => vi.fn());
@@ -118,6 +122,7 @@ describe('aiProviderRouter', () => {
         },
         {
           metadata: { trigger: RequestTrigger.Api },
+          signal: expect.any(AbortSignal),
         },
       );
     });
@@ -137,7 +142,7 @@ describe('aiProviderRouter', () => {
       const result = await caller.checkProviderConnectivity({ id: mockProviderId });
 
       expect(result).toEqual({
-        error: '{"errorType":"OllamaServiceUnavailable"}',
+        error: 'Provider stream returned an error.',
         model: 'gpt-4',
         ok: false,
       });
@@ -270,7 +275,7 @@ describe('aiProviderRouter', () => {
   });
 
   describe('createAiProvider', () => {
-    it('should create a new AI provider', async () => {
+    it('creates a new system provider disabled until it is ready to serve', async () => {
       const mockCreate = vi.fn().mockResolvedValue({ id: mockProviderId });
       vi.mocked(AiProviderModel).prototype.create = mockCreate;
 
@@ -284,6 +289,7 @@ describe('aiProviderRouter', () => {
       expect(result).toBe(mockProviderId);
       expect(mockCreate).toHaveBeenCalledWith(
         expect.objectContaining({
+          enabled: false,
           id: mockProviderId,
           name: 'Test Provider',
         }),
@@ -331,11 +337,26 @@ describe('aiProviderRouter', () => {
           customProvider,
         ]);
       vi.mocked(AiInfraRepos).prototype.getAiProviderList = mockGetList;
+      const modelCounts = new Map([
+        ['google', { enabled: 2, total: 5 }],
+        [customProvider.id, { enabled: 0, total: 0 }],
+      ]);
+      const getModelCounts = vi.fn().mockResolvedValue(modelCounts);
+      vi.mocked(AiInfraRepos).prototype.getAiProviderModelCounts = getModelCounts;
 
       const caller = aiProviderRouter.createCaller(createMockContext());
       const result = await caller.getAiProviderList();
 
-      expect(result).toEqual([...providers, customProvider]);
+      expect(result).toEqual(
+        [...providers, customProvider].map((provider) => ({
+          ...provider,
+          modelCounts: modelCounts.get(provider.id),
+        })),
+      );
+      expect(getModelCounts).toHaveBeenCalledExactlyOnceWith([
+        ...providers.map(({ id }) => id),
+        customProvider.id,
+      ]);
       expect(mockGetList).toHaveBeenCalled();
     });
   });

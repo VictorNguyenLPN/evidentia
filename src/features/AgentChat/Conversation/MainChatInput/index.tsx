@@ -1,18 +1,19 @@
 'use client';
 
 import { type ChatInputProps as EditorChatInputProps } from '@lobehub/editor/react';
-import { Flexbox } from '@lobehub/ui';
-import { memo, useLayoutEffect, useState } from 'react';
+import { createModal, Flexbox, useModalContext } from '@lobehub/ui';
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ModalBody } from '@/components/ModalLayout';
 import { type ActionKeys } from '@/features/ChatInput';
 import { Plus } from '@/features/ChatInput/ActionBar/Plus';
-import { Tools } from '@/features/ChatInput/ActionBar/Tools';
 import { FileUpload } from '@/features/ChatInput/ActionBar/Upload';
 import { useChatInputResourceAccess } from '@/features/ChatInput/hooks/useChatInputResourceAccess';
 import { ChatInput } from '@/features/Conversation';
 import { contextSelectors, useConversationStore } from '@/features/Conversation/store';
-import { useProjectDraftStaging } from '@/features/Projects/Conversation/useProjectDraftStaging';
+import { legalChatPath } from '@/features/LegalChat/navigation';
+import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import { useModelSupportImageOutput } from '@/hooks/useModelSupportImageOutput';
 import { useAgentStore } from '@/store/agent';
@@ -34,46 +35,56 @@ const promptTransformRightActions: ActionKeys[] = [
 const chatRightActions: ActionKeys[] = ['model', 'voiceMessage'];
 const chatInputFeature = { agentActions: false };
 const sendButtonProps = { shape: 'round' } as const;
-const noDirectories: ReadonlySet<string> = new Set();
 
-// Keep the editor in the same DOM branch in both landing modes. The editor
-// container adds a wrapper (and remounts the editor) when resize is enabled.
+// Keep the editor wrapper stable when the composer moves to the bottom.
 const simpleInput: EditorChatInputProps = {
   minHeight: 56,
   resize: false,
   // A pill at one line, with usable corners when the draft grows taller.
   style: { borderRadius: 32 },
 };
-const workInput: EditorChatInputProps = { minHeight: 68, resize: false };
 
-const CompactActions = ({ onOpenWork }: { onOpenWork?: () => void }) => {
-  const { canShowControls } = useChatInputResourceAccess();
-  return canShowControls ? <Plus onChooseProject={onOpenWork} /> : null;
+const ChooseProject = () => {
+  const navigate = useWorkspaceAwareNavigate();
+  const { close } = useModalContext();
+  return (
+    <ModalBody>
+      <DraftProjectPicker
+        value={null}
+        onChange={(projectId) => {
+          if (!projectId) return;
+          close();
+          navigate(legalChatPath({ projectId }));
+        }}
+      />
+    </ModalBody>
+  );
 };
 
-const ComposerActions = ({
-  onProjectChange,
-  projectId,
-  work,
-}: {
-  onProjectChange: (id: string | null) => void;
-  projectId: string | null;
-  work: boolean;
-}) => {
+const CompactActions = () => {
+  const { t } = useTranslation('home');
   const { canShowControls } = useChatInputResourceAccess();
-  if (!canShowControls) return null;
+  return canShowControls ? (
+    <Plus
+      onChooseProject={() =>
+        createModal({
+          content: <ChooseProject />,
+          footer: null,
+          title: t('legal.mode.chooseProject'),
+          width: 360,
+        })
+      }
+    />
+  ) : null;
+};
 
-  return (
-    <Flexbox horizontal align="center" gap={4} style={{ minWidth: 0 }}>
+const ComposerActions = () => {
+  const { canShowControls } = useChatInputResourceAccess();
+  return canShowControls ? (
+    <Flexbox horizontal align="center" gap={4}>
       <FileUpload direct includeKnowledge={false} />
-      {work && (
-        <>
-          <Tools />
-          <DraftProjectPicker value={projectId} onChange={onProjectChange} />
-        </>
-      )}
     </Flexbox>
-  );
+  ) : null;
 };
 
 /**
@@ -86,76 +97,54 @@ const ComposerActions = ({
  */
 const MainChatInput = memo(
   ({
-    landingMode,
-    onOpenWork,
+    compactHome,
     showAttachment,
+    temporary,
   }: {
-    landingMode?: 'chat' | 'work';
-    onOpenWork?: () => void;
+    compactHome?: boolean;
     showAttachment?: boolean;
+    temporary?: boolean;
   }) => {
     const { t } = useTranslation('home');
     const agentId = useConversationStore(contextSelectors.agentId);
     const mobile = useIsMobileWeb();
-    const [projectId, setProjectId] = useState<string | null>(null);
-    const chat = landingMode === 'chat';
-    const work = landingMode === 'work';
-    const project = work ? (projectId ?? undefined) : undefined;
-    const restageProject = useProjectDraftStaging(
-      agentId && project ? { agentId, projectId: project } : undefined,
-      noDirectories,
-      project,
-    );
     const model = useAgentStore(agentByIdSelectors.getAgentModelById(agentId));
     const provider = useAgentStore(agentByIdSelectors.getAgentModelProviderById(agentId));
     const isAgentConfigLoading = useAgentStore(
       agentByIdSelectors.isAgentConfigLoadingById(agentId),
     );
     const supportsImageOutput = useModelSupportImageOutput(model, provider);
-    const desktopActions = chat
+    const desktopActions = compactHome
       ? chatRightActions
       : supportsImageOutput
         ? promptTransformRightActions
         : contextWindowRightActions;
     const leftContent =
-      !chat && (mobile || showAttachment) ? (
-        <ComposerActions projectId={projectId} work={work} onProjectChange={setProjectId} />
-      ) : undefined;
-    const placeholder = landingMode
-      ? t(work ? 'legal.mode.workPlaceholder' : 'legal.mode.chatPlaceholder')
-      : undefined;
-
-    // A model picked in a wide-screen draft is otherwise invisible after rotating the phone.
-    useLayoutEffect(() => {
-      if (!mobile) return;
-      const { pendingNewTopicLlm, setPendingNewTopicLlm } = useChatStore.getState();
-      if (pendingNewTopicLlm && pendingNewTopicLlm.agentId === agentId)
-        setPendingNewTopicLlm(undefined);
-    }, [agentId, mobile]);
+      !compactHome && (mobile || showAttachment) ? <ComposerActions /> : undefined;
 
     return (
-      <div onFocusCapture={restageProject} onPointerDownCapture={restageProject}>
+      <>
         <AgentConfigError />
         <ChatInput
           skipScrollMarginWithList
-          allowExpand={!mobile && !chat}
-          editorRows={chat ? 1 : undefined}
+          allowExpand={!mobile && !compactHome}
+          disableQueue={temporary}
+          editorRows={compactHome ? 1 : undefined}
           feature={chatInputFeature}
-          inputContainerProps={landingMode ? (work ? workInput : simpleInput) : undefined}
+          inputContainerProps={compactHome ? simpleInput : undefined}
           isConfigLoading={isAgentConfigLoading}
-          leadingContent={chat ? <CompactActions onOpenWork={onOpenWork} /> : undefined}
+          leadingContent={compactHome ? <CompactActions /> : undefined}
           leftActions={leftActions}
           leftContent={leftContent}
-          placeholder={placeholder}
-          rightActions={mobile ? mobileRightActions : desktopActions}
+          placeholder={compactHome ? t('legal.mode.chatPlaceholder') : undefined}
+          rightActions={mobile && !compactHome ? mobileRightActions : desktopActions}
           sendButtonProps={sendButtonProps}
-          showControlBar={!work}
           onEditorReady={(instance) => {
             // Sync to global ChatStore for compatibility with other features
             useChatStore.setState({ mainInputEditor: instance });
           }}
         />
-      </div>
+      </>
     );
   },
 );

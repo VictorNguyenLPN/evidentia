@@ -203,12 +203,12 @@ describe('chatConfigByIdSelectors', () => {
       expect(chatConfigByIdSelectors.getSearchModeById('agent-1')(state)).toBe('auto');
     });
 
-    it('should return "auto" as default', () => {
+    it('should return "off" as default', () => {
       const state = createState({
         agentMap: { 'agent-1': {} },
       });
 
-      expect(chatConfigByIdSelectors.getSearchModeById('agent-1')(state)).toBe('auto');
+      expect(chatConfigByIdSelectors.getSearchModeById('agent-1')(state)).toBe('off');
     });
   });
 
@@ -237,12 +237,12 @@ describe('chatConfigByIdSelectors', () => {
       expect(chatConfigByIdSelectors.isEnableSearchById('agent-1')(state)).toBe(false);
     });
 
-    it('should return true when searchMode is not set (defaults to auto)', () => {
+    it('should return false when searchMode is not set', () => {
       const state = createState({
         agentMap: { 'agent-1': {} },
       });
 
-      expect(chatConfigByIdSelectors.isEnableSearchById('agent-1')(state)).toBe(true);
+      expect(chatConfigByIdSelectors.isEnableSearchById('agent-1')(state)).toBe(false);
     });
   });
 

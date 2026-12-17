@@ -487,7 +487,6 @@ export const execAgentTurn = async (
   // reaches here. The delegation *context* (which agents were mentioned) is
   // injected separately via `initialContext.mentionedAgents` below.
   const hasMentionedAgents = !appContext?.groupId && !!mentionedAgents?.length;
-
   // Stage 3 + shared turn setup — topic creation/reuse (with the pinned
   // model), device-access policy, hetero detection, attachment ingestion, and
   // the persisted user/assistant rows (see `pipeline/turnSetup`).
@@ -605,7 +604,7 @@ export const execAgentTurn = async (
     shareGate,
     topicEditingGroupId: turn.topicEditingGroupId,
     topicId,
-    trigger,
+    trigger: turn.trigger,
     userMessageId: turn.userMessageId,
     // Exactly what the user row was persisted with, so every stage reads the
     // message the way a later turn reads it back from history.

@@ -32,6 +32,7 @@ export const SETTINGS_TAB_TITLE_KEYS: Partial<Record<SettingsTabs, TitleKey>> = 
   [SettingsTabs.OAuthApps]: ['auth', 'tab.oauthApps'],
   [SettingsTabs.Plans]: ['subscription', 'tab.plans'],
   [SettingsTabs.Profile]: ['auth', 'profile.title'],
+  [SettingsTabs.Provider]: ['setting', 'tab.provider'],
   [SettingsTabs.Referral]: ['subscription', 'tab.referral'],
   [SettingsTabs.ServiceModel]: ['setting', 'tab.serviceModel'],
   [SettingsTabs.Stats]: ['auth', 'tab.stats'],

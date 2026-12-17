@@ -32,4 +32,34 @@ describe('legal reading view', () => {
       'a) First case',
     ]);
   });
+
+  it('keeps the source paragraph and only adds the number when a clause lead-in repeats', () => {
+    const leadIn = 'Kể từ ngày 01 tháng 7 năm 2025, Luật này được áp dụng như sau';
+    const paragraph = `${leadIn}:\na) Các quy định tại Điều 1 được áp dụng.`;
+    const body = buildLegalDocumentBody([
+      {
+        hierarchy_path: ['Law', 'Điều 4', `Khoản 1. ${leadIn}`],
+        text: paragraph,
+      },
+    ]);
+    const { container } = render(<LegalText body={body} showAnchors={false} variant="reference" />);
+
+    expect(container.querySelector('p')?.textContent).toBe(`1. ${paragraph}`);
+    expect(container.querySelector('strong')?.textContent).toBe('1. ');
+  });
+
+  it('omits the reference title and keeps the article text and clause markers', () => {
+    const body = buildLegalDocumentBody([
+      { hierarchy_path: ['Law', 'Điều 55'], text: 'Article introduction' },
+      { hierarchy_path: ['Law', 'Điều 55', 'Khoản 1', 'Điểm a'], text: 'a) First case' },
+    ]);
+    const { container } = render(<LegalText body={body} showAnchors={false} variant="reference" />);
+
+    expect(screen.queryByText('Điều 55')).not.toBeInTheDocument();
+    expect(Array.from(container.querySelectorAll('p')).map((node) => node.textContent)).toEqual([
+      'Article introduction',
+      '1. ',
+      'a) First case',
+    ]);
+  });
 });

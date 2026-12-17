@@ -116,6 +116,27 @@ const transformGoogleGenerativeAIStream = (
     ];
   }
 
+  const parts = candidate?.content?.parts ?? [];
+  const toReasoningChunk = (part: Part): StreamProtocolChunk | undefined => {
+    if (part?.thought !== true) return;
+    const content = part.text || part.inlineData?.data;
+    if (!content) return;
+
+    return {
+      data: {
+        content,
+        inReasoning: true,
+        ...(part.text
+          ? { partType: 'text' }
+          : { mimeType: part.inlineData?.mimeType, partType: 'image' }),
+        thoughtSignature: serializeThoughtSignature(part.thoughtSignature),
+      } as StreamPartChunkData,
+      id: context.id,
+      type: 'reasoning_part',
+    };
+  };
+  const reasoningChunks = () => parts.map(toReasoningChunk).filter((part) => !!part);
+
   const usageChunks: StreamProtocolChunk[] = [];
   if (candidate?.finishReason && usageMetadata) {
     delete context.usageMissingDiagnostics;
@@ -147,6 +168,7 @@ const transformGoogleGenerativeAIStream = (
 
   if (functionCalls.length > 0) {
     return [
+      ...reasoningChunks(),
       {
         data: functionCalls.map((value, index: number): StreamToolCallChunkData => ({
           function: {
@@ -175,7 +197,6 @@ const transformGoogleGenerativeAIStream = (
 
   if (candidate) {
     // Check if this response contains reasoning or multimodal content
-    const parts = candidate.content?.parts || [];
     const hasReasoningParts = parts.some((p: any) => p.thought === true);
     const hasImageParts = parts.some((p: any) => p.inlineData);
     const hasThoughtSignature = parts.some((p: any) => p.thoughtSignature);
@@ -223,37 +244,9 @@ const transformGoogleGenerativeAIStream = (
       const results: StreamProtocolChunk[] = [];
 
       for (const part of candidate.content.parts) {
-        // 1. Reasoning text part
-        if (part && part.text && part.thought === true) {
-          results.push({
-            data: {
-              content: part.text,
-              inReasoning: true,
-              partType: 'text',
-              thoughtSignature: serializeThoughtSignature(part.thoughtSignature),
-            } as StreamPartChunkData,
-            id: context.id,
-            type: 'reasoning_part',
-          });
-        }
-
-        // 2. Reasoning image part
-        else if (part && part.inlineData && part.thought === true) {
-          results.push({
-            data: {
-              content: part.inlineData.data,
-              inReasoning: true,
-              mimeType: part.inlineData.mimeType,
-              partType: 'image',
-              thoughtSignature: serializeThoughtSignature(part.thoughtSignature),
-            } as StreamPartChunkData,
-            id: context.id,
-            type: 'reasoning_part',
-          });
-        }
-
-        // 3. Content text part
-        else if (part && part.text && !part.thought) {
+        const reasoning = toReasoningChunk(part);
+        if (reasoning) results.push(reasoning);
+        else if (part?.text && !part.thought) {
           results.push({
             data: {
               content: part.text,
@@ -263,10 +256,7 @@ const transformGoogleGenerativeAIStream = (
             id: context.id,
             type: 'content_part',
           });
-        }
-
-        // 4. Content image part
-        else if (part && part.inlineData && !part.thought) {
+        } else if (part?.inlineData && !part.thought) {
           results.push({
             data: {
               content: part.inlineData.data,
@@ -297,6 +287,7 @@ const transformGoogleGenerativeAIStream = (
       const imageChunks = groundingChunks.filter((chunk) => chunk.image);
 
       return [
+        ...reasoningChunks(),
         ...(text ? [{ data: text, id: context.id, type: 'text' as const }] : []),
         {
           data: {

@@ -1,8 +1,9 @@
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { DevTools } from '@vitejs/devtools';
-import type { PluginOption, ViteDevServer } from 'vite';
-import { defineConfig, loadEnv } from 'vite';
+import type { PluginOption, ProxyOptions, ViteDevServer } from 'vite';
+import { defineConfig, loadEnv, normalizePath } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 import { canvasRuntimeEntries } from './plugins/vite/canvasRuntime';
@@ -20,11 +21,14 @@ import {
   sharedRendererDefine,
   sharedRendererPlugins,
 } from './plugins/vite/sharedRendererConfig';
+import { spaBootFeedback } from './plugins/vite/spaBootFeedback';
 import { vercelSkewProtection } from './plugins/vite/vercelSkewProtection';
 import { createViteWatchOptions } from './plugins/vite/watchOptions';
+import { ADMIN_DEV_ORIGIN, ADMIN_PAGE_PATTERN } from './src/const/adminPaths';
 
-const isMobile = process.env.MOBILE === 'true';
-const isAuth = process.env.AUTH === 'true';
+const isAdmin = process.env.ADMIN === 'true';
+const isMobile = !isAdmin && process.env.MOBILE === 'true';
+const isAuth = !isAdmin && process.env.AUTH === 'true';
 const mode = process.env.NODE_ENV === 'production' ? 'production' : 'development';
 
 Object.assign(process.env, loadEnv(mode, process.cwd(), ''));
@@ -34,27 +38,52 @@ const disableCanvas = process.env.DISABLE_CANVAS === '1';
 const isDev = process.env.NODE_ENV !== 'production';
 const platform = isAuth ? 'auth' : isMobile ? 'mobile' : 'web';
 const enableViteDevTools = process.env.LOBE_VITE_DEVTOOLS === 'true';
+const adminRoot = path.resolve(__dirname, 'apps/admin');
+const adminPort = new URL(ADMIN_DEV_ORIGIN).port;
+const root = isAdmin ? adminRoot : __dirname;
+const input = path.resolve(
+  root,
+  isAuth ? 'index.auth.html' : isMobile ? 'index.mobile.html' : 'index.html',
+);
+const backend =
+  isAdmin && process.env.ADMIN_BACKEND_ORIGIN
+    ? process.env.ADMIN_BACKEND_ORIGIN
+    : `http://localhost:${process.env.PORT || 3010}`;
+const backendProxy = isAdmin ? { changeOrigin: false, target: backend } : backend;
+const adminDocumentProxy: ProxyOptions = {
+  changeOrigin: false,
+  configure(proxy) {
+    proxy.on('error', (_error, _request, response) => {
+      if (!('writeHead' in response) || response.headersSent || response.writableEnded) return;
+      response
+        .writeHead(502, {
+          'Cache-Control': 'no-store',
+          'Content-Type': 'text/plain; charset=utf-8',
+        })
+        .end('The Evidentia backend is unavailable. Start the backend and reload Admin.');
+    });
+  },
+  target: backend,
+};
 
 export default defineConfig({
-  base: isDev ? '/' : process.env.VITE_CDN_BASE || (isAuth ? '/_spa-auth/' : '/_spa/'),
+  base: isDev
+    ? '/'
+    : isAdmin
+      ? '/_spa-admin/'
+      : process.env.VITE_CDN_BASE || (isAuth ? '/_spa-auth/' : '/_spa/'),
   build: {
     // Next serves public assets; copying it also nests previous SPA builds into this build.
     copyPublicDir: false,
     modulePreload: sharedModulePreload,
-    outDir: isAuth ? 'dist/auth' : isMobile ? 'dist/mobile' : 'dist/desktop',
+    outDir: isAdmin ? 'dist/web' : isAuth ? 'dist/auth' : isMobile ? 'dist/mobile' : 'dist/desktop',
     reportCompressedSize: false,
     rolldownOptions: {
       ...(enableViteDevTools && { devtools: {} }),
-      input: path.resolve(
-        __dirname,
-        isAuth ? 'index.auth.html' : isMobile ? 'index.mobile.html' : 'index.html',
-      ),
+      input,
       output: createSharedRolldownOutput({
         initialEntries: {
-          main: path.resolve(
-            __dirname,
-            isAuth ? 'index.auth.html' : isMobile ? 'index.mobile.html' : 'index.html',
-          ),
+          main: input,
           // Mobile/auth have no Canvas consumer, so the plugin emits no runtime entries.
           ...(!isAuth && !isMobile && !disableCanvas && canvasRuntimeEntries),
         },
@@ -65,13 +94,16 @@ export default defineConfig({
   },
   define: {
     ...sharedRendererDefine({ isMobile, isElectron: false }),
+    ...(isAdmin && {
+      'import.meta.env.VITE_ADMIN_MAIN_ORIGIN': JSON.stringify(process.env.APP_URL || backend),
+    }),
   },
   experimental: {
     bundledDev: false,
   },
   resolve: {
     alias: sharedRendererAlias(),
-    dedupe: sharedRendererDedupe,
+    dedupe: isAdmin ? [...sharedRendererDedupe, 'react-router'] : sharedRendererDedupe,
     tsconfigPaths: true,
   },
   optimizeDeps: {
@@ -98,6 +130,43 @@ export default defineConfig({
   },
   plugins: [
     isDev && pnpmInstallCacheKey(__dirname),
+    spaBootFeedback(path.resolve(__dirname, 'index.html')),
+    isAdmin &&
+      isDev && {
+        name: 'admin-dev-pages',
+        configureServer(server: ViteDevServer) {
+          server.middlewares.use((req, res, next) => {
+            if (
+              req.headers.host === `127.0.0.1:${adminPort}` ||
+              req.headers.host === `[::1]:${adminPort}`
+            ) {
+              // Keep the browser on the host that owns the Admin session cookie.
+              res.writeHead(307, { Location: `${ADMIN_DEV_ORIGIN}${req.url || '/'}` });
+              res.end();
+              return;
+            }
+            next();
+          });
+          server.middlewares.use('/index.auth.html', async (_req, res, next) => {
+            try {
+              // The shared auth entry lives outside the Admin Vite root.
+              const entry = normalizePath(path.resolve(__dirname, 'src/spa/entry.auth.tsx'));
+              const template = await readFile(path.resolve(__dirname, 'index.auth.html'), 'utf8');
+              const html = await server.transformIndexHtml(
+                '/index.auth.html',
+                template.replace(
+                  'src="/src/spa/entry.auth.tsx"',
+                  `src="/@fs/${entry.replace(/^\//, '')}"`,
+                ),
+              );
+              res.setHeader('Content-Type', 'text/html; charset=utf-8');
+              res.end(html);
+            } catch (error) {
+              next(error);
+            }
+          });
+        },
+      },
     isMobile &&
       isDev && {
         name: 'mobile-runtime-html-dev-entry',
@@ -127,6 +196,7 @@ export default defineConfig({
     ...sharedRendererPlugins({ platform }),
 
     !isAuth &&
+      !isAdmin &&
       VitePWA({
         injectRegister: null,
         manifest: false,
@@ -135,6 +205,7 @@ export default defineConfig({
           globIgnores: sharedPwaGlobIgnores,
           globPatterns: ['**/*.{js,css,html,woff2}'],
           maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
+          navigateFallbackDenylist: [/^\/admin(?:[/?]|$)/],
           runtimeCaching: [
             ...sharedPwaRuntimeCaching,
             {
@@ -171,14 +242,21 @@ export default defineConfig({
       }),
   ].filter(Boolean) as PluginOption[],
 
+  ...(isAdmin && {
+    cacheDir: path.resolve(adminRoot, 'node_modules/.vite'),
+    publicDir: path.resolve(__dirname, 'public'),
+    root,
+  }),
   server: {
-    cors: true,
-    host: true,
-    port: isMobile
-      ? Number(process.env.MOBILE_SPA_PORT) || 3012
-      : isAuth
-        ? Number(process.env.AUTH_SPA_PORT) || 3013
-        : Number(process.env.SPA_PORT) || 9876,
+    cors: !isAdmin,
+    host: isAdmin ? 'localhost' : true,
+    port: isAdmin
+      ? Number(adminPort)
+      : isMobile
+        ? Number(process.env.MOBILE_SPA_PORT) || 3012
+        : isAuth
+          ? Number(process.env.AUTH_SPA_PORT) || 3013
+          : Number(process.env.SPA_PORT) || 9876,
     // The dev orchestrator (scripts/devStartupSequence.mts) pre-resolves a free
     // port and injects it via env; never silently drift to another port, since
     // downstream consumers locate this server through that env contract.
@@ -187,11 +265,17 @@ export default defineConfig({
     // wait for each level of the module graph before Vite starts its work.
     preTransformRequests: true,
     proxy: {
-      '/api': `http://localhost:${process.env.PORT || 3010}`,
-      '/oidc': `http://localhost:${process.env.PORT || 3010}`,
-      '/trpc': `http://localhost:${process.env.PORT || 3010}`,
-      '/webapi': `http://localhost:${process.env.PORT || 3010}`,
+      '/api': backendProxy,
+      '/oidc': backendProxy,
+      '/trpc': backendProxy,
+      '/webapi': backendProxy,
+      ...(isAdmin && {
+        [`^${ADMIN_PAGE_PATTERN}(?:\\?|$)`]: adminDocumentProxy,
+        '^/admin(?:/[^?]*)?(?:\\?|$)': adminDocumentProxy,
+        '^/(signin|verify-email|reset-password|auth-error)(?:/|\\?|$)': adminDocumentProxy,
+      }),
     },
+    ...(isAdmin && { fs: { allow: [__dirname] } }),
     watch: createViteWatchOptions([__dirname]),
   },
 });

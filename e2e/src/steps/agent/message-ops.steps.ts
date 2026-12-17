@@ -300,6 +300,12 @@ When('用户确认删除消息', async function (this: CustomWorld) {
   await this.page.waitForTimeout(500);
 });
 
+When('用户右键点击助手消息', async function (this: CustomWorld) {
+  const assistantMessage = await findAssistantMessage(this.page);
+  await assistantMessage.locator('.message-body').click({ button: 'right' });
+  await this.page.getByRole('menuitem').first().waitFor();
+});
+
 When('用户选择折叠消息选项', async function (this: CustomWorld) {
   console.log('   📍 Step: 选择折叠消息选项...');
 

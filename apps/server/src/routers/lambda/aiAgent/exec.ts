@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
+import { MANAGED_PROVIDER_ID } from '@lobechat/const';
 import type { ExecAgentResult } from '@lobechat/types';
 import {
   ComposerUserMessageSchema,
@@ -333,7 +334,7 @@ export const execRouter = router({
         },
         {
           ...request,
-          ...newTopicLlm,
+          ...(newTopicLlm && { ...newTopicLlm, provider: MANAGED_PROVIDER_ID }),
           acceptsArtboardWorks: acceptsArtboardWorksOf(input.streamFeatures),
           acceptsFileWorks: acceptsFileWorksOf(input.streamFeatures),
           acceptsMemberRuntimeEnd: acceptsMemberRuntimeEndOf(input.streamFeatures),

@@ -175,6 +175,8 @@ export interface ServerModelProviderConfig {
 export type ServerLanguageModel = Partial<Record<GlobalLLMProviderKey, ServerModelProviderConfig>>;
 
 export interface GlobalServerConfig {
+  /** Public origin of the standalone administration app, when configured. */
+  adminUrl?: string;
   /**
    * Which Agent Gateway wire protocol this deployment's gateway can serve:
    * `2` when it exposes the per-user multiplexed socket (`/v2/ws`), `1` when

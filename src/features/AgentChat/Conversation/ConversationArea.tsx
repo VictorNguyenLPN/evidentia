@@ -2,10 +2,10 @@
 
 import { cssVar, Flexbox, Icon, Segmented } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
-import { BriefcaseBusiness, MessageCircle } from 'lucide-react';
-import { memo, Suspense, useCallback, useMemo, useState } from 'react';
+import { HatGlasses, MessageCircle } from 'lucide-react';
+import { memo, Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router';
+import { useLocation } from 'react-router';
 
 import { useBusinessConversationAnalytics } from '@/business/client/hooks/useBusinessConversationAnalytics';
 import { RenderProfiler } from '@/components/RenderProfiler';
@@ -18,6 +18,10 @@ import {
 import { ChatMinimap as ChatMiniMap } from '@/features/ChatMiniMap';
 import { ChatList, ConversationProvider } from '@/features/Conversation';
 import { useMessageDeepLink } from '@/features/Conversation/ChatList/hooks/useMessageDeepLink';
+import {
+  compactConversationColumnStyle,
+  CompactConversationContext,
+} from '@/features/Conversation/components/CompactConversationContext';
 import { ComposerDraftReceiver } from '@/features/Conversation/ComposerDraftReceiver';
 import { useChatFollowUp } from '@/features/Conversation/hooks/useChatFollowUp';
 import { useTopicDetailSendGuard } from '@/features/Conversation/hooks/useTopicDetailSendGuard';
@@ -33,10 +37,11 @@ import { useOperationState } from '@/hooks/useOperationState';
 import { useScheduledRunWatch } from '@/hooks/useScheduledRunWatch';
 import { useTopicRunEvents } from '@/hooks/useTopicRunEvents';
 import { useAgentStore } from '@/store/agent';
-import { agentByIdSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
+import { chatConfigByIdSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
 import { threadSelectors, topicSelectors } from '@/store/chat/selectors';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
+import { sx } from '@/styles/sx';
 
 import { ExposeMainEditor } from './ExposeMainEditor';
 import { HeterogeneousChatInput } from './HeterogeneousChatInput';
@@ -44,19 +49,24 @@ import { MainChatInput } from './MainChatInput';
 import { MessageFromUrl } from './MainChatInput/MessageFromUrl';
 import { ThreadHydration } from './ThreadHydration';
 import { useActionsBarConfig } from './useActionsBarConfig';
+import { temporaryActionsBar, useTemporaryChat } from './useTemporaryChat';
 
 const styles = stylex.create({
   body: { display: 'flex', flex: '1', flexDirection: 'column', minHeight: 0 },
   landing: {
-    alignSelf: 'center',
     flex: 'none',
     marginBlock: 'auto',
     paddingBlock: 16,
-    width: 'min(100%, 760px)',
   },
   landingScroll: { overflowY: 'auto' },
 });
 const pillRadius = { borderRadius: 999 };
+
+interface ConversationAreaProps {
+  compactHome: boolean;
+  home?: boolean;
+  isHeterogeneousAgent: boolean;
+}
 
 /**
  * ConversationArea
@@ -64,12 +74,20 @@ const pillRadius = { borderRadius: 999 };
  * Main conversation area component using the new ConversationStore architecture.
  * Uses ChatList from @/features/Conversation and MainChatInput for custom features.
  */
-const Conversation = memo(({ home }: { home?: boolean }) => {
+const Conversation = memo<ConversationAreaProps>((props) => {
+  const { compactHome, home, isHeterogeneousAgent } = props;
   const { t } = useTranslation(['chat', 'home']);
-  const context = useAgentContext();
-  const [query] = useSearchParams();
-  const [mode, setMode] = useState<'chat' | 'work'>('chat');
-  const openWork = useCallback(() => setMode('work'), []);
+  const agentContext = useAgentContext();
+  const location = useLocation();
+  const query = new URLSearchParams(location.search);
+  const [temporaryLocation, setTemporaryLocation] = useState<string>();
+  const newChat = compactHome && !agentContext.topicId && !query.get('chat');
+  const temporary = newChat && temporaryLocation === location.key;
+  const context = temporary ? { ...agentContext, temporary: true } : agentContext;
+  const localChat = useTemporaryChat(context.agentId, temporary);
+  const landing =
+    Boolean(home && !context.topicId && !query.get('chat') && !query.get('project')) &&
+    (!temporary || !localChat.messages.length);
   const messageDeepLink = useMessageDeepLink();
 
   // Get raw dbMessages from ChatStore for this context
@@ -81,15 +99,6 @@ const Conversation = memo(({ home }: { home?: boolean }) => {
 
   // Get actionsBar config with branching support from ChatStore
   const actionsBarConfig = useActionsBarConfig();
-
-  // Heterogeneous agents (Claude Code, etc.) use a simplified input — their
-  // toolchain/memory/model are managed by the external runtime, so LobeHub's
-  // model/tools/memory/KB/MCP/runtime-mode pickers don't apply.
-  const isHeterogeneousAgent = useAgentStore(
-    agentByIdSelectors.isAgentHeterogeneousById(context.agentId),
-  );
-  const landing = Boolean(home && !context.topicId && !query.get('chat') && !query.get('project'));
-  const landingMode = landing && !isHeterogeneousAgent ? mode : undefined;
 
   // Subagent threads (spawned by an external agent's subagent tool call) are
   // read-only — the parent agent drives their execution, so hide the input.
@@ -147,18 +156,26 @@ const Conversation = memo(({ home }: { home?: boolean }) => {
 
   return (
     <ConversationProvider
-      actionsBar={actionsBarConfig}
+      actionsBar={temporary ? temporaryActionsBar : actionsBarConfig}
       context={context}
-      hooks={hooks}
-      operationState={operationState}
+      hooks={temporary ? localChat.hooks : hooks}
+      key={temporary ? 'temporary' : 'saved'}
+      messages={temporary ? localChat.messages : undefined}
+      operationState={temporary ? localChat.operationState : operationState}
     >
-      <div {...stylex.props(styles.body, landing && styles.landingScroll)}>
-        {landingMode && (
+      <div
+        {...sx(
+          styles.body,
+          landing && styles.landingScroll,
+          compactHome && compactConversationColumnStyle,
+        )}
+      >
+        {newChat && (
           <Flexbox horizontal align="center" flex="none" justify="center" paddingBlock={8}>
-            <Segmented<'chat' | 'work'>
+            <Segmented<'chat' | 'temporary'>
               size="middle"
               styles={{ indicator: pillRadius, item: pillRadius, root: pillRadius }}
-              value={landingMode}
+              value={temporary ? 'temporary' : 'chat'}
               variant="outlined"
               options={[
                 {
@@ -167,12 +184,14 @@ const Conversation = memo(({ home }: { home?: boolean }) => {
                   value: 'chat',
                 },
                 {
-                  icon: <Icon icon={BriefcaseBusiness} />,
-                  label: t('home:legal.mode.work'),
-                  value: 'work',
+                  icon: <Icon icon={HatGlasses} />,
+                  label: t('home:legal.mode.temporary'),
+                  value: 'temporary',
                 },
               ]}
-              onChange={setMode}
+              onChange={(mode) =>
+                setTemporaryLocation(mode === 'temporary' ? location.key : undefined)
+              }
             />
           </Flexbox>
         )}
@@ -191,33 +210,36 @@ const Conversation = memo(({ home }: { home?: boolean }) => {
                 <TopicMigrationPlaceholder agentId={context.agentId} topicId={context.topicId} />
               ) : (
                 <RenderProfiler region={'messages'}>
-                  <ChatList
-                    printable
-                    fitWelcome={landing}
-                    messageDeepLink={messageDeepLink}
-                    welcome={<AgentHome landing={landing} simple={landingMode === 'chat'} />}
-                    footerSlot={
-                      isSubagentThread ? (
-                        <Flexbox
-                          horizontal
-                          align={'center'}
-                          justify={'center'}
-                          paddingBlock={6}
-                          paddingInline={16}
-                        >
-                          <span
-                            style={{
-                              color: cssVar.colorTextDescription,
-                              fontSize: 12,
-                              textAlign: 'center',
-                            }}
+                  <CompactConversationContext value={compactHome}>
+                    <ChatList
+                      printable
+                      showStepDetails
+                      fitWelcome={landing}
+                      messageDeepLink={messageDeepLink}
+                      welcome={<AgentHome landing={landing} simple={compactHome} />}
+                      footerSlot={
+                        isSubagentThread ? (
+                          <Flexbox
+                            horizontal
+                            align={'center'}
+                            justify={'center'}
+                            paddingBlock={6}
+                            paddingInline={16}
                           >
-                            {t('thread.subagentReadOnlyHint')}
-                          </span>
-                        </Flexbox>
-                      ) : undefined
-                    }
-                  />
+                            <span
+                              style={{
+                                color: cssVar.colorTextDescription,
+                                fontSize: 12,
+                                textAlign: 'center',
+                              }}
+                            >
+                              {t('thread.subagentReadOnlyHint')}
+                            </span>
+                          </Flexbox>
+                        ) : undefined
+                      }
+                    />
+                  </CompactConversationContext>
                 </RenderProfiler>
               )}
             </Flexbox>
@@ -228,9 +250,9 @@ const Conversation = memo(({ home }: { home?: boolean }) => {
                 <HeterogeneousChatInput />
               ) : (
                 <MainChatInput
-                  landingMode={landingMode}
+                  compactHome={compactHome}
                   showAttachment={home}
-                  onOpenWork={openWork}
+                  temporary={temporary}
                 />
               )}
             </MessageForwardFooter>
@@ -257,14 +279,14 @@ const Conversation = memo(({ home }: { home?: boolean }) => {
         </div>
       </div>
       <ExposeMainEditor />
-      <ComposerDraftReceiver />
+      {!temporary && <ComposerDraftReceiver />}
       <ThreadHydration />
       <ChatMiniMap />
-      <ForwardMessageDispatcher />
+      {!temporary && <ForwardMessageDispatcher />}
       {/* Held back while the topic is still migrating: the composer above is
-          already disabled, and letting `?message=` through would send into the
-          not-yet-migrated history this screen is waiting for. The param stays
-          in the URL, so the send fires once the backfill lands. */}
+        already disabled, and letting `?message=` through would send into the
+        not-yet-migrated history this screen is waiting for. The param stays
+        in the URL, so the send fires once the backfill lands. */}
       {!topicPending && (
         <Suspense>
           <MessageFromUrl />

@@ -27,6 +27,10 @@ export const usePersonalSettingsSearchScope = (
   categoryGroups: SettingsSearchCategoryGroup[],
 ): SettingsSearchScope =>
   useMemo(
-    () => ({ categoryGroups, keywordOwnerTabs: KEYWORD_OWNER_TABS, mergedTabs: MERGED_TABS }),
+    () => ({
+      categoryGroups,
+      keywordOwnerTabs: KEYWORD_OWNER_TABS,
+      mergedTabs: MERGED_TABS,
+    }),
     [categoryGroups],
   );

@@ -26,14 +26,19 @@ export const PrivateDocumentEmbeddingStatus = ({
   const controls = (
     <PrivateIndexingControls
       canEdit={canEdit}
-      disabled={!chunkCount}
+      disabled={!chunkCount && !running}
       row={row}
       stage={'embedding'}
     />
   );
   if (!chunkCount && !running && !stopped && !failed)
     return (
-      <Text type={'secondary'}>{t('libraries.embeddingWaitingForChunks', { ns: 'file' })}</Text>
+      <Text type={'secondary'}>
+        {t(
+          chunkCount === 0 ? 'libraries.embeddingNoChunks' : 'libraries.embeddingWaitingForChunks',
+          { ns: 'file' },
+        )}
+      </Text>
     );
 
   // Round down so only a fully embedded file can show 100%.

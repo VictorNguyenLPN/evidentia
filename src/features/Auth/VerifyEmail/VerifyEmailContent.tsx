@@ -8,7 +8,7 @@ import { useVerifyEmail } from './useVerifyEmail';
 
 interface VerifyEmailContentProps {
   callbackUrl: string;
-  email: string | null;
+  email: string;
 }
 
 export const VerifyEmailContent = ({ email, callbackUrl }: VerifyEmailContentProps) => {
@@ -21,6 +21,7 @@ export const VerifyEmailContent = ({ email, callbackUrl }: VerifyEmailContentPro
         <Text align={'center'}>{t('betterAuth.verifyEmail.checkSpam')}</Text>
       </Block>
       <Button
+        disabled={resending}
         icon={<RefreshCw size={16} />}
         loading={resending}
         size="large"

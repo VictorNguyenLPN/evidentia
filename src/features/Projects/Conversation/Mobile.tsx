@@ -7,7 +7,10 @@ import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/
 import { ChatHydration } from '@/features/AgentChat/Conversation/ChatHydration';
 import { Conversation as ConversationArea } from '@/features/AgentChat/Conversation/ConversationArea';
 import { PortalPanel } from '@/features/AgentChat/Portal/features/PortalPanel';
+import { useAgentContext } from '@/features/Conversation/useAgentContext';
 import { NavHeader } from '@/features/NavHeader';
+import { useAgentStore } from '@/store/agent';
+import { agentByIdSelectors } from '@/store/agent/selectors';
 
 import { ProjectTopicActions } from './ProjectTopicActions';
 import { useProjectConversation } from './useProjectConversation';
@@ -18,6 +21,8 @@ import { useProjectConversation } from './useProjectConversation';
  */
 const MobileProjectConversation = memo(() => {
   const { fallback, restageDraft, stage, title, topic } = useProjectConversation();
+  const { agentId } = useAgentContext();
+  const isHeterogeneousAgent = useAgentStore(agentByIdSelectors.isAgentHeterogeneousById(agentId));
 
   if (fallback) return fallback;
 
@@ -40,7 +45,7 @@ const MobileProjectConversation = memo(() => {
             onFocusCapture={restageDraft}
             onPointerDownCapture={restageDraft}
           >
-            <ConversationArea />
+            <ConversationArea compactHome={false} isHeterogeneousAgent={isHeterogeneousAgent} />
           </Flexbox>
         </>
       ) : (

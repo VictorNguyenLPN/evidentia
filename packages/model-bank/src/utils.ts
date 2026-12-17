@@ -26,7 +26,7 @@ export interface SearchDecision {
 export const resolveSearchDecision = ({
   modelSearchImpl,
   providerSearchMode,
-  searchMode,
+  searchMode = 'off',
   useModelBuiltinSearch,
 }: ResolveSearchDecisionInput): SearchDecision => {
   const enabledSearch = searchMode !== 'off';

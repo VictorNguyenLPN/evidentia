@@ -1,12 +1,24 @@
-import { REQUEST_TOPIC_ID_HEADER } from '@lobechat/const';
+import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
+import {
+  MANAGED_PROVIDER_ID,
+  REQUEST_AGENT_ID_HEADER,
+  REQUEST_TOPIC_ID_HEADER,
+  REQUEST_TRIGGER_HEADER,
+} from '@lobechat/const';
+import { ToolNameResolver } from '@lobechat/context-engine';
 import { type ChatCompletionErrorPayload } from '@lobechat/model-runtime';
 import { AGENT_RUNTIME_ERROR_SET, awaitFirstResponseChunk } from '@lobechat/model-runtime';
-import { ChatErrorType } from '@lobechat/types';
+import { ChatErrorType, type PublicLawSearch, RequestTrigger } from '@lobechat/types';
+import { formatSSEEvent } from '@lobechat/utils/server';
 
 import { checkAuth } from '@/app/(backend)/middleware/auth';
 import { initModelRuntimeForRequest } from '@/server/modules/AgentRuntime/llmRelay/oneShot';
 import { runRouteWithLlmRelayRequest } from '@/server/modules/AgentRuntime/llmRelay/requestScope';
 import { createTraceOptions } from '@/server/modules/ModelRuntime';
+import {
+  addPublicLawChatContext,
+  resolvePublicLawChatContext,
+} from '@/server/services/publicLaw/chatContext';
 import { type ChatStreamPayload } from '@/types/openai/chat';
 import { createErrorResponse } from '@/utils/errorResponse';
 import { getTracePayload } from '@/utils/trace';
@@ -17,15 +29,37 @@ import { resolveValidWorkspaceIdFromRequest } from '../../_utils/workspace';
 // this enforce user to enable fluid compute
 export const maxDuration = 300;
 
-export const POST = checkAuth(async (req: Request, { params, userId, serverDB }) => {
-  const provider = (await params)!.provider!;
+const webSearchTool = new ToolNameResolver().generate(WebBrowsingManifest.identifier, 'search');
+
+const attachPublicLawSearch = (response: Response, publicLaw: PublicLawSearch) => {
+  if (
+    !response.ok ||
+    !response.body ||
+    !response.headers.get('content-type')?.includes('text/event-stream')
+  )
+    return response;
+
+  const headers = new Headers(response.headers);
+  headers.delete('content-length');
+  const body = response.body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      start(controller) {
+        controller.enqueue(
+          new TextEncoder().encode(formatSSEEvent({ data: { publicLaw }, event: 'grounding' })),
+        );
+      },
+    }),
+  );
+  return new Response(body, { headers, status: response.status, statusText: response.statusText });
+};
+
+export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
+  const provider = MANAGED_PROVIDER_ID;
 
   try {
     const workspaceId = await resolveValidWorkspaceIdFromRequest({ req, serverDB, userId });
 
-    // A provider only the user's device reaches is relayed back to the
-    // requesting tab (one-shot relay); the channel stays open while the
-    // response streams.
+    // Older provider-specific URLs also use the managed model catalog.
     return await runRouteWithLlmRelayRequest(req, userId, async () => {
       // ============  1. init chat model   ============ //
       const modelRuntime = await initModelRuntimeForRequest(serverDB, userId, provider, {
@@ -34,7 +68,27 @@ export const POST = checkAuth(async (req: Request, { params, userId, serverDB })
 
       // ============  2. create chat completion   ============ //
 
-      const data = (await req.json()) as ChatStreamPayload;
+      const { publicLawDialogue, ...data } = (await req.json()) as ChatStreamPayload & {
+        publicLawDialogue?: unknown;
+      };
+      const trigger = req.headers.get(REQUEST_TRIGGER_HEADER) ?? RequestTrigger.Chat;
+      const hasWebTool =
+        Array.isArray(data.tools) &&
+        data.tools.some((tool) => tool?.function?.name === webSearchTool);
+      const publicLaw =
+        trigger === RequestTrigger.Chat &&
+        Array.isArray(publicLawDialogue) &&
+        Array.isArray(data.messages)
+          ? await resolvePublicLawChatContext({
+              agentId: req.headers.get(REQUEST_AGENT_ID_HEADER),
+              db: serverDB,
+              messages: publicLawDialogue,
+              signal: req.signal,
+              userId,
+              webSearchAvailable: hasWebTool || data.enabledSearch === true,
+              workspaceId,
+            })
+          : undefined;
 
       const tracePayload = getTracePayload(req);
 
@@ -44,16 +98,30 @@ export const POST = checkAuth(async (req: Request, { params, userId, serverDB })
         traceOptions = createTraceOptions(data, { provider, trace: tracePayload });
       }
 
-      const response = await modelRuntime.chat(data, {
+      const payload = {
+        ...data,
+        ...(publicLaw?.context && {
+          messages: addPublicLawChatContext(data.messages, publicLaw.context),
+        }),
+        ...(data.enabledSearch &&
+          publicLaw?.search.webDecision?.selected === false && {
+            enabledSearch: false,
+          }),
+      };
+      const response = await modelRuntime.chat(payload, {
         user: userId,
         ...traceOptions,
-        metadata: { topicId: req.headers.get(REQUEST_TOPIC_ID_HEADER) ?? undefined },
+        metadata: {
+          topicId: req.headers.get(REQUEST_TOPIC_ID_HEADER) ?? undefined,
+          trigger,
+        },
         signal: req.signal,
       });
 
       // A routed chat can fail before its first byte (e.g. an empty completion); surface that
       // as the structured error below instead of the framework's 500 page.
-      return await awaitFirstResponseChunk(response);
+      const stream = await awaitFirstResponseChunk(response);
+      return publicLaw ? attachPublicLawSearch(stream, publicLaw.search) : stream;
     });
   } catch (e) {
     const {
@@ -63,7 +131,6 @@ export const POST = checkAuth(async (req: Request, { params, userId, serverDB })
     } = e as ChatCompletionErrorPayload;
 
     const error = errorContent || e;
-
     // track the error at server side
     if (AGENT_RUNTIME_ERROR_SET.has(errorType as string)) {
       console.warn(`Route: [${provider}] ${errorType}:`, error);

@@ -308,7 +308,8 @@ export class StreamingHandler {
 
   private handleGroundingChunk(chunk: { grounding?: GroundingData; type: 'grounding' }): void {
     const { grounding } = chunk;
-    if (!grounding?.citations?.length && !grounding?.imageResults?.length) return;
+    if (!grounding?.citations?.length && !grounding?.imageResults?.length && !grounding?.publicLaw)
+      return;
 
     this.callbacks.onGroundingUpdate(grounding);
   }
@@ -566,7 +567,9 @@ export class StreamingHandler {
         performance: finishData.speed,
         reasoning: finalReasoning,
         search:
-          finishData.grounding?.citations?.length || finishData.grounding?.imageResults?.length
+          finishData.grounding?.citations?.length ||
+          finishData.grounding?.imageResults?.length ||
+          finishData.grounding?.publicLaw
             ? finishData.grounding
             : undefined,
         usage: finishData.usage,

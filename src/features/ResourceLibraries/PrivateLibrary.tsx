@@ -2,10 +2,10 @@
 
 import { Button, Flexbox, toast } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
-import { FilePenLine, FileUp } from 'lucide-react';
+import { FilePenLine, FileUp, Trash2 } from 'lucide-react';
 import { lazy, Suspense, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Navigate, useLocation, useParams, useSearchParams } from 'react-router';
+import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 
 import { PageHeader } from '@/features/NavHeader/PageHeader';
 import { PRIVATE_RESOURCE_PATH } from '@/features/ResourceLibraries/paths';
@@ -18,7 +18,7 @@ import { pageActions } from '@/store/page';
 import { LibrarySurface } from './LibrarySurface';
 import { PrivateCatalogue } from './PrivateCatalogue';
 import { privateCatalogueLayout } from './privateCatalogueLayout';
-import { PrivateItemSkeleton } from './PrivateLibrarySkeleton';
+import { PrivateItemLoading } from './PrivateLibrarySkeleton';
 
 const ManagedDocument = lazy(() =>
   import('./ManagedDocument').then(({ ManagedDocument }) => ({ default: ManagedDocument })),
@@ -31,7 +31,8 @@ const ChunkDrawer = lazy(() =>
 
 const PrivateLibrary = () => {
   useRegisterFilesHotkeys();
-  const { t } = useTranslation(['common', 'file']);
+  const { t } = useTranslation(['common', 'file', 'setting']);
+  const navigate = useNavigate();
   const { allowed: canCreate } = usePermission('create_content');
   const { allowed: canEdit } = usePermission('edit_own_content');
   const [params, setParams] = useSearchParams();
@@ -43,17 +44,35 @@ const PrivateLibrary = () => {
   const title = t('navigation.privateLibrary');
   const createPageLabel = t('libraries.createPage', { ns: 'file' });
   const uploadLabel = t('libraries.upload', { ns: 'file' });
+  const trashLabel = t('tab.trash', { ns: 'setting' });
 
   const item = params.get('item');
   if (item)
     return (
-      <Suspense fallback={<PrivateItemSkeleton canEdit={canEdit} id={item} />}>
+      <Suspense fallback={<PrivateItemLoading canEdit={canEdit} id={item} key={item} />}>
         <ManagedDocument canEdit={canEdit} id={item} key={item} />
       </Suspense>
     );
 
   return (
-    <LibrarySurface header={<PageHeader heading={title} />}>
+    <LibrarySurface
+      header={
+        <PageHeader
+          heading={title}
+          right={
+            <Button
+              aria-label={trashLabel}
+              icon={Trash2}
+              title={trashLabel}
+              variant="ghost"
+              onClick={() => navigate('/settings/trash')}
+            >
+              <span {...stylex.props(privateCatalogueLayout.actionLabel)}>{trashLabel}</span>
+            </Button>
+          }
+        />
+      }
+    >
       <PrivateCatalogue
         canEdit={canEdit}
         label={title}
@@ -70,11 +89,7 @@ const PrivateLibrary = () => {
                 setCreating(true);
                 try {
                   const title = t('pageList.untitled', { ns: 'file' });
-                  const { createPageTemplate } = await import('./createPageTemplate');
-                  const document = await pageActions.createPage({
-                    ...createPageTemplate(title),
-                    title,
-                  });
+                  const document = await pageActions.createPage({ title });
                   setParams((current) => {
                     const next = new URLSearchParams(current);
                     next.set('item', document.id);

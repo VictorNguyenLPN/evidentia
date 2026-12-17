@@ -21,7 +21,7 @@ const styles = createStaticStyles(({ css }) => ({
 interface WideScreenContainerProps extends FlexboxProps {
   /**
    * Force the inner column to span the full available width, bypassing the
-   * centered `min(CONVERSATION_MIN_WIDTH, 100%)` cap. Used e.g. while
+   * centered conversation column. Used e.g. while
    * multi-selecting so the clickable rows fill the whole stream.
    */
   fullWidth?: boolean;
@@ -33,6 +33,9 @@ interface WideScreenContainerProps extends FlexboxProps {
 const WideScreenContainer = memo<WideScreenContainerProps>(
   ({ children, className, onChange, wrapperStyle, onClick, minWidth, fullWidth, ...rest }) => {
     const wideScreen = useGlobalStore(systemStatusSelectors.wideScreen);
+    const columnWidth = minWidth
+      ? `${minWidth}px`
+      : `var(--conversation-column-width, ${CONVERSATION_MIN_WIDTH}px)`;
 
     const handleWideScreenChange = useEffectEvent(() => {
       onChange?.();
@@ -47,9 +50,7 @@ const WideScreenContainer = memo<WideScreenContainerProps>(
         <Flexbox
           className={cx(styles.container, className)}
           paddingInline={fullWidth ? 0 : 16}
-          width={
-            fullWidth || wideScreen ? '100%' : `min(${minWidth || CONVERSATION_MIN_WIDTH}px, 100%)`
-          }
+          width={fullWidth || wideScreen ? '100%' : `min(${columnWidth}, 100%)`}
           {...rest}
         >
           {children}

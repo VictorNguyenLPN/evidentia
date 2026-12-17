@@ -2,7 +2,7 @@ import type { FavoriteItem } from '@lobechat/types';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ComponentType, ReactNode } from 'react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, useNavigate } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MAIN_SIDEBAR_EXCLUDE_TRIGGERS } from '@/const/topic';
@@ -91,8 +91,9 @@ vi.mock('@/features/AgentSidebar/Topic/List', () => ({
 vi.mock('@/features/Projects/DeleteProjectModal', () => ({
   createDeleteProjectModal: confirmDelete,
 }));
-vi.mock('./ProjectSettingsModal', () => ({ openProjectSettingsModal: settings }));
-vi.mock('./CreateProjectModal', () => ({ openCreateLegalProjectModal: create }));
+vi.mock('./ProjectSettingsModal', () => ({
+  openProjectSettingsModal: (id?: string) => (id ? settings(id) : create()),
+}));
 vi.mock('react-i18next', () => {
   const labels: Record<string, string> = {
     'create.title': 'New project',
@@ -351,6 +352,36 @@ describe('legal project section', () => {
     fireEvent.click(screen.getByText('Project A'));
     expect(screen.getAllByTestId('project-row')[0]).toHaveAttribute('aria-expanded', 'false');
     expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('opens the destination project when an existing conversation is opened from outside the sidebar', () => {
+    const OpenProjectChat = () => {
+      const navigate = useNavigate();
+      return <button onClick={() => navigate('/?project=b&chat=regular')}>Open saved chat</button>;
+    };
+    render(
+      <MemoryRouter>
+        <OpenProjectChat />
+        <LegalProjects />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('button', { name: 'Project B' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open saved chat' }));
+    expect(screen.getByRole('button', { name: 'Project B' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    expect(screen.getByText('Regular chat')).toBeVisible();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Project B' }));
+    expect(screen.getByRole('button', { name: 'Project B' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
   });
 
   it('starts a chat in the empty project from its create action', () => {

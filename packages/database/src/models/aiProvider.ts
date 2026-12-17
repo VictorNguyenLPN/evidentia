@@ -66,7 +66,11 @@ export class AiProviderModel {
   }
 
   create = async (
-    { keyVaults: userKey, ...params }: CreateAiProviderParams,
+    {
+      enabled = true,
+      keyVaults: userKey,
+      ...params
+    }: CreateAiProviderParams & { enabled?: boolean },
     encryptor?: EncryptUserKeyVaults,
   ) => {
     const defaultSerialize = (s: string) => s;
@@ -78,8 +82,7 @@ export class AiProviderModel {
       .values(
         this.values({
           ...params,
-          // each new ai provider we will set it to enabled by default
-          enabled: true,
+          enabled,
           keyVaults,
         }),
       )

@@ -76,11 +76,11 @@ describe('legal settings', () => {
       SettingsTabs.About,
     ]);
   });
-  it('keeps provider management out of personal settings', () => {
+  it('offers service model preferences under AI settings', () => {
     const { result } = renderHook(() => useCategory(), { wrapper: createWrapper(false) });
-    expect(result.current.flatMap((group) => group.items.map((item) => item.key))).not.toContain(
-      SettingsTabs.Provider,
-    );
+    expect(
+      result.current.find(({ key }) => key === SettingsGroupKey.Agent)?.items.map(({ key }) => key),
+    ).toEqual([SettingsTabs.ServiceModel]);
   });
   it('omits hotkeys on mobile and the About entry when hidden', () => {
     const { result } = renderHook(() => useCategory(), {

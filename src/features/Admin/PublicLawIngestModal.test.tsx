@@ -5,50 +5,59 @@ import { expect, it, vi } from 'vitest';
 
 import { openPublicLawIngestModal } from './PublicLawIngestModal';
 
-const fetchModels = vi.hoisted(() => vi.fn());
-vi.mock('@/store/admin/action', () => ({
-  adminActions: { fetchPublicLawEmbeddingModels: fetchModels },
-}));
-
-it('only offers embedding models after an explicit fetch and clears them when credentials change', async () => {
-  fetchModels.mockResolvedValue(['text-embedding-3-small']);
+it('offers saved embedding models immediately and starts with the selected provider and model', async () => {
   const onStart = vi.fn();
   const user = userEvent.setup();
   render(<ModalHost />);
   act(() => {
     openPublicLawIngestModal({
       onStart,
-      providers: [{ id: 'openai', name: 'OpenAI' }],
+      providers: [
+        {
+          id: 'openai',
+          models: [{ id: 'text-embedding-3-small', name: 'Small embedding' }],
+          name: 'OpenAI',
+        },
+        {
+          id: 'custom-embeddings',
+          models: [{ id: 'text-embedding-3-small', name: 'Custom embedding' }],
+          name: 'Custom provider',
+        },
+      ],
     });
   });
 
-  const provider = screen.getByRole('combobox');
-  const modelPlaceholder = 'admin.db.selectFetchedModel';
-  const start = () => screen.getByRole('button', { name: 'admin.db.startIngest' });
+  const provider = screen.getByRole('combobox', { name: 'admin.db.embeddingProvider' });
+  const model = screen.getByRole('combobox', { name: 'admin.db.embeddingModel' });
+  const start = screen.getByRole('button', { name: 'admin.db.startIngest' });
   expect(screen.queryByLabelText('providerModels.config.apiKey.title')).toBeNull();
+  expect(start).toBeDisabled();
+
+  await user.click(model);
+  await user.click(await screen.findByRole('option', { name: 'Small embedding' }));
+  expect(start).toBeEnabled();
+
   await user.click(provider);
-  await user.click(await screen.findByRole('option', { name: 'OpenAI' }));
-  const apiKey = screen.getByLabelText('providerModels.config.apiKey.title');
-  await user.type(apiKey, 'local-test-key');
-  expect(fetchModels).not.toHaveBeenCalled();
-  expect(screen.queryByText(modelPlaceholder)).toBeNull();
-
-  await user.click(screen.getByRole('button', { name: 'admin.db.fetchEmbeddingModels' }));
-  await user.click(await screen.findByText(modelPlaceholder));
-  await user.click(await screen.findByRole('option', { name: 'text-embedding-3-small' }));
-  expect(fetchModels).toHaveBeenCalledExactlyOnceWith({
-    apiKey: 'local-test-key',
-    provider: 'openai',
+  await user.click(await screen.findByRole('option', { name: 'Custom provider' }));
+  expect(start).toBeDisabled();
+  await user.click(model);
+  expect(screen.queryByRole('option', { name: 'Small embedding' })).not.toBeInTheDocument();
+  await user.click(await screen.findByRole('option', { name: 'Custom embedding' }));
+  await user.click(start);
+  expect(onStart).toHaveBeenCalledExactlyOnceWith({
+    model: 'text-embedding-3-small',
+    provider: 'custom-embeddings',
   });
-  expect(start()).toBeEnabled();
+});
 
-  await user.type(apiKey, '-updated');
-  expect(screen.getAllByRole('combobox')).toHaveLength(1);
-  expect(start()).toBeDisabled();
-  expect(fetchModels).toHaveBeenCalledOnce();
-  expect(onStart).not.toHaveBeenCalled();
-  await user.click(screen.getByRole('button', { name: 'menu.addCustomProvider' }));
-  expect(screen.getByLabelText('admin.db.customProviderURL')).toBeVisible();
-  expect(screen.getByLabelText('providerModels.config.apiKey.title')).toHaveValue('');
+it('tells the admin where to enable a model when the catalog is empty', async () => {
+  const user = userEvent.setup();
+  render(<ModalHost />);
+  act(() => {
+    openPublicLawIngestModal({ onStart: vi.fn(), providers: [] });
+  });
+
+  expect(screen.getByText('admin.db.noEnabledEmbeddingModels')).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'admin.db.startIngest' })).not.toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: 'cancel' }));
 });

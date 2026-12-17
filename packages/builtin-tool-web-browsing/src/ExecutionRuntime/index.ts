@@ -4,7 +4,6 @@ import type {
   BuiltinServerRuntimeOutput,
   CrawlMultiPagesQuery,
   CrawlSinglePageQuery,
-  SearchContent,
   SearchQuery,
   SearchServiceImpl,
 } from '@lobechat/types';
@@ -15,6 +14,7 @@ import {
   CRAWL_SAVE_MAX_CHARS,
   SEARCH_ITEM_LIMITED_COUNT,
 } from '../constants';
+import { webCitationGuidance } from '../systemRole';
 
 const MAX_LOGGED_ERROR_LENGTH = 500;
 
@@ -141,21 +141,32 @@ export class WebBrowsingExecutionRuntime {
       }
 
       // add LIMITED_COUNT search results to message content
-      const searchContent: SearchContent[] = data.results
-        .slice(0, SEARCH_ITEM_LIMITED_COUNT)
-        .map((item) => ({
-          title: item.title,
-          url: item.url,
-          ...(item.content && { content: item.content }),
-          ...(item.publishedDate && { publishedDate: item.publishedDate }),
-          ...(item.imgSrc && { imgSrc: item.imgSrc }),
-          ...(item.thumbnail && { thumbnail: item.thumbnail }),
-        }));
+      const searchContent = data.results.slice(0, SEARCH_ITEM_LIMITED_COUNT).map((item, index) => ({
+        citationNumber: index + 1,
+        title: item.title,
+        url: item.url,
+        ...(item.content && { content: item.content }),
+        ...(item.publishedDate && { publishedDate: item.publishedDate }),
+        ...(item.imgSrc && { imgSrc: item.imgSrc }),
+        ...(item.thumbnail && { thumbnail: item.thumbnail }),
+      }));
 
       // Convert to XML format to save tokens
       const xmlContent = searchResultsPrompt(searchContent);
 
-      return { content: xmlContent, state: data, success: true };
+      return {
+        content: searchContent.length ? `${xmlContent}\n\n${webCitationGuidance}` : xmlContent,
+        state: {
+          ...data,
+          referenceSources: searchContent.map(({ citationNumber, content, title, url }) => ({
+            citationNumber,
+            ...(content && { excerpt: content.slice(0, 300) }),
+            title,
+            url,
+          })),
+        },
+        success: true,
+      };
     } catch (e) {
       return { content: (e as Error).message, error: e, success: false };
     }
@@ -235,12 +246,13 @@ export class WebBrowsingExecutionRuntime {
     });
     const xmlContent = crawlResultsPrompt(content as any);
     const hasEscalatableError = results.some((item) => isEscalatableCrawlError(item.data as any));
-    const finalContent = hasEscalatableError
-      ? `${xmlContent}\n${formatCrawlFailureGuidance(this.canUseBrowserSkill)}`
-      : xmlContent;
+    const finalContent = [xmlContent];
+    if (hasEscalatableError) finalContent.push(formatCrawlFailureGuidance(this.canUseBrowserSkill));
+    if (content.some((page) => !('errorMessage' in page) && page.content))
+      finalContent.push(webCitationGuidance);
 
     return {
-      content: finalContent,
+      content: finalContent.join('\n\n'),
       state: response,
       success: true,
     };

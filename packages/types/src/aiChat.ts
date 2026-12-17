@@ -225,6 +225,7 @@ export const AiSendMessageServerSchema = z.object({
 });
 
 export interface SendMessageServerResponse {
+  assistantAlreadyGenerated?: boolean;
   assistantMessageId: string;
   /**
    * If a new thread was created, this will be the thread ID

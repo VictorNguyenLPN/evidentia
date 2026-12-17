@@ -1251,6 +1251,55 @@ table agent_skills {
   }
 }
 
+table admin_audit_events {
+  action text [not null]
+  actor_id text [not null]
+  created_at "timestamp with time zone" [not null, default: `now()`]
+  details jsonb
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  reason text
+  target text [not null]
+
+  indexes {
+    (created_at, id) [name: 'admin_audit_events_created_at_idx']
+    (target, created_at) [name: 'admin_audit_events_target_idx']
+  }
+}
+
+table admin_operations {
+  actor_id text [not null]
+  created_at "timestamp with time zone" [not null, default: `now()`]
+  dimensions integer
+  embedded integer [not null, default: 0]
+  error_code text
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  kind text [not null]
+  lease_until "timestamp with time zone"
+  model text
+  prepared integer [not null, default: 0]
+  provider text
+  state text [not null, default: 'queued']
+  target text [not null]
+  total integer [not null, default: 0]
+  updated_at "timestamp with time zone" [not null, default: `now()`]
+
+  indexes {
+    (state, created_at) [name: 'admin_operations_state_created_at_idx']
+    (kind, target) [name: 'admin_operations_active_target_idx', unique]
+  }
+}
+
+table managed_ai_settings {
+  id integer [pk, not null]
+  provider_routing_enabled boolean [not null, default: false]
+}
+
+table service_model_recommendations {
+  model text [not null]
+  provider text
+  role text [pk, not null]
+}
+
 table ai_models {
   id varchar(150) [not null]
   "_id" uuid [pk, not null, default: `gen_random_uuid()`]

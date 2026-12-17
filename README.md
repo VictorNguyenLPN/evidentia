@@ -28,6 +28,8 @@ An AI workspace for Vietnamese legal research. Ask the Legal Agent a question, f
 
 Docker provides PostgreSQL, Redis, RustFS, and SearXNG. Preserve the existing database and environment files when upgrading.
 
+Run `bun run dev:admin` in a second terminal and open [localhost:3014](http://localhost:3014/). Sign in through the same screen as the main app, using a user with the system admin role. Admin uses the running Evidentia backend on port 3010. Set `ADMIN_BACKEND_ORIGIN` if the backend uses another port. `bun run build:admin` writes the Admin SPA to `apps/admin/dist/web`.
+
 ## Checks and builds
 
 | Task                                             | Command                                                                   |

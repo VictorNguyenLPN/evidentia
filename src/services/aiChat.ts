@@ -1,5 +1,6 @@
 import { type SendMessageServerParams, type StructureOutputParams } from '@lobechat/types';
 import { cleanObject } from '@lobechat/utils';
+import { isTRPCClientError } from '@trpc/client';
 
 import { lambdaClient, withLlmRelay } from '@/libs/trpc/client';
 import { oneShotRelay } from '@/services/llmRelay';
@@ -17,10 +18,30 @@ class AiChatService {
     params: SendMessageServerParams,
     abortController: AbortController,
   ) => {
-    return lambdaClient.aiChat.sendMessageInServer.mutate(cleanObject(params), {
+    const input = cleanObject(params);
+    const signal = abortController.signal;
+    const options = {
       context: { showNotification: false },
-      signal: abortController?.signal,
-    });
+      signal,
+    };
+
+    try {
+      return await lambdaClient.aiChat.sendMessageInServer.mutate(input, options);
+    } catch (error) {
+      // Only a new topic with all three IDs can safely recover a lost response.
+      if (
+        signal.aborted ||
+        !params.newTopic?.id ||
+        !params.newUserMessage.id ||
+        !params.newAssistantMessage.id ||
+        !isTRPCClientError(error) ||
+        error.shape ||
+        !(error.cause instanceof TypeError)
+      )
+        throw error;
+
+      return lambdaClient.aiChat.sendMessageInServer.mutate(input, options);
+    }
   };
 
   /**

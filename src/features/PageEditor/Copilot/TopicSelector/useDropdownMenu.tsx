@@ -56,7 +56,7 @@ export const useDropdownMenu = ({
   topicTitle,
 }: UseDropdownMenuProps): (() => DropdownItem[]) => {
   const { t } = useTranslation(['common', 'topic', 'chat']);
-  const chatUsageMode = useUserStore(userGeneralSettingsSelectors.chatUsageMode);
+  const enableAutoChatTitle = useUserStore(userGeneralSettingsSelectors.enableAutoChatTitle);
   const notifyPrivateAgentLink = usePrivateAgentLinkNotice();
 
   const appOrigin = useAppOrigin();
@@ -126,7 +126,7 @@ export const useDropdownMenu = ({
         {
           type: 'divider' as const,
         },
-        chatUsageMode !== 'economy' && {
+        enableAutoChatTitle && {
           disabled: !canEditTopic,
           icon: <Icon icon={Wand2} />,
           key: 'autoRename',
@@ -266,7 +266,7 @@ export const useDropdownMenu = ({
       autoRenameTopicTitle,
       canCreateTopic,
       canEditTopic,
-      chatUsageMode,
+      enableAutoChatTitle,
       duplicateTopic,
       favoriteTopic,
       fav,

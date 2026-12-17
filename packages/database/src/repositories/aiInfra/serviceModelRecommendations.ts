@@ -1,4 +1,9 @@
-import type { ServiceModelRecommendations, ServiceModelRole } from '@lobechat/types';
+import { MANAGED_PROVIDER_ID } from '@lobechat/const';
+import type {
+  ServiceModelRecommendations,
+  ServiceModelRef,
+  ServiceModelRole,
+} from '@lobechat/types';
 import { eq } from 'drizzle-orm';
 
 import { serviceModelRecommendations } from '../../schemas/aiInfra';
@@ -8,21 +13,26 @@ export const readServiceModelRecommendations = async (
   db: LobeChatDatabase,
 ): Promise<ServiceModelRecommendations> => {
   const rows = await db.select().from(serviceModelRecommendations);
-  return Object.fromEntries(rows.map(({ model, role }) => [role, model]));
+  return Object.fromEntries(
+    rows.map(({ model, provider, role }) => [
+      role,
+      { model, provider: provider ?? MANAGED_PROVIDER_ID },
+    ]),
+  );
 };
 
 export const writeServiceModelRecommendation = async (
   db: LobeChatDatabase,
   role: ServiceModelRole,
-  model: string | null,
+  selection: ServiceModelRef | null,
 ) => {
-  if (model === null) {
+  if (!selection) {
     await db.delete(serviceModelRecommendations).where(eq(serviceModelRecommendations.role, role));
     return;
   }
 
   await db
     .insert(serviceModelRecommendations)
-    .values({ model, role })
-    .onConflictDoUpdate({ set: { model }, target: serviceModelRecommendations.role });
+    .values({ ...selection, role })
+    .onConflictDoUpdate({ set: selection, target: serviceModelRecommendations.role });
 };

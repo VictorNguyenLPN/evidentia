@@ -79,6 +79,8 @@ export interface SettingsSearchScope {
    * Keyed by `SettingsSearchTab` values, typed as `string` like the keyword tables.
    */
   mergedTabs?: Partial<Record<string, readonly SettingsSearchTab[]>>;
+  /** Provider catalogue visible within this scope. */
+  providerIds?: readonly string[];
   /** Builtin provider detail URL; defaults to the personal provider page */
   providerUrl?: (providerId: string) => string;
 }
@@ -133,6 +135,7 @@ export const useSettingsSearch = (
     itemTabs,
     keywordOwnerTabs,
     mergedTabs,
+    providerIds,
     providerUrl = getPersonalProviderUrl,
   } = scope;
   const { hideDocs, showAiImage } = useServerConfigStore(featureFlagsSelectors);
@@ -286,7 +289,8 @@ export const useSettingsSearch = (
     const providerTab = getItemTab(SettingsTabs.Provider);
     if (providerTab)
       for (const provider of DEFAULT_MODEL_PROVIDER_LIST) {
-        if (!isEvidentiaModelProvider(provider)) continue;
+        if (providerIds ? !providerIds.includes(provider.id) : !isEvidentiaModelProvider(provider))
+          continue;
 
         entries.push({
           breadcrumb: `${providerTab.groupTitle} › ${providerTab.label}`,
@@ -306,6 +310,7 @@ export const useSettingsSearch = (
     itemTabs,
     keywordOwnerTabs,
     mergedTabs,
+    providerIds,
     providerUrl,
     t,
     disableEmailPassword,

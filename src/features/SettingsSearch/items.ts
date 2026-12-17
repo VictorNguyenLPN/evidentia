@@ -431,8 +431,15 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
   {
     anchor: 'conversation-chat-usage-mode',
     descKey: 'chatUsageMode.desc',
-    keywords: ['cost', 'economy', 'effort', 'reasoning', 'auto rename'],
+    keywords: ['cost', 'economy', 'effort', 'reasoning'],
     labelKey: 'chatUsageMode.title',
+    tab: SettingsTabs.Conversation,
+  },
+  {
+    anchor: 'conversation-auto-chat-title',
+    descKey: 'settingConversation.chatTitles.rename.desc',
+    keywords: ['chat title', 'auto rename', 'flash model', 'đổi tên chat'],
+    labelKey: 'settingConversation.chatTitles.rename.title',
     tab: SettingsTabs.Conversation,
   },
   {
@@ -440,6 +447,13 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     descKey: 'settingCommon.responseLanguage.desc',
     keywords: ['response language', 'reply', 'language'],
     labelKey: 'settingCommon.responseLanguage.title',
+    tab: SettingsTabs.Conversation,
+  },
+  {
+    anchor: 'conversation-web-search',
+    descKey: 'settingConversation.webSearch.desc',
+    keywords: ['web search', 'internet', 'legal sources', 'tìm kiếm web'],
+    labelKey: 'settingConversation.webSearch.title',
     tab: SettingsTabs.Conversation,
   },
   {

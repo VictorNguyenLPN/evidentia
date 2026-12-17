@@ -1,3 +1,4 @@
+import { MANAGED_PROVIDER_ID } from '@lobechat/const';
 import {
   chatTopicCreateMetadataSchema,
   chatTopicMetadataUpdateSchema,
@@ -125,7 +126,7 @@ export const updateRouter = router({
 
       const { id, ...value } = input;
       await assertAvailableChatLlm(ctx.serverDB, ctx, value);
-      return ctx.topicModel.updateModelPin(id, value);
+      return ctx.topicModel.updateModelPin(id, { ...value, provider: MANAGED_PROVIDER_ID });
     }),
   updateTopicMetadata: topicProcedure
     .use(withScopedPermission('topic:update'))

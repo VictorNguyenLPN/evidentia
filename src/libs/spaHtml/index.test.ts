@@ -43,6 +43,34 @@ describe('fetchViteDevTemplate', () => {
     vi.unstubAllGlobals();
   });
 
+  it('rejects an HTTP error from Vite instead of serving it as the app shell', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 503 })));
+
+    await expect(fetchViteDevTemplate('/index.auth.html')).rejects.toThrow('HTTP 503');
+  });
+
+  it.each(['/', '/index.auth.html'])('does not impose a Vite timeout on Web %s', async (entry) => {
+    const fetchTemplate = vi.fn(async (_url: string, options?: RequestInit) => {
+      expect(options?.signal).toBeUndefined();
+      return new Response('<html><head></head><body>Web</body></html>');
+    });
+    vi.stubGlobal('fetch', fetchTemplate);
+
+    await expect(fetchViteDevTemplate(entry)).resolves.toContain('Web');
+    expect(fetchTemplate).toHaveBeenCalledOnce();
+  });
+
+  it('passes an explicit caller deadline to Vite', async () => {
+    const fetchTemplate = vi.fn(async () => new Response('<html></html>'));
+    vi.stubGlobal('fetch', fetchTemplate);
+    const { signal } = new AbortController();
+    const origin = 'http://localhost:3014';
+
+    await fetchViteDevTemplate('/index.auth.html', origin, signal);
+
+    expect(fetchTemplate).toHaveBeenCalledWith(`${origin}/index.auth.html`, { signal });
+  });
+
   it('loads StyleX dev CSS from the Vite origin', async () => {
     const html = [
       '<html><head>',

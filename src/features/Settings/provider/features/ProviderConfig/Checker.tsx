@@ -3,15 +3,16 @@
 import { type ChatMessageError } from '@lobechat/types';
 import { RequestTrigger, TraceNameMap } from '@lobechat/types';
 import { isRecord, pickTrimmedString } from '@lobechat/utils/object';
-import { Alert, Button, Flexbox, Highlighter, Select, Spin } from '@lobehub/ui';
+import { Alert, Button, Flexbox, Highlighter, Select, Spin, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { CircleCheckIcon } from 'lucide-react';
 import { type ReactNode } from 'react';
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ModelIcon } from '@/components/LobeIcons';
+import { useIsAdminProviderSettings } from '@/features/Settings/Layout/ContextProvider';
 import { usePermission } from '@/hooks/usePermission';
 import { useProviderName } from '@/hooks/useProviderName';
 import { aiProviderService } from '@/services/aiProvider';
@@ -80,7 +81,8 @@ const Checker = memo<ConnectionCheckerProps>(
     onBeforeCheck,
     onAfterCheck,
   }) => {
-    const { t } = useTranslation('setting');
+    const { t } = useTranslation(['setting', 'common']);
+    const systemAdmin = useIsAdminProviderSettings();
     const { allowed: canManageProvider } = usePermission('manage_provider_key');
 
     const [isProviderConfigUpdating, updateAiProviderConfig] = useAiInfraStore((s) => [
@@ -122,19 +124,25 @@ const Checker = memo<ConnectionCheckerProps>(
 
     const [loading, setLoading] = useState(false);
     const [pass, setPass] = useState(false);
-    const [checkModel, setCheckModel] = useState(model);
+    const [draft, setDraft] = useState<{ original: string; provider: string; value: string }>();
+    const checkModel =
+      draft?.original === model && draft.provider === provider ? draft.value : model;
+    const [checked, setChecked] = useState<{ model: string; ms: number; time: string }>();
 
     const [error, setError] = useState<ChatMessageError | undefined>();
 
-    // Sync checkModel state when model prop changes
-    useEffect(() => {
-      setCheckModel(model);
-    }, [model]);
-
-    const checkCredentials = async () => {
+    const checkDirect = async (model?: string) => {
       setLoading(true);
+      const started = performance.now();
       try {
-        const result = await aiProviderService.checkProviderConnectivity(provider);
+        const result = model
+          ? await aiProviderService.checkProviderConnectivity(provider, model)
+          : await aiProviderService.checkProviderConnectivity(provider);
+        setChecked({
+          model: model || '—',
+          ms: Math.round(performance.now() - started),
+          time: new Date().toLocaleTimeString(),
+        });
         if (result.ok) {
           setPass(true);
           return;
@@ -164,7 +172,8 @@ const Checker = memo<ConnectionCheckerProps>(
       setPass(false);
       setError(undefined);
 
-      if (checkMode === 'credentials') return checkCredentials();
+      if (checkMode === 'credentials') return checkDirect();
+      if (systemAdmin) return checkDirect(checkModel);
 
       let isError = false;
 
@@ -250,9 +259,10 @@ const Checker = memo<ConnectionCheckerProps>(
                 if (!canManageProvider) return;
 
                 // Update local state
-                setCheckModel(value);
+                setDraft({ original: model, provider, value });
                 setPass(false);
                 setError(undefined);
+                setChecked(undefined);
 
                 // Persist the selected model to provider config
                 // This allows the model to be retained after page refresh
@@ -288,6 +298,11 @@ const Checker = memo<ConnectionCheckerProps>(
             {pass ? t('llm.checker.pass') : t('llm.checker.button')}
           </Button>
         </Flexbox>
+        {systemAdmin && checked && (
+          <Text role="status" type="secondary">
+            {t('common:admin.providerCheckResult', { ...checked, provider })}
+          </Text>
+        )}
         {error && errorContent}
       </Flexbox>
     );

@@ -48,6 +48,27 @@ vi.mock('./serverCallLlmContextBuilder', () => ({
 }));
 
 describe('ServerContextBuilder', () => {
+  it('adds the evidence prepared for the turn to the prompt it sends and accounts', async () => {
+    const builder = new ServerContextBuilder({} as RuntimeExecutorContext);
+    const output = await builder.build({
+      model: 'deepseek-v4-flash',
+      payload: { messages: [] },
+      provider: 'deepseek',
+      state: { world: { publicLawContext: 'Public excerpt for this turn' } },
+    } as unknown as ContextBuildInput);
+
+    expect(output.messages).toEqual([
+      {
+        ...processedMessages[0],
+        content: 'You are a careful analyst.\n\nPublic excerpt for this turn',
+      },
+      ...processedMessages.slice(1),
+    ]);
+    expect(output.contextAccounting).toEqual(
+      countRequestPayloadTokens({ messages: output.messages as typeof processedMessages, tools }),
+    );
+  });
+
   it('accounts the request it builds from the processed messages and sent tools', async () => {
     const builder = new ServerContextBuilder({} as RuntimeExecutorContext);
 

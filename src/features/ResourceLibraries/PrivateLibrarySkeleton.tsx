@@ -1,5 +1,6 @@
-import { Flexbox } from '@lobehub/ui';
+import { Button, Flexbox } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
@@ -76,6 +77,46 @@ export const PrivateItemSkeleton = ({
   );
 };
 
+export const PrivateItemLoading = ({
+  canEdit,
+  chrome,
+  id,
+  onRetry,
+}: RouteSkeletonProps & {
+  canEdit: boolean;
+  id: string;
+  onRetry?: () => Promise<unknown>;
+}) => {
+  const { t } = useTranslation('file');
+  const [attempt, setAttempt] = useState(0);
+  const [slow, setSlow] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 12_000);
+    return () => clearTimeout(timer);
+  }, [attempt, id]);
+
+  if (!slow) return <PrivateItemSkeleton canEdit={canEdit} chrome={chrome} id={id} />;
+
+  return (
+    <LibrarySurface main={chrome !== 'body'}>
+      <Flexbox align="center" gap={12} paddingBlock={48}>
+        <span role="status">{t('libraries.documentLoadingSlow')}</span>
+        <Button
+          onClick={() => {
+            if (!onRetry) return window.location.reload();
+            setSlow(false);
+            setAttempt((count) => count + 1);
+            void onRetry();
+          }}
+        >
+          {t('retry', { ns: 'common' })}
+        </Button>
+      </Flexbox>
+    </LibrarySurface>
+  );
+};
+
 export const PrivatePageSkeleton = () => (
   <Flexbox aria-busy>
     <ArticleSkeleton rows={7} />
@@ -88,7 +129,7 @@ export const PrivateLibrarySkeleton = ({ chrome }: RouteSkeletonProps) => {
   const { allowed: canEdit } = usePermission('edit_own_content');
   const [params] = useSearchParams();
   const item = params.get('item') ?? params.get('file');
-  if (item) return <PrivateItemSkeleton canEdit={canEdit} chrome={chrome} id={item} />;
+  if (item) return <PrivateItemLoading canEdit={canEdit} chrome={chrome} id={item} key={item} />;
 
   const shared = params.get('view') === 'shared';
   const canManageDocuments = !shared && canEdit;

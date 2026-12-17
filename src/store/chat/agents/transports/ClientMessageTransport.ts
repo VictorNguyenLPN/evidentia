@@ -185,10 +185,11 @@ export class ClientMessageTransport implements MessageTransport {
     const store = this.get();
     const id = params.id ?? nanoid();
     const message = { ...params, id };
+    const createdAt = Date.now();
     const optimisticContext = { operationId };
 
     store.internal_dispatchMessage(
-      { id, type: 'createMessage', value: { ...message } },
+      { createdAt, id, type: 'createMessage', value: { ...message } },
       optimisticContext,
       { creationOrigin: 'client' },
     );
@@ -215,7 +216,7 @@ export class ClientMessageTransport implements MessageTransport {
     }
     store.internal_confirmClientMessages([id]);
 
-    return message;
+    return { ...message, createdAt };
   }
 
   async findToolMessageIdByToolCallId(

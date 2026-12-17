@@ -23,9 +23,9 @@ import { compareTopicPins } from '@/store/chat/slices/topic/selectors';
 import { type ProjectListItem, useLoadedProjectList, useProjectStore } from '@/store/project';
 import { useProjectDirectoryStore, useProjectTopics } from '@/store/projectWorkingDirectory';
 
-import { openCreateLegalProjectModal } from './CreateProjectModal';
 import { legalChatPath } from './navigation';
 import { ProjectMenu } from './ProjectMenu';
+import { openProjectSettingsModal } from './ProjectSettingsModal';
 import { SidebarSection } from './SidebarSection';
 
 const styles = stylex.create({
@@ -98,7 +98,13 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
   const { t } = useTranslation(['project', 'topic']);
   const { allowed } = usePermission('create_content');
   const [query] = useSearchParams();
-  const [open, setOpen] = useState(query.get('project') === project.id);
+  const selected = query.get('project') === project.id;
+  const [previousSelection, setPreviousSelection] = useState(selected);
+  const [open, setOpen] = useState(selected);
+  if (selected !== previousSelection) {
+    setPreviousSelection(selected);
+    if (selected) setOpen(true);
+  }
   const navigate = useWorkspaceAwareNavigate();
   const startTopic = () => {
     setOpen(true);
@@ -110,11 +116,11 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
         aria-expanded={open}
         aria-label={project.name}
         icon={project.avatar ? projectIcon(project) : FolderOpen}
-        iconColor={query.get('project') === project.id ? cssVar.colorText : undefined}
+        iconColor={selected ? cssVar.colorText : undefined}
         role="button"
         tabIndex={0}
         title={project.name}
-        titleColor={query.get('project') === project.id ? cssVar.colorText : undefined}
+        titleColor={selected ? cssVar.colorText : undefined}
         actions={() => (
           <>
             <ActionIcon
@@ -132,7 +138,7 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
               project={project}
               onStartTopic={startTopic}
               onDeleted={() => {
-                if (query.get('project') === project.id) navigate('/');
+                if (selected) navigate('/');
               }}
             />
           </>
@@ -174,7 +180,7 @@ export const LegalProjects = () => {
           icon={Plus}
           size="small"
           title={t('create.title')}
-          onClick={() => openCreateLegalProjectModal()}
+          onClick={() => openProjectSettingsModal()}
         />
       }
     >
@@ -188,7 +194,7 @@ export const LegalProjects = () => {
           <EmptyNavItem
             disabled={!allowed}
             title={t('sidebar.emptyAction')}
-            onClick={openCreateLegalProjectModal}
+            onClick={() => openProjectSettingsModal()}
           />
         }
         onRetry={sync.revalidate}

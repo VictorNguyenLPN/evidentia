@@ -6,7 +6,7 @@ import { densityTokens } from '@/styles/density.stylex';
 
 import type { LegalDisplayPreferences } from './catalogue';
 
-export const EMBEDDING_DONUT_SIZE = 168;
+export const OVERVIEW_DONUT_SIZE = 168;
 
 export const legalDocumentColumns = {
   title: { key: 'title', titleKey: 'sharedLegal.documentTitle' },
@@ -32,13 +32,24 @@ export const catalogueLayout = stylex.create({
     },
     gap: densityTokens['--lobe-density-section-gap'],
   },
-  embeddingPanel: { containerType: 'inline-size' },
-  embeddingBody: {
-    alignItems: 'center',
+  overviewPanel: {
+    borderColor: cssVar.colorBorderSecondary,
+    borderRadius: cssVar.borderRadiusLG,
+    borderStyle: 'solid',
+    borderWidth: 1,
+    containerType: 'inline-size',
+    minWidth: 0,
+    paddingBlock: densityTokens['--lobe-density-content-gap'],
+    paddingInline: densityTokens['--lobe-density-card-padding'],
+  },
+  overviewHeading: { fontSize: 16, fontWeight: 600, margin: 0 },
+  overviewDonut: { width: OVERVIEW_DONUT_SIZE },
+  overviewBody: {
+    alignItems: 'start',
     display: 'grid',
     gap: densityTokens['--lobe-density-section-gap'],
     gridTemplateColumns: {
-      'default': `${EMBEDDING_DONUT_SIZE}px minmax(0, 1fr)`,
+      'default': `${OVERVIEW_DONUT_SIZE}px minmax(0, 1fr)`,
       '@container (max-width: 340px)': 'minmax(0, 1fr)',
     },
   },
@@ -64,7 +75,17 @@ export const catalogueLayout = stylex.create({
     fontSize: densityTokens['--lobe-density-font-size'],
     marginBlock: densityTokens['--lobe-density-section-gap'],
   },
-  search: { flexGrow: '1', flexShrink: '1', flexBasis: '240px', maxWidth: 560, minWidth: 0 },
+  search: {
+    alignItems: 'center',
+    display: 'flex',
+    flexGrow: '1',
+    flexShrink: '1',
+    flexBasis: '280px',
+    gap: 8,
+    maxWidth: 560,
+    minWidth: 0,
+  },
+  searchInput: { flex: '1', minWidth: 0 },
   searchMobile: { flexGrow: '1', flexShrink: '1', flexBasis: '0' },
   grid: {
     display: 'grid',

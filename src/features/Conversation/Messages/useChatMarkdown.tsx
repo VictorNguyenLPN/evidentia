@@ -17,7 +17,7 @@ import { type MarkdownElement, markdownElements } from '../Markdown/plugins';
 // filter on the user-message hook.
 const assistantMarkdownElements = markdownElements.filter((s) => s.scope !== 'user');
 
-const rehypePlugins = assistantMarkdownElements
+const assistantRehypePlugins = assistantMarkdownElements
   .map((element: MarkdownElement) => element.rehypePlugin)
   .filter(Boolean);
 const remarkPlugins = assistantMarkdownElements
@@ -108,7 +108,7 @@ export const useChatMarkdown = ({
         headerMultiple: 0.4,
         lineHeight: 1.75,
         marginMultiple: 1.5,
-        rehypePlugins,
+        rehypePlugins: assistantRehypePlugins,
         remarkPlugins,
         showFootnotes: !citations?.length || citations.every((item) => item.title !== item.url),
       }) satisfies Partial<MarkdownProps>,

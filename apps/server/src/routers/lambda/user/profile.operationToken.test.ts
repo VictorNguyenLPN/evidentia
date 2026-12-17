@@ -49,7 +49,9 @@ describe('userRouter.getUserState with a run operation token', () => {
     vi.clearAllMocks();
     vi.mocked(getReferralStatus).mockResolvedValue(undefined);
     vi.mocked(getSubscriptionPlan).mockResolvedValue(Plans.Free);
-    vi.mocked(getActiveServiceModelRecommendations).mockResolvedValue({ llm: 'recommended-llm' });
+    vi.mocked(getActiveServiceModelRecommendations).mockResolvedValue({
+      llm: { model: 'recommended-llm', provider: 'google' },
+    });
     vi.mocked(UserModel).mockImplementation(function () {
       return {
         getUserSettings: vi.fn().mockResolvedValue(settings),
@@ -89,6 +91,8 @@ describe('userRouter.getUserState with a run operation token', () => {
 
     expect(state.email).toBe('owner@example.com');
     expect(state.settings).toEqual(settings);
-    expect(state.serviceModelRecommendations).toEqual({ llm: 'recommended-llm' });
+    expect(state.serviceModelRecommendations).toEqual({
+      llm: { model: 'recommended-llm', provider: 'google' },
+    });
   });
 });

@@ -83,6 +83,18 @@ export class ClientRuntimeStreamSink implements StreamSink {
     }
 
     if (event.type === 'stream_end') {
+      const processingDuration = (event.data as { processingDuration?: number } | undefined)
+        ?.processingDuration;
+      if (this.session.assistantMessageId && processingDuration !== undefined) {
+        this.get().internal_dispatchMessage(
+          {
+            id: this.session.assistantMessageId,
+            type: 'updateMessageMetadata',
+            value: { processingDuration },
+          },
+          { operationId: this.operationId },
+        );
+      }
       this.get().updateOperationMetadata(this.operationId, { streamRetry: undefined });
       return;
     }

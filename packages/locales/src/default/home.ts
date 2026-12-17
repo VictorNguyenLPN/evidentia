@@ -142,6 +142,7 @@ export default {
   'legal.mode.chatHeading': "What's on agenda today?",
   'legal.mode.chatPlaceholder': 'Ask a legal question',
   'legal.mode.chooseProject': 'Choose project',
+  'legal.mode.temporary': 'Temporary',
   'legal.mode.work': 'Work',
   'legal.mode.workInProject': 'Work in a project',
   'legal.mode.workPlaceholder': 'Describe your legal task',

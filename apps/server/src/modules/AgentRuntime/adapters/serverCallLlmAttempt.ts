@@ -28,6 +28,7 @@ import type {
   ModelPerformance,
   ModelReasoning,
   ModelUsage,
+  PublicLawSearch,
 } from '@lobechat/types';
 import { AgentRuntimeErrorType, ChatErrorType } from '@lobechat/types';
 import { pickString, toRecord } from '@lobechat/utils/object';
@@ -108,6 +109,7 @@ interface CreateServerCallLlmAttemptInput {
   onFirstChunk: () => void;
   operationLogId: string;
   provider: string;
+  publicLawSearch?: PublicLawSearch;
   resolved: ServerCallLlmTooling['resolved'];
   topicId?: string;
   trigger?: unknown;
@@ -245,6 +247,7 @@ export class ServerCallLlmAttempt {
     onFirstChunk,
     operationLogId,
     provider,
+    publicLawSearch,
     resolved,
     topicId,
     trigger,
@@ -262,6 +265,7 @@ export class ServerCallLlmAttempt {
     this.onFirstChunk = onFirstChunk;
     this.operationLogId = operationLogId;
     this.provider = provider;
+    if (publicLawSearch) this.grounding = { publicLaw: publicLawSearch };
     this.resolved = resolved;
     this.runtimeMetadata = {
       agentShare: agentShareVisitorIds,
@@ -292,6 +296,7 @@ export class ServerCallLlmAttempt {
         })
       : undefined;
     try {
+      if (this.grounding) await this.publishGrounding(this.grounding);
       await this.executeModelCall();
     } catch (error) {
       if (isInvocationDeadlineAbort(this.deadline?.signal)) {
@@ -322,6 +327,13 @@ export class ServerCallLlmAttempt {
     } finally {
       this.deadline?.dispose();
     }
+  }
+
+  private async publishGrounding(grounding: GroundingSearch) {
+    await this.ctx.streamManager.publishStreamChunk(this.ctx.operationId, this.ctx.stepIndex, {
+      chunkType: 'grounding',
+      grounding,
+    });
   }
 
   private async executeModelCall(): Promise<void> {
@@ -369,16 +381,9 @@ export class ServerCallLlmAttempt {
         },
         onGrounding: async (groundingData) => {
           log(`[${this.operationLogId}][grounding] %O`, groundingData);
-          this.grounding = groundingData;
-
-          await this.ctx.streamManager.publishStreamChunk(
-            this.ctx.operationId,
-            this.ctx.stepIndex,
-            {
-              chunkType: 'grounding',
-              grounding: groundingData,
-            },
-          );
+          const publicLaw = this.grounding?.publicLaw;
+          this.grounding = publicLaw ? { ...groundingData, publicLaw } : groundingData;
+          if (this.grounding) await this.publishGrounding(this.grounding);
         },
         onReasoningPart: async (part) => {
           this.onFirstChunk();

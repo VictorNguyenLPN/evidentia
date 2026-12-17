@@ -12,15 +12,17 @@ describe('getShareTurnedOffToolIds', () => {
     ).toEqual(['mcp-x', 'lobe-user-memory', 'lobe-web-browsing']);
   });
 
-  it('keeps web browsing on when no search mode is stored', () => {
-    expect(getShareTurnedOffToolIds({ chatConfig: { memory: { enabled: true } } })).toEqual([]);
+  it('keeps web browsing off when no search mode is stored', () => {
+    expect(getShareTurnedOffToolIds({ chatConfig: { memory: { enabled: true } } })).toEqual([
+      'lobe-web-browsing',
+    ]);
   });
 });
 
 describe('getShareAgentEnabledToolIds', () => {
   it('counts pinned plugins, runtime-managed tools and on-demand builtins in agent mode', () => {
     const ids = getShareAgentEnabledToolIds({
-      chatConfig: { memory: { enabled: true } },
+      chatConfig: { memory: { enabled: true }, searchMode: 'auto' },
       plugins: ['mcp-pinned'],
     });
 

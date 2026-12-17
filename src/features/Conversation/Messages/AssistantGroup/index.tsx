@@ -2,10 +2,10 @@
 
 import { findLatestWorkRootOperationId } from '@lobechat/conversation-flow';
 import type { AssistantContentBlock, EmojiReaction, UISignalCallbacksBlock } from '@lobechat/types';
-import { Flexbox, Tag, Text } from '@lobehub/ui';
+import { Flexbox, Tag } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import type { MouseEventHandler, ReactNode } from 'react';
-import { memo, Suspense, useCallback, useMemo } from 'react';
+import { memo, Suspense, use, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MESSAGE_ACTION_BAR_PORTAL_ATTRIBUTES } from '@/const/messageActionPortal';
@@ -25,6 +25,7 @@ import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors, userProfileSelectors } from '@/store/user/selectors';
 import { sx } from '@/styles/sx';
 
+import { ConversationStepDetailsContext } from '../../components/ConversationStepDetailsContext';
 import { ReactionDisplay } from '../../components/Reaction';
 import { useAgentMeta } from '../../hooks';
 import {
@@ -35,8 +36,8 @@ import {
 } from '../../store';
 import type { SteerContinuation } from '../../store/slices/data/steerChains';
 import { InterruptedHint } from '../Assistant/components/InterruptedHint';
+import { AssistantMessageExtra } from '../Assistant/Extra';
 import { ActionRowSpacer } from '../components/ActionRowSpacer';
-import { Usage } from '../components/Extras/Usage';
 import { MessageBranch } from '../components/MessageBranch';
 import { RefreshingIndicator } from '../components/RefreshingIndicator';
 import {
@@ -152,9 +153,14 @@ const GroupMessage = memo<GroupMessageProps>(
     const streamingExpandLevel = useUserStore(
       userGeneralSettingsSelectors.workflowStreamingExpandLevel,
     );
+    const showStepDetails = use(ConversationStepDetailsContext);
     const workflowExpandLevel = useMemo(
-      () => resolveWorkflowExpandLevel(defaultWorkflowExpandLevel, streamingExpandLevel),
-      [defaultWorkflowExpandLevel, streamingExpandLevel],
+      () =>
+        resolveWorkflowExpandLevel(
+          defaultWorkflowExpandLevel ?? (showStepDetails ? 'full' : undefined),
+          streamingExpandLevel,
+        ),
+      [defaultWorkflowExpandLevel, showStepDetails, streamingExpandLevel],
     );
 
     // Collect fileList from all children blocks
@@ -226,7 +232,6 @@ const GroupMessage = memo<GroupMessageProps>(
     );
     const interrupted = groupInterrupted || blockInterrupted;
 
-    const showMessageUsage = useUserStore(userGeneralSettingsSelectors.showMessageUsage);
     const addReaction = useConversationStore((s) => s.addReaction);
     const removeReaction = useConversationStore((s) => s.removeReaction);
     const userId = useUserStore(userProfileSelectors.userId)!;
@@ -325,36 +330,7 @@ const GroupMessage = memo<GroupMessageProps>(
                 {actionBarHolder}
               </>
             )}
-            {/* Model + token usage rides the action row instead of claiming a
-                band of its own between the answer and the round's artifacts. */}
-            {showMessageUsage && model && (
-              <Flexbox horizontal align={'center'} paddingInline={8}>
-                <Usage model={model} performance={performance} provider={provider!} usage={usage} />
-              </Flexbox>
-            )}
-            {!showMessageUsage && model && (
-              <Text fontSize={12} type="secondary">
-                {model}
-              </Text>
-            )}
           </>
-        }
-        belowMessage={
-          // Virtual round artifacts (edited files / Goal handoffs) are derived
-          // from the group's tool calls and stay visible after the tool steps
-          // collapse. They sit above the action row — they are the round's
-          // result, while the action row is chrome about the message. Only
-          // mount the wrapper when one exists: a work anchor can be present
-          // while `MessageWorks` itself resolves to null.
-          editedFiles.length > 0 || operationGoals.length > 0 ? (
-            <Flexbox gap={8}>
-              {editedFiles.length > 0 && <EditedFilesCard entries={editedFiles} />}
-              {operationGoals.length > 0 && <GoalTaskCard goals={operationGoals} />}
-              {workRootOperationId && <MessageWorks rootOperationId={workRootOperationId} />}
-            </Flexbox>
-          ) : workRootOperationId ? (
-            <MessageWorks rootOperationId={workRootOperationId} />
-          ) : undefined
         }
         customAvatarRender={
           isSupervisor
@@ -366,6 +342,30 @@ const GroupMessage = memo<GroupMessageProps>(
                 />
               )
             : undefined
+        }
+        messageExtra={
+          <>
+            {interrupted && <InterruptedHint />}
+            {/* Keep the round's artifacts visible above the usage footer when the tool steps fold. */}
+            {editedFiles.length > 0 || operationGoals.length > 0 ? (
+              <Flexbox gap={8}>
+                {editedFiles.length > 0 && <EditedFilesCard entries={editedFiles} />}
+                {operationGoals.length > 0 && <GoalTaskCard goals={operationGoals} />}
+                {workRootOperationId && <MessageWorks rootOperationId={workRootOperationId} />}
+              </Flexbox>
+            ) : workRootOperationId ? (
+              <MessageWorks rootOperationId={workRootOperationId} />
+            ) : undefined}
+            <AssistantMessageExtra
+              content={lastAssistantMsg?.content ?? item.content}
+              id={tailId}
+              model={model ?? undefined}
+              performance={performance}
+              provider={provider ?? undefined}
+              usage={usage}
+            />
+            {footerRender}
+          </>
         }
         titleAddon={
           <>
@@ -391,8 +391,6 @@ const GroupMessage = memo<GroupMessageProps>(
               content={lastAssistantMsg?.content}
               contentId={groupChains.length > 0 ? undefined : contentId}
               continuations={groupChains}
-              // Folding a finished turn's process is the default behavior now
-              // (graduated from Labs) — always on for the conversation.
               defaultWorkflowExpandLevel={workflowExpandLevel}
               disableEditing={disableEditing}
               id={id}
@@ -410,8 +408,6 @@ const GroupMessage = memo<GroupMessageProps>(
             <FileListViewer items={aggregatedFileList} />
           </div>
         )}
-        {interrupted && <InterruptedHint />}
-        {footerRender}
         <Suspense fallback={null}>
           {editing && contentId && <EditState content={lastAssistantMsg?.content} id={contentId} />}
         </Suspense>

@@ -8,6 +8,7 @@ import { useNavLayout } from './useNavLayout';
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 
 const useSession = vi.hoisted(() => vi.fn());
+const adminUrl = vi.hoisted(() => vi.fn());
 vi.mock('@/libs/better-auth/authClient', async (importOriginal) => ({
   ...(await importOriginal<typeof AuthClient>()),
   useSession,
@@ -15,11 +16,17 @@ vi.mock('@/libs/better-auth/authClient', async (importOriginal) => ({
 
 vi.mock('@/store/serverConfig', () => ({
   featureFlagsSelectors: 'featureFlags',
-  useServerConfigStore: () => ({ hideGitHub: true }),
+  useServerConfigStore: (
+    selector: string | ((state: { serverConfig: { adminUrl?: string } }) => unknown),
+  ) =>
+    typeof selector === 'function'
+      ? selector({ serverConfig: { adminUrl: adminUrl() } })
+      : { hideGitHub: true },
 }));
 
 beforeEach(() => {
   useSession.mockReturnValue({ data: null });
+  adminUrl.mockReturnValue('https://admin.example.com');
 });
 
 it('exposes legal chat and both libraries without a product flag', () => {
@@ -37,8 +44,19 @@ it.each(['admin', 'user,admin'])('includes the admin link for role %s', (role) =
   useSession.mockReturnValue({ data: { user: { role } } });
   const { result } = renderHook(() => useNavLayout());
   expect(result.current.topNavItems).toContainEqual(
-    expect.objectContaining({ key: 'admin', title: 'admin.title', url: '/admin' }),
+    expect.objectContaining({
+      key: 'admin',
+      title: 'admin.title',
+      url: 'https://admin.example.com',
+    }),
   );
+});
+
+it('omits the admin link when the deployment has no Admin origin', () => {
+  adminUrl.mockReturnValue(undefined);
+  useSession.mockReturnValue({ data: { user: { role: 'admin' } } });
+  const { result } = renderHook(() => useNavLayout());
+  expect(result.current.topNavItems.some(({ key }) => key === 'admin')).toBe(false);
 });
 
 it.each(['user', 'workspace-admin', null])('omits the admin link for role %s', (role) => {

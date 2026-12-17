@@ -1,17 +1,20 @@
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
 import type {
+  SharedLegalCatalogueFacet,
+  SharedLegalCataloguePage,
   SharedLegalDocument,
-  SharedLegalDocumentSummary,
   SharedLegalEmbeddingSummary,
 } from '@/types/legalDocument';
 
 export interface LegalDocumentState {
+  cataloguePages: Record<string, SharedLegalCataloguePage>;
+  catalogueReplica: ReplicaState<SharedLegalCataloguePage>;
   detail: Record<string, SharedLegalDocument>;
   detailReplica: ReplicaState<SharedLegalDocument>;
   embeddingSummaries: Record<string, SharedLegalEmbeddingSummary>;
   embeddingSummaryReplica: ReplicaState<SharedLegalEmbeddingSummary>;
-  listReplica: ReplicaState<SharedLegalDocumentSummary[]>;
-  lists: Record<string, SharedLegalDocumentSummary[]>;
+  facets: Record<string, SharedLegalCatalogueFacet[]>;
+  facetsReplica: ReplicaState<SharedLegalCatalogueFacet[]>;
 }
 
 export const initialState: LegalDocumentState = {
@@ -19,6 +22,8 @@ export const initialState: LegalDocumentState = {
   detailReplica: createReplicaState(),
   embeddingSummaries: {},
   embeddingSummaryReplica: createReplicaState(),
-  lists: {},
-  listReplica: createReplicaState(),
+  cataloguePages: {},
+  catalogueReplica: createReplicaState(),
+  facets: {},
+  facetsReplica: createReplicaState(),
 };

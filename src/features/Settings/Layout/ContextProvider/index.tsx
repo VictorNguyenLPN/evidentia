@@ -6,9 +6,11 @@ import { createContext, use } from 'react';
 interface SettingsContextType {
   showOpenAIApiKey?: boolean;
   showOpenAIProxyUrl?: boolean;
+  systemAdmin?: boolean;
 }
 
 const SettingsContext = createContext<SettingsContextType | null>(null);
+export const useIsAdminProviderSettings = () => !!use(SettingsContext)?.systemAdmin;
 
 export const useSettingsContext = () => {
   const context = use(SettingsContext);

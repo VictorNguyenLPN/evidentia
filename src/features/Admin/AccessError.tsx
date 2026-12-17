@@ -11,11 +11,13 @@ export const AdminAccessError = ({ status }: { status: 401 | 403 }) => {
   if (status === 403) {
     return (
       <AsyncError
-        action={<Button href="/">{t('forbidden.backHome')}</Button>}
         description={t('admin.accessDenied', { ns: 'common' })}
         error={{ status }}
         title={t('forbidden.title')}
         variant="page"
+        action={
+          <Button href={import.meta.env.VITE_ADMIN_MAIN_ORIGIN}>{t('forbidden.backHome')}</Button>
+        }
       />
     );
   }

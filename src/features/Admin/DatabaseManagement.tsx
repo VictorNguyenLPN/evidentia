@@ -47,7 +47,7 @@ export const DatabaseManagement = () => {
   const mobile = useIsMobileWeb();
   const [params, setParams] = useSearchParams();
   const view = params.get('view');
-  const tab = view === 'vector' || view === 'graph' ? view : 'postgres';
+  const tab = view === 'vector' || view === 'graph' || view === 'public-laws' ? view : 'postgres';
   const attentionOnly = params.get('indexes') === 'attention';
   const sync = adminActions.useFetchDatabase(viewerId);
   const snapshot = useAdminStore((state) => state.databases[viewerId]);
@@ -183,7 +183,13 @@ export const DatabaseManagement = () => {
       listSlot: 'extra',
       render: (row) => (
         <Tag color={row.ready ? 'success' : 'warning'}>
-          {t(row.ready ? 'admin.db.indexReady' : 'admin.db.indexNotReady')}
+          {t(
+            row.ready
+              ? 'admin.db.indexReady'
+              : row.missing
+                ? 'admin.db.indexMissing'
+                : 'admin.db.indexNotReady',
+          )}
         </Tag>
       ),
       title: t('admin.status'),
@@ -242,7 +248,7 @@ export const DatabaseManagement = () => {
                   </Text>
                   <Text type="secondary">
                     {t('admin.db.postgresVersion', {
-                      version: snapshot.postgresVersion.split(' ')[0],
+                      version: snapshot.postgresVersion?.split(' ')[0] ?? unavailable,
                     })}
                   </Text>
                 </Flexbox>
@@ -282,82 +288,78 @@ export const DatabaseManagement = () => {
               />
             </>
           )}
+          {tab === 'public-laws' && (
+            <Flexbox as="section" gap={12}>
+              <div {...stylex.props(databaseChartStyles.grid)}>
+                <Flexbox gap={12} {...stylex.props(databaseChartStyles.panel)}>
+                  <div {...stylex.props(catalogueLayout.toolbar)}>
+                    <h2 {...stylex.props(databaseChartStyles.title)}>
+                      {t('admin.db.coverageInventory')}
+                    </h2>
+                    {coverageAvailable && (
+                      <Button
+                        loading={operations.coverage?.state === 'pending'}
+                        size="small"
+                        onClick={refreshCoverage}
+                      >
+                        {t('admin.db.checkCoverage')}
+                      </Button>
+                    )}
+                  </div>
+                  {operationError('coverage')}
+                  {coverage ? (
+                    <Flexbox horizontal align="center" aria-live="polite" gap={14} wrap="wrap">
+                      {!!coverage.value.eligibleDocumentCount && (
+                        <PublicLawCoverageChart coverage={coverage.value} />
+                      )}
+                      <Flexbox gap={4}>
+                        <Text>
+                          {coverage.value.eligibleDocumentCount
+                            ? t('admin.db.coverage', {
+                                completed: number.format(coverage.value.documentCount),
+                                eligible: number.format(coverage.value.eligibleDocumentCount),
+                                vectors: number.format(coverage.value.vectorCount),
+                              })
+                            : t('admin.db.noEligibleDocuments')}
+                        </Text>
+                        {!!coverage.value.eligibleDocumentCount && (
+                          <Text type="secondary">
+                            {t('admin.db.coverageRemaining', {
+                              count: number.format(
+                                coverage.value.eligibleDocumentCount - coverage.value.documentCount,
+                              ),
+                            })}
+                          </Text>
+                        )}
+                        <Text fontSize={12} type="secondary">
+                          {formatCheckedAt(coverage.checkedAt)}
+                        </Text>
+                      </Flexbox>
+                    </Flexbox>
+                  ) : (
+                    <Text type="secondary">
+                      {t(coverageAvailable ? 'admin.notChecked' : 'admin.db.coverageUnavailable')}
+                    </Text>
+                  )}
+                </Flexbox>
+                <Flexbox as="section" gap={12} {...stylex.props(databaseChartStyles.panel)}>
+                  <h2 {...stylex.props(databaseChartStyles.title)}>{t('admin.db.ingestTitle')}</h2>
+                  <Text type="secondary">{t('admin.db.ingestDescription')}</Text>
+                  {snapshot.publicLawIngestConfig ? (
+                    <PublicLawIngestControl
+                      available={!!coverageAvailable}
+                      config={snapshot.publicLawIngestConfig}
+                    />
+                  ) : (
+                    <Text type="secondary">{unavailable}</Text>
+                  )}
+                </Flexbox>
+              </div>
+              {coverage && <PublicLawEmbeddingModels coverage={coverage.value} mobile={mobile} />}
+            </Flexbox>
+          )}
           {tab === 'vector' && (
             <>
-              <Flexbox as="section" gap={12}>
-                <div {...stylex.props(databaseChartStyles.grid)}>
-                  <Flexbox gap={12} {...stylex.props(databaseChartStyles.panel)}>
-                    <div {...stylex.props(catalogueLayout.toolbar)}>
-                      <h2 {...stylex.props(databaseChartStyles.title)}>
-                        {t('admin.db.coverageTitle')}
-                      </h2>
-                      {coverageAvailable && (
-                        <Button
-                          loading={operations.coverage?.state === 'pending'}
-                          size="small"
-                          onClick={refreshCoverage}
-                        >
-                          {t('admin.db.checkCoverage')}
-                        </Button>
-                      )}
-                    </div>
-                    {operationError('coverage')}
-                    {coverage ? (
-                      <Flexbox horizontal align="center" aria-live="polite" gap={14} wrap="wrap">
-                        {!!coverage.value.eligibleDocumentCount && (
-                          <PublicLawCoverageChart coverage={coverage.value} />
-                        )}
-                        <Flexbox gap={4}>
-                          <Text>
-                            {coverage.value.eligibleDocumentCount
-                              ? t('admin.db.coverage', {
-                                  completed: number.format(coverage.value.documentCount),
-                                  eligible: number.format(coverage.value.eligibleDocumentCount),
-                                  vectors: number.format(coverage.value.vectorCount),
-                                })
-                              : t('admin.db.noEligibleDocuments')}
-                          </Text>
-                          {!!coverage.value.eligibleDocumentCount && (
-                            <Text type="secondary">
-                              {t('admin.db.coverageRemaining', {
-                                count: number.format(
-                                  coverage.value.eligibleDocumentCount -
-                                    coverage.value.documentCount,
-                                ),
-                              })}
-                            </Text>
-                          )}
-                          <Text fontSize={12} type="secondary">
-                            {formatCheckedAt(coverage.checkedAt)}
-                          </Text>
-                        </Flexbox>
-                      </Flexbox>
-                    ) : (
-                      <Text type="secondary">
-                        {t(coverageAvailable ? 'admin.notChecked' : 'admin.db.coverageUnavailable')}
-                      </Text>
-                    )}
-                  </Flexbox>
-                  <Flexbox as="section" gap={12} {...stylex.props(databaseChartStyles.panel)}>
-                    <h2 {...stylex.props(databaseChartStyles.title)}>
-                      {t('admin.db.ingestTitle')}
-                    </h2>
-                    <Text type="secondary">{t('admin.db.ingestDescription')}</Text>
-                    {snapshot.publicLawIngestConfig ? (
-                      <PublicLawIngestControl
-                        available={!!coverageAvailable}
-                        config={snapshot.publicLawIngestConfig}
-                        onSettled={async () => {
-                          await Promise.all([refreshCoverage(), sync.revalidate()]);
-                        }}
-                      />
-                    ) : (
-                      <Text type="secondary">{unavailable}</Text>
-                    )}
-                  </Flexbox>
-                </div>
-                {coverage && <PublicLawEmbeddingModels coverage={coverage.value} mobile={mobile} />}
-              </Flexbox>
               <Flexbox as="section" gap={8}>
                 <div {...stylex.props(catalogueLayout.toolbar)}>
                   <Text as="h2" fontSize={16} style={{ margin: 0 }} weight={600}>
@@ -515,11 +517,20 @@ export const DatabaseManagement = () => {
           {t('admin.db.refresh')}
         </Button>
       </div>
+      {!!snapshot?.failedSections?.length && (
+        <Text role="status" type="warning">
+          {t('admin.db.partialFailure', {
+            sections: snapshot.failedSections
+              .map((section) => t(`admin.db.tab.${section === 'tables' ? 'postgres' : section}`))
+              .join(', '),
+          })}
+        </Text>
+      )}
       <Tabs
         activeKey={tab}
         size="small"
         styles={{ panel: { paddingBlockStart: 16 } }}
-        items={(['postgres', 'vector', 'graph'] as const).map((key) => ({
+        items={(['postgres', 'vector', 'graph', 'public-laws'] as const).map((key) => ({
           children: key === tab ? content : undefined,
           key,
           label: t(`admin.db.tab.${key}`),

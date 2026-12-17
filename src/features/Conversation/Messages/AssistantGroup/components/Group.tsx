@@ -1,7 +1,7 @@
 import { Flexbox } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
-import { Fragment, memo, useMemo } from 'react';
+import { Fragment, memo, use, useMemo } from 'react';
 
 import { ContentLoading } from '@/features/Conversation/Messages/components/ContentLoading';
 import { useChatStore } from '@/store/chat';
@@ -12,6 +12,7 @@ import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 import type { AssistantContentBlock } from '@/types/index';
 
+import { ConversationStepDetailsContext } from '../../../components/ConversationStepDetailsContext';
 import { messageStateSelectors, useConversationStore } from '../../../store';
 import { MessageAggregationContext } from '../../Contexts/MessageAggregationContext';
 import { formatReasoningDuration } from '../toolDisplayNames';
@@ -65,6 +66,7 @@ const Group = memo<GroupChildrenProps>(
     isLatestItem,
     enableProcessFold,
   }) => {
+    const showStepDetails = use(ConversationStepDetailsContext);
     const chains = useMemo<GroupChainInput[]>(
       () => [{ blocks, contentId, id }, ...(continuations ?? [])],
       [blocks, contentId, continuations, id],
@@ -237,6 +239,7 @@ const Group = memo<GroupChildrenProps>(
       const durationMs = chainDurations[index] ?? 0;
       return (
         <ProcessFold
+          defaultExpanded={showStepDetails}
           durationText={durationMs >= 1000 ? formatReasoningDuration(durationMs) : undefined}
           key={view.id}
           stepCount={countAssistantLlmCalls(view.segments)}

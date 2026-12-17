@@ -23,7 +23,6 @@ const DEFAULT_MENU: MessageActionSlot[] = [
   'comments',
   'fork',
   'branching',
-  'collapse',
   'divider',
   'share',
   'select',

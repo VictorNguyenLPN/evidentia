@@ -25,6 +25,7 @@ import { useSaveState } from '@/hooks/useSaveState';
 import { useUserStore } from '@/store/user';
 
 import { RoleModelPicker } from '../RoleModelPicker';
+import { isSameModel } from '../serviceModelState';
 
 const ServiceModelForm = ({ scope = 'personal' }: { scope?: 'personal' | 'workspace' }) =>
   scope === 'workspace' ? <WorkspaceServiceModels /> : <ServiceModels />;
@@ -84,7 +85,7 @@ const ServiceModels = ({ workspaceRoles }: { workspaceRoles?: ServiceModelSelect
                 role={role}
                 value={value}
                 followsRecommendation={
-                  !getServiceModelSelection(role, settings) && value.model === recommendation.model
+                  !getServiceModelSelection(role, settings) && isSameModel(value, recommendation)
                 }
                 onChange={(choice) => {
                   setSaveRole(role);

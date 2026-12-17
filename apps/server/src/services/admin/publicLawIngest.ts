@@ -1,149 +1,30 @@
-import { createHash } from 'node:crypto';
-
-import { getModelPropertyWithFallback } from '@lobechat/model-runtime/getModelPropertyWithFallback';
+import type { ModelRuntime } from '@lobechat/model-runtime';
 import type { FilesConfigItem } from '@lobechat/types';
 import { legalDocumentMarkdown } from '@lobechat/utils/legalDocument';
 import { TRPCError } from '@trpc/server';
 import { and, asc, eq, exists, notExists, sql } from 'drizzle-orm';
 import { chunk, withTimeout } from 'es-toolkit';
-import { LOBE_DEFAULT_MODEL_LIST, ModelProvider } from 'model-bank';
-import { AiProviderBaseURLSchema } from 'model-bank/aiProvider';
-import { DEFAULT_MODEL_PROVIDER_LIST } from 'model-bank/modelProviders';
-import { z } from 'zod';
+import { ModelProvider } from 'model-bank';
 
-import { ADMIN_PUBLIC_LAW_CUSTOM_PROVIDER } from '@/const/admin';
 import { legalDocumentChunks, legalDocumentEmbeddings, legalDocuments } from '@/database/schemas';
 import type { LobeChatDatabase, Transaction } from '@/database/types';
 import { insertInBatches } from '@/database/utils/batchInsert';
-import { knowledgeEnv } from '@/envs/knowledge';
-import { parseFilesConfig } from '@/server/globalConfig/parseFilesConfig';
-import type {
-  AdminPublicLawIngestBatch,
-  AdminPublicLawIngestConfig,
-  AdminPublicLawIngestInput,
-  AdminPublicLawProviderCredentials,
-  AdminPublicLawProviderInput,
-} from '@/types/adminDatabase';
+import { readPublicLawIngestConfig } from '@/server/services/publicLaw/search';
+import type { AdminPublicLawIngestBatch, AdminPublicLawIngestInput } from '@/types/adminDatabase';
+
+export {
+  previewPublicLawSearch,
+  readPublicLawIngestConfig,
+  readPublicLawIngestMode,
+} from '@/server/services/publicLaw/search';
 
 const DOCUMENT_BATCH_SIZE = 16;
 const EMBEDDING_BATCH_SIZE = 16;
 const MAX_VECTOR_DIMENSIONS = 16_000;
 const PROVIDER_TIMEOUT_MS = 20_000;
-const fetchedModelSchema = z.object({
-  id: z.string().min(1).max(250),
-  type: z.string().nullish(),
-});
-
-const manualConfig = {
-  mode: 'manual',
-  providers: DEFAULT_MODEL_PROVIDER_LIST.map(({ id, name }) => ({ id, name })).sort((a, b) =>
-    a.name.localeCompare(b.name),
-  ),
-} satisfies AdminPublicLawIngestConfig;
-
-interface ProviderTarget {
-  apiKey?: string;
-  baseURL?: string;
-  id: string;
-  runtimeProvider: string;
-}
 
 const hasLegalText = sql`(coalesce(jsonb_array_length(${legalDocuments.body}->'preamble'), 0) > 0
   OR coalesce(jsonb_array_length(${legalDocuments.body}->'sections'), 0) > 0)`;
-
-export const readPublicLawIngestConfig = (): AdminPublicLawIngestConfig => {
-  const raw = knowledgeEnv.DEFAULT_FILES_CONFIG?.trim();
-  if (!raw) return manualConfig;
-  try {
-    const selection = parseFilesConfig(raw).embeddingModel;
-    return selection ? { mode: 'environment', selection } : manualConfig;
-  } catch {
-    return { mode: 'invalid' };
-  }
-};
-
-const assertProvider = (provider: string) => {
-  if (!Object.values<string>(ModelProvider).includes(provider)) {
-    throw new TRPCError({ code: 'BAD_REQUEST', message: 'Unknown server model provider' });
-  }
-};
-
-const resolveManualProvider = ({
-  apiKey,
-  baseURL,
-  provider,
-}: AdminPublicLawProviderInput): ProviderTarget => {
-  if (provider !== ADMIN_PUBLIC_LAW_CUSTOM_PROVIDER) {
-    assertProvider(provider);
-    return { apiKey, id: provider, runtimeProvider: provider };
-  }
-
-  if (!baseURL || !AiProviderBaseURLSchema.safeParse(baseURL).success) {
-    throw new TRPCError({ code: 'BAD_REQUEST', message: 'Enter a valid provider URL' });
-  }
-  const url = new URL(baseURL);
-  if (url.username || url.password || url.search || url.hash) {
-    throw new TRPCError({
-      code: 'BAD_REQUEST',
-      message: 'Enter a provider URL without credentials or query parameters',
-    });
-  }
-  const endpoint = url.href.replace(/\/+$/, '');
-  // Scope stored vectors to the endpoint so unrelated providers with the same model name never merge.
-  const fingerprint = createHash('sha256').update(endpoint).digest('hex').slice(0, 24);
-  return {
-    apiKey,
-    baseURL: endpoint,
-    id: `custom:${url.hostname.slice(0, 48)}:${fingerprint}`,
-    runtimeProvider: ModelProvider.OpenAI,
-  };
-};
-
-const getProviderRuntime = async ({ apiKey, baseURL, runtimeProvider }: ProviderTarget) => {
-  const { initModelRuntimeWithUserPayloadAsync } = await import('@/server/modules/ModelRuntime');
-  return initModelRuntimeWithUserPayloadAsync(runtimeProvider, {
-    ...(apiKey && { apiKey }),
-    ...(baseURL && { baseURL }),
-  });
-};
-
-export const fetchPublicLawEmbeddingModels = async (input: AdminPublicLawProviderInput) => {
-  if (readPublicLawIngestConfig().mode !== 'manual') {
-    throw new TRPCError({
-      code: 'PRECONDITION_FAILED',
-      message: 'The deployment controls model selection',
-    });
-  }
-  const target = resolveManualProvider(input);
-  try {
-    const response: unknown = await withTimeout(
-      async () => (await getProviderRuntime(target)).models(),
-      PROVIDER_TIMEOUT_MS,
-    );
-    const ids = new Set<string>();
-    for (const item of Array.isArray(response) ? response : []) {
-      const model = fetchedModelSchema.safeParse(item);
-      if (!model.success) continue;
-      const { id, type } = model.data;
-      const modelType =
-        type ??
-        (await getModelPropertyWithFallback<string>(
-          id,
-          'type',
-          target.id,
-          LOBE_DEFAULT_MODEL_LIST,
-        ));
-      if (modelType === 'embedding') ids.add(id);
-      if (ids.size === 500) break;
-    }
-    return Array.from(ids).sort();
-  } catch {
-    throw new TRPCError({
-      code: 'BAD_GATEWAY',
-      message: 'Could not fetch models from this provider',
-    });
-  }
-};
 
 const splitIngestText = (text: string) =>
   text.match(/[\s\S]{1,1800}(?:\s|$)|[\s\S]{1,1800}/gu) ?? [];
@@ -189,7 +70,11 @@ const prepareMissingChunks = async (tx: Transaction) => {
   return documents.length;
 };
 
-const storedEmbedding = (tx: Transaction, selection: FilesConfigItem, dimensions: number) =>
+const storedEmbedding = (
+  tx: LobeChatDatabase | Transaction,
+  selection: FilesConfigItem,
+  dimensions: number,
+) =>
   tx
     .select({ id: legalDocumentEmbeddings.chunkId })
     .from(legalDocumentEmbeddings)
@@ -203,20 +88,20 @@ const storedEmbedding = (tx: Transaction, selection: FilesConfigItem, dimensions
     );
 
 const processEmbeddingBatch = async (
-  tx: Transaction,
+  db: LobeChatDatabase,
   selection: FilesConfigItem,
   dimensions: number | undefined,
-  target: ProviderTarget,
+  createRuntime: () => Promise<ModelRuntime>,
   userId: string,
 ): Promise<AdminPublicLawIngestBatch> => {
-  const candidates = await tx
+  const candidates = await db
     .select({ id: legalDocumentChunks.id, text: legalDocumentChunks.text })
     .from(legalDocumentChunks)
     .innerJoin(legalDocuments, eq(legalDocuments.id, legalDocumentChunks.documentId))
     .where(
       and(
         hasLegalText,
-        dimensions ? notExists(storedEmbedding(tx, selection, dimensions)) : undefined,
+        dimensions ? notExists(storedEmbedding(db, selection, dimensions)) : undefined,
       ),
     )
     .orderBy(asc(legalDocumentChunks.id))
@@ -241,7 +126,7 @@ const processEmbeddingBatch = async (
     let result;
     try {
       result = await withTimeout(async () => {
-        const runtime = await getProviderRuntime(target);
+        const runtime = await createRuntime();
         const vectors: number[][] = [];
         let size = dimensions;
         for (const input of chunk(
@@ -295,13 +180,13 @@ const processEmbeddingBatch = async (
             );
       return { ...selection, chunkId: id, embedding };
     });
-    await tx.insert(legalDocumentEmbeddings).values(embeddings).onConflictDoNothing();
+    await db.insert(legalDocumentEmbeddings).values(embeddings).onConflictDoNothing();
   }
 
   if (!dimensions) return { dimensions: null, embedded: 0, stage: 'embedding', total: 0 };
-  const [counts] = await tx
+  const [counts] = await db
     .select({
-      embedded: sql<number>`count(*) FILTER (WHERE ${exists(storedEmbedding(tx, selection, dimensions))})::int`,
+      embedded: sql<number>`count(*) FILTER (WHERE ${exists(storedEmbedding(db, selection, dimensions))})::int`,
       total: sql<number>`count(*)::int`,
     })
     .from(legalDocumentChunks)
@@ -310,45 +195,49 @@ const processEmbeddingBatch = async (
   return { dimensions, stage: 'embedding', ...counts };
 };
 
-const requireManualCredentials = (credentials?: AdminPublicLawProviderCredentials) => {
-  if (!credentials?.apiKey) {
-    throw new TRPCError({ code: 'PRECONDITION_FAILED', message: 'Enter the provider API key' });
-  }
-  return credentials;
-};
-
 export const ingestPublicLawBatch = async (
   db: LobeChatDatabase,
   userId: string,
   input: AdminPublicLawIngestInput,
 ): Promise<AdminPublicLawIngestBatch> => {
-  const config = readPublicLawIngestConfig();
-  const requested = config.mode === 'environment' ? config.selection : input.selection;
-  if (!requested || config.mode === 'invalid') {
+  const config = await readPublicLawIngestConfig(db);
+  const selection = config.mode === 'environment' ? config.selection : input.selection;
+  if (!selection || config.mode === 'invalid') {
     throw new TRPCError({
       code: 'PRECONDITION_FAILED',
       message: 'Select an embedding provider and model',
     });
   }
-  const target =
-    config.mode === 'environment'
-      ? { id: requested.provider, runtimeProvider: requested.provider }
-      : resolveManualProvider({
-          ...requireManualCredentials(input.credentials),
-          provider: requested.provider,
-        });
-  assertProvider(target.runtimeProvider);
   if (
     input.dimensions &&
-    (requested.provider !== input.selection?.provider || requested.model !== input.selection.model)
+    (selection.provider !== input.selection?.provider || selection.model !== input.selection.model)
   ) {
     throw new TRPCError({
       code: 'PRECONDITION_FAILED',
       message: 'The embedding configuration changed',
     });
   }
+  if (config.mode === 'managed') {
+    const provider = config.providers.find(({ id }) => id === selection.provider);
+    if (!provider?.models.some(({ id }) => id === selection.model)) {
+      throw new TRPCError({
+        code: 'PRECONDITION_FAILED',
+        message: 'The selected embedding provider or model is no longer enabled',
+      });
+    }
+  } else if (!Object.values<string>(ModelProvider).includes(selection.provider)) {
+    throw new TRPCError({ code: 'BAD_REQUEST', message: 'Unknown server model provider' });
+  }
 
-  return db.transaction(async (tx) => {
+  const createRuntime = async () => {
+    const { initManagedProviderRuntime, initModelRuntimeWithUserPayloadAsync } =
+      await import('@/server/modules/ModelRuntime');
+    return config.mode === 'managed'
+      ? initManagedProviderRuntime(db, userId, selection.provider)
+      : initModelRuntimeWithUserPayloadAsync(selection.provider, {});
+  };
+
+  const preparedDocuments = await db.transaction(async (tx) => {
     const {
       rows: [lock],
     } = await tx.execute<{ locked: boolean }>(sql`
@@ -360,15 +249,10 @@ export const ingestPublicLawBatch = async (
         message: 'Another Public Laws ingest batch is running',
       });
     }
-    const preparedDocuments = await prepareMissingChunks(tx);
-    return preparedDocuments
-      ? { preparedDocuments, stage: 'preparing' }
-      : processEmbeddingBatch(
-          tx,
-          { model: requested.model, provider: target.id },
-          input.dimensions,
-          target,
-          userId,
-        );
+    return prepareMissingChunks(tx);
   });
+  // The operation lease owns the embedding batch. Keep network waits outside PostgreSQL transactions.
+  return preparedDocuments
+    ? { preparedDocuments, stage: 'preparing' }
+    : processEmbeddingBatch(db, selection, input.dimensions, createRuntime, userId);
 };

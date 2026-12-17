@@ -96,6 +96,7 @@ RUN pnpm exec tsx scripts/dockerPrebuild.mts
 
 # run build standalone for docker version
 RUN npm run build:docker
+RUN npm run build:admin
 RUN pnpm exec esbuild scripts/elasticsearchReindex/index.ts --bundle --platform=node --format=cjs --outfile=/app/fts-search-elasticsearch-reindex.cjs --external:pg --external:drizzle-orm '--external:drizzle-orm/*'
 RUN pnpm exec esbuild scripts/elasticsearchSync/cli.ts --bundle --platform=node --format=cjs --outfile=/app/fts-search-elasticsearch-sync.cjs --external:pg --external:drizzle-orm '--external:drizzle-orm/*'
 RUN pnpm exec esbuild scripts/elasticsearchCleanupIneligibleMessages/cli.ts --bundle --platform=node --format=cjs --outfile=/app/fts-search-ineligible-message-cleanup.cjs --external:pg --external:drizzle-orm '--external:drizzle-orm/*'
@@ -116,6 +117,8 @@ COPY --from=builder /app/.next/static /app/.next/static
 # Copy SPA assets (Vite build output)
 COPY --from=builder /app/public/_spa /app/public/_spa
 COPY --from=builder /app/public/_spa-auth /app/public/_spa-auth
+COPY --from=builder /app/apps/admin/dist/web /app/public/_spa-admin
+COPY --from=builder /app/public/favicon.ico /app/public/_spa-admin/favicon.ico
 # Copy database migrations
 COPY --from=builder /app/packages/database/migrations /app/migrations
 COPY --from=builder /app/scripts/migrateServerDB/docker.cjs /app/docker.cjs

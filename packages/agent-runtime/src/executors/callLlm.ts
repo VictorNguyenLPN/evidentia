@@ -27,6 +27,7 @@ interface LLMCallTransport {
 
 interface PreparedCallLlmInput {
   assistantMessageId: string;
+  assistantStartedAt?: number;
   context: ContextBuildOutput;
   model: string;
   provider: string;
@@ -75,6 +76,10 @@ const executePreparedCall = async (
   const events: AgentEvent[] = [];
   const { retryPolicy } = llm;
   const maxAttempts = retryPolicy.maxAttempts(prepared.provider);
+  const processingDuration = () =>
+    prepared.assistantStartedAt === undefined
+      ? undefined
+      : Math.max(0, Date.now() - prepared.assistantStartedAt);
   let errorHandled = false;
   let lastOutput: LLMAttemptOutput | undefined;
   let terminalError: unknown;
@@ -107,6 +112,7 @@ const executePreparedCall = async (
           host,
           model: prepared.model,
           output: execution.output,
+          processingDuration: processingDuration(),
           provider: prepared.provider,
           recordResult: trace?.recordResult?.bind(trace),
           shouldReplayAssistantReasoning: prepared.context.replayAssistantReasoning,
@@ -158,6 +164,7 @@ const executePreparedCall = async (
           contextAccounting: prepared.context.contextAccounting,
           host,
           output: execution.output,
+          processingDuration: processingDuration(),
         });
       }
       await runWithTrace(trace, async () => {
@@ -186,6 +193,7 @@ const executePreparedCall = async (
           contextAccounting: prepared.context.contextAccounting,
           host,
           output: lastOutput,
+          processingDuration: processingDuration(),
         });
       }
       await runWithTrace(trace, async () => {
@@ -392,15 +400,18 @@ export const callLlm =
           },
         );
 
-    const assistantMessageSeed = existingAssistantMessageId
-      ? ((await transports.messages.findById(existingAssistantMessageId)) ?? assistantMessage)
-      : assistantMessage;
+    const assistantMessageSeed = buildAssistantMessageSeed(
+      assistantMessage,
+      existingAssistantMessageId
+        ? await transports.messages.findById(existingAssistantMessageId)
+        : assistantMessage,
+    );
     const stepLabel = (instruction as { stepLabel?: string }).stepLabel;
     const steerParentSeed = buildSteerParentSeed(parentMessage);
 
     await transports.stream.publishEvent({
       data: {
-        assistantMessage: buildAssistantMessageSeed(assistantMessage, assistantMessageSeed),
+        assistantMessage: assistantMessageSeed,
         model,
         ...(steerParentSeed && { parentMessage: steerParentSeed }),
         provider,
@@ -429,6 +440,7 @@ export const callLlm =
     try {
       const prepared: PreparedCallLlmInput = {
         assistantMessageId: assistantMessage.id,
+        assistantStartedAt: assistantMessageSeed.createdAt,
         context,
         model,
         provider,

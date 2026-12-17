@@ -15,6 +15,10 @@ export const getEnabledRuntimeModel = (
   );
 
   if (exactModel) return exactModel;
+  if (provider === MANAGED_PROVIDER_ID) {
+    const candidates = state.enabledAiModels?.filter((item) => item.id === model);
+    return candidates?.length === 1 ? candidates[0] : undefined;
+  }
   return state.enabledAiModels?.find(
     (item) =>
       item.id === model &&

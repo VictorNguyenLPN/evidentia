@@ -38,20 +38,9 @@ export const SignInEmailSentStep = ({
       title={t('betterAuth.signin.emailSent.title')}
       footer={
         <Text align={'center'} fontSize={13} style={{ marginTop: 16 }} type={'secondary'}>
-          <a
-            role="button"
-            style={{ color: 'inherit', cursor: 'pointer', textDecoration: 'underline' }}
-            tabIndex={0}
-            onClick={onBack}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onBack();
-              }
-            }}
-          >
+          <Button size="small" type="link" onClick={onBack}>
             {t('betterAuth.signin.emailSent.changeEmail')}
-          </a>
+          </Button>
         </Text>
       }
     >
@@ -62,6 +51,7 @@ export const SignInEmailSentStep = ({
         </Block>
         <Button
           block
+          disabled={sending}
           icon={<Icon icon={RefreshCw} size={16} />}
           loading={sending}
           size="large"

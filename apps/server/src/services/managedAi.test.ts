@@ -32,12 +32,13 @@ vi.mock('@/database/repositories/aiInfra', () => ({
   },
 }));
 
-it('keeps all enabled channels in admin order and exposes one secret-free model', async () => {
+it('returns one managed choice per model and keeps ordered upstream routes', async () => {
   const db = {} as LobeChatDatabase;
   instance.getAiProviderList.mockResolvedValue([
-    { id: 'primary', sort: 2, source: 'custom' },
-    { id: 'secondary', sort: 1, source: 'custom' },
-    { id: 'excluded-provider', source: 'builtin' },
+    { enabled: true, id: 'primary', sort: 2, source: 'custom' },
+    { enabled: true, id: 'secondary', sort: 1, source: 'custom' },
+    { enabled: true, id: 'excluded-provider', source: 'builtin' },
+    { enabled: false, id: 'disabled', source: 'custom' },
   ]);
   instance.getEnabledModels.mockResolvedValue([
     {
@@ -47,6 +48,7 @@ it('keeps all enabled channels in admin order and exposes one secret-free model'
       type: 'chat',
     },
     { id: 'model', providerId: 'secondary', type: 'chat' },
+    { id: 'model', providerId: 'disabled', type: 'chat' },
     { id: 'excluded', providerId: 'excluded-provider', type: 'chat' },
   ]);
 
@@ -59,10 +61,11 @@ it('keeps all enabled channels in admin order and exposes one secret-free model'
   expect(instance.construct).toHaveBeenLastCalledWith(db, null, {});
 
   const runtime = await getManagedAiRuntimeState(db);
+  expect(runtime.enabledChatAiProviders.map(({ id }) => id)).toEqual(['evidentia']);
   expect(runtime.enabledAiModels).toEqual([
-    expect.objectContaining({ id: 'model', providerId: 'evidentia' }),
+    expect.objectContaining({ config: {}, id: 'model', providerId: 'evidentia' }),
   ]);
-  expect(runtime.runtimeConfig.evidentia.keyVaults).toEqual({});
+  expect(runtime.runtimeConfig).toEqual({});
 });
 
 const transactionDB = () => {

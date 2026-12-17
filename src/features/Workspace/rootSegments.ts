@@ -46,6 +46,7 @@ export const WORKSPACE_MIRRORED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
  */
 export const OFF_TABLE_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   'a',
+  'admin',
   'devtools',
   'embed',
   'image',
@@ -63,7 +64,6 @@ export const RESERVED_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
   ...WORKSPACE_MIRRORED_ROOT_SEGMENTS,
   ...OFF_TABLE_ROOT_SEGMENTS,
   // Personal-only roots in the SPA route table.
-  'admin',
   'apps',
   'me',
   'onboarding',

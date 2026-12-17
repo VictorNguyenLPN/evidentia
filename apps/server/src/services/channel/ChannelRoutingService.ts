@@ -1,5 +1,5 @@
 import { TRACING_SCENARIOS } from '@lobechat/const';
-import type { DecisionResponse } from '@lobechat/model-runtime';
+import type { DecisionResponse, ModelRuntime } from '@lobechat/model-runtime';
 import { buildChannelRoutingDecision, CHANNEL_ROUTING_PROMPT_VERSION } from '@lobechat/prompts';
 import type { ChannelJobWake } from '@lobechat/types';
 import { withTimeout } from 'es-toolkit';
@@ -317,41 +317,27 @@ export class ChannelRoutingService {
               )
             : { reason: 'Channel routing is disabled', status: 'unassigned' as const };
         }
-        // A background worker has no initiating device tab. Never bypass the relay policy.
-        if (
-          await resolveProviderRelay({
-            db: this.db,
-            provider: config.provider,
-            userId: input.userId,
-            workspaceId: input.workspaceId ?? undefined,
-          })
-        )
-          throw new Error('Channel routing requires a server-accessible provider');
-        controller.signal.throwIfAborted();
-        const runtime = await initModelRuntimeFromDB(
-          this.db,
-          input.userId,
-          config.provider,
-          input.workspaceId ?? undefined,
-        );
-        controller.signal.throwIfAborted();
-        const response = await runtime.decide(
-          {
-            ...buildChannelRoutingDecision({ ...input, candidates }),
-            model: config.model,
+        const request = {
+          ...buildChannelRoutingDecision({ ...input, candidates }),
+          model: config.model,
+        };
+        const options = {
+          metadata: {
+            ...details,
+            channelId,
+            messageId: input.messageId,
+            routingAttempt: input.attempt,
+            trigger: 'channel',
           },
-          {
-            metadata: {
-              ...details,
-              channelId,
-              messageId: input.messageId,
-              routingAttempt: input.attempt,
-              trigger: 'channel',
-            },
-            signal: controller.signal,
-            user: input.userId,
-          },
-        );
+          signal: controller.signal,
+          user: input.userId,
+        };
+        const decide = (runtime: ModelRuntime) => {
+          controller.signal.throwIfAborted();
+          return runtime.decide(request, options);
+        };
+        controller.signal.throwIfAborted();
+        const response = await decide(await this.getDecisionRuntime(input, config.provider));
         trace.answers = response.answers;
         const quiet = new Set(
           judgements.filter((judgement) => judgement.quiet).map(({ memberId }) => memberId),
@@ -386,7 +372,7 @@ export class ChannelRoutingService {
             ...decision.details,
             ...details,
             latencyMs: Date.now() - start,
-            model: config.model,
+            model: request.model,
             provider: config.provider,
             servedModel: response.model,
             probabilities: JSON.stringify(response.answers),
@@ -434,6 +420,14 @@ export class ChannelRoutingService {
    * sender, like routing, and share one hourly budget per channel; a member whose rules fail is
    * left to routing.
    */
+  private async getDecisionRuntime(input: RoutingInput, provider: string) {
+    const workspaceId = input.workspaceId ?? undefined;
+    // A background worker has no initiating device tab.
+    if (await resolveProviderRelay({ db: this.db, provider, userId: input.userId, workspaceId }))
+      throw new Error('Channel routing requires a server-accessible provider');
+    return initModelRuntimeFromDB(this.db, input.userId, provider, workspaceId);
+  }
+
   private async judgeMembers(channelId: string, input: RoutingInput) {
     const options = {
       db: this.db,

@@ -47,6 +47,12 @@ export const ReplySectionSkeleton = () => {
             },
             {
               control: SWITCH_CONTROL,
+              desc: text('settingConversation.webSearch.desc', 320, 12),
+              label: text('settingConversation.webSearch.title', 100, 14),
+              minWidth: undefined,
+            },
+            {
+              control: SWITCH_CONTROL,
               label: text('settingChatAppearance.autoScrollOnStreaming.title', 120, 14),
               minWidth: undefined,
             },
@@ -63,6 +69,28 @@ export const ReplySectionSkeleton = () => {
             },
           ],
           title: text('settingConversation.reply.title', 48),
+        },
+      ]}
+    />
+  );
+};
+
+export const ChatTitlesSectionSkeleton = () => {
+  const text = useSkeletonText('setting');
+
+  return (
+    <SettingsFormSkeleton
+      groups={[
+        {
+          items: [
+            {
+              control: SWITCH_CONTROL,
+              desc: text('settingConversation.chatTitles.rename.desc', 320, 12),
+              label: text('settingConversation.chatTitles.rename.title', 160, 14),
+              minWidth: undefined,
+            },
+          ],
+          title: text('settingConversation.chatTitles.title', 80),
         },
       ]}
     />
@@ -212,6 +240,7 @@ export const ThemesSectionSkeleton = () => {
 const Body = () => (
   <>
     <ReplySectionSkeleton />
+    <ChatTitlesSectionSkeleton />
     <ChatAssistSectionSkeleton />
     <SendingSectionSkeleton />
     <DisplaySectionSkeleton />

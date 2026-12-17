@@ -1,12 +1,21 @@
 import { toNextJsHandler } from 'better-auth/next-js';
 import type { NextRequest } from 'next/server';
 
-import { auth } from '@/auth';
+import { getRequestAuth } from '@/libs/better-auth/requestAuth';
 import { stripEmptyUntypedBody } from '@/libs/better-auth/requestBody';
 
 const jsonContentTypeRegex = /^application\/(?:[a-z0-9.+-]*\+)?json/i;
 
-const handler = toNextJsHandler(auth);
+const authHandler = async (request: Request) => {
+  const { pathname } = new URL(request.url);
+  // The plugin supplies account/session schema and ban hooks. Admin writes use the Evidentia router.
+  if (pathname.startsWith('/api/auth/admin/')) {
+    return Response.json({ message: 'Forbidden' }, { status: 403 });
+  }
+
+  const handler = toNextJsHandler(await getRequestAuth(request.headers));
+  return request.method === 'GET' ? handler.GET(request) : handler.POST(request);
+};
 
 const malformedJsonResponse = () =>
   Response.json({ code: 'INVALID_JSON', message: 'Malformed JSON request body' }, { status: 400 });
@@ -27,11 +36,11 @@ const validateJsonBody = async (request: Request) => {
   }
 };
 
-export const GET = handler.GET;
+export const GET = authHandler;
 
 export const POST = async (request: NextRequest) => {
   const invalidJsonResponse = await validateJsonBody(request);
   if (invalidJsonResponse) return invalidJsonResponse;
 
-  return handler.POST(await stripEmptyUntypedBody(request));
+  return authHandler(await stripEmptyUntypedBody(request));
 };

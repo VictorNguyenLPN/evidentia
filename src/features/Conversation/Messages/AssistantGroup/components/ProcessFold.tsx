@@ -1,8 +1,9 @@
+import { formatDuration } from '@lobechat/utils';
 import { Accordion, Divider, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRight } from 'lucide-react';
-import { memo, type ReactNode, useMemo, useState } from 'react';
+import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useDensity } from '@/styles/density';
@@ -42,29 +43,56 @@ interface ProcessFoldProps {
   defaultExpanded?: boolean;
   /** Formatted turn duration, e.g. "3m 37s". Hidden when absent. */
   durationText?: string;
+  /** Start of the active response, in epoch milliseconds. */
+  runningSince?: number;
   /** Number of steps in the turn = count of assistant (call_llm) messages. */
-  stepCount: number;
+  stepCount?: number;
 }
 
+const ProcessingLabel = ({ startedAt }: { startedAt: number }) => {
+  const { t } = useTranslation('chat');
+  const [now, setNow] = useState(Date.now);
+
+  useEffect(() => {
+    const interval = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return t('turnProcess.details', {
+    duration: formatDuration(now - startedAt, { trimZero: true }),
+  });
+};
+
 /**
- * Codex-style "已处理 {duration}" header that folds a finished turn's *process*
+ * A header that folds a turn's process
  * (reasoning + tool calls + intermediate narration) into one persistent,
  * toggleable row. The turn's final answer is rendered separately and stays
  * visible regardless of this state. Purely a view affordance — never persisted.
  */
 const ProcessFold = memo<ProcessFoldProps>(
-  ({ children, durationText, stepCount, defaultExpanded = false }) => {
+  ({ children, durationText, runningSince, stepCount, defaultExpanded = false }) => {
     const { t } = useTranslation('chat');
     const [expanded, setExpanded] = useState(defaultExpanded);
     const { compact } = useDensity();
     const value = useMemo(() => (expanded ? [PROCESS_KEY] : []), [expanded]);
 
+    let label: ReactNode;
+    if (stepCount !== undefined) {
+      label = durationText
+        ? t('turnProcess.ranFor', { count: stepCount, duration: durationText })
+        : t('turnProcess.done', { count: stepCount });
+    } else if (runningSince !== undefined) {
+      label = <ProcessingLabel key={runningSince} startedAt={runningSince} />;
+    } else {
+      label = durationText
+        ? t('turnProcess.processedIn', { duration: durationText })
+        : t('turnProcess.processed');
+    }
+
     const title = (
       <Flexbox horizontal align={'center'} className={stylex.props(styles.title).className} gap={6}>
         <Text style={{ color: 'inherit', fontSize: compact ? 13 : undefined, minWidth: 0 }}>
-          {durationText
-            ? t('turnProcess.ranFor', { count: stepCount, duration: durationText })
-            : t('turnProcess.done', { count: stepCount })}
+          {label}
         </Text>
         <Icon
           icon={ChevronRight}
@@ -92,7 +120,7 @@ const ProcessFold = memo<ProcessFoldProps>(
           }}
           onValueChange={(next) => setExpanded(next.includes(PROCESS_KEY))}
         />
-        <Divider style={{ marginBlock: 0 }} />
+        {/* <Divider style={{ marginBlock: 0 }} /> */}
       </>
     );
   },

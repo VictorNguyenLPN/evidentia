@@ -58,6 +58,7 @@ interface FinalizeCallLlmTurnInput {
   host: AgentRuntimeHost;
   model: string;
   output: LLMAttemptOutput;
+  processingDuration?: number;
   provider: string;
   recordResult?: (output: LLMAttemptOutput) => Promise<void> | void;
   shouldReplayAssistantReasoning: boolean;
@@ -70,6 +71,7 @@ interface PersistInterruptedCallLlmResultInput {
   contextAccounting?: MessageContextAccounting;
   host: AgentRuntimeHost;
   output: LLMAttemptOutput;
+  processingDuration?: number;
 }
 
 const buildMessageMetadata = ({
@@ -81,6 +83,7 @@ const buildMessageMetadata = ({
   finishType,
   hasContentImages,
   interruptedMidStream,
+  processingDuration,
   promptCache,
   usageEstimated,
 }: {
@@ -92,6 +95,7 @@ const buildMessageMetadata = ({
   finishType?: string;
   hasContentImages?: boolean;
   interruptedMidStream?: boolean;
+  processingDuration?: number;
   promptCache?: MessagePromptCache;
   usageEstimated?: boolean;
 }): CallLlmMessageMetadata | undefined => {
@@ -99,6 +103,7 @@ const buildMessageMetadata = ({
     ...(currentStepUsage && { ...currentStepUsage, usage: currentStepUsage }),
     ...(currentStepSpeed && { ...currentStepSpeed, performance: currentStepSpeed }),
     ...(contextAccounting && { contextAccounting }),
+    ...(processingDuration !== undefined && { processingDuration }),
     ...(promptCache && { promptCache }),
     ...(finishType && { finishType }),
     ...(hasContentImages && { isMultimodal: true }),
@@ -209,10 +214,11 @@ const persistFinalMessage = async ({
   contextAccounting,
   host,
   output,
+  processingDuration,
   state,
 }: Pick<
   FinalizeCallLlmTurnInput,
-  'assistantMessageId' | 'contextAccounting' | 'host' | 'output' | 'state'
+  'assistantMessageId' | 'contextAccounting' | 'host' | 'output' | 'processingDuration' | 'state'
 >) => {
   const finalContent = output.hasContentImages
     ? serializePartsForStorage(output.contentParts)
@@ -230,6 +236,7 @@ const persistFinalMessage = async ({
     finishType: output.finishReason,
     hasContentImages: output.hasContentImages,
     interruptedMidStream: aborted,
+    processingDuration,
     promptCache: output.promptCache,
     usageEstimated: output.usageEstimated,
   });
@@ -286,6 +293,12 @@ const buildFinalState = ({
   // Completion must retain the persisted assistant identity even when messages
   // are rehydrated into display groups before the next runtime step.
   newState.metadata = { ...newState.metadata, workAssistantMessageId: assistantMessageId };
+  const publicLaw = output.grounding?.publicLaw;
+  if (publicLaw?.status === 'skipped' && publicLaw.webDecision?.selected) {
+    newState.metadata.webOnlyDecisionMessageId = state.messages.findLast(
+      (message) => message?.role === 'user',
+    )?.id;
+  }
   newState.toolCallRepeatGuard = toolCallRepeatGuard;
   newState.messages.push({
     content: output.content,
@@ -337,6 +350,7 @@ export const finalizeCallLlmTurn = async ({
   host,
   model,
   output,
+  processingDuration,
   provider,
   recordResult,
   shouldReplayAssistantReasoning,
@@ -401,6 +415,7 @@ export const finalizeCallLlmTurn = async ({
       grounding: finalizedOutput.grounding,
       ...(stepLabel && { stepLabel }),
       imageList: finalizedOutput.imageList.length > 0 ? finalizedOutput.imageList : undefined,
+      ...(processingDuration !== undefined && { processingDuration }),
       reasoning: finalizedOutput.thinkingContent || undefined,
       toolsCalling: finalizedOutput.toolsCalling,
       usage: finalizedOutput.usage,
@@ -435,6 +450,7 @@ export const finalizeCallLlmTurn = async ({
     contextAccounting,
     host,
     output: finalizedOutput,
+    processingDuration,
     state,
   });
   const newState = buildFinalState({
@@ -515,6 +531,7 @@ export const persistInterruptedCallLlmResult = async ({
   contextAccounting,
   host,
   output,
+  processingDuration,
 }: PersistInterruptedCallLlmResultInput): Promise<void> => {
   if (!output.content && !output.thinkingContent && output.toolsCalling.length === 0) return;
 
@@ -527,6 +544,7 @@ export const persistInterruptedCallLlmResult = async ({
         currentStepUsage: output.usage,
         executionSite: output.executionSite,
         interruptedMidStream: true,
+        processingDuration,
         promptCache: output.promptCache,
         usageEstimated: output.usageEstimated,
       }),

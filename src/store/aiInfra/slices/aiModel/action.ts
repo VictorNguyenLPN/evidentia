@@ -159,16 +159,21 @@ export class AiModelActionImpl {
     await this.#get().refreshAiModelList();
   };
 
-  fetchRemoteModelList = async (providerId: string): Promise<void> => {
+  fetchRemoteModelList = async (
+    providerId: string,
+    preview?: (
+      changes: { added: number; changed: number; missing: number },
+      apply: () => Promise<void>,
+    ) => void,
+  ): Promise<void> => {
     const { modelsService } = await import('@/services/models');
 
     const data = await modelsService.getModels(providerId);
     if (data) {
       // The provider's confirmed list is the replica view; keeping its enabled
       // flags avoids re-disabling models the user has already turned on.
-      const currentEnabledState = new Map(
-        (this.#get().aiModelListMap[providerId] ?? []).map(({ enabled, id }) => [id, enabled]),
-      );
+      const currentModels = this.#get().aiModelListMap[providerId] ?? [];
+      const currentById = new Map(currentModels.map((model) => [model.id, model]));
       const remoteModels = data.map<AiProviderModelListItem>((model) => {
         const hasAnyAbility =
           model.files ||
@@ -192,12 +197,36 @@ export class AiModelActionImpl {
               vision: model.vision,
             },
           }),
-          enabled: currentEnabledState.get(model.id) ?? model.enabled ?? false,
+          enabled: currentById.get(model.id)?.enabled ?? model.enabled ?? false,
           source: 'remote',
           type: model.type ?? 'chat',
         };
       });
       const { duplicateIds, models, removedCount } = deduplicateRemoteModels(remoteModels);
+
+      if (preview) {
+        const remoteIds = new Set(models.map(({ id }) => id));
+        preview(
+          {
+            added: models.filter(({ id }) => !currentById.has(id)).length,
+            changed: models.filter((model) => {
+              const previous = currentById.get(model.id);
+              return (
+                previous &&
+                (previous.type !== model.type || !isEqual(previous.abilities, model.abilities))
+              );
+            }).length,
+            missing: currentModels.filter(
+              ({ id, source }) => source === 'remote' && !remoteIds.has(id),
+            ).length,
+          },
+          async () => {
+            await aiModelService.batchUpdateAiModels(providerId, models);
+            await this.#get().refreshAiModelList();
+          },
+        );
+        return;
+      }
 
       await this.#get().batchUpdateAiModels(models);
 
@@ -243,8 +272,7 @@ export class AiModelActionImpl {
    */
   refreshAiModelList = async (): Promise<void> => {
     await this.#list.revalidate();
-    // make refresh provide runtime state async, not block
-    this.#get().refreshAiProviderRuntimeState();
+    void this.#get().refreshAiProviderList();
   };
 
   removeAiModel = async (id: string, providerId: string): Promise<void> => {
@@ -327,10 +355,12 @@ export class AiModelActionImpl {
 
     this.#get().internal_toggleAiModelLoading(params.id, true);
 
-    await aiModelService.toggleModelEnabled({ ...params, providerId: activeAiProvider });
-    await this.#get().refreshAiModelList();
-
-    this.#get().internal_toggleAiModelLoading(params.id, false);
+    try {
+      await aiModelService.toggleModelEnabled({ ...params, providerId: activeAiProvider });
+      await this.#get().refreshAiModelList();
+    } finally {
+      this.#get().internal_toggleAiModelLoading(params.id, false);
+    }
   };
 
   /**

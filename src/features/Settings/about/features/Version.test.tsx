@@ -6,11 +6,13 @@ import { Version } from './Version';
 const state = vi.hoisted(() => ({
   error: undefined as Error | undefined,
   hasNewVersion: false,
+  openChangelog: vi.fn(),
   recheck: vi.fn(),
 }));
 
 vi.mock('./appVersion', () => ({ APP_VERSION: '0.2.0-beta.7' }));
 vi.mock('@/components/Branding', () => ({ ProductLogo: () => null }));
+vi.mock('@/components/ChangelogModal', () => ({ openChangelogModal: state.openChangelog }));
 vi.mock('@/const/url', () => ({
   ABOUT: '',
   CHANGELOG_URL: '',
@@ -42,6 +44,7 @@ describe('Web About version', () => {
   beforeEach(() => {
     state.error = undefined;
     state.hasNewVersion = false;
+    state.openChangelog.mockReset();
     state.recheck.mockReset();
   });
 
@@ -51,7 +54,13 @@ describe('Web About version', () => {
     expect(
       screen.getByText(/Vietnamese Legal AI Agentic System · Developed from LobeHub/),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'checkForUpdates' })).toBeNull();
+  });
+
+  it('opens the shared changelog modal without an external changelog URL', () => {
+    render(<Version />);
+    fireEvent.click(screen.getByRole('button', { name: 'changelog' }));
+    expect(state.openChangelog).toHaveBeenCalledOnce();
   });
 
   it('offers a retry when the release check fails', () => {

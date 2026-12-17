@@ -7,7 +7,12 @@ import { appEnv } from '@/envs/app';
 import { fileEnv } from '@/envs/file';
 import { pythonEnv } from '@/envs/python';
 import { translation } from '@/libs/i18n/serverTranslation';
-import { buildAnalyticsConfig, fetchViteDevTemplate, renderSpaHtml } from '@/libs/spaHtml';
+import {
+  buildAnalyticsConfig,
+  fetchViteDevTemplate,
+  renderSpaHtml,
+  viteDevUnavailable,
+} from '@/libs/spaHtml';
 import { locales } from '@/locales/resources';
 import { getServerGlobalConfig } from '@/server/globalConfig';
 import { type SPAClientEnv, type SPAServerConfig } from '@/types/spaServerConfig';
@@ -92,7 +97,13 @@ export async function GET(
     isMobile: false,
   };
 
-  const template = await getTemplate(isMobile);
+  let template: string;
+  try {
+    template = await getTemplate(isMobile);
+  } catch (error) {
+    if (!isDev) throw error;
+    return viteDevUnavailable(error);
+  }
   const seoMeta = await buildSeoMeta(locale, isMobile);
 
   return renderSpaHtml(template, { seoMeta, serverConfig: spaConfig });

@@ -1062,6 +1062,7 @@ export const generationSlice: StateCreator<
   stopGenerating: () => {
     const state = get();
     const { context, editor, hooks } = state;
+    if (hooks.sendMessage) return hooks.onGenerationStop?.();
     const { agentId, groupId, isNew, scope, threadId, topicId } = context;
 
     const chatStore = useChatStore.getState();

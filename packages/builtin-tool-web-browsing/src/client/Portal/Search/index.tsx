@@ -1,6 +1,5 @@
 import type { SearchQuery, UniformSearchResponse } from '@lobechat/types';
-import { Flexbox } from '@lobehub/ui';
-import { Skeleton } from '@lobehub/ui';
+import { Flexbox, Skeleton } from '@lobehub/ui';
 import { uniq } from 'es-toolkit/compat';
 import { memo } from 'react';
 
@@ -17,7 +16,7 @@ interface InspectorUIProps {
 }
 
 const Inspector = memo<InspectorUIProps>(({ query: args, messageId, response }) => {
-  const engines = uniq((response.results || []).flatMap((result) => result.engines));
+  const engines = uniq((response.results || []).flatMap((result) => result.engines ?? []));
   const defaultEngines = engines.length > 0 ? engines : args?.searchEngines || [];
   const loading = useChatStore(chatToolSelectors.isSearXNGSearching(messageId));
 
@@ -26,8 +25,10 @@ const Inspector = memo<InspectorUIProps>(({ query: args, messageId, response }) 
       <Flexbox gap={12} height={'100%'}>
         <SearchBar
           aiSummary={false}
+          defaultCategories={args.searchCategories}
           defaultEngines={defaultEngines}
           defaultQuery={args.query}
+          defaultTimeRange={args.searchTimeRange}
           messageId={messageId}
           tooltip={false}
         />
@@ -45,8 +46,10 @@ const Inspector = memo<InspectorUIProps>(({ query: args, messageId, response }) 
     <Flexbox gap={12} height={'100%'}>
       <SearchBar
         aiSummary={false}
+        defaultCategories={args.searchCategories}
         defaultEngines={defaultEngines}
         defaultQuery={args.query}
+        defaultTimeRange={args.searchTimeRange}
         messageId={messageId}
         tooltip={false}
       />

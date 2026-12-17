@@ -303,6 +303,7 @@ export const PrivateCatalogue = ({ actions, canEdit, label }: PrivateCataloguePr
         return (
           <Flexbox horizontal align="center" gap={2}>
             <FavoriteButton
+              outdent
               enableHotkey={false}
               path={path}
               size="small"

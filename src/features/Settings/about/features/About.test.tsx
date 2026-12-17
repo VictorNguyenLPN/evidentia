@@ -14,7 +14,12 @@ describe('About', () => {
     const githubLink = screen.getByRole('link', { name: 'GitHub' });
     expect(githubLink).toHaveAttribute('href', 'https://github.com/VictorNguyenLPN/evidentia');
 
-    for (const label of ['officialSite', 'Discord', 'YouTube', 'Hugging Face']) {
+    expect(screen.getByRole('link', { name: 'officialSite' })).toHaveAttribute(
+      'href',
+      'https://evidentia.io.vn/',
+    );
+
+    for (const label of ['Discord', 'YouTube', 'Hugging Face']) {
       expect(screen.queryByText(label)).not.toBeInTheDocument();
     }
 

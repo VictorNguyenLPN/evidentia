@@ -1,6 +1,5 @@
 import type { BuiltinRenderProps, SearchQuery, UniformSearchResponse } from '@lobechat/types';
-import { Flexbox, Highlighter } from '@lobehub/ui';
-import { Alert } from '@lobehub/ui';
+import { Alert, Flexbox, Highlighter } from '@lobehub/ui';
 import { memo, useState } from 'react';
 
 import ConfigForm from './ConfigForm';
@@ -41,7 +40,6 @@ const Search = memo<BuiltinRenderProps<SearchQuery, UniformSearchResponse>>(
           setEditing={setEditing}
         />
         <SearchResult
-          args={searchQuery}
           editing={editing}
           messageId={messageId}
           pluginState={searchResponse}

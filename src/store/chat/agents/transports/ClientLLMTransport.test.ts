@@ -1,4 +1,5 @@
 import { ModelEmptyError } from '@lobechat/model-runtime';
+import { normalizeChatMessageError } from '@lobechat/model-runtime/errors';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { chatService } from '@/services/chat';
@@ -141,6 +142,30 @@ describe('ClientLLMTransport.runAttempt · usage attribution', () => {
     await createTransport().transport.runAttempt(input);
 
     expect(vi.mocked(chatService.getChatCompletion).mock.calls[0][1]?.operationId).toBe('op-1');
+  });
+
+  it('preserves the Google recitation reason in the error saved with the chat message', async () => {
+    const body = {
+      context: { finishReason: 'RECITATION' },
+      message: 'Gemini flagged the answer for recitation.',
+      provider: 'google',
+    };
+    vi.mocked(chatService.getChatCompletion).mockImplementationOnce(async (_payload, options) => {
+      options?.onErrorHandle?.({ body, type: 'ProviderContentPolicyViolation' });
+    });
+
+    const { transport } = createTransport();
+    const result = await transport.runAttempt({ ...input, provider: 'google' });
+    if (result.ok) throw new Error('Expected the provider to reject the answer');
+
+    const savedError = normalizeChatMessageError(result.error);
+    expect(savedError).toMatchObject({
+      body,
+      message: body.message,
+      type: 'ProviderContentPolicyViolation',
+    });
+    expect(savedError.body).not.toHaveProperty('stack');
+    expect(transport.retryPolicy.classifyError(result.error).kind).toBe('stop');
   });
 });
 

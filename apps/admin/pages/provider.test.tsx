@@ -1,3 +1,5 @@
+import '@/features/Settings/provider/detail/openai';
+
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { PropsWithChildren } from 'react';
@@ -38,9 +40,9 @@ vi.mock('@/features/Settings/provider/detail/default', () => ({
 it('shows OpenAI configuration when switching providers in administration', async () => {
   const user = userEvent.setup();
   render(
-    <MemoryRouter initialEntries={['/admin/provider/azure']}>
+    <MemoryRouter initialEntries={['/provider/azure']}>
       <Routes>
-        <Route element={<AdminProvider />} path="/admin/provider/:providerId?" />
+        <Route element={<AdminProvider />} path="/provider/:providerId?" />
       </Routes>
     </MemoryRouter>,
   );

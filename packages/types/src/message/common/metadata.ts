@@ -461,6 +461,7 @@ export const MessageMetadataSchema = ModelUsageSchema.merge(ModelPerformanceSche
   contextAccounting: MessageContextAccountingSchema.optional(),
   // Server-written prompt-cache lifetime of the request behind an assistant message.
   promptCache: MessagePromptCacheSchema.optional(),
+  processingDuration: z.number().nonnegative().optional(),
   contextSelections: z.array(ContextSelectionSchema).optional(),
   // Hetero-agent (Claude Code) per-message provenance. Listed here so zod does
   // NOT strip them from writes going through UpdateMessageParamsSchema /
@@ -772,6 +773,8 @@ export interface MessageMetadata {
    * the user when an idle conversation's next reply re-reads the whole history;
    * see {@link MessagePromptCache}.
    */
+  /** Elapsed milliseconds from assistant message creation to generation completion. */
+  processingDuration?: number;
   promptCache?: MessagePromptCache;
   /**
    * Emoji reactions on this message

@@ -33,8 +33,7 @@ interface ResolveAutoScrollDetachedParams {
  *   offset clamp caused by content shrinking there.
  * - A user-initiated upward scroll detaches, even inside the `atBottom` band
  *   and even by a few pixels.
- * - Reaching the bottom again (by the user, BackBottom, or auto-scroll itself)
- *   re-attaches.
+ * - Reaching the bottom again re-attaches.
  * - Anything else keeps the current state, so content growth or programmatic
  *   corrections never flip it.
  */

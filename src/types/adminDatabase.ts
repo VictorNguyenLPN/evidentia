@@ -20,6 +20,7 @@ export interface AdminDatabaseTableStats {
 
 export interface AdminDatabaseVectorIndex {
   method: string;
+  missing?: boolean;
   name: string;
   ready: boolean;
   table: AdminDatabaseTable;
@@ -27,9 +28,10 @@ export interface AdminDatabaseVectorIndex {
 
 export interface AdminDatabaseSnapshot {
   checkedAt: string;
+  failedSections: Array<'postgres' | 'tables' | 'vector' | 'public-laws'>;
   graphs: Array<{ edges: AdminDatabaseTable; kind: AdminDatabaseGraph; nodes: AdminDatabaseTable }>;
-  postgresVersion: string;
-  publicLawIngestConfig: AdminPublicLawIngestConfig;
+  postgresVersion: string | null;
+  publicLawIngestConfig: AdminPublicLawIngestConfig | null;
   sizeBytes: number | null;
   tables: AdminDatabaseTableStats[];
   vectorIndexes: AdminDatabaseVectorIndex[];
@@ -39,19 +41,15 @@ export interface AdminDatabaseSnapshot {
 export type AdminPublicLawIngestConfig =
   | { mode: 'environment'; selection: FilesConfigItem }
   | { mode: 'invalid' }
-  | { mode: 'manual'; providers: Array<{ id: string; name: string }> };
+  | { mode: 'managed'; providers: AdminPublicLawEmbeddingProvider[] };
 
-export interface AdminPublicLawProviderCredentials {
-  apiKey: string;
-  baseURL?: string;
-}
-
-export interface AdminPublicLawProviderInput extends AdminPublicLawProviderCredentials {
-  provider: string;
+export interface AdminPublicLawEmbeddingProvider {
+  id: string;
+  models: Array<{ id: string; name: string }>;
+  name: string;
 }
 
 export interface AdminPublicLawIngestInput {
-  credentials?: AdminPublicLawProviderCredentials;
   dimensions?: number;
   selection?: FilesConfigItem;
 }
@@ -72,5 +70,6 @@ export interface AdminLegalEmbeddingModel extends SharedLegalEmbeddingModelStats
 }
 
 export interface AdminLegalEmbeddingCoverage extends SharedLegalEmbeddingStats {
+  eligibleChunkCount: number;
   models: AdminLegalEmbeddingModel[];
 }

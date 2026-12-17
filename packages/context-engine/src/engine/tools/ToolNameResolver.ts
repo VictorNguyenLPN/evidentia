@@ -1,8 +1,8 @@
-import { parseToolNameMaxLength } from '../../const/plugin';
 import { Md5 } from 'ts-md5';
 
 import type { ChatToolPayload, MessageToolCall } from '@/types/index';
 
+import { parseToolNameMaxLength } from '../../const/plugin';
 import type { LobeChatPluginApi, LobeToolManifest } from './types';
 
 // Tool naming constants
@@ -152,14 +152,12 @@ export class ToolNameResolver {
         const resolved = this.resolveOne(toolCall, manifests, offeredSet);
         if (resolved) return resolved;
 
-        // Last resort: the model garbled the separator itself (observed in
-        // production: `lobe-local-system~~__runCommand` for
-        // `lobe-local-system____runCommand`, mid-operation, after earlier steps
-        // had spelled the same tool correctly). Nothing above can parse that,
-        // and dropping it ends the turn with an empty assistant message.
-        // Recover the name when it collapses to exactly one offered tool, then
-        // resolve it through the normal path.
-        const repairedName = this.repairToolName(toolCall.function.name, getRepairCandidates());
+        // Some providers return a garbled separator or only the tool identifier.
+        const repairedName = this.repairToolName(
+          toolCall.function.name,
+          getRepairCandidates(),
+          offeredSet !== null,
+        );
         if (!repairedName) return null;
 
         return this.resolveOne(
@@ -195,16 +193,23 @@ export class ToolNameResolver {
   }
 
   /**
-   * Recover a malformed tool name by squashed comparison. Only an unambiguous
-   * match is accepted: when two candidates collapse to the same key the call
-   * stays unresolved rather than guessing which tool to run.
+   * Recover malformed names only when they match one candidate. A bare
+   * identifier requires the actual offer list to disambiguate its APIs.
    */
-  private repairToolName(name: string, candidateNames: string[]): string | undefined {
+  private repairToolName(
+    name: string,
+    candidateNames: string[],
+    hasOfferList: boolean,
+  ): string | undefined {
     const squashed = this.squashToolName(name);
     if (!squashed) return undefined;
 
     const matches = new Set(
-      candidateNames.filter((candidate) => this.squashToolName(candidate) === squashed),
+      candidateNames.filter(
+        (candidate) =>
+          this.squashToolName(candidate) === squashed ||
+          (hasOfferList && candidate.split(PLUGIN_SCHEMA_SEPARATOR, 1)[0] === name),
+      ),
     );
 
     return matches.size === 1 ? [...matches][0] : undefined;

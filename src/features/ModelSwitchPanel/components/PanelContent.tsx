@@ -66,6 +66,7 @@ export const PanelContent: FC<PanelContentProps> = ({
   );
   const [searchKeyword, setSearchKeyword] = useState('');
   const { groupMode, handleGroupModeChange } = usePanelState();
+  const canGroupByProvider = enabledList.length > 1;
   const { panelHeight, panelWidth, handlePanelWidthChange } = usePanelSize(listedProviderCount);
   const {
     constrainedWidth,
@@ -84,9 +85,9 @@ export const PanelContent: FC<PanelContentProps> = ({
         </Flexbox>
       )}
       <Toolbar
-        showGroupModeSwitch
-        groupMode={groupMode}
+        groupMode={canGroupByProvider ? groupMode : 'byModel'}
         searchKeyword={searchKeyword}
+        showGroupModeSwitch={canGroupByProvider}
         onGroupModeChange={handleGroupModeChange}
         onSearchKeywordChange={setSearchKeyword}
       />
@@ -94,7 +95,7 @@ export const PanelContent: FC<PanelContentProps> = ({
         ModelItemComponent={ModelItemComponent}
         activeSecondaryText={activeSecondaryText}
         enabledList={enabledList}
-        groupMode={groupMode}
+        groupMode={canGroupByProvider ? groupMode : 'byModel'}
         model={modelProp}
         pricingMode={pricingMode}
         provider={providerProp}

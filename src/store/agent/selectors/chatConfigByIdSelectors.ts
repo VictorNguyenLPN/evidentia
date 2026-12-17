@@ -46,7 +46,7 @@ const getHistoryCountById =
   };
 
 const getSearchModeById = (agentId: string) => (s: AgentStoreState) =>
-  getChatConfigById(agentId)(s).searchMode || 'auto';
+  getChatConfigById(agentId)(s).searchMode ?? 'off';
 
 const isEnableSearchById = (agentId: string) => (s: AgentStoreState) =>
   getSearchModeById(agentId)(s) !== 'off';

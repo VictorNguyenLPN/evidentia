@@ -34,6 +34,7 @@
   ],
   "scripts": {
     "build": "bun run build:evidentia",
+    "build:admin": "cross-env ADMIN=true DISABLE_CANVAS=1 NODE_OPTIONS=--max-old-space-size=8192 vite build",
     "build:analyze": "cross-env NODE_OPTIONS=--max-old-space-size=81920 next experimental-analyze",
     "build:artboard-viewer": "pnpm --filter @lobechat/artboard-viewer build",
     "build:canvas-runtime": "pnpm --filter @lobechat/canvas-runtime build",
@@ -57,6 +58,7 @@
     "db:studio": "drizzle-kit studio",
     "db:visualize": "dbdocs build docs/development/database-schema.dbml --project evidentia",
     "dev": "tsx scripts/devStartupSequence.mts",
+    "dev:admin": "cross-env ADMIN=true DISABLE_CANVAS=1 vite",
     "dev:bun": "bun run build:file-parse-worker && bun --bun next dev -p 3010",
     "dev:docker": "docker compose -f docker-compose/dev/docker-compose.yml up -d --wait postgresql redis rustfs searxng",
     "dev:docker:down": "docker compose -f docker-compose/dev/docker-compose.yml down",
@@ -447,6 +449,7 @@
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
     "remark-html": "^16.0.1",
+    "remark-rehype": "^11.1.2",
     "remove-markdown": "^0.6.4",
     "resend": "6.8.0",
     "resolve-accept-language": "^3.2.2",

@@ -5,8 +5,8 @@ import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { legalDocumentActions } from '@/store/legalDocument/action';
-import type { SharedLegalDocumentSummary } from '@/types/legalDocument';
-import { exportTextFile } from '@/utils/exportTextFile';
+import type { SharedLegalDocument, SharedLegalDocumentSummary } from '@/types/legalDocument';
+import { exportMarkdownFile } from '@/utils/exportTextFile';
 import { sanitizeFileName } from '@/utils/sanitizeFileName';
 
 export const PublicDocumentActions = ({
@@ -14,8 +14,8 @@ export const PublicDocumentActions = ({
   document,
   path,
 }: {
-  children: ReactNode;
-  document: SharedLegalDocumentSummary;
+  children?: ReactNode;
+  document: SharedLegalDocumentSummary | SharedLegalDocument;
   path: string;
 }) => {
   const { t } = useTranslation(['file', 'common', 'components', 'fileShare']);
@@ -28,17 +28,17 @@ export const PublicDocumentActions = ({
     if (downloading) return;
     setDownloading(true);
     try {
-      const { applied, data } = await legalDocumentActions.fetchDetail(document.id);
+      const { applied, data } =
+        'body' in document
+          ? { applied: true, data: document }
+          : await legalDocumentActions.fetchDetail(document.id);
       if (!applied || !data) throw new Error('Public document unavailable');
-      await exportTextFile({
-        baseName: sanitizeFileName(identity || document.id, 'document'),
-        content: [`# ${data.title}`, legalDocumentMarkdown(data.body), data.sourceUrl]
+      await exportMarkdownFile(
+        [`# ${data.title}`, legalDocumentMarkdown(data.body), data.sourceUrl]
           .filter(Boolean)
           .join('\n\n'),
-        extension: 'md',
-        filterName: 'Markdown',
-        mimeType: 'text/markdown;charset=utf-8',
-      });
+        sanitizeFileName(identity || document.id, 'document'),
+      );
     } catch {
       toast.error(t('FileManager.actions.downloadError', { ns: 'components' }));
     } finally {

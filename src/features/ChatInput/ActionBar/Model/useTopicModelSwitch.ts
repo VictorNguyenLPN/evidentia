@@ -1,3 +1,4 @@
+import { MANAGED_PROVIDER_ID } from '@lobechat/const';
 import { useCallback } from 'react';
 
 import { useAgentStore } from '@/store/agent';
@@ -32,7 +33,6 @@ interface UseTopicModelSwitchOptions {
 export const useTopicModelSwitch = ({
   canSelectModel,
   model: agentModel,
-  provider: agentProvider,
   selectModel,
   usesExecutorRole,
 }: UseTopicModelSwitchOptions) => {
@@ -49,13 +49,14 @@ export const useTopicModelSwitch = ({
       : undefined,
   );
   const model = topicModel?.model ?? draft?.model ?? agentModel;
-  const provider = topicModel?.model ? topicModel.provider : (draft?.provider ?? agentProvider);
+  const provider = MANAGED_PROVIDER_ID;
 
   const canSwitch = canSelectModel && (!!topicId || !!draftAgentId || !usesExecutorRole);
   const switchModel = useCallback(
-    async (params: ModelAndProvider) => {
+    async ({ model }: ModelAndProvider) => {
       if (!canSwitch) return;
 
+      const params = { model, provider: MANAGED_PROVIDER_ID };
       if (topicId) await updateTopicModel(topicId, params);
       else if (draftAgentId) setPendingNewTopicLlm({ ...params, agentId: draftAgentId });
       else await selectModel(params);

@@ -324,6 +324,7 @@
   "localFiles.writeFile.characters": "字符",
   "localFiles.writeFile.preview": "内容预览",
   "localFiles.writeFile.truncated": "已截断",
+  "search.editQuery": "编辑搜索查询",
   "search.emptyResult": "未找到结果。你可以更换关键词后再试",
   "search.genAiMessage": "创建代理消息",
   "search.includedTooltip": "当前搜索结果会进入会话的上下文中",

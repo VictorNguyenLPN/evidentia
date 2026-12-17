@@ -1,13 +1,16 @@
 import { BRANDING_PROVIDER } from '@lobechat/business-const';
 import { Avatar, Badge } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { memo, useMemo } from 'react';
-import { useLocation } from 'react-router';
+import { memo, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router';
 
 import { ProductLogo } from '@/components/Branding/ProductLogo';
 import { ProviderIcon } from '@/components/LobeIcons';
 import { isCustomBranding } from '@/const/version';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
+import { useIsAdminProviderSettings } from '@/features/Settings/Layout/ContextProvider';
 import { type AiProviderListItem } from '@/types/aiProvider';
 import { AiProviderSourceEnum } from '@/types/aiProvider';
 
@@ -16,6 +19,19 @@ import { EnableSwitch } from '../features/EnableSwitch';
 import { providerRowMarker } from './markers.stylex';
 
 const styles = stylex.create({
+  title: { alignItems: 'center', display: 'flex', gap: 6, minWidth: 0 },
+  name: { minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+  modelCounts: {
+    backgroundColor: cssVar.colorFillTertiary,
+    borderRadius: cssVar.borderRadiusSM,
+    color: cssVar.colorTextSecondary,
+    flexShrink: 0,
+    fontSize: 11,
+    fontVariantNumeric: 'tabular-nums',
+    lineHeight: '16px',
+    paddingInline: 5,
+    whiteSpace: 'nowrap',
+  },
   status: {
     display: 'grid',
     placeItems: 'center',
@@ -53,21 +69,15 @@ const styles = stylex.create({
 
 interface ProviderItemProps extends AiProviderListItem {
   onClick: (id: string) => void;
+  toggle?: ReactNode;
 }
 
 const ProviderItem = memo<ProviderItemProps>(
-  ({ id, name, source, enabled, logo, onClick = () => {} }) => {
-    const location = useLocation();
-
-    // Extract providerId from pathname: /admin/provider/xxx -> xxx
-    const activeKey = useMemo(() => {
-      const pathParts = location.pathname.split('/');
-      // pathname is like /admin/provider/all or /admin/provider/openai
-      if (pathParts.length >= 4 && pathParts[2] === 'provider') {
-        return pathParts[3];
-      }
-      return null;
-    }, [location.pathname]);
+  ({ id, name, source, enabled, logo, modelCounts, onClick = () => {}, toggle }) => {
+    const { providerId, sub } = useParams();
+    const { t } = useTranslation('modelProvider');
+    const showModelCounts = useIsAdminProviderSettings();
+    const countsLabel = modelCounts && t('menu.modelCounts', modelCounts);
 
     const isCustom = source === AiProviderSourceEnum.Custom;
     const providerIcon =
@@ -93,10 +103,9 @@ const ProviderItem = memo<ProviderItemProps>(
 
     return (
       <NavItem
-        active={activeKey === id}
+        active={(providerId ?? sub) === id}
         className={stylex.props(providerRowMarker).className}
         icon={() => providerIcon}
-        title={name}
         extra={
           <div
             className={stylex.props(styles.status).className}
@@ -108,9 +117,27 @@ const ProviderItem = memo<ProviderItemProps>(
               </span>
             )}
             <div {...stylex.props(styles.toggle)} onClick={(event) => event.stopPropagation()}>
-              <EnableSwitch enabled={enabled} id={id} name={name} />
+              {toggle ?? <EnableSwitch enabled={enabled} id={id} name={name} />}
             </div>
           </div>
+        }
+        title={
+          showModelCounts && modelCounts ? (
+            <span {...stylex.props(styles.title)}>
+              <span {...stylex.props(styles.name)}>{name || id}</span>
+              <span
+                {...stylex.props(styles.modelCounts)}
+                aria-label={countsLabel}
+                dir="ltr"
+                role="img"
+                title={countsLabel}
+              >
+                {modelCounts.enabled} / {modelCounts.total}
+              </span>
+            </span>
+          ) : (
+            name
+          )
         }
         onClick={() => {
           onClick(id);

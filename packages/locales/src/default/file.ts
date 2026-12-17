@@ -1,5 +1,10 @@
 export default {
+  'libraries.documentLoadingSlow': 'This document is taking longer than expected to open.',
+  'libraries.embeddingNoChunks': 'No text chunks to embed',
   'libraries.embeddingWaitingForChunks': 'Waiting for chunks',
+  'sharedLegal.backToCatalogue': 'Back to public documents',
+  'sharedLegal.metadataOnly':
+    'Only document metadata is available here. Open the source for the text.',
   'sharedLegal.columns': 'Columns per row',
   'sharedLegal.columns.auto': 'Auto columns',
   'sharedLegal.columns.count': 'Columns: {{count}}',

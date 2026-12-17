@@ -4,11 +4,12 @@ import { agentDisplayName } from '@lobechat/types';
 import { Center, cx, Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { memo } from 'react';
+import { memo, use } from 'react';
 
 import { useDensity } from '@/styles/density';
 import { sx } from '@/styles/sx';
 
+import { CompactConversationContext } from '../components/CompactConversationContext';
 import { FollowUpChips } from '../FollowUp/FollowUpChips';
 import { selectionStyles } from '../MessageForward/selectionStyles';
 import { contextSelectors, useConversationStore } from '../store';
@@ -108,15 +109,22 @@ const ChatItem = memo<ChatItemProps>(
     ...rest
   }) => {
     const isUser = placement === 'right';
+    const compactConversation = use(CompactConversationContext);
+    const hideReplyIdentity = compactConversation && !isUser && !quietHeader && !customAvatarRender;
+    const hidePromptTime = compactConversation && isUser;
+    const showIdentityHeader =
+      showHeader && (!hidePromptTime || showAvatar || showTitle || !!headerAddon);
     const { compact, tokens } = useDensity();
     const spacing = compact ? 6 : 8;
-    const timeInActions = shouldInlineTimeInActions({
-      compact,
-      hasHeaderAddon: !!headerAddon,
-      isUser,
-      showAvatar,
-      showTitle: !!showTitle,
-    });
+    const timeInActions =
+      !hidePromptTime &&
+      shouldInlineTimeInActions({
+        compact,
+        hasHeaderAddon: !!headerAddon,
+        isUser,
+        showAvatar,
+        showTitle: !!showTitle,
+      });
     const conversationKey = useConversationStore(contextSelectors.conversationKey);
     const isEmptyMessage =
       !message || String(message).trim() === '' || message === placeholderMessage;
@@ -166,14 +174,17 @@ const ChatItem = memo<ChatItemProps>(
         gap={spacing}
         paddingBlock={spacing}
         {...rest}
-        {...sx(styles.container, chatItemMarker, cx('message-wrapper', className), {
-          paddingInlineStart: isUser ? (compact ? 32 : 36) : 0,
-          ...style,
-        })}
+        {...sx(styles.container, chatItemMarker, cx('message-wrapper', className), style)}
       >
-        {showHeader && !timeInActions && (
+        {showHeader && hideReplyIdentity && (
+          <>
+            {headerAddon}
+            {titleAddon}
+          </>
+        )}
+        {showIdentityHeader && !hideReplyIdentity && !timeInActions && (
           <Flexbox
-            align={quietHeader ? 'baseline' : 'center'}
+            align={quietHeader ? 'baseline' : !isUser && showTitle ? 'flex-end' : 'center'}
             className={cx('message-header', stylex.props(selectionStyles.hidden).className)}
             direction={isUser ? 'horizontal-reverse' : 'horizontal'}
             gap={spacing}
@@ -191,7 +202,7 @@ const ChatItem = memo<ChatItemProps>(
               avatar={avatar}
               quiet={quietHeader}
               showTitle={showTitle}
-              time={time}
+              time={hidePromptTime ? undefined : time}
               titleAddon={titleAddon}
             />
           </Flexbox>
@@ -200,7 +211,7 @@ const ChatItem = memo<ChatItemProps>(
           className={'message-body'}
           gap={spacing}
           style={{
-            maxWidth: '100%',
+            maxWidth: isUser ? '75%' : '100%',
             overflow: 'hidden',
             position: 'relative',
             width: isUser ? undefined : '100%',

@@ -1,81 +1,66 @@
-import { RECOMMENDED_SERVICE_MODELS } from '@lobechat/const';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, expect, it, vi } from 'vitest';
+import { expect, it, vi } from 'vitest';
 
 import { RoleModelPicker } from './RoleModelPicker';
 
-const recommended = RECOMMENDED_SERVICE_MODELS.auditor;
-const options = vi.hoisted(() => ({
-  current: [] as { label: string; title: string; value: string }[],
-}));
-
+const visionModel = 'vendor/vision-model';
 vi.mock('./ServiceModelForm/useModelCatalog', () => ({
   useModelOptions: () => ({
-    groups: [{ options: options.current }],
-    parseValue: (value: string) => ({
-      model: value.slice('evidentia/'.length),
-      provider: 'evidentia',
-    }),
+    groups: ['google', 'openrouter'].map((provider) => ({
+      options: [{ title: 'Vision model', value: `${provider}/${visionModel}` }],
+    })),
+    parseValue: (value: string) => {
+      const [provider, ...model] = value.split('/');
+      return { model: model.join('/'), provider };
+    },
   }),
 }));
 
-beforeEach(() => {
-  options.current = [
-    { label: 'Gemini', title: 'Gemini', value: `evidentia/${recommended.model}` },
-    { label: 'Vision model', title: 'Vision model', value: 'evidentia/vision-model' },
-  ];
-});
+const modelPicker = () => screen.getByRole('combobox', { name: 'serviceModel.tierPicker' });
 
-it('searches by model ID and lets the user choose a matching model', async () => {
+it('selects a shared model once even when two providers offer it', async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();
-  render(<RoleModelPicker role="auditor" value={recommended} onChange={onChange} />);
-
-  const select = screen.getByRole('combobox', { name: 'serviceModel.role.auditor.title' });
-  expect(screen.getAllByRole('combobox')).toHaveLength(1);
-  await user.click(select);
-  await user.type(await screen.findByRole('textbox'), 'vision-model');
-  expect(screen.queryByRole('option', { name: /Gemini/ })).not.toBeInTheDocument();
-  await user.click(await screen.findByRole('option', { name: 'Vision model' }));
-  expect(onChange).toHaveBeenCalledExactlyOnceWith({
-    model: 'vision-model',
-    provider: 'evidentia',
-  });
-});
-
-it('shows the currently enabled system recommendation when a saved model is no longer enabled', () => {
   render(
     <RoleModelPicker
       role="auditor"
-      value={{ model: 'disabled', provider: 'old' }}
-      onChange={vi.fn()}
+      value={{ model: 'old', provider: 'google' }}
+      onChange={onChange}
     />,
   );
-  const trigger = within(screen.getByRole('combobox'));
-  expect(trigger.getByText('Gemini')).toBeVisible();
-  expect(trigger.getByText('serviceModel.systemRecommended')).toBeVisible();
+
+  await user.click(modelPicker());
+  await user.click(await screen.findByRole('option', { name: 'Vision model' }));
+  expect(onChange).toHaveBeenCalledExactlyOnceWith({ model: visionModel, provider: 'evidentia' });
+  expect(screen.queryByRole('combobox', { name: 'serviceModel.provider' })).not.toBeInTheDocument();
 });
 
-it('shows the administrator model when the user follows the system recommendation', () => {
-  const admin = { model: 'vision-model', provider: 'evidentia' };
+it('lists the recommended model once and keeps following the system as a separate choice', async () => {
+  const user = userEvent.setup();
+  const onChange = vi.fn();
+  const value = { model: visionModel, provider: 'evidentia' };
+  render(
+    <RoleModelPicker recommendation={value} role="auditor" value={value} onChange={onChange} />,
+  );
+
+  await user.click(modelPicker());
+  expect(await screen.findAllByRole('option', { name: /Vision model/ })).toHaveLength(1);
+  await user.click(screen.getByRole('option', { name: 'serviceModel.systemRecommended' }));
+  expect(onChange).toHaveBeenCalledExactlyOnceWith(null);
+});
+
+it('shows the recommended model for a preference that follows the system', () => {
+  const value = { model: visionModel, provider: 'evidentia' };
   render(
     <RoleModelPicker
       followsRecommendation
-      recommendation={admin}
+      recommendation={value}
       role="auditor"
-      value={recommended}
+      value={value}
       onChange={vi.fn()}
     />,
   );
-  const trigger = within(screen.getByRole('combobox'));
-  expect(trigger.getByText('Vision model')).toBeVisible();
-  expect(trigger.getByText('serviceModel.systemRecommended')).toBeVisible();
-});
-
-it('has no selectable models before the administrator enables one', () => {
-  options.current = [];
-  render(<RoleModelPicker role="auditor" value={recommended} onChange={vi.fn()} />);
-  expect(screen.getByRole('combobox')).toBeDisabled();
-  expect(screen.getByText('serviceModel.noEnabledModels')).toBeVisible();
+  expect(within(modelPicker()).getByText('Vision model')).toBeVisible();
+  expect(within(modelPicker()).getByText('serviceModel.systemRecommended')).toBeVisible();
 });

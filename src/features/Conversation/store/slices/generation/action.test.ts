@@ -1636,7 +1636,7 @@ describe('Generation Actions', () => {
         // Background prefetch swallows network errors; an empty destination made resend silently
         // return after onAccepted closed the editor. Acceptance must wait for the copied message.
         await expect(store.getState().regenerateUserMessage('msg-1', edit)).rejects.toThrow(
-          'Could not load the new topic. Your edit is kept; try sending again.',
+          'Could not load the new chat. Your edit is kept; try sending again.',
         );
         /** @example Neither host navigation nor draft acceptance happens on incomplete context. */
         expect(onAccepted).not.toHaveBeenCalled();
@@ -1689,7 +1689,7 @@ describe('Generation Actions', () => {
 
         // The editor toasts this message, so it must not be the raw transport error.
         await expect(result).rejects.toThrow(
-          'Could not create the new topic. Your edit is kept; try sending again.',
+          'Could not create the new chat. Your edit is kept; try sending again.',
         );
         await expect(result).rejects.toMatchObject({ cause: new Error('offline') });
 

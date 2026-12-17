@@ -80,12 +80,23 @@ describe('system administration status', () => {
     });
     expect(db.$count).not.toHaveBeenCalled();
   });
+
+  it('denies an administrator authenticated by the main app session', async () => {
+    db.query.users.findFirst.mockResolvedValue({ role: 'admin' });
+    await expect(caller({ adminSession: false, userId: 'viewer' }).status()).rejects.toMatchObject({
+      code: 'FORBIDDEN',
+    });
+    expect(db.query.users.findFirst).not.toHaveBeenCalled();
+  });
 });
 
 it('prevents a non-admin from reading or changing system model recommendations', async () => {
   const session = caller({ userId: 'member' });
   await expect(session.serviceModelRecommendations()).rejects.toMatchObject({ code: 'FORBIDDEN' });
   await expect(
-    session.setServiceModelRecommendation({ model: 'some-model', role: 'llm' }),
+    session.setServiceModelRecommendation({
+      role: 'llm',
+      selection: { model: 'some-model', provider: 'google' },
+    }),
   ).rejects.toMatchObject({ code: 'FORBIDDEN' });
 });

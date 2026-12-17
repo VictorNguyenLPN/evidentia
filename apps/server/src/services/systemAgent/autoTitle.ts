@@ -1,4 +1,4 @@
-import { resolveChatUsageMode } from '@lobechat/types';
+import { resolveAutoChatTitleEnabled } from '@lobechat/types';
 import { and, asc, eq, isNull } from 'drizzle-orm';
 
 import { TopicModel } from '@/database/models/topic';
@@ -25,7 +25,7 @@ export const generateEvidentiaTopicTitle = async (
   if (topic.agentId !== inbox.agentId && (!inbox.sessionId || topic.sessionId !== inbox.sessionId))
     return null;
   const settings = await new UserModel(db, userId).getUserSettings();
-  if (resolveChatUsageMode(settings?.general) === 'economy') return null;
+  if (!resolveAutoChatTitleEnabled(settings?.general)) return null;
 
   const [first] = await db
     .select({ content: messages.content })

@@ -19,6 +19,9 @@ const styles = createStaticStyles(({ css }) => ({
   bar: css`
     flex-shrink: 0;
 
+    box-sizing: border-box;
+    overflow-x: auto;
+    scrollbar-width: none;
     width: 100%;
     height: ${BAR_HEIGHT}px;
     margin-block-start: -${BAR_OVERLAP}px;

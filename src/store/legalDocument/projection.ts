@@ -1,18 +1,32 @@
 import { defineReplica } from '@/libs/replica';
 import type {
+  SharedLegalCatalogueFacet,
+  SharedLegalCatalogueInput,
+  SharedLegalCataloguePage,
   SharedLegalDocument,
-  SharedLegalDocumentSummary,
   SharedLegalEmbeddingSummary,
 } from '@/types/legalDocument';
 
-export const legalListResource = defineReplica<Record<string, never>, SharedLegalDocumentSummary[]>(
-  {
-    key: () => 'all',
-    name: 'sharedLegalDocuments',
-    storage: 'memory',
-    version: 1,
-  },
-);
+export const legalCatalogueResource = defineReplica<
+  SharedLegalCatalogueInput,
+  SharedLegalCataloguePage
+>({
+  key: ({ page, pageSize, q, sort, status, type }) =>
+    JSON.stringify([page, pageSize, q, sort, status, type]),
+  name: 'sharedLegalCatalogue',
+  persist: { maxEntries: 20 },
+  storage: 'memory',
+  version: 1,
+});
+export const legalFacetsResource = defineReplica<
+  Record<string, never>,
+  SharedLegalCatalogueFacet[]
+>({
+  key: () => 'all',
+  name: 'sharedLegalFacets',
+  storage: 'memory',
+  version: 1,
+});
 export const legalDetailResource = defineReplica<{ id: string }, SharedLegalDocument>({
   key: ({ id }) => id,
   name: 'sharedLegalDocument',

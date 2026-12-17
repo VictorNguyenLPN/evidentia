@@ -1,13 +1,16 @@
+import type { PublicLawSearch } from '@lobechat/types';
 import { deserializeParts } from '@lobechat/utils';
 import { type MarkdownProps } from '@lobehub/ui';
 import { memo } from 'react';
 
 import { LOADING_FLAT } from '@/const/message';
-import { MarkdownMessage } from '@/features/Conversation/Markdown';
 
 import { normalizeThinkTags, processWithArtifact } from '../../utils/markdown';
+import { AnswerMarkdown } from './AnswerMarkdown';
 import { ContentLoading } from './ContentLoading';
+import { AnswerSources } from './PublicLawSources';
 import { RichContentRenderer } from './RichContentRenderer';
+import { useWebReferences } from './WebReferences';
 
 const DisplayContent = memo<{
   addIdOnDOM?: boolean;
@@ -18,6 +21,7 @@ const DisplayContent = memo<{
   isMultimodal?: boolean;
   isToolCallGenerating?: boolean;
   markdownProps?: Omit<MarkdownProps, 'className' | 'style' | 'children'>;
+  publicLaw?: PublicLawSearch;
   tempDisplayContent?: string;
 }>(
   ({
@@ -27,23 +31,41 @@ const DisplayContent = memo<{
     isToolCallGenerating,
     hasImages,
     isMultimodal,
+    publicLaw,
     tempDisplayContent,
     id,
   }) => {
     const message = normalizeThinkTags(processWithArtifact(content));
+    const web = useWebReferences(generating ? undefined : id, message);
     if (isToolCallGenerating) return;
 
-    if (content === LOADING_FLAT) return generating ? <ContentLoading id={id} /> : null;
-    if (!content && !hasImages) return <ContentLoading id={id} />;
+    if (content === LOADING_FLAT) return generating ? <ContentLoading active id={id} /> : null;
+    if (!content && !hasImages) return <ContentLoading active={generating} id={id} />;
 
     const contentParts = isMultimodal ? deserializeParts(tempDisplayContent || content) : null;
 
     return contentParts ? (
-      <RichContentRenderer parts={contentParts} />
+      <>
+        <RichContentRenderer parts={contentParts} />
+        {!generating && publicLaw && (
+          <AnswerSources
+            content={message}
+            hasWebCitations={!!markdownProps?.citations?.length}
+            messageId={id}
+            publicLaw={publicLaw}
+          />
+        )}
+      </>
     ) : (
-      <MarkdownMessage data-assistant-markdown="" {...markdownProps}>
+      <AnswerMarkdown
+        {...markdownProps}
+        generating={generating}
+        messageId={id}
+        publicLaw={publicLaw}
+        web={web}
+      >
         {message}
-      </MarkdownMessage>
+      </AnswerMarkdown>
     );
   },
 );

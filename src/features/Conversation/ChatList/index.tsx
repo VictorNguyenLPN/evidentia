@@ -3,10 +3,11 @@
 import type { UIChatMessage } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
 import type { ReactNode } from 'react';
-import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
+import { memo, use, useCallback, useEffect, useMemo, useRef } from 'react';
 
 import { AsyncError } from '@/components/AsyncError';
 import { getMessageListCacheIdentity, isMessageListServerVerified } from '@/services/message/cache';
+import { conversationMessagesKey } from '@/services/message/replica';
 import { useAgentStore } from '@/store/agent';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors, topicSelectors } from '@/store/chat/selectors';
@@ -19,6 +20,8 @@ import { useUserStore } from '@/store/user';
 import { authSelectors, labPreferSelectors } from '@/store/user/selectors';
 
 import { WideScreenContainer } from '../../WideScreenContainer';
+import { CompactConversationContext } from '../components/CompactConversationContext';
+import { ConversationStepDetailsContext } from '../components/ConversationStepDetailsContext';
 import { ConversationListSkeleton as SkeletonList } from '../components/SkeletonList';
 import { MessageItem } from '../Messages';
 import type { WorkflowExpandLevelDefault } from '../Messages/AssistantGroup/components/WorkflowCollapse';
@@ -35,6 +38,7 @@ import { AgentSignalReceiptList } from './components/AgentSignalReceiptList';
 import { CompressedHistoryGap } from './components/CompressedHistoryGap';
 import { CompressedMemberRow } from './components/CompressedMemberRow';
 import { ConversationContextLoader } from './components/ConversationContextLoader';
+import { ConversationStartTime } from './components/ConversationStartTime';
 import { PreviewTail } from './components/PreviewTail';
 import { resolveTopicPreview } from './components/PreviewTail/resolveTopicPreview';
 import { usePreviewHandoff } from './components/PreviewTail/usePreviewHandoff';
@@ -50,7 +54,7 @@ import { type InitialScrollPosition } from './hooks/useTopicScrollPersist';
 import { resolveMessageListFeedback } from './resolveMessageListFeedback';
 import { buildChatRows } from './utils/chatRows';
 import { hoistCompressedGroups } from './utils/compressedGroupOrder';
-import { expandCompressedRows } from './utils/compressedHistory';
+import { expandCompressedRows, findCompressedGroupToPage } from './utils/compressedHistory';
 import { keepRowInPlace } from './utils/keepRowInPlace';
 import type { MessageDeepLink } from './utils/messageDeepLink';
 import { resolveMessageDeepLink } from './utils/messageDeepLink';
@@ -136,6 +140,7 @@ export interface ChatListProps {
    * message deep link is present.
    */
   rememberReadingPosition?: boolean;
+  showStepDetails?: boolean;
   /**
    * Force showing welcome component even when messages exist
    */
@@ -171,6 +176,12 @@ const ChatListContent = memo<ChatListProps>(
     // The chat store owns the transcript; this view keeps its sync mounted.
     const context = useConversationStore((s) => s.context);
     const paging = context.messageReadMode === 'forward' ? 'forward' : 'backward';
+    const compactConversation = use(CompactConversationContext);
+    const earlierPaging = useChatStore((s) =>
+      compactConversation && paging === 'backward'
+        ? s.messagePagingMap[conversationMessagesKey(context)]
+        : undefined,
+    );
     const skipFetch = useConversationStore(dataSelectors.skipFetch);
     const useFetchMessages = useChatStore((s) => s.useFetchMessages);
     const activeAgentId = useChatStore((s) => s.activeAgentId);
@@ -245,6 +256,15 @@ const ChatListContent = memo<ChatListProps>(
       [canPageCompressedHistory, compressedHistoryPages, displayMessages, itemContent],
     );
     const rows = expandedRows.rows;
+    const firstQuestion =
+      compactConversation &&
+      earlierPaging?.nextCursor == null &&
+      !findCompressedGroupToPage(displayMessages, compressedHistoryPages)
+        ? expandedRows.messages.find((message) => message.role === 'user')
+        : undefined;
+    // The optimistic first send has no cursor yet but already carries the root question.
+    const startQuestion =
+      earlierPaging?.hasMore && firstQuestion?.parentId ? undefined : firstQuestion;
     const rowIds = useMemo(() => rows.map((row) => row.id), [rows]);
     const rowById = useMemo(() => new Map(rows.map((row) => [row.id, row])), [rows]);
     const resolvedMessageDeepLink = useMemo(
@@ -338,7 +358,6 @@ const ChatListContent = memo<ChatListProps>(
     const renderItem = useCallback(
       (index: number, id: string) => {
         const row = rowById.get(id);
-        if (row?.compressedMember) return <CompressedMemberRow id={id} index={index} />;
         if (row?.compressedGap)
           return (
             <CompressedHistoryGap
@@ -348,9 +367,21 @@ const ChatListContent = memo<ChatListProps>(
             />
           );
 
-        return (itemContent ?? defaultItemContent)(index, id);
+        const message = row?.compressedMember ? (
+          <CompressedMemberRow id={id} index={index} />
+        ) : (
+          (itemContent ?? defaultItemContent)(index, id)
+        );
+        if (id !== startQuestion?.id) return message;
+
+        return (
+          <>
+            <ConversationStartTime time={startQuestion.createdAt} />
+            {message}
+          </>
+        );
       },
-      [defaultItemContent, itemContent, loadCompressedGap, rowById, rowIds],
+      [defaultItemContent, itemContent, loadCompressedGap, rowById, rowIds, startQuestion],
     );
     const messagesInit = useConversationStore(dataSelectors.messagesInit);
     const dbMessages = useConversationStore(dataSelectors.dbMessages);
@@ -526,11 +557,11 @@ const ChatListContent = memo<ChatListProps>(
 
 ChatListContent.displayName = 'ConversationChatListContent';
 
-const ChatList = memo<ChatListProps>((props) => (
-  <>
+const ChatList = memo<ChatListProps>(({ showStepDetails = false, ...props }) => (
+  <ConversationStepDetailsContext value={showStepDetails}>
     <ConversationContextLoader />
     <ChatListContent {...props} />
-  </>
+  </ConversationStepDetailsContext>
 ));
 
 ChatList.displayName = 'ConversationChatList';

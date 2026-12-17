@@ -282,7 +282,6 @@ export const executeClientTurn = async (
     }
   } catch (e) {
     console.error(e);
-    rollbackOptimisticTopic('sendMessage/rollbackOptimisticTopic');
     if (get().operations[operationId]?.status !== 'cancelled') {
       get().failOperation(operationId, {
         type: e instanceof Error ? e.name : 'unknown_error',
@@ -300,6 +299,7 @@ export const executeClientTurn = async (
 
   if (!data) {
     notify.detachUnacceptedCallerAbort();
+    // Rollback copies the restored draft and failure notice to the blank conversation.
     rollbackOptimisticTopic('sendMessage/rollbackOptimisticTopic');
     restoreUnacceptedVoiceMessageContext();
     return;
@@ -307,7 +307,7 @@ export const executeClientTurn = async (
 
   rollbackOptimisticTopic('sendMessage/rollbackUnresolvedOptimisticTopic');
 
-  if (abortController.signal.aborted) {
+  if (abortController.signal.aborted || data.assistantAlreadyGenerated) {
     get().completeOperation(operationId);
     notify.notifyMessagePersisted();
 

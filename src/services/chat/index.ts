@@ -349,9 +349,8 @@ class ChatService {
 
   getChatCompletion = async (params: Partial<ChatStreamPayload>, options?: FetchOptions) => {
     const { agentId, metadata, operationId, signal, responseAnimation, topicId } = options ?? {};
-    const requestTrigger = metadata?.trigger;
-
     const { provider = ModelProvider.OpenAI, ...res } = params;
+    const requestTrigger = metadata?.trigger;
 
     // =================== process model =================== //
     // ===================================================== //
@@ -483,7 +482,7 @@ class ChatService {
       relayToThisTab ? provider : undefined,
       (relay) =>
         fetchSSE(API_ENDPOINTS.chat(provider), {
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, publicLawDialogue: options?.publicLawDialogue }),
           fetcher,
           headers: relay ? { ...(headers as Record<string, string>), ...relay.headers } : headers,
           method: 'POST',

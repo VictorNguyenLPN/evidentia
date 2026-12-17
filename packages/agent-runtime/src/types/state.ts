@@ -28,6 +28,7 @@ import type {
   FrozenModelFacts,
   LobeAgentChatConfig,
   LobeAgentConfig,
+  PublicLawSearch,
   SecurityBlacklistConfig,
   SerializedAgentHook,
   UserInterventionConfig,
@@ -340,6 +341,9 @@ export interface AgentWorldSnapshot {
   group?: AgentGroupConfig;
   /** Root instruction files of the bound project. */
   projectInstructions?: ProjectInstructionFile[];
+  /** Public legal excerpts selected at the start of this turn. */
+  publicLawContext?: string;
+  publicLawSearch?: PublicLawSearch;
   /** Search route resolved before the run started. */
   searchDecision?: SearchDecisionSnapshot;
   /** User memory the model may recall from. */

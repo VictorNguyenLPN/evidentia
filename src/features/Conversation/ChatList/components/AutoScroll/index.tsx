@@ -17,7 +17,7 @@ import { useReplySettling } from './useReplySettling';
  * Should be placed inside the last item of VList so it only triggers when visible.
  *
  * This component has no visual output - it only contains the auto-scroll logic.
- * Debug UI and BackBottom button are rendered separately outside VList.
+ * Debug UI is rendered separately outside VList.
  */
 const AutoScroll = memo(() => {
   const atBottom = useConversationStore(virtuaListSelectors.atBottom);

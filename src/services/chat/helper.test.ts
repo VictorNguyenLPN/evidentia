@@ -1,3 +1,4 @@
+import { MANAGED_PROVIDER_ID } from '@lobechat/const';
 import { type EnabledAiModel, ModelProvider } from 'model-bank';
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -47,6 +48,23 @@ describe('chat helper', () => {
     expect(isCanUseVision('gemini-3.1-flash-lite-preview', ModelProvider.OpenAI)).toBe(false);
     expect(isCanUseVideo('gemini-3.1-flash-lite-preview', ModelProvider.OpenAI)).toBe(false);
     expect(isCanUseAudio('gemini-3.1-flash-lite-preview', ModelProvider.OpenAI)).toBe(false);
+  });
+
+  it('uses a legacy managed model only when its provider is unambiguous', () => {
+    const model = {
+      abilities: { vision: true },
+      id: 'gemini-flash',
+      providerId: ModelProvider.Google,
+      type: 'chat',
+    } satisfies EnabledAiModel;
+    useAiInfraStore.setState({ enabledAiModels: [model] });
+    expect(isCanUseVision(model.id, MANAGED_PROVIDER_ID)).toBe(true);
+
+    useAiInfraStore.setState({
+      enabledAiModels: [model, { ...model, providerId: ModelProvider.OpenRouter }],
+    });
+    expect(isCanUseVision(model.id, MANAGED_PROVIDER_ID)).toBe(false);
+    expect(isCanUseVision(model.id, ModelProvider.Google)).toBe(true);
   });
 
   it('should resolve exact model knowledge cutoff', () => {

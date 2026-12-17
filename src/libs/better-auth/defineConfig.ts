@@ -1,3 +1,5 @@
+import { createHmac } from 'node:crypto';
+
 import { expo } from '@better-auth/expo';
 import { passkey } from '@better-auth/passkey';
 import { BRANDING_NAME } from '@lobechat/business-const';
@@ -117,9 +119,9 @@ const OTP_EXPIRES_IN = 300;
 const enableMagicLink = authEnv.AUTH_ENABLE_MAGIC_LINK;
 const enabledSSOProviders = parseSSOProviders(authEnv.AUTH_SSO_PROVIDERS);
 
-const { socialProviders, genericOAuthProviders } = initBetterAuthSSOProviders();
-
 interface CustomBetterAuthOptions {
+  /** The dedicated Admin origin has host-only cookies and its own trusted origin. */
+  adminOrigin?: string;
   /**
    * Share auth cookies across every subdomain of this domain (e.g. `.example.com`).
    * Omit to keep cookies host-only.
@@ -131,7 +133,16 @@ interface CustomBetterAuthOptions {
 }
 
 export function defineConfig(customOptions: CustomBetterAuthOptions) {
-  const cookieDomain = resolveCookieDomain(customOptions.cookieDomain);
+  const { adminOrigin } = customOptions;
+  const { socialProviders, genericOAuthProviders } = initBetterAuthSSOProviders(adminOrigin);
+  const cookieDomain = adminOrigin ? undefined : resolveCookieDomain(customOptions.cookieDomain);
+  const secureAdmin = adminOrigin?.startsWith('https:');
+  const authSecret = authEnv.AUTH_SECRET;
+  if (adminOrigin && !authSecret) throw new Error('Admin authentication requires AUTH_SECRET');
+  const adminSecret =
+    adminOrigin && authSecret
+      ? createHmac('sha256', authSecret).update('evidentia-admin-session').digest('hex')
+      : undefined;
 
   const options = {
     account: {
@@ -142,13 +153,13 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
       },
     },
 
-    baseURL: appEnv.APP_URL,
-    secret: authEnv.AUTH_SECRET,
-    trustedOrigins: getTrustedOrigins(enabledSSOProviders),
+    baseURL: adminOrigin ?? appEnv.APP_URL,
+    secret: adminSecret ?? authSecret,
+    trustedOrigins: adminOrigin ? [adminOrigin] : getTrustedOrigins(enabledSSOProviders),
 
     emailAndPassword: {
       autoSignIn: true,
-      disableSignUp: authEnv.AUTH_DISABLE_EMAIL_PASSWORD,
+      disableSignUp: !!adminOrigin || authEnv.AUTH_DISABLE_EMAIL_PASSWORD,
       enabled: !authEnv.AUTH_DISABLE_EMAIL_PASSWORD,
       maxPasswordLength: 64,
       minPasswordLength: 8,
@@ -215,13 +226,13 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
     onAPIError: {
       errorURL: '/auth-error',
     },
-    session: sessionOptions,
+    session: adminOrigin ? { ...sessionOptions, cookieCache: { enabled: false } } : sessionOptions,
     database: drizzleAdapter(serverDB, {
       provider: 'pg',
       // Joined account/session queries need the complete relation schema.
       schema,
     }),
-    secondaryStorage: createSecondaryStorage(),
+    secondaryStorage: adminOrigin ? undefined : createSecondaryStorage(),
     /**
      * Run user bootstrap for every newly created account (email, magic link, OAuth/social, etc.).
      * Using Better Auth database hooks ensures we catch social flows that bypass /sign-up/* routes.
@@ -278,6 +289,12 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
 
     socialProviders,
     advanced: {
+      ...(secureAdmin && {
+        cookies: { session_token: { name: '__Host-evidentia-admin.session_token' } },
+        defaultCookieAttributes: { secure: true },
+        // The __Host- name already carries a security prefix.
+        useSecureCookies: false,
+      }),
       ...(cookieDomain && {
         crossSubDomainCookies: { domain: cookieDomain, enabled: true },
       }),
@@ -344,9 +361,9 @@ export function defineConfig(customOptions: CustomBetterAuthOptions) {
         rpName: BRANDING_NAME,
         // Extract rpID from auth URL (e.g., 'lobehub.com' from 'https://lobehub.com')
         // Returns undefined if AUTH_URL is not set (e.g., in e2e tests)
-        rpID: getPasskeyRpID(),
+        rpID: adminOrigin ? new URL(adminOrigin).hostname : getPasskeyRpID(),
         // Keep Android APK origins aligned with the public Digital Asset Links declaration.
-        origin: getPasskeyOrigins(),
+        origin: adminOrigin ? [adminOrigin] : getPasskeyOrigins(),
       }),
       ...(genericOAuthProviders.length > 0
         ? [

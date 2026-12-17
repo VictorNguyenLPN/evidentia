@@ -13,6 +13,7 @@ import { legalDocumentActions } from '@/store/legalDocument/action';
 import { legalDocumentSelectors } from '@/store/legalDocument/selectors';
 import { useLegalDocumentStore } from '@/store/legalDocument/store';
 
+import { BackToCatalogue } from './BackToCatalogue';
 import { Catalogue } from './Catalogue';
 import { DocumentReader } from './DocumentReader';
 import { DocumentReaderSkeleton } from './DocumentReaderSkeleton';
@@ -35,7 +36,7 @@ const Document = ({ id }: { id: string }) => {
   const isLoading = sync.isValidating || (!sync.isHydrated && !sync.error);
   return (
     <>
-      {!document && !isLoading && !!sync.error && <PageHeader />}
+      {!document && !isLoading && !!sync.error && <PageHeader right={<BackToCatalogue />} />}
       <AsyncBoundary
         data={document}
         error={sync.error}
@@ -56,6 +57,7 @@ const Document = ({ id }: { id: string }) => {
   );
 };
 
+// LAW-01 limits catalogue search to title and document number. Do not restore a search-mode switch or document-body search.
 export const SharedLegalPage = () => {
   const { t } = useTranslation('file');
   const { lawId } = useParams<{ lawId: string }>();

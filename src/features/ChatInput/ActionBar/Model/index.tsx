@@ -23,7 +23,7 @@ import { SelectorMenu } from './SelectorMenu';
 import { useTopicModelSwitch } from './useTopicModelSwitch';
 
 const ModelSwitch = memo(() => {
-  const { t } = useTranslation(['chat', 'agent']);
+  const { t } = useTranslation(['chat', 'agent', 'setting']);
   const { dropdownPlacement } = useActionBarContext();
   const agentId = useAgentId();
   const selection = useAgentModelSelection(agentId);
@@ -94,7 +94,8 @@ const ModelSwitch = memo(() => {
   const effortLabel = effort.effortValue
     ? t(`reasoningEffort.levels.${effort.effortValue}`)
     : undefined;
-  const triggerText = effortLabel ? `${displayName} ${effortLabel}` : displayName;
+  const detail = effortLabel;
+  const triggerText = detail ? `${displayName} ${detail}` : displayName;
 
   const trigger = (
     <SelectorTrigger
@@ -103,7 +104,7 @@ const ModelSwitch = memo(() => {
       disabledReason={disabledReason}
       // A locked chip carries one tooltip that names the lock and this reason together.
       disabledReasonTooltip={interactive}
-      secondaryText={effortLabel}
+      secondaryText={detail}
       text={displayName}
       {...(interactive ? {} : { style: { cursor: 'default' } })}
     />

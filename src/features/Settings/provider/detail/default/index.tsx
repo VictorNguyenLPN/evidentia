@@ -23,7 +23,7 @@ const ProviderDetail = memo<ProviderDetailProps>(({ showConfig = true, ...card }
 
   return (
     // No block padding of its own — SettingContainer already insets the page.
-    <Flexbox gap={24}>
+    <Flexbox gap={0}>
       {showConfig && <ProviderConfig {...card} />}
       <ModelList id={card.id} {...card.settings} />
     </Flexbox>

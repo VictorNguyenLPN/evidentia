@@ -65,6 +65,7 @@ export const sendMessage = (
     // Do this before awaiting the full streaming lifecycle so drafts typed during generation
     // are not overwritten when the request completes.
     if (!preserveComposer) set({ inputMessage: '' });
+    if (hooks.sendMessage) return hooks.sendMessage(sendParams);
 
     // Get global chat store
     const chatStore = useChatStore.getState();

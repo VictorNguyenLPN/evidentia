@@ -73,7 +73,7 @@ vi.mock('@/store/agent/selectors', () => ({
     getAgentPluginsById: () => () => mocks.checked,
   },
   chatConfigByIdSelectors: {
-    getSearchModeById: () => () => 'off',
+    isEnableSearchById: () => () => false,
     isChatModeById: () => () => mocks.chatMode,
   },
 }));

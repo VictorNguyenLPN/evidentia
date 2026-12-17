@@ -6,6 +6,8 @@ import type {
   TracePayload,
 } from '@lobechat/types';
 
+import type { PublicLawDialogueMessage } from '@/utils/publicLawDialogue';
+
 interface ChatRequestMetadata extends Record<string, unknown> {
   trigger?: RequestTrigger;
 }
@@ -18,6 +20,8 @@ export interface FetchOptions extends FetchSSEOptions {
   metadata?: ChatRequestMetadata;
   /** The agent operation this call runs in; sent so the call's usage groups with its run. */
   operationId?: string;
+  /** Plain dialogue for the server's public-document search decision. */
+  publicLawDialogue?: PublicLawDialogueMessage[];
   signal?: AbortSignal | undefined;
   /** Step context for page editor (updated each step) */
   stepContext?: RuntimeStepContext;

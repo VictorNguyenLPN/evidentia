@@ -39,8 +39,42 @@ const createSearchResultProjector = (...listKeys: string[]): ToolProjector => {
   };
 };
 
-/** `lobe-web-browsing/search` — `{ costTime, query, resultNumbers, results }`. */
-export const webSearchProjector = createSearchResultProjector('results');
+const projectWebSearchResults = createSearchResultProjector('results');
+
+/** Preserve links for answer references when the search card is collapsed. */
+export const webSearchProjector: ToolProjector = (input) => {
+  const projected = projectWebSearchResults(input);
+  const state = input.pluginState;
+  if (
+    !projected ||
+    !isRecord(projected.pluginState) ||
+    !isRecord(state) ||
+    !Array.isArray(state.results)
+  )
+    return projected;
+
+  const results = state.results.filter(
+    (result) => isRecord(result) && typeof result.url === 'string',
+  );
+  const excerpts = new Map(
+    results.map(({ content, url }) => [
+      url,
+      typeof content === 'string' ? content.slice(0, 300) : undefined,
+    ]),
+  );
+  const sources = Array.isArray(state.referenceSources) ? state.referenceSources : results;
+  const referenceSources = sources
+    .filter(isRecord)
+    .map(({ citationNumber, excerpt, title, url }) => ({
+      ...(typeof citationNumber === 'number' && { citationNumber }),
+      excerpt: typeof excerpt === 'string' ? excerpt : excerpts.get(url),
+      title,
+      url,
+    }));
+  return referenceSources.length
+    ? { ...projected, pluginState: { ...projected.pluginState, referenceSources } }
+    : projected;
+};
 
 /**
  * `lobe-knowledge-base/searchKnowledgeBase`. Three parallel hit lists, one of

@@ -1,3 +1,4 @@
+import { SHARED_LEGAL_MAX_PAGE_SIZE, SHARED_LEGAL_MAX_QUERY_LENGTH } from '@lobechat/types';
 import {
   Button,
   DropdownMenu,
@@ -12,6 +13,7 @@ import {
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
+import { useDebounce } from 'ahooks';
 import {
   BarChart3Icon,
   BookOpenIcon,
@@ -48,7 +50,6 @@ import type { SharedLegalDocumentSummary } from '@/types/legalDocument';
 import {
   catalogueGridPageSize,
   type CatalogueQuery,
-  catalogueView,
   changeCatalogueQuery,
   LEGAL_GRID_COLUMNS,
   LEGAL_PAGE_SIZE,
@@ -58,7 +59,11 @@ import {
   resetCatalogueQuery,
 } from './catalogue';
 import { catalogueLayout, getCatalogueGridStyle, legalDocumentColumns } from './catalogueLayout';
-import { CatalogueGridSkeleton, CatalogueResultsSkeleton } from './CatalogueSkeleton';
+import {
+  CatalogueGridSkeleton,
+  CatalogueOverviewButtonSkeleton,
+  CatalogueResultsSkeleton,
+} from './CatalogueSkeleton';
 import { DocumentEmbeddingStatus } from './DocumentEmbeddingStatus';
 import { DocumentStatusDonut } from './DocumentStatusDonut';
 import { PublicDocumentActions } from './PublicDocumentActions';
@@ -169,8 +174,6 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
   const [panel, setPanel] = useState<'filters' | 'overview' | null>(null);
   const filterPanelId = useId();
   const overviewId = useId();
-  const sync = legalDocumentActions.useFetchList();
-  const documents = useLegalDocumentStore(legalDocumentSelectors.list);
   const workspaceSlug = useActiveWorkspaceSlug();
   const [params, setParams] = useSearchParams();
   const [savedDisplay, setSavedDisplay] = useLocalStorageState<unknown>(
@@ -211,15 +214,36 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
     observer.observe(viewport);
     return () => observer.disconnect();
   }, [grid, display.columns, mobile, panel]);
-  const pageSize = !mobile && query.view === 'grid' ? gridPageSize : LEGAL_PAGE_SIZE;
+  const pageSize = Math.min(
+    SHARED_LEGAL_MAX_PAGE_SIZE,
+    !mobile && query.view === 'grid' ? gridPageSize : LEGAL_PAGE_SIZE,
+  );
   const gridStyle = getCatalogueGridStyle(display.columns);
-  const view = catalogueView(documents ?? [], query, pageSize);
+  const search = useDebounce(query.q.slice(0, SHARED_LEGAL_MAX_QUERY_LENGTH), { wait: 180 });
+  const input = {
+    page: query.page,
+    pageSize,
+    q: search,
+    sort: query.sort,
+    status: query.status,
+    type: query.type,
+  };
+  const sync = legalDocumentActions.useCatalogue(input);
+  const result = useLegalDocumentStore(legalDocumentSelectors.catalogue(input));
+  const facetsSync = legalDocumentActions.useFacets(Boolean(panel));
+  const facets = useLegalDocumentStore(legalDocumentSelectors.facets);
+  const isLoading = !result && !sync.error;
+  const pageRows = result?.rows ?? [];
+  const total = result?.total ?? 0;
+  const page = result?.page ?? query.page;
+  const from = total ? (page - 1) * pageSize + 1 : 0;
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
   const update = (patch: Partial<CatalogueQuery>) =>
     setParams(changeCatalogueQuery(params, patch), { replace: true });
   const clear = () => setParams(resetCatalogueQuery(params), { replace: true });
   const filterOptions = (field: 'documentType' | 'effectStatus', all: string) => [
     { value: 'all', label: all },
-    ...Array.from(new Set((documents ?? []).map((doc) => doc[field] ?? 'unknown')))
+    ...Array.from(new Set((facets ?? []).map((group) => group[field] ?? 'unknown')))
       .sort((a, b) => a.localeCompare(b, 'vi'))
       .map((value) => ({ value, label: value === 'unknown' ? t('sharedLegal.unknown') : value })),
   ];
@@ -229,9 +253,10 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
     pathname: documentPath(doc),
     search: params.toString(),
   });
-  const favorite = (doc: SharedLegalDocumentSummary) => (
+  const favorite = (doc: SharedLegalDocumentSummary, outdent?: boolean) => (
     <FavoriteButton
       enableHotkey={false}
+      outdent={outdent}
       path={publicDocumentPath(doc.id)}
       size="small"
       targetId={doc.id}
@@ -239,17 +264,12 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
       type="legalDocument"
     />
   );
-  const pageRows = view.rows.slice(Math.max(0, view.from - 1), view.to);
-  const canClearFromEmpty = !!(
-    documents?.length &&
-    !view.rows.length &&
-    (query.q || filtersActive)
-  );
+  const canClearFromEmpty = !total && !!(query.q || filtersActive);
   const empty = (
     <Empty
       {...stylex.props(styles.empty)}
       action={canClearFromEmpty && <Button onClick={clear}>{t('sharedLegal.clearFilters')}</Button>}
-      description={t(documents?.length ? 'sharedLegal.noMatches' : 'sharedLegal.empty')}
+      description={t(canClearFromEmpty ? 'sharedLegal.noMatches' : 'sharedLegal.empty')}
       icon={BookOpenIcon}
     />
   );
@@ -288,25 +308,26 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
       title: t(actions.titleKey),
       render: (doc) => (
         <PublicDocumentActions document={doc} path={documentPath(doc)}>
-          {favorite(doc)}
+          {favorite(doc, true)}
         </PublicDocumentActions>
       ),
     },
   ];
   return (
     <div ref={rootRef} {...stylex.props(libraryContentStyles.width, catalogueLayout.root)}>
-      <Flexbox gap={16}>
+      <Flexbox gap={6}>
         <div {...stylex.props(catalogueLayout.toolbar)}>
-          <SearchBar
-            allowClear
-            aria-label={t('sharedLegal.search')}
-            {...stylex.props(catalogueLayout.search, mobile && catalogueLayout.searchMobile)}
-            enableShortKey={false}
-            placeholder={t(mobile ? 'sharedLegal.searchCompact' : 'sharedLegal.search')}
-            value={query.q}
-            onChange={(event) => update({ q: event.target.value })}
-          />
-          <div {...stylex.props(catalogueLayout.toolbarActions)}>
+          <div {...stylex.props(catalogueLayout.search, mobile && catalogueLayout.searchMobile)}>
+            <SearchBar
+              allowClear
+              aria-label={t('sharedLegal.search')}
+              {...stylex.props(catalogueLayout.searchInput)}
+              enableShortKey={false}
+              maxLength={SHARED_LEGAL_MAX_QUERY_LENGTH}
+              placeholder={t(mobile ? 'sharedLegal.searchCompact' : 'sharedLegal.search')}
+              value={query.q}
+              onChange={(event) => update({ q: event.target.value })}
+            />
             <Button
               aria-controls={filterPanelId}
               aria-expanded={panel === 'filters'}
@@ -317,7 +338,10 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
                 ? t('sharedLegal.filtersActive', { count: activeFilterCount })
                 : t('sharedLegal.filters')}
             </Button>
-            {documents && documents.length > 0 && (
+          </div>
+          <div {...stylex.props(catalogueLayout.toolbarActions)}>
+            {isLoading && <CatalogueOverviewButtonSkeleton mobile={mobile} />}
+            {result && (
               <Button
                 aria-controls={overviewId}
                 aria-expanded={panel === 'overview'}
@@ -391,6 +415,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
                 <Select
                   {...stylex.props(styles.control)}
                   aria-label={t('sharedLegal.documentType')}
+                  disabled={!facets}
                   options={filterOptions('documentType', t('sharedLegal.allTypes'))}
                   value={query.type || 'all'}
                   onChange={(value) =>
@@ -403,6 +428,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
                 <Select
                   {...stylex.props(styles.control)}
                   aria-label={t('sharedLegal.status')}
+                  disabled={!facets}
                   options={filterOptions('effectStatus', t('sharedLegal.allStatuses'))}
                   value={query.status || 'all'}
                   onChange={(value) =>
@@ -433,19 +459,29 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
             </div>
           )}
         </div>
+        {panel === 'filters' && !!facetsSync.error && (
+          <AsyncError error={facetsSync.error} variant="inline" onRetry={facetsSync.revalidate} />
+        )}
         <div hidden={panel !== 'overview'} id={overviewId}>
-          {panel === 'overview' && !!documents?.length && (
-            <div {...stylex.props(catalogueLayout.overview)}>
-              <DocumentStatusDonut documents={documents} />
-              <DocumentEmbeddingStatus />
-            </div>
+          {panel === 'overview' && (
+            <AsyncBoundary
+              data={facets}
+              error={facetsSync.error}
+              isLoading={!facets && !facetsSync.error}
+              onRetry={facetsSync.revalidate}
+            >
+              <div {...stylex.props(catalogueLayout.overview)}>
+                {!!facets?.length && <DocumentStatusDonut facets={facets} />}
+                <DocumentEmbeddingStatus />
+              </div>
+            </AsyncBoundary>
           )}
         </div>
       </Flexbox>
       <AsyncBoundary
-        data={documents}
+        data={result}
         error={sync.error}
-        isLoading={sync.isValidating || (!sync.isHydrated && !sync.error)}
+        isLoading={isLoading}
         loading={
           <>
             <CatalogueResultsSkeleton />
@@ -469,7 +505,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
           <AsyncError error={sync.error} variant={'inline'} onRetry={sync.revalidate} />
         )}
         <p aria-live={'polite'} {...stylex.props(catalogueLayout.result)}>
-          {t('sharedLegal.results', { from: view.from, to: view.to, total: view.rows.length })}
+          {t('sharedLegal.results', { from, to: total ? from + pageRows.length - 1 : 0, total })}
         </p>
         {query.view === 'grid' ? (
           pageRows.length ? (
@@ -533,10 +569,10 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
           responsive
           showLessItems
           align={'end'}
-          current={view.page}
+          current={page}
           pageSize={1}
           showSizeChanger={false}
-          total={view.pageCount}
+          total={pageCount}
           onChange={(page) => update({ page })}
         />
       </AsyncBoundary>

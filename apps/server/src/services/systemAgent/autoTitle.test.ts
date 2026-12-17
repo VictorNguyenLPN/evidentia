@@ -60,28 +60,33 @@ describe('Evidentia chat title', () => {
     mocks.updateAutoTitle.mockResolvedValue('Generated title');
   });
 
-  it('keeps its initial title in Economy and never claims or calls a model', async () => {
-    mocks.getUserSettings.mockResolvedValue({ general: { chatUsageMode: 'economy' } });
-    expect(await generate()).toBeNull();
-    expect(select).not.toHaveBeenCalled();
-    expect(mocks.claimAutoTitle).not.toHaveBeenCalled();
-    expect(mocks.generateTopicTitle).not.toHaveBeenCalled();
-  });
-
-  it.each(['balanced', 'high', undefined])(
-    'can generate a title in %s mode',
-    async (chatUsageMode) => {
-      mocks.getUserSettings.mockResolvedValue({ general: { chatUsageMode } });
-      expect(await generate()).toBe('Generated title');
-      expect(mocks.generateTopicTitle).toHaveBeenCalledWith({
-        topicId: 'topic',
-        userPrompt: 'First question',
-      });
-      expect(mocks.updateAutoTitle).toHaveBeenCalledWith(
-        'topic',
-        'First question',
-        'Generated title',
-      );
+  it.each([{ chatUsageMode: 'economy' }, { chatUsageMode: 'high', enableAutoChatTitle: false }])(
+    'keeps the initial title and skips the model with %o',
+    async (general) => {
+      mocks.getUserSettings.mockResolvedValue({ general });
+      expect(await generate()).toBeNull();
+      expect(select).not.toHaveBeenCalled();
+      expect(mocks.claimAutoTitle).not.toHaveBeenCalled();
+      expect(mocks.generateTopicTitle).not.toHaveBeenCalled();
     },
   );
+
+  it.each([
+    { chatUsageMode: 'balanced' },
+    { chatUsageMode: 'high' },
+    { chatUsageMode: 'economy', enableAutoChatTitle: true },
+    {},
+  ])('generates a title with %o', async (general) => {
+    mocks.getUserSettings.mockResolvedValue({ general });
+    expect(await generate()).toBe('Generated title');
+    expect(mocks.generateTopicTitle).toHaveBeenCalledWith({
+      topicId: 'topic',
+      userPrompt: 'First question',
+    });
+    expect(mocks.updateAutoTitle).toHaveBeenCalledWith(
+      'topic',
+      'First question',
+      'Generated title',
+    );
+  });
 });

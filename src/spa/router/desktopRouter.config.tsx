@@ -9,7 +9,6 @@ import { WorkspaceProviderRedirect } from '@/features/WorkspaceSetting/ProviderR
 import { StaticLoadingHold } from '@/spa/StaticLoadingHold';
 import { dynamicElement, dynamicLayout, ErrorBoundary, redirectElement } from '@/utils/router';
 
-import { adminRoute } from './adminRoute';
 import { evalRoute } from './evalRoutes';
 import { LegacyDocumentRedirect } from './LegacyDocumentRedirect';
 import { legalLibraryRoutes } from './legalLibraryRoutes';
@@ -46,7 +45,6 @@ const personalSettings: RouteObject = {
         'Web > Settings > Index',
       ),
     },
-    { path: 'provider/*', element: redirectElement('/settings/service-model') },
     {
       path: ':tab/:sub?',
       element: dynamicElement(() => import('@/routes/(main)/settings'), 'Web > Settings > Tab'),
@@ -69,7 +67,6 @@ const routes: RouteObject[] = [
   },
   ...sharedChildren,
   personalSettings,
-  adminRoute,
   {
     path: ':workspaceSlug',
     element: dynamicLayout(

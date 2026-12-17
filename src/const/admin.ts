@@ -1,6 +1,5 @@
 export const ADMIN_PAGE_SIZE = 20;
 export const ADMIN_SEARCH_MAX_LENGTH = 200;
-export const ADMIN_PUBLIC_LAW_CUSTOM_PROVIDER = 'custom';
 
 export const ADMIN_DATABASE_TABLES = [
   'users',

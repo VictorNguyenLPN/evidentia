@@ -1,7 +1,6 @@
 'use client';
 
 import { CUSTOM_DOCUMENT_FILE_TYPE } from '@lobechat/const';
-import { exportFile } from '@lobechat/utils/client/exportFile';
 import {
   ActionIcon,
   confirmModal,
@@ -23,7 +22,7 @@ import { documentDetailResource } from '@/store/document/slices/document/project
 import { useFileStore } from '@/store/file';
 import type { ResourceItem } from '@/types/resource';
 import { downloadFile } from '@/utils/client/downloadFile';
-import { exportFileName } from '@/utils/exportTextFile';
+import { exportMarkdownFile } from '@/utils/exportTextFile';
 
 import { usePrivateRerunAction } from './PrivateRerunButton';
 import { ShareResourcePanel } from './ShareResourcePanel';
@@ -54,7 +53,8 @@ export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
       } else {
         const page = await documentService.getDocumentById(id);
         if (!page) throw new Error('Page not found');
-        exportFile(page.content ?? '', exportFileName(row.name, 'md'));
+        const title = page.title || row.name;
+        await exportMarkdownFile(page.content || `# ${title}`, row.name);
       }
     } catch {
       toast.error(t('FileManager.actions.downloadError', { ns: 'components' }));

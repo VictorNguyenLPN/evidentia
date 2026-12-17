@@ -23,6 +23,17 @@ const mockContext: StreamingContext = {
 };
 
 describe('StreamingHandler', () => {
+  it('streams and finalizes the public document decision even without citations', async () => {
+    const callbacks = createMockCallbacks();
+    const handler = new StreamingHandler(mockContext, callbacks);
+    const grounding = { publicLaw: { status: 'skipped' as const } };
+    handler.handleChunk({ grounding, type: 'grounding' });
+    handler.handleChunk({ text: 'Reply', type: 'text' });
+
+    expect(callbacks.onGroundingUpdate).toHaveBeenCalledWith(grounding);
+    const result = await handler.handleFinish({ grounding });
+    expect(result.metadata.search).toEqual(grounding);
+  });
   describe('handleChunk - text', () => {
     it('should accumulate text output', () => {
       const callbacks = createMockCallbacks();

@@ -97,19 +97,22 @@ export class AiGenerationService {
     input: AiGenerationObjectInput,
     options: AiGenerationObjectOptions,
   ): Promise<T> {
+    const payload: GenerateObjectPayload = {
+      messages: input.messages as GenerateObjectPayload['messages'],
+      model: input.model,
+      schema: input.schema,
+      thinking: input.thinking,
+      tools: input.tools,
+    };
+    const runtimeOptions = {
+      metadata: options.metadata,
+      signal: options.signal,
+      tracing: options.tracing,
+    };
     const runtime = await initModelRuntimeForRequest(this.db, this.userId, input.provider, {
       workspaceId: this.workspaceId,
     });
-    return (await runtime.generateObject(
-      {
-        messages: input.messages as GenerateObjectPayload['messages'],
-        model: input.model,
-        schema: input.schema,
-        thinking: input.thinking,
-        tools: input.tools,
-      },
-      { metadata: options.metadata, signal: options.signal, tracing: options.tracing },
-    )) as T;
+    return (await runtime.generateObject(payload, runtimeOptions)) as T;
   }
 
   /**

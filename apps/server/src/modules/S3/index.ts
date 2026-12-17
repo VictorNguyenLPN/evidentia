@@ -5,6 +5,7 @@ import {
   DeleteObjectCommand,
   DeleteObjectsCommand,
   GetObjectCommand,
+  HeadBucketCommand,
   HeadObjectCommand,
   ListObjectsV2Command,
   ListPartsCommand,
@@ -57,6 +58,10 @@ export class S3 {
   private readonly bucket: string;
 
   private readonly setAcl: boolean;
+
+  async checkBucket(signal: AbortSignal) {
+    await this.client.send(new HeadBucketCommand({ Bucket: this.bucket }), { abortSignal: signal });
+  }
 
   constructor(
     accessKeyId: string | undefined,

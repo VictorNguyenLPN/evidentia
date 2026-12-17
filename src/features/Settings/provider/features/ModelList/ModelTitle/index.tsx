@@ -2,7 +2,6 @@ import {
   ActionIcon,
   Button,
   confirmModal,
-  cssVar,
   DropdownMenu,
   Flexbox,
   Skeleton,
@@ -14,14 +13,15 @@ import { CircleX, EllipsisVertical, LucideRefreshCcwDot, PlusIcon } from 'lucide
 import { memo, use, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useIsAdminProviderSettings } from '@/features/Settings/Layout/ContextProvider';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { usePermission } from '@/hooks/usePermission';
 import { useAiInfraStore } from '@/store/aiInfra';
 import { aiModelSelectors } from '@/store/aiInfra/selectors';
 import { useDensityTokens } from '@/styles/density';
-import { densityVars } from '@/styles/densityVars';
 
 import { createCreateNewModelModal } from '../CreateNewModelModal';
+import { ProviderModelListToolbar } from '../Frame';
 import { ProviderSettingsContext } from '../ProviderSettingsContext';
 import { Search } from './Search';
 
@@ -33,7 +33,8 @@ interface ModelFetcherProps {
 
 const ModelTitle = memo<ModelFetcherProps>(
   ({ provider, showAddNewModel = true, showModelFetcher = true }) => {
-    const { t } = useTranslation('modelProvider');
+    const { t } = useTranslation(['modelProvider', 'common']);
+    const systemAdmin = useIsAdminProviderSettings();
 
     const { allowed: canManageProvider, reason } = usePermission('manage_provider_key');
     const [
@@ -68,16 +69,7 @@ const ModelTitle = memo<ModelFetcherProps>(
     }, [provider]);
 
     return (
-      <Flexbox
-        gap={12}
-        style={{
-          paddingBlock: densityVars.contentGap,
-          background: cssVar.colorBgContainer,
-          position: 'sticky',
-          top: 0,
-          zIndex: 15,
-        }}
-      >
+      <ProviderModelListToolbar>
         <Flexbox horizontal align={'center'} gap={8} justify={'space-between'} wrap={'wrap'}>
           <Flexbox horizontal align={'center'} gap={8}>
             <Text strong style={{ fontSize: pageTitleFontSize }}>
@@ -88,6 +80,7 @@ const ModelTitle = memo<ModelFetcherProps>(
                 than holding a skeleton next to the title. */}
             {!isLoading && hasRemoteModels && (
               <ActionIcon
+                aria-label={t('providerModels.list.fetcher.clear')}
                 disabled={!canManageProvider}
                 icon={CircleX}
                 loading={clearRemoteModelsLoading}
@@ -96,8 +89,13 @@ const ModelTitle = memo<ModelFetcherProps>(
                 onClick={async () => {
                   if (!canManageProvider) return;
                   setClearRemoteModelsLoading(true);
-                  await clearObtainedModels(provider);
-                  setClearRemoteModelsLoading(false);
+                  try {
+                    await clearObtainedModels(provider);
+                  } catch {
+                    // The API client reports write errors.
+                  } finally {
+                    setClearRemoteModelsLoading(false);
+                  }
                 }}
               />
             )}
@@ -126,7 +124,27 @@ const ModelTitle = memo<ModelFetcherProps>(
                         if (!canManageProvider) return;
                         setFetchRemoteModelsLoading(true);
                         try {
-                          await fetchRemoteModelList(provider);
+                          await fetchRemoteModelList(
+                            provider,
+                            systemAdmin
+                              ? (changes, apply) => {
+                                  confirmModal({
+                                    content: (
+                                      <Flexbox gap={8}>
+                                        <Text>{t('common:admin.providerSyncCounts', changes)}</Text>
+                                        {!!changes.missing && (
+                                          <Text type="secondary">
+                                            {t('common:admin.providerSyncMissingHint')}
+                                          </Text>
+                                        )}
+                                      </Flexbox>
+                                    ),
+                                    onOk: apply,
+                                    title: t('common:admin.providerSyncPreview'),
+                                  });
+                                }
+                              : undefined,
+                          );
                         } catch (error) {
                           console.error(error);
 
@@ -154,6 +172,7 @@ const ModelTitle = memo<ModelFetcherProps>(
                 {showAddNewModel && (
                   <Tooltip title={canManageProvider ? undefined : reason}>
                     <Button
+                      aria-label={t('providerModels.list.addNew')}
                       disabled={!canManageProvider}
                       icon={PlusIcon}
                       size={'small'}
@@ -189,7 +208,11 @@ const ModelTitle = memo<ModelFetcherProps>(
                     },
                   ]}
                 >
-                  <Button icon={EllipsisVertical} size={'small'} />
+                  <Button
+                    aria-label={t('more', { ns: 'common' })}
+                    icon={EllipsisVertical}
+                    size="small"
+                  />
                 </DropdownMenu>
               </Flexbox>
             </Flexbox>
@@ -205,7 +228,7 @@ const ModelTitle = memo<ModelFetcherProps>(
             }}
           />
         )}
-      </Flexbox>
+      </ProviderModelListToolbar>
     );
   },
 );

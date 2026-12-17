@@ -58,7 +58,12 @@ export const resolveOperationInitSlots = async ({
     operationCredentials: await discovery.credentialFactsPromise,
     operationSkillSet: prep.operationSkillSet,
     projectInstructions: prep.projectInstructions,
-    searchDecision: discovery.searchDecision,
+    publicLawContext: prep.publicLawContext,
+    publicLawSearch: prep.publicLawSearch,
+    searchDecision:
+      prep.publicLawSearch?.webDecision?.selected === false
+        ? { ...discovery.searchDecision, useModelSearch: false }
+        : discovery.searchDecision,
     toolSet: {
       activatableToolIds: prep.activatableToolIds,
       deferredManifestMap: prep.deferredManifestMap,

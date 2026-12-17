@@ -19,7 +19,6 @@ import { workspaceHomeRouteMeta } from '@/features/Workspace/routeMeta';
 import { WorkspaceProviderRedirect } from '@/features/WorkspaceSetting/ProviderRedirect';
 import { APP_SHELL_FALLBACK_ID, AppShellSkeleton } from '@/spa/BootShell/AppShellSkeleton';
 import { loadRouteWithBuiltinToolSurfaces } from '@/spa/initialize/toolSurfaces';
-import { adminRoute } from '@/spa/router/adminRoute';
 import { agentChatTopicListLoader } from '@/spa/router/agentChatTopicListLoader';
 import { agentPageChildren } from '@/spa/router/agentPageRoutes';
 import { evalRoute } from '@/spa/router/evalRoutes';
@@ -192,7 +191,6 @@ export const sharedMainAreaChildren: RouteObject[] = [
 
 const createMainAreaChildrenDefinition = (options: MainAreaRouteOptions = {}): RouteObject[] => [
   ...sharedMainAreaChildren,
-  adminRoute,
 
   // Apps page (personal-only — never mirrored under /:workspaceSlug)
   {
@@ -216,7 +214,6 @@ const createMainAreaChildrenDefinition = (options: MainAreaRouteOptions = {}): R
         ),
         index: true,
       },
-      { element: redirectElement('/settings/service-model'), path: 'provider/*' },
       {
         children: [
           {

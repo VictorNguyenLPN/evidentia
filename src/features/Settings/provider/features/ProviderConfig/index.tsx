@@ -1,10 +1,8 @@
 'use client';
 
 import { BRANDING_PROVIDER } from '@lobechat/business-const';
-import { AES_GCM_URL, BASE_PROVIDER_DOC_URL, FORM_STYLE } from '@lobechat/const';
 import {
   Avatar,
-  Center,
   cssVar,
   Flexbox,
   Icon,
@@ -15,23 +13,18 @@ import {
   Tooltip,
 } from '@lobehub/ui';
 import {
-  Form,
   type FormFieldProps,
   type FormGroupItem,
   type FormValues,
   useForm,
 } from '@lobehub/ui/form';
-import { cssVar as sxVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import { media } from '@lobehub/ui/stylex/media.stylex';
-import * as stylex from '@stylexjs/stylex';
 import { useDebounceFn } from 'ahooks';
 import { get, set } from 'es-toolkit/compat';
-import { InfoIcon, LockIcon } from 'lucide-react';
+import { InfoIcon } from 'lucide-react';
 import { AiProviderBaseURLSchema } from 'model-bank/aiProvider';
 import { type ReactNode } from 'react';
 import { memo, useCallback, useLayoutEffect, useRef } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
-import urlJoin from 'url-join';
 
 import { FormInput, FormPassword } from '@/components/FormInput';
 import { ProviderCombine, ProviderIcon } from '@/components/LobeIcons';
@@ -41,7 +34,6 @@ import { lambdaQuery } from '@/libs/trpc/client';
 import { aiProviderSelectors, useAiInfraStore } from '@/store/aiInfra';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useInterfaceDensity } from '@/styles/density';
-import { sx } from '@/styles/sx';
 import {
   type AiProviderDetailItem,
   type AiProviderSourceType,
@@ -54,31 +46,14 @@ import { isResponsesApiSupportedSdkType } from '../providerSettings';
 import { Checker } from './Checker';
 import { type CheckErrorRender } from './Checker';
 import { Switch as EnableSwitch } from './EnableSwitch';
+import {
+  ProviderConfigForm,
+  ProviderConfigHelp,
+  ProviderConfigTitle,
+  ProviderEncryptionNote,
+} from './Frame';
 import { OAuthDeviceFlowAuth } from './OAuthDeviceFlowAuth';
 import { UpdateProviderInfo } from './UpdateProviderInfo';
-
-const styles = stylex.create({
-  aceGcm: {
-    width: '100%',
-    fontSize: '12px',
-    color: sxVar.colorTextSecondary,
-    textAlign: 'center',
-    opacity: { 'default': 0.66, ':hover': 1 },
-    transition: `opacity 0.2s ${sxVar.motionEaseInOut}`,
-  },
-  form: {
-    width: { default: null, [media.sm]: '100%' },
-    minWidth: { default: null, [media.sm]: 'unset !important' },
-  },
-  help: {
-    borderRadius: '50%',
-    fontSize: '12px',
-    fontWeight: 500,
-    color: { 'default': sxVar.colorTextDescription, ':hover': sxVar.colorText },
-    backgroundColor: { 'default': sxVar.colorFillTertiary, ':hover': sxVar.colorFill },
-    backgroundImage: 'none',
-  },
-});
 
 export interface ProviderConfigProps extends Omit<AiProviderDetailItem, 'enabled' | 'source'> {
   apiKeyItems?: FormFieldProps[];
@@ -263,25 +238,7 @@ const ProviderConfig = memo<ProviderConfigProps>(
 
     const aceGcmItem: FormFieldProps = {
       bare: true,
-      children: (
-        <div {...stylex.props(styles.aceGcm)}>
-          <Icon icon={LockIcon} style={{ marginRight: 4 }} />
-          <Trans
-            i18nKey="providerModels.config.aesGcm"
-            ns={'modelProvider'}
-            components={[
-              <span key="0" />,
-              <a
-                href={AES_GCM_URL}
-                key="1"
-                rel="noreferrer"
-                style={{ marginInline: 4 }}
-                target="_blank"
-              />,
-            ]}
-          />
-        </div>
-      ),
+      children: <ProviderEncryptionNote />,
     };
 
     const showEndpoint = !!proxyUrl || isCustom;
@@ -393,20 +350,7 @@ const ProviderConfig = memo<ProviderConfigProps>(
 
     // Header components - shared between OAuth card and Form
     const headerTitle = (
-      <Flexbox
-        horizontal
-        align={'center'}
-        gap={4}
-        style={{
-          height: 24,
-          maxHeight: 24,
-          // OAuth providers keep full-colour branding while off: the enable
-          // switch sits right beside them, so dimming only adds noise
-          ...(enabled || isOAuthProvider
-            ? {}
-            : { filter: 'grayscale(100%)', maxHeight: 24, opacity: 0.66 }),
-        }}
-      >
+      <ProviderConfigTitle muted={!enabled && !isOAuthProvider}>
         {isCustom ? (
           <Flexbox horizontal align={'center'} gap={8}>
             {logoUrl ? (
@@ -436,21 +380,10 @@ const ProviderConfig = memo<ProviderConfigProps>(
               ) : (
                 <ProviderCombine provider={id} size={24} />
               ))}
-            <Tooltip title={t('providerModels.config.helpDoc')}>
-              <a
-                href={urlJoin(BASE_PROVIDER_DOC_URL, id)}
-                rel="noreferrer"
-                target="_blank"
-                onClick={stopPropagation}
-              >
-                <Center className={stylex.props(styles.help).className} height={20} width={20}>
-                  ?
-                </Center>
-              </a>
-            </Tooltip>
+            <ProviderConfigHelp provider={id} />
           </>
         )}
-      </Flexbox>
+      </ProviderConfigTitle>
     );
 
     const headerExtra = (
@@ -500,15 +433,7 @@ const ProviderConfig = memo<ProviderConfigProps>(
             onAuthChange={handleOAuthChange}
           />
         )}
-        {shouldShowForm && (
-          <Form
-            {...sx(styles.form, className)}
-            form={form}
-            items={[model]}
-            variant={'borderless'}
-            {...FORM_STYLE}
-          />
-        )}
+        {shouldShowForm && <ProviderConfigForm className={className} form={form} items={[model]} />}
       </>
     );
   },

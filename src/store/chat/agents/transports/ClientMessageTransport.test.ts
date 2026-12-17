@@ -196,7 +196,12 @@ describe('ClientMessageTransport', () => {
 
     expect(message.id).toEqual(expect.any(String));
     expect(store.internal_dispatchMessage).toHaveBeenCalledWith(
-      { id: message.id, type: 'createMessage', value: { ...params, id: message.id } },
+      {
+        createdAt: message.createdAt,
+        id: message.id,
+        type: 'createMessage',
+        value: { ...params, id: message.id },
+      },
       { operationId: 'operation-1' },
       { creationOrigin: 'client' },
     );

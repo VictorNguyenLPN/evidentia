@@ -1687,6 +1687,27 @@
       "when": 1797140214619,
       "tag": "0240_personal_page_sharing",
       "breakpoints": true
+    },
+    {
+      "idx": 241,
+      "version": "7",
+      "when": 1797397189802,
+      "tag": "0241_groovy_puff_adder",
+      "breakpoints": true
+    },
+    {
+      "idx": 242,
+      "version": "7",
+      "when": 1797399126961,
+      "tag": "0242_managed_ai_provider_routing",
+      "breakpoints": true
+    },
+    {
+      "idx": 243,
+      "version": "7",
+      "when": 1797399960246,
+      "tag": "0243_admin_operations",
+      "breakpoints": true
     }
   ],
   "version": "6"

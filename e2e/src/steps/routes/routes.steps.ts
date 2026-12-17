@@ -24,10 +24,15 @@ Given('the application is running', async function (this: CustomWorld) {
 Then(
   'the response status should be less than {int}',
   async function (this: CustomWorld, maxStatus: number) {
-    const status = this.testContext.lastResponse?.status() ?? 0;
-    expect(status, `Expected status < ${maxStatus}, but got ${status}`).toBeLessThan(maxStatus);
+    const response = this.testContext.lastResponse;
+    expect(response, 'Expected a navigation response').toBeTruthy();
+    expect(response!.status()).toBeLessThan(maxStatus);
   },
 );
+
+Then('the page path should be {string}', async function (this: CustomWorld, path: string) {
+  await expect(this.page).toHaveURL((url) => url.pathname === path);
+});
 
 Then(
   'the page title should not contain {string} or {string}',

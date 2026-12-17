@@ -17,7 +17,6 @@ import { knowledgeBaseFiles } from '@/database/schemas';
 import { isFileBackedPlaceholder } from '@/database/utils/fileBackedPlaceholder';
 import { readOriginalCharCount } from '@/database/utils/parsedDocument';
 import { buildWorkspaceWhere } from '@/database/utils/workspace';
-import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
 import { DocumentService } from '@/server/services/document';
 import { resolveEnterpriseContentScopes } from '@/server/services/enterpriseKnowledge/contentAccess';
 import { createFtsSearchRepo } from '@/server/services/ftsSearch';
@@ -26,7 +25,7 @@ import {
   type UsableKnowledgeBaseResolver,
 } from '@/server/services/knowledgeBaseAccess';
 
-import { resolveFileEmbeddingModel } from './fileEmbeddingModel';
+import { embedFileContent, resolveFileEmbeddingModel } from './fileEmbeddingModel';
 
 export interface FileContentResult {
   content: string;
@@ -147,17 +146,15 @@ export class KnowledgeBaseSearchService {
         this.userId,
         this.workspaceId,
       );
-      const modelRuntime = await initModelRuntimeFromDB(
-        this.serverDB,
-        this.userId,
-        provider,
-        this.workspaceId,
-      );
 
       // slice content to make sure in the context window limit
       const query = input.query.length > 8000 ? input.query.slice(0, 8000) : input.query;
 
-      const embeddings = await modelRuntime.embeddings(
+      const embeddings = await embedFileContent(
+        this.serverDB,
+        this.userId,
+        provider,
+        this.workspaceId,
         { dimensions: 1024, input: query, model },
         { metadata: { trigger: RequestTrigger.SemanticSearch }, user: this.userId },
       );

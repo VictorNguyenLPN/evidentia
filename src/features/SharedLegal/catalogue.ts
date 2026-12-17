@@ -1,7 +1,7 @@
-import type { SharedLegalDocumentSummary } from '@/types/legalDocument';
+import { SHARED_LEGAL_SORTS } from '@lobechat/types';
 
 export const LEGAL_PAGE_SIZE = 20;
-export const LEGAL_SORTS = ['issued-desc', 'effective-desc', 'title-asc'] as const;
+export const LEGAL_SORTS = SHARED_LEGAL_SORTS;
 
 export const LEGAL_GRID_COLUMNS = ['auto', '1', '2', '3', '4'] as const;
 export interface LegalDisplayPreferences {
@@ -64,54 +64,9 @@ export const resetCatalogueQuery = (params: URLSearchParams) => {
   return next;
 };
 
-export const searchText = (value: string) =>
-  value
-    .normalize('NFD')
-    .replaceAll(/\p{M}/gu, '')
-    .replaceAll(/[đĐ]/g, 'd')
-    .toLocaleLowerCase('vi')
-    .replaceAll(/\s+/g, ' ')
-    .trim();
-
 export const catalogueGridPageSize = (
   height: number,
   rowHeight: number,
   gap: number,
   columns: number,
 ) => Math.max(1, Math.floor((height + gap) / (rowHeight + gap))) * columns;
-
-export const catalogueView = (
-  documents: SharedLegalDocumentSummary[],
-  query: CatalogueQuery,
-  pageSize = LEGAL_PAGE_SIZE,
-) => {
-  const needle = searchText(query.q);
-  const rows = documents
-    .filter(
-      (doc) =>
-        (!needle || searchText(`${doc.title} ${doc.identity}`).includes(needle)) &&
-        (!query.type ||
-          (query.type === 'unknown' ? !doc.documentType : doc.documentType === query.type)) &&
-        (!query.status ||
-          (query.status === 'unknown' ? !doc.effectStatus : doc.effectStatus === query.status)),
-    )
-    .sort((a, b) => {
-      if (query.sort !== 'title-asc') {
-        const field = query.sort === 'effective-desc' ? 'effectDate' : 'issueDate';
-        const byDate = (b[field] ?? '').localeCompare(a[field] ?? '');
-        if (byDate) return byDate;
-      }
-      return a.title.localeCompare(b.title, 'vi') || a.id.localeCompare(b.id);
-    });
-  const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
-  const page = Math.min(query.page, pageCount);
-  const start = (page - 1) * pageSize;
-  const end = start + pageSize;
-  return {
-    from: rows.length ? start + 1 : 0,
-    page,
-    pageCount,
-    rows,
-    to: Math.min(end, rows.length),
-  };
-};

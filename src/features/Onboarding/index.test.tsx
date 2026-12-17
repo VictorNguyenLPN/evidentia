@@ -95,7 +95,7 @@ beforeEach(() => {
   });
 });
 
-it('shows overall progress and navigates all four steps through Previous and Next', async () => {
+it('shows progress through four steps with managed models', async () => {
   renderPage('/onboarding?callbackUrl=%2Fsettings');
 
   expect(screen.getByText('Step 1 / 4')).toBeVisible();
@@ -128,6 +128,7 @@ it('shows overall progress and navigates all four steps through Previous and Nex
   expect(screen.getByText('Step 3 / 4')).toBeVisible();
   expect(screen.getByPlaceholderText('username.placeholder')).toHaveValue('Ada');
   clickNext();
+  await screen.findByText('Step 4 / 4');
   expect(await screen.findByRole('button', { name: 'llm · custom-provider' })).toBeVisible();
   clickNext();
   await waitFor(() => expect(state.finishOnboarding).toHaveBeenCalledOnce());
@@ -139,7 +140,7 @@ it('shows overall progress and navigates all four steps through Previous and Nex
 });
 
 it('requires the earlier setup steps even when the model step URL is opened directly', () => {
-  renderPage('/onboarding?step=4');
+  renderPage('/onboarding?step=5');
   expect(screen.getByText('Step 1 / 4')).toBeVisible();
   expect(screen.queryByRole('button', { name: 'llm · google' })).not.toBeInTheDocument();
 });

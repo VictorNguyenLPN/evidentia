@@ -2,12 +2,10 @@
 
 import { createStaticStyles, cssVar, DraggablePanel } from '@lobehub/ui';
 import { type ReactNode } from 'react';
-import { Activity, memo, Suspense, useMemo, useState } from 'react';
+import { Activity, memo, useMemo, useState } from 'react';
 
-import NavPanelUpgradeEntry from '@/business/client/features/NavPanelUpgradeEntry';
 import { isDesktop } from '@/const/version';
 import { MAC_VIBRANCY_BACKGROUND } from '@/features/Electron/system/macWindowFullscreen';
-import { Footer } from '@/features/HomeSidebar/Footer';
 import { USER_DROPDOWN_ICON_ID } from '@/features/NavPanel/constants';
 import { TOGGLE_BUTTON_ID } from '@/features/NavPanel/ToggleLeftPanelButton';
 import { useGlobalStore } from '@/store/global';
@@ -22,6 +20,7 @@ import { isMacOS } from '@/utils/platform';
 
 import { NavPanelDensityContext } from '../density';
 import { useNavPanelSizeChangeHandler } from '../hooks/useNavPanel';
+import { NavPanelFooter } from '../NavPanelFooter';
 import { BACK_BUTTON_ID } from './BackButton';
 
 const draggableStyles = createStaticStyles(({ css, cssVar }) => ({
@@ -184,12 +183,7 @@ export const NavPanelDraggable = memo<NavPanelDraggableProps>(({ activeContent, 
             </div>
           )}
         </div>
-        <Suspense fallback={null}>
-          <NavPanelUpgradeEntry />
-        </Suspense>
-        <Suspense>
-          <Footer />
-        </Suspense>
+        <NavPanelFooter desktop />
       </NavPanelDensityContext>
     </DraggablePanel>
   );

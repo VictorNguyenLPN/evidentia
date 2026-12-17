@@ -76,7 +76,8 @@ describe('legal document reader', () => {
       'datetime',
       document.updatedAt.toISOString(),
     );
-    expect(within(header).queryByRole('link')).not.toBeInTheDocument();
+    const back = within(header).getByRole('link', { name: 'sharedLegal.backToCatalogue' });
+    expect(back).toHaveAttribute('href', '/public-documents?q=test&page=2');
     expect(favoriteTarget).toHaveBeenLastCalledWith({
       path: '/public-documents/law-one',
       targetId: 'law-one',
@@ -84,10 +85,36 @@ describe('legal document reader', () => {
       type: 'legalDocument',
     });
     favorite.focus();
-    await userEvent.setup().tab();
+    const user = userEvent.setup();
+    await user.tab();
+    expect(
+      within(header).getByRole('button', { name: 'sharedLegal.downloadMarkdown' }),
+    ).toHaveFocus();
+    await user.tab();
+    expect(within(header).getByRole('button', { name: 'libraries.actionsFor' })).toHaveFocus();
+    await user.tab();
+    expect(back).toHaveFocus();
+    await user.tab();
     expect(screen.getByPlaceholderText('Search table of contents')).toBe(
       window.document.activeElement,
     );
+  });
+
+  it('scrolls a deep link to its nested section when the reader mounts', () => {
+    const original = Element.prototype.scrollIntoView;
+    const scrolled = vi.fn();
+    Element.prototype.scrollIntoView = function (options) {
+      scrolled(this.id, options);
+    };
+    try {
+      renderReader(
+        <DocumentReader document={document} />,
+        '/public-documents/law-one#legal-section-1-0-0',
+      );
+      expect(scrolled).toHaveBeenCalledWith('legal-section-1-0-0', { block: 'start' });
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
   });
 
   it('uses the localized fallback in the header when the document number is blank', () => {

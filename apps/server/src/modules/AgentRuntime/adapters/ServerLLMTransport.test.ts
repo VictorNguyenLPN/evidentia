@@ -1,6 +1,6 @@
 // @vitest-environment node
 import type { LLMAttemptInput } from '@lobechat/agent-runtime';
-import { ModelRuntime } from '@lobechat/model-runtime';
+import { type ChatMethodOptions, ModelRuntime } from '@lobechat/model-runtime';
 import { tracer as agentRuntimeTracer } from '@lobechat/observability-otel/modules/agent-runtime';
 import { RequestTrigger } from '@lobechat/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -388,6 +388,35 @@ describe('ServerLLMTransport.runAttempt · deployment name without frozen model 
       provider: 'volcengine',
       state,
     }) as unknown as LLMAttemptInput;
+
+  it('streams the public search before the answer and keeps it with provider grounding', async () => {
+    const webGrounding = { citations: [{ url: 'https://example.com' }] };
+    const chat = vi.fn(async (_payload: unknown, options?: ChatMethodOptions) => {
+      await options?.callback?.onGrounding?.(webGrounding);
+      await options?.callback?.onThinking?.('Provider summary');
+      await options?.callback?.onText?.('Reply');
+      return new Response('');
+    });
+    vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime({ chat }));
+    const ctx = createAttemptCtx();
+    const publicLaw = {
+      status: 'found',
+      sources: [{ documentId: 'law-1', identity: '1/2025', title: 'Law 1' }],
+    };
+    const attempt = await new ServerLLMTransport(ctx).runAttempt(
+      createAttemptInput({ world: { publicLawSearch: publicLaw } }),
+    );
+
+    expect(ctx.streamManager.publishStreamChunk).toHaveBeenNthCalledWith(1, 'op-1', 0, {
+      chunkType: 'grounding',
+      grounding: { publicLaw },
+    });
+    if (!attempt.ok) throw attempt.error;
+    expect(attempt.output).toMatchObject({
+      grounding: { ...webGrounding, publicLaw },
+      thinkingContent: 'Provider summary',
+    });
+  });
 
   it('resolves the deployment catalog live when the operation has no modelFacts', async () => {
     const chat = vi.fn().mockImplementation(async () => new Response(''));

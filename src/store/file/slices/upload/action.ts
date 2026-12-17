@@ -202,6 +202,11 @@ export class FileUploadActionImpl {
         });
       });
 
+      onStatusUpdate?.({
+        id: statusId,
+        type: 'updateFile',
+        value: { status: 'pending', uploadState: undefined },
+      });
       const [checkStatus, [dimensions, thumbhash]] = await Promise.all([
         fileService.checkFileHash(hash, workspaceId),
         imageMetadata,
@@ -334,6 +339,15 @@ export class FileUploadActionImpl {
         return;
       }
 
+      onStatusUpdate?.({
+        id: statusId,
+        type: 'updateFile',
+        value: {
+          error: t('upload.uploadFailed', { ns: 'error' }),
+          status: 'error',
+          uploadState: undefined,
+        },
+      });
       throw error;
     }
   };

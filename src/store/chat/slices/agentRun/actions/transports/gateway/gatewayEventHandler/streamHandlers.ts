@@ -3,6 +3,7 @@ import type {
   LlmExecuteData,
   StreamChunkData,
 } from '@lobechat/agent-gateway-client';
+import { GroundingSearchSchema } from '@lobechat/types';
 import { pickNonEmptyString, toRecord } from '@lobechat/utils/object';
 
 import { llmRelayExecutor } from '@/services/llmRelay';
@@ -238,6 +239,20 @@ export const handleStreamChunk = (ctx: GatewayHandlerContext, event: AgentStream
       }
     }
 
+    if (data.chunkType === 'grounding') {
+      const search = GroundingSearchSchema.safeParse(data.grounding);
+      if (search.success) {
+        ctx.get().internal_dispatchMessage(
+          {
+            id: ctx.state.currentAssistantMessageId,
+            type: 'updateMessage',
+            value: { search: search.data },
+          },
+          ctx.dispatchContext,
+        );
+      }
+    }
+
     if (data.chunkType === 'tools_calling' && data.toolsCalling) {
       ctx.endReasoningIfNeeded();
       ctx.state.hasStreamedContent = true;
@@ -274,11 +289,21 @@ export const handleStreamEnd = (ctx: GatewayHandlerContext, event: AgentStreamEv
     if (finalContent !== undefined) {
       ctx.state.accumulatedContent = finalContent;
       ctx.state.hasStreamedContent = true;
+    }
+    const processingDuration = data?.processingDuration;
+    const hasDuration =
+      typeof processingDuration === 'number' &&
+      Number.isFinite(processingDuration) &&
+      processingDuration >= 0;
+    if (finalContent !== undefined || hasDuration) {
       ctx.get().internal_dispatchMessage(
         {
           id: ctx.state.currentAssistantMessageId,
           type: 'updateMessage',
-          value: { content: ctx.state.accumulatedContent },
+          value: {
+            ...(finalContent !== undefined && { content: finalContent }),
+            ...(hasDuration && { metadata: { processingDuration } }),
+          },
         },
         ctx.dispatchContext,
       );

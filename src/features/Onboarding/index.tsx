@@ -36,7 +36,8 @@ const resolveStep = (
 ): SetupStep => {
   if (requested === '2') return 2;
   if (!commonStepsCompleted || requested === '1') return 1;
-  return requested === '4' && hasName ? 4 : 3;
+  if (hasName && (requested === '4' || requested === '5')) return 4;
+  return 3;
 };
 
 const OnboardingPage = () => {
@@ -109,7 +110,11 @@ const OnboardingPage = () => {
     ),
   };
 
-  return <OnBoardingContainer step={step}>{steps[step]}</OnBoardingContainer>;
+  return (
+    <OnBoardingContainer step={step} total={4}>
+      {steps[step]}
+    </OnBoardingContainer>
+  );
 };
 
 export { OnboardingPage };

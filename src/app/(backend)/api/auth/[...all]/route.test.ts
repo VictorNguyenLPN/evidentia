@@ -1,6 +1,6 @@
 // @vitest-environment node
 import type { NextRequest } from 'next/server';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GET, POST } from './route';
 
@@ -34,6 +34,25 @@ describe('/api/auth/[...all] route', () => {
     vi.clearAllMocks();
     mocks.get.mockResolvedValue(Response.json({ ok: true }));
     mocks.post.mockResolvedValue(Response.json({ ok: true }));
+  });
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('refuses admin plugin calls from the app host and from a sibling page', async () => {
+    const adminOrigin = 'https://admin.example.com';
+    vi.stubEnv('ADMIN_URL', adminOrigin);
+    const appOrigin = 'https://app.example.com';
+    const path = '/api/auth/admin/set-role';
+
+    for (const host of ['app.example.com', 'admin.example.com']) {
+      const request = new Request(`https://${host}${path}`, {
+        body: JSON.stringify({ role: 'admin', userId: 'viewer' }),
+        headers: { 'Content-Type': 'application/json', host, 'origin': appOrigin },
+        method: 'POST',
+      }) as NextRequest;
+      expect((await POST(request)).status).toBe(403);
+    }
+    expect(mocks.post).not.toHaveBeenCalled();
   });
 
   it('returns 400 for malformed JSON auth requests before Better Auth handles them', async () => {

@@ -34,33 +34,34 @@ flowchart LR
 - PostgreSQL stores accounts, conversations, documents, and vector indexes. Object storage keeps uploaded files.
 - The server manages provider configuration and sends eligible inputs to the configured AI provider.
 
-| Interface                                                                              | Contract                                                                                                            |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `/`, `/?chat=:id`, `/?project=:id`, `/?project=:id&chat=:id`                           | Opens a new or saved chat, optionally in a project. Old `?topic=` links redirect to `?chat=`.                       |
-| `/public-documents`, `/public-documents/:lawId`                                        | Open the shared catalogue and law reader for signed-in users. Workspace-prefixed entry points read the same corpus. |
-| `/spaces`, `/spaces?item=<id>`                                                         | Open Spaces and a selected item. A workspace-prefixed entry point resolves to the personal scope.                   |
-| `/spaces?type=:category`                                                               | Filters My documents by type. Add `view=shared` to filter the Shared with me tab.                                   |
-| `/:workspaceSlug/spaces/pages/:id`, `files/:id` under the same Spaces prefix           | Scoped document and file views. Page permissions live under `pages/:id/permission`.                                 |
-| `/resource/*`, `/page/*`                                                               | Existing document bookmarks redirect into Spaces.                                                                   |
-| `/:workspaceSlug/settings`                                                             | Opens the supported workspace profile tab.                                                                          |
-| `/eval`                                                                                | Evaluations with experiment, dataset, case, benchmark and run detail views.                                         |
-| `/share/file/:shareId`, `/share/file/:shareId/download`                                | Read or download the explicitly shared file. Private `/f/:id` previews require file access.                         |
-| `/settings/service-model`                                                              | Lets a researcher choose eligible models or use the system recommendation.                                          |
-| `/admin`, `/admin/users`, `/admin/provider`, `/admin/service-model`, `/admin/database` | System administration surfaces. Privileged operations are authorized by the server.                                 |
+| Interface                                                                     | Contract                                                                                                            |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `/`, `/?chat=:id`, `/?project=:id`, `/?project=:id&chat=:id`                  | Opens a new or saved chat, optionally in a project. Old `?topic=` links redirect to `?chat=`.                       |
+| `/public-documents`, `/public-documents/:lawId`                               | Open the shared catalogue and law reader for signed-in users. Workspace-prefixed entry points read the same corpus. |
+| `/spaces`, `/spaces?item=<id>`                                                | Open Spaces and a selected item. A workspace-prefixed entry point resolves to the personal scope.                   |
+| `/spaces?type=:category`                                                      | Filters My documents by type. Add `view=shared` to filter the Shared with me tab.                                   |
+| `/:workspaceSlug/spaces/pages/:id`, `files/:id` under the same Spaces prefix  | Scoped document and file views. Page permissions live under `pages/:id/permission`.                                 |
+| `/resource/*`, `/page/*`                                                      | Existing document bookmarks redirect into Spaces.                                                                   |
+| `/:workspaceSlug/settings`                                                    | Opens the supported workspace profile tab.                                                                          |
+| `/eval`                                                                       | Evaluations with experiment, dataset, case, benchmark and run detail views.                                         |
+| `/share/file/:shareId`, `/share/file/:shareId/download`                       | Read or download the explicitly shared file. Private `/f/:id` previews require file access.                         |
+| `/settings/service-model`                                                     | Lets a researcher choose eligible models or use the system recommendation.                                          |
+| `/`, `/users`, `/provider`, `/service-model`, `/database` on the Admin origin | System administration surfaces. Privileged operations are authorized by the server.                                 |
+| `/operations`, `/audit-log` on the Admin origin                               | Review background jobs and administrator changes.                                                                   |
 
 ## Baseline requirements
 
 ### Research workspace and libraries
 
-| ID      | Requirement                                                                                                          | How to verify                                                                                     |
-| ------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| CHAT-01 | Open the Legal Agent at the root. Users can search, reopen, rename, archive, and pin their chats.                    | Send a message, reload, open it from history, and try each history action.                        |
-| CHAT-02 | Keep the draft when switching between Chat and Work. Send the first message to the selected project.                 | Switch modes with a draft, pick a project, and confirm the new chat belongs to it.                |
-| LAW-01  | Search by title or number. Filter by type or effect, save favorites, and download available text as Markdown.        | Try each action and reopen the copied link. Compare the download with the selected record.        |
-| LAW-02  | Show legal structure, dates, effect, and source. Mark unavailable data as unknown or missing.                        | Check the source link and section navigation on a full record. Open one with incomplete metadata. |
-| DOC-01  | Authorized users can upload files, create pages, and open personal documents. Chunking and embedding run separately. | Open the upload before indexing. Run chunking and embedding separately and check each state.      |
-| DOC-02  | Move deleted files, pages, knowledge bases, and projects to Trash with a restore action.                             | Delete and restore each type in its original account or scope.                                    |
-| DOC-03  | Restrict private items to owners and recipients. Share files for reading and grant page editing directly.            | Use a second account to test denial, grant, editing, and revocation.                              |
+| ID      | Requirement                                                                                                                          | How to verify                                                                                                                                                                      |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CHAT-01 | Open the Legal Agent at the root. Users can search, reopen, rename, archive, and pin their chats.                                    | Send a message, reload, open it from history, and try each history action.                                                                                                         |
+| CHAT-02 | Keep temporary chats out of history. Save ordinary conversations under the selected project.                                         | Send a temporary chat and check history after reload. Start a saved chat from a project and check its membership.                                                                  |
+| LAW-01  | Search the catalogue by title or document number. Filter catalogue records, save favorites, and download available text as Markdown. | Search a Vietnamese title with and without diacritics, then search by document number. Open a result and return to the same search. Compare the download with the selected record. |
+| LAW-02  | Show legal structure, dates, effect, and source. Mark unavailable data as unknown or missing.                                        | Check the source link and section navigation on a full record. Open a record with metadata only and check the source action.                                                       |
+| DOC-01  | Authorized users can upload files, create pages, and open personal documents. Chunking and embedding run separately.                 | Open the upload before indexing. Run chunking and embedding separately and check each state.                                                                                       |
+| DOC-02  | Move deleted files, pages, knowledge bases, and projects to Trash with a restore action. Open the personal Trash from Spaces.        | Open Trash from Spaces. Delete and restore each type in its original account or scope.                                                                                             |
+| DOC-03  | Restrict private items to owners and recipients. Share files for reading and grant page editing directly.                            | Use a second account to test denial, grant, editing, and revocation.                                                                                                               |
 
 ### Administration and model operation
 
@@ -72,6 +73,7 @@ flowchart LR
 | ADM-04 | Let admins pause and resume missing Public Laws embeddings between batches. Count a document as complete when every chunk has a vector for the selected provider, model, and dimension. | Pause, resume, and repeat a run. Check that existing vectors are skipped and partial documents stay incomplete.     |
 | AI-01  | Let admins configure providers and enable models. Show researchers the enabled catalogue and keep credentials server-side.                                                              | Enable a model. As a researcher, check the catalogue, denied provider edits, and the response payload.              |
 | AI-02  | Let admins recommend eligible LLM, Flash, Embedding, and Decision models. An eligible explicit choice wins. Clearing a recommendation restores automatic selection.                     | Set a recommendation, choose an eligible alternative, then clear the recommendation and verify automatic selection. |
+| AI-03  | Route user requests using provider credentials managed by system administrators.                                                                                                        | Open chat and service models as a researcher, then check the model and provider recorded for a handled request.     |
 
 ### Quality and access controls
 
@@ -80,7 +82,7 @@ flowchart LR
 | SEC-01 | Apply access rules at the API and data boundary for private content, administrative operations, and the shared corpus. The Legal Agent's tool policy allows read-only knowledge-base operations. | Call representative endpoints under two identities and in personal and workspace scopes. Exercise an allowed knowledge read and confirm that unrelated or mutating tools are denied by the Legal Agent policy. |
 | UX-01  | Keep the core flows usable on desktop and narrow Web layouts, with keyboard-operable controls, visible focus, and distinct loading, empty, and error feedback.                                   | Cover conversation, law reading, private upload, and administration on desktop and mobile widths. Use the keyboard for essential actions and check each async state.                                           |
 
-The repo includes an [audited pilot importer](../../scripts/importCriminalLawsPilot/README.md) for three selected criminal-law records. It requires a matching source archive and audit input. The app can display curated records and index eligible text. Current catalogue lookup uses stored document metadata. The catalogue and embedding inventory do not supply the version-aware Legal Agent retrieval described below.
+The repo includes an [audited pilot importer](../../scripts/importCriminalLawsPilot/README.md) for three selected criminal-law records. It requires a matching source archive and audit input. The app can display curated records and index eligible text. The public catalogue search matches titles and document numbers. Version-aware Legal Agent retrieval is a separate milestone.
 
 ## Legal research milestone
 
@@ -118,6 +120,7 @@ Consider version comparison, change timelines, saved or exported answers, and al
 | DOC-01 through DOC-03 | [Private library](../../src/features/ResourceLibraries/PrivateLibrary.tsx), [project Trash tests](../../apps/server/src/routers/lambda/__tests__/trash.projectFilter.test.ts), [file sharing tests](../../apps/server/src/routers/lambda/fileShare.test.ts)                                                                         |
 | ADM-01 through ADM-04 | [Admin API tests](../../apps/server/src/routers/lambda/admin.test.ts), [database diagnostics tests](../../apps/server/src/routers/lambda/adminDatabase.test.ts), [embedding ingest tests](../../apps/server/src/services/admin/publicLawIngest.test.ts)                                                                             |
 | AI-01, AI-02, SEC-01  | [Managed AI tests](../../apps/server/src/services/managedAi.test.ts), [service model tests](../../apps/server/src/services/systemAgent/serviceModels.test.ts), [Web surface policy tests](../../src/const/legalPolicy.test.ts)                                                                                                      |
+| AI-03                 | [Provider selection tests](../../apps/server/src/routers/lambda/serviceModelProvider.test.ts), [managed AI tests](../../apps/server/src/services/managedAi.test.ts)                                                                                                                                                                 |
 | UX-01                 | Desktop and narrow-screen walkthrough in the local Web app using the actions above. See the [UI principles](../../DESIGN.md).                                                                                                                                                                                                       |
 
 ## Release history

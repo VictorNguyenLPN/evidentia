@@ -1,10 +1,11 @@
 'use client';
 
 import { Checkbox, confirmModal, createStaticStyles, Text } from '@lobehub/ui';
-import { memo, useCallback, useEffect, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 
 import { PRIVACY_URL, TERMS_URL } from '@/const/url';
+import { useIsHydrated } from '@/hooks/useIsHydrated';
 
 /**
  * Remembers that the user already accepted the terms & privacy policy on this
@@ -62,33 +63,33 @@ type AuthAgreementProps =
     };
 
 interface AgreementTextProps {
-  i18nKey: 'agreement.checkbox' | 'agreement.confirm.content' | 'footer.agreement';
+  i18nKey:
+    'agreement.checkbox' | 'agreement.confirm.content' | 'footer.agreement' | 'telemetry.agreement';
+  namespace?: 'auth' | 'onboarding';
 }
 
 type ContinueWithAgreement = () => void;
 type RequestAgreementConfirmation = (onConfirm: ContinueWithAgreement) => void;
 
-const AgreementText = memo<AgreementTextProps>(({ i18nKey }) => {
+export const hasAuthAgreement = Boolean(PRIVACY_URL && TERMS_URL);
+
+export const AgreementText = memo<AgreementTextProps>(({ i18nKey, namespace = 'auth' }) => {
   const { t: translate } = useTranslation('auth');
 
   return (
     <Trans
       i18nKey={i18nKey}
-      ns={'auth'}
+      ns={namespace}
       components={{
-        privacy: PRIVACY_URL ? (
+        privacy: (
           <a className={styles.link} href={PRIVACY_URL} rel="noopener noreferrer" target="_blank">
             {translate('footer.privacy')}
           </a>
-        ) : (
-          <span>{translate('footer.privacy')}</span>
         ),
-        terms: TERMS_URL ? (
+        terms: (
           <a className={styles.link} href={TERMS_URL} rel="noopener noreferrer" target="_blank">
             {translate('footer.terms')}
           </a>
-        ) : (
-          <span>{translate('footer.terms')}</span>
         ),
       }}
     />
@@ -97,16 +98,16 @@ const AgreementText = memo<AgreementTextProps>(({ i18nKey }) => {
 
 export const useAuthAgreement = (requestConfirmation?: RequestAgreementConfirmation) => {
   const { t } = useTranslation(['auth', 'common']);
-  // Read after mount, not during render — the sign-in page is prerendered and a
-  // remembered acceptance would not match the document's unchecked box.
-  const [agreementChecked, setAgreementCheckedState] = useState(false);
-
-  useEffect(() => {
-    setAgreementCheckedState(readStoredAgreement());
-  }, []);
+  const hydrated = useIsHydrated();
+  const [checked, setChecked] = useState<boolean>();
+  const storedAgreement = useMemo(
+    () => hydrated && hasAuthAgreement && readStoredAgreement(),
+    [hydrated],
+  );
+  const agreementChecked = !hasAuthAgreement || (checked ?? storedAgreement);
 
   const setAgreementChecked = useCallback((checked: boolean) => {
-    setAgreementCheckedState(checked);
+    setChecked(checked);
     persistAgreement(checked);
   }, []);
 
@@ -148,6 +149,8 @@ export const useAuthAgreement = (requestConfirmation?: RequestAgreementConfirmat
 };
 
 const AuthAgreement = memo<AuthAgreementProps>(({ checked, onChange }) => {
+  if (!hasAuthAgreement) return null;
+
   if (checked === undefined || onChange === undefined) {
     return (
       <Text fontSize={13} style={{ display: 'block', marginBlockStart: 8 }} type={'secondary'}>

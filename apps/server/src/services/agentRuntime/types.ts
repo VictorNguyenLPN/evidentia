@@ -21,6 +21,7 @@ import type {
   EvalToolForwardingConfig,
   ExpertiseContextSnapshot,
   FrozenCredentialFacts,
+  PublicLawSearch,
   UIChatMessage,
   UserInterventionConfig,
 } from '@lobechat/types';
@@ -661,6 +662,8 @@ export interface OperationCreationParams {
    * Run context for the context engine to inject — see `expertise`.
    */
   projectInstructions?: ProjectInstructionFile[];
+  publicLawContext?: string;
+  publicLawSearch?: PublicLawSearch;
   queueRetries?: number;
   queueRetryDelay?: string;
   /**

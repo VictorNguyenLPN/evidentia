@@ -85,11 +85,25 @@ globalThis.Worker.prototype=O.prototype;
 export async function fetchViteDevTemplate(
   pathname = '/',
   origin = resolveViteDevOrigin(),
+  signal?: AbortSignal,
 ): Promise<string> {
-  const res = await fetch(`${origin}${pathname}`);
+  const res = await fetch(`${origin}${pathname}`, { signal });
+  if (!res.ok) throw new Error(`Vite returned HTTP ${res.status} for ${pathname}`);
   const html = await res.text();
 
   return rewriteViteAssetUrls(html, origin);
+}
+
+export function viteDevUnavailable(error: unknown, page = 'Web'): Response {
+  // Report the fetch failure without passing a read-only DOMException to Next's error overlay.
+  console.error(
+    'Vite dev template failed:',
+    error instanceof Error ? error.message : String(error),
+  );
+  return new Response(`The ${page} page could not load. Reload to try again.`, {
+    headers: { 'Cache-Control': 'no-store' },
+    status: 503,
+  });
 }
 
 export function buildAnalyticsConfig(options: { desktop?: boolean } = {}): AnalyticsConfig {

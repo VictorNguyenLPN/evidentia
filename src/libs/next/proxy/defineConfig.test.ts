@@ -3,7 +3,7 @@
  */
 import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
 import { NextRequest } from 'next/server';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { config as proxyConfig } from '@/proxy';
 
@@ -12,6 +12,11 @@ import { defineConfig } from './defineConfig';
 
 vi.mock('@/auth', () => ({
   auth: { api: { getSession: vi.fn().mockResolvedValue({ user: { id: 'user-1' } }) } },
+}));
+
+const getAdminSession = vi.hoisted(() => vi.fn());
+vi.mock('@/libs/better-auth/requestAuth', () => ({
+  getRequestAuth: async () => ({ api: { getSession: getAdminSession } }),
 }));
 
 const { middleware } = defineConfig();
@@ -25,6 +30,117 @@ const run = async (url: string, userAgent?: string) => {
 
 const MOBILE_USER_AGENT =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1';
+
+describe('Admin hostname', () => {
+  const adminOrigin = 'https://admin.example.com';
+  const path = '/database?view=vector';
+  const onAdminHost = () =>
+    new NextRequest(`${adminOrigin}${path}`, {
+      headers: { host: 'admin.example.com' },
+    });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    getAdminSession.mockReset();
+  });
+
+  it('redirects web bookmarks to the configured host regardless of forwarded headers', async () => {
+    vi.stubEnv('ADMIN_URL', adminOrigin);
+    const response = await middleware(
+      new NextRequest(`https://app.example.com/admin${path}`, {
+        headers: { 'host': 'app.example.com', 'x-forwarded-host': 'admin.example.com' },
+      }),
+    );
+    expect(response?.headers.get('location')).toBe(`${adminOrigin}${path}`);
+    expect(getAdminSession).not.toHaveBeenCalled();
+  });
+
+  it('returns to the same Admin screen after sign-in', async () => {
+    vi.stubEnv('ADMIN_URL', adminOrigin);
+    getAdminSession.mockResolvedValue(null);
+    const response = await middleware(onAdminHost());
+    const redirect = new URL(response!.headers.get('location')!);
+    expect(redirect.origin + redirect.pathname).toBe(`${adminOrigin}/signin`);
+    expect(redirect.searchParams.get('callbackUrl')).toBe(`${adminOrigin}${path}`);
+  });
+
+  it('only serves the entry to a system administrator', async () => {
+    vi.stubEnv('ADMIN_URL', adminOrigin);
+    getAdminSession.mockResolvedValueOnce({ user: { role: 'user' } });
+    expect((await middleware(onAdminHost()))?.status).toBe(403);
+
+    getAdminSession.mockResolvedValueOnce({ user: { role: 'admin' } });
+    const response = await middleware(onAdminHost());
+    expect(response?.headers.get('x-middleware-rewrite')).toBe(
+      `${adminOrigin}/_spa-admin/index.html`,
+    );
+    expect(response?.headers.get('cache-control')).toBe('no-store');
+  });
+
+  it('serves the Admin homepage only on its own host', async () => {
+    vi.stubEnv('ADMIN_URL', adminOrigin);
+    getAdminSession.mockResolvedValue({ user: { role: 'admin' } });
+    const adminResponse = await middleware(
+      new NextRequest(`${adminOrigin}/`, {
+        headers: { host: 'admin.example.com' },
+      }),
+    );
+    expect(adminResponse?.headers.get('x-middleware-rewrite')).toBe(
+      `${adminOrigin}/_spa-admin/index.html`,
+    );
+
+    const appResponse = await middleware(
+      new NextRequest('https://app.example.com/', {
+        headers: { host: 'app.example.com' },
+      }),
+    );
+    expect(new URL(appResponse!.headers.get('x-middleware-rewrite')!).pathname).toMatch(/^\/spa\//);
+  });
+
+  it('authenticates documents before requesting the Admin Vite entry in development', async () => {
+    vi.stubEnv('NODE_ENV', 'development');
+    vi.stubEnv('ADMIN_URL', '');
+    const origin = 'http://localhost:3014';
+    const request = () =>
+      new NextRequest(`${origin}/provider/openai?hl=vi-VN`, {
+        headers: { host: 'localhost:3014' },
+      });
+    const fetchEntry = vi.fn(async () => new Response('<div id="root"></div>'));
+    vi.stubGlobal('fetch', fetchEntry);
+
+    getAdminSession.mockResolvedValueOnce(null);
+    const guest = await middleware(request());
+    const redirect = new URL(guest!.headers.get('location')!);
+    expect(redirect.pathname).toBe('/signin');
+    expect(redirect.searchParams.get('callbackUrl')).toBe(`${origin}/provider/openai?hl=vi-VN`);
+    expect(redirect.searchParams.get('hl')).toBe('vi-VN');
+    expect(fetchEntry).not.toHaveBeenCalled();
+
+    getAdminSession.mockResolvedValueOnce({ user: { role: 'admin' } });
+    const response = await middleware(request());
+    expect(fetchEntry).toHaveBeenCalledWith(new URL(`${origin}/index.html`), expect.anything());
+    expect(response?.headers.get('content-type')).toBe('text/html; charset=utf-8');
+    expect(await response?.text()).toBe('<div id="root"></div>');
+  });
+
+  it('gives admins a recovery message when the local renderer is unavailable', async () => {
+    vi.stubEnv('NODE_ENV', 'development');
+    vi.stubEnv('ADMIN_URL', '');
+    getAdminSession.mockResolvedValue({ user: { role: 'admin' } });
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('renderer unavailable')));
+    const response = await middleware(
+      new NextRequest('http://localhost:3014/', { headers: { host: 'localhost:3014' } }),
+    );
+    expect(response?.status).toBe(503);
+    expect(await response?.text()).toContain('Reload to try again.');
+  });
+
+  it('rejects direct requests for the Admin entry file', async () => {
+    const response = await middleware(new NextRequest(`${adminOrigin}/_spa-admin/index.html`));
+    expect(response?.status).toBe(404);
+  });
+});
 
 describe('defineConfig locale path-traversal hardening', () => {
   it('rewrites a normal locale into /spa-auth/<locale>', async () => {

@@ -45,7 +45,7 @@ vi.mock('@/store/chat', () => ({
     }),
 }));
 
-const picked = { model: 'picked-model', provider: 'picked' };
+const picked = { model: 'picked-model', provider: 'evidentia' };
 
 const renderSwitch = (canSelectModel = true, usesExecutorRole = false) =>
   renderHook(() =>
@@ -91,7 +91,7 @@ describe('useTopicModelSwitch', () => {
     state.composerTopicId = null;
     const { result } = renderSwitch();
 
-    expect(result.current).toMatchObject({ model: 'agent-model', provider: 'agent-provider' });
+    expect(result.current).toMatchObject({ model: 'agent-model', provider: 'evidentia' });
     await act(() => result.current.switchModel(picked));
 
     expect(state.selectModel).toHaveBeenCalledWith(picked);
@@ -102,7 +102,7 @@ describe('useTopicModelSwitch', () => {
     state.composerTopicId = 'own-topic';
     const { result } = renderSwitch();
 
-    expect(result.current).toMatchObject({ model: 'own-model', provider: 'own-provider' });
+    expect(result.current).toMatchObject({ model: 'own-model', provider: 'evidentia' });
     await act(() => result.current.switchModel(picked));
 
     expect(state.updateTopicModel).toHaveBeenCalledWith('own-topic', picked);
@@ -112,7 +112,7 @@ describe('useTopicModelSwitch', () => {
   it('follows the global active topic when the host publishes no topic', async () => {
     const { result } = renderSwitch();
 
-    expect(result.current).toMatchObject({ model: 'outer-model', provider: 'outer-provider' });
+    expect(result.current).toMatchObject({ model: 'outer-model', provider: 'evidentia' });
     await act(() => result.current.switchModel(picked));
 
     expect(state.updateTopicModel).toHaveBeenCalledWith('outer-topic', picked);

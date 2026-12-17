@@ -1,4 +1,4 @@
-import { isHeterogeneousAgentModelId, LOADING_FLAT } from '@lobechat/const';
+import { isHeterogeneousAgentModelId, LOADING_FLAT, MANAGED_PROVIDER_ID } from '@lobechat/const';
 import type { LobeChatDatabase } from '@lobechat/database';
 import type { HeterogeneousAgentType } from '@lobechat/heterogeneous-agents';
 import type {
@@ -433,6 +433,7 @@ export interface TurnSetupResult {
    */
   topicEditingGroupId?: string;
   topicId: string;
+  trigger?: string;
   userMessageId?: string;
 }
 
@@ -931,6 +932,7 @@ export const setupTurn = async (
   const heteroProviderType = agentConfig.agencyConfig?.heterogeneousProvider?.type;
   const isHeteroAgent = !!heteroProviderType || isHeterogeneousAgentModelId(model);
   const heteroType = (heteroProviderType ?? model) as HeterogeneousAgentType;
+  if (!isHeteroAgent) provider = MANAGED_PROVIDER_ID;
 
   // ── Shared turn setup (runs for BOTH hetero and normal agents) ──────────
   const requestTriggerMetadata = buildUserTurnMetadata({
@@ -1184,6 +1186,7 @@ export const setupTurn = async (
     topicBoundDeviceId,
     topicEditingGroupId,
     topicId,
+    trigger,
     userMessageId: userMessageRecord?.id ?? persistedUserMessageId,
   };
 };

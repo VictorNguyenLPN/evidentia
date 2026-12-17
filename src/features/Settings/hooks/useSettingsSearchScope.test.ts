@@ -46,6 +46,11 @@ const search = (query: string) => {
 };
 
 describe('personal settings search scope', () => {
+  it('omits provider settings from user search', () => {
+    expect(search('OpenAI').map((result) => result.url)).not.toContain('/settings/provider/openai');
+    expect(search('Azure').map((result) => result.url)).not.toContain('/settings/provider/azure');
+  });
+
   it('finds the merged Usage & Balance page by the balance keywords', () => {
     for (const query of ['balance', 'recharge', 'top up']) {
       expect(search(query).map((result) => result.key)).toContain(

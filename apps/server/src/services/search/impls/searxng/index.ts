@@ -35,21 +35,38 @@ export class SearXNGImpl implements SearchServiceImpl {
       });
       costTime = Date.now() - startAt;
 
+      const results = data.results.flatMap((item) => {
+        // Some engines return hostless redirects such as http:///go/v1/…
+        // URL.parse would repair them into links to a host named "go".
+        if (!/^https?:\/\/[^/\\\s]/i.test(item.url)) return [];
+        const url = URL.parse(item.url);
+        if (!url) return [];
+
+        return [
+          {
+            category: item.category,
+            content: item.content!,
+            engines: item.engines,
+            parsedUrl: url.hostname,
+            publishedDate: item.publishedDate || undefined,
+            score: item.score,
+            thumbnail: item.thumbnail || undefined,
+            title: item.title,
+            url: item.url,
+          },
+        ];
+      });
+
       return {
         costTime,
+        ...(!results.length &&
+          data.unresponsive_engines?.length && {
+            errorDetail:
+              'SearXNG returned no usable results while search engines were unavailable.',
+          }),
         query,
         resultNumbers: data.number_of_results,
-        results: data.results.map((item) => ({
-          category: item.category,
-          content: item.content!,
-          engines: item.engines,
-          parsedUrl: item.url ? new URL(item.url).hostname : '',
-          publishedDate: item.publishedDate || undefined,
-          score: item.score,
-          thumbnail: item.thumbnail || undefined,
-          title: item.title,
-          url: item.url,
-        })),
+        results,
       };
     } catch (e) {
       console.error(e);

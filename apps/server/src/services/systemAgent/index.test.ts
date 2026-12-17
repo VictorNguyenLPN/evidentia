@@ -16,6 +16,9 @@ vi.mock('@/database/models/user', () => ({
 }));
 
 const resolveProviderRelay = vi.hoisted(() => vi.fn());
+vi.mock('./serviceModels', () => ({
+  resolveScopedServiceModel: async () => ({ model: 'system-flash', provider: 'evidentia' }),
+}));
 vi.mock('@/server/modules/AgentRuntime/llmRelay/resolveLlmExecutionSite', () => ({
   resolveProviderRelay,
 }));

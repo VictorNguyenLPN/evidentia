@@ -1,6 +1,6 @@
 'use client';
 
-import { cssVar, Flexbox, Icon, Tabs } from '@lobehub/ui';
+import { Flexbox, Icon } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import {
   AudioLines,
@@ -17,13 +17,12 @@ import { memo, Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
-import { useIsMobile } from '@/hooks/useIsMobile';
 import { aiModelSelectors, useAiInfraStore } from '@/store/aiInfra';
-import { densityVars } from '@/styles/densityVars';
 
 import { DisabledModels } from './DisabledModels';
 import { EmptyState as EmptyModels } from './EmptyModels';
 import { EnabledModelList } from './EnabledModelList';
+import { ProviderModelListFrame, ProviderModelTabs } from './Frame';
 import { ModelTitle } from './ModelTitle';
 import { type ProviderSettingsContextValue } from './ProviderSettingsContext';
 import { ProviderSettingsContext } from './ProviderSettingsContext';
@@ -156,14 +155,7 @@ const Content = memo<ContentProps>(({ id }) => {
     <EmptyModels provider={id} />
   ) : (
     <Flexbox>
-      <Tabs
-        activeKey={currentActiveTab}
-        items={tabs}
-        size="small"
-        style={{ marginBlockEnd: densityVars.contentGap, paddingInline: densityVars.contentGap }}
-        variant="square"
-        onChange={setActiveTab}
-      />
+      <ProviderModelTabs activeKey={currentActiveTab} items={tabs} onChange={setActiveTab} />
       <EnabledModelList activeTab={currentActiveTab} />
       <DisabledModels activeTab={currentActiveTab} providerId={id} />
     </Flexbox>
@@ -176,21 +168,11 @@ interface ModelListProps extends ProviderSettingsContextValue {
 
 const ModelList = memo<ModelListProps>(
   ({ id, showModelFetcher, sdkType, showAddNewModel, showDeployName, modelEditable = true }) => {
-    const mobile = useIsMobile();
-
     return (
       <ProviderSettingsContext
         value={{ modelEditable, sdkType, showAddNewModel, showDeployName, showModelFetcher }}
       >
-        <Flexbox
-          gap={16}
-          paddingInline={mobile ? 12 : 0}
-          style={{
-            background: mobile ? cssVar.colorBgContainer : undefined,
-            paddingBottom: 16,
-            paddingTop: 8,
-          }}
-        >
+        <ProviderModelListFrame>
           <ModelTitle
             provider={id}
             showAddNewModel={showAddNewModel}
@@ -199,7 +181,7 @@ const ModelList = memo<ModelListProps>(
           <Suspense fallback={<SkeletonList />}>
             <Content id={id} />
           </Suspense>
-        </Flexbox>
+        </ProviderModelListFrame>
       </ProviderSettingsContext>
     );
   },

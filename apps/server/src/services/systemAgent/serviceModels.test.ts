@@ -2,24 +2,27 @@
 import { beforeEach, expect, it, vi } from 'vitest';
 
 import type { LobeChatDatabase } from '@/database/types';
+import type * as ManagedAiModule from '@/server/services/managedAi';
 
 import {
   getActiveServiceModelRecommendations,
+  getServiceModelRecommendationSettings,
+  resolveConfiguredServiceModel,
   resolveScopedServiceModel,
   setServiceModelRecommendation,
   validateServiceModelRoles,
 } from './serviceModels';
 
-const { getManagedModelCatalog, getUserSettings, readRecommendations, writeRecommendation } =
+const { getManagedProviderCatalog, getUserSettings, readRecommendations, writeRecommendation } =
   vi.hoisted(() => ({
-    getManagedModelCatalog: vi.fn(),
+    getManagedProviderCatalog: vi.fn(),
     getUserSettings: vi.fn(),
     readRecommendations: vi.fn(),
     writeRecommendation: vi.fn(),
   }));
-vi.mock('@/server/services/managedAi', () => ({
-  getManagedModelCatalog,
-  MANAGED_PROVIDER_ID: 'evidentia',
+vi.mock('@/server/services/managedAi', async (importOriginal) => ({
+  ...(await importOriginal<typeof ManagedAiModule>()),
+  getManagedProviderCatalog,
 }));
 vi.mock('@/database/models/user', () => ({
   UserModel: class {
@@ -32,92 +35,149 @@ vi.mock('@/database/repositories/aiInfra/serviceModelRecommendations', () => ({
 }));
 
 const db = {} as LobeChatDatabase;
+const google = { model: 'structured', provider: 'google' };
+const openrouter = { ...google, provider: 'openrouter' };
 
 beforeEach(() => {
   getUserSettings.mockReset().mockResolvedValue(undefined);
   readRecommendations.mockReset().mockResolvedValue({});
   writeRecommendation.mockReset().mockResolvedValue(undefined);
-  getManagedModelCatalog.mockReset().mockResolvedValue([
-    { abilities: { vision: true }, id: 'image-reader', type: 'chat' },
-    { abilities: { structuredOutput: true }, id: 'structured', type: 'chat' },
-    { id: 'native-decision', type: 'decision' },
-    { id: 'text-only', type: 'chat' },
-    { id: 'embedding', type: 'embedding' },
-  ]);
+  getManagedProviderCatalog.mockReset().mockResolvedValue({
+    models: [
+      { abilities: { vision: true }, id: 'image-reader', providerId: 'google', type: 'chat' },
+      {
+        abilities: { structuredOutput: true },
+        id: google.model,
+        providerId: openrouter.provider,
+        type: 'chat',
+      },
+      {
+        abilities: { structuredOutput: true },
+        id: google.model,
+        providerId: google.provider,
+        type: 'chat',
+      },
+      { id: 'native-decision', providerId: 'openrouter', type: 'decision' },
+      { id: 'text-only', providerId: 'google', type: 'chat' },
+      { id: 'embedding', providerId: 'google', type: 'embedding' },
+    ],
+    providers: [
+      { id: 'openrouter', name: 'OpenRouter' },
+      { id: 'google', name: 'Google' },
+    ],
+  });
 });
 
-it('uses the saved recommendation for a missing or reset preference and preserves explicit picks', async () => {
-  readRecommendations.mockResolvedValue({ llm: 'structured' });
-  const recommended = { model: 'structured', provider: 'evidentia' };
-
-  await expect(resolveScopedServiceModel(db, 'member', 'llm')).resolves.toEqual(recommended);
+it('follows the exact administrator pair and respects an explicit override for the same model', async () => {
+  readRecommendations.mockResolvedValue({ llm: google });
+  await expect(resolveScopedServiceModel(db, 'member', 'llm')).resolves.toEqual(google);
 
   getUserSettings.mockResolvedValueOnce({ systemAgent: { roles: { llm: null } } });
-  await expect(resolveScopedServiceModel(db, 'member', 'llm')).resolves.toEqual(recommended);
+  await expect(resolveScopedServiceModel(db, 'member', 'llm')).resolves.toEqual(google);
 
-  const explicit = { model: 'text-only', provider: 'evidentia' };
-  getUserSettings.mockResolvedValueOnce({ systemAgent: { roles: { llm: explicit } } });
-  await expect(resolveScopedServiceModel(db, 'member', 'llm')).resolves.toEqual(explicit);
+  getUserSettings.mockResolvedValueOnce({ systemAgent: { roles: { llm: openrouter } } });
+  await expect(resolveScopedServiceModel(db, 'member', 'llm')).resolves.toEqual(openrouter);
 });
 
-it('publishes only available role-compatible recommendations', async () => {
+it('preserves an unavailable saved pair even when the same model exists at another provider', async () => {
+  const unavailable = { model: google.model, provider: 'disabled-provider' };
+  readRecommendations.mockResolvedValue({ llm: unavailable });
+  await expect(getActiveServiceModelRecommendations(db)).resolves.toEqual({ llm: unavailable });
+  await expect(resolveScopedServiceModel(db, 'member', 'llm')).resolves.toEqual(unavailable);
+});
+
+it('chooses an enabled decision-capable model when the saved decision model is unavailable', async () => {
   readRecommendations.mockResolvedValue({
-    decision: 'text-only',
-    embedding: 'disabled-model',
-    llm: 'structured',
+    decision: { model: 'disabled-model', provider: 'openrouter' },
   });
-  await expect(getActiveServiceModelRecommendations(db)).resolves.toEqual({ llm: 'structured' });
+
+  await expect(resolveConfiguredServiceModel(db, 'member', 'decision')).resolves.toEqual({
+    model: 'native-decision',
+    provider: 'openrouter',
+  });
+  expect(writeRecommendation).not.toHaveBeenCalled();
 });
 
-it('validates the catalog before saving a recommendation and allows resetting it', async () => {
-  await expect(setServiceModelRecommendation(db, 'decision', 'text-only')).rejects.toMatchObject({
+it('resolves a model-only selection in provider order', async () => {
+  const ambiguous = { ...google, provider: 'evidentia' };
+  const unambiguous = { model: 'text-only', provider: 'evidentia' };
+  readRecommendations.mockResolvedValue({ flash: unambiguous, llm: ambiguous });
+  await expect(getActiveServiceModelRecommendations(db)).resolves.toEqual({
+    flash: { ...unambiguous, provider: 'google' },
+    llm: openrouter,
+  });
+  await expect(resolveScopedServiceModel(db, 'member', 'llm')).resolves.toEqual(openrouter);
+  await expect(validateServiceModelRoles(db, { llm: ambiguous })).resolves.toEqual({
+    llm: ambiguous,
+  });
+  await expect(validateServiceModelRoles(db, { flash: unambiguous })).resolves.toEqual({
+    flash: unambiguous,
+  });
+});
+
+it('lists independently selectable providers for the same service model', async () => {
+  readRecommendations.mockResolvedValue({ decision: google });
+  const { roles } = await getServiceModelRecommendationSettings(db);
+  expect(roles.find(({ role }) => role === 'decision')).toMatchObject({
+    options: expect.arrayContaining([
+      { ...google, name: google.model, providerName: 'Google' },
+      { ...openrouter, name: openrouter.model, providerName: 'OpenRouter' },
+    ]),
+    selection: google,
+  });
+});
+
+it('validates before saving an exact administrator pair and supports resetting', async () => {
+  await expect(
+    setServiceModelRecommendation(db, 'decision', { ...google, model: 'text-only' }),
+  ).rejects.toMatchObject({
     code: 'BAD_REQUEST',
   });
   expect(writeRecommendation).not.toHaveBeenCalled();
 
-  await setServiceModelRecommendation(db, 'decision', 'structured');
-  expect(writeRecommendation).toHaveBeenLastCalledWith(db, 'decision', 'structured');
+  await setServiceModelRecommendation(db, 'decision', google);
+  expect(writeRecommendation).toHaveBeenLastCalledWith(db, 'decision', google);
 
-  getManagedModelCatalog.mockClear();
+  getManagedProviderCatalog.mockClear();
   await setServiceModelRecommendation(db, 'decision', null);
   expect(writeRecommendation).toHaveBeenLastCalledWith(db, 'decision', null);
-  expect(getManagedModelCatalog).not.toHaveBeenCalled();
+  expect(getManagedProviderCatalog).not.toHaveBeenCalled();
 });
 
-it('validates model choices against the shared catalog for the requested role', async () => {
-  await validateServiceModelRoles(db, 'member', {
-    auditor: { model: 'image-reader', provider: 'evidentia' },
-    embedding: { model: 'embedding', provider: 'evidentia' },
-    flash: { model: 'text-only', provider: 'evidentia' },
-  });
-  expect(getManagedModelCatalog).toHaveBeenCalledExactlyOnceWith(db);
+it('validates each role and stores only the selected model', async () => {
+  const choices = {
+    auditor: { model: 'image-reader', provider: 'google' },
+    decision: { model: 'native-decision', provider: 'openrouter' },
+    embedding: { model: 'embedding', provider: 'google' },
+    llm: google,
+  };
+  await expect(validateServiceModelRoles(db, choices)).resolves.toEqual(
+    Object.fromEntries(
+      Object.entries(choices).map(([role, { model }]) => [role, { model, provider: 'evidentia' }]),
+    ),
+  );
+  expect(getManagedProviderCatalog).toHaveBeenCalledExactlyOnceWith(db);
 });
 
 it.each([
-  ['auditor', 'text-only'],
-  ['decision', 'text-only'],
-  ['embedding', 'text-only'],
-  ['flash', 'disabled-model'],
-] as const)('rejects unsupported or disabled selections for %s', async (role, model) => {
+  ['auditor', 'text-only', 'google'],
+  ['decision', 'text-only', 'google'],
+  ['embedding', 'text-only', 'google'],
+  ['flash', 'disabled-model', 'google'],
+] as const)('rejects unavailable pairs for %s', async (role, model, provider) => {
   await expect(
-    validateServiceModelRoles(db, 'member', { [role]: { model, provider: 'evidentia' } }),
-  ).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-});
-
-it('allows native decision models and structured chat models for routing', async () => {
-  for (const model of ['native-decision', 'structured']) {
-    await validateServiceModelRoles(
-      db,
-      'member',
-      {
-        decision: { model, provider: 'evidentia' },
-      },
-      'workspace',
-    );
-  }
+    validateServiceModelRoles(db, { [role]: { model, provider } }),
+  ).rejects.toMatchObject({
+    code: 'BAD_REQUEST',
+  });
 });
 
 it('can reset preferences without loading the catalog', async () => {
-  await validateServiceModelRoles(db, 'member', { decision: null, embedding: null });
-  expect(getManagedModelCatalog).not.toHaveBeenCalled();
+  await expect(validateServiceModelRoles(db, { decision: null, embedding: null })).resolves.toEqual(
+    {
+      decision: null,
+      embedding: null,
+    },
+  );
+  expect(getManagedProviderCatalog).not.toHaveBeenCalled();
 });

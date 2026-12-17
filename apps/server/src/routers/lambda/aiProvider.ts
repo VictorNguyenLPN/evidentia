@@ -12,6 +12,7 @@ import { authedProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { KeyVaultsGateKeeper } from '@/server/modules/KeyVaultsEncrypt';
 import { initManagedProviderRuntime } from '@/server/modules/ModelRuntime';
+import { withAdminAiChange } from '@/server/services/admin/aiChanges';
 import { requireSystemAdmin } from '@/server/services/admin/authorization';
 import {
   getManagedAiInfra,
@@ -57,6 +58,7 @@ export const aiProviderRouter = router({
     .input(
       z.object({
         id: z.string(),
+        kind: z.literal('embedding').optional(),
         model: z.string().optional(),
       }),
     )
@@ -95,6 +97,16 @@ export const aiProviderRouter = router({
 
       try {
         const modelRuntime = await initManagedProviderRuntime(ctx.serverDB, ctx.userId, input.id);
+        if (input.kind === 'embedding') {
+          const vectors = await modelRuntime.embeddings(
+            { input: ['Connection check'], model },
+            { signal: AbortSignal.timeout(10_000) },
+          );
+          const dimensions = vectors?.[0]?.length;
+          return dimensions
+            ? { dimensions, model, ok: true }
+            : { error: 'The provider returned no vector.', model, ok: false };
+        }
 
         const response = await modelRuntime.chat(
           {
@@ -105,6 +117,7 @@ export const aiProviderRouter = router({
           },
           {
             metadata: { trigger: RequestTrigger.Api },
+            signal: AbortSignal.timeout(10_000),
           },
         );
 
@@ -114,13 +127,14 @@ export const aiProviderRouter = router({
         if (response.ok) {
           const body = await response.text();
           const relayedError = /^event: error\ndata: (.*)$/m.exec(body);
-          if (relayedError) return { error: relayedError[1], model, ok: false };
+          if (relayedError)
+            return { error: 'Provider stream returned an error.', model, ok: false };
 
           return { model, ok: true };
         }
 
-        const errorBody = await response.text();
-        return { error: errorBody, model, ok: false, status: response.status };
+        await response.body?.cancel();
+        return { error: 'Provider request failed.', model, ok: false, status: response.status };
       } catch (error: any) {
         return { error: formatConnectivityError(error), model, ok: false };
       }
@@ -132,8 +146,21 @@ export const aiProviderRouter = router({
       if (input.id === MANAGED_PROVIDER_ID) throw new TRPCError({ code: 'BAD_REQUEST' });
       const gateKeeper = await KeyVaultsGateKeeper.initWithEnvKey();
       try {
-        const data = await ctx.aiProviderModel.create(input, gateKeeper.encrypt);
-        return data?.id;
+        return await withAdminAiChange(
+          ctx.serverDB,
+          {
+            action: 'provider.create',
+            actorId: ctx.userId,
+            target: input.id,
+          },
+          async (db) =>
+            (
+              await new AiProviderModel(db, null).create(
+                { ...input, enabled: false },
+                gateKeeper.encrypt,
+              )
+            )?.id,
+        );
       } catch (error: any) {
         const pgErrorCode = error?.cause?.cause?.code || error?.cause?.code || error?.code;
         if (pgErrorCode === '23505') {
@@ -163,8 +190,14 @@ export const aiProviderRouter = router({
     }),
 
   getAiProviderList: manageProvider.query(async ({ ctx }) => {
-    const providers = await ctx.aiInfraRepos.getAiProviderList();
-    return providers.filter(isEvidentiaModelProvider);
+    const providers = (await ctx.aiInfraRepos.getAiProviderList()).filter(isEvidentiaModelProvider);
+    const modelCounts = await ctx.aiInfraRepos.getAiProviderModelCounts(
+      providers.map(({ id }) => id),
+    );
+    return providers.map((provider) => ({
+      ...provider,
+      modelCounts: modelCounts.get(provider.id),
+    }));
   }),
 
   getAiProviderRuntimeState: aiProviderProcedure
@@ -184,7 +217,16 @@ export const aiProviderRouter = router({
   removeAiProvider: manageProvider
     .input(z.object({ id: z.string() }))
     .mutation(async ({ input, ctx }) => {
-      return ctx.aiProviderModel.delete(input.id);
+      return withAdminAiChange(
+        ctx.serverDB,
+        {
+          action: 'provider.remove',
+          actorId: ctx.userId,
+          target: input.id,
+        },
+        (db) => new AiProviderModel(db, null).delete(input.id),
+        true,
+      );
     }),
 
   toggleProviderEnabled: manageProvider
@@ -202,7 +244,17 @@ export const aiProviderRouter = router({
         });
       }
 
-      return setManagedProviderEnabled(ctx.serverDB, input.id, input.enabled);
+      return withAdminAiChange(
+        ctx.serverDB,
+        {
+          action: 'provider.enable',
+          actorId: ctx.userId,
+          details: { enabled: input.enabled },
+          target: input.id,
+        },
+        (db) => setManagedProviderEnabled(db, input.id, input.enabled),
+        !input.enabled,
+      );
     }),
 
   updateAiProvider: manageProvider
@@ -213,7 +265,16 @@ export const aiProviderRouter = router({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      return ctx.aiProviderModel.update(input.id, input.value);
+      return withAdminAiChange(
+        ctx.serverDB,
+        {
+          action: 'provider.update',
+          actorId: ctx.userId,
+          target: input.id,
+        },
+        (db) => new AiProviderModel(db, null).update(input.id, input.value),
+        true,
+      );
     }),
 
   updateAiProviderConfig: manageProvider
@@ -230,11 +291,25 @@ export const aiProviderRouter = router({
       for (const [key, value] of Object.entries(keyVaults)) {
         if (!value && key !== 'baseURL' && key !== 'endpoint') delete keyVaults[key];
       }
-      return ctx.aiProviderModel.updateConfig(
-        input.id,
-        { ...input.value, fetchOnClient: false, keyVaults },
-        gateKeeper.encrypt,
-        KeyVaultsGateKeeper.getUserKeyVaults,
+      return withAdminAiChange(
+        ctx.serverDB,
+        {
+          action: 'provider.config',
+          actorId: ctx.userId,
+          target: input.id,
+          details: {
+            credentialsChanged: Object.keys(keyVaults).some(
+              (key) => !['baseURL', 'endpoint'].includes(key),
+            ),
+          },
+        },
+        (db) =>
+          new AiProviderModel(db, null).updateConfig(
+            input.id,
+            { ...input.value, fetchOnClient: false, keyVaults },
+            gateKeeper.encrypt,
+            KeyVaultsGateKeeper.getUserKeyVaults,
+          ),
       );
     }),
 
@@ -250,7 +325,21 @@ export const aiProviderRouter = router({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      return updateManagedProviderOrder(ctx.serverDB, input.sortMap);
+      return withAdminAiChange(
+        ctx.serverDB,
+        {
+          action: 'provider.order',
+          actorId: ctx.userId,
+          details: {
+            order: input.sortMap
+              .map(({ id, sort }) => `${id}=${sort}`)
+              .join(', ')
+              .slice(0, 2000),
+          },
+          target: 'routing',
+        },
+        (db) => updateManagedProviderOrder(db, input.sortMap),
+      );
     }),
 });
 

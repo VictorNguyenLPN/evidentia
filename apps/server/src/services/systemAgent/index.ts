@@ -73,27 +73,20 @@ export class SystemAgentService {
 
       const payload = chainSummaryTitle(messages, locale);
 
-      // Relayed to the requesting tab for a device-only provider; a bot's
-      // topic title has no tab and falls back to the default title.
-      const modelRuntime = await initModelRuntimeForRequest(this.db, this.userId, provider, {
+      const request = { messages: payload.messages, model, schema: TOPIC_TITLE_JSON_SCHEMA };
+      const options = {
+        metadata: { topicId, trigger: RequestTrigger.TopicTitle },
+        tracing: {
+          promptVersion: TOPIC_TITLE_PROMPT_VERSION,
+          scenario: TRACING_SCENARIOS.TopicTitle,
+          schemaName: TOPIC_TITLE_JSON_SCHEMA.name,
+          topicId,
+        } satisfies TracingOptions,
+      };
+      const runtime = await initModelRuntimeForRequest(this.db, this.userId, provider, {
         workspaceId: this.workspaceId,
       });
-      const result = await modelRuntime.generateObject(
-        {
-          messages: payload.messages,
-          model,
-          schema: TOPIC_TITLE_JSON_SCHEMA,
-        },
-        {
-          metadata: { topicId, trigger: RequestTrigger.TopicTitle },
-          tracing: {
-            promptVersion: TOPIC_TITLE_PROMPT_VERSION,
-            scenario: TRACING_SCENARIOS.TopicTitle,
-            schemaName: TOPIC_TITLE_JSON_SCHEMA.name,
-            topicId,
-          } satisfies TracingOptions,
-        },
-      );
+      const result = await runtime.generateObject(request, options);
 
       const title = (result as { title?: string })?.title?.trim();
       if (!title) {

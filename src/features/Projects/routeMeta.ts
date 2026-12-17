@@ -1,5 +1,5 @@
 import { ClipboardCheckIcon, FolderClosedIcon } from 'lucide-react';
-import { lazy } from 'react';
+import { createElement, lazy } from 'react';
 
 import { ConversationSegmentSkeleton } from '@/components/Skeleton/Conversation/Segment';
 import { ProjectHomeSkeleton } from '@/components/Skeleton/ProjectHome';
@@ -47,7 +47,7 @@ export const projectHomeRouteMeta = routeMeta({
 export const projectConversationRouteMeta = routeMeta({
   DynamicMeta: ProjectConversationDynamicMeta,
   icon: FolderClosedIcon,
-  Skeleton: ConversationSegmentSkeleton,
+  Skeleton: () => createElement(ConversationSegmentSkeleton, {}),
   titleKey: 'project:topics.title',
 });
 

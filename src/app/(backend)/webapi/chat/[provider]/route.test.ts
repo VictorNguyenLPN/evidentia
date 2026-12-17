@@ -1,12 +1,18 @@
 // @vitest-environment node
-import { REQUEST_TOPIC_ID_HEADER } from '@lobechat/const';
+import {
+  MANAGED_PROVIDER_ID,
+  REQUEST_AGENT_ID_HEADER,
+  REQUEST_TOPIC_ID_HEADER,
+  REQUEST_TRIGGER_HEADER,
+} from '@lobechat/const';
 import { type LobeRuntimeAI } from '@lobechat/model-runtime';
 import { AgentRuntimeErrorType, ModelEmptyError, ModelRuntime } from '@lobechat/model-runtime';
-import { ChatErrorType } from '@lobechat/types';
+import { ChatErrorType, RequestTrigger } from '@lobechat/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { auth } from '@/auth';
 import { initModelRuntimeFromDB } from '@/server/modules/ModelRuntime';
+import { resolvePublicLawChatContext } from '@/server/services/publicLaw/chatContext';
 
 import { POST } from './route';
 
@@ -17,6 +23,11 @@ vi.mock('@/app/(backend)/middleware/auth/utils', () => ({
 vi.mock('@/server/modules/ModelRuntime', () => ({
   initModelRuntimeFromDB: vi.fn(),
   createTraceOptions: vi.fn().mockReturnValue({}),
+}));
+
+vi.mock('@/server/services/publicLaw/chatContext', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  resolvePublicLawChatContext: vi.fn(),
 }));
 
 const resolveProviderRelay = vi.hoisted(() => vi.fn());
@@ -60,28 +71,8 @@ afterEach(() => {
 });
 
 describe('POST handler', () => {
-  describe('one-shot relay', () => {
-    // A provider only the user's device reaches (Ollama, LM Studio, a private
-    // base URL) is never dialed from the server: without a tab standing by to
-    // run it, the route answers with an explicit error instead.
-    it('answers ClientLlmExecutorUnavailable for a device-only provider with no tab attached', async () => {
-      resolveProviderRelay.mockResolvedValue({ runtimeProvider: 'ollama' });
-
-      const response = await POST(request, { params: Promise.resolve({ provider: 'ollama' }) });
-
-      expect(initModelRuntimeFromDB).not.toHaveBeenCalled();
-      expect(await response.json()).toMatchObject({
-        body: {
-          error: { context: 'no_client_request', reason: 'no_executor' },
-          provider: 'ollama',
-        },
-        errorType: 'ClientLlmExecutorUnavailable',
-      });
-    });
-  });
-
   describe('init chat model', () => {
-    it('should initialize ModelRuntime correctly with valid session', async () => {
+    it('routes a caller-supplied provider through the managed model catalog', async () => {
       const mockParams = Promise.resolve({ provider: 'test-provider' });
 
       const mockChatResponse = new Response(JSON.stringify({ success: true }), {
@@ -99,7 +90,7 @@ describe('POST handler', () => {
       expect(initModelRuntimeFromDB).toHaveBeenCalledWith(
         expect.anything(),
         'test-user-id',
-        'test-provider',
+        MANAGED_PROVIDER_ID,
         undefined,
       );
     });
@@ -116,6 +107,90 @@ describe('POST handler', () => {
   });
 
   describe('chat', () => {
+    it('turns off provider search when the Decision model skips web verification', async () => {
+      const messages = [{ content: 'Translate this sentence.', role: 'user' }];
+      request = new Request('https://test.com', {
+        body: JSON.stringify({
+          enabledSearch: true,
+          messages,
+          model: 'test-model',
+          publicLawDialogue: messages,
+        }),
+        headers: { [REQUEST_AGENT_ID_HEADER]: 'inbox-agent' },
+        method: 'POST',
+      });
+      const chat = vi.fn().mockResolvedValue(
+        new Response('event: text\ndata: "reply"\n\n', {
+          headers: { 'content-type': 'text/event-stream' },
+        }),
+      );
+      vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime({ chat }));
+      vi.mocked(resolvePublicLawChatContext).mockResolvedValueOnce({
+        search: { status: 'skipped', webDecision: { selected: false } },
+      });
+
+      await POST(request, { params: Promise.resolve({ provider: 'test-provider' }) });
+
+      expect(resolvePublicLawChatContext).toHaveBeenCalledWith(
+        expect.objectContaining({ webSearchAvailable: true }),
+      );
+      expect(chat).toHaveBeenCalledWith(
+        expect.objectContaining({ enabledSearch: false }),
+        expect.anything(),
+      );
+    });
+
+    it.each([RequestTrigger.Chat, RequestTrigger.FollowUp])(
+      'injects decision-selected evidence only for an interactive chat request (%s)',
+      async (trigger) => {
+        const publicLawDialogue = [{ content: 'Điều 123 quy định gì?', role: 'user' }];
+        const messages = [{ content: 'Prepared chat input', role: 'user' }];
+        request = new Request('https://test.com', {
+          body: JSON.stringify({ messages, model: 'test-model', publicLawDialogue }),
+          headers: { [REQUEST_AGENT_ID_HEADER]: 'inbox-agent', [REQUEST_TRIGGER_HEADER]: trigger },
+          method: 'POST',
+        });
+        const providerOutput = 'event: text\ndata: "reply"\n\n';
+        const chat = vi.fn().mockResolvedValue(
+          new Response(providerOutput, {
+            headers: { 'content-type': 'text/event-stream' },
+          }),
+        );
+        vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime({ chat }));
+        if (trigger === RequestTrigger.Chat)
+          vi.mocked(resolvePublicLawChatContext).mockResolvedValueOnce({
+            context: 'Public source [1]',
+            search: { status: 'found' },
+          });
+
+        const response = await POST(request, {
+          params: Promise.resolve({ provider: 'test-provider' }),
+        });
+
+        if (trigger === RequestTrigger.Chat) {
+          expect(resolvePublicLawChatContext).toHaveBeenCalledWith(
+            expect.objectContaining({
+              agentId: 'inbox-agent',
+              messages: publicLawDialogue,
+              userId: 'test-user-id',
+            }),
+          );
+          expect(chat.mock.calls[0][0].messages).toEqual([
+            { content: 'Public source [1]', role: 'system' },
+            ...messages,
+          ]);
+          expect(await response.text()).toBe(
+            'event: grounding\ndata: {"publicLaw":{"status":"found"}}\n\n' + providerOutput,
+          );
+        } else {
+          expect(resolvePublicLawChatContext).not.toHaveBeenCalled();
+          expect(chat.mock.calls[0][0].messages).toEqual(messages);
+          expect(await response.text()).toBe(providerOutput);
+        }
+        expect(chat.mock.calls[0][0]).not.toHaveProperty('publicLawDialogue');
+      },
+    );
+
     it.each([undefined, 'topic-123'])(
       'should pass topic %s to chat runtime metadata',
       async (topicId) => {
@@ -139,7 +214,7 @@ describe('POST handler', () => {
 
         expect(response).toEqual(mockChatResponse);
         expect(mockRuntime.chat).toHaveBeenCalledWith(mockChatPayload, {
-          metadata: { topicId },
+          metadata: { topicId, trigger: RequestTrigger.Chat },
           user: 'test-user-id',
           signal: expect.anything(),
         });
@@ -177,7 +252,7 @@ describe('POST handler', () => {
             errorMessage: 'Something went wrong',
             errorType: 500,
           },
-          provider: 'test-provider',
+          provider: MANAGED_PROVIDER_ID,
         },
         errorType: 500,
       });
@@ -202,7 +277,7 @@ describe('POST handler', () => {
 
       expect(response.status).toBe(471);
       expect(await response.json()).toMatchObject({
-        body: { provider: 'test-provider' },
+        body: { provider: MANAGED_PROVIDER_ID },
         errorType: AgentRuntimeErrorType.ModelEmptyCompletion,
       });
     });

@@ -4,13 +4,14 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
 import { LOADING_FLAT } from '@/const/message';
-import { MarkdownMessage } from '@/features/Conversation/Markdown';
+import { AnswerMarkdown } from '@/features/Conversation/Messages/components/AnswerMarkdown';
 import { ContentLoading } from '@/features/Conversation/Messages/components/ContentLoading';
 import {
   NoReplyNotice,
   resolveNoReplyReason,
 } from '@/features/Conversation/Messages/components/NoReplyNotice';
 import { RichContentRenderer } from '@/features/Conversation/Messages/components/RichContentRenderer';
+import { useWebReferences } from '@/features/Conversation/Messages/components/WebReferences';
 
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../../store';
 import { normalizeThinkTags, processWithArtifact } from '../../../utils/markdown';
@@ -58,10 +59,15 @@ const MessageContent = memo<MessageContentProps>(
     );
 
     const message = normalizeThinkTags(processWithArtifact(content ?? ''));
+    const web = useWebReferences(isGenerating || hasTools ? undefined : id, message);
     // Once a tool call exists below this block's text, the text is already
     // finalized — skip the streaming/fade-in animation so settled content above
     // a tool doesn't keep re-animating.
-    const { drawer, markdownProps } = useMarkdown(id, disableStreaming || hasTools, content);
+    const { drawer, markdownProps, search } = useMarkdown(
+      id,
+      disableStreaming || hasTools,
+      content,
+    );
 
     if (!content && !hasTools) return <ContentLoading id={id} startTime={createdAt} />;
 
@@ -88,13 +94,16 @@ const MessageContent = memo<MessageContentProps>(
       content && (
         <>
           {drawer}
-          <MarkdownMessage
+          <AnswerMarkdown
             {...markdownProps}
             className={stylex.props(isToolSingleLine && styles.pWithTool).className}
-            data-assistant-markdown=""
+            generating={isGenerating}
+            messageId={id}
+            publicLaw={search?.publicLaw}
+            web={web}
           >
             {message}
-          </MarkdownMessage>
+          </AnswerMarkdown>
         </>
       )
     );

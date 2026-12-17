@@ -22,6 +22,24 @@ afterEach(() => {
 });
 
 describe('fetchSSE', () => {
+  it.each([
+    ['fadeIn', 'text', 'Answer'],
+    ['none', 'content_part', { content: 'Answer', partType: 'text' }],
+    ['smooth', 'text', 'Answer'],
+  ] as const)('emits all buffered reasoning before %s %s output', async (mode, event, data) => {
+    const onMessageHandle = vi.fn();
+    vi.mocked(fetchEventSource).mockImplementationOnce(async (_, options) => {
+      await options.onopen(new Response());
+      options.onmessage?.({ data: JSON.stringify('Reasoning'), event: 'reasoning', id: '' });
+      options.onmessage?.({ data: JSON.stringify(data), event, id: '' });
+    });
+
+    await fetchSSE('/', { onMessageHandle, responseAnimation: mode });
+
+    expect(onMessageHandle).toHaveBeenNthCalledWith(1, { text: 'Reasoning', type: 'reasoning' });
+    expect(onMessageHandle).toHaveBeenNthCalledWith(2, expect.objectContaining({ type: event }));
+  });
+
   it('should handle text event correctly', async () => {
     const mockOnMessageHandle = vi.fn();
     const mockOnFinish = vi.fn();
@@ -379,6 +397,30 @@ describe('fetchSSE', () => {
       traceId: null,
       type: 'done',
     });
+  });
+
+  it('keeps public document sources when the provider sends separate grounding', async () => {
+    const publicLaw = { status: 'skipped' };
+    const citations = [{ title: 'Web result', url: 'https://example.com' }];
+    const onMessageHandle = vi.fn();
+    const onFinish = vi.fn();
+    vi.mocked(fetchEventSource).mockImplementationOnce(async (_url, options) => {
+      await options.onopen?.(new Response());
+      options.onmessage?.({ data: JSON.stringify({ publicLaw }), event: 'grounding', id: '' });
+      options.onmessage?.({ data: JSON.stringify({ citations }), event: 'grounding', id: '' });
+      options.onmessage?.({ data: JSON.stringify('Reply'), event: 'text', id: '' });
+    });
+
+    await fetchSSE('/', { onFinish, onMessageHandle });
+
+    expect(onMessageHandle).toHaveBeenCalledWith({
+      grounding: { citations, publicLaw },
+      type: 'grounding',
+    });
+    expect(onFinish).toHaveBeenCalledWith(
+      'Reply',
+      expect.objectContaining({ grounding: { citations, publicLaw } }),
+    );
   });
 
   it('should handle tool_calls event correctly', async () => {

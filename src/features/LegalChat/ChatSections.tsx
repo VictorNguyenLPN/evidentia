@@ -31,7 +31,7 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
   const navigate = useWorkspaceAwareNavigate();
   const { allowed } = usePermission('create_content');
   const inDrawer = !!useCloseMobileNavDrawer();
-  const { paddingInline } = useNavItemMetrics();
+  const { sectionTriggerPaddingInline } = useNavItemMetrics();
   const newChatLabel = t('management.actions.newChat');
   const startTopic = () => navigate('/');
   const pinned = topics.filter((topic) => !topic.projectId && topic.favorite);
@@ -63,7 +63,11 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
           {section.topics.length ? (
             <Flexbox gap={1}>{section.topics.map(renderTopic)}</Flexbox>
           ) : (
-            <Text fontSize={12} style={{ paddingBlock: 6, paddingInline }} type="secondary">
+            <Text
+              fontSize={12}
+              style={{ paddingBlock: 6, paddingInline: sectionTriggerPaddingInline }}
+              type="secondary"
+            >
               {t('sidebar.chatsEmpty')}
             </Text>
           )}

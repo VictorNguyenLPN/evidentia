@@ -68,6 +68,27 @@ describe('SettingsAction', () => {
   });
 
   describe('setSettings', () => {
+    it.each([
+      { legacyMode: 'economy', nextMode: 'high', enableAutoChatTitle: false },
+      { legacyMode: undefined, nextMode: 'economy', enableAutoChatTitle: true },
+    ] as const)(
+      'preserves the initial Flash title preference when changing $legacyMode to $nextMode',
+      async ({ legacyMode, nextMode, enableAutoChatTitle }) => {
+        act(() => {
+          useUserStore.setState({ settings: { general: { chatUsageMode: legacyMode } } });
+        });
+
+        await act(async () => {
+          await useUserStore.getState().setSettings({ general: { chatUsageMode: nextMode } });
+        });
+
+        expect(userService.updateUserSettings).toHaveBeenLastCalledWith(
+          { general: { chatUsageMode: nextMode, enableAutoChatTitle } },
+          expect.any(AbortSignal),
+        );
+      },
+    );
+
     it('should set partial settings', async () => {
       const { result } = renderHook(() => useUserStore());
       const partialSettings: PartialDeep<UserSettings> = { general: { fontSize: 12 } };

@@ -25,6 +25,11 @@ describe('AI model mutation schemas', () => {
 
     expect(UpdateAiModelSchema.parse({ agentCompatibility })).toEqual({});
   });
+
+  it.each([true, false])('keeps the structured output capability (%s)', (structuredOutput) => {
+    const update = { abilities: { structuredOutput } };
+    expect(UpdateAiModelSchema.parse(update)).toEqual(update);
+  });
 });
 
 describe('AiModelReasoningConfigSchema', () => {

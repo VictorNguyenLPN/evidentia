@@ -9,7 +9,7 @@ import {
 import type { SystemAgentItem, UserSystemAgentConfig } from '@lobechat/types';
 import { AgentRuntimeErrorType, ChatErrorType, RequestTrigger } from '@lobechat/types';
 import debug from 'debug';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, isNull } from 'drizzle-orm';
 
 import { analyzeTopic, isTopicAnalysisEnabled } from '@/business/server/topicAnalysis';
 import { TopicAnalysisModel } from '@/database/models/topicAnalysis';
@@ -246,9 +246,15 @@ export class TopicAutoSummaryService {
       : eq(messages.userId, this.userId);
     const topicOwnership = this.workspaceId
       ? eq(topics.workspaceId, this.workspaceId)
-      : eq(topics.userId, this.userId);
+      : and(eq(topics.userId, this.userId), isNull(topics.workspaceId));
     const [topic] = await this.db
-      .select({ historySummary: topics.historySummary, senderId: topics.senderId })
+      .select({
+        groupId: topics.groupId,
+        historySummary: topics.historySummary,
+        metadata: topics.metadata,
+        senderId: topics.senderId,
+        trigger: topics.trigger,
+      })
       .from(topics)
       .where(and(eq(topics.id, topicId), topicOwnership, notTrashed(topics.isDeleted)))
       .limit(1);
@@ -295,7 +301,12 @@ export class TopicAutoSummaryService {
       .slice(-MAX_TRANSCRIPT_CHARS);
 
     return {
-      context: { config, historySummary: topic.historySummary ?? null, latest, transcript },
+      context: {
+        config,
+        historySummary: topic.historySummary ?? null,
+        latest,
+        transcript,
+      },
     };
   };
 }

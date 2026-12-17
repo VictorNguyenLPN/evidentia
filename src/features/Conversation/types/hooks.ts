@@ -123,16 +123,16 @@ export interface ConversationHooks {
    */
   onBeforeSendMessage?: (params: SendMessageParams) => Promise<boolean | void>;
 
-  // ========================================
-  // Generation State Change Hooks
-  // ========================================
-
   /**
    * Called after continue generation completes
    *
    * @param messageId - The message ID
    */
   onContinueComplete?: (messageId: string) => void;
+
+  // ========================================
+  // Generation State Change Hooks
+  // ========================================
 
   /**
    * Called when generation is stopped by user
@@ -177,16 +177,16 @@ export interface ConversationHooks {
    */
   onMessageModified?: (messageId: string, newContent: string, originalContent?: string) => void;
 
-  // ========================================
-  // Tool Interaction Hooks
-  // ========================================
-
   /**
    * Called when an operation is cancelled
    *
    * @param operationId - The cancelled operation ID
    */
   onOperationCancelled?: (operationId: string) => void;
+
+  // ========================================
+  // Tool Interaction Hooks
+  // ========================================
 
   /**
    * Called after regeneration completes
@@ -233,10 +233,6 @@ export interface ConversationHooks {
    */
   onToolCallComplete?: (toolCallId: string, result: any) => void;
 
-  // ========================================
-  // Topic/Thread Change Hooks
-  // ========================================
-
   /**
    * Called when a tool call encounters an error
    *
@@ -244,6 +240,10 @@ export interface ConversationHooks {
    * @param error - The error that occurred
    */
   onToolCallError?: (toolCallId: string, error: Error) => void;
+
+  // ========================================
+  // Topic/Thread Change Hooks
+  // ========================================
 
   /**
    * Called when a tool call starts
@@ -261,14 +261,17 @@ export interface ConversationHooks {
    */
   onToolRejected?: (toolCallId: string, reason?: string) => Promise<boolean | void>;
 
-  // ========================================
-  // Custom Extension
-  // ========================================
-
   /**
    * Called when a new topic is created
    *
    * @param topicId - The created topic ID
    */
   onTopicCreated?: (topicId: string) => void;
+
+  // ========================================
+  // Custom Extension
+  // ========================================
+
+  /** A conversation that owns its messages in memory supplies its own transport. */
+  sendMessage?: (params: SendMessageParams) => Promise<void>;
 }

@@ -28,9 +28,9 @@ Feature: Agent 消息操作用户体验链路
 
   @AGENT-MSG-004 @P1
   Scenario: 折叠和展开消息
-    When 用户点击消息的更多操作按钮
+    When 用户右键点击助手消息
     And 用户选择折叠消息选项
     Then 消息内容应该被折叠
-    When 用户点击消息的更多操作按钮
+    When 用户右键点击助手消息
     And 用户选择展开消息选项
     Then 消息内容应该完整显示

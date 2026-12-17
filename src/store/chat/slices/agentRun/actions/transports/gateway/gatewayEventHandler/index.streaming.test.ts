@@ -39,6 +39,34 @@ describe('createGatewayEventHandler — stream lifecycle events', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
+
+  it('streams public document search metadata onto the live assistant message', async () => {
+    const store = createMockStore();
+    const handler = createHandler(store);
+    const grounding = {
+      publicLaw: {
+        decisionExplanation: 'The request asks about article 2.',
+        references: [
+          {
+            articlePath: ['Điều 2'],
+            documentId: 'law-1',
+            excerpts: ['Excerpt from article 2'],
+            identity: '1/2025',
+            number: 1,
+            title: 'Law 1',
+          },
+        ],
+        status: 'found',
+      },
+    };
+    handler(makeEvent('stream_chunk', { chunkType: 'grounding', grounding }));
+    await flush();
+
+    expect(store.internal_dispatchMessage).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'updateMessage', value: { search: grounding } }),
+      { operationId: 'op-1' },
+    );
+  });
   describe('stream_start', () => {
     it('should associate new message with operation and skip the DB refetch', async () => {
       const store = createMockStore();
@@ -738,19 +766,19 @@ describe('createGatewayEventHandler — stream lifecycle events', () => {
       expect(store.completeOperation).not.toHaveBeenCalledWith('op-1');
     });
 
-    it('applies finalContent before ending a reasoning-only stream', async () => {
+    it('applies final content and processing time before ending a reasoning-only stream', async () => {
       const store = createMockStore();
       const handler = createHandler(store);
 
       handler(makeEvent('stream_chunk', { chunkType: 'reasoning', reasoning: 'thinking text' }));
-      handler(makeEvent('stream_end', { finalContent: 'final answer' }));
+      handler(makeEvent('stream_end', { finalContent: 'final answer', processingDuration: 5200 }));
       await flush();
 
       expect(store.internal_dispatchMessage).toHaveBeenCalledWith(
         {
           id: 'msg-initial',
           type: 'updateMessage',
-          value: { content: 'final answer' },
+          value: { content: 'final answer', metadata: { processingDuration: 5200 } },
         },
         { operationId: 'op-1' },
       );

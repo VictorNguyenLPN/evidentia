@@ -22,6 +22,8 @@ export interface ConversationContext extends BaseConversationContext {
    * - etc.
    */
   metadata?: Record<string, any>;
+  /** An in-memory conversation with its own composer and attachment bucket. */
+  temporary?: boolean;
 }
 
 /**
