@@ -1,15 +1,15 @@
 import type { SearchQuery, UniformSearchResponse } from '@lobechat/types';
-import { ActionIcon } from '@lobehub/ui';
+import { Button, Flexbox } from '@lobehub/ui';
 import { uniq } from 'es-toolkit/compat';
-import { XIcon } from 'lucide-react';
+import { Edit2Icon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useChatStore } from '@/store/chat';
 import { chatToolSelectors } from '@/store/chat/selectors';
 
+import { EngineAvatarGroup } from '../../../components/EngineAvatar';
 import SearchBar from '../../../components/SearchBar';
-import SearchView from './SearchView';
 
 interface SearchQueryViewProps {
   args: SearchQuery;
@@ -24,35 +24,33 @@ const SearchQueryView = memo<SearchQueryViewProps>(
     const loading = useChatStore(chatToolSelectors.isSearXNGSearching(messageId));
     const searchResults = pluginState?.results || [];
 
-    const { t } = useTranslation('common');
+    const { t } = useTranslation(['tool', 'common']);
 
-    const engines = uniq(searchResults.flatMap((result) => result.engines));
-    const defaultEngines = engines.length > 0 ? engines : args.searchEngines || [];
+    const engines = uniq(searchResults.flatMap((result) => result.engines ?? []));
+    const defaultEngines = engines.length > 0 ? engines : args?.searchEngines || [];
 
     return editing ? (
       <SearchBar
+        defaultCategories={args?.searchCategories}
         defaultEngines={defaultEngines}
         defaultQuery={args?.query}
+        defaultTimeRange={args?.searchTimeRange}
         messageId={messageId}
         searchAddon={
-          <ActionIcon
-            icon={XIcon}
-            title={t('cancel')}
-            variant={'outlined'}
-            onClick={() => setEditing(false)}
-          />
+          <Button size={'small'} variant={'outline'} onClick={() => setEditing(false)}>
+            {t('cancel', { ns: 'common' })}
+          </Button>
         }
         onSearch={() => setEditing(false)}
       />
-    ) : (
-      <SearchView
-        defaultEngines={defaultEngines}
-        defaultQuery={args?.query}
-        resultsNumber={searchResults.length}
-        searching={loading || !pluginState}
-        onEditingChange={setEditing}
-      />
-    );
+    ) : !loading && searchResults.length > 0 ? (
+      <Flexbox horizontal align={'center'} gap={8} justify={'space-between'}>
+        <Button icon={Edit2Icon} size={'small'} variant={'ghost'} onClick={() => setEditing(true)}>
+          {t('search.editQuery')}
+        </Button>
+        {defaultEngines.length > 0 && <EngineAvatarGroup engines={defaultEngines} />}
+      </Flexbox>
+    ) : null;
   },
 );
 

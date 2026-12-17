@@ -394,6 +394,7 @@ export default {
   'localFiles.writeFile.characters': 'characters',
   'localFiles.writeFile.preview': 'Content Preview',
   'localFiles.writeFile.truncated': 'truncated',
+  'search.editQuery': 'Edit search query',
   'search.emptyResult': 'No results found, please modify your keywords and try again',
   'search.genAiMessage': 'Create Agent Message',
   'search.includedTooltip':
