@@ -15,6 +15,7 @@ import { BackToCatalogue } from './BackToCatalogue';
 import { documentReaderStyles as styles, READER_TOC_DRAWER_WIDTH } from './documentReaderStyles';
 import { DocumentToc } from './DocumentToc';
 import { LegalText } from './LegalText';
+import { PublicDocumentActions } from './PublicDocumentActions';
 import { legalToc } from './toc';
 
 export const LEGAL_SCROLL_ID = 'shared-legal-scroll';
@@ -23,7 +24,7 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
   const { t } = useTranslation('file');
   const mobile = useIsMobileWeb();
   const contentRef = useRef<HTMLDivElement>(null);
-  const { hash } = useLocation();
+  const { hash, pathname } = useLocation();
   useLayoutEffect(() => {
     if (!/^#legal-(preamble|section-\d+(?:-\d+)*)$/.test(hash)) return;
     contentRef.current?.querySelector(hash)?.scrollIntoView?.({ block: 'start' });
@@ -38,7 +39,6 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
   return (
     <Flexbox flex={1} style={{ minHeight: 0 }}>
       <LibraryItemHeader
-        right={<BackToCatalogue />}
         title={headerTitle}
         updatedAt={document.updatedAt}
         favorite={{
@@ -47,6 +47,12 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
           title: headerTitle,
           type: 'legalDocument',
         }}
+        right={
+          <Flexbox horizontal align="center" gap={4}>
+            <PublicDocumentActions document={document} path={pathname} />
+            <BackToCatalogue />
+          </Flexbox>
+        }
       />
       {useDrawer && hasToc && (
         <Drawer

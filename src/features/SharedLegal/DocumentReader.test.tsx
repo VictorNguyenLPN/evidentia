@@ -87,6 +87,12 @@ describe('legal document reader', () => {
     favorite.focus();
     const user = userEvent.setup();
     await user.tab();
+    expect(
+      within(header).getByRole('button', { name: 'sharedLegal.downloadMarkdown' }),
+    ).toHaveFocus();
+    await user.tab();
+    expect(within(header).getByRole('button', { name: 'libraries.actionsFor' })).toHaveFocus();
+    await user.tab();
     expect(back).toHaveFocus();
     await user.tab();
     expect(screen.getByPlaceholderText('Search table of contents')).toBe(
