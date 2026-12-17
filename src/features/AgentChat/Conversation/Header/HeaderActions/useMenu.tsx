@@ -106,7 +106,7 @@ export const useMenu = ({ share }: UseMenuOptions = {}): {
     routeTopicId ? topicSelectors.getTopicById(routeTopicId)(s) : undefined,
   );
   const workingDirectory = useChatStore(topicSelectors.getTopicWorkingDirectory(routeTopicId));
-  const chatUsageMode = useUserStore(userGeneralSettingsSelectors.chatUsageMode);
+  const enableAutoChatTitle = useUserStore(userGeneralSettingsSelectors.enableAutoChatTitle);
   const [autoRenameTopicTitle, favoriteTopic, removeTopic, updateTopicTitle] = useChatStore((s) => [
     s.autoRenameTopicTitle,
     s.favoriteTopic,
@@ -265,9 +265,8 @@ export const useMenu = ({ share }: UseMenuOptions = {}): {
           },
         },
         { type: 'divider' as const },
-        ...(chatUsageMode === 'economy'
-          ? []
-          : [
+        ...(enableAutoChatTitle
+          ? [
               {
                 icon: <Icon icon={Wand2} />,
                 key: 'autoRename',
@@ -276,7 +275,8 @@ export const useMenu = ({ share }: UseMenuOptions = {}): {
                   autoRenameTopicTitle(topicId);
                 },
               },
-            ]),
+            ]
+          : []),
         {
           icon: <Icon icon={PencilLine} />,
           key: 'rename',
@@ -401,7 +401,7 @@ export const useMenu = ({ share }: UseMenuOptions = {}): {
     wideScreen,
     docId,
     autoRenameTopicTitle,
-    chatUsageMode,
+    enableAutoChatTitle,
     favoriteTopic,
     openTopicInNewWindow,
     removeTopic,

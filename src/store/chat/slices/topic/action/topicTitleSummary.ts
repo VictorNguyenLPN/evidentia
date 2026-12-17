@@ -26,7 +26,7 @@ export const summaryTopicTitleImpl = async (
   topicId: string,
   messages: UIChatMessage[],
 ): Promise<void> => {
-  if (userGeneralSettingsSelectors.chatUsageMode(useUserStore.getState()) === 'economy') return;
+  if (!userGeneralSettingsSelectors.enableAutoChatTitle(useUserStore.getState())) return;
   const { internal_updateTopicTitleInSummary } = get();
   const topic =
     topicSelectors.getTopicById(topicId)(get()) ?? (await topicService.getTopicDetail(topicId));
@@ -91,7 +91,7 @@ export const autoRenameTopicTitleImpl = async (
   id: string,
   topicAgentId?: string,
 ): Promise<void> => {
-  if (userGeneralSettingsSelectors.chatUsageMode(useUserStore.getState()) === 'economy') return;
+  if (!userGeneralSettingsSelectors.enableAutoChatTitle(useUserStore.getState())) return;
   const { activeAgentId, summaryTopicTitle } = get();
   const agentId = topicAgentId ?? activeAgentId;
 

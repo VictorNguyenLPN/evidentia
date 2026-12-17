@@ -75,6 +75,28 @@ export const ReplySectionSkeleton = () => {
   );
 };
 
+export const ChatTitlesSectionSkeleton = () => {
+  const text = useSkeletonText('setting');
+
+  return (
+    <SettingsFormSkeleton
+      groups={[
+        {
+          items: [
+            {
+              control: SWITCH_CONTROL,
+              desc: text('settingConversation.chatTitles.rename.desc', 320, 12),
+              label: text('settingConversation.chatTitles.rename.title', 160, 14),
+              minWidth: undefined,
+            },
+          ],
+          title: text('settingConversation.chatTitles.title', 80),
+        },
+      ]}
+    />
+  );
+};
+
 /** Chat assist: the follow-up suggestion and input completion rows. */
 export const ChatAssistSectionSkeleton = () => {
   const text = useSkeletonText('setting');
@@ -218,6 +240,7 @@ export const ThemesSectionSkeleton = () => {
 const Body = () => (
   <>
     <ReplySectionSkeleton />
+    <ChatTitlesSectionSkeleton />
     <ChatAssistSectionSkeleton />
     <SendingSectionSkeleton />
     <DisplaySectionSkeleton />

@@ -253,7 +253,7 @@ export const buildRunLifecycle = (
       // leg → fire-and-forget; it only patches topic metadata, idempotently.
       void snapshotTopicWorkingDirGit(get, { agentId, topicId }).catch(() => {});
 
-      if (userGeneralSettingsSelectors.chatUsageMode(useUserStore.getState()) === 'economy') return;
+      if (!userGeneralSettingsSelectors.enableAutoChatTitle(useUserStore.getState())) return;
 
       // Dev-only fast path: slice the first user message instead of calling the
       // LLM. Only honored in non-production builds. Relocated verbatim.

@@ -66,6 +66,11 @@ export const UserSettingsSchema = z
           value?.chatUsageMode === undefined ||
           chatUsageModeSchema.safeParse(value.chatUsageMode).success,
       )
+      .refine(
+        (value) =>
+          value?.enableAutoChatTitle === undefined ||
+          typeof value.enableAutoChatTitle === 'boolean',
+      )
       .optional(),
     hotkey: z.any().optional(),
     image: z.any().optional(),

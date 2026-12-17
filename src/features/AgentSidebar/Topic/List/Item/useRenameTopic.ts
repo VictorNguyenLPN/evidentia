@@ -25,7 +25,7 @@ export const useRenameTopic = (
 ) => {
   const { t } = useTranslation(['topic', 'common']);
   const { allowed: canRename } = usePermission('edit_own_content');
-  const chatUsageMode = useUserStore(userGeneralSettingsSelectors.chatUsageMode);
+  const enableAutoChatTitle = useUserStore(userGeneralSettingsSelectors.enableAutoChatTitle);
   const scope = useTopicListScope();
   const [updateTopicTitle, autoRenameTopicTitle] = useChatStore((s) => [
     s.updateTopicTitle,
@@ -71,7 +71,7 @@ export const useRenameTopic = (
   }, [canRename, id, saveTitle, t, title]);
 
   return {
-    autoRename: chatUsageMode === 'economy' ? undefined : autoRename,
+    autoRename: enableAutoChatTitle ? autoRename : undefined,
     canRename,
     openRename,
   };

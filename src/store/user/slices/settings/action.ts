@@ -1,3 +1,4 @@
+import { resolveAutoChatTitleEnabled } from '@lobechat/types';
 import isEqual from 'fast-deep-equal';
 import type { PartialDeep } from 'type-fest';
 
@@ -128,6 +129,17 @@ export class UserSettingsActionImpl {
     const { settings: prevSetting, defaultSettings } = this.#get();
 
     const nextSettings = merge(prevSetting, settings);
+
+    // Persist the previous title preference before changing its legacy default.
+    if (
+      settings.general?.chatUsageMode !== undefined &&
+      nextSettings.general?.enableAutoChatTitle === undefined
+    ) {
+      nextSettings.general = {
+        ...nextSettings.general,
+        enableAutoChatTitle: resolveAutoChatTitleEnabled(prevSetting.general),
+      };
+    }
 
     // A failed write leaves its optimistic value in local state and its columns
     // in `#pendingSettingKeys`. Retrying the same change then diffs as "no

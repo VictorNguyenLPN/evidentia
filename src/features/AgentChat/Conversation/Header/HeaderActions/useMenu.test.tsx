@@ -15,7 +15,7 @@ const autoRenameTopicTitleMock = vi.hoisted(() => vi.fn());
 const removeTopicMock = vi.hoisted(() => vi.fn());
 const updateTopicTitleMock = vi.hoisted(() => vi.fn());
 const useLocationMock = vi.hoisted(() => vi.fn());
-const labState = vi.hoisted(() => ({ enableTopicBugReport: false }));
+const labState = vi.hoisted(() => ({ enableAutoChatTitle: true, enableTopicBugReport: false }));
 const bugReportTargetMock = vi.hoisted(() => vi.fn());
 
 vi.mock('@/business/client/hooks/useAuthorInfo', () => ({
@@ -37,7 +37,9 @@ vi.mock('@/store/user/selectors', () => ({
   labPreferSelectors: {
     enableTopicBugReport: (state: typeof labState) => state.enableTopicBugReport,
   },
-  userGeneralSettingsSelectors: { chatUsageMode: () => 'balanced' },
+  userGeneralSettingsSelectors: {
+    enableAutoChatTitle: (state: typeof labState) => state.enableAutoChatTitle,
+  },
 }));
 
 vi.mock('@/components/RenameModal', () => ({
@@ -136,6 +138,7 @@ const isActionItem = (
 
 describe('Conversation header action menu', () => {
   afterEach(() => {
+    labState.enableAutoChatTitle = true;
     labState.enableTopicBugReport = false;
     vi.restoreAllMocks();
     Reflect.deleteProperty(document, 'execCommand');
@@ -264,5 +267,17 @@ describe('Conversation header action menu', () => {
       .map((item) => (item && 'key' in item ? item.key : undefined));
     expect(keys).toContain('favorite');
     expect(keys).not.toContain('toggleFavorite');
+  });
+
+  it('keeps manual rename available when Flash chat naming is off', () => {
+    labState.enableAutoChatTitle = false;
+    const { result } = renderHook(() => useMenu());
+    const keys = result.current
+      .menuItems()
+      .filter(isActionItem)
+      .map(({ key }) => key);
+
+    expect(keys).toContain('rename');
+    expect(keys).not.toContain('autoRename');
   });
 });
