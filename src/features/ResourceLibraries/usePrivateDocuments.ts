@@ -2,6 +2,7 @@ import { useFileStore } from '@/store/file';
 import { useFetchResources } from '@/store/file/slices/resource/hooks';
 import {
   normalizeResourceListParams,
+  RESOURCE_LIST_KEY,
   resourceListResource,
 } from '@/store/file/slices/resource/projection';
 import { type FilesTabs, SortType } from '@/types/files';
@@ -22,7 +23,9 @@ export const usePrivateDocuments = (
   const sync = useFetchResources(params);
   const requested = normalizeResourceListParams(params);
   const entry = useFileStore((s) => s.resourceListEntry);
+  const source = useFileStore((s) => s.resourceListReplica.entries[RESOURCE_LIST_KEY]?.source);
   const current =
+    (view === 'mine' || (source === 'server' && !sync.isValidating && !sync.error)) &&
     entry?.queryParams &&
     requested &&
     resourceListResource.query(entry.queryParams) === resourceListResource.query(requested)
