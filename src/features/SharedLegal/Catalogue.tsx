@@ -58,7 +58,11 @@ import {
   resetCatalogueQuery,
 } from './catalogue';
 import { catalogueLayout, getCatalogueGridStyle, legalDocumentColumns } from './catalogueLayout';
-import { CatalogueGridSkeleton, CatalogueResultsSkeleton } from './CatalogueSkeleton';
+import {
+  CatalogueGridSkeleton,
+  CatalogueOverviewButtonSkeleton,
+  CatalogueResultsSkeleton,
+} from './CatalogueSkeleton';
 import { DocumentEmbeddingStatus } from './DocumentEmbeddingStatus';
 import { DocumentStatusDonut } from './DocumentStatusDonut';
 import { PublicDocumentActions } from './PublicDocumentActions';
@@ -171,6 +175,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
   const overviewId = useId();
   const sync = legalDocumentActions.useFetchList();
   const documents = useLegalDocumentStore(legalDocumentSelectors.list);
+  const isLoading = sync.isValidating || (!sync.isHydrated && !sync.error);
   const workspaceSlug = useActiveWorkspaceSlug();
   const [params, setParams] = useSearchParams();
   const [savedDisplay, setSavedDisplay] = useLocalStorageState<unknown>(
@@ -320,6 +325,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
             </Button>
           </div>
           <div {...stylex.props(catalogueLayout.toolbarActions)}>
+            {!documents && isLoading && <CatalogueOverviewButtonSkeleton mobile={mobile} />}
             {documents && documents.length > 0 && (
               <Button
                 aria-controls={overviewId}
@@ -448,7 +454,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
       <AsyncBoundary
         data={documents}
         error={sync.error}
-        isLoading={sync.isValidating || (!sync.isHydrated && !sync.error)}
+        isLoading={isLoading}
         loading={
           <>
             <CatalogueResultsSkeleton />

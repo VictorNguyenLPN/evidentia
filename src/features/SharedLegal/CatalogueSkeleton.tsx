@@ -13,6 +13,7 @@ import { useLocalStorageState } from '@/hooks/useLocalStorageState';
 import type { RouteSkeletonProps } from '@/spa/router/routeMeta';
 import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/slices/auth/selectors';
+import { useDensity, useDensityTokens } from '@/styles/density';
 import { densityTokens } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
 
@@ -75,16 +76,36 @@ export const EmbeddingSummarySkeleton = () => (
   </div>
 );
 
-export const CatalogueResultsSkeleton = () => (
-  <div aria-hidden {...stylex.props(catalogueLayout.result)}>
-    <SkeletonBar height={18} width={155} />
-  </div>
-);
+export const CatalogueResultsSkeleton = () => {
+  const { lineHeight } = useDensityTokens();
+
+  return (
+    <div aria-hidden {...stylex.props(catalogueLayout.result)}>
+      <Flexbox height={lineHeight} justify={'center'}>
+        <SkeletonBar height={14} width={155} />
+      </Flexbox>
+    </div>
+  );
+};
+
+export const CatalogueOverviewButtonSkeleton = ({ mobile }: { mobile: boolean }) => {
+  const { controlHeight } = useDensityTokens();
+
+  return (
+    <div aria-hidden>
+      <SkeletonBar height={controlHeight} width={mobile ? controlHeight : 96} />
+    </div>
+  );
+};
 
 const CataloguePageSkeleton = ({ header }: { header: boolean }) => {
   const { t } = useTranslation('file');
   const [params] = useSearchParams();
   const mobile = useIsMobileWeb();
+  const {
+    compact,
+    tokens: { controlHeight },
+  } = useDensity();
   const userId = useUserStore(userProfileSelectors.userId) ?? 'anonymous';
   const [savedDisplay] = useLocalStorageState<unknown>(`shared-legal-display:${userId}`, undefined);
   const display = normalizeLegalDisplay(savedDisplay);
@@ -94,18 +115,21 @@ const CataloguePageSkeleton = ({ header }: { header: boolean }) => {
     <Flexbox aria-busy height={'100%'} style={{ overflow: 'hidden' }}>
       {header && <PageHeader heading={title} />}
       <div {...stylex.props(libraryContentStyles.width, catalogueLayout.root)}>
-        <Flexbox gap={16}>
-          <div {...stylex.props(catalogueLayout.toolbar)}>
-            <div {...stylex.props(catalogueLayout.search, mobile && catalogueLayout.searchMobile)}>
-              <SkeletonBar {...stylex.props(catalogueLayout.searchInput)} height={32} />
-              <SkeletonBar height={32} width={74} />
+        <div aria-hidden {...stylex.props(catalogueLayout.toolbar)}>
+          <div {...stylex.props(catalogueLayout.search, mobile && catalogueLayout.searchMobile)}>
+            <div {...stylex.props(catalogueLayout.searchInput)}>
+              <SkeletonBar height={controlHeight} />
             </div>
-            <Flexbox horizontal gap={8} wrap={'wrap'}>
-              {grid && <SkeletonBar height={32} width={96} />}
-              <SkeletonBar height={32} width={mobile ? 74 : 144} />
-            </Flexbox>
+            <SkeletonBar height={controlHeight} width={86} />
           </div>
-        </Flexbox>
+          <div {...stylex.props(catalogueLayout.toolbarActions)}>
+            <CatalogueOverviewButtonSkeleton mobile={mobile} />
+            {grid && <SkeletonBar height={controlHeight} width={112} />}
+            {!mobile && (
+              <SkeletonBar height={compact ? controlHeight : controlHeight + 8} width={150} />
+            )}
+          </div>
+        </div>
         <CatalogueResultsSkeleton />
         {grid ? (
           <CatalogueGridSkeleton columns={display.columns} />
