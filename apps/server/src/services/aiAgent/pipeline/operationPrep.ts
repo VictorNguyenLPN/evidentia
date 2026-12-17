@@ -5,6 +5,7 @@ import { ChannelIdentifier } from '@lobechat/builtin-tool-channel';
 import { isGoalPrompt } from '@lobechat/builtin-tool-goal';
 import { getShellSyntaxGuidance } from '@lobechat/builtin-tool-local-system';
 import { TaskIdentifier } from '@lobechat/builtin-tool-task';
+import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
 import type {
   LobeToolManifest,
   OperationSkillSet,
@@ -930,6 +931,9 @@ export const prepareOperation = async (
           db: deps.db,
           messages: allMessages,
           userId: deps.userId,
+          webSearchAvailable:
+            discovery.searchDecision.useModelSearch ||
+            discovery.toolsResult.enabledToolIds.includes(WebBrowsingManifest.identifier),
           workspaceId: deps.workspaceId,
         })
       : undefined;

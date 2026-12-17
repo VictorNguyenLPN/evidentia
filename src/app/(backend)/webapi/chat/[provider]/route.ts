@@ -1,9 +1,11 @@
+import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
 import {
   MANAGED_PROVIDER_ID,
   REQUEST_AGENT_ID_HEADER,
   REQUEST_TOPIC_ID_HEADER,
   REQUEST_TRIGGER_HEADER,
 } from '@lobechat/const';
+import { ToolNameResolver } from '@lobechat/context-engine';
 import { type ChatCompletionErrorPayload } from '@lobechat/model-runtime';
 import { AGENT_RUNTIME_ERROR_SET, awaitFirstResponseChunk } from '@lobechat/model-runtime';
 import { ChatErrorType, type PublicLawSearch, RequestTrigger } from '@lobechat/types';
@@ -26,6 +28,8 @@ import { resolveValidWorkspaceIdFromRequest } from '../../_utils/workspace';
 // If user don't use fluid compute, will build  failed
 // this enforce user to enable fluid compute
 export const maxDuration = 300;
+
+const webSearchTool = new ToolNameResolver().generate(WebBrowsingManifest.identifier, 'search');
 
 const attachPublicLawSearch = (response: Response, publicLaw: PublicLawSearch) => {
   if (
@@ -68,6 +72,9 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
         publicLawDialogue?: unknown;
       };
       const trigger = req.headers.get(REQUEST_TRIGGER_HEADER) ?? RequestTrigger.Chat;
+      const hasWebTool =
+        Array.isArray(data.tools) &&
+        data.tools.some((tool) => tool?.function?.name === webSearchTool);
       const publicLaw =
         trigger === RequestTrigger.Chat &&
         Array.isArray(publicLawDialogue) &&
@@ -78,6 +85,7 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
               messages: publicLawDialogue,
               signal: req.signal,
               userId,
+              webSearchAvailable: hasWebTool || data.enabledSearch === true,
               workspaceId,
             })
           : undefined;
@@ -90,9 +98,16 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
         traceOptions = createTraceOptions(data, { provider, trace: tracePayload });
       }
 
-      const payload = publicLaw?.context
-        ? { ...data, messages: addPublicLawChatContext(data.messages, publicLaw.context) }
-        : data;
+      const payload = {
+        ...data,
+        ...(publicLaw?.context && {
+          messages: addPublicLawChatContext(data.messages, publicLaw.context),
+        }),
+        ...(data.enabledSearch &&
+          publicLaw?.search.webDecision?.selected === false && {
+            enabledSearch: false,
+          }),
+      };
       const response = await modelRuntime.chat(payload, {
         user: userId,
         ...traceOptions,

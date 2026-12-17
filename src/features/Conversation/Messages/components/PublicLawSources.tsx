@@ -2,7 +2,7 @@ import type { PublicLawReference, PublicLawSearch } from '@lobechat/types';
 import { Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { ChevronRight, Search } from 'lucide-react';
+import { ChevronRight, ListChecks, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -13,7 +13,10 @@ import { legalSectionId } from '@/features/SharedLegal/toc';
 import { legalDocumentActions } from '@/store/legalDocument/action';
 import { legalDocumentSelectors } from '@/store/legalDocument/selectors';
 import { useLegalDocumentStore } from '@/store/legalDocument/store';
+import { useDensity } from '@/styles/density';
 
+import { StepStatusBox } from '../../components/StepStatusBox';
+import { STEP_TRIGGER_STYLES } from '../../components/stepTriggerStyles';
 import { useConversationStore } from '../../store';
 import { normalizeThinkTags, processWithArtifact } from '../../utils/markdown';
 import { selectCitedPublicLawSources } from './publicLawCitation';
@@ -29,6 +32,7 @@ const styles = stylex.create({
   list: { margin: 0, paddingInlineStart: 22 },
   entry: { marginBlockStart: 4 },
   detail: { color: cssVar.colorTextSecondary },
+  decisionExplanation: { color: cssVar.colorTextSecondary, overflowWrap: 'anywhere' },
   references: { listStyle: 'none', margin: 0, padding: 0 },
   reference: { scrollMarginBlock: 16 },
   summary: {
@@ -60,14 +64,62 @@ const styles = stylex.create({
   excerpt: { marginBlock: 6, overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' },
 });
 
-export const PublicLawSearchStatus = ({ search }: { search: PublicLawSearch }) => {
+export const PublicLawSearchStatus = ({
+  search: { decisionExplanation, status, webDecision },
+}: {
+  search: PublicLawSearch;
+}) => {
   const { t } = useTranslation('chat');
+  const { density } = useDensity();
+  const steps = [
+    {
+      explanation: status === 'skipped' ? decisionExplanation : undefined,
+      icon: status === 'skipped' ? ListChecks : Search,
+      label: t(`publicLawSearch.${status}`),
+    },
+  ];
+  // Unavailable can also mean the decision failed before a lookup was selected.
+  if (
+    status === 'found' ||
+    status === 'empty' ||
+    status === 'failed' ||
+    (status === 'unavailable' && decisionExplanation)
+  ) {
+    steps.unshift({
+      explanation: decisionExplanation,
+      icon: ListChecks,
+      label: t('publicLawSearch.decision'),
+    });
+  }
+  if (webDecision) {
+    steps.push({
+      explanation: webDecision.explanation,
+      icon: ListChecks,
+      label: t(webDecision.selected ? 'publicLawSearch.webSelected' : 'publicLawSearch.webSkipped'),
+    });
+  }
+
   return (
-    <Flexbox horizontal align="center" gap={6}>
-      <Icon icon={Search} />
-      <Text type="secondary">
-        <span role="status">{t(`publicLawSearch.${search.status}`)}</span>
-      </Text>
+    <Flexbox gap={4} role="status">
+      {steps.map(({ explanation, icon, label }) => (
+        <Flexbox
+          horizontal
+          align={explanation ? 'flex-start' : 'center'}
+          gap={6}
+          key={label}
+          style={STEP_TRIGGER_STYLES[density].trigger}
+        >
+          <StepStatusBox>
+            <Icon color={cssVar.colorTextSecondary} icon={icon} />
+          </StepStatusBox>
+          <Flexbox gap={2}>
+            <Text type="secondary">{label}</Text>
+            {explanation && (
+              <span {...stylex.props(styles.decisionExplanation)}>{explanation}</span>
+            )}
+          </Flexbox>
+        </Flexbox>
+      ))}
     </Flexbox>
   );
 };

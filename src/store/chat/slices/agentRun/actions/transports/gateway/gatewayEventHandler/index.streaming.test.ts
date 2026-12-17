@@ -45,6 +45,7 @@ describe('createGatewayEventHandler — stream lifecycle events', () => {
     const handler = createHandler(store);
     const grounding = {
       publicLaw: {
+        decisionExplanation: 'The request asks about article 2.',
         references: [
           {
             articlePath: ['Điều 2'],

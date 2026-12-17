@@ -107,6 +107,39 @@ describe('POST handler', () => {
   });
 
   describe('chat', () => {
+    it('turns off provider search when the Decision model skips web verification', async () => {
+      const messages = [{ content: 'Translate this sentence.', role: 'user' }];
+      request = new Request('https://test.com', {
+        body: JSON.stringify({
+          enabledSearch: true,
+          messages,
+          model: 'test-model',
+          publicLawDialogue: messages,
+        }),
+        headers: { [REQUEST_AGENT_ID_HEADER]: 'inbox-agent' },
+        method: 'POST',
+      });
+      const chat = vi.fn().mockResolvedValue(
+        new Response('event: text\ndata: "reply"\n\n', {
+          headers: { 'content-type': 'text/event-stream' },
+        }),
+      );
+      vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime({ chat }));
+      vi.mocked(resolvePublicLawChatContext).mockResolvedValueOnce({
+        search: { status: 'skipped', webDecision: { selected: false } },
+      });
+
+      await POST(request, { params: Promise.resolve({ provider: 'test-provider' }) });
+
+      expect(resolvePublicLawChatContext).toHaveBeenCalledWith(
+        expect.objectContaining({ webSearchAvailable: true }),
+      );
+      expect(chat).toHaveBeenCalledWith(
+        expect.objectContaining({ enabledSearch: false }),
+        expect.anything(),
+      );
+    });
+
     it.each([RequestTrigger.Chat, RequestTrigger.FollowUp])(
       'injects decision-selected evidence only for an interactive chat request (%s)',
       async (trigger) => {

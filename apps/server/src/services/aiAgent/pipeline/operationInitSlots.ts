@@ -60,7 +60,10 @@ export const resolveOperationInitSlots = async ({
     projectInstructions: prep.projectInstructions,
     publicLawContext: prep.publicLawContext,
     publicLawSearch: prep.publicLawSearch,
-    searchDecision: discovery.searchDecision,
+    searchDecision:
+      prep.publicLawSearch?.webDecision?.selected === false
+        ? { ...discovery.searchDecision, useModelSearch: false }
+        : discovery.searchDecision,
     toolSet: {
       activatableToolIds: prep.activatableToolIds,
       deferredManifestMap: prep.deferredManifestMap,

@@ -40,7 +40,10 @@ describe('public document chat context', () => {
   beforeEach(() => vi.resetAllMocks());
 
   it('leaves ordinary turns alone when the Decision model skips the public library', async () => {
-    mocks.decide.mockResolvedValue(decision(0.05));
+    mocks.decide.mockResolvedValue({
+      ...decision(0.05),
+      providerMetadata: { lobehub: { decisionMode: 'native' } },
+    });
     await expect(
       resolvePublicLawChatContext({
         ...input,
@@ -54,8 +57,113 @@ describe('public document chat context', () => {
       expect.objectContaining({ model: 'decision-model' }),
       expect.anything(),
     );
+    expect(mocks.decide.mock.calls[0][0].questions).not.toHaveProperty('needsWebSearch');
     expect(mocks.retrieve).not.toHaveBeenCalled();
   });
+
+  it('asks for web verification of a public profile while skipping the legal library', async () => {
+    mocks.decide.mockResolvedValue({
+      answers: {
+        ...decision(0.05).answers,
+        needsWebSearch: { probability: 0.95, type: 'boolean' },
+      },
+      providerMetadata: {
+        lobehub: {
+          decisionMode: 'emulated',
+          evidence: { needsWebSearch: 'Verify the person and their university affiliation.' },
+        },
+      },
+    });
+
+    const result = await resolvePublicLawChatContext({
+      ...input,
+      messages: [{ content: 'PGS. TS. Lê Anh Cường TDTU là ai?', role: 'user' }],
+      webSearchAvailable: true,
+    });
+
+    expect(mocks.decide.mock.calls[0][0].questions).toHaveProperty('needsWebSearch');
+    expect(mocks.retrieve).not.toHaveBeenCalled();
+    expect(result?.context).toContain('Use the available web search before answering');
+    expect(result?.search).toEqual({
+      status: 'skipped',
+      webDecision: {
+        explanation: 'Verify the person and their university affiliation.',
+        selected: true,
+      },
+    });
+  });
+
+  it.each([0.1, 0.9])(
+    'retains the legal evidence when the web probability is %s',
+    async (probability) => {
+      mocks.decide.mockResolvedValue({
+        answers: {
+          ...decision(0.95).answers,
+          needsWebSearch: { probability, type: 'boolean' },
+        },
+      });
+      mocks.retrieve.mockResolvedValue([
+        {
+          documentId: 'law-1',
+          excerpt: 'Điều 123',
+          identity: '123/2025',
+          score: 0.8,
+          title: 'Bộ luật',
+        },
+      ]);
+
+      const result = await resolvePublicLawChatContext({ ...input, webSearchAvailable: true });
+
+      expect(result?.context).toContain('[1](/public-documents/law-1)');
+      expect(result?.context).toContain(
+        probability < 0.5 ? 'without calling web search' : 'Use the available web search',
+      );
+      expect(result?.search).toMatchObject({
+        status: 'found',
+        webDecision: { selected: probability >= 0.5 },
+      });
+    },
+  );
+
+  it('retains a valid web decision if the legal decision is unavailable', async () => {
+    mocks.decide.mockResolvedValue({
+      answers: {
+        needsPublicLaw: { type: 'refusal' },
+        needsWebSearch: { probability: 0.95, type: 'boolean' },
+      },
+    });
+
+    await expect(
+      resolvePublicLawChatContext({ ...input, webSearchAvailable: true }),
+    ).resolves.toMatchObject({
+      context: expect.stringContaining('Use the available web search'),
+      search: { status: 'unavailable', webDecision: { selected: true } },
+    });
+    expect(mocks.retrieve).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { probability: 0.05, status: 'skipped' },
+    { probability: 0.95, status: 'empty' },
+  ])(
+    'preserves the LLM decision explanation when the result is $status',
+    async ({ probability, status }) => {
+      mocks.decide.mockResolvedValue({
+        ...decision(probability),
+        providerMetadata: {
+          lobehub: {
+            decisionMode: 'emulated',
+            evidence: { needsPublicLaw: '  The request asks about\n a specific provision.  ' },
+          },
+        },
+      });
+      mocks.retrieve.mockResolvedValue([]);
+
+      await expect(resolvePublicLawChatContext(input)).resolves.toMatchObject({
+        search: { decisionExplanation: 'The request asks about a specific provision.', status },
+      });
+    },
+  );
 
   it('retrieves public excerpts when selected by the model and supplies their document links', async () => {
     mocks.decide.mockResolvedValue(decision(0.95));

@@ -4,8 +4,10 @@ export const systemPrompt = (
 
 - Default to plain queries and let search choose engines automatically unless asked; set \`searchTimeRange\` only for time-sensitive queries. Optional modifiers: \`:lang\`, \`site:domain.com\`.
 - Clarify ambiguous queries before extensive searching.
+- Call search when explicitly requested. Cite only web URLs returned by the tools.
 - Prefer a few authoritative sources, verify key facts across sources (and perspectives for controversial topics), and pass only seen absolute \`http(s)\` URLs of publicly accessible HTML/text pages to \`crawlSinglePage\` / \`crawlMultiPages\` (never bare domains, markdown links, guessed paths, or non-HTML assets like images/SVG/fonts/video/archives).
 - If a crawl fails or returns an empty, verification, challenge, or JS-wall body, activate the \`agent-browser\` skill when available instead of retrying.
+- Cite supplied Vietnamese legal library links. Verify laws online by document number on official portals using short, unquoted queries. Broaden empty searches and say if official verification failed.
 - Cite sources with markdown footnotes, list all referenced URLs at the end, and note retrieval date / flag potentially outdated sources for time-sensitive facts:
   Claim[^1].
 

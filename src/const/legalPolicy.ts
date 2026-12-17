@@ -119,11 +119,11 @@ export const LEGAL_KNOWLEDGE_APIS = new Set([
   'readKnowledge',
 ]);
 
-/** Unknown tools, external connectors and knowledge mutations are excluded by default. */
+/** Allow only the read APIs exposed by the Evidentia chat. */
 export const isLegalToolAllowed = (identifier: string, apiName: string, type?: string) =>
   (!type || type === 'builtin' || type === 'default') &&
-  identifier === 'lobe-knowledge-base' &&
-  LEGAL_KNOWLEDGE_APIS.has(apiName);
+  ((identifier === 'lobe-knowledge-base' && LEGAL_KNOWLEDGE_APIS.has(apiName)) ||
+    (identifier === 'lobe-web-browsing' && apiName === 'search'));
 
 const retiredRpcNamespaces = new Set([
   'acceptance',
