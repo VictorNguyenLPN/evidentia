@@ -103,16 +103,10 @@ export const selectCitedPublicLawSources = (
 
 const styles = stylex.create({
   citation: {
-    backgroundColor: { 'default': cssVar.colorFillTertiary, ':hover': cssVar.colorFillSecondary },
-    borderRadius: cssVar.borderRadiusSM,
-    color: cssVar.colorTextSecondary,
-    display: 'inline-block',
-    fontSize: '0.8em',
-    fontVariantNumeric: 'tabular-nums',
-    fontWeight: 600,
-    lineHeight: 1.5,
-    paddingInline: 4,
-    textDecoration: 'none',
+    color: `color-mix(in srgb, ${cssVar.colorPrimaryTextActive} 70%, ${cssVar.colorText})`,
+    textDecoration: { 'default': 'none', ':hover': 'underline', ':focus-visible': 'underline' },
+    textUnderlineOffset: '0.15em',
+    whiteSpace: 'nowrap',
   },
 });
 

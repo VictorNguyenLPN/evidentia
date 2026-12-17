@@ -14,6 +14,7 @@ import { legalDocumentActions } from '@/store/legalDocument/action';
 import { legalDocumentSelectors } from '@/store/legalDocument/selectors';
 import { useLegalDocumentStore } from '@/store/legalDocument/store';
 import { useDensity } from '@/styles/density';
+import { densityTokens } from '@/styles/density.stylex';
 
 import { StepStatusBox } from '../../components/StepStatusBox';
 import { STEP_TRIGGER_STYLES } from '../../components/stepTriggerStyles';
@@ -24,9 +25,9 @@ import { publicLawReferenceId, resolveReferenceArticle } from './publicLawRefere
 
 const styles = stylex.create({
   section: {
-    borderTopColor: cssVar.colorBorderSecondary,
-    borderTopStyle: 'solid',
-    borderTopWidth: 1,
+    // borderTopColor: cssVar.colorBorderSecondary,
+    // borderTopStyle: 'solid',
+    // borderTopWidth: 1,
     paddingBlockStart: 12,
   },
   list: { margin: 0, paddingInlineStart: 22 },
@@ -34,24 +35,27 @@ const styles = stylex.create({
   detail: { color: cssVar.colorTextSecondary },
   decisionExplanation: { color: cssVar.colorTextSecondary, overflowWrap: 'anywhere' },
   references: { listStyle: 'none', margin: 0, padding: 0 },
-  reference: { scrollMarginBlock: 16 },
-  summary: {
+  reference: {
+    fontSize: densityTokens['--lobe-density-font-size'],
+    lineHeight: densityTokens['--lobe-density-line-height'],
+    scrollMarginBlock: 16,
+  },
+  columns: {
     alignItems: 'start',
+    columnGap: densityTokens['--lobe-density-gap'],
+    gridTemplateColumns: 'max-content minmax(0, 1fr) 16px',
+  },
+  summary: {
     backgroundColor: { 'default': 'transparent', ':hover': cssVar.colorFillTertiary },
     borderRadius: cssVar.borderRadius,
     cursor: 'pointer',
     display: { 'default': 'grid', '::-webkit-details-marker': 'none' },
-    gap: 8,
-    gridTemplateColumns: 'auto minmax(0, 1fr) auto',
     listStyle: 'none',
-    paddingBlock: 8,
-  },
-  number: {
-    color: cssVar.colorTextSecondary,
-    fontVariantNumeric: 'tabular-nums',
+    paddingBlock: densityTokens['--lobe-density-gap'],
   },
   lines: { minWidth: 0 },
-  label: { display: 'block', fontWeight: 500, overflowWrap: 'anywhere' },
+  label: { display: 'block' },
+  referenceText: { fontWeight: 500, overflowWrap: 'anywhere' },
   preview: {
     color: cssVar.colorTextSecondary,
     display: 'block',
@@ -60,8 +64,14 @@ const styles = stylex.create({
     whiteSpace: 'nowrap',
   },
   chevronOpen: { transform: 'rotate(90deg)' },
-  body: { paddingBlockEnd: 12, paddingInline: 12 },
-  excerpt: { marginBlock: 6, overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' },
+  bodyRow: { display: 'grid', paddingBlockEnd: densityTokens['--lobe-density-gap'] },
+  numberSpacer: { visibility: 'hidden' },
+  body: { color: cssVar.colorTextSecondary, minWidth: 0 },
+  excerpt: {
+    marginBlockStart: 0,
+    marginBlockEnd: `calc(${densityTokens['--lobe-density-content-gap']} / 2)`,
+    whiteSpace: 'pre-wrap',
+  },
 });
 
 export const PublicLawSearchStatus = ({
@@ -151,13 +161,15 @@ const Reference = ({
         onToggle={(event) => setOpen(event.currentTarget.open)}
       >
         <summary
-          {...stylex.props(styles.summary)}
+          {...stylex.props(styles.columns, styles.summary)}
           aria-label={t('publicLawSearch.openReference', { number, title: heading ?? title })}
           onClick={() => setScrollState({ autoScrollDetached: true })}
         >
-          <span {...stylex.props(styles.number)}>[{number}]</span>
+          <span {...stylex.props(styles.referenceText)}>[{number}]</span>
           <span {...stylex.props(styles.lines)}>
-            <span {...stylex.props(styles.label)}>{heading ? `${heading} · ${title}` : title}</span>
+            <span {...stylex.props(styles.label, styles.referenceText)}>
+              {heading ? `${heading} · ${title}` : title}
+            </span>
             {!open && <span {...stylex.props(styles.preview)}>{excerpts[0]}</span>}
           </span>
           <Icon
@@ -167,17 +179,26 @@ const Reference = ({
           />
         </summary>
         {open && (
-          <div {...stylex.props(styles.body)}>
-            {article ? (
-              <LegalText body={{ preamble: [], sections: [article.section] }} showAnchors={false} />
-            ) : (
-              excerpts.map((excerpt) => (
-                <p {...stylex.props(styles.excerpt)} key={excerpt}>
-                  {excerpt}
-                </p>
-              ))
-            )}
-            <Link to={href}>{t('publicLawSearch.openDocument')}</Link>
+          <div {...stylex.props(styles.columns, styles.bodyRow)}>
+            <span aria-hidden {...stylex.props(styles.referenceText, styles.numberSpacer)}>
+              [{number}]
+            </span>
+            <div {...stylex.props(styles.body, styles.referenceText)}>
+              {article ? (
+                <LegalText
+                  body={{ preamble: [], sections: [article.section] }}
+                  showAnchors={false}
+                  variant="reference"
+                />
+              ) : (
+                excerpts.map((excerpt) => (
+                  <p {...stylex.props(styles.excerpt)} key={excerpt}>
+                    {excerpt}
+                  </p>
+                ))
+              )}
+              <Link to={href}>{t('publicLawSearch.openDocument')}</Link>
+            </div>
           </div>
         )}
       </details>
