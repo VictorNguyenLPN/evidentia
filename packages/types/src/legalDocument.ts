@@ -30,6 +30,7 @@ export interface SharedLegalDocument extends SharedLegalDocumentSummary {
 
 export const SHARED_LEGAL_SORTS = ['issued-desc', 'effective-desc', 'title-asc'] as const;
 export const SHARED_LEGAL_MAX_PAGE_SIZE = 100;
+export const SHARED_LEGAL_MAX_QUERY_LENGTH = 120;
 
 export interface SharedLegalCatalogueInput {
   page: number;
@@ -52,30 +53,6 @@ export interface SharedLegalCatalogueFacet {
   effectStatus: string | null;
 }
 
-export interface SharedLegalTextSearchInput {
-  page: number;
-  query: string;
-}
-
-export interface SharedLegalTextHit {
-  id: string;
-  identity: string;
-  issueDate: string | null;
-  match: { end: number; start: number };
-  path: number[];
-  section: string | null;
-  snippet: string;
-  title: string;
-}
-
-export interface SharedLegalTextSearchResult {
-  hasMore: boolean;
-  hits: SharedLegalTextHit[];
-}
-
-export const SHARED_LEGAL_TEXT_MAX_PAGE = 100;
-export const SHARED_LEGAL_TEXT_MAX_QUERY = 120;
-export const SHARED_LEGAL_TEXT_MIN_QUERY = 3;
 export interface SharedLegalEmbeddingModelStats {
   documentCount: number;
   model: string;

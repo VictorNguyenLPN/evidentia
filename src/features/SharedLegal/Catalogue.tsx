@@ -1,4 +1,4 @@
-import { SHARED_LEGAL_MAX_PAGE_SIZE, SHARED_LEGAL_TEXT_MAX_QUERY } from '@lobechat/types';
+import { SHARED_LEGAL_MAX_PAGE_SIZE, SHARED_LEGAL_MAX_QUERY_LENGTH } from '@lobechat/types';
 import {
   Button,
   DropdownMenu,
@@ -219,7 +219,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
     !mobile && query.view === 'grid' ? gridPageSize : LEGAL_PAGE_SIZE,
   );
   const gridStyle = getCatalogueGridStyle(display.columns);
-  const search = useDebounce(query.q.slice(0, SHARED_LEGAL_TEXT_MAX_QUERY), { wait: 180 });
+  const search = useDebounce(query.q.slice(0, SHARED_LEGAL_MAX_QUERY_LENGTH), { wait: 180 });
   const input = {
     page: query.page,
     pageSize,
@@ -323,7 +323,7 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
               aria-label={t('sharedLegal.search')}
               {...stylex.props(catalogueLayout.searchInput)}
               enableShortKey={false}
-              maxLength={SHARED_LEGAL_TEXT_MAX_QUERY}
+              maxLength={SHARED_LEGAL_MAX_QUERY_LENGTH}
               placeholder={t(mobile ? 'sharedLegal.searchCompact' : 'sharedLegal.search')}
               value={query.q}
               onChange={(event) => update({ q: event.target.value })}

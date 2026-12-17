@@ -6,7 +6,7 @@ import type { LobeChatDatabase } from '../types';
 
 type CatalogueDB = Pick<LobeChatDatabase, 'select' | 'selectDistinctOn'>;
 
-export const legalSearchAccents = [
+const legalSearchAccents = [
   ['a', 'àáạảãâầấậẩẫăằắặẳẵ'],
   ['d', 'đ'],
   ['e', 'èéẹẻẽêềếệểễ'],
@@ -43,7 +43,7 @@ export const canonicalLegalSource = (sourceUrl: SQLWrapper, id: SQLWrapper) =>
     ${id}
   )`;
 
-export const selectCanonicalLegalDocuments = (db: CatalogueDB) => {
+const selectCanonicalLegalDocuments = (db: CatalogueDB) => {
   const source = canonicalLegalSource(legalDocuments.sourceUrl, legalDocuments.id);
   const identity = [
     source,

@@ -4,7 +4,6 @@ import type {
   SharedLegalCataloguePage,
   SharedLegalDocument,
   SharedLegalEmbeddingSummary,
-  SharedLegalTextSearchResult,
 } from '@/types/legalDocument';
 
 export interface LegalDocumentState {
@@ -16,8 +15,6 @@ export interface LegalDocumentState {
   embeddingSummaryReplica: ReplicaState<SharedLegalEmbeddingSummary>;
   facets: Record<string, SharedLegalCatalogueFacet[]>;
   facetsReplica: ReplicaState<SharedLegalCatalogueFacet[]>;
-  textSearches: Record<string, SharedLegalTextSearchResult>;
-  textSearchReplica: ReplicaState<SharedLegalTextSearchResult>;
 }
 
 export const initialState: LegalDocumentState = {
@@ -29,6 +26,4 @@ export const initialState: LegalDocumentState = {
   catalogueReplica: createReplicaState(),
   facets: {},
   facetsReplica: createReplicaState(),
-  textSearchReplica: createReplicaState(),
-  textSearches: {},
 };

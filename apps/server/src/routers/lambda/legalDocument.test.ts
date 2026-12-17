@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { legalDocumentRouter } from './legalDocument';
@@ -37,6 +38,20 @@ describe('shared legal API', () => {
     await expect(caller().embeddingSummary()).rejects.toMatchObject({ code: 'UNAUTHORIZED' });
     expect(list).not.toHaveBeenCalled();
     expect(getEmbeddingStats).not.toHaveBeenCalled();
+  });
+  it('does not expose the retired document-body search endpoint', async () => {
+    const endpoint = '/trpc/lambda';
+    const url = new URL(`${endpoint}/searchText`, 'http://localhost');
+    url.searchParams.set('input', JSON.stringify({ json: { page: 1, query: 'legal text' } }));
+
+    const response = await fetchRequestHandler({
+      createContext: () => ({ userId: 'reader' }),
+      endpoint,
+      req: new Request(url),
+      router: legalDocumentRouter,
+    });
+
+    expect(response.status).toBe(404);
   });
   it('uses the deployment embedding recommendation independently of the stored models', async () => {
     const recommendedModel = { provider: 'configured-provider', model: 'configured-model' };

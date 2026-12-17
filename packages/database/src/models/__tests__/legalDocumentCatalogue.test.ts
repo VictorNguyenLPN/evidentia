@@ -7,7 +7,6 @@ import { getTestDB } from '../../core/getTestDB';
 import { legalDocumentChunks, legalDocuments } from '../../schemas/legalDocument';
 import { LegalDocumentModel } from '../legalDocument';
 import { browseLegalDocuments, legalCatalogueFacets } from '../legalDocumentCatalogue';
-import { searchLegalDocumentText } from '../legalDocumentTextSearch';
 import { findLegalDocumentArticleChunks } from '../legalDocumentVectorSearch';
 
 const db = await getTestDB();
@@ -73,13 +72,10 @@ it('pages distinct source records, matches Vietnamese without accents, and prese
   expect(await new LegalDocumentModel(db).findById(ids[1])).toMatchObject({ id: ids[1] });
 });
 
-it('finds a phrase within the reader body, with its section and without a duplicate hit', async () => {
+it('excludes phrases found only in the document body from catalogue search', async () => {
   await seed();
-  const result = await searchLegalDocumentText(db, { page: 1, query: 'noi dung can tim' });
-  expect(result.hits.map(({ id, path, snippet }) => ({ id, path, snippet }))).toEqual([
-    { id: ids[0], path: [0], snippet: 'Nội dung cần tìm' },
-    { id: ids[2], path: [0], snippet: 'Nội dung cần tìm' },
-  ]);
+  const result = await browseLegalDocuments(db, { ...input, q: 'noi dung can tim' });
+  expect(result).toEqual({ page: 1, rows: [], total: 0 });
 });
 
 it('keeps an exact match indexed only under an alias and removes identical indexed copies', async () => {

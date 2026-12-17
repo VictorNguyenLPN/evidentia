@@ -6,14 +6,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { FavoriteTarget } from '@/features/Favorites';
 import type { LegalDocumentState } from '@/store/legalDocument/initialState';
-import { legalCatalogueResource, legalTextSearchResource } from '@/store/legalDocument/projection';
+import { legalCatalogueResource } from '@/store/legalDocument/projection';
 import type * as AuthSelectors from '@/store/user/slices/auth/selectors';
 import type {
   SharedLegalCatalogueInput,
   SharedLegalDocument,
   SharedLegalDocumentSummary,
   SharedLegalEmbeddingSummary,
-  SharedLegalTextSearchResult,
 } from '@/types/legalDocument';
 
 import fileLocale from '../../../packages/locales/src/default/file';
@@ -23,7 +22,6 @@ import { catalogueView } from './testUtils';
 const mocks = vi.hoisted(() => ({
   copyToClipboard: vi.fn(),
   input: undefined as SharedLegalCatalogueInput | undefined,
-  textResult: undefined as SharedLegalTextSearchResult | undefined,
   documents: undefined as SharedLegalDocumentSummary[] | undefined,
   detailError: undefined as Error | undefined,
   detailValidating: false,
@@ -70,7 +68,7 @@ vi.mock('@/store/legalDocument/store', () => ({
     selector: (
       state: Pick<
         LegalDocumentState,
-        'cataloguePages' | 'detail' | 'embeddingSummaries' | 'facets' | 'textSearches'
+        'cataloguePages' | 'detail' | 'embeddingSummaries' | 'facets'
       >,
     ) => unknown,
   ) => {
@@ -95,11 +93,6 @@ vi.mock('@/store/legalDocument/store', () => ({
           effectStatus,
         })),
       },
-      textSearches: mocks.textResult
-        ? {
-            [legalTextSearchResource.key({ page: 2, query: 'Legal text' })]: mocks.textResult,
-          }
-        : {},
     });
   },
 }));
@@ -122,7 +115,6 @@ vi.mock('@/store/legalDocument/action', () => ({
       };
     },
     useFacets: () => ({ isHydrated: true, isValidating: false }),
-    useTextSearch: () => ({ isHydrated: true, isValidating: false }),
     useFetchDetail: () => ({
       error: mocks.detailError,
       isHydrated: true,
@@ -179,7 +171,6 @@ const open = (search = '') =>
 beforeEach(() => {
   localStorage.clear();
   mocks.input = undefined;
-  mocks.textResult = undefined;
   mocks.mobile = false;
   mocks.userId = 'reader-a';
   mocks.documents = docs;
@@ -211,31 +202,15 @@ beforeEach(() => {
 });
 
 describe('legal catalogue controls', () => {
-  it('restores a document-text search and links to the matching section', () => {
-    mocks.textResult = {
-      hasMore: false,
-      hits: [
-        {
-          id: 'law-1',
-          identity: '1/2025',
-          issueDate: null,
-          match: { end: 10, start: 0 },
-          path: [2, 1],
-          section: 'Section',
-          snippet: 'Legal text in a section',
-          title: 'Law 01',
-        },
-      ],
-    };
+  it('uses the title and number search when opened from an old document-text search link', () => {
     open('?searchMode=text&text=Legal+text&textPage=2&q=Law+03&view=list');
 
-    expect(screen.getByRole('textbox', { name: 'Enter a phrase from the document' })).toHaveValue(
-      'Legal text',
+    expect(screen.getAllByRole('textbox')).toHaveLength(1);
+    expect(screen.getByRole('textbox', { name: 'Search by title or document number' })).toHaveValue(
+      'Law 03',
     );
-    expect(screen.getByRole('link', { name: 'Law 01' })).toHaveAttribute(
-      'href',
-      expect.stringContaining('#legal-section-2-1'),
-    );
+    expect(screen.getByRole('link', { name: 'Law 03' })).toBeVisible();
+    expect(screen.queryByRole('link', { name: 'Law 01' })).toBeNull();
   });
 
   it('shows zero coverage and an empty model list state for the empty vector store', () => {

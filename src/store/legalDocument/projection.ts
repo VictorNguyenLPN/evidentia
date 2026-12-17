@@ -5,8 +5,6 @@ import type {
   SharedLegalCataloguePage,
   SharedLegalDocument,
   SharedLegalEmbeddingSummary,
-  SharedLegalTextSearchInput,
-  SharedLegalTextSearchResult,
 } from '@/types/legalDocument';
 
 export const legalCatalogueResource = defineReplica<
@@ -32,15 +30,6 @@ export const legalFacetsResource = defineReplica<
 export const legalDetailResource = defineReplica<{ id: string }, SharedLegalDocument>({
   key: ({ id }) => id,
   name: 'sharedLegalDocument',
-  storage: 'memory',
-  version: 1,
-});
-export const legalTextSearchResource = defineReplica<
-  SharedLegalTextSearchInput,
-  SharedLegalTextSearchResult
->({
-  key: ({ page, query }) => JSON.stringify([query, page]),
-  name: 'sharedLegalTextSearch',
   storage: 'memory',
   version: 1,
 });

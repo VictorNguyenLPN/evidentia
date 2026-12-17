@@ -5,8 +5,6 @@ import type {
   SharedLegalCataloguePage,
   SharedLegalDocument,
   SharedLegalEmbeddingSummary,
-  SharedLegalTextSearchInput,
-  SharedLegalTextSearchResult,
 } from '@/types/legalDocument';
 
 export const legalDocumentService = {
@@ -16,6 +14,4 @@ export const legalDocumentService = {
   browse: (input: SharedLegalCatalogueInput): Promise<SharedLegalCataloguePage> =>
     lambdaClient.legalDocument.browse.query(input),
   facets: (): Promise<SharedLegalCatalogueFacet[]> => lambdaClient.legalDocument.facets.query(),
-  searchText: (input: SharedLegalTextSearchInput): Promise<SharedLegalTextSearchResult> =>
-    lambdaClient.legalDocument.searchText.query(input),
 };
