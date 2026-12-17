@@ -4,6 +4,7 @@ import { fileShareUrl } from '@lobechat/utils/fileShare';
 import {
   Button,
   copyToClipboard,
+  createModal,
   Flexbox,
   Input,
   ModalFooter,
@@ -27,6 +28,14 @@ import { resourcePermissionActions, useResourcePermissionStore } from '@/store/r
 import { personalSharingKey } from '@/store/resourcePermission/projection';
 
 import { PersonalViewers } from './PersonalViewers';
+
+export const openShareResourcePanel = (resource: PersonalResourceRef, title: string) =>
+  createModal({
+    content: <ShareResourcePanel resource={resource} />,
+    footer: null,
+    title,
+    width: 'min(92vw, 440px)',
+  });
 
 export const ShareResourcePanel = ({ resource }: { resource: PersonalResourceRef }) => {
   const { t } = useTranslation(['fileShare', 'common']);

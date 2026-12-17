@@ -42,7 +42,7 @@ import { useUserStore } from '@/store/user';
 import { userProfileSelectors } from '@/store/user/selectors';
 import type { ResourceItem } from '@/types/resource';
 
-import { ManageDocumentActions } from './ManageDocumentActions';
+import { ManageFileActions } from './ManageFileActions';
 import { driveCategories, driveCategory, scopedItemPath, spacesItemPath } from './paths';
 import { privateCatalogueLayout } from './privateCatalogueLayout';
 import { PrivateDocumentChunkingStatus } from './PrivateDocumentChunkingStatus';
@@ -52,6 +52,7 @@ import {
   privateDocumentColumns,
 } from './privateDocumentColumns';
 import { PrivateDocumentEmbeddingStatus } from './PrivateDocumentEmbeddingStatus';
+import { SpacesDocumentActions } from './SpacesPageActions';
 import { usePrivateDocuments } from './usePrivateDocuments';
 
 const styles = stylex.create({
@@ -317,7 +318,19 @@ export const PrivateCatalogue = ({ actions, canEdit, label }: PrivateCataloguePr
                   : undefined
               }
             />
-            {canManage && <ManageDocumentActions row={row} />}
+            {type === 'file' && canManage && <ManageFileActions row={row} />}
+            {type === 'page' && !row.shareId && (
+              <SpacesDocumentActions
+                inList
+                canManage={canManage}
+                canRename={canManage || (canEdit && row.personalAccess === 'edit')}
+                disabled={row._optimistic?.isPending}
+                fileType={row.fileType}
+                id={id}
+                path={path}
+                title={row.name.trim() || t('pageList.untitled')}
+              />
+            )}
           </Flexbox>
         );
       },

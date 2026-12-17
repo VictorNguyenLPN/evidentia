@@ -148,7 +148,7 @@ const styles = createStaticStyles(({ css }) => ({
 export interface HistoryListItemProps {
   historyId: string;
   onCompare: (historyId: string) => void;
-  onRestore: (historyId: string) => void;
+  onRestore?: (historyId: string) => void;
 }
 
 export const HistoryListItem = memo<HistoryListItemProps>(({ historyId, onCompare, onRestore }) => {
@@ -163,7 +163,7 @@ export const HistoryListItem = memo<HistoryListItemProps>(({ historyId, onCompar
   });
 
   const handleRestore = useEventCallback(() => {
-    onRestore(historyId);
+    onRestore?.(historyId);
   });
 
   const handleStopPropagation = useEventCallback((event: MouseEvent) => {
@@ -230,18 +230,22 @@ export const HistoryListItem = memo<HistoryListItemProps>(({ historyId, onCompar
             onClick={handleStopPropagation}
           >
             <ActionIcon
+              aria-label={t('pageEditor.history.compare', { ns: 'file' })}
               icon={ArrowLeftRightIcon}
               size={{ blockSize: 26, borderRadius: '50%', size: 14 }}
               title={t('pageEditor.history.compare', { ns: 'file' })}
               onClick={handleCompare}
             />
-            <ActionIcon
-              icon={RotateCcwIcon}
-              loading={isRestoring}
-              size={{ blockSize: 26, borderRadius: '50%', size: 14 }}
-              title={t('pageEditor.history.restore', { ns: 'file' })}
-              onClick={handleRestore}
-            />
+            {onRestore && (
+              <ActionIcon
+                aria-label={t('pageEditor.history.restore', { ns: 'file' })}
+                icon={RotateCcwIcon}
+                loading={isRestoring}
+                size={{ blockSize: 26, borderRadius: '50%', size: 14 }}
+                title={t('pageEditor.history.restore', { ns: 'file' })}
+                onClick={handleRestore}
+              />
+            )}
           </Flexbox>
         )}
       </div>

@@ -39,10 +39,11 @@ export const useSidebarTopicGroups = () => {
   const directories = useProjectDirectories();
 
   const localDeviceIds = useLocalMachineDeviceIds();
+  const visibleLimit = useChatStore(topicSelectors.sidebarTopicLimit(topicPageSize));
   const groupSelector = useMemo(
     () =>
       topicSelectors.groupedTopicsForSidebar(
-        topicPageSize,
+        visibleLimit,
         topicSortBy,
         topicGroupMode,
         topicIncludeCompleted,
@@ -50,7 +51,7 @@ export const useSidebarTopicGroups = () => {
         needsDirectories ? directories : undefined,
       ),
     [
-      topicPageSize,
+      visibleLimit,
       topicSortBy,
       topicGroupMode,
       topicIncludeCompleted,

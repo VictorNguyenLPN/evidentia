@@ -151,14 +151,6 @@ export class ChatTopicActionImpl {
     subscribeCacheScope((scope) => this.#topicList.ensureScope(scope));
   }
 
-  closeAllTopicsDrawer = (): void => {
-    this.#set({ allTopicsDrawerOpen: false }, false, n('closeAllTopicsDrawer'));
-  };
-
-  openAllTopicsDrawer = (): void => {
-    this.#set({ allTopicsDrawerOpen: true }, false, n('openAllTopicsDrawer'));
-  };
-
   setPendingNewTopicDirectory = (value?: PendingNewTopicDirectory): void => {
     this.#set({ pendingNewTopicDirectory: value }, false, n('setPendingNewTopicDirectory'));
   };

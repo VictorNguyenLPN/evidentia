@@ -1,44 +1,53 @@
-import { toast } from '@lobehub/ui';
+import type { DropdownItem } from '@lobehub/ui';
+import { MessageSquareTextIcon, SparklesIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { useConversationStore } from '@/features/Conversation/store';
 import { AutoSaveHint } from '@/features/EditorCanvas';
+import { useDocumentComments } from '@/features/PageEditor/DocumentComments/context';
 import { useMenu } from '@/features/PageEditor/Header/useMenu';
 import { usePageAgentPanelControl } from '@/features/PageEditor/RightPanel/OverrideContext';
-import { usePageEditorStore } from '@/features/PageEditor/store';
+import { usePageEditorStore, useStoreApi } from '@/features/PageEditor/store';
 import { usePageEditable } from '@/features/PageEditor/usePageEditable';
-import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useDocumentStore } from '@/store/document';
 import { editorSelectors } from '@/store/document/slices/editor';
 
 import { LibraryItemHeader } from './LibraryItemHeader';
-import { PageSettingsButton } from './PageSettingsButton';
+import { SpacesPageActionsMenu, useSpacesPageActions } from './SpacesPageActions';
 import { SpacesPageTitle } from './SpacesPageTitle';
 
 export const SpacesPageHeader = ({
-  isCreator,
+  fileType,
   id,
+  isCreator,
+  isOwner,
   path,
   sharedEditor,
   updatedAt,
 }: {
+  fileType: string;
   id: string;
   isCreator: boolean;
+  isOwner: boolean;
   path: string;
   sharedEditor?: boolean;
   updatedAt: Date;
 }) => {
-  const { t } = useTranslation(['file', 'common']);
+  const { t } = useTranslation('file');
+  const store = useStoreApi();
   const [emoji, pageTitle] = usePageEditorStore((s) => [s.emoji, s.title]);
   const setTitle = usePageEditorStore((s) => s.setTitle);
   const flushMetaSave = usePageEditorStore((s) => s.flushMetaSave);
+  const onDeleted = usePageEditorStore((s) => s.onDelete);
   const editable = usePageEditable();
   const canUseCopilot = useConversationStore((s) => s.composerTarget.writable);
+  const comments = useDocumentComments();
+  const commentsOpen = usePageEditorStore((s) => s.commentsPanelOpen);
+  const setCommentsOpen = usePageEditorStore((s) => s.setCommentsPanelOpen);
   const { toggle } = usePageAgentPanelControl();
   const time = useDocumentStore(editorSelectors.lastUpdatedTime(id)) ?? updatedAt;
   const saveStatus = useDocumentStore(editorSelectors.saveStatus(id));
-  const workspace = useActiveWorkspaceSlug();
+  const performSave = useDocumentStore((s) => s.performSave);
   const title = pageTitle || t('pageEditor.titlePlaceholder');
   const canRename = (isCreator || sharedEditor) && editable;
   const rename = (next: string) => {
@@ -47,16 +56,62 @@ export const SpacesPageHeader = ({
   };
   const { menuItems } = useMenu({
     includeFavorite: false,
-    onCopyLink: () => {
-      void navigator.clipboard
-        .writeText(new URL(buildWorkspaceAwarePath(path, workspace), window.location.origin).href)
-        .then(
-          () => toast.success(t('pageEditor.linkCopied')),
-          () => toast.error(t('operationFailed', { ns: 'common' })),
-        );
-    },
     onOpenHistory: () => toggle(true),
   });
+  const actions = useSpacesPageActions({
+    canManage: isOwner && !sharedEditor,
+    canRename,
+    fileType,
+    getMarkdown: () => store.getState().editor?.getDocument('markdown') as string | undefined,
+    id,
+    onDeleted,
+    path,
+    saveTitle: (next) =>
+      performSave(id, { title: next }, { metadataOnly: true, saveSource: 'manual' }),
+    title,
+  });
+  const sharedKeys = new Set(actions.map((item) => item?.key));
+  const contextualActions = menuItems.filter(
+    (item) =>
+      item &&
+      item.type !== 'divider' &&
+      item.key !== 'page-info' &&
+      !sharedKeys.has(item.key) &&
+      (!sharedEditor || item.key === 'full-width'),
+  );
+  if (comments?.panelAvailable)
+    contextualActions.push({
+      checked: commentsOpen,
+      icon: MessageSquareTextIcon,
+      key: 'comments',
+      label: t('pageEditor.comments.toggle'),
+      onCheckedChange: setCommentsOpen,
+      type: 'switch',
+    });
+  if (!sharedEditor && canUseCopilot)
+    contextualActions.push({
+      icon: SparklesIcon,
+      key: 'copilot',
+      label: t('pageEditor.history.backToCopilot'),
+      onClick: () => {
+        const page = store.getState();
+        if (page.rightPanelMode === 'copilot') toggle();
+        else {
+          page.setRightPanelMode('copilot');
+          toggle(true);
+        }
+      },
+    });
+  const fullWidth = contextualActions.find((item) => item?.key === 'full-width');
+  const entries = [...actions, ...contextualActions].filter(
+    (item) => item && item.type !== 'divider' && item.key !== 'full-width' && item.key !== 'delete',
+  );
+  const remove = [...actions, ...contextualActions].find((item) => item?.key === 'delete');
+  const items: DropdownItem[] = [
+    ...(fullWidth ? [fullWidth, { type: 'divider' as const }] : []),
+    ...entries,
+    ...(remove ? [{ type: 'divider' as const }, remove] : []),
+  ];
   const updateStatus =
     saveStatus === 'failed' || saveStatus === 'saving' ? (
       <AutoSaveHint documentId={id} />
@@ -64,6 +119,7 @@ export const SpacesPageHeader = ({
 
   return (
     <LibraryItemHeader
+      right={<SpacesPageActionsMenu items={items} title={title} />}
       updateStatus={updateStatus}
       updatedAt={time}
       favorite={{
@@ -74,14 +130,6 @@ export const SpacesPageHeader = ({
         title,
         type: 'page',
       }}
-      right={
-        <PageSettingsButton
-          actions={sharedEditor ? undefined : menuItems}
-          title={title}
-          updatedAt={time}
-          onToggleCopilot={!sharedEditor && canUseCopilot ? () => toggle() : undefined}
-        />
-      }
       title={
         <SpacesPageTitle
           key={canRename ? 'rename' : 'read-only'}

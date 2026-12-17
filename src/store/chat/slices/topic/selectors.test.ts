@@ -211,26 +211,8 @@ describe('topicSelectors', () => {
     });
   });
 
-  describe('hasMoreTopics', () => {
-    it('should return true when total exceeds pageSize even if hasMore is temporarily false', () => {
-      const state = merge(initialStore, {
-        activeAgentId: 'test',
-        topicDataMap: {
-          [topicMapKey({ agentId: 'test' })]: {
-            currentPage: 0,
-            hasMore: false,
-            items: Array.from({ length: 20 }, (_, index) => ({ id: `topic-${index}` })),
-            pageSize: 20,
-            total: 21,
-          },
-        },
-      });
-
-      expect(topicSelectors.hasMoreTopics(state)).toBe(false);
-      expect(topicSelectors.hasMoreTopicsForSidebar(state)).toBe(true);
-    });
-
-    it('should return false when all topics are already loaded', () => {
+  describe('sidebar pagination', () => {
+    it('includes an additional batch for each loaded page', () => {
       const state = merge(initialStore, {
         activeAgentId: 'test',
         topicDataMap: {
@@ -244,26 +226,9 @@ describe('topicSelectors', () => {
         },
       });
 
+      expect(topicSelectors.sidebarTopicLimit(20)(initialStore)).toBe(20);
+      expect(topicSelectors.sidebarTopicLimit(20)(state)).toBe(40);
       expect(topicSelectors.hasMoreTopics(state)).toBe(false);
-      expect(topicSelectors.hasMoreTopicsForSidebar(state)).toBe(true);
-    });
-
-    it('should return false for sidebar when total does not exceed pageSize', () => {
-      const state = merge(initialStore, {
-        activeAgentId: 'test',
-        topicDataMap: {
-          [topicMapKey({ agentId: 'test' })]: {
-            currentPage: 1,
-            hasMore: false,
-            items: Array.from({ length: 21 }, (_, index) => ({ id: `topic-${index}` })),
-            pageSize: 30,
-            total: 21,
-          },
-        },
-      });
-
-      expect(topicSelectors.hasMoreTopics(state)).toBe(false);
-      expect(topicSelectors.hasMoreTopicsForSidebar(state)).toBe(false);
     });
   });
 

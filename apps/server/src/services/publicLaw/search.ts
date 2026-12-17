@@ -6,11 +6,12 @@ import { isAiModelVisible } from 'model-bank';
 import { isEvidentiaModelProvider } from 'model-bank/modelProvider';
 
 import { LegalDocumentModel } from '@/database/models/legalDocument';
+import { isPublishedLegalChunk } from '@/database/models/legalDocumentIndex';
 import {
   findLegalDocumentArticleChunks,
   searchLegalDocumentVectors,
 } from '@/database/models/legalDocumentVectorSearch';
-import { legalDocumentEmbeddings } from '@/database/schemas';
+import { legalDocumentChunks, legalDocumentEmbeddings } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
 import { knowledgeEnv } from '@/envs/knowledge';
 import { parseFilesConfig } from '@/server/globalConfig/parseFilesConfig';
@@ -138,17 +139,20 @@ export const previewPublicLawSearch = async (
   const config = await readPublicLawIngestConfig(db);
   if (!isConfigured(config, selection))
     throw new TRPCError({ code: 'PRECONDITION_FAILED', message: 'Embedding model unavailable.' });
-  if (
-    !(await db.$count(
-      legalDocumentEmbeddings,
+  const [available] = await db
+    .select({ id: legalDocumentChunks.id })
+    .from(legalDocumentEmbeddings)
+    .innerJoin(legalDocumentChunks, eq(legalDocumentChunks.id, legalDocumentEmbeddings.chunkId))
+    .where(
       and(
         eq(legalDocumentEmbeddings.dimensions, dimensions),
         eq(legalDocumentEmbeddings.model, selection.model),
         eq(legalDocumentEmbeddings.provider, selection.provider),
+        isPublishedLegalChunk(legalDocumentChunks.metadata),
       ),
-    ))
-  )
-    return [];
+    )
+    .limit(1);
+  if (!available) return [];
 
   const hits = await searchPublicLaw(db, userId, config, { ...selection, dimensions }, query, {
     excerptLength: 280,

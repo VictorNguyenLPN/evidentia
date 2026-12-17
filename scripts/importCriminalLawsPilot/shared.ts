@@ -1,39 +1,52 @@
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 
+import type { LegalSection } from '@lobechat/types';
 import { eq, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
+import { z } from 'zod';
 
-import {
-  legalDocumentChunks,
-  legalDocuments,
-} from '../../packages/database/src/schemas/legalDocument';
-import { insertInBatches } from '../../packages/database/src/utils/batchInsert';
-import { buildLegalDocumentBody } from '../../packages/utils/src/legalDocument';
-import { preparePilot, sha256 } from './prepare';
+import { legalDocuments } from '../../packages/database/src/schemas/legalDocument';
+
+const sectionSchema: z.ZodType<LegalSection> = z.strictObject({
+  children: z.array(z.lazy(() => sectionSchema)),
+  heading: z.string(),
+  paragraphs: z.array(z.string()),
+});
+
+const documentSchema = z.strictObject({
+  body: z.strictObject({ preamble: z.array(z.string()), sections: z.array(sectionSchema) }),
+  effectDate: z.string().nullable(),
+  effectStatus: z.string().nullable(),
+  id: z.string().min(1),
+  identity: z.string(),
+  issueDate: z.string().nullable(),
+  metadata: z.record(z.string(), z.unknown()),
+  sourceSha256: z.string().regex(/^[a-f0-9]{64}$/u),
+  sourceUrl: z.url().refine((value) => new URL(value).hostname === 'vbpl.vn'),
+  title: z.string().min(1),
+  warningCount: z.int().nonnegative(),
+});
 
 const main = async () => {
   const { values } = parseArgs({
     options: {
       apply: { type: 'boolean', default: false },
       source: { type: 'string' },
-      audit: { type: 'string' },
     },
   });
-  if (!values.source || !values.audit)
-    throw new Error('Required: --source <JSON> --audit <audit-results.json>; optional --apply');
-  const bytes = await readFile(values.source);
-  const plan = preparePilot(bytes, await readFile(values.audit, 'utf8'));
-  const summary = {
-    documents: plan.documents.length,
-    chunks: plan.documents.reduce((n, doc) => n + doc.chunks.length, 0),
-    sourceSha256: plan.sourceSha256,
-    embeddings: 0,
-  };
+  if (!values.source) throw new Error('Required: --source <document JSON>; optional --apply');
+  const input: unknown = JSON.parse(await readFile(values.source, 'utf8'));
+  const documents = z.array(documentSchema).min(1).parse(input);
+  assert.equal(
+    new Set(documents.map(({ id }) => id)).size,
+    documents.length,
+    'Duplicate document ID',
+  );
   if (!values.apply) {
-    console.log(JSON.stringify({ ...summary, dryRun: true }));
+    console.log(JSON.stringify({ documents: documents.length, dryRun: true }));
     return;
   }
   if (
@@ -42,70 +55,28 @@ const main = async () => {
     !['localhost', '127.0.0.1', '[::1]'].includes(new URL(process.env.DATABASE_URL).hostname)
   )
     throw new Error('Only a local development DB is allowed');
-  // The phase-2 archive is the original source, not the old reconstructed Page content.
-  const archive = '.local/central-criminal-laws-pilot/CentralCriminalLaws.original.json';
-  assert.equal(sha256(await readFile(archive)), plan.sourceSha256, 'Original archive must match');
+
   const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 1 });
   try {
     const db = drizzle(pool);
     await db.transaction(async (tx) => {
       await tx.execute(sql`select pg_advisory_xact_lock(hashtext('shared-legal-pilot'))`);
-      for (const doc of plan.documents) {
-        const source = doc.metadata.legal.sourceMetadata;
-        const values = {
-          body: buildLegalDocumentBody(
-            doc.chunks.map((chunk) => ({
-              hierarchy_path: chunk.metadata.legal.hierarchyPath,
-              text: chunk.text,
-            })),
-          ),
-          effectDate: typeof source.effect_date === 'string' ? source.effect_date : null,
-          effectStatus: typeof source.effect_status === 'string' ? source.effect_status : null,
-          id: doc.sourceId,
-          identity: doc.identity,
-          issueDate: typeof source.issue_date === 'string' ? source.issue_date : null,
-          metadata: doc.metadata,
-          sourceSha256: plan.sourceSha256,
-          sourceUrl: doc.sourceUrl,
-          title: doc.title,
-          warningCount: doc.warnings.length,
-        };
-        await tx.insert(legalDocuments).values(values).onConflictDoNothing();
+      for (const document of documents) {
+        await tx.insert(legalDocuments).values(document).onConflictDoNothing();
         const [stored] = await tx
           .select()
           .from(legalDocuments)
-          .where(eq(legalDocuments.id, doc.sourceId));
+          .where(eq(legalDocuments.id, document.id));
         const {
           accessedAt: _accessedAt,
           createdAt: _createdAt,
           updatedAt: _updatedAt,
           ...payload
         } = stored;
-        assert.deepEqual(payload, values, 'Refusing to replace an existing changed shared law');
-        const newChunks = doc.chunks.map((chunk) => ({
-          id: chunk.sourceId,
-          documentId: doc.sourceId,
-          index: chunk.index,
-          text: chunk.text,
-          metadata: chunk.metadata,
-        }));
-        await insertInBatches(newChunks, (batch) =>
-          tx.insert(legalDocumentChunks).values(batch).onConflictDoNothing(),
-        );
-        const savedChunks = await tx
-          .select()
-          .from(legalDocumentChunks)
-          .where(eq(legalDocumentChunks.documentId, doc.sourceId))
-          .orderBy(legalDocumentChunks.index);
-        assert.deepEqual(savedChunks, newChunks, 'Stored source chunks differ');
+        assert.deepEqual(payload, document, 'Refusing to replace an existing changed shared law');
       }
     });
-    assert.equal(sha256(await readFile(values.source)), plan.sourceSha256);
-    await writeFile(
-      '.local/central-criminal-laws-pilot/shared-import-result.json',
-      `${JSON.stringify(summary, null, 2)}\n`,
-    );
-    console.log(JSON.stringify(summary));
+    console.log(JSON.stringify({ documents: documents.length }));
   } finally {
     await pool.end();
   }

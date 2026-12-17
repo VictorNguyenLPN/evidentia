@@ -1,7 +1,6 @@
 import { useCallback, useMemo } from 'react';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
-import type { TriggerFilter } from '@/features/AgentTopicManager/types';
 import { legalChatPath } from '@/features/LegalChat/navigation';
 import { useFocusTopicPopup } from '@/features/TopicPopupGuard/useTopicPopupsRegistry';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
@@ -73,34 +72,4 @@ export const useTopicNavigation = () => {
     routeTopicId,
     urlTopicId,
   };
-};
-
-export const useNavigateToAgentTopics = () => {
-  const openAllTopicsDrawer = useChatStore((s) => s.openAllTopicsDrawer);
-
-  return useCallback(
-    (_agentId: string, _trigger?: TriggerFilter) => {
-      return openAllTopicsDrawer();
-    },
-    [openAllTopicsDrawer],
-  );
-};
-
-/**
- * Opens the active agent's full topic page from the sidebar. Leaves the current
- * topic first so the page doesn't open over a stale chat. `undefined` until an
- * agent is active, so callers can hide the entry instead of rendering a no-op.
- */
-export const useOpenActiveAgentTopics = () => {
-  const [activeAgentId, switchTopic] = useChatStore((s) => [s.activeAgentId, s.switchTopic]);
-  const navigateToAgentTopics = useNavigateToAgentTopics();
-
-  return useMemo(() => {
-    if (!activeAgentId) return undefined;
-
-    return () => {
-      switchTopic(null, { skipRefreshMessage: true });
-      navigateToAgentTopics(activeAgentId);
-    };
-  }, [activeAgentId, navigateToAgentTopics, switchTopic]);
 };

@@ -1,13 +1,13 @@
 # Criminal-law pilot import
 
-Import three curated laws into the shared catalogue or a confirmed local user's private library. Both paths require an audit that matches the source archive.
+Import unified document JSON into the shared catalogue, or replay the historical three-law pilot into a confirmed local user's private library.
 
-| Target           | Script                                                               | Result                                                    |
-| ---------------- | -------------------------------------------------------------------- | --------------------------------------------------------- |
-| Shared corpus    | `shared.ts --source <JSON> --audit <audit-results.json> --apply`     | Imports into the global legal tables after migration 0233 |
-| Personal library | `index.ts --source <JSON> --audit <audit-results.json> --owner <id>` | Previews a private Knowledge Base for one local account   |
+| Target           | Script                                                               | Result                                              |
+| ---------------- | -------------------------------------------------------------------- | --------------------------------------------------- |
+| Shared corpus    | `shared.ts --source <document.json> --apply`                         | Stores structured documents for the public reader   |
+| Personal library | `index.ts --source <JSON> --audit <audit-results.json> --owner <id>` | Previews the historical pilot for one local account |
 
-The shared import uses the original archive from phase 2 and rejects changed records. The authenticated catalogue is read-only. Neither import requests embeddings.
+The shared import accepts an array of documents with `body.preamble` and nested `body.sections`. It previews by default and rejects changes to existing records on `--apply`. The public reader renders this body. Admin Public Laws ingest walks the same body to create chunks from the content attached to each provision, then computes embeddings. A section with child provisions can also have its own lead-in text.
 
 ## Run the personal pilot
 

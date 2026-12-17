@@ -96,14 +96,14 @@ const styles = stylex.create({
     outlineColor: { 'default': null, ':focus-visible': cssVar.colorPrimary },
     outlineOffset: { 'default': null, ':focus-visible': 2 },
   },
-  cardFavorite: {
+  cardActions: {
     insetBlockStart: densityTokens['--lobe-density-content-gap'],
     insetInlineEnd: densityTokens['--lobe-density-card-padding'],
     position: 'absolute',
   },
   documentType: {
     alignSelf: 'flex-start',
-    maxWidth: 'calc(100% - 36px)',
+    maxWidth: `calc(100% - 2 * ${densityTokens['--lobe-density-icon-box']} - 8px)`,
     minHeight: '1.4em',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
@@ -546,7 +546,11 @@ const CatalogueContent = ({ userId }: { userId: string }) => {
                       })}
                     </dl>
                   </Link>
-                  <div {...stylex.props(styles.cardFavorite)}>{favorite(doc)}</div>
+                  <div {...stylex.props(styles.cardActions)}>
+                    <PublicDocumentActions document={doc} path={documentPath(doc)}>
+                      {favorite(doc)}
+                    </PublicDocumentActions>
+                  </div>
                 </div>
               ))}
             </div>

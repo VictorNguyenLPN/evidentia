@@ -59,6 +59,7 @@ export interface FtsSearchTopicResult extends FtsSearchBaseResult {
   agentId: string | null;
   favorite: boolean | null;
   groupId: string | null;
+  projectId?: string | null;
   sessionId: string | null;
   type: 'topic';
 }

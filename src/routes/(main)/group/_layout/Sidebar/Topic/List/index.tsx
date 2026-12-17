@@ -15,7 +15,6 @@ import { topicSelectors } from '@/store/chat/selectors';
 import { useUserStore } from '@/store/user';
 import { preferenceSelectors } from '@/store/user/selectors';
 
-import AllTopicsDrawer from '../AllTopicsDrawer';
 import ByTimeMode from '../TopicListContent/ByTimeMode';
 import FlatMode from '../TopicListContent/FlatMode';
 
@@ -25,11 +24,6 @@ const TopicList = memo<{ showEmptyAction?: boolean }>(({ showEmptyAction = true 
   const topicLength = useChatStore((s) => topicSelectors.currentTopicLength(s));
   const isUndefinedTopics = useChatStore((s) => topicSelectors.isUndefinedTopics(s));
   const activeGroupId = useAgentGroupStore((s) => s.activeGroupId);
-  const [allTopicsDrawerOpen, closeAllTopicsDrawer] = useChatStore((s) => [
-    s.allTopicsDrawerOpen,
-    s.closeAllTopicsDrawer,
-  ]);
-
   const topicGroupMode = useUserStore(preferenceSelectors.topicGroupMode);
 
   useFetchChatTopics();
@@ -49,7 +43,6 @@ const TopicList = memo<{ showEmptyAction?: boolean }>(({ showEmptyAction = true 
         />
       )}
       {topicGroupMode === 'flat' ? <FlatMode /> : <ByTimeMode />}
-      <AllTopicsDrawer open={allTopicsDrawerOpen} onClose={closeAllTopicsDrawer} />
     </>
   );
 });

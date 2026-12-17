@@ -1,10 +1,8 @@
 'use client';
 
-import { CUSTOM_DOCUMENT_FILE_TYPE } from '@lobechat/const';
 import {
   ActionIcon,
   confirmModal,
-  createModal,
   type DropdownItem,
   DropdownMenu,
   Flexbox,
@@ -15,29 +13,22 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { openRenameModal } from '@/components/RenameModal';
-import { documentService } from '@/services/document';
 import { fileService } from '@/services/file';
-import { useDocumentStore } from '@/store/document';
-import { documentDetailResource } from '@/store/document/slices/document/projection';
 import { useFileStore } from '@/store/file';
 import type { ResourceItem } from '@/types/resource';
 import { downloadFile } from '@/utils/client/downloadFile';
-import { exportMarkdownFile } from '@/utils/exportTextFile';
 
 import { usePrivateRerunAction } from './PrivateRerunButton';
-import { ShareResourcePanel } from './ShareResourcePanel';
+import { openShareResourcePanel } from './ShareResourcePanel';
 
-export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
+export const ManageFileActions = ({ row }: { row: ResourceItem }) => {
   const { t } = useTranslation(['common', 'components', 'file', 'fileShare']);
   const [downloading, setDownloading] = useState(false);
   const [removing, setRemoving] = useState(false);
-  const file = row.sourceType === 'file';
-  const id = file ? (row.fileId ?? row.id) : row.id;
+  const id = row.fileId ?? row.id;
   const update = useFileStore((s) => s.updateResource);
   const remove = useFileStore((s) => s.deleteResource);
   const refresh = useFileStore((s) => s.refreshFileList);
-  const optimisticDocumentDetail = useDocumentStore((s) => s.optimisticDocumentDetail);
-  const adoptDocumentDetail = useDocumentStore((s) => s.internal_adoptDocumentDetail);
   const disabled = removing || row._optimistic?.isPending;
   const rerun = usePrivateRerunAction({ disabled, row });
   const label = t('libraries.actionsFor', {
@@ -48,14 +39,7 @@ export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
     if (downloading) return;
     setDownloading(true);
     try {
-      if (file) {
-        await downloadFile(await fileService.getReadableUrl(id), row.name, false);
-      } else {
-        const page = await documentService.getDocumentById(id);
-        if (!page) throw new Error('Page not found');
-        const title = page.title || row.name;
-        await exportMarkdownFile(page.content || `# ${title}`, row.name);
-      }
+      await downloadFile(await fileService.getReadableUrl(id), row.name, false);
     } catch {
       toast.error(t('FileManager.actions.downloadError', { ns: 'components' }));
     } finally {
@@ -72,15 +56,9 @@ export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
           defaultValue: row.name,
           onSave: async (name) => {
             try {
-              if (file) {
-                if (id === row.id) await update(id, { name });
-                else await fileService.updateFile(id, { name });
-                useFileStore.getState().forgetKnowledgeItems([id, row.id]);
-              } else {
-                await optimisticDocumentDetail(id, { filename: name, title: name }, () =>
-                  update(id, { name }),
-                );
-              }
+              if (id === row.id) await update(id, { name });
+              else await fileService.updateFile(id, { name });
+              useFileStore.getState().forgetKnowledgeItems([id, row.id]);
               await refresh();
             } catch (error) {
               toast.error(t('FileManager.actions.renameError', { ns: 'components' }));
@@ -89,22 +67,13 @@ export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
           },
         }),
     },
-    ...(file || row.fileType === CUSTOM_DOCUMENT_FILE_TYPE
-      ? [
-          {
-            icon: Share2Icon,
-            key: 'share',
-            label: t('shareButton.label', { ns: 'fileShare' }),
-            onClick: () =>
-              createModal({
-                content: <ShareResourcePanel resource={{ id, kind: file ? 'file' : 'document' }} />,
-                footer: null,
-                title: t(file ? 'popover.title' : 'viewers.sharePage', { ns: 'fileShare' }),
-                width: 'min(92vw, 440px)',
-              }),
-          },
-        ]
-      : []),
+    {
+      icon: Share2Icon,
+      key: 'share',
+      label: t('shareButton.label', { ns: 'fileShare' }),
+      onClick: () =>
+        openShareResourcePanel({ id, kind: 'file' }, t('popover.title', { ns: 'fileShare' })),
+    },
     ...(rerun ? [rerun] : []),
     { type: 'divider' },
     {
@@ -119,10 +88,8 @@ export const ManageDocumentActions = ({ row }: { row: ResourceItem }) => {
           okText: t('delete'),
           onOk: async () => {
             setRemoving(true);
-            const scope = documentDetailResource.scope.get();
             try {
               await remove(row.id, id);
-              if (!file) adoptDocumentDetail(id, null, scope);
               await refresh();
             } catch (error) {
               toast.error(t('operationFailed'));

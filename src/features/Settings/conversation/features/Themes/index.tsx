@@ -2,9 +2,7 @@
 
 import { Flexbox, highlighterThemes, mermaidThemes, Select, Tabs } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
@@ -22,31 +20,8 @@ import { HighlighterPreview } from './HighlighterPreview';
 import { MermaidPreview } from './MermaidPreview';
 
 const styles = stylex.create({
-  disclosure: { minWidth: 0, width: '100%' },
-  preview: { marginBlockStart: 12, overflowX: 'auto' },
-  summary: {
-    color: cssVar.colorTextSecondary,
-    cursor: 'pointer',
-    fontSize: cssVar.fontSizeSM,
-    paddingBlock: 4,
-    width: 'fit-content',
-  },
+  preview: { marginBlockStart: 12, minWidth: 0, overflowX: 'auto', width: '100%' },
 });
-
-const ThemePreview = ({ children }: { children: ReactNode }) => {
-  const { t } = useTranslation('setting');
-  const [open, setOpen] = useState(false);
-
-  return (
-    <details
-      {...stylex.props(styles.disclosure)}
-      onToggle={(event) => setOpen(event.currentTarget.open)}
-    >
-      <summary {...stylex.props(styles.summary)}>{t('settingConversation.themes.preview')}</summary>
-      {open && <div {...stylex.props(styles.preview)}>{children}</div>}
-    </details>
-  );
-};
 
 const Themes = () => {
   const { t } = useTranslation('setting');
@@ -81,9 +56,9 @@ const Themes = () => {
                 update({ transitionMode: key as UserGeneralConfig['transitionMode'] })
               }
             />
-            <ThemePreview>
+            <div {...stylex.props(styles.preview)}>
               <ChatTransitionPreview key={transitionMode} mode={transitionMode} />
-            </ThemePreview>
+            </div>
           </Flexbox>
         ),
         label: (
@@ -107,9 +82,9 @@ const Themes = () => {
               }))}
               onChange={(value) => update({ highlighterTheme: value })}
             />
-            <ThemePreview>
+            <div {...stylex.props(styles.preview)}>
               <HighlighterPreview key={highlighterTheme} theme={highlighterTheme} />
-            </ThemePreview>
+            </div>
           </Flexbox>
         ),
         label: (
@@ -133,9 +108,9 @@ const Themes = () => {
               }))}
               onChange={(value) => update({ mermaidTheme: value })}
             />
-            <ThemePreview>
+            <div {...stylex.props(styles.preview)}>
               <MermaidPreview key={mermaidTheme} theme={mermaidTheme} />
-            </ThemePreview>
+            </div>
           </Flexbox>
         ),
         label: (

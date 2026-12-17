@@ -75,6 +75,8 @@ flowchart LR
 | AI-02  | Let admins recommend eligible LLM, Flash, Embedding, and Decision models. An eligible explicit choice wins. Clearing a recommendation restores automatic selection.                     | Set a recommendation, choose an eligible alternative, then clear the recommendation and verify automatic selection. |
 | AI-03  | Route user requests using provider credentials managed by system administrators.                                                                                                        | Open chat and service models as a researcher, then check the model and provider recorded for a handled request.     |
 
+Public Laws ingest prepares replacement chunks from the document body and reuses vectors for unchanged text. Search uses the published index until the replacement has complete coverage for the selected embedding configuration.
+
 ### Quality and access controls
 
 | ID     | Requirement                                                                                                                                                                                      | How to verify                                                                                                                                                                                                  |
@@ -82,7 +84,7 @@ flowchart LR
 | SEC-01 | Apply access rules at the API and data boundary for private content, administrative operations, and the shared corpus. The Legal Agent's tool policy allows read-only knowledge-base operations. | Call representative endpoints under two identities and in personal and workspace scopes. Exercise an allowed knowledge read and confirm that unrelated or mutating tools are denied by the Legal Agent policy. |
 | UX-01  | Keep the core flows usable on desktop and narrow Web layouts, with keyboard-operable controls, visible focus, and distinct loading, empty, and error feedback.                                   | Cover conversation, law reading, private upload, and administration on desktop and mobile widths. Use the keyboard for essential actions and check each async state.                                           |
 
-The repo includes an [audited pilot importer](../../scripts/importCriminalLawsPilot/README.md) for three selected criminal-law records. It requires a matching source archive and audit input. The app can display curated records and index eligible text. The public catalogue search matches titles and document numbers. Version-aware Legal Agent retrieval is a separate milestone.
+The [shared corpus importer](../../scripts/importCriminalLawsPilot/README.md) loads structured legal documents. The public reader renders their document bodies, and the admin ingest job derives retrieval chunks from the same document hierarchy before embedding. The public catalogue search matches titles and document numbers. Version-aware Legal Agent retrieval is a separate milestone.
 
 ## Legal research milestone
 

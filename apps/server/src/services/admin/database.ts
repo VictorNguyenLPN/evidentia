@@ -4,6 +4,7 @@ import { sql } from 'drizzle-orm';
 
 import { ADMIN_DATABASE_TABLES } from '@/const/admin';
 import { LegalDocumentModel } from '@/database/models/legalDocument';
+import { isPublishedLegalChunk } from '@/database/models/legalDocumentIndex';
 import type { LobeChatDatabase, Transaction } from '@/database/types';
 import { getServerDefaultFilesConfig } from '@/server/globalConfig';
 import type {
@@ -178,8 +179,9 @@ export const checkAdminVectorCoverage = async (
     } = await tx.execute<{ count: number }>(sql`
       SELECT count(*)::int AS count FROM legal_document_chunks chunk
       JOIN legal_documents law ON law.id = chunk.document_id
-      WHERE coalesce(jsonb_array_length(law.body->'preamble'), 0) > 0
-        OR coalesce(jsonb_array_length(law.body->'sections'), 0) > 0
+      WHERE ${isPublishedLegalChunk(sql`chunk.metadata`)}
+        AND (coalesce(jsonb_array_length(law.body->'preamble'), 0) > 0
+          OR coalesce(jsonb_array_length(law.body->'sections'), 0) > 0)
     `);
     return { ...inventory, eligibleChunkCount: counts.count };
   });

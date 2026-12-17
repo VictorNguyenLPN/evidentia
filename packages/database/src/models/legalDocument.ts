@@ -11,6 +11,7 @@ import {
 } from '../schemas/legalDocument';
 import type { LobeChatDatabase } from '../types';
 import { legalDocumentSummaryFields } from './legalDocumentCatalogue';
+import { isPublishedLegalChunk } from './legalDocumentIndex';
 
 interface LegalEmbeddingInventory extends SharedLegalEmbeddingStats {
   configurations: SharedLegalEmbeddingConfigurationStats[];
@@ -45,6 +46,7 @@ export class LegalDocumentModel {
       ), chunk_counts AS (
         SELECT ${legalDocumentChunks.documentId} AS document_id, count(*) AS chunk_count
         FROM ${legalDocumentChunks}
+        WHERE ${isPublishedLegalChunk(legalDocumentChunks.metadata)}
         GROUP BY ${legalDocumentChunks.documentId}
       ), coverage AS (
         SELECT ${legalDocumentChunks.documentId} AS document_id, ${legalDocumentEmbeddings.model} AS model,
@@ -54,6 +56,7 @@ export class LegalDocumentModel {
         JOIN ${legalDocumentChunks} ON ${legalDocumentChunks.id} = ${legalDocumentEmbeddings.chunkId}
         JOIN corpus ON corpus.id = ${legalDocumentChunks.documentId}
         JOIN chunk_counts ON chunk_counts.document_id = corpus.id
+        WHERE ${isPublishedLegalChunk(legalDocumentChunks.metadata)}
         GROUP BY ${legalDocumentChunks.documentId}, ${legalDocumentEmbeddings.provider},
           ${legalDocumentEmbeddings.model}, ${legalDocumentEmbeddings.dimensions}, corpus.eligible, chunk_counts.chunk_count
       ), models AS (

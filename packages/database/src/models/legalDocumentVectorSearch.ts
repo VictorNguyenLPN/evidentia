@@ -3,6 +3,7 @@ import { sql } from 'drizzle-orm';
 
 import type { LobeChatDatabase } from '../types';
 import { canonicalLegalSource } from './legalDocumentCatalogue';
+import { isPublishedLegalChunk } from './legalDocumentIndex';
 
 interface LegalDocumentSearchHit {
   chunkId: string;
@@ -42,6 +43,7 @@ export const findLegalDocumentArticleChunks = async (
         FROM legal_documents law
         JOIN legal_document_chunks chunk ON chunk.document_id = law.id
         WHERE upper(law.identity) = upper(${identity})
+          AND ${isPublishedLegalChunk(sql`chunk.metadata`)}
           AND EXISTS (SELECT 1 FROM jsonb_array_elements_text(${hierarchy}) AS heading
             WHERE heading ~* ${articlePattern})
           ${clauseFilter}
@@ -67,7 +69,11 @@ export const findLegalDocumentArticleChunks = async (
         CROSS JOIN LATERAL (
           SELECT id, text FROM legal_document_chunks
           WHERE document_id = amending_law.id
-            AND metadata #>> '{legal,provisionId}' = amendment_refs."provisionId"
+            AND ${isPublishedLegalChunk(sql`metadata`)}
+            AND (
+              metadata #>> '{legal,provisionId}' = amendment_refs."provisionId"
+              OR (metadata #> '{legal,provisionIds}') ? amendment_refs."provisionId"
+            )
           ORDER BY index
           LIMIT 5
         ) AS replacement
@@ -108,8 +114,11 @@ export const searchLegalDocumentVectors = async (
     await tx.execute(sql`SELECT set_config('statement_timeout', '5000', true)`);
     const { rows } = await tx.execute<LegalDocumentSearchHit & Record<string, unknown>>(sql`
       WITH compatible_vectors AS MATERIALIZED (
-        SELECT chunk_id, embedding FROM legal_document_embeddings
-        WHERE provider = ${provider} AND model = ${model} AND dimensions = ${vector.length}
+        SELECT vectors.chunk_id, vectors.embedding
+        FROM legal_document_embeddings vectors
+        JOIN legal_document_chunks chunk ON chunk.id = vectors.chunk_id
+        WHERE vectors.provider = ${provider} AND vectors.model = ${model} AND vectors.dimensions = ${vector.length}
+          AND ${isPublishedLegalChunk(sql`chunk.metadata`)}
       ), nearest AS MATERIALIZED (
         SELECT chunk_id, embedding <=> ${JSON.stringify(vector)}::vector AS distance
         FROM compatible_vectors

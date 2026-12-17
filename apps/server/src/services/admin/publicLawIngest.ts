@@ -1,16 +1,20 @@
 import type { ModelRuntime } from '@lobechat/model-runtime';
 import type { FilesConfigItem } from '@lobechat/types';
-import { legalDocumentMarkdown } from '@lobechat/utils/legalDocument';
 import { TRPCError } from '@trpc/server';
 import { and, asc, eq, exists, notExists, sql } from 'drizzle-orm';
 import { chunk, withTimeout } from 'es-toolkit';
 import { ModelProvider } from 'model-bank';
 
 import { legalDocumentChunks, legalDocumentEmbeddings, legalDocuments } from '@/database/schemas';
-import type { LobeChatDatabase, Transaction } from '@/database/types';
-import { insertInBatches } from '@/database/utils/batchInsert';
+import type { LobeChatDatabase } from '@/database/types';
 import { readPublicLawIngestConfig } from '@/server/services/publicLaw/search';
 import type { AdminPublicLawIngestBatch, AdminPublicLawIngestInput } from '@/types/adminDatabase';
+
+import {
+  isCurrentPublicLawChunk,
+  preparePublicLawIndex,
+  publishPublicLawIndex,
+} from './publicLawIndex';
 
 export {
   previewPublicLawSearch,
@@ -18,63 +22,14 @@ export {
   readPublicLawIngestMode,
 } from '@/server/services/publicLaw/search';
 
-const DOCUMENT_BATCH_SIZE = 16;
 const EMBEDDING_BATCH_SIZE = 16;
 const MAX_VECTOR_DIMENSIONS = 16_000;
 const PROVIDER_TIMEOUT_MS = 20_000;
 
-const hasLegalText = sql`(coalesce(jsonb_array_length(${legalDocuments.body}->'preamble'), 0) > 0
-  OR coalesce(jsonb_array_length(${legalDocuments.body}->'sections'), 0) > 0)`;
-
-const splitIngestText = (text: string) =>
+const splitEmbeddingInput = (text: string) =>
   text.match(/[\s\S]{1,1800}(?:\s|$)|[\s\S]{1,1800}/gu) ?? [];
 
-const prepareMissingChunks = async (tx: Transaction) => {
-  const documents = await tx
-    .select({ body: legalDocuments.body, id: legalDocuments.id })
-    .from(legalDocuments)
-    .where(
-      and(
-        hasLegalText,
-        notExists(
-          tx
-            .select({ id: legalDocumentChunks.id })
-            .from(legalDocumentChunks)
-            .where(eq(legalDocumentChunks.documentId, legalDocuments.id)),
-        ),
-      ),
-    )
-    .orderBy(asc(legalDocuments.id))
-    .limit(DOCUMENT_BATCH_SIZE)
-    .for('update');
-  for (const document of documents) {
-    const text = legalDocumentMarkdown(document.body).trim();
-    const parts = splitIngestText(text);
-    if (!parts.length) {
-      throw new TRPCError({
-        code: 'PRECONDITION_FAILED',
-        message: 'A public law is missing source text',
-      });
-    }
-    const chunks = parts.map((part, index) => ({
-      documentId: document.id,
-      id: JSON.stringify(['public-law-ingest', document.id, index]),
-      index,
-      metadata: {},
-      text: part,
-    }));
-    await insertInBatches(chunks, (batch) =>
-      tx.insert(legalDocumentChunks).values(batch).onConflictDoNothing(),
-    );
-  }
-  return documents.length;
-};
-
-const storedEmbedding = (
-  tx: LobeChatDatabase | Transaction,
-  selection: FilesConfigItem,
-  dimensions: number,
-) =>
+const storedEmbedding = (tx: LobeChatDatabase, selection: FilesConfigItem, dimensions?: number) =>
   tx
     .select({ id: legalDocumentEmbeddings.chunkId })
     .from(legalDocumentEmbeddings)
@@ -83,7 +38,7 @@ const storedEmbedding = (
         eq(legalDocumentEmbeddings.chunkId, legalDocumentChunks.id),
         eq(legalDocumentEmbeddings.provider, selection.provider),
         eq(legalDocumentEmbeddings.model, selection.model),
-        eq(legalDocumentEmbeddings.dimensions, dimensions),
+        dimensions ? eq(legalDocumentEmbeddings.dimensions, dimensions) : undefined,
       ),
     );
 
@@ -94,24 +49,56 @@ const processEmbeddingBatch = async (
   createRuntime: () => Promise<ModelRuntime>,
   userId: string,
 ): Promise<AdminPublicLawIngestBatch> => {
+  if (!dimensions) {
+    const [completed] = await db
+      .select({ dimensions: legalDocumentEmbeddings.dimensions, total: sql<number>`count(*)::int` })
+      .from(legalDocumentEmbeddings)
+      .innerJoin(legalDocumentChunks, eq(legalDocumentChunks.id, legalDocumentEmbeddings.chunkId))
+      .innerJoin(legalDocuments, eq(legalDocuments.id, legalDocumentChunks.documentId))
+      .where(
+        and(
+          isCurrentPublicLawChunk,
+          eq(legalDocumentEmbeddings.model, selection.model),
+          eq(legalDocumentEmbeddings.provider, selection.provider),
+        ),
+      )
+      .groupBy(legalDocumentEmbeddings.dimensions)
+      .having(
+        sql`count(*) = (
+        SELECT count(*) FROM legal_document_chunks
+        JOIN legal_documents ON legal_documents.id = legal_document_chunks.document_id
+        WHERE ${isCurrentPublicLawChunk}
+      )`,
+      )
+      .orderBy(asc(legalDocumentEmbeddings.dimensions))
+      .limit(1);
+    if (completed) {
+      if (!(await publishPublicLawIndex(db, selection, completed.dimensions)))
+        return { preparedDocuments: 0, stage: 'preparing' };
+      return { ...completed, embedded: completed.total, stage: 'embedding' };
+    }
+  }
   const candidates = await db
     .select({ id: legalDocumentChunks.id, text: legalDocumentChunks.text })
     .from(legalDocumentChunks)
     .innerJoin(legalDocuments, eq(legalDocuments.id, legalDocumentChunks.documentId))
     .where(
       and(
-        hasLegalText,
+        isCurrentPublicLawChunk,
         dimensions ? notExists(storedEmbedding(db, selection, dimensions)) : undefined,
       ),
     )
-    .orderBy(asc(legalDocumentChunks.id))
+    .orderBy(
+      ...(dimensions ? [] : [asc(exists(storedEmbedding(db, selection)))]),
+      asc(legalDocumentChunks.id),
+    )
     .limit(dimensions ? EMBEDDING_BATCH_SIZE : 1);
 
   if (candidates.length) {
     const sources: Array<{ id: string; parts: string[] }> = [];
     let inputCount = 0;
     for (const candidate of candidates) {
-      const parts = splitIngestText(candidate.text.trim());
+      const parts = splitEmbeddingInput(candidate.text.trim());
       if (!parts.length)
         throw new TRPCError({
           code: 'PRECONDITION_FAILED',
@@ -144,7 +131,10 @@ const processEmbeddingBatch = async (
             !size ||
             size > MAX_VECTOR_DIMENSIONS ||
             batch.some(
-              (vector) => vector.length !== size || vector.some((value) => !Number.isFinite(value)),
+              (vector) =>
+                vector.length !== size ||
+                vector.some((value) => !Number.isFinite(value)) ||
+                vector.every((value) => value === 0),
             )
           ) {
             throw new TRPCError({
@@ -167,7 +157,7 @@ const processEmbeddingBatch = async (
       const vectors = result.vectors.slice(offset, offset + parts.length);
       offset += parts.length;
       const textLength = parts.reduce((length, part) => length + part.length, 0);
-      // Older source units can exceed a provider's input window. Pool their parts in place.
+      // Pool parts in place to keep one embedding for a long legal provision.
       const embedding =
         vectors.length === 1
           ? vectors[0]
@@ -180,6 +170,11 @@ const processEmbeddingBatch = async (
             );
       return { ...selection, chunkId: id, embedding };
     });
+    if (embeddings.some(({ embedding }) => embedding.every((value) => value === 0)))
+      throw new TRPCError({
+        code: 'BAD_GATEWAY',
+        message: 'A legal provision returned a zero vector',
+      });
     await db.insert(legalDocumentEmbeddings).values(embeddings).onConflictDoNothing();
   }
 
@@ -191,7 +186,9 @@ const processEmbeddingBatch = async (
     })
     .from(legalDocumentChunks)
     .innerJoin(legalDocuments, eq(legalDocuments.id, legalDocumentChunks.documentId))
-    .where(hasLegalText);
+    .where(isCurrentPublicLawChunk);
+  if (counts.embedded === counts.total && !(await publishPublicLawIndex(db, selection, dimensions)))
+    return { preparedDocuments: 0, stage: 'preparing' };
   return { dimensions, stage: 'embedding', ...counts };
 };
 
@@ -237,20 +234,7 @@ export const ingestPublicLawBatch = async (
       : initModelRuntimeWithUserPayloadAsync(selection.provider, {});
   };
 
-  const preparedDocuments = await db.transaction(async (tx) => {
-    const {
-      rows: [lock],
-    } = await tx.execute<{ locked: boolean }>(sql`
-      SELECT pg_try_advisory_xact_lock(hashtext('evidentia:public-law-ingest')::bigint) AS locked
-    `);
-    if (!lock.locked) {
-      throw new TRPCError({
-        code: 'CONFLICT',
-        message: 'Another Public Laws ingest batch is running',
-      });
-    }
-    return prepareMissingChunks(tx);
-  });
+  const preparedDocuments = await preparePublicLawIndex(db);
   // The operation lease owns the embedding batch. Keep network waits outside PostgreSQL transactions.
   return preparedDocuments
     ? { preparedDocuments, stage: 'preparing' }

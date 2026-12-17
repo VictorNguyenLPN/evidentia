@@ -17,9 +17,9 @@ import { userProfileSelectors } from '@/store/user/selectors';
 
 import { LibraryItemHeader } from './LibraryItemHeader';
 import { LibrarySurface } from './LibrarySurface';
-import { PageSettingsButton } from './PageSettingsButton';
 import { scopedItemPath, spacesItemPath } from './paths';
 import { PrivateItemLoading } from './PrivateLibrarySkeleton';
+import { SpacesDocumentActions } from './SpacesPageActions';
 import { SpacesPageHeader } from './SpacesPageHeader';
 import { SpacesPageTitle } from './SpacesPageTitle';
 
@@ -51,7 +51,7 @@ export const ManagedDocument = ({ canEdit, id }: { canEdit: boolean; id: string 
 
   const sharedEditor = data?.personalAccess === 'edit';
   if (data && canEdit && (sharedEditor || data.workspaceId || data.userId === userId)) {
-    const isCreator = !!userId && data.userId === userId && !data.createdByAgentId;
+    const isOwner = !!userId && data.userId === userId;
     const refresh = () =>
       void invalidateDocumentMutation({
         documentId: id,
@@ -68,8 +68,10 @@ export const ManagedDocument = ({ canEdit, id }: { canEdit: boolean; id: string 
           title={data.title || data.filename || undefined}
           header={
             <SpacesPageHeader
+              fileType={data.fileType}
               id={id}
-              isCreator={isCreator}
+              isCreator={isOwner && !data.createdByAgentId}
+              isOwner={isOwner}
               path={itemPath}
               sharedEditor={sharedEditor}
               updatedAt={data.updatedAt}
@@ -98,7 +100,6 @@ export const ManagedDocument = ({ canEdit, id }: { canEdit: boolean; id: string 
       header={
         data ? (
           <LibraryItemHeader
-            right={<PageSettingsButton title={title} updatedAt={data.updatedAt} />}
             title={<SpacesPageTitle title={title} />}
             updatedAt={data.updatedAt}
             favorite={{
@@ -108,6 +109,14 @@ export const ManagedDocument = ({ canEdit, id }: { canEdit: boolean; id: string 
               title,
               type: 'page',
             }}
+            right={
+              <SpacesDocumentActions
+                fileType={data.fileType}
+                id={id}
+                path={itemPath}
+                title={title}
+              />
+            }
           />
         ) : (
           <PageHeader />

@@ -3810,7 +3810,7 @@ export default {
   'topic.defaultTitle': 'Untitled Chat',
   'topic.recent': 'Recent Chats',
   'topic.saveCurrentMessages': 'Save current conversation as chat',
-  'topic.viewAll': 'View All Chats',
+  'topic.showMoreChats': 'Show More Chats',
   'topicComment.anchor': 'Original message',
   'topicComment.anchorDeletedTag': 'Deleted',
   'topicComment.anchorEmpty': 'Empty message',

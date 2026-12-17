@@ -87,11 +87,16 @@ describe('legal document reader', () => {
     favorite.focus();
     const user = userEvent.setup();
     await user.tab();
-    expect(
-      within(header).getByRole('button', { name: 'sharedLegal.downloadMarkdown' }),
-    ).toHaveFocus();
-    await user.tab();
-    expect(within(header).getByRole('button', { name: 'libraries.actionsFor' })).toHaveFocus();
+    const actions = within(header).getByRole('button', { name: 'libraries.actionsFor' });
+    expect(actions).toHaveFocus();
+    await user.keyboard('{Enter}');
+    const menu = within(screen.getByRole('menu'));
+    expect(menu.getAllByRole('menuitem').map((item) => item.textContent)).toEqual([
+      'sharedLegal.downloadMarkdown',
+      'popover.copyLink',
+      'sharedLegal.copyDocumentNumber',
+    ]);
+    await user.keyboard('{Escape}');
     await user.tab();
     expect(back).toHaveFocus();
     await user.tab();

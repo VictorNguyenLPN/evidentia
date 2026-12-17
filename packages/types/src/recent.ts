@@ -8,6 +8,7 @@ export interface RecentItem {
   id: string;
   lastAssistantMessage?: string | null;
   metadata?: ChatTopicMetadata;
+  projectId?: string | null;
   routePath: string;
   /**
    * Slug source for a task link — `tasks.name` only. `title` may fall back to

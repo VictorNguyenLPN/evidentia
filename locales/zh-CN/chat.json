@@ -3305,7 +3305,7 @@
   "topic.openNewTopic": "开启新对话",
   "topic.recent": "最近对话",
   "topic.saveCurrentMessages": "保存为对话",
-  "topic.viewAll": "查看全部对话",
+  "topic.showMoreChats": "显示更多对话",
   "topicComment.anchor": "原消息",
   "topicComment.anchorDeletedTag": "已删除",
   "topicComment.anchorEmpty": "空消息",

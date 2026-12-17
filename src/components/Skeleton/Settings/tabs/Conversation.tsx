@@ -221,9 +221,12 @@ export const ThemesSectionSkeleton = () => {
         {
           items: ['transitionMode', 'highlighterTheme', 'mermaidTheme'].map((key) => ({
             control: (
-              <Flexbox align="flex-start" gap={4}>
-                <SkeletonBar height={32} width={key === 'transitionMode' ? 151 : 240} />
-                {text('settingConversation.themes.preview', 48, 18)}
+              <Flexbox gap={16} width="100%">
+                <SkeletonBar
+                  height={32}
+                  width={key === 'transitionMode' ? 151 : 'min(100%, 240px)'}
+                />
+                <SkeletonBar height={180} />
               </Flexbox>
             ),
             label: text(`settingChatAppearance.${key}.title`, 96),

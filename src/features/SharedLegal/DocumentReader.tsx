@@ -50,7 +50,7 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
         right={
           <Flexbox horizontal align="center" gap={4}>
             <PublicDocumentActions document={document} path={pathname} />
-            <BackToCatalogue />
+            {/* <BackToCatalogue /> */}
           </Flexbox>
         }
       />

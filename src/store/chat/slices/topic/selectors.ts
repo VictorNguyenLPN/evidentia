@@ -519,12 +519,10 @@ const hasMoreTopics = (s: ChatStoreState): boolean => {
   return topicData.hasMore;
 };
 
-const hasMoreTopicsForSidebar = (s: ChatStoreState): boolean => {
-  const topicData = currentTopicData(s);
-  if (!topicData) return false;
-
-  return topicData.hasMore || topicData.total > topicData.pageSize;
-};
+const sidebarTopicLimit =
+  (pageSize: number) =>
+  (s: ChatStoreState): number =>
+    pageSize * (1 + (currentTopicData(s)?.currentPage ?? 0));
 
 const isLoadingMoreTopics = (s: ChatStoreState): boolean =>
   currentTopicData(s)?.isLoadingMore ?? false;
@@ -591,7 +589,6 @@ export const topicSelectors = {
   groupedTopicsForSidebar,
   groupedTopicsSelector,
   hasMoreTopics,
-  hasMoreTopicsForSidebar,
   isCreatingTopic,
   isExpandingPageSize,
   isInSearchMode,
@@ -600,5 +597,6 @@ export const topicSelectors = {
   isSearchingTopic,
   isUndefinedTopics,
   loadMoreTopicsError,
+  sidebarTopicLimit,
   searchTopics,
 };

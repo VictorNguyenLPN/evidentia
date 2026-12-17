@@ -2,12 +2,9 @@
 
 import { AccordionRoot, Flexbox } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
-import { MoreHorizontal } from 'lucide-react';
 import { memo, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
 
-import { NavItem } from '@/features/NavPanel/components/NavItem';
-import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { SidebarMoreChats } from '@/features/AgentSidebar/Topic/SidebarMoreChats';
 import { useTopicGroupCollapse } from '@/hooks/useTopicGroupCollapse';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
@@ -20,29 +17,24 @@ import GroupItem from './GroupItem';
 import { resolveGroupSidebarMode } from './resolveGroupSidebarMode';
 
 const ByTimeMode = memo(() => {
-  const { t } = useTranslation('topic');
   const topicPageSize = useGlobalStore(systemStatusSelectors.topicPageSize);
   const topicSortBy = useUserStore(preferenceSelectors.topicSortBy);
   const topicGroupMode = useUserStore(preferenceSelectors.topicGroupMode);
   const topicIncludeCompleted = useUserStore(preferenceSelectors.topicIncludeCompleted);
   const groupMode = resolveGroupSidebarMode(topicGroupMode);
 
-  const [hasMore, isExpandingPageSize, openAllTopicsDrawer] = useChatStore((s) => [
-    topicSelectors.hasMoreTopicsForSidebar(s),
-    topicSelectors.isExpandingPageSize(s),
-    s.openAllTopicsDrawer,
-  ]);
+  const visibleLimit = useChatStore(topicSelectors.sidebarTopicLimit(topicPageSize));
   const [activeTopicId, activeThreadId] = useChatStore((s) => [s.activeTopicId, s.activeThreadId]);
 
   const groupSelector = useMemo(
     () =>
       topicSelectors.groupedTopicsForSidebar(
-        topicPageSize,
+        visibleLimit,
         topicSortBy,
         groupMode,
         topicIncludeCompleted,
       ),
-    [topicPageSize, topicSortBy, groupMode, topicIncludeCompleted],
+    [visibleLimit, topicSortBy, groupMode, topicIncludeCompleted],
   );
   const groupTopics = useChatStore(groupSelector, isEqual);
 
@@ -67,10 +59,7 @@ const ByTimeMode = memo(() => {
           />
         ))}
       </AccordionRoot>
-      {isExpandingPageSize && <SkeletonList rows={3} />}
-      {hasMore && !isExpandingPageSize && (
-        <NavItem icon={MoreHorizontal} title={t('loadMore')} onClick={openAllTopicsDrawer} />
-      )}
+      <SidebarMoreChats />
     </Flexbox>
   );
 });
