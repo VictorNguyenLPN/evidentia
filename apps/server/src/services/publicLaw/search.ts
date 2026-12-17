@@ -209,20 +209,13 @@ export const retrievePublicLaw = async (
   const article = [...articles][0];
   const clauses = new Set(Array.from(query.matchAll(/khoản\s+(\d+)\b/giu), (match) => match[1]));
   const clause = clauses.size === 1 ? [...clauses][0] : undefined;
-  const [exact, semantic] = await Promise.allSettled([
+  const [exact] = await Promise.allSettled([
     findLegalDocumentArticleChunks(db, { article, clause, identity }, CHAT_EXCERPT_LENGTH),
-    retrievePublicLawByVector(db, userId, query, signal),
   ]);
   signal.throwIfAborted();
+  if (exact.status === 'fulfilled' && exact.value.length) return exact.value;
 
-  const matches = exact.status === 'fulfilled' ? exact.value : [];
-  const related = semantic.status === 'fulfilled' ? semantic.value : undefined;
-  if (!matches.length) {
-    if (semantic.status === 'rejected') throw semantic.reason;
-    if (exact.status === 'rejected' && !related?.length) throw exact.reason;
-    return related;
-  }
-
-  const matchedIds = new Set(matches.map(({ chunkId }) => chunkId));
-  return [...matches, ...(related ?? []).filter(({ chunkId }) => !matchedIds.has(chunkId))];
+  const related = await retrievePublicLawByVector(db, userId, query, signal);
+  if (exact.status === 'rejected' && !related?.length) throw exact.reason;
+  return related;
 };
