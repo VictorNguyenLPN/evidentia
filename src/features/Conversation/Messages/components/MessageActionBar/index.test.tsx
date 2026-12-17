@@ -5,6 +5,8 @@ import type { UIChatMessage } from '@lobechat/types';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { AssistantActionsBar } from '../../Assistant/Actions';
+import { GroupActionsBar } from '../../AssistantGroup/Actions';
 import { MessageActionBar } from './index';
 
 const permissionMock = vi.hoisted(() => ({
@@ -51,9 +53,17 @@ vi.mock('@/hooks/usePermission', () => ({
   usePermission: () => ({ allowed: permissionMock.canEdit, reason: '' }),
 }));
 
+vi.mock('../../../components/Reaction', () => ({ ReactionPicker: () => null }));
+
+vi.mock('../../../store', () => ({
+  messageStateSelectors: { isAssistantGroupItemGenerating: () => () => false },
+  useConversationStore: (selector: (state: unknown) => unknown) => selector({}),
+}));
+
 vi.mock('./useBuildActions', () => ({
   useBuildActions: () => ({
     advanced: { key: 'advanced', label: 'Advanced' },
+    collapse: { key: 'collapse', label: 'Collapse Message' },
     comments: actionMocks.commentsAvailable
       ? {
           key: 'comments',
@@ -73,6 +83,20 @@ vi.mock('./useBuildActions', () => ({
 }));
 
 describe('MessageActionBar', () => {
+  it.each([
+    ['assistant', AssistantActionsBar],
+    ['assistantGroup', GroupActionsBar],
+  ] as const)('omits whole-message collapse from the %s footer menu', (role, Actions) => {
+    permissionMock.canEdit = true;
+    const data = { content: 'Reply', role } as UIChatMessage;
+
+    render(<Actions contentId="answer" data={data} id="message-1" />);
+
+    const menu = screen.getByTestId('action-group').getAttribute('data-menu')?.split(',');
+    expect(menu).toContain('edit');
+    expect(menu).not.toContain('collapse');
+  });
+
   it('renders a leading control inside the shared action container', () => {
     permissionMock.canEdit = true;
 
