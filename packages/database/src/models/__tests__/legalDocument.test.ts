@@ -9,6 +9,7 @@ import {
   legalDocuments,
 } from '../../schemas/legalDocument';
 import { LegalDocumentModel } from '../legalDocument';
+import { findLegalDocumentArticleChunks } from '../legalDocumentVectorSearch';
 
 const db = await getTestDB();
 const id = 'shared-law-model-test';
@@ -21,6 +22,68 @@ afterEach(async () => {
 });
 
 describe('shared legal read model', () => {
+  it('retrieves the requested clause and prioritizes its linked amendment', async () => {
+    const otherId = coverageIds[0];
+    await db.insert(legalDocuments).values(
+      [id, otherId].map((documentId, index) => ({
+        body: { preamble: [], sections: [] },
+        id: documentId,
+        identity: `${index + 1}/2025/QH15`,
+        metadata:
+          index === 0
+            ? {
+                legal: {
+                  provisionVersions: [
+                    {
+                      eventKey: 'amendment',
+                      sourcePayload: {
+                        source_doc_title: 'Shared law 1',
+                        source_provision_id: 'revised-provision',
+                      },
+                    },
+                  ],
+                },
+              }
+            : {},
+        sourceSha256: 'a'.repeat(64),
+        sourceUrl: 'https://vbpl.vn/example',
+        title: `Shared law ${index}`,
+        warningCount: 0,
+      })),
+    );
+    await db.insert(legalDocumentChunks).values(
+      [
+        [id, 'Điều 173. Tội trộm cắp tài sản', 'Khoản 1. Nội dung cần tìm'],
+        [id, 'Điều 173. Tội trộm cắp tài sản', 'Khoản 10. Nội dung khác'],
+        [id, 'Điều 173a. Điều khác', 'Khoản 1. Nội dung khác'],
+        [otherId, 'Điều 173. Điều trong luật khác', 'Khoản 1. Nội dung khác'],
+      ].map(([documentId, article, clause], index) => ({
+        documentId,
+        id: `article-lookup-${index}`,
+        index,
+        metadata: {
+          legal: {
+            hierarchyPath: ['Shared law', article, clause],
+            ...(index === 0 && { versionRefs: [{ eventKey: 'amendment' }] }),
+            ...(index === 3 && { provisionId: 'revised-provision' }),
+          },
+        },
+        text: `Source text ${index}`,
+      })),
+    );
+
+    const hits = await findLegalDocumentArticleChunks(
+      db,
+      { article: '173', clause: '1', identity: '1/2025/qh15' },
+      13,
+    );
+
+    expect(hits.map(({ documentId, excerpt }) => ({ documentId, excerpt }))).toEqual([
+      { documentId: otherId, excerpt: 'Source text 3' },
+      { documentId: id, excerpt: 'Source text 0' },
+    ]);
+  }, 15_000);
+
   it('reads only curated global documents and never returns source chunks or import metadata', async () => {
     const updatedAt = new Date('2025-01-02T00:00:00Z');
     await db.insert(legalDocuments).values({

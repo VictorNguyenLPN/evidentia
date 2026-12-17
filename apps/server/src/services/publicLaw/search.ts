@@ -6,7 +6,10 @@ import { isAiModelVisible } from 'model-bank';
 import { isEvidentiaModelProvider } from 'model-bank/modelProvider';
 
 import { LegalDocumentModel } from '@/database/models/legalDocument';
-import { searchLegalDocumentVectors } from '@/database/models/legalDocumentVectorSearch';
+import {
+  findLegalDocumentArticleChunks,
+  searchLegalDocumentVectors,
+} from '@/database/models/legalDocumentVectorSearch';
 import { legalDocumentEmbeddings } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
 import { knowledgeEnv } from '@/envs/knowledge';
@@ -160,7 +163,9 @@ export const previewPublicLawSearch = async (
   }));
 };
 
-export const retrievePublicLaw = async (
+const CHAT_EXCERPT_LENGTH = 1100;
+
+const retrievePublicLawByVector = async (
   db: LobeChatDatabase,
   userId: string,
   query: string,
@@ -177,8 +182,47 @@ export const retrievePublicLaw = async (
 
   signal.throwIfAborted();
   return searchPublicLaw(db, userId, config, selection, query, {
-    excerptLength: 1100,
+    excerptLength: CHAT_EXCERPT_LENGTH,
     signal,
     timeout: 8000,
   });
+};
+
+export const retrievePublicLaw = async (
+  db: LobeChatDatabase,
+  userId: string,
+  query: string,
+  signal: AbortSignal,
+) => {
+  signal.throwIfAborted();
+  const identities = new Set(query.toUpperCase().match(/\b\d+\/(?:\d{4}\/)?\p{L}[\p{L}\d-]*/gu));
+  const articles = new Set(
+    Array.from(
+      query.toLowerCase().matchAll(/điều\s+(\d+\p{L}?)(?=[\s.,:;–—-]|$)/gu),
+      (match) => match[1],
+    ),
+  );
+  if (identities.size !== 1 || articles.size !== 1)
+    return retrievePublicLawByVector(db, userId, query, signal);
+
+  const identity = [...identities][0];
+  const article = [...articles][0];
+  const clauses = new Set(Array.from(query.matchAll(/khoản\s+(\d+)\b/giu), (match) => match[1]));
+  const clause = clauses.size === 1 ? [...clauses][0] : undefined;
+  const [exact, semantic] = await Promise.allSettled([
+    findLegalDocumentArticleChunks(db, { article, clause, identity }, CHAT_EXCERPT_LENGTH),
+    retrievePublicLawByVector(db, userId, query, signal),
+  ]);
+  signal.throwIfAborted();
+
+  const matches = exact.status === 'fulfilled' ? exact.value : [];
+  const related = semantic.status === 'fulfilled' ? semantic.value : undefined;
+  if (!matches.length) {
+    if (semantic.status === 'rejected') throw semantic.reason;
+    if (exact.status === 'rejected' && !related?.length) throw exact.reason;
+    return related;
+  }
+
+  const matchedIds = new Set(matches.map(({ chunkId }) => chunkId));
+  return [...matches, ...(related ?? []).filter(({ chunkId }) => !matchedIds.has(chunkId))];
 };
