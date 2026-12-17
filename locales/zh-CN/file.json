@@ -246,6 +246,7 @@
   "libraries.chunkingQueued": "等待分块",
   "libraries.chunkingStatus": "分块状态",
   "libraries.createPage": "新建文档",
+  "libraries.documentLoadingSlow": "打开此文档的时间比预期更长。",
   "libraries.documentType": "类型",
   "libraries.embeddingNoChunks": "没有可向量化的文本分段",
   "libraries.embeddingStatus": "向量化状态",

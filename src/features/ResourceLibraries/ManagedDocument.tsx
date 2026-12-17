@@ -2,7 +2,7 @@
 
 import { Empty, Markdown } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
-import { lazy } from 'react';
+import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 
@@ -19,7 +19,7 @@ import { LibraryItemHeader } from './LibraryItemHeader';
 import { LibrarySurface } from './LibrarySurface';
 import { PageSettingsButton } from './PageSettingsButton';
 import { scopedItemPath, spacesItemPath } from './paths';
-import { PrivateItemSkeleton } from './PrivateLibrarySkeleton';
+import { PrivateItemLoading } from './PrivateLibrarySkeleton';
 import { SpacesPageHeader } from './SpacesPageHeader';
 import { SpacesPageTitle } from './SpacesPageTitle';
 
@@ -47,7 +47,7 @@ export const ManagedDocument = ({ canEdit, id }: { canEdit: boolean; id: string 
   );
 
   if (!isPage) return <PrivateFileDocument id={id} path={itemPath} />;
-  if (isLoading && !data) return <PrivateItemSkeleton canEdit={canEdit} id={id} />;
+  if (isLoading && !data) return <PrivateItemLoading canEdit={canEdit} id={id} onRetry={mutate} />;
 
   const sharedEditor = data?.personalAccess === 'edit';
   if (data && canEdit && (sharedEditor || data.workspaceId || data.userId === userId)) {
@@ -59,34 +59,36 @@ export const ManagedDocument = ({ canEdit, id }: { canEdit: boolean; id: string 
         refreshResources: true,
       });
     return (
-      <PageEditor
-        hideDocumentTitle
-        pageId={id}
-        rightPanel={!sharedEditor}
-        syncPageAgentActiveState={!sharedEditor}
-        title={data.title || data.filename || undefined}
-        header={
-          <SpacesPageHeader
-            id={id}
-            isCreator={isCreator}
-            path={itemPath}
-            sharedEditor={sharedEditor}
-            updatedAt={data.updatedAt}
-          />
-        }
-        onEmojiChange={refresh}
-        onSave={refresh}
-        onTitleChange={refresh}
-        onDelete={() =>
-          pathId
-            ? navigate('/spaces', { replace: true })
-            : setParams((current) => {
-                const next = new URLSearchParams(current);
-                next.delete('item');
-                return next;
-              })
-        }
-      />
+      <Suspense fallback={<PrivateItemLoading canEdit={canEdit} id={id} />}>
+        <PageEditor
+          hideDocumentTitle
+          pageId={id}
+          rightPanel={!sharedEditor}
+          syncPageAgentActiveState={!sharedEditor}
+          title={data.title || data.filename || undefined}
+          header={
+            <SpacesPageHeader
+              id={id}
+              isCreator={isCreator}
+              path={itemPath}
+              sharedEditor={sharedEditor}
+              updatedAt={data.updatedAt}
+            />
+          }
+          onEmojiChange={refresh}
+          onSave={refresh}
+          onTitleChange={refresh}
+          onDelete={() =>
+            pathId
+              ? navigate('/spaces', { replace: true })
+              : setParams((current) => {
+                  const next = new URLSearchParams(current);
+                  next.delete('item');
+                  return next;
+                })
+          }
+        />
+      </Suspense>
     );
   }
 

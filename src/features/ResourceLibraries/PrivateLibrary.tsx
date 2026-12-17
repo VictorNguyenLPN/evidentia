@@ -18,7 +18,7 @@ import { pageActions } from '@/store/page';
 import { LibrarySurface } from './LibrarySurface';
 import { PrivateCatalogue } from './PrivateCatalogue';
 import { privateCatalogueLayout } from './privateCatalogueLayout';
-import { PrivateItemSkeleton } from './PrivateLibrarySkeleton';
+import { PrivateItemLoading } from './PrivateLibrarySkeleton';
 
 const ManagedDocument = lazy(() =>
   import('./ManagedDocument').then(({ ManagedDocument }) => ({ default: ManagedDocument })),
@@ -49,7 +49,7 @@ const PrivateLibrary = () => {
   const item = params.get('item');
   if (item)
     return (
-      <Suspense fallback={<PrivateItemSkeleton canEdit={canEdit} id={item} />}>
+      <Suspense fallback={<PrivateItemLoading canEdit={canEdit} id={item} key={item} />}>
         <ManagedDocument canEdit={canEdit} id={item} key={item} />
       </Suspense>
     );
@@ -89,11 +89,7 @@ const PrivateLibrary = () => {
                 setCreating(true);
                 try {
                   const title = t('pageList.untitled', { ns: 'file' });
-                  const { createPageTemplate } = await import('./createPageTemplate');
-                  const document = await pageActions.createPage({
-                    ...createPageTemplate(title),
-                    title,
-                  });
+                  const document = await pageActions.createPage({ title });
                   setParams((current) => {
                     const next = new URLSearchParams(current);
                     next.set('item', document.id);

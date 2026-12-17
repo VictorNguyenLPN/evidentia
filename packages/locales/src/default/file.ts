@@ -1,4 +1,5 @@
 export default {
+  'libraries.documentLoadingSlow': 'This document is taking longer than expected to open.',
   'libraries.embeddingNoChunks': 'No text chunks to embed',
   'libraries.embeddingWaitingForChunks': 'Waiting for chunks',
   'sharedLegal.backToCatalogue': 'Back to public documents',

@@ -246,6 +246,7 @@
   "libraries.chunkingQueued": "Queued for chunking",
   "libraries.chunkingStatus": "Chunking status",
   "libraries.createPage": "New page",
+  "libraries.documentLoadingSlow": "This document is taking longer than expected to open.",
   "libraries.documentType": "Type",
   "libraries.embeddingNoChunks": "No text chunks to embed",
   "libraries.embeddingStatus": "Embedding status",

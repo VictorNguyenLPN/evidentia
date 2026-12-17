@@ -17,6 +17,7 @@ import { router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { DocumentService } from '@/server/services/document';
 import { resolveDocumentWrite } from '@/server/services/document/editorData';
+import { normalizeLegacyEmptyPage } from '@/server/services/document/legacyEmptyPage';
 import {
   assertCanCreateUnderParent,
   createDocumentFromInput,
@@ -268,7 +269,8 @@ export const documentRouter = router({
       // KB-scoped documents inherit the KB's public visibility, so direct
       // reads must honor the restricted-KB (member No-access) policy too.
       await assertContentsNotInRestrictedKnowledgeBase(ctx, [input.id]);
-      const doc = await getDocumentForViewer(ctx, input.id);
+      const stored = await getDocumentForViewer(ctx, input.id);
+      const doc = stored && normalizeLegacyEmptyPage(stored);
       // `source` is a storage key for file-backed documents; sign it so PDF viewers
       // and downloads receive a usable URL. Absolute URLs (web sources) pass through.
       if (
