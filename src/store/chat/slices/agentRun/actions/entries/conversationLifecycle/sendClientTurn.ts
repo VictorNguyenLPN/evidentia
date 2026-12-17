@@ -307,7 +307,7 @@ export const executeClientTurn = async (
 
   rollbackOptimisticTopic('sendMessage/rollbackUnresolvedOptimisticTopic');
 
-  if (abortController.signal.aborted) {
+  if (abortController.signal.aborted || data.assistantAlreadyGenerated) {
     get().completeOperation(operationId);
     notify.notifyMessagePersisted();
 

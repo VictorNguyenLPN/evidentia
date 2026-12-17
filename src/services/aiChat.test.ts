@@ -1,3 +1,4 @@
+import { TRPCClientError } from '@trpc/client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { lambdaClient } from '@/libs/trpc/client';
@@ -9,7 +10,10 @@ import { followUpActionService } from './followUpAction';
 vi.mock('@/libs/trpc/client', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   lambdaClient: {
-    aiChat: { outputJSON: { mutate: vi.fn(async () => ({ data: { title: 'T' } })) } },
+    aiChat: {
+      outputJSON: { mutate: vi.fn(async () => ({ data: { title: 'T' } })) },
+      sendMessageInServer: { mutate: vi.fn() },
+    },
     followUpAction: { extract: { mutate: vi.fn(async () => ({ chips: [] })) } },
   },
 }));
@@ -21,6 +25,42 @@ const RELAY = {
   channel: 'llmcall:user-1:abcdefgh',
   headers: { 'x-lobe-client-id': 'tab-1', 'x-lobe-llm-relay-channel': 'llmcall:user-1:abcdefgh' },
 };
+
+describe('sendMessageInServer', () => {
+  const mutate = vi.mocked(lambdaClient.aiChat.sendMessageInServer.mutate);
+  const turn = {
+    newAssistantMessage: { id: 'assistant', provider: 'mock' },
+    newTopic: { id: 'topic' },
+    newUserMessage: { content: 'Question', id: 'user' },
+  };
+  const networkError = new TRPCClientError('Failed to fetch', {
+    cause: new TypeError('Failed to fetch'),
+  });
+
+  beforeEach(() => {
+    mutate.mockReset();
+  });
+
+  it('retries once with the same reserved IDs after a transport failure', async () => {
+    mutate.mockRejectedValueOnce(networkError).mockRejectedValueOnce(networkError);
+    await expect(aiChatService.sendMessageInServer(turn, new AbortController())).rejects.toBe(
+      networkError,
+    );
+    expect(mutate).toHaveBeenCalledTimes(2);
+    expect(mutate.mock.calls[0]).toEqual(mutate.mock.calls[1]);
+  });
+
+  it('does not retry a turn without a reserved topic or an aborted request', async () => {
+    mutate.mockRejectedValue(networkError);
+    await expect(
+      aiChatService.sendMessageInServer({ ...turn, newTopic: undefined }, new AbortController()),
+    ).rejects.toBe(networkError);
+    const controller = new AbortController();
+    controller.abort();
+    await expect(aiChatService.sendMessageInServer(turn, controller)).rejects.toBe(networkError);
+    expect(mutate).toHaveBeenCalledTimes(2);
+  });
+});
 
 describe('structured-output services and the one-shot relay', () => {
   beforeEach(() => {

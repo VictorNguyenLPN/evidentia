@@ -2,7 +2,7 @@
 import type { CreateMessageParams } from '@lobechat/types';
 import { ThreadType } from '@lobechat/types';
 import type { Mock } from 'vitest';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AgentModel } from '@/database/models/agent';
 import { MessageModel } from '@/database/models/message';
@@ -29,6 +29,12 @@ vi.mock('@/server/routers/lambda/_helpers/resolveContext', () => ({
     sessionId: input.sessionId ?? null,
   })),
 }));
+vi.mock('@/server/services/agent/resolveReference', () => ({
+  resolveAgentReference: vi.fn(async () => ({ agentId: 'agent-1' })),
+}));
+vi.mock('@/database/core/dbAdaptor', () => ({
+  getServerDB: () => ({ transaction: (write: (tx: object) => unknown) => write({}) }),
+}));
 vi.mock('@/database/models/agent');
 vi.mock('@/database/models/message');
 vi.mock('@/database/models/thread');
@@ -43,6 +49,13 @@ vi.mock('@/server/modules/ModelRuntime', () => ({
 
 describe('aiChatRouter', () => {
   const mockCtx = { userId: 'u1' };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(AgentModel).mockImplementation(function () {
+      return { touchUpdatedAt: vi.fn(async () => undefined) } as never;
+    });
+  });
   const mockMessageModel = (
     mockCreateMessage: Mock<(params: CreateMessageParams) => Promise<{ id: string }>>,
     // spine head returned by the server-authoritative parentId resolution;
@@ -112,11 +125,12 @@ describe('aiChatRouter', () => {
     const res = await caller.sendMessageInServer(input);
 
     expect(mockCreateTopic).toHaveBeenCalledWith(
-      {
+      expect.objectContaining({
+        agentId: 'agent-1',
         messages: ['a', 'b'],
         sessionId: 's1',
         title: 'T',
-      },
+      }),
       undefined,
     );
 
@@ -612,11 +626,12 @@ describe('aiChatRouter', () => {
 
     // Topic created first
     expect(mockCreateTopic).toHaveBeenCalledWith(
-      {
+      expect.objectContaining({
+        agentId: 'agent-1',
         messages: undefined,
         sessionId: 's1',
         title: 'New Topic',
-      },
+      }),
       undefined,
     );
 
@@ -671,41 +686,15 @@ describe('aiChatRouter', () => {
   });
 
   describe('groupId support', () => {
-    it('should pass groupId to topic creation when both newTopic and groupId exist', async () => {
-      const mockCreateTopic = vi.fn().mockResolvedValue({ id: 't1' });
-      const mockCreateMessage = vi
-        .fn()
-        .mockResolvedValueOnce({ id: 'm-user' })
-        .mockResolvedValueOnce({ id: 'm-assistant' });
-      const mockGet = vi.fn().mockResolvedValue({ messages: [], topics: [{}] });
-
-      vi.mocked(TopicRepository).mockImplementation(function () {
-        return { create: mockCreateTopic } as any;
-      });
-      mockMessageModel(mockCreateMessage);
-      vi.mocked(AiChatService).mockImplementation(function () {
-        return { getMessagesAndTopics: mockGet } as any;
-      });
-
+    it('rejects a group turn in Evidentia before persisting it', async () => {
+      const create = vi.fn();
+      mockMessageModel(create);
       const caller = aiChatRouter.createCaller(mockCtx as any);
 
-      await caller.sendMessageInServer({
-        groupId: 'group-123',
-        newAssistantMessage: { model: 'gpt-4o', provider: 'openai' },
-        newTopic: { title: 'New Topic' },
-        newUserMessage: { content: 'hi' },
-        sessionId: 's1',
-      } as any);
-
-      // Verify groupId is passed to topic creation
-      expect(mockCreateTopic).toHaveBeenCalledWith(
-        expect.objectContaining({
-          groupId: 'group-123',
-          sessionId: 's1',
-          title: 'New Topic',
-        }),
-        undefined,
-      );
+      await expect(
+        caller.sendMessageInServer({ ...newChatInput(), groupId: 'group-123' }),
+      ).rejects.toMatchObject({ code: 'NOT_FOUND' });
+      expect(create).not.toHaveBeenCalled();
     });
 
     it('should set groupId to null when newTopic exists but groupId is not provided', async () => {
@@ -742,89 +731,6 @@ describe('aiChatRouter', () => {
           title: 'New Topic',
         }),
         undefined,
-      );
-    });
-
-    it('should pass groupId to both user and assistant message creation', async () => {
-      const mockCreateMessage = vi
-        .fn()
-        .mockResolvedValueOnce({ id: 'm-user' })
-        .mockResolvedValueOnce({ id: 'm-assistant' });
-      const mockGet = vi.fn().mockResolvedValue({ messages: [], topics: undefined });
-
-      mockMessageModel(mockCreateMessage);
-      vi.mocked(AiChatService).mockImplementation(function () {
-        return { getMessagesAndTopics: mockGet } as any;
-      });
-
-      const caller = aiChatRouter.createCaller(mockCtx as any);
-
-      await caller.sendMessageInServer({
-        agentId: 'supervisor-agent',
-        groupId: 'group-123',
-        newAssistantMessage: { model: 'gpt-4o', provider: 'openai' },
-        newUserMessage: { content: 'Analyze weather data' },
-        sessionId: 's1',
-        topicId: 't1',
-      } as any);
-
-      // Verify groupId is passed to user message
-      expect(mockCreateMessage).toHaveBeenNthCalledWith(
-        1,
-        expect.objectContaining({
-          agentId: 'supervisor-agent',
-          content: 'Analyze weather data',
-          groupId: 'group-123',
-          role: 'user',
-          sessionId: 's1',
-          topicId: 't1',
-        }),
-      );
-
-      // Verify groupId is passed to assistant message
-      expect(mockCreateMessage).toHaveBeenNthCalledWith(
-        2,
-        expect.objectContaining({
-          agentId: 'supervisor-agent',
-          groupId: 'group-123',
-          role: 'assistant',
-          sessionId: 's1',
-          topicId: 't1',
-        }),
-      );
-    });
-
-    it('should pass groupId to getMessagesAndTopics for querying', async () => {
-      const mockCreateMessage = vi
-        .fn()
-        .mockResolvedValueOnce({ id: 'm-user' })
-        .mockResolvedValueOnce({ id: 'm-assistant' });
-      const mockGet = vi.fn().mockResolvedValue({ messages: [], topics: undefined });
-
-      mockMessageModel(mockCreateMessage);
-      vi.mocked(AiChatService).mockImplementation(function () {
-        return { getMessagesAndTopics: mockGet } as any;
-      });
-
-      const caller = aiChatRouter.createCaller(mockCtx as any);
-
-      await caller.sendMessageInServer({
-        agentId: 'supervisor-agent',
-        groupId: 'group-123',
-        newAssistantMessage: { model: 'gpt-4o', provider: 'openai' },
-        newUserMessage: { content: 'hi' },
-        sessionId: 's1',
-        topicId: 't1',
-      } as any);
-
-      // Verify groupId is passed to getMessagesAndTopics
-      expect(mockGet).toHaveBeenCalledWith(
-        expect.objectContaining({
-          agentId: 'supervisor-agent',
-          groupId: 'group-123',
-          sessionId: 's1',
-          topicId: 't1',
-        }),
       );
     });
 
@@ -1086,7 +992,7 @@ describe('aiChatRouter', () => {
       await request;
     });
 
-    it('should not touch agent updatedAt when creating topic without agentId', async () => {
+    it('touches the default Evid AI agent when no agent ID is sent', async () => {
       const mockCreateTopic = vi.fn().mockResolvedValue({ id: 't1' });
       const mockCreateMessage = vi
         .fn()
@@ -1116,8 +1022,7 @@ describe('aiChatRouter', () => {
         sessionId: 's1',
       } as any);
 
-      // Verify touchUpdatedAt was NOT called
-      expect(mockTouchUpdatedAt).not.toHaveBeenCalled();
+      expect(mockTouchUpdatedAt).toHaveBeenCalledWith('agent-1');
     });
 
     it('should not touch agent updatedAt when using existing topic', async () => {
