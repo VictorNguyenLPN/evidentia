@@ -63,6 +63,30 @@ const createOutput = (overrides: Partial<LLMAttemptOutput> = {}): LLMAttemptOutp
 });
 
 describe('callLlmFinalizer', () => {
+  it('remembers the user message for a web-only decision across tool steps', async () => {
+    const result = await finalizeCallLlmTurn({
+      assistantMessageId: 'assistant-1',
+      events: [],
+      host: createHost(),
+      model: 'test-model',
+      output: createOutput({
+        grounding: { publicLaw: { status: 'skipped', webDecision: { selected: true } } },
+      }),
+      provider: 'test-provider',
+      shouldReplayAssistantReasoning: false,
+      state: AgentRuntime.createInitialState({
+        messages: [
+          { id: 'old-user', role: 'user' },
+          { id: 'user-1', role: 'user' },
+          { id: 'tool-1', role: 'tool' },
+        ],
+        operationId: 'operation-1',
+      }),
+    });
+
+    expect(result.newState.metadata?.webOnlyDecisionMessageId).toBe('user-1');
+  });
+
   it('retains the final assistant id independently of the rehydrated message shape', async () => {
     const state = AgentRuntime.createInitialState({
       messages: [{ id: 'group-1', role: 'assistantGroup', children: [] }],

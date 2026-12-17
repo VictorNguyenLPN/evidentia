@@ -142,6 +142,7 @@ describe('ClientContextBuilder', () => {
       tools: [activatedTool],
     });
     expect(result.modelParameters).toMatchObject({
+      options: { publicLawDialogue: [{ content: 'Question', role: 'user' }] },
       params: {
         model: 'test-model',
         preserveThinking: true,
@@ -153,6 +154,30 @@ describe('ClientContextBuilder', () => {
     expect(
       (result.modelParameters as { params: Record<string, unknown> }).params,
     ).not.toHaveProperty('additionalContexts');
+
+    state.metadata = { webOnlyDecisionMessageId: userMessage.id };
+    const buildContinuation = (messages: unknown[]) =>
+      builder.build({
+        model: 'test-model',
+        payload: { messages, model: 'test-model', provider: 'test-provider', tools: [] },
+        provider: 'test-provider',
+        state,
+      });
+
+    const sameTurn = await buildContinuation([userMessage, { id: 'tool-1', role: 'tool' }]);
+    expect(sameTurn.modelParameters).toMatchObject({ options: { publicLawDialogue: undefined } });
+
+    const nextTurn = await buildContinuation([
+      userMessage,
+      { content: 'A follow-up question', id: 'user-2', role: 'user' },
+    ]);
+    expect(nextTurn.modelParameters).toMatchObject({
+      options: {
+        publicLawDialogue: expect.arrayContaining([
+          { content: 'A follow-up question', role: 'user' },
+        ]),
+      },
+    });
   });
 
   it('promotes a deferred tool to its full manifest once it is activated', async () => {

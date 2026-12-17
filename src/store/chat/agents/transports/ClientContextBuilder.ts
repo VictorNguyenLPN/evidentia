@@ -77,6 +77,9 @@ export class ClientContextBuilder implements ContextBuilder {
     const messages = input.payload.messages.filter(
       (message) => !assistantMessageId || message.id !== assistantMessageId,
     );
+    const lastUserMessageId = messages.findLast((message) => message?.role === 'user')?.id;
+    const shouldReuseWebDecision =
+      lastUserMessageId && lastUserMessageId === input.state.metadata?.webOnlyDecisionMessageId;
     const prepared = await chatService.buildAssistantMessageContext(
       {
         agentId: effectiveAgentId || undefined,
@@ -113,7 +116,10 @@ export class ClientContextBuilder implements ContextBuilder {
       }),
       messages: preparedMessages,
       modelParameters: {
-        options: { ...prepared.options, publicLawDialogue: getPublicLawDialogue(messages) },
+        options: {
+          ...prepared.options,
+          publicLawDialogue: shouldReuseWebDecision ? undefined : getPublicLawDialogue(messages),
+        },
         params: {
           ...params,
           // The client transport builds the request from these params alone,

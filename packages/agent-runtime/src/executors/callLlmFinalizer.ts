@@ -286,6 +286,12 @@ const buildFinalState = ({
   // Completion must retain the persisted assistant identity even when messages
   // are rehydrated into display groups before the next runtime step.
   newState.metadata = { ...newState.metadata, workAssistantMessageId: assistantMessageId };
+  const publicLaw = output.grounding?.publicLaw;
+  if (publicLaw?.status === 'skipped' && publicLaw.webDecision?.selected) {
+    newState.metadata.webOnlyDecisionMessageId = state.messages.findLast(
+      (message) => message?.role === 'user',
+    )?.id;
+  }
   newState.toolCallRepeatGuard = toolCallRepeatGuard;
   newState.messages.push({
     content: output.content,
