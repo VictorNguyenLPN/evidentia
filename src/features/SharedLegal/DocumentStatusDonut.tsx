@@ -4,7 +4,7 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { sx } from '@/styles/sx';
-import type { SharedLegalDocumentSummary } from '@/types/legalDocument';
+import type { SharedLegalCatalogueFacet } from '@/types/legalDocument';
 
 import { catalogueLayout } from './catalogueLayout';
 
@@ -75,13 +75,15 @@ const statusColors = new Map([
   ['Không còn phù hợp', cssVar.yellow],
 ]);
 
-export const DocumentStatusDonut = ({ documents }: { documents: SharedLegalDocumentSummary[] }) => {
+export const DocumentStatusDonut = ({ facets }: { facets: SharedLegalCatalogueFacet[] }) => {
   const { i18n, t } = useTranslation('file');
   const headingId = useId();
   const counts = new Map<string | null, number>();
-  for (const { effectStatus } of documents) {
+  let total = 0;
+  for (const { count, effectStatus } of facets) {
     const status = effectStatus || null;
-    counts.set(status, (counts.get(status) ?? 0) + 1);
+    counts.set(status, (counts.get(status) ?? 0) + count);
+    total += count;
   }
 
   const number = new Intl.NumberFormat(i18n.resolvedLanguage);
@@ -92,14 +94,14 @@ export const DocumentStatusDonut = ({ documents }: { documents: SharedLegalDocum
   const segments = [];
   let cumulative = 0;
   for (const [status, count] of [...counts].sort(([, a], [, b]) => b - a)) {
-    const start = (cumulative / documents.length) * 100;
+    const start = (cumulative / total) * 100;
     cumulative += count;
-    const end = (cumulative / documents.length) * 100;
+    const end = (cumulative / total) * 100;
     const color = (status && statusColors.get(status)) || cssVar.colorTextTertiary;
     segments.push({
       color,
       count,
-      share: count / documents.length,
+      share: count / total,
       status,
       stop: `${color} ${start}%, ${color} ${end}%`,
     });
@@ -119,7 +121,7 @@ export const DocumentStatusDonut = ({ documents }: { documents: SharedLegalDocum
             })}
           />
           <div {...stylex.props(styles.total)}>
-            <span {...stylex.props(styles.totalValue)}>{number.format(documents.length)}</span>
+            <span {...stylex.props(styles.totalValue)}>{number.format(total)}</span>
             <span {...stylex.props(styles.totalLabel)}>{t('sharedLegal.documentTotal')}</span>
           </div>
         </div>
