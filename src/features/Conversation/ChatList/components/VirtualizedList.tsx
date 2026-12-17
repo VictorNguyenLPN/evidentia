@@ -25,7 +25,6 @@ import {
   messageStateSelectors,
   useConversationStore,
   useConversationStoreApi,
-  virtuaListSelectors,
 } from '../../store';
 import { VLIST_CLASS_NAME } from '../constants';
 import {
@@ -42,7 +41,6 @@ import type { ResolvedMessageDeepLink } from '../utils/messageDeepLink';
 import { AutoScroll } from './AutoScroll';
 import { AT_BOTTOM_THRESHOLD } from './AutoScroll/constants';
 import { useAutoScrollEnabled } from './AutoScroll/useAutoScrollEnabled';
-import { BackBottom } from './BackBottom';
 import { HistoryPageError } from './HistoryPageError';
 import { HistoryPageSkeleton } from './HistoryPageSkeleton';
 import { PrintTranscript } from './PrintTranscript';
@@ -165,7 +163,6 @@ const VirtualizedList = memo<VirtualizedListProps>(
     const loadLaterMessages = useConversationStore((s) => s.loadLaterMessages);
     const registerVirtuaScrollMethods = useConversationStore((s) => s.registerVirtuaScrollMethods);
     const setScrollState = useConversationStore((s) => s.setScrollState);
-    const scrollToBottom = useConversationStore((s) => s.scrollToBottom);
     const resetVisibleItems = useConversationStore((s) => s.resetVisibleItems);
     const setActiveIndex = useConversationStore((s) => s.setActiveIndex);
 
@@ -347,14 +344,6 @@ const VirtualizedList = memo<VirtualizedListProps>(
       }
     }, [isSecondLastMessageFromUser, lastMessageId, setScrollState]);
 
-    // BackBottom is an explicit request to follow again. While streaming, a
-    // smooth scroll aims at the bottom measured at click time and lands short
-    // once the reply has grown, so jump instead and let auto-scroll take over.
-    const handleBackBottom = useCallback(() => {
-      setScrollState({ autoScrollDetached: false });
-      scrollToBottom(!messageStateSelectors.isAIGenerating(storeApi.getState()));
-    }, [scrollToBottom, setScrollState, storeApi]);
-
     const handleScrollEnd = useCallback(() => {
       setScrollState({ isScrolling: false });
     }, [setScrollState]);
@@ -465,11 +454,6 @@ const VirtualizedList = memo<VirtualizedListProps>(
       return [...merged].sort((a, b) => a - b);
     }, [dataSource, streamingIndices, selectionMessageIds]);
 
-    const atBottom = useConversationStore(virtuaListSelectors.atBottom);
-    // The bottom of a forward transcript with rounds still to load is not the
-    // conversation's end.
-    const hasLaterMessages = useConversationStore(dataSelectors.hasLaterMessages);
-
     // The ChatInput's floating overlay (TodoProgress + QueueTray) covers the
     // bottom of this scroll viewport like a layer. Extend VList's internal
     // padding-bottom by the overlay height so the last message can still be
@@ -520,12 +504,6 @@ const VirtualizedList = memo<VirtualizedListProps>(
       >
         {/* Pinned to the list viewport top; only renders while multi-selecting */}
         <MessageForwardSelectToHere />
-        {/* Debug Inspector - placed outside VList so it won't be recycled by the virtual list */}
-        {devDockMounted && (
-          <Suspense fallback={null}>
-            <DebugInspector />
-          </Suspense>
-        )}
         {/* Without a hint virtua sizes unmeasured rows at 40px, so the first frame
             of a topic mounts every row that fits viewport + buffer at 40px —
             ~20 rows of long replies, each a full markdown parse, for 1–2 visible. */}
@@ -622,15 +600,13 @@ const VirtualizedList = memo<VirtualizedListProps>(
             );
           }}
         </VList>
-        {/* BackBottom is placed outside VList so it remains visible regardless of scroll position */}
-        <WideScreenContainer style={{ position: 'relative' }}>
-          <BackBottom
-            atBottom={atBottom}
-            bottomOffset={overlayHeight}
-            visible={!atBottom && !hasLaterMessages}
-            onScrollToBottom={handleBackBottom}
-          />
-        </WideScreenContainer>
+        {devDockMounted && (
+          <WideScreenContainer style={{ position: 'relative' }}>
+            <Suspense fallback={null}>
+              <DebugInspector />
+            </Suspense>
+          </WideScreenContainer>
+        )}
         {printable && <PrintTranscript dataSource={dataSource} itemContent={itemContent} />}
       </div>
     );

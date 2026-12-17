@@ -9,11 +9,7 @@ import { useDevDockMounted } from '@/hooks/useDevDockMounted';
 import { messageStateSelectors, useConversationStore, virtuaListSelectors } from '../../../store';
 import { AT_BOTTOM_THRESHOLD } from './constants';
 
-export const ScrollDebugThresholdOverlay = memo<{ atBottom: boolean }>(({ atBottom }) => {
-  const mounted = useDevDockMounted();
-  const enabled = useDevDockStore((s) => s.scrollDebug);
-  if (!mounted || !enabled) return null;
-
+const ScrollDebugThresholdOverlay = memo<{ atBottom: boolean }>(({ atBottom }) => {
   return (
     <div
       style={{
@@ -209,7 +205,12 @@ const DebugInspector = memo(() => {
 
   if (typeof document === 'undefined') return null;
 
-  return createPortal(panel, document.body);
+  return (
+    <>
+      <ScrollDebugThresholdOverlay atBottom={atBottom} />
+      {createPortal(panel, document.body)}
+    </>
+  );
 });
 
 DebugInspector.displayName = 'DebugInspector';

@@ -359,7 +359,6 @@ export default {
   'artifact.thought': 'Thought process',
   'artifact.unknownTitle': 'Untitled Work',
   'availableAgents': 'Available Agents',
-  'backToBottom': 'Jump to latest',
   'beforeUnload.confirmLeave': 'A request is still running. Leave anyway?',
   'builtinCopilot': 'Built-in Copilot',
   'chatList.earlierHistoryError': "Couldn't load earlier messages",

@@ -54,7 +54,7 @@ describe('scrollToBottom', () => {
     expect(methods.scrollToIndex).not.toHaveBeenCalled();
   });
 
-  it('keeps the smooth BackBottom scroll on virtua', () => {
+  it('scrolls smoothly to the last virtua item when requested', () => {
     const { methods, store } = createStoreWithMethods();
 
     store.getState().scrollToBottom(true);

@@ -84,7 +84,6 @@
   "audioPlayer.play": "Phát âm thanh",
   "audioPlayer.seek": "Tua âm thanh",
   "availableAgents": "Tác nhân khả dụng",
-  "backToBottom": "Chuyển đến tin nhắn mới nhất",
   "backgroundActivity.alertDesc": "{{name}} đang sử dụng {{memory}} bộ nhớ và {{cpu}} CPU.",
   "backgroundActivity.cpu": "CPU",
   "backgroundActivity.details": "Xem chi tiết",
