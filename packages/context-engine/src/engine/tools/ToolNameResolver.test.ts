@@ -640,6 +640,31 @@ describe('ToolNameResolver', () => {
     // recover the identifier from the manifest instead of silently dropping
     // the call (which previously caused empty assistant bubbles).
     describe('resolve - missing-prefix fallback', () => {
+      it.each([
+        { expected: 1, offered: ['lobe-web-browsing____search'] },
+        { expected: 0, offered: ['lobe-web-browsing____search', 'lobe-web-browsing____crawl'] },
+        { expected: 0, offered: [] },
+        { expected: 0, offered: undefined },
+      ])(
+        'repairs a bare browsing identifier only for one offered API ($offered)',
+        ({ expected, offered }) => {
+          const toolCalls = singleToolCall('{"query":"test"}', 'lobe-web-browsing');
+          const manifests = {
+            'lobe-web-browsing': {
+              api: ['search', 'crawl'].map((name) => ({ description: '', name, parameters: {} })),
+              identifier: 'lobe-web-browsing',
+              meta: {},
+              type: 'builtin' as const,
+            },
+          };
+
+          const result = resolver.resolve(toolCalls, manifests, offered);
+          expect(result).toHaveLength(expected);
+          if (expected)
+            expect(result[0]).toMatchObject({ apiName: 'search', identifier: 'lobe-web-browsing' });
+        },
+      );
+
       it('should recover identifier when bare API name uniquely matches a manifest', () => {
         const toolCalls = [
           {
