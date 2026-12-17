@@ -1,11 +1,11 @@
 import { deserializeParts } from '@lobechat/utils';
 import { type MarkdownProps } from '@lobehub/ui';
-import { memo } from 'react';
+import { memo, type ReactNode } from 'react';
 
 import { LOADING_FLAT } from '@/const/message';
-import { MarkdownMessage } from '@/features/Conversation/Markdown';
 
 import { normalizeThinkTags, processWithArtifact } from '../../utils/markdown';
+import { AnswerMarkdown } from './AnswerMarkdown';
 import { ContentLoading } from './ContentLoading';
 import { RichContentRenderer } from './RichContentRenderer';
 
@@ -18,6 +18,7 @@ const DisplayContent = memo<{
   isMultimodal?: boolean;
   isToolCallGenerating?: boolean;
   markdownProps?: Omit<MarkdownProps, 'className' | 'style' | 'children'>;
+  references?: ReactNode;
   tempDisplayContent?: string;
 }>(
   ({
@@ -27,6 +28,7 @@ const DisplayContent = memo<{
     isToolCallGenerating,
     hasImages,
     isMultimodal,
+    references,
     tempDisplayContent,
     id,
   }) => {
@@ -39,11 +41,14 @@ const DisplayContent = memo<{
     const contentParts = isMultimodal ? deserializeParts(tempDisplayContent || content) : null;
 
     return contentParts ? (
-      <RichContentRenderer parts={contentParts} />
+      <>
+        <RichContentRenderer parts={contentParts} />
+        {!generating && references}
+      </>
     ) : (
-      <MarkdownMessage data-assistant-markdown="" {...markdownProps}>
+      <AnswerMarkdown {...markdownProps} generating={generating} references={references}>
         {message}
-      </MarkdownMessage>
+      </AnswerMarkdown>
     );
   },
 );

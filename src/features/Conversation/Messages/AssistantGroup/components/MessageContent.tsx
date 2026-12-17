@@ -4,7 +4,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 
 import { LOADING_FLAT } from '@/const/message';
-import { MarkdownMessage } from '@/features/Conversation/Markdown';
+import { AnswerMarkdown } from '@/features/Conversation/Messages/components/AnswerMarkdown';
 import { ContentLoading } from '@/features/Conversation/Messages/components/ContentLoading';
 import {
   NoReplyNotice,
@@ -88,26 +88,29 @@ const MessageContent = memo<MessageContentProps>(
 
     const isSingleLine = (message || '').split('\n').length <= 2;
     const isToolSingleLine = hasTools && isSingleLine;
+    const publicLaw = search?.publicLaw;
 
     return (
       content && (
         <>
           {drawer}
-          <MarkdownMessage
+          <AnswerMarkdown
             {...markdownProps}
             className={stylex.props(isToolSingleLine && styles.pWithTool).className}
-            data-assistant-markdown=""
+            generating={isGenerating}
+            references={
+              publicLaw && (publicLaw.references?.length || publicLaw.sources?.length) ? (
+                <PublicLawSources
+                  content={content}
+                  hasWebCitations={!!search?.citations?.length}
+                  messageId={id}
+                  search={publicLaw}
+                />
+              ) : undefined
+            }
           >
             {message}
-          </MarkdownMessage>
-          {search?.publicLaw && (
-            <PublicLawSources
-              content={content}
-              hasWebCitations={!!search.citations?.length}
-              messageId={id}
-              search={search.publicLaw}
-            />
-          )}
+          </AnswerMarkdown>
         </>
       )
     );

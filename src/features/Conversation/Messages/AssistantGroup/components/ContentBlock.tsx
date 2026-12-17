@@ -164,7 +164,7 @@ const ContentBlock = memo<ContentBlockProps>(
             <Reasoning {...reasoning} id={id} />
           </SafeBoundary>
         )}
-        {showMessageContent && (
+        {!isReasoning && showMessageContent && (
           <SafeBoundary variant="alert">
             <MessageContent
               contentOverride={contentOverride}

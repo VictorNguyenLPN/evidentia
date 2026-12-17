@@ -296,8 +296,15 @@ export const fetchSSE = async (url: string, options: RequestInit & FetchSSEOptio
   let thinkingBuffer = '';
   let thinkingBufferTimer: ReturnType<typeof setTimeout> | null = null;
 
-  // Create a function to handle buffer flushing
-  const flushThinkingBuffer = () => {
+  const flushThinking = () => {
+    if (thinkingBufferTimer) {
+      clearTimeout(thinkingBufferTimer);
+      thinkingBufferTimer = null;
+    }
+
+    thinkingController.stopAnimation();
+    thinkingController.flushQueue();
+
     if (thinkingBuffer) {
       options.onMessageHandle?.({ text: thinkingBuffer, type: 'reasoning' });
       thinkingBuffer = '';
@@ -390,6 +397,7 @@ export const fetchSSE = async (url: string, options: RequestInit & FetchSSEOptio
           // skip empty text
           if (!data) break;
 
+          flushThinking();
           if (shouldSkipTextProcessing) {
             output += data;
             options.onMessageHandle?.({ text: data, type: 'text' });
@@ -465,10 +473,7 @@ export const fetchSSE = async (url: string, options: RequestInit & FetchSSEOptio
 
             // If timer not set yet, create one
             if (!thinkingBufferTimer) {
-              thinkingBufferTimer = setTimeout(() => {
-                flushThinkingBuffer();
-                thinkingBufferTimer = null;
-              }, BUFFER_INTERVAL);
+              thinkingBufferTimer = setTimeout(flushThinking, BUFFER_INTERVAL);
             }
           }
 
@@ -491,6 +496,7 @@ export const fetchSSE = async (url: string, options: RequestInit & FetchSSEOptio
         }
 
         case 'content_part': {
+          flushThinking();
           // For content_part, accumulate text content to output
           // This is critical for Gemini 2.5 models which use content_part instead of text events
           if (data.partType === 'text' && data.content) {
@@ -529,17 +535,12 @@ export const fetchSSE = async (url: string, options: RequestInit & FetchSSEOptio
   // so like abort, we don't need to call onFinish
   if (response) {
     textController.stopAnimation();
-    thinkingController.stopAnimation();
+    flushThinking();
 
     // Ensure all buffered data is processed
     if (bufferTimer) {
       clearTimeout(bufferTimer);
       flushTextBuffer();
-    }
-
-    if (thinkingBufferTimer) {
-      clearTimeout(thinkingBufferTimer);
-      flushThinkingBuffer();
     }
 
     if (response.ok) {
@@ -553,7 +554,6 @@ export const fetchSSE = async (url: string, options: RequestInit & FetchSSEOptio
       const observationId = response.headers.get(LOBE_CHAT_OBSERVATION_ID);
 
       textController.flushQueue();
-      thinkingController.flushQueue();
 
       await options?.onFinish?.(output, {
         grounding,

@@ -22,6 +22,24 @@ afterEach(() => {
 });
 
 describe('fetchSSE', () => {
+  it.each([
+    ['fadeIn', 'text', 'Answer'],
+    ['none', 'content_part', { content: 'Answer', partType: 'text' }],
+    ['smooth', 'text', 'Answer'],
+  ] as const)('emits all buffered reasoning before %s %s output', async (mode, event, data) => {
+    const onMessageHandle = vi.fn();
+    vi.mocked(fetchEventSource).mockImplementationOnce(async (_, options) => {
+      await options.onopen(new Response());
+      options.onmessage?.({ data: JSON.stringify('Reasoning'), event: 'reasoning', id: '' });
+      options.onmessage?.({ data: JSON.stringify(data), event, id: '' });
+    });
+
+    await fetchSSE('/', { onMessageHandle, responseAnimation: mode });
+
+    expect(onMessageHandle).toHaveBeenNthCalledWith(1, { text: 'Reasoning', type: 'reasoning' });
+    expect(onMessageHandle).toHaveBeenNthCalledWith(2, expect.objectContaining({ type: event }));
+  });
+
   it('should handle text event correctly', async () => {
     const mockOnMessageHandle = vi.fn();
     const mockOnFinish = vi.fn();

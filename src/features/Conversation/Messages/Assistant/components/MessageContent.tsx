@@ -73,28 +73,31 @@ const MessageContent = memo<UIChatMessage>(
         )}
         {showFileChunks && <FileChunks data={chunksList} />}
         {!showStepDetails && reasoning}
-        {noReplyReason ? (
-          <NoReplyNotice reason={noReplyReason} />
-        ) : (
-          <DisplayContent
-            content={content}
-            generating={isLoading && !isReasoning}
-            hasImages={showImageItems}
-            id={id}
-            isMultimodal={metadata?.isMultimodal}
-            isToolCallGenerating={isToolCallGenerating}
-            markdownProps={markdownProps}
-            tempDisplayContent={metadata?.tempDisplayContent}
-          />
-        )}
-        {publicLaw && (
-          <PublicLawSources
-            content={content}
-            hasWebCitations={!!search?.citations?.length}
-            messageId={id}
-            search={publicLaw}
-          />
-        )}
+        {!isReasoning &&
+          (noReplyReason ? (
+            <NoReplyNotice reason={noReplyReason} />
+          ) : (
+            <DisplayContent
+              content={content}
+              generating={isLoading}
+              hasImages={showImageItems}
+              id={id}
+              isMultimodal={metadata?.isMultimodal}
+              isToolCallGenerating={isToolCallGenerating}
+              markdownProps={markdownProps}
+              tempDisplayContent={metadata?.tempDisplayContent}
+              references={
+                publicLaw && (publicLaw.references?.length || publicLaw.sources?.length) ? (
+                  <PublicLawSources
+                    content={content}
+                    hasWebCitations={!!search?.citations?.length}
+                    messageId={id}
+                    search={publicLaw}
+                  />
+                ) : undefined
+              }
+            />
+          ))}
         {showImageItems && <ImageFileListViewer items={imageList} />}
       </Flexbox>
     );

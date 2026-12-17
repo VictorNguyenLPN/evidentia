@@ -449,6 +449,26 @@ describe('AssistantGroup ContentBlock', () => {
     expect(screen.getByText('reasoning')).toBeInTheDocument();
   });
 
+  it('shows answer content once the reasoning phase has ended', () => {
+    const block = () => (
+      <ContentBlock
+        assistantId="assistant-1"
+        content="Answer"
+        id="block-1"
+        reasoning={{ content: 'Reasoning' }}
+      />
+    );
+    isInReasoningMock = true;
+    const { rerender } = render(block());
+    expect(screen.getByText('reasoning')).toBeInTheDocument();
+    expect(screen.queryByText('message content')).not.toBeInTheDocument();
+
+    isInReasoningMock = false;
+    rerender(block());
+    expect(screen.getByText('reasoning')).toBeInTheDocument();
+    expect(screen.getByText('message content')).toBeInTheDocument();
+  });
+
   it('renders the error below the content when a turn errors after streaming content', () => {
     render(
       <ContentBlock
