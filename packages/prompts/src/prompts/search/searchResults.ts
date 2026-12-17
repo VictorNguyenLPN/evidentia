@@ -1,6 +1,7 @@
 import { escapeXmlAttr, escapeXmlContent } from './xmlEscape';
 
 export interface SearchResultItem {
+  citationNumber?: number;
   content?: string;
   imgSrc?: string;
   publishedDate?: string | null;
@@ -41,6 +42,8 @@ export const searchResultsPrompt = (results: SearchResultItem[]): string => {
         `title="${escapeXmlAttr(item.title)}"`,
         `url="${escapeXmlAttr(item.url)}"`,
       ];
+
+      if (item.citationNumber) attrs.push(`citationNumber="${item.citationNumber}"`);
 
       if (item.publishedDate) {
         attrs.push(`publishedDate="${escapeXmlAttr(item.publishedDate)}"`);

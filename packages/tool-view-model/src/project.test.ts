@@ -303,7 +303,7 @@ describe('search-result projectors', () => {
       pluginState,
     } as Partial<UIChatMessage>);
 
-  it('drops web search hits and keeps the small fields beside them', () => {
+  it('keeps web reference links from legacy results and drops the hit bodies', () => {
     const results = Array.from({ length: 12 }, (_, index) => ({
       content: 'x'.repeat(400),
       title: `hit ${index}`,
@@ -325,6 +325,11 @@ describe('search-result projectors', () => {
     expect(projected.pluginState).toEqual({
       costTime: 812,
       query: 'lobehub',
+      referenceSources: results.map(({ content, title, url }) => ({
+        excerpt: content.slice(0, 300),
+        title,
+        url,
+      })),
       resultCount: 12,
       resultNumbers: 12,
     });

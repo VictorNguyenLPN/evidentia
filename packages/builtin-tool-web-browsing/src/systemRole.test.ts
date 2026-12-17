@@ -40,9 +40,8 @@ describe('web browsing systemPrompt', () => {
     expect(prompt.length).toBeLessThan(1400);
   });
 
-  it('shows the footnote citation as renderable markdown, not inline code', () => {
-    expect(prompt).toContain('[^1]: [');
-    expect(prompt).not.toContain('`[^1]');
-    expect(prompt).not.toContain('[^1].`');
+  it('asks for an inline numbered link using the exact tool URL', () => {
+    expect(prompt).toContain('Claim [1](https://example.org)');
+    expect(prompt).toContain('Separate citations with spaces');
   });
 });
