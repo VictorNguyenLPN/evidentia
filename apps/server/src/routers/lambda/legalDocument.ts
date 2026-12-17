@@ -1,14 +1,8 @@
 import { DEFAULT_FILE_EMBEDDING_MODEL_ITEM } from '@lobechat/const';
-import {
-  SHARED_LEGAL_TEXT_MAX_PAGE,
-  SHARED_LEGAL_TEXT_MAX_QUERY,
-  SHARED_LEGAL_TEXT_MIN_QUERY,
-} from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
 import { LegalDocumentModel } from '@/database/models/legalDocument';
-import { searchLegalDocumentText } from '@/database/models/legalDocumentTextSearch';
 import { authedProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { getServerDefaultFilesConfig } from '@/server/globalConfig';
@@ -29,12 +23,4 @@ export const legalDocumentRouter = router({
       return document;
     }),
   list: legalProcedure.query(({ ctx }) => new LegalDocumentModel(ctx.serverDB).list()),
-  searchText: legalProcedure
-    .input(
-      z.object({
-        page: z.number().int().min(1).max(SHARED_LEGAL_TEXT_MAX_PAGE).default(1),
-        query: z.string().trim().min(SHARED_LEGAL_TEXT_MIN_QUERY).max(SHARED_LEGAL_TEXT_MAX_QUERY),
-      }),
-    )
-    .query(({ ctx, input }) => searchLegalDocumentText(ctx.serverDB, input)),
 });

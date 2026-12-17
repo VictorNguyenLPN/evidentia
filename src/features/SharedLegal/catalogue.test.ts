@@ -55,6 +55,7 @@ describe('legal catalogue', () => {
       '100/2015/QH13',
     ]);
     expect(catalogueView(docs, query('q=100/2015')).rows).toHaveLength(1);
+    expect(catalogueView(docs, query('q=hinh su 100/2015')).rows).toHaveLength(0);
     expect(catalogueView([law('1', { title: 'Đăng ký' })], query('q=dang ky')).rows).toHaveLength(
       1,
     );

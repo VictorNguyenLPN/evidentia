@@ -1,18 +1,6 @@
 export default {
   'libraries.embeddingNoChunks': 'No text chunks to embed',
   'libraries.embeddingWaitingForChunks': 'Waiting for chunks',
-  'sharedLegal.searchMode': 'Search mode',
-  'sharedLegal.metadataMode': 'Title or number',
-  'sharedLegal.textMode': 'Document text',
-  'sharedLegal.textQuery': 'Enter a phrase from the document',
-  'sharedLegal.searchText': 'Search',
-  'sharedLegal.textSearchHelp':
-    'Enter at least {{count}} characters to search headings and paragraphs.',
-  'sharedLegal.noTextMatches': 'No headings or paragraphs match this phrase.',
-  'sharedLegal.preamble': 'Preamble',
-  'sharedLegal.textPrevious': 'Previous',
-  'sharedLegal.textNext': 'Next',
-  'sharedLegal.textPage': 'Page {{page}}',
   'sharedLegal.backToCatalogue': 'Back to public documents',
   'sharedLegal.metadataOnly':
     'Only document metadata is available here. Open the source for the text.',

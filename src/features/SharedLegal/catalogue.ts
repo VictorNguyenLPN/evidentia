@@ -81,7 +81,9 @@ export const catalogueView = (
   const rows = documents
     .filter(
       (doc) =>
-        (!needle || normalizeSearchText(`${doc.title} ${doc.identity}`).includes(needle)) &&
+        (!needle ||
+          normalizeSearchText(doc.title).includes(needle) ||
+          normalizeSearchText(doc.identity).includes(needle)) &&
         (!query.type ||
           (query.type === 'unknown' ? !doc.documentType : doc.documentType === query.type)) &&
         (!query.status ||

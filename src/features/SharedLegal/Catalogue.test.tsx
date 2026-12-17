@@ -62,14 +62,13 @@ vi.mock('@/features/Favorites', () => ({
 vi.mock('@/store/legalDocument/store', () => ({
   useLegalDocumentStore: (
     selector: (
-      state: Pick<LegalDocumentState, 'lists' | 'detail' | 'embeddingSummaries' | 'textSearches'>,
+      state: Pick<LegalDocumentState, 'lists' | 'detail' | 'embeddingSummaries'>,
     ) => unknown,
   ) =>
     selector({
       lists: mocks.documents ? { all: mocks.documents } : {},
       detail: mocks.details,
       embeddingSummaries: mocks.embeddingSummary ? { all: mocks.embeddingSummary } : {},
-      textSearches: {},
     }),
 }));
 vi.mock('@/store/legalDocument/action', () => ({
@@ -93,7 +92,6 @@ vi.mock('@/store/legalDocument/action', () => ({
       isValidating: mocks.detailValidating,
       revalidate: mocks.retry,
     }),
-    useTextSearch: () => ({ isHydrated: true, isValidating: false, revalidate: mocks.retry }),
   },
 }));
 vi.mock('react-i18next', () => ({
@@ -174,18 +172,16 @@ beforeEach(() => {
 });
 
 describe('legal catalogue controls', () => {
-  it('lets readers switch to document-text search and return to their catalogue filters', () => {
-    open('?q=Law+03&view=list');
+  it('opens the catalogue and keeps the title filter on legacy document-text URLs', () => {
+    open('?searchMode=text&text=Legal+text&textPage=2&q=Law+03&view=list');
 
-    fireEvent.click(screen.getByText('Document text', { exact: true }));
-    expect(screen.getByRole('textbox', { name: 'Enter a phrase from the document' })).toBeVisible();
-    expect(screen.getByTestId('location')).toHaveTextContent('searchMode=text');
-
-    fireEvent.click(screen.getByText('Title or number', { exact: true }));
-    expect(screen.getByRole('link', { name: 'Law 03' })).toBeVisible();
-    expect(screen.getByTestId('location')).toHaveTextContent(
-      '/public-documents?q=Law+03&view=list',
+    expect(screen.getByRole('textbox', { name: 'Search by title or document number' })).toHaveValue(
+      'Law 03',
     );
+    expect(screen.queryByRole('group', { name: 'Search mode' })).not.toBeInTheDocument();
+    expect(screen.getByRole('table')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Law 03' })).toBeVisible();
+    expect(screen.queryByRole('link', { name: 'Law 01' })).not.toBeInTheDocument();
   });
 
   it('shows zero coverage and an empty model list state for the empty vector store', () => {
@@ -517,7 +513,7 @@ describe('legal catalogue controls', () => {
     fireEvent.change(input, { target: { value: '1/2025' } });
     expect(screen.getByTestId('location').textContent).not.toContain('page=2');
     expect(screen.getByRole('link', { name: 'Law 01' })).toBeTruthy();
-    fireEvent.change(input, { target: { value: 'no such law' } });
+    fireEvent.change(input, { target: { value: 'Legal text' } });
     expect(screen.getByText('No documents match these filters.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
     expect(screen.getByText('Showing 1–20 of 42 documents')).toBeTruthy();

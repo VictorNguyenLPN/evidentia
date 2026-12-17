@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { eq, inArray } from 'drizzle-orm';
+import { inArray } from 'drizzle-orm';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
@@ -9,7 +9,6 @@ import {
   legalDocuments,
 } from '../../schemas/legalDocument';
 import { LegalDocumentModel } from '../legalDocument';
-import { searchLegalDocumentText } from '../legalDocumentTextSearch';
 
 const db = await getTestDB();
 const id = 'shared-law-model-test';
@@ -22,77 +21,6 @@ afterEach(async () => {
 });
 
 describe('shared legal read model', () => {
-  it('finds Vietnamese phrases in readable text with stable sections and paginates each section once', async () => {
-    const example = 'Quyền sử dụng đất đặc biệt';
-    const paragraph = `${'Lời dẫn. '.repeat(70)}${example.normalize('NFD')} áp dụng.`;
-    const section = {
-      children: [{ children: [], heading: 'Khoản 1', paragraphs: [paragraph, example] }],
-      heading: 'Điều 1',
-      paragraphs: [],
-    };
-    await db.insert(legalDocuments).values([
-      {
-        body: {
-          preamble: [example],
-          sections: Array.from({ length: 15 }, () => section),
-        },
-        id,
-        identity: '12/2025',
-        issueDate: '2025-01-10',
-        metadata: { internal: 'private import metadata' },
-        sourceSha256: 'a'.repeat(64),
-        sourceUrl: 'https://vbpl.vn/example',
-        title: 'Example law',
-        warningCount: 0,
-      },
-      {
-        body: { preamble: [], sections: [] },
-        id: coverageIds[0],
-        identity: '13/2025',
-        metadata: {},
-        sourceSha256: 'b'.repeat(64),
-        sourceUrl: 'https://vbpl.vn/example-2',
-        title: example,
-        warningCount: 0,
-      },
-    ]);
-    const first = await searchLegalDocumentText(db, {
-      page: 1,
-      query: 'QUYEN   SU DUNG DAT DAC BIET',
-    });
-    expect(first.hasMore).toBe(true);
-    expect(first.hits).toHaveLength(15);
-    expect(first.hits[0]).toEqual({
-      id,
-      identity: '12/2025',
-      issueDate: '2025-01-10',
-      match: { end: example.length, start: 0 },
-      path: [],
-      section: null,
-      snippet: example,
-      title: 'Example law',
-    });
-    const nested = first.hits[1];
-    expect(nested).toMatchObject({ path: [0, 0], section: 'Điều 1 · Khoản 1' });
-    expect(nested.snippet).toMatch(/^….*Quyền sử dụng đất đặc biệt áp dụng\.$/);
-    expect(nested.snippet.slice(nested.match.start, nested.match.end)).toBe(example);
-    const second = await searchLegalDocumentText(db, { page: 2, query: example });
-    expect(second.hasMore).toBe(false);
-    expect(second.hits.map((hit) => hit.path)).toEqual([[14, 0]]);
-    expect(await searchLegalDocumentText(db, { page: 1, query: '%_%' })).toEqual({
-      hasMore: false,
-      hits: [],
-    });
-    await db
-      .update(legalDocuments)
-      .set({ body: { preamble: [], sections: [] }, sourceSha256: 'c'.repeat(64) })
-      .where(eq(legalDocuments.id, id));
-    expect(await searchLegalDocumentText(db, { page: 1, query: example })).toEqual({
-      hasMore: false,
-      hits: [],
-    });
-  });
-
   it('reads only curated global documents and never returns source chunks or import metadata', async () => {
     const updatedAt = new Date('2025-01-02T00:00:00Z');
     await db.insert(legalDocuments).values({
