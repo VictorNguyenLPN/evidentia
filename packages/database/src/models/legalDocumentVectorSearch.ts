@@ -2,6 +2,7 @@ import type { FilesConfigItem } from '@lobechat/types';
 import { sql } from 'drizzle-orm';
 
 import type { LobeChatDatabase } from '../types';
+import { canonicalLegalSource } from './legalDocumentCatalogue';
 
 interface LegalDocumentSearchHit {
   chunkId: string;
@@ -30,16 +31,23 @@ export const findLegalDocumentArticleChunks = async (
     ? sql`AND EXISTS (SELECT 1 FROM jsonb_array_elements_text(${hierarchy}) AS heading
         WHERE heading ~* ${`^Khoản[[:space:]]+${clause}([[:space:].:–—-]|$)`})`
     : sql.empty();
+  const source = canonicalLegalSource(sql`law.source_url`, sql`law.id`);
+  const amendmentSource = canonicalLegalSource(sql`amending_law.source_url`, sql`amending_law.id`);
   const query = sql`
     WITH matching AS MATERIALIZED (
-      SELECT chunk.id, chunk.metadata AS "chunkMeta", law.metadata AS "lawMeta"
-      FROM legal_documents law
-      JOIN legal_document_chunks chunk ON chunk.document_id = law.id
-      WHERE upper(law.identity) = upper(${identity})
-        AND EXISTS (SELECT 1 FROM jsonb_array_elements_text(${hierarchy}) AS heading
-          WHERE heading ~* ${articlePattern})
-        ${clauseFilter}
-      ORDER BY law.id, chunk.index
+      SELECT id, "chunkMeta", "lawMeta" FROM (
+        SELECT DISTINCT ON (${source}, law.source_sha256, ${hierarchy}, chunk.text)
+          chunk.id, chunk.metadata AS "chunkMeta", law.metadata AS "lawMeta",
+          law.id AS document_id, chunk.index
+        FROM legal_documents law
+        JOIN legal_document_chunks chunk ON chunk.document_id = law.id
+        WHERE upper(law.identity) = upper(${identity})
+          AND EXISTS (SELECT 1 FROM jsonb_array_elements_text(${hierarchy}) AS heading
+            WHERE heading ~* ${articlePattern})
+          ${clauseFilter}
+        ORDER BY ${source}, law.source_sha256, ${hierarchy}, chunk.text, law.id, chunk.index
+      ) AS distinct_matches
+      ORDER BY document_id, index
       LIMIT 5
     ), amendment_refs AS MATERIALIZED (
       SELECT DISTINCT version #>> '{sourcePayload,source_doc_title}' AS title,
@@ -49,18 +57,24 @@ export const findLegalDocumentArticleChunks = async (
       JOIN LATERAL jsonb_path_query("lawMeta", '$.legal.provisionVersions[*]') AS version
         ON version->>'eventKey' = ref->>'eventKey'
     ), amendments AS (
-      SELECT DISTINCT replacement.id
-      FROM amendment_refs
-      JOIN legal_documents amending_law
-        ON amending_law.title = amendment_refs.title
-      CROSS JOIN LATERAL (
-        SELECT id FROM legal_document_chunks
-        WHERE document_id = amending_law.id
-          AND metadata #>> '{legal,provisionId}' = amendment_refs."provisionId"
-        ORDER BY index
-        LIMIT 5
-      ) AS replacement
-      ORDER BY replacement.id
+      SELECT id FROM (
+        SELECT DISTINCT ON (${amendmentSource}, amending_law.source_sha256,
+          amendment_refs."provisionId", replacement.text)
+          replacement.id
+        FROM amendment_refs
+        JOIN legal_documents amending_law
+          ON amending_law.title = amendment_refs.title
+        CROSS JOIN LATERAL (
+          SELECT id, text FROM legal_document_chunks
+          WHERE document_id = amending_law.id
+            AND metadata #>> '{legal,provisionId}' = amendment_refs."provisionId"
+          ORDER BY index
+          LIMIT 5
+        ) AS replacement
+        ORDER BY ${amendmentSource}, amending_law.source_sha256,
+          amendment_refs."provisionId", replacement.text, replacement.id
+      ) AS distinct_amendments
+      ORDER BY id
       LIMIT 5
     ), sources AS (
       SELECT id, 0 AS priority FROM amendments
@@ -100,18 +114,30 @@ export const searchLegalDocumentVectors = async (
         SELECT chunk_id, embedding <=> ${JSON.stringify(vector)}::vector AS distance
         FROM compatible_vectors
         WHERE vector_norm(embedding) > 0
-        ORDER BY distance, chunk_id LIMIT 5
+        ORDER BY distance, chunk_id LIMIT 20
+      ), distinct_hits AS (
+        SELECT DISTINCT ON (source, law.source_sha256, hierarchy, excerpt)
+          chunk.id, nearest.distance, source, hierarchy, excerpt
+        FROM nearest
+        JOIN legal_document_chunks chunk ON chunk.id = nearest.chunk_id
+        JOIN legal_documents law ON law.id = chunk.document_id
+        CROSS JOIN LATERAL (
+          SELECT ${canonicalLegalSource(sql`law.source_url`, sql`law.id`)} AS source,
+            chunk.metadata #> '{legal,hierarchyPath}' AS hierarchy,
+            left(chunk.text, ${excerptLength}) AS excerpt
+        ) identity
+        ORDER BY source, law.source_sha256, hierarchy, excerpt, nearest.distance, chunk.id
       )
       SELECT chunk.id AS "chunkId", law.id AS "documentId", law.identity, law.title,
         law.updated_at AS "documentUpdatedAt",
         law.effect_date AS "effectDate", law.effect_status AS "effectStatus",
-        chunk.metadata #> '{legal,hierarchyPath}' AS "hierarchyPath",
-        left(chunk.text, ${excerptLength}) AS excerpt,
-        1 - nearest.distance AS score
-      FROM nearest
-      JOIN legal_document_chunks chunk ON chunk.id = nearest.chunk_id
+        distinct_hits.hierarchy AS "hierarchyPath",
+        distinct_hits.excerpt,
+        1 - distinct_hits.distance AS score
+      FROM distinct_hits
+      JOIN legal_document_chunks chunk ON chunk.id = distinct_hits.id
       JOIN legal_documents law ON law.id = chunk.document_id
-      ORDER BY nearest.distance, chunk.id
+      ORDER BY distinct_hits.distance, chunk.id LIMIT 5
     `);
     return rows;
   });
