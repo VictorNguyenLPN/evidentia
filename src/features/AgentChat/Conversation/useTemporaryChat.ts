@@ -169,6 +169,11 @@ export const useTemporaryChat = (agentId: string, active: boolean) => {
         });
     } finally {
       if (currentRequest.current === controller) {
+        const updatedAt = Date.now();
+        update({
+          metadata: { ...assistant.metadata, processingDuration: updatedAt - assistant.createdAt },
+          updatedAt,
+        });
         currentRequest.current = undefined;
         setGeneratingId(undefined);
       }

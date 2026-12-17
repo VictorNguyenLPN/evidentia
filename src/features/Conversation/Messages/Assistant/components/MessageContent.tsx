@@ -1,5 +1,6 @@
 import { LOADING_FLAT } from '@lobechat/const';
 import { type UIChatMessage } from '@lobechat/types';
+import { formatDuration } from '@lobechat/utils';
 import { Flexbox } from '@lobehub/ui';
 import { memo, use } from 'react';
 
@@ -17,7 +18,7 @@ import { SearchGrounding } from '../../components/SearchGrounding';
 import { useMarkdown } from '../useMarkdown';
 
 const MessageContent = memo<UIChatMessage>(
-  ({ id, tools, content, chunksList, search, imageList, metadata, ...props }) => {
+  ({ id, tools, content, chunksList, search, imageList, metadata, createdAt, ...props }) => {
     const { drawer, markdownProps } = useMarkdown(id, !!tools?.length, content);
     // Use ConversationStore instead of ChatStore
     const generating = useConversationStore(messageStateSelectors.isMessageGenerating(id));
@@ -50,12 +51,25 @@ const MessageContent = memo<UIChatMessage>(
     const publicLaw = search?.publicLaw;
     const reasoning = showReasoning && <Reasoning {...props.reasoning} id={id} />;
     const publicLawStep = publicLaw && <PublicLawSearchStatus search={publicLaw} />;
+    const duration =
+      metadata?.processingDuration ??
+      metadata?.performance?.latency ??
+      props.performance?.latency ??
+      metadata?.latency;
     return (
       <Flexbox gap={8} id={id}>
         {drawer}
         {showStepDetails
           ? (publicLaw || showReasoning) && (
-              <ProcessFold defaultExpanded>
+              <ProcessFold
+                defaultExpanded
+                runningSince={isLoading ? createdAt : undefined}
+                durationText={
+                  duration !== undefined && Number.isFinite(duration)
+                    ? formatDuration(duration, { trimZero: true })
+                    : undefined
+                }
+              >
                 <Flexbox gap={4}>
                   {publicLawStep}
                   {reasoning}

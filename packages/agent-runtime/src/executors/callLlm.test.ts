@@ -229,12 +229,27 @@ describe('callLlm executor', () => {
     const stream = createStreamSink();
     const host = createHost(transport.llm, messages, stream);
 
-    await callLlm(host)(
-      { payload: { ...instruction.payload, parentMessageId: 'steer-1' }, type: 'call_llm' },
-      createState(),
-      { phase: 'user_input' },
-    );
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2026-11-11T15:22:53.043Z'));
+    try {
+      await callLlm(host)(
+        { payload: { ...instruction.payload, parentMessageId: 'steer-1' }, type: 'call_llm' },
+        createState(),
+        { phase: 'user_input' },
+      );
+    } finally {
+      clock.mockRestore();
+    }
 
+    expect(messages.update).toHaveBeenCalledWith(
+      'assistant-1',
+      expect.objectContaining({ metadata: expect.objectContaining({ processingDuration: 5000 }) }),
+    );
+    expect(stream.publishEvent).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ processingDuration: 5000 }),
+        type: 'stream_end',
+      }),
+    );
     const streamStart = vi
       .mocked(stream.publishEvent)
       .mock.calls.find(([event]) => event.type === 'stream_start');

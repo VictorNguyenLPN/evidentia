@@ -766,19 +766,19 @@ describe('createGatewayEventHandler — stream lifecycle events', () => {
       expect(store.completeOperation).not.toHaveBeenCalledWith('op-1');
     });
 
-    it('applies finalContent before ending a reasoning-only stream', async () => {
+    it('applies final content and processing time before ending a reasoning-only stream', async () => {
       const store = createMockStore();
       const handler = createHandler(store);
 
       handler(makeEvent('stream_chunk', { chunkType: 'reasoning', reasoning: 'thinking text' }));
-      handler(makeEvent('stream_end', { finalContent: 'final answer' }));
+      handler(makeEvent('stream_end', { finalContent: 'final answer', processingDuration: 5200 }));
       await flush();
 
       expect(store.internal_dispatchMessage).toHaveBeenCalledWith(
         {
           id: 'msg-initial',
           type: 'updateMessage',
-          value: { content: 'final answer' },
+          value: { content: 'final answer', metadata: { processingDuration: 5200 } },
         },
         { operationId: 'op-1' },
       );
