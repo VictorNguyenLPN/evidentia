@@ -52,6 +52,7 @@ Read the relevant skill, not the entire catalog:
 - `testing`: focused Vitest/E2E checks and regression coverage.
 - `acceptance`: inspect changed behavior on the actual local app.
 - `review`: review a diff or PR when requested.
+- Use `code-review-and-quality` as a checklist for detailed code reviews. Follow this guide for delegation and focused checks. Run test mutations in an isolated checkout. [Skill](.agents/skills/code-review-and-quality/SKILL.md) · [Upstream](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/code-review-and-quality)
 
 ## File layout
 
