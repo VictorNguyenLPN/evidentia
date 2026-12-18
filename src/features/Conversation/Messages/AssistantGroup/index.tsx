@@ -5,7 +5,7 @@ import type { AssistantContentBlock, EmojiReaction, UISignalCallbacksBlock } fro
 import { Flexbox, Tag } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import type { MouseEventHandler, ReactNode } from 'react';
-import { memo, Suspense, use, useCallback, useMemo } from 'react';
+import { memo, Suspense, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MESSAGE_ACTION_BAR_PORTAL_ATTRIBUTES } from '@/const/messageActionPortal';
@@ -25,7 +25,6 @@ import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors, userProfileSelectors } from '@/store/user/selectors';
 import { sx } from '@/styles/sx';
 
-import { ConversationStepDetailsContext } from '../../components/ConversationStepDetailsContext';
 import { ReactionDisplay } from '../../components/Reaction';
 import { useAgentMeta } from '../../hooks';
 import {
@@ -153,14 +152,9 @@ const GroupMessage = memo<GroupMessageProps>(
     const streamingExpandLevel = useUserStore(
       userGeneralSettingsSelectors.workflowStreamingExpandLevel,
     );
-    const showStepDetails = use(ConversationStepDetailsContext);
     const workflowExpandLevel = useMemo(
-      () =>
-        resolveWorkflowExpandLevel(
-          defaultWorkflowExpandLevel ?? (showStepDetails ? 'full' : undefined),
-          streamingExpandLevel,
-        ),
-      [defaultWorkflowExpandLevel, showStepDetails, streamingExpandLevel],
+      () => resolveWorkflowExpandLevel(defaultWorkflowExpandLevel, streamingExpandLevel),
+      [defaultWorkflowExpandLevel, streamingExpandLevel],
     );
 
     // Collect fileList from all children blocks

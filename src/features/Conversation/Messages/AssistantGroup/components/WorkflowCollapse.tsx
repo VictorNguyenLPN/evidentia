@@ -3,7 +3,7 @@ import { Accordion, ActionIcon, cssVar, Flexbox, Icon, Spin, Text } from '@lobeh
 import { Check, HandIcon, Maximize2, Minimize2, X } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import * as motion from 'motion/react-m';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useAutoScroll } from '@/hooks/useAutoScroll';
@@ -12,6 +12,7 @@ import { operationSelectors } from '@/store/chat/slices/operation/selectors';
 import { shinyTextStyles } from '@/styles';
 import { useDensity } from '@/styles/density';
 
+import { ConversationResponseActiveContext } from '../../../components/ConversationStepDetailsContext';
 import { StepStatusBox } from '../../../components/StepStatusBox';
 import { STEP_ACTION_ICON_SIZE, STEP_TRIGGER_STYLES } from '../../../components/stepTriggerStyles';
 import { messageStateSelectors, useConversationStore } from '../../../store';
@@ -169,6 +170,7 @@ const WorkflowCollapse = memo<WorkflowCollapseProps>(
     workflowChromeComplete = false,
   }) => {
     const { t } = useTranslation('chat');
+    const responseActive = use(ConversationResponseActiveContext);
     const { compact, density } = useDensity();
     const toolCallsUnit = t('task.metrics.toolCallsShort');
     const allTools = useMemo(() => collectTools(blocks), [blocks]);
@@ -223,35 +225,39 @@ const WorkflowCollapse = memo<WorkflowCollapseProps>(
     // Open means open: every level that isn't an explicit summary row resolves
     // to the full list. `semi`'s height cap only ever bought a second hop (⤢)
     // on exactly the long tool lists people open the row to read.
-    const streamingInitialLevel: WorkflowExpandLevel = streamingDefault ?? 'full';
+    const streamingInitialLevel: WorkflowExpandLevel =
+      responseActive === undefined ? (streamingDefault ?? 'full') : 'full';
     // A finished turn folds back down to its summary row: opening a topic
     // should read as a conversation, not as a wall of every tool that ran.
     // Inspecting the list stays one click away — and that click lands on the
     // full list (see manualExpandLevel), so nothing is two hops deep.
-    const completionInitialLevel: WorkflowExpandLevel = completionDefault ?? 'collapsed';
+    const completionInitialLevel: WorkflowExpandLevel =
+      responseActive === undefined ? (completionDefault ?? 'collapsed') : 'collapsed';
+    const expansionComplete = responseActive === undefined ? allComplete : !responseActive;
 
     const [expandLevel, setExpandLevel] = useState<WorkflowExpandLevel>(() =>
-      allComplete ? completionInitialLevel : streamingInitialLevel,
+      expansionComplete ? completionInitialLevel : streamingInitialLevel,
     );
     const userOpenedRef = useRef(false);
-    const prevCompleteRef = useRef(allComplete);
+    const prevExpansionCompleteRef = useRef(expansionComplete);
     const prevSuppressRef = useRef(suppressAutoCollapse);
 
     useEffect(() => {
-      const wasComplete = prevCompleteRef.current;
-      prevCompleteRef.current = allComplete;
+      const wasComplete = prevExpansionCompleteRef.current;
+      prevExpansionCompleteRef.current = expansionComplete;
       const wasSuppressed = prevSuppressRef.current;
       prevSuppressRef.current = suppressAutoCollapse;
 
-      if (!allComplete && wasComplete) {
+      if (!expansionComplete && wasComplete) {
         userOpenedRef.current = false;
         setExpandLevel(streamingInitialLevel);
         return;
       }
 
-      const autoCollapsable = !userOpenedRef.current && allTools.length > 0;
+      const autoCollapsable =
+        responseActive === false || (!userOpenedRef.current && allTools.length > 0);
 
-      if (allComplete && !wasComplete) {
+      if (expansionComplete && !wasComplete) {
         if (!suppressAutoCollapse && autoCollapsable) setExpandLevel(completionInitialLevel);
         return;
       }
@@ -261,14 +267,15 @@ const WorkflowCollapse = memo<WorkflowCollapseProps>(
       // path where the parent ends up NOT folding into ProcessFold (e.g. a
       // tool-only turn with no final answer), so nothing else will collapse this
       // workflow — apply the completion level now instead.
-      if (allComplete && wasSuppressed && !suppressAutoCollapse && autoCollapsable) {
+      if (expansionComplete && wasSuppressed && !suppressAutoCollapse && autoCollapsable) {
         setExpandLevel(completionInitialLevel);
       }
     }, [
-      allComplete,
       allTools.length,
-      streamingInitialLevel,
       completionInitialLevel,
+      expansionComplete,
+      responseActive,
+      streamingInitialLevel,
       suppressAutoCollapse,
     ]);
 

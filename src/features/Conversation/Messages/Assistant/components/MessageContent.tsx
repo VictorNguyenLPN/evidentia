@@ -4,7 +4,10 @@ import { formatDuration } from '@lobechat/utils';
 import { Flexbox } from '@lobehub/ui';
 import { memo, use } from 'react';
 
-import { ConversationStepDetailsContext } from '../../../components/ConversationStepDetailsContext';
+import {
+  ConversationResponseActiveContext,
+  ConversationStepDetailsContext,
+} from '../../../components/ConversationStepDetailsContext';
 import { messageStateSelectors, useConversationStore } from '../../../store';
 import { CollapsedMessage } from '../../AssistantGroup/components/CollapsedMessage';
 import { ProcessFold } from '../../AssistantGroup/components/ProcessFold';
@@ -28,6 +31,7 @@ const MessageContent = memo<UIChatMessage>(
     const showStepDetails = use(ConversationStepDetailsContext);
 
     const isLoading = generating || isCreating;
+    const responseActive = isLoading || isReasoning;
     const isToolCallGenerating = isLoading && (content === LOADING_FLAT || !content) && !!tools;
 
     const showSearch = !!search && (!!search.citations?.length || !!search.imageResults?.length);
@@ -57,54 +61,55 @@ const MessageContent = memo<UIChatMessage>(
       props.performance?.latency ??
       metadata?.latency;
     return (
-      <Flexbox gap={8} id={id}>
-        {drawer}
-        {showStepDetails
-          ? (publicLaw || showReasoning) && (
-              <ProcessFold
-                defaultExpanded
-                runningSince={isLoading ? createdAt : undefined}
-                durationText={
-                  duration !== undefined && Number.isFinite(duration)
-                    ? formatDuration(duration, { trimZero: true })
-                    : undefined
-                }
-              >
-                <Flexbox gap={4}>
-                  {publicLawStep}
-                  {reasoning}
-                </Flexbox>
-              </ProcessFold>
-            )
-          : publicLawStep}
-        {showSearch && (
-          <SearchGrounding
-            citations={search?.citations}
-            imageResults={search?.imageResults}
-            imageSearchQueries={search?.imageSearchQueries}
-            searchQueries={search?.searchQueries}
-          />
-        )}
-        {showFileChunks && <FileChunks data={chunksList} />}
-        {!showStepDetails && reasoning}
-        {!isReasoning &&
-          (noReplyReason ? (
-            <NoReplyNotice reason={noReplyReason} />
-          ) : (
-            <DisplayContent
-              content={content}
-              generating={isLoading}
-              hasImages={showImageItems}
-              id={id}
-              isMultimodal={metadata?.isMultimodal}
-              isToolCallGenerating={isToolCallGenerating}
-              markdownProps={markdownProps}
-              publicLaw={publicLaw}
-              tempDisplayContent={metadata?.tempDisplayContent}
+      <ConversationResponseActiveContext value={showStepDetails ? responseActive : undefined}>
+        <Flexbox gap={8} id={id}>
+          {drawer}
+          {showStepDetails
+            ? (publicLaw || showReasoning) && (
+                <ProcessFold
+                  runningSince={responseActive ? createdAt : undefined}
+                  durationText={
+                    duration !== undefined && Number.isFinite(duration)
+                      ? formatDuration(duration, { trimZero: true })
+                      : undefined
+                  }
+                >
+                  <Flexbox gap={4}>
+                    {publicLawStep}
+                    {reasoning}
+                  </Flexbox>
+                </ProcessFold>
+              )
+            : publicLawStep}
+          {showSearch && (
+            <SearchGrounding
+              citations={search?.citations}
+              imageResults={search?.imageResults}
+              imageSearchQueries={search?.imageSearchQueries}
+              searchQueries={search?.searchQueries}
             />
-          ))}
-        {showImageItems && <ImageFileListViewer items={imageList} />}
-      </Flexbox>
+          )}
+          {showFileChunks && <FileChunks data={chunksList} />}
+          {!showStepDetails && reasoning}
+          {!isReasoning &&
+            (noReplyReason ? (
+              <NoReplyNotice reason={noReplyReason} />
+            ) : (
+              <DisplayContent
+                content={content}
+                generating={isLoading}
+                hasImages={showImageItems}
+                id={id}
+                isMultimodal={metadata?.isMultimodal}
+                isToolCallGenerating={isToolCallGenerating}
+                markdownProps={markdownProps}
+                publicLaw={publicLaw}
+                tempDisplayContent={metadata?.tempDisplayContent}
+              />
+            ))}
+          {showImageItems && <ImageFileListViewer items={imageList} />}
+        </Flexbox>
+      </ConversationResponseActiveContext>
     );
   },
 );

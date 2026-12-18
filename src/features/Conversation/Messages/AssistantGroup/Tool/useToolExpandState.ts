@@ -3,6 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 const AUTO_EXPAND_DELAY = 100;
 
 interface ToolExpandStateOptions {
+  /** Close the card when the response finishes, even if it was opened manually. */
+  collapseByDefault?: boolean;
   /** The manifest forbids collapsing this card. */
   isAlwaysExpand: boolean;
   /** The card should show its detail without a click (manifest default or pending intervention). */
@@ -17,7 +19,11 @@ interface ToolExpandStateOptions {
  * A card that only starts needing it later (e.g. an intervention turns pending)
  * still opens after a short delay.
  */
-export const useToolExpandState = ({ isAlwaysExpand, needExpand }: ToolExpandStateOptions) => {
+export const useToolExpandState = ({
+  collapseByDefault,
+  isAlwaysExpand,
+  needExpand,
+}: ToolExpandStateOptions) => {
   const [showDebug, setShowDebug] = useState(false);
   const [showToolRender, setShowToolRender] = useState(needExpand);
 
@@ -33,10 +39,15 @@ export const useToolExpandState = ({ isAlwaysExpand, needExpand }: ToolExpandSta
   );
 
   useEffect(() => {
+    if (collapseByDefault) {
+      setShowDebug(false);
+      setShowToolRender(false);
+      return;
+    }
     if (!needExpand) return;
     const timer = setTimeout(() => setShowToolRender(true), AUTO_EXPAND_DELAY);
     return () => clearTimeout(timer);
-  }, [needExpand]);
+  }, [collapseByDefault, needExpand]);
 
   return { handleExpand, setShowDebug, showDebug, showToolRender };
 };

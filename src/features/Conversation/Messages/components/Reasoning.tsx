@@ -12,7 +12,7 @@ import {
 import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
-import { ConversationStepDetailsContext } from '../../components/ConversationStepDetailsContext';
+import { ConversationResponseActiveContext } from '../../components/ConversationStepDetailsContext';
 import { messageStateSelectors, useConversationStore } from '../../store';
 import { RichContentRenderer } from './RichContentRenderer';
 
@@ -41,7 +41,7 @@ interface ReasoningProps {
 const Reasoning = memo<ReasoningProps>(
   ({ content = '', contentOmitted, duration, id, isMultimodal, tempDisplayContent }) => {
     const isReasoning = useConversationStore(messageStateSelectors.isMessageInReasoning(id));
-    const showStepDetails = use(ConversationStepDetailsContext);
+    const responseActive = use(ConversationResponseActiveContext);
     const temporary = useConversationStore((s) => s.context.temporary);
     const transitionMode = useUserStore(userGeneralSettingsSelectors.transitionMode);
 
@@ -156,10 +156,10 @@ const Reasoning = memo<ReasoningProps>(
     );
 
     useEffect(() => {
-      if (!showStepDetails) return;
+      if (!responseActive) return;
       const frame = requestAnimationFrame(() => handleOpenChange(true));
       return () => cancelAnimationFrame(frame);
-    }, [entryKey, handleOpenChange, showStepDetails]);
+    }, [entryKey, handleOpenChange, responseActive]);
 
     const resolvedContent = content || loadedReasoning?.content || '';
     const resolvedIsMultimodal = isMultimodal ?? loadedReasoning?.isMultimodal;
@@ -172,7 +172,6 @@ const Reasoning = memo<ReasoningProps>(
     return (
       <Thinking
         content={thinkingContent}
-        defaultExpanded={showStepDetails}
         duration={duration ?? loadedReasoning?.duration}
         error={hasError}
         loading={loading}

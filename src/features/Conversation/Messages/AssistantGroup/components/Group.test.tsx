@@ -2,11 +2,14 @@
  * @vitest-environment happy-dom
  */
 import { cleanup, render, screen } from '@testing-library/react';
-import type { ReactNode } from 'react';
+import { type ReactNode, use } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { LOADING_FLAT } from '@/const/message';
-import { ConversationStepDetailsContext } from '@/features/Conversation/components/ConversationStepDetailsContext';
+import {
+  ConversationResponseActiveContext,
+  ConversationStepDetailsContext,
+} from '@/features/Conversation/components/ConversationStepDetailsContext';
 import type { AssistantContentBlock } from '@/types/index';
 
 import { Group } from './Group';
@@ -81,6 +84,7 @@ vi.mock('./WorkflowCollapse', () => ({
   }) => (
     <div
       data-chrome-complete={String(!!workflowChromeComplete)}
+      data-response-active={use(ConversationResponseActiveContext)}
       data-testid="workflow-segment"
       data-blocks={JSON.stringify(
         blocks.map(
@@ -108,21 +112,8 @@ vi.mock('./WorkflowCollapse', () => ({
 }));
 
 vi.mock('./ProcessFold', () => ({
-  ProcessFold: ({
-    children,
-    defaultExpanded,
-    stepCount,
-  }: {
-    children?: ReactNode;
-    defaultExpanded?: boolean;
-    durationText?: string;
-    stepCount: number;
-  }) => (
-    <div
-      data-default-expanded={String(!!defaultExpanded)}
-      data-step-count={stepCount}
-      data-testid="process-fold"
-    >
+  ProcessFold: ({ children, stepCount }: { children?: ReactNode; stepCount: number }) => (
+    <div data-step-count={stepCount} data-testid="process-fold">
       {children}
     </div>
   ),
@@ -545,23 +536,28 @@ describe('Group', () => {
     expect(fold).toHaveAttribute('data-step-count', '2');
   });
 
-  it('opens the completed process by default in detailed chat', () => {
-    render(
+  it('keeps nested steps active until the response finishes in detailed chat', () => {
+    mockOperations = [{ metadata: {}, status: 'running' }];
+    const view = (content: string) => (
       <ConversationStepDetailsContext value>
         <Group
           enableProcessFold
+          isLatestItem
+          blocks={[blk(runningChecksInput()), blk({ content, id: 'block-2' })]}
           id="assistant-1"
-          isLatestItem={false}
           messageIndex={0}
-          blocks={[
-            blk(runningChecksInput()),
-            blk({ content: 'Here is the final answer.', id: 'block-2' }),
-          ]}
         />
-      </ConversationStepDetailsContext>,
+      </ConversationStepDetailsContext>
     );
+    const { rerender } = render(view('Here is the final answer'));
+    expect(screen.queryByTestId('process-fold')).not.toBeInTheDocument();
+    expect(screen.getByTestId('workflow-segment')).toHaveAttribute('data-response-active', 'true');
 
-    expect(screen.getByTestId('process-fold')).toHaveAttribute('data-default-expanded', 'true');
+    mockOperations = [{ metadata: { visibleLoadingDone: true }, status: 'running' }];
+    rerender(view('Here is the final answer.'));
+    const workflow = screen.getByTestId('workflow-segment');
+    expect(workflow).toHaveAttribute('data-response-active', 'false');
+    expect(screen.getByTestId('process-fold')).toContainElement(workflow);
   });
 
   it('folds as soon as the operation’s visible output ends, before terminal completion', () => {

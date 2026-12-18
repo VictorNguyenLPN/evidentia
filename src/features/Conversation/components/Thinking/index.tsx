@@ -2,7 +2,7 @@ import { Accordion, Button, Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import type { CSSProperties, ReactNode } from 'react';
-import { memo, useEffect, useState } from 'react';
+import { memo, use, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ConversationTextLines } from '@/components/Skeleton/Conversation/TextLines';
@@ -10,6 +10,7 @@ import { MarkdownMessage } from '@/features/Conversation/Markdown';
 import { useDensity } from '@/styles/density';
 import { type ChatCitationItem } from '@/types/index';
 
+import { ConversationResponseActiveContext } from '../ConversationStepDetailsContext';
 import { STEP_TRIGGER_STYLES } from '../stepTriggerStyles';
 import { ThinkingTitle as Title } from './Title';
 
@@ -31,7 +32,6 @@ const styles = stylex.create({
 interface ThinkingProps {
   citations?: ChatCitationItem[];
   content?: string | ReactNode;
-  defaultExpanded?: boolean;
   duration?: number;
   error?: boolean;
   loading?: boolean;
@@ -45,7 +45,6 @@ interface ThinkingProps {
 const Thinking = memo<ThinkingProps>((props) => {
   const {
     content,
-    defaultExpanded = false,
     duration,
     error,
     loading,
@@ -57,19 +56,20 @@ const Thinking = memo<ThinkingProps>((props) => {
     thinkingAnimated,
   } = props;
   const { t } = useTranslation('common');
-  const [showDetail, setShowDetail] = useState(defaultExpanded || !!thinking);
+  const responseActive = use(ConversationResponseActiveContext);
+  const autoExpand = responseActive ?? (thinking ? true : undefined);
+  const [state, setState] = useState({ autoExpand, showDetail: autoExpand ?? false });
+  if (state.autoExpand !== autoExpand) {
+    setState({ autoExpand, showDetail: autoExpand ?? state.showDetail });
+  }
   const { compact, density } = useDensity();
-
-  useEffect(() => {
-    if (thinking) setShowDetail(true);
-  }, [thinking]);
 
   return (
     <Accordion
       indicatorPlacement="inline"
       style={style}
       styles={{ ...STEP_TRIGGER_STYLES[density], content: { padding: 0 } }}
-      value={showDetail ? ['thinking'] : []}
+      value={state.showDetail ? ['thinking'] : []}
       items={[
         {
           children: (
@@ -109,7 +109,7 @@ const Thinking = memo<ThinkingProps>((props) => {
       ]}
       onValueChange={(keys) => {
         const open = keys.length > 0;
-        setShowDetail(open);
+        setState({ autoExpand, showDetail: open });
         onOpenChange?.(open);
       }}
     />
