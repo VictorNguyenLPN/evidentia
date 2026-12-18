@@ -244,6 +244,7 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   acceptance: rw('acceptance:read', 'acceptance:write'),
   // the discussion on an acceptance follows the acceptance itself
   acceptanceComment: rw('acceptance:read', 'acceptance:write'),
+  admin: 'blocked',
   agent: rw('agent:read', 'agent:write'),
   // an agent's identity assets (mail / wallet / service). Reading and
   // managing accounts is ordinary agent read/write; installing a *credential*
@@ -374,6 +375,7 @@ export const TRPC_NAMESPACE_API_KEY_RULES: Record<string, TrpcNamespaceScopeRule
   oauthApp: 'blocked',
   oauthDeviceFlow: 'blocked',
   pageShare: rw('chat:read', 'chat:write'),
+  personalResourceShare: 'blocked',
   plugin: rw('agent:read', 'agent:write'),
   project: rw('agent:read', 'agent:write'),
   projectReview: 'blocked',
