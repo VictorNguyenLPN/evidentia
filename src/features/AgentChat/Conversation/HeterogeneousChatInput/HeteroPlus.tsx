@@ -3,14 +3,13 @@
 import { cssVar, Icon, Upload } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import dayjs from 'dayjs';
-import { CalendarClockIcon, CheckIcon, FileUp, PlusIcon, TargetIcon, TypeIcon } from 'lucide-react';
+import { CalendarClockIcon, CheckIcon, FileUp, PlusIcon, TypeIcon } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type ActionDropdownMenuItems } from '@/features/ChatInput/ActionBar/components/ActionDropdown';
 import { ChatInputAction } from '@/features/ChatInput/ActionBar/components/ChatInputAction';
 import { SubmenuChevron } from '@/features/ChatInput/ActionBar/components/SubmenuChevron';
-import { insertGoalTag } from '@/features/ChatInput/InputEditor/ActionTag/goalTag';
 import { useChatInputStore } from '@/features/ChatInput/store';
 import { useConversationStore } from '@/features/Conversation';
 
@@ -34,15 +33,8 @@ const styles = stylex.create({
 /**
  * The hetero action bar's `+` menu.
  *
- * Mirrors the agent composer's Plus, but carries only what a heterogeneous run
- * actually has: file/image upload, the formatting-toolbar toggle and "Send
- * later". The agent Plus is not reused — most of it (web search, skills,
- * knowledge base, gateway mode) has no meaning for a CLI agent, and a menu of
- * mostly-inapplicable rows is worse than a small one.
- *
- * Picking a time here only *arms* the send (`scheduledSendAt`); it creates
- * nothing. The send button remains the single commit action, and the armed state
- * is shown next to it by `ScheduledSendChip`.
+ * The upload uses provider-specific validation. Picking a time sets
+ * `scheduledSendAt` for the next send and shows the time in `ScheduledSendChip`.
  */
 interface HeteroPlusProps {
   /** The agent's CLI adapter type — decides whether picked images are accepted. */
@@ -54,11 +46,7 @@ const HeteroPlus = memo<HeteroPlusProps>(({ providerType }) => {
   const { t: tEditor } = useTranslation('editor');
   const [open, setOpen] = useState(false);
 
-  const [editor, showTypoBar, setShowTypoBar] = useChatInputStore((s) => [
-    s.editor,
-    s.showTypoBar,
-    s.setShowTypoBar,
-  ]);
+  const [showTypoBar, setShowTypoBar] = useChatInputStore((s) => [s.showTypoBar, s.setShowTypoBar]);
 
   const scheduledSendAt = useConversationStore((s) => s.scheduledSendAt);
   const setScheduledSendAt = useConversationStore((s) => s.setScheduledSendAt);
@@ -126,18 +114,6 @@ const HeteroPlus = memo<HeteroPlusProps>(({ providerType }) => {
         onCheckedChange: (checked: boolean) => setShowTypoBar(checked),
         type: 'switch',
       },
-      // Goal creation shares the standard input's goal chip.
-      { type: 'divider' },
-      {
-        icon: TargetIcon,
-        key: 'set-topic-goal',
-        // Same string as the chip it inserts — see the agent composer's Plus.
-        label: tEditor('slash.goal'),
-        onClick: () => {
-          setOpen(false);
-          insertGoalTag(editor, tEditor('slash.goal'));
-        },
-      },
     ];
   }, [
     t,
@@ -146,7 +122,6 @@ const HeteroPlus = memo<HeteroPlusProps>(({ providerType }) => {
     setShowTypoBar,
     armSchedule,
     scheduledSendAt,
-    editor,
     beforeUpload,
     onFiles,
   ]);
@@ -156,8 +131,6 @@ const HeteroPlus = memo<HeteroPlusProps>(({ providerType }) => {
       icon={PlusIcon}
       open={open}
       size={{ blockSize: 32, borderRadius: 16, size: 18 }}
-      // Not the agent Plus's tooltip — it promises skills / context, which this
-      // menu does not have.
       title={t('input.heteroPlus.tooltip')}
       tooltipProps={{ placement: 'top' }}
       dropdown={{

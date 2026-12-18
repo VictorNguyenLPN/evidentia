@@ -316,9 +316,7 @@ const ChatInput = memo<ChatInputProps>(
     // can square the top corners of OpStatusTray when it sits flush below.
     const hasTodos = (selectCurrentTurnTodosFromMessages(dbMessages)?.items.length ?? 0) > 0;
 
-    // Detect whether OpStatusTray will render so LinkedGoalTray — which sits flush
-    // below it — can square its top corners and merge with the status strip instead
-    // of showing a seam, and the send area can drop its duplicate running spinner.
+    // Match the tray's visibility when spacing adjacent controls.
     const hasOpStatus = useChatStore(isOpStatusVisible(context));
 
     // Computed state
@@ -590,7 +588,7 @@ const ChatInput = memo<ChatInputProps>(
             {!disableQueue && hasQueuedMessages && <QueueTray />}
             <TodoProgress topAttached={!disableQueue && hasQueuedMessages} />
             <OpStatusTray topAttached={(!disableQueue && hasQueuedMessages) || hasTodos} />
-            {isDesktop && (
+            {isDesktop && feature?.agentActions !== false && (
               <LinkedGoalTray
                 topAttached={(!disableQueue && hasQueuedMessages) || hasTodos || hasOpStatus}
               />
