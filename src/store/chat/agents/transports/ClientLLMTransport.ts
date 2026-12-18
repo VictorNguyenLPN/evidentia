@@ -22,12 +22,18 @@ import {
   isEmptyModelCompletion,
   ModelEmptyError,
 } from '@lobechat/model-runtime/errors';
-import type { ChatMessageError, MessageMetadata, ModelReasoning } from '@lobechat/types';
-import { ChatErrorType } from '@lobechat/types';
+import type {
+  ChatMessageError,
+  GroundingSearch,
+  MessageMetadata,
+  ModelReasoning,
+} from '@lobechat/types';
+import { ChatErrorType, PublicLawSearchSchema } from '@lobechat/types';
 import { toRecord } from '@lobechat/utils/object';
 import { t } from 'i18next';
 
 import { chatService } from '@/services/chat';
+import { messageService } from '@/services/message';
 import { getFileStoreState } from '@/store/file/store';
 import { sleep } from '@/utils/sleep';
 
@@ -239,7 +245,7 @@ export class ClientLLMTransport implements LLMTransport {
     const assistantMessageId = this.context.session.assistantMessageId;
     if (!assistantMessageId) throw new Error('Client call_llm stream started without a message id');
 
-    const { groupId, subAgentId, topicId } = operation.context;
+    const { agentShareId, groupId, subAgentId, topicId } = operation.context;
     const agentId = groupId && subAgentId ? subAgentId : operation.context.agentId!;
     const modelParameters = input.context.modelParameters as ClientLLMModelParameters | undefined;
     if (!modelParameters) throw new Error('Client call_llm requires prepared model parameters');
@@ -247,6 +253,20 @@ export class ClientLLMTransport implements LLMTransport {
     const offeredToolNames = (input.context.resolvedTools?.tools ?? []).map(
       (tool) => tool.function.name,
     );
+    let publicLawSave: Promise<void> | undefined;
+    const onGroundingUpdate = (search: GroundingSearch) => {
+      this.dispatchMessage(assistantMessageId, { search });
+      if (topicId && !agentShareId && search.publicLaw?.status === 'found') {
+        publicLawSave ??= messageService
+          .batchMutateOrThrow([
+            { id: assistantMessageId, type: 'updateMessage', value: { search } },
+          ])
+          .then(() => undefined)
+          .catch(() => {
+            console.warn('Failed to save public law sources before generation completed');
+          });
+      }
+    };
     const handler = new StreamingHandler(
       {
         agentId,
@@ -268,7 +288,7 @@ export class ClientLLMTransport implements LLMTransport {
             }),
           });
         },
-        onGroundingUpdate: (search) => this.dispatchMessage(assistantMessageId, { search }),
+        onGroundingUpdate,
         onImagesUpdate: (imageList) => this.dispatchMessage(assistantMessageId, { imageList }),
         onReasoningComplete: (operationId) => this.context.get().completeOperation(operationId),
         onReasoningStart: () => {
@@ -321,7 +341,10 @@ export class ClientLLMTransport implements LLMTransport {
           metadata: this.context.metadata,
           operationId: this.context.operationId,
           onErrorHandle: (error) => {
-            streamError = createStreamExecutionError(error);
+            const { publicLaw, ...body } = toRecord(error.body) ?? {};
+            const search = PublicLawSearchSchema.safeParse(publicLaw).data;
+            if (search?.status === 'found') onGroundingUpdate({ publicLaw: search });
+            streamError = createStreamExecutionError(publicLaw ? { ...error, body } : error);
           },
           onFinish: async (
             _content,
@@ -349,6 +372,7 @@ export class ClientLLMTransport implements LLMTransport {
     } catch (error) {
       streamError = error;
     }
+    await publicLawSave;
 
     const interrupted =
       operation.abortController.signal.aborted ||

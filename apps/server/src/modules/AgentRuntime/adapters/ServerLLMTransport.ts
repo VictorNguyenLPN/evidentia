@@ -342,6 +342,18 @@ export class ServerLLMTransport implements LLMTransport {
   }
 
   async runAttempt(input: LLMAttemptInput): Promise<LLMAttemptExecution> {
+    const publicLaw = input.state.world?.publicLawSearch;
+    if (input.assistantMessageId && publicLaw?.status === 'found') {
+      try {
+        const saved = await this.ctx.messageModel.updateAssistantPublicLawSearch(
+          input.assistantMessageId,
+          publicLaw,
+        );
+        if (!saved) log('Public law sources could not be saved to the assistant message');
+      } catch {
+        log('Failed to save public law sources before generation');
+      }
+    }
     const site = await this.getExecutionSite(input.provider, input.state);
 
     if (site.site === 'unavailable') {
