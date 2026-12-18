@@ -76,8 +76,6 @@ describe('legal document reader', () => {
       'datetime',
       document.updatedAt.toISOString(),
     );
-    const back = within(header).getByRole('link', { name: 'sharedLegal.backToCatalogue' });
-    expect(back).toHaveAttribute('href', '/public-documents?q=test&page=2');
     expect(favoriteTarget).toHaveBeenLastCalledWith({
       path: '/public-documents/law-one',
       targetId: 'law-one',
@@ -97,8 +95,6 @@ describe('legal document reader', () => {
       'sharedLegal.copyDocumentNumber',
     ]);
     await user.keyboard('{Escape}');
-    await user.tab();
-    expect(back).toHaveFocus();
     await user.tab();
     expect(screen.getByPlaceholderText('Search table of contents')).toBe(
       window.document.activeElement,

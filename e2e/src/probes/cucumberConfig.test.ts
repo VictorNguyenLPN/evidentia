@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest';
 describe('Cucumber support discovery', () => {
   it('loads runtime support and steps without importing Vitest test files', async () => {
     const { runConfiguration } = await loadConfiguration({ file: 'cucumber.config.js' });
-    const paths = await Array.fromAsync(glob(runConfiguration.support.requirePaths ?? []));
+    const paths: string[] = [];
+    for await (const path of glob(runConfiguration.support.requirePaths ?? [])) paths.push(path);
 
     expect(paths.some((path) => path.endsWith('/support/seedTestUser.ts'))).toBe(true);
     expect(paths.some((path) => path.endsWith('/steps/hooks.ts'))).toBe(true);
