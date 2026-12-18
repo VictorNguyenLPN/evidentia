@@ -29,11 +29,13 @@ jobs:
     name: Lint & Type Check
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      build: ${{ steps.changed.outputs.build }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Setup environment
         uses: ./.github/actions/setup-env
@@ -51,12 +53,10 @@ jobs:
         run: bun run type-check
 
       - name: Test changed modules
-        shell: bash
-        run: |
-          mapfile -d '' files < <(git diff --name-only --diff-filter=AM -z HEAD^1 HEAD)
-          if ((${#files[@]})); then
-            bun run check --test "${files[@]}"
-          fi
+        id: changed
+        env:
+          CI_CHANGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bun scripts/ci/checkChanges.ts
 
       - name: Check circular imports
         run: bun run lint:circular
@@ -71,7 +71,8 @@ jobs:
 
   build:
     name: Web Build
-    if: github.event_name == 'workflow_dispatch'
+    needs: check
+    if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
