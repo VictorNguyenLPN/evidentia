@@ -6,7 +6,7 @@
 
 An AI workspace for Vietnamese legal research. Ask the Legal Agent a question, find public legal documents, or organize your research in a shared project.
 
-[What's new in beta.2](docs/releases/0.1.0-beta.2.md) · [System specification](docs/development/evidentia-system-specification.md)
+[What's new in beta.3](docs/releases/0.1.0-beta.3.md) · [System specification](docs/development/evidentia-system-specification.md)
 
 ## Local development
 
