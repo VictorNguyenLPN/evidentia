@@ -73,6 +73,7 @@ const inlineInputStyle = {
 
 const inlineInputSlots: ChatInputProps['styles'] = {
   body: {
+    containerType: 'inline-size',
     display: 'flex',
     flexDirection: 'column',
     gridArea: '2 / 2',

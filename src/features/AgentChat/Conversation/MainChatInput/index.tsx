@@ -2,6 +2,7 @@
 
 import { type ChatInputProps as EditorChatInputProps } from '@lobehub/editor/react';
 import { createModal, Flexbox, useModalContext } from '@lobehub/ui';
+import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -35,6 +36,16 @@ const promptTransformRightActions: ActionKeys[] = [
 const chatRightActions: ActionKeys[] = ['model', 'voiceMessage'];
 const chatInputFeature = { agentActions: false };
 const sendButtonProps = { shape: 'round' } as const;
+
+const styles = stylex.create({
+  placeholder: {
+    display: 'block',
+    maxWidth: '100cqi',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+});
 
 // Keep the editor wrapper stable when the composer moves to the bottom.
 const simpleInput: EditorChatInputProps = {
@@ -136,9 +147,13 @@ const MainChatInput = memo(
           leadingContent={compactHome ? <CompactActions /> : undefined}
           leftActions={leftActions}
           leftContent={leftContent}
-          placeholder={compactHome ? t('legal.mode.chatPlaceholder') : undefined}
           rightActions={mobile && !compactHome ? mobileRightActions : desktopActions}
           sendButtonProps={sendButtonProps}
+          placeholder={
+            compactHome ? (
+              <span {...stylex.props(styles.placeholder)}>{t('legal.mode.chatPlaceholder')}</span>
+            ) : undefined
+          }
           onEditorReady={(instance) => {
             // Sync to global ChatStore for compatibility with other features
             useChatStore.setState({ mainInputEditor: instance });

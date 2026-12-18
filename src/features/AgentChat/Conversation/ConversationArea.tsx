@@ -81,13 +81,12 @@ const Conversation = memo<ConversationAreaProps>((props) => {
   const location = useLocation();
   const query = new URLSearchParams(location.search);
   const [temporaryLocation, setTemporaryLocation] = useState<string>();
-  const newChat = compactHome && !agentContext.topicId && !query.get('chat');
-  const temporary = newChat && temporaryLocation === location.key;
+  const isDraft = !agentContext.topicId && !query.get('chat');
+  const showChatMode = compactHome && isDraft && !query.get('project');
+  const temporary = showChatMode && temporaryLocation === location.key;
   const context = temporary ? { ...agentContext, temporary: true } : agentContext;
   const localChat = useTemporaryChat(context.agentId, temporary);
-  const landing =
-    Boolean(home && !context.topicId && !query.get('chat') && !query.get('project')) &&
-    (!temporary || !localChat.messages.length);
+  const landing = Boolean(home && isDraft) && (!temporary || !localChat.messages.length);
   const messageDeepLink = useMessageDeepLink();
 
   // Get raw dbMessages from ChatStore for this context
@@ -170,7 +169,7 @@ const Conversation = memo<ConversationAreaProps>((props) => {
           compactHome && compactConversationColumnStyle,
         )}
       >
-        {newChat && (
+        {showChatMode && (
           <Flexbox horizontal align="center" flex="none" justify="center" paddingBlock={8}>
             <Segmented<'chat' | 'temporary'>
               size="middle"
