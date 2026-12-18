@@ -93,6 +93,9 @@ overrides:
   # paragraph. The CJK extension is written against the 2.2 attention API and keeps it.
   mdast-util-to-markdown: 2.1.2
   'mdast-util-to-markdown-cjk-friendly>mdast-util-to-markdown': ^2.2.0
+  # 2.3.5 moved the CJK serializer's Markdown dependency to a peer. A clean install
+  # then binds it to the root 2.1.2 serializer, which lacks the attention API.
+  remark-cjk-friendly: 2.3.4
   # Keep the coupled core/autolink patches applied without a root lockfile.
   micromark: 4.0.3
   micromark-extension-gfm-autolink-literal: 2.1.0

@@ -13,6 +13,10 @@ describe.each([false, true])('GFM strong-emphasis boundaries (CJK plugin: %s)', 
     );
   };
 
+  it('renders an ordinary legal answer with inline emphasis', () => {
+    expect(render('Apply **Article 1**.')).toBe('<p>Apply <strong>Article 1</strong>.</p>\n');
+  });
+
   it('keeps the closing emphasis and Chinese annotation outside the PR link', () => {
     expect(render('PR：**https://github.com/example/project/pull/123**（OPEN，base `main`）')).toBe(
       '<p>PR：<strong><a href="https://github.com/example/project/pull/123">https://github.com/example/project/pull/123</a></strong>（OPEN，base <code>main</code>）</p>\n',
