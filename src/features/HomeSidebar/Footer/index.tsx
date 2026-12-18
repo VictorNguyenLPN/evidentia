@@ -295,6 +295,7 @@ const Footer = memo(() => {
                 data-billboard-anchor=""
                 icon={CircleHelp}
                 size={FOOTER_ICON_SIZE}
+                title={t('userPanel.help')}
               />
             </DropdownMenu>
             {!footer.hideGitHub && GITHUB && (
@@ -326,6 +327,7 @@ const Footer = memo(() => {
               aria-label={t('userPanel.help')}
               icon={CircleHelp}
               size={FOOTER_ICON_SIZE}
+              title={t('userPanel.help')}
             />
           </DropdownMenu>
           {footer.showSettingsEntry && (

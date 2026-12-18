@@ -16,7 +16,7 @@ describe('UserGuideContent', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(4);
     for (const title of [
       'Start with a question',
-      'Explore the shared law library',
+      'Browse public documents',
       'Keep related work together',
       'Make the workspace comfortable',
     ]) {
