@@ -1,6 +1,5 @@
 import type { AssistantContentBlock, GroundingSearch } from '@lobechat/types';
 import { isRecord } from '@lobechat/utils';
-import * as stylex from '@stylexjs/stylex';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { remark } from 'remark';
@@ -16,10 +15,6 @@ import {
   renderCitationMarkup,
 } from './answerCitationMarkup';
 import { AnswerReference, AnswerReferenceExcerpt } from './AnswerReference';
-
-const styles = stylex.create({
-  fallback: { paddingBlockStart: 12 },
-});
 
 const markdown = remark().use(remarkGfm).use(remarkRehype);
 export const WEB_CITATION_TAG = 'web-source-citation';
@@ -167,18 +162,20 @@ export type WebReferenceResult = NonNullable<ReturnType<typeof useWebReferences>
 export const WebReferenceRow = ({
   messageId,
   reference,
+  showDomain,
 }: {
   messageId: string;
-  reference: WebReference;
+  reference: WebSource & { number?: number };
+  showDomain?: boolean;
 }) => {
   const { t } = useTranslation('chat');
   const { excerpt, number, title, url } = reference;
   const domain = new URL(url).hostname;
   return (
     <AnswerReference
-      id={webReferenceId(messageId, number, url)}
+      id={number === undefined ? undefined : webReferenceId(messageId, number, url)}
       number={number}
-      preview={excerpt || domain}
+      preview={showDomain && excerpt ? `${domain} · ${excerpt}` : excerpt || domain}
       title={title}
     >
       <AnswerReferenceExcerpt>{excerpt || domain}</AnswerReferenceExcerpt>
@@ -186,23 +183,5 @@ export const WebReferenceRow = ({
         {t('search.openSource')}
       </a>
     </AnswerReference>
-  );
-};
-
-export const WebResultsFallback = ({ sources }: { sources: WebSource[] }) => {
-  const { t } = useTranslation('chat');
-  return (
-    <details {...stylex.props(styles.fallback)}>
-      <summary>{t('search.retrievedSources')}</summary>
-      <ul>
-        {sources.map(({ title, url }) => (
-          <li key={url}>
-            <a href={url} rel="noopener noreferrer" target="_blank">
-              {title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </details>
   );
 };

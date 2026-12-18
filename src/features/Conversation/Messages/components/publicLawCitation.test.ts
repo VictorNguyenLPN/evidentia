@@ -35,16 +35,16 @@ describe('public legal citations in assistant Markdown', () => {
       children: [
         { type: 'text', value: 'Nguồn ' },
         {
-          properties: { referenceNumber: 1, referenceTitle: 'Điều 2' },
+          properties: { referenceNumber: 1, referenceTitle: 'Điều 2, Bộ luật Hình sự' },
           tagName: PUBLIC_LAW_CITATION_TAG,
         },
         { type: 'text', value: ' ' },
         {
-          properties: { referenceNumber: 2, referenceTitle: 'Điều 3' },
+          properties: { referenceNumber: 2, referenceTitle: 'Điều 3, Bộ luật Hình sự' },
           tagName: PUBLIC_LAW_CITATION_TAG,
         },
         {
-          properties: { referenceNumber: 1, referenceTitle: 'Điều 2' },
+          properties: { referenceNumber: 1, referenceTitle: 'Điều 2, Bộ luật Hình sự' },
           tagName: PUBLIC_LAW_CITATION_TAG,
         },
         { type: 'text', value: '.' },

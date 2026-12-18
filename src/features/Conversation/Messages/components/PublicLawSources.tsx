@@ -3,12 +3,11 @@ import { Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { ListChecks, Search } from 'lucide-react';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
-import { LegalText } from '@/features/SharedLegal/LegalText';
 import { legalSectionId } from '@/features/SharedLegal/toc';
 import { legalDocumentActions } from '@/store/legalDocument/action';
 import { legalDocumentSelectors } from '@/store/legalDocument/selectors';
@@ -17,21 +16,36 @@ import { useDensity } from '@/styles/density';
 
 import { StepStatusBox } from '../../components/StepStatusBox';
 import { STEP_TRIGGER_STYLES } from '../../components/stepTriggerStyles';
-import { AnswerReference, AnswerReferenceExcerpt, AnswerReferenceSection } from './AnswerReference';
-import { selectCitedPublicLawSources } from './publicLawCitation';
-import { publicLawReferenceId, resolveReferenceArticle } from './publicLawReference';
 import {
-  webReferenceId,
-  type WebReferenceResult,
-  WebReferenceRow,
-  WebResultsFallback,
-} from './WebReferences';
+  AnswerReference,
+  AnswerReferenceExcerpt,
+  AnswerReferenceList,
+  AnswerReferenceSection,
+} from './AnswerReference';
+import { selectCitedPublicLawSources } from './publicLawCitation';
+import {
+  publicLawReferenceId,
+  publicLawReferenceLabel,
+  resolveReferenceArticle,
+} from './publicLawReference';
+import { webReferenceId, type WebReferenceResult, WebReferenceRow } from './WebReferences';
 
 const styles = stylex.create({
   list: { margin: 0, paddingInlineStart: 22 },
   entry: { marginBlockStart: 4 },
   detail: { color: cssVar.colorTextSecondary },
   decisionExplanation: { color: cssVar.colorTextSecondary, overflowWrap: 'anywhere' },
+  sourceLink: {
+    color: {
+      'default': cssVar.colorTextSecondary,
+      ':hover': cssVar.colorText,
+      ':focus-visible': cssVar.colorText,
+    },
+    fontSize: '0.875em',
+    fontWeight: 400,
+    textDecoration: 'underline',
+    textUnderlineOffset: '0.15em',
+  },
 });
 
 export const PublicLawSearchStatus = ({
@@ -96,26 +110,52 @@ export const PublicLawSearchStatus = ({
 
 const PublicLawExcerpt = ({ reference }: { reference: PublicLawReference }) => {
   const { t } = useTranslation('chat');
-  const { articlePath, documentId, documentUpdatedAt, excerpts } = reference;
-  legalDocumentActions.useFetchDetail(articlePath && documentUpdatedAt ? documentId : undefined);
+  const { articlePath, documentId, documentUpdatedAt, excerpts, hierarchyPath } = reference;
+  legalDocumentActions.useFetchDetail(
+    (articlePath || (hierarchyPath && hierarchyPath.length > 1)) && documentUpdatedAt
+      ? documentId
+      : undefined,
+  );
   const document = useLegalDocumentStore(legalDocumentSelectors.detail(documentId));
   const article = document && resolveReferenceArticle(document, reference);
   const href = publicDocumentPath(documentId) + (article ? `#${legalSectionId(article.path)}` : '');
   return (
     <>
-      {article ? (
-        <LegalText
-          body={{ preamble: [], sections: [article.section] }}
-          showAnchors={false}
-          variant="reference"
-        />
-      ) : (
-        excerpts.map((excerpt) => (
-          <AnswerReferenceExcerpt key={excerpt}>{excerpt}</AnswerReferenceExcerpt>
-        ))
-      )}
-      <Link to={href}>{t('publicLawSearch.openDocument')}</Link>
+      {excerpts.map((excerpt) => (
+        <AnswerReferenceExcerpt key={excerpt}>{excerpt}</AnswerReferenceExcerpt>
+      ))}
+      <Link {...stylex.props(styles.sourceLink)} to={href}>
+        {t('publicLawSearch.openDocument')}
+      </Link>
     </>
+  );
+};
+
+const PublicLawReferenceList = ({
+  cited,
+  messageId,
+  references,
+}: {
+  cited: Set<number>;
+  messageId: string;
+  references: PublicLawReference[];
+}) => {
+  return (
+    <AnswerReferenceList>
+      {references.map((reference) => {
+        const isCited = cited.has(reference.number);
+        return (
+          <AnswerReference
+            id={isCited ? publicLawReferenceId(messageId, reference.number) : undefined}
+            key={reference.number}
+            number={isCited ? reference.number : undefined}
+            title={publicLawReferenceLabel(reference)}
+          >
+            <PublicLawExcerpt reference={reference} />
+          </AnswerReference>
+        );
+      })}
+    </AnswerReferenceList>
   );
 };
 
@@ -124,6 +164,7 @@ interface AnswerSourcesProps {
   hasWebCitations: boolean;
   messageId: string;
   publicLaw?: PublicLawSearch;
+  retrievedOnly?: boolean;
   web?: WebReferenceResult;
 }
 
@@ -132,58 +173,100 @@ export const AnswerSources = ({
   hasWebCitations,
   messageId,
   publicLaw,
+  retrievedOnly,
   web,
 }: AnswerSourcesProps) => {
+  const { t } = useTranslation('chat');
+  const [expanded, setExpanded] = useState(false);
+  const showAll = retrievedOnly || expanded;
   const { references, sources } = useMemo(
     () => (publicLaw ? selectCitedPublicLawSources(content, publicLaw, !hasWebCitations) : {}),
     [content, hasWebCitations, publicLaw],
   );
+  const lawReferences = publicLaw?.references ?? [];
+  const lawDocuments = publicLaw?.sources ?? [];
+  const webSources = web?.sources ?? [];
   const webReferences = web?.references ?? [];
-  const hasReferenceRows = !!references?.length || webReferences.length > 0;
-  const legacy = !references?.length && !!sources?.length && (
-    <ol {...stylex.props(styles.list)}>
-      {sources.map(({ documentId, identity, title }) => (
-        <li {...stylex.props(styles.entry)} key={documentId}>
-          <Link to={publicDocumentPath(documentId)}>{title}</Link>
-          {identity && identity !== title && (
-            <span {...stylex.props(styles.detail)}> · {identity}</span>
-          )}
-        </li>
-      ))}
-    </ol>
-  );
-  return (
+  if (!lawReferences.length && !lawDocuments.length && !webSources.length)
+    return !retrievedOnly && publicLaw?.status === 'failed' ? (
+      <Text type="secondary">{t('publicLawSearch.unverified')}</Text>
+    ) : null;
+
+  const visibleLawReferences = showAll ? lawReferences : (references ?? []);
+  const webRows = webReferences.map((reference) => (
+    <WebReferenceRow
+      key={webReferenceId(messageId, reference.number, reference.url)}
+      messageId={messageId}
+      reference={reference}
+      showDomain={showAll}
+    />
+  ));
+  const legacySources = showAll ? lawDocuments : sources;
+  const legacy = !lawReferences.length && !!legacySources?.length && (
     <>
-      {(hasReferenceRows || legacy) && (
-        <AnswerReferenceSection legacy={legacy}>
-          {hasReferenceRows && [
-            ...(references ?? []).map((reference) => {
-              const { number, title } = reference;
-              const heading = reference.articlePath?.at(-1);
-              return (
-                <AnswerReference
-                  accessibleTitle={heading}
-                  id={publicLawReferenceId(messageId, number)}
-                  key={publicLawReferenceId(messageId, number)}
-                  number={number}
-                  preview={reference.excerpts[0]}
-                  title={heading ? `${heading} · ${title}` : title}
-                >
-                  <PublicLawExcerpt reference={reference} />
-                </AnswerReference>
-              );
-            }),
-            ...webReferences.map((reference) => (
-              <WebReferenceRow
-                key={webReferenceId(messageId, reference.number, reference.url)}
-                messageId={messageId}
-                reference={reference}
-              />
-            )),
-          ]}
-        </AnswerReferenceSection>
+      {showAll && (
+        <Text type="secondary">
+          {t('publicLawSearch.retrievedDocuments', { count: legacySources.length })}
+        </Text>
       )}
-      {web && !webReferences.length && <WebResultsFallback sources={web.sources} />}
+      <ol {...stylex.props(styles.list)}>
+        {legacySources.map(({ documentId, identity, title }) => (
+          <li {...stylex.props(styles.entry)} key={documentId}>
+            <Link to={publicDocumentPath(documentId)}>{title}</Link>
+            {identity && identity !== title && (
+              <span {...stylex.props(styles.detail)}> · {identity}</span>
+            )}
+          </li>
+        ))}
+      </ol>
     </>
+  );
+  const citedUrls = new Set(webReferences.map(({ url }) => url));
+  const hasCitationRows = visibleLawReferences.length > 0 || webRows.length > 0;
+  return (
+    <AnswerReferenceSection
+      heading={retrievedOnly ? t('publicLawSearch.retrievedSources') : undefined}
+      showAll={showAll}
+      onShowAllChange={retrievedOnly ? undefined : setExpanded}
+    >
+      {visibleLawReferences.length > 0 && (
+        <>
+          {showAll && (
+            <Text type="secondary">
+              {t('publicLawSearch.retrievedChunks', {
+                count: lawReferences.reduce((total, { excerpts }) => total + excerpts.length, 0),
+              })}
+            </Text>
+          )}
+          <PublicLawReferenceList
+            cited={new Set(references?.map(({ number }) => number))}
+            messageId={messageId}
+            references={visibleLawReferences}
+          />
+        </>
+      )}
+      {(showAll ? webSources.length > 0 : webRows.length > 0) && (
+        <AnswerReferenceList
+          heading={showAll ? `${t('search.retrievedSources')} (${webSources.length})` : undefined}
+        >
+          {webRows}
+          {showAll &&
+            webSources
+              .filter(({ url }) => !citedUrls.has(url))
+              .map((source) => (
+                <WebReferenceRow
+                  showDomain
+                  key={source.url}
+                  messageId={messageId}
+                  reference={source}
+                />
+              ))}
+        </AnswerReferenceList>
+      )}
+      {!showAll && !hasCitationRows && !legacy && (
+        <Text type="secondary">{t('publicLawSearch.noCitations')}</Text>
+      )}
+      {legacy}
+    </AnswerReferenceSection>
   );
 };

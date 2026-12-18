@@ -47,12 +47,14 @@ const DisplayContent = memo<{
     return contentParts ? (
       <>
         <RichContentRenderer parts={contentParts} />
-        {!generating && publicLaw && (
+        {!generating && (publicLaw || web) && (
           <AnswerSources
             content={message}
             hasWebCitations={!!markdownProps?.citations?.length}
+            key={id}
             messageId={id}
             publicLaw={publicLaw}
+            web={web}
           />
         )}
       </>

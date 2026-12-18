@@ -23,6 +23,7 @@ import { dataSelectors, messageStateSelectors, useConversationStore } from '../.
 import { normalizeThinkTags, processWithArtifact } from '../../utils/markdown';
 import { ActionRowSpacer } from '../components/ActionRowSpacer';
 import { MessageBranch } from '../components/MessageBranch';
+import { AnswerSources } from '../components/PublicLawSources';
 import { Reasoning } from '../components/Reasoning';
 import { RefreshingIndicator } from '../components/RefreshingIndicator';
 import {
@@ -143,6 +144,18 @@ const AssistantMessage = memo<AssistantMessageProps>(
       error &&
       (message === LOADING_FLAT || !message || String(message).trim() === ''),
     );
+    const errorFooter = hasEmptyErrorMessage ? (
+      <>
+        <AnswerSources
+          retrievedOnly
+          content=""
+          hasWebCitations={false}
+          messageId={id}
+          publicLaw={item.search?.publicLaw}
+        />
+        {footerRender}
+      </>
+    ) : undefined;
 
     return (
       <ChatItem
@@ -152,7 +165,7 @@ const AssistantMessage = memo<AssistantMessageProps>(
         // content before erroring — so don't gate it on empty content.
         agentId={agentId ?? null}
         avatar={avatar}
-        belowMessage={hasEmptyErrorMessage ? footerRender : undefined}
+        belowMessage={errorFooter}
         customErrorRender={(error) => <ErrorMessageExtra data={item} error={error} />}
         editing={editing}
         error={errorContent && error ? errorContent : undefined}

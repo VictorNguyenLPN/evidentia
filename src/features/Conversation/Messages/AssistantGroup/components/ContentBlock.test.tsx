@@ -210,6 +210,38 @@ describe('AssistantGroup ContentBlock', () => {
     }
   });
 
+  it('shows retrieved law references under an empty Gemini recitation error', () => {
+    publicLawSearchMock = {
+      references: [
+        {
+          documentId: 'law-1',
+          excerpts: ['Evidence text'],
+          hierarchyPath: ['Law 1', 'Điều 123'],
+          identity: '1/2025',
+          number: 1,
+          title: 'Law 1',
+        },
+      ],
+      status: 'found',
+    };
+
+    render(
+      <ContentBlock
+        assistantId="assistant-1"
+        content=""
+        id="block-1"
+        error={{
+          body: { context: { finishReason: 'RECITATION' }, provider: 'google' },
+          type: 'ProviderContentPolicyViolation',
+        }}
+      />,
+    );
+
+    expect(screen.getByRole('region', { name: 'publicLawSearch.retrievedSources' })).toBeVisible();
+    expect(screen.getByText(/Điều 123/)).toBeVisible();
+    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+  });
+
   it.each(['skipped', 'unavailable'] as const)(
     'shows only the reported status when %s',
     (status) => {
