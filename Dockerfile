@@ -14,16 +14,6 @@ RUN set -e && \
     fi && \
     apt update && \
     apt install ca-certificates proxychains-ng -qy && \
-    mkdir -p /distroless/bin /distroless/etc /distroless/etc/ssl/certs /distroless/lib && \
-    cp /usr/lib/$(arch)-linux-gnu/libproxychains.so.4 /distroless/lib/libproxychains.so.4 && \
-    cp /usr/lib/$(arch)-linux-gnu/libdl.so.2 /distroless/lib/libdl.so.2 && \
-    cp /usr/bin/proxychains4 /distroless/bin/proxychains && \
-    cp /etc/proxychains4.conf /distroless/etc/proxychains4.conf && \
-    cp /usr/lib/$(arch)-linux-gnu/libstdc++.so.6 /distroless/lib/libstdc++.so.6 && \
-    cp /usr/lib/$(arch)-linux-gnu/libgcc_s.so.1 /distroless/lib/libgcc_s.so.1 && \
-    cp /usr/lib/$(arch)-linux-gnu/librt.so.1 /distroless/lib/librt.so.1 && \
-    cp /usr/local/bin/node /distroless/bin/node && \
-    cp /etc/ssl/certs/ca-certificates.crt /distroless/etc/ssl/certs/ca-certificates.crt && \
     rm -rf /tmp/* /var/lib/apt/lists/* /var/tmp/*
 
 ## Builder image, install all the dependencies and build the app
@@ -69,10 +59,9 @@ COPY patches ./patches
 # workspace manifests must exist before pnpm i so --filter can resolve them
 COPY apps/auth/package.json ./apps/auth/package.json
 COPY apps/server/package.json ./apps/server/package.json
+COPY e2e/package.json ./e2e/package.json
 
-# @neondatabase/serverless is required at load time by drizzle-orm/neon-serverless, which the
-# bundled Elasticsearch sync CLI imports through the shared server DB factory even when
-# DATABASE_DRIVER=node selects the pg driver; without it the sync container crash-loops.
+# Resolve runtime script dependencies from the same workspace install as the app.
 RUN set -e && \
     if [ "${USE_CN_MIRROR:-false}" = "true" ]; then \
         export SENTRYCLI_CDNURL="https://npmmirror.com/mirrors/sentry-cli"; \
@@ -80,14 +69,10 @@ RUN set -e && \
         echo 'canvas_binary_host_mirror=https://npmmirror.com/mirrors/canvas' >> .npmrc; \
     fi && \
     export COREPACK_NPM_REGISTRY=$(npm config get registry | sed 's/\/$//') && \
-    npm i -g corepack@latest && \
+    npm i -g corepack@0.35.0 && \
     corepack enable && \
-    corepack use $(sed -n 's/.*"packageManager": "\(.*\)".*/\1/p' package.json) && \
-    pnpm i && \
-    mkdir -p /deps && \
-    cd /deps && \
-    echo '{"name":"deps","private":true}' > package.json && \
-    pnpm add pg drizzle-orm @neondatabase/serverless
+    corepack install && \
+    pnpm i
 
 COPY . .
 
@@ -97,23 +82,39 @@ RUN pnpm exec tsx scripts/dockerPrebuild.mts
 # run build standalone for docker version
 RUN npm run build:docker
 RUN npm run build:admin
-RUN pnpm exec esbuild scripts/elasticsearchReindex/index.ts --bundle --platform=node --format=cjs --outfile=/app/fts-search-elasticsearch-reindex.cjs --external:pg --external:drizzle-orm '--external:drizzle-orm/*'
-RUN pnpm exec esbuild scripts/elasticsearchSync/cli.ts --bundle --platform=node --format=cjs --outfile=/app/fts-search-elasticsearch-sync.cjs --external:pg --external:drizzle-orm '--external:drizzle-orm/*'
-RUN pnpm exec esbuild scripts/elasticsearchCleanupIneligibleMessages/cli.ts --bundle --platform=node --format=cjs --outfile=/app/fts-search-ineligible-message-cleanup.cjs --external:pg --external:drizzle-orm '--external:drizzle-orm/*'
-RUN pnpm exec esbuild scripts/pgSearchCleanup/index.ts --bundle --platform=node --format=cjs --outfile=/app/fts-search-pg-search-cleanup.cjs --external:pg
+RUN pnpm exec esbuild --bundle --platform=node --format=cjs --out-extension:.js=.cjs --outdir=/app/runtime-scripts \
+    docker=scripts/migrateServerDB/docker.cjs \
+    readiness=scripts/serverLauncher/readiness.cjs \
+    fts-search-elasticsearch-reindex=scripts/elasticsearchReindex/index.ts \
+    fts-search-elasticsearch-sync=scripts/elasticsearchSync/cli.ts \
+    fts-search-ineligible-message-cleanup=scripts/elasticsearchCleanupIneligibleMessages/cli.ts \
+    fts-search-pg-search-cleanup=scripts/pgSearchCleanup/index.ts
 
 # Preserve SWC helpers referenced through pnpm virtual-store symlinks by Next.js.
 RUN mkdir -p /runtime-deps && cp -a node_modules/.pnpm/@swc+helpers@* /runtime-deps/
 
-## Application image, copy all the files for production
-FROM busybox:latest AS app
+## Install the keyword search runtime separately so it can be cached and tested.
+FROM base AS public-law-python
 
-COPY --from=base /distroless/ /
+COPY apps/server/src/services/publicLaw/bm25s/requirements.txt /tmp/public-law-requirements.txt
+RUN set -e && \
+    apt-get update && apt-get install -qy --no-install-recommends python3-venv && \
+    python3 -m venv /opt/public-law-bm25 && \
+    /opt/public-law-bm25/bin/pip install --no-cache-dir -r /tmp/public-law-requirements.txt && \
+    rm -rf /tmp/public-law-requirements.txt /var/lib/apt/lists/*
+
+## Application image, copy all the files for production
+FROM public-law-python AS app
+
+RUN set -e && \
+    ln -s /usr/local/bin/node /bin/node && \
+    if [ ! -x /bin/proxychains ]; then ln -s /usr/bin/proxychains4 /bin/proxychains; fi
 
 # Automatically leverage output traces to reduce image size
 # https://nextjs.org/docs/advanced-features/output-file-tracing
 COPY --from=builder /app/.next/standalone /app/
 COPY --from=builder /app/.next/static /app/.next/static
+COPY --from=builder /app/apps/server/src/services/publicLaw/bm25s/worker.py /app/apps/server/src/services/publicLaw/bm25s/worker.py
 # Copy SPA assets (Vite build output)
 COPY --from=builder /app/public/_spa /app/public/_spa
 COPY --from=builder /app/public/_spa-auth /app/public/_spa-auth
@@ -121,20 +122,10 @@ COPY --from=builder /app/apps/admin/dist/web /app/public/_spa-admin
 COPY --from=builder /app/public/favicon.ico /app/public/_spa-admin/favicon.ico
 # Copy database migrations
 COPY --from=builder /app/packages/database/migrations /app/migrations
-COPY --from=builder /app/scripts/migrateServerDB/docker.cjs /app/docker.cjs
-COPY --from=builder /app/scripts/migrateServerDB/errorHint.js /app/errorHint.js
-COPY --from=builder /app/scripts/migrateServerDB/pgSearchGuard.js /app/pgSearchGuard.js
-COPY --from=builder /app/fts-search-elasticsearch-reindex.cjs /app/fts-search-elasticsearch-reindex.cjs
-COPY --from=builder /app/fts-search-elasticsearch-sync.cjs /app/fts-search-elasticsearch-sync.cjs
-COPY --from=builder /app/fts-search-ineligible-message-cleanup.cjs /app/fts-search-ineligible-message-cleanup.cjs
-COPY --from=builder /app/fts-search-pg-search-cleanup.cjs /app/fts-search-pg-search-cleanup.cjs
+COPY --from=builder /app/runtime-scripts/ /app/
 
 # copy dependencies
-COPY --from=builder /deps/node_modules/.pnpm /app/node_modules/.pnpm
-COPY --from=builder /deps/node_modules/pg /app/node_modules/pg
 COPY --from=builder /runtime-deps/ /app/node_modules/.pnpm/
-COPY --from=builder /deps/node_modules/drizzle-orm /app/node_modules/drizzle-orm
-COPY --from=builder /deps/node_modules/@neondatabase /app/node_modules/@neondatabase
 
 # Copy server launcher and shared scripts
 COPY --from=builder /app/scripts/serverLauncher/startServer.js /app/startServer.js
@@ -151,8 +142,8 @@ COPY --from=builder /app/docker-compose/deploy/elasticsearch/ /app/evidentia-dep
 # command. Creating it here lets a Docker named volume mounted on it inherit nextjs ownership so
 # the one-off Compose service can write checkpoints without running as root.
 RUN set -e && \
-    addgroup -S -g 1001 nodejs && \
-    adduser -D -G nodejs -H -S -h /app -u 1001 nextjs && \
+    groupadd --gid 1001 nodejs && \
+    useradd --uid 1001 --gid nodejs --no-create-home --home-dir /app nextjs && \
     mkdir -p /app/.elasticsearch-reindex && \
     chown -R nextjs:nodejs /app /etc/proxychains4.conf
 
@@ -178,6 +169,7 @@ ENV HOSTNAME="0.0.0.0" \
 
 # Runtime secrets, providers and storage are supplied by the deployment environment.
 ENV DATABASE_DRIVER="node" \
+    PUBLIC_LAW_BM25_PYTHON="/opt/public-law-bm25/bin/python" \
     DISABLE_CANVAS="1" \
     DISABLE_MOBILE_AUTH="1" \
     DISABLE_MOBILE_TRPC="1" \
