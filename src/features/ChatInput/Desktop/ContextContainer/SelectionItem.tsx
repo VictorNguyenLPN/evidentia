@@ -45,6 +45,7 @@ const styles = stylex.create({
   name: {
     overflow: 'hidden',
     flex: '1',
+    maxWidth: 'min(240px, 55vw)',
     minWidth: '0',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
@@ -84,13 +85,16 @@ const getLocationText = ({
 };
 
 const SelectionItem = memo<ChatContextContent>(
-  ({ content, filePath, id, lineRange, preview, source, title }) => {
+  ({ content, filePath, id, label, lineRange, preview, source, title }) => {
     const contextSelectionKey = useChatInputStore((s) => s.contextSelectionKey);
     const [removeSelection] = useFileStore((s) => [s.removeChatContextSelection]);
 
     const displayText = useMemo(
-      () => getPreviewText(preview || getLocationText({ filePath, lineRange, title }), content),
-      [content, filePath, lineRange, preview, title],
+      () =>
+        label ||
+        (source === 'text' && title) ||
+        getPreviewText(preview || getLocationText({ filePath, lineRange, title }), content),
+      [content, filePath, label, lineRange, preview, source, title],
     );
     const isCodeSelection = source === 'code' || Boolean(filePath);
 

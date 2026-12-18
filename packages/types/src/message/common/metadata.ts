@@ -5,7 +5,7 @@ import type { WorkRegistrationIntent } from '../../work';
 import type { MessageContextAccounting } from './contextAccounting';
 import { MessageContextAccountingSchema } from './contextAccounting';
 import type { ContextSelection } from './contextSelection';
-import { ContextSelectionSchema } from './contextSelection';
+import { BoundedContextSelectionsSchema, ContextSelectionSchema } from './contextSelection';
 import type { PageSelection } from './pageSelection';
 import { PageSelectionSchema } from './pageSelection';
 import type { MessagePromptCache } from './promptCache';
@@ -523,7 +523,11 @@ export const MessageMetadataSchema = ModelUsageSchema.merge(ModelPerformanceSche
  * persisted human sender. A client-supplied copy would let any caller make a
  * message read as another agent's, so client-writable inputs drop it.
  */
-export const ClientMessageMetadataSchema = MessageMetadataSchema.omit({ agentSender: true });
+export const ClientMessageMetadataSchema = MessageMetadataSchema.omit({ agentSender: true }).extend(
+  {
+    contextSelections: BoundedContextSelectionsSchema.optional(),
+  },
+);
 
 /** Drops server-owned blocks from metadata a client sent untyped (passthrough / record inputs). */
 export const omitServerOwnedMessageMetadata = <T>(metadata: T): T => {

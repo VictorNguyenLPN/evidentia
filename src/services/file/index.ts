@@ -27,6 +27,9 @@ export class FileService {
   getShareSettings = (fileId: string) =>
     scopedLambdaClient(null).fileShare.getShareSettings.query({ fileId });
 
+  readSharedFileText = (shareId: string, signal: AbortSignal) =>
+    scopedLambdaClient(null).fileShare.readSharedFileText.mutate({ shareId }, { signal });
+
   updateShareSettings = (fileId: string, visibility: FileShareVisibility) =>
     scopedLambdaClient(null).fileShare.updateShareSettings.mutate({ fileId, visibility });
 

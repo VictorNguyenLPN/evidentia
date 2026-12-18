@@ -90,11 +90,14 @@ export interface ChatContextContent extends ContextSelectionBase {
   /** Present when `source` is `element` — the picked DOM element's details. */
   element?: ElementContextSelection['element'];
   filePath?: string;
+  /** Display text for the draft chip. */
+  label?: string;
   language?: string;
   lineRange?: ContextSelectionLineRange;
   pageId?: string;
   side?: 'additions' | 'context' | 'deletions';
   source?: ContextSelection['source'];
+  truncated?: boolean;
   type: 'text';
   workingDirectory?: string;
   xml?: string;

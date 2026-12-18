@@ -1,4 +1,9 @@
-import type { ChatContextContent, ContextSelection, PageSelection } from '@lobechat/types';
+import {
+  boundTextContextSelections,
+  type ChatContextContent,
+  type ContextSelection,
+  type PageSelection,
+} from '@lobechat/types';
 
 export interface MessageContextSelections {
   contextSelections: ContextSelection[];
@@ -58,13 +63,14 @@ const toContextSelection = (context: ChatContextContent): ContextSelection => {
     preview: context.preview,
     source: 'text',
     title: context.title,
+    ...(context.truncated && { truncated: true }),
   };
 };
 
 export const buildMessageContextSelections = (
   contexts: ChatContextContent[],
 ): MessageContextSelections => {
-  const contextSelections = contexts.map(toContextSelection);
+  const contextSelections = boundTextContextSelections(contexts.map(toContextSelection));
   const pageSelections = contexts.flatMap((context) => {
     const pageSelection = toPageSelection(context);
     return pageSelection ? [pageSelection] : [];
