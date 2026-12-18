@@ -52,6 +52,22 @@ export const ReplySectionSkeleton = () => {
               minWidth: undefined,
             },
             {
+              control: LANGUAGE_SELECT,
+              desc: text('settingConversation.publicLawSearch.desc', 320, 12),
+              label: text('settingConversation.publicLawSearch.title', 110, 14),
+              minWidth: undefined,
+            },
+            {
+              control: (
+                <Flexbox horizontal justify={'flex-end'} width={'100%'}>
+                  <SkeletonBar height={32} width={112} />
+                </Flexbox>
+              ),
+              desc: text('settingConversation.publicLawTopK.desc', 320, 12),
+              label: text('settingConversation.publicLawTopK.title', 115, 14),
+              minWidth: undefined,
+            },
+            {
               control: SWITCH_CONTROL,
               label: text('settingChatAppearance.autoScrollOnStreaming.title', 120, 14),
               minWidth: undefined,

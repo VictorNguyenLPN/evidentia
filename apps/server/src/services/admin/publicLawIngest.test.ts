@@ -43,6 +43,9 @@ vi.mock('@/server/modules/ModelRuntime', () => ({
   initModelRuntimeWithUserPayloadAsync: mocks.environmentRuntime,
 }));
 vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => db }));
+vi.mock('@/server/services/publicLaw/keywordSearch', () => ({
+  retrievePublicLawByKeyword: async () => [],
+}));
 
 const db = await getTestDB();
 const ids = ['ingest-new-law', 'ingest-existing-law', 'ingest-metadata'];
@@ -256,6 +259,41 @@ describe('Public Laws ingest', () => {
       { input: ['Điều khoản'], model: selection.model },
       expect.anything(),
     );
+  });
+
+  it('uses only cosine ranking even when the question identifies an exact provision', async () => {
+    const identity = '100/2015/QH13';
+    const query = `Điều 2 của ${identity}`;
+    await addLaw(ids[0], []);
+    await db.update(legalDocuments).set({ identity }).where(eq(legalDocuments.id, ids[0]));
+    await db.insert(legalDocumentChunks).values(
+      ['Điều 1', 'Điều 2'].map((heading, index) => ({
+        documentId: ids[0],
+        id: `cosine-lookup-${index}`,
+        index,
+        metadata: { legal: { hierarchyPath: [identity, heading] } },
+        text: heading,
+      })),
+    );
+    await db.insert(legalDocumentEmbeddings).values([
+      { ...selection, chunkId: 'cosine-lookup-0', embedding: [1, 0, 0] },
+      { ...selection, chunkId: 'cosine-lookup-1', embedding: [0, 1, 0] },
+    ]);
+    mocks.embeddings.mockResolvedValue([[1, 0, 0]]);
+    const signal = new AbortController().signal;
+
+    await expect(retrievePublicLaw(db, adminId, query, signal)).resolves.toMatchObject([
+      { excerpt: 'Điều 2' },
+    ]);
+    expect(mocks.embeddings).not.toHaveBeenCalled();
+
+    await expect(
+      retrievePublicLaw(db, adminId, query, signal, { mode: 'dense' }),
+    ).resolves.toMatchObject([
+      { excerpt: 'Điều 1', score: 1 },
+      { excerpt: 'Điều 2', score: 0 },
+    ]);
+    expect(mocks.embeddings).toHaveBeenCalledOnce();
   });
 
   it('lists enabled embedding models from managed providers without exposing their configuration', async () => {

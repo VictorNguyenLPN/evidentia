@@ -457,6 +457,20 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     tab: SettingsTabs.Conversation,
   },
   {
+    anchor: 'conversation-public-law-search',
+    descKey: 'settingConversation.publicLawSearch.desc',
+    keywords: ['public law', 'cosine', 'BM25S', 'hybrid', 'keyword', 'truy xuất luật'],
+    labelKey: 'settingConversation.publicLawSearch.title',
+    tab: SettingsTabs.Conversation,
+  },
+  {
+    anchor: 'conversation-public-law-top-k',
+    descKey: 'settingConversation.publicLawTopK.desc',
+    keywords: ['top k', 'top-k', 'public law', 'retrieval limit', 'số đoạn trích'],
+    labelKey: 'settingConversation.publicLawTopK.title',
+    tab: SettingsTabs.Conversation,
+  },
+  {
     anchor: 'conversation-auto-scroll',
     descKey: 'settingChatAppearance.autoScrollOnStreaming.desc',
     keywords: ['auto scroll', 'scroll', 'streaming'],

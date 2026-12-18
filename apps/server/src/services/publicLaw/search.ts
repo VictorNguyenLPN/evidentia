@@ -1,4 +1,9 @@
-import type { FilesConfigItem } from '@lobechat/types';
+import {
+  type FilesConfigItem,
+  PUBLIC_LAW_TOP_K,
+  type PublicLawSearchMode,
+  type SharedLegalEmbeddingConfigurationStats,
+} from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
 import { and, eq } from 'drizzle-orm';
 import { withTimeout } from 'es-toolkit';
@@ -6,9 +11,10 @@ import { isAiModelVisible } from 'model-bank';
 import { isEvidentiaModelProvider } from 'model-bank/modelProvider';
 
 import { LegalDocumentModel } from '@/database/models/legalDocument';
-import { isPublishedLegalChunk } from '@/database/models/legalDocumentIndex';
+import { getLegalIndexRevision, isPublishedLegalChunk } from '@/database/models/legalDocumentIndex';
 import {
   findLegalDocumentArticleChunks,
+  type LegalDocumentSearchHit,
   searchLegalDocumentVectors,
 } from '@/database/models/legalDocumentVectorSearch';
 import { legalDocumentChunks, legalDocumentEmbeddings } from '@/database/schemas';
@@ -20,6 +26,9 @@ import type {
   AdminPublicLawEmbeddingProvider,
   AdminPublicLawIngestConfig,
 } from '@/types/adminDatabase';
+
+import { logPublicLawFailure } from './diagnostics';
+import { retrievePublicLawByKeyword } from './keywordSearch';
 
 export const readPublicLawIngestMode = ():
   Exclude<AdminPublicLawIngestConfig, { mode: 'managed' }> | { mode: 'managed' } => {
@@ -87,9 +96,17 @@ const searchPublicLaw = async (
   query: string,
   {
     excerptLength,
+    pureCosine = false,
     signal,
     timeout,
-  }: { excerptLength: number; signal?: AbortSignal; timeout: number },
+    limit,
+  }: {
+    excerptLength: number;
+    limit?: number;
+    pureCosine?: boolean;
+    signal?: AbortSignal;
+    timeout: number;
+  },
 ) => {
   const { initManagedProviderRuntime, initModelRuntimeWithUserPayloadAsync } =
     await import('@/server/modules/ModelRuntime');
@@ -109,8 +126,9 @@ const searchPublicLaw = async (
       );
       return vectors?.[0];
     }, timeout);
-  } catch {
+  } catch (error) {
     signal?.throwIfAborted();
+    logPublicLawFailure('embedding', error);
     throw new TRPCError({ code: 'BAD_GATEWAY', message: 'Embedding query failed.' });
   }
   searchSignal.throwIfAborted();
@@ -126,7 +144,7 @@ const searchPublicLaw = async (
     });
   }
 
-  return searchLegalDocumentVectors(db, selection, vector, excerptLength);
+  return searchLegalDocumentVectors(db, selection, vector, excerptLength, pureCosine, limit);
 };
 
 export const previewPublicLawSearch = async (
@@ -168,16 +186,66 @@ export const previewPublicLawSearch = async (
 };
 
 const CHAT_EXCERPT_LENGTH = 1100;
+const HYBRID_MIN_CANDIDATES = 20;
+const RRF_RANK_OFFSET = 60;
+const EXACT_LOOKUP_TIMEOUT_MS = 3000;
+const HYBRID_BRANCH_TIMEOUT_MS = 10_000;
+
+const withRetrievalDeadline = async <T>(
+  signal: AbortSignal,
+  timeout: number,
+  retrieve: (branchSignal: AbortSignal) => Promise<T>,
+) => {
+  signal.throwIfAborted();
+  const branch = new AbortController();
+  const branchSignal = AbortSignal.any([signal, branch.signal]);
+  try {
+    return await withTimeout(
+      () =>
+        new Promise<T>((resolve, reject) => {
+          branchSignal.addEventListener('abort', () => reject(branchSignal.reason), { once: true });
+          void retrieve(branchSignal).then(resolve, reject);
+        }),
+      timeout,
+    );
+  } finally {
+    branch.abort();
+  }
+};
+const pointList =
+  /điểm\s+([a-zđ](?:(?:\s*,\s*(?:(?:và|hoặc)\s+)?|\s+(?:và|hoặc)\s+)[a-zđ])*)(?![\p{L}\p{N}])/giu;
+const namedArticle =
+  /điều\s+\d+\p{L}?\s+(?:(?:của|trong|theo|tại)\s+)?(\p{L}[^,?\n]*?)\s+(?:năm\s+)?([12]\d{3})(?![\p{L}\p{N}])/giu;
+
+const coverageByDatabase = new WeakMap<
+  LobeChatDatabase,
+  { configurations: Promise<SharedLegalEmbeddingConfigurationStats[]>; revision: number }
+>();
+
+const readPublishedConfigurations = async (db: LobeChatDatabase) => {
+  const revision = await getLegalIndexRevision(db);
+  const cached = coverageByDatabase.get(db);
+  if (cached?.revision === revision) return cached.configurations;
+  const configurations = new LegalDocumentModel(db).getEmbeddingConfigurations().catch((error) => {
+    if (coverageByDatabase.get(db)?.configurations === configurations) {
+      coverageByDatabase.delete(db);
+    }
+    throw error;
+  });
+  coverageByDatabase.set(db, { configurations, revision });
+  return configurations;
+};
 
 const retrievePublicLawByVector = async (
   db: LobeChatDatabase,
   userId: string,
   query: string,
   signal: AbortSignal,
+  limit: number,
 ) => {
-  const [config, { configurations }] = await Promise.all([
+  const [config, configurations] = await Promise.all([
     readPublicLawIngestConfig(db),
-    new LegalDocumentModel(db).getEmbeddingInventory(),
+    readPublishedConfigurations(db),
   ]);
   const selection = configurations
     .filter((item) => isConfigured(config, item))
@@ -187,9 +255,54 @@ const retrievePublicLawByVector = async (
   signal.throwIfAborted();
   return searchPublicLaw(db, userId, config, selection, query, {
     excerptLength: CHAT_EXCERPT_LENGTH,
+    limit,
+    pureCosine: true,
     signal,
     timeout: 8000,
   });
+};
+
+export const fusePublicLawRanks = (rankings: LegalDocumentSearchHit[][], limit: number) => {
+  const fused = new Map<string, LegalDocumentSearchHit>();
+  for (const ranking of rankings) {
+    ranking.forEach((hit, index) => {
+      const previous = fused.get(hit.chunkId);
+      fused.set(hit.chunkId, {
+        ...hit,
+        score: (previous?.score ?? 0) + 1 / (RRF_RANK_OFFSET + index + 1),
+      });
+    });
+  }
+  return [...fused.values()].sort((a, b) => b.score - a.score).slice(0, limit);
+};
+
+const retrievePublicLawHybrid = async (
+  db: LobeChatDatabase,
+  userId: string,
+  query: string,
+  signal: AbortSignal,
+  topK: number,
+) => {
+  const candidateLimit = Math.max(HYBRID_MIN_CANDIDATES, topK);
+  const results = await Promise.allSettled([
+    withRetrievalDeadline(signal, HYBRID_BRANCH_TIMEOUT_MS, (branchSignal) =>
+      retrievePublicLawByVector(db, userId, query, branchSignal, candidateLimit),
+    ),
+    withRetrievalDeadline(signal, HYBRID_BRANCH_TIMEOUT_MS, (branchSignal) =>
+      retrievePublicLawByKeyword(db, query, candidateLimit, CHAT_EXCERPT_LENGTH, branchSignal),
+    ),
+  ]);
+  signal.throwIfAborted();
+  const rankings = results.flatMap((result) =>
+    result.status === 'fulfilled' && result.value ? [result.value] : [],
+  );
+  for (const [index, result] of results.entries())
+    if (result.status === 'rejected')
+      logPublicLawFailure(index === 0 ? 'dense' : 'keyword', result.reason);
+  const failure = results.find(({ status }) => status === 'rejected');
+  if (failure?.status === 'rejected' && !rankings.some((ranking) => ranking.length))
+    throw failure.reason;
+  return fusePublicLawRanks(rankings, topK);
 };
 
 export const retrievePublicLaw = async (
@@ -197,8 +310,16 @@ export const retrievePublicLaw = async (
   userId: string,
   query: string,
   signal: AbortSignal,
+  {
+    mode = 'hybrid',
+    topK = PUBLIC_LAW_TOP_K.default,
+  }: { mode?: PublicLawSearchMode; topK?: number } = {},
 ) => {
   signal.throwIfAborted();
+  if (mode === 'dense') return retrievePublicLawByVector(db, userId, query, signal, topK);
+  if (mode === 'keyword')
+    return retrievePublicLawByKeyword(db, query, topK, CHAT_EXCERPT_LENGTH, signal);
+
   const identities = new Set(query.toUpperCase().match(/\b\d+\/(?:\d{4}\/)?\p{L}[\p{L}\d-]*/gu));
   const articles = new Set(
     Array.from(
@@ -206,20 +327,44 @@ export const retrievePublicLaw = async (
       (match) => match[1],
     ),
   );
-  if (identities.size !== 1 || articles.size !== 1)
-    return retrievePublicLawByVector(db, userId, query, signal);
+  if (identities.size > 1 || articles.size !== 1)
+    return retrievePublicLawHybrid(db, userId, query, signal, topK);
 
   const identity = [...identities][0];
+  const [named, alternate] = identity ? [] : query.matchAll(namedArticle);
+  const reference = identity
+    ? { identity }
+    : named && !alternate
+      ? { title: named[1], year: named[2] }
+      : undefined;
+  if (!reference) return retrievePublicLawHybrid(db, userId, query, signal, topK);
+
   const article = [...articles][0];
   const clauses = new Set(Array.from(query.matchAll(/khoản\s+(\d+)\b/giu), (match) => match[1]));
+  if (clauses.size > 1) return retrievePublicLawHybrid(db, userId, query, signal, topK);
   const clause = clauses.size === 1 ? [...clauses][0] : undefined;
+  const points = [
+    ...new Set(
+      [...query.matchAll(pointList)].flatMap(
+        ([, list]) => list.toLowerCase().match(/(?<!\p{L})[a-zđ](?!\p{L})/gu) ?? [],
+      ),
+    ),
+  ];
   const [exact] = await Promise.allSettled([
-    findLegalDocumentArticleChunks(db, { article, clause, identity }, CHAT_EXCERPT_LENGTH),
+    withRetrievalDeadline(signal, EXACT_LOOKUP_TIMEOUT_MS, () =>
+      findLegalDocumentArticleChunks(
+        db,
+        { article, clause, ...reference, ...(points.length > 0 && { points }) },
+        CHAT_EXCERPT_LENGTH,
+        topK,
+      ),
+    ),
   ]);
   signal.throwIfAborted();
   if (exact.status === 'fulfilled' && exact.value.length) return exact.value;
+  if (exact.status === 'rejected') logPublicLawFailure('exact article', exact.reason);
 
-  const related = await retrievePublicLawByVector(db, userId, query, signal);
+  const related = await retrievePublicLawHybrid(db, userId, query, signal, topK);
   if (exact.status === 'rejected' && !related?.length) throw exact.reason;
   return related;
 };

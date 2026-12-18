@@ -40,8 +40,10 @@ const PublicLawSourceSchema = z.object({
 
 const PublicLawReferenceSchema = PublicLawSourceSchema.extend({
   articlePath: z.array(z.string()).min(1).optional(),
+  chunkId: z.string().optional(),
   documentUpdatedAt: z.string().optional(),
   excerpts: z.array(z.string()).min(1),
+  hierarchyPath: z.array(z.string()).min(1).optional(),
   number: z.number().int().positive(),
 });
 

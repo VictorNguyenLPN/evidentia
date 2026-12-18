@@ -19,6 +19,33 @@ export const DEFAULT_FOLLOW_UP_BEHAVIOR: FollowUpBehavior = 'steer';
 
 export const chatUsageModeSchema = z.enum(['economy', 'balanced', 'high']);
 export type ChatUsageMode = z.infer<typeof chatUsageModeSchema>;
+export const publicLawSearchModeSchema = z.enum(['dense', 'keyword', 'hybrid']);
+export type PublicLawSearchMode = z.infer<typeof publicLawSearchModeSchema>;
+
+export const PUBLIC_LAW_TOP_K = { default: 5, max: 50, min: 1 } as const;
+export const publicLawTopKSchema = z
+  .number()
+  .int()
+  .min(PUBLIC_LAW_TOP_K.min)
+  .max(PUBLIC_LAW_TOP_K.max);
+
+const publicLawTopKSettingsSchema = z.object({ publicLawTopK: publicLawTopKSchema.optional() });
+
+export const resolvePublicLawTopK = (general: unknown): number =>
+  publicLawTopKSettingsSchema.safeParse(general).data?.publicLawTopK ?? PUBLIC_LAW_TOP_K.default;
+
+const publicLawSearchSettingsSchema = z.object({
+  enablePureCosinePublicLawRetrieval: z.boolean().optional(),
+  publicLawSearchMode: publicLawSearchModeSchema.optional(),
+});
+
+export const resolvePublicLawSearchMode = (general: unknown): PublicLawSearchMode => {
+  const settings = publicLawSearchSettingsSchema.safeParse(general).data;
+  return (
+    settings?.publicLawSearchMode ??
+    (settings?.enablePureCosinePublicLawRetrieval ? 'dense' : 'hybrid')
+  );
+};
 
 const chatUsageSettingsSchema = z.object({ chatUsageMode: chatUsageModeSchema });
 
@@ -61,6 +88,8 @@ export interface UserGeneralConfig {
    * @default true
    */
   enablePasteAutoConvert?: boolean;
+  /** Rank Public Law chunks directly by cosine similarity in chat. */
+  enablePureCosinePublicLawRetrieval?: boolean;
   /**
    * Whether to show the voice message button in the chat input bar.
    * @default false
@@ -89,6 +118,8 @@ export interface UserGeneralConfig {
   mermaidTheme?: MermaidProps['theme'];
   neutralColor?: NeutralColors;
   primaryColor?: LobePrimaryColor;
+  publicLawSearchMode?: PublicLawSearchMode;
+  publicLawTopK?: number;
   /** A locale chosen by the user. An empty string records an explicit Automatic choice. */
   responseLanguage?: string;
   /**

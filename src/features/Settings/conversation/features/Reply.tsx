@@ -1,7 +1,14 @@
 'use client';
 
 import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
-import { resolveChatUsageMode } from '@lobechat/types';
+import {
+  PUBLIC_LAW_TOP_K,
+  publicLawSearchModeSchema,
+  publicLawTopKSchema,
+  resolveChatUsageMode,
+  resolvePublicLawSearchMode,
+  resolvePublicLawTopK,
+} from '@lobechat/types';
 import { Flexbox, Select, Switch } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
 import * as stylex from '@stylexjs/stylex';
@@ -26,6 +33,14 @@ import { builtinAgentSelectors, chatConfigByIdSelectors } from '@/store/agent/se
 import { useUserStore } from '@/store/user';
 import { authSelectors, settingsSelectors } from '@/store/user/selectors';
 import { type UserGeneralConfig } from '@/types/user/settings';
+
+const topKOptions = Array.from(
+  { length: PUBLIC_LAW_TOP_K.max - PUBLIC_LAW_TOP_K.min + 1 },
+  (_, index) => {
+    const value = PUBLIC_LAW_TOP_K.min + index;
+    return { label: String(value), value };
+  },
+);
 
 /** How the Agent replies: its language, and what a running turn shows. */
 const Reply = memo(() => {
@@ -120,6 +135,64 @@ const Reply = memo(() => {
         label: (
           <SettingsSearchAnchor id={'conversation-web-search'}>
             {t('settingConversation.webSearch.title')}
+          </SettingsSearchAnchor>
+        ),
+        minWidth: undefined,
+      },
+      {
+        children: (
+          <Flexbox align="flex-end">
+            <Flexbox width="min(100%, 240px)">
+              <Select
+                classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
+                disabled={saveStatus === 'saving'}
+                label={t('settingConversation.publicLawSearch.title')}
+                style={{ width: '100%' }}
+                value={resolvePublicLawSearchMode(general)}
+                options={publicLawSearchModeSchema.options.map((value) => ({
+                  label: t(`settingConversation.publicLawSearch.${value}`),
+                  value,
+                }))}
+                onChange={(value) => {
+                  const mode = publicLawSearchModeSchema.safeParse(value);
+                  if (mode.success) return update({ publicLawSearchMode: mode.data });
+                }}
+              />
+            </Flexbox>
+          </Flexbox>
+        ),
+        desc: t('settingConversation.publicLawSearch.desc'),
+        label: (
+          <SettingsSearchAnchor id={'conversation-public-law-search'}>
+            {t('settingConversation.publicLawSearch.title')}
+          </SettingsSearchAnchor>
+        ),
+        minWidth: undefined,
+      },
+      {
+        children: (
+          <Flexbox align="flex-end" width="100%">
+            <Select
+              showSearch
+              classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
+              disabled={saveStatus === 'saving'}
+              label={t('settingConversation.publicLawTopK.title')}
+              listHeight={280}
+              options={topKOptions}
+              placeholder={t('settingConversation.publicLawTopK.title')}
+              style={{ width: 112 }}
+              value={resolvePublicLawTopK(general)}
+              onSelect={(value) => {
+                const topK = publicLawTopKSchema.safeParse(value);
+                if (topK.success) return update({ publicLawTopK: topK.data });
+              }}
+            />
+          </Flexbox>
+        ),
+        desc: t('settingConversation.publicLawTopK.desc'),
+        label: (
+          <SettingsSearchAnchor id={'conversation-public-law-top-k'}>
+            {t('settingConversation.publicLawTopK.title')}
           </SettingsSearchAnchor>
         ),
         minWidth: undefined,

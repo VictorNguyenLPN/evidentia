@@ -1,7 +1,12 @@
 import { z } from 'zod';
 
 import type { LobeAgentSettings } from '../../session';
-import { chatUsageModeSchema, type UserGeneralConfig } from './general';
+import {
+  chatUsageModeSchema,
+  publicLawSearchModeSchema,
+  publicLawTopKSchema,
+  type UserGeneralConfig,
+} from './general';
 import type { UserHotkeyConfig } from './hotkey';
 import type { UserImageConfig } from './image';
 import type { UserKeyVaults } from './keyVaults';
@@ -70,6 +75,22 @@ export const UserSettingsSchema = z
         (value) =>
           value?.enableAutoChatTitle === undefined ||
           typeof value.enableAutoChatTitle === 'boolean',
+      )
+      .refine(
+        (value) =>
+          value?.enablePureCosinePublicLawRetrieval === undefined ||
+          typeof value.enablePureCosinePublicLawRetrieval === 'boolean',
+      )
+      .refine(
+        (value) =>
+          value?.publicLawSearchMode === undefined ||
+          publicLawSearchModeSchema.safeParse(value.publicLawSearchMode).success,
+      )
+      .refine(
+        (value) =>
+          value?.publicLawTopK === undefined ||
+          publicLawTopKSchema.safeParse(value.publicLawTopK).success,
+        { path: ['publicLawTopK'] },
       )
       .optional(),
     hotkey: z.any().optional(),

@@ -4,7 +4,7 @@ import type { LobeChatDatabase } from '@/database/types';
 
 import { addPublicLawChatContext, resolvePublicLawChatContext } from './chatContext';
 
-const mocks = vi.hoisted(() => ({ decide: vi.fn(), retrieve: vi.fn() }));
+const mocks = vi.hoisted(() => ({ decide: vi.fn(), findSettings: vi.fn(), retrieve: vi.fn() }));
 
 vi.mock('@/database/models/agent', () => ({
   AgentModel: class {
@@ -24,7 +24,7 @@ vi.mock('./search', () => ({ retrievePublicLaw: mocks.retrieve }));
 
 const input = {
   agentId: 'inbox-agent',
-  db: {} as LobeChatDatabase,
+  db: { query: { userSettings: { findFirst: mocks.findSettings } } } as unknown as LobeChatDatabase,
   messages: [{ content: 'Điều 123 quy định gì?', role: 'user' }],
   userId: 'reader',
 };
@@ -142,6 +142,15 @@ describe('public document chat context', () => {
     expect(mocks.retrieve).not.toHaveBeenCalled();
   });
 
+  it('adds evidence guidance when Decision fails before retrieval', async () => {
+    mocks.decide.mockRejectedValue(new Error('Decision unavailable'));
+    await expect(resolvePublicLawChatContext(input)).resolves.toMatchObject({
+      context: expect.stringContaining('the public library could not verify the answer'),
+      search: { status: 'unavailable' },
+    });
+    expect(mocks.retrieve).not.toHaveBeenCalled();
+  });
+
   it.each([
     { probability: 0.05, status: 'skipped' },
     { probability: 0.95, status: 'empty' },
@@ -175,7 +184,7 @@ describe('public document chat context', () => {
         score: 0.72,
         title: 'Văn bản nguồn',
       },
-      { documentId: 'unrelated', excerpt: 'Không liên quan', score: 0.1 },
+      { documentId: 'unrelated', excerpt: 'Không liên quan', score: Number.NaN },
     ]);
 
     const result = await resolvePublicLawChatContext(input);
@@ -186,6 +195,7 @@ describe('public document chat context', () => {
       'reader',
       'Điều 123 quy định gì?',
       expect.any(AbortSignal),
+      { mode: 'hybrid', topK: 5 },
     );
     expect(context).toContain('[1](/public-documents/vb%20123)');
     expect(context).toContain('Đoạn văn bản nguồn');
@@ -217,16 +227,49 @@ describe('public document chat context', () => {
     expect(dialogue[0].content).toBe('Existing persona');
   });
 
-  it('uses one numbered reference per article even when multiple clauses share a document', async () => {
+  it('uses the saved cosine preference and Top K and keeps finite excerpts with low scores', async () => {
+    mocks.decide.mockResolvedValue(decision(0.95));
+    mocks.findSettings.mockResolvedValue({
+      general: { enablePureCosinePublicLawRetrieval: true, publicLawTopK: 12 },
+    });
+    mocks.retrieve.mockResolvedValue([
+      {
+        chunkId: 'low-score',
+        documentId: 'law',
+        excerpt: 'A chunk selected by its cosine rank',
+        identity: '123/2025',
+        score: 0.12,
+        title: 'Example law',
+      },
+    ]);
+
+    const result = await resolvePublicLawChatContext(input);
+
+    expect(mocks.findSettings).toHaveBeenCalledExactlyOnceWith({
+      columns: { general: true },
+      where: expect.anything(),
+    });
+    expect(mocks.retrieve).toHaveBeenCalledExactlyOnceWith(
+      input.db,
+      input.userId,
+      'Điều 123 quy định gì?',
+      expect.any(AbortSignal),
+      { mode: 'dense', topK: 12 },
+    );
+    expect(result?.search.references).toMatchObject([{ chunkId: 'low-score', number: 1 }]);
+  });
+
+  it('uses separate reference numbers for retrieved points under the same article', async () => {
     mocks.decide.mockResolvedValue(decision(0.95));
     const articles = [
-      { excerpt: 'Trích đoạn khoản 1', path: ['Điều 2. Cơ sở', 'Khoản 1'] },
+      { excerpt: 'Trích đoạn điểm a', path: ['Điều 2. Cơ sở', 'Khoản 1', 'Điểm a'] },
       { excerpt: 'Trích đoạn Điều 3', path: ['Điều 3. Nguyên tắc'] },
-      { excerpt: 'Trích đoạn khoản 2', path: ['Điều 2. Cơ sở', 'Khoản 2'] },
+      { excerpt: 'Trích đoạn điểm c', path: ['Điều 2. Cơ sở', 'Khoản 1', 'Điểm c'] },
       { excerpt: 'Trích đoạn Điều 5', path: ['Điều 5. Hiệu lực'] },
     ];
     mocks.retrieve.mockResolvedValue(
-      articles.map(({ excerpt, path }) => ({
+      [...articles, articles[0]].map(({ excerpt, path }) => ({
+        chunkId: excerpt,
         documentId: 'blhs',
         documentUpdatedAt: new Date('2026-01-01T00:00:00Z'),
         excerpt,
@@ -241,7 +284,9 @@ describe('public document chat context', () => {
     expect(result?.search.references).toMatchObject([
       {
         articlePath: ['Chương I', 'Điều 2. Cơ sở'],
-        excerpts: ['Trích đoạn khoản 1', 'Trích đoạn khoản 2'],
+        chunkId: 'Trích đoạn điểm a',
+        excerpts: ['Trích đoạn điểm a'],
+        hierarchyPath: ['Bộ luật Hình sự', 'Chương I', 'Điều 2. Cơ sở', 'Khoản 1', 'Điểm a'],
         number: 1,
       },
       {
@@ -249,12 +294,21 @@ describe('public document chat context', () => {
         excerpts: ['Trích đoạn Điều 3'],
         number: 2,
       },
-      { articlePath: ['Chương I', 'Điều 5. Hiệu lực'], excerpts: ['Trích đoạn Điều 5'], number: 3 },
+      {
+        articlePath: ['Chương I', 'Điều 2. Cơ sở'],
+        excerpts: ['Trích đoạn điểm c'],
+        hierarchyPath: ['Bộ luật Hình sự', 'Chương I', 'Điều 2. Cơ sở', 'Khoản 1', 'Điểm c'],
+        number: 3,
+      },
+      { articlePath: ['Chương I', 'Điều 5. Hiệu lực'], excerpts: ['Trích đoạn Điều 5'], number: 4 },
     ]);
     const context = JSON.parse(result!.context!.split('\n').at(-1)!);
     expect(context.map(({ citation }: { citation: string }) => citation)).toEqual(
-      [1, 2, 1, 3].map((number) => `[${number}](/public-documents/blhs)`),
+      [1, 2, 3, 4].map((number) => `[${number}](/public-documents/blhs)`),
     );
+    expect(context[2].hierarchyPath.at(-1)).toBe('Điểm c');
+    expect(context[2]).toMatchObject({ hierarchyPath: ['Điểm c'], parentPathFrom: 1 });
+    expect(context[0].hierarchyPath).toContain('Khoản 1');
   });
 
   it('passes recent conversational text to the decision and skips unrelated agents and empty turns', async () => {
@@ -281,6 +335,7 @@ describe('public document chat context', () => {
       'reader',
       'Bộ luật Hình sự\nĐiều đó áp dụng khi nào?',
       expect.any(AbortSignal),
+      { mode: 'hybrid', topK: 5 },
     );
   });
 
@@ -289,7 +344,9 @@ describe('public document chat context', () => {
     mocks.retrieve.mockRejectedValue(new Error('Embedding provider offline'));
 
     await expect(resolvePublicLawChatContext(input)).resolves.toMatchObject({
-      context: expect.stringContaining('no usable sources'),
+      context: expect.stringContaining(
+        'State specific legal rules, article numbers or penalties only',
+      ),
       search: { status: 'failed' },
     });
   });
