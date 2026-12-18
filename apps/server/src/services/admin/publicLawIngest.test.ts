@@ -4,6 +4,8 @@ import type { LegalSection } from '@lobechat/types';
 import { eq, inArray } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { getLegalIndexRevision } from '@/database/models/legalDocumentIndex';
+import { readLegalKeywordCorpus } from '@/database/models/legalDocumentKeywordSearch';
 import {
   adminOperations,
   aiModels,
@@ -131,8 +133,11 @@ describe('Public Laws ingest', () => {
       documentId: ids[0],
       id: 'old-index',
       index: 0,
-      metadata: {},
-      text: 'Đoạn cắt của chỉ mục cũ',
+      metadata: {
+        legal: { hierarchyPath: [ids[0], 'Điều 1'] },
+        publicLawIndexRevision: '2:previous',
+      },
+      text: 'Điều khoản chuẩn hóa',
     });
     await db.insert(legalDocumentEmbeddings).values({
       ...selection,
@@ -141,6 +146,7 @@ describe('Public Laws ingest', () => {
     });
 
     const job = await admin.startPublicLawIngest({ selection });
+    const revisionBeforePublish = await getLegalIndexRevision(db);
     try {
       await runNextAdminOperation(db);
       const [prepared] = await db
@@ -149,21 +155,31 @@ describe('Public Laws ingest', () => {
         .where(eq(adminOperations.id, job.id));
       expect(prepared).toMatchObject({ prepared: 1, state: 'running' });
 
-      mocks.embeddings.mockRejectedValueOnce(new Error('Provider unavailable'));
+      mocks.embeddings.mockImplementationOnce(async () => {
+        expect(await getLegalIndexRevision(db)).toBe(revisionBeforePublish);
+        expect(await readLegalKeywordCorpus(db)).toMatchObject([{ id: 'old-index' }]);
+        throw new Error('Provider unavailable');
+      });
       await runNextAdminOperation(db);
       const [failed] = await db
         .select()
         .from(adminOperations)
         .where(eq(adminOperations.id, job.id));
       expect(failed).toMatchObject({ errorCode: 'BAD_GATEWAY', state: 'failed' });
+      expect(await getLegalIndexRevision(db)).toBe(revisionBeforePublish);
       await expect(previewPublicLawSearch(db, adminId, selection, 3, 'Tra cứu')).resolves.toEqual([
         expect.objectContaining({ chunkId: 'old-index' }),
       ]);
 
       await admin.controlOperation({ action: 'resume', id: job.id });
       await runNextAdminOperation(db);
+      expect(mocks.embeddings).toHaveBeenLastCalledWith(
+        { input: [`${ids[0]} | Điều 1\n\nĐiều khoản chuẩn hóa`], model: selection.model },
+        expect.anything(),
+      );
       const [done] = await db.select().from(adminOperations).where(eq(adminOperations.id, job.id));
       expect(done).toMatchObject({ embedded: 1, prepared: 1, state: 'done', total: 1 });
+      expect(await getLegalIndexRevision(db)).toBe(revisionBeforePublish + 1);
       expect(await db.select().from(legalDocumentChunks)).toMatchObject([
         { text: 'Điều khoản chuẩn hóa' },
       ]);
@@ -290,17 +306,29 @@ describe('Public Laws ingest', () => {
     ]);
   });
 
-  it('rebuilds a changed document revision and reuses embeddings for identical text', async () => {
-    await addLaw(ids[0], ['Lời dẫn giữ nguyên']);
+  it('reuses identical embedding input but rebuilds when only its heading changes', async () => {
+    await addLaw(
+      ids[0],
+      ['Lời dẫn giữ nguyên'],
+      [{ children: [], heading: 'Điều 1. Cũ', paragraphs: ['Điều khoản giữ nguyên'] }],
+    );
     await ingestPublicLawBatch(db, adminId, { selection });
     await ingestPublicLawBatch(db, adminId, { selection });
+    await expect(
+      ingestPublicLawBatch(db, adminId, { dimensions: 3, selection }),
+    ).resolves.toMatchObject({
+      embedded: 2,
+      total: 2,
+    });
 
     await db
       .update(legalDocuments)
       .set({
         body: {
           preamble: ['Lời dẫn giữ nguyên'],
-          sections: [{ children: [], heading: 'Điều 1', paragraphs: ['Điều khoản mới'] }],
+          sections: [
+            { children: [], heading: 'Điều 1. Mới', paragraphs: ['Điều khoản giữ nguyên'] },
+          ],
         },
         updatedAt: new Date('2030-01-01T00:00:00Z'),
       })
@@ -317,7 +345,7 @@ describe('Public Laws ingest', () => {
       total: 2,
     });
     expect(mocks.embeddings).toHaveBeenCalledExactlyOnceWith(
-      { input: ['Điều khoản mới'], model: selection.model },
+      { input: [`${ids[0]} | Điều 1. Mới\n\nĐiều khoản giữ nguyên`], model: selection.model },
       expect.anything(),
     );
   });
@@ -479,7 +507,12 @@ describe('Public Laws ingest', () => {
         paragraphProvenance: {
           '[0]': [
             { node_type: 'article', provision_id: 'first' },
-            { node_type: 'article', provision_id: 'second' },
+            {
+              chunk_id: 'source-two',
+              hierarchy_path: [ids[0], 'Điều 1'],
+              node_type: 'article',
+              provision_id: 'second',
+            },
           ],
         },
         sectionReferences: {
@@ -496,7 +529,14 @@ describe('Public Laws ingest', () => {
     expect(rows).toMatchObject([
       { metadata: { legal: { provisionId: 'first', versionRefs: [] } }, text: 'Một' },
       {
-        metadata: { legal: { provisionId: 'second', versionRefs: [{ eventKey: 'amendment' }] } },
+        metadata: {
+          legal: {
+            hierarchyPath: [ids[0], 'Điều 1'],
+            provisionId: 'second',
+            sourceChunkId: 'source-two',
+            versionRefs: [{ eventKey: 'amendment' }],
+          },
+        },
         text: 'Hai',
       },
     ]);
@@ -556,7 +596,10 @@ describe('Public Laws ingest', () => {
       stage: 'embedding',
       total: 1,
     });
-    const [parts] = mocks.embeddings.mock.calls.map(([payload]) => payload.input as string[]);
+    const [inputs] = mocks.embeddings.mock.calls.map(([payload]) => payload.input as string[]);
+    const prefix = `${ids[1]}\n\n`;
+    expect(inputs.every((input) => input.startsWith(prefix))).toBe(true);
+    const parts = inputs.map((input) => input.slice(prefix.length));
     expect(parts.length).toBeGreaterThan(1);
     expect(parts.join('')).toBe(text);
     const [embedding] = await db.select().from(legalDocumentEmbeddings);

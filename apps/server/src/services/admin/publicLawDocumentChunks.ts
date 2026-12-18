@@ -13,7 +13,9 @@ const sectionReferencesSchema = z.record(
 const paragraphProvenanceSchema = z.record(
   z.string(),
   z.array(
-    z.object({
+    z.looseObject({
+      chunk_id: z.string().optional(),
+      hierarchy_path: z.array(z.string()).min(1).optional(),
       node_type: z.enum(['article', 'clause', 'document', 'point']),
       provision_id: z.string().optional(),
     }),
@@ -79,11 +81,12 @@ export const buildPublicLawChunks = (document: {
         index,
         metadata: {
           legal: {
-            hierarchyPath,
+            hierarchyPath: unit?.hierarchy_path ?? hierarchyPath,
             nodeType:
               unit?.node_type ?? getNodeType(sectionPath.length ? hierarchyPath.at(-1) : undefined),
             ...(provisionIds?.length === 1 && { provisionId: provisionIds[0] }),
             ...(provisionIds && { provisionIds }),
+            ...(unit?.chunk_id && { sourceChunkId: unit.chunk_id, sourceMetadata: unit }),
             ...(versionRefs && { versionRefs }),
           },
         },

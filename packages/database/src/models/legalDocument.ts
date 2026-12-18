@@ -17,27 +17,7 @@ interface LegalEmbeddingInventory extends SharedLegalEmbeddingStats {
   configurations: SharedLegalEmbeddingConfigurationStats[];
 }
 
-/** Global, curated read model. No user/private resource is joined or exposed here. */
-export class LegalDocumentModel {
-  constructor(private readonly db: Pick<LobeChatDatabase, 'execute' | 'select'>) {}
-
-  /** Compatibility endpoint for existing callers. The catalogue uses `browseLegalDocuments`. */
-  list = () =>
-    this.db
-      .select(legalDocumentSummaryFields)
-      .from(legalDocuments)
-      .orderBy(asc(legalDocuments.title))
-      .limit(500);
-
-  getEmbeddingStats = async (): Promise<SharedLegalEmbeddingStats> => {
-    const { configurations: _, ...stats } = await this.getEmbeddingInventory();
-    return stats;
-  };
-
-  getEmbeddingInventory = async (): Promise<LegalEmbeddingInventory> => {
-    const {
-      rows: [stats],
-    } = await this.db.execute<LegalEmbeddingInventory & Record<string, unknown>>(sql`
+const embeddingCoverage = sql`
       WITH corpus AS (
         SELECT ${legalDocuments.id} AS id,
           coalesce(jsonb_array_length(${legalDocuments.body}->'preamble'), 0) > 0
@@ -59,18 +39,52 @@ export class LegalDocumentModel {
         WHERE ${isPublishedLegalChunk(legalDocumentChunks.metadata)}
         GROUP BY ${legalDocumentChunks.documentId}, ${legalDocumentEmbeddings.provider},
           ${legalDocumentEmbeddings.model}, ${legalDocumentEmbeddings.dimensions}, corpus.eligible, chunk_counts.chunk_count
-      ), models AS (
-        SELECT model,
-          count(DISTINCT document_id) FILTER (WHERE complete)::int AS "documentCount",
-          sum(vector_count)::int AS "vectorCount"
-        FROM coverage
-        GROUP BY model
       ), configurations AS (
         SELECT model, provider, dimensions,
           count(*) FILTER (WHERE complete)::int AS "documentCount",
           sum(vector_count)::int AS "vectorCount"
         FROM coverage
         GROUP BY model, provider, dimensions
+      )
+`;
+
+/** Global, curated read model. No user/private resource is joined or exposed here. */
+export class LegalDocumentModel {
+  constructor(private readonly db: Pick<LobeChatDatabase, 'execute' | 'select'>) {}
+
+  /** Compatibility endpoint for existing callers. The catalogue uses `browseLegalDocuments`. */
+  list = () =>
+    this.db
+      .select(legalDocumentSummaryFields)
+      .from(legalDocuments)
+      .orderBy(asc(legalDocuments.title))
+      .limit(500);
+
+  getEmbeddingStats = async (): Promise<SharedLegalEmbeddingStats> => {
+    const { configurations: _, ...stats } = await this.getEmbeddingInventory();
+    return stats;
+  };
+
+  getEmbeddingConfigurations = async () => {
+    const { rows } = await this.db.execute<
+      SharedLegalEmbeddingConfigurationStats & Record<string, unknown>
+    >(sql`
+      ${embeddingCoverage}
+      SELECT * FROM configurations ORDER BY "documentCount" DESC, model, provider, dimensions
+    `);
+    return rows;
+  };
+
+  getEmbeddingInventory = async (): Promise<LegalEmbeddingInventory> => {
+    const {
+      rows: [stats],
+    } = await this.db.execute<LegalEmbeddingInventory & Record<string, unknown>>(sql`
+      ${embeddingCoverage}, models AS (
+        SELECT model,
+          count(DISTINCT document_id) FILTER (WHERE complete)::int AS "documentCount",
+          sum(vector_count)::int AS "vectorCount"
+        FROM coverage
+        GROUP BY model
       )
       SELECT
         (SELECT count(*) FILTER (WHERE eligible)::int FROM corpus) AS "eligibleDocumentCount",

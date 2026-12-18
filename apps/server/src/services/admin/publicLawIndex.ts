@@ -2,15 +2,19 @@ import type { FilesConfigItem } from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
 import { and, asc, eq, sql } from 'drizzle-orm';
 
-import { isPendingLegalChunk, isPublishedLegalChunk } from '@/database/models/legalDocumentIndex';
-import { legalDocumentChunks, legalDocuments } from '@/database/schemas';
+import {
+  isPendingLegalChunk,
+  isPublishedLegalChunk,
+  PUBLIC_LAW_INDEX_ID,
+} from '@/database/models/legalDocumentIndex';
+import { legalDocumentChunks, legalDocumentIndexState, legalDocuments } from '@/database/schemas';
 import type { LobeChatDatabase, Transaction } from '@/database/types';
 import { insertInBatches } from '@/database/utils/batchInsert';
 
 import { buildPublicLawChunks } from './publicLawDocumentChunks';
 
 const DOCUMENT_BATCH_SIZE = 16;
-const INDEX_VERSION = '2';
+const INDEX_VERSION = '3';
 const hasLegalText = sql`(coalesce(jsonb_array_length(${legalDocuments.body}->'preamble'), 0) > 0
   OR coalesce(jsonb_array_length(${legalDocuments.body}->'sections'), 0) > 0)`;
 const revision = sql<string>`${INDEX_VERSION} || ':' || ${legalDocuments.sourceSha256}
@@ -82,13 +86,15 @@ export const preparePublicLawIndex = (db: LobeChatDatabase) =>
         tx.insert(legalDocumentChunks).values(batch).onConflictDoNothing(),
       );
 
-      // Unchanged input can retain its vectors even when its hierarchy or chunk ID changes.
+      // Only reuse vectors built from the same embedding format, path and text.
       await tx.execute(sql`
         INSERT INTO legal_document_embeddings (chunk_id, provider, model, embedding)
         SELECT pending.id, vectors.provider, vectors.model, vectors.embedding
         FROM legal_document_chunks pending
         JOIN legal_document_chunks live ON live.document_id = pending.document_id
           AND live.text = pending.text AND ${isPublishedLegalChunk(sql`live.metadata`)}
+          AND split_part(live.metadata->>'publicLawIndexRevision', ':', 1) = ${INDEX_VERSION}
+          AND live.metadata #> '{legal,hierarchyPath}' = pending.metadata #> '{legal,hierarchyPath}'
         JOIN legal_document_embeddings vectors ON vectors.chunk_id = live.id
         WHERE pending.document_id = ${document.id} AND ${isPendingLegalChunk(sql`pending.metadata`)}
           AND vector_norm(vectors.embedding) > 0
@@ -138,5 +144,12 @@ export const publishPublicLawIndex = (
       FROM legal_documents WHERE legal_documents.id = legal_document_chunks.document_id
         AND ${isCurrentPublicLawChunk} AND ${isPendingLegalChunk(legalDocumentChunks.metadata)}
     `);
+    await tx
+      .insert(legalDocumentIndexState)
+      .values({ id: PUBLIC_LAW_INDEX_ID, revision: 1 })
+      .onConflictDoUpdate({
+        set: { revision: sql`${legalDocumentIndexState.revision} + 1` },
+        target: legalDocumentIndexState.id,
+      });
     return true;
   });

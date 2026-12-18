@@ -4,6 +4,7 @@ import { TRPCError } from '@trpc/server';
 import { and, asc, eq, exists, notExists, sql } from 'drizzle-orm';
 import { chunk, withTimeout } from 'es-toolkit';
 import { ModelProvider } from 'model-bank';
+import { z } from 'zod';
 
 import { legalDocumentChunks, legalDocumentEmbeddings, legalDocuments } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
@@ -22,9 +23,10 @@ export {
   readPublicLawIngestMode,
 } from '@/server/services/publicLaw/search';
 
-const EMBEDDING_BATCH_SIZE = 16;
+const EMBEDDING_BATCH_SIZE = 128;
 const MAX_VECTOR_DIMENSIONS = 16_000;
 const PROVIDER_TIMEOUT_MS = 20_000;
+const hierarchySchema = z.array(z.string()).min(1);
 
 const splitEmbeddingInput = (text: string) =>
   text.match(/[\s\S]{1,1800}(?:\s|$)|[\s\S]{1,1800}/gu) ?? [];
@@ -79,7 +81,11 @@ const processEmbeddingBatch = async (
     }
   }
   const candidates = await db
-    .select({ id: legalDocumentChunks.id, text: legalDocumentChunks.text })
+    .select({
+      hierarchyPath: sql<unknown>`${legalDocumentChunks.metadata} #> '{legal,hierarchyPath}'`,
+      id: legalDocumentChunks.id,
+      text: legalDocumentChunks.text,
+    })
     .from(legalDocumentChunks)
     .innerJoin(legalDocuments, eq(legalDocuments.id, legalDocumentChunks.documentId))
     .where(
@@ -95,17 +101,18 @@ const processEmbeddingBatch = async (
     .limit(dimensions ? EMBEDDING_BATCH_SIZE : 1);
 
   if (candidates.length) {
-    const sources: Array<{ id: string; parts: string[] }> = [];
+    const sources: Array<{ id: string; parts: string[]; path: string }> = [];
     let inputCount = 0;
     for (const candidate of candidates) {
       const parts = splitEmbeddingInput(candidate.text.trim());
-      if (!parts.length)
+      const hierarchy = hierarchySchema.safeParse(candidate.hierarchyPath);
+      if (!parts.length || !hierarchy.success)
         throw new TRPCError({
           code: 'PRECONDITION_FAILED',
-          message: 'A public law is missing source text',
+          message: 'A public law chunk is missing its path or source text',
         });
       if (sources.length && inputCount + parts.length > EMBEDDING_BATCH_SIZE) break;
-      sources.push({ id: candidate.id, parts });
+      sources.push({ id: candidate.id, parts, path: hierarchy.data.join(' | ') });
       inputCount += parts.length;
     }
 
@@ -117,7 +124,7 @@ const processEmbeddingBatch = async (
         const vectors: number[][] = [];
         let size = dimensions;
         for (const input of chunk(
-          sources.flatMap(({ parts }) => parts),
+          sources.flatMap(({ parts, path }) => parts.map((part) => `${path}\n\n${part}`)),
           EMBEDDING_BATCH_SIZE,
         )) {
           const batch = await runtime.embeddings(
