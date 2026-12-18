@@ -30,6 +30,8 @@ Before DB writes, it archives the original source bytes and audit under ignored 
 
 One transaction creates and validates the complete pilot. An owner-scoped advisory lock and existing client-ID constraints serialize reruns. Rerunning verifies all expected text, metadata, links, ownership, privacy and zero embeddings; it reuses the existing KB and refuses to overwrite a changed or partial pilot. A deleted pilot is not silently recreated. Archives remain if DB work fails; the script does not delete user data or implement a destructive rollback command.
 
+The CLI reports `IMPORT_COMMITTED` or `IMPORT_ALREADY_COMMITTED` before writing the result artifact. If finalization fails, check the error code and the `databaseCommitted` field. Rerunning with the same inputs verifies the persisted import and regenerates a result. Error output includes document identifiers where applicable and omits document bodies.
+
 No parse service, model runtime, embedding task, storage uploader or new endpoint is called. Empty embedding/task references are verified inside the transaction. Generic manual parse/embed actions remain ordinary app controls; do not invoke them for this pilot until a later phase is authorized.
 
 ```bash

@@ -9,6 +9,9 @@ import pg from 'pg';
 import { z } from 'zod';
 
 import { legalDocuments } from '../../packages/database/src/schemas/legalDocument';
+import { importDiagnostic, ImportFailure, verifyImportDocument } from './diagnostics';
+
+let databaseCommitted = false;
 
 const sectionSchema: z.ZodType<LegalSection> = z.strictObject({
   children: z.array(z.lazy(() => sectionSchema)),
@@ -37,14 +40,19 @@ const main = async () => {
       source: { type: 'string' },
     },
   });
-  if (!values.source) throw new Error('Required: --source <document JSON>; optional --apply');
-  const input: unknown = JSON.parse(await readFile(values.source, 'utf8'));
-  const documents = z.array(documentSchema).min(1).parse(input);
-  assert.equal(
-    new Set(documents.map(({ id }) => id)).size,
-    documents.length,
-    'Duplicate document ID',
-  );
+  if (!values.source) throw new ImportFailure('SOURCE_ARGUMENT_REQUIRED');
+  const source = await readFile(values.source, 'utf8');
+  let documents: z.infer<typeof documentSchema>[];
+  try {
+    documents = z.array(documentSchema).min(1).parse(JSON.parse(source));
+  } catch {
+    throw new ImportFailure('INVALID_SHARED_SOURCE');
+  }
+  const ids = new Set<string>();
+  for (const { id } of documents) {
+    if (ids.has(id)) throw new ImportFailure('DUPLICATE_DOCUMENT_ID', id);
+    ids.add(id);
+  }
   if (!values.apply) {
     console.log(JSON.stringify({ documents: documents.length, dryRun: true }));
     return;
@@ -54,7 +62,7 @@ const main = async () => {
     process.env.NODE_ENV === 'production' ||
     !['localhost', '127.0.0.1', '[::1]'].includes(new URL(process.env.DATABASE_URL).hostname)
   )
-    throw new Error('Only a local development DB is allowed');
+    throw new ImportFailure('LOCAL_DATABASE_REQUIRED');
 
   const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 1 });
   try {
@@ -67,15 +75,19 @@ const main = async () => {
           .select()
           .from(legalDocuments)
           .where(eq(legalDocuments.id, document.id));
-        const {
-          accessedAt: _accessedAt,
-          createdAt: _createdAt,
-          updatedAt: _updatedAt,
-          ...payload
-        } = stored;
-        assert.deepEqual(payload, document, 'Refusing to replace an existing changed shared law');
+        verifyImportDocument(document.id, () => {
+          assert.ok(stored);
+          const {
+            accessedAt: _accessedAt,
+            createdAt: _createdAt,
+            updatedAt: _updatedAt,
+            ...payload
+          } = stored;
+          assert.deepEqual(payload, document);
+        });
       }
     });
+    databaseCommitted = true;
     console.log(JSON.stringify({ documents: documents.length }));
   } finally {
     await pool.end();
@@ -83,10 +95,6 @@ const main = async () => {
 };
 
 main().catch((error: unknown) => {
-  console.error(
-    error instanceof Error && !('query' in error)
-      ? error.message.slice(0, 400)
-      : 'Shared-law import failed; inspect local DB before retrying.',
-  );
+  console.error(JSON.stringify(importDiagnostic(error, databaseCommitted)));
   process.exitCode = 1;
 });
