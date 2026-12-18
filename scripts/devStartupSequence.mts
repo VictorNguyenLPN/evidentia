@@ -4,9 +4,7 @@ import net from 'node:net';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import dotenv from 'dotenv';
-import dotenvExpand from 'dotenv-expand';
-
+import { loadDevelopmentEnv } from './_shared/loadDevelopmentEnv.mts';
 import { buildFileParseWorker } from './buildFileParseWorker.mts';
 
 interface DevProcessHandle {
@@ -123,32 +121,6 @@ const runPackageScript = (scriptName: string) => {
   const { args, command, options } = createPackageScriptProcessConfig({ isWindows, scriptName });
 
   return spawn(command, args, options);
-};
-
-const loadEnv = () => {
-  const env = process.env.NODE_ENV || 'development';
-  const shellEnv = Object.entries(process.env).reduce<Record<string, string>>(
-    (acc, [key, value]) => {
-      if (typeof value === 'string') acc[key] = value;
-      return acc;
-    },
-    {},
-  );
-  const dotenvEnv: Record<string, string> = {};
-  const dotenvResult = dotenv.config({
-    override: true,
-    path: ['.env', `.env.${env}`, `.env.${env}.local`],
-    processEnv: dotenvEnv,
-  });
-
-  if (!dotenvResult.parsed) return;
-
-  const expanded = dotenvExpand.expand({
-    parsed: dotenvResult.parsed,
-    processEnv: { ...dotenvEnv, ...shellEnv },
-  });
-
-  Object.assign(process.env, expanded.parsed, shellEnv);
 };
 
 const createDevProcessHandle = ({
@@ -294,7 +266,7 @@ const watchChildExit = (child: ChildProcess, name: 'next' | 'vite') => {
 };
 
 const main = async () => {
-  loadEnv();
+  loadDevelopmentEnv();
   // Reuse only a smoke-checked worker whose build inputs and output still match.
   await buildFileParseWorker({ useCache: true });
   nextPort = await resolveNextPort();
