@@ -2,15 +2,16 @@
 
 import { AGENT_CHAT_TOPIC_URL, GROUP_CHAT_TOPIC_URL } from '@lobechat/const';
 import { SHARED_LEGAL_MAX_QUERY_LENGTH } from '@lobechat/types';
-import { createModal, Flexbox, Icon, Input, Text, useModalContext } from '@lobehub/ui';
+import { createModal, Flexbox, Icon, Input, Text, Tooltip, useModalContext } from '@lobehub/ui';
 import { useDebounce } from 'ahooks';
-import { FileText, MessageSquare, NotebookPen, Scale, Search } from 'lucide-react';
+import { FilesIcon, MessagesSquareIcon, Search } from 'lucide-react';
 import { type Ref, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { getActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { ModalBody, ModalSection } from '@/components/ModalLayout';
+import { FavoriteIcon } from '@/features/Favorites/FavoriteIcon';
 import { legalChatPath } from '@/features/LegalChat/navigation';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
@@ -36,11 +37,11 @@ const RECENT_CHATS_KEY = createRecentQueryKey(HOME_TOPIC_RECENTS_PARAMS.limit, {
   view: HOME_TOPIC_RECENTS_PARAMS.view,
 });
 
-const resultTypes = {
-  file: { icon: FileText, label: 'sidebarSearch.document' },
-  law: { icon: Scale, label: 'navigation.law' },
-  page: { icon: NotebookPen, label: 'cmdk.search.page' },
-  topic: { icon: MessageSquare, label: 'cmdk.search.topic' },
+const resultLabels = {
+  file: 'sidebarSearch.document',
+  law: 'navigation.law',
+  page: 'cmdk.search.page',
+  topic: 'cmdk.search.topic',
 } as const;
 
 const resultPath = (result: SidebarSearchResult, inboxAgentId?: string | null) => {
@@ -66,26 +67,36 @@ const resultPath = (result: SidebarSearchResult, inboxAgentId?: string | null) =
 };
 
 interface SearchRowProps {
+  fileName?: string;
   onClick: () => void;
   title: string;
   type: SidebarSearchResult['type'];
 }
 
-const SearchRow = ({ onClick, title, type }: SearchRowProps) => {
+const SearchRow = ({ fileName, onClick, title, type }: SearchRowProps) => {
   const { t } = useTranslation(['common', 'chat']);
-  const { icon, label } = resultTypes[type];
   const displayTitle =
     title || t(type === 'topic' ? 'chat:topic.defaultTitle' : 'sidebarSearch.untitled');
+  const icon =
+    type === 'topic' ? (
+      MessagesSquareIcon
+    ) : type === 'law' ? (
+      FilesIcon
+    ) : (
+      <FavoriteIcon title={fileName} type={type} />
+    );
 
   return (
-    <NavItem
-      aria-label={`${t(label)}: ${displayTitle}`}
-      as="button"
-      icon={icon}
-      style={{ textAlign: 'start' }}
-      title={displayTitle}
-      onClick={onClick}
-    />
+    <Tooltip title={displayTitle}>
+      <NavItem
+        aria-label={`${t(resultLabels[type])}: ${displayTitle}`}
+        as="button"
+        icon={icon}
+        style={{ textAlign: 'start' }}
+        title={displayTitle}
+        onClick={onClick}
+      />
+    </Tooltip>
   );
 };
 
@@ -146,6 +157,7 @@ const SearchModalContent = ({ inputRef, navigate }: SearchModalContentProps) => 
             {searching
               ? results?.map((result) => (
                   <SearchRow
+                    fileName={result.type === 'file' ? result.name : undefined}
                     key={`${result.type}:${result.id}`}
                     title={result.title}
                     type={result.type}
@@ -198,7 +210,7 @@ export const SidebarSearchButton = () => {
           footer: null,
           initialFocus: inputRef,
           title,
-          width: 'min(92vw, 540px)',
+          width: 'min(92vw, 720px)',
         });
       }}
     />

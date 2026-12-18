@@ -1,15 +1,13 @@
 import { ActionIcon, Center, Collapsible, Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import * as stylex from '@stylexjs/stylex';
 import { FolderOpen, Pin, Plus, SquarePen } from 'lucide-react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { NavRowsSkeleton } from '@/components/Skeleton/NavPanel/SideBar';
 import { MAIN_SIDEBAR_EXCLUDE_TRIGGERS } from '@/const/topic';
-import { TopicItem } from '@/features/AgentSidebar/Topic/List/Item';
 import { TopicListScopeContext } from '@/features/AgentSidebar/Topic/TopicListScope';
 import { EmptyNavItem } from '@/features/NavPanel/components/EmptyNavItem';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
@@ -26,11 +24,8 @@ import { useProjectDirectoryStore, useProjectTopics } from '@/store/projectWorki
 import { legalChatPath } from './navigation';
 import { ProjectMenu } from './ProjectMenu';
 import { openProjectSettingsModal } from './ProjectSettingsModal';
+import { SidebarChatList } from './SidebarChatList';
 import { SidebarSection } from './SidebarSection';
-
-const styles = stylex.create({
-  pinIndicator: { cursor: 'default' },
-});
 
 const ProjectChats = ({ projectId }: { projectId: string }) => {
   const { t } = useTranslation(['project', 'topic']);
@@ -73,22 +68,7 @@ const ProjectChats = ({ projectId }: { projectId: string }) => {
       onRetry={sync.revalidate}
     >
       <TopicListScopeContext value={{ projectId }}>
-        <Flexbox gap={1}>
-          {visibleTopics.map((topic) => (
-            <TopicItem
-              hideIcon
-              fav={topic.favorite ?? false}
-              hasGoal={topic.hasGoal}
-              id={topic.id}
-              key={topic.id}
-              metadata={topic.metadata ?? undefined}
-              runStartedAt={topic.runStartedAt}
-              status={topic.status}
-              title={topic.title ?? ''}
-              userId={topic.userId}
-            />
-          ))}
-        </Flexbox>
+        <SidebarChatList topics={visibleTopics} />
       </TopicListScopeContext>
     </AsyncBoundary>
   );
@@ -96,6 +76,7 @@ const ProjectChats = ({ projectId }: { projectId: string }) => {
 
 const ProjectRow = ({ project }: { project: ProjectListItem }) => {
   const { t } = useTranslation(['project', 'topic']);
+  const chatListId = useId();
   const { allowed } = usePermission('create_content');
   const [query] = useSearchParams();
   const selected = query.get('project') === project.id;
@@ -110,9 +91,13 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
     setOpen(true);
     navigate(legalChatPath({ projectId: project.id }));
   };
+  const newChatLabel = t('actions.addNewTopicInProject', { ns: 'topic', directory: project.name });
   return (
     <Flexbox>
       <NavItem
+        titleMarquee
+        aria-controls={chatListId}
+        aria-description={project.pinnedAt ? t('pinned', { ns: 'topic' }) : undefined}
         aria-expanded={open}
         aria-label={project.name}
         icon={project.avatar ? projectIcon(project) : FolderOpen}
@@ -124,14 +109,11 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
         actions={() => (
           <>
             <ActionIcon
+              aria-label={newChatLabel}
               disabled={!allowed}
               icon={SquarePen}
               size="small"
-              title={t('actions.addNewTopicInProject', { ns: 'topic', directory: project.name })}
-              aria-label={t('actions.addNewTopicInProject', {
-                ns: 'topic',
-                directory: project.name,
-              })}
+              title={newChatLabel}
               onClick={startTopic}
             />
             <ProjectMenu
@@ -143,12 +125,16 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
             />
           </>
         )}
-        extra={
-          project.pinnedAt && (
-            <Center aria-hidden height={24} width={24} {...stylex.props(styles.pinIndicator)}>
-              <Icon color={cssVar.colorTextDescription} icon={Pin} size={12} />
-            </Center>
-          )
+        slots={
+          project.pinnedAt
+            ? {
+                titleSuffix: (
+                  <Center aria-hidden flex="none" height={24} width={24}>
+                    <Icon color={cssVar.colorTextDescription} icon={Pin} size={12} />
+                  </Center>
+                ),
+              }
+            : undefined
         }
         onClick={() => setOpen((value) => !value)}
         onKeyDown={(event) => {
@@ -157,9 +143,11 @@ const ProjectRow = ({ project }: { project: ProjectListItem }) => {
           setOpen((value) => !value);
         }}
       />
-      <Collapsible contentStyle={{ paddingBlockStart: 1 }} open={open}>
-        <ProjectChats projectId={project.id} />
-      </Collapsible>
+      <div data-topic-list-root="" id={chatListId}>
+        <Collapsible contentStyle={{ paddingBlockStart: 1 }} open={open}>
+          <ProjectChats projectId={project.id} />
+        </Collapsible>
+      </div>
     </Flexbox>
   );
 };

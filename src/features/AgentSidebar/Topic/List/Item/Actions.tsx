@@ -20,19 +20,23 @@ const Actions = memo<ActionsProps>(
       useTopicItemDropdownMenu({ completionLabel, fav, id, status, title });
     const dropdownPortalProps = useOverlayDropdownPortalProps();
     const inDrawer = !!useCloseMobileNavDrawer();
+    const archiveLabel = t(isCompleted ? 'actions.unmarkCompleted' : 'actions.markCompleted');
 
     return (
       <>
         {!inDrawer && showInlineArchive && canInlineArchive && (
           <ActionIcon
+            aria-description={title}
+            aria-label={archiveLabel}
             icon={isCompleted ? ArchiveRestore : Archive}
             size={'small'}
-            title={isCompleted ? t('actions.unmarkCompleted') : t('actions.markCompleted')}
+            title={archiveLabel}
             onClick={() => void toggleCompleted()}
           />
         )}
         <DropdownMenu items={dropdownMenu} portalProps={dropdownPortalProps}>
           <ActionIcon
+            aria-description={title}
             aria-label={t('actions.more')}
             icon={MoreHorizontalIcon}
             size={'small'}

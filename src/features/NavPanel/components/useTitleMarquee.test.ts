@@ -1,4 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
+import { MotionConfigContext } from 'motion/react';
+import { createElement, type PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -150,19 +152,30 @@ describe('useTitleMarqueeAvailable', () => {
     document.documentElement.dir = '';
   });
 
-  it('replaces the tooltip in a left-to-right locale with motion allowed', () => {
+  it('allows the marquee in a left-to-right locale with motion enabled', () => {
     expect(renderHook(() => useTitleMarqueeAvailable()).result.current).toBe(true);
   });
 
-  it('keeps the tooltip when the user prefers reduced motion', () => {
+  it('disables the marquee when the user prefers reduced motion', () => {
     mocks.reduceMotion = true;
 
     expect(renderHook(() => useTitleMarqueeAvailable()).result.current).toBe(false);
   });
 
-  it('keeps the tooltip when the document is right-to-left', () => {
+  it('disables the marquee when the document is right-to-left', () => {
     document.documentElement.dir = 'rtl';
 
     expect(renderHook(() => useTitleMarqueeAvailable()).result.current).toBe(false);
+  });
+
+  it('disables the marquee when appearance settings turn off animations', () => {
+    const wrapper = ({ children }: PropsWithChildren) =>
+      createElement(
+        MotionConfigContext,
+        { value: { isStatic: false, skipAnimations: true } },
+        children,
+      );
+
+    expect(renderHook(() => useTitleMarqueeAvailable(), { wrapper }).result.current).toBe(false);
   });
 });

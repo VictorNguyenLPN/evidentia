@@ -79,6 +79,7 @@ export const ProjectMenu = ({
       onOpenChange={setOpen}
     >
       <ActionIcon
+        aria-description={project.name}
         aria-label={t('list.moreActions')}
         icon={MoreHorizontalIcon}
         loading={deleting}

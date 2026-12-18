@@ -32,6 +32,7 @@ export const SidebarMoreChats = ({ scoped }: SidebarMoreChatsProps) => {
       block
       loading={!scoped && loading}
       size="small"
+      style={{ height: 'auto', paddingBlock: 8 }}
       variant="text"
       onClick={scoped?.loadMore ?? loadMore}
     >

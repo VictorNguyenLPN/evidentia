@@ -12,22 +12,11 @@ import { useNavLayout } from '@/hooks/useNavLayout';
 
 import { SidebarSearchButton } from '../Search';
 
-export enum GroupKey {
-  Agent = 'agent',
-  Channels = 'channels',
-  Community = 'community',
-  Favorites = 'favorites',
-  Pages = 'pages',
-  Project = 'project',
-  Recents = 'recents',
-  Resource = 'resource',
-}
-
 const Body = memo(() => {
   const { panelPaddingInline } = useNavItemMetrics();
   const tab = useActiveTabKey();
   const { topNavItems } = useNavLayout();
-  const links = topNavItems.filter((item) => item.url && item.key !== 'home');
+  const links = topNavItems.filter(({ hidden, key, url }) => !hidden && !!url && key !== 'home');
 
   return (
     <Flexbox gap={1} paddingInline={panelPaddingInline}>

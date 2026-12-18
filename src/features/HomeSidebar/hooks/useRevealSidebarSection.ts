@@ -5,11 +5,6 @@ import { useGlobalStore } from '@/store/global';
 import { type SystemStatus } from '@/store/global/initialState';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
-/**
- * Section keys of the home sidebar accordions. Mirrors `GroupKey` in
- * `../Body` — not imported from there to avoid a hooks ⇄ Body import cycle
- * (Body renders sections that consume these hooks).
- */
 export type RevealableSidebarSection = 'agent';
 
 /**

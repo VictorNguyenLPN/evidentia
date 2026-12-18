@@ -16,6 +16,7 @@ import {
 import { type FocusEvent, type PointerEvent, type ReactNode } from 'react';
 import { memo } from 'react';
 
+import { WorkspaceLink, type WorkspaceLinkProps } from '@/features/Workspace/WorkspaceLink';
 import { isModifierClick } from '@/utils/navigation';
 
 import { useNavItemMetrics } from '../density';
@@ -34,27 +35,33 @@ import {
 const ACTION_CLASS_NAME = 'nav-item-actions';
 const CONTENT_CLASS_NAME = 'nav-item-content';
 
-const styles = createStaticStyles(({ css }) => ({
+const styles = createStaticStyles(({ css, cssVar }) => ({
   container: css`
-    /* Width the title fades out under: one small action icon (24px) plus spacing.
-       Each extra icon adds its 24px plus the 2px gap. The focus guards and the
-       aria-owns portal marker an open menu inserts beside its trigger are not
-       icons, so they are not counted. */
-    ${NAV_ITEM_ACTIONS_INSET_VAR}: 28px;
-
     user-select: none;
     overflow: hidden;
     min-width: 32px;
 
-    &:has(.${ACTION_CLASS_NAME} > :nth-child(2 of :not([data-base-ui-focus-guard], [aria-owns]))) {
-      ${NAV_ITEM_ACTIONS_INSET_VAR}: 54px;
-    }
-
-    /* focus-visible, not focus-within: closing a dropdown hands focus back to its
-       trigger, which would pin the actions open after the pointer has left. */
     &:has(> .${ACTION_CLASS_NAME}) {
+      ${NAV_ITEM_ACTIONS_INSET_VAR}: 28px;
+
+      /* Ignore focus guards and the menu's aria-owns portal marker. */
+      &:has(
+        .${ACTION_CLASS_NAME} > :nth-child(2 of :not([data-base-ui-focus-guard], [aria-owns]))
+      ) {
+        ${NAV_ITEM_ACTIONS_INSET_VAR}: 54px;
+      }
+
+      &:hover > [data-clickable][data-variant='borderless'] {
+        background-color: ${cssVar.colorFillTertiary};
+      }
+
+      &:hover > [data-clickable][data-variant='filled'] {
+        background-color: ${cssVar.colorFillSecondary};
+      }
+
       &:hover,
-      &:has(.${ACTION_CLASS_NAME} :focus-visible),
+      &:focus-visible,
+      &:has(:focus-visible),
       &:has([data-popup-open]) {
         .${ACTION_CLASS_NAME} {
           pointer-events: auto;
@@ -65,12 +72,16 @@ const styles = createStaticStyles(({ css }) => ({
            so the overlay matches any row background (hover / active / none). */
         .${CONTENT_CLASS_NAME} {
           mask-image: linear-gradient(
-            to right,
+            var(--nav-item-fade-direction, to right),
             black calc(100% - var(${NAV_ITEM_ACTIONS_INSET_VAR}) - ${NAV_ITEM_CONTENT_FADE}px),
             transparent calc(100% - var(${NAV_ITEM_ACTIONS_INSET_VAR}))
           );
         }
       }
+    }
+
+    &:dir(rtl) {
+      --nav-item-fade-direction: to left;
     }
 
     /* Overlay instead of in-flow so revealing the actions never re-truncates the title. */
@@ -139,6 +150,7 @@ export interface NavItemProps extends Omit<BlockProps, 'children' | 'title'> {
    */
   description?: ReactNode;
   disabled?: boolean;
+  /** Trailing content that handles its own clicks. Use `slots.titleSuffix` for passive status. */
   extra?: ReactNode;
   /**
    * Optional href for cmd+click to open in new tab
@@ -165,6 +177,8 @@ export interface NavItemProps extends Omit<BlockProps, 'children' | 'title'> {
    * edge fades assume left-to-right text.
    */
   titleMarquee?: boolean;
+  /** Workspace-aware destination for a row that can also have independent action buttons. */
+  workspaceLink?: Pick<WorkspaceLinkProps, 'reloadDocument' | 'to'>;
 }
 
 const NavItem = memo<NavItemProps>(
@@ -190,6 +204,7 @@ const NavItem = memo<NavItemProps>(
     onFocus,
     onPointerEnter,
     onPointerLeave,
+    workspaceLink,
     ...rest
   }) => {
     const metrics = useNavItemMetrics();
@@ -197,7 +212,7 @@ const NavItem = memo<NavItemProps>(
     const iconSize = iconSizeProp ?? metrics.iconSize;
     const { mount: mountLazyActions, node: renderedActions } = useLazyActions(actions, inDrawer);
     const marqueeAvailable = useTitleMarqueeAvailable();
-    const marquee = !!titleMarquee && marqueeAvailable && !inDrawer;
+    const marquee = !!titleMarquee && typeof title === 'string' && marqueeAvailable && !inDrawer;
     const {
       start: startTitleMarquee,
       stop: stopTitleMarquee,
@@ -207,7 +222,7 @@ const NavItem = memo<NavItemProps>(
 
     const handlePointerEnter = (e: PointerEvent<HTMLDivElement>) => {
       mountLazyActions();
-      startTitleMarquee();
+      if (e.pointerType !== 'touch') startTitleMarquee();
       onPointerEnter?.(e);
     };
 
@@ -229,19 +244,18 @@ const NavItem = memo<NavItemProps>(
     const variant = active ? 'filled' : 'borderless';
 
     const { titlePrefix, titleSuffix, iconBelow, iconPostfix } = slots || {};
-    // Link props for cmd+click support
-    const linkProps = href
-      ? {
-          as: 'a' as const,
-          href,
-        }
-      : {};
+    const linkProps = workspaceLink
+      ? { as: WorkspaceLink, ...workspaceLink }
+      : href
+        ? { as: 'a' as const, href }
+        : {};
+    const splitActions = !!actions && (!!workspaceLink || !!href || rest.role === 'button');
 
     const mergedStyle =
-      href || disabled || style || metrics.radius !== undefined
+      href || workspaceLink || disabled || style || metrics.radius !== undefined
         ? {
             ...(metrics.radius === undefined ? undefined : { borderRadius: metrics.radius }),
-            ...(href ? { color: 'inherit', textDecoration: 'none' } : undefined),
+            ...(href || workspaceLink ? { color: 'inherit', textDecoration: 'none' } : undefined),
             // `disabled` only blocks the click by itself — dim the row so the
             // blocked state is visible instead of a silently dead button.
             ...(disabled ? { cursor: 'not-allowed', opacity: 0.5 } : undefined),
@@ -260,7 +274,13 @@ const NavItem = memo<NavItemProps>(
         </span>
       </Text>
     ) : (
-      <Text ellipsis color={textColor} fontSize={metrics.fontSize} style={titleStyle}>
+      <Text
+        ellipsis
+        color={textColor}
+        fontSize={metrics.fontSize}
+        style={titleStyle}
+        title={titleMarquee && !inDrawer && typeof title === 'string' ? title : undefined}
+      >
         {title}
       </Text>
     );
@@ -283,13 +303,34 @@ const NavItem = memo<NavItemProps>(
       </Center>
     );
 
-    const Content = (
+    const actionNode = actions && (
+      <Flexbox
+        horizontal
+        align={'center'}
+        className={inDrawer ? undefined : ACTION_CLASS_NAME}
+        data-nav-item-actions=""
+        flex={inDrawer ? 'none' : undefined}
+        gap={2}
+        justify={'flex-end'}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+      >
+        {renderedActions}
+      </Flexbox>
+    );
+
+    const row = (
       <Block
         horizontal
         align={'center'}
-        className={cx(styles.container, className)}
+        allowShrink={splitActions}
+        aria-disabled={disabled || undefined}
+        className={cx(!splitActions && styles.container, className)}
         clickable={!disabled}
-        data-nav-item=""
+        data-nav-item={splitActions ? undefined : ''}
+        flex={splitActions ? 1 : undefined}
         gap={metrics.gap}
         height={description ? undefined : metrics.rowHeight}
         paddingBlock={description ? metrics.twoLinePaddingBlock : undefined}
@@ -299,7 +340,7 @@ const NavItem = memo<NavItemProps>(
         onClick={(e) => {
           // Always prevent default <a> navigation for normal clicks to avoid full page reload.
           // This must run before any early return to ensure SPA navigation is never bypassed.
-          if (href && !isModifierClick(e)) {
+          if (disabled || (href && !isModifierClick(e))) {
             e.preventDefault();
           }
           if (disabled) return;
@@ -307,9 +348,9 @@ const NavItem = memo<NavItemProps>(
         }}
         {...linkProps}
         {...rest}
-        onFocus={handleFocus}
-        onPointerEnter={handlePointerEnter}
-        onPointerLeave={handlePointerLeave}
+        onFocus={splitActions ? undefined : handleFocus}
+        onPointerEnter={splitActions ? undefined : handlePointerEnter}
+        onPointerLeave={splitActions ? undefined : handlePointerLeave}
       >
         {iconNode && iconBelow ? (
           <Flexbox
@@ -363,27 +404,32 @@ const NavItem = memo<NavItemProps>(
             </Flexbox>
           )}
         </Flexbox>
-        {actions && (
-          <Flexbox
-            horizontal
-            align={'center'}
-            className={inDrawer ? undefined : ACTION_CLASS_NAME}
-            data-nav-item-actions=""
-            flex={inDrawer ? 'none' : undefined}
-            gap={2}
-            justify={'flex-end'}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-            }}
-          >
-            {renderedActions}
-          </Flexbox>
-        )}
+        {!splitActions && actionNode}
       </Block>
     );
-    if (!contextMenuItems) return Content;
-    return <ContextMenuTrigger items={contextMenuItems}>{Content}</ContextMenuTrigger>;
+    // Keep action buttons outside the link or expandable button in the accessibility tree.
+    const content = splitActions ? (
+      <Flexbox
+        horizontal
+        align={'center'}
+        className={styles.container}
+        data-nav-item=""
+        style={{
+          paddingInlineEnd: inDrawer ? metrics.paddingInline : undefined,
+          position: 'relative',
+        }}
+        onFocus={handleFocus}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
+      >
+        {row}
+        {actionNode}
+      </Flexbox>
+    ) : (
+      row
+    );
+    if (!contextMenuItems) return content;
+    return <ContextMenuTrigger items={contextMenuItems}>{content}</ContextMenuTrigger>;
   },
 );
 

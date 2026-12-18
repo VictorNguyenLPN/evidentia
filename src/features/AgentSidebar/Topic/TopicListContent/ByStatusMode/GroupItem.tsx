@@ -63,7 +63,6 @@ const GroupItem = memo<GroupItemComponentProps>(({ group }) => {
               id={topic.id}
               key={topic.id}
               metadata={topic.metadata}
-              runStartedAt={topic.runStartedAt}
               showWorkingDirectory={!scope}
               status={topic.status}
               title={topic.title}
