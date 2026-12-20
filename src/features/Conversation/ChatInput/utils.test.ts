@@ -124,6 +124,18 @@ describe('toChatInputMessages', () => {
     ]);
   });
 
+  it('keeps the latest supported messages in send order across unsupported rows', () => {
+    const last = tokenMessages.at(-1)!;
+    const messages = [
+      ...tokenMessages.slice(0, -1),
+      { ...last, role: 'system' as const },
+      last,
+      { ...last, role: 'task' as const },
+    ];
+    expect(toChatInputMessages(messages, 2)).toEqual(toChatInputMessages(messages).slice(-2));
+    expect(toChatInputMessages(messages, 0)).toEqual([]);
+  });
+
   it('coerces non-string content to an empty string', () => {
     const invalidContentMessages = [
       { content: undefined, id: 'msg-1', role: 'user' },

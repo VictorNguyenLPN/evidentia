@@ -1,14 +1,12 @@
 'use client';
 
-import { type StepContextTodos } from '@lobechat/types';
 import { Checkbox, Flexbox, Icon, Tag } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronDown, ChevronUp, CircleArrowRight } from 'lucide-react';
-import { memo, useMemo, useState } from 'react';
+import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { selectCurrentTurnTodosFromMessages } from '@/store/chat/slices/message/selectors/dbMessage';
 import { shinyTextStyles } from '@/styles';
 import { densityTokens } from '@/styles/density.stylex';
 import { sx } from '@/styles/sx';
@@ -113,20 +111,9 @@ const TodoProgress = memo<TodoProgressProps>(({ className, topAttached }) => {
   const { t } = useTranslation('chat');
   const [expanded, setExpanded] = useState(false);
 
-  // Get messages and AI generating state from conversation store
-  const dbMessages = useConversationStore(dataSelectors.dbMessages);
+  const items = useConversationStore(dataSelectors.currentTurnTodoItems);
   const isAIGenerating = useConversationStore(messageStateSelectors.isAIGenerating);
 
-  // Extract todos produced within the current agent turn (after the last user
-  // message). Older turns' todos intentionally drop out so a new operation
-  // doesn't keep a stale completed progress bar on screen.
-  const todos: StepContextTodos | undefined = useMemo(
-    () => selectCurrentTurnTodosFromMessages(dbMessages),
-    [dbMessages],
-  );
-
-  // Calculate progress
-  const items = todos?.items || [];
   const total = items.length;
   const completed = items.filter((item) => item.status === 'completed').length;
   const progressPercent = total > 0 ? (completed / total) * 100 : 0;

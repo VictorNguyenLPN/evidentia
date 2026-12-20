@@ -9,7 +9,7 @@ import { initialToolSelection } from '@lobechat/mecha';
 import { pluginPrompts } from '@lobechat/prompts';
 import type { UIChatMessage } from '@lobechat/types';
 import { debounce } from 'es-toolkit/compat';
-import { startTransition, useEffect, useMemo, useState } from 'react';
+import { startTransition, use, useEffect, useMemo, useState } from 'react';
 
 import { getInputTokenRatioAnchor } from '@/features/Conversation/ChatInput/utils';
 import { useModelContextWindowTokens } from '@/hooks/useModelContextWindowTokens';
@@ -27,6 +27,7 @@ import { useUserStore } from '@/store/user';
 import { settingsSelectors } from '@/store/user/selectors';
 import { createAgentToolsEngine } from '@/utils/toolEngineering';
 
+import { ChatInputContextWindowSource, type ContextWindowSource } from '../../ContextWindowSource';
 import { useAgentId } from '../../hooks/useAgentId';
 import { useEffectiveModel } from '../../hooks/useEffectiveModel';
 import { useTopicId } from '../../hooks/useTopicId';
@@ -84,12 +85,14 @@ const countCached = (slot: CountCacheSlot, messages: UIChatMessage[]) => {
 const readComposerSource = (
   storeApi: ChatInputStoreApi,
   cache: ComposerSourceCache,
+  source: ContextWindowSource | undefined,
 ): ComposerSource => {
-  const { contextWindow, markdownContent } = storeApi.getState();
+  const state = storeApi.getState();
+  const contextWindow = source?.getSnapshot() ?? state.contextWindow;
 
   return {
     history: countCached(cache.history, contextWindow?.history ?? EMPTY_MESSAGES),
-    input: markdownContent || '',
+    input: state.markdownContent || '',
     request: contextWindow?.request,
     sinceRequest: countCached(
       cache.sinceRequest,
@@ -104,15 +107,18 @@ const readComposerSource = (
 // and publish through a transition so token counting never competes with typing.
 const useComposerSource = (): ComposerSource => {
   const storeApi = useStoreApi();
+  const windowSource = use(ChatInputContextWindowSource);
   const [cache] = useState<ComposerSourceCache>(() => ({
     history: createCountCacheSlot(),
     sinceRequest: createCountCacheSlot(),
   }));
-  const [source, setSource] = useState<ComposerSource>(() => readComposerSource(storeApi, cache));
+  const [source, setSource] = useState<ComposerSource>(() =>
+    readComposerSource(storeApi, cache, windowSource),
+  );
 
   useEffect(() => {
     const update = debounce(() => {
-      const next = readComposerSource(storeApi, cache);
+      const next = readComposerSource(storeApi, cache, windowSource);
       startTransition(() => {
         setSource((prev) =>
           prev.input === next.input &&
@@ -126,11 +132,13 @@ const useComposerSource = (): ComposerSource => {
     }, 300);
     update();
     const unsubscribe = storeApi.subscribe(update);
+    const unsubscribeWindow = windowSource?.subscribe(update);
     return () => {
       unsubscribe();
+      unsubscribeWindow?.();
       update.cancel();
     };
-  }, [cache, storeApi]);
+  }, [cache, storeApi, windowSource]);
 
   return source;
 };

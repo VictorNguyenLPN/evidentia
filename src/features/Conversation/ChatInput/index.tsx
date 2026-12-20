@@ -34,7 +34,6 @@ import { useAgentStore } from '@/store/agent';
 import { chatConfigByIdSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors, topicSelectors } from '@/store/chat/selectors';
-import { selectCurrentTurnTodosFromMessages } from '@/store/chat/slices/message/selectors/dbMessage';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { fileChatSelectors, useFileStore } from '@/store/file';
 
@@ -51,6 +50,7 @@ import {
   useConversationStoreApi,
 } from '../store';
 import { TodoProgress } from '../TodoProgress';
+import { createContextWindowSource } from './contextWindowSource';
 import { IdleCacheNotice } from './IdleCacheNotice';
 import { InputCompletionErrorAlert } from './InputCompletionErrorAlert';
 import { LinkedGoalTray } from './LinkedGoalTray';
@@ -63,7 +63,6 @@ import { useConversationChatInputUiState } from './useConversationChatInputUiSta
 import { useRestoreServerQueue } from './useRestoreServerQueue';
 import {
   clearSentAttachments,
-  getContextWindow,
   getConversationSendButtonProps,
   partitionSendableUploads,
   toChatInputMessages,
@@ -221,7 +220,6 @@ const ChatInput = memo<ChatInputProps>(
     const { t } = useTranslation('chat');
     // ConversationStore state
     const storeApi = useConversationStoreApi();
-    const dbMessages = useConversationStore(dataSelectors.dbMessages);
     const context = useConversationStore((s) => s.context);
     const contextKey = useMemo(() => messageMapKey(context), [context]);
     useRestoreServerQueue(context, !disableQueue);
@@ -244,18 +242,13 @@ const ChatInput = memo<ChatInputProps>(
       chatConfigByIdSelectors.getEnableHistoryCountById(agentId || '')(s),
       chatConfigByIdSelectors.getHistoryCountById(agentId || '')(s),
     ]);
-    const chatInputMessages = useMemo(() => toChatInputMessages(dbMessages), [dbMessages]);
-    const contextWindow = useMemo(
-      () =>
-        getContextWindow(dbMessages, {
-          enableHistoryCount,
-          historyCount,
-        }),
-      [dbMessages, enableHistoryCount, historyCount],
+    const contextWindowSource = useMemo(
+      () => createContextWindowSource(storeApi, { enableHistoryCount, historyCount }),
+      [enableHistoryCount, historyCount, storeApi],
     );
     const getMessages = useCallback(
-      () => chatInputMessages.slice(-MAX_CONTEXT_MESSAGES),
-      [chatInputMessages],
+      () => toChatInputMessages(storeApi.getState().dbMessages, MAX_CONTEXT_MESSAGES),
+      [storeApi],
     );
     const updateInputMessage = useConversationStore((s) => s.updateInputMessage);
     const setEditor = useConversationStore((s) => s.setEditor);
@@ -314,7 +307,7 @@ const ChatInput = memo<ChatInputProps>(
 
     // Detect whether TodoProgress will render (mirrors its own gating) so we
     // can square the top corners of OpStatusTray when it sits flush below.
-    const hasTodos = (selectCurrentTurnTodosFromMessages(dbMessages)?.items.length ?? 0) > 0;
+    const hasTodos = useConversationStore((s) => dataSelectors.currentTurnTodoItems(s).length > 0);
 
     // Match the tray's visibility when spacing adjacent controls.
     const hasOpStatus = useChatStore(isOpStatusVisible(context));
@@ -622,7 +615,7 @@ const ChatInput = memo<ChatInputProps>(
         allowExpand={allowExpand}
         canRecordVoiceMessage={canRecordVoiceMessage}
         contextSelectionKey={contextKey}
-        contextWindow={contextWindow}
+        contextWindowSource={contextWindowSource}
         draftKey={context.temporary ? undefined : contextKey}
         feature={feature}
         getMessages={getMessages}
