@@ -1,8 +1,10 @@
 import { cacheScope, createReplicaSlice, recordLens, type ReplicaSyncResult } from '@/libs/replica';
 import type {
+  ConversationShareRef,
   PersonalResourceRef,
   PersonalResourceSharing,
   PersonalShareAccess,
+  ReceivedConversationShares,
   ResourceAccessLevel,
   ResourceCollaborator,
   ResourceGeneralAccess,
@@ -22,6 +24,7 @@ import {
 } from './initialState';
 import {
   personalSharingResource,
+  receivedConversationSharesResource,
   resourceAccessResource,
   resourceCollaboratorsResource,
   resourceKey,
@@ -47,6 +50,7 @@ export class ResourcePermissionActionImpl {
   readonly #access;
   readonly #collaborators;
   readonly #personalSharing;
+  readonly #receivedConversationShares;
   readonly #set: Setter;
 
   constructor(set: Setter, get: () => ResourcePermissionState) {
@@ -106,6 +110,16 @@ export class ResourcePermissionActionImpl {
       set,
       stateKey: 'personalSharingReplica',
       view: recordLens<ResourcePermissionState, PersonalResourceSharing>('personalSharingMap'),
+    });
+    this.#receivedConversationShares = createReplicaSlice(receivedConversationSharesResource, {
+      actionPrefix: 'receivedConversationShares',
+      fetcher: () => personalResourceShareService.listReceivedConversations(),
+      get,
+      set,
+      stateKey: 'receivedConversationSharesReplica',
+      view: recordLens<ResourcePermissionState, ReceivedConversationShares>(
+        'receivedConversationSharesMap',
+      ),
     });
   }
 
@@ -174,6 +188,9 @@ export class ResourcePermissionActionImpl {
   useFetchPersonalSharing = (ref: PersonalResourceRef): ReplicaSyncResult =>
     this.#personalSharing.useSync(ref);
 
+  useFetchReceivedConversationShares = (): ReplicaSyncResult =>
+    this.#receivedConversationShares.useSync('all');
+
   grantPersonalViewer = async (
     ref: PersonalResourceRef,
     email: string,
@@ -196,6 +213,11 @@ export class ResourcePermissionActionImpl {
 
   setPersonalPageVisibility = async (ref: PersonalResourceRef, visibility: 'private' | 'link') => {
     await personalResourceShareService.setPageVisibility(ref, visibility);
+    await this.#personalSharing.fetch(ref, { fresh: true });
+  };
+
+  setConversationVisibility = async (ref: ConversationShareRef, visibility: 'private' | 'link') => {
+    await personalResourceShareService.setConversationVisibility(ref, visibility);
     await this.#personalSharing.fetch(ref, { fresh: true });
   };
 

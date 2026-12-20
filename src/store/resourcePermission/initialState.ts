@@ -1,6 +1,7 @@
 import { createReplicaState, type ReplicaState } from '@/libs/replica';
 import type {
   PersonalResourceSharing,
+  ReceivedConversationShares,
   ResourceCollaborator,
   ResourceGeneralAccess,
 } from '@/services/resourcePermission';
@@ -25,6 +26,8 @@ export interface ResourcePermissionState {
   collaboratorsReplica: ReplicaState<ResourceCollaborator[]>;
   personalSharingMap: Record<string, PersonalResourceSharing>;
   personalSharingReplica: ReplicaState<PersonalResourceSharing>;
+  receivedConversationSharesMap: Record<string, ReceivedConversationShares>;
+  receivedConversationSharesReplica: ReplicaState<ReceivedConversationShares>;
 }
 
 export const initialState: ResourcePermissionState = {
@@ -35,4 +38,6 @@ export const initialState: ResourcePermissionState = {
   collaboratorsReplica: createReplicaState(),
   personalSharingMap: {},
   personalSharingReplica: createReplicaState(),
+  receivedConversationSharesMap: {},
+  receivedConversationSharesReplica: createReplicaState(),
 };

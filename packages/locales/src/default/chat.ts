@@ -1,4 +1,9 @@
 export default {
+  'answerActions.retry': 'Answer again',
+  'answerActions.share': 'Share question and answer',
+  'answerActions.copyMarkdown': 'Copy Markdown',
+  'answerActions.export': 'Export question and answer',
+  'answerActions.like': 'Like answer',
   'directMention.progress.elapsed': '{{time}}',
   'directMention.progress.running': 'Running',
   'directMention.progress.thinking': 'Thinking…',
@@ -2058,6 +2063,11 @@ export default {
   'shareModal.actions.copyJson': 'Copy JSON',
   'shareModal.actions.copyText': 'Copy text',
   'shareModal.actions.download': 'Download',
+  'shareModal.sharedAnswer': 'Shared question and answer',
+  'shareModal.sharedChat': 'Shared chat',
+  'shareModal.pairTitle': 'Question and answer',
+  'shareModal.snapshotHint':
+    'People you share with can view a read-only copy of the text as it appears when you first share it.',
   'shareModal.copy': 'Copy',
   'shareModal.copyLink': 'Copy Link',
   'shareModal.copyLinkSuccess': 'Share link copied to clipboard',

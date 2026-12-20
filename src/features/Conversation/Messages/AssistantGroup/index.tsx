@@ -1,11 +1,11 @@
 'use client';
 
 import { findLatestWorkRootOperationId } from '@lobechat/conversation-flow';
-import type { AssistantContentBlock, EmojiReaction, UISignalCallbacksBlock } from '@lobechat/types';
+import type { AssistantContentBlock, UISignalCallbacksBlock } from '@lobechat/types';
 import { Flexbox, Tag } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import type { MouseEventHandler, ReactNode } from 'react';
-import { memo, Suspense, useCallback, useMemo } from 'react';
+import { memo, Suspense, use, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { MESSAGE_ACTION_BAR_PORTAL_ATTRIBUTES } from '@/const/messageActionPortal';
@@ -37,6 +37,9 @@ import type { SteerContinuation } from '../../store/slices/data/steerChains';
 import { InterruptedHint } from '../Assistant/components/InterruptedHint';
 import { AssistantMessageExtra } from '../Assistant/Extra';
 import { ActionRowSpacer } from '../components/ActionRowSpacer';
+import { AnswerActions } from '../components/AnswerActions';
+import { AnswerActionsContext } from '../components/AnswerActions/context';
+import { getVisibleAnswerReactions } from '../components/AnswerActions/utils';
 import { MessageBranch } from '../components/MessageBranch';
 import { RefreshingIndicator } from '../components/RefreshingIndicator';
 import {
@@ -229,9 +232,10 @@ const GroupMessage = memo<GroupMessageProps>(
     const addReaction = useConversationStore((s) => s.addReaction);
     const removeReaction = useConversationStore((s) => s.removeReaction);
     const userId = useUserStore(userProfileSelectors.userId)!;
-    const reactions = useMemo<EmojiReaction[]>(
-      () => metadata?.reactions || [],
-      [metadata?.reactions],
+    const hasAnswerActions = !!use(AnswerActionsContext) && !disableEditing;
+    const reactions = useMemo(
+      () => getVisibleAnswerReactions(metadata?.reactions, hasAnswerActions),
+      [metadata?.reactions, hasAnswerActions],
     );
 
     const handleReactionClick = useCallback(
@@ -293,20 +297,19 @@ const GroupMessage = memo<GroupMessageProps>(
         placement={'left'}
         time={createdAt}
         actionAddon={
-          reactions.length > 0 || (commentCount > 0 && commentTopicId) ? (
-            <>
-              {reactions.length > 0 && (
-                <ReactionDisplay
-                  isActive={isReactionActive}
-                  reactions={reactions}
-                  onReactionClick={handleReactionClick}
-                />
-              )}
-              {commentCount > 0 && commentTopicId && (
-                <MessageCommentBadge count={commentCount} messageId={id} topicId={commentTopicId} />
-              )}
-            </>
-          ) : undefined
+          <>
+            {!disableEditing && !editing && <AnswerActions answer={item} />}
+            {reactions.length > 0 && (
+              <ReactionDisplay
+                isActive={isReactionActive}
+                reactions={reactions}
+                onReactionClick={handleReactionClick}
+              />
+            )}
+            {commentCount > 0 && commentTopicId && (
+              <MessageCommentBadge count={commentCount} messageId={id} topicId={commentTopicId} />
+            )}
+          </>
         }
         actions={
           <>

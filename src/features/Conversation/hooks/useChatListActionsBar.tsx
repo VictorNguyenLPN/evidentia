@@ -11,7 +11,6 @@ import {
   ListChevronsUpDown,
   ListRestart,
   RotateCcw,
-  Share2,
   Split,
   Trash,
 } from 'lucide-react';
@@ -125,10 +124,10 @@ export const useChatListActionsBar = ({
         spin: isRegenerating,
       },
       share: {
-        icon: Share2,
+        icon: DownloadIcon,
         key: 'share',
-        label: t('share'),
-        sfSymbol: 'square.and.arrow.up',
+        label: t('shareModal.title', { ns: 'chat' }),
+        sfSymbol: 'square.and.arrow.down',
       },
       translate: {
         children: localeOptions.map((i) => ({

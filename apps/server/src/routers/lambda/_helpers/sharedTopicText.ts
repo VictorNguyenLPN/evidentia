@@ -6,7 +6,7 @@ import {
 import type { UIChatMessage } from '@lobechat/types';
 
 /** Match the conversation's selected branches, exporting authored answers only. */
-export const sharedTopicText = (messages: UIChatMessage[]): string => {
+export const sharedTopicText = (messages: UIChatMessage[], answerId?: string): string => {
   const sections: string[] = [];
   const append = (role: string, content?: string) => {
     if (content?.trim()) sections.push(`## ${role}\n\n${content}`);
@@ -18,7 +18,10 @@ export const sharedTopicText = (messages: UIChatMessage[]): string => {
       else if (message.members) collect(message.members);
       else if (message.compressedMessages) collect(parse(message.compressedMessages).flatList);
       else if (message.role === 'user') append('User', message.content);
-      else if (message.role === 'assistantGroup') {
+      else if (
+        message.role === 'assistantGroup' ||
+        (message.role === 'supervisor' && message.children)
+      ) {
         const blocks = message.children;
         // Never fall back to pre-tool narration when a run has no final answer.
         const lastToolIndex = blocks?.findLastIndex((block) => !!block.tools?.length) ?? -1;
@@ -44,7 +47,18 @@ export const sharedTopicText = (messages: UIChatMessage[]): string => {
         append('Assistant', message.content);
     }
   };
-  collect(parse(messages).flatList);
+  const list = parse(messages).flatList;
+  if (!answerId) collect(list);
+  else {
+    const answer = list.find((item) => item.id === answerId);
+    if (!answer || !['assistant', 'assistantGroup', 'supervisor'].includes(answer.role)) return '';
+    const question = messages.find((item) => item.id === answer?.parentId && item.role === 'user');
+    if (!question) return '';
+
+    collect([answer]);
+    if (sections.length === 0) return '';
+    if (question.content?.trim()) sections.unshift(`## User\n\n${question.content}`);
+  }
 
   return sections.join('\n\n');
 };

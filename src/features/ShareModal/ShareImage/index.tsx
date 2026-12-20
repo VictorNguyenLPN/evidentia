@@ -30,7 +30,7 @@ const ShareImage = memo<{ mobile?: boolean }>(({ mobile }) => {
     mobile ? { ...DEFAULT_FIELD_VALUE, widthMode: WidthMode.Narrow } : DEFAULT_FIELD_VALUE,
   );
   const { t } = useTranslation(['chat', 'common']);
-  const { context, dbMessages, displayMessages } = useShareData();
+  const { context, dbMessages, displayMessages, isPair } = useShareData();
   const { loading, onDownload, title } = useScreenshot({
     imageType: fieldValue.imageType,
     title: currentAgentTitle ?? undefined,
@@ -78,11 +78,13 @@ const ShareImage = memo<{ mobile?: boolean }>(({ mobile }) => {
             onChange={(value) => update('imageType', value)}
           />
           <ToolbarDivider />
-          <ToggleChip
-            checked={fieldValue.withSystemRole}
-            label={t('shareModal.options.agentProfile')}
-            onChange={(checked) => update('withSystemRole', checked)}
-          />
+          {!isPair && (
+            <ToggleChip
+              checked={fieldValue.withSystemRole}
+              label={t('shareModal.options.agentProfile')}
+              onChange={(checked) => update('withSystemRole', checked)}
+            />
+          )}
           <ToggleChip
             checked={fieldValue.withFooter}
             label={t('shareModal.options.footer')}

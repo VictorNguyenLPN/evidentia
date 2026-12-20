@@ -1715,6 +1715,13 @@
       "when": 1797608551428,
       "tag": "0244_public_law_index_revision",
       "breakpoints": true
+    },
+    {
+      "idx": 245,
+      "version": "7",
+      "when": 1797773258091,
+      "tag": "0245_glamorous_maggott",
+      "breakpoints": true
     }
   ],
   "version": "6"

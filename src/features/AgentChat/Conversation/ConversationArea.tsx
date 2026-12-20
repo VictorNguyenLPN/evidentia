@@ -29,6 +29,7 @@ import {
   ForwardMessageDispatcher,
   MessageForwardFooter,
 } from '@/features/Conversation/MessageForward';
+import { AnswerActionsContext } from '@/features/Conversation/Messages/components/AnswerActions/context';
 import { SplitDropZone } from '@/features/Conversation/SplitDropZone';
 import { useAgentContext } from '@/features/Conversation/useAgentContext';
 import { mergeConversationHooks } from '@/features/Conversation/utils/mergeConversationHooks';
@@ -61,6 +62,7 @@ const styles = stylex.create({
   landingScroll: { overflowY: 'auto' },
 });
 const pillRadius = { borderRadius: 999 };
+const savedAnswerActions = {};
 
 interface ConversationAreaProps {
   compactHome: boolean;
@@ -209,36 +211,46 @@ const Conversation = memo<ConversationAreaProps>((props) => {
                 <TopicMigrationPlaceholder agentId={context.agentId} topicId={context.topicId} />
               ) : (
                 <RenderProfiler region={'messages'}>
-                  <CompactConversationContext value={compactHome}>
-                    <ChatList
-                      printable
-                      showStepDetails
-                      fitWelcome={landing}
-                      messageDeepLink={messageDeepLink}
-                      welcome={<AgentHome landing={landing} simple={compactHome} />}
-                      footerSlot={
-                        isSubagentThread ? (
-                          <Flexbox
-                            horizontal
-                            align={'center'}
-                            justify={'center'}
-                            paddingBlock={6}
-                            paddingInline={16}
-                          >
-                            <span
-                              style={{
-                                color: cssVar.colorTextDescription,
-                                fontSize: 12,
-                                textAlign: 'center',
-                              }}
+                  <AnswerActionsContext
+                    value={
+                      home && !isSubagentThread
+                        ? temporary
+                          ? localChat.answerActions
+                          : savedAnswerActions
+                        : null
+                    }
+                  >
+                    <CompactConversationContext value={compactHome}>
+                      <ChatList
+                        printable
+                        showStepDetails
+                        fitWelcome={landing}
+                        messageDeepLink={messageDeepLink}
+                        welcome={<AgentHome landing={landing} simple={compactHome} />}
+                        footerSlot={
+                          isSubagentThread ? (
+                            <Flexbox
+                              horizontal
+                              align={'center'}
+                              justify={'center'}
+                              paddingBlock={6}
+                              paddingInline={16}
                             >
-                              {t('thread.subagentReadOnlyHint')}
-                            </span>
-                          </Flexbox>
-                        ) : undefined
-                      }
-                    />
-                  </CompactConversationContext>
+                              <span
+                                style={{
+                                  color: cssVar.colorTextDescription,
+                                  fontSize: 12,
+                                  textAlign: 'center',
+                                }}
+                              >
+                                {t('thread.subagentReadOnlyHint')}
+                              </span>
+                            </Flexbox>
+                          ) : undefined
+                        }
+                      />
+                    </CompactConversationContext>
+                  </AnswerActionsContext>
                 </RenderProfiler>
               )}
             </Flexbox>

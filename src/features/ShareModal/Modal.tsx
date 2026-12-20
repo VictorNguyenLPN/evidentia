@@ -1,6 +1,6 @@
 'use client';
 
-import { type ConversationContext } from '@lobechat/types';
+import { type ConversationContext, type UIChatMessage } from '@lobechat/types';
 import { createModal, cssVar, Flexbox, Icon, type ModalInstance, Tabs } from '@lobehub/ui';
 import { t } from 'i18next';
 import { BracesIcon, FileDownIcon, FileTextIcon, ImageIcon } from 'lucide-react';
@@ -11,37 +11,35 @@ import { AsyncError } from '@/components/AsyncError';
 import { ArticleSkeleton } from '@/components/Skeleton';
 import { useIsMobile } from '@/hooks/useIsMobile';
 
-import { ShareDataProvider, useShareData } from './ShareDataProvider';
+import { ShareDataProvider, SharePairProvider, useShareData } from './ShareDataProvider';
 import { loadShareTabRenderer, ShareTab, type ShareTabRenderer } from './tabRegistry';
 
 type ShareTabRendererState =
-  | { status: 'loading' }
-  | { error: unknown; status: 'error'; tab: ShareTab }
-  | { render: ShareTabRenderer; status: 'ready'; tab: ShareTab };
+  | { attempt: number; error: unknown; status: 'error'; tab: ShareTab }
+  | { attempt: number; render: ShareTabRenderer; status: 'ready'; tab: ShareTab };
 
 export interface OpenShareModalOptions {
   afterClose?: () => void;
   context?: Partial<ConversationContext>;
+  pair?: [UIChatMessage, UIChatMessage];
 }
 
 const ShareModalContent = memo(() => {
-  const [tab, setTab] = useState<ShareTab>(ShareTab.Screenshot);
+  const { dbMessages, isLoading, isPair } = useShareData();
+  const [tab, setTab] = useState<ShareTab>(isPair ? ShareTab.Text : ShareTab.Screenshot);
   const [rendererAttempt, setRendererAttempt] = useState(0);
-  const [rendererState, setRendererState] = useState<ShareTabRendererState>({ status: 'loading' });
+  const [rendererState, setRendererState] = useState<ShareTabRendererState>();
   const { t } = useTranslation('chat');
   const isMobile = useIsMobile();
-  const { dbMessages, isLoading } = useShareData();
 
   useEffect(() => {
     let active = true;
-    setRendererState({ status: 'loading' });
-
     void loadShareTabRenderer(tab).then(
       (render) => {
-        if (active) setRendererState({ render, status: 'ready', tab });
+        if (active) setRendererState({ attempt: rendererAttempt, render, status: 'ready', tab });
       },
       (error: unknown) => {
-        if (active) setRendererState({ error, status: 'error', tab });
+        if (active) setRendererState({ attempt: rendererAttempt, error, status: 'error', tab });
       },
     );
 
@@ -51,6 +49,10 @@ const ShareModalContent = memo(() => {
   }, [rendererAttempt, tab]);
 
   const retryRenderer = useCallback(() => setRendererAttempt((value) => value + 1), []);
+  const currentRenderer =
+    rendererState?.tab === tab && rendererState.attempt === rendererAttempt
+      ? rendererState
+      : undefined;
 
   const tabItems = useMemo(
     () => [
@@ -69,13 +71,17 @@ const ShareModalContent = memo(() => {
         key: ShareTab.PDF,
         label: t('shareModal.pdf'),
       },
-      {
-        icon: isMobile ? undefined : <Icon icon={BracesIcon} size={14} />,
-        key: ShareTab.JSON,
-        label: 'JSON',
-      },
+      ...(!isPair
+        ? [
+            {
+              icon: isMobile ? undefined : <Icon icon={BracesIcon} size={14} />,
+              key: ShareTab.JSON,
+              label: 'JSON',
+            },
+          ]
+        : []),
     ],
-    [isMobile, t],
+    [isMobile, isPair, t],
   );
 
   const loadingFallback = (
@@ -102,12 +108,12 @@ const ShareModalContent = memo(() => {
       />
       {isLoading && dbMessages.length === 0 ? (
         loadingFallback
-      ) : rendererState.status === 'error' && rendererState.tab === tab ? (
+      ) : currentRenderer?.status === 'error' ? (
         <Flexbox padding={24}>
-          <AsyncError error={rendererState.error} variant={'block'} onRetry={retryRenderer} />
+          <AsyncError error={currentRenderer.error} variant={'block'} onRetry={retryRenderer} />
         </Flexbox>
-      ) : rendererState.status === 'ready' && rendererState.tab === tab ? (
-        rendererState.render({ mobile: isMobile })
+      ) : currentRenderer?.status === 'ready' ? (
+        currentRenderer.render({ mobile: isMobile })
       ) : (
         loadingFallback
       )}
@@ -120,9 +126,14 @@ ShareModalContent.displayName = 'ShareModalContent';
 export const openShareModal = ({
   afterClose,
   context,
+  pair,
 }: OpenShareModalOptions = {}): ModalInstance =>
   createModal({
-    content: (
+    content: pair ? (
+      <SharePairProvider context={context} messages={pair}>
+        <ShareModalContent />
+      </SharePairProvider>
+    ) : (
       <ShareDataProvider context={context}>
         <ShareModalContent />
       </ShareDataProvider>
@@ -135,6 +146,6 @@ export const openShareModal = ({
     styles: {
       content: { display: 'flex', flexDirection: 'column', height: 'min(80vh, 760px)', padding: 0 },
     },
-    title: t('shareModal.title', { ns: 'chat' }),
+    title: t(pair ? 'answerActions.export' : 'shareModal.title', { ns: 'chat' }),
     width: 'min(90vw, 1024px)',
   });

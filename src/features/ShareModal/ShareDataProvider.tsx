@@ -25,6 +25,7 @@ interface ShareDataContextValue {
   dbMessages: UIChatMessage[];
   displayMessages: UIChatMessage[];
   isLoading: boolean;
+  isPair?: boolean;
   systemRole?: string;
   title: string;
   topic?: ChatTopic;
@@ -127,3 +128,28 @@ export const useShareData = () => {
 };
 
 export { ShareDataProvider };
+
+export const SharePairProvider = ({
+  children,
+  context,
+  messages,
+}: PropsWithChildren<{
+  context?: Partial<ConversationContext>;
+  messages: UIChatMessage[];
+}>) => {
+  const { t } = useTranslation('chat');
+  return (
+    <ShareDataContext
+      value={{
+        context: { agentId: context?.agentId ?? '' },
+        dbMessages: messages,
+        displayMessages: messages,
+        isLoading: false,
+        isPair: true,
+        title: t('shareModal.pairTitle'),
+      }}
+    >
+      {children}
+    </ShareDataContext>
+  );
+};

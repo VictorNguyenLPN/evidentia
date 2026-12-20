@@ -12,15 +12,30 @@ import {
 import { documents, personalResourceViewers, users } from '@/database/schemas';
 import { authedProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
+import {
+  conversationsSharedWith,
+  createConversationShare,
+  getConversationShare,
+  requireConversationShareTarget,
+  setConversationShareVisibility,
+} from '@/server/services/conversationShare';
 import { resolveEnterpriseContentScopes } from '@/server/services/enterpriseKnowledge/contentAccess';
 import { getShareableFile } from '@/server/services/fileShare';
 
 const ownerProcedure = authedProcedure
   .use(serverDatabase)
-  .input(z.object({ id: z.string().min(1).max(255), kind: z.enum(['file', 'document']) }))
+  .input(
+    z.object({
+      answerId: z.string().min(1).max(255).optional(),
+      id: z.string().min(1).max(255),
+      kind: z.enum(['conversation', 'file', 'document']),
+    }),
+  )
   .use(async ({ ctx, input, next }) => {
     if (ctx.workspaceId) throw new TRPCError({ code: 'NOT_FOUND' });
-    if (input.kind === 'file') {
+    if (input.kind === 'conversation') {
+      await requireConversationShareTarget(ctx.serverDB, ctx.userId, input);
+    } else if (input.kind === 'file') {
       await getShareableFile(ctx.serverDB, ctx.userId, input.id);
     } else {
       const [page] = await ctx.serverDB
@@ -48,8 +63,22 @@ const pageShareSettings = (share: { id: string; visibility: string } | null) =>
   };
 
 export const personalResourceShareRouter = router({
-  listViewers: ownerProcedure.query(({ ctx, input }) => ctx.viewerModel.list(input.kind, input.id)),
+  listViewers: ownerProcedure.query(async ({ ctx, input }) => {
+    const id =
+      input.kind === 'conversation'
+        ? (await getConversationShare(ctx.serverDB, input))?.id
+        : input.id;
+    return id ? ctx.viewerModel.list(input.kind, id) : [];
+  }),
   getSharing: ownerProcedure.query(async ({ ctx, input }) => {
+    if (input.kind === 'conversation') {
+      const share = await getConversationShare(ctx.serverDB, input);
+      return {
+        conversationShare: pageShareSettings(share ?? null),
+        pageShare: null,
+        viewers: share ? await ctx.viewerModel.list('conversation', share.id) : [],
+      };
+    }
     const [viewers, pageShare] = await Promise.all([
       ctx.viewerModel.list(input.kind, input.id),
       input.kind === 'document'
@@ -68,6 +97,20 @@ export const personalResourceShareRouter = router({
       if (input.visibility === 'link' && !share) throw new TRPCError({ code: 'NOT_FOUND' });
       return pageShareSettings(share);
     }),
+  setConversationVisibility: ownerProcedure
+    .input(z.object({ visibility: z.enum(['private', 'link']) }))
+    .mutation(async ({ ctx, input }) => {
+      if (input.kind !== 'conversation') throw new TRPCError({ code: 'BAD_REQUEST' });
+      const share =
+        input.visibility === 'link'
+          ? await createConversationShare(ctx.serverDB, ctx.userId, input)
+          : await getConversationShare(ctx.serverDB, input);
+      if (!share) return null;
+
+      return pageShareSettings(
+        (await setConversationShareVisibility(ctx.serverDB, share.id, input.visibility)) ?? null,
+      );
+    }),
   grantViewer: ownerProcedure
     .input(
       z.object({
@@ -76,7 +119,7 @@ export const personalResourceShareRouter = router({
       }),
     )
     .mutation(async ({ ctx, input }) => {
-      if (input.kind === 'file' && input.accessLevel === 'edit')
+      if (input.kind !== 'document' && input.accessLevel === 'edit')
         throw new TRPCError({ code: 'BAD_REQUEST' });
       const [viewer, duplicate] = await ctx.serverDB
         .select({ id: users.id })
@@ -95,7 +138,11 @@ export const personalResourceShareRouter = router({
         throw new TRPCError({ code: 'NOT_FOUND' });
       if (input.kind === 'file')
         await new FileShareModel(ctx.serverDB, ctx.userId).create(input.id);
-      await ctx.viewerModel.grant(input.kind, input.id, viewer.id, input.accessLevel);
+      const id =
+        input.kind === 'conversation'
+          ? (await createConversationShare(ctx.serverDB, ctx.userId, input)).id
+          : input.id;
+      await ctx.viewerModel.grant(input.kind, id, viewer.id, input.accessLevel);
     }),
   setViewerAccess: ownerProcedure
     .input(z.object({ accessLevel: z.enum(['view', 'edit']), viewerId: z.string().min(1) }))
@@ -111,6 +158,14 @@ export const personalResourceShareRouter = router({
   revokeViewer: ownerProcedure
     .input(z.object({ viewerId: z.string().min(1) }))
     .mutation(async ({ ctx, input }) => {
-      await ctx.viewerModel.revoke(input.kind, input.id, input.viewerId);
+      const id =
+        input.kind === 'conversation'
+          ? (await getConversationShare(ctx.serverDB, input))?.id
+          : input.id;
+      if (id) await ctx.viewerModel.revoke(input.kind, id, input.viewerId);
     }),
+  listReceivedConversations: authedProcedure.use(serverDatabase).query(({ ctx }) => {
+    if (ctx.workspaceId) return [];
+    return conversationsSharedWith(ctx.serverDB, ctx.userId);
+  }),
 });

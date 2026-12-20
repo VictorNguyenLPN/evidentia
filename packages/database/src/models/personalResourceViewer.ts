@@ -10,11 +10,15 @@ import { documentMatchesAccessScope } from '../utils/documentVisibility';
 import { notAgentShareFileReference } from '../utils/fileVisibility';
 import { notTrashed } from '../utils/softDelete';
 
-export type PersonalResourceKind = 'document' | 'file';
+export type PersonalResourceKind = 'conversation' | 'document' | 'file';
 export type PersonalAccessLevel = 'view' | 'edit';
 
-const resourceColumn = (kind: PersonalResourceKind) =>
-  kind === 'file' ? personalResourceViewers.fileId : personalResourceViewers.documentId;
+const resourceKeys = {
+  conversation: 'conversationShareId',
+  document: 'documentId',
+  file: 'fileId',
+} as const;
+const resourceColumn = (kind: PersonalResourceKind) => personalResourceViewers[resourceKeys[kind]];
 
 export const viewerGrant = (
   kind: PersonalResourceKind,
@@ -102,7 +106,7 @@ export class PersonalResourceViewerModel {
     this.db
       .insert(personalResourceViewers)
       .values({
-        ...(kind === 'file' ? { fileId: id } : { documentId: id }),
+        [resourceKeys[kind]]: id,
         accessLevel,
         ownerId: this.ownerId,
         viewerId,

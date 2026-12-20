@@ -6,6 +6,7 @@ import { useLatest, useUnmountedRef } from 'ahooks';
 import {
   Archive,
   ArchiveRestore,
+  Download,
   ExternalLink,
   Hash,
   Link2,
@@ -34,6 +35,7 @@ import { isHomePathname } from '@/features/HomeLayout/isHomePathname';
 import { legalChatPath } from '@/features/LegalChat/navigation';
 import { usePrivateAgentLinkNotice } from '@/features/PrivateAgentLinkNotice';
 import { getProjectTopicPath } from '@/features/Projects/Layout/navigation';
+import { openShareResourcePanel } from '@/features/ResourceLibraries/ShareResourcePanel';
 import { openShareModal } from '@/features/ShareModal';
 import { openTopicDoctorModal } from '@/features/TopicDoctorModal';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
@@ -144,11 +146,13 @@ export const useTopicItemDropdownMenu = ({
     refresh,
   ]);
 
-  const handleOpenShareModal = useCallback(() => {
+  const handleExportChat = useCallback(() => {
     if (!id) return;
 
-    void openShareModal({ context: { threadId: null, topicId: id } });
-  }, [id]);
+    void openShareModal({
+      context: { agentId: activeAgentId, threadId: null, topicId: id },
+    }).catch(() => toast.error(t('operationFailed', { ns: 'common' })));
+  }, [activeAgentId, id, t]);
 
   const dropdownMenu = useCallback((): DropdownItem[] => {
     if (!id) return [];
@@ -213,13 +217,26 @@ export const useTopicItemDropdownMenu = ({
         },
       },
       { type: 'divider' as const },
+      ...(!activeWorkspaceId
+        ? [
+            {
+              disabled: !canEditTopic,
+              icon: <Icon icon={Share} />,
+              key: 'share',
+              label: t('actions.shareChat'),
+              onClick: () =>
+                openShareResourcePanel({ id, kind: 'conversation' }, t('actions.shareChat')),
+              sfSymbol: 'square.and.arrow.up' as const,
+            },
+          ]
+        : []),
       {
         disabled: !canEditTopic,
-        icon: <Icon icon={Share} />,
-        key: 'share',
+        icon: <Icon icon={Download} />,
+        key: 'export',
         label: t('shareModal.title', { ns: 'chat' }),
-        onClick: handleOpenShareModal,
-        sfSymbol: 'square.and.arrow.up',
+        onClick: handleExportChat,
+        sfSymbol: 'square.and.arrow.down',
       },
       {
         icon: <Icon icon={Link2} />,
@@ -379,7 +396,7 @@ export const useTopicItemDropdownMenu = ({
     navigate,
     notifyPrivateAgentLink,
     t,
-    handleOpenShareModal,
+    handleExportChat,
   ]);
   // Heterogeneous agents (Claude Code / Codex) run task-like topics that get
   // archived once done, so their sidebar rows surface archive as a one-click action.
