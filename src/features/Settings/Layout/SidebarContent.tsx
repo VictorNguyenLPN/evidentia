@@ -1,10 +1,10 @@
+import { SidebarBrand } from '@/features/HomeSidebar/Header/SidebarBrand';
 import { SideBarLayout } from '@/features/NavPanel/SideBarLayout';
 
 import { Body } from './Body';
-import { Header } from './Header';
 
 const SidebarContent = () => {
-  return <SideBarLayout body={<Body />} header={<Header />} />;
+  return <SideBarLayout body={<Body />} header={<SidebarBrand />} />;
 };
 
 export { SidebarContent };
