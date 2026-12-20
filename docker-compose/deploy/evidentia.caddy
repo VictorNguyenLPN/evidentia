@@ -29,8 +29,10 @@
 		X-Robots-Tag "noindex, nofollow"
 		defer
 	}
-	respond /_spa-admin/index.html 404
-	@frontend path / /users /users/ /provider /provider/* /service-model /service-model/ /database /database/ /admin /admin/* /signin /verify-email /reset-password /auth-error /favicon.ico /favicon-32x32.ico /logo.svg /not-compatible.html /_spa-admin/* /_spa-auth/* /app-icons/* /avatars/* /static/*
+	handle /_spa-admin/index.html {
+		respond 404
+	}
+	@frontend path / /users /users/ /provider /provider/* /service-model /service-model/ /database /database/ /operations /operations/ /audit-log /audit-log/ /admin /admin/* /signin /verify-email /reset-password /auth-error /favicon.ico /favicon-32x32.ico /logo.svg /not-compatible.html /_spa-admin/* /_spa-auth/* /app-icons/* /avatars/* /static/*
 	@backend path /api/auth/* /api/version /trpc/lambda/* /webapi/models/*
 	handle @frontend {
 		reverse_proxy {args[0]}

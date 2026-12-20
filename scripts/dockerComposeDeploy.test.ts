@@ -122,6 +122,17 @@ describe('deploy docker-compose security boundaries', () => {
   });
 });
 
+describe('deploy Caddy Admin routes', () => {
+  it('forwards Operations and Audit Log deep links to the Admin app', () => {
+    const caddy = readFileSync(path.join(deployDirectory, 'evidentia.caddy'), 'utf8');
+    const frontendPaths = caddy.match(/^\s*@frontend path (.+)$/m)?.[1].split(/\s+/);
+
+    expect(frontendPaths).toEqual(
+      expect.arrayContaining(['/operations', '/operations/', '/audit-log', '/audit-log/']),
+    );
+  });
+});
+
 describe('deploy docker-compose optional Elasticsearch', () => {
   const {
     elasticsearch,

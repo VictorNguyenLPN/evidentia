@@ -1,7 +1,7 @@
 // @vitest-environment node
 import type { SharedLegalCatalogueInput } from '@lobechat/types';
 import { inArray } from 'drizzle-orm';
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
 import { legalDocumentChunks, legalDocuments } from '../../schemas/legalDocument';
@@ -49,13 +49,13 @@ const seed = async () => {
   ]);
 };
 
+beforeEach(seed);
+
 afterEach(async () => {
   await db.delete(legalDocuments).where(inArray(legalDocuments.id, ids));
 });
 
 it('pages distinct source records, matches Vietnamese without accents, and preserves old links', async () => {
-  await seed();
-
   const first = await browseLegalDocuments(db, { ...input, q: 'LUAT DANG ky' });
   expect(first).toMatchObject({ page: 1, rows: [{ id: ids[0] }], total: 2 });
   const last = await browseLegalDocuments(db, { ...input, page: 999, q: '1/2025' });
@@ -73,13 +73,11 @@ it('pages distinct source records, matches Vietnamese without accents, and prese
 });
 
 it('excludes phrases found only in the document body from catalogue search', async () => {
-  await seed();
   const result = await browseLegalDocuments(db, { ...input, q: 'noi dung can tim' });
   expect(result).toEqual({ page: 1, rows: [], total: 0 });
 });
 
 it('keeps an exact match indexed only under an alias and removes identical indexed copies', async () => {
-  await seed();
   const chunk = { index: 0, metadata: { legal: { hierarchyPath: ['Điều 1'] } }, text: 'Điều 1' };
   await db.insert(legalDocumentChunks).values({ ...chunk, documentId: ids[1], id: 'alias-chunk' });
   const find = () =>

@@ -5,6 +5,7 @@ import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ip
 import type { PublicLawSearch } from '@lobechat/types';
 import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
+import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ContentBlock } from './ContentBlock';
@@ -29,7 +30,8 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-vi.mock('react-router', () => ({
+vi.mock(import('react-router'), async (importOriginal) => ({
+  ...(await importOriginal()),
   useNavigate: () => navigateMock,
 }));
 
@@ -235,10 +237,15 @@ describe('AssistantGroup ContentBlock', () => {
           type: 'ProviderContentPolicyViolation',
         }}
       />,
+      { wrapper: MemoryRouter },
     );
 
     expect(screen.getByRole('region', { name: 'publicLawSearch.retrievedSources' })).toBeVisible();
     expect(screen.getByText(/Điều 123/)).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Law 1' })).toHaveAttribute(
+      'href',
+      '/public-documents/law-1',
+    );
     expect(screen.queryByRole('switch')).not.toBeInTheDocument();
   });
 
