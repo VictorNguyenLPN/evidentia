@@ -1,7 +1,7 @@
 'use client';
 
 import { Github } from '@lobehub/icons';
-import { Flexbox, Icon, Popover, Tooltip } from '@lobehub/ui';
+import { Button, Flexbox, Icon, Popover, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { CheckIcon, ChevronDownIcon, SquircleDashed } from 'lucide-react';
@@ -16,6 +16,7 @@ import { useTopicRepoSelection } from './useTopicRepoSelection';
 
 const styles = stylex.create({
   button: {
+    borderWidth: 0,
     cursor: 'pointer',
     display: 'flex',
     gap: '6px',
@@ -23,10 +24,16 @@ const styles = stylex.create({
     paddingBlock: '2px',
     paddingInline: '4px',
     borderRadius: '4px',
+    fontFamily: 'inherit',
     fontSize: '12px',
+    outline: { 'default': null, ':focus-visible': `2px solid ${cssVar.colorPrimary}` },
+    outlineOffset: 2,
     color: cssVar.colorTextSecondary,
-    transition: 'background 0.2s',
-    backgroundColor: { 'default': null, ':hover': cssVar.colorFillTertiary },
+    transition: {
+      'default': 'background-color 150ms ease',
+      '@media (prefers-reduced-motion: reduce)': 'none',
+    },
+    backgroundColor: { 'default': 'transparent', ':hover': cssVar.colorFillTertiary },
     backgroundImage: { 'default': null, ':hover': 'none' },
   },
   buttonDisabled: {
@@ -35,33 +42,26 @@ const styles = stylex.create({
     backgroundColor: { 'default': null, ':hover': 'transparent' },
     backgroundImage: { 'default': null, ':hover': 'none' },
   },
-  checkIndicator: {
-    display: 'flex',
-    flex: 'none',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '20px',
-    height: '20px',
-    borderWidth: '1.5px',
-    borderStyle: 'solid',
-    borderColor: cssVar.colorBorder,
-    borderRadius: '4px',
-  },
-  checkIndicatorChecked: {
-    borderColor: cssVar.colorPrimary,
-    color: '#fff',
-    backgroundColor: cssVar.colorPrimary,
-    backgroundImage: 'none',
-  },
   repoItem: {
+    display: 'flex',
+    width: '100%',
+    justifyContent: 'flex-start',
+    height: 'auto',
     cursor: 'pointer',
     paddingBlock: '6px',
     paddingInline: '8px',
     borderRadius: cssVar.borderRadius,
-    transition: 'background-color 0.2s',
+    transition: {
+      'default': 'background-color 150ms ease',
+      '@media (prefers-reduced-motion: reduce)': 'none',
+    },
     backgroundColor: { 'default': null, ':hover': cssVar.colorFillTertiary },
     backgroundImage: { 'default': null, ':hover': 'none' },
   },
+  repoLabel: { alignItems: 'center', display: 'flex', gap: 8, minWidth: 0 },
+  repoSelected: { backgroundColor: cssVar.colorPrimaryBg, color: cssVar.colorPrimaryText },
+  repoMark: { display: 'inline-flex', flex: 'none', justifyContent: 'center', width: 20 },
+  repoText: { display: 'flex', flexDirection: 'column', minWidth: 0 },
   repoName: { fontSize: '13px', fontWeight: 500, color: cssVar.colorText },
   repoUrl: {
     overflow: 'hidden',
@@ -128,27 +128,29 @@ const CloudRepoSwitcher = memo<CloudRepoSwitcherProps>(({ agentId }) => {
       <div {...stylex.props(styles.sectionTitle)}>{t('heteroAgent.cloudRepo.sectionTitle')}</div>
       <div {...stylex.props(styles.scrollContainer)}>
         {availableRepos.map((repo) => {
-          const isChecked = displayRepos.includes(repo);
+          const selected = displayRepos.includes(repo);
           return (
-            <Flexbox
-              horizontal
-              align="center"
-              className={stylex.props(styles.repoItem).className}
-              gap={8}
+            <Button
+              block
+              aria-label={repo}
+              aria-pressed={selected}
+              className={stylex.props(styles.repoItem, selected && styles.repoSelected).className}
+              disabled={!canCreateContent}
               key={repo}
-              onClick={() => toggleRepo(repo)}
+              type="text"
+              onClick={() => void toggleRepo(repo)}
             >
-              <div
-                {...stylex.props(styles.checkIndicator, isChecked && styles.checkIndicatorChecked)}
-              >
-                {isChecked && <Icon icon={CheckIcon} size={12} />}
-              </div>
-              <Github size={16} style={{ color: cssVar.colorTextTertiary, flex: 'none' }} />
-              <Flexbox flex={1} style={{ minWidth: 0 }}>
-                <div {...stylex.props(styles.repoName)}>{getRepoName(repo)}</div>
-                <div {...stylex.props(styles.repoUrl)}>{repo}</div>
-              </Flexbox>
-            </Flexbox>
+              <span {...stylex.props(styles.repoLabel)}>
+                <span aria-hidden {...stylex.props(styles.repoMark)}>
+                  {selected && <Icon icon={CheckIcon} size={14} />}
+                </span>
+                <Github size={16} style={{ color: cssVar.colorTextTertiary, flex: 'none' }} />
+                <span {...stylex.props(styles.repoText)}>
+                  <span {...stylex.props(styles.repoName)}>{getRepoName(repo)}</span>
+                  <span {...stylex.props(styles.repoUrl)}>{repo}</span>
+                </span>
+              </span>
+            </Button>
           );
         })}
       </div>
@@ -156,11 +158,17 @@ const CloudRepoSwitcher = memo<CloudRepoSwitcherProps>(({ agentId }) => {
   );
 
   const button = (
-    <div {...stylex.props(styles.button, !canCreateContent && styles.buttonDisabled)}>
+    <button
+      aria-expanded={open}
+      aria-label={t('heteroAgent.cloudRepo.sectionTitle') + ', ' + buttonLabel}
+      disabled={!canCreateContent}
+      type="button"
+      {...stylex.props(styles.button, !canCreateContent && styles.buttonDisabled)}
+    >
       {displayRepos.length > 0 ? <Github size={14} /> : <Icon icon={SquircleDashed} size={14} />}
       <span>{buttonLabel}</span>
       <Icon icon={ChevronDownIcon} size={12} />
-    </div>
+    </button>
   );
 
   if (!canCreateContent)
