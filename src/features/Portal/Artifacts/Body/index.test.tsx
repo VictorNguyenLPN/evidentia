@@ -102,14 +102,25 @@ describe('ArtifactsUI', () => {
     expect(mockArtifactState.setState).not.toHaveBeenCalled();
   });
 
-  it('renders the final preview after the artifact tag closes', () => {
+  it('renders the final preview after the artifact tag closes', async () => {
     mockArtifactState.artifactContent = '<!doctype html><html><body>Done</body></html>';
     mockArtifactState.isArtifactTagClosed = true;
 
     render(<ArtifactsUI />);
 
-    expect(screen.getByTestId('artifact-preview')).toHaveTextContent('Done');
+    expect(await screen.findByTestId('artifact-preview')).toHaveTextContent('Done');
     expect(screen.queryByTestId('artifact-code')).toBeNull();
+  });
+
+  it('keeps the selected Code tab after the tag closes while the reply is still streaming', () => {
+    mockArtifactState.displayMode = ArtifactDisplayMode.Code;
+    mockArtifactState.artifactContent = '<main>Complete</main>';
+    mockArtifactState.isArtifactTagClosed = true;
+
+    render(<ArtifactsUI />);
+
+    expect(screen.getByTestId('artifact-code')).toHaveTextContent('<main>Complete</main>');
+    expect(mockArtifactState.setState).not.toHaveBeenCalled();
   });
 
   it('keeps explicit code artifacts in source mode after they close', () => {

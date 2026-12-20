@@ -1,16 +1,20 @@
 import { Flexbox, Highlighter } from '@lobehub/ui';
-import { memo, useEffect, useMemo } from 'react';
+import { memo, useLayoutEffect, useMemo, useRef } from 'react';
 
+import { dynamicContent } from '@/components/Loading/dynamicContent';
 import { useChatStore } from '@/store/chat';
 import { chatPortalSelectors, messageStateSelectors } from '@/store/chat/selectors';
 import { ArtifactDisplayMode } from '@/store/chat/slices/portal/initialState';
 import { ArtifactType } from '@/types/artifact';
 
-import { Renderer } from './Renderer';
+const Renderer = dynamicContent(() =>
+  import('./Renderer').then((module) => ({ default: module.Renderer })),
+);
 
 const ArtifactsUI = memo(() => {
   const [
     messageId,
+    identifier,
     displayMode,
     isMessageGenerating,
     artifactType,
@@ -23,6 +27,7 @@ const ArtifactsUI = memo(() => {
 
     return [
       messageId,
+      identifier,
       s.portalArtifactDisplayMode,
       messageStateSelectors.isMessageGenerating(messageId)(s),
       chatPortalSelectors.artifactType(s),
@@ -32,12 +37,21 @@ const ArtifactsUI = memo(() => {
     ];
   });
 
-  useEffect(() => {
-    // When generation completes, switch from the live source stream to the final preview.
-    if (isMessageGenerating && displayMode === ArtifactDisplayMode.Code && isArtifactTagClosed) {
+  const previous = useRef<{ closed: boolean; key: string }>(undefined);
+  useLayoutEffect(() => {
+    const key = JSON.stringify([messageId, identifier]);
+    const justClosed =
+      previous.current?.key === key && !previous.current.closed && isArtifactTagClosed;
+    previous.current = { closed: isArtifactTagClosed, key };
+
+    if (
+      justClosed &&
+      artifactType !== ArtifactType.Code &&
+      displayMode === ArtifactDisplayMode.Code
+    ) {
       useChatStore.setState({ portalArtifactDisplayMode: ArtifactDisplayMode.Preview });
     }
-  }, [isMessageGenerating, displayMode, isArtifactTagClosed]);
+  }, [artifactType, displayMode, identifier, isArtifactTagClosed, messageId]);
 
   const language = useMemo(() => {
     switch (artifactType) {
