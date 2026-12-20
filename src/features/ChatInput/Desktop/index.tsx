@@ -15,8 +15,6 @@ import { ComposerExpandButton } from '@/features/ChatInput/components/ComposerEx
 import { useChatInputStore } from '@/features/ChatInput/store';
 import { LayoutContainerContext } from '@/features/DesktopLayoutContainer/LayoutContainerContext';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
-import { useChatStore } from '@/store/chat';
-import { chatSelectors } from '@/store/chat/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
@@ -88,6 +86,8 @@ const inlineInputSlots: ChatInputProps['styles'] = {
 
 interface DesktopChatInputProps extends ActionToolbarProps {
   actionBarStyle?: React.CSSProperties;
+  /** Allow the primary chat to focus an idle desktop editor on mount. */
+  autoFocus?: boolean;
   /**
    * Collapse the editor to a single bordered row by dropping the action bar footer.
    * Send still works through the Enter keybinding; the rest of the chrome
@@ -123,6 +123,7 @@ interface DesktopChatInputProps extends ActionToolbarProps {
 
 const DesktopChatInput = memo<DesktopChatInputProps>(
   ({
+    autoFocus,
     showFootnote,
     showControlBar = true,
     compact = false,
@@ -153,14 +154,12 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
       systemStatusSelectors.chatInputHeight(s),
       s.updateSystemStatus,
     ]);
-    const [slashMenuRef, expand, showTypoBar, editor] = useChatInputStore((s) => [
+    const [slashMenuRef, expand, showTypoBar, contextSelectionKey] = useChatInputStore((s) => [
       s.slashMenuRef,
       s.expand,
       s.showTypoBar,
-      s.editor,
+      s.contextSelectionKey,
     ]);
-
-    const chatKey = useChatStore(chatSelectors.currentChatKey);
 
     // The ControlBar (or the custom slot standing in for it) hosts the
     // context-window token tag; without one, SendArea keeps it beside Send.
@@ -188,9 +187,8 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
     };
 
     useEffect(() => {
-      if (editor && !mobile) editor.focus();
       setExpand(false);
-    }, [chatKey, editor, mobile, setExpand]);
+    }, [contextSelectionKey, setExpand]);
 
     // Always mounted, at zero height while empty: mounting it with the first attachment
     // would skip its height transition (its first measurement never animates), and
@@ -313,6 +311,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
           )}
         >
           <InputEditor
+            autoFocus={autoFocus && !hidden && !mobile}
             defaultRows={editorRows}
             initialContent={initialContent}
             placeholder={placeholder}

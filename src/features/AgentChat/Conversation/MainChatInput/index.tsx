@@ -137,6 +137,7 @@ const MainChatInput = memo(
       <>
         <AgentConfigError />
         <ChatInput
+          autoFocus
           skipScrollMarginWithList
           allowExpand={!mobile && !compactHome}
           disableQueue={temporary}

@@ -380,6 +380,7 @@ const HeterogeneousChatInput = memo(() => {
   return (
     <Flexbox>
       <ChatInput
+        autoFocus
         skipScrollMarginWithList
         allowExpand={false}
         controlBarSlot={<HeteroControlBar />}

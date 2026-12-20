@@ -81,6 +81,7 @@ export interface ChatInputProps {
    * Whether to allow fullscreen expand button
    */
   allowExpand?: boolean;
+  autoFocus?: boolean;
   /**
    * Custom children to render instead of default Desktop component.
    * Use this to add custom UI like error alerts, MessageFromUrl, etc.
@@ -192,6 +193,7 @@ const ChatInput = memo<ChatInputProps>(
   ({
     actionBarStyle,
     allowExpand,
+    autoFocus,
     compact = false,
     disableFollowUpVariant,
     disableQueue,
@@ -589,6 +591,7 @@ const ChatInput = memo<ChatInputProps>(
           </Flexbox>
           <DesktopChatInput
             actionBarStyle={actionBarStyle}
+            autoFocus={autoFocus}
             borderRadius={12}
             compact={compact}
             controlBarSlot={controlBarSlot}
