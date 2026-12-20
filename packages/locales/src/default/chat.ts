@@ -1673,6 +1673,7 @@ export default {
   'opStatusTray.status.compressing': 'Compressing context',
   'opStatusTray.status.generating': 'Generating',
   'opStatusTray.status.reasoning': 'Thinking',
+  'opStatusTray.status.retrying': 'Retrying the reply',
   'opStatusTray.status.searching': 'Searching',
   'opStatusTray.status.toolCalling': 'Calling tools',
   'opStatusTray.cost': 'cost',

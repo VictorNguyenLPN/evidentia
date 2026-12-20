@@ -39,6 +39,7 @@ import { CompressedHistoryGap } from './components/CompressedHistoryGap';
 import { CompressedMemberRow } from './components/CompressedMemberRow';
 import { ConversationContextLoader } from './components/ConversationContextLoader';
 import { ConversationStartTime } from './components/ConversationStartTime';
+import { ConversationStatus } from './components/ConversationStatus';
 import { PreviewTail } from './components/PreviewTail';
 import { resolveTopicPreview } from './components/PreviewTail/resolveTopicPreview';
 import { usePreviewHandoff } from './components/PreviewTail/usePreviewHandoff';
@@ -539,6 +540,7 @@ ChatListContent.displayName = 'ConversationChatListContent';
 const ChatList = memo<ChatListProps>(({ showStepDetails = false, ...props }) => (
   <ConversationStepDetailsContext value={showStepDetails}>
     <ConversationContextLoader />
+    <ConversationStatus />
     <ChatListContent {...props} />
   </ConversationStepDetailsContext>
 ));

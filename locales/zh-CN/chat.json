@@ -2097,6 +2097,7 @@
   "opStatusTray.status.compressing": "压缩上下文中",
   "opStatusTray.status.generating": "生成中",
   "opStatusTray.status.reasoning": "思考中",
+  "opStatusTray.status.retrying": "正在重试回复",
   "opStatusTray.status.searching": "检索中",
   "opStatusTray.status.toolCalling": "调用工具中",
   "opStatusTray.steps": "步",
