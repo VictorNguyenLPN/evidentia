@@ -106,7 +106,7 @@ The script stages Compose files from the image while preserving the project dire
 
 1. Open **Publish Docker image** after CI succeeds on a push to `main`. Confirm the tag is the full commit SHA and the ECR digest matches the workflow summary. [Publish workflow](../../.github/workflows/publish-image.yml)
 2. Back up before a database or storage migration. Open **Deploy Production → Run workflow**, select `main`, and enter the published SHA. Track the command ID in **Systems Manager → Run Command → Command history**. [Deploy workflow](../../.github/workflows/deploy-production.yml)
-3. Confirm SSM completed and the workflow reports HTTP `200` for sign-in, `401` for the unauthenticated API request, and `404` for the internal async route. Run the authenticated and network checks before recording the verified SHA and digest. [Rollout checks](README.md#verify-the-rollout)
+3. Confirm SSM completed and the workflow reports HTTP `200` for sign-in, `401` for the unauthenticated API request, and `404` for the internal async route. The host records `last-applied` after local HTTP and PostgreSQL readiness. Run the authenticated and network checks before recording the verified SHA and digest. Keep the previous verified SHA available. [Rollout checks](README.md#verify-the-rollout)
 
 ## 5. Roll back
 

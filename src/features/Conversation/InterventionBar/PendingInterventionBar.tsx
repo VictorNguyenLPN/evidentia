@@ -1,6 +1,7 @@
 import { memo } from 'react';
 
 import { usePendingInterventions } from '../hooks/usePendingInterventions';
+import { useWebSearchApprovals } from '../webSearchConsent/useWebSearchApprovals';
 import { InterventionBar } from './index';
 
 /**
@@ -10,10 +11,11 @@ import { InterventionBar } from './index';
  */
 const PendingInterventionBar = memo(() => {
   const interventions = usePendingInterventions();
+  const webSearchApprovals = useWebSearchApprovals();
 
-  if (interventions.length === 0) return null;
+  if (interventions.length === 0 && webSearchApprovals.length === 0) return null;
 
-  return <InterventionBar interventions={interventions} />;
+  return <InterventionBar interventions={interventions} webSearchApprovals={webSearchApprovals} />;
 });
 
 PendingInterventionBar.displayName = 'PendingInterventionBar';

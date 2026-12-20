@@ -5,12 +5,12 @@ import {
 } from '@lobechat/builtin-tool-activator';
 import { builtinToolIdentifiers } from '@lobechat/builtin-tools/identifiers';
 import { safeParseJSON } from '@lobechat/utils';
-import { ActionIcon, Avatar, Flexbox, Icon } from '@lobehub/ui';
+import { ActionIcon, Avatar, Button, Flexbox } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
 import { ChevronDown, ChevronRight, Edit3Icon } from 'lucide-react';
-import { memo, Suspense, useCallback, useMemo, useRef, useState } from 'react';
+import { memo, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -27,20 +27,13 @@ import { ApprovalActions } from './ApprovalActions';
 import { KeyValueEditor } from './KeyValueEditor';
 
 const styles = stylex.create({
-  collapseHeader: {
-    cursor: 'pointer',
-    userSelect: 'none',
-    paddingBlock: '6px',
-    paddingInline: '10px',
-    fontSize: '12px',
-    color: { 'default': cssVar.colorTextTertiary, ':hover': cssVar.colorTextSecondary },
-  },
   description: {
     paddingBlock: '8px',
     paddingInline: densityTokens['--lobe-density-card-padding'],
     fontSize: cssVar.fontSize,
     fontWeight: 600,
     color: cssVar.colorText,
+    overflowWrap: 'anywhere',
   },
   reason: {
     marginBlockStart: '-4px',
@@ -49,6 +42,7 @@ const styles = stylex.create({
     fontSize: cssVar.fontSizeSM,
     lineHeight: 1.45,
     color: cssVar.colorTextSecondary,
+    overflowWrap: 'anywhere',
   },
 });
 
@@ -64,10 +58,18 @@ interface FallbackInterventionProps {
 
 const FallbackIntervention = memo<FallbackInterventionProps>(
   ({ requestArgs, id, identifier, apiName, toolCallId, assistantGroupId, actionsPortalTarget }) => {
-    const { t } = useTranslation(['chat', 'plugin', 'common', 'tool']);
+    const { t } = useTranslation(['chat', 'plugin', 'tool']);
     const approvalMode = useUserStore(toolInterventionSelectors.approvalMode);
     const [isEditing, setIsEditing] = useState(false);
     const [showArgs, setShowArgs] = useState(false);
+    const argsId = useId();
+    const editButtonRef = useRef<HTMLButtonElement>(null);
+    const restoreEditFocus = useRef(false);
+    useEffect(() => {
+      if (isEditing || !restoreEditFocus.current) return;
+      restoreEditFocus.current = false;
+      editButtonRef.current?.focus();
+    }, [isEditing]);
     const updatePluginArguments = useConversationStore((s) => s.updatePluginArguments);
     const message = useConversationStore((s) => dataSelectors.getDbMessageById(id)(s));
     const usesDurableServerClaim = Boolean(
@@ -139,24 +141,18 @@ const FallbackIntervention = memo<FallbackInterventionProps>(
     }, []);
 
     const handleFinish = useCallback(
-      async (editedObject: Record<string, any>) => {
+      async (editedObject: Record<string, unknown>) => {
         if (!toolCallId) return;
 
-        try {
-          const newArgsString = JSON.stringify(editedObject, null, 2);
-
-          if (newArgsString !== requestArgs) {
-            if (usesDurableServerClaim) {
-              pendingEditedArgumentsRef.current = editedObject;
-              setPendingEditedArguments(editedObject);
-            } else {
-              await updatePluginArguments(toolCallId, editedObject, true);
-            }
+        if (JSON.stringify(editedObject, null, 2) !== requestArgs) {
+          if (usesDurableServerClaim) {
+            pendingEditedArgumentsRef.current = editedObject;
+            setPendingEditedArguments(editedObject);
+          } else {
+            await updatePluginArguments(toolCallId, editedObject, true);
           }
-          setIsEditing(false);
-        } catch (error) {
-          console.error('Error stringifying arguments:', error);
         }
+        setIsEditing(false);
       },
       [requestArgs, toolCallId, updatePluginArguments, usesDurableServerClaim],
     );
@@ -221,35 +217,37 @@ const FallbackIntervention = memo<FallbackInterventionProps>(
 
         {argCount > 0 && (
           <>
-            <Flexbox
-              horizontal
-              align="center"
-              className={stylex.props(styles.collapseHeader).className}
-              gap={4}
-              onClick={() => setShowArgs(!showArgs)}
-            >
-              <Icon icon={showArgs ? ChevronDown : ChevronRight} size={14} />
-              <span>
-                {t('tool.intervention.viewParameters', {
-                  count: argCount,
-                  defaultValue: 'View parameters ({{count}})',
-                })}
-              </span>
+            <Flexbox horizontal align="center" gap={4} paddingInline={4} wrap="wrap">
+              <Button
+                aria-controls={argsId}
+                aria-expanded={showArgs}
+                icon={showArgs ? ChevronDown : ChevronRight}
+                size="small"
+                variant="text"
+                onClick={() => setShowArgs((open) => !open)}
+              >
+                {showArgs
+                  ? t('tool.intervention.hideParameters')
+                  : t('tool.intervention.viewParameters', { count: argCount })}
+              </Button>
               {showArgs && (
                 <ActionIcon
+                  aria-label={t('tool.intervention.editParameters')}
                   icon={Edit3Icon}
-                  size={'small'}
-                  title={t('edit', { ns: 'common' })}
-                  onClick={(e) => {
-                    e.stopPropagation();
+                  ref={editButtonRef}
+                  title={t('tool.intervention.editParameters')}
+                  onClick={() => {
+                    restoreEditFocus.current = true;
                     setIsEditing(true);
                   }}
                 />
               )}
             </Flexbox>
-            {showArgs && (
-              <Arguments arguments={renderedArgs} identifier={identifier} messageId={id} />
-            )}
+            <div hidden={!showArgs} id={argsId}>
+              {showArgs && (
+                <Arguments arguments={renderedArgs} identifier={identifier} messageId={id} />
+              )}
+            </div>
           </>
         )}
 

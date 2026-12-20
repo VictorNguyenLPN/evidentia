@@ -1,4 +1,8 @@
-import type { FileShareSettings, SharedFileData } from '@lobechat/types';
+import {
+  type FileShareSettings,
+  MAX_TEXT_CONTEXT_ITEM_CHARS,
+  type SharedFileData,
+} from '@lobechat/types';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 
@@ -6,6 +10,7 @@ import { FileShareModel } from '@/database/models/fileShare';
 import { authedProcedure, publicProcedure, router } from '@/libs/trpc/lambda';
 import { serverDatabase } from '@/libs/trpc/lambda/middleware';
 import { getReadableFileShare, getShareableFile } from '@/server/services/fileShare';
+import { KnowledgeBaseSearchService } from '@/server/services/knowledgeBase';
 
 const fileShareProcedure = authedProcedure
   .use(({ ctx, next }) => {
@@ -26,6 +31,20 @@ const toSettings = (
   };
 
 export const fileShareRouter = router({
+  readSharedFileText: authedProcedure
+    .use(serverDatabase)
+    .input(z.object({ shareId: z.string().min(1).max(128) }))
+    .mutation(async ({ ctx, input }) => {
+      const { file, share } = await getReadableFileShare(ctx.serverDB, input.shareId, ctx.userId);
+      const [result] = await new KnowledgeBaseSearchService(
+        ctx.serverDB,
+        share.ownerId,
+      ).getFileContents([file.id]);
+      if (result?.error) throw new TRPCError({ code: 'UNPROCESSABLE_CONTENT' });
+      // Keep one extra character so the picker can identify a preview.
+      return result?.content.slice(0, MAX_TEXT_CONTEXT_ITEM_CHARS + 1) ?? '';
+    }),
+
   getShareSettings: fileShareProcedure.query(async ({ ctx, input }) => {
     await getShareableFile(ctx.serverDB, ctx.userId, input.fileId);
     return toSettings(await new FileShareModel(ctx.serverDB, ctx.userId).getByFileId(input.fileId));

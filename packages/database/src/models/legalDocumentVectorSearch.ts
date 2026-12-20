@@ -2,9 +2,14 @@ import type { FilesConfigItem } from '@lobechat/types';
 import { sql } from 'drizzle-orm';
 
 import type { LobeChatDatabase } from '../types';
-import { canonicalLegalSource } from './legalDocumentCatalogue';
+import {
+  canonicalLegalSource,
+  type LegalDocumentReference,
+  legalDocumentReferenceIds,
+} from './legalDocumentCatalogue';
+import { isPublishedLegalChunk } from './legalDocumentIndex';
 
-interface LegalDocumentSearchHit {
+export interface LegalDocumentSearchHit {
   chunkId: string;
   documentId: string;
   documentUpdatedAt: Date | string;
@@ -17,11 +22,19 @@ interface LegalDocumentSearchHit {
   title: string;
 }
 
+type LegalArticleReference = {
+  article: string;
+  clause?: string;
+  points?: string[];
+} & LegalDocumentReference;
+
 export const findLegalDocumentArticleChunks = async (
   db: LobeChatDatabase,
-  { article, clause, identity }: { article: string; clause?: string; identity: string },
+  { article, clause, points, ...reference }: LegalArticleReference,
   excerptLength: number,
+  limit?: number,
 ) => {
+  const candidateLimit = Math.max(5, limit ?? 5);
   const articlePattern = `^Điều[[:space:]]+${article}([[:space:].:–—-]|$)`;
   const hierarchy = sql`CASE
     WHEN jsonb_typeof(chunk.metadata #> '{legal,hierarchyPath}') = 'array'
@@ -31,24 +44,40 @@ export const findLegalDocumentArticleChunks = async (
     ? sql`AND EXISTS (SELECT 1 FROM jsonb_array_elements_text(${hierarchy}) AS heading
         WHERE heading ~* ${`^Khoản[[:space:]]+${clause}([[:space:].:–—-]|$)`})`
     : sql.empty();
+  const pointFilter = points?.length
+    ? sql`AND EXISTS (SELECT 1 FROM jsonb_array_elements_text(${hierarchy}) AS heading
+        WHERE heading ~* ${`^Điểm[[:space:]]+(${points.join('|')})([[:space:].:),–—-]|$)`})`
+    : sql.empty();
+  // An article overview should cover distinct clauses before taking more points from one clause.
+  const diversify = limit !== undefined && !clause && !points?.length;
+  const clauseNumber = diversify
+    ? sql`(SELECT substring(heading FROM '(?i)^Khoản[[:space:]]+([0-9]+[a-z]?)([[:space:].:–—-]|$)')
+         FROM jsonb_array_elements_text(${hierarchy}) AS heading
+         WHERE heading ~* '^Khoản[[:space:]]+[0-9]+' LIMIT 1)`
+    : sql`NULL`;
+  const clauseRank = diversify
+    ? sql`row_number() OVER (PARTITION BY document_id, clause_number ORDER BY index, id)`
+    : sql`0`;
   const source = canonicalLegalSource(sql`law.source_url`, sql`law.id`);
   const amendmentSource = canonicalLegalSource(sql`amending_law.source_url`, sql`amending_law.id`);
   const query = sql`
     WITH matching AS MATERIALIZED (
-      SELECT id, "chunkMeta", "lawMeta" FROM (
+      SELECT id, "chunkMeta", "lawMeta", ${clauseRank} AS clause_rank FROM (
         SELECT DISTINCT ON (${source}, law.source_sha256, ${hierarchy}, chunk.text)
           chunk.id, chunk.metadata AS "chunkMeta", law.metadata AS "lawMeta",
-          law.id AS document_id, chunk.index
+          law.id AS document_id, chunk.index, ${clauseNumber} AS clause_number
         FROM legal_documents law
         JOIN legal_document_chunks chunk ON chunk.document_id = law.id
-        WHERE upper(law.identity) = upper(${identity})
+        WHERE law.id IN (${legalDocumentReferenceIds(reference)})
+          AND ${isPublishedLegalChunk(sql`chunk.metadata`)}
           AND EXISTS (SELECT 1 FROM jsonb_array_elements_text(${hierarchy}) AS heading
             WHERE heading ~* ${articlePattern})
           ${clauseFilter}
+          ${pointFilter}
         ORDER BY ${source}, law.source_sha256, ${hierarchy}, chunk.text, law.id, chunk.index
       ) AS distinct_matches
-      ORDER BY document_id, index
-      LIMIT 5
+      ORDER BY clause_rank, document_id, index, id
+      LIMIT ${candidateLimit}
     ), amendment_refs AS MATERIALIZED (
       SELECT DISTINCT version #>> '{sourcePayload,source_doc_title}' AS title,
         version #>> '{sourcePayload,source_provision_id}' AS "provisionId"
@@ -67,19 +96,23 @@ export const findLegalDocumentArticleChunks = async (
         CROSS JOIN LATERAL (
           SELECT id, text FROM legal_document_chunks
           WHERE document_id = amending_law.id
-            AND metadata #>> '{legal,provisionId}' = amendment_refs."provisionId"
+            AND ${isPublishedLegalChunk(sql`metadata`)}
+            AND (
+              metadata #>> '{legal,provisionId}' = amendment_refs."provisionId"
+              OR (metadata #> '{legal,provisionIds}') ? amendment_refs."provisionId"
+            )
           ORDER BY index
-          LIMIT 5
+          LIMIT ${candidateLimit}
         ) AS replacement
         ORDER BY ${amendmentSource}, amending_law.source_sha256,
           amendment_refs."provisionId", replacement.text, replacement.id
       ) AS distinct_amendments
       ORDER BY id
-      LIMIT 5
+      LIMIT ${candidateLimit}
     ), sources AS (
-      SELECT id, 0 AS priority FROM amendments
+      SELECT id, 0 AS priority, 0 AS clause_rank FROM amendments
       UNION ALL
-      SELECT id, 1 AS priority FROM matching
+      SELECT id, 1 AS priority, clause_rank FROM matching
     )
     SELECT chunk.id AS "chunkId", law.id AS "documentId", law.identity, law.title,
       law.updated_at AS "documentUpdatedAt",
@@ -89,7 +122,8 @@ export const findLegalDocumentArticleChunks = async (
     FROM sources
     JOIN legal_document_chunks chunk ON chunk.id = sources.id
     JOIN legal_documents law ON law.id = chunk.document_id
-    ORDER BY sources.priority, law.id, chunk.index
+    ORDER BY sources.priority, sources.clause_rank, law.id, chunk.index, chunk.id
+    LIMIT ${limit ?? null}
   `;
   return db.transaction(async (tx) => {
     await tx.execute(sql`SELECT set_config('statement_timeout', '5000', true)`);
@@ -103,20 +137,26 @@ export const searchLegalDocumentVectors = async (
   { model, provider }: FilesConfigItem,
   vector: number[],
   excerptLength: number,
+  pureCosine = false,
+  limit = 5,
 ) =>
   db.transaction(async (tx) => {
     await tx.execute(sql`SELECT set_config('statement_timeout', '5000', true)`);
+    const sourceKey = sql`source, law.source_sha256, hierarchy, excerpt`;
     const { rows } = await tx.execute<LegalDocumentSearchHit & Record<string, unknown>>(sql`
       WITH compatible_vectors AS MATERIALIZED (
-        SELECT chunk_id, embedding FROM legal_document_embeddings
-        WHERE provider = ${provider} AND model = ${model} AND dimensions = ${vector.length}
+        SELECT vectors.chunk_id, vectors.embedding
+        FROM legal_document_embeddings vectors
+        JOIN legal_document_chunks chunk ON chunk.id = vectors.chunk_id
+        WHERE vectors.provider = ${provider} AND vectors.model = ${model} AND vectors.dimensions = ${vector.length}
+          AND ${isPublishedLegalChunk(sql`chunk.metadata`)}
       ), nearest AS MATERIALIZED (
         SELECT chunk_id, embedding <=> ${JSON.stringify(vector)}::vector AS distance
         FROM compatible_vectors
         WHERE vector_norm(embedding) > 0
-        ORDER BY distance, chunk_id LIMIT 20
-      ), distinct_hits AS (
-        SELECT DISTINCT ON (source, law.source_sha256, hierarchy, excerpt)
+        ORDER BY distance, chunk_id LIMIT ${pureCosine ? limit : Math.max(20, limit)}
+      ), hits AS (
+        SELECT ${pureCosine ? sql.empty() : sql`DISTINCT ON (${sourceKey})`}
           chunk.id, nearest.distance, source, hierarchy, excerpt
         FROM nearest
         JOIN legal_document_chunks chunk ON chunk.id = nearest.chunk_id
@@ -126,18 +166,18 @@ export const searchLegalDocumentVectors = async (
             chunk.metadata #> '{legal,hierarchyPath}' AS hierarchy,
             left(chunk.text, ${excerptLength}) AS excerpt
         ) identity
-        ORDER BY source, law.source_sha256, hierarchy, excerpt, nearest.distance, chunk.id
+        ORDER BY ${pureCosine ? sql.empty() : sql`${sourceKey},`} nearest.distance, chunk.id
       )
       SELECT chunk.id AS "chunkId", law.id AS "documentId", law.identity, law.title,
         law.updated_at AS "documentUpdatedAt",
         law.effect_date AS "effectDate", law.effect_status AS "effectStatus",
-        distinct_hits.hierarchy AS "hierarchyPath",
-        distinct_hits.excerpt,
-        1 - distinct_hits.distance AS score
-      FROM distinct_hits
-      JOIN legal_document_chunks chunk ON chunk.id = distinct_hits.id
+        hits.hierarchy AS "hierarchyPath",
+        hits.excerpt,
+        1 - hits.distance AS score
+      FROM hits
+      JOIN legal_document_chunks chunk ON chunk.id = hits.id
       JOIN legal_documents law ON law.id = chunk.document_id
-      ORDER BY distinct_hits.distance, chunk.id LIMIT 5
+      ORDER BY hits.distance, chunk.id LIMIT ${limit}
     `);
     return rows;
   });

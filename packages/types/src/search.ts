@@ -40,8 +40,10 @@ const PublicLawSourceSchema = z.object({
 
 const PublicLawReferenceSchema = PublicLawSourceSchema.extend({
   articlePath: z.array(z.string()).min(1).optional(),
+  chunkId: z.string().optional(),
   documentUpdatedAt: z.string().optional(),
   excerpts: z.array(z.string()).min(1),
+  hierarchyPath: z.array(z.string()).min(1).optional(),
   number: z.number().int().positive(),
 });
 
@@ -49,11 +51,23 @@ export type PublicLawReference = z.infer<typeof PublicLawReferenceSchema>;
 
 export const PUBLIC_LAW_DECISION_EXPLANATION_MAX_LENGTH = 500;
 
+const WebSearchActivitySchema = z.object({
+  choice: z.enum(['chat', 'declined', 'once', 'remembered']),
+  query: z.string(),
+  reason: z.string().optional(),
+  scope: z.string().optional(),
+  sources: z.array(z.object({ title: z.string(), url: z.string() })),
+  status: z.enum(['declined', 'empty', 'failed', 'found']),
+});
+
+export type WebSearchActivity = z.infer<typeof WebSearchActivitySchema>;
+
 export const PublicLawSearchSchema = z.object({
   decisionExplanation: z.string().min(1).max(PUBLIC_LAW_DECISION_EXPLANATION_MAX_LENGTH).optional(),
   references: z.array(PublicLawReferenceSchema).optional(),
   sources: z.array(PublicLawSourceSchema).optional(),
   status: z.enum(['skipped', 'unavailable', 'failed', 'empty', 'found']),
+  webActivity: WebSearchActivitySchema.optional(),
   webDecision: z
     .object({
       explanation: z.string().min(1).max(PUBLIC_LAW_DECISION_EXPLANATION_MAX_LENGTH).optional(),

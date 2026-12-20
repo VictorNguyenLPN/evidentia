@@ -3,6 +3,7 @@ import type {
   PermissionResourceType,
   PersonalResourceRef,
   PersonalResourceSharing,
+  ReceivedConversationShares,
   ResourceCollaborator,
   ResourceGeneralAccess,
 } from '@/services/resourcePermission';
@@ -48,11 +49,21 @@ export const resourceCollaboratorsResource = defineReplica<ResourceRef, Resource
   version: 1,
 });
 
-export const personalSharingKey = ({ kind, id }: PersonalResourceRef) => `${kind}:${id}`;
+export const personalSharingKey = (ref: PersonalResourceRef) =>
+  ref.kind === 'conversation'
+    ? JSON.stringify([ref.kind, ref.id, ref.answerId])
+    : `${ref.kind}:${ref.id}`;
 
 export const personalSharingResource = defineReplica<PersonalResourceRef, PersonalResourceSharing>({
   key: personalSharingKey,
   name: 'personalResourceSharing',
+  storage: 'memory',
+  version: 1,
+});
+
+export const receivedConversationSharesResource = defineReplica<'all', ReceivedConversationShares>({
+  key: () => 'all',
+  name: 'receivedConversationShares',
   storage: 'memory',
   version: 1,
 });

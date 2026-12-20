@@ -354,6 +354,7 @@ describe('ServerLLMTransport.runAttempt · deployment name without frozen model 
 
   const createAttemptCtx = () =>
     ({
+      messageModel: { updateAssistantPublicLawSearch: vi.fn(async () => true) },
       operationId: 'op-1',
       serverDB: {},
       stepIndex: 0,
@@ -389,12 +390,13 @@ describe('ServerLLMTransport.runAttempt · deployment name without frozen model 
       state,
     }) as unknown as LLMAttemptInput;
 
-  it('streams the public search before the answer and keeps it with provider grounding', async () => {
+  it('streams matching model text and keeps both public sources and provider grounding', async () => {
     const webGrounding = { citations: [{ url: 'https://example.com' }] };
+    const source = 'A person who commits the offense is subject to the applicable penalty.';
     const chat = vi.fn(async (_payload: unknown, options?: ChatMethodOptions) => {
       await options?.callback?.onGrounding?.(webGrounding);
       await options?.callback?.onThinking?.('Provider summary');
-      await options?.callback?.onText?.('Reply');
+      await options?.callback?.onText?.(source);
       return new Response('');
     });
     vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime({ chat }));
@@ -403,9 +405,9 @@ describe('ServerLLMTransport.runAttempt · deployment name without frozen model 
       status: 'found',
       sources: [{ documentId: 'law-1', identity: '1/2025', title: 'Law 1' }],
     };
-    const attempt = await new ServerLLMTransport(ctx).runAttempt(
-      createAttemptInput({ world: { publicLawSearch: publicLaw } }),
-    );
+    const input = createAttemptInput({ world: { publicLawSearch: publicLaw } });
+    input.context.messages.unshift({ content: source, role: 'system' });
+    const attempt = await new ServerLLMTransport(ctx).runAttempt(input);
 
     expect(ctx.streamManager.publishStreamChunk).toHaveBeenNthCalledWith(1, 'op-1', 0, {
       chunkType: 'grounding',
@@ -413,9 +415,38 @@ describe('ServerLLMTransport.runAttempt · deployment name without frozen model 
     });
     if (!attempt.ok) throw attempt.error;
     expect(attempt.output).toMatchObject({
+      content: source,
       grounding: { ...webGrounding, publicLaw },
       thinkingContent: 'Provider summary',
     });
+  });
+
+  it('saves retrieved sources before Gemini stops generation for recitation', async () => {
+    const ctx = createAttemptCtx();
+    const publicLaw = {
+      sources: [{ documentId: 'law-1', identity: '1/2025', title: 'Law 1' }],
+      status: 'found',
+    };
+    const recitation = Object.assign(new Error('Gemini stopped generation'), {
+      context: { finishReason: 'RECITATION' },
+      type: 'ProviderContentPolicyViolation',
+    });
+    const chat = vi.fn(async () => {
+      expect(ctx.messageModel.updateAssistantPublicLawSearch).toHaveBeenCalledWith(
+        'msg-1',
+        publicLaw,
+      );
+      throw recitation;
+    });
+    vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime({ chat }));
+
+    const result = await new ServerLLMTransport(ctx).runAttempt({
+      ...createAttemptInput({ world: { publicLawSearch: publicLaw } }),
+      provider: 'google',
+    });
+
+    expect(chat).toHaveBeenCalledOnce();
+    expect(result).toMatchObject({ error: recitation, ok: false });
   });
 
   it('resolves the deployment catalog live when the operation has no modelFacts', async () => {

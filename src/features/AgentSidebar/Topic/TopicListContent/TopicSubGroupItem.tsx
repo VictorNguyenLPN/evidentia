@@ -33,7 +33,6 @@ export const renderSubGroupTopic = (topic: ChatTopic, suppressAgentAvatar?: bool
     id={topic.id}
     key={topic.id}
     metadata={topic.metadata}
-    runStartedAt={topic.runStartedAt}
     status={topic.status}
     suppressAgentAvatar={suppressAgentAvatar}
     title={topic.title}

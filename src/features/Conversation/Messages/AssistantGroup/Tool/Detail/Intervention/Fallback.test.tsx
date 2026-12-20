@@ -148,10 +148,39 @@ vi.mock('./ApprovalActions', () => ({
 }));
 
 vi.mock('./KeyValueEditor', () => ({
-  KeyValueEditor: () => <div>editor</div>,
+  KeyValueEditor: ({ onCancel }: { onCancel: () => void }) => (
+    <button type="button" onClick={onCancel}>
+      Cancel
+    </button>
+  ),
 }));
 
 describe('FallbackIntervention', () => {
+  it('provides separate controls for viewing and editing parameters and restores focus on cancel', async () => {
+    render(
+      <FallbackIntervention
+        apiName="search"
+        id="message-1"
+        identifier="search"
+        requestArgs='{"query":"example"}'
+        toolCallId="tool-call-1"
+      />,
+    );
+
+    const parameters = screen.getByRole('button', { name: 'View parameters (1)' });
+    expect(parameters).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'tool.intervention.editParameters' })).toBeNull();
+
+    fireEvent.click(parameters);
+    expect(parameters).toHaveAttribute('aria-expanded', 'true');
+    const edit = screen.getByRole('button', { name: 'tool.intervention.editParameters' });
+    expect(parameters).not.toContainElement(edit);
+
+    fireEvent.click(edit);
+    fireEvent.click(await screen.findByRole('button', { name: 'Cancel' }));
+    expect(screen.getByRole('button', { name: 'tool.intervention.editParameters' })).toHaveFocus();
+  });
+
   it('shows requested tool names for activateTools interventions', () => {
     render(
       <FallbackIntervention

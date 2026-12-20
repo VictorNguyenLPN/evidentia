@@ -33,6 +33,7 @@ vi.mock('@/server/services/managedAi', async (importOriginal) => ({
 }));
 beforeEach(() => {
   vi.resetAllMocks();
+  getManagedProviderCatalog.mockResolvedValue({ models: [], providers: [] });
   recommendations.mockResolvedValue({});
 });
 

@@ -1,7 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
-import { act, cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 
 import { ProcessFold } from './ProcessFold';
@@ -25,7 +25,10 @@ it('updates the processing time each second and freezes at the completed duratio
   const startedAt = Date.now();
   const { rerender } = render(<ProcessFold runningSince={startedAt}>Working</ProcessFold>);
 
-  expect(screen.getByRole('button', { name: 'turnProcess.details 0s' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'turnProcess.details 0s' })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  );
   act(() => {
     vi.advanceTimersByTime(2000);
   });
@@ -35,5 +38,9 @@ it('updates the processing time each second and freezes at the completed duratio
   act(() => {
     vi.advanceTimersByTime(5000);
   });
-  expect(screen.getByRole('button', { name: 'turnProcess.processedIn 3s' })).toBeInTheDocument();
+  const summary = screen.getByRole('button', { name: 'turnProcess.processedIn 3s' });
+  expect(summary).toHaveAttribute('aria-expanded', 'false');
+
+  fireEvent.click(summary);
+  expect(summary).toHaveAttribute('aria-expanded', 'true');
 });

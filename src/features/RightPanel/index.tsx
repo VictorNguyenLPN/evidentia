@@ -1,5 +1,6 @@
 import { cssVar, DraggablePanel, type DraggablePanelProps, Drawer } from '@lobehub/ui';
 import { memo, Suspense, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
@@ -19,6 +20,7 @@ interface RightPanelProps extends Omit<
   'placement' | 'size' | 'onSizeChange' | 'onExpandChange' | 'expand'
 > {
   defaultWidth?: number | string;
+  drawerTitle?: string;
   /**
    * Override the panel's expanded state. When provided together with `onExpandChange`,
    * the panel uses these instead of the global `showRightPanel` store. This lets each
@@ -48,6 +50,7 @@ const RightPanel = memo<RightPanelProps>(
     minWidth = 300,
     children,
     defaultWidth = 360,
+    drawerTitle,
     expand: expandProp,
     expandFollowsSelection,
     onExpandChange,
@@ -55,6 +58,7 @@ const RightPanel = memo<RightPanelProps>(
     width: widthProp,
     ...rest
   }) => {
+    const { t } = useTranslation('common');
     const [globalExpand, globalToggle] = useGlobalStore((s) => [
       systemStatusSelectors.showRightPanel(s),
       s.toggleRightPanel,
@@ -81,6 +85,7 @@ const RightPanel = memo<RightPanelProps>(
           open={expand}
           placement={'right'}
           styles={{ bodyContent: { padding: 0 } }}
+          title={drawerTitle ?? t('sidePanel')}
           width={'100%'}
           onClose={() => handleExpandChange(false)}
         >

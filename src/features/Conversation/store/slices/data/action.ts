@@ -1,4 +1,4 @@
-import { parse } from '@lobechat/conversation-flow';
+import { parseFlatList } from '@lobechat/conversation-flow';
 import { type ConversationContext, type UIChatMessage } from '@lobechat/types';
 import debug from 'debug';
 import { type StateCreator } from 'zustand/vanilla';
@@ -61,8 +61,7 @@ export const chatTranscriptState = (
   const rows = chat.dbMessagesMap[bucket];
   const parsed =
     rows &&
-    (chat.messagesMap[bucket] ??
-      parse(rows, undefined, { threadId: context.threadId ?? undefined }).flatList);
+    (chat.messagesMap[bucket] ?? parseFlatList(rows, { threadId: context.threadId ?? undefined }));
   return {
     dbMessages: rows ?? [],
     displayMessages: stabilizeReferences(previousDisplayMessages, parsed ?? []),
@@ -163,7 +162,7 @@ export const dataSlice: StateCreator<
         dbMessages: messages,
         displayMessages: stabilizeReferences(
           get().displayMessages,
-          parse(messages, undefined, { threadId: get().context.threadId ?? undefined }).flatList,
+          parseFlatList(messages, { threadId: get().context.threadId ?? undefined }),
         ),
       },
       false,

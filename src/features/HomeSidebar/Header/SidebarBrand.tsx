@@ -8,17 +8,17 @@ import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { SideBarHeaderLayout } from '@/features/NavPanel/SideBarHeaderLayout';
 import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 
-const HEADER_PADDING_INLINE = 6;
+const HEADER_PADDING_INLINE_START = 6;
 
 const styles = stylex.create({
   brand: (paddingInlineStart: number) => ({
     borderRadius: cssVar.borderRadiusSM,
     color: cssVar.colorText,
     display: 'inline-flex',
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: 600,
     lineHeight: '24px',
-    letterSpacing: '2px',
+    letterSpacing: '3px',
     outlineOffset: -2,
     paddingBlock: 2,
     paddingInlineEnd: 2,
@@ -33,13 +33,13 @@ const SidebarBrand = () => {
 
   return (
     <SideBarHeaderLayout
-      paddingInline={HEADER_PADDING_INLINE}
+      paddingInline={`${HEADER_PADDING_INLINE_START}px 4px`}
       showAccount={false}
       left={
         <WorkspaceLink
           escape
           to="/"
-          {...stylex.props(styles.brand(iconInset - HEADER_PADDING_INLINE))}
+          {...stylex.props(styles.brand(iconInset - HEADER_PADDING_INLINE_START))}
         >
           {BRANDING_NAME}
         </WorkspaceLink>

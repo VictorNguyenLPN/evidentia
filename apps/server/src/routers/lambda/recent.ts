@@ -82,6 +82,7 @@ export const recentRouter = router({
           taskIdentifier: item.taskIdentifier,
           lastAssistantMessage: item.lastAssistantMessage,
           metadata: item.metadata as ChatTopicMetadata | undefined,
+          projectId: item.projectId,
           routePath,
           slugTitle: item.slugTitle,
           status: item.status,

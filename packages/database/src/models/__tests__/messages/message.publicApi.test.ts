@@ -89,6 +89,7 @@ const PUBLIC_INSTANCE_METHODS = [
   'softDeleteTopicless',
   'topicMessageStats',
   'update',
+  'updateAssistantPublicLawSearch',
   'updateMessagePlugin',
   'updateMetadata',
   'updatePluginState',

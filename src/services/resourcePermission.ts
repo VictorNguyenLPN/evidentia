@@ -81,10 +81,11 @@ class ResourcePermissionService {
 
 export const resourcePermissionService = new ResourcePermissionService();
 
-export interface PersonalResourceRef {
-  id: string;
-  kind: 'document' | 'file';
-}
+export type PersonalResourceRef =
+  | { answerId?: string; id: string; kind: 'conversation' }
+  | { id: string; kind: 'document' | 'file' };
+
+export type ConversationShareRef = Extract<PersonalResourceRef, { kind: 'conversation' }>;
 
 export type PersonalShareAccess = 'view' | 'edit';
 
@@ -101,6 +102,13 @@ export const personalResourceShareService = {
     scopedLambdaClient(null).personalResourceShare.revokeViewer.mutate({ ...ref, viewerId }),
   setPageVisibility: (ref: PersonalResourceRef, visibility: 'private' | 'link') =>
     scopedLambdaClient(null).personalResourceShare.setPageVisibility.mutate({ ...ref, visibility }),
+  setConversationVisibility: (ref: ConversationShareRef, visibility: 'private' | 'link') =>
+    scopedLambdaClient(null).personalResourceShare.setConversationVisibility.mutate({
+      ...ref,
+      visibility,
+    }),
+  listReceivedConversations: () =>
+    scopedLambdaClient(null).personalResourceShare.listReceivedConversations.query(),
   setViewerAccess: (ref: PersonalResourceRef, viewerId: string, accessLevel: PersonalShareAccess) =>
     scopedLambdaClient(null).personalResourceShare.setViewerAccess.mutate({
       ...ref,
@@ -111,4 +119,8 @@ export const personalResourceShareService = {
 
 export type PersonalResourceSharing = Awaited<
   ReturnType<typeof personalResourceShareService.getSharing>
+>;
+
+export type ReceivedConversationShares = Awaited<
+  ReturnType<typeof personalResourceShareService.listReceivedConversations>
 >;

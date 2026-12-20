@@ -21,17 +21,21 @@ interface UseSkillDropResult {
  */
 export const useSkillDrop = (): UseSkillDropResult => {
   const editor = useChatInputStore((s) => s.editor);
+  const enabled = useChatInputStore((s) => s.feature?.agentActions !== false);
 
-  const onDragOver = useCallback((event: React.DragEvent) => {
-    if (!event.dataTransfer.types.includes(SKILL_DRAG_MIME)) return;
-    // preventDefault marks this element as a valid drop target.
-    event.preventDefault();
-    event.dataTransfer.dropEffect = 'copy';
-  }, []);
+  const onDragOver = useCallback(
+    (event: React.DragEvent) => {
+      if (!enabled || !event.dataTransfer.types.includes(SKILL_DRAG_MIME)) return;
+      // preventDefault marks this element as a valid drop target.
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'copy';
+    },
+    [enabled],
+  );
 
   const onDrop = useCallback(
     (event: React.DragEvent) => {
-      if (!event.dataTransfer.types.includes(SKILL_DRAG_MIME)) return;
+      if (!enabled || !event.dataTransfer.types.includes(SKILL_DRAG_MIME)) return;
       const payload = readSkillDragData(event.dataTransfer);
       if (!payload) return;
 
@@ -48,7 +52,7 @@ export const useSkillDrop = (): UseSkillDropResult => {
       };
       editor.dispatchCommand(INSERT_ACTION_TAG_COMMAND, command);
     },
-    [editor],
+    [editor, enabled],
   );
 
   return { onDragOver, onDrop };

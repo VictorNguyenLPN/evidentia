@@ -1,11 +1,13 @@
 import type {
   AssistantContentBlock,
   ChatToolPayloadWithResult,
+  StepContextTodos,
   UIChatMessage,
 } from '@lobechat/types';
 
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
+import { selectCurrentTurnTodosFromMessages } from '@/store/chat/slices/message/selectors/dbMessage';
 
 import { type State } from '../../initialState';
 import {
@@ -25,6 +27,19 @@ const dbMessages = (s: State) => s.dbMessages;
 const messagesInit = (s: State) => s.messagesInit;
 const skipFetch = (s: State) => s.skipFetch;
 const hasLaterMessages = (s: State) => s.hasLaterMessages;
+
+const EMPTY_TODOS: StepContextTodos['items'] = [];
+const todoItemsByTranscript = new WeakMap<UIChatMessage[], StepContextTodos['items']>();
+
+// The indicator and composer spacing both read the same current-turn snapshot.
+const currentTurnTodoItems = (s: State) => {
+  const cached = todoItemsByTranscript.get(s.dbMessages);
+  if (cached) return cached;
+
+  const items = selectCurrentTurnTodosFromMessages(s.dbMessages)?.items ?? EMPTY_TODOS;
+  todoItemsByTranscript.set(s.dbMessages, items);
+  return items;
+};
 
 const compressedMemberIndexes = new WeakMap<
   UIChatMessage[],
@@ -346,6 +361,7 @@ export const dataSelectors = {
   hasLaterMessages,
   isRefreshingAt,
   currentTopicSummary,
+  currentTurnTodoItems,
   dbMessages,
   deletableRowMessageIds,
   getVerifyOrdinal,

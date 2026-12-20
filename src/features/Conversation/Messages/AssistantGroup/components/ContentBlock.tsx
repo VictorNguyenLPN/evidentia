@@ -12,7 +12,7 @@ import { ErrorContent } from '../../../ChatItem/components/ErrorContent';
 import { ConversationStepDetailsContext } from '../../../components/ConversationStepDetailsContext';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../../store';
 import { ImageFileListViewer } from '../../components/ImageFileListViewer';
-import { PublicLawSearchStatus } from '../../components/PublicLawSources';
+import { AnswerSources, PublicLawSearchStatus } from '../../components/PublicLawSources';
 import { hasRenderableReasoning, Reasoning } from '../../components/Reasoning';
 import { SearchGrounding } from '../../components/SearchGrounding';
 import { Tools } from '../Tools';
@@ -80,7 +80,7 @@ const ContentBlock = memo<ContentBlockProps>(
     const hasTools = !!tools?.length;
     const showReasoning = hasRenderableReasoning(reasoning) || (!reasoning && isReasoning);
     const hasContent = !!content && content !== LOADING_FLAT;
-    const showMessageContent = hasContent || content === LOADING_FLAT || hasTools;
+    const showMessageContent = hasContent || (!error && content === LOADING_FLAT) || hasTools;
 
     // The store owns the whole decision (resume a hetero session, continue the
     // group in place, or replace the turn) because only it can guarantee a
@@ -197,6 +197,15 @@ const ContentBlock = memo<ContentBlockProps>(
             already streamed content + a successful tool call. Surface it below
             the content instead of silently dropping it. */}
         {errorBlock && <SafeBoundary>{errorBlock}</SafeBoundary>}
+        {error && !hasContent && publicLawSearch?.status === 'found' && (
+          <AnswerSources
+            retrievedOnly
+            content=""
+            hasWebCitations={false}
+            messageId={id}
+            publicLaw={publicLawSearch}
+          />
+        )}
       </Flexbox>
     );
   },

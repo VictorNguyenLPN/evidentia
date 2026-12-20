@@ -1,5 +1,5 @@
 // Main parse function
-export { parse } from './parse';
+export { parse, parseFlatList } from './parse';
 
 // Assistant group authored-content semantics
 export type {

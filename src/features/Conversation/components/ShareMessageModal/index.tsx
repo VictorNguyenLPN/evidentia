@@ -35,6 +35,6 @@ export const openShareMessageModal = (
     ),
     footer: null,
     maskClosable: true,
-    title: t('share', { ns: 'common' }),
+    title: t('shareModal.title', { ns: 'chat' }),
     width: 'min(95vw, 1440px)',
   });

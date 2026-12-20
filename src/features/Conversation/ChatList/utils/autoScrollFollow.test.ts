@@ -1,7 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { AT_BOTTOM_THRESHOLD } from '../components/AutoScroll/constants';
-import { AUTO_SCROLL_REATTACH_THRESHOLD, resolveAutoScrollDetached } from './autoScrollFollow';
+import {
+  AUTO_SCROLL_REATTACH_THRESHOLD,
+  resolveAutoScrollDetached,
+  scrollElementToEnd,
+} from './autoScrollFollow';
 
 describe('resolveAutoScrollDetached', () => {
   it('detaches when the user scrolls up while still inside the atBottom band', () => {
@@ -105,5 +109,34 @@ describe('resolveAutoScrollDetached', () => {
         prevOffset: null,
       }),
     ).toBe(true);
+  });
+});
+
+describe('scrollElementToEnd', () => {
+  it('skips a duplicate write and follows growth after the first scroll', () => {
+    const element = document.createElement('div');
+    let height = 800;
+    let offset = 600;
+    const write = vi.fn((value: number) => {
+      offset = Math.min(value, height - 200);
+    });
+    Object.defineProperties(element, {
+      clientHeight: { value: 200 },
+      scrollHeight: { get: () => height },
+      scrollTop: { get: () => offset, set: write },
+    });
+
+    // The chunk commits, then the resize observer sees the same height.
+    height = 900;
+    scrollElementToEnd(element);
+    scrollElementToEnd(element);
+    expect(write).toHaveBeenCalledTimes(1);
+    expect(element.scrollTop).toBe(700);
+
+    // A card finishes measuring after the reply has finished.
+    height = 960;
+    scrollElementToEnd(element);
+    expect(write).toHaveBeenCalledTimes(2);
+    expect(element.scrollTop).toBe(760);
   });
 });

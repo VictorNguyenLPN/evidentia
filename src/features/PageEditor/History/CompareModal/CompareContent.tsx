@@ -98,7 +98,7 @@ export interface CompareContentProps {
   documentId: string;
   initialHistoryId: string;
   items: DocumentHistoryListItem[];
-  onRestore: (item: DocumentHistoryListItem) => void;
+  onRestore?: (item: DocumentHistoryListItem) => void;
   saveSourceLabels: Record<DocumentHistorySaveSource, string>;
 }
 
@@ -116,8 +116,6 @@ const CompareContent = memo<CompareContentProps>(
     const authorInfo = useAuthorInfo(selectedItem?.userId);
 
     if (!selectedItem) return null;
-
-    const canRestore = !selectedItem.isCurrent;
 
     return (
       <div className={styles.root}>
@@ -139,7 +137,7 @@ const CompareContent = memo<CompareContentProps>(
                 </Text>
               )}
             </Flexbox>
-            {canRestore && (
+            {onRestore && !selectedItem.isCurrent && (
               <Button icon={RotateCcwIcon} size={'small'} onClick={() => onRestore(selectedItem)}>
                 {t('pageEditor.history.restore')} {formatHistoryAbsoluteTime(selectedItem.savedAt)}
               </Button>

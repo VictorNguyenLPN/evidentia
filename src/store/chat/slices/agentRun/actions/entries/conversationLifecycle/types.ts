@@ -185,6 +185,7 @@ export interface OptimisticTurnState {
   rollbackOptimisticTopic: (action: string) => void;
   sendRunLifecycle: ReturnType<typeof buildRunLifecycle>;
   sendRunScope: RunScope;
+  showOptimisticAssistant: () => void;
   tempAssistantId: string;
   tempId: string;
   workingDirectory: string | undefined;

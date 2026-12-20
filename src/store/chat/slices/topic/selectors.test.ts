@@ -23,6 +23,7 @@ const topicState = <T>(key: string, topics: T[], total: number) => ({
 
 // Mock i18next
 vi.mock('i18next', () => ({
+  default: { resolvedLanguage: undefined },
   t: vi.fn().mockImplementation((key) => key),
 }));
 
@@ -211,26 +212,8 @@ describe('topicSelectors', () => {
     });
   });
 
-  describe('hasMoreTopics', () => {
-    it('should return true when total exceeds pageSize even if hasMore is temporarily false', () => {
-      const state = merge(initialStore, {
-        activeAgentId: 'test',
-        topicDataMap: {
-          [topicMapKey({ agentId: 'test' })]: {
-            currentPage: 0,
-            hasMore: false,
-            items: Array.from({ length: 20 }, (_, index) => ({ id: `topic-${index}` })),
-            pageSize: 20,
-            total: 21,
-          },
-        },
-      });
-
-      expect(topicSelectors.hasMoreTopics(state)).toBe(false);
-      expect(topicSelectors.hasMoreTopicsForSidebar(state)).toBe(true);
-    });
-
-    it('should return false when all topics are already loaded', () => {
+  describe('sidebar pagination', () => {
+    it('includes an additional batch for each loaded page', () => {
       const state = merge(initialStore, {
         activeAgentId: 'test',
         topicDataMap: {
@@ -244,26 +227,9 @@ describe('topicSelectors', () => {
         },
       });
 
+      expect(topicSelectors.sidebarTopicLimit(20)(initialStore)).toBe(20);
+      expect(topicSelectors.sidebarTopicLimit(20)(state)).toBe(40);
       expect(topicSelectors.hasMoreTopics(state)).toBe(false);
-      expect(topicSelectors.hasMoreTopicsForSidebar(state)).toBe(true);
-    });
-
-    it('should return false for sidebar when total does not exceed pageSize', () => {
-      const state = merge(initialStore, {
-        activeAgentId: 'test',
-        topicDataMap: {
-          [topicMapKey({ agentId: 'test' })]: {
-            currentPage: 1,
-            hasMore: false,
-            items: Array.from({ length: 21 }, (_, index) => ({ id: `topic-${index}` })),
-            pageSize: 30,
-            total: 21,
-          },
-        },
-      });
-
-      expect(topicSelectors.hasMoreTopics(state)).toBe(false);
-      expect(topicSelectors.hasMoreTopicsForSidebar(state)).toBe(false);
     });
   });
 
@@ -837,6 +803,21 @@ describe('topicSelectors', () => {
       ).toEqual(['visible-favorite', 'archived-favorite', 'regular']);
     });
 
+    it('reuses the flat page for stream writes and drops a just-archived active topic', () => {
+      const state = merge(initialStore, {
+        ...topicState(topicMapKey({ agentId: 'test' }), [{ id: 'visible', updatedAt: 2 }], 1),
+        activeTopicId: 'archived',
+        topicDetailMap: { archived: { id: 'archived', status: 'completed', updatedAt: 1 } },
+      });
+      const select = topicSelectors.displayTopicsForSidebar(1, 'updatedAt', false);
+      const before = select(state);
+      expect(before?.map(({ id }) => id)).toEqual(['visible', 'archived']);
+      expect(select({ ...state, dbMessagesMap: { test: [] } })).toBe(before);
+      expect(select({ ...state, justArchivedTopicId: 'archived' })?.map(({ id }) => id)).toEqual([
+        'visible',
+      ]);
+    });
+
     it('does not duplicate an active topic already in the visible page', () => {
       const state = merge(initialStore, {
         activeAgentId: 'agent-1',
@@ -879,6 +860,57 @@ describe('topicSelectors', () => {
 
     const createStateWithTopics = (topics: any[]) =>
       merge(initialStore, topicState(topicMapKey({ agentId: 'test' }), topics, topics.length));
+
+    it('keeps time groups stable during streaming and expires the rolling week bucket', () => {
+      vi.useFakeTimers();
+      try {
+        const beforeBoundary = new Date(2026, 11, 20, 11, 59, 59);
+        vi.setSystemTime(beforeBoundary);
+        const timestamp = new Date(2026, 11, 13, 12).getTime();
+        const state = createStateWithTopics([
+          { createdAt: timestamp, id: 'old', updatedAt: timestamp },
+        ]);
+        const select = topicSelectors.groupedTopicsForSidebar(20, 'updatedAt');
+        const before = select(state);
+        expect(before[0].id).toBe('week');
+        expect(select({ ...state, dbMessagesMap: { other: [] } })).toBe(before);
+
+        vi.setSystemTime(new Date(2026, 11, 20, 12));
+        expect(select(state)[0].id).toBe('month');
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it('regroups after a client operation starts or stops being visible', () => {
+      const state = createStateWithTopics([
+        { createdAt: now, id: 'topic', status: 'active', updatedAt: now },
+      ]);
+      const select = topicSelectors.groupedTopicsForSidebar(20, 'updatedAt', 'byStatus');
+      const before = select(state);
+      expect(before[0].id).toBe('active');
+      expect(select({ ...state, dbMessagesMap: { other: [] } })).toBe(before);
+
+      const operation = {
+        context: { topicId: 'topic' },
+        metadata: {},
+        status: 'running',
+        type: 'execAgentRuntime',
+      } as ChatStore['operations'][string];
+      const running = {
+        ...state,
+        operations: { run: operation },
+        operationsByType: { ...state.operationsByType, execAgentRuntime: ['run'] },
+      };
+      expect(select(running)[0].id).toBe('running');
+
+      expect(
+        select({
+          ...running,
+          operations: { run: { ...operation, metadata: { visibleLoadingDone: true } } },
+        })[0].id,
+      ).toBe('active');
+    });
 
     it('should group by createdAt when sortBy is createdAt', () => {
       const state = createStateWithTopics(topicsWithDifferentTimes);

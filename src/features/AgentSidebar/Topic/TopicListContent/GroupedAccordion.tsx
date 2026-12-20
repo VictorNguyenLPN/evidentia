@@ -1,20 +1,15 @@
 'use client';
 
 import { AccordionRoot, Flexbox } from '@lobehub/ui';
-import { MoreHorizontal } from 'lucide-react';
 import { type ComponentType, memo, useEffect, useMemo, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
 
-import { NavItem } from '@/features/NavPanel/components/NavItem';
-import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useTopicGroupCollapse } from '@/hooks/useTopicGroupCollapse';
 import { useChatStore } from '@/store/chat';
-import { topicSelectors } from '@/store/chat/selectors';
 import { type GroupedTopic } from '@/types/topic';
 
 import { useScrollActiveTopicIntoView } from '../hooks/useScrollActiveTopicIntoView';
 import { useSidebarTopicGroups } from '../hooks/useSidebarTopicGroups';
-import { useNavigateToAgentTopics } from '../hooks/useTopicNavigation';
+import { SidebarMoreChats } from '../SidebarMoreChats';
 
 export interface GroupItemComponentProps {
   expanded: boolean;
@@ -26,16 +21,9 @@ interface GroupedAccordionProps {
 }
 
 const GroupedAccordion = memo<GroupedAccordionProps>(({ GroupItem }) => {
-  const { t } = useTranslation('chat');
-  const navigateToAgentTopics = useNavigateToAgentTopics();
   const { groups: groupTopics, scoped, topicGroupMode } = useSidebarTopicGroups();
 
-  const [hasMore, isExpandingPageSize, activeAgentId, agentActiveTopicId] = useChatStore((s) => [
-    topicSelectors.hasMoreTopicsForSidebar(s),
-    topicSelectors.isExpandingPageSize(s),
-    s.activeAgentId,
-    s.activeTopicId,
-  ]);
+  const agentActiveTopicId = useChatStore((s) => s.activeTopicId);
 
   const activeTopicId = scoped.scope ? scoped.activeTopicId : agentActiveTopicId;
   const groupIds = useMemo(() => groupTopics.map((group) => group.id), [groupTopics]);
@@ -80,17 +68,7 @@ const GroupedAccordion = memo<GroupedAccordionProps>(({ GroupItem }) => {
           <GroupItem expanded={expandedKeys.includes(group.id)} group={group} key={group.id} />
         ))}
       </AccordionRoot>
-      {scoped.scope && scoped.hasMore && (
-        <NavItem icon={MoreHorizontal} title={t('topic.viewAll')} onClick={scoped.loadMore} />
-      )}
-      {!scoped.scope && isExpandingPageSize && <SkeletonList rows={3} />}
-      {!scoped.scope && hasMore && !isExpandingPageSize && activeAgentId && (
-        <NavItem
-          icon={MoreHorizontal}
-          title={t('topic.viewAll')}
-          onClick={() => navigateToAgentTopics(activeAgentId)}
-        />
-      )}
+      <SidebarMoreChats scoped={scoped.scope ? scoped : undefined} />
     </Flexbox>
   );
 });

@@ -96,7 +96,7 @@ export const fingerprintInstalledDependencies = async (directory: string) => {
           const launcher = await readFile(file, 'utf8');
           const target = launcher.match(/\n# cmd-shim-target=(.+)\n*$/)?.[1];
           if (launcher.startsWith('#!/bin/sh\n# Resolve $0 through symlinks') && target) {
-            const resolvedTarget = await realpath(target);
+            const resolvedTarget = await realpath(path.resolve(path.dirname(file), target));
             if (!resolvedTarget.startsWith(root + path.sep))
               throw new Error('DEPENDENCY_LAUNCHER_ESCAPE');
             let portable = launcher;

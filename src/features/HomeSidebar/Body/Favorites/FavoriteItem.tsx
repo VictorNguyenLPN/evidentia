@@ -10,7 +10,6 @@ import { parsePath } from 'react-router';
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { favoriteNavigationPath, toFavoritePath } from '@/features/Favorites/path';
 import { NavItem } from '@/features/NavPanel/components/NavItem';
-import { WorkspaceLink } from '@/features/Workspace/WorkspaceLink';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
 import { useHomeStore } from '@/store/home';
 
@@ -20,6 +19,7 @@ import { useFavoriteItemTitle } from './useFavoriteItemTitle';
 const FavoriteItem = memo<{ item: FavoriteItemType }>(({ item }) => {
   const { t } = useTranslation('common');
   const title = useFavoriteItemTitle(item);
+  const removeLabel = t('favorite.remove');
   const removeFavorite = useHomeStore((s) => s.removeFavorite);
   const workspaceSlug = useActiveWorkspaceSlug();
   const location = useActiveLocation();
@@ -44,34 +44,31 @@ const FavoriteItem = memo<{ item: FavoriteItemType }>(({ item }) => {
     {
       icon: <Icon icon={StarOffIcon} />,
       key: 'removeFavorite',
-      label: t('favorite.remove'),
+      label: removeLabel,
       onClick: remove,
     },
   ];
 
   return (
-    <WorkspaceLink
+    <NavItem
+      titleMarquee
+      active={active}
       aria-current={active ? 'page' : undefined}
-      reloadDocument={target.pathname?.startsWith('/share/file/')}
-      to={path}
-    >
-      <NavItem
-        active={active}
-        contextMenuItems={menuItems}
-        icon={<FavoriteItemIcon item={item} />}
-        title={title}
-        actions={() => (
-          <ActionIcon
-            aria-label={t('favorite.remove')}
-            icon={XIcon}
-            size={'small'}
-            style={{ flex: 'none' }}
-            title={t('favorite.remove')}
-            onClick={remove}
-          />
-        )}
-      />
-    </WorkspaceLink>
+      contextMenuItems={menuItems}
+      icon={<FavoriteItemIcon item={item} />}
+      title={title}
+      workspaceLink={{ reloadDocument: target.pathname?.startsWith('/share/file/'), to: path }}
+      actions={() => (
+        <ActionIcon
+          aria-description={title}
+          aria-label={removeLabel}
+          icon={XIcon}
+          size="small"
+          title={removeLabel}
+          onClick={remove}
+        />
+      )}
+    />
   );
 });
 

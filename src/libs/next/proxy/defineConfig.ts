@@ -68,6 +68,7 @@ export function defineConfig() {
     '/oauth/connector',
     '/share/file/',
     '/share/document/',
+    '/share/conversation/',
   ];
 
   const defaultMiddleware = (request: NextRequest) => {

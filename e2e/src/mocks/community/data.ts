@@ -348,6 +348,7 @@ export const mockMcpItems: DiscoverMcpItem[] = [
     createdAt: CREATED_AT,
     description: `${name} MCP fixture.`,
     identifier,
+    manifestUrl: `https://example.com/${identifier}/manifest.json`,
     name,
     updatedAt: UPDATED_AT,
   })),

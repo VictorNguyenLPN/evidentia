@@ -379,8 +379,8 @@
   "securityBlacklist.suidShells": "Thiết lập SUID cho shell hoặc trình thông dịch là rủi ro bảo mật",
   "updateArgs.duplicateKeyError": "Khóa trường phải là duy nhất",
   "updateArgs.form.add": "Thêm mục",
-  "updateArgs.form.key": "Khóa trường",
-  "updateArgs.form.value": "Giá trị trường",
+  "updateArgs.form.key": "Tên tham số",
+  "updateArgs.form.value": "Giá trị",
   "updateArgs.keyRequired": "Khóa trường không được để trống",
   "updateArgs.saveFailed": "Không thể lưu các tham số. Kiểm tra mạng của bạn và thử lại.",
   "updateArgs.stringifyError": "Không thể chuyển đổi tham số thành chuỗi, vui lòng kiểm tra định dạng tham số"

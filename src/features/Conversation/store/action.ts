@@ -1,4 +1,4 @@
-import { parse } from '@lobechat/conversation-flow';
+import { parseFlatList } from '@lobechat/conversation-flow';
 import { type UIChatMessage } from '@lobechat/types';
 import { type StateCreator } from 'zustand/vanilla';
 
@@ -70,8 +70,7 @@ export const createStoreAction: CreateStore =
     ...(messages
       ? {
           dbMessages: messages,
-          displayMessages: parse(messages, undefined, { threadId: context.threadId ?? undefined })
-            .flatList,
+          displayMessages: parseFlatList(messages, { threadId: context.threadId ?? undefined }),
           messagesInit: true,
           skipFetch: true,
           transcriptSource: 'static' as const,

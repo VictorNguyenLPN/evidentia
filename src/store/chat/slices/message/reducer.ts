@@ -119,13 +119,22 @@ export const messagesReducer = (
 ): UIChatMessage[] => {
   switch (payload.type) {
     case 'updateMessage': {
-      return produce(state, (draftState) => {
-        const { id, value } = payload;
+      const { id, value } = payload;
+      const index = state.findIndex((message) => message.id === id);
+      if (index < 0) return state;
 
-        const index = draftState.findIndex((i) => i.id === id);
-        if (index >= 0) {
-          draftState[index] = merge(draftState[index], { ...value, updatedAt: Date.now() });
-        }
+      // Text chunks only replace a scalar. Keep the row's nested references so
+      // the transcript can update a standalone reply without rebuilding its tree.
+      if (typeof value.content === 'string' && Object.keys(value).length === 1) {
+        return state.with(index, {
+          ...state[index],
+          content: value.content,
+          updatedAt: Date.now(),
+        });
+      }
+
+      return produce(state, (draftState) => {
+        draftState[index] = merge(draftState[index], { ...value, updatedAt: Date.now() });
       });
     }
 

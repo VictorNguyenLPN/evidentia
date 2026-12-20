@@ -17,6 +17,7 @@ import { useCategory } from '../../hooks/useCategory';
 import { useExpandedSettingsGroups } from '../../hooks/useExpandedSettingsGroups';
 import { usePersonalSettingsSearchScope } from '../../hooks/useSettingsSearchScope';
 import { MemorySubNav } from '../../memory/MemorySubNav';
+import { SETTINGS_SIDEBAR_PADDING_INLINE } from '../style';
 
 const Body = memo(() => {
   const sectionTriggerStyle = useSectionTriggerStyle();
@@ -49,7 +50,7 @@ const Body = memo(() => {
   );
 
   return (
-    <Flexbox gap={1} paddingInline={4}>
+    <Flexbox gap={1} paddingInline={SETTINGS_SIDEBAR_PADDING_INLINE}>
       <SearchSection scope={searchScope}>
         <Accordion
           gap={1}

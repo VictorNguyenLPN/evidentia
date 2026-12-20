@@ -3,10 +3,11 @@ import type {
   DBMessageItem,
   ModelUsage,
   NewMessageQueryParams,
+  PublicLawSearch,
   UpdateMessageParams,
 } from '@lobechat/types';
 import { runTimedSinkStage as runTimedStage } from '@lobechat/utils';
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 
 import { clampToolIdentifier } from '@/utils/clampToolIdentifier';
 import { merge } from '@/utils/merge';
@@ -20,6 +21,7 @@ import {
   messagesFiles,
 } from '../../schemas';
 import type { Transaction } from '../../types';
+import { notTrashed } from '../../utils/softDelete';
 import { buildWorkspacePayload } from '../../utils/workspace';
 import { recomputeTopicUsage } from '../topicUsage';
 import { MessageScope } from './scope';
@@ -102,6 +104,24 @@ export class MessageWriteMutations extends MessageScope {
       .update(messages)
       .set({ content })
       .where(and(eq(messages.id, id), this.ownership()))
+      .returning({ id: messages.id });
+    return Boolean(updated);
+  };
+
+  updateAssistantPublicLawSearch = async (id: string, publicLaw: PublicLawSearch) => {
+    const [updated] = await this.db
+      .update(messages)
+      .set({
+        search: sql`coalesce(${messages.search}, '{}'::jsonb) || ${JSON.stringify({ publicLaw })}::jsonb`,
+      })
+      .where(
+        and(
+          eq(messages.id, id),
+          eq(messages.role, 'assistant'),
+          notTrashed(messages.isDeleted),
+          this.ownership(),
+        ),
+      )
       .returning({ id: messages.id });
     return Boolean(updated);
   };

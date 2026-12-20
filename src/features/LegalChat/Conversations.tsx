@@ -10,6 +10,7 @@ import { useHomeStore } from '@/store/home';
 import { favoriteSelectors } from '@/store/home/selectors';
 
 import { LegalProjects } from './Projects';
+import { SharedConversations } from './SharedConversations';
 import { SidebarSection } from './SidebarSection';
 
 const SidebarFavorites = () => {
@@ -48,6 +49,7 @@ export const LegalConversations = () => {
     <Flexbox gap={1}>
       <SidebarFavorites />
       <LegalProjects />
+      <SharedConversations />
       <div data-topic-list-root="">
         <TopicList />
       </div>

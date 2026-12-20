@@ -8,7 +8,13 @@ import {
 import { ToolNameResolver } from '@lobechat/context-engine';
 import { type ChatCompletionErrorPayload } from '@lobechat/model-runtime';
 import { AGENT_RUNTIME_ERROR_SET, awaitFirstResponseChunk } from '@lobechat/model-runtime';
-import { ChatErrorType, type PublicLawSearch, RequestTrigger } from '@lobechat/types';
+import {
+  AgentRuntimeErrorType,
+  ChatErrorType,
+  type PublicLawSearch,
+  RequestTrigger,
+} from '@lobechat/types';
+import { toRecord } from '@lobechat/utils/object';
 import { formatSSEEvent } from '@lobechat/utils/server';
 
 import { checkAuth } from '@/app/(backend)/middleware/auth';
@@ -19,6 +25,7 @@ import {
   addPublicLawChatContext,
   resolvePublicLawChatContext,
 } from '@/server/services/publicLaw/chatContext';
+import { temporaryWebSearchScopePattern } from '@/server/services/publicLaw/webSearchConsent';
 import { type ChatStreamPayload } from '@/types/openai/chat';
 import { createErrorResponse } from '@/utils/errorResponse';
 import { getTracePayload } from '@/utils/trace';
@@ -55,6 +62,7 @@ const attachPublicLawSearch = (response: Response, publicLaw: PublicLawSearch) =
 
 export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
   const provider = MANAGED_PROVIDER_ID;
+  let publicLawSearch: PublicLawSearch | undefined;
 
   try {
     const workspaceId = await resolveValidWorkspaceIdFromRequest({ req, serverDB, userId });
@@ -68,9 +76,11 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
 
       // ============  2. create chat completion   ============ //
 
-      const { publicLawDialogue, ...data } = (await req.json()) as ChatStreamPayload & {
-        publicLawDialogue?: unknown;
-      };
+      const { publicLawDialogue, temporaryWebSearchScope, ...data } =
+        (await req.json()) as ChatStreamPayload & {
+          publicLawDialogue?: unknown;
+          temporaryWebSearchScope?: unknown;
+        };
       const trigger = req.headers.get(REQUEST_TRIGGER_HEADER) ?? RequestTrigger.Chat;
       const hasWebTool =
         Array.isArray(data.tools) &&
@@ -84,11 +94,18 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
               db: serverDB,
               messages: publicLawDialogue,
               signal: req.signal,
+              temporaryWebSearchScope:
+                typeof temporaryWebSearchScope === 'string' &&
+                temporaryWebSearchScopePattern.test(temporaryWebSearchScope)
+                  ? temporaryWebSearchScope
+                  : undefined,
+              topicId: req.headers.get(REQUEST_TOPIC_ID_HEADER) ?? undefined,
               userId,
               webSearchAvailable: hasWebTool || data.enabledSearch === true,
               workspaceId,
             })
           : undefined;
+      publicLawSearch = publicLaw?.search;
 
       const tracePayload = getTracePayload(req);
 
@@ -104,7 +121,7 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
           messages: addPublicLawChatContext(data.messages, publicLaw.context),
         }),
         ...(data.enabledSearch &&
-          publicLaw?.search.webDecision?.selected === false && {
+          (publicLaw?.search.webActivity || publicLaw?.search.webDecision?.selected === false) && {
             enabledSearch: false,
           }),
       };
@@ -131,6 +148,23 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
     } = e as ChatCompletionErrorPayload;
 
     const error = errorContent || e;
+    const publicLaw =
+      publicLawSearch?.status === 'found' || publicLawSearch?.webActivity
+        ? publicLawSearch
+        : undefined;
+    const cause = toRecord(toRecord(error)?.cause);
+    const display = toRecord(cause?.body) ?? toRecord(res.body) ?? res;
+    if (
+      errorType === AgentRuntimeErrorType.ProviderContentPolicyViolation &&
+      (display.provider === 'google' || res.provider === 'google') &&
+      toRecord(display.context)?.finishReason === 'RECITATION'
+    ) {
+      return createErrorResponse(errorType, {
+        context: { finishReason: 'RECITATION' },
+        provider: 'google',
+        ...(publicLaw && { publicLaw }),
+      });
+    }
     // track the error at server side
     if (AGENT_RUNTIME_ERROR_SET.has(errorType as string)) {
       console.warn(`Route: [${provider}] ${errorType}:`, error);
@@ -138,6 +172,11 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
       console.error(`Route: [${provider}] ${errorType}:`, error);
     }
 
-    return createErrorResponse(errorType, { error, ...res, provider });
+    return createErrorResponse(errorType, {
+      error,
+      ...res,
+      provider,
+      ...(publicLaw && { publicLaw }),
+    });
   }
 });

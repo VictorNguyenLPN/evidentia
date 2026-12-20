@@ -1,5 +1,5 @@
-import { useReducedMotion } from 'motion/react';
-import { useCallback, useEffect, useRef } from 'react';
+import { MotionConfigContext, useReducedMotion } from 'motion/react';
+import { use, useCallback, useEffect, useRef } from 'react';
 
 /** Reading speed of the reveal, in pixels per second. */
 const SCROLL_SPEED = 35;
@@ -86,17 +86,14 @@ const getReadableRight = (viewport: HTMLElement, container: HTMLElement | null) 
 };
 
 /**
- * Whether the marquee can replace the title tooltip here. The slide, the
- * readable-edge math and the edge fades are left-to-right, and under reduced
- * motion there is no slide to reveal the title; both keep the tooltip.
- *
- * Direction is read from the document, which the locale setup flips on a
- * language change: it is the direction the layout actually uses.
+ * Honor the app's motion preference as well as the OS preference. The slide
+ * and edge fades currently assume left-to-right text.
  */
 export const useTitleMarqueeAvailable = () => {
   const reduceMotion = useReducedMotion();
+  const { skipAnimations } = use(MotionConfigContext);
   const rtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
-  return !reduceMotion && !rtl;
+  return !skipAnimations && !reduceMotion && !rtl;
 };
 
 /**

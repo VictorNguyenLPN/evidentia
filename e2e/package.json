@@ -9,6 +9,7 @@
     "test:ci": "bun run build && bun run test",
     "test:community": "cucumber-js --config cucumber.config.js src/features/community/",
     "test:headed": "cross-env HEADLESS=false cucumber-js --config cucumber.config.js",
+    "test:legal": "cucumber-js --config cucumber.config.js --tags '@legal-research'",
     "test:oidc": "cucumber-js --config cucumber.config.js --tags '@oidc'",
     "test:perf": "cross-env E2E_PERF=1 cucumber-js --config cucumber.config.js",
     "test:perf:local": "cross-env E2E_PERF=local cucumber-js --config cucumber.config.js",

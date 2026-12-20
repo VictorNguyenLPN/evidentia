@@ -7,17 +7,11 @@ import { useFetchChatTopics } from '@/hooks/useFetchChatTopics';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 
-import { AllTopicsDrawer } from '../AllTopicsDrawer';
 import { FlatMode } from '../TopicListContent/FlatMode';
 import { TopicListSkeleton } from './TopicListSkeleton';
 
 const TopicList = memo(() => {
   const isUndefinedTopics = useChatStore((s) => topicSelectors.isUndefinedTopics(s));
-
-  const [allTopicsDrawerOpen, closeAllTopicsDrawer] = useChatStore((s) => [
-    s.allTopicsDrawerOpen,
-    s.closeAllTopicsDrawer,
-  ]);
 
   useFetchChatTopics();
   useFetchActiveTopicDetail();
@@ -28,12 +22,7 @@ const TopicList = memo(() => {
   // persisted yet, or a storage read that never lands — never as a mount tax.
   if (isUndefinedTopics) return <TopicListSkeleton />;
 
-  return (
-    <>
-      <FlatMode />
-      <AllTopicsDrawer open={allTopicsDrawerOpen} onClose={closeAllTopicsDrawer} />
-    </>
-  );
+  return <FlatMode />;
 });
 
 export { TopicList };

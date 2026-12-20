@@ -2,7 +2,7 @@ import type { IEditor } from '@lobehub/editor';
 import { getHotkeyById, HotkeyEnum } from '@lobehub/editor';
 import type { ChatInputActionsProps } from '@lobehub/editor/react';
 import { ChatInputActionBar, ChatInputActions, useEditorState } from '@lobehub/editor/react';
-import { cssVar } from '@lobehub/ui';
+import { type ActionIconProps, cssVar } from '@lobehub/ui';
 import {
   BoldIcon,
   CodeXmlIcon,
@@ -16,15 +16,16 @@ import {
   StrikethroughIcon,
   UnderlineIcon,
 } from 'lucide-react';
-import { memo, useMemo } from 'react';
+import { cloneElement, isValidElement, memo, type ReactNode, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 interface TypoBarProps {
+  actionSize?: ActionIconProps['size'];
   editor?: IEditor;
 }
 
 /** Shared fixed Markdown toolbar for ChatInput-based editors. */
-export const TypoBar = memo<TypoBarProps>(({ editor }) => {
+export const TypoBar = memo<TypoBarProps>(({ actionSize, editor }) => {
   const { t } = useTranslation('editor');
   const editorState = useEditorState(editor);
 
@@ -117,9 +118,26 @@ export const TypoBar = memo<TypoBarProps>(({ editor }) => {
     [editorState, t],
   );
 
+  const toolbarItems = actionSize
+    ? items?.map((item) =>
+        'icon' in item
+          ? {
+              ...item,
+              wrapper: (action: ReactNode) => {
+                if (!isValidElement<ActionIconProps>(action)) return action;
+                // oxlint-disable-next-line @eslint-react/no-clone-element -- The editor exposes its action sizing through this wrapper.
+                return cloneElement(action, { size: actionSize });
+              },
+            }
+          : item,
+      )
+    : items;
+
   return (
     <ChatInputActionBar
-      left={<ChatInputActions items={items} />}
+      left={<ChatInputActions items={toolbarItems} />}
+      paddingBlock={actionSize ? 2 : undefined}
+      paddingInline={actionSize ? 8 : undefined}
       style={{
         background: cssVar.colorFillQuaternary,
         borderTopLeftRadius: 8,

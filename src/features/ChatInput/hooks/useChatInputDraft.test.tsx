@@ -1,5 +1,5 @@
 import type { IEditor } from '@lobehub/editor';
-import { act, renderHook } from '@testing-library/react';
+import { act, render, renderHook } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -16,6 +16,7 @@ const createFakeEditor = () => {
     }),
     focus: vi.fn(),
     getLexicalEditor: () => ({}),
+    getRootElement: () => null,
     getDocument: vi.fn((type: string) =>
       type === 'markdown' ? ((json?.text as string) ?? '') : json,
     ),
@@ -71,6 +72,7 @@ describe('useChatInputDraft', () => {
     const draftJson = { root: { children: [{ text: 'latest edit' }] } };
     const editor = {
       getLexicalEditor: () => ({}),
+      getRootElement: () => null,
       getDocument: vi.fn((type: string) => (type === 'markdown' ? 'latest edit' : draftJson)),
     } as unknown as IEditor;
     const store = createStore({ draftKey: 'main_agent_topic', editor });
@@ -201,6 +203,7 @@ describe('useChatInputDraft', () => {
     const setDocument = vi.fn();
     const editor = {
       getLexicalEditor: () => ({}),
+      getRootElement: () => null,
       getDocument: vi.fn(),
       isEmpty: true,
       setDocument,
@@ -232,6 +235,7 @@ describe('useChatInputDraft', () => {
       }),
       focus: vi.fn(),
       getLexicalEditor: () => ({}),
+      getRootElement: () => null,
       getDocument: vi.fn((type: string) => (type === 'markdown' ? markdown : oldJson)),
       get isEmpty() {
         return empty;
@@ -263,55 +267,36 @@ describe('useChatInputDraft', () => {
     expect(getDraft('main_agt_a_tpc_2')).toEqual(newJson);
   });
 
-  it('focuses the editor after switching to another draft key', () => {
-    const focus = vi.fn();
-    const editor = {
-      cleanDocument: vi.fn(),
-      focus,
-      getLexicalEditor: () => ({}),
-      getDocument: vi.fn((type: string) => (type === 'markdown' ? '' : undefined)),
-      isEmpty: true,
-      setDocument: vi.fn(),
-    } as unknown as IEditor;
-    const store = createStore({ draftKey: 'main_agt_a_tpc_1', editor });
-    const wrapper = ({ children }: { children: ReactNode }) => (
-      <Provider createStore={() => store}>{children}</Provider>
-    );
+  it.each([
+    ['editor', false, 1],
+    ['other', false, 0],
+    ['editor', true, 0],
+  ] as const)(
+    'preserves focus ownership after a draft switch (%s, mobile %s)',
+    (target, mobile, calls) => {
+      const layout = render(
+        <>
+          <div data-testid="editor" tabIndex={0} />
+          <button data-testid="other">Other composer</button>
+        </>,
+      );
+      const root = layout.getByTestId('editor');
+      const editor = { ...createFakeEditor(), getRootElement: () => root };
+      const store = createStore({ draftKey: 'main_agt_a_tpc_1', editor, mobile });
+      const wrapper = ({ children }: { children: ReactNode }) => (
+        <Provider createStore={() => store}>{children}</Provider>
+      );
 
-    renderHook(() => useChatInputDraft(), { wrapper });
+      renderHook(() => useChatInputDraft(), { wrapper });
+      layout.getByTestId(target).focus();
+      act(() => {
+        store.setState({ draftKey: 'main_agt_a_tpc_2' });
+      });
 
-    expect(focus).not.toHaveBeenCalled();
-
-    act(() => {
-      store.setState({ draftKey: 'main_agt_a_tpc_2' });
-    });
-
-    expect(focus).toHaveBeenCalledTimes(1);
-  });
-
-  it('does not auto-focus on mobile after switching draft key', () => {
-    const focus = vi.fn();
-    const editor = {
-      cleanDocument: vi.fn(),
-      focus,
-      getLexicalEditor: () => ({}),
-      getDocument: vi.fn((type: string) => (type === 'markdown' ? '' : undefined)),
-      isEmpty: true,
-      setDocument: vi.fn(),
-    } as unknown as IEditor;
-    const store = createStore({ draftKey: 'main_agt_a_tpc_1', editor, mobile: true });
-    const wrapper = ({ children }: { children: ReactNode }) => (
-      <Provider createStore={() => store}>{children}</Provider>
-    );
-
-    renderHook(() => useChatInputDraft(), { wrapper });
-
-    act(() => {
-      store.setState({ draftKey: 'main_agt_a_tpc_2' });
-    });
-
-    expect(focus).not.toHaveBeenCalled();
-  });
+      expect(editor.focus).toHaveBeenCalledTimes(calls);
+      if (target === 'other') expect(layout.getByTestId('other')).toHaveFocus();
+    },
+  );
 
   it('removes the old draft when leaving with an emptied editor', () => {
     const editor = createFakeEditor();
@@ -378,6 +363,7 @@ describe('useChatInputDraft', () => {
     const setDocument = vi.fn();
     const editor = {
       getLexicalEditor: () => ({}),
+      getRootElement: () => null,
       getDocument: vi.fn(),
       isEmpty: false,
       setDocument,

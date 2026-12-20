@@ -17,9 +17,11 @@ import { memo, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SurfaceSkeleton } from '@/components/Skeleton/Surface';
+import { useConversationStore } from '@/features/Conversation/store';
 import { NavHeader } from '@/features/NavHeader';
 import { ToggleRightPanelButton } from '@/features/RightPanel/ToggleRightPanelButton';
 import { useEventCallback } from '@/hooks/useEventCallback';
+import { usePermission } from '@/hooks/usePermission';
 import type {
   DocumentHistoryListItem,
   DocumentHistorySaveSource,
@@ -31,6 +33,7 @@ import { densityVars } from '@/styles/densityVars';
 
 import { usePageAgentPanelControl } from '../RightPanel/OverrideContext';
 import { selectors, usePageEditorStore } from '../store';
+import { usePageEditable } from '../usePageEditable';
 import { openDocumentCompareModal } from './CompareModal';
 import { formatHistoryAbsoluteTime } from './formatHistoryDate';
 import { HistoryItemsProvider } from './HistoryItemsProvider';
@@ -90,6 +93,9 @@ const HistoryPanel = memo(() => {
   const documentId = usePageEditorStore(selectors.documentId);
   const editor = usePageEditorStore(selectors.editor);
   const setRightPanelMode = usePageEditorStore((s) => s.setRightPanelMode);
+  const canRestore = usePageEditable();
+  const { allowed: hasEditPermission } = usePermission('edit_own_content');
+  const copilotAvailable = useConversationStore((s) => s.composerTarget.writable);
 
   const { expand: showPageAgentPanel, toggle: togglePageAgentPanel } = usePageAgentPanelControl();
 
@@ -156,10 +162,32 @@ const HistoryPanel = memo(() => {
     [t],
   );
 
+  const restoreHistoryItem = useEventCallback(
+    async (targetDocumentId: string, historyId: string, onSuccess?: () => void) => {
+      if (!canRestore || !editor || targetDocumentId !== documentId) return;
+
+      setRestoringHistoryId(historyId);
+      try {
+        const result = await documentService.getDocumentHistoryItem(
+          { documentId, historyId },
+          `page-editor-history-${documentId}`,
+        );
+        await restoreVersion(documentId, { editorData: result.editorData, historyId });
+        onSuccess?.();
+      } catch (error) {
+        console.error('[PageEditor] Failed to restore history item:', error);
+        toast.error(t('pageEditor.history.restoreError', { ns: 'file' }));
+        throw error;
+      } finally {
+        setRestoringHistoryId(null);
+      }
+    },
+  );
+
   const handleRestore = useEventCallback((historyId: string, onSuccess?: () => void) => {
     const item = historyItemsById[historyId];
 
-    if (!documentId || !editor || !item || item.isCurrent) return;
+    if (!canRestore || !documentId || !editor || !item || item.isCurrent) return;
 
     confirmModal({
       cancelText: t('cancel', { ns: 'common' }),
@@ -168,25 +196,7 @@ const HistoryPanel = memo(() => {
         savedAt: formatHistoryAbsoluteTime(item.savedAt),
       }),
       okText: t('pageEditor.history.restore', { ns: 'file' }),
-      onOk: async () => {
-        setRestoringHistoryId(historyId);
-
-        try {
-          const result = await documentService.getDocumentHistoryItem(
-            { documentId, historyId },
-            `page-editor-history-${documentId}`,
-          );
-
-          await restoreVersion(documentId, { editorData: result.editorData, historyId });
-          onSuccess?.();
-        } catch (error) {
-          console.error('[PageEditor] Failed to restore history item:', error);
-          toast.error(t('pageEditor.history.restoreError', { ns: 'file' }));
-          throw error;
-        } finally {
-          setRestoringHistoryId(null);
-        }
-      },
+      onOk: () => restoreHistoryItem(documentId, historyId, onSuccess),
       title: t('pageEditor.history.restoreConfirm.title', { ns: 'file' }),
     });
   });
@@ -200,7 +210,7 @@ const HistoryPanel = memo(() => {
       documentId,
       initialHistoryId,
       items,
-      onRestore: (item) => handleRestore(item.id, () => instance.close()),
+      onRestore: canRestore ? (item) => handleRestore(item.id, () => instance.close()) : undefined,
       saveSourceLabels,
     });
     compareInstanceRef.current = instance;
@@ -223,15 +233,17 @@ const HistoryPanel = memo(() => {
         }
         right={
           <>
-            <Button
-              className={styles.headerButton}
-              icon={ArrowLeftIcon}
-              size={'small'}
-              type={'text'}
-              onClick={() => setRightPanelMode('copilot')}
-            >
-              {t('pageEditor.history.backToCopilot', { ns: 'file' })}
-            </Button>
+            {hasEditPermission && copilotAvailable && (
+              <Button
+                className={styles.headerButton}
+                icon={ArrowLeftIcon}
+                size={'small'}
+                type={'text'}
+                onClick={() => setRightPanelMode('copilot')}
+              >
+                {t('pageEditor.history.backToCopilot', { ns: 'file' })}
+              </Button>
+            )}
             <ToggleRightPanelButton
               expand={showPageAgentPanel}
               showActive={false}
@@ -269,7 +281,7 @@ const HistoryPanel = memo(() => {
                     historyId={historyId}
                     key={historyId}
                     onCompare={openCompareModal}
-                    onRestore={handleRestore}
+                    onRestore={canRestore ? handleRestore : undefined}
                   />
                 ))}
               </Flexbox>

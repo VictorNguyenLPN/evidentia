@@ -1,9 +1,11 @@
 // cspell:ignore tokenx
 import type { UIChatMessage } from '@lobechat/types';
 import { act, renderHook } from '@testing-library/react';
+import { createElement, type PropsWithChildren } from 'react';
 import { estimateTokenCount } from 'tokenx';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ChatInputContextWindowSource } from '../../ContextWindowSource';
 import type { ContextWindow } from '../../store/initialState';
 import { useTokenBreakdown } from './useTokenBreakdown';
 
@@ -188,6 +190,43 @@ describe('useTokenBreakdown', () => {
     rerender();
 
     expect(result.current.systemToken).toBe('goal summary'.length);
+  });
+
+  it('reads the latest conversation window after a burst of streaming chunks', () => {
+    vi.useFakeTimers();
+    let transcript: UIChatMessage[] = [];
+    const unsubscribe = vi.fn();
+    let onTranscriptChange: () => void = () => {};
+    const source = {
+      getSnapshot: vi.fn(() => ({ history: transcript })),
+      subscribe: (listener: () => void) => {
+        onTranscriptChange = listener;
+        return unsubscribe;
+      },
+    };
+    const { result, unmount } = renderHook(() => useTokenBreakdown(), {
+      wrapper: ({ children }: PropsWithChildren) =>
+        createElement(ChatInputContextWindowSource, { value: source }, children),
+    });
+
+    const reply = 'Complete streamed reply';
+    act(() => {
+      transcript = [message({ content: 'Complete', id: 'a1', role: 'assistant' })];
+      onTranscriptChange();
+      vi.advanceTimersByTime(150);
+      transcript = [message({ content: reply, id: 'a1', role: 'assistant' })];
+      onTranscriptChange();
+      vi.advanceTimersByTime(150);
+    });
+    expect(source.getSnapshot).toHaveBeenCalledTimes(1);
+    expect(result.current.chatsToken).toBe(0);
+
+    act(() => vi.advanceTimersByTime(150));
+    expect(source.getSnapshot).toHaveBeenCalledTimes(2);
+    expect(result.current.chatsToken).toBe(estimateTokenCount(reply));
+
+    unmount();
+    expect(unsubscribe).toHaveBeenCalled();
   });
 
   it('counts tool calls, tool results and attachments of the conversation, not only text', () => {

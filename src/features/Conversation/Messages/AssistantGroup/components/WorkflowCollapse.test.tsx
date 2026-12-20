@@ -5,6 +5,7 @@ import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import type { ComponentType, ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { ConversationResponseActiveContext } from '@/features/Conversation/components/ConversationStepDetailsContext';
 import type { AssistantContentBlock } from '@/types/index';
 
 import { WorkflowCollapse } from './WorkflowCollapse';
@@ -289,6 +290,30 @@ describe('WorkflowCollapse', () => {
     );
 
     expect(getExpandedKeys()).toBe('[]');
+  });
+
+  it('closes a manually opened workflow at the end of the chat response', () => {
+    const view = (active: boolean) => (
+      <ConversationResponseActiveContext value={active}>
+        <WorkflowCollapse
+          workflowChromeComplete
+          assistantMessageId="msg-1"
+          blocks={makeBlocks({ result: { content: 'ok' } })}
+        />
+      </ConversationResponseActiveContext>
+    );
+    const { rerender } = render(view(true));
+    expect(getExpandedKeys()).toBe('["workflow"]');
+
+    const toggle = screen.getByRole('button', { name: 'toggle-accordion-header' });
+    act(() => toggle.click());
+    act(() => toggle.click());
+    expect(getExpandedKeys()).toBe('["workflow"]');
+
+    rerender(view(false));
+    expect(getExpandedKeys()).toBe('[]');
+    act(() => toggle.click());
+    expect(getExpandedKeys()).toBe('["workflow"]');
   });
 
   it('keeps the completion level while suppressAutoCollapse is set', () => {

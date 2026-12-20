@@ -72,7 +72,7 @@ Open Admin at the root of its subdomain. The application menu links directly to 
 
 Administrator accounts use the existing Better Auth user records. PostgreSQL stores the system role in `users.role`; an administrator has the `admin` role. Create the initial user through the ordinary app and grant that user the system role through a controlled database operation. Keep `AUTH_SECRET` and `ADMIN_URL` in the server environment.
 
-Verify that an anonymous Admin deep link such as `/database?view=vector` goes through sign-in and resumes the same page, and an ordinary account receives `403`. Verify that the admin session cannot authorize requests to the app host, `/trpc/async/*` and `/api/dev/*` return `404` from both hosts, and port 3210 is reachable only via loopback.
+Open `/database?view=vector`, `/operations`, and `/audit-log` directly on the Admin host. Verify that a signed-out browser goes through sign-in and returns to the requested page, a system administrator can reload each route, and an ordinary account receives `403`. Verify that the admin session cannot authorize requests to the app host, `/trpc/async/*` and `/api/dev/*` return `404` from both hosts, and port 3210 is reachable only via loopback.
 
 ## Verify the rollout
 

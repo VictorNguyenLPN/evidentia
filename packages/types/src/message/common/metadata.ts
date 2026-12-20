@@ -5,7 +5,7 @@ import type { WorkRegistrationIntent } from '../../work';
 import type { MessageContextAccounting } from './contextAccounting';
 import { MessageContextAccountingSchema } from './contextAccounting';
 import type { ContextSelection } from './contextSelection';
-import { ContextSelectionSchema } from './contextSelection';
+import { BoundedContextSelectionsSchema, ContextSelectionSchema } from './contextSelection';
 import type { PageSelection } from './pageSelection';
 import { PageSelectionSchema } from './pageSelection';
 import type { MessagePromptCache } from './promptCache';
@@ -511,6 +511,7 @@ export const MessageMetadataSchema = ModelUsageSchema.merge(ModelPerformanceSche
   // role='verify' card: which Agent Run (agent_operations.id) it renders.
   verifyOperationId: z.string().optional(),
   verifyRound: z.number().optional(),
+  webSearchReceipt: z.string().uuid().optional(),
   work: MessageWorkMetadataSchema.optional(),
   // @deprecated token usage moved to the top-level `usage` column. Still listed
   // so zod doesn't strip `metadata.usage` from legacy writes during migration.
@@ -523,7 +524,11 @@ export const MessageMetadataSchema = ModelUsageSchema.merge(ModelPerformanceSche
  * persisted human sender. A client-supplied copy would let any caller make a
  * message read as another agent's, so client-writable inputs drop it.
  */
-export const ClientMessageMetadataSchema = MessageMetadataSchema.omit({ agentSender: true });
+export const ClientMessageMetadataSchema = MessageMetadataSchema.omit({ agentSender: true }).extend(
+  {
+    contextSelections: BoundedContextSelectionsSchema.optional(),
+  },
+);
 
 /** Drops server-owned blocks from metadata a client sent untyped (passthrough / record inputs). */
 export const omitServerOwnedMessageMetadata = <T>(metadata: T): T => {
@@ -723,13 +728,13 @@ export interface MessageMetadata {
    * Local-system tool snapshots materialized when the user sent @file mentions.
    */
   localSystemToolSnapshots?: LocalSystemToolSnapshot[];
-
   /**
    * Present on a user message an MCP App view posted into the conversation
    * (`ui/message`). The bubble names the view, so the message reads as a
    * follow-up from it rather than something the user typed.
    */
   mcpAppSource?: MessageMcpAppSource;
+
   /**
    * Orchestration role of the message author within a group conversation.
    * `'supervisor'` = the group's coordinating agent, `'member'` = a delegated
@@ -886,6 +891,8 @@ export interface MessageMetadata {
   verifyOperationId?: string;
   /** Display round number for the verify card (1-based; repair rounds are separate). */
   verifyRound?: number;
+  /** Server-issued evidence receipt for an explicitly authorized web search. */
+  webSearchReceipt?: string;
   /**
    * Final assistant message marker for Work artifacts produced during one root
    * operation. Work ownership stays on `work_versions.root_operation_id`; this

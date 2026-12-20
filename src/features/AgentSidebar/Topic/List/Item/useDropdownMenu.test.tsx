@@ -116,8 +116,11 @@ vi.mock('@/features/Electron/titlebar/RecentlyViewed/plugins', () => ({
   },
 }));
 
-vi.mock('@/features/ShareModal', () => ({
-  openShareModal: vi.fn(),
+const openExportMock = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
+const openShareResourcePanelMock = vi.hoisted(() => vi.fn());
+vi.mock('@/features/ShareModal', () => ({ openShareModal: openExportMock }));
+vi.mock('@/features/ResourceLibraries/ShareResourcePanel', () => ({
+  openShareResourcePanel: openShareResourcePanelMock,
 }));
 
 vi.mock('@/features/Workspace/useWorkspaceAwareNavigate', () => ({
@@ -197,6 +200,30 @@ describe('useTopicItemDropdownMenu', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     Reflect.deleteProperty(document, 'execCommand');
+  });
+
+  it('opens access settings and file export separately for a personal chat', () => {
+    const { result } = renderHook(() =>
+      useTopicItemDropdownMenu({ id: 'topic-1', title: 'Topic 1' }),
+    );
+    const items = result.current.dropdownMenu();
+    const share = getMenuItem(items, 'share');
+    const fileExport = getMenuItem(items, 'export');
+    if (!share || !('onClick' in share) || !fileExport || !('onClick' in fileExport))
+      throw new Error('Expected separate share and export actions');
+
+    share.onClick?.({} as never);
+    expect(openShareResourcePanelMock).toHaveBeenCalledWith(
+      { id: 'topic-1', kind: 'conversation' },
+      expect.any(String),
+    );
+    expect(openExportMock).not.toHaveBeenCalled();
+
+    fileExport.onClick?.({} as never);
+    expect(openExportMock).toHaveBeenCalledWith({
+      context: { agentId: 'agent-1', threadId: null, topicId: 'topic-1' },
+    });
+    expect(openShareResourcePanelMock).toHaveBeenCalledTimes(1);
   });
 
   it.each([
@@ -445,6 +472,7 @@ describe('useTopicItemDropdownMenu', () => {
       'duplicate',
       'divider',
       'share',
+      'export',
       'copyLink',
       'divider',
       'openOnRight',
@@ -463,7 +491,8 @@ describe('useTopicItemDropdownMenu', () => {
         { key: 'diagnose' },
       ],
     });
-    expect(getMenuItem(items, 'share')).toMatchObject({ label: 'shareModal.title' });
+    expect(getMenuItem(items, 'share')).toMatchObject({ label: 'actions.shareChat' });
+    expect(getMenuItem(items, 'export')).toMatchObject({ label: 'shareModal.title' });
   });
 
   it('puts Report Bug next to the message chain check when the lab is on', () => {

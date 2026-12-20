@@ -1,6 +1,6 @@
 import { SOCIAL_URL } from '@lobechat/business-const';
 import type { ChatMessageError } from '@lobechat/types';
-import { Button, copyToClipboard, cssVar, Flexbox, Icon, toast } from '@lobehub/ui';
+import { Button, copyToClipboard, Flexbox, Icon, toast } from '@lobehub/ui';
 import { DiscordIcon } from '@lobehub/ui/icons';
 import { AlertTriangle, Copy, RotateCw } from 'lucide-react';
 import { memo, useCallback } from 'react';
@@ -35,7 +35,7 @@ const TraceIdError = memo<TraceIdErrorProps>(
         await copyToClipboard(traceId);
         toast.success(t('unknownError.copyTraceId'));
       } catch {
-        /* noop */
+        toast.error(t('copyFail', { ns: 'common' }));
       }
     }, [t, traceId]);
 
@@ -105,20 +105,16 @@ const TraceIdError = memo<TraceIdErrorProps>(
               <>
                 {' · '}
                 {t('unknownError.traceIdLabel')}{' '}
-                <code
+                <Button
+                  aria-label={t('unknownError.copyTraceIdTooltip')}
+                  icon={<Icon icon={Copy} size={11} />}
+                  size="small"
                   title={t('unknownError.copyTraceIdTooltip')}
-                  style={{
-                    cursor: 'pointer',
-                    opacity: 0.65,
-                    textDecoration: 'underline dashed',
-                    textDecorationColor: cssVar.colorTextQuaternary,
-                    textUnderlineOffset: 3,
-                  }}
+                  type="text"
                   onClick={handleCopyTraceId}
                 >
-                  {traceId}
-                  <Icon icon={Copy} size={11} style={{ marginLeft: 3, verticalAlign: 'middle' }} />
-                </code>
+                  <code>{traceId}</code>
+                </Button>
               </>
             )}
           </span>

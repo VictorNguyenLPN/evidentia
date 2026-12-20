@@ -25,7 +25,7 @@ const ShareText = memo(() => {
   const [fieldValue, setFieldValue] = useState(DEFAULT_FIELD_VALUE);
   const { t } = useTranslation(['chat', 'common']);
 
-  const { dbMessages, displayMessages, systemRole, title } = useShareData();
+  const { dbMessages, displayMessages, isPair, systemRole, title } = useShareData();
   // Assistant turns are folded into groups in the display list — unfold them,
   // or only the user's messages are exported. Markdown serializes each tool's
   // `content` too, so the same omitted rows would export as empty code blocks
@@ -46,7 +46,7 @@ const ShareText = memo(() => {
 
   return (
     <ExportLayout
-      toolbar={<TextOptions value={fieldValue} onChange={setFieldValue} />}
+      toolbar={<TextOptions isPair={isPair} value={fieldValue} onChange={setFieldValue} />}
       actions={
         <>
           <Button

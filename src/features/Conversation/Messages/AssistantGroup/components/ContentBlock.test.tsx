@@ -5,6 +5,7 @@ import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ip
 import type { PublicLawSearch } from '@lobechat/types';
 import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
+import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ContentBlock } from './ContentBlock';
@@ -29,7 +30,8 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-vi.mock('react-router', () => ({
+vi.mock(import('react-router'), async (importOriginal) => ({
+  ...(await importOriginal()),
   useNavigate: () => navigateMock,
 }));
 
@@ -208,6 +210,43 @@ describe('AssistantGroup ContentBlock', () => {
         Node.DOCUMENT_POSITION_FOLLOWING,
       );
     }
+  });
+
+  it('shows retrieved law references under an empty Gemini recitation error', () => {
+    publicLawSearchMock = {
+      references: [
+        {
+          documentId: 'law-1',
+          excerpts: ['Evidence text'],
+          hierarchyPath: ['Law 1', 'Điều 123'],
+          identity: '1/2025',
+          number: 1,
+          title: 'Law 1',
+        },
+      ],
+      status: 'found',
+    };
+
+    render(
+      <ContentBlock
+        assistantId="assistant-1"
+        content=""
+        id="block-1"
+        error={{
+          body: { context: { finishReason: 'RECITATION' }, provider: 'google' },
+          type: 'ProviderContentPolicyViolation',
+        }}
+      />,
+      { wrapper: MemoryRouter },
+    );
+
+    expect(screen.getByRole('region', { name: 'publicLawSearch.retrievedSources' })).toBeVisible();
+    expect(screen.getByText(/Điều 123/)).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Law 1' })).toHaveAttribute(
+      'href',
+      '/public-documents/law-1',
+    );
+    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
   });
 
   it.each(['skipped', 'unavailable'] as const)(

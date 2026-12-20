@@ -4,6 +4,7 @@ import { fileShareUrl } from '@lobechat/utils/fileShare';
 import {
   Button,
   copyToClipboard,
+  createModal,
   Flexbox,
   Input,
   ModalFooter,
@@ -28,8 +29,16 @@ import { personalSharingKey } from '@/store/resourcePermission/projection';
 
 import { PersonalViewers } from './PersonalViewers';
 
+export const openShareResourcePanel = (resource: PersonalResourceRef, title: string) =>
+  createModal({
+    content: <ShareResourcePanel resource={resource} />,
+    footer: null,
+    title,
+    width: 'min(92vw, 440px)',
+  });
+
 export const ShareResourcePanel = ({ resource }: { resource: PersonalResourceRef }) => {
-  const { t } = useTranslation(['fileShare', 'common']);
+  const { t } = useTranslation(['fileShare', 'common', 'chat']);
   const { close } = useModalContext();
   const origin = useAppOrigin();
   const isFile = resource.kind === 'file';
@@ -38,14 +47,22 @@ export const ShareResourcePanel = ({ resource }: { resource: PersonalResourceRef
     (s) => s.personalSharingMap[personalSharingKey(resource)],
   );
   const { error, revalidate } = resourcePermissionActions.useFetchPersonalSharing(resource);
-  const visibility = isFile ? file.data : sharing?.pageShare;
+  const isConversation = resource.kind === 'conversation';
+  const visibility = isConversation
+    ? sharing?.conversationShare
+    : isFile
+      ? file.data
+      : sharing?.pageShare;
   const isPublic = visibility?.visibility === 'link';
   const [saving, setSaving] = useState(false);
   const url =
-    isPublic && origin
+    visibility && (isPublic || (isConversation && !!sharing?.viewers.length)) && origin
       ? isFile
         ? fileShareUrl(origin, visibility.shareId)
-        : new URL(`/share/document/${encodeURIComponent(visibility.shareId)}`, origin).href
+        : new URL(
+            `/share/${isConversation ? 'conversation' : 'document'}/${encodeURIComponent(visibility.shareId)}`,
+            origin,
+          ).href
       : undefined;
 
   if (error && !sharing)
@@ -57,6 +74,9 @@ export const ShareResourcePanel = ({ resource }: { resource: PersonalResourceRef
   return (
     <>
       <ModalBody>
+        {isConversation && (
+          <Text type="secondary">{t('shareModal.snapshotHint', { ns: 'chat' })}</Text>
+        )}
         <ModalSection
           heading={t(isPublic ? 'popover.permissionPublic' : 'popover.permissionPrivate')}
         >
@@ -73,6 +93,10 @@ export const ShareResourcePanel = ({ resource }: { resource: PersonalResourceRef
                 setSaving(true);
                 try {
                   const next = checked ? 'link' : 'private';
+                  if (resource.kind === 'conversation') {
+                    await resourcePermissionActions.setConversationVisibility(resource, next);
+                    return;
+                  }
                   if (isFile) await file.updateVisibility(next);
                   else await resourcePermissionActions.setPersonalPageVisibility(resource, next);
                   await revalidateResources();

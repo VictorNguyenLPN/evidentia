@@ -15,10 +15,10 @@ import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 import { useDensity } from '@/styles/density';
 
-import { ConversationStepDetailsContext } from '../../../components/ConversationStepDetailsContext';
+import { ConversationResponseActiveContext } from '../../../components/ConversationStepDetailsContext';
 import { STEP_TRIGGER_STYLES } from '../../../components/stepTriggerStyles';
 import { dataSelectors, useConversationStore } from '../../../store';
-import { isImageReadTool } from '../toolRenderRules';
+import { isDeliverableTool, isImageReadTool } from '../toolRenderRules';
 import { Actions } from './Actions';
 import { Render as Detail } from './Detail';
 import { Inspectors } from './Inspector';
@@ -39,7 +39,7 @@ export interface GroupToolProps {
 
 const Tool = memo<GroupToolProps>(({ assistantMessageId, disableEditing, id }) => {
   const { density } = useDensity();
-  const showStepDetails = use(ConversationStepDetailsContext);
+  const responseActive = use(ConversationResponseActiveContext);
   // Subscribe directly to this tool's data so a streaming chunk that only
   // updates a sibling tool does not push new props through this subtree.
   // `stabilizeReferences` keeps an unchanged tool's object across snapshots, so
@@ -77,13 +77,18 @@ const Tool = memo<GroupToolProps>(({ assistantMessageId, disableEditing, id }) =
   const isPending = intervention?.status === 'pending';
   const isReject = intervention?.status === 'rejected';
   const isAbort = intervention?.status === 'aborted';
+  const collapseByDefault =
+    responseActive === false && !isPending && !isMcpApp && (!tool || !isDeliverableTool(tool));
   const needExpand =
-    ((showStepDetails || renderDisplayControl !== 'collapsed') && !foldImageRead) ||
-    isPending ||
-    isMcpApp;
-  const isAlwaysExpand = renderDisplayControl === 'alwaysExpand' && !foldImageRead;
+    !collapseByDefault &&
+    (((responseActive || renderDisplayControl !== 'collapsed') && !foldImageRead) ||
+      isPending ||
+      isMcpApp);
+  const isAlwaysExpand =
+    !collapseByDefault && renderDisplayControl === 'alwaysExpand' && !foldImageRead;
 
   const { handleExpand, setShowDebug, showDebug, showToolRender } = useToolExpandState({
+    collapseByDefault,
     isAlwaysExpand,
     needExpand,
   });
@@ -102,7 +107,8 @@ const Tool = memo<GroupToolProps>(({ assistantMessageId, disableEditing, id }) =
   }
 
   const hasStreamingRenderer = !!getBuiltinStreaming(identifier, apiName);
-  const forceShowStreamingRender = isArgumentsStreaming && hasStreamingRenderer;
+  const forceShowStreamingRender =
+    !collapseByDefault && isArgumentsStreaming && hasStreamingRenderer;
 
   // Get precise tool calling state from operation
   const isToolCallingFromOperation = useChatStore(

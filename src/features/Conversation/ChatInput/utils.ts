@@ -108,11 +108,21 @@ const isSupportedChatInputMessage = (
 ): message is UIChatMessage & { role: SupportedChatInputRole } =>
   message.role === 'user' || message.role === 'assistant' || message.role === 'tool';
 
-export const toChatInputMessages = (messages: UIChatMessage[]): ChatInputMessage[] =>
-  messages.filter(isSupportedChatInputMessage).map((m) => ({
-    content: typeof m.content === 'string' ? m.content : '',
-    role: m.role,
-  }));
+export const toChatInputMessages = (
+  messages: UIChatMessage[],
+  limit = messages.length,
+): ChatInputMessage[] => {
+  const result: ChatInputMessage[] = [];
+  for (let index = messages.length - 1; index >= 0 && result.length < limit; index--) {
+    const message = messages[index];
+    if (!isSupportedChatInputMessage(message)) continue;
+    result.push({
+      content: typeof message.content === 'string' ? message.content : '',
+      role: message.role,
+    });
+  }
+  return result.reverse();
+};
 
 const getRecordedInputTokens = (message: UIChatMessage) =>
   message.usage?.totalInputTokens ??

@@ -1,5 +1,5 @@
 import { MCP_APP_CONTEXT_MAX_LENGTH } from '@lobechat/const/mcpApp';
-import type { ContextSelection } from '@lobechat/types';
+import { boundTextContextSelections, type ContextSelection } from '@lobechat/types';
 
 import { escapeXmlAttr, escapeXmlContent } from '../prompts/search/xmlEscape';
 
@@ -14,6 +14,7 @@ const formatSelectionAttributes = (selection: ContextSelection): string => {
   const attrs = [`source="${selection.source}"`];
 
   if (selection.title) attrs.push(`title="${escapeXmlAttr(selection.title)}"`);
+  if (selection.source === 'text' && selection.truncated) attrs.push('truncated="true"');
   if (selection.source === 'mcpApp')
     attrs.push(`identifier="${escapeXmlAttr(selection.identifier)}"`);
   if (selection.source === 'page') attrs.push(`pageId="${escapeXmlAttr(selection.pageId)}"`);
@@ -41,7 +42,7 @@ ${selection.xml}
 </containing_blocks>`;
   }
 
-  return selection.content;
+  return escapeXmlContent(selection.content);
 };
 
 /**
@@ -52,7 +53,8 @@ ${selection.xml}
 export const formatContextSelections = (selections: ContextSelection[]): string => {
   if (!selections || selections.length === 0) return '';
 
-  const formattedSelections = selections
+  const bounded = boundTextContextSelections(selections);
+  const formattedSelections = bounded
     .map(
       (selection) => `<context_selection ${formatSelectionAttributes(selection)}>
 ${getSelectionBody(selection)}
@@ -60,7 +62,7 @@ ${getSelectionBody(selection)}
     )
     .join('\n');
 
-  return `<user_context_selections count="${selections.length}">
+  return `<user_context_selections count="${bounded.length}">
 ${formattedSelections}
 </user_context_selections>`;
 };

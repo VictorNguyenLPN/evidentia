@@ -19,7 +19,7 @@ interface SideBarHeaderLayoutProps {
   left?: ReactNode;
   /** Runs before the back navigation. Calling preventDefault cancels it. */
   onBack?: (event: MouseEvent) => void;
-  paddingInline?: number;
+  paddingInline?: number | string;
   right?: ReactNode;
   showAccount?: boolean;
   showTogglePanelButton?: boolean;

@@ -367,7 +367,7 @@ export const prepareSendPreflight = async (
   throwIfSendAborted(signal);
 
   const hasFile = !!fileIdList && fileIdList.length > 0;
-  if (!message && !hasFile) {
+  if (!message && !hasFile && !contextSelections?.length && !pageSelections?.length) {
     onPreflightFailure?.();
     return { kind: 'handled' };
   }

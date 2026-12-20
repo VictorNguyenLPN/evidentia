@@ -6,7 +6,7 @@
 
 An AI workspace for Vietnamese legal research. Ask the Legal Agent a question, find public legal documents, or organize your research in a shared project.
 
-[What's new in beta.2](docs/releases/0.1.0-beta.2.md) · [System specification](docs/development/evidentia-system-specification.md)
+[What's new in beta.3](docs/releases/0.1.0-beta.3.md) · [System specification](docs/development/evidentia-system-specification.md)
 
 ## Local development
 
@@ -27,6 +27,16 @@ An AI workspace for Vietnamese legal research. Ask the Legal Agent a question, f
 5. Open the URL printed by the dev runner.
 
 Docker provides PostgreSQL, Redis, RustFS, and SearXNG. Preserve the existing database and environment files when upgrading.
+
+Public Law keyword and hybrid search use Python 3 and [BM25S](https://github.com/xhluca/bm25s). For local development, install the dependencies in a virtual environment and set `PUBLIC_LAW_BM25_PYTHON` to its Python executable if they are unavailable to `python3`:
+
+```sh
+uv venv .local/public-law-bm25
+uv pip install --python .local/public-law-bm25/bin/python -r apps/server/src/services/publicLaw/bm25s/requirements.txt
+export PUBLIC_LAW_BM25_PYTHON="$PWD/.local/public-law-bm25/bin/python"
+```
+
+The Docker image includes these dependencies.
 
 Run `bun run dev:admin` in a second terminal and open [localhost:3014](http://localhost:3014/). Sign in through the same screen as the main app, using a user with the system admin role. Admin uses the running Evidentia backend on port 3010. Set `ADMIN_BACKEND_ORIGIN` if the backend uses another port. `bun run build:admin` writes the Admin SPA to `apps/admin/dist/web`.
 

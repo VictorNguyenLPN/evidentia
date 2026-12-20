@@ -58,18 +58,17 @@ export const PublicDocumentActions = ({
   return (
     <Flexbox horizontal align="center" gap={2}>
       {children}
-      <ActionIcon
-        aria-label={downloadLabel}
-        disabled={downloading}
-        icon={DownloadIcon}
-        loading={downloading}
-        size="small"
-        title={downloadLabel}
-        onClick={download}
-      />
       <DropdownMenu
-        placement="bottomLeft"
+        iconSpaceMode="group"
+        placement="bottomRight"
         items={[
+          {
+            disabled: downloading,
+            icon: DownloadIcon,
+            key: 'download-markdown',
+            label: downloadLabel,
+            onClick: download,
+          },
           {
             icon: LinkIcon,
             key: 'copy-link',

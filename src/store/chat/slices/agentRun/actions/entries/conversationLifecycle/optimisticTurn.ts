@@ -43,6 +43,7 @@ export const setupOptimisticTurn = async (
   get: () => ChatStore,
   preflight: SendPreflightData,
   notify: SendNotificationController,
+  deferAssistant = false,
 ): Promise<OptimisticTurnState> => {
   const {
     agencyConfig,
@@ -230,22 +231,25 @@ export const setupOptimisticTurn = async (
     });
   }
 
-  get().optimisticCreateTmpMessage(
-    {
-      content: LOADING_FLAT,
-      role: 'assistant',
-      agentId,
-      topicId: operationContext.topicId ?? undefined,
-      threadId: operationContext.threadId ?? undefined,
-      metadata: operationContext.isSupervisor
-        ? { isSupervisor: true, orchestrationRole: 'supervisor' as const }
-        : undefined,
-    },
-    { operationId, tempMessageId: tempAssistantId },
-  );
+  const showOptimisticAssistant = () => {
+    get().optimisticCreateTmpMessage(
+      {
+        content: LOADING_FLAT,
+        role: 'assistant',
+        agentId,
+        topicId: operationContext.topicId ?? undefined,
+        threadId: operationContext.threadId ?? undefined,
+        metadata: operationContext.isSupervisor
+          ? { isSupervisor: true, orchestrationRole: 'supervisor' as const }
+          : undefined,
+      },
+      { operationId, tempMessageId: tempAssistantId },
+    );
+    get().associateMessageWithOperation(tempAssistantId, operationId);
+  };
+  if (!deferAssistant) showOptimisticAssistant();
 
   get().associateMessageWithOperation(tempId, operationId);
-  get().associateMessageWithOperation(tempAssistantId, operationId);
 
   const optimisticTopicScope = {
     agentId: topicListAgentId,
@@ -454,6 +458,7 @@ export const setupOptimisticTurn = async (
     rollbackOptimisticTopic,
     sendRunLifecycle,
     sendRunScope,
+    showOptimisticAssistant,
     tempAssistantId,
     tempId,
     workingDirectory,

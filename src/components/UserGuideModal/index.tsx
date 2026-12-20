@@ -10,15 +10,15 @@ import { densityTokens } from '@/styles/density.stylex';
 
 const styles = stylex.create({
   content: {
-    padding: densityTokens['--lobe-density-card-padding'],
+    padding: 20,
     color: cssVar.colorText,
     lineHeight: 1.7,
   },
   intro: { marginBlockStart: 0, color: cssVar.colorTextSecondary },
-  steps: { margin: 0, paddingInlineStart: 24 },
+  steps: { margin: 0, paddingInlineStart: 20 },
   step: {
     'paddingInlineStart': 8,
-    'marginBlockEnd': 24,
+    'marginBlockEnd': 12,
     '::marker': { color: cssVar.colorPrimary },
   },
   title: {

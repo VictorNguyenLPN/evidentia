@@ -4,6 +4,7 @@ import type { UIChatMessage } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
 import type { ReactNode } from 'react';
 import { memo, use, useCallback, useEffect, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
 import { getMessageListCacheIdentity, isMessageListServerVerified } from '@/services/message/cache';
@@ -39,6 +40,7 @@ import { CompressedHistoryGap } from './components/CompressedHistoryGap';
 import { CompressedMemberRow } from './components/CompressedMemberRow';
 import { ConversationContextLoader } from './components/ConversationContextLoader';
 import { ConversationStartTime } from './components/ConversationStartTime';
+import { ConversationStatus } from './components/ConversationStatus';
 import { PreviewTail } from './components/PreviewTail';
 import { resolveTopicPreview } from './components/PreviewTail/resolveTopicPreview';
 import { usePreviewHandoff } from './components/PreviewTail/usePreviewHandoff';
@@ -52,13 +54,14 @@ import { useInitialRevalidation } from './hooks/useInitialRevalidation';
 import { useMessageRefreshError } from './hooks/useMessageRefreshError';
 import { type InitialScrollPosition } from './hooks/useTopicScrollPersist';
 import { resolveMessageListFeedback } from './resolveMessageListFeedback';
-import { buildChatRows } from './utils/chatRows';
-import { hoistCompressedGroups } from './utils/compressedGroupOrder';
-import { expandCompressedRows, findCompressedGroupToPage } from './utils/compressedHistory';
+import { findCompressedGroupToPage } from './utils/compressedHistory';
 import { keepRowInPlace } from './utils/keepRowInPlace';
+import { createChatListLayout } from './utils/listLayout';
 import type { MessageDeepLink } from './utils/messageDeepLink';
 import { resolveMessageDeepLink } from './utils/messageDeepLink';
 import { resolveRefreshingRowId } from './utils/refreshingRow';
+
+const EMPTY_MESSAGES: UIChatMessage[] = [];
 
 const MessageAuthorConfigLoader = memo<{ agentId: string; isLogin: boolean | undefined }>(
   ({ agentId, isLogin }) => {
@@ -173,6 +176,7 @@ const ChatListContent = memo<ChatListProps>(
     rememberReadingPosition,
     showWelcome,
   }) => {
+    const { t } = useTranslation('chat');
     // The chat store owns the transcript; this view keeps its sync mounted.
     const context = useConversationStore((s) => s.context);
     const paging = context.messageReadMode === 'forward' ? 'forward' : 'backward';
@@ -223,61 +227,36 @@ const ChatListContent = memo<ChatListProps>(
       isServerVerified,
       isValidating: messagesSWR.isValidating,
     });
-    const allDisplayMessages = useConversationStore(dataSelectors.displayMessages);
-    // A compression group summarises the history before the turn that triggered
-    // it, so it belongs above that turn's question rather than between the
-    // question and its answer.
-    const orderedMessages = useMemo(
-      () => hoistCompressedGroups(allDisplayMessages),
-      [allDisplayMessages],
-    );
-    const displayMessages = useMemo(
-      () => (filterItem ? orderedMessages.filter(filterItem) : orderedMessages),
-      [orderedMessages, filterItem],
-    );
-    const displayMessageIds = useMemo(() => displayMessages.map((m) => m.id), [displayMessages]);
     const compressedHistoryPages = useConversationStore((s) => s.compressedHistoryPages);
-    // Share views cannot page a group's older members (owner-only endpoint).
     const canPageCompressedHistory = !context.agentShareId && !context.topicShareId;
-    // A compression group's original conversation unfolds into rows above the
-    // group on every surface; this list renders those rows itself. Steered
-    // follow-up turns fold into the turn they interrupted only for the default
-    // renderer: custom ones render each message on its own.
-    const expandedRows = useMemo(
-      () =>
-        expandCompressedRows(
-          itemContent
-            ? displayMessages.map((message) => ({ id: message.id }))
-            : buildChatRows(displayMessages),
-          displayMessages,
-          compressedHistoryPages,
-          { pageable: canPageCompressedHistory },
-        ),
-      [canPageCompressedHistory, compressedHistoryPages, displayMessages, itemContent],
+    const customRenderer = !!itemContent;
+    const getLayout = useMemo(
+      () => createChatListLayout(customRenderer, canPageCompressedHistory, filterItem),
+      [canPageCompressedHistory, customRenderer, filterItem],
     );
-    const rows = expandedRows.rows;
+    const { displayMessages, expandedMessages, rowById, rowIds } = useConversationStore((s) =>
+      getLayout(s.displayMessages, s.compressedHistoryPages),
+    );
     const firstQuestion =
       compactConversation &&
       earlierPaging?.nextCursor == null &&
       !findCompressedGroupToPage(displayMessages, compressedHistoryPages)
-        ? expandedRows.messages.find((message) => message.role === 'user')
+        ? expandedMessages.find((message) => message.role === 'user')
         : undefined;
     // The optimistic first send has no cursor yet but already carries the root question.
     const startQuestion =
       earlierPaging?.hasMore && firstQuestion?.parentId ? undefined : firstQuestion;
-    const rowIds = useMemo(() => rows.map((row) => row.id), [rows]);
-    const rowById = useMemo(() => new Map(rows.map((row) => [row.id, row])), [rows]);
     const resolvedMessageDeepLink = useMemo(
-      () => resolveMessageDeepLink(expandedRows.messages, rowIds, messageDeepLink),
-      [expandedRows, messageDeepLink, rowIds],
+      () => resolveMessageDeepLink(expandedMessages, rowIds, messageDeepLink),
+      [expandedMessages, messageDeepLink, rowIds],
     );
     const resolveMessageRow = useCallback(
       (messageId: string) =>
-        resolveMessageDeepLink(expandedRows.messages, rowIds, {
+        resolveMessageDeepLink(expandedMessages, rowIds, {
           id: messageId,
           navigationKey: messageId,
         })?.index ?? -1,
-      [expandedRows, rowIds],
+      [expandedMessages, rowIds],
     );
     const storeApi = useConversationStoreApi();
     const rowIdsRef = useRef(rowIds);
@@ -304,7 +283,7 @@ const ChatListContent = memo<ChatListProps>(
       [storeApi],
     );
     const overlayHeight = useConversationStore(inputSelectors.chatInputOverlayHeight);
-    const latestMessageId = displayMessageIds.at(-1);
+    const latestMessageId = displayMessages.at(-1)?.id;
 
     // Agent-share visitors are not the owner the receipt APIs scope to.
     const isSharePage = !!context.topicShareId || !!context.agentShareId;
@@ -384,18 +363,21 @@ const ChatListContent = memo<ChatListProps>(
       [defaultItemContent, itemContent, loadCompressedGap, rowById, rowIds, startQuestion],
     );
     const messagesInit = useConversationStore(dataSelectors.messagesInit);
-    const dbMessages = useConversationStore(dataSelectors.dbMessages);
+    const dbMessageCount = useConversationStore((s) => s.dbMessages.length);
+    const deepLinkMessages = useConversationStore((s) =>
+      messageDeepLink && !resolvedMessageDeepLink ? s.dbMessages : EMPTY_MESSAGES,
+    );
     const loadEarlierMessages = useConversationStore((s) => s.loadEarlierMessages);
     const switchMessageBranch = useConversationStore((s) => s.switchMessageBranch);
     const deepLinkTargetLoaded = useDeepLinkBranchActivation({
       deepLink: messageDeepLink,
-      messages: dbMessages,
+      messages: deepLinkMessages,
       resolved: !!resolvedMessageDeepLink,
       switchMessageBranch,
     });
     useDeepLinkHistoryBackfill({
       deepLinkKey: messageDeepLink?.navigationKey,
-      loadedCount: dbMessages.length,
+      loadedCount: dbMessageCount,
       loadPage: loadEarlierMessages,
       ready: messagesInit && paging === 'backward',
       resolved: !!resolvedMessageDeepLink || deepLinkTargetLoaded,
@@ -459,6 +441,7 @@ const ChatListContent = memo<ChatListProps>(
         <AsyncError
           error={refreshError.error}
           retrying={refreshError.isRetrying}
+          title={t('chatList.loadError')}
           variant={'page'}
           onRetry={refreshError.retry}
         />
@@ -477,12 +460,14 @@ const ChatListContent = memo<ChatListProps>(
       return (
         <Flexbox height={'100%'} style={{ minHeight: 0, overflow: 'hidden' }}>
           {headerSlot && <WideScreenContainer>{headerSlot}</WideScreenContainer>}
-          <SkeletonList />
+          <Flexbox aria-label={t('chatList.loading')} flex={1} role="status">
+            <SkeletonList />
+          </Flexbox>
         </Flexbox>
       );
     }
 
-    const showingWelcome = (showWelcome || displayMessageIds.length === 0) && !!welcome;
+    const showingWelcome = (showWelcome || displayMessages.length === 0) && !!welcome;
     const fitContent = fitWelcome && showingWelcome;
     const content = showingWelcome ? (
       <WideScreenContainer
@@ -560,6 +545,7 @@ ChatListContent.displayName = 'ConversationChatListContent';
 const ChatList = memo<ChatListProps>(({ showStepDetails = false, ...props }) => (
   <ConversationStepDetailsContext value={showStepDetails}>
     <ConversationContextLoader />
+    <ConversationStatus />
     <ChatListContent {...props} />
   </ConversationStepDetailsContext>
 ));

@@ -1,8 +1,11 @@
 // @vitest-environment node
 import { getTestDB } from '@lobechat/database/test-utils';
+import type { LegalSection } from '@lobechat/types';
 import { eq, inArray } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { getLegalIndexRevision } from '@/database/models/legalDocumentIndex';
+import { readLegalKeywordCorpus } from '@/database/models/legalDocumentKeywordSearch';
 import {
   adminOperations,
   aiModels,
@@ -12,6 +15,7 @@ import {
   legalDocuments,
   users,
 } from '@/database/schemas';
+import { adminRouter } from '@/server/routers/lambda/admin';
 import { retrievePublicLaw } from '@/server/services/publicLaw/search';
 
 import { controlAdminOperation, queuePublicLawIngest, runNextAdminOperation } from './operations';
@@ -38,6 +42,10 @@ vi.mock('@/server/modules/ModelRuntime', () => ({
   initManagedProviderRuntime: mocks.managedRuntime,
   initModelRuntimeWithUserPayloadAsync: mocks.environmentRuntime,
 }));
+vi.mock('@/database/core/dbAdaptor', () => ({ getServerDB: async () => db }));
+vi.mock('@/server/services/publicLaw/keywordSearch', () => ({
+  retrievePublicLawByKeyword: async () => [],
+}));
 
 const db = await getTestDB();
 const ids = ['ingest-new-law', 'ingest-existing-law', 'ingest-metadata'];
@@ -49,12 +57,17 @@ const disabledProvider = 'ingest-disabled';
 const personalProvider = 'ingest-personal';
 const providerIds = [selection.provider, alternate.provider, disabledProvider, personalProvider];
 
-const addLaw = async (id: string, preamble: string[]) =>
+const addLaw = async (
+  id: string,
+  preamble: string[],
+  sections: LegalSection[] = [],
+  metadata: Record<string, unknown> = {},
+) =>
   db.insert(legalDocuments).values({
-    body: { preamble, sections: [] },
+    body: { preamble, sections },
     id,
     identity: id,
-    metadata: {},
+    metadata,
     sourceSha256: 'a'.repeat(64),
     sourceUrl: 'https://example.test/legal-document',
     title: id,
@@ -112,6 +125,83 @@ afterEach(async () => {
 });
 
 describe('Public Laws ingest', () => {
+  it('rebuilds the existing index and keeps it searchable until the replacement is ready', async () => {
+    const admin = adminRouter.createCaller({ adminSession: true, userId: adminId });
+    await addLaw(
+      ids[0],
+      [],
+      [{ children: [], heading: 'Điều 1', paragraphs: ['Điều khoản chuẩn hóa'] }],
+    );
+    await db.insert(legalDocumentChunks).values({
+      documentId: ids[0],
+      id: 'old-index',
+      index: 0,
+      metadata: {
+        legal: { hierarchyPath: [ids[0], 'Điều 1'] },
+        publicLawIndexRevision: '2:previous',
+      },
+      text: 'Điều khoản chuẩn hóa',
+    });
+    await db.insert(legalDocumentEmbeddings).values({
+      ...selection,
+      chunkId: 'old-index',
+      embedding: [1, 2, 3],
+    });
+
+    const job = await admin.startPublicLawIngest({ selection });
+    const revisionBeforePublish = await getLegalIndexRevision(db);
+    try {
+      await runNextAdminOperation(db);
+      const [prepared] = await db
+        .select()
+        .from(adminOperations)
+        .where(eq(adminOperations.id, job.id));
+      expect(prepared).toMatchObject({ prepared: 1, state: 'running' });
+
+      mocks.embeddings.mockImplementationOnce(async () => {
+        expect(await getLegalIndexRevision(db)).toBe(revisionBeforePublish);
+        expect(await readLegalKeywordCorpus(db)).toMatchObject([{ id: 'old-index' }]);
+        throw new Error('Provider unavailable');
+      });
+      await runNextAdminOperation(db);
+      const [failed] = await db
+        .select()
+        .from(adminOperations)
+        .where(eq(adminOperations.id, job.id));
+      expect(failed).toMatchObject({ errorCode: 'BAD_GATEWAY', state: 'failed' });
+      expect(await getLegalIndexRevision(db)).toBe(revisionBeforePublish);
+      await expect(previewPublicLawSearch(db, adminId, selection, 3, 'Tra cứu')).resolves.toEqual([
+        expect.objectContaining({ chunkId: 'old-index' }),
+      ]);
+
+      await admin.controlOperation({ action: 'resume', id: job.id });
+      await runNextAdminOperation(db);
+      expect(mocks.embeddings).toHaveBeenLastCalledWith(
+        { input: [`${ids[0]} | Điều 1\n\nĐiều khoản chuẩn hóa`], model: selection.model },
+        expect.anything(),
+      );
+      const [done] = await db.select().from(adminOperations).where(eq(adminOperations.id, job.id));
+      expect(done).toMatchObject({ embedded: 1, prepared: 1, state: 'done', total: 1 });
+      expect(await getLegalIndexRevision(db)).toBe(revisionBeforePublish + 1);
+      expect(await db.select().from(legalDocumentChunks)).toMatchObject([
+        { text: 'Điều khoản chuẩn hóa' },
+      ]);
+      await expect(previewPublicLawSearch(db, adminId, selection, 3, 'Tra cứu')).resolves.toEqual([
+        expect.objectContaining({ excerpt: 'Điều khoản chuẩn hóa' }),
+      ]);
+
+      mocks.embeddings.mockClear();
+      await expect(ingestPublicLawBatch(db, adminId, { selection })).resolves.toMatchObject({
+        embedded: 1,
+        stage: 'embedding',
+        total: 1,
+      });
+      expect(mocks.embeddings).not.toHaveBeenCalled();
+    } finally {
+      await db.delete(adminOperations).where(eq(adminOperations.id, job.id));
+    }
+  });
+
   it('persists progress across pause and resume and retrieves within the chosen configuration', async () => {
     await addLaw(ids[0], ['Original public source']);
     const job = await queuePublicLawIngest(db, adminId, { selection });
@@ -171,6 +261,41 @@ describe('Public Laws ingest', () => {
     );
   });
 
+  it('uses only cosine ranking even when the question identifies an exact provision', async () => {
+    const identity = '100/2015/QH13';
+    const query = `Điều 2 của ${identity}`;
+    await addLaw(ids[0], []);
+    await db.update(legalDocuments).set({ identity }).where(eq(legalDocuments.id, ids[0]));
+    await db.insert(legalDocumentChunks).values(
+      ['Điều 1', 'Điều 2'].map((heading, index) => ({
+        documentId: ids[0],
+        id: `cosine-lookup-${index}`,
+        index,
+        metadata: { legal: { hierarchyPath: [identity, heading] } },
+        text: heading,
+      })),
+    );
+    await db.insert(legalDocumentEmbeddings).values([
+      { ...selection, chunkId: 'cosine-lookup-0', embedding: [1, 0, 0] },
+      { ...selection, chunkId: 'cosine-lookup-1', embedding: [0, 1, 0] },
+    ]);
+    mocks.embeddings.mockResolvedValue([[1, 0, 0]]);
+    const signal = new AbortController().signal;
+
+    await expect(retrievePublicLaw(db, adminId, query, signal)).resolves.toMatchObject([
+      { excerpt: 'Điều 2' },
+    ]);
+    expect(mocks.embeddings).not.toHaveBeenCalled();
+
+    await expect(
+      retrievePublicLaw(db, adminId, query, signal, { mode: 'dense' }),
+    ).resolves.toMatchObject([
+      { excerpt: 'Điều 1', score: 1 },
+      { excerpt: 'Điều 2', score: 0 },
+    ]);
+    expect(mocks.embeddings).toHaveBeenCalledOnce();
+  });
+
   it('lists enabled embedding models from managed providers without exposing their configuration', async () => {
     const config = await readPublicLawIngestConfig(db);
     expect(config.mode).toBe('managed');
@@ -219,6 +344,50 @@ describe('Public Laws ingest', () => {
     ]);
   });
 
+  it('reuses identical embedding input but rebuilds when only its heading changes', async () => {
+    await addLaw(
+      ids[0],
+      ['Lời dẫn giữ nguyên'],
+      [{ children: [], heading: 'Điều 1. Cũ', paragraphs: ['Điều khoản giữ nguyên'] }],
+    );
+    await ingestPublicLawBatch(db, adminId, { selection });
+    await ingestPublicLawBatch(db, adminId, { selection });
+    await expect(
+      ingestPublicLawBatch(db, adminId, { dimensions: 3, selection }),
+    ).resolves.toMatchObject({
+      embedded: 2,
+      total: 2,
+    });
+
+    await db
+      .update(legalDocuments)
+      .set({
+        body: {
+          preamble: ['Lời dẫn giữ nguyên'],
+          sections: [
+            { children: [], heading: 'Điều 1. Mới', paragraphs: ['Điều khoản giữ nguyên'] },
+          ],
+        },
+        updatedAt: new Date('2030-01-01T00:00:00Z'),
+      })
+      .where(eq(legalDocuments.id, ids[0]));
+    mocks.embeddings.mockClear();
+
+    await expect(ingestPublicLawBatch(db, adminId, { selection })).resolves.toMatchObject({
+      preparedDocuments: 1,
+      stage: 'preparing',
+    });
+    await expect(ingestPublicLawBatch(db, adminId, { selection })).resolves.toMatchObject({
+      embedded: 2,
+      stage: 'embedding',
+      total: 2,
+    });
+    expect(mocks.embeddings).toHaveBeenCalledExactlyOnceWith(
+      { input: [`${ids[0]} | Điều 1. Mới\n\nĐiều khoản giữ nguyên`], model: selection.model },
+      expect.anything(),
+    );
+  });
+
   it('prepares missing chunks and resumes embedding the configured model without duplicating vectors', async () => {
     const paragraph = 'Điều khoản kiểm thử. '.repeat(125).trim();
     await addLaw(ids[0], [paragraph]);
@@ -236,7 +405,7 @@ describe('Public Laws ingest', () => {
       ingestPublicLawBatch(db, adminId, {
         selection: { model: 'another-model', provider: 'ollama' },
       }),
-    ).resolves.toEqual({ preparedDocuments: 1, stage: 'preparing' });
+    ).resolves.toEqual({ preparedDocuments: 2, stage: 'preparing' });
     expect(mocks.embeddings).not.toHaveBeenCalled();
 
     const newChunks = await db
@@ -244,8 +413,7 @@ describe('Public Laws ingest', () => {
       .from(legalDocumentChunks)
       .where(eq(legalDocumentChunks.documentId, ids[0]))
       .orderBy(legalDocumentChunks.index);
-    expect(newChunks.length).toBeGreaterThan(1);
-    expect(newChunks.map((chunk) => chunk.text).join('')).toBe(paragraph);
+    expect(newChunks.map((chunk) => chunk.text)).toEqual([paragraph]);
     const total = newChunks.length + 1;
     await expect(
       ingestPublicLawBatch(db, adminId, {
@@ -271,6 +439,145 @@ describe('Public Laws ingest', () => {
     });
     expect(mocks.embeddings).toHaveBeenCalledTimes(2);
     expect(await db.select().from(legalDocumentEmbeddings)).toHaveLength(total);
+  });
+
+  it('derives legal chunks from the document tree when the admin ingests it', async () => {
+    await addLaw(
+      ids[0],
+      ['Lời mở đầu'],
+      [
+        {
+          children: [
+            {
+              children: [
+                {
+                  children: [{ children: [], heading: 'Điểm a', paragraphs: ['Nội dung điểm a'] }],
+                  heading: 'Khoản 1',
+                  paragraphs: ['Lời dẫn khoản 1'],
+                },
+                {
+                  children: [],
+                  heading: 'Khoản 2',
+                  paragraphs: ['Nội dung khoản 2', 'Đoạn tiếp theo'],
+                },
+              ],
+              heading: 'Điều 1. Phạm vi',
+              paragraphs: [],
+            },
+            { children: [], heading: 'Điều 2. Hiệu lực', paragraphs: ['Nội dung điều 2'] },
+          ],
+          heading: 'Chương I',
+          paragraphs: [],
+        },
+      ],
+      {
+        legal: {
+          sectionReferences: {
+            '[0,0,0,0]': {
+              provisionIds: ['provision-a'],
+              versionRefs: [{ eventKey: 'amendment-a' }],
+            },
+          },
+        },
+      },
+    );
+
+    expect(await db.select().from(legalDocumentChunks)).toEqual([]);
+    await expect(ingestPublicLawBatch(db, adminId, { selection })).resolves.toEqual({
+      preparedDocuments: 1,
+      stage: 'preparing',
+    });
+
+    const chunks = await db
+      .select()
+      .from(legalDocumentChunks)
+      .where(eq(legalDocumentChunks.documentId, ids[0]))
+      .orderBy(legalDocumentChunks.index);
+    expect(
+      chunks.map(({ metadata, text }) => ({ metadata: { legal: metadata.legal }, text })),
+    ).toEqual([
+      {
+        metadata: { legal: { hierarchyPath: [ids[0]], nodeType: 'document' } },
+        text: 'Lời mở đầu',
+      },
+      {
+        metadata: {
+          legal: {
+            hierarchyPath: [ids[0], 'Chương I', 'Điều 1. Phạm vi', 'Khoản 1'],
+            nodeType: 'clause',
+          },
+        },
+        text: 'Lời dẫn khoản 1',
+      },
+      {
+        metadata: {
+          legal: {
+            hierarchyPath: [ids[0], 'Chương I', 'Điều 1. Phạm vi', 'Khoản 1', 'Điểm a'],
+            nodeType: 'point',
+            provisionId: 'provision-a',
+            provisionIds: ['provision-a'],
+            versionRefs: [{ eventKey: 'amendment-a' }],
+          },
+        },
+        text: 'Nội dung điểm a',
+      },
+      {
+        metadata: {
+          legal: {
+            hierarchyPath: [ids[0], 'Chương I', 'Điều 1. Phạm vi', 'Khoản 2'],
+            nodeType: 'clause',
+          },
+        },
+        text: 'Nội dung khoản 2\n\nĐoạn tiếp theo',
+      },
+      {
+        metadata: {
+          legal: { hierarchyPath: [ids[0], 'Chương I', 'Điều 2. Hiệu lực'], nodeType: 'article' },
+        },
+        text: 'Nội dung điều 2',
+      },
+    ]);
+  });
+
+  it('keeps separate source paragraphs and their provision references after conversion', async () => {
+    await addLaw(ids[0], [], [{ children: [], heading: 'Điều 1', paragraphs: ['Một', 'Hai'] }], {
+      legal: {
+        paragraphProvenance: {
+          '[0]': [
+            { node_type: 'article', provision_id: 'first' },
+            {
+              chunk_id: 'source-two',
+              hierarchy_path: [ids[0], 'Điều 1'],
+              node_type: 'article',
+              provision_id: 'second',
+            },
+          ],
+        },
+        sectionReferences: {
+          '[0]': {
+            provisionIds: ['first', 'second'],
+            versionRefs: [{ eventKey: 'amendment', sourceJsonPath: '$[0].chunks[1].versions[0]' }],
+          },
+        },
+      },
+    });
+
+    await ingestPublicLawBatch(db, adminId, { selection });
+    const rows = await db.select().from(legalDocumentChunks).orderBy(legalDocumentChunks.index);
+    expect(rows).toMatchObject([
+      { metadata: { legal: { provisionId: 'first', versionRefs: [] } }, text: 'Một' },
+      {
+        metadata: {
+          legal: {
+            hierarchyPath: [ids[0], 'Điều 1'],
+            provisionId: 'second',
+            sourceChunkId: 'source-two',
+            versionRefs: [{ eventKey: 'amendment' }],
+          },
+        },
+        text: 'Hai',
+      },
+    ]);
   });
 
   it('requires an enabled managed embedding model and rejects incompatible vector sizes', async () => {
@@ -320,17 +627,23 @@ describe('Public Laws ingest', () => {
       input.map((_, index) => [index + 1, 2, 3]),
     );
 
+    await ingestPublicLawBatch(db, adminId, { selection });
     await expect(ingestPublicLawBatch(db, adminId, { selection })).resolves.toEqual({
       dimensions: 3,
       embedded: 1,
       stage: 'embedding',
       total: 1,
     });
-    const [parts] = mocks.embeddings.mock.calls.map(([payload]) => payload.input as string[]);
+    const [inputs] = mocks.embeddings.mock.calls.map(([payload]) => payload.input as string[]);
+    const prefix = `${ids[1]}\n\n`;
+    expect(inputs.every((input) => input.startsWith(prefix))).toBe(true);
+    const parts = inputs.map((input) => input.slice(prefix.length));
     expect(parts.length).toBeGreaterThan(1);
     expect(parts.join('')).toBe(text);
     const [embedding] = await db.select().from(legalDocumentEmbeddings);
-    expect(embedding.chunkId).toBe('oversized-ingest-source');
+    expect(await db.select().from(legalDocumentChunks)).toMatchObject([
+      { id: embedding.chunkId, text },
+    ]);
     expect(embedding.embedding[0]).toBeCloseTo(
       parts.reduce((sum, part, index) => sum + (index + 1) * part.length, 0) / text.length,
     );

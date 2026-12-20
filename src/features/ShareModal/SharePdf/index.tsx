@@ -9,6 +9,7 @@ import { type InlineErrorState, toInlineError } from '@/components/InlineErrorTe
 import { densityVars } from '@/styles/densityVars';
 
 import { ExportLayout } from '../components/ExportLayout';
+import { useShareData } from '../ShareDataProvider';
 import { TextOptions } from '../ShareText/TextOptions';
 import { type FieldType } from '../ShareText/types';
 import { PdfPreview } from './PdfPreview';
@@ -70,6 +71,7 @@ const SharePdf = memo<{ message?: UIChatMessage }>(({ message }) => {
   const [fieldValue, setFieldValue] = useState(DEFAULT_FIELD_VALUE);
   const [downloadError, setDownloadError] = useState<InlineErrorState | null>(null);
   const { t } = useTranslation(['chat', 'common']);
+  const { isPair } = useShareData();
 
   const { downloadPdf, error, isEmpty, loading, messageCount, pdfData, regenerate } =
     useSharePdfExport(fieldValue, message);
@@ -116,6 +118,7 @@ const SharePdf = memo<{ message?: UIChatMessage }>(({ message }) => {
       }
       toolbar={
         <TextOptions
+          isPair={isPair}
           value={fieldValue}
           onChange={(value) => {
             setDownloadError(null);

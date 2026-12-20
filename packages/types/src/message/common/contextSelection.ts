@@ -80,11 +80,17 @@ export interface CodeContextSelection extends ContextSelectionBase {
 
 export const TextContextSelectionSchema = ContextSelectionBaseSchema.extend({
   source: z.literal('text'),
+  truncated: z.boolean().optional(),
 });
 
 export interface TextContextSelection extends ContextSelectionBase {
   source: 'text';
+  truncated?: boolean;
 }
+
+export const MAX_TEXT_CONTEXT_ITEM_CHARS = 20_000;
+export const MAX_TEXT_CONTEXT_ITEMS = 8;
+export const MAX_TEXT_CONTEXT_TURN_CHARS = 40_000;
 
 /** A DOM element picked from the in-app browser page. */
 export const ElementContextSelectionSchema = ContextSelectionBaseSchema.extend({
@@ -133,3 +139,28 @@ export type ContextSelection =
   | TextContextSelection
   | ElementContextSelection
   | McpAppContextSelection;
+
+/** Bound text attachments at the write and prompt boundaries, including historical metadata. */
+export const boundTextContextSelections = (selections: ContextSelection[]): ContextSelection[] => {
+  let remaining = MAX_TEXT_CONTEXT_TURN_CHARS;
+  let items = 0;
+  return selections.flatMap<ContextSelection>((selection) => {
+    if (selection.source !== 'text') return [selection];
+    if (!remaining || items >= MAX_TEXT_CONTEXT_ITEMS) return [];
+    items++;
+    const content = selection.content.slice(0, Math.min(remaining, MAX_TEXT_CONTEXT_ITEM_CHARS));
+    remaining -= content.length;
+    return [
+      {
+        ...selection,
+        content,
+        preview: selection.preview?.slice(0, 320),
+        ...(content.length < selection.content.length && { truncated: true }),
+      },
+    ];
+  });
+};
+
+export const BoundedContextSelectionsSchema = z
+  .array(ContextSelectionSchema)
+  .transform(boundTextContextSelections);

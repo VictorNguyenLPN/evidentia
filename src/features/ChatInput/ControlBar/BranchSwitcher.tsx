@@ -125,7 +125,10 @@ const styles = stylex.create({
     height: '20px',
     borderRadius: '4px',
     color: { 'default': cssVar.colorTextTertiary, ':hover': cssVar.colorText },
-    transition: 'all 0.2s',
+    transition: {
+      'default': 'background-color 150ms ease, color 150ms ease',
+      '@media (prefers-reduced-motion: reduce)': 'none',
+    },
     backgroundColor: { 'default': null, ':hover': cssVar.colorFillTertiary },
     backgroundImage: { 'default': null, ':hover': 'none' },
   },
@@ -138,7 +141,10 @@ const styles = stylex.create({
     height: '20px',
     borderRadius: '4px',
     color: { 'default': cssVar.colorTextTertiary, ':hover': cssVar.colorText },
-    transition: 'all 0.2s',
+    transition: {
+      'default': 'background-color 150ms ease, color 150ms ease',
+      '@media (prefers-reduced-motion: reduce)': 'none',
+    },
     backgroundColor: { 'default': null, ':hover': cssVar.colorFillSecondary },
     backgroundImage: { 'default': null, ':hover': 'none' },
   },

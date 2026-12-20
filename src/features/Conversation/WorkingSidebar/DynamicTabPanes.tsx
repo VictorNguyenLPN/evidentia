@@ -1,8 +1,9 @@
 import { Flexbox } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import { DraftingCompassIcon, Globe2Icon, PanelsTopLeftIcon } from 'lucide-react';
-import { Activity, lazy, memo, Suspense, useEffect } from 'react';
+import { Activity, lazy, memo, Suspense, useEffect, useState } from 'react';
 
+import { dynamicContent } from '@/components/Loading/dynamicContent';
 import { BoardTabLabel } from '@/features/Artboard/Conversation/BoardTabLabel';
 import { mcpEntryInstanceId } from '@/features/MCPApp/entrypoints';
 import { artboardIdOfTab, canvasIdOfTab } from '@/store/global/initialState';
@@ -11,7 +12,6 @@ import { useMcpAppStore } from '@/store/mcpApp/store';
 import { serverConfigSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 import type { ComposerTarget } from '../types';
-import { CanvasPane } from './Canvas/CanvasPane';
 import { CanvasTabLabel } from './Canvas/CanvasTabLabel';
 import {
   browserSessionIdOfTab,
@@ -24,6 +24,9 @@ import {
 import { McpAppTabIcon, McpAppTabLabel } from './McpAppTabLabel';
 import { McpEntryTabIcon, McpEntryTabLabel } from './McpEntryTabLabel';
 
+const CanvasPane = dynamicContent(() =>
+  import('./Canvas/CanvasPane').then((module) => ({ default: module.CanvasPane })),
+);
 const McpAppPane = lazy(() => import('./McpAppPane').then((m) => ({ default: m.McpAppPane })));
 const McpEntryPane = lazy(() =>
   import('./McpEntryPane').then((m) => ({ default: m.McpEntryPane })),
@@ -38,6 +41,20 @@ const BoardPane = lazy(() =>
 const PANE = { minHeight: 0, overflowY: 'auto' } as const;
 const HIDDEN_PANE = { ...PANE, display: 'none' } as const;
 const BOARD_PANE = { minHeight: 0, overflow: 'hidden' } as const;
+
+const CanvasTab = ({ canvasId, visible }: { canvasId: string; visible: boolean }) => {
+  const [opened, setOpened] = useState(visible);
+  if (visible && !opened) setOpened(true);
+  if (!visible && !opened) return null;
+
+  return (
+    <Activity mode={visible ? 'visible' : 'hidden'}>
+      <Flexbox flex={1} style={PANE}>
+        <CanvasPane canvasId={canvasId} />
+      </Flexbox>
+    </Activity>
+  );
+};
 
 const styles = stylex.create({
   favicon: {
@@ -192,11 +209,11 @@ const DynamicTabPanes = memo<DynamicTabPanesProps>(
             );
           })}
         {openedTabs.filter(isCanvasTab).map((tab) => (
-          <Activity key={tab} mode={visible && activeTab === tab ? 'visible' : 'hidden'}>
-            <Flexbox flex={1} style={PANE}>
-              <CanvasPane canvasId={canvasIdOfTab(tab)!} />
-            </Flexbox>
-          </Activity>
+          <CanvasTab
+            canvasId={canvasIdOfTab(tab)!}
+            key={tab}
+            visible={visible && activeTab === tab}
+          />
         ))}
         {openedTabs.filter(isArtboardTab).map((tab) => (
           <Activity key={tab} mode={visible && activeTab === tab ? 'visible' : 'hidden'}>

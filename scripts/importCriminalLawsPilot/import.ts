@@ -16,6 +16,7 @@ import { fileChunks } from '../../packages/database/src/schemas/relations';
 import { users } from '../../packages/database/src/schemas/user';
 import { insertInBatches } from '../../packages/database/src/utils/batchInsert';
 import { idGenerator } from '../../packages/database/src/utils/idGenerator';
+import { verifyImportDocument } from './diagnostics';
 import type { PilotPlan } from './prepare';
 import { PILOT_KEY, PILOT_NAME } from './prepare';
 
@@ -125,39 +126,42 @@ const verify = async (
     assert.equal(row.userId, ownerId);
     assert.equal(row.workspaceId, null);
   }
-  for (const entry of expected) {
-    const doc = rows.find((row) => row.clientId === key('document', entry.sourceId));
-    assert.ok(doc, 'Missing expected document');
-    assert.equal(doc.content, entry.content);
-    assert.equal(doc.title, entry.title);
-    assert.equal(doc.source, entry.sourceUrl);
-    assert.equal(doc.fileType, CUSTOM_DOCUMENT_FILE_TYPE);
-    assert.equal(doc.totalCharCount, entry.content.length);
-    assert.equal(doc.totalLineCount, entry.content.split('\n').length);
-    assert.deepEqual(doc.metadata, entry.metadata);
-    const mirror = mirrors.find((row) => row.id === doc.fileId);
-    assert.ok(mirror);
-    assert.equal(mirror.clientId, key('file', entry.sourceId));
-    assert.equal(mirror.url, 'internal://document/placeholder');
-    assert.equal(mirror.size, Buffer.byteLength(entry.content));
-    assert.equal(mirror.chunkTaskId, null);
-    assert.equal(mirror.embeddingTaskId, null);
-    assert.deepEqual(mirror.metadata, entry.metadata);
-    assert.ok(memberships.some((row) => row.fileId === doc.fileId));
-    const ownedChunkIds = new Set(
-      links.filter((link) => link.fileId === doc.fileId).map((link) => link.chunkId),
-    );
-    assert.equal(ownedChunkIds.size, entry.chunks.length);
-    for (const chunk of entry.chunks) {
-      const stored = sourceChunks.find((row) => row.clientId === key('chunk', chunk.sourceId));
-      assert.ok(stored, 'Missing source chunk');
-      assert.ok(ownedChunkIds.has(stored.id));
-      assert.equal(stored.text, chunk.text);
-      assert.equal(stored.index, chunk.index);
-      assert.deepEqual(stored.metadata, chunk.metadata);
-      assert.ok(docLinks.some((link) => link.chunkId === stored.id && link.documentId === doc.id));
-    }
-  }
+  for (const entry of expected)
+    verifyImportDocument(entry.sourceId, () => {
+      const doc = rows.find((row) => row.clientId === key('document', entry.sourceId));
+      assert.ok(doc, 'Missing expected document');
+      assert.equal(doc.content, entry.content);
+      assert.equal(doc.title, entry.title);
+      assert.equal(doc.source, entry.sourceUrl);
+      assert.equal(doc.fileType, CUSTOM_DOCUMENT_FILE_TYPE);
+      assert.equal(doc.totalCharCount, entry.content.length);
+      assert.equal(doc.totalLineCount, entry.content.split('\n').length);
+      assert.deepEqual(doc.metadata, entry.metadata);
+      const mirror = mirrors.find((row) => row.id === doc.fileId);
+      assert.ok(mirror);
+      assert.equal(mirror.clientId, key('file', entry.sourceId));
+      assert.equal(mirror.url, 'internal://document/placeholder');
+      assert.equal(mirror.size, Buffer.byteLength(entry.content));
+      assert.equal(mirror.chunkTaskId, null);
+      assert.equal(mirror.embeddingTaskId, null);
+      assert.deepEqual(mirror.metadata, entry.metadata);
+      assert.ok(memberships.some((row) => row.fileId === doc.fileId));
+      const ownedChunkIds = new Set(
+        links.filter((link) => link.fileId === doc.fileId).map((link) => link.chunkId),
+      );
+      assert.equal(ownedChunkIds.size, entry.chunks.length);
+      for (const chunk of entry.chunks) {
+        const stored = sourceChunks.find((row) => row.clientId === key('chunk', chunk.sourceId));
+        assert.ok(stored, 'Missing source chunk');
+        assert.ok(ownedChunkIds.has(stored.id));
+        assert.equal(stored.text, chunk.text);
+        assert.equal(stored.index, chunk.index);
+        assert.deepEqual(stored.metadata, chunk.metadata);
+        assert.ok(
+          docLinks.some((link) => link.chunkId === stored.id && link.documentId === doc.id),
+        );
+      }
+    });
   const vectorRows = sourceChunks.length
     ? await tx
         .select({ id: embeddings.id })

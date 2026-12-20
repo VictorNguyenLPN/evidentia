@@ -6,9 +6,10 @@ import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 
 const MarkdownMessage = memo<MarkdownProps>(({ children, componentProps, ...rest }) => {
-  const { highlighterTheme, mermaidTheme, fontSize } = useUserStore(
-    userGeneralSettingsSelectors.config,
-  );
+  const [highlighterTheme, mermaidTheme, fontSize] = useUserStore((s) => {
+    const general = userGeneralSettingsSelectors.config(s);
+    return [general.highlighterTheme, general.mermaidTheme, general.fontSize];
+  });
 
   return (
     <Markdown

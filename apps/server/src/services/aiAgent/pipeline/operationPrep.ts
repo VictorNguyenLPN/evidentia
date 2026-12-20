@@ -930,6 +930,7 @@ export const prepareOperation = async (
           agentId: resolvedAgentId,
           db: deps.db,
           messages: allMessages,
+          topicId,
           userId: deps.userId,
           webSearchAvailable:
             discovery.searchDecision.useModelSearch ||

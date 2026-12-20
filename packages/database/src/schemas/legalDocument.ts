@@ -20,6 +20,12 @@ export const legalDocuments = pgTable('legal_documents', {
   ...timestamps,
 });
 
+/** Publication updates this marker in the same transaction as visible chunks and vectors. */
+export const legalDocumentIndexState = pgTable('legal_document_index_state', {
+  id: text('id').primaryKey(),
+  revision: integer('revision').notNull(),
+});
+
 /** Source units for backend retrieval only; never included in the public reading API. */
 export const legalDocumentChunks = pgTable(
   'legal_document_chunks',

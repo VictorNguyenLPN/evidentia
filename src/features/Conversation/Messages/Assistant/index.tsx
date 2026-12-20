@@ -1,10 +1,9 @@
 'use client';
 
 import { LOADING_FLAT } from '@lobechat/const';
-import type { EmojiReaction } from '@lobechat/types';
 import isEqual from 'fast-deep-equal';
 import type { MouseEventHandler, ReactNode } from 'react';
-import { memo, useCallback, useMemo } from 'react';
+import { memo, use, useCallback, useMemo } from 'react';
 
 import AssistantMessageNotice from '@/business/client/components/AssistantMessageNotice';
 import { MESSAGE_ACTION_BAR_PORTAL_ATTRIBUTES } from '@/const/messageActionPortal';
@@ -22,7 +21,11 @@ import { useAgentMeta, useDoubleClickEdit } from '../../hooks';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../store';
 import { normalizeThinkTags, processWithArtifact } from '../../utils/markdown';
 import { ActionRowSpacer } from '../components/ActionRowSpacer';
+import { AnswerActions } from '../components/AnswerActions';
+import { AnswerActionsContext } from '../components/AnswerActions/context';
+import { getVisibleAnswerReactions } from '../components/AnswerActions/utils';
 import { MessageBranch } from '../components/MessageBranch';
+import { AnswerSources } from '../components/PublicLawSources';
 import { Reasoning } from '../components/Reasoning';
 import { RefreshingIndicator } from '../components/RefreshingIndicator';
 import {
@@ -85,9 +88,11 @@ const AssistantMessage = memo<AssistantMessageProps>(
     const addReaction = useConversationStore((s) => s.addReaction);
     const removeReaction = useConversationStore((s) => s.removeReaction);
     const userId = useUserStore(userProfileSelectors.userId)!;
-    const reactions = useMemo<EmojiReaction[]>(
-      () => metadata?.reactions || [],
-      [metadata?.reactions],
+    const temporary = useConversationStore((s) => s.context.temporary);
+    const hasAnswerActions = !!use(AnswerActionsContext) && !disableEditing;
+    const reactions = useMemo(
+      () => (temporary ? [] : getVisibleAnswerReactions(metadata?.reactions, hasAnswerActions)),
+      [metadata?.reactions, hasAnswerActions, temporary],
     );
 
     const handleReactionClick = useCallback(
@@ -143,6 +148,18 @@ const AssistantMessage = memo<AssistantMessageProps>(
       error &&
       (message === LOADING_FLAT || !message || String(message).trim() === ''),
     );
+    const errorFooter = hasEmptyErrorMessage ? (
+      <>
+        <AnswerSources
+          retrievedOnly
+          content=""
+          hasWebCitations={false}
+          messageId={id}
+          publicLaw={item.search?.publicLaw}
+        />
+        {footerRender}
+      </>
+    ) : undefined;
 
     return (
       <ChatItem
@@ -152,7 +169,7 @@ const AssistantMessage = memo<AssistantMessageProps>(
         // content before erroring — so don't gate it on empty content.
         agentId={agentId ?? null}
         avatar={avatar}
-        belowMessage={hasEmptyErrorMessage ? footerRender : undefined}
+        belowMessage={errorFooter}
         customErrorRender={(error) => <ErrorMessageExtra data={item} error={error} />}
         editing={editing}
         error={errorContent && error ? errorContent : undefined}
@@ -172,20 +189,19 @@ const AssistantMessage = memo<AssistantMessageProps>(
           )
         }
         actionAddon={
-          reactions.length > 0 || (commentCount > 0 && commentTopicId) ? (
-            <>
-              {reactions.length > 0 && (
-                <ReactionDisplay
-                  isActive={isReactionActive}
-                  reactions={reactions}
-                  onReactionClick={handleReactionClick}
-                />
-              )}
-              {commentCount > 0 && commentTopicId && (
-                <MessageCommentBadge count={commentCount} messageId={id} topicId={commentTopicId} />
-              )}
-            </>
-          ) : undefined
+          <>
+            {!disableEditing && !editing && <AnswerActions answer={item} />}
+            {reactions.length > 0 && (
+              <ReactionDisplay
+                isActive={isReactionActive}
+                reactions={reactions}
+                onReactionClick={handleReactionClick}
+              />
+            )}
+            {commentCount > 0 && commentTopicId && (
+              <MessageCommentBadge count={commentCount} messageId={id} topicId={commentTopicId} />
+            )}
+          </>
         }
         actions={
           <>

@@ -65,11 +65,13 @@ export const PendingSendButton = memo<StateButtonProps>(({ shape, size = 32 }) =
 
   return (
     <Button
+      aria-busy
       loading
-      aria-label={t('input.send')}
+      aria-label={t('input.sending')}
       data-testid="chat-input-send-pending"
       shape={shape}
       style={{ ...buttonStyle(size), cursor: 'default', opacity: 1 }}
+      title={t('input.sending')}
       type={'primary'}
     />
   );

@@ -18,14 +18,8 @@ const { chatStoreMock } = vi.hoisted(() => ({
 
 // Mock conversation-flow parse function
 vi.mock('@lobechat/conversation-flow', () => ({
-  parse: (messages: UIChatMessage[]) => {
-    const messageMap: Record<string, UIChatMessage> = {};
-    for (const msg of messages) {
-      messageMap[msg.id] = msg;
-    }
-    const flatList = [...messages].sort((a, b) => a.createdAt - b.createdAt);
-    return { flatList, messageMap };
-  },
+  parseFlatList: (messages: UIChatMessage[]) =>
+    [...messages].sort((a, b) => a.createdAt - b.createdAt),
 }));
 
 // Mock messageService

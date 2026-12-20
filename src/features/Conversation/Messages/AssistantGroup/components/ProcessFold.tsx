@@ -1,5 +1,5 @@
 import { formatDuration } from '@lobechat/utils';
-import { Accordion, Divider, Flexbox, Icon, Text } from '@lobehub/ui';
+import { Accordion, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRight } from 'lucide-react';
@@ -39,8 +39,6 @@ const COMPACT_CONTENT_STYLE = { paddingBlockEnd: 4, paddingBlockStart: 4 } as co
 interface ProcessFoldProps {
   /** Rendered process (reasoning + tools + intermediate prose); shown only when expanded. */
   children: ReactNode;
-  /** Whether the process starts expanded. */
-  defaultExpanded?: boolean;
   /** Formatted turn duration, e.g. "3m 37s". Hidden when absent. */
   durationText?: string;
   /** Start of the active response, in epoch milliseconds. */
@@ -70,9 +68,12 @@ const ProcessingLabel = ({ startedAt }: { startedAt: number }) => {
  * visible regardless of this state. Purely a view affordance — never persisted.
  */
 const ProcessFold = memo<ProcessFoldProps>(
-  ({ children, durationText, runningSince, stepCount, defaultExpanded = false }) => {
+  ({ children, durationText, runningSince, stepCount }) => {
     const { t } = useTranslation('chat');
-    const [expanded, setExpanded] = useState(defaultExpanded);
+    const isRunning = runningSince !== undefined;
+    const [state, setState] = useState({ expanded: isRunning, isRunning });
+    if (state.isRunning !== isRunning) setState({ expanded: isRunning, isRunning });
+    const { expanded } = state;
     const { compact } = useDensity();
     const value = useMemo(() => (expanded ? [PROCESS_KEY] : []), [expanded]);
 
@@ -107,21 +108,18 @@ const ProcessFold = memo<ProcessFoldProps>(
     );
 
     return (
-      <>
-        <Accordion
-          hideIndicator
-          items={[{ children, key: PROCESS_KEY, title }]}
-          value={value}
-          variant={'borderless'}
-          styles={{
-            content: compact ? COMPACT_CONTENT_STYLE : CONTENT_STYLE,
-            header: HEADER_STYLE,
-            trigger: TRIGGER_STYLE,
-          }}
-          onValueChange={(next) => setExpanded(next.includes(PROCESS_KEY))}
-        />
-        {/* <Divider style={{ marginBlock: 0 }} /> */}
-      </>
+      <Accordion
+        hideIndicator
+        items={[{ children, key: PROCESS_KEY, title }]}
+        value={value}
+        variant={'borderless'}
+        styles={{
+          content: compact ? COMPACT_CONTENT_STYLE : CONTENT_STYLE,
+          header: HEADER_STYLE,
+          trigger: TRIGGER_STYLE,
+        }}
+        onValueChange={(next) => setState({ expanded: next.includes(PROCESS_KEY), isRunning })}
+      />
     );
   },
 );

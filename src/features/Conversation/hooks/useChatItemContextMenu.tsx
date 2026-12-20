@@ -204,7 +204,7 @@ export const useChatItemContextMenu = ({
 
   const handleShare = useCallback(() => {
     const item = getMessage();
-    // The menu offers Share on single replies and on multi-step replies
+    // The menu offers Export on single replies and on multi-step replies
     // (`assistantGroup`); both open the same modal as the hover action bar.
     if (!item || (item.role !== 'assistant' && item.role !== 'assistantGroup')) return;
 

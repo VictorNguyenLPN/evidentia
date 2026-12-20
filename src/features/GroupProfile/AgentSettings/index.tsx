@@ -1,8 +1,13 @@
 'use client';
 
 import { createModal, type ModalInstance } from '@lobehub/ui';
+import { t } from 'i18next';
 
-import { Content } from './Content';
+import { dynamicContent } from '@/components/Loading/dynamicContent';
+
+const Content = dynamicContent(() =>
+  import('./Content').then((module) => ({ default: module.Content })),
+);
 
 export const openGroupAgentSettingsModal = (): ModalInstance =>
   createModal({
@@ -16,7 +21,15 @@ export const openGroupAgentSettingsModal = (): ModalInstance =>
         padding: 0,
         position: 'relative',
       },
-      header: { display: 'none' },
+      header: {
+        clipPath: 'inset(50%)',
+        height: 1,
+        overflow: 'hidden',
+        padding: 0,
+        position: 'absolute',
+        width: 1,
+      },
     },
+    title: t('group.profile.groupSettings', { ns: 'chat' }),
     width: 960,
   });

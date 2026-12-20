@@ -1,4 +1,7 @@
 export default {
+  'actions.shareChat': 'Share chat',
+  'actions.removeFavorite': 'Remove from favorites',
+  'actions.addFavorite': 'Add to favorites',
   'reportProblem.attachments.uploadFailed':
     "Couldn't upload the attachments. Your report is still here. Try again.",
   'reportProblem.attachments.invalid': 'Choose a non-empty file with a name under 256 characters.',

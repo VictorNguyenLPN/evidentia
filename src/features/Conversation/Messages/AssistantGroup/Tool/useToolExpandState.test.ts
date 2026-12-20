@@ -77,4 +77,25 @@ describe('useToolExpandState', () => {
     expect(result.current.showDebug).toBe(false);
     expect(result.current.showToolRender).toBe(false);
   });
+
+  it('closes tool details and debug at response completion and allows reopening', () => {
+    const { rerender, result } = renderHook(
+      ({ active }) =>
+        useToolExpandState({
+          collapseByDefault: !active,
+          isAlwaysExpand: false,
+          needExpand: active,
+        }),
+      { initialProps: { active: true } },
+    );
+    expect(result.current.showToolRender).toBe(true);
+    act(() => result.current.setShowDebug(true));
+
+    rerender({ active: false });
+    expect(result.current.showToolRender).toBe(false);
+    expect(result.current.showDebug).toBe(false);
+
+    act(() => result.current.handleExpand(true));
+    expect(result.current.showToolRender).toBe(true);
+  });
 });

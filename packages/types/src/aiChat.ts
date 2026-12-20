@@ -8,8 +8,9 @@ import {
   ClientMessageMetadataSchema,
   omitServerOwnedMessageMetadata,
 } from './message/common';
+import { BoundedContextSelectionsSchema } from './message/common/contextSelection';
 import type { ContextSelection, CreateMessageParams, PageSelection } from './message/ui/params';
-import { ContextSelectionSchema, PageSelectionSchema } from './message/ui/params';
+import { PageSelectionSchema } from './message/ui/params';
 import type { OpenAIChatMessage } from './openai/chat';
 import type { LobeUniformTool } from './tool';
 import { LobeUniformToolSchema } from './tool';
@@ -202,7 +203,7 @@ export const AiSendMessageServerSchema = z.object({
   preloadMessages: z.array(SendPreloadMessageSchema).optional(),
   newUserMessage: z.object({
     content: z.string(),
-    contextSelections: z.array(ContextSelectionSchema).optional(),
+    contextSelections: BoundedContextSelectionsSchema.optional(),
     editorData: z.record(z.string(), z.unknown()).optional(),
     files: z.array(z.string()).optional(),
     id: clientEntityId('messages'),

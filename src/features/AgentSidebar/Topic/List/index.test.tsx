@@ -1,7 +1,9 @@
 /**
  * @vitest-environment happy-dom
  */
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { useSyncExternalStore } from 'react';
+import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TopicList } from './index';
@@ -11,7 +13,12 @@ vi.mock('@/store/serverConfig', () => ({
 }));
 
 const pushMock = vi.hoisted(() => vi.fn());
-const closeAllTopicsDrawerMock = vi.hoisted(() => vi.fn());
+const loadMoreTopicsMock = vi.hoisted(() => vi.fn());
+const listeners = vi.hoisted(() => new Set<() => void>());
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
 const permissionMock = vi.hoisted(() => ({
   create_content: true,
 }));
@@ -19,16 +26,21 @@ const chatStoreStateMock = vi.hoisted(() => ({
   activeAgentId: 'agent-1',
   activeThreadId: undefined as string | undefined,
   activeTopicId: undefined as string | undefined,
-  allTopicsDrawerOpen: false,
-  closeAllTopicsDrawer: closeAllTopicsDrawerMock,
   hasMore: true,
   isExpandingPageSize: false,
   isUndefinedTopics: false,
+  loadMoreTopics: loadMoreTopicsMock,
+  page: 0,
   topicLength: 0,
-  topics: [],
+  topics: Array.from({ length: 21 }, (_, index) => ({
+    id: String(index),
+    title: `Chat ${index + 1}`,
+  })),
 }));
 const skeletonRenderCount = vi.hoisted(() => ({ value: 0 }));
 const userStoreStateMock = vi.hoisted(() => ({
+  defaultSettings: {},
+  settings: {},
   topicIncludeCompleted: false,
   topicSortBy: 'updatedAt',
 }));
@@ -90,16 +102,23 @@ vi.mock('@/hooks/useQueryRoute', () => ({
 }));
 
 vi.mock('@/store/chat', () => ({
-  useChatStore: (selector: (state: typeof chatStoreStateMock) => unknown) =>
-    selector(chatStoreStateMock),
+  useChatStore: (selector: (state: typeof chatStoreStateMock) => unknown) => {
+    useSyncExternalStore(subscribe, () => chatStoreStateMock.page);
+    return selector(chatStoreStateMock);
+  },
 }));
 
 vi.mock('@/store/chat/selectors', () => ({
   operationSelectors: { visiblyRunningTopicIds: () => [] },
   topicSelectors: {
     currentTopicLength: (state: { topicLength: number }) => state.topicLength,
-    displayTopicsForSidebar: () => (state: typeof chatStoreStateMock) => state.topics,
-    hasMoreTopicsForSidebar: (state: typeof chatStoreStateMock) => state.hasMore,
+    displayTopicsForSidebar: (limit: number) => (state: typeof chatStoreStateMock) =>
+      state.topics.slice(0, limit),
+    hasMoreTopics: (state: typeof chatStoreStateMock) => state.hasMore,
+    isLoadingMoreTopics: () => false,
+    loadMoreTopicsError: () => undefined,
+    sidebarTopicLimit: (size: number) => (state: typeof chatStoreStateMock) =>
+      size * (state.page + 1),
     isExpandingPageSize: (state: typeof chatStoreStateMock) => state.isExpandingPageSize,
     isUndefinedTopics: (state: { isUndefinedTopics: boolean }) => state.isUndefinedTopics,
   },
@@ -122,7 +141,8 @@ vi.mock('@/store/user', () => ({
     selector(userStoreStateMock),
 }));
 
-vi.mock('@/store/user/selectors', () => ({
+vi.mock(import('@/store/user/selectors'), async (importOriginal) => ({
+  ...(await importOriginal()),
   authSelectors: { isLoaded: () => true },
   preferenceSelectors: {
     topicIncludeCompleted: (state: { topicIncludeCompleted: boolean }) =>
@@ -133,12 +153,6 @@ vi.mock('@/store/user/selectors', () => ({
 }));
 
 vi.mock('@/hooks/useTopicOnlyMine', () => ({ useTopicOnlyMine: () => false }));
-
-vi.mock('../AllTopicsDrawer', () => ({
-  AllTopicsDrawer: ({ open }: { open: boolean }) => (
-    <div data-open={String(open)} data-testid="all-topics-drawer" />
-  ),
-}));
 
 vi.mock('../hooks/useAgentTopicGroupMode', () => ({
   useAgentTopicGroupMode: () => ({ topicGroupMode: 'flat' }),
@@ -153,19 +167,19 @@ vi.mock('../TopicListContent/ByTimeMode', () => ({
 }));
 
 vi.mock('./Item', () => ({
-  TopicItem: () => <div data-testid="topic-item" />,
+  TopicItem: ({ title }: { title: string }) => <div>{title}</div>,
 }));
 
 describe('Agent topic list', () => {
   beforeEach(() => {
     pushMock.mockReset();
-    closeAllTopicsDrawerMock.mockReset();
+    loadMoreTopicsMock.mockReset();
+    chatStoreStateMock.page = 0;
     permissionMock.create_content = true;
     chatStoreStateMock.hasMore = true;
     chatStoreStateMock.isExpandingPageSize = false;
     chatStoreStateMock.isUndefinedTopics = false;
     chatStoreStateMock.topicLength = 0;
-    chatStoreStateMock.topics = [];
     skeletonRenderCount.value = 0;
   });
 
@@ -173,21 +187,48 @@ describe('Agent topic list', () => {
   // (`agentChatTopicListLoader`), so a mount frame that shows the loading
   // placeholder is exactly the flash this must not reintroduce.
   it('renders the list on the mount commit when the session bucket already exists', () => {
-    render(<TopicList />);
+    render(<TopicList />, { wrapper: MemoryRouter });
 
     expect(skeletonRenderCount.value).toBe(0);
-    expect(screen.getByTestId('all-topics-drawer')).toBeInTheDocument();
+    expect(screen.getByText('Chat 1')).toBeInTheDocument();
+  });
+
+  it('keeps pagination inside the collapsible chat section until all chats are shown', async () => {
+    loadMoreTopicsMock.mockImplementation(() => {
+      chatStoreStateMock.page = 1;
+      chatStoreStateMock.hasMore = false;
+      for (const listener of listeners) listener();
+    });
+    render(<TopicList />, { wrapper: MemoryRouter });
+    expect(screen.queryByText('Chat 21')).toBeNull();
+
+    const chats = screen.getByRole('region', { name: /^(chats?|sidebar\.chats)$/i });
+    const toggle = within(chats).getByRole('button', { name: /collapse/i });
+    const more = screen.getByRole('button', { name: /show more chats|topic\.showMoreChats/i });
+    expect(chats).toContainElement(more);
+
+    fireEvent.click(toggle);
+    await waitFor(() => expect(more).not.toBeVisible());
+    expect(
+      screen.queryByRole('button', { name: /show more chats|topic\.showMoreChats/i }),
+    ).toBeNull();
+
+    fireEvent.click(toggle);
+    expect(more).toBeVisible();
+    fireEvent.click(more);
+
+    expect(loadMoreTopicsMock).toHaveBeenCalledOnce();
+    expect(screen.getByText('Chat 1')).toBeInTheDocument();
+    expect(screen.getByText('Chat 21')).toBeInTheDocument();
+    expect(more).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('keeps the skeleton for a session whose bucket has not landed yet', () => {
     chatStoreStateMock.isUndefinedTopics = true;
 
-    render(<TopicList />);
+    render(<TopicList />, { wrapper: MemoryRouter });
 
     expect(screen.getByTestId('topic-list-skeleton')).toBeInTheDocument();
   });
 });
-
-vi.mock('@/features/LegalChat/ChatSections', () => ({
-  ChatSections: () => <div>Legal chat sections</div>,
-}));

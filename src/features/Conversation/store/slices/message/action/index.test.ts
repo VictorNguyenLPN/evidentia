@@ -10,11 +10,8 @@ import { createStore } from '../../../index';
 
 // Mock conversation-flow parse so createStore initialization never reaches a real parser.
 vi.mock('@lobechat/conversation-flow', () => ({
-  parse: (messages: UIChatMessage[]) => {
-    const messageMap: Record<string, UIChatMessage> = {};
-    for (const msg of messages) messageMap[msg.id] = msg;
-    return { flatList: [...messages].sort((a, b) => a.createdAt - b.createdAt), messageMap };
-  },
+  parseFlatList: (messages: UIChatMessage[]) =>
+    [...messages].sort((a, b) => a.createdAt - b.createdAt),
 }));
 
 const createTestStore = (context?: Partial<ConversationContext>) =>

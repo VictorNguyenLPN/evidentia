@@ -3,6 +3,24 @@ import { describe, expect, it } from 'vitest';
 import { normalizeThinkTags, processWithArtifact } from './markdown';
 
 describe('processWithArtifact', () => {
+  it('preserves ordinary Markdown code and Mermaid fences byte for byte', () => {
+    const input = [
+      '### Example',
+      '',
+      '```ts',
+      'const value = 1;',
+      '```',
+      '',
+      '```mermaid',
+      'graph TD',
+      '  A --> B',
+      '```',
+      '',
+    ].join('\n');
+
+    expect(processWithArtifact(input)).toBe(input);
+  });
+
   it('should removeLineBreaks with closed tag', () => {
     const input = `好的
 

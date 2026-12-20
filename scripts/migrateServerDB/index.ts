@@ -1,30 +1,24 @@
 import path from 'node:path';
 
-import * as dotenv from 'dotenv';
-import dotenvExpand from 'dotenv-expand';
 import { sql } from 'drizzle-orm';
 import { migrate as neonMigrate } from 'drizzle-orm/neon-serverless/migrator';
 import { migrate as nodeMigrate } from 'drizzle-orm/node-postgres/migrator';
 
+import { loadDevelopmentEnv } from '../_shared/loadDevelopmentEnv.mts';
 // @ts-ignore tsrs handle esm import cjs and compatibility issues
 import { DB_FAIL_INIT_HINT, DUPLICATE_EMAIL_HINT, PGVECTOR_HINT } from './errorHint';
 // @ts-ignore tsrs handle esm import cjs and compatibility issues
 import { assertPgSearchReady, PgSearchNotReadyError } from './pgSearchGuard';
 import { runWithLockRetry } from './retry';
 
-// Load environment variables in priority order:
-// 1. .env (lowest priority)
-// 2. .env.[env] (medium priority, overrides .env)
-// 3. .env.[env].local (highest priority, overrides previous)
-// Use dotenv-expand to support ${var} variable expansion
-const env = process.env.NODE_ENV || 'development';
-dotenvExpand.expand(dotenv.config()); // Load .env
-dotenvExpand.expand(dotenv.config({ override: true, path: `.env.${env}` })); // Load .env.[env] and override
-dotenvExpand.expand(dotenv.config({ override: true, path: `.env.${env}.local` })); // Load .env.[env].local and override
+loadDevelopmentEnv();
 
 const migrationsFolder = path.join(__dirname, '../../packages/database/migrations');
 
-const runMigrations = async () => {
+const runMigrations = async (connectionString: string) => {
+  const target = URL.parse(connectionString);
+  if (!target) throw new Error('Invalid database connection URL');
+  console.log('Database migration target: %s%s', target.host, target.pathname);
   const { serverDB } = await import('../../packages/database/src/server');
 
   const time = Date.now();
@@ -46,7 +40,7 @@ const connectionString = process.env.DATABASE_URL;
 
 // only migrate database if the connection string is available
 if (connectionString) {
-  runMigrations().catch((err) => {
+  runMigrations(connectionString).catch((err) => {
     if (err instanceof PgSearchNotReadyError) {
       console.error(err.message);
       process.exit(1);

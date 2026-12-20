@@ -1,8 +1,10 @@
 import { isDesktop } from '@lobechat/const';
 import type { HeterogeneousTopicPin } from '@lobechat/types';
 import { getWorkingDirEffectivePath } from '@lobechat/types';
-import { t } from 'i18next';
+import dayjs from 'dayjs';
+import i18next, { t } from 'i18next';
 import type { AiModelReasoningConfig } from 'model-bank';
+import { shallow } from 'zustand/shallow';
 
 import { MAIN_SIDEBAR_EXCLUDE_TRIGGERS, TopicTrigger } from '@/const/topic';
 import {
@@ -343,21 +345,47 @@ const sidebarActiveTopic = (
   return !includeCompleted && topic && topic.id === s.justArchivedTopicId ? undefined : topic;
 };
 
-// Limit topics for sidebar display based on user's page size preference
-const displayTopicsForSidebar =
-  (pageSize: number, sortBy: TopicSortBy = 'updatedAt', includeCompleted = true) =>
-  (s: ChatStoreState): ChatTopic[] | undefined => {
-    const topics = currentTopicsWithoutSystemTriggers(s);
-    if (!topics) return undefined;
+// A transcript write leaves these inputs alone even though the chat store notifies.
+const displayTopicsForSidebar = (
+  pageSize: number,
+  sortBy: TopicSortBy = 'updatedAt',
+  includeCompleted = true,
+) => {
+  let previousTopics: ChatTopic[] | undefined;
+  let previousActiveId: ChatStoreState['activeTopicId'];
+  let previousArchivedId: ChatStoreState['justArchivedTopicId'];
+  let previousDetail: ChatTopic | undefined;
+  let visible: ChatTopic[] | undefined;
 
-    return selectSidebarTopics(
-      topics,
-      pageSize,
-      sortBy,
-      includeCompleted,
-      sidebarActiveTopic(s, includeCompleted),
-    );
+  return (s: ChatStoreState): ChatTopic[] | undefined => {
+    const topics = currentTopics(s);
+    const { activeTopicId, justArchivedTopicId } = s;
+    const detail = activeTopicId ? s.topicDetailMap?.[activeTopicId] : undefined;
+    if (
+      previousTopics === topics &&
+      previousActiveId === activeTopicId &&
+      previousArchivedId === justArchivedTopicId &&
+      previousDetail === detail
+    )
+      return visible;
+
+    previousTopics = topics;
+    previousActiveId = activeTopicId;
+    previousArchivedId = justArchivedTopicId;
+    previousDetail = detail;
+    const eligible = currentTopicsWithoutSystemTriggers(s);
+    visible = eligible
+      ? selectSidebarTopics(
+          eligible,
+          pageSize,
+          sortBy,
+          includeCompleted,
+          sidebarActiveTopic(s, includeCompleted),
+        )
+      : undefined;
+    return visible;
   };
+};
 
 export const selectSidebarTopics = (
   topics: ChatTopic[],
@@ -483,34 +511,89 @@ const groupedTopicsSelector =
     return buildGroupedTopics(topics, groupFn);
   };
 
-const groupedTopicsForSidebar =
-  (
-    pageSize: number,
-    sortBy: TopicSortBy = 'updatedAt',
-    groupMode: TopicGroupMode = 'byTime',
-    includeCompleted = true,
-    localDeviceIds?: readonly string[],
-    /** Project directories, so byDevice can place a topic by its directory's device. */
-    directories?: ReadonlyArray<TopicDeviceDirectory>,
-  ) =>
-  (s: ChatStoreState): GroupedTopic[] => {
-    const limitedTopics = displayTopicsForSidebar(pageSize, sortBy, includeCompleted)(s);
-    if (!limitedTopics) return [];
-    // Topics actively streaming on this client surface under "running" even
-    // though their persisted status says otherwise — that's the one client-only
-    // overlay (see resolveStatusBucket). Unread is now a persisted status, so it
-    // buckets straight from `topic.status`.
-    const loadingTopicIds =
-      groupMode === 'byStatus' ? operationSelectors.visiblyRunningTopicIds(s) : undefined;
-    return groupSidebarTopics(
-      limitedTopics,
+const EMPTY_GROUPS: GroupedTopic[] = [];
+
+const nextTimeGroupChange = (topics: ChatTopic[], sortBy: TopicSortBy, now: number) => {
+  let next = dayjs(now).add(1, 'day').startOf('day').valueOf();
+  // The rolling 7-day boundary can move a topic before the next midnight.
+  for (const topic of topics) {
+    if (topic.favorite) continue;
+    const field = sortBy === 'createdAt' ? 'createdAt' : 'updatedAt';
+    const boundary = dayjs(getTopicSortTime(topic, field)).add(7, 'day').valueOf();
+    if (boundary > now && boundary < next) next = boundary;
+  }
+  return next;
+};
+
+const groupedTopicsForSidebar = (
+  pageSize: number,
+  sortBy: TopicSortBy = 'updatedAt',
+  groupMode: TopicGroupMode = 'byTime',
+  includeCompleted = true,
+  localDeviceIds?: readonly string[],
+  /** Project directories, so byDevice can place a topic by its directory's device. */
+  directories?: ReadonlyArray<TopicDeviceDirectory>,
+) => {
+  const selectTopics = displayTopicsForSidebar(pageSize, sortBy, includeCompleted);
+  const timeGrouped = groupMode === 'byTime' || groupMode === 'flat';
+  let previousTopics: ChatTopic[] | undefined;
+  let previousOperations: ChatStoreState['operations'] | undefined;
+  let previousOperationsByType: ChatStoreState['operationsByType'] | undefined;
+  let loadingTopicIds: ReadonlySet<string> | undefined;
+  let previousLoadingTopicIds: ReadonlySet<string> | undefined;
+  let previousLocale: string | undefined;
+  let previousBundle: object | undefined;
+  let checkedAt = 0;
+  let expiresAt = 0;
+  let groups = EMPTY_GROUPS;
+
+  return (s: ChatStoreState): GroupedTopic[] => {
+    const topics = selectTopics(s);
+    if (!topics) return EMPTY_GROUPS;
+
+    // Local runs can move a row into "running" before the server persists that
+    // status. Reuse the set even when unrelated operation metadata changes.
+    if (
+      groupMode === 'byStatus' &&
+      (previousOperations !== s.operations || previousOperationsByType !== s.operationsByType)
+    ) {
+      previousOperations = s.operations;
+      previousOperationsByType = s.operationsByType;
+      const next = operationSelectors.visiblyRunningTopicIds(s);
+      if (!shallow(loadingTopicIds, next)) loadingTopicIds = next;
+    }
+
+    const locale = i18next.resolvedLanguage;
+    const bundle = locale ? i18next.getResourceBundle(locale, 'topic') : undefined;
+    const now = timeGrouped ? Date.now() : 0;
+    if (
+      previousTopics === topics &&
+      previousLoadingTopicIds === loadingTopicIds &&
+      previousLocale === locale &&
+      previousBundle === bundle &&
+      (!timeGrouped || (checkedAt <= now && now < expiresAt))
+    )
+      return groups;
+
+    previousTopics = topics;
+    previousLoadingTopicIds = loadingTopicIds;
+    previousLocale = locale;
+    previousBundle = bundle;
+    if (timeGrouped) {
+      checkedAt = now;
+      expiresAt = nextTimeGroupChange(topics, sortBy, now);
+    }
+    groups = groupSidebarTopics(
+      topics,
       groupMode,
       sortBy,
       loadingTopicIds,
       directories,
       localDeviceIds,
     );
+    return groups;
   };
+};
 
 const hasMoreTopics = (s: ChatStoreState): boolean => {
   const topicData = currentTopicData(s);
@@ -519,12 +602,10 @@ const hasMoreTopics = (s: ChatStoreState): boolean => {
   return topicData.hasMore;
 };
 
-const hasMoreTopicsForSidebar = (s: ChatStoreState): boolean => {
-  const topicData = currentTopicData(s);
-  if (!topicData) return false;
-
-  return topicData.hasMore || topicData.total > topicData.pageSize;
-};
+const sidebarTopicLimit =
+  (pageSize: number) =>
+  (s: ChatStoreState): number =>
+    pageSize * (1 + (currentTopicData(s)?.currentPage ?? 0));
 
 const isLoadingMoreTopics = (s: ChatStoreState): boolean =>
   currentTopicData(s)?.isLoadingMore ?? false;
@@ -591,7 +672,6 @@ export const topicSelectors = {
   groupedTopicsForSidebar,
   groupedTopicsSelector,
   hasMoreTopics,
-  hasMoreTopicsForSidebar,
   isCreatingTopic,
   isExpandingPageSize,
   isInSearchMode,
@@ -600,5 +680,6 @@ export const topicSelectors = {
   isSearchingTopic,
   isUndefinedTopics,
   loadMoreTopicsError,
+  sidebarTopicLimit,
   searchTopics,
 };

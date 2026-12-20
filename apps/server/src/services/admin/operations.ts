@@ -218,6 +218,7 @@ export const runNextAdminOperation = async (db: LobeChatDatabase) => {
 };
 
 const processWorkers = globalThis as typeof globalThis & {
+  evidentiaAdminOperationTick?: () => Promise<boolean>;
   evidentiaAdminOperationWorker?: ReturnType<typeof setInterval>;
 };
 
@@ -232,13 +233,18 @@ export const ensureAdminOperationWorker = (db: LobeChatDatabase) => {
 };
 
 export const startAdminOperationWorker = (loadDb: () => Promise<LobeChatDatabase>) => {
-  if (processWorkers.evidentiaAdminOperationWorker) return;
+  const existing = processWorkers.evidentiaAdminOperationWorker;
+  const canReuse = existing && processWorkers.evidentiaAdminOperationTick;
+  // Keep the timer across development reloads while dispatching to the current operation code.
+  processWorkers.evidentiaAdminOperationTick = async () => runNextAdminOperation(await loadDb());
+  if (canReuse) return;
+  if (existing) clearInterval(existing);
   let working = false;
   const worker = setInterval(async () => {
     if (working) return;
     working = true;
     try {
-      await runNextAdminOperation(await loadDb());
+      await processWorkers.evidentiaAdminOperationTick?.();
     } catch (error) {
       // Log only a classification. Drizzle errors can include raw bound values.
       console.error(

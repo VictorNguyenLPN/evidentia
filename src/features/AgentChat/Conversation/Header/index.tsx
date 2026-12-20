@@ -17,6 +17,7 @@ import { useAgentStore } from '@/store/agent';
 import { agentSelectors } from '@/store/agent/selectors';
 import { useElectronStore } from '@/store/electron';
 
+import { ChatActions } from './ChatActions';
 import { TitleTags as Tags } from './Tags';
 
 const Header = memo(({ pageLayout = false }: { pageLayout?: boolean }) => {
@@ -70,6 +71,9 @@ const Header = memo(({ pageLayout = false }: { pageLayout?: boolean }) => {
               title={allowed ? t('actions.addNewTopic') : reason}
               onClick={() => navigate('/')}
             />
+          )}
+          {pageLayout && topicId && (
+            <ChatActions agentId={agentId} mobile={mobile} topicId={topicId} />
           )}
         </>
       }

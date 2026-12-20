@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { MobileNavDrawerContext } from '@/features/NavPanel/MobileDrawerContext';
 import type { ChatTopic } from '@/types/topic';
 
 import { ChatSections } from './ChatSections';
@@ -118,6 +119,25 @@ describe('sidebar chat sections', () => {
     render(<ChatSections topics={[{ ...topic('Project chat'), projectId: 'a' }]} />);
     expect(screen.getByText('No chats yet')).toBeVisible();
     expect(screen.queryByText('Project chat')).toBeNull();
+  });
+
+  it('keeps pagination available in the mobile drawer when the current page only has pinned chats', () => {
+    const pinnedTopics = [topic('pinned-chat', true)];
+    const { rerender } = render(
+      <MobileNavDrawerContext value={() => {}}>
+        <ChatSections pagination={<button>Show More Chats</button>} topics={pinnedTopics} />
+      </MobileNavDrawerContext>,
+    );
+    const chats = screen.getByRole('region', { name: 'Chat' });
+    expect(within(chats).getByRole('button', { name: 'Show More Chats' })).toBeVisible();
+    expect(within(chats).queryByText('No chats yet')).toBeNull();
+
+    rerender(
+      <MobileNavDrawerContext value={() => {}}>
+        <ChatSections topics={pinnedTopics} />
+      </MobileNavDrawerContext>,
+    );
+    expect(screen.queryByRole('region', { name: 'Chat' })).toBeNull();
   });
 
   it('shows hover info only for the icon action, not the labeled heading', async () => {

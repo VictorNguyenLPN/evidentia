@@ -2,6 +2,8 @@
 
 import { type ChatInputProps as EditorChatInputProps } from '@lobehub/editor/react';
 import { createModal, Flexbox, useModalContext } from '@lobehub/ui';
+import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -36,12 +38,28 @@ const chatRightActions: ActionKeys[] = ['model', 'voiceMessage'];
 const chatInputFeature = { agentActions: false };
 const sendButtonProps = { shape: 'round' } as const;
 
+const styles = stylex.create({
+  placeholder: {
+    display: 'block',
+    maxWidth: '100cqi',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+});
+
 // Keep the editor wrapper stable when the composer moves to the bottom.
 const simpleInput: EditorChatInputProps = {
   minHeight: 56,
   resize: false,
   // A pill at one line, with usable corners when the draft grows taller.
   style: { borderRadius: 32 },
+};
+
+const stackedInput: EditorChatInputProps = {
+  ...simpleInput,
+  style: { borderRadius: cssVar.borderRadiusLG },
+  styles: { body: { containerType: 'inline-size' } },
 };
 
 const ChooseProject = () => {
@@ -126,19 +144,24 @@ const MainChatInput = memo(
       <>
         <AgentConfigError />
         <ChatInput
+          autoFocus
           skipScrollMarginWithList
           allowExpand={!mobile && !compactHome}
           disableQueue={temporary}
           editorRows={compactHome ? 1 : undefined}
           feature={chatInputFeature}
-          inputContainerProps={compactHome ? simpleInput : undefined}
+          inputContainerProps={compactHome ? (mobile ? stackedInput : simpleInput) : undefined}
           isConfigLoading={isAgentConfigLoading}
           leadingContent={compactHome ? <CompactActions /> : undefined}
           leftActions={leftActions}
           leftContent={leftContent}
-          placeholder={compactHome ? t('legal.mode.chatPlaceholder') : undefined}
           rightActions={mobile && !compactHome ? mobileRightActions : desktopActions}
           sendButtonProps={sendButtonProps}
+          placeholder={
+            compactHome ? (
+              <span {...stylex.props(styles.placeholder)}>{t('legal.mode.chatPlaceholder')}</span>
+            ) : undefined
+          }
           onEditorReady={(instance) => {
             // Sync to global ChatStore for compatibility with other features
             useChatStore.setState({ mainInputEditor: instance });

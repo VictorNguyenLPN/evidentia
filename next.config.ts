@@ -19,6 +19,9 @@ const vercelConfig = {
 };
 const nextConfig = defineConfig({
   ...(isVercel ? vercelConfig : {}),
+  outputFileTracingIncludes: {
+    '*': ['./apps/server/src/services/publicLaw/bm25s/worker.py'],
+  },
 });
 
 export default nextConfig;

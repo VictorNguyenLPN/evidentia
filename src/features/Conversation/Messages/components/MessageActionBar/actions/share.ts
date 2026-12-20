@@ -1,4 +1,4 @@
-import { Share2 } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -9,7 +9,7 @@ import { defineAction } from '../defineAction';
 export const shareAction = defineAction({
   key: 'share',
   useBuild: (ctx) => {
-    const { t } = useTranslation('common');
+    const { t } = useTranslation('chat');
     const storeApi = useConversationStoreApi();
 
     return useMemo(() => {
@@ -25,9 +25,9 @@ export const shareAction = defineAction({
             });
           });
         },
-        icon: Share2,
+        icon: Download,
         key: 'share',
-        label: t('share'),
+        label: t('shareModal.title'),
       };
     }, [t, ctx.role, ctx.data, storeApi]);
   },

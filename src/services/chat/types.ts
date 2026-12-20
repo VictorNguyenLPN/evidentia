@@ -25,6 +25,7 @@ export interface FetchOptions extends FetchSSEOptions {
   signal?: AbortSignal | undefined;
   /** Step context for page editor (updated each step) */
   stepContext?: RuntimeStepContext;
+  temporaryWebSearchScope?: string;
   topicId?: string;
   trace?: TracePayload;
 }

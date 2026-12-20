@@ -8,8 +8,11 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
 
 import { users } from '../../packages/database/src/schemas/user';
+import { importDiagnostic, ImportFailure } from './diagnostics';
 import { importPilot } from './import';
 import { PILOT_NAME, preparePilot, sha256 } from './prepare';
+
+let databaseCommitted = false;
 
 const main = async () => {
   const { values } = parseArgs({
@@ -22,9 +25,7 @@ const main = async () => {
     strict: true,
   });
   if (!values.source || !values.audit || !values.owner) {
-    throw new Error(
-      'Required: --source <JSON> --audit <audit-results.json> --owner <confirmed user ID>; optional --apply',
-    );
+    throw new ImportFailure('SOURCE_AUDIT_AND_OWNER_REQUIRED');
   }
   const [source, audit] = await Promise.all([
     readFile(values.source),
@@ -54,11 +55,11 @@ const main = async () => {
     return;
   }
   if (!process.env.DATABASE_URL || process.env.NODE_ENV === 'production') {
-    throw new Error('Apply requires a local development DATABASE_URL');
+    throw new ImportFailure('LOCAL_DATABASE_REQUIRED');
   }
   const target = new URL(process.env.DATABASE_URL);
   if (!['localhost', '127.0.0.1', '[::1]'].includes(target.hostname)) {
-    throw new Error('This pilot importer only writes to localhost PostgreSQL');
+    throw new ImportFailure('LOCAL_DATABASE_REQUIRED');
   }
   const pool = new pg.Pool({
     connectionString: process.env.DATABASE_URL,
@@ -68,17 +69,16 @@ const main = async () => {
   try {
     const db = drizzle(pool);
     const [owner] = await db.select({ id: users.id }).from(users).where(eq(users.id, values.owner));
-    if (!owner) throw new Error('Confirmed owner does not exist in the target DB');
+    if (!owner) throw new ImportFailure('IMPORT_OWNER_NOT_FOUND');
     const archivePath = path.join(directory, 'CentralCriminalLaws.original.json');
-    if (path.resolve(values.source) === archivePath)
-      throw new Error('Archive must be separate from input source');
+    if (path.resolve(values.source) === archivePath) throw new ImportFailure('SOURCE_IS_ARCHIVE');
     try {
       await writeFile(archivePath, source, { flag: 'wx', mode: 0o600 });
     } catch (error) {
       if (!(error instanceof Error && 'code' in error && error.code === 'EEXIST')) throw error;
     }
     if (sha256(await readFile(archivePath)) !== plan.sourceSha256)
-      throw new Error('Existing source archive differs; refusing to overwrite it');
+      throw new ImportFailure('SOURCE_ARCHIVE_MISMATCH');
     const auditArchive = path.join(directory, 'source-audit.original.json');
     try {
       await copyFile(values.audit, auditArchive, constants.COPYFILE_EXCL);
@@ -86,16 +86,22 @@ const main = async () => {
       if (!(error instanceof Error && 'code' in error && error.code === 'EEXIST')) throw error;
     }
     if ((await readFile(auditArchive, 'utf8')) !== audit)
-      throw new Error('Existing audit archive differs; refusing to overwrite it');
+      throw new ImportFailure('AUDIT_ARCHIVE_MISMATCH');
     const result = await importPilot(db, owner.id, plan, archivePath);
-    if (sha256(await readFile(values.source)) !== plan.sourceSha256)
-      throw new Error(
-        'Source changed during import; inspect the committed snapshot before proceeding',
-      );
-    await writeFile(
-      path.join(directory, result.reused ? 'rerun-result.json' : 'import-result.json'),
-      `${JSON.stringify(result, null, 2)}\n`,
+    databaseCommitted = true;
+    console.log(
+      JSON.stringify({ code: result.reused ? 'IMPORT_ALREADY_COMMITTED' : 'IMPORT_COMMITTED' }),
     );
+    if (sha256(await readFile(values.source)) !== plan.sourceSha256)
+      throw new ImportFailure('SOURCE_CHANGED_AFTER_COMMIT');
+    try {
+      await writeFile(
+        path.join(directory, result.reused ? 'rerun-result.json' : 'import-result.json'),
+        `${JSON.stringify(result, null, 2)}\n`,
+      );
+    } catch {
+      throw new ImportFailure('RESULT_WRITE_FAILED');
+    }
     console.log(JSON.stringify(result, null, 2));
   } finally {
     await pool.end();
@@ -103,11 +109,6 @@ const main = async () => {
 };
 
 main().catch((error: unknown) => {
-  // Drizzle errors include SQL parameters; never print source payloads or connection details.
-  console.error(
-    error instanceof Error && !('query' in error)
-      ? error.message.slice(0, 500)
-      : 'Database import failed; transaction rolled back.',
-  );
+  console.error(JSON.stringify(importDiagnostic(error, databaseCommitted)));
   process.exitCode = 1;
 });

@@ -18,8 +18,6 @@ import {
   Settings2Icon,
   WrenchIcon,
 } from 'lucide-react';
-import { AnimatePresence } from 'motion/react';
-import * as m from 'motion/react-m';
 import {
   Activity,
   lazy,
@@ -113,6 +111,11 @@ const ToolsSection = lazy(() =>
   import('./ToolsSection').then((m) => ({ default: m.ToolsSection })),
 );
 
+const showOverview = stylex.keyframes({
+  from: { opacity: 0, transform: 'translateX(12px)' },
+  to: { opacity: 1, transform: 'translateX(0)' },
+});
+
 const styles = stylex.create({
   body: { overflowY: 'auto', flex: '1', minHeight: '0' },
   close: { flexShrink: 0 },
@@ -122,7 +125,10 @@ const styles = stylex.create({
   paramsLoading: { width: '100%', padding: densityTokens['--lobe-density-card-padding'] },
   add: { flexShrink: 0 },
   overviewBody: { overflowY: 'auto', minHeight: '0' },
-  overviewPanel: {
+  overviewPanel: (width: number) => ({
+    animationDuration: '200ms',
+    animationName: { 'default': showOverview, '@media (prefers-reduced-motion: reduce)': 'none' },
+    animationTimingFunction: cssVar.motionEaseOut,
     overflow: 'hidden',
     display: 'flex',
     flexDirection: 'column',
@@ -136,14 +142,16 @@ const styles = stylex.create({
     backgroundColor: cssVar.colorBgContainer,
     backgroundImage: 'none',
     boxShadow: cssVar.boxShadowTertiary,
-  },
-  overviewSlot: {
+    width,
+  }),
+  overviewSlot: (width: number) => ({
     overflow: 'hidden',
     display: 'flex',
     flexShrink: 0,
     alignItems: 'flex-start',
     height: '100%',
-  },
+    width,
+  }),
   tabs: {
     'overflowAnchor': 'none',
     'scrollbarWidth': 'none',
@@ -160,7 +168,6 @@ const styles = stylex.create({
 const REVIEW_TREE_STORAGE_KEY = 'lobechat-review-tree';
 const OPEN_TABS_STORAGE_KEY = 'lobechat-working-sidebar-open-tabs-v1';
 const PINNED_TABS_STORAGE_KEY = 'lobechat-working-sidebar-pinned-tabs-v1';
-const OVERVIEW_TRANSITION = { duration: 0.25, ease: [0.32, 0.72, 0, 1] } as const;
 // Two-pane Review (diff list + file-tree rail) is cramped below this.
 const TWO_PANE_MIN_WIDTH = 560;
 /** How long a collapsed panel keeps Review mounted for a quick reopen. */
@@ -212,9 +219,6 @@ const AgentWorkingSidebar = memo<AgentWorkingSidebarProps>(({ availableWidth }) 
     s.status.workingSidebarTab,
     s.status.workingSidebarTabRequest,
   ]);
-  const overviewExitTransition = showRightPanel
-    ? { ...OVERVIEW_TRANSITION, duration: 0.1 }
-    : OVERVIEW_TRANSITION;
   const activeAgentId = useAgentStore((s) => s.activeAgentId);
   const workspaceId = useActiveWorkspaceId();
   const [
@@ -850,51 +854,39 @@ const AgentWorkingSidebar = memo<AgentWorkingSidebarProps>(({ availableWidth }) 
   const overviewWidth = Math.min(OVERVIEW_PANEL_WIDTH, widthBudget - overviewGutter);
   const overviewPanel = (
     <OverviewSlot>
-      <AnimatePresence initial={false}>
-        {showWorkingOverview && overviewFits && (
-          <m.div
-            animate={{ width: overviewWidth + overviewGutter }}
-            {...stylex.props(styles.overviewSlot)}
-            exit={{ transition: overviewExitTransition, width: 0 }}
-            initial={{ width: 0 }}
-            transition={OVERVIEW_TRANSITION}
+      {showWorkingOverview && overviewFits && (
+        <div {...stylex.props(styles.overviewSlot(overviewWidth + overviewGutter))}>
+          <div
+            {...stylex.props(styles.overviewPanel(overviewWidth))}
+            aria-label={t('workingPanel.overview.title')}
+            role="complementary"
           >
-            <m.div
-              animate={{ opacity: 1, x: 0 }}
-              className={stylex.props(styles.overviewPanel).className}
-              exit={{ opacity: 0, transition: overviewExitTransition, x: 12 }}
-              initial={{ opacity: 0, x: 12 }}
-              role={'complementary'}
-              style={{ width: overviewWidth }}
-              transition={OVERVIEW_TRANSITION}
-            >
-              <Flexbox className={stylex.props(styles.overviewBody).className}>
-                <Overview
-                  active
-                  agentId={activeAgentId}
-                  deviceId={remoteDeviceId}
-                  environmentAvailable={filesystemEnvironmentAvailable}
-                  pullRequest={pullRequest}
-                  pullRequests={pullRequests}
-                  repoType={environmentRepoType}
-                  sourcePath={sourceWorkingDirectory}
-                  statusDeviceId={getStatusDeviceId(effectiveTarget, agencyConfig?.boundDeviceId)}
-                  workingDirectory={environmentWorkingDirectory}
-                  onDismissPullRequest={dismissPullRequest}
-                  onLinkPullRequest={linkPullRequest}
-                  onOpenTab={openTab}
-                  onRefreshPullRequest={refreshPullRequest}
-                  onOpenPullRequest={
-                    pickPullRequest &&
-                    ((view) =>
-                      pickPullRequest(view) ? openTab('pr') : openTrustedExternalUrl(view.url))
-                  }
-                />
-              </Flexbox>
-            </m.div>
-          </m.div>
-        )}
-      </AnimatePresence>
+            <Flexbox className={stylex.props(styles.overviewBody).className}>
+              <Overview
+                active
+                agentId={activeAgentId}
+                deviceId={remoteDeviceId}
+                environmentAvailable={filesystemEnvironmentAvailable}
+                pullRequest={pullRequest}
+                pullRequests={pullRequests}
+                repoType={environmentRepoType}
+                sourcePath={sourceWorkingDirectory}
+                statusDeviceId={getStatusDeviceId(effectiveTarget, agencyConfig?.boundDeviceId)}
+                workingDirectory={environmentWorkingDirectory}
+                onDismissPullRequest={dismissPullRequest}
+                onLinkPullRequest={linkPullRequest}
+                onOpenTab={openTab}
+                onRefreshPullRequest={refreshPullRequest}
+                onOpenPullRequest={
+                  pickPullRequest &&
+                  ((view) =>
+                    pickPullRequest(view) ? openTab('pr') : openTrustedExternalUrl(view.url))
+                }
+              />
+            </Flexbox>
+          </div>
+        </div>
+      )}
     </OverviewSlot>
   );
 
@@ -909,6 +901,7 @@ const AgentWorkingSidebar = memo<AgentWorkingSidebarProps>(({ availableWidth }) 
       <RightPanel
         collapseThreshold={320}
         defaultWidth={renderWidth}
+        drawerTitle={t('workingPanel.title')}
         expand={Boolean(showRightPanel) && fits}
         maxWidth={maxPanelWidth}
         minWidth={Math.min(Math.max(MIN_PANEL_WIDTH, preferredMinWidth), maxPanelWidth)}
@@ -969,9 +962,11 @@ const AgentWorkingSidebar = memo<AgentWorkingSidebarProps>(({ availableWidth }) 
               </DropdownMenu>
             </div>
             <ActionIcon
+              aria-label={t('workingPanel.tabs.closePanel')}
               className={stylex.props(styles.close).className}
               icon={PanelRightCloseIcon}
               size={headerActionSize}
+              title={t('workingPanel.tabs.closePanel')}
               onClick={() => toggleRightPanel(false)}
             />
           </Flexbox>

@@ -445,7 +445,7 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
   {
     anchor: 'conversation-response-language',
     descKey: 'settingCommon.responseLanguage.desc',
-    keywords: ['response language', 'reply', 'language'],
+    keywords: ['response language', 'reply', 'interface language'],
     labelKey: 'settingCommon.responseLanguage.title',
     tab: SettingsTabs.Conversation,
   },
@@ -454,6 +454,20 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
     descKey: 'settingConversation.webSearch.desc',
     keywords: ['web search', 'internet', 'legal sources', 'tìm kiếm web'],
     labelKey: 'settingConversation.webSearch.title',
+    tab: SettingsTabs.Conversation,
+  },
+  {
+    anchor: 'conversation-public-law-search',
+    descKey: 'settingConversation.publicLawSearch.desc',
+    keywords: ['public law', 'cosine', 'BM25S', 'hybrid', 'keyword', 'truy xuất luật'],
+    labelKey: 'settingConversation.publicLawSearch.title',
+    tab: SettingsTabs.Conversation,
+  },
+  {
+    anchor: 'conversation-public-law-top-k',
+    descKey: 'settingConversation.publicLawTopK.desc',
+    keywords: ['top k', 'top-k', 'public law', 'retrieval limit', 'số đoạn trích'],
+    labelKey: 'settingConversation.publicLawTopK.title',
     tab: SettingsTabs.Conversation,
   },
   {

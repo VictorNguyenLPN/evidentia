@@ -23,6 +23,7 @@ export interface RecentDbItem {
   id: string;
   lastAssistantMessage?: string | null;
   metadata?: any;
+  projectId: string | null;
   routeGroupId: string | null;
   routeId: string | null;
   /**
@@ -145,6 +146,7 @@ export class RecentModel {
         metadata: sql<any>`${topics.metadata}`.as('metadata'),
         routeGroupId: sql<string | null>`${topics.groupId}`.as('route_group_id'),
         routeId: sql<string | null>`${topics.agentId}`.as('route_id'),
+        projectId: sql<string | null>`${topics.projectId}`.as('project_id'),
         slugTitle: sql<string | null>`NULL`.as('slug_title'),
         status: sql<TaskStatus | null>`NULL`.as('status'),
         title: sql<string>`COALESCE(${topics.title}, 'Untitled Topic')`.as('title'),
@@ -193,6 +195,7 @@ export class RecentModel {
         metadata: sql<any>`NULL`.as('metadata'),
         routeGroupId: sql<string | null>`NULL`.as('route_group_id'),
         routeId: sql<string | null>`NULL`.as('route_id'),
+        projectId: sql<string | null>`NULL`.as('project_id'),
         slugTitle: sql<string | null>`NULL`.as('slug_title'),
         status: sql<TaskStatus | null>`NULL`.as('status'),
         title:
@@ -224,6 +227,7 @@ export class RecentModel {
         metadata: sql<any>`NULL`.as('metadata'),
         routeGroupId: sql<string | null>`NULL`.as('route_group_id'),
         routeId: sql<string | null>`${tasks.assigneeAgentId}`.as('route_id'),
+        projectId: sql<string | null>`NULL`.as('project_id'),
         // Display title falls back to the instruction so a nameless task still
         // reads as something; `slugTitle` deliberately does not, so the link
         // this row builds carries only what the task was actually named.
@@ -269,6 +273,7 @@ export class RecentModel {
         taskIdentifier: row.taskIdentifier,
         routeGroupId: row.routeGroupId,
         routeId: row.routeId,
+        projectId: row.projectId,
         slugTitle: row.slugTitle,
         status: row.status,
         title: row.title,

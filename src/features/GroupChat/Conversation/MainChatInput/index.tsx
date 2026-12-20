@@ -30,6 +30,7 @@ const sendButtonProps = { shape: 'round' } as const;
 const MainChatInput = memo(() => {
   return (
     <ChatInput
+      autoFocus
       skipScrollMarginWithList
       leftActions={leftActions}
       rightActions={rightActions}

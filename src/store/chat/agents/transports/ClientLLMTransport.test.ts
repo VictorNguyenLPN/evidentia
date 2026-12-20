@@ -3,6 +3,7 @@ import { normalizeChatMessageError } from '@lobechat/model-runtime/errors';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { chatService } from '@/services/chat';
+import { messageService } from '@/services/message';
 
 import type { ChatStore } from '../../store';
 import { ClientLLMTransport } from './ClientLLMTransport';
@@ -39,6 +40,9 @@ vi.mock('@/services/chat', () => ({
 }));
 
 vi.mock('@/store/file/store', () => ({ getFileStoreState: () => ({}) }));
+vi.mock('@/services/message', () => ({
+  messageService: { batchMutateOrThrow: vi.fn(async () => {}) },
+}));
 
 vi.mock('../StreamingHandler', () => ({
   StreamingHandler: class {
@@ -180,6 +184,33 @@ describe('ClientLLMTransport.runAttempt · empty-completion grounding guard', ()
 
     expect(result.ok).toBe(true);
     expect(result.output.grounding).toEqual(grounding);
+  });
+
+  it('stores retrieved references separately from a Gemini error arriving before the stream', async () => {
+    const publicLaw = {
+      sources: [{ documentId: 'law-1', identity: '1/2025', title: 'Law 1' }],
+      status: 'found',
+    };
+    const body = { context: { finishReason: 'RECITATION' }, provider: 'google' };
+    vi.mocked(chatService.getChatCompletion).mockImplementationOnce(async (_params, options) => {
+      options?.onErrorHandle?.({
+        body: { ...body, publicLaw },
+        type: 'ProviderContentPolicyViolation',
+      });
+    });
+
+    const { store, transport } = createTransport();
+    const result = await transport.runAttempt(input);
+
+    expect(messageService.batchMutateOrThrow).toHaveBeenCalledWith([
+      { id: 'msg-1', type: 'updateMessage', value: { search: { publicLaw } } },
+    ]);
+    expect(store.internal_dispatchMessage).toHaveBeenCalledWith(
+      { id: 'msg-1', type: 'updateMessage', value: { search: { publicLaw } } },
+      { operationId: 'op-1' },
+    );
+    expect(result).toMatchObject({ error: { body }, ok: false });
+    expect(result.ok === false && result.error).not.toHaveProperty('body.publicLaw');
   });
 
   it('still flags a truly empty completion (no content, no grounding) as ModelEmptyError', async () => {

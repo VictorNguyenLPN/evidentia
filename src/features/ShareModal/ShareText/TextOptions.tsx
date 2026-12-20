@@ -4,11 +4,12 @@ import { ToggleChip } from '../components/OptionChips';
 import { type FieldType } from './types';
 
 interface TextOptionsProps {
+  isPair?: boolean;
   onChange: (value: FieldType) => void;
   value: FieldType;
 }
 
-const TextOptions = ({ onChange, value }: TextOptionsProps) => {
+const TextOptions = ({ isPair, onChange, value }: TextOptionsProps) => {
   const { t } = useTranslation('chat');
 
   const options: { key: keyof FieldType; label: string }[] = [
@@ -18,14 +19,16 @@ const TextOptions = ({ onChange, value }: TextOptionsProps) => {
     { key: 'includeTool', label: t('shareModal.options.skillMessages') },
   ];
 
-  return options.map(({ key, label }) => (
-    <ToggleChip
-      checked={value[key]}
-      key={key}
-      label={label}
-      onChange={(checked) => onChange({ ...value, [key]: checked })}
-    />
-  ));
+  return options
+    .filter(({ key }) => !isPair || key === 'withRole')
+    .map(({ key, label }) => (
+      <ToggleChip
+        checked={value[key]}
+        key={key}
+        label={label}
+        onChange={(checked) => onChange({ ...value, [key]: checked })}
+      />
+    ));
 };
 
 export { TextOptions };

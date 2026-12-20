@@ -145,7 +145,10 @@ vi.mock('@/features/NavPanel/components/NavItem', async (importOriginal) => {
   const { NavItem } = await importOriginal<{ NavItem: ComponentType<NavItemProps> }>();
   return {
     NavItem: (props: NavItemProps) => (
-      <NavItem {...props} data-active={String(!!props.active)} data-testid="project-row" />
+      <NavItem
+        {...props}
+        data-testid={props['aria-expanded'] === undefined ? undefined : 'project-row'}
+      />
     ),
   };
 });
@@ -376,6 +379,10 @@ describe('legal project section', () => {
       'true',
     );
     expect(screen.getByText('Regular chat')).toBeVisible();
+    const list = screen.getByText('Regular chat').closest('[data-topic-list-root]');
+    expect(list?.id).toBe(
+      screen.getByRole('button', { name: 'Project B' }).getAttribute('aria-controls'),
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Project B' }));
     expect(screen.getByRole('button', { name: 'Project B' })).toHaveAttribute(
@@ -493,9 +500,11 @@ describe('legal project section', () => {
       cssVar.colorTextDescription,
     );
     expect(rows[2].querySelector('svg.lucide-pin')).toBeNull();
+    expect(rows[0]).toHaveAccessibleDescription('Pinned');
+    expect(rows[2]).not.toHaveAccessibleDescription();
 
     fireEvent.pointerEnter(rows[0]);
-    fireEvent.click(within(rows[0]).getByRole('button', { name: 'list.moreActions' }));
+    fireEvent.click(screen.getByRole('button', { name: 'list.moreActions' }));
     fireEvent.click(await screen.findByRole('menuitem', { name: 'actions.unpin' }));
     expect(updateProject).toHaveBeenCalledWith('b', { pinned: false });
   });
@@ -530,23 +539,27 @@ describe('legal project section', () => {
     );
   });
 
-  it('keeps the action trigger inside an inactive project row when its chat is open', () => {
+  it('exposes project actions separately from the project toggle when its chat is open', () => {
     render(
       <MemoryRouter initialEntries={['/?project=a&chat=regular']}>
         <LegalProjects />
       </MemoryRouter>,
     );
     const row = screen.getAllByTestId('project-row')[0];
-    expect(row).toHaveAttribute('data-active', 'false');
+    expect(row).toHaveAttribute('data-variant', 'borderless');
     expect(row.querySelector('svg')).toHaveAttribute('stroke', cssVar.colorText);
-    expect(screen.getByText('Project A').style.color).toBe(cssVar.colorText);
+    expect(screen.getByText('Project A').closest<HTMLElement>('.lobe-text')?.style.color).toBe(
+      cssVar.colorText,
+    );
     expect(screen.getAllByTestId('project-row')[1].querySelector('svg')).toHaveAttribute(
       'stroke',
       cssVar.colorTextDescription,
     );
     fireEvent.pointerEnter(row);
-    expect(row).toContainElement(screen.getAllByRole('button', { name: 'list.moreActions' })[0]);
-    fireEvent.click(screen.getAllByRole('button', { name: 'list.moreActions' })[0]);
+    const actions = screen.getByRole('button', { name: 'list.moreActions' });
+    expect(row).not.toContainElement(actions);
+    fireEvent.click(actions);
+    expect(row).toHaveAttribute('aria-expanded', 'true');
     expect(navigate).not.toHaveBeenCalled();
   });
 

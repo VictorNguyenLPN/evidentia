@@ -51,7 +51,7 @@ it('clears a type-only filter and keeps the shared view', async () => {
   expect(screen.getByText('libraries.sharedWithMeEmpty')).toBeVisible();
 });
 
-it('keeps download and favorite outside the menu, and only offers favorite for a shared file', async () => {
+it('groups website document actions under the ellipsis and only offers favorite for a shared file', async () => {
   const page: ResourceItem = {
     createdAt: new Date(),
     fileType: 'custom/document',
@@ -71,15 +71,22 @@ it('keeps download and favorite outside the menu, and only offers favorite for a
 
   const user = userEvent.setup();
   const table = within(screen.getByRole('table', { name: 'Spaces' }));
-  expect(table.getByRole('button', { name: 'download' })).toBeVisible();
+  expect(table.queryByRole('button', { name: 'download' })).toBeNull();
   expect(table.getByRole('button', { name: 'Favorite' })).toHaveAttribute(
     'data-path',
     '/spaces?item=docs_a',
   );
 
   await user.click(table.getByRole('button', { name: 'libraries.actionsFor' }));
-  expect(screen.getByRole('menuitem', { name: 'rename' })).toBeVisible();
-  expect(screen.queryByRole('menuitem', { name: 'download' })).toBeNull();
+  const actions = screen.getAllByRole('menuitem');
+  expect(actions.map((action) => action.textContent?.trim())).toEqual([
+    'rename',
+    'shareButton.label',
+    'pageEditor.menu.copyLink',
+    'pageList.duplicate',
+    'download',
+    'delete',
+  ]);
   await user.keyboard('{Escape}');
 
   await user.click(screen.getByRole('tab', { name: 'libraries.sharedWithMe' }));

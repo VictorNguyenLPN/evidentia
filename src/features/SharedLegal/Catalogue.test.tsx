@@ -395,32 +395,37 @@ describe('legal catalogue controls', () => {
     );
   });
 
-  it('downloads the selected document text and copies its canonical link or number from the list', async () => {
-    mocks.documents = docs.slice(0, 1);
-    mocks.fetchDetail.mockResolvedValueOnce({ applied: true, data: mocks.details['law-1'] });
-    open('?view=list&q=Law');
-    const user = userEvent.setup();
-    const row = within(screen.getByRole('row', { name: /Law 01/ }));
-    expect(row.getByRole('button', { name: 'Favorite' })).toBeVisible();
-    await user.click(row.getByRole('button', { name: 'Download Markdown' }));
-    await waitFor(() => {
-      expect(mocks.fetchDetail).toHaveBeenCalledExactlyOnceWith('law-1');
-      expect(mocks.exportTextFile).toHaveBeenCalledExactlyOnceWith(
-        '# Law 01\n\nLegal text\n\nhttps://vbpl.vn/example',
-        '1_2025',
-      );
-    });
+  it.each(['grid', 'list'])(
+    'uses the same menu to download or copy a document in %s view',
+    async (view) => {
+      mocks.documents = docs.slice(0, 1);
+      mocks.fetchDetail.mockResolvedValueOnce({ applied: true, data: mocks.details['law-1'] });
+      open(`?view=${view}&q=Law`);
+      const user = userEvent.setup();
+      const actions = screen.getByRole('button', { name: 'Actions for 1/2025' });
+      expect(screen.getByRole('button', { name: 'Favorite' })).toBeVisible();
+      expect(screen.getByRole('link', { name: 'Law 01' })).not.toContainElement(actions);
+      expect(screen.queryByRole('button', { name: 'Download Markdown' })).not.toBeInTheDocument();
+      await user.click(actions);
+      await user.click(screen.getByRole('menuitem', { name: 'Download Markdown' }));
+      await waitFor(() => {
+        expect(mocks.fetchDetail).toHaveBeenCalledExactlyOnceWith('law-1');
+        expect(mocks.exportTextFile).toHaveBeenCalledExactlyOnceWith(
+          '# Law 01\n\nLegal text\n\nhttps://vbpl.vn/example',
+          '1_2025',
+        );
+      });
 
-    const actions = row.getByRole('button', { name: 'Actions for 1/2025' });
-    await user.click(actions);
-    await user.click(screen.getByRole('menuitem', { name: 'popover.copyLink' }));
-    expect(mocks.copyToClipboard).toHaveBeenLastCalledWith(
-      `${window.location.origin}/public-documents/law-1`,
-    );
-    await user.click(actions);
-    await user.click(screen.getByRole('menuitem', { name: 'Copy document number' }));
-    expect(mocks.copyToClipboard).toHaveBeenLastCalledWith('1/2025');
-  });
+      await user.click(actions);
+      await user.click(screen.getByRole('menuitem', { name: 'popover.copyLink' }));
+      expect(mocks.copyToClipboard).toHaveBeenLastCalledWith(
+        `${window.location.origin}/public-documents/law-1`,
+      );
+      await user.click(actions);
+      await user.click(screen.getByRole('menuitem', { name: 'Copy document number' }));
+      expect(mocks.copyToClipboard).toHaveBeenLastCalledWith('1/2025');
+    },
+  );
 
   it('switches list/grid without losing pagination and keeps grid when returning from a document', async () => {
     open('?page=2&status=Còn+hiệu+lực');

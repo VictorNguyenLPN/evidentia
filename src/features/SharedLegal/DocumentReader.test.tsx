@@ -76,8 +76,6 @@ describe('legal document reader', () => {
       'datetime',
       document.updatedAt.toISOString(),
     );
-    const back = within(header).getByRole('link', { name: 'sharedLegal.backToCatalogue' });
-    expect(back).toHaveAttribute('href', '/public-documents?q=test&page=2');
     expect(favoriteTarget).toHaveBeenLastCalledWith({
       path: '/public-documents/law-one',
       targetId: 'law-one',
@@ -87,13 +85,16 @@ describe('legal document reader', () => {
     favorite.focus();
     const user = userEvent.setup();
     await user.tab();
-    expect(
-      within(header).getByRole('button', { name: 'sharedLegal.downloadMarkdown' }),
-    ).toHaveFocus();
-    await user.tab();
-    expect(within(header).getByRole('button', { name: 'libraries.actionsFor' })).toHaveFocus();
-    await user.tab();
-    expect(back).toHaveFocus();
+    const actions = within(header).getByRole('button', { name: 'libraries.actionsFor' });
+    expect(actions).toHaveFocus();
+    await user.keyboard('{Enter}');
+    const menu = within(screen.getByRole('menu'));
+    expect(menu.getAllByRole('menuitem').map((item) => item.textContent)).toEqual([
+      'sharedLegal.downloadMarkdown',
+      'popover.copyLink',
+      'sharedLegal.copyDocumentNumber',
+    ]);
+    await user.keyboard('{Escape}');
     await user.tab();
     expect(screen.getByPlaceholderText('Search table of contents')).toBe(
       window.document.activeElement,

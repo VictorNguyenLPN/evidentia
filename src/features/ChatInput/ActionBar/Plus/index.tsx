@@ -1,8 +1,7 @@
 'use client';
 
 import { validateVideoFileSize } from '@lobechat/utils/client';
-import { Icon, type MenuInfo, toast, Upload } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
+import { createModal, Icon, type MenuInfo, toast, Upload } from '@lobehub/ui';
 import * as stylex from '@stylexjs/stylex';
 import {
   CheckIcon,
@@ -11,21 +10,14 @@ import {
   LibraryBig,
   PlusIcon,
   Settings2Icon,
-  TargetIcon,
   TypeIcon,
 } from 'lucide-react';
 import { createContext, memo, Suspense, use, useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useInRouterContext, useLocation } from 'react-router';
 
-import { openAttachKnowledgeModal } from '@/features/LibraryModal';
 import { useMediaUploadAbility } from '@/hooks/useMediaUploadAbility';
-import { useModelSupportToolUse } from '@/hooks/useModelSupportToolUse';
-import { useAgentStore } from '@/store/agent';
-import { agentSelectors } from '@/store/agent/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
-import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 import { useDensityTokens } from '@/styles/density';
 import { densityTokens } from '@/styles/density.stylex';
 
@@ -34,15 +26,10 @@ import { useChatInputResourceAccess } from '../../hooks/useChatInputResourceAcce
 import { useChatInputUpload } from '../../hooks/useChatInputUpload';
 import { useEffectiveModel } from '../../hooks/useEffectiveModel';
 import { useLargeFileLocalPath } from '../../hooks/useLargeFileLocalPath';
-import { insertGoalTag } from '../../InputEditor/ActionTag/goalTag';
 import { useChatInputStore } from '../../store';
 import { type ActionDropdownMenuItems } from '../components/ActionDropdown';
 import { ChatInputAction } from '../components/ChatInputAction';
-import { SubmenuChevron } from '../components/SubmenuChevron';
-import { useControls as useKnowledgeControls } from '../Knowledge/useControls';
-import { usePopupToolsMenuItem } from './usePopupToolsMenuItem';
-import { useSkillsMenuItem } from './useSkillsMenuItem';
-import { useToolsMenuItem } from './useToolsMenuItem';
+import { LibraryPicker } from './LibraryPicker';
 
 const styles = stylex.create({
   activeLabel: {
@@ -59,33 +46,11 @@ const styles = stylex.create({
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
   },
-  countChip: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    minWidth: '18px',
-    height: '18px',
-    paddingBlock: '0',
-    paddingInline: '6px',
-    borderRadius: '9px',
-    fontSize: '11px',
-    lineHeight: '18px',
-    color: cssVar.colorTextSecondary,
-    backgroundColor: cssVar.colorFillSecondary,
-    backgroundImage: 'none',
-  },
-  labelWithChip: { display: 'inline-flex', gap: '8px', alignItems: 'center' },
 });
 
 const ChooseProjectContext = createContext<(() => void) | undefined>(undefined);
 
-const usePlusMenuItemsBase = ({
-  close,
-  toolsMenuItem,
-}: {
-  close: () => void;
-  toolsMenuItem: ActionDropdownMenuItems[number];
-}): ActionDropdownMenuItems => {
+const usePlusMenuItems = ({ close }: { close: () => void }): ActionDropdownMenuItems => {
   const { t } = useTranslation(['chat', 'home']);
   const { t: tEditor } = useTranslation('editor');
   const { t: tSetting } = useTranslation('setting');
@@ -94,10 +59,8 @@ const usePlusMenuItemsBase = ({
   const onChooseProject = use(ChooseProjectContext);
 
   const upload = useChatInputUpload();
-  const { enableKnowledgeBase } = useServerConfigStore(featureFlagsSelectors);
 
   const { model, provider } = useEffectiveModel(agentId);
-  const isAgentModeEnabled = useAgentStore(agentSelectors.isAgentModeEnabled);
   const [showRightPanel, workingSidebarTab, openWorkingSidebar, toggleRightPanel] = useGlobalStore(
     (s) => [
       systemStatusSelectors.showRightPanel(s),
@@ -116,18 +79,7 @@ const usePlusMenuItemsBase = ({
     provider,
     agentId,
   );
-  const enableFC = useModelSupportToolUse(model, provider);
-  const handleOpenKnowledge = useCallback(() => {
-    close();
-    openAttachKnowledgeModal();
-  }, [close]);
-  const {
-    enabledCount: knowledgeEnabledCount,
-    footer: knowledgeFooter,
-    items: knowledgeItems,
-  } = useKnowledgeControls({ openAttachKnowledgeModal: handleOpenKnowledge });
-  const closeDropdown = useCallback(() => close(), [close]);
-  const skillsMenuItem = useSkillsMenuItem(closeDropdown);
+  const contextKey = useChatInputStore((s) => s.contextSelectionKey);
 
   const handleToggleParams = useCallback(() => {
     close();
@@ -145,16 +97,6 @@ const usePlusMenuItemsBase = ({
           <span {...stylex.props(styles.activeLabelText)}>{label}</span>
           <Icon icon={CheckIcon} size={14} />
         </div>
-      ) : (
-        label
-      );
-
-    const renderLabelWithCount = (label: string, count: number) =>
-      count > 0 ? (
-        <span {...stylex.props(styles.labelWithChip)}>
-          <span>{label}</span>
-          <span {...stylex.props(styles.countChip)}>{count}</span>
-        </span>
       ) : (
         label
       );
@@ -207,18 +149,22 @@ const usePlusMenuItemsBase = ({
       },
     ];
 
-    const toolsItems: ActionDropdownMenuItems =
-      (onChooseProject || isAgentModeEnabled) && enableFC ? [toolsMenuItem] : [];
-
-    // Memory and web search are activation entries of the Tools popover now: they
-    // live in its "Auto" group, can be disabled there, and carry their own settings,
-    // so this menu only owns the route to them.
-    // Selecting a skill adds composer context; unlike tool configuration, it
-    // does not require resource-edit permission or model function calling.
-    const coreItems: ActionDropdownMenuItems = [
-      ...(canConfigureResource ? toolsItems : []),
-      skillsMenuItem,
-    ];
+    if (contextKey) {
+      uploadItems.push({
+        icon: <Icon icon={LibraryBig} size={20} />,
+        key: 'library',
+        label: t('plus.library'),
+        onClick: () => {
+          close();
+          createModal({
+            content: <LibraryPicker contextKey={contextKey} />,
+            footer: null,
+            title: t('plus.library'),
+            width: 600,
+          });
+        },
+      });
+    }
 
     // Formatting toolbar is always available; advanced params only when the
     // user can configure resources.
@@ -245,74 +191,21 @@ const usePlusMenuItemsBase = ({
         : []),
     ];
 
-    const relatedItems: ActionDropdownMenuItems = canConfigureResource
-      ? knowledgeItems.length > 0
-        ? knowledgeItems
-        : [{ disabled: true, key: 'knowledge-empty', label: t('knowledgeBase.related.empty') }]
-      : [];
-    const attachmentsItems: ActionDropdownMenuItems =
-      enableKnowledgeBase && (!onChooseProject || canConfigureResource)
-        ? [
-            ...(onChooseProject ? uploadItems : []),
-            {
-              children: onChooseProject
-                ? relatedItems
-                : [
-                    ...uploadItems,
-                    ...(canConfigureResource && knowledgeItems.length > 0
-                      ? [{ type: 'divider' as const }]
-                      : []),
-                    ...relatedItems,
-                  ],
-              // Trailing chevron (replaces base-ui's default triangle submenu arrow,
-              // which is hidden via the .lobe-submenu-chevron rule in ActionDropdown).
-              extra: <SubmenuChevron />,
-              footer: canConfigureResource ? knowledgeFooter : undefined,
-              icon: LibraryBig,
-              key: 'attachments',
-              label: renderLabelWithCount(
-                t(onChooseProject ? 'knowledgeBase.title' : 'plus.addAttachments'),
-                canConfigureResource ? knowledgeEnabledCount : 0,
-              ),
-            } as ActionDropdownMenuItems[number],
-          ]
-        : uploadItems;
-
-    // Goal creation has one canonical entry: drop the goal chip at the head of
-    // the composer. The agent then plans and calls builtin-goal.createGoal,
-    // regardless of whether this conversation already has a topic.
-    const goalItems: ActionDropdownMenuItems = [
-      {
-        icon: TargetIcon,
-        key: 'set-topic-goal',
-        // Same string as the chip it inserts: one label for the affordance,
-        // so the menu row and the chip can never drift apart.
-        label: tEditor('slash.goal'),
-        onClick: () => {
-          insertGoalTag(editor, tEditor('slash.goal'));
-        },
-      },
-    ];
-
-    const menuGroups: ActionDropdownMenuItems[] = onChooseProject
+    const projectItems: ActionDropdownMenuItems = onChooseProject
       ? [
-          attachmentsItems,
-          [
-            {
-              icon: Folder,
-              key: 'choose-project',
-              label: t('home:legal.mode.workInProject'),
-              onClick: () => {
-                close();
-                onChooseProject();
-              },
+          {
+            icon: Folder,
+            key: 'choose-project',
+            label: t('home:legal.mode.workInProject'),
+            onClick: () => {
+              close();
+              onChooseProject();
             },
-            ...coreItems,
-            ...goalItems,
-          ],
-          formatItems,
+          },
         ]
-      : [attachmentsItems, coreItems, goalItems, formatItems];
+      : [];
+
+    const menuGroups = [uploadItems, projectItems, formatItems];
     return menuGroups
       .filter((group) => group.length > 0)
       .flatMap((group, index) => (index === 0 ? group : [{ type: 'divider' as const }, ...group]));
@@ -322,23 +215,16 @@ const usePlusMenuItemsBase = ({
     canUploadImage,
     canUploadVideo,
     canUploadAudio,
+    contextKey,
     editor,
-    enableFC,
-    enableKnowledgeBase,
     handleToggleParams,
-    isAgentModeEnabled,
     isParamsPanelActive,
-    knowledgeEnabledCount,
     setShowTypoBar,
     showTypoBar,
-    knowledgeItems,
-    knowledgeFooter,
     onChooseProject,
     t,
     tEditor,
     tSetting,
-    skillsMenuItem,
-    toolsMenuItem,
     upload,
     routeLargeFilesToLocalPaths,
     close,
@@ -347,22 +233,7 @@ const usePlusMenuItemsBase = ({
   return items;
 };
 
-const useMainPlusMenuItems = ({ close }: { close: () => void }): ActionDropdownMenuItems => {
-  const closeDropdown = useCallback(() => close(), [close]);
-  const toolsMenuItem = useToolsMenuItem(closeDropdown);
-
-  return usePlusMenuItemsBase({ close, toolsMenuItem });
-};
-
-const usePopupPlusMenuItems = ({ close }: { close: () => void }): ActionDropdownMenuItems => {
-  const closeDropdown = useCallback(() => close(), [close]);
-  const toolsMenuItem = usePopupToolsMenuItem(closeDropdown);
-
-  return usePlusMenuItemsBase({ close, toolsMenuItem });
-};
-
-/** Menu data subscriptions and items mount inside the popup when opened. */
-const PlusActionBase = memo<{ isPopup: boolean }>(({ isPopup }) => {
+const PlusAction = memo(() => {
   const { t } = useTranslation('chat');
   const { controlHeight, iconSize } = useDensityTokens();
   const onChooseProject = use(ChooseProjectContext);
@@ -379,7 +250,7 @@ const PlusActionBase = memo<{ isPopup: boolean }>(({ isPopup }) => {
       dropdown={{
         menu: {
           style: anchor ? { width: 'min(var(--anchor-width), var(--available-width))' } : undefined,
-          useItems: isPopup ? usePopupPlusMenuItems : useMainPlusMenuItems,
+          useItems: usePlusMenuItems,
         },
         minWidth: anchor ? undefined : 196,
         placement: onChooseProject ? 'bottomLeft' : 'topLeft',
@@ -387,22 +258,6 @@ const PlusActionBase = memo<{ isPopup: boolean }>(({ isPopup }) => {
       }}
     />
   );
-});
-
-PlusActionBase.displayName = 'PlusActionBase';
-
-const PlusActionInRouter = memo(() => {
-  const { pathname } = useLocation();
-
-  return <PlusActionBase isPopup={pathname.startsWith('/popup')} />;
-});
-
-PlusActionInRouter.displayName = 'PlusActionInRouter';
-
-const PlusAction = memo(() => {
-  const inRouter = useInRouterContext();
-
-  return inRouter ? <PlusActionInRouter /> : <PlusActionBase isPopup={false} />;
 });
 
 PlusAction.displayName = 'PlusAction';

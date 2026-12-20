@@ -1,6 +1,6 @@
 import {
+  BoundedContextSelectionsSchema,
   ComposerUserMessageSchema,
-  ContextSelectionSchema,
   CreateThreadWithMessageSchema,
   initialTopicMetadataSchema,
   PageSelectionSchema,
@@ -226,7 +226,7 @@ export const ExecAgentFieldsSchema = z.object({
    */
   userMessage: ComposerUserMessageSchema.optional(),
   /** @deprecated Sent by clients before `userMessage`; folded into `userMessage.metadata`. */
-  contextSelections: z.array(ContextSelectionSchema).optional(),
+  contextSelections: BoundedContextSelectionsSchema.optional(),
   /** @deprecated Sent by clients before `userMessage`; folded into `userMessage.metadata`. */
   pageSelections: z.array(PageSelectionSchema).optional(),
   /** Parent message ID for regeneration/continue (skip user message creation, branch from this message) */

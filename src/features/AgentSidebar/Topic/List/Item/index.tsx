@@ -1,6 +1,5 @@
 import { DEFAULT_INBOX_AVATAR } from '@lobechat/const';
 import type { ChatTopicMetadata, ChatTopicStatus } from '@lobechat/types';
-import { formatElapsedClockTime } from '@lobechat/utils';
 import {
   getTopicMetadataWorkingDirectoryEffectivePath,
   getTopicMetadataWorkingDirectorySourcePath,
@@ -22,16 +21,7 @@ import dayjs from 'dayjs';
 import isEqual from 'fast-deep-equal';
 import { MessageSquareDashed, Pin, TargetIcon } from 'lucide-react';
 import type { CSSProperties, DragEvent, KeyboardEvent, MouseEvent, RefObject } from 'react';
-import {
-  createElement,
-  memo,
-  Suspense,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { createElement, memo, Suspense, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
@@ -108,17 +98,6 @@ const styles = createStaticStyles(({ css }) => ({
     display: inline-flex;
     flex: none;
   `,
-  runningElapsedTime: css`
-    flex: none;
-
-    min-width: 42px;
-
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-    color: ${cssVar.colorTextTertiary};
-    text-align: end;
-  `,
 }));
 
 /**
@@ -158,54 +137,6 @@ const getWorkingDirectoryDisplay = (metadata: ChatTopicMetadata | undefined) => 
   };
 };
 
-interface RunningElapsedTimeProps {
-  agentId?: string;
-  /**
-   * Server-side start of the topic's current run (list query's
-   * `runStartedAt`). Fallback for topics that are running on the server but
-   * have no local operation — after a page refresh only the ACTIVE topic is
-   * reconnected into the in-memory store, so every other running row would
-   * otherwise render no timer at all.
-   */
-  runStartedAt?: Date | string | number | null;
-  topicId: string;
-}
-
-const RunningElapsedTime = memo<RunningElapsedTimeProps>(({ agentId, runStartedAt, topicId }) => {
-  const localStartTime = useChatStore(
-    agentId
-      ? operationSelectors.getVisibleAgentRuntimeStartTimeByContext({ agentId, topicId })
-      : () => undefined,
-  );
-
-  // Prefer the in-memory operation: it tracks the local run precisely and
-  // updates the moment a run starts/stops. The server stamp only covers the
-  // refresh case above. Normalize like the server fallback does — the value
-  // crosses the wire as an ISO string.
-  const serverStartTimeMs = runStartedAt == null ? undefined : new Date(runStartedAt).getTime();
-  const startTime =
-    localStartTime ?? (Number.isFinite(serverStartTimeMs) ? serverStartTimeMs : undefined);
-
-  const [now, setNow] = useState(() => Date.now());
-
-  useEffect(() => {
-    if (!startTime) return;
-
-    setNow(Date.now());
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-
-    return () => clearInterval(timer);
-  }, [startTime]);
-
-  if (!startTime) return null;
-
-  return (
-    <span className={styles.runningElapsedTime}>{formatElapsedClockTime(now - startTime)}</span>
-  );
-});
-
-RunningElapsedTime.displayName = 'RunningElapsedTime';
-
 interface TopicItemProps {
   fav?: boolean;
   /** A goal was planned in this conversation — marks the row's identity slot. */
@@ -214,13 +145,6 @@ interface TopicItemProps {
   hideIcon?: boolean;
   id?: string;
   metadata?: ChatTopicMetadata;
-  /**
-   * Server-side start of the topic's current run (list query's
-   * `runStartedAt`). Lets running topics that have no local operation
-   * (refreshed, non-active) still show an elapsed timer — see
-   * `RunningElapsedTime`.
-   */
-  runStartedAt?: Date | string | number | null;
   /** Show the topic's project directory as a second line under the title. Used by
    * the by-status grouping, where the row otherwise carries no project context
    * (by-project mode already puts the directory in the group header).
@@ -259,7 +183,6 @@ const TopicItemRow = memo<TopicItemRowProps>(
     hasGoal,
     hideIcon,
     metadata,
-    runStartedAt,
     status,
     showWorkingDirectory,
     userId,
@@ -608,6 +531,7 @@ const TopicItemRow = memo<TopicItemRowProps>(
           draggable
           titleMarquee
           active={isTopicActive}
+          aria-current={isTopicActive ? 'page' : undefined}
           className={cx(styles.focusVisible, !isTopicActive && styles.focusFill)}
           data-lobe-focus-ring="self-off"
           data-topic-row=""
@@ -634,20 +558,6 @@ const TopicItemRow = memo<TopicItemRowProps>(
               )}
               {scopedTopic && !suppressAgentAvatar && ownIconNode}
               <TopicMigrationIndicator agentId={activeAgentId} topicId={id} />
-              {/* Gated on the SAME boolean that draws the running ring: both say
-                  "this row is visibly running", and a row that stopped spinning
-                  must not keep counting. The server `runStartedAt` fallback only
-                  knows the persisted `running` status, which outlives the answer
-                  — it stays set through the post-visible-output tail where the
-                  ring is deliberately masked (#16518) and the terminal
-                  bookkeeping can run for tens of seconds. */}
-              {shouldShowRunningIcon && (
-                <RunningElapsedTime
-                  agentId={activeAgentId}
-                  runStartedAt={runStartedAt}
-                  topicId={id}
-                />
-              )}
             </>
           }
           slots={

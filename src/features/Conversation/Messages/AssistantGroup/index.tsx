@@ -1,7 +1,7 @@
 'use client';
 
 import { findLatestWorkRootOperationId } from '@lobechat/conversation-flow';
-import type { AssistantContentBlock, EmojiReaction, UISignalCallbacksBlock } from '@lobechat/types';
+import type { AssistantContentBlock, UISignalCallbacksBlock } from '@lobechat/types';
 import { Flexbox, Tag } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import type { MouseEventHandler, ReactNode } from 'react';
@@ -25,7 +25,6 @@ import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors, userProfileSelectors } from '@/store/user/selectors';
 import { sx } from '@/styles/sx';
 
-import { ConversationStepDetailsContext } from '../../components/ConversationStepDetailsContext';
 import { ReactionDisplay } from '../../components/Reaction';
 import { useAgentMeta } from '../../hooks';
 import {
@@ -38,6 +37,9 @@ import type { SteerContinuation } from '../../store/slices/data/steerChains';
 import { InterruptedHint } from '../Assistant/components/InterruptedHint';
 import { AssistantMessageExtra } from '../Assistant/Extra';
 import { ActionRowSpacer } from '../components/ActionRowSpacer';
+import { AnswerActions } from '../components/AnswerActions';
+import { AnswerActionsContext } from '../components/AnswerActions/context';
+import { getVisibleAnswerReactions } from '../components/AnswerActions/utils';
 import { MessageBranch } from '../components/MessageBranch';
 import { RefreshingIndicator } from '../components/RefreshingIndicator';
 import {
@@ -153,14 +155,9 @@ const GroupMessage = memo<GroupMessageProps>(
     const streamingExpandLevel = useUserStore(
       userGeneralSettingsSelectors.workflowStreamingExpandLevel,
     );
-    const showStepDetails = use(ConversationStepDetailsContext);
     const workflowExpandLevel = useMemo(
-      () =>
-        resolveWorkflowExpandLevel(
-          defaultWorkflowExpandLevel ?? (showStepDetails ? 'full' : undefined),
-          streamingExpandLevel,
-        ),
-      [defaultWorkflowExpandLevel, showStepDetails, streamingExpandLevel],
+      () => resolveWorkflowExpandLevel(defaultWorkflowExpandLevel, streamingExpandLevel),
+      [defaultWorkflowExpandLevel, streamingExpandLevel],
     );
 
     // Collect fileList from all children blocks
@@ -235,9 +232,10 @@ const GroupMessage = memo<GroupMessageProps>(
     const addReaction = useConversationStore((s) => s.addReaction);
     const removeReaction = useConversationStore((s) => s.removeReaction);
     const userId = useUserStore(userProfileSelectors.userId)!;
-    const reactions = useMemo<EmojiReaction[]>(
-      () => metadata?.reactions || [],
-      [metadata?.reactions],
+    const hasAnswerActions = !!use(AnswerActionsContext) && !disableEditing;
+    const reactions = useMemo(
+      () => getVisibleAnswerReactions(metadata?.reactions, hasAnswerActions),
+      [metadata?.reactions, hasAnswerActions],
     );
 
     const handleReactionClick = useCallback(
@@ -299,20 +297,19 @@ const GroupMessage = memo<GroupMessageProps>(
         placement={'left'}
         time={createdAt}
         actionAddon={
-          reactions.length > 0 || (commentCount > 0 && commentTopicId) ? (
-            <>
-              {reactions.length > 0 && (
-                <ReactionDisplay
-                  isActive={isReactionActive}
-                  reactions={reactions}
-                  onReactionClick={handleReactionClick}
-                />
-              )}
-              {commentCount > 0 && commentTopicId && (
-                <MessageCommentBadge count={commentCount} messageId={id} topicId={commentTopicId} />
-              )}
-            </>
-          ) : undefined
+          <>
+            {!disableEditing && !editing && <AnswerActions answer={item} />}
+            {reactions.length > 0 && (
+              <ReactionDisplay
+                isActive={isReactionActive}
+                reactions={reactions}
+                onReactionClick={handleReactionClick}
+              />
+            )}
+            {commentCount > 0 && commentTopicId && (
+              <MessageCommentBadge count={commentCount} messageId={id} topicId={commentTopicId} />
+            )}
+          </>
         }
         actions={
           <>

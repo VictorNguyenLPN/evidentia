@@ -84,12 +84,8 @@ export const useChatInputDraft = () => {
     [storeApi],
   );
 
-  // The store instance survives topic switches, so a draftKey change is the
-  // conversation boundary: persist under the key the content was typed for
-  // (cancelling the pending debounce, which would otherwise save it under the
-  // new key), then swap the editor document in place. Focus last — the
-  // document swap would drop any focus applied earlier in the switch, and on
-  // mobile focusing would pop the keyboard on every switch.
+  // Save under the previous key before replacing the editor document.
+  // Restore focus only when this editor owned it before the switch.
   useEffect(
     () =>
       storeApi.subscribe((state, prevState) => {
@@ -99,10 +95,12 @@ export const useChatInputDraft = () => {
         if (prevState.draftKey) persistDraftFor(prevState.draftKey);
 
         const { editor } = state;
-        if (!canSerialize(editor)) return;
-        editor!.cleanDocument();
-        restoreDraft(editor!);
-        if (!state.mobile) editor!.focus();
+        if (!editor || !canSerialize(editor)) return;
+        const root = editor.getRootElement();
+        const hadFocus = !state.mobile && root?.contains(root.ownerDocument.activeElement);
+        editor.cleanDocument();
+        restoreDraft(editor);
+        if (hadFocus) editor.focus();
       }),
     [persistDraftFor, restoreDraft, saveDraftDebounced, storeApi],
   );

@@ -1,4 +1,4 @@
-import { Icon, Text } from '@lobehub/ui';
+import { Icon, Switch, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { ChevronRight } from 'lucide-react';
@@ -22,13 +22,28 @@ const styles = stylex.create({
   columns: {
     alignItems: 'start',
     columnGap: densityTokens['--lobe-density-gap'],
-    gridTemplateColumns: 'max-content minmax(0, 1fr) 16px',
+    gridTemplateColumns: 'minmax(2.5ch, max-content) minmax(0, 1fr) 16px',
   },
   excerpt: {
     marginBlockStart: 0,
     marginBlockEnd: `calc(${densityTokens['--lobe-density-line-height']} / 2)`,
     whiteSpace: 'pre-wrap',
     fontWeight: 400,
+  },
+  groupHeading: {
+    color: cssVar.colorTextSecondary,
+    marginBlockStart: densityTokens['--lobe-density-gap'],
+    marginBlockEnd: 0,
+    fontSize: densityTokens['--lobe-density-font-size'],
+    fontWeight: 500,
+  },
+  header: {
+    alignItems: 'center',
+    columnGap: 12,
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 4,
   },
   label: { display: 'block' },
   lines: { minWidth: 0 },
@@ -55,48 +70,71 @@ const styles = stylex.create({
     listStyle: 'none',
     paddingBlock: densityTokens['--lobe-density-gap'],
   },
+  toggle: { alignItems: 'center', display: 'inline-flex', gap: 8, minHeight: 28 },
   text: { fontWeight: 500, overflowWrap: 'anywhere' },
 });
 
 export const AnswerReferenceSection = ({
   children,
-  legacy,
+  heading: headingOverride,
+  onShowAllChange,
+  showAll,
 }: {
-  children?: ReactNode;
-  legacy?: ReactNode;
+  children: ReactNode;
+  heading?: string;
+  onShowAllChange?: (showAll: boolean) => void;
+  showAll: boolean;
 }) => {
   const { t } = useTranslation('chat');
-  const heading = t('publicLawSearch.sources');
+  const heading = headingOverride ?? t('publicLawSearch.sources');
+  const toggleLabel = t('publicLawSearch.showAllResults');
   return (
     <section {...stylex.props(styles.section)} aria-label={heading}>
-      <Text strong>{heading}</Text>
-      {children && <ol {...stylex.props(styles.references)}>{children}</ol>}
-      {legacy}
+      <div {...stylex.props(styles.header)}>
+        <Text strong>{heading}</Text>
+        {onShowAllChange && (
+          <label {...stylex.props(styles.toggle)}>
+            <Text type="secondary">{toggleLabel}</Text>
+            <Switch
+              aria-label={toggleLabel}
+              checked={showAll}
+              size="small"
+              onChange={onShowAllChange}
+            />
+          </label>
+        )}
+      </div>
+      {children}
     </section>
   );
 };
+
+export const AnswerReferenceList = ({
+  children,
+  heading,
+}: {
+  children: ReactNode;
+  heading?: string;
+}) => (
+  <>
+    {heading && <h4 {...stylex.props(styles.groupHeading)}>{heading}</h4>}
+    <ol {...stylex.props(styles.references)}>{children}</ol>
+  </>
+);
 
 export const AnswerReferenceExcerpt = ({ children }: { children: string }) => (
   <p {...stylex.props(styles.excerpt)}>{children}</p>
 );
 
 interface AnswerReferenceProps {
-  accessibleTitle?: string;
   children: ReactNode;
-  id: string;
-  number: number;
+  id?: string;
+  number?: number;
   preview?: string;
   title: string;
 }
 
-export const AnswerReference = ({
-  accessibleTitle,
-  children,
-  id,
-  number,
-  preview,
-  title,
-}: AnswerReferenceProps) => {
+export const AnswerReference = ({ children, id, number, preview, title }: AnswerReferenceProps) => {
   const { t } = useTranslation('chat');
   const [open, setOpen] = useState(false);
   const setScrollState = useConversationStore((s) => s.setScrollState);
@@ -109,13 +147,12 @@ export const AnswerReference = ({
       >
         <summary
           {...stylex.props(styles.columns, styles.summary)}
-          aria-label={t('publicLawSearch.openReference', {
-            number,
-            title: accessibleTitle ?? title,
-          })}
+          aria-label={
+            number === undefined ? title : t('publicLawSearch.openReference', { number, title })
+          }
           onClick={() => setScrollState({ autoScrollDetached: true })}
         >
-          <span {...stylex.props(styles.text)}>[{number}]</span>
+          <span {...stylex.props(styles.text)}>{number === undefined ? null : `[${number}]`}</span>
           <span {...stylex.props(styles.lines)}>
             <span {...stylex.props(styles.label, styles.text)}>{title}</span>
             {!open && preview && <span {...stylex.props(styles.preview)}>{preview}</span>}
@@ -129,7 +166,7 @@ export const AnswerReference = ({
         {open && (
           <div {...stylex.props(styles.columns, styles.bodyRow)}>
             <span aria-hidden {...stylex.props(styles.text, styles.numberSpacer)}>
-              [{number}]
+              {number === undefined ? null : `[${number}]`}
             </span>
             <div {...stylex.props(styles.body, styles.text)}>{children}</div>
           </div>

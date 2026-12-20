@@ -11,10 +11,8 @@ import { createEphemeralResetState } from '../../initialState';
 import { dataSelectors } from './selectors';
 
 vi.mock('@lobechat/conversation-flow', () => ({
-  parse: (messages: UIChatMessage[]) => ({
-    flatList: [...messages].sort((a, b) => a.createdAt - b.createdAt),
-    messageMap: Object.fromEntries(messages.map((m) => [m.id, m])),
-  }),
+  parseFlatList: (messages: UIChatMessage[]) =>
+    [...messages].sort((a, b) => a.createdAt - b.createdAt),
 }));
 
 vi.mock('@/libs/trpc/client', () => ({

@@ -107,6 +107,41 @@ describe('POST handler', () => {
   });
 
   describe('chat', () => {
+    it('returns retrieved law sources when Gemini stops before the first response chunk', async () => {
+      const messages = [{ content: 'Điều 123 quy định gì?', role: 'user' }];
+      request = new Request('https://test.com', {
+        body: JSON.stringify({ messages, model: 'test-model', publicLawDialogue: messages }),
+        headers: { [REQUEST_AGENT_ID_HEADER]: 'inbox-agent' },
+        method: 'POST',
+      });
+      const publicLaw = {
+        sources: [{ documentId: 'law-1', identity: '1/2025', title: 'Law 1' }],
+        status: 'found' as const,
+      };
+      vi.mocked(resolvePublicLawChatContext).mockResolvedValueOnce({ search: publicLaw });
+      const context = { finishReason: 'RECITATION' };
+      const errorType = AgentRuntimeErrorType.ProviderContentPolicyViolation;
+      const stop = {
+        error: { cause: { body: { context, provider: 'google' }, type: errorType } },
+        errorType,
+        provider: 'google',
+      };
+      const chat = vi.fn().mockResolvedValue(
+        new Response(new ReadableStream({ start: (controller) => controller.error(stop) }), {
+          headers: { 'content-type': 'text/event-stream' },
+        }),
+      );
+      vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime({ chat }));
+
+      const response = await POST(request, { params: Promise.resolve({ provider: 'google' }) });
+
+      expect(response.status).toBe(471);
+      await expect(response.json()).resolves.toMatchObject({
+        body: { context, provider: 'google', publicLaw },
+        errorType,
+      });
+    });
+
     it('turns off provider search when the Decision model skips web verification', async () => {
       const messages = [{ content: 'Translate this sentence.', role: 'user' }];
       request = new Request('https://test.com', {
@@ -141,7 +176,7 @@ describe('POST handler', () => {
     });
 
     it.each([RequestTrigger.Chat, RequestTrigger.FollowUp])(
-      'injects decision-selected evidence only for an interactive chat request (%s)',
+      'injects evidence only for an interactive chat request and streams matching model text (%s)',
       async (trigger) => {
         const publicLawDialogue = [{ content: 'Điều 123 quy định gì?', role: 'user' }];
         const messages = [{ content: 'Prepared chat input', role: 'user' }];
@@ -150,7 +185,8 @@ describe('POST handler', () => {
           headers: { [REQUEST_AGENT_ID_HEADER]: 'inbox-agent', [REQUEST_TRIGGER_HEADER]: trigger },
           method: 'POST',
         });
-        const providerOutput = 'event: text\ndata: "reply"\n\n';
+        const source = 'A person who commits the offense is subject to the applicable penalty.';
+        const providerOutput = `event: text\ndata: ${JSON.stringify(source)}\n\n`;
         const chat = vi.fn().mockResolvedValue(
           new Response(providerOutput, {
             headers: { 'content-type': 'text/event-stream' },
@@ -159,7 +195,7 @@ describe('POST handler', () => {
         vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime({ chat }));
         if (trigger === RequestTrigger.Chat)
           vi.mocked(resolvePublicLawChatContext).mockResolvedValueOnce({
-            context: 'Public source [1]',
+            context: `Public source [1]: ${source}`,
             search: { status: 'found' },
           });
 
@@ -176,7 +212,7 @@ describe('POST handler', () => {
             }),
           );
           expect(chat.mock.calls[0][0].messages).toEqual([
-            { content: 'Public source [1]', role: 'system' },
+            { content: `Public source [1]: ${source}`, role: 'system' },
             ...messages,
           ]);
           expect(await response.text()).toBe(

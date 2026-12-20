@@ -2,13 +2,9 @@
 
 import { Flexbox } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
-import { MoreHorizontal } from 'lucide-react';
 import { memo, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { ChatSections } from '@/features/LegalChat/ChatSections';
-import { NavItem } from '@/features/NavPanel/components/NavItem';
-import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 import { useGlobalStore } from '@/store/global';
@@ -17,31 +13,30 @@ import { useUserStore } from '@/store/user';
 import { preferenceSelectors } from '@/store/user/selectors';
 
 import { useScrollActiveTopicIntoView } from '../../hooks/useScrollActiveTopicIntoView';
-import { useNavigateToAgentTopics } from '../../hooks/useTopicNavigation';
+import { SidebarMoreChats } from '../../SidebarMoreChats';
 import { useScopedSidebarTopics } from '../../useScopedTopics';
 
 const FlatMode = memo(() => {
-  const { t } = useTranslation('chat');
-
-  const navigateToAgentTopics = useNavigateToAgentTopics();
   const topicPageSize = useGlobalStore(systemStatusSelectors.topicPageSize);
   const topicSortBy = useUserStore(preferenceSelectors.topicSortBy);
   const topicIncludeCompleted = useUserStore(preferenceSelectors.topicIncludeCompleted);
 
-  const [hasMore, isExpandingPageSize, activeAgentId, agentActiveTopicId] = useChatStore((s) => [
-    topicSelectors.hasMoreTopicsForSidebar(s),
-    topicSelectors.isExpandingPageSize(s),
-    s.activeAgentId,
+  const [agentActiveTopicId, showAgentPagination] = useChatStore((s) => [
     s.activeTopicId,
+    topicSelectors.hasMoreTopics(s) || topicSelectors.isExpandingPageSize(s),
   ]);
 
-  const agentTopicList = useChatStore(
-    topicSelectors.displayTopicsForSidebar(topicPageSize, topicSortBy, topicIncludeCompleted),
-    isEqual,
+  const visibleLimit = useChatStore(topicSelectors.sidebarTopicLimit(topicPageSize));
+  const selectTopics = useMemo(
+    () => topicSelectors.displayTopicsForSidebar(visibleLimit, topicSortBy, topicIncludeCompleted),
+    [visibleLimit, topicSortBy, topicIncludeCompleted],
   );
+  const agentTopicList = useChatStore(selectTopics, isEqual);
   const scoped = useScopedSidebarTopics(topicPageSize, topicSortBy, 'flat', topicIncludeCompleted);
   const activeTopicList = scoped.scope ? scoped.topics : agentTopicList;
   const activeTopicId = scoped.scope ? scoped.activeTopicId : agentActiveTopicId;
+  const scopedPagination = scoped.scope ? scoped : undefined;
+  const showPagination = scopedPagination?.hasMore ?? showAgentPagination;
   const renderedTopicIds = useMemo(
     () => activeTopicList?.map((topic) => topic.id).join(':') ?? '',
     [activeTopicList],
@@ -49,19 +44,11 @@ const FlatMode = memo(() => {
   const listRef = useScrollActiveTopicIntoView(activeTopicId, renderedTopicIds);
 
   return (
-    <Flexbox gap={1} ref={listRef}>
-      <ChatSections topics={activeTopicList ?? []} />
-      {scoped.scope && scoped.hasMore && (
-        <NavItem icon={MoreHorizontal} title={t('topic.viewAll')} onClick={scoped.loadMore} />
-      )}
-      {!scoped.scope && isExpandingPageSize && <SkeletonList rows={3} />}
-      {!scoped.scope && hasMore && !isExpandingPageSize && activeAgentId && (
-        <NavItem
-          icon={MoreHorizontal}
-          title={t('topic.viewAll')}
-          onClick={() => navigateToAgentTopics(activeAgentId)}
-        />
-      )}
+    <Flexbox ref={listRef}>
+      <ChatSections
+        pagination={showPagination && <SidebarMoreChats scoped={scopedPagination} />}
+        topics={activeTopicList ?? []}
+      />
     </Flexbox>
   );
 });

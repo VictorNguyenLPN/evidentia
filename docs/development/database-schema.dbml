@@ -4421,6 +4421,11 @@ table legal_document_embeddings {
   }
 }
 
+table legal_document_index_state {
+  id text [pk, not null]
+  revision integer [not null]
+}
+
 table legal_documents {
   id text [pk, not null]
   title text [not null]

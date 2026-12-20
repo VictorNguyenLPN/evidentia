@@ -43,4 +43,6 @@ compose config --quiet
 compose up -d --wait --wait-timeout 180
 test "$(docker inspect "$(compose ps -q lobe)" --format '{{.Image}}')" = \
      "$(docker image inspect "$EVIDENTIA_IMAGE" --format '{{.Id}}')"
-printf '%s\n' "$digest" > "$state/last-applied"
+# The workflow and operator verify external HTTPS and authenticated access separately.
+printf '%s\n' "$digest" > "$work/last-applied"
+mv -f "$work/last-applied" "$state/last-applied"

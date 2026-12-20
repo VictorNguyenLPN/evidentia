@@ -4,6 +4,7 @@ import { memo, useRef } from 'react';
 
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 
+import { ChatInputContextWindowSource, type ContextWindowSource } from './ContextWindowSource';
 import { ReasoningConfigLoader } from './ReasoningConfigLoader';
 import { createStore, Provider } from './store';
 import { DEFAULT_CHAT_INPUT_FEATURE } from './store/initialState';
@@ -12,6 +13,7 @@ import { StoreUpdater } from './StoreUpdater';
 
 interface ChatInputProviderProps extends StoreUpdaterProps {
   children: ReactNode;
+  contextWindowSource?: ContextWindowSource;
 }
 
 export const ChatInputProvider = memo<ChatInputProviderProps>(
@@ -21,6 +23,7 @@ export const ChatInputProvider = memo<ChatInputProviderProps>(
     children,
     contextSelectionKey,
     contextWindow,
+    contextWindowSource,
     draftKey,
     feature = DEFAULT_CHAT_INPUT_FEATURE,
     leftActions,
@@ -94,7 +97,9 @@ export const ChatInputProvider = memo<ChatInputProviderProps>(
           onVoiceMessageSend={onVoiceMessageSend}
         />
         <ReasoningConfigLoader />
-        {children}
+        <ChatInputContextWindowSource value={contextWindowSource}>
+          {children}
+        </ChatInputContextWindowSource>
       </Provider>
     );
   },

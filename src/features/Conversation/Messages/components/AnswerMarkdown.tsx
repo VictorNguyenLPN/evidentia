@@ -37,7 +37,11 @@ export const AnswerMarkdown = ({
   const [settled, setSettled] = useState(false);
   const hasWebCitations = !!(props.citations?.length || web?.sources.length);
   const hasReferences = Boolean(
-    references || web || publicLaw?.references?.length || publicLaw?.sources?.length,
+    references ||
+    web ||
+    publicLaw?.references?.length ||
+    publicLaw?.sources?.length ||
+    publicLaw?.status === 'failed',
   );
   const legalReferences = publicLaw?.references;
   const webPlugin = web?.plugin;
@@ -112,6 +116,7 @@ export const AnswerMarkdown = ({
             <AnswerSources
               content={children}
               hasWebCitations={hasWebCitations}
+              key={messageId}
               messageId={messageId}
               publicLaw={publicLaw}
               web={web}

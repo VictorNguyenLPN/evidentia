@@ -79,6 +79,7 @@ export class MessageModel {
   batchCreate: MessageWriteMutations['batchCreate'];
   createMessageQuery: MessageWriteMutations['createMessageQuery'];
   update: MessageWriteMutations['update'];
+  updateAssistantPublicLawSearch: MessageWriteMutations['updateAssistantPublicLawSearch'];
   updateMetadata: MessageWriteMutations['updateMetadata'];
 
   updatePluginState: MessagePluginStore['updatePluginState'];
@@ -200,6 +201,7 @@ export class MessageModel {
     this.batchCreate = writes.batchCreate;
     this.createMessageQuery = writes.createMessageQuery;
     this.update = writes.update;
+    this.updateAssistantPublicLawSearch = writes.updateAssistantPublicLawSearch;
     this.updateMetadata = writes.updateMetadata;
     this.updatePluginState = plugins.updatePluginState;
     this.updateMessagePlugin = plugins.updateMessagePlugin;

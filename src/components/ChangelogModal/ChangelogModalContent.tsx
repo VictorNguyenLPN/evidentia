@@ -26,7 +26,7 @@ const ChangelogModalContent = memo(() => {
         isLoading={isValidating}
         onRetry={revalidate}
       >
-        <Flexbox gap={16} padding={16} style={{ width: '100%' }}>
+        <Flexbox gap={16} padding={20} style={{ width: '100%' }}>
           <ChangelogContent data={data || []} />
         </Flexbox>
       </AsyncBoundary>

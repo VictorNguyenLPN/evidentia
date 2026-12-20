@@ -8,7 +8,7 @@ import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
 
 import { type CitationElement, renderCitationMarkup } from './answerCitationMarkup';
 import { AnswerReferenceCitation } from './AnswerReference';
-import { publicLawReferenceId } from './publicLawReference';
+import { publicLawReferenceId, publicLawReferenceLabel } from './publicLawReference';
 
 export const PUBLIC_LAW_CITATION_TAG = 'public-law-citation';
 
@@ -19,7 +19,7 @@ const citationNode = (reference: PublicLawReference): CitationElement => ({
   properties: {
     documentId: reference.documentId,
     referenceNumber: reference.number,
-    referenceTitle: reference.articlePath?.at(-1) ?? reference.title,
+    referenceTitle: publicLawReferenceLabel(reference),
   },
   tagName: PUBLIC_LAW_CITATION_TAG,
   type: 'element',

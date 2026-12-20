@@ -67,6 +67,12 @@ services:
     volumes:
       - 'fts-search-reindex-state:/app/.elasticsearch-reindex'
     restart: always
+    healthcheck:
+      test: ['CMD', '/bin/node', '/app/readiness.cjs']
+      interval: 10s
+      timeout: 8s
+      retries: 6
+      start_period: 30s
     networks:
       - lobe-network
       - edge
@@ -104,7 +110,7 @@ services:
       - edge
 
   postgresql:
-    image: paradedb/paradedb:latest-pg17
+    image: paradedb/paradedb:latest-pg17@sha256:8e5483653e2af1b904428dd025e4ac9564c01a4e10d3af196e73537f8cb94c3f
     container_name: lobe-postgres
     volumes:
       - './data:/var/lib/postgresql/data'

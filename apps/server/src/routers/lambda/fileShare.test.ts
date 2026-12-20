@@ -234,6 +234,17 @@ describe('file sharing', () => {
         userId: ownerId,
       })
       .returning();
+    await db.insert(documents).values({
+      content: 'Text from the shared PDF',
+      fileId: file.id,
+      fileType: 'custom/document',
+      source: file.url,
+      sourceType: 'file',
+      title: file.name,
+      totalCharCount: 24,
+      totalLineCount: 1,
+      userId: ownerId,
+    });
     const [page] = await db
       .insert(documents)
       .values({
@@ -267,6 +278,12 @@ describe('file sharing', () => {
     expect(listed.map((item) => item.id).sort()).toEqual([file.id, page.id].sort());
     const shareId = listed.find((item) => item.id === file.id)!.shareId!;
     expect(await viewerFiles.getSharedFile({ shareId })).toMatchObject({ isOwner: false });
+    await expect(viewerFiles.readSharedFileText({ shareId })).resolves.toBe(
+      'Text from the shared PDF',
+    );
+    await expect(
+      fileShareRouter.createCaller({ userId: strangerId }).readSharedFileText({ shareId }),
+    ).rejects.toMatchObject({ code: 'NOT_FOUND' });
     await expect(
       fileShareRouter.createCaller({ userId: strangerId }).getSharedFile({ shareId }),
     ).rejects.toMatchObject({ code: 'NOT_FOUND' });
@@ -281,6 +298,9 @@ describe('file sharing', () => {
     await grants.revokeViewer({ ...fileRef, viewerId });
     await grants.revokeViewer({ ...pageRef, viewerId });
     await expect(viewerFiles.getSharedFile({ shareId })).rejects.toMatchObject({
+      code: 'NOT_FOUND',
+    });
+    await expect(viewerFiles.readSharedFileText({ shareId })).rejects.toMatchObject({
       code: 'NOT_FOUND',
     });
     expect(await viewerDocs.getDocumentById({ id: page.id })).toBeUndefined();

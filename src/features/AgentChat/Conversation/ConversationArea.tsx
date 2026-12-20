@@ -29,6 +29,7 @@ import {
   ForwardMessageDispatcher,
   MessageForwardFooter,
 } from '@/features/Conversation/MessageForward';
+import { AnswerActionsContext } from '@/features/Conversation/Messages/components/AnswerActions/context';
 import { SplitDropZone } from '@/features/Conversation/SplitDropZone';
 import { useAgentContext } from '@/features/Conversation/useAgentContext';
 import { mergeConversationHooks } from '@/features/Conversation/utils/mergeConversationHooks';
@@ -61,6 +62,7 @@ const styles = stylex.create({
   landingScroll: { overflowY: 'auto' },
 });
 const pillRadius = { borderRadius: 999 };
+const savedAnswerActions = {};
 
 interface ConversationAreaProps {
   compactHome: boolean;
@@ -81,13 +83,12 @@ const Conversation = memo<ConversationAreaProps>((props) => {
   const location = useLocation();
   const query = new URLSearchParams(location.search);
   const [temporaryLocation, setTemporaryLocation] = useState<string>();
-  const newChat = compactHome && !agentContext.topicId && !query.get('chat');
-  const temporary = newChat && temporaryLocation === location.key;
+  const isDraft = !agentContext.topicId && !query.get('chat');
+  const showChatMode = compactHome && isDraft && !query.get('project');
+  const temporary = showChatMode && temporaryLocation === location.key;
   const context = temporary ? { ...agentContext, temporary: true } : agentContext;
   const localChat = useTemporaryChat(context.agentId, temporary);
-  const landing =
-    Boolean(home && !context.topicId && !query.get('chat') && !query.get('project')) &&
-    (!temporary || !localChat.messages.length);
+  const landing = Boolean(home && isDraft) && (!temporary || !localChat.messages.length);
   const messageDeepLink = useMessageDeepLink();
 
   // Get raw dbMessages from ChatStore for this context
@@ -170,7 +171,7 @@ const Conversation = memo<ConversationAreaProps>((props) => {
           compactHome && compactConversationColumnStyle,
         )}
       >
-        {newChat && (
+        {showChatMode && (
           <Flexbox horizontal align="center" flex="none" justify="center" paddingBlock={8}>
             <Segmented<'chat' | 'temporary'>
               size="middle"
@@ -210,36 +211,46 @@ const Conversation = memo<ConversationAreaProps>((props) => {
                 <TopicMigrationPlaceholder agentId={context.agentId} topicId={context.topicId} />
               ) : (
                 <RenderProfiler region={'messages'}>
-                  <CompactConversationContext value={compactHome}>
-                    <ChatList
-                      printable
-                      showStepDetails
-                      fitWelcome={landing}
-                      messageDeepLink={messageDeepLink}
-                      welcome={<AgentHome landing={landing} simple={compactHome} />}
-                      footerSlot={
-                        isSubagentThread ? (
-                          <Flexbox
-                            horizontal
-                            align={'center'}
-                            justify={'center'}
-                            paddingBlock={6}
-                            paddingInline={16}
-                          >
-                            <span
-                              style={{
-                                color: cssVar.colorTextDescription,
-                                fontSize: 12,
-                                textAlign: 'center',
-                              }}
+                  <AnswerActionsContext
+                    value={
+                      home && !isSubagentThread
+                        ? temporary
+                          ? localChat.answerActions
+                          : savedAnswerActions
+                        : null
+                    }
+                  >
+                    <CompactConversationContext value={compactHome}>
+                      <ChatList
+                        printable
+                        showStepDetails
+                        fitWelcome={landing}
+                        messageDeepLink={messageDeepLink}
+                        welcome={<AgentHome landing={landing} simple={compactHome} />}
+                        footerSlot={
+                          isSubagentThread ? (
+                            <Flexbox
+                              horizontal
+                              align={'center'}
+                              justify={'center'}
+                              paddingBlock={6}
+                              paddingInline={16}
                             >
-                              {t('thread.subagentReadOnlyHint')}
-                            </span>
-                          </Flexbox>
-                        ) : undefined
-                      }
-                    />
-                  </CompactConversationContext>
+                              <span
+                                style={{
+                                  color: cssVar.colorTextDescription,
+                                  fontSize: 12,
+                                  textAlign: 'center',
+                                }}
+                              >
+                                {t('thread.subagentReadOnlyHint')}
+                              </span>
+                            </Flexbox>
+                          ) : undefined
+                        }
+                      />
+                    </CompactConversationContext>
+                  </AnswerActionsContext>
                 </RenderProfiler>
               )}
             </Flexbox>

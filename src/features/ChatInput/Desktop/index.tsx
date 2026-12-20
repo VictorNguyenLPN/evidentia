@@ -15,13 +15,12 @@ import { ComposerExpandButton } from '@/features/ChatInput/components/ComposerEx
 import { useChatInputStore } from '@/features/ChatInput/store';
 import { LayoutContainerContext } from '@/features/DesktopLayoutContainer/LayoutContainerContext';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
-import { useChatStore } from '@/store/chat';
-import { chatSelectors } from '@/store/chat/selectors';
 import { useGlobalStore } from '@/store/global';
 import { systemStatusSelectors } from '@/store/global/selectors';
 
 import { ActionToolbar as ActionBar } from '../ActionBar';
 import { type ActionToolbarProps } from '../ActionBar';
+import { useStopOnEscape } from '../hooks/useStopOnEscape';
 import { InputEditor } from '../InputEditor';
 import { useSkillDrop } from '../InputEditor/ActionTag/useSkillDrop';
 import { type PlaceholderVariant } from '../InputEditor/Placeholder';
@@ -73,6 +72,7 @@ const inlineInputStyle = {
 
 const inlineInputSlots: ChatInputProps['styles'] = {
   body: {
+    containerType: 'inline-size',
     display: 'flex',
     flexDirection: 'column',
     gridArea: '2 / 2',
@@ -86,6 +86,8 @@ const inlineInputSlots: ChatInputProps['styles'] = {
 
 interface DesktopChatInputProps extends ActionToolbarProps {
   actionBarStyle?: React.CSSProperties;
+  /** Allow the primary chat to focus an idle desktop editor on mount. */
+  autoFocus?: boolean;
   /**
    * Collapse the editor to a single bordered row by dropping the action bar footer.
    * Send still works through the Enter keybinding; the rest of the chrome
@@ -121,6 +123,7 @@ interface DesktopChatInputProps extends ActionToolbarProps {
 
 const DesktopChatInput = memo<DesktopChatInputProps>(
   ({
+    autoFocus,
     showFootnote,
     showControlBar = true,
     compact = false,
@@ -144,20 +147,19 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
   }) => {
     const { t } = useTranslation('chat');
     const mobile = useIsMobileWeb();
+    const stopOnEscape = useStopOnEscape();
 
     const layoutContainerRef = use(LayoutContainerContext);
     const [chatInputHeight, updateSystemStatus] = useGlobalStore((s) => [
       systemStatusSelectors.chatInputHeight(s),
       s.updateSystemStatus,
     ]);
-    const [slashMenuRef, expand, showTypoBar, editor] = useChatInputStore((s) => [
+    const [slashMenuRef, expand, showTypoBar, contextSelectionKey] = useChatInputStore((s) => [
       s.slashMenuRef,
       s.expand,
       s.showTypoBar,
-      s.editor,
+      s.contextSelectionKey,
     ]);
-
-    const chatKey = useChatStore(chatSelectors.currentChatKey);
 
     // The ControlBar (or the custom slot standing in for it) hosts the
     // context-window token tag; without one, SendArea keeps it beside Send.
@@ -185,9 +187,8 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
     };
 
     useEffect(() => {
-      if (editor && !mobile) editor.focus();
       setExpand(false);
-    }, [chatKey, editor, mobile, setExpand]);
+    }, [contextSelectionKey, setExpand]);
 
     // Always mounted, at zero height while empty: mounting it with the first attachment
     // would skip its height transition (its first measurement never animates), and
@@ -209,7 +210,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
       <Skeleton radius={999} style={{ height: 32, minWidth: 64, width: 64 }} />
     ) : null;
     const noticeNode = !isConfigLoading && <ChatInputNotice />;
-    const inline = Boolean(leadingContent);
+    const inline = !mobile && Boolean(leadingContent);
     const inputStyle = inline
       ? { ...inlineInputStyle, ...inputContainerProps?.style }
       : inputContainerProps?.style;
@@ -247,9 +248,16 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
     ) : (
       leftSlotContent
     );
+    const footerLeading = mobile && leadingContent && (
+      <Flexbox horizontal align="center" gap={4} paddingInline={4}>
+        {leadingContent}
+        {noticeNode}
+      </Flexbox>
+    );
 
     const content = (
       <Flexbox
+        {...stopOnEscape}
         className={stylex.props(composerHoverMarker, expand && styles.fullscreen).className}
         gap={8}
         paddingBlock={expand ? 0 : showFootnote ? '0 12px' : '0 8px'}
@@ -267,7 +275,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
           footer={
             compact ? undefined : (
               <ChatInputActionBar
-                left={inline ? noticeNode : (loadingLeftSlot ?? leftSlot)}
+                left={inline ? noticeNode : (loadingLeftSlot ?? (footerLeading || leftSlot))}
                 style={actionBarStyle ?? { paddingRight: 8 }}
                 right={
                   loadingRightSlot ??
@@ -309,6 +317,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
           )}
         >
           <InputEditor
+            autoFocus={autoFocus && !hidden && !mobile}
             defaultRows={editorRows}
             initialContent={initialContent}
             placeholder={placeholder}

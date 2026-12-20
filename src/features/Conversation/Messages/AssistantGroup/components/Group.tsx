@@ -12,7 +12,10 @@ import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 import type { AssistantContentBlock } from '@/types/index';
 
-import { ConversationStepDetailsContext } from '../../../components/ConversationStepDetailsContext';
+import {
+  ConversationResponseActiveContext,
+  ConversationStepDetailsContext,
+} from '../../../components/ConversationStepDetailsContext';
 import { messageStateSelectors, useConversationStore } from '../../../store';
 import { MessageAggregationContext } from '../../Contexts/MessageAggregationContext';
 import { formatReasoningDuration } from '../toolDisplayNames';
@@ -189,11 +192,15 @@ const Group = memo<GroupChildrenProps>(
             lifted view that stays on screen. The key does not depend on the
             mcp_apps flag, so flags arriving after the first paint don't remount
             every segment. */}
-        {segments.map((segment) => (
-          <Fragment key={getChainSegmentKey(view, segment)}>
-            {renderChainSegment(view, segment, renderOptions)}
-          </Fragment>
-        ))}
+        <ConversationResponseActiveContext
+          value={showStepDetails ? view.isGenerating || view.hasActiveOperation : undefined}
+        >
+          {segments.map((segment) => (
+            <Fragment key={getChainSegmentKey(view, segment)}>
+              {renderChainSegment(view, segment, renderOptions)}
+            </Fragment>
+          ))}
+        </ConversationResponseActiveContext>
       </MessageAggregationContext>
     );
 
@@ -239,7 +246,6 @@ const Group = memo<GroupChildrenProps>(
       const durationMs = chainDurations[index] ?? 0;
       return (
         <ProcessFold
-          defaultExpanded={showStepDetails}
           durationText={durationMs >= 1000 ? formatReasoningDuration(durationMs) : undefined}
           key={view.id}
           stepCount={countAssistantLlmCalls(view.segments)}

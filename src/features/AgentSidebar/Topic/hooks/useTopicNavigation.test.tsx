@@ -4,12 +4,10 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { MobileNavDrawerContext } from '@/features/NavPanel/MobileDrawerContext';
+
 import { TopicListScopeContext } from '../TopicListScope';
-import {
-  useNavigateToAgentTopics,
-  useOpenActiveAgentTopics,
-  useTopicNavigation,
-} from './useTopicNavigation';
+import { useTopicNavigation } from './useTopicNavigation';
 
 const switchTopicMock = vi.hoisted(() => vi.fn());
 const toggleMobileTopicMock = vi.hoisted(() => vi.fn());
@@ -20,7 +18,6 @@ const chatStoreStateMock = vi.hoisted(() => ({
   activeAgentId: 'agent-1' as string | undefined,
   activeTopicId: undefined as string | undefined,
   switchTopic: undefined as unknown,
-  openAllTopicsDrawer: vi.fn(),
 }));
 const workspaceStoreStateMock = vi.hoisted(() => ({
   activeWorkspaceId: null as string | null,
@@ -82,6 +79,21 @@ describe('useTopicNavigation', () => {
     expect(switchTopicMock).not.toHaveBeenCalled();
   });
 
+  it('closes the Web navigation drawer when selecting a conversation there', async () => {
+    pathnameMock.mockReturnValue('/');
+    const closeDrawer = vi.fn();
+    const { result } = renderHook(() => useTopicNavigation(), {
+      wrapper: ({ children }) => (
+        <MobileNavDrawerContext value={closeDrawer}>{children}</MobileNavDrawerContext>
+      ),
+    });
+
+    await act(async () => result.current.navigateToTopic('saved-topic'));
+
+    expect(pushMock).toHaveBeenCalledWith('/?chat=saved-topic', { replace: true });
+    expect(closeDrawer).toHaveBeenCalledOnce();
+  });
+
   beforeEach(() => {
     pathnameMock.mockReset();
     focusTopicPopupMock.mockReset();
@@ -92,19 +104,5 @@ describe('useTopicNavigation', () => {
     chatStoreStateMock.activeTopicId = undefined;
     chatStoreStateMock.switchTopic = switchTopicMock;
     workspaceStoreStateMock.activeWorkspaceId = null;
-  });
-
-  it('offers no topics-page entry before an agent is active', () => {
-    chatStoreStateMock.activeAgentId = undefined;
-
-    const { result } = renderHook(() => useOpenActiveAgentTopics());
-
-    expect(result.current).toBeUndefined();
-  });
-  it('opens history in the drawer without an agent-management route', () => {
-    const { result } = renderHook(() => useNavigateToAgentTopics());
-    act(() => result.current('agent-1'));
-    expect(chatStoreStateMock.openAllTopicsDrawer).toHaveBeenCalledOnce();
-    expect(pushMock).not.toHaveBeenCalled();
   });
 });

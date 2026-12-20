@@ -21,6 +21,19 @@ const withoutGroupMemberAnchors = (messages: Message[]): Message[] => {
   return messages.some(isAnchor) ? messages.filter((message) => !isAnchor(message)) : messages;
 };
 
+const prepareMessages = (messages: Message[]): Message[] => {
+  // Pre-processing: Transform sub_agent messages before building helper maps
+  // This ensures FlatListBuilder and MessageCollector see the correct agentId
+  // and won't merge messages from different agents into the same group
+  // Only applies to scope: 'sub_agent' (agent-to-agent calls, not group orchestration)
+  return withoutGroupMemberAnchors(messages).map((msg) => {
+    if (msg.metadata?.scope === 'sub_agent' && msg.metadata?.subAgentId) {
+      return { ...msg, agentId: msg.metadata.subAgentId };
+    }
+    return msg;
+  });
+};
+
 /**
  * Main parse function - the brain of the conversation flow engine
  *
@@ -44,16 +57,7 @@ export function parse(
   messageGroups?: MessageGroupMetadata[],
   options?: ParseOptions,
 ): ParseResult {
-  // Pre-processing: Transform sub_agent messages before building helper maps
-  // This ensures FlatListBuilder and MessageCollector see the correct agentId
-  // and won't merge messages from different agents into the same group
-  // Only applies to scope: 'sub_agent' (agent-to-agent calls, not group orchestration)
-  const processedMessages = withoutGroupMemberAnchors(messages).map((msg) => {
-    if (msg.metadata?.scope === 'sub_agent' && msg.metadata?.subAgentId) {
-      return { ...msg, agentId: msg.metadata.subAgentId };
-    }
-    return msg;
-  });
+  const processedMessages = prepareMessages(messages);
 
   // Phase 1: Indexing
   // Build helper maps for O(1) access patterns
@@ -71,7 +75,7 @@ export function parse(
 
   // Phase 3b: Generate flatList for virtual list rendering
   // Implements RFC priority-based pattern matching
-  const flatList = transformer.flatten(processedMessages);
+  const flatList = finishFlatList(transformer.flatten(processedMessages), processedMessages);
 
   // Convert messageMap from Map to plain object for serialization
   // Clean up metadata for assistant messages with tools
@@ -141,6 +145,10 @@ export function parse(
     }
   });
 
+  return { contextTree, flatList, messageMap: messageMapObj };
+}
+
+const finishFlatList = (flatList: Message[], processedMessages: Message[]): Message[] => {
   // Transform supervisor messages in flatList
   // For non-grouped supervisor messages (e.g., supervisor summary without tools)
   // Note: sub_agent scope transformation is done in pre-processing phase (before buildHelperMaps)
@@ -173,11 +181,14 @@ export function parse(
   // finished. Recover only those callback cards into the render list; do not
   // pull their assistant descendants across branches (they may contradict the
   // active continuation).
+  const taskCallbacks = processedMessages.filter((message) => message.role === 'taskCallback');
+  if (taskCallbacks.length === 0) return processedFlatList;
+
   const visibleIds = new Set(processedFlatList.map((message) => message.id));
   const recoveredFlatList = [...processedFlatList];
-  const hiddenTaskCallbacks = processedMessages
-    .filter((message) => message.role === 'taskCallback' && !visibleIds.has(message.id))
-    .toSorted((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+  const hiddenTaskCallbacks = taskCallbacks
+    .filter((message) => !visibleIds.has(message.id))
+    .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
 
   for (const callback of hiddenTaskCallbacks) {
     const callbackTime = new Date(callback.createdAt).getTime();
@@ -188,9 +199,69 @@ export function parse(
     else recoveredFlatList.splice(insertAt, 0, callback);
   }
 
-  return {
-    contextTree,
-    flatList: recoveredFlatList,
-    messageMap: messageMapObj,
-  };
+  return recoveredFlatList;
+};
+
+interface PreviousFlatList {
+  flatList: Message[];
+  messages: Message[];
 }
+
+/**
+ * Reuse the projection for a text update on the visible, standalone leaf of a
+ * user turn. Other rows may be synthesized from several messages, so branch,
+ * tool, compression and metadata changes take the normal parser path.
+ */
+const replaceLeafText = (
+  messages: Message[],
+  previous: PreviousFlatList,
+): Message[] | undefined => {
+  const index = messages.length - 1;
+  const leaf = messages[index];
+  const before = previous.messages[index];
+  const parent = messages[index - 1];
+  if (
+    !leaf ||
+    !before ||
+    previous.messages.length !== messages.length ||
+    previous.flatList.at(-1) !== before ||
+    before.role !== 'assistant' ||
+    before.tools?.length ||
+    parent?.role !== 'user' ||
+    before.parentId !== parent.id ||
+    typeof leaf.content !== 'string'
+  )
+    return;
+
+  const { content: _previousContent, updatedAt: _previousUpdatedAt, ...previousFields } = before;
+  const { content: _content, updatedAt: _updatedAt, ...fields } = leaf;
+  const keys = Object.keys(fields) as (keyof typeof fields)[];
+  if (
+    keys.length !== Object.keys(previousFields).length ||
+    keys.some(
+      (key) => !Object.hasOwn(previousFields, key) || !Object.is(fields[key], previousFields[key]),
+    ) ||
+    previous.messages.some(
+      (message, i) =>
+        i < index &&
+        (message !== messages[i] || message.id === leaf.id || message.parentId === leaf.id),
+    )
+  )
+    return;
+
+  return previous.flatList.with(-1, leaf);
+};
+
+/** Parse only the visible transcript. Callers supplying a previous result must use the same scope. */
+export const parseFlatList = (
+  messages: Message[],
+  options?: ParseOptions,
+  previous?: PreviousFlatList,
+): Message[] => {
+  const updated = previous && replaceLeafText(messages, previous);
+  if (updated) return updated;
+
+  const prepared = prepareMessages(messages);
+  const transformer = new Transformer(buildHelperMaps(prepared, undefined, options?.threadId));
+  return finishFlatList(transformer.flatten(prepared), prepared);
+};

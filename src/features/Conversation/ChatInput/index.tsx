@@ -34,7 +34,6 @@ import { useAgentStore } from '@/store/agent';
 import { chatConfigByIdSelectors } from '@/store/agent/selectors';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors, topicSelectors } from '@/store/chat/selectors';
-import { selectCurrentTurnTodosFromMessages } from '@/store/chat/slices/message/selectors/dbMessage';
 import { messageMapKey } from '@/store/chat/utils/messageMapKey';
 import { fileChatSelectors, useFileStore } from '@/store/file';
 
@@ -51,6 +50,8 @@ import {
   useConversationStoreApi,
 } from '../store';
 import { TodoProgress } from '../TodoProgress';
+import { useWebSearchApprovals } from '../webSearchConsent/useWebSearchApprovals';
+import { createContextWindowSource } from './contextWindowSource';
 import { IdleCacheNotice } from './IdleCacheNotice';
 import { InputCompletionErrorAlert } from './InputCompletionErrorAlert';
 import { LinkedGoalTray } from './LinkedGoalTray';
@@ -63,7 +64,6 @@ import { useConversationChatInputUiState } from './useConversationChatInputUiSta
 import { useRestoreServerQueue } from './useRestoreServerQueue';
 import {
   clearSentAttachments,
-  getContextWindow,
   getConversationSendButtonProps,
   partitionSendableUploads,
   toChatInputMessages,
@@ -82,6 +82,7 @@ export interface ChatInputProps {
    * Whether to allow fullscreen expand button
    */
   allowExpand?: boolean;
+  autoFocus?: boolean;
   /**
    * Custom children to render instead of default Desktop component.
    * Use this to add custom UI like error alerts, MessageFromUrl, etc.
@@ -193,6 +194,7 @@ const ChatInput = memo<ChatInputProps>(
   ({
     actionBarStyle,
     allowExpand,
+    autoFocus,
     compact = false,
     disableFollowUpVariant,
     disableQueue,
@@ -221,7 +223,6 @@ const ChatInput = memo<ChatInputProps>(
     const { t } = useTranslation('chat');
     // ConversationStore state
     const storeApi = useConversationStoreApi();
-    const dbMessages = useConversationStore(dataSelectors.dbMessages);
     const context = useConversationStore((s) => s.context);
     const contextKey = useMemo(() => messageMapKey(context), [context]);
     useRestoreServerQueue(context, !disableQueue);
@@ -244,18 +245,13 @@ const ChatInput = memo<ChatInputProps>(
       chatConfigByIdSelectors.getEnableHistoryCountById(agentId || '')(s),
       chatConfigByIdSelectors.getHistoryCountById(agentId || '')(s),
     ]);
-    const chatInputMessages = useMemo(() => toChatInputMessages(dbMessages), [dbMessages]);
-    const contextWindow = useMemo(
-      () =>
-        getContextWindow(dbMessages, {
-          enableHistoryCount,
-          historyCount,
-        }),
-      [dbMessages, enableHistoryCount, historyCount],
+    const contextWindowSource = useMemo(
+      () => createContextWindowSource(storeApi, { enableHistoryCount, historyCount }),
+      [enableHistoryCount, historyCount, storeApi],
     );
     const getMessages = useCallback(
-      () => chatInputMessages.slice(-MAX_CONTEXT_MESSAGES),
-      [chatInputMessages],
+      () => toChatInputMessages(storeApi.getState().dbMessages, MAX_CONTEXT_MESSAGES),
+      [storeApi],
     );
     const updateInputMessage = useConversationStore((s) => s.updateInputMessage);
     const setEditor = useConversationStore((s) => s.setEditor);
@@ -297,7 +293,9 @@ const ChatInput = memo<ChatInputProps>(
     });
 
     const pendingInterventions = usePendingInterventions();
-    const hasPendingInterventions = pendingInterventions.length > 0;
+    const webSearchApprovals = useWebSearchApprovals();
+    const hasPendingInterventions =
+      pendingInterventions.length > 0 || webSearchApprovals.length > 0;
 
     // Send message error from ConversationStore
     const sendMessageErrorMsg = useConversationStore(messageStateSelectors.sendMessageError);
@@ -314,11 +312,9 @@ const ChatInput = memo<ChatInputProps>(
 
     // Detect whether TodoProgress will render (mirrors its own gating) so we
     // can square the top corners of OpStatusTray when it sits flush below.
-    const hasTodos = (selectCurrentTurnTodosFromMessages(dbMessages)?.items.length ?? 0) > 0;
+    const hasTodos = useConversationStore((s) => dataSelectors.currentTurnTodoItems(s).length > 0);
 
-    // Detect whether OpStatusTray will render so LinkedGoalTray — which sits flush
-    // below it — can square its top corners and merge with the status strip instead
-    // of showing a seam, and the send area can drop its duplicate running spinner.
+    // Match the tray's visibility when spacing adjacent controls.
     const hasOpStatus = useChatStore(isOpStatusVisible(context));
 
     // Computed state
@@ -557,7 +553,12 @@ const ChatInput = memo<ChatInputProps>(
       <WideScreenContainer
         style={{ position: 'relative', ...(skipScrollMarginWithList ? { marginTop: -12 } : null) }}
       >
-        {hasPendingInterventions && <InterventionBar interventions={pendingInterventions} />}
+        {hasPendingInterventions && (
+          <InterventionBar
+            interventions={pendingInterventions}
+            webSearchApprovals={webSearchApprovals}
+          />
+        )}
         {/* Keep the chat input mounted while an intervention panel is showing —
             unmounting would wipe the Lexical editor's in-memory document. */}
         <div style={{ display: hasPendingInterventions ? 'none' : 'contents' }}>
@@ -590,7 +591,7 @@ const ChatInput = memo<ChatInputProps>(
             {!disableQueue && hasQueuedMessages && <QueueTray />}
             <TodoProgress topAttached={!disableQueue && hasQueuedMessages} />
             <OpStatusTray topAttached={(!disableQueue && hasQueuedMessages) || hasTodos} />
-            {isDesktop && (
+            {isDesktop && feature?.agentActions !== false && (
               <LinkedGoalTray
                 topAttached={(!disableQueue && hasQueuedMessages) || hasTodos || hasOpStatus}
               />
@@ -598,6 +599,7 @@ const ChatInput = memo<ChatInputProps>(
           </Flexbox>
           <DesktopChatInput
             actionBarStyle={actionBarStyle}
+            autoFocus={autoFocus}
             borderRadius={12}
             compact={compact}
             controlBarSlot={controlBarSlot}
@@ -624,7 +626,7 @@ const ChatInput = memo<ChatInputProps>(
         allowExpand={allowExpand}
         canRecordVoiceMessage={canRecordVoiceMessage}
         contextSelectionKey={contextKey}
-        contextWindow={contextWindow}
+        contextWindowSource={contextWindowSource}
         draftKey={context.temporary ? undefined : contextKey}
         feature={feature}
         getMessages={getMessages}

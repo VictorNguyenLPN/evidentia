@@ -66,10 +66,6 @@ export interface ChatTopicState {
   agentTopicsViewMap: Record<string, TopicData>;
   /** Local-first bookkeeping for `agentTopicsViewMap`. */
   agentTopicsViewReplica: ReplicaState<TopicData>;
-  /**
-   * whether all topics drawer is open
-   */
-  allTopicsDrawerOpen: boolean;
   creatingTopic: boolean;
   /**
    * Ids of client-minted topics whose server row does not exist yet (the
@@ -147,7 +143,6 @@ export const initialTopicState: ChatTopicState = {
   agentTopicsViewMap: {},
   agentTopicsViewReplica: createReplicaState<TopicData>(),
   creatingTopicIds: [],
-  allTopicsDrawerOpen: false,
   creatingTopic: false,
   isSearchingTopic: false,
   pendingNewTopicLlm: undefined,

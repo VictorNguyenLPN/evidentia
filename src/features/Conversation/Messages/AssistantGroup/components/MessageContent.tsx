@@ -1,7 +1,7 @@
 import { deserializeParts } from '@lobechat/utils';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 
 import { LOADING_FLAT } from '@/const/message';
 import { AnswerMarkdown } from '@/features/Conversation/Messages/components/AnswerMarkdown';
@@ -10,6 +10,7 @@ import {
   NoReplyNotice,
   resolveNoReplyReason,
 } from '@/features/Conversation/Messages/components/NoReplyNotice';
+import { AnswerSources } from '@/features/Conversation/Messages/components/PublicLawSources';
 import { RichContentRenderer } from '@/features/Conversation/Messages/components/RichContentRenderer';
 import { useWebReferences } from '@/features/Conversation/Messages/components/WebReferences';
 
@@ -58,7 +59,7 @@ const MessageContent = memo<MessageContentProps>(
       messageStateSelectors.isAssistantGroupItemGenerating(id),
     );
 
-    const message = normalizeThinkTags(processWithArtifact(content ?? ''));
+    const message = useMemo(() => normalizeThinkTags(processWithArtifact(content)), [content]);
     const web = useWebReferences(isGenerating || hasTools ? undefined : id, message);
     // Once a tool call exists below this block's text, the text is already
     // finalized — skip the streaming/fade-in animation so settled content above
@@ -85,7 +86,22 @@ const MessageContent = memo<MessageContentProps>(
 
     const contentParts =
       isMultimodal && content ? deserializeParts(tempDisplayContent || content) : null;
-    if (contentParts) return <RichContentRenderer parts={contentParts} />;
+    if (contentParts)
+      return (
+        <>
+          <RichContentRenderer parts={contentParts} />
+          {!isGenerating && (search?.publicLaw || web) && (
+            <AnswerSources
+              content={message}
+              hasWebCitations={!!web?.sources.length}
+              key={id}
+              messageId={id}
+              publicLaw={search?.publicLaw}
+              web={web}
+            />
+          )}
+        </>
+      );
 
     const isSingleLine = (message || '').split('\n').length <= 2;
     const isToolSingleLine = hasTools && isSingleLine;

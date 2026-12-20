@@ -1,7 +1,11 @@
 // Disable the auto sort key eslint rule to make the code more logic and readable
-import { toComposerUserMessage } from '@lobechat/types';
+import { RequestTrigger, toComposerUserMessage } from '@lobechat/types';
 import { generateEntityId } from '@lobechat/utils';
 
+import {
+  canAskForWebSearch,
+  requestWebSearchConsent,
+} from '@/features/Conversation/webSearchConsent/request';
 import { resolveUserInterventionConfig } from '@/store/chat/slices/agentRun/actions/transports/gateway/execRequest';
 import { type ChatStore } from '@/store/chat/store';
 import { type StoreSetter } from '@/store/types';
@@ -50,7 +54,57 @@ export class ConversationLifecycleActionImpl {
     if (queueGateResult.kind === 'handled') return;
     const queueGate = queueGateResult.data;
 
-    const optimistic = await setupOptimisticTurn(this.#get, preflight, notify);
+    const topicId = preflight.operationContext.topicId;
+    const trigger = preflight.requestMetadata?.trigger;
+    const requiresWebAssessment =
+      !!topicId &&
+      (!trigger || trigger === RequestTrigger.Chat) &&
+      !preflight.onlyAddUserMessage &&
+      !preflight.firstSendWorktree &&
+      !preflight.context.groupId &&
+      !preflight.directMentionRoute &&
+      !preflight.hasMentionedAgents &&
+      !preflight.heterogeneousProvider &&
+      !preflight.operationContext.documentId &&
+      !preflight.files?.length &&
+      !preflight.contextSelections?.length &&
+      !preflight.pageSelections?.length &&
+      !preflight.localFileReferences.length &&
+      !preflight.selectedSkillIds.length &&
+      !preflight.selectedTools.length &&
+      canAskForWebSearch(preflight.agentId, preflight.message);
+    const optimistic = await setupOptimisticTurn(
+      this.#get,
+      preflight,
+      notify,
+      requiresWebAssessment,
+    );
+
+    if (requiresWebAssessment) {
+      const signal = optimistic.abortController.signal;
+      const receipt = await requestWebSearchConsent({
+        agentId: preflight.agentId,
+        messageId: optimistic.tempId,
+        question: preflight.message,
+        scope: `topic:${topicId}`,
+        signal,
+      });
+      if (signal.aborted) {
+        optimistic.cleanupTempMessages({
+          preserveOptimisticUser: Boolean(preflight.optimisticUserMessageId),
+        });
+        notify.detachUnacceptedCallerAbort();
+        optimistic.rollbackOptimisticTopic('sendMessage/rollbackOptimisticTopic');
+        optimistic.restoreUnacceptedVoiceMessageContext();
+        return;
+      }
+      if (receipt)
+        preflight.userMessageMetadata = {
+          ...preflight.userMessageMetadata,
+          webSearchReceipt: receipt,
+        };
+      optimistic.showOptimisticAssistant();
+    }
 
     if (
       preflight.firstSendWorktree &&
