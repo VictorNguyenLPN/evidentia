@@ -256,7 +256,11 @@ export class ClientLLMTransport implements LLMTransport {
     let publicLawSave: Promise<void> | undefined;
     const onGroundingUpdate = (search: GroundingSearch) => {
       this.dispatchMessage(assistantMessageId, { search });
-      if (topicId && !agentShareId && search.publicLaw?.status === 'found') {
+      if (
+        topicId &&
+        !agentShareId &&
+        (search.publicLaw?.status === 'found' || search.publicLaw?.webActivity)
+      ) {
         publicLawSave ??= messageService
           .batchMutateOrThrow([
             { id: assistantMessageId, type: 'updateMessage', value: { search } },
@@ -343,7 +347,8 @@ export class ClientLLMTransport implements LLMTransport {
           onErrorHandle: (error) => {
             const { publicLaw, ...body } = toRecord(error.body) ?? {};
             const search = PublicLawSearchSchema.safeParse(publicLaw).data;
-            if (search?.status === 'found') onGroundingUpdate({ publicLaw: search });
+            if (search?.status === 'found' || search?.webActivity)
+              onGroundingUpdate({ publicLaw: search });
             streamError = createStreamExecutionError(publicLaw ? { ...error, body } : error);
           },
           onFinish: async (

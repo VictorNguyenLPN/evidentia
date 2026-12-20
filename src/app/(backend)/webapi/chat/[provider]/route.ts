@@ -25,6 +25,7 @@ import {
   addPublicLawChatContext,
   resolvePublicLawChatContext,
 } from '@/server/services/publicLaw/chatContext';
+import { temporaryWebSearchScopePattern } from '@/server/services/publicLaw/webSearchConsent';
 import { type ChatStreamPayload } from '@/types/openai/chat';
 import { createErrorResponse } from '@/utils/errorResponse';
 import { getTracePayload } from '@/utils/trace';
@@ -75,9 +76,11 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
 
       // ============  2. create chat completion   ============ //
 
-      const { publicLawDialogue, ...data } = (await req.json()) as ChatStreamPayload & {
-        publicLawDialogue?: unknown;
-      };
+      const { publicLawDialogue, temporaryWebSearchScope, ...data } =
+        (await req.json()) as ChatStreamPayload & {
+          publicLawDialogue?: unknown;
+          temporaryWebSearchScope?: unknown;
+        };
       const trigger = req.headers.get(REQUEST_TRIGGER_HEADER) ?? RequestTrigger.Chat;
       const hasWebTool =
         Array.isArray(data.tools) &&
@@ -91,6 +94,12 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
               db: serverDB,
               messages: publicLawDialogue,
               signal: req.signal,
+              temporaryWebSearchScope:
+                typeof temporaryWebSearchScope === 'string' &&
+                temporaryWebSearchScopePattern.test(temporaryWebSearchScope)
+                  ? temporaryWebSearchScope
+                  : undefined,
+              topicId: req.headers.get(REQUEST_TOPIC_ID_HEADER) ?? undefined,
               userId,
               webSearchAvailable: hasWebTool || data.enabledSearch === true,
               workspaceId,
@@ -112,7 +121,7 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
           messages: addPublicLawChatContext(data.messages, publicLaw.context),
         }),
         ...(data.enabledSearch &&
-          publicLaw?.search.webDecision?.selected === false && {
+          (publicLaw?.search.webActivity || publicLaw?.search.webDecision?.selected === false) && {
             enabledSearch: false,
           }),
       };
@@ -139,7 +148,10 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
     } = e as ChatCompletionErrorPayload;
 
     const error = errorContent || e;
-    const publicLaw = publicLawSearch?.status === 'found' ? publicLawSearch : undefined;
+    const publicLaw =
+      publicLawSearch?.status === 'found' || publicLawSearch?.webActivity
+        ? publicLawSearch
+        : undefined;
     const cause = toRecord(toRecord(error)?.cause);
     const display = toRecord(cause?.body) ?? toRecord(res.body) ?? res;
     if (

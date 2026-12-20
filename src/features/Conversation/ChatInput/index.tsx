@@ -50,6 +50,7 @@ import {
   useConversationStoreApi,
 } from '../store';
 import { TodoProgress } from '../TodoProgress';
+import { useWebSearchApprovals } from '../webSearchConsent/useWebSearchApprovals';
 import { createContextWindowSource } from './contextWindowSource';
 import { IdleCacheNotice } from './IdleCacheNotice';
 import { InputCompletionErrorAlert } from './InputCompletionErrorAlert';
@@ -292,7 +293,9 @@ const ChatInput = memo<ChatInputProps>(
     });
 
     const pendingInterventions = usePendingInterventions();
-    const hasPendingInterventions = pendingInterventions.length > 0;
+    const webSearchApprovals = useWebSearchApprovals();
+    const hasPendingInterventions =
+      pendingInterventions.length > 0 || webSearchApprovals.length > 0;
 
     // Send message error from ConversationStore
     const sendMessageErrorMsg = useConversationStore(messageStateSelectors.sendMessageError);
@@ -550,7 +553,12 @@ const ChatInput = memo<ChatInputProps>(
       <WideScreenContainer
         style={{ position: 'relative', ...(skipScrollMarginWithList ? { marginTop: -12 } : null) }}
       >
-        {hasPendingInterventions && <InterventionBar interventions={pendingInterventions} />}
+        {hasPendingInterventions && (
+          <InterventionBar
+            interventions={pendingInterventions}
+            webSearchApprovals={webSearchApprovals}
+          />
+        )}
         {/* Keep the chat input mounted while an intervention panel is showing —
             unmounting would wipe the Lexical editor's in-memory document. */}
         <div style={{ display: hasPendingInterventions ? 'none' : 'contents' }}>

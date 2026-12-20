@@ -13,6 +13,7 @@ import {
   DEFAULT_MESSAGE_OPERATION_STATE,
   DEFAULT_OPERATION_STATE,
 } from '@/features/Conversation/types';
+import { requestWebSearchConsent } from '@/features/Conversation/webSearchConsent/request';
 import { chatService } from '@/services/chat';
 import { resolveAgentConfig } from '@/services/chat/mecha/agentConfigResolver';
 import { contextEngineering } from '@/services/chat/mecha/contextEngineering';
@@ -38,6 +39,7 @@ export const useTemporaryChat = (agentId: string, active: boolean) => {
   const [messages, setMessages] = useState<UIChatMessage[]>([]);
   const [generatingId, setGeneratingId] = useState<string>();
   const currentRequest = useRef<AbortController | undefined>(undefined);
+  const webSearchScope = useRef<string>(undefined);
   const transcript = useRef<UIChatMessage[]>([]);
 
   useLayoutEffect(() => {
@@ -45,7 +47,9 @@ export const useTemporaryChat = (agentId: string, active: boolean) => {
     setMessages([]);
     setGeneratingId(undefined);
     if (!active) return;
+    webSearchScope.current = `temporary:${crypto.randomUUID()}`;
     return () => {
+      webSearchScope.current = undefined;
       currentRequest.current?.abort();
       currentRequest.current = undefined;
       const key = messageMapKey({ agentId, temporary: true });
@@ -102,11 +106,30 @@ export const useTemporaryChat = (agentId: string, active: boolean) => {
       transcript.current = [...history, { ...assistant }];
       setMessages(transcript.current);
     };
-    update({});
+    transcript.current = history;
+    setMessages(history);
     setGeneratingId(assistant.id);
     params.onMessageAccepted?.();
 
     try {
+      const scope = webSearchScope.current;
+      if (
+        scope &&
+        !params.files?.length &&
+        !params.contextSelections?.length &&
+        !params.pageSelections?.length
+      ) {
+        const receipt = await requestWebSearchConsent({
+          agentId,
+          messageId: user.id,
+          question: user.content,
+          scope,
+          signal,
+        });
+        if (receipt) user.metadata = { ...user.metadata, webSearchReceipt: receipt };
+      }
+      signal.throwIfAborted();
+      update({});
       const documents = user.fileList?.length
         ? await ragService.getFileContents(
             user.fileList.map(({ id }) => id),
@@ -157,6 +180,7 @@ export const useTemporaryChat = (agentId: string, active: boolean) => {
           },
           publicLawDialogue: getPublicLawDialogue(history),
           signal,
+          temporaryWebSearchScope: scope,
         },
       );
     } catch (error) {
@@ -170,10 +194,15 @@ export const useTemporaryChat = (agentId: string, active: boolean) => {
     } finally {
       if (currentRequest.current === controller) {
         const updatedAt = Date.now();
-        update({
-          metadata: { ...assistant.metadata, processingDuration: updatedAt - assistant.createdAt },
-          updatedAt,
-        });
+        if (transcript.current.some(({ id }) => id === assistant.id)) {
+          update({
+            metadata: {
+              ...assistant.metadata,
+              processingDuration: updatedAt - assistant.createdAt,
+            },
+            updatedAt,
+          });
+        }
         currentRequest.current = undefined;
         setGeneratingId(undefined);
       }

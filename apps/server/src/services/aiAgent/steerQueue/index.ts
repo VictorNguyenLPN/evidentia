@@ -84,7 +84,7 @@ const mergeComposerUserMessages = (
 ): ComposerUserMessage | undefined => {
   const metadata: Record<string, unknown> = {};
   for (const key of COMPOSER_USER_MESSAGE_METADATA_KEYS) {
-    if (key === 'mcpAppSource') continue;
+    if (key === 'mcpAppSource' || key === 'webSearchReceipt') continue;
     const values = messages.flatMap((message): unknown[] => message?.metadata?.[key] ?? []);
     if (values.length) metadata[key] = values;
   }
@@ -92,6 +92,10 @@ const mergeComposerUserMessages = (
     messages.map((message) => message?.metadata?.mcpAppSource),
   );
   if (mcpAppSource) metadata.mcpAppSource = mcpAppSource;
+  // The evidence receipt belongs to one exact question, never the merged prompt.
+  if (messages.length === 1 && messages[0]?.metadata?.webSearchReceipt) {
+    metadata.webSearchReceipt = messages[0].metadata.webSearchReceipt;
+  }
   const editorData = messages.length === 1 ? messages[0]?.editorData : undefined;
 
   return toComposerUserMessage({ editorData, metadata: metadata as MessageMetadata });

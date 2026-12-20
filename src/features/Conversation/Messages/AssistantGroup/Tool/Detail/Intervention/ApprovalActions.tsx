@@ -1,12 +1,11 @@
-import { registerPendingHotkeyCard } from '@lobechat/shared-tool-ui/pending-hotkeys';
 import type { BuiltinRememberApproval, DynamicInterventionResolver } from '@lobechat/types';
 import { safeParseJSON } from '@lobechat/utils';
-import { Button, Flexbox, Tooltip } from '@lobehub/ui';
+import { Button, Tooltip } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { CircleStop, CornerDownLeft, Zap } from 'lucide-react';
+import { CircleStop, Zap } from 'lucide-react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { clientInterventionAudits } from '@/store/chat/slices/agentRun/actions/transports/client/interventionAudits';
@@ -14,8 +13,8 @@ import { useToolStore } from '@/store/tool';
 import { toolSelectors } from '@/store/tool/selectors';
 import { useUserStore } from '@/store/user';
 import { useDensity } from '@/styles/density';
-import { densityTokens } from '@/styles/density.stylex';
 
+import { ApprovalDecisionControls } from '../../../../../components/ApprovalDecisionControls';
 import { useConversationResourceAccess } from '../../../../../hooks/useConversationResourceAccess';
 import { useConversationStore } from '../../../../../store';
 import {
@@ -30,7 +29,6 @@ import {
   resolveRememberAction,
 } from './approvalGate';
 import { type ApprovalMode } from './index';
-import { isSubmitShortcutBlockedByTarget } from './submitShortcutGuard';
 
 /** The audit this client runs for a tool's dynamic approval, to re-check calls after a remember. */
 const rememberAuditFor = (config: unknown) => {
@@ -67,60 +65,9 @@ interface ApprovalActionsProps {
 type Choice = ApprovalChoice;
 
 const styles = stylex.create({
-  container: {
-    width: '100%',
-  },
-  footer: {
-    display: 'flex',
-    gap: '8px',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    marginBlockStart: '8px',
-  },
-  number: {
-    flexShrink: 0,
-    width: '18px',
-    fontVariantNumeric: 'tabular-nums',
-    color: cssVar.colorTextTertiary,
-  },
-  option: {
-    cursor: 'pointer',
-    display: 'flex',
-    gap: '8px',
-    alignItems: 'center',
-    minHeight: '40px',
-    paddingBlock: '7px',
-    paddingInline: densityTokens['--lobe-density-card-padding'],
-    borderRadius: `calc(${cssVar.borderRadiusLG} - 2px)`,
-    color: { 'default': cssVar.colorTextSecondary, ':hover': cssVar.colorText },
-    backgroundColor: { 'default': null, ':hover': cssVar.colorFillTertiary },
-    backgroundImage: { 'default': null, ':hover': 'none' },
-    transition: 'background 120ms, color 120ms',
-  },
-  optionCompact: {
-    minHeight: '30px',
-    paddingBlock: '5px',
-    fontSize: '13px',
-  },
-  optionLabel: {
-    flex: '1',
-    lineHeight: 1.4,
-  },
-  optionList: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '2px',
-    borderRadius: cssVar.borderRadiusLG,
-    outline: { 'default': null, ':focus-visible': `2px solid ${cssVar.colorPrimary}` },
-    outlineOffset: '2px',
-  },
-  optionSelected: {
-    color: cssVar.colorText,
-    backgroundColor: cssVar.colorFillSecondary,
-    backgroundImage: 'none',
-  },
   rejectInput: {
     'flex': '1',
+    'minWidth': 0,
     'width': '100%',
     'padding': '0',
     'borderStyle': 'none',
@@ -131,29 +78,15 @@ const styles = stylex.create({
     'color': { 'default': cssVar.colorText, ':disabled': cssVar.colorTextSecondary },
     'backgroundColor': 'transparent',
     'backgroundImage': 'none',
-    'outlineStyle': 'none',
+    'outlineStyle': { 'default': 'none', ':focus-visible': 'solid' },
+    'outlineWidth': '2px',
+    'outlineColor': cssVar.colorPrimary,
+    'outlineOffset': '2px',
     'cursor': { 'default': null, ':disabled': 'pointer' },
-    '::placeholder': { color: cssVar.colorTextSecondary },
+    '::placeholder': { color: cssVar.colorTextTertiary },
   },
   rejectInputCompact: {
     fontSize: '13px',
-  },
-  footerCompact: {
-    marginBlockStart: '6px',
-  },
-  shortcutHint: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    marginInlineStart: '6px',
-    color: cssVar.colorTextTertiary,
-  },
-  submitButton: {
-    minWidth: '88px',
-    height: '36px',
-    borderRadius: `calc(${cssVar.borderRadiusLG} - 2px)`,
-  },
-  submitButtonCompact: {
-    height: '28px',
   },
 });
 
@@ -258,7 +191,7 @@ const ApprovalActions = memo<ApprovalActionsProps>(
     ]);
     const submitBlocked = isChoiceSubmitBlocked(effectiveChoice, approveDisabled);
     const handleSubmit = useCallback(async () => {
-      if (loading || isMessageCreating || !canUseResource || submitBlocked) return;
+      if (loading || stopping || isMessageCreating || !canUseResource || submitBlocked) return;
       setLoading(true);
       try {
         if (effectiveChoice === 'reject') {
@@ -308,6 +241,7 @@ const ApprovalActions = memo<ApprovalActionsProps>(
       rejectAndContinueToolCall,
       rememberAction,
       rememberOption,
+      stopping,
       submitBlocked,
     ]);
 
@@ -319,7 +253,7 @@ const ApprovalActions = memo<ApprovalActionsProps>(
      * The mode is persisted first: the server continuation reads it.
      */
     const handleSwitchToAutoRun = useCallback(async () => {
-      if (loading || isMessageCreating || !canUseResource || approveDisabled) return;
+      if (loading || stopping || isMessageCreating || !canUseResource || approveDisabled) return;
       setLoading(true);
       try {
         await updateHumanIntervention({ approvalMode: 'auto-run' });
@@ -345,75 +279,14 @@ const ApprovalActions = memo<ApprovalActionsProps>(
       loading,
       messageId,
       onBeforeApprove,
+      stopping,
       updateHumanIntervention,
     ]);
 
-    // When choice flips to reject (via click on row, '2', or arrow), pull focus
-    // into the inline input so the user can start typing the reason immediately.
-    useEffect(() => {
-      if (choice === 'reject') {
-        rejectInputRef.current?.focus();
-      }
-    }, [choice]);
-
-    // Use 1/2/↑/↓ to switch choices and Enter to submit from the focused card.
-    // The reject input owns its own Enter / ↑ handling.
-    // Kept fresh in a ref so the shared-arbiter registration below stays
-    // mount-stable while the handler always sees current state.
-    const containerRef = useRef<HTMLDivElement>(null);
-    const onKeyDownRef = useRef<(e: KeyboardEvent) => void>(() => {});
-    useEffect(() => {
-      onKeyDownRef.current = (e: KeyboardEvent) => {
-        if (isSubmitShortcutBlockedByTarget(e.target as HTMLElement | null)) return;
-        if (e.metaKey || e.ctrlKey || e.altKey) return;
-        // Digit keys select the matching numbered row directly.
-        if (/^[1-9]$/.test(e.key)) {
-          const next = choices[Number(e.key) - 1];
-          if (next) {
-            e.preventDefault();
-            setChoice(next);
-          }
-          return;
-        }
-        switch (e.key) {
-          case 'ArrowUp':
-          case 'ArrowDown': {
-            e.preventDefault();
-            setChoice((c) => {
-              const idx = choices.indexOf(c);
-              const delta = e.key === 'ArrowUp' ? -1 : 1;
-              const nextIdx = (idx + delta + choices.length) % choices.length;
-              return choices[nextIdx];
-            });
-            break;
-          }
-          case 'Enter': {
-            if (e.shiftKey || e.repeat) return;
-            e.preventDefault();
-            void handleSubmit();
-            break;
-          }
-          // No default
-        }
-      };
-    }, [choices, handleSubmit]);
-
-    // A shared listener gives each keypress to at most one pending card.
-    useEffect(() => {
-      if (!canUseResource) return;
-      return registerPendingHotkeyCard({
-        // The footer may be portaled away from the intervention body, so
-        // containment covers the whole owning surface (marked with
-        // `data-pending-hotkey-scope`: InterventionBar / global approval
-        // card), falling back to the footer itself when rendered inline.
-        contains: (node) => {
-          const el = containerRef.current;
-          if (!el) return false;
-          return (el.closest('[data-pending-hotkey-scope]') ?? el).contains(node);
-        },
-        onKeyDown: (e) => onKeyDownRef.current(e),
-      });
-    }, [canUseResource]);
+    const selectChoice = (next: Choice) => {
+      setChoice(next);
+      if (next === 'reject') rejectInputRef.current?.focus();
+    };
 
     const handleRejectInputKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
       if (e.defaultPrevented || e.nativeEvent.isComposing || e.keyCode === 229) return;
@@ -430,8 +303,6 @@ const ApprovalActions = memo<ApprovalActionsProps>(
       }
     };
 
-    const rejectNumber = choices.indexOf('reject') + 1;
-
     const approveLabelFor = (c: 'approve' | 'approve-remember') => {
       const keys = approveChoiceLabelKeys({ apiName, choice: c, identifier });
       return t(keys.tool, { defaultValue: t(keys.shared), ns: 'plugin' });
@@ -441,113 +312,79 @@ const ApprovalActions = memo<ApprovalActionsProps>(
     // controls — the run belongs to a member who can use the agent.
     if (!canUseResource) return null;
 
-    return (
-      <Flexbox className={stylex.props(styles.container).className} ref={containerRef}>
-        <div
-          aria-label={t('tool.intervention.approvalMode')}
-          {...stylex.props(styles.optionList)}
-          ref={optionListRef}
-          role="radiogroup"
-          tabIndex={0}
+    const actions = (
+      <>
+        {showSwitchToAutoRun && (
+          <Tooltip title={t('tool.intervention.switchToAutoRunDesc')}>
+            <Button
+              disabled={loading || stopping || isMessageCreating || approveDisabled}
+              icon={Zap}
+              size={buttonSize}
+              type={'default'}
+              onClick={handleSwitchToAutoRun}
+            >
+              {t('tool.intervention.switchToAutoRun')}
+            </Button>
+          </Tooltip>
+        )}
+        <Button
+          disabled={loading || isMessageCreating}
+          icon={CircleStop}
+          loading={stopping}
+          size={buttonSize}
+          type={'text'}
+          onClick={handleStop}
         >
-          {choices.map((c, index) => {
-            if (c === 'reject') {
-              return (
-                <div
-                  aria-checked={choice === 'reject'}
-                  {...stylex.props(
-                    styles.option,
-                    compact && styles.optionCompact,
-                    choice === 'reject' && styles.optionSelected,
-                  )}
-                  key={c}
-                  role="radio"
-                  onClick={() => {
-                    setChoice('reject');
-                    rejectInputRef.current?.focus();
-                  }}
-                >
-                  <span {...stylex.props(styles.number)}>{rejectNumber}.</span>
-                  <input
-                    aria-label={t('tool.intervention.rejectReasonPlaceholder')}
-                    {...stylex.props(styles.rejectInput, compact && styles.rejectInputCompact)}
-                    disabled={loading || isMessageCreating}
-                    placeholder={t('tool.intervention.rejectReasonPlaceholder')}
-                    ref={rejectInputRef}
-                    type="text"
-                    value={reason}
-                    onChange={(e) => setReason(e.target.value)}
-                    onClick={(e) => e.stopPropagation()}
-                    onFocus={() => setChoice('reject')}
-                    onKeyDown={handleRejectInputKeyDown}
-                  />
-                </div>
-              );
-            }
+          {t('tool.intervention.stop')}
+        </Button>
+      </>
+    );
+    const options = choices.map((option) =>
+      option === 'reject'
+        ? {
+            details: (
+              <input
+                aria-label={t('tool.intervention.rejectReasonLabel')}
+                {...stylex.props(styles.rejectInput, compact && styles.rejectInputCompact)}
+                disabled={loading || stopping || isMessageCreating}
+                placeholder={t('tool.intervention.rejectReasonPlaceholder')}
+                ref={rejectInputRef}
+                type="text"
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+                onClick={(e) => e.stopPropagation()}
+                onFocus={() => setChoice('reject')}
+                onKeyDown={handleRejectInputKeyDown}
+              />
+            ),
+            id: option,
+            label: t('tool.intervention.reject'),
+          }
+        : {
+            disabled: approveDisabled,
+            id: option,
+            label: approveLabelFor(option),
+          },
+    );
 
-            return (
-              <div
-                aria-checked={effectiveChoice === c}
-                aria-disabled={approveDisabled || undefined}
-                {...stylex.props(
-                  styles.option,
-                  compact && styles.optionCompact,
-                  effectiveChoice === c && styles.optionSelected,
-                )}
-                key={c}
-                role="radio"
-                onClick={() => setChoice(c)}
-              >
-                <span className={stylex.props(styles.number).className}>{index + 1}.</span>
-                <span className={stylex.props(styles.optionLabel).className}>
-                  {approveLabelFor(c)}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-
-        <div {...stylex.props(styles.footer, compact && styles.footerCompact)}>
-          <Button
-            disabled={loading || isMessageCreating}
-            icon={CircleStop}
-            loading={stopping}
-            size={buttonSize}
-            type={'text'}
-            onClick={handleStop}
-          >
-            {t('tool.intervention.stop')}
-          </Button>
-          {showSwitchToAutoRun && (
-            <Tooltip title={t('tool.intervention.switchToAutoRunDesc')}>
-              <Button
-                disabled={loading || isMessageCreating || approveDisabled}
-                icon={Zap}
-                size={buttonSize}
-                type={'default'}
-                onClick={handleSwitchToAutoRun}
-              >
-                {t('tool.intervention.switchToAutoRun')}
-              </Button>
-            </Tooltip>
-          )}
-          <Button
-            disabled={isMessageCreating || submitBlocked}
-            loading={loading}
-            size={buttonSize}
-            type={'primary'}
-            className={
-              stylex.props(styles.submitButton, compact && styles.submitButtonCompact).className
-            }
-            onClick={handleSubmit}
-          >
-            {t('tool.intervention.submit')}
-            <span {...stylex.props(styles.shortcutHint)}>
-              <CornerDownLeft size={12} />
-            </span>
-          </Button>
-        </div>
-      </Flexbox>
+    return (
+      <ApprovalDecisionControls
+        actions={actions}
+        choice={effectiveChoice}
+        choices={options}
+        disabled={isMessageCreating || stopping}
+        label={t('tool.intervention.reviewAction')}
+        optionListRef={optionListRef}
+        submitDisabled={submitBlocked}
+        submitting={loading}
+        submitLabel={t(
+          effectiveChoice === 'reject'
+            ? 'tool.intervention.rejectAndContinue'
+            : 'tool.intervention.approve',
+        )}
+        onChoiceChange={selectChoice}
+        onSubmit={handleSubmit}
+      />
     );
   },
 );

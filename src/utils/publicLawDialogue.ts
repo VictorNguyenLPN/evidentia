@@ -1,6 +1,7 @@
 export type PublicLawDialogueMessage = {
   content: string;
   role: 'user' | 'assistant';
+  webSearchReceipt?: string;
 };
 
 /** Take the raw dialogue before file, memory, tool and project context injection. */
@@ -14,6 +15,18 @@ export const getPublicLawDialogue = (messages: unknown): PublicLawDialogueMessag
     if (message?.role !== 'user' && message?.role !== 'assistant') return [];
     if (typeof message.content !== 'string') return [];
     const content = message.content.slice(0, 1500).trim();
-    return content ? [{ content, role: message.role }] : [];
+    const receipt = message.metadata?.webSearchReceipt ?? message.webSearchReceipt;
+    return content
+      ? [
+          {
+            content,
+            role: message.role,
+            ...(message === messages[lastUserIndex] &&
+              typeof receipt === 'string' && {
+                webSearchReceipt: receipt,
+              }),
+          },
+        ]
+      : [];
   });
 };

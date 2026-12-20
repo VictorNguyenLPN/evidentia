@@ -1,6 +1,7 @@
 import { ChatInput } from '@lobehub/editor/react';
 import * as stylex from '@stylexjs/stylex';
 import { memo, useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { useDensity } from '@/styles/density';
 
@@ -11,17 +12,22 @@ import {
   getInterventionBatch,
   type PendingIntervention,
 } from '../store/slices/data/pendingInterventions';
+import { WebSearchApprovalCard } from '../webSearchConsent/ApprovalCard';
+import type { PendingWebSearchConsent } from '../webSearchConsent/request';
 import { InterventionContent } from './InterventionContent';
 import { InterventionTabBar } from './InterventionTabBar';
 import { styles } from './style';
+import { interventionTabLabelKey } from './tabLabel';
 
 interface InterventionBarProps {
   interventions: PendingIntervention[];
+  webSearchApprovals: PendingWebSearchConsent[];
 }
 
-const InterventionBar = memo<InterventionBarProps>(({ interventions }) => {
+const InterventionBar = memo<InterventionBarProps>(({ interventions, webSearchApprovals }) => {
   const [activeId, setActiveId] = useState<string | null>(null);
   const { compact } = useDensity();
+  const { t } = useTranslation(['chat', 'plugin']);
   const [actionsPortalTarget, setActionsPortalTarget] = useState<HTMLDivElement | null>(null);
   const [approveAllLoading, setApproveAllLoading] = useState(false);
 
@@ -31,24 +37,13 @@ const InterventionBar = memo<InterventionBarProps>(({ interventions }) => {
   // actions apply.
   const { canUseResource } = useConversationResourceAccess();
 
-  // Derive the active index from the stored toolCallId.
-  // Falls back to the first intervention when the previously active one is resolved.
-  const activeIndex = useMemo(() => {
-    if (activeId) {
-      const idx = interventions.findIndex((i) => i.toolCallId === activeId);
-      if (idx >= 0) return idx;
-    }
-    return 0;
-  }, [interventions, activeId]);
-
-  const handleTabChange = useCallback(
-    (index: number) => {
-      setActiveId(interventions[index]?.toolCallId ?? null);
-    },
-    [interventions],
-  );
-
+  const tabIds = [
+    ...interventions.map(({ toolCallId }) => `tool:${toolCallId}`),
+    ...webSearchApprovals.map(({ ticket }) => `web:${ticket}`),
+  ];
+  const activeIndex = activeId ? Math.max(0, tabIds.indexOf(activeId)) : 0;
   const activeIntervention = interventions[activeIndex];
+  const activeWebSearch = webSearchApprovals[activeIndex - interventions.length];
 
   // The active card's own parallel batch. `interventions` spans the whole
   // conversation, so approve-all must never act on the raw list.
@@ -67,16 +62,17 @@ const InterventionBar = memo<InterventionBarProps>(({ interventions }) => {
     }
   }, [approveAllLoading, approveAllToolCalls, batch]);
 
-  if (!activeIntervention) return null;
+  if (!activeIntervention && !activeWebSearch) return null;
 
   // Tabs still list every pending call so nothing is hidden; only the batch
   // action is scoped to the active turn.
-  const hasMultipleCards = interventions.length > 1;
+  const hasMultipleCards = tabIds.length > 1;
   const canApproveBatch = canApproveInterventionBatch(batch);
 
   return (
     <ChatInput
       data-pending-hotkey-scope
+      aria-label={t('workflow.awaitingConfirmation')}
       className={stylex.props(styles.container).className}
       // The card's action row — Stop sits beside Submit inside `ApprovalActions`
       // and the whole row portals in here.
@@ -87,6 +83,7 @@ const InterventionBar = memo<InterventionBarProps>(({ interventions }) => {
       // size to its content: a card taller than the old minimum is unaffected.
       minHeight={0}
       resize={false}
+      role="region"
       footer={
         <div
           {...stylex.props(styles.actions, compact && styles.actionsCompact)}
@@ -97,20 +94,36 @@ const InterventionBar = memo<InterventionBarProps>(({ interventions }) => {
       {hasMultipleCards && (
         <InterventionTabBar
           activeIndex={activeIndex}
-          interventions={interventions}
           approveAll={
             canUseResource && canApproveBatch
               ? { count: batch.length, loading: approveAllLoading, onApprove: handleApproveAll }
               : undefined
           }
-          onTabChange={handleTabChange}
+          labels={[
+            ...interventions.map((item) => {
+              const labelKey = interventionTabLabelKey(item);
+              return labelKey
+                ? t(labelKey, { defaultValue: item.apiName, ns: 'plugin' })
+                : item.apiName;
+            }),
+            ...webSearchApprovals.map(() => t('webSearchConsent.toolLabel')),
+          ]}
+          onTabChange={(index) => setActiveId(tabIds[index] ?? null)}
         />
       )}
-      <InterventionContent
-        actionsPortalTarget={actionsPortalTarget}
-        intervention={activeIntervention}
-        key={activeIntervention.toolCallId}
-      />
+      {activeWebSearch ? (
+        <WebSearchApprovalCard
+          actionsPortalTarget={actionsPortalTarget}
+          key={activeWebSearch.ticket}
+          pending={activeWebSearch}
+        />
+      ) : (
+        <InterventionContent
+          actionsPortalTarget={actionsPortalTarget}
+          intervention={activeIntervention}
+          key={activeIntervention.toolCallId}
+        />
+      )}
     </ChatInput>
   );
 });

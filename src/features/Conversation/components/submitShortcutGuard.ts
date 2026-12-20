@@ -7,7 +7,7 @@ export const isSubmitShortcutBlockedByTarget = (target: HTMLElement | null): boo
   return (
     target.isContentEditable ||
     !!target.closest?.(
-      'input, textarea, button, a, select, [role="button"], [role="menuitem"], [role="option"], [role="tab"]',
+      'input, textarea, button, a, select, summary, [role="button"], [role="menuitem"], [role="option"], [role="tab"]',
     )
   );
 };

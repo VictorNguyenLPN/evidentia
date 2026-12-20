@@ -9,6 +9,7 @@ import { localHeteroRunFeeRouter } from './localHeteroRunFee';
 import { operationStatusRouter } from './operationStatus';
 import { runControlRouter } from './runControl';
 import { serverDefaultHeteroRouter } from './serverDefaultHetero';
+import { webSearchConsentRouter } from './webSearchConsent';
 
 export { bridgeLegacyResumeToSourceIntervention } from './exec';
 export {
@@ -30,4 +31,5 @@ export const aiAgentRouter = mergeRouters(
   runControlRouter,
   heteroRouter,
   localHeteroRunFeeRouter,
+  webSearchConsentRouter,
 );

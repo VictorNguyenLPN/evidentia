@@ -1,5 +1,5 @@
-import type { PublicLawReference, PublicLawSearch } from '@lobechat/types';
-import { Flexbox, Icon, Text } from '@lobehub/ui';
+import type { PublicLawReference, PublicLawSearch, WebSearchActivity } from '@lobechat/types';
+import { Button, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { ListChecks, Search } from 'lucide-react';
@@ -7,6 +7,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
+import { revokeWebSearchConsent } from '@/features/Conversation/webSearchConsent/request';
 import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
 import { legalSectionId } from '@/features/SharedLegal/toc';
 import { legalDocumentActions } from '@/store/legalDocument/action';
@@ -50,7 +51,7 @@ const styles = stylex.create({
 });
 
 export const PublicLawSearchStatus = ({
-  search: { decisionExplanation, references, sources, status, webDecision },
+  search: { decisionExplanation, references, sources, status, webActivity, webDecision },
 }: {
   search: PublicLawSearch;
 }) => {
@@ -130,6 +131,63 @@ export const PublicLawSearchStatus = ({
           </Flexbox>
         </Flexbox>
       ))}
+      {webActivity && <WebConsentStep activity={webActivity} />}
+    </Flexbox>
+  );
+};
+
+const WebConsentStep = ({ activity }: { activity: WebSearchActivity }) => {
+  const { t } = useTranslation('chat');
+  const { density } = useDensity();
+  const [revocation, setRevocation] = useState<'idle' | 'pending' | 'revoked' | 'failed'>('idle');
+  const scope = activity.scope;
+
+  return (
+    <Flexbox horizontal align="flex-start" gap={6} style={STEP_TRIGGER_STYLES[density].trigger}>
+      <StepStatusBox>
+        <Icon color={cssVar.colorTextSecondary} icon={Search} />
+      </StepStatusBox>
+      <Flexbox gap={2}>
+        <Text type="secondary">{t(`webSearchConsent.activity.${activity.status}`)}</Text>
+        <Text type="secondary">{t(`webSearchConsent.choice.${activity.choice}`)}</Text>
+        <span {...stylex.props(styles.decisionExplanation)}>
+          {activity.reason || t('webSearchConsent.reason')}
+        </span>
+        {activity.status !== 'declined' && (
+          <span {...stylex.props(styles.decisionExplanation)}>
+            {t('webSearchConsent.query', { query: activity.query })}
+          </span>
+        )}
+        {activity.sources.map(({ title, url }) => (
+          <a
+            key={url}
+            {...stylex.props(styles.sourceLink)}
+            href={url}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {title}
+          </a>
+        ))}
+        {scope && revocation !== 'revoked' && (
+          <Button
+            loading={revocation === 'pending'}
+            size="small"
+            style={{ alignSelf: 'flex-start' }}
+            type="text"
+            onClick={async () => {
+              setRevocation('pending');
+              const revoked = await revokeWebSearchConsent(scope).catch(() => false);
+              setRevocation(revoked ? 'revoked' : 'failed');
+            }}
+          >
+            {t('webSearchConsent.revoke')}
+          </Button>
+        )}
+        {(revocation === 'revoked' || revocation === 'failed') && (
+          <Text type="secondary">{t(`webSearchConsent.${revocation}`)}</Text>
+        )}
+      </Flexbox>
     </Flexbox>
   );
 };

@@ -20,6 +20,7 @@ describe('aiAgentRouter procedures', () => {
 
 function expected(): Array<[name: string, type: 'mutation' | 'query']> {
   return [
+    ['assessWebSearch', 'mutation'],
     ['beginLocalHeteroRunFee', 'mutation'],
     ['beginServerDefaultHeterogeneousOperation', 'mutation'],
     ['cancelServerDefaultHeterogeneousOperation', 'mutation'],
@@ -54,9 +55,11 @@ function expected(): Array<[name: string, type: 'mutation' | 'query']> {
     ['resolveAgentIntervention', 'mutation'],
     ['resolveAgentInterventionBySource', 'mutation'],
     ['resolveHeteroIntervention', 'mutation'],
+    ['resolveWebSearch', 'mutation'],
     ['resumeClientLlmWait', 'mutation'],
     ['retryWorktreeTurn', 'mutation'],
     ['returnHeteroSteer', 'mutation'],
+    ['revokeWebSearch', 'mutation'],
     ['scheduleAgentRun', 'mutation'],
     ['setHeteroCollaborationMode', 'mutation'],
     ['setHeteroPermissionMode', 'mutation'],

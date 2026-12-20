@@ -33,6 +33,7 @@ describe('isSubmitShortcutBlockedByTarget', () => {
     expect(isSubmitShortcutBlockedByTarget(el('button'))).toBe(true);
     expect(isSubmitShortcutBlockedByTarget(el('a'))).toBe(true);
     expect(isSubmitShortcutBlockedByTarget(el('select'))).toBe(true);
+    expect(isSubmitShortcutBlockedByTarget(el('summary'))).toBe(true);
   });
 
   it('blocks when the target is nested inside an ARIA button/menuitem/option', () => {

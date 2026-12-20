@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   decide: vi.fn(),
   findDocument: vi.fn(),
   findSettings: vi.fn(),
+  readWebSearchReceipt: vi.fn(),
   retrieve: vi.fn(),
 }));
 
@@ -31,6 +32,10 @@ vi.mock('@/server/modules/ModelRuntime', () => ({
   initModelRuntimeFromDB: async () => ({ decide: mocks.decide }),
 }));
 vi.mock('./search', () => ({ retrievePublicLaw: mocks.retrieve }));
+vi.mock('./webSearchConsent', () => ({
+  readWebSearchReceipt: mocks.readWebSearchReceipt,
+  topicWebSearchScope: (topicId: string) => `topic:${topicId}`,
+}));
 
 const input = {
   agentId: 'inbox-agent',
@@ -48,6 +53,41 @@ const decision = (searchProbability: number, followUpProbability = 0) => ({
 
 describe('public document chat context', () => {
   beforeEach(() => vi.resetAllMocks());
+
+  it('uses the approved web excerpts as input and retains activity even when legal lookup is skipped', async () => {
+    const content = 'What is the latest official Python release?';
+    const evidence = {
+      excerpt: 'Official downloads',
+      title: 'Python',
+      url: 'https://www.python.org/downloads/',
+    };
+    const activity = {
+      choice: 'once',
+      query: content,
+      sources: [{ title: evidence.title, url: evidence.url }],
+      status: 'found',
+    };
+    mocks.readWebSearchReceipt.mockResolvedValue({ activity, evidence: [evidence] });
+    mocks.decide.mockResolvedValue(decision(0));
+    const result = await resolvePublicLawChatContext({
+      ...input,
+      messages: [{ content, metadata: { webSearchReceipt: 'receipt' }, role: 'user' }],
+      topicId: 'current-topic',
+    });
+    expect(mocks.readWebSearchReceipt).toHaveBeenCalledWith(
+      { userId: input.userId },
+      'topic:current-topic',
+      'receipt',
+      content,
+    );
+    expect(result?.context).toContain(evidence.excerpt);
+    expect(result?.context).toContain(evidence.url);
+    expect(result?.search).toEqual({ status: 'skipped', webActivity: activity });
+    expect(mocks.decide).toHaveBeenCalledWith(
+      expect.objectContaining({ state: { conversation: [{ content, role: 'user' }] } }),
+      expect.anything(),
+    );
+  });
 
   it.each([
     'tìm cho tôi nội dung của điều 123 bộ luật hình sự 2015',

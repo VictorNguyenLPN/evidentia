@@ -343,7 +343,7 @@ export class ServerLLMTransport implements LLMTransport {
 
   async runAttempt(input: LLMAttemptInput): Promise<LLMAttemptExecution> {
     const publicLaw = input.state.world?.publicLawSearch;
-    if (input.assistantMessageId && publicLaw?.status === 'found') {
+    if (input.assistantMessageId && (publicLaw?.status === 'found' || publicLaw?.webActivity)) {
       try {
         const saved = await this.ctx.messageModel.updateAssistantPublicLawSearch(
           input.assistantMessageId,

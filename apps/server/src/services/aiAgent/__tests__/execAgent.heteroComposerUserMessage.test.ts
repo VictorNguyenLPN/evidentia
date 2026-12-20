@@ -291,7 +291,15 @@ describe('AiAgentService.execAgent - hetero runs keep the composer-authored user
       heterogeneousProvider: { systemContext: 'Agent rules', type: 'claude-code' },
     } as any;
 
-    service = new AiAgentService({} as any, 'test-user-id');
+    service = new AiAgentService(
+      {
+        query: {
+          agents: { findFirst: vi.fn().mockResolvedValue({ id: heteroAgentConfig.id }) },
+          sessions: { findFirst: vi.fn().mockResolvedValue(undefined) },
+        },
+      } as any,
+      'test-user-id',
+    );
   });
 
   afterEach(() => {
@@ -324,6 +332,7 @@ describe('AiAgentService.execAgent - hetero runs keep the composer-authored user
         xml: '<p>Selected page paragraph</p>',
       },
     ],
+    webSearchReceipt: 'db293c06-ca38-44c1-b52f-63c88440fddf',
   } satisfies Required<ComposerUserMessageMetadata>;
 
   it('persists every composer-authored field and the rich text on the user message', async () => {
