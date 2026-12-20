@@ -143,6 +143,19 @@ const InputEditor = memo<{
     // view-level General access on the bound agent/group = full read-only input,
     // matching the workspace-viewer treatment (ChatInputNotice explains why).
     const { canUseResource } = useChatInputResourceAccess();
+    const editable = canCreateContent && canUseResource;
+    const inputLabel = t('input.messageLabel');
+    useEffect(
+      () =>
+        editor?.getLexicalEditor()?.registerRootListener((root) => {
+          if (!root) return;
+          root.setAttribute('role', 'textbox');
+          root.setAttribute('aria-label', inputLabel);
+          root.setAttribute('aria-multiline', 'true');
+          root.setAttribute('aria-readonly', String(!editable));
+        }),
+      [editable, editor, inputLabel],
+    );
     const userId = useUserStore(userProfileSelectors.userId);
     const agentId = useAgentId();
     const inputHistoryScope = useMemo(() => ({ agentId, userId }), [agentId, userId]);
@@ -645,7 +658,7 @@ const InputEditor = memo<{
           pasteAsPlainText
           className={className}
           content={initialContent}
-          editable={canCreateContent && canUseResource}
+          editable={editable}
           editor={editor}
           getPopupContainer={() => (slashMenuRef as any)?.current ?? null}
           {...{ slashPlacement }}

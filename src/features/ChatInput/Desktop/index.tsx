@@ -210,7 +210,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
       <Skeleton radius={999} style={{ height: 32, minWidth: 64, width: 64 }} />
     ) : null;
     const noticeNode = !isConfigLoading && <ChatInputNotice />;
-    const inline = Boolean(leadingContent);
+    const inline = !mobile && Boolean(leadingContent);
     const inputStyle = inline
       ? { ...inlineInputStyle, ...inputContainerProps?.style }
       : inputContainerProps?.style;
@@ -248,6 +248,12 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
     ) : (
       leftSlotContent
     );
+    const footerLeading = mobile && leadingContent && (
+      <Flexbox horizontal align="center" gap={4} paddingInline={4}>
+        {leadingContent}
+        {noticeNode}
+      </Flexbox>
+    );
 
     const content = (
       <Flexbox
@@ -269,7 +275,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
           footer={
             compact ? undefined : (
               <ChatInputActionBar
-                left={inline ? noticeNode : (loadingLeftSlot ?? leftSlot)}
+                left={inline ? noticeNode : (loadingLeftSlot ?? (footerLeading || leftSlot))}
                 style={actionBarStyle ?? { paddingRight: 8 }}
                 right={
                   loadingRightSlot ??

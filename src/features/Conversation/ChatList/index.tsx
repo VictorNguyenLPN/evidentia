@@ -4,6 +4,7 @@ import type { UIChatMessage } from '@lobechat/types';
 import { Flexbox } from '@lobehub/ui';
 import type { ReactNode } from 'react';
 import { memo, use, useCallback, useEffect, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
 import { getMessageListCacheIdentity, isMessageListServerVerified } from '@/services/message/cache';
@@ -175,6 +176,7 @@ const ChatListContent = memo<ChatListProps>(
     rememberReadingPosition,
     showWelcome,
   }) => {
+    const { t } = useTranslation('chat');
     // The chat store owns the transcript; this view keeps its sync mounted.
     const context = useConversationStore((s) => s.context);
     const paging = context.messageReadMode === 'forward' ? 'forward' : 'backward';
@@ -439,6 +441,7 @@ const ChatListContent = memo<ChatListProps>(
         <AsyncError
           error={refreshError.error}
           retrying={refreshError.isRetrying}
+          title={t('chatList.loadError')}
           variant={'page'}
           onRetry={refreshError.retry}
         />
@@ -457,7 +460,9 @@ const ChatListContent = memo<ChatListProps>(
       return (
         <Flexbox height={'100%'} style={{ minHeight: 0, overflow: 'hidden' }}>
           {headerSlot && <WideScreenContainer>{headerSlot}</WideScreenContainer>}
-          <SkeletonList />
+          <Flexbox aria-label={t('chatList.loading')} flex={1} role="status">
+            <SkeletonList />
+          </Flexbox>
         </Flexbox>
       );
     }

@@ -1,9 +1,16 @@
 import { cssVar, Icon, Tooltip } from '@lobehub/ui';
+import * as stylex from '@stylexjs/stylex';
 import { LoaderCircleIcon } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useChatInputStore } from '../store';
+
+const styles = stylex.create({
+  indicator: {
+    animationName: { 'default': null, '@media (prefers-reduced-motion: reduce)': 'none' },
+  },
+});
 
 /**
  * A small spinner at the head of the send area while the agent runs, so it sits
@@ -23,6 +30,7 @@ const RunningIndicator = memo(() => {
       <Icon
         spin
         aria-label={t('input.running')}
+        className={stylex.props(styles.indicator).className}
         color={cssVar.colorTextTertiary}
         data-testid="chat-input-running-indicator"
         icon={LoaderCircleIcon}

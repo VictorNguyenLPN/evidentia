@@ -75,7 +75,7 @@ const Placeholder = memo<PlaceholderProps>(
                       as={'span'}
                       keys={wrapperShortcut}
                       style={{ color: 'inherit' }}
-                      styles={{ kbdStyle: { color: 'inhert' } }}
+                      styles={{ kbdStyle: { color: 'inherit' } }}
                       variant={'borderless'}
                     />
                   ),
@@ -84,7 +84,7 @@ const Placeholder = memo<PlaceholderProps>(
             ),
           }}
         />
-        {!showAgentAssignmentHint && !isHeterogeneous && '...'}
+        {!showAgentAssignmentHint && !isHeterogeneous && '…'}
       </Flexbox>
     );
   },

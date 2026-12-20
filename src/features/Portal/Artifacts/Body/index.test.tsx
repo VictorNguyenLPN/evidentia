@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ArtifactDisplayMode } from '@/store/chat/slices/portal/initialState';
@@ -21,8 +21,8 @@ const mockArtifactState = vi.hoisted(() => ({
 
 vi.mock('@lobehub/ui', async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  Flexbox: ({ children, style }: { children: ReactNode; style?: CSSProperties }) => (
-    <div data-testid={style?.overflow === 'auto' ? 'artifact-scroll-container' : undefined}>
+  Flexbox: ({ children, role, tabIndex }: ComponentProps<'div'>) => (
+    <div role={role} tabIndex={tabIndex}>
       {children}
     </div>
   ),
@@ -44,6 +44,8 @@ vi.mock('@lobehub/ui', async (importOriginal) => ({
     </pre>
   ),
 }));
+
+vi.mock('../DisplayToolbar', () => ({ DisplayToolbar: () => null }));
 
 vi.mock('@/store/chat', () => ({
   useChatStore: Object.assign(
@@ -91,13 +93,23 @@ describe('ArtifactsUI', () => {
     mockArtifactState.setState.mockClear();
   });
 
+  it('explains when the opened artifact has no source', () => {
+    mockArtifactState.artifactContent = '';
+    mockArtifactState.isMessageGenerating = false;
+
+    render(<ArtifactsUI />);
+
+    expect(screen.getByRole('status')).toHaveTextContent('artifacts.empty');
+    expect(screen.queryByTestId('artifact-code')).toBeNull();
+  });
+
   it('shows scrollable source while an HTML artifact is still streaming', () => {
     render(<ArtifactsUI />);
 
     expect(screen.getByTestId('artifact-code')).toHaveTextContent('<script>');
     expect(screen.getByTestId('artifact-code')).toHaveAttribute('data-animated', 'true');
     expect(screen.getByTestId('artifact-code')).toHaveAttribute('data-language', 'html');
-    expect(screen.getByTestId('artifact-scroll-container')).toBeDefined();
+    expect(screen.getByRole('region')).toHaveAttribute('tabindex', '0');
     expect(screen.queryByTestId('artifact-preview')).toBeNull();
     expect(mockArtifactState.setState).not.toHaveBeenCalled();
   });

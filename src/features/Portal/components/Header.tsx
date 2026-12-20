@@ -16,13 +16,14 @@ import { useHeaderActionSize } from '@/styles/density';
 import { PortalMoreMenuSlot } from './PortalMoreMenu/context';
 
 const Header = memo<{
+  onBeforeClose?: () => void;
   onClose?: () => void;
   paddingInline?: number;
   rightExtra?: ReactNode;
   /** Overrides the default block/inline padding, e.g. for a full-height tab strip. */
   style?: CSSProperties;
   title: ReactNode;
-}>(({ onClose, paddingInline = 8, rightExtra, style, title }) => {
+}>(({ onBeforeClose, onClose, paddingInline = 8, rightExtra, style, title }) => {
   const headerActionSize = useHeaderActionSize(true);
   const { t } = useTranslation('common');
   const location = useLocation();
@@ -68,6 +69,7 @@ const Header = memo<{
             size={headerActionSize}
             title={t('close')}
             onClick={() => {
+              onBeforeClose?.();
               if (onClose) {
                 onClose();
                 return;

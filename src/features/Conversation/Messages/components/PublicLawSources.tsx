@@ -98,7 +98,7 @@ export const PublicLawSearchStatus = ({
       {steps.map(({ explanation, icon, label }) => (
         <Flexbox
           horizontal
-          align={explanation ? 'flex-start' : 'center'}
+          align={explanation ? 'flex-start' : 'flex-start'}
           gap={6}
           key={label}
           style={STEP_TRIGGER_STYLES[density].trigger}
@@ -329,13 +329,13 @@ export const AnswerSources = ({
     >
       {visibleLawReferences.length > 0 && (
         <>
-          {showAll && (
+          {/* {showAll && (
             <Text type="secondary">
               {t('publicLawSearch.retrievedChunks', {
                 count: lawReferences.reduce((total, { excerpts }) => total + excerpts.length, 0),
               })}
             </Text>
-          )}
+          )} */}
           <PublicLawReferenceList
             cited={new Set(references?.map(({ number }) => number))}
             messageId={messageId}

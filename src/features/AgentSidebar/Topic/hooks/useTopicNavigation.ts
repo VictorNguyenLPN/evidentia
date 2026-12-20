@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react';
 
 import { useActiveWorkspaceSlug } from '@/business/client/hooks/useActiveWorkspaceSlug';
 import { legalChatPath } from '@/features/LegalChat/navigation';
+import { useCloseMobileNavDrawer } from '@/features/NavPanel/MobileDrawerContext';
 import { useFocusTopicPopup } from '@/features/TopicPopupGuard/useTopicPopupsRegistry';
 import { buildWorkspaceAwarePath } from '@/features/Workspace/workspaceAwarePath';
 import { useActiveLocation } from '@/hooks/useActiveLocation';
@@ -29,6 +30,7 @@ export const useTopicNavigation = () => {
   const [activeAgentId, activeTopicId] = useChatStore((s) => [s.activeAgentId, s.activeTopicId]);
   const router = useQueryRoute();
   const toggleConfig = useGlobalStore((s) => s.toggleMobileTopic);
+  const closeDrawer = useCloseMobileNavDrawer();
   const activeWorkspaceSlug = useActiveWorkspaceSlug();
   const routeAgentId = params.aid ?? agentRoute?.agentId ?? activeAgentId;
   // Read the canonical query before chat state finishes hydrating.
@@ -59,9 +61,10 @@ export const useTopicNavigation = () => {
         ),
         { replace: true },
       );
+      closeDrawer?.();
       toggleConfig(false);
     },
-    [scope, activeWorkspaceSlug, router, toggleConfig],
+    [scope, activeWorkspaceSlug, router, closeDrawer, toggleConfig],
   );
 
   return {

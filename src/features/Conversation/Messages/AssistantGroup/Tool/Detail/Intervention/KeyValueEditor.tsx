@@ -13,12 +13,12 @@ const styles = stylex.create({
   form: {
     position: 'relative',
     width: '100%',
-    minWidth: '600px',
+    minWidth: 0,
     padding: '8px',
     borderRadius: cssVar.borderRadiusLG,
   },
   error: { fontSize: '12px', color: cssVar.colorError },
-  formItem: { marginBlockEnd: '4px' },
+  formItem: { marginBlockEnd: '4px', minWidth: 0 },
   input: { fontFamily: cssVar.fontFamilyCode, fontSize: '12px' },
   row: { position: 'relative' },
   title: { marginBlockEnd: '4px', color: cssVar.colorTextTertiary },
@@ -103,8 +103,8 @@ const KeyValueEditor = memo<KeyValueEditorProps>(({ initialValue = {}, onFinish,
   return (
     <Form autoComplete="off" className={stylex.props(styles.form).className} form={form} gap={0}>
       <Flexbox horizontal className={stylex.props(styles.title).className} gap={8}>
-        <Flexbox flex={1}>key</Flexbox>
-        <Flexbox flex={4}>value</Flexbox>
+        <Flexbox flex={2}>{t('updateArgs.form.key')}</Flexbox>
+        <Flexbox flex={3}>{t('updateArgs.form.value')}</Flexbox>
       </Flexbox>
       <Form.List name="items">
         {({ fields, add, remove }) => (
@@ -125,10 +125,12 @@ const KeyValueEditor = memo<KeyValueEditorProps>(({ initialValue = {}, onFinish,
                   validate={validateKey}
                   validateOn={'change'}
                   render={({ error, onBlur, onChange, value }) => (
-                    <Flexbox className={stylex.props(styles.formItem).className} flex={1}>
+                    <Flexbox className={stylex.props(styles.formItem).className} flex={2}>
                       <Input
                         allowClear
                         aria-invalid={error ? true : undefined}
+                        aria-label={t('updateArgs.form.key')}
+                        autoFocus={index === 0}
                         className={stylex.props(styles.input).className}
                         placeholder={t('updateArgs.form.key')}
                         value={value}
@@ -140,10 +142,11 @@ const KeyValueEditor = memo<KeyValueEditorProps>(({ initialValue = {}, onFinish,
                     </Flexbox>
                   )}
                 />
-                <Flexbox className={stylex.props(styles.formItem).className} flex={4}>
+                <Flexbox className={stylex.props(styles.formItem).className} flex={3}>
                   <Form.Field bare name={`${name}.value`}>
                     <Input
                       allowClear
+                      aria-label={t('updateArgs.form.value')}
                       className={stylex.props(styles.input).className}
                       placeholder={t('updateArgs.form.value')}
                       variant={'filled'}
@@ -151,6 +154,7 @@ const KeyValueEditor = memo<KeyValueEditorProps>(({ initialValue = {}, onFinish,
                   </Form.Field>
                 </Flexbox>
                 <ActionIcon
+                  aria-label={t('delete', { ns: 'common' })}
                   icon={LucideTrash}
                   size={'small'}
                   title={t('delete', { ns: 'common' })}
@@ -166,7 +170,13 @@ const KeyValueEditor = memo<KeyValueEditorProps>(({ initialValue = {}, onFinish,
                 {saveError.summary}
               </InlineErrorText>
             )}
-            <Flexbox horizontal gap={8} justify={'space-between'} style={{ marginTop: 8 }}>
+            <Flexbox
+              horizontal
+              gap={8}
+              justify={'space-between'}
+              style={{ marginTop: 8 }}
+              wrap="wrap"
+            >
               <Button
                 icon={<Icon icon={LucidePlus} />}
                 size={'small'}

@@ -4,6 +4,8 @@
 import { act, renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { MobileNavDrawerContext } from '@/features/NavPanel/MobileDrawerContext';
+
 import { TopicListScopeContext } from '../TopicListScope';
 import { useTopicNavigation } from './useTopicNavigation';
 
@@ -75,6 +77,21 @@ describe('useTopicNavigation', () => {
     await act(async () => result.current.navigateToTopic('saved-topic'));
     expect(pushMock).toHaveBeenCalledWith('/team/?chat=saved-topic', { replace: true });
     expect(switchTopicMock).not.toHaveBeenCalled();
+  });
+
+  it('closes the Web navigation drawer when selecting a conversation there', async () => {
+    pathnameMock.mockReturnValue('/');
+    const closeDrawer = vi.fn();
+    const { result } = renderHook(() => useTopicNavigation(), {
+      wrapper: ({ children }) => (
+        <MobileNavDrawerContext value={closeDrawer}>{children}</MobileNavDrawerContext>
+      ),
+    });
+
+    await act(async () => result.current.navigateToTopic('saved-topic'));
+
+    expect(pushMock).toHaveBeenCalledWith('/?chat=saved-topic', { replace: true });
+    expect(closeDrawer).toHaveBeenCalledOnce();
   });
 
   beforeEach(() => {

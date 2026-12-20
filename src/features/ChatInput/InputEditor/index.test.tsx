@@ -223,6 +223,12 @@ vi.mock('../hooks/useLargeFileLocalPath', () => ({
 vi.mock('../store', () => {
   const editor = {
     dispatchCommand: vi.fn(),
+    getLexicalEditor: () => ({
+      registerRootListener: (listener: (root: Element | null) => void) => {
+        listener(document.querySelector('[data-testid="mock-editor"]'));
+        return () => {};
+      },
+    }),
   };
   const state = {
     disableMention: true,
@@ -316,9 +322,17 @@ describe('ChatInput InputEditor', () => {
   });
 
   it('renders as read-only when create-content permission is denied', () => {
-    render(<InputEditor />);
+    const { rerender } = render(<InputEditor />);
 
-    expect(screen.getByTestId('mock-editor')).toHaveAttribute('data-editable', 'false');
+    const input = screen.getByRole('textbox', { name: 'input.messageLabel' });
+    expect(input).toHaveAttribute('data-editable', 'false');
+    expect(input).toHaveAttribute('aria-multiline', 'true');
+    expect(input).toHaveAttribute('aria-readonly', 'true');
+
+    permission.allowed = true;
+    rerender(<InputEditor initialContent="existing draft" />);
+    expect(input).toHaveAttribute('data-editable', 'true');
+    expect(input).toHaveAttribute('aria-readonly', 'false');
   });
 
   it('initializes the editor with content captured by a fallback input', () => {
