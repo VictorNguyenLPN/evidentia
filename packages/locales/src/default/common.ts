@@ -731,6 +731,11 @@ export default {
   'official.description':
     'Browse Vietnamese laws. Use an AI agent to find, read, and summarize materials.',
   'official.footerDescription': 'An AI workspace for Vietnamese legal research.',
+  'official.footerGitHub': 'GitHub',
+  'official.footerHuggingFace': 'Hugging Face',
+  'official.footerOthers': 'Others',
+  'official.footerPaper': 'Paper',
+  'official.footerPolicy': 'Policy',
   'official.footerProduct': 'Product',
   'official.footerSupport': 'Support',
   'official.navAbout': 'Overview',
@@ -738,27 +743,38 @@ export default {
   'official.navTools': 'Tools',
   'official.navigation': 'Official website navigation',
   'official.openChat': 'Chat with Evid AI',
-  'official.stackTitle': 'Technology stack',
+  'official.openMenu': 'Open menu',
+  'official.stackTitle': 'Technology',
   'official.title': 'Research law with Evid AI Agent',
-  'official.toolChat':
-    'Evid AI can search the materials you provide, read relevant passages, and summarize what it finds.',
-  'official.toolDocuments':
-    'Search by title or number, filter by legal effect, and check publication sources. Automatic monitoring of new laws is on the roadmap.',
-  'official.toolExport':
-    'Read available law texts, browse their sections, and download them as Markdown.',
-  'official.toolExportTitle': 'Read and download laws',
-  'official.toolModels': 'Choose an available AI model or use the one recommended by Evidentia.',
-  'official.toolModelsTitle': 'AI model selection',
-  'official.toolNotes': 'Create pages for your notes, references, and research findings.',
-  'official.toolNotesTitle': 'Research notes',
-  'official.toolProjects': 'Switch to Work to keep related conversations together in a project.',
-  'official.toolProjectsTitle': 'Research projects',
-  'official.toolShared': 'Open files and pages that other people have shared with you.',
-  'official.toolSharedTitle': 'Shared documents',
-  'official.toolSpaces': 'Organize your notes and research documents in a private space.',
-  'official.toolUploads': 'Upload research files to Spaces so you can read and organize them.',
-  'official.toolUploadsTitle': 'Research files',
-  'official.toolsTitle': 'Legal lookup and analysis',
+  'official.toolAgent':
+    'Evid AI breaks down research questions, selects suitable tools, and synthesizes the results.',
+  'official.toolAgentTitle': 'Agentic AI',
+  'official.toolGraph':
+    'The planned graph connects legal documents through citations, amendments, and replacements so readers can trace legal grounds across versions.',
+  'official.toolGraphTitle': 'Legal relationship graph',
+  'official.toolHarness':
+    'Coordinates model and tool calls, tracks execution state, limits the number of steps.',
+  'official.toolHarnessTitle': 'Harness Agent',
+  'official.toolLegalDatabase':
+    'Vietnamese legal documents are regularly updated and checked against their published sources.',
+  'official.toolLegalDatabaseTitle': 'Legal Database',
+  'official.toolRetrievalModel':
+    'The Evidentia team aims to propose and evaluate a retrieval model tailored to Vietnamese legal documents and publish the findings in a research paper.',
+  'official.toolRetrievalModelTitle': 'Retrieval model for Vietnamese law',
+  'official.toolSearchCore':
+    'Combines dense, keyword search, and graph ontology, with web sources available on request.',
+  'official.toolSearchCoreTitle': 'Search Core',
+  'official.toolSecurity':
+    'Private materials are accessible only to people with permission. Share files for reading and grant editing access to individual pages.',
+  'official.toolSecurityTitle': 'Security and permissions',
+  'official.toolServiceModels':
+    'Choose separate models for conversation, fast responses, embeddings, and decision-making.',
+  'official.toolServiceModelsTitle': 'Model configuration',
+  'official.toolSpaces':
+    'Store and manage files, notes, and research materials for your personal projects.',
+  'official.toolSpacesTitle': 'Personal Spaces',
+  'official.toolsTitle': 'Our feature',
+  'official.tryProductsTitle': 'Try our products now',
   'openOnRight': 'Open on the right',
   'openOriginalFile': 'Open original file',
   'openOnRightHint': 'Release to open side-by-side on the right',

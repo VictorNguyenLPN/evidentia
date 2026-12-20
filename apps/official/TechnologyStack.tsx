@@ -7,17 +7,27 @@ import {
   Box,
   Boxes,
   Cable,
+  Cloud,
   Code2,
   Container,
   Database,
+  Globe,
   HardDrive,
+  Languages,
   Layers,
+  ListFilter,
+  Move,
   Paintbrush,
+  PanelsTopLeft,
   Route,
+  Search,
+  ShieldCheck,
   Table2,
   Terminal,
+  Workflow,
   Zap,
 } from 'lucide-react';
+import type { PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const technologyRows = [
@@ -27,8 +37,11 @@ const technologyRows = [
     { icon: Layers, name: 'Next.js' },
     { icon: Zap, name: 'Vite' },
     { icon: Route, name: 'React Router' },
+    { icon: PanelsTopLeft, name: 'Lobe UI' },
     { icon: Paintbrush, name: 'StyleX' },
     { icon: Boxes, name: 'Zustand' },
+    { icon: Languages, name: 'i18next' },
+    { icon: Move, name: 'Motion' },
     { icon: Box, name: 'Three.js' },
   ],
   [
@@ -39,11 +52,20 @@ const technologyRows = [
     { icon: Table2, name: 'Drizzle ORM' },
     { icon: Layers, name: 'Redis' },
     { icon: HardDrive, name: 'RustFS' },
+    { icon: Code2, name: 'Python' },
+    { icon: ListFilter, name: 'BM25S' },
+    { icon: Search, name: 'Elasticsearch' },
+    { icon: Globe, name: 'SearXNG' },
     { icon: Container, name: 'Docker' },
+    { icon: Boxes, name: 'Docker Compose' },
+    { icon: ShieldCheck, name: 'Caddy' },
+    { icon: Workflow, name: 'GitHub Actions' },
+    { icon: Cloud, name: 'AWS' },
   ],
 ] as const;
 
 const reducedMotion = '@media (prefers-reduced-motion: reduce)';
+const secondsPerChip = 5;
 
 const slide = stylex.keyframes({
   from: { transform: 'translateX(0)' },
@@ -84,14 +106,14 @@ const styles = stylex.create({
   icon: { color: cssVar.colorTextSecondary, flexShrink: 0 },
   reverse: { animationDirection: 'reverse' },
   rows: { display: 'grid', gap: '0.75rem' },
-  track: {
-    animationDuration: '40s',
+  track: (duration: string) => ({
+    animationDuration: duration,
     animationIterationCount: 'infinite',
     animationName: { default: slide, [reducedMotion]: 'none' },
     animationTimingFunction: 'linear',
     display: 'flex',
     width: { default: 'max-content', [reducedMotion]: '100%' },
-  },
+  }),
   viewport: {
     direction: 'ltr',
     maskImage: {
@@ -108,6 +130,15 @@ interface TechnologyStackProps {
   headingClassName?: string;
 }
 
+const updateRowPlayback = (event: PointerEvent<HTMLDivElement>) => {
+  if (event.pointerType === 'touch') return;
+
+  event.currentTarget.firstElementChild?.getAnimations().forEach((animation) => {
+    if (event.type === 'pointerenter') animation.pause();
+    else animation.play();
+  });
+};
+
 export const TechnologyStack = ({ className, headingClassName }: TechnologyStackProps) => {
   const { t } = useTranslation('common');
 
@@ -118,8 +149,18 @@ export const TechnologyStack = ({ className, headingClassName }: TechnologyStack
       </h2>
       <div {...stylex.props(styles.rows)}>
         {technologyRows.map((row, index) => (
-          <div key={row[0].name} {...stylex.props(styles.viewport)}>
-            <div {...stylex.props(styles.track, index % 2 === 1 && styles.reverse)}>
+          <div
+            key={row[0].name}
+            onPointerEnter={updateRowPlayback}
+            onPointerLeave={updateRowPlayback}
+            {...stylex.props(styles.viewport)}
+          >
+            <div
+              {...stylex.props(
+                styles.track(`${row.length * secondsPerChip}s`),
+                index % 2 === 1 && styles.reverse,
+              )}
+            >
               {[false, true].map((duplicate) => (
                 <ul
                   aria-hidden={duplicate || undefined}
