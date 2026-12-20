@@ -4,11 +4,21 @@ import type { LobeChatDatabase } from '@/database/types';
 
 import { addPublicLawChatContext, resolvePublicLawChatContext } from './chatContext';
 
-const mocks = vi.hoisted(() => ({ decide: vi.fn(), findSettings: vi.fn(), retrieve: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  decide: vi.fn(),
+  findDocument: vi.fn(),
+  findSettings: vi.fn(),
+  retrieve: vi.fn(),
+}));
 
 vi.mock('@/database/models/agent', () => ({
   AgentModel: class {
     resolveIdBySlug = async () => 'inbox-agent';
+  },
+}));
+vi.mock('@/database/models/legalDocument', () => ({
+  LegalDocumentModel: class {
+    findByReference = mocks.findDocument;
   },
 }));
 vi.mock('@/server/services/systemAgent/serviceModels', () => ({
@@ -38,6 +48,100 @@ const decision = (searchProbability: number, followUpProbability = 0) => ({
 
 describe('public document chat context', () => {
   beforeEach(() => vi.resetAllMocks());
+
+  it.each([
+    'tìm cho tôi nội dung của điều 123 bộ luật hình sự 2015',
+    'Tìm cho tôi nguyên văn Điều 123 của Bộ luật Hình sự năm 2015.',
+  ])('supplies the exact article as evidence for the model for %s', async (content) => {
+    const article = 'Điều 123. Tội giết người';
+    const chapter = 'Chương XIV';
+    const title = 'Bộ luật Hình sự số 100/2015/QH13';
+    mocks.findDocument.mockResolvedValue({
+      body: {
+        sections: [
+          {
+            children: [
+              {
+                children: [
+                  { children: [], heading: 'Khoản 1', paragraphs: ['Văn bản khoản một.'] },
+                  { children: [], heading: 'Khoản 2', paragraphs: ['Văn bản khoản hai.'] },
+                ],
+                heading: article,
+                paragraphs: [],
+              },
+              { children: [], heading: 'Điều 123a', paragraphs: ['Điều khác.'] },
+            ],
+            heading: chapter,
+            paragraphs: [],
+          },
+        ],
+      },
+      id: 'law-1',
+      identity: '100/2015/QH13',
+      title,
+      updatedAt: new Date('2025-01-01'),
+    });
+
+    const result = await resolvePublicLawChatContext({
+      ...input,
+      messages: [{ content, role: 'user' }],
+    });
+    expect(result).toMatchObject({
+      search: {
+        references: [{ articlePath: [chapter, article], documentId: 'law-1', number: 1 }],
+        status: 'found',
+      },
+    });
+    const evidence = JSON.parse(result?.context?.split('\n').at(-1) ?? 'null');
+    expect(evidence).toMatchObject([
+      {
+        citation: '[1](/public-documents/law-1)',
+        excerpt: `## ${article}\n\n### Khoản 1\n\nVăn bản khoản một.\n\n### Khoản 2\n\nVăn bản khoản hai.`,
+      },
+    ]);
+    expect(result).not.toHaveProperty('answer');
+    expect(mocks.findDocument).toHaveBeenCalledWith({
+      title: expect.stringMatching(/bộ luật hình sự/i),
+      year: '2015',
+    });
+    expect(mocks.decide).not.toHaveBeenCalled();
+    expect(mocks.retrieve).not.toHaveBeenCalled();
+  });
+
+  it.each(['Phân tích Điều 123 Bộ luật Hình sự 2015', 'Điều 123 Bộ luật Hình sự 2015'])(
+    'still uses grounded generation for a turn without a lookup request: %s',
+    async (content) => {
+      mocks.decide.mockResolvedValue(decision(0.95));
+      mocks.retrieve.mockResolvedValue([]);
+
+      await resolvePublicLawChatContext({ ...input, messages: [{ content, role: 'user' }] });
+
+      expect(mocks.findDocument).not.toHaveBeenCalled();
+      expect(mocks.retrieve).toHaveBeenCalledWith(
+        input.db,
+        'reader',
+        content,
+        expect.any(AbortSignal),
+        {
+          mode: 'hybrid',
+          topK: 5,
+        },
+      );
+    },
+  );
+
+  it('continues to search when the article lookup cannot identify a document', async () => {
+    const content = 'Tìm nội dung Điều 123 Bộ luật Hình sự 2015';
+    mocks.findDocument.mockResolvedValue(undefined);
+    mocks.decide.mockResolvedValue(decision(0.95));
+    mocks.retrieve.mockResolvedValue([]);
+
+    await expect(
+      resolvePublicLawChatContext({ ...input, messages: [{ content, role: 'user' }] }),
+    ).resolves.toMatchObject({ search: { status: 'empty' } });
+    expect(mocks.findDocument).toHaveBeenCalledOnce();
+    expect(mocks.retrieve).toHaveBeenCalledOnce();
+  });
 
   it('leaves ordinary turns alone when the Decision model skips the public library', async () => {
     mocks.decide.mockResolvedValue({
@@ -199,8 +303,7 @@ describe('public document chat context', () => {
     );
     expect(context).toContain('[1](/public-documents/vb%20123)');
     expect(context).toContain('Đoạn văn bản nguồn');
-    expect(context).toContain('in your own words');
-    expect(context).toContain('link to the source for the full text');
+    expect(context).toContain('You may reuse exact wording from the sources');
     expect(context).not.toContain('unverified');
     expect(context).not.toContain('Không liên quan');
     expect(result?.search).toEqual({

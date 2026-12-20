@@ -2181,7 +2181,7 @@
   "publicLawSearch.decision": "已分析请求并决定检索公开文档",
   "publicLawSearch.empty": "向量检索未找到相关公开文档",
   "publicLawSearch.failed": "公开文档检索失败",
-  "publicLawSearch.found": "已通过向量检索搜索公开文档",
+  "publicLawSearch.found": "已找到公开文档",
   "publicLawSearch.noCitations": "此回复未引用任何来源。",
   "publicLawSearch.openDocument": "查看原文",
   "publicLawSearch.openReference": "参考资料 {{number}} · {{title}}",

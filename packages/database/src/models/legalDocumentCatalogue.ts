@@ -6,6 +6,22 @@ import type { LobeChatDatabase } from '../types';
 
 type CatalogueDB = Pick<LobeChatDatabase, 'select' | 'selectDistinctOn'>;
 
+export type LegalDocumentReference =
+  | { identity: string; title?: never; year?: never }
+  | { identity?: never; title: string; year: string };
+
+export const legalDocumentReferenceIds = ({ identity, title, year }: LegalDocumentReference) =>
+  identity !== undefined
+    ? sql`SELECT id FROM legal_documents WHERE upper(identity) = upper(${identity})`
+    : sql`SELECT id FROM (
+        SELECT id, min(upper(identity)) OVER () = max(upper(identity)) OVER () AS unambiguous
+        FROM legal_documents
+        WHERE left(issue_date, 4) = ${year}
+          AND regexp_replace(trim(CASE WHEN right(lower(title), length(identity) + 4) = ' số ' || lower(identity)
+            THEN left(lower(title), -length(identity) - 4) ELSE lower(title) END),
+            '[[:space:]]+', ' ', 'g') = lower(${title.trim().replaceAll(/\s+/g, ' ')})
+      ) AS editions WHERE unambiguous`;
+
 const legalSearchAccents = [
   ['a', 'àáạảãâầấậẩẫăằắặẳẵ'],
   ['d', 'đ'],

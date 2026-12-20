@@ -2,7 +2,11 @@ import type { FilesConfigItem } from '@lobechat/types';
 import { sql } from 'drizzle-orm';
 
 import type { LobeChatDatabase } from '../types';
-import { canonicalLegalSource } from './legalDocumentCatalogue';
+import {
+  canonicalLegalSource,
+  type LegalDocumentReference,
+  legalDocumentReferenceIds,
+} from './legalDocumentCatalogue';
 import { isPublishedLegalChunk } from './legalDocumentIndex';
 
 export interface LegalDocumentSearchHit {
@@ -18,30 +22,20 @@ export interface LegalDocumentSearchHit {
   title: string;
 }
 
-type LegalArticleReference = { article: string; clause?: string; points?: string[] } & (
-  | { identity: string; title?: never; year?: never }
-  | { identity?: never; title: string; year: string }
-);
+type LegalArticleReference = {
+  article: string;
+  clause?: string;
+  points?: string[];
+} & LegalDocumentReference;
 
 export const findLegalDocumentArticleChunks = async (
   db: LobeChatDatabase,
-  { article, clause, identity, points, title, year }: LegalArticleReference,
+  { article, clause, points, ...reference }: LegalArticleReference,
   excerptLength: number,
   limit?: number,
 ) => {
   const candidateLimit = Math.max(5, limit ?? 5);
   const articlePattern = `^Điều[[:space:]]+${article}([[:space:].:–—-]|$)`;
-  const matchingDocuments =
-    identity !== undefined
-      ? sql`SELECT id FROM legal_documents WHERE upper(identity) = upper(${identity})`
-      : sql`SELECT id FROM (
-          SELECT id, min(upper(identity)) OVER () = max(upper(identity)) OVER () AS unambiguous
-          FROM legal_documents
-          WHERE left(issue_date, 4) = ${year}
-            AND regexp_replace(trim(CASE WHEN right(lower(title), length(identity) + 4) = ' số ' || lower(identity)
-              THEN left(lower(title), -length(identity) - 4) ELSE lower(title) END),
-              '[[:space:]]+', ' ', 'g') = lower(${title?.trim().replaceAll(/\s+/g, ' ')})
-        ) AS editions WHERE unambiguous`;
   const hierarchy = sql`CASE
     WHEN jsonb_typeof(chunk.metadata #> '{legal,hierarchyPath}') = 'array'
     THEN chunk.metadata #> '{legal,hierarchyPath}'
@@ -74,7 +68,7 @@ export const findLegalDocumentArticleChunks = async (
           law.id AS document_id, chunk.index, ${clauseNumber} AS clause_number
         FROM legal_documents law
         JOIN legal_document_chunks chunk ON chunk.document_id = law.id
-        WHERE law.id IN (${matchingDocuments})
+        WHERE law.id IN (${legalDocumentReferenceIds(reference)})
           AND ${isPublishedLegalChunk(sql`chunk.metadata`)}
           AND EXISTS (SELECT 1 FROM jsonb_array_elements_text(${hierarchy}) AS heading
             WHERE heading ~* ${articlePattern})

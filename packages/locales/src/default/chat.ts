@@ -1933,7 +1933,7 @@ export default {
   'publicLawSearch.decision': 'Assessed the request and chose to search public documents',
   'publicLawSearch.empty': 'Vector search found no relevant public documents',
   'publicLawSearch.failed': 'Public document search failed',
-  'publicLawSearch.found': 'Searched public documents with vector search',
+  'publicLawSearch.found': 'Found public documents',
   'publicLawSearch.preparingAnswer': 'Preparing the answer…',
   'publicLawSearch.skipped': 'Decided to skip the public legal library',
   'publicLawSearch.openDocument': 'View source',

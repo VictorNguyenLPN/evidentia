@@ -10,7 +10,11 @@ import {
   legalDocuments,
 } from '../schemas/legalDocument';
 import type { LobeChatDatabase } from '../types';
-import { legalDocumentSummaryFields } from './legalDocumentCatalogue';
+import {
+  type LegalDocumentReference,
+  legalDocumentReferenceIds,
+  legalDocumentSummaryFields,
+} from './legalDocumentCatalogue';
 import { isPublishedLegalChunk } from './legalDocumentIndex';
 
 interface LegalEmbeddingInventory extends SharedLegalEmbeddingStats {
@@ -96,6 +100,23 @@ export class LegalDocumentModel {
           FROM configurations) AS configurations
     `);
     return stats;
+  };
+
+  findByReference = async (reference: LegalDocumentReference) => {
+    const documents = await this.db
+      .select({
+        body: legalDocuments.body,
+        effectDate: legalDocuments.effectDate,
+        effectStatus: legalDocuments.effectStatus,
+        id: legalDocuments.id,
+        identity: legalDocuments.identity,
+        title: legalDocuments.title,
+        updatedAt: legalDocuments.updatedAt,
+      })
+      .from(legalDocuments)
+      .where(sql`${legalDocuments.id} IN (${legalDocumentReferenceIds(reference)})`)
+      .limit(2);
+    return documents.length === 1 ? documents[0] : undefined;
   };
 
   findById = async (id: string) => {

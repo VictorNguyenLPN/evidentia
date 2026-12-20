@@ -202,6 +202,11 @@ describe('shared legal read model', () => {
     );
 
     const reference = { article: '120', title: 'bộ luật hình sự', year: '2015' };
+    const legalDocumentModel = new LegalDocumentModel(db);
+    await expect(legalDocumentModel.findByReference(reference)).resolves.toMatchObject({ id });
+    await expect(
+      legalDocumentModel.findByReference({ identity: '100/2015/qh13' }),
+    ).resolves.toMatchObject({ id });
     await expect(findLegalDocumentArticleChunks(db, reference, 100)).resolves.toMatchObject([
       { documentId: id, identity: '100/2015/QH13' },
     ]);
@@ -218,6 +223,7 @@ describe('shared legal read model', () => {
       sourceUrl: 'https://example.test/ambiguous-law',
       title: 'Bộ luật Hình sự số 200/2015/QH13',
     });
+    await expect(legalDocumentModel.findByReference(reference)).resolves.toBeUndefined();
     await expect(findLegalDocumentArticleChunks(db, reference, 100)).resolves.toEqual([]);
   });
 

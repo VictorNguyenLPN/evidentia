@@ -176,7 +176,7 @@ describe('POST handler', () => {
     });
 
     it.each([RequestTrigger.Chat, RequestTrigger.FollowUp])(
-      'injects decision-selected evidence only for an interactive chat request (%s)',
+      'injects evidence only for an interactive chat request and streams matching model text (%s)',
       async (trigger) => {
         const publicLawDialogue = [{ content: 'Điều 123 quy định gì?', role: 'user' }];
         const messages = [{ content: 'Prepared chat input', role: 'user' }];
@@ -185,7 +185,8 @@ describe('POST handler', () => {
           headers: { [REQUEST_AGENT_ID_HEADER]: 'inbox-agent', [REQUEST_TRIGGER_HEADER]: trigger },
           method: 'POST',
         });
-        const providerOutput = 'event: text\ndata: "reply"\n\n';
+        const source = 'A person who commits the offense is subject to the applicable penalty.';
+        const providerOutput = `event: text\ndata: ${JSON.stringify(source)}\n\n`;
         const chat = vi.fn().mockResolvedValue(
           new Response(providerOutput, {
             headers: { 'content-type': 'text/event-stream' },
@@ -194,7 +195,7 @@ describe('POST handler', () => {
         vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime({ chat }));
         if (trigger === RequestTrigger.Chat)
           vi.mocked(resolvePublicLawChatContext).mockResolvedValueOnce({
-            context: 'Public source [1]',
+            context: `Public source [1]: ${source}`,
             search: { status: 'found' },
           });
 
@@ -211,7 +212,7 @@ describe('POST handler', () => {
             }),
           );
           expect(chat.mock.calls[0][0].messages).toEqual([
-            { content: 'Public source [1]', role: 'system' },
+            { content: `Public source [1]: ${source}`, role: 'system' },
             ...messages,
           ]);
           expect(await response.text()).toBe(
