@@ -5,10 +5,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { createStore } from '../../index';
 
 vi.mock('@lobechat/conversation-flow', () => ({
-  parse: (messages: UIChatMessage[]) => ({
-    flatList: [...messages].sort((a, b) => a.createdAt - b.createdAt),
-    messageMap: Object.fromEntries(messages.map((m) => [m.id, m])),
-  }),
+  parseFlatList: (messages: UIChatMessage[]) =>
+    [...messages].sort((a, b) => a.createdAt - b.createdAt),
 }));
 
 const base = { content: '', updatedAt: 0 };

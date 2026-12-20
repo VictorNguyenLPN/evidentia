@@ -16,10 +16,8 @@ import { operationSelectors } from '@/store/chat/selectors';
 import { resetTranscripts, rowsOf, seedRows, syncMessages } from './testUtils';
 
 vi.mock('@lobechat/conversation-flow', () => ({
-  parse: (messages: UIChatMessage[]) => ({
-    flatList: [...messages].sort((a, b) => a.createdAt - b.createdAt),
-    messageMap: Object.fromEntries(messages.map((m) => [m.id, m])),
-  }),
+  parseFlatList: (messages: UIChatMessage[]) =>
+    [...messages].sort((a, b) => a.createdAt - b.createdAt),
 }));
 
 vi.mock('@/services/message', () => {

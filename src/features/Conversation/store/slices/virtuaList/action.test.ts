@@ -6,10 +6,7 @@ import { createStore } from '../../index';
 import { type VirtuaScrollMethods } from './initialState';
 
 vi.mock('@lobechat/conversation-flow', () => ({
-  parse: (messages: UIChatMessage[]) => ({
-    flatList: messages,
-    messageMap: Object.fromEntries(messages.map((m) => [m.id, m])),
-  }),
+  parseFlatList: (messages: UIChatMessage[]) => messages,
 }));
 
 const messages = [

@@ -1,4 +1,4 @@
-import { parse } from '@lobechat/conversation-flow';
+import { parseFlatList } from '@lobechat/conversation-flow';
 import { type UIChatMessage } from '@lobechat/types';
 
 import { type ReplicaLens } from '@/libs/replica';
@@ -78,7 +78,9 @@ export const createTranscriptLens = (): ReplicaLens<ChatStore, ConversationMessa
 
       const { items, ...paging } = data;
       remember(items, paging, data);
-      const sameRows = state.dbMessagesMap[bucket] === items && !!state.messagesMap[bucket];
+      const previousRows = state.dbMessagesMap[bucket];
+      const previousDisplay = state.messagesMap[bucket];
+      const sameRows = previousRows === items && !!previousDisplay;
       return {
         dbMessagesMap: sameRows ? state.dbMessagesMap : { ...state.dbMessagesMap, [bucket]: items },
         messagePagingMap: { ...state.messagePagingMap, [key]: paging },
@@ -87,7 +89,13 @@ export const createTranscriptLens = (): ReplicaLens<ChatStore, ConversationMessa
           ? state.messagesMap
           : {
               ...state.messagesMap,
-              [bucket]: parse(items, undefined, { threadId: threadId ?? undefined }).flatList,
+              [bucket]: parseFlatList(
+                items,
+                { threadId: threadId ?? undefined },
+                previousRows && previousDisplay
+                  ? { flatList: previousDisplay, messages: previousRows }
+                  : undefined,
+              ),
             },
       };
     },
