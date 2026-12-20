@@ -43,6 +43,7 @@ export const ReplySectionSkeleton = () => {
             },
             {
               control: LANGUAGE_SELECT,
+              desc: text('settingCommon.responseLanguage.desc', 260, 12),
               label: text('settingCommon.responseLanguage.title', 64, 14),
             },
             {

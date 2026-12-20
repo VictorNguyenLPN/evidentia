@@ -27,11 +27,13 @@ import { fieldLabelStyles } from '@/features/Settings/features/fieldLabel';
 import { SettingsSearchAnchor } from '@/features/SettingsSearch/anchor';
 import { useSaveState } from '@/hooks/useSaveState';
 import { useCacheScope } from '@/libs/swr/useCacheScope';
-import { localeOptions } from '@/locales/resources';
+import { localeOptions, normalizeLocale } from '@/locales/resources';
 import { useAgentStore } from '@/store/agent';
 import { builtinAgentSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
+import { useGlobalStore } from '@/store/global';
 import { useUserStore } from '@/store/user';
 import { authSelectors, settingsSelectors } from '@/store/user/selectors';
+import { type LocaleMode } from '@/types/locale';
 import { type UserGeneralConfig } from '@/types/user/settings';
 
 const topKOptions = Array.from(
@@ -85,8 +87,8 @@ const Reply = memo(() => {
             <Flexbox width="min(100%, 240px)">
               <Select
                 classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
+                disabled={saveStatus === 'saving'}
                 label={t('settingCommon.responseLanguage.title')}
-                value={general.responseLanguage || 'auto'}
                 options={[
                   { label: t('settingCommon.responseLanguage.auto'), value: 'auto' },
                   ...localeOptions,
@@ -94,11 +96,22 @@ const Reply = memo(() => {
                 style={{
                   width: '100%',
                 }}
-                onChange={(value) => update({ responseLanguage: value === 'auto' ? '' : value })}
+                value={
+                  general.responseLanguage ? normalizeLocale(general.responseLanguage) : 'auto'
+                }
+                onSelect={(value: LocaleMode) =>
+                  save(async () => {
+                    await setSettings({
+                      general: { responseLanguage: value === 'auto' ? '' : value },
+                    });
+                    useGlobalStore.getState().switchLocale(value);
+                  })
+                }
               />
             </Flexbox>
           </Flexbox>
         ),
+        desc: t('settingCommon.responseLanguage.desc'),
         label: (
           <SettingsSearchAnchor id={'conversation-response-language'}>
             {t('settingCommon.responseLanguage.title')}

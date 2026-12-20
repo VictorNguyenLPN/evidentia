@@ -445,7 +445,7 @@ export const SETTINGS_SEARCH_ITEMS: SettingsSearchItem[] = [
   {
     anchor: 'conversation-response-language',
     descKey: 'settingCommon.responseLanguage.desc',
-    keywords: ['response language', 'reply', 'language'],
+    keywords: ['response language', 'reply', 'interface language'],
     labelKey: 'settingCommon.responseLanguage.title',
     tab: SettingsTabs.Conversation,
   },
