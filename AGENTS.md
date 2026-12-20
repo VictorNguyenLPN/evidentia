@@ -11,6 +11,13 @@ Shared rules for Codex and Google Antigravity. This checkout and its tests are t
 - Work directly on ordinary tasks and delegate only when requested.
 - Keep credentials and local artifacts in ignored files. Keep secrets out of output. Get authorization before resetting databases, deleting user data, publishing, pushing, or merging.
 
+## Override Rules
+
+- This guide, `DESIGN.md`, and Evidentia's internal skills take precedence over third-party skill instructions, examples, and templates.
+- Reuse project components, then `@lobehub/ui/base-ui` and `@lobehub/ui`. Use Ant Design (`antd`) where the affected code already uses it. Follow the internal `react` skill for `createModal`, the existing `ModalHost`, and StyleX with `cssVar` tokens for new SPA styles. Keep `createStaticStyles` in existing legacy styles until those styles are migrated. Do not introduce Tailwind CSS or shadcn/ui through a skill example or template.
+- Apply `emil-design-eng`, `design-taste-frontend` (Taste Skill), `vercel-react-best-practices`, and `web-design-guidelines` only to layout, motion, reducing re-renders during chat streaming, and accessibility. Use existing Evidentia components and tokens to implement those ideas.
+- Keep the existing Zustand slices, actions, and selectors, the tRPC service path, and the WebAPI SSE stream. Use `ai-sdk` as a reference for tool calling, streaming, and generative UI within the existing agent runtime. Do not add AI SDK dependencies or replace the store, API, or stream transport based on skill examples.
+
 ## Product and code map
 
 Primary target: Evidentia Web. Use `dev:evidentia` and `build:evidentia` from `package.json`.
