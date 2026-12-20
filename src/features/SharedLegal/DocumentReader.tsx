@@ -11,7 +11,6 @@ import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
 import { useIsMobileWeb } from '@/hooks/useIsMobileWeb';
 import type { SharedLegalDocument } from '@/types/legalDocument';
 
-import { BackToCatalogue } from './BackToCatalogue';
 import { documentReaderStyles as styles, READER_TOC_DRAWER_WIDTH } from './documentReaderStyles';
 import { DocumentToc } from './DocumentToc';
 import { LegalText } from './LegalText';
@@ -50,7 +49,6 @@ export const DocumentReader = ({ document }: { document: SharedLegalDocument }) 
         right={
           <Flexbox horizontal align="center" gap={4}>
             <PublicDocumentActions document={document} path={pathname} />
-            {/* <BackToCatalogue /> */}
           </Flexbox>
         }
       />
