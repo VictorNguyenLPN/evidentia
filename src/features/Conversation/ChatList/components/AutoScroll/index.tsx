@@ -3,7 +3,6 @@
 import { memo, useEffect, useLayoutEffect } from 'react';
 
 import {
-  dataSelectors,
   messageStateSelectors,
   useConversationStore,
   useConversationStoreApi,
@@ -27,14 +26,13 @@ const AutoScroll = memo(() => {
   const scrollToBottom = useConversationStore((s) => s.scrollToBottom);
   const virtuaScrollMethods = useConversationStore((s) => s.virtuaScrollMethods);
   const storeApi = useConversationStoreApi();
-  const dbMessages = useConversationStore(dataSelectors.dbMessages);
+  const messageCount = useConversationStore((s) => s.dbMessages.length);
+  const lastMessageContentLength = useConversationStore((s) => {
+    const content = s.dbMessages.at(-1)?.content;
+    return typeof content === 'string' ? content.length : 0;
+  });
 
   const shouldAutoScroll = atBottom && !autoScrollDetached && isGenerating && !isScrolling;
-
-  // Get the content length of the last message to monitor streaming output
-  const lastMessage = dbMessages.at(-1);
-  const lastMessageContentLength =
-    typeof lastMessage?.content === 'string' ? lastMessage.content.length : 0;
 
   // Layout effect: the new chunk is already in the DOM, so jump before paint
   // instead of showing one frame with the newest lines below the fold.
@@ -42,7 +40,7 @@ const AutoScroll = memo(() => {
     if (shouldAutoScroll) {
       scrollToBottom(false);
     }
-  }, [shouldAutoScroll, scrollToBottom, dbMessages.length, lastMessageContentLength]);
+  }, [shouldAutoScroll, scrollToBottom, messageCount, lastMessageContentLength]);
 
   // A finished reply keeps growing (a card's charts lay out after the last chunk): keep following
   // the rows until they stay still.
@@ -79,7 +77,7 @@ const AutoScroll = memo(() => {
     scrollToBottom,
     storeApi,
     virtuaScrollMethods,
-    dbMessages.length,
+    messageCount,
   ]);
 
   // No visual output - this component only handles auto-scroll logic

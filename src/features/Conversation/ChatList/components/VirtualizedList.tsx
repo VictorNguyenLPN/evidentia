@@ -36,7 +36,7 @@ import { useLaterHistoryTrigger } from '../hooks/useLaterHistoryTrigger';
 import { useReadingAnchor } from '../hooks/useReadingAnchor';
 import { useSelectionMessageIds } from '../hooks/useSelectionMessageIds';
 import { type InitialScrollPosition, useTopicScrollPersist } from '../hooks/useTopicScrollPersist';
-import { resolveAutoScrollDetached } from '../utils/autoScrollFollow';
+import { resolveAutoScrollDetached, scrollElementToEnd } from '../utils/autoScrollFollow';
 import type { ResolvedMessageDeepLink } from '../utils/messageDeepLink';
 import { AutoScroll } from './AutoScroll';
 import { AT_BOTTOM_THRESHOLD } from './AutoScroll/constants';
@@ -388,7 +388,7 @@ const VirtualizedList = memo<VirtualizedListProps>(
           scrollTo: (offset) => ref.scrollTo(offset),
           scrollToEnd: () => {
             const scroller = getScroller();
-            if (scroller) scroller.scrollTop = scroller.scrollHeight;
+            if (scroller) scrollElementToEnd(scroller);
           },
           scrollToIndex: (index, options) => ref.scrollToIndex(index + LEADING_ROWS, options),
           scrollToMessage: (messageId, options) => {

@@ -13,6 +13,16 @@ export const AUTO_SCROLL_REATTACH_THRESHOLD = 24;
  */
 const AT_REAL_BOTTOM_EPSILON = 1;
 
+/**
+ * Both the streaming layout effect and the row resize observer can run before
+ * one paint. Write only when there is still content below the viewport.
+ */
+export const scrollElementToEnd = (element: HTMLElement): void => {
+  const { clientHeight, scrollHeight, scrollTop } = element;
+  if (scrollHeight - clientHeight - scrollTop > AT_REAL_BOTTOM_EPSILON)
+    element.scrollTop = scrollHeight;
+};
+
 interface ResolveAutoScrollDetachedParams {
   /** Current detached state */
   detached: boolean;
