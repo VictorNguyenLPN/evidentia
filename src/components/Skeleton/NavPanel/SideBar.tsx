@@ -222,6 +222,7 @@ export const NAV_SKELETON_SHAPES: Record<string, NavSkeletonShape> = {
     bodyGap: 4,
     groups: [5, 3, 3, 3, 0],
     groupTitleHeight: 27,
+    headerVariant: 'back',
     search: true,
   },
   'video': { bodyGap: 1, groups: [4], groupTitleHeight: 40, navGap: 0, navRows: 2 },
