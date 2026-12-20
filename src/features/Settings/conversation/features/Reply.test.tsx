@@ -5,11 +5,13 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { type UserGeneralConfig } from '@/types/user/settings';
+
 import { Reply } from './Reply';
 
 const mocks = vi.hoisted(() => ({
   general: {} as { responseLanguage?: string },
-  setSettings: vi.fn<(settings: { general: { responseLanguage: string } }) => Promise<void>>(),
+  setSettings: vi.fn<(settings: { general: Partial<UserGeneralConfig> }) => Promise<void>>(),
   switchLocale: vi.fn(),
 }));
 
@@ -96,4 +98,41 @@ describe('Conversation language', () => {
       log.mockRestore();
     }
   });
+});
+
+it('shows and retries a failed retrieval save in the retrieval section', async () => {
+  mocks.setSettings
+    .mockReset()
+    .mockRejectedValueOnce(new Error('Save failed'))
+    .mockResolvedValue(undefined);
+  const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  try {
+    const user = userEvent.setup();
+    render(<Reply />);
+
+    await user.click(
+      screen.getByRole('combobox', { name: 'settingConversation.publicLawSearch.title' }),
+    );
+    await user.click(
+      await screen.findByRole('option', { name: 'settingConversation.publicLawSearch.keyword' }),
+    );
+
+    const retry = await screen.findByRole('button', { name: 'autoSave.retry' });
+    const group = retry.closest('.lobe-form-form__group');
+    expect(group).toContainElement(
+      screen.getByText('settingConversation.searchAndRetrieval.title'),
+    );
+    expect(group).not.toContainElement(screen.getByText('settingConversation.reply.title'));
+
+    await user.click(retry);
+    expect(mocks.setSettings).toHaveBeenCalledTimes(2);
+    expect(mocks.setSettings).toHaveBeenNthCalledWith(1, {
+      general: { publicLawSearchMode: 'keyword' },
+    });
+    expect(mocks.setSettings).toHaveBeenNthCalledWith(2, {
+      general: { publicLawSearchMode: 'keyword' },
+    });
+  } finally {
+    log.mockRestore();
+  }
 });

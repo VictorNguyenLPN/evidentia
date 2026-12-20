@@ -13,14 +13,17 @@ import { Flexbox, Select, Switch } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
 import * as stylex from '@stylexjs/stylex';
 import isEqual from 'fast-deep-equal';
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AsyncBoundary } from '@/components/AsyncBoundary';
 import { AutoSaveHint } from '@/components/Editor/AutoSaveHint';
 import { SkeletonBar } from '@/components/Skeleton/Bar';
 import { SWITCH_CONTROL } from '@/components/Skeleton/Settings/Section';
-import { ReplySectionSkeleton } from '@/components/Skeleton/Settings/tabs/Conversation';
+import {
+  ReplySectionSkeleton,
+  SearchAndRetrievalSectionSkeleton,
+} from '@/components/Skeleton/Settings/tabs/Conversation';
 import { FORM_STYLE } from '@/const/layoutTokens';
 import { ChatUsageModePicker } from '@/features/ServiceModel/ChatUsageModePicker';
 import { fieldLabelStyles } from '@/features/Settings/features/fieldLabel';
@@ -44,7 +47,9 @@ const topKOptions = Array.from(
   },
 );
 
-/** How the Agent replies: its language, and what a running turn shows. */
+type ConversationSection = 'reply' | 'retrieval';
+
+/** Replies and retrieval share the existing pending and retry state. */
 const Reply = memo(() => {
   const { t } = useTranslation('setting');
   const general = useUserStore((s) => settingsSelectors.currentSettings(s).general, isEqual);
@@ -57,14 +62,31 @@ const Reply = memo(() => {
   const useInitBuiltinAgent = useAgentStore((s) => s.useInitBuiltinAgent);
   const updateAgentChatConfig = useAgentStore((s) => s.updateAgentChatConfigById);
   const inbox = useInitBuiltinAgent(BUILTIN_AGENT_SLUGS.inbox, { isLogin });
-  const { status: saveStatus, lastSavedAt, save, retry } = useSaveState();
-  const form = useForm();
+  const { status: saveStatus, lastSavedAt, save: runSave, retry } = useSaveState();
+  const [saveSection, setSaveSection] = useState<ConversationSection>('reply');
+  const replyForm = useForm();
+  const retrievalForm = useForm();
 
-  if (!isUserStateInit) return <ReplySectionSkeleton />;
+  if (!isUserStateInit) {
+    return (
+      <>
+        <ReplySectionSkeleton />
+        <SearchAndRetrievalSectionSkeleton />
+      </>
+    );
+  }
 
-  const update = (value: Partial<UserGeneralConfig>) => save(() => setSettings({ general: value }));
+  const save = (task: () => Promise<void>, section: ConversationSection = 'reply') => {
+    setSaveSection(section);
+    return runSave(task);
+  };
+  const update = (value: Partial<UserGeneralConfig>, section?: ConversationSection) =>
+    save(() => setSettings({ general: value }), section);
+  const saveHint = saveStatus !== 'idle' && (
+    <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />
+  );
 
-  const group: FormGroupItem = {
+  const replyGroup: FormGroupItem = {
     children: [
       {
         children: (
@@ -120,98 +142,6 @@ const Reply = memo(() => {
       },
       {
         children: (
-          <AsyncBoundary
-            data={hasInboxConfig ? true : undefined}
-            error={inbox.error}
-            errorVariant={'inline'}
-            isLoading={!hasInboxConfig && inbox.isLoading}
-            loading={<SkeletonBar {...SWITCH_CONTROL} />}
-            onRetry={inbox.mutate}
-          >
-            <Switch
-              aria-label={t('settingConversation.webSearch.title')}
-              checked={searchEnabled}
-              disabled={!hasInboxConfig || saveStatus === 'saving'}
-              onChange={(checked) =>
-                save(() =>
-                  updateAgentChatConfig(
-                    inboxId,
-                    { searchMode: checked ? 'auto' : 'off' },
-                    { rethrow: true, showErrorMessage: false },
-                  ),
-                )
-              }
-            />
-          </AsyncBoundary>
-        ),
-        desc: t('settingConversation.webSearch.desc'),
-        label: (
-          <SettingsSearchAnchor id={'conversation-web-search'}>
-            {t('settingConversation.webSearch.title')}
-          </SettingsSearchAnchor>
-        ),
-        minWidth: undefined,
-      },
-      {
-        children: (
-          <Flexbox align="flex-end">
-            <Flexbox width="min(100%, 240px)">
-              <Select
-                classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
-                disabled={saveStatus === 'saving'}
-                label={t('settingConversation.publicLawSearch.title')}
-                style={{ width: '100%' }}
-                value={resolvePublicLawSearchMode(general)}
-                options={publicLawSearchModeSchema.options.map((value) => ({
-                  label: t(`settingConversation.publicLawSearch.${value}`),
-                  value,
-                }))}
-                onChange={(value) => {
-                  const mode = publicLawSearchModeSchema.safeParse(value);
-                  if (mode.success) return update({ publicLawSearchMode: mode.data });
-                }}
-              />
-            </Flexbox>
-          </Flexbox>
-        ),
-        desc: t('settingConversation.publicLawSearch.desc'),
-        label: (
-          <SettingsSearchAnchor id={'conversation-public-law-search'}>
-            {t('settingConversation.publicLawSearch.title')}
-          </SettingsSearchAnchor>
-        ),
-        minWidth: undefined,
-      },
-      {
-        children: (
-          <Flexbox align="flex-end" width="100%">
-            <Select
-              showSearch
-              classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
-              disabled={saveStatus === 'saving'}
-              label={t('settingConversation.publicLawTopK.title')}
-              listHeight={280}
-              options={topKOptions}
-              placeholder={t('settingConversation.publicLawTopK.title')}
-              style={{ width: 112 }}
-              value={resolvePublicLawTopK(general)}
-              onSelect={(value) => {
-                const topK = publicLawTopKSchema.safeParse(value);
-                if (topK.success) return update({ publicLawTopK: topK.data });
-              }}
-            />
-          </Flexbox>
-        ),
-        desc: t('settingConversation.publicLawTopK.desc'),
-        label: (
-          <SettingsSearchAnchor id={'conversation-public-law-top-k'}>
-            {t('settingConversation.publicLawTopK.title')}
-          </SettingsSearchAnchor>
-        ),
-        minWidth: undefined,
-      },
-      {
-        children: (
           <Switch
             checked={general.enableAutoScrollOnStreaming ?? true}
             onChange={(checked) => update({ enableAutoScrollOnStreaming: checked })}
@@ -254,21 +184,129 @@ const Reply = memo(() => {
         minWidth: undefined,
       },
     ],
-    extra: saveStatus !== 'idle' && (
-      <AutoSaveHint lastUpdatedTime={lastSavedAt} saveStatus={saveStatus} onRetry={retry} />
-    ),
+    extra: saveSection === 'reply' && saveHint,
     title: t('settingConversation.reply.title'),
+  };
+  const retrievalGroup: FormGroupItem = {
+    children: [
+      {
+        children: (
+          <AsyncBoundary
+            data={hasInboxConfig ? true : undefined}
+            error={inbox.error}
+            errorVariant={'inline'}
+            isLoading={!hasInboxConfig && inbox.isLoading}
+            loading={<SkeletonBar {...SWITCH_CONTROL} />}
+            onRetry={inbox.mutate}
+          >
+            <Switch
+              aria-label={t('settingConversation.webSearch.title')}
+              checked={searchEnabled}
+              disabled={!hasInboxConfig || saveStatus === 'saving'}
+              onChange={(checked) =>
+                save(
+                  () =>
+                    updateAgentChatConfig(
+                      inboxId,
+                      { searchMode: checked ? 'auto' : 'off' },
+                      { rethrow: true, showErrorMessage: false },
+                    ),
+                  'retrieval',
+                )
+              }
+            />
+          </AsyncBoundary>
+        ),
+        desc: t('settingConversation.webSearch.desc'),
+        label: (
+          <SettingsSearchAnchor id={'conversation-web-search'}>
+            {t('settingConversation.webSearch.title')}
+          </SettingsSearchAnchor>
+        ),
+        minWidth: undefined,
+      },
+      {
+        children: (
+          <Flexbox align="flex-end">
+            <Flexbox width="min(100%, 240px)">
+              <Select
+                classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
+                disabled={saveStatus === 'saving'}
+                label={t('settingConversation.publicLawSearch.title')}
+                style={{ width: '100%' }}
+                value={resolvePublicLawSearchMode(general)}
+                options={publicLawSearchModeSchema.options.map((value) => ({
+                  label: t(`settingConversation.publicLawSearch.${value}`),
+                  value,
+                }))}
+                onChange={(value) => {
+                  const mode = publicLawSearchModeSchema.safeParse(value);
+                  if (mode.success) return update({ publicLawSearchMode: mode.data }, 'retrieval');
+                }}
+              />
+            </Flexbox>
+          </Flexbox>
+        ),
+        desc: t('settingConversation.publicLawSearch.desc'),
+        label: (
+          <SettingsSearchAnchor id={'conversation-public-law-search'}>
+            {t('settingConversation.publicLawSearch.title')}
+          </SettingsSearchAnchor>
+        ),
+        minWidth: undefined,
+      },
+      {
+        children: (
+          <Flexbox align="flex-end" width="100%">
+            <Select
+              showSearch
+              classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
+              disabled={saveStatus === 'saving'}
+              label={t('settingConversation.publicLawTopK.title')}
+              listHeight={280}
+              options={topKOptions}
+              placeholder={t('settingConversation.publicLawTopK.title')}
+              style={{ width: 112 }}
+              value={resolvePublicLawTopK(general)}
+              onSelect={(value) => {
+                const topK = publicLawTopKSchema.safeParse(value);
+                if (topK.success) return update({ publicLawTopK: topK.data }, 'retrieval');
+              }}
+            />
+          </Flexbox>
+        ),
+        desc: t('settingConversation.publicLawTopK.desc'),
+        label: (
+          <SettingsSearchAnchor id={'conversation-public-law-top-k'}>
+            {t('settingConversation.publicLawTopK.title')}
+          </SettingsSearchAnchor>
+        ),
+        minWidth: undefined,
+      },
+    ],
+    extra: saveSection === 'retrieval' && saveHint,
+    title: t('settingConversation.searchAndRetrieval.title'),
   };
 
   return (
-    <Form
-      collapsible={false}
-      form={form}
-      items={[group]}
-      itemsType={'group'}
-      variant={'filled'}
-      {...FORM_STYLE}
-    />
+    <>
+      <Form
+        collapsible={false}
+        form={replyForm}
+        items={[replyGroup]}
+        itemsType={'group'}
+        variant={'filled'}
+        {...FORM_STYLE}
+      />
+      <Form
+        collapsible={false}
+        form={retrievalForm}
+        items={[retrievalGroup]}
+        itemsType={'group'}
+        variant={'filled'}
+        {...FORM_STYLE}
+      />
+    </>
   );
 });
 

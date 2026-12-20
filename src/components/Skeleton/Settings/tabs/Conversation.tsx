@@ -10,7 +10,7 @@ import { SettingsFormSkeleton, SWITCH_CONTROL } from '../Section';
 import { useSkeletonText } from '../useSkeletonText';
 import type { SettingsTabSkeleton } from './types';
 
-const LANGUAGE_SELECT = (
+const WIDE_SELECT = (
   <Flexbox horizontal justify={'flex-end'} width={'100%'}>
     <SkeletonBar height={32} width={'min(100%, 240px)'} />
   </Flexbox>
@@ -43,31 +43,9 @@ export const ReplySectionSkeleton = () => {
               layout: 'vertical',
             },
             {
-              control: LANGUAGE_SELECT,
+              control: WIDE_SELECT,
               desc: text('settingCommon.responseLanguage.desc', 260, 12),
               label: text('settingCommon.responseLanguage.title', 64, 14),
-            },
-            {
-              control: SWITCH_CONTROL,
-              desc: text('settingConversation.webSearch.desc', 320, 12),
-              label: text('settingConversation.webSearch.title', 100, 14),
-              minWidth: undefined,
-            },
-            {
-              control: LANGUAGE_SELECT,
-              desc: text('settingConversation.publicLawSearch.desc', 320, 12),
-              label: text('settingConversation.publicLawSearch.title', 110, 14),
-              minWidth: undefined,
-            },
-            {
-              control: (
-                <Flexbox horizontal justify={'flex-end'} width={'100%'}>
-                  <SkeletonBar height={32} width={112} />
-                </Flexbox>
-              ),
-              desc: text('settingConversation.publicLawTopK.desc', 320, 12),
-              label: text('settingConversation.publicLawTopK.title', 115, 14),
-              minWidth: undefined,
             },
             {
               control: SWITCH_CONTROL,
@@ -87,6 +65,44 @@ export const ReplySectionSkeleton = () => {
             },
           ],
           title: text('settingConversation.reply.title', 48),
+        },
+      ]}
+    />
+  );
+};
+
+export const SearchAndRetrievalSectionSkeleton = () => {
+  const text = useSkeletonText('setting');
+
+  return (
+    <SettingsFormSkeleton
+      groups={[
+        {
+          items: [
+            {
+              control: SWITCH_CONTROL,
+              desc: text('settingConversation.webSearch.desc', 320, 12),
+              label: text('settingConversation.webSearch.title', 100, 14),
+              minWidth: undefined,
+            },
+            {
+              control: WIDE_SELECT,
+              desc: text('settingConversation.publicLawSearch.desc', 320, 12),
+              label: text('settingConversation.publicLawSearch.title', 110, 14),
+              minWidth: undefined,
+            },
+            {
+              control: (
+                <Flexbox horizontal justify={'flex-end'} width={'100%'}>
+                  <SkeletonBar height={32} width={112} />
+                </Flexbox>
+              ),
+              desc: text('settingConversation.publicLawTopK.desc', 320, 12),
+              label: text('settingConversation.publicLawTopK.title', 115, 14),
+              minWidth: undefined,
+            },
+          ],
+          title: text('settingConversation.searchAndRetrieval.title', 140),
         },
       ]}
     />
@@ -263,6 +279,7 @@ export const ThemesSectionSkeleton = () => {
 const Body = () => (
   <>
     <ReplySectionSkeleton />
+    <SearchAndRetrievalSectionSkeleton />
     <ChatTitlesSectionSkeleton />
     <ChatAssistSectionSkeleton />
     <SendingSectionSkeleton />

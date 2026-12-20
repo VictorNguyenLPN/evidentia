@@ -1761,10 +1761,11 @@ export default {
     'Choose how the legal library retrieves excerpts for chat.',
   'settingConversation.publicLawSearch.hybrid': 'Hybrid (dense + keyword)',
   'settingConversation.publicLawSearch.keyword': 'Keyword (BM25S)',
-  'settingConversation.publicLawSearch.title': 'Legal retrieval mode',
+  'settingConversation.publicLawSearch.title': 'Retrieval mode',
   'settingConversation.publicLawTopK.desc': 'Maximum number of legal excerpts retrieved per reply.',
-  'settingConversation.publicLawTopK.title': 'Legal retrieval Top K',
+  'settingConversation.publicLawTopK.title': 'Top K retrieval',
   'settingConversation.reply.title': 'Replies',
+  'settingConversation.searchAndRetrieval.title': 'Search & Retrieval',
   'settingConversation.themes.title': 'Message Styles',
   'settingConversation.themes.preview': 'Preview',
   'settingConversation.voiceMessage.desc':
