@@ -13,6 +13,7 @@ import { dynamic } from '@/libs/next/dynamic';
 import { densityTokens } from '@/styles/density.stylex';
 
 import { ActionToolbar as ActionBar } from '../ActionBar';
+import { useStopOnEscape } from '../hooks/useStopOnEscape';
 import { InputEditor } from '../InputEditor';
 import { McpAppContextChips } from '../McpAppContextChips';
 import { SendArea } from '../SendArea';
@@ -39,6 +40,7 @@ const styles = stylex.create({
 });
 
 const DesktopChatInput = memo(() => {
+  const stopOnEscape = useStopOnEscape();
   const [slashMenuRef, expand] = useChatInputStore((s) => [s.slashMenuRef, s.expand]);
   const leftActions = useChatInputStore((s) => s.leftActions);
 
@@ -48,6 +50,7 @@ const DesktopChatInput = memo(() => {
     <>
       {!expand && fileNode}
       <Flexbox
+        {...stopOnEscape}
         className={stylex.props(expand && styles.fullscreen).className}
         gap={8}
         paddingBlock={'0 12px'}

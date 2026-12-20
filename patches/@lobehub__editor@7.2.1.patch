@@ -1,0 +1,11 @@
+diff --git a/es/plugins/slash/react/ReactSlashPlugin.js b/es/plugins/slash/react/ReactSlashPlugin.js
+--- a/es/plugins/slash/react/ReactSlashPlugin.js
++++ b/es/plugins/slash/react/ReactSlashPlugin.js
+@@ -123,6 +123,7 @@ const ReactSlashPlugin = ({ children, anchorClassName, getPopupContainer, placeme
+ 		};
+ 		return mergeRegister(editor.registerHighCommand(KEY_ARROW_DOWN_COMMAND, (payload) => activateSpatialSibling(payload, "down"), COMMAND_PRIORITY_CRITICAL), editor.registerHighCommand(KEY_ARROW_UP_COMMAND, (payload) => activateSpatialSibling(payload, "up"), COMMAND_PRIORITY_CRITICAL), editor.registerHighCommand(KEY_ARROW_RIGHT_COMMAND, (payload) => activateSpatialSibling(payload, "right"), COMMAND_PRIORITY_CRITICAL), editor.registerHighCommand(KEY_ARROW_LEFT_COMMAND, (payload) => activateSpatialSibling(payload, "left"), COMMAND_PRIORITY_CRITICAL), editor.registerHighCommand(KEY_ESCAPE_COMMAND, (payload) => {
++			if (!isOpen) return false;
+ 			const event = payload;
+ 			event.preventDefault();
+ 			event.stopImmediatePropagation();
+ 			close();

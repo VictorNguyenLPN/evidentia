@@ -22,6 +22,7 @@ import { systemStatusSelectors } from '@/store/global/selectors';
 
 import { ActionToolbar as ActionBar } from '../ActionBar';
 import { type ActionToolbarProps } from '../ActionBar';
+import { useStopOnEscape } from '../hooks/useStopOnEscape';
 import { InputEditor } from '../InputEditor';
 import { useSkillDrop } from '../InputEditor/ActionTag/useSkillDrop';
 import { type PlaceholderVariant } from '../InputEditor/Placeholder';
@@ -145,6 +146,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
   }) => {
     const { t } = useTranslation('chat');
     const mobile = useIsMobileWeb();
+    const stopOnEscape = useStopOnEscape();
 
     const layoutContainerRef = use(LayoutContainerContext);
     const [chatInputHeight, updateSystemStatus] = useGlobalStore((s) => [
@@ -251,6 +253,7 @@ const DesktopChatInput = memo<DesktopChatInputProps>(
 
     const content = (
       <Flexbox
+        {...stopOnEscape}
         className={stylex.props(composerHoverMarker, expand && styles.fullscreen).className}
         gap={8}
         paddingBlock={expand ? 0 : showFootnote ? '0 12px' : '0 8px'}
