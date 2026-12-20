@@ -789,6 +789,7 @@
   "serverVersionOutdated.warning": "Some features may not work properly or behave unexpectedly. Please update your server for the best experience.",
   "setting": "Settings",
   "share": "Share",
+  "sidePanel": "Side panel",
   "sidebarSearch.document": "Document",
   "sidebarSearch.noRecentChats": "No recent chats",
   "sidebarSearch.placeholder": "Search documents, laws, chats, and pages",

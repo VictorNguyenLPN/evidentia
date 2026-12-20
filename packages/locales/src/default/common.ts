@@ -717,6 +717,7 @@ export default {
   'lang.zh-TW': 'Traditional Chinese',
   'layoutInitializing': 'Loading layout...',
   'legal': 'Legal Disclaimer',
+  'sidePanel': 'Side panel',
   'loading': 'Loading...',
   'bootLoadingHint': 'Setting the stage...',
   'mail.business': 'Business Cooperation',
