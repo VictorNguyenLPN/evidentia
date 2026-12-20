@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { inArray } from 'drizzle-orm';
+import { inArray, sql } from 'drizzle-orm';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { getTestDB } from '../../core/getTestDB';
@@ -378,4 +378,43 @@ describe('shared legal read model', () => {
       { dimensions: 3, documentCount: 0, model: 'dense-a', provider: 'openai', vectorCount: 1 },
     ]);
   });
+
+  it('counts coverage for a large document within the dense retrieval budget', async () => {
+    await db.transaction(async (tx) => {
+      await tx.insert(legalDocuments).values({
+        body: { preamble: ['Legal text. '.repeat(400_000)], sections: [] },
+        id,
+        identity: '1/2025/QH15',
+        metadata: {},
+        sourceSha256: 'a'.repeat(64),
+        sourceUrl: 'https://example.test/law',
+        title: 'Large test law',
+        warningCount: 0,
+      });
+      await tx.execute(sql`
+        INSERT INTO legal_document_chunks (id, document_id, index, text, metadata)
+        SELECT ${id} || '-' || n, ${id}, n, 'Source text', '{}'
+        FROM generate_series(1, 3000) AS n
+      `);
+      await tx.execute(sql`
+        INSERT INTO legal_document_embeddings (chunk_id, provider, model, embedding)
+        SELECT id, 'test', 'coverage-budget', '[1,2,3]'::vector
+        FROM legal_document_chunks WHERE document_id = ${id}
+      `);
+
+      // Leave most of the ten-second chat budget for embedding the query and ranking the chunks.
+      const startedAt = performance.now();
+      const configurations = await new LegalDocumentModel(tx).getEmbeddingConfigurations();
+      expect(performance.now() - startedAt).toBeLessThan(2_000);
+      expect(configurations).toEqual([
+        {
+          dimensions: 3,
+          documentCount: 1,
+          model: 'coverage-budget',
+          provider: 'test',
+          vectorCount: 3000,
+        },
+      ]);
+    });
+  }, 15_000);
 });

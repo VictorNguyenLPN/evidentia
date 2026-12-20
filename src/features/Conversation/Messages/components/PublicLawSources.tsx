@@ -43,13 +43,14 @@ const styles = stylex.create({
     },
     fontSize: '0.875em',
     fontWeight: 400,
+    overflowWrap: 'anywhere',
     textDecoration: 'underline',
     textUnderlineOffset: '0.15em',
   },
 });
 
 export const PublicLawSearchStatus = ({
-  search: { decisionExplanation, status, webDecision },
+  search: { decisionExplanation, references, sources, status, webDecision },
 }: {
   search: PublicLawSearch;
 }) => {
@@ -82,6 +83,14 @@ export const PublicLawSearchStatus = ({
       label: t(webDecision.selected ? 'publicLawSearch.webSelected' : 'publicLawSearch.webSkipped'),
     });
   }
+  const uniqueArticles = new Map<string, PublicLawReference>();
+  for (const reference of references ?? []) {
+    const key = JSON.stringify([reference.documentId, reference.articlePath]);
+    if (!uniqueArticles.has(key)) {
+      uniqueArticles.set(key, { ...reference, hierarchyPath: undefined });
+    }
+  }
+  const articles = [...uniqueArticles.values()].slice(0, 3);
 
   return (
     <Flexbox gap={4} role="status">
@@ -101,6 +110,23 @@ export const PublicLawSearchStatus = ({
             {explanation && (
               <span {...stylex.props(styles.decisionExplanation)}>{explanation}</span>
             )}
+            {status === 'found' &&
+              icon === Search &&
+              (articles.length
+                ? articles.map((reference) => (
+                    <PublicLawDocumentLink key={reference.number} reference={reference}>
+                      {publicLawReferenceLabel(reference)}
+                    </PublicLawDocumentLink>
+                  ))
+                : sources?.slice(0, 3).map(({ documentId, title }) => (
+                    <Link
+                      key={documentId}
+                      {...stylex.props(styles.sourceLink)}
+                      to={publicDocumentPath(documentId)}
+                    >
+                      {title}
+                    </Link>
+                  )))}
           </Flexbox>
         </Flexbox>
       ))}
@@ -108,9 +134,14 @@ export const PublicLawSearchStatus = ({
   );
 };
 
-const PublicLawExcerpt = ({ reference }: { reference: PublicLawReference }) => {
-  const { t } = useTranslation('chat');
-  const { articlePath, documentId, documentUpdatedAt, excerpts, hierarchyPath } = reference;
+const PublicLawDocumentLink = ({
+  children,
+  reference,
+}: {
+  children: string;
+  reference: PublicLawReference;
+}) => {
+  const { articlePath, documentId, documentUpdatedAt, hierarchyPath } = reference;
   legalDocumentActions.useFetchDetail(
     (articlePath || (hierarchyPath && hierarchyPath.length > 1)) && documentUpdatedAt
       ? documentId
@@ -120,13 +151,22 @@ const PublicLawExcerpt = ({ reference }: { reference: PublicLawReference }) => {
   const article = document && resolveReferenceArticle(document, reference);
   const href = publicDocumentPath(documentId) + (article ? `#${legalSectionId(article.path)}` : '');
   return (
+    <Link {...stylex.props(styles.sourceLink)} to={href}>
+      {children}
+    </Link>
+  );
+};
+
+const PublicLawExcerpt = ({ reference }: { reference: PublicLawReference }) => {
+  const { t } = useTranslation('chat');
+  return (
     <>
-      {excerpts.map((excerpt) => (
+      {reference.excerpts.map((excerpt) => (
         <AnswerReferenceExcerpt key={excerpt}>{excerpt}</AnswerReferenceExcerpt>
       ))}
-      <Link {...stylex.props(styles.sourceLink)} to={href}>
+      <PublicLawDocumentLink reference={reference}>
         {t('publicLawSearch.openDocument')}
-      </Link>
+      </PublicLawDocumentLink>
     </>
   );
 };

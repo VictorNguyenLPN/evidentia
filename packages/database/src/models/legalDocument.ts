@@ -21,8 +21,9 @@ interface LegalEmbeddingInventory extends SharedLegalEmbeddingStats {
   configurations: SharedLegalEmbeddingConfigurationStats[];
 }
 
+// Evaluate the JSON body once per document before joining it to the embedding rows.
 const embeddingCoverage = sql`
-      WITH corpus AS (
+      WITH corpus AS MATERIALIZED (
         SELECT ${legalDocuments.id} AS id,
           coalesce(jsonb_array_length(${legalDocuments.body}->'preamble'), 0) > 0
             OR coalesce(jsonb_array_length(${legalDocuments.body}->'sections'), 0) > 0 AS eligible
