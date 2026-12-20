@@ -1,7 +1,7 @@
 import { deserializeParts } from '@lobechat/utils';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 
 import { LOADING_FLAT } from '@/const/message';
 import { AnswerMarkdown } from '@/features/Conversation/Messages/components/AnswerMarkdown';
@@ -59,7 +59,7 @@ const MessageContent = memo<MessageContentProps>(
       messageStateSelectors.isAssistantGroupItemGenerating(id),
     );
 
-    const message = normalizeThinkTags(processWithArtifact(content ?? ''));
+    const message = useMemo(() => normalizeThinkTags(processWithArtifact(content)), [content]);
     const web = useWebReferences(isGenerating || hasTools ? undefined : id, message);
     // Once a tool call exists below this block's text, the text is already
     // finalized — skip the streaming/fade-in animation so settled content above

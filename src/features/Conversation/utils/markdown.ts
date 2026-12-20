@@ -17,6 +17,8 @@ const AGENTS_TAG_REGEX_GLOBAL = /<lobeAgents\b[^>]*>/g;
  * Replace all line breaks in the matched `lobeArtifact` tag with an empty string
  */
 export const processWithArtifact = (input: string = '') => {
+  if (!input.includes('<lobe')) return input;
+
   // First remove outer fenced code block if it exists
   let output = input.replace(
     /^([\s\S]*?)\s*```[^\n]*\n((?:<lobeThinking>[\s\S]*?<\/lobeThinking>[\t\v\f\r \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF]*\n\s*)?<lobeArtifact[\s\S]*?<\/lobeArtifact>\s*)\n```\s*([\s\S]*)$/,
