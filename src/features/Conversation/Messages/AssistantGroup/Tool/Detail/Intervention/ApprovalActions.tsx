@@ -110,6 +110,9 @@ const styles = stylex.create({
     display: 'flex',
     flexDirection: 'column',
     gap: '2px',
+    borderRadius: cssVar.borderRadiusLG,
+    outline: { 'default': null, ':focus-visible': `2px solid ${cssVar.colorPrimary}` },
+    outlineOffset: '2px',
   },
   optionSelected: {
     color: cssVar.colorText,
@@ -172,6 +175,7 @@ const ApprovalActions = memo<ApprovalActionsProps>(
     const [choice, setChoice] = useState<Choice>('approve');
     const [reason, setReason] = useState('');
     const [loading, setLoading] = useState(false);
+    const optionListRef = useRef<HTMLDivElement>(null);
     const rejectInputRef = useRef<HTMLInputElement>(null);
 
     const isMessageCreating = messageId.startsWith('tmp_');
@@ -352,19 +356,14 @@ const ApprovalActions = memo<ApprovalActionsProps>(
       }
     }, [choice]);
 
-    // Page-level keyboard: 1/2/↑/↓ to switch, Enter to submit. Skip while
-    // typing anywhere on the page so we never hijack the main chat composer,
-    // and skip when another interactive control has focus — Enter must
-    // activate that control, never silently submit an approval.
-    // The reject input has its own onKeyDown for Enter / ↑.
-    //
+    // Use 1/2/↑/↓ to switch choices and Enter to submit from the focused card.
+    // The reject input owns its own Enter / ↑ handling.
     // Kept fresh in a ref so the shared-arbiter registration below stays
     // mount-stable while the handler always sees current state.
     const containerRef = useRef<HTMLDivElement>(null);
     const onKeyDownRef = useRef<(e: KeyboardEvent) => void>(() => {});
     useEffect(() => {
       onKeyDownRef.current = (e: KeyboardEvent) => {
-        if (e.defaultPrevented) return;
         if (isSubmitShortcutBlockedByTarget(e.target as HTMLElement | null)) return;
         if (e.metaKey || e.ctrlKey || e.altKey) return;
         // Digit keys select the matching numbered row directly.
@@ -389,7 +388,7 @@ const ApprovalActions = memo<ApprovalActionsProps>(
             break;
           }
           case 'Enter': {
-            if (e.shiftKey) return;
+            if (e.shiftKey || e.repeat) return;
             e.preventDefault();
             void handleSubmit();
             break;
@@ -399,10 +398,7 @@ const ApprovalActions = memo<ApprovalActionsProps>(
       };
     }, [choices, handleSubmit]);
 
-    // One registration per mount: the shared arbiter dispatches each keypress
-    // to exactly one pending card (containment first, then newest
-    // registration), so this card and a coexisting AskUserQuestion card (e.g.
-    // in the global approval notification) never race on the same keystroke.
+    // A shared listener gives each keypress to at most one pending card.
     useEffect(() => {
       if (!canUseResource) return;
       return registerPendingHotkeyCard({
@@ -420,8 +416,9 @@ const ApprovalActions = memo<ApprovalActionsProps>(
     }, [canUseResource]);
 
     const handleRejectInputKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
+      if (e.defaultPrevented || e.nativeEvent.isComposing || e.keyCode === 229) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === 'Enter' && !e.shiftKey) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.repeat) {
         e.preventDefault();
         void handleSubmit();
       } else if (e.key === 'ArrowUp') {
@@ -429,7 +426,7 @@ const ApprovalActions = memo<ApprovalActionsProps>(
         const idx = choices.indexOf('reject');
         const prev = choices[idx - 1];
         if (prev) setChoice(prev);
-        rejectInputRef.current?.blur();
+        optionListRef.current?.focus();
       }
     };
 
@@ -446,7 +443,13 @@ const ApprovalActions = memo<ApprovalActionsProps>(
 
     return (
       <Flexbox className={stylex.props(styles.container).className} ref={containerRef}>
-        <div {...stylex.props(styles.optionList)} role="radiogroup">
+        <div
+          aria-label={t('tool.intervention.approvalMode')}
+          {...stylex.props(styles.optionList)}
+          ref={optionListRef}
+          role="radiogroup"
+          tabIndex={0}
+        >
           {choices.map((c, index) => {
             if (c === 'reject') {
               return (

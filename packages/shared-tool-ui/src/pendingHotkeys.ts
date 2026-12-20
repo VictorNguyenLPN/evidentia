@@ -8,13 +8,8 @@
  * which card saw it first would follow window listener registration order —
  * which silently reshuffles whenever any card's effect re-registers.
  *
- * Instead the arbiter owns the ONE window listener and dispatches each
- * keypress to exactly one card:
- *   1. the card containing the event target (focus/containment wins), else
- *   2. the most recently registered card.
- *
- * Registration order only matters as the fallback, and is stable as long as
- * cards register once per mount.
+ * Enter and Escape can resolve a pending interaction, so they require focus
+ * in that card or its portaled actions. Other keys keep the page-level fallback.
  */
 export interface PendingHotkeyCard {
   /** Whether the node lives inside this card (root or portaled footer). */
@@ -26,8 +21,13 @@ export interface PendingHotkeyCard {
 const cards: PendingHotkeyCard[] = [];
 
 const dispatch = (event: KeyboardEvent) => {
-  const target = event.target as Node | null;
-  const owner = (target && cards.find((card) => card.contains(target))) ?? cards.at(-1);
+  if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+
+  const target = event.target;
+  const focusedCard =
+    target instanceof Node ? cards.find((card) => card.contains(target)) : undefined;
+  const owner =
+    focusedCard ?? (event.key === 'Enter' || event.key === 'Escape' ? undefined : cards.at(-1));
   owner?.onKeyDown(event);
 };
 

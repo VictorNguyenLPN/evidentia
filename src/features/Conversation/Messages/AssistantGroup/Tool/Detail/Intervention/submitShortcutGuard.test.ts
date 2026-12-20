@@ -44,4 +44,14 @@ describe('isSubmitShortcutBlockedByTarget', () => {
     const option = el('div', { role: 'option' });
     expect(isSubmitShortcutBlockedByTarget(option)).toBe(true);
   });
+
+  it('lets a tab or a nested native button own Enter inside the card', () => {
+    const tab = el('div', { role: 'tab' });
+    const button = el('button');
+    const icon = document.createElement('span');
+    button.append(icon);
+
+    expect(isSubmitShortcutBlockedByTarget(tab)).toBe(true);
+    expect(isSubmitShortcutBlockedByTarget(icon)).toBe(true);
+  });
 });
