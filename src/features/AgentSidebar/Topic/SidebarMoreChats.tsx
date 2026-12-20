@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AsyncError } from '@/components/AsyncError';
 import { SkeletonList } from '@/features/NavPanel/components/SkeletonList';
+import { useNavItemMetrics } from '@/features/NavPanel/density';
 import { useChatStore } from '@/store/chat';
 import { topicSelectors } from '@/store/chat/selectors';
 
@@ -14,6 +15,7 @@ interface SidebarMoreChatsProps {
 
 export const SidebarMoreChats = ({ scoped }: SidebarMoreChatsProps) => {
   const { t } = useTranslation('chat');
+  const { paddingInline, rowHeight } = useNavItemMetrics();
   const [hasMore, loading, expanding, error, loadMore] = useChatStore((s) => [
     topicSelectors.hasMoreTopics(s),
     topicSelectors.isLoadingMoreTopics(s),
@@ -32,7 +34,7 @@ export const SidebarMoreChats = ({ scoped }: SidebarMoreChatsProps) => {
       block
       loading={!scoped && loading}
       size="small"
-      style={{ height: 'auto', paddingBlock: 8 }}
+      style={{ height: rowHeight, paddingInline }}
       variant="text"
       onClick={scoped?.loadMore ?? loadMore}
     >

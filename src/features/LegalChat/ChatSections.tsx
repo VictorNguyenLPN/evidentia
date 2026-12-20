@@ -1,5 +1,6 @@
 import { ActionIcon, Flexbox, Text } from '@lobehub/ui';
 import { SquarePen } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useNavItemMetrics } from '@/features/NavPanel/density';
@@ -11,7 +12,13 @@ import type { ChatTopic } from '@/types/topic';
 import { SidebarChatList } from './SidebarChatList';
 import { SidebarSection } from './SidebarSection';
 
-export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
+export const ChatSections = ({
+  pagination,
+  topics,
+}: {
+  pagination?: ReactNode;
+  topics: ChatTopic[];
+}) => {
   const { t } = useTranslation('topic');
   const navigate = useWorkspaceAwareNavigate();
   const { allowed } = usePermission('create_content');
@@ -27,7 +34,7 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
           <SidebarChatList topics={pinned} />
         </SidebarSection>
       )}
-      {(!inDrawer || chats.length > 0) && (
+      {(!inDrawer || chats.length > 0 || pagination) && (
         <SidebarSection
           title={t('sidebar.chats')}
           actions={
@@ -44,17 +51,22 @@ export const ChatSections = ({ topics }: { topics: ChatTopic[] }) => {
             )
           }
         >
-          {chats.length > 0 ? (
-            <SidebarChatList topics={chats} />
-          ) : (
-            <Text
-              fontSize={12}
-              style={{ paddingBlock: 6, paddingInline: sectionTriggerPaddingInline }}
-              type="secondary"
-            >
-              {t('sidebar.chatsEmpty')}
-            </Text>
-          )}
+          <Flexbox gap={1}>
+            {chats.length > 0 ? (
+              <SidebarChatList topics={chats} />
+            ) : (
+              !inDrawer && (
+                <Text
+                  fontSize={12}
+                  style={{ paddingBlock: 6, paddingInline: sectionTriggerPaddingInline }}
+                  type="secondary"
+                >
+                  {t('sidebar.chatsEmpty')}
+                </Text>
+              )
+            )}
+            {pagination}
+          </Flexbox>
         </SidebarSection>
       )}
     </Flexbox>

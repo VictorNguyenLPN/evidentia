@@ -21,7 +21,10 @@ const FlatMode = memo(() => {
   const topicSortBy = useUserStore(preferenceSelectors.topicSortBy);
   const topicIncludeCompleted = useUserStore(preferenceSelectors.topicIncludeCompleted);
 
-  const agentActiveTopicId = useChatStore((s) => s.activeTopicId);
+  const [agentActiveTopicId, showAgentPagination] = useChatStore((s) => [
+    s.activeTopicId,
+    topicSelectors.hasMoreTopics(s) || topicSelectors.isExpandingPageSize(s),
+  ]);
 
   const visibleLimit = useChatStore(topicSelectors.sidebarTopicLimit(topicPageSize));
   const selectTopics = useMemo(
@@ -32,6 +35,8 @@ const FlatMode = memo(() => {
   const scoped = useScopedSidebarTopics(topicPageSize, topicSortBy, 'flat', topicIncludeCompleted);
   const activeTopicList = scoped.scope ? scoped.topics : agentTopicList;
   const activeTopicId = scoped.scope ? scoped.activeTopicId : agentActiveTopicId;
+  const scopedPagination = scoped.scope ? scoped : undefined;
+  const showPagination = scopedPagination?.hasMore ?? showAgentPagination;
   const renderedTopicIds = useMemo(
     () => activeTopicList?.map((topic) => topic.id).join(':') ?? '',
     [activeTopicList],
@@ -39,9 +44,11 @@ const FlatMode = memo(() => {
   const listRef = useScrollActiveTopicIntoView(activeTopicId, renderedTopicIds);
 
   return (
-    <Flexbox gap={1} ref={listRef}>
-      <ChatSections topics={activeTopicList ?? []} />
-      <SidebarMoreChats scoped={scoped.scope ? scoped : undefined} />
+    <Flexbox ref={listRef}>
+      <ChatSections
+        pagination={showPagination && <SidebarMoreChats scoped={scopedPagination} />}
+        topics={activeTopicList ?? []}
+      />
     </Flexbox>
   );
 });
