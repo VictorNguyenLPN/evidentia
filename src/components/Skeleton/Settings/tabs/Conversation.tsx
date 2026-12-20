@@ -2,6 +2,7 @@
 
 import { cssVar, Flexbox, Text } from '@lobehub/ui';
 
+import { PreviewRow } from '@/features/Settings/conversation/features/Themes/PreviewRow';
 import { isMobileSurface } from '@/utils/mobileSurface';
 
 import { SkeletonBar } from '../../Bar';
@@ -238,15 +239,17 @@ export const ThemesSectionSkeleton = () => {
         {
           items: ['transitionMode', 'highlighterTheme', 'mermaidTheme'].map((key) => ({
             control: (
-              <Flexbox gap={16} width="100%">
-                <SkeletonBar
-                  height={32}
-                  width={key === 'transitionMode' ? 151 : 'min(100%, 240px)'}
-                />
+              <PreviewRow
+                title={text(`settingChatAppearance.${key}.title`, 96)}
+                wideControl={key !== 'transitionMode'}
+                control={
+                  <SkeletonBar height={32} width={key === 'transitionMode' ? 151 : '100%'} />
+                }
+              >
                 <SkeletonBar height={180} />
-              </Flexbox>
+              </PreviewRow>
             ),
-            label: text(`settingChatAppearance.${key}.title`, 96),
+            label: null,
             layout: 'vertical',
           })),
           title: text('settingConversation.themes.title', 96),

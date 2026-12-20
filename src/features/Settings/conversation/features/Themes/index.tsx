@@ -1,6 +1,6 @@
 'use client';
 
-import { Flexbox, highlighterThemes, mermaidThemes, Select, Tabs } from '@lobehub/ui';
+import { highlighterThemes, mermaidThemes, Select, Tabs } from '@lobehub/ui';
 import { Form, type FormGroupItem, useForm } from '@lobehub/ui/form';
 import * as stylex from '@stylexjs/stylex';
 import { useTranslation } from 'react-i18next';
@@ -18,10 +18,7 @@ import { type UserGeneralConfig } from '@/types/user/settings';
 import { ChatTransitionPreview } from './ChatTransitionPreview';
 import { HighlighterPreview } from './HighlighterPreview';
 import { MermaidPreview } from './MermaidPreview';
-
-const styles = stylex.create({
-  preview: { marginBlockStart: 12, minWidth: 0, overflowX: 'auto', width: '100%' },
-});
+import { PreviewRow } from './PreviewRow';
 
 const Themes = () => {
   const { t } = useTranslation('setting');
@@ -41,82 +38,93 @@ const Themes = () => {
     children: [
       {
         children: (
-          <Flexbox align="flex-start" gap={4}>
-            <Tabs
-              activeKey={transitionMode}
-              items={[
-                {
-                  key: 'none',
-                  label: t('settingChatAppearance.transitionMode.options.none.value'),
-                },
-                { key: 'fadeIn', label: t('settingChatAppearance.transitionMode.options.fadeIn') },
-                { key: 'smooth', label: t('settingChatAppearance.transitionMode.options.smooth') },
-              ]}
-              onChange={(key) =>
-                update({ transitionMode: key as UserGeneralConfig['transitionMode'] })
-              }
-            />
-            <div {...stylex.props(styles.preview)}>
-              <ChatTransitionPreview key={transitionMode} mode={transitionMode} />
-            </div>
-          </Flexbox>
-        ),
-        label: (
-          <SettingsSearchAnchor id="conversation-transition">
-            {t('settingChatAppearance.transitionMode.title')}
-          </SettingsSearchAnchor>
-        ),
-        layout: 'vertical',
-      },
-      {
-        children: (
-          <Flexbox align="flex-start" gap={4}>
-            <Select
-              classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
-              label={t('settingChatAppearance.highlighterTheme.title')}
-              style={{ width: 'min(100%, 240px)' }}
-              value={highlighterTheme}
-              options={highlighterThemes.map(({ displayName, id }) => ({
-                label: displayName,
-                value: id,
-              }))}
-              onChange={(value) => update({ highlighterTheme: value })}
-            />
-            <div {...stylex.props(styles.preview)}>
-              <HighlighterPreview key={highlighterTheme} theme={highlighterTheme} />
-            </div>
-          </Flexbox>
-        ),
-        label: (
-          <SettingsSearchAnchor id="conversation-highlighter-theme">
-            {t('settingChatAppearance.highlighterTheme.title')}
-          </SettingsSearchAnchor>
+          <PreviewRow
+            control={
+              <Tabs
+                activeKey={transitionMode}
+                items={[
+                  {
+                    key: 'none',
+                    label: t('settingChatAppearance.transitionMode.options.none.value'),
+                  },
+                  {
+                    key: 'fadeIn',
+                    label: t('settingChatAppearance.transitionMode.options.fadeIn'),
+                  },
+                  {
+                    key: 'smooth',
+                    label: t('settingChatAppearance.transitionMode.options.smooth'),
+                  },
+                ]}
+                onChange={(key) =>
+                  update({ transitionMode: key as UserGeneralConfig['transitionMode'] })
+                }
+              />
+            }
+            title={
+              <SettingsSearchAnchor id="conversation-transition">
+                {t('settingChatAppearance.transitionMode.title')}
+              </SettingsSearchAnchor>
+            }
+          >
+            <ChatTransitionPreview key={transitionMode} mode={transitionMode} />
+          </PreviewRow>
         ),
         layout: 'vertical',
       },
       {
         children: (
-          <Flexbox align="flex-start" gap={4}>
-            <Select
-              classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
-              label={t('settingChatAppearance.mermaidTheme.title')}
-              style={{ width: 'min(100%, 240px)' }}
-              value={mermaidTheme}
-              options={mermaidThemes.map(({ displayName, id }) => ({
-                label: displayName,
-                value: id,
-              }))}
-              onChange={(value) => update({ mermaidTheme: value })}
-            />
-            <div {...stylex.props(styles.preview)}>
-              <MermaidPreview key={mermaidTheme} theme={mermaidTheme} />
-            </div>
-          </Flexbox>
+          <PreviewRow
+            wideControl
+            control={
+              <Select
+                classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
+                label={t('settingChatAppearance.highlighterTheme.title')}
+                style={{ width: '100%' }}
+                value={highlighterTheme}
+                options={highlighterThemes.map(({ displayName, id }) => ({
+                  label: displayName,
+                  value: id,
+                }))}
+                onChange={(value) => update({ highlighterTheme: value })}
+              />
+            }
+            title={
+              <SettingsSearchAnchor id="conversation-highlighter-theme">
+                {t('settingChatAppearance.highlighterTheme.title')}
+              </SettingsSearchAnchor>
+            }
+          >
+            <HighlighterPreview key={highlighterTheme} theme={highlighterTheme} />
+          </PreviewRow>
         ),
-        label: (
-          <SettingsSearchAnchor id="conversation-mermaid-theme">
-            {t('settingChatAppearance.mermaidTheme.title')}
-          </SettingsSearchAnchor>
+        layout: 'vertical',
+      },
+      {
+        children: (
+          <PreviewRow
+            wideControl
+            control={
+              <Select
+                classNames={{ label: stylex.props(fieldLabelStyles.visuallyHidden).className }}
+                label={t('settingChatAppearance.mermaidTheme.title')}
+                style={{ width: '100%' }}
+                value={mermaidTheme}
+                options={mermaidThemes.map(({ displayName, id }) => ({
+                  label: displayName,
+                  value: id,
+                }))}
+                onChange={(value) => update({ mermaidTheme: value })}
+              />
+            }
+            title={
+              <SettingsSearchAnchor id="conversation-mermaid-theme">
+                {t('settingChatAppearance.mermaidTheme.title')}
+              </SettingsSearchAnchor>
+            }
+          >
+            <MermaidPreview key={mermaidTheme} theme={mermaidTheme} />
+          </PreviewRow>
         ),
         layout: 'vertical',
       },
