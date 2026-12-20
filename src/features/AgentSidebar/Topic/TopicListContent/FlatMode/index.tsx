@@ -24,10 +24,11 @@ const FlatMode = memo(() => {
   const agentActiveTopicId = useChatStore((s) => s.activeTopicId);
 
   const visibleLimit = useChatStore(topicSelectors.sidebarTopicLimit(topicPageSize));
-  const agentTopicList = useChatStore(
-    topicSelectors.displayTopicsForSidebar(visibleLimit, topicSortBy, topicIncludeCompleted),
-    isEqual,
+  const selectTopics = useMemo(
+    () => topicSelectors.displayTopicsForSidebar(visibleLimit, topicSortBy, topicIncludeCompleted),
+    [visibleLimit, topicSortBy, topicIncludeCompleted],
   );
+  const agentTopicList = useChatStore(selectTopics, isEqual);
   const scoped = useScopedSidebarTopics(topicPageSize, topicSortBy, 'flat', topicIncludeCompleted);
   const activeTopicList = scoped.scope ? scoped.topics : agentTopicList;
   const activeTopicId = scoped.scope ? scoped.activeTopicId : agentActiveTopicId;

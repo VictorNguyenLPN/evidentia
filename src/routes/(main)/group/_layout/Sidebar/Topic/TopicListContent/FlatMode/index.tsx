@@ -2,7 +2,7 @@
 
 import { Flexbox } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
-import React, { memo } from 'react';
+import React, { memo, useMemo } from 'react';
 
 import { SidebarMoreChats } from '@/features/AgentSidebar/Topic/SidebarMoreChats';
 import { useChatStore } from '@/store/chat';
@@ -22,10 +22,11 @@ const FlatMode = memo(() => {
   const visibleLimit = useChatStore(topicSelectors.sidebarTopicLimit(topicPageSize));
   const [activeTopicId, activeThreadId] = useChatStore((s) => [s.activeTopicId, s.activeThreadId]);
 
-  const activeTopicList = useChatStore(
-    topicSelectors.displayTopicsForSidebar(visibleLimit, topicSortBy, topicIncludeCompleted),
-    isEqual,
+  const selectTopics = useMemo(
+    () => topicSelectors.displayTopicsForSidebar(visibleLimit, topicSortBy, topicIncludeCompleted),
+    [visibleLimit, topicSortBy, topicIncludeCompleted],
   );
+  const activeTopicList = useChatStore(selectTopics, isEqual);
 
   return (
     <Flexbox gap={1}>
