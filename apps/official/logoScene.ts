@@ -18,11 +18,12 @@ import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 
 const maxRenderSize = 2048;
 
-// Match the node centers, radius and cosine-shaped connector profile in public/logo.svg.
+// Match the node centers, sphere radius and cosine-shaped connector profile in public/logo.svg.
 const units = 64;
 const nodeRadius = 25 / units;
+const linkEndRadius = 22 / units;
 const waistRadius = 10.94 / units;
-const blendWidth = 3 / units;
+const blendWidth = 12 / units;
 const originY = (42 + 184 + 184) / 3;
 const nodes = [
   { color: new Color('#a855f7'), position: new Vector2(0, (originY - 42) / units) },
@@ -44,13 +45,13 @@ const links = nodes.map((from, i) => {
   };
 });
 
-// Blend intersecting surfaces before triangulation so the welds share normals and one material.
+// The cubic blend eases curvature across the weld so specular highlights stay continuous.
 const smoothUnion = (a: number, b: number) => {
-  const overlap = Math.max(blendWidth - Math.abs(a - b), 0);
-  return Math.min(a, b) - (overlap * overlap) / (4 * blendWidth);
+  const overlap = Math.max(1 - Math.abs(a - b) / blendWidth, 0);
+  return Math.min(a, b) - (blendWidth / 6) * overlap ** 3;
 };
 
-const surfaceDistance = (x: number, y: number, z2: number) => {
+export const surfaceDistance = (x: number, y: number, z2: number) => {
   let distance = Infinity;
   for (const { position } of nodes) {
     const dx = x - position.x;
@@ -60,13 +61,15 @@ const surfaceDistance = (x: number, y: number, z2: number) => {
   for (const { direction, from, length } of links) {
     const dx = x - from.position.x;
     const dy = y - from.position.y;
-    const along = dx * direction.x + dy * direction.y;
+    const projection = dx * direction.x + dy * direction.y;
     const across = dx * direction.y - dy * direction.x;
-    const progress = MathUtils.clamp(along / length, 0, 1);
-    const radius = waistRadius + (nodeRadius - waistRadius) * Math.cos(Math.PI * progress) ** 2;
-    const radialDistance = Math.sqrt(across * across + z2) - radius;
-    const cappedDistance = Math.max(radialDistance, -along, along - length);
-    distance = smoothUnion(distance, cappedDistance);
+    const along = MathUtils.clamp(projection, 0, length);
+    const radius =
+      waistRadius + (linkEndRadius - waistRadius) * Math.cos((Math.PI * along) / length) ** 2;
+    // Round the ends inside the spheres to remove the crease from the flat caps.
+    const axial = projection - along;
+    const linkDistance = Math.sqrt(across * across + axial * axial + z2) - radius;
+    distance = smoothUnion(distance, linkDistance);
   }
   return distance;
 };
