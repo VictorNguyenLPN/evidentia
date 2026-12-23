@@ -4,6 +4,7 @@ import isEqual from 'fast-deep-equal';
 import { Fragment, memo, use, useMemo } from 'react';
 
 import { ContentLoading } from '@/features/Conversation/Messages/components/ContentLoading';
+import { PublicLawSearchStatus } from '@/features/Conversation/Messages/components/PublicLawSources';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/slices/operation/selectors';
 import type { OperationStatus } from '@/store/chat/slices/operation/types';
@@ -15,8 +16,9 @@ import type { AssistantContentBlock } from '@/types/index';
 import {
   ConversationResponseActiveContext,
   ConversationStepDetailsContext,
+  PublicLawProcessingInGroupContext,
 } from '../../../components/ConversationStepDetailsContext';
-import { messageStateSelectors, useConversationStore } from '../../../store';
+import { dataSelectors, messageStateSelectors, useConversationStore } from '../../../store';
 import { MessageAggregationContext } from '../../Contexts/MessageAggregationContext';
 import { formatReasoningDuration } from '../toolDisplayNames';
 import { CollapsedMessage } from './CollapsedMessage';
@@ -133,6 +135,18 @@ const Group = memo<GroupChildrenProps>(
       (s) => getChainDurationsMs(s.dbMessages, chains),
       isEqual,
     );
+    const publicLawTraces = useConversationStore(
+      (s) =>
+        enableProcessFold
+          ? chains.map(({ blocks }) => {
+              for (const { id } of blocks) {
+                const search = dataSelectors.getDbMessageById(id)(s)?.search?.publicLaw;
+                if (search?.processingSteps?.length) return search;
+              }
+            })
+          : undefined,
+      isEqual,
+    );
     const lastBlock = allBlocks.at(-1);
     const lastBlockCreatedAt = useConversationStore((s) =>
       getLastBlockCreatedAt(s.dbMessages, lastBlock),
@@ -182,6 +196,7 @@ const Group = memo<GroupChildrenProps>(
       view: GroupChainView,
       segments: GroupRenderSegment[],
       variant: 'process' | 'folded' | 'final',
+      publicLawProcessingInGroup: boolean,
     ) => (
       <MessageAggregationContext
         key={`${view.id}.${variant}`}
@@ -195,11 +210,13 @@ const Group = memo<GroupChildrenProps>(
         <ConversationResponseActiveContext
           value={showStepDetails ? view.isGenerating || view.hasActiveOperation : undefined}
         >
-          {segments.map((segment) => (
-            <Fragment key={getChainSegmentKey(view, segment)}>
-              {renderChainSegment(view, segment, renderOptions)}
-            </Fragment>
-          ))}
+          <PublicLawProcessingInGroupContext value={publicLawProcessingInGroup}>
+            {segments.map((segment) => (
+              <Fragment key={getChainSegmentKey(view, segment)}>
+                {renderChainSegment(view, segment, renderOptions)}
+              </Fragment>
+            ))}
+          </PublicLawProcessingInGroupContext>
         </ConversationResponseActiveContext>
       </MessageAggregationContext>
     );
@@ -224,6 +241,7 @@ const Group = memo<GroupChildrenProps>(
     const foldProcess = shouldFoldProcess({
       enabled: enableProcessFold,
       hasFinalAnswer: hasRenderableFinalAnswer(finalSegments),
+      hasPublicLawSteps: publicLawTraces?.some(Boolean),
       isGenerating,
       isLatestItem,
       operationEnded: !views.some((view) => view.hasActiveOperation),
@@ -235,40 +253,51 @@ const Group = memo<GroupChildrenProps>(
 
     const renderFold = (view: GroupChainView, index: number) => {
       const segments = splits[index]!.processSegments;
-      if (segments.length === 0) return null;
+      const search = publicLawTraces?.[index];
+      if (segments.length === 0 && !search) return null;
       // Only intermediate prose is left once the views are lifted: nothing to fold.
       if (
+        !search &&
         splits[index]!.liftedSegments.length > 0 &&
         !segments.some((segment) => segment.kind === 'workflow')
       ) {
-        return renderChain(view, segments, 'folded');
+        return renderChain(view, segments, 'folded', false);
       }
       const durationMs = chainDurations[index] ?? 0;
       return (
         <ProcessFold
           durationText={durationMs >= 1000 ? formatReasoningDuration(durationMs) : undefined}
           key={view.id}
-          stepCount={countAssistantLlmCalls(view.segments)}
+          stepCount={countAssistantLlmCalls(view.segments) + (search?.processingSteps?.length ?? 0)}
         >
-          <Flexbox gap={8}>{renderChain(view, segments, 'folded')}</Flexbox>
+          <Flexbox gap={8}>
+            {search && <PublicLawSearchStatus search={search} />}
+            {renderChain(view, segments, 'folded', !!search)}
+          </Flexbox>
         </ProcessFold>
       );
     };
 
     return (
       <Flexbox className={stylex.props(styles.container).className} gap={4}>
-        {views.map((view, index) => (
-          <Fragment key={view.id}>
-            {view.steerUserId && <SteerMessage id={view.steerUserId} />}
-            {foldProcess && renderFold(view, index)}
-            {renderChain(
-              view,
-              foldProcess ? splits[index]!.liftedSegments : view.segments,
-              'process',
-            )}
-            {foldProcess && renderChain(view, splits[index]!.finalSegments, 'final')}
-          </Fragment>
-        ))}
+        {views.map((view, index) => {
+          const search = publicLawTraces?.[index];
+          return (
+            <Fragment key={view.id}>
+              {view.steerUserId && <SteerMessage id={view.steerUserId} />}
+              {foldProcess
+                ? renderFold(view, index)
+                : search && <PublicLawSearchStatus search={search} />}
+              {renderChain(
+                view,
+                foldProcess ? splits[index]!.liftedSegments : view.segments,
+                'process',
+                !!search,
+              )}
+              {foldProcess && renderChain(view, splits[index]!.finalSegments, 'final', !!search)}
+            </Fragment>
+          );
+        })}
         {!foldProcess && lastView.showTailRunningIndicator && (
           <ContentLoading id={lastView.id} startTime={lastBlockCreatedAt} />
         )}

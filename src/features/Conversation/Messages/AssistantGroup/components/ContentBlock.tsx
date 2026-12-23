@@ -9,7 +9,10 @@ import { ErrorMessageExtra, useErrorContent } from '@/features/Conversation/Erro
 import { useDensity } from '@/styles/density';
 
 import { ErrorContent } from '../../../ChatItem/components/ErrorContent';
-import { ConversationStepDetailsContext } from '../../../components/ConversationStepDetailsContext';
+import {
+  ConversationStepDetailsContext,
+  PublicLawProcessingInGroupContext,
+} from '../../../components/ConversationStepDetailsContext';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../../store';
 import { ImageFileListViewer } from '../../components/ImageFileListViewer';
 import { AnswerSources, PublicLawSearchStatus } from '../../components/PublicLawSources';
@@ -45,6 +48,7 @@ const ContentBlock = memo<ContentBlockProps>(
   }) => {
     const errorContent = useErrorContent(error);
     const showStepDetails = use(ConversationStepDetailsContext);
+    const publicLawProcessingInGroup = use(PublicLawProcessingInGroupContext);
     const { compact } = useDensity();
     const showImageItems = !!imageList && imageList.length > 0;
     const [isReasoning, retryFailedAssistantStep] = useConversationStore((s) => [
@@ -149,7 +153,10 @@ const ContentBlock = memo<ContentBlockProps>(
     return (
       <Flexbox gap={compact ? 4 : 8} id={domId ?? id}>
         {taskCompletionNotice}
-        {publicLawSearch && <PublicLawSearchStatus search={publicLawSearch} />}
+        {publicLawSearch &&
+          !(publicLawProcessingInGroup && publicLawSearch.processingSteps?.length) && (
+            <PublicLawSearchStatus search={publicLawSearch} />
+          )}
         {showSearchGrounding && (
           <SearchGrounding
             citations={search?.citations}

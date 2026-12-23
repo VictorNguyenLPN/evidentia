@@ -1,15 +1,21 @@
-import type { PublicLawReference, PublicLawSearch, WebSearchActivity } from '@lobechat/types';
+import type {
+  PublicLawProcessingCandidate,
+  PublicLawReference,
+  PublicLawSearch,
+  WebSearchActivity,
+} from '@lobechat/types';
 import { Button, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { ListChecks, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { GitFork, Layers2, ListChecks, type LucideIcon, Search } from 'lucide-react';
+import { type ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { revokeWebSearchConsent } from '@/features/Conversation/webSearchConsent/request';
 import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
 import { legalSectionId } from '@/features/SharedLegal/toc';
+import defaultChat from '@/locales/default/chat';
 import { legalDocumentActions } from '@/store/legalDocument/action';
 import { legalDocumentSelectors } from '@/store/legalDocument/selectors';
 import { useLegalDocumentStore } from '@/store/legalDocument/store';
@@ -25,6 +31,7 @@ import {
 } from './AnswerReference';
 import { selectCitedPublicLawSources } from './publicLawCitation';
 import {
+  publicLawProcessingLabel,
   publicLawReferenceId,
   publicLawReferenceLabel,
   resolveReferenceArticle,
@@ -36,6 +43,25 @@ const styles = stylex.create({
   entry: { marginBlockStart: 4 },
   detail: { color: cssVar.colorTextSecondary },
   decisionExplanation: { color: cssVar.colorTextSecondary, overflowWrap: 'anywhere' },
+  processingLink: {
+    color: cssVar.colorTextSecondary,
+    fontSize: '0.875em',
+    overflowWrap: 'anywhere',
+    textDecoration: { 'default': 'none', ':hover': 'underline', ':focus-visible': 'underline' },
+    textUnderlineOffset: '0.15em',
+  },
+  processingList: {
+    alignItems: 'baseline',
+    columnGap: 14,
+    display: 'flex',
+    flexWrap: 'wrap',
+    listStyle: 'none',
+    margin: 0,
+    padding: 0,
+    rowGap: 2,
+  },
+  processingItem: { maxWidth: '100%' },
+  stepBody: { flex: '1', minWidth: 0 },
   sourceLink: {
     color: {
       'default': cssVar.colorTextSecondary,
@@ -50,33 +76,78 @@ const styles = stylex.create({
   },
 });
 
-export const PublicLawSearchStatus = ({
-  search: { decisionExplanation, references, sources, status, webActivity, webDecision },
-}: {
-  search: PublicLawSearch;
-}) => {
+export const PublicLawSearchStatus = ({ search }: { search: PublicLawSearch }) => {
+  const {
+    decisionExplanation,
+    processingSteps,
+    references,
+    sources,
+    status,
+    webActivity,
+    webDecision,
+  } = search;
   const { t } = useTranslation('chat');
   const { density } = useDensity();
-  const steps = [
-    {
-      explanation: status === 'skipped' ? decisionExplanation : undefined,
-      icon: status === 'skipped' ? ListChecks : Search,
-      label: t(`publicLawSearch.${status}`),
-    },
-  ];
+  const steps: {
+    details?: ReactNode;
+    explanation?: string;
+    icon: LucideIcon;
+    label: string;
+    showSources?: boolean;
+  }[] = [];
   // Unavailable can also mean the decision failed before a lookup was selected.
   if (
-    status === 'found' ||
-    status === 'empty' ||
-    status === 'failed' ||
-    (status === 'unavailable' && decisionExplanation)
+    !processingSteps?.length &&
+    (status === 'found' ||
+      status === 'empty' ||
+      status === 'failed' ||
+      (status === 'unavailable' && decisionExplanation))
   ) {
-    steps.unshift({
+    steps.push({
       explanation: decisionExplanation,
       icon: ListChecks,
       label: t('publicLawSearch.decision'),
     });
   }
+  const chunks = new Map<string, PublicLawProcessingCandidate | PublicLawReference>();
+  for (const chunk of search.processingCandidates ?? []) chunks.set(chunk.chunkId, chunk);
+  for (const reference of references ?? [])
+    if (reference.chunkId) chunks.set(reference.chunkId, reference);
+
+  for (const { candidates, kind, status: stepStatus } of processingSteps ?? []) {
+    let items: ProcessingSource[] | undefined;
+    if (kind === 'graph')
+      items = search.amendmentLookup?.changes.map(({ amendingDocument }) => amendingDocument);
+    else if (kind === 'selected') items = references;
+    else
+      items = candidates?.flatMap(({ chunkId }) => {
+        const chunk = chunks.get(chunkId);
+        return chunk ? [chunk] : [];
+      });
+    const stepKey = `publicLawSearch.step.${kind}` as const;
+    const statusKey =
+      stepStatus === 'found' ? undefined : (`publicLawSearch.stepStatus.${stepStatus}` as const);
+    steps.push({
+      details: items?.length ? <ProcessingSourceList sources={items} /> : undefined,
+      explanation: statusKey ? t(statusKey, { defaultValue: defaultChat[statusKey] }) : undefined,
+      icon:
+        kind === 'selected'
+          ? ListChecks
+          : kind === 'graph'
+            ? GitFork
+            : kind === 'hybrid'
+              ? Layers2
+              : Search,
+      label: t(stepKey, { defaultValue: defaultChat[stepKey] }),
+    });
+  }
+  if (!processingSteps?.some(({ kind }) => kind === 'selected'))
+    steps.push({
+      explanation: status === 'skipped' ? decisionExplanation : undefined,
+      icon: status === 'skipped' ? ListChecks : Search,
+      label: t(`publicLawSearch.${status}`),
+      showSources: status === 'found',
+    });
   if (webDecision) {
     steps.push({
       explanation: webDecision.explanation,
@@ -95,10 +166,10 @@ export const PublicLawSearchStatus = ({
 
   return (
     <Flexbox gap={4} role="status">
-      {steps.map(({ explanation, icon, label }) => (
+      {steps.map(({ details, explanation, icon, label, showSources }) => (
         <Flexbox
           horizontal
-          align={explanation ? 'flex-start' : 'flex-start'}
+          align="flex-start"
           gap={6}
           key={label}
           style={STEP_TRIGGER_STYLES[density].trigger}
@@ -106,13 +177,13 @@ export const PublicLawSearchStatus = ({
           <StepStatusBox>
             <Icon color={cssVar.colorTextSecondary} icon={icon} />
           </StepStatusBox>
-          <Flexbox gap={2}>
+          <Flexbox className={stylex.props(styles.stepBody).className} gap={2}>
             <Text type="secondary">{label}</Text>
             {explanation && (
               <span {...stylex.props(styles.decisionExplanation)}>{explanation}</span>
             )}
-            {status === 'found' &&
-              icon === Search &&
+            {details}
+            {showSources &&
               (articles.length
                 ? articles.map((reference) => (
                     <PublicLawDocumentLink key={reference.number} reference={reference}>
@@ -133,6 +204,69 @@ export const PublicLawSearchStatus = ({
       ))}
       {webActivity && <WebConsentStep activity={webActivity} />}
     </Flexbox>
+  );
+};
+
+const VISIBLE_PROCESSING_SOURCES = 5;
+
+type ProcessingSource =
+  | Pick<PublicLawReference, 'articlePath' | 'documentId' | 'hierarchyPath' | 'identity' | 'title'>
+  | PublicLawReference;
+
+const ProcessingSourceList = ({ sources }: { sources: ProcessingSource[] }) => {
+  const { t } = useTranslation('chat');
+  const [showAll, setShowAll] = useState(false);
+  const labels = new Map<string, { label: string; source: ProcessingSource }>();
+  for (const source of sources) {
+    const label = publicLawProcessingLabel(source);
+    const key = JSON.stringify([source.documentId, label]);
+    if (!labels.has(key)) labels.set(key, { label, source });
+  }
+  const remaining = labels.size - VISIBLE_PROCESSING_SOURCES;
+  const toggleLabel = showAll
+    ? t('publicLawSearch.showFewerChunks', {
+        defaultValue: defaultChat['publicLawSearch.showFewerChunks'],
+      })
+    : t('publicLawSearch.showMoreChunks', {
+        count: remaining,
+        defaultValue: defaultChat['publicLawSearch.showMoreChunks'],
+      });
+
+  return (
+    <ul {...stylex.props(styles.processingList)}>
+      {[...labels]
+        .slice(0, showAll ? labels.size : VISIBLE_PROCESSING_SOURCES)
+        .map(([key, { label, source }]) => (
+          <li key={key} {...stylex.props(styles.processingItem)}>
+            {'number' in source ? (
+              <PublicLawDocumentLink processing reference={source}>
+                {label}
+              </PublicLawDocumentLink>
+            ) : (
+              <Link
+                {...stylex.props(styles.processingLink)}
+                title={source.title}
+                to={publicDocumentPath(source.documentId)}
+              >
+                {label}
+              </Link>
+            )}
+          </li>
+        ))}
+      {remaining > 0 && (
+        <li>
+          <Button
+            aria-expanded={showAll}
+            aria-label={toggleLabel}
+            size="small"
+            type="text"
+            onClick={() => setShowAll(!showAll)}
+          >
+            {showAll ? toggleLabel : `+${remaining}`}
+          </Button>
+        </li>
+      )}
+    </ul>
   );
 };
 
@@ -194,9 +328,11 @@ const WebConsentStep = ({ activity }: { activity: WebSearchActivity }) => {
 
 const PublicLawDocumentLink = ({
   children,
+  processing,
   reference,
 }: {
   children: string;
+  processing?: boolean;
   reference: PublicLawReference;
 }) => {
   const { articlePath, documentId, documentUpdatedAt, hierarchyPath } = reference;
@@ -209,7 +345,11 @@ const PublicLawDocumentLink = ({
   const article = document && resolveReferenceArticle(document, reference);
   const href = publicDocumentPath(documentId) + (article ? `#${legalSectionId(article.path)}` : '');
   return (
-    <Link {...stylex.props(styles.sourceLink)} to={href}>
+    <Link
+      {...stylex.props(processing ? styles.processingLink : styles.sourceLink)}
+      title={processing ? reference.title : undefined}
+      to={href}
+    >
       {children}
     </Link>
   );

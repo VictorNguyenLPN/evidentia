@@ -1,7 +1,11 @@
 import type { PublicLawReference, SharedLegalDocument } from '@lobechat/types';
 import { describe, expect, it } from 'vitest';
 
-import { publicLawReferenceLabel, resolveReferenceArticle } from './publicLawReference';
+import {
+  publicLawProcessingLabel,
+  publicLawReferenceLabel,
+  resolveReferenceArticle,
+} from './publicLawReference';
 
 const updatedAt = new Date('2026-01-01T00:00:00Z');
 const section = { children: [], heading: 'Điều 2', paragraphs: ['Official body'] };
@@ -37,6 +41,18 @@ const reference: PublicLawReference = {
   number: 1,
   title: document.title,
 };
+
+describe('publicLawProcessingLabel', () => {
+  it('pairs a short provision label with the document number', () => {
+    expect(publicLawProcessingLabel(reference)).toBe('Điều 2 · 100/2015/QH13');
+  });
+
+  it('uses the title for a source without a document number', () => {
+    expect(publicLawProcessingLabel({ ...reference, articlePath: undefined, identity: ' ' })).toBe(
+      'Bộ luật Hình sự',
+    );
+  });
+});
 
 describe('publicLawReferenceLabel', () => {
   it('shortens Vietnamese provision headings while keeping their numbers and letters', () => {

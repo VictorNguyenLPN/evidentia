@@ -61,6 +61,7 @@ export const hasRenderableFinalAnswer = (segments: GroupRenderSegment[]): boolea
 export const shouldFoldProcess = ({
   enabled,
   hasFinalAnswer,
+  hasPublicLawSteps,
   isGenerating,
   isLatestItem,
   operationEnded,
@@ -68,6 +69,7 @@ export const shouldFoldProcess = ({
 }: {
   enabled?: boolean;
   hasFinalAnswer?: boolean;
+  hasPublicLawSteps?: boolean;
   isGenerating: boolean;
   isLatestItem?: boolean;
   operationEnded: boolean;
@@ -77,7 +79,7 @@ export const shouldFoldProcess = ({
   operationEnded &&
   (!isLatestItem || !!hasFinalAnswer) &&
   !isGenerating &&
-  processSegments.some((segment) => segment.kind === 'workflow') &&
+  (hasPublicLawSteps || processSegments.some((segment) => segment.kind === 'workflow')) &&
   !processSegments.some((segment) =>
     (segment.kind === 'answer' ? [segment.block] : segment.blocks).some((block) =>
       block.tools?.some(isDeliverableTool),

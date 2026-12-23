@@ -1,6 +1,7 @@
 /**
  * @vitest-environment happy-dom
  */
+import type { PublicLawSearch } from '@lobechat/types';
 import { cleanup, render, screen } from '@testing-library/react';
 import { type ReactNode, use } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -21,6 +22,7 @@ let mockDbMessages: {
   createdAt?: Date | number | string | null;
   id: string;
   metadata?: { finishType?: string };
+  search?: { publicLaw: PublicLawSearch };
 }[] = [];
 let mockOperations: { metadata: Record<string, unknown>; status: string }[] = [];
 
@@ -48,6 +50,9 @@ vi.mock('../../AgentCouncil/components/CouncilList', () => ({
 }));
 
 vi.mock('../../../store', () => ({
+  dataSelectors: {
+    getDbMessageById: (id: string) => () => mockDbMessages.find((message) => message.id === id),
+  },
   messageStateSelectors: {
     isAssistantGroupItemGenerating: () => () => mockIsGenerating,
     isMessageCollapsed: () => () => mockIsCollapsed,
@@ -56,6 +61,14 @@ vi.mock('../../../store', () => ({
   },
   useConversationStore: (selector: (state: unknown) => unknown) =>
     selector({ dbMessages: mockDbMessages }),
+}));
+
+vi.mock('@/features/Conversation/Messages/components/PublicLawSources', () => ({
+  PublicLawSearchStatus: ({ search }: { search: PublicLawSearch }) => (
+    <div data-testid="public-law-processing">
+      {search.processingSteps?.map(({ kind }) => kind).join(' ')}
+    </div>
+  ),
 }));
 
 vi.mock('./SteerMessage', () => ({
@@ -534,6 +547,34 @@ describe('Group', () => {
     expect(fold.contains(answer)).toBe(false);
     expect(fold.contains(screen.getByTestId('workflow-segment'))).toBe(true);
     expect(fold).toHaveAttribute('data-step-count', '2');
+  });
+
+  it('folds the legal processing steps once while keeping the answer visible', () => {
+    const search: PublicLawSearch = {
+      processingSteps: [
+        { kind: 'dense', status: 'found' },
+        { kind: 'graph', status: 'found' },
+      ],
+      status: 'found',
+    };
+    mockDbMessages = ['block-1', 'block-2'].map((id) => ({ id, search: { publicLaw: search } }));
+    render(
+      <Group
+        enableProcessFold
+        isLatestItem
+        id="assistant-1"
+        messageIndex={0}
+        blocks={[
+          blk({ content: 'Found the original provision.', id: 'block-1' }),
+          blk({ content: 'Here is the amended provision.', id: 'block-2' }),
+        ]}
+      />,
+    );
+
+    const fold = screen.getByTestId('process-fold');
+    expect(fold).toContainElement(screen.getByTestId('public-law-processing'));
+    expect(fold).not.toContainElement(screen.getAllByTestId('answer-segment').at(-1)!);
+    expect(fold).toHaveAttribute('data-step-count', '4');
   });
 
   it('keeps nested steps active until the response finishes in detailed chat', () => {

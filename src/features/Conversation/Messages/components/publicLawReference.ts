@@ -2,17 +2,31 @@ import type { LegalSection, PublicLawReference, SharedLegalDocument } from '@lob
 
 const provisionLabel = /^(?:(?:Điều|Khoản)\s+\d+\p{L}?|Điểm\s+\p{L})(?=[\s.:;,()–—-]|$)/iu;
 
-export const publicLawReferenceLabel = ({
+const provisionOf = ({
   articlePath,
   hierarchyPath,
-  title,
-}: PublicLawReference) => {
+}: Pick<PublicLawReference, 'articlePath' | 'hierarchyPath'>) => {
   const headings = (hierarchyPath?.slice(1) ?? articlePath ?? [])
     .map((heading) => heading.trim().replaceAll(/\s+/gu, ' '))
     .filter(Boolean);
   const provisions = headings.flatMap((heading) => heading.match(provisionLabel)?.[0] ?? []);
-  const provision = provisions.reverse().join(' ') || headings.at(-1);
+  return provisions.reverse().join(' ') || headings.at(-1);
+};
+
+export const publicLawReferenceLabel = (
+  reference: Pick<PublicLawReference, 'articlePath' | 'hierarchyPath' | 'title'>,
+) => {
+  const { title } = reference;
+  const provision = provisionOf(reference);
   return provision ? `${provision}, ${title}` : title;
+};
+
+export const publicLawProcessingLabel = (
+  source: Pick<PublicLawReference, 'articlePath' | 'hierarchyPath' | 'identity' | 'title'>,
+) => {
+  const label = source.identity.trim() || source.title;
+  const provision = provisionOf(source);
+  return provision ? `${provision} · ${label}` : label;
 };
 
 export const publicLawReferenceId = (messageId: string, number: number) =>

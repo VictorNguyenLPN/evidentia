@@ -176,9 +176,18 @@ describe('AssistantGroup ContentBlock', () => {
     publicLawSearchMock = undefined;
   });
 
-  it('shows the LLM decision explanation before lookup and answer reasoning', () => {
+  it('shows the compact lookup steps before answer reasoning', () => {
     const decisionExplanation = 'The request asks for a relevant public provision.';
-    publicLawSearchMock = { decisionExplanation, status: 'found' };
+    publicLawSearchMock = {
+      decisionExplanation,
+      processingSteps: [
+        { kind: 'dense', status: 'found' },
+        { kind: 'bm25', status: 'found' },
+        { kind: 'hybrid', status: 'found' },
+        { kind: 'graph', status: 'empty' },
+      ],
+      status: 'found',
+    };
 
     render(
       <ContentBlock
@@ -198,9 +207,13 @@ describe('AssistantGroup ContentBlock', () => {
       />,
     );
 
+    expect(screen.queryByText(decisionExplanation)).not.toBeInTheDocument();
     const ordered = [
-      screen.getByText('publicLawSearch.decision'),
-      screen.getByText(decisionExplanation),
+      screen.getByText('publicLawSearch.step.dense'),
+      screen.getByText('publicLawSearch.step.bm25'),
+      screen.getByText('publicLawSearch.step.hybrid'),
+      screen.getByText('publicLawSearch.step.graph'),
+      screen.getByText('publicLawSearch.stepStatus.empty'),
       screen.getByText('publicLawSearch.found'),
       screen.getByText('reasoning'),
       screen.getByText('tools'),
