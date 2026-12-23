@@ -7,7 +7,7 @@ import type {
 import { Button, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { GitFork, Layers2, ListChecks, type LucideIcon, Search } from 'lucide-react';
+import { ArrowRight, GitFork, Layers2, ListChecks, type LucideIcon, Search } from 'lucide-react';
 import { type ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
@@ -61,6 +61,12 @@ const styles = stylex.create({
     rowGap: 2,
   },
   processingItem: { maxWidth: '100%' },
+  processingRelation: {
+    alignItems: 'center',
+    columnGap: 6,
+    display: 'inline-flex',
+    flexWrap: 'wrap',
+  },
   stepBody: { flex: '1', minWidth: 0 },
   sourceLink: {
     color: {
@@ -117,7 +123,19 @@ export const PublicLawSearchStatus = ({ search }: { search: PublicLawSearch }) =
   for (const { candidates, kind, status: stepStatus } of processingSteps ?? []) {
     let items: ProcessingSource[] | undefined;
     if (kind === 'graph')
-      items = search.amendmentLookup?.changes.map(({ amendingDocument }) => amendingDocument);
+      items = search.amendmentLookup?.changes.map(
+        ({ affectedDocumentId, affectedIdentity, amendingDocument, relationLabel }) => ({
+          ...amendingDocument,
+          target: {
+            documentId: affectedDocumentId,
+            label:
+              affectedIdentity.trim() ||
+              sources?.find(({ documentId }) => documentId === affectedDocumentId)?.title ||
+              affectedDocumentId,
+            relationLabel,
+          },
+        }),
+      );
     else if (kind === 'selected') items = references;
     else
       items = candidates?.flatMap(({ chunkId }) => {
@@ -209,18 +227,24 @@ export const PublicLawSearchStatus = ({ search }: { search: PublicLawSearch }) =
 
 const VISIBLE_PROCESSING_SOURCES = 5;
 
-type ProcessingSource =
+type ProcessingSource = (
   | Pick<PublicLawReference, 'articlePath' | 'documentId' | 'hierarchyPath' | 'identity' | 'title'>
-  | PublicLawReference;
+  | PublicLawReference
+) & { target?: { documentId: string; label: string; relationLabel: string } };
 
 const ProcessingSourceList = ({ sources }: { sources: ProcessingSource[] }) => {
   const { t } = useTranslation('chat');
   const [showAll, setShowAll] = useState(false);
-  const labels = new Map<string, { label: string; source: ProcessingSource }>();
+  const labels = new Map<
+    string,
+    { label: string; relations: Set<string>; source: ProcessingSource }
+  >();
   for (const source of sources) {
     const label = publicLawProcessingLabel(source);
-    const key = JSON.stringify([source.documentId, label]);
-    if (!labels.has(key)) labels.set(key, { label, source });
+    const key = JSON.stringify([source.documentId, label, source.target?.documentId]);
+    const entry = labels.get(key) ?? { label, relations: new Set<string>(), source };
+    if (source.target?.relationLabel) entry.relations.add(source.target.relationLabel);
+    labels.set(key, entry);
   }
   const remaining = labels.size - VISIBLE_PROCESSING_SOURCES;
   const toggleLabel = showAll
@@ -236,8 +260,11 @@ const ProcessingSourceList = ({ sources }: { sources: ProcessingSource[] }) => {
     <ul {...stylex.props(styles.processingList)}>
       {[...labels]
         .slice(0, showAll ? labels.size : VISIBLE_PROCESSING_SOURCES)
-        .map(([key, { label, source }]) => (
-          <li key={key} {...stylex.props(styles.processingItem)}>
+        .map(([key, { label, relations, source }]) => (
+          <li
+            key={key}
+            {...stylex.props(styles.processingItem, source.target && styles.processingRelation)}
+          >
             {'number' in source ? (
               <PublicLawDocumentLink processing reference={source}>
                 {label}
@@ -250,6 +277,23 @@ const ProcessingSourceList = ({ sources }: { sources: ProcessingSource[] }) => {
               >
                 {label}
               </Link>
+            )}
+            {source.target && (
+              <>
+                <span
+                  aria-label={[...relations].join(' · ')}
+                  role="img"
+                  title={[...relations].join(' · ')}
+                >
+                  <Icon color={cssVar.colorTextSecondary} icon={ArrowRight} size={12} />
+                </span>
+                <Link
+                  {...stylex.props(styles.processingLink)}
+                  to={publicDocumentPath(source.target.documentId)}
+                >
+                  {source.target.label}
+                </Link>
+              </>
             )}
           </li>
         ))}

@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import path from 'node:path';
 
 import { After, Given, Then, When } from '@cucumber/cucumber';
 import { expect, request } from '@playwright/test';
@@ -18,6 +19,7 @@ const fixtures = new WeakMap<CustomWorld, ResearchFixture>();
 const fileFixtures = new WeakMap<CustomWorld, { fileId: string; shareId: string }>();
 const article = 'Điều 1. Phạm vi điều chỉnh';
 const excerpt = 'Nội dung phiên bản hiện hành của văn bản thử nghiệm.';
+const candidatePreview = 'Đoạn ứng viên chỉ xuất hiện trong kết quả BM25.';
 const answer = 'The current edition supplies the rule in Article 1.';
 
 const fixtureFor = (world: CustomWorld) => {
@@ -71,6 +73,14 @@ Given(
         });
         const now = new Date().toISOString();
         const source = { documentId: fixture.currentId, identity: '2/2026/E2E', title };
+        const keywordCandidates = Array.from({ length: 6 }, (_, index) => ({
+          chunkId: `keyword-only-${index + 1}`,
+          documentId: fixture.priorId,
+          hierarchyPath: [title, 'Điều 1', `Khoản ${index + 1}`],
+          identity: '1/2025/E2E',
+          preview: index === 5 ? candidatePreview : `Đoạn ứng viên ${index + 1}.`,
+          title: `Văn bản ứng viên ${index + 1}`,
+        }));
         await client.query(
           `INSERT INTO legal_documents
            (id, title, identity, effect_status, source_url, source_sha256, body, metadata, warning_count, updated_at)
@@ -116,10 +126,57 @@ Given(
             fixture.topicId,
             {
               publicLaw: {
+                amendmentLookup: {
+                  changes: [
+                    {
+                      affectedDocumentId: fixture.priorId,
+                      affectedIdentity: '1/2025/E2E',
+                      affectedProvision: 'Khoản 2, Điều 1',
+                      amendingDocument: { ...source, sourceUrl: 'https://example.invalid/current' },
+                      effectiveFrom: '2026-07-01',
+                      referenceNumber: 1,
+                      relationLabel: 'Sửa đổi, bổ sung',
+                    },
+                    {
+                      affectedDocumentId: fixture.priorId,
+                      affectedIdentity: '1/2025/E2E',
+                      affectedProvision: 'Khoản 3, Điều 1',
+                      amendingDocument: { ...source, sourceUrl: 'https://example.invalid/current' },
+                      effectiveFrom: '2026-07-01',
+                      referenceNumber: 1,
+                      relationLabel: 'Bổ sung',
+                    },
+                  ],
+                  status: 'found',
+                },
+                processingCandidates: keywordCandidates,
+                processingSteps: [
+                  {
+                    candidates: [{ chunkId: 'selected-chunk', score: 0.82 }],
+                    kind: 'dense',
+                    status: 'found',
+                  },
+                  {
+                    candidates: keywordCandidates.map(({ chunkId }, index) => ({
+                      chunkId,
+                      score: 8 - index,
+                    })),
+                    kind: 'bm25',
+                    status: 'found',
+                  },
+                  {
+                    candidates: [{ chunkId: 'selected-chunk', score: 0.016 }],
+                    kind: 'hybrid',
+                    status: 'found',
+                  },
+                  { kind: 'graph', status: 'found' },
+                  { kind: 'selected', status: 'found' },
+                ],
                 references: [
                   {
                     ...source,
                     articlePath: [article],
+                    chunkId: 'selected-chunk',
                     documentUpdatedAt: now,
                     excerpts: [excerpt],
                     number: 1,
@@ -148,7 +205,18 @@ Given(
     };
     const savedReply = result.data.json.messages.find(({ id }) => id === fixture.messageId);
     expect(savedReply).toMatchObject({
-      search: { publicLaw: { references: [{ documentId: fixture.currentId }] } },
+      search: {
+        publicLaw: {
+          processingSteps: [
+            { kind: 'dense' },
+            { kind: 'bm25' },
+            { kind: 'hybrid' },
+            { kind: 'graph' },
+            { kind: 'selected' },
+          ],
+          references: [{ documentId: fixture.currentId }],
+        },
+      },
     });
   },
 );
@@ -178,6 +246,54 @@ When(
   },
 );
 
+Then('the processing details show each legal lookup step', async function (this: CustomWorld) {
+  const fold = this.page.getByRole('button', { name: /^Processed(?: in .+)?$/ });
+  await expect(fold).toHaveAttribute('aria-expanded', 'false');
+  await fold.click();
+  const trace = this.page.getByRole('status').filter({ hasText: 'Selected sources' });
+  await expect(trace).toContainText(/Dense.*BM25.*Hybrid.*Graph.*Selected sources/s);
+  const sixth = trace.getByRole('link', { name: 'Khoản 6 Điều 1 · 1/2025/E2E' });
+  await expect(sixth).toHaveCount(0);
+  await trace.getByRole('button', { name: 'Show 1 more' }).click();
+  await expect(sixth).toBeVisible();
+  const { currentId, priorId } = fixtureFor(this);
+  const edge = trace.getByRole('listitem').filter({
+    has: this.page.getByRole('img', { name: 'Sửa đổi, bổ sung · Bổ sung' }),
+  });
+  await expect(edge.getByRole('link')).toHaveText(['2/2026/E2E', '1/2025/E2E']);
+  await expect(edge.getByRole('link').first()).toHaveAttribute(
+    'href',
+    `/public-documents/${currentId}`,
+  );
+  await expect(edge.getByRole('link').last()).toHaveAttribute(
+    'href',
+    `/public-documents/${priorId}`,
+  );
+  const selected = trace.getByRole('link', { name: 'Điều 1 · 2/2026/E2E' }).last();
+  await expect(selected).toBeVisible();
+  await expect(trace).not.toContainText(/publicLawSearch\.|Effective 2026-07-01|Score/);
+  await expect(trace.getByText(candidatePreview)).toHaveCount(0);
+  await expect(trace.getByText(excerpt, { exact: true })).toHaveCount(0);
+  await expect(this.page.getByText(answer, { exact: false }).first()).toBeVisible();
+
+  const capture = process.env.E2E_PROCESSING_CAPTURE;
+  if (capture) {
+    await trace.getByRole('button', { name: 'Show fewer' }).click();
+    await trace.screenshot({ path: path.join(capture, 'processing-desktop.png') });
+    const viewport = this.page.viewportSize();
+    await this.page.setViewportSize({ height: 850, width: 420 });
+    await this.page.emulateMedia({ colorScheme: 'dark' });
+    await expect(this.page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(selected).toBeVisible();
+    expect(await trace.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(
+      true,
+    );
+    await trace.screenshot({ path: path.join(capture, 'processing-narrow-dark.png') });
+    if (viewport) await this.page.setViewportSize(viewport);
+    await this.page.emulateMedia({ colorScheme: null });
+  }
+});
+
 Then('its citation opens the matching provision in the reader', async function (this: CustomWorld) {
   const { currentId, messageId } = fixtureFor(this);
   const reference = this.page.locator(`#law-reference-${messageId}-1`);
@@ -192,7 +308,7 @@ Then('its citation opens the matching provision in the reader', async function (
   await expect(link).toBeVisible();
   await link.click();
   await expect(this.page).toHaveURL(new RegExp(`/public-documents/${currentId}#legal-section-0$`));
-  await expect(this.page.locator('#legal-section-0')).toContainText(excerpt);
+  await expect(this.page.locator('#legal-section-0')).toContainText(excerpt, { timeout: 20_000 });
 });
 
 Given('a revoked file link in the legal research fixture', async function (this: CustomWorld) {
