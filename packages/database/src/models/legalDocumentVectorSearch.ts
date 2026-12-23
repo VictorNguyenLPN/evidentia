@@ -56,13 +56,11 @@ export const findLegalDocumentArticleChunks = async (
     ? sql`row_number() OVER (PARTITION BY document_id, clause_number ORDER BY index, id)`
     : sql`0`;
   const source = canonicalLegalSource(sql`law.source_url`, sql`law.id`);
-  const amendmentSource = canonicalLegalSource(sql`amending_law.source_url`, sql`amending_law.id`);
   const query = sql`
     WITH matching AS MATERIALIZED (
-      SELECT id, "chunkMeta", "lawMeta", ${clauseRank} AS clause_rank FROM (
+      SELECT id, ${clauseRank} AS clause_rank FROM (
         SELECT DISTINCT ON (${source}, law.source_sha256, ${hierarchy}, chunk.text)
-          chunk.id, chunk.metadata AS "chunkMeta", law.metadata AS "lawMeta",
-          law.id AS document_id, chunk.index, ${clauseNumber} AS clause_number
+          chunk.id, law.id AS document_id, chunk.index, ${clauseNumber} AS clause_number
         FROM legal_documents law
         JOIN legal_document_chunks chunk ON chunk.document_id = law.id
         WHERE law.id IN (${legalDocumentReferenceIds(reference)})
@@ -75,51 +73,16 @@ export const findLegalDocumentArticleChunks = async (
       ) AS distinct_matches
       ORDER BY clause_rank, document_id, index, id
       LIMIT ${candidateLimit}
-    ), amendment_refs AS MATERIALIZED (
-      SELECT DISTINCT version #>> '{sourcePayload,source_doc_title}' AS title,
-        version #>> '{sourcePayload,source_provision_id}' AS "provisionId"
-      FROM matching
-      CROSS JOIN LATERAL jsonb_path_query("chunkMeta", '$.legal.versionRefs[*]') AS ref
-      JOIN LATERAL jsonb_path_query("lawMeta", '$.legal.provisionVersions[*]') AS version
-        ON version->>'eventKey' = ref->>'eventKey'
-    ), amendments AS (
-      SELECT id FROM (
-        SELECT DISTINCT ON (${amendmentSource}, amending_law.source_sha256,
-          amendment_refs."provisionId", replacement.text)
-          replacement.id
-        FROM amendment_refs
-        JOIN legal_documents amending_law
-          ON amending_law.title = amendment_refs.title
-        CROSS JOIN LATERAL (
-          SELECT id, text FROM legal_document_chunks
-          WHERE document_id = amending_law.id
-            AND ${isPublishedLegalChunk(sql`metadata`)}
-            AND (
-              metadata #>> '{legal,provisionId}' = amendment_refs."provisionId"
-              OR (metadata #> '{legal,provisionIds}') ? amendment_refs."provisionId"
-            )
-          ORDER BY index
-          LIMIT ${candidateLimit}
-        ) AS replacement
-        ORDER BY ${amendmentSource}, amending_law.source_sha256,
-          amendment_refs."provisionId", replacement.text, replacement.id
-      ) AS distinct_amendments
-      ORDER BY id
-      LIMIT ${candidateLimit}
-    ), sources AS (
-      SELECT id, 0 AS priority, 0 AS clause_rank FROM amendments
-      UNION ALL
-      SELECT id, 1 AS priority, clause_rank FROM matching
     )
     SELECT chunk.id AS "chunkId", law.id AS "documentId", law.identity, law.title,
       law.updated_at AS "documentUpdatedAt",
       law.effect_date AS "effectDate", law.effect_status AS "effectStatus",
       chunk.metadata #> '{legal,hierarchyPath}' AS "hierarchyPath",
       left(chunk.text, ${excerptLength}) AS excerpt, 1::float AS score
-    FROM sources
-    JOIN legal_document_chunks chunk ON chunk.id = sources.id
+    FROM matching
+    JOIN legal_document_chunks chunk ON chunk.id = matching.id
     JOIN legal_documents law ON law.id = chunk.document_id
-    ORDER BY sources.priority, sources.clause_rank, law.id, chunk.index, chunk.id
+    ORDER BY matching.clause_rank, law.id, chunk.index, chunk.id
     LIMIT ${limit ?? null}
   `;
   return db.transaction(async (tx) => {

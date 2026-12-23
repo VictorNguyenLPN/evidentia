@@ -74,29 +74,14 @@ describe('shared legal read model', () => {
     );
   }, 15_000);
 
-  it('retrieves the requested clause and prioritizes its linked amendment', async () => {
+  it('retrieves the requested clause and points without adding other provisions', async () => {
     const otherId = coverageIds[0];
     await db.insert(legalDocuments).values(
       [id, otherId].map((documentId, index) => ({
         body: { preamble: [], sections: [] },
         id: documentId,
         identity: `${index + 1}/2025/QH15`,
-        metadata:
-          index === 0
-            ? {
-                legal: {
-                  provisionVersions: [
-                    {
-                      eventKey: 'amendment',
-                      sourcePayload: {
-                        source_doc_title: 'Shared law 1',
-                        source_provision_id: 'revised-provision',
-                      },
-                    },
-                  ],
-                },
-              }
-            : {},
+        metadata: {},
         sourceSha256: 'a'.repeat(64),
         sourceUrl: 'https://vbpl.vn/example',
         title: `Shared law ${index}`,
@@ -109,7 +94,6 @@ describe('shared legal read model', () => {
         [id, 'Điều 173. Tội trộm cắp tài sản', 'Khoản 10. Nội dung khác'],
         [id, 'Điều 173a. Điều khác', 'Khoản 1. Nội dung khác'],
         [otherId, 'Điều 173. Điều trong luật khác', 'Khoản 1. Nội dung khác'],
-        [otherId, 'Điều 174. Điều trong luật khác', 'Khoản 1. Nội dung sửa đổi'],
       ].map(([documentId, article, clause], index) => ({
         documentId,
         id: `article-lookup-${index}`,
@@ -117,9 +101,6 @@ describe('shared legal read model', () => {
         metadata: {
           legal: {
             hierarchyPath: ['Shared law', article, clause],
-            ...(index === 0 && { versionRefs: [{ eventKey: 'amendment' }] }),
-            ...(index === 3 && { provisionId: 'revised-provision' }),
-            ...(index === 4 && { provisionIds: ['another-provision', 'revised-provision'] }),
           },
         },
         text: `Source text ${index}`,
@@ -133,8 +114,6 @@ describe('shared legal read model', () => {
     );
 
     expect(hits.map(({ documentId, excerpt }) => ({ documentId, excerpt }))).toEqual([
-      { documentId: otherId, excerpt: 'Source text 3' },
-      { documentId: otherId, excerpt: 'Source text 4' },
       { documentId: id, excerpt: 'Source text 0' },
     ]);
 
@@ -144,7 +123,7 @@ describe('shared legal read model', () => {
       13,
       1,
     );
-    expect(topHit).toMatchObject([{ documentId: otherId, excerpt: 'Source text 3' }]);
+    expect(topHit).toMatchObject([{ documentId: id, excerpt: 'Source text 0' }]);
 
     const pointLabels = ['a', 'b', 'c', 'd', 'đ', 'e', 'g'];
     await db.insert(legalDocumentChunks).values(

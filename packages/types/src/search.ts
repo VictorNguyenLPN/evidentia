@@ -63,6 +63,22 @@ const WebSearchActivitySchema = z.object({
 export type WebSearchActivity = z.infer<typeof WebSearchActivitySchema>;
 
 export const PublicLawSearchSchema = z.object({
+  amendmentLookup: z
+    .object({
+      changes: z.array(
+        z.object({
+          affectedDocumentId: z.string(),
+          affectedIdentity: z.string(),
+          affectedProvision: z.string(),
+          amendingDocument: PublicLawSourceSchema.extend({ sourceUrl: z.url() }),
+          effectiveFrom: z.iso.date(),
+          referenceNumber: z.number().int().positive(),
+          relationLabel: z.string(),
+        }),
+      ),
+      status: z.enum(['found', 'unavailable', 'unverified']),
+    })
+    .optional(),
   decisionExplanation: z.string().min(1).max(PUBLIC_LAW_DECISION_EXPLANATION_MAX_LENGTH).optional(),
   references: z.array(PublicLawReferenceSchema).optional(),
   sources: z.array(PublicLawSourceSchema).optional(),

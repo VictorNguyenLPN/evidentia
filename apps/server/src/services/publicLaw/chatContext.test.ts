@@ -1,3 +1,4 @@
+import { PublicLawSearchSchema } from '@lobechat/types';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { LobeChatDatabase } from '@/database/types';
@@ -6,6 +7,7 @@ import { addPublicLawChatContext, resolvePublicLawChatContext } from './chatCont
 
 const mocks = vi.hoisted(() => ({
   decide: vi.fn(),
+  findAmendments: vi.fn(),
   findDocument: vi.fn(),
   findSettings: vi.fn(),
   readWebSearchReceipt: vi.fn(),
@@ -21,6 +23,9 @@ vi.mock('@/database/models/legalDocument', () => ({
   LegalDocumentModel: class {
     findByReference = mocks.findDocument;
   },
+}));
+vi.mock('@/database/models/legalDocumentAmendments', () => ({
+  findLegalDocumentAmendments: mocks.findAmendments,
 }));
 vi.mock('@/server/services/systemAgent/serviceModels', () => ({
   resolveConfiguredServiceModel: async () => ({
@@ -52,7 +57,10 @@ const decision = (searchProbability: number, followUpProbability = 0) => ({
 });
 
 describe('public document chat context', () => {
-  beforeEach(() => vi.resetAllMocks());
+  beforeEach(() => {
+    vi.resetAllMocks();
+    mocks.findAmendments.mockResolvedValue([]);
+  });
 
   it('uses the approved web excerpts as input and retains activity even when legal lookup is skipped', async () => {
     const content = 'What is the latest official Python release?';
@@ -146,6 +154,9 @@ describe('public document chat context', () => {
     });
     expect(mocks.decide).not.toHaveBeenCalled();
     expect(mocks.retrieve).not.toHaveBeenCalled();
+    expect(mocks.findAmendments).toHaveBeenCalledWith(input.db, [
+      { articlePath: [chapter, article], documentId: 'law-1' },
+    ]);
   });
 
   it.each(['Phân tích Điều 123 Bộ luật Hình sự 2015', 'Điều 123 Bộ luật Hình sự 2015'])(
@@ -344,9 +355,9 @@ describe('public document chat context', () => {
     expect(context).toContain('[1](/public-documents/vb%20123)');
     expect(context).toContain('Đoạn văn bản nguồn');
     expect(context).toContain('You may reuse exact wording from the sources');
-    expect(context).not.toContain('unverified');
     expect(context).not.toContain('Không liên quan');
     expect(result?.search).toEqual({
+      amendmentLookup: { changes: [], status: 'unverified' },
       references: [
         {
           documentId: 'vb 123',
@@ -368,6 +379,99 @@ describe('public document chat context', () => {
     const dialogue = [{ content: 'Existing persona', role: 'system' as const }];
     expect(addPublicLawChatContext(dialogue, context!)[0].content).toContain('Existing persona');
     expect(dialogue[0].content).toBe('Existing persona');
+  });
+
+  it.each(['dense', 'keyword', 'hybrid'])(
+    'adds citable one-hop amendments after %s retrieval',
+    async (mode) => {
+      mocks.decide.mockResolvedValue(decision(0.95));
+      mocks.findSettings.mockResolvedValue({ general: { publicLawSearchMode: mode } });
+      const candidate = {
+        chunkId: 'affected-clause',
+        documentId: 'law-1',
+        excerpt: 'Nội dung cũ.',
+        identity: '1/2025/QH15',
+        score: 0.8,
+        title: 'Luật gốc',
+      };
+      mocks.retrieve.mockResolvedValue([candidate]);
+      mocks.findAmendments.mockResolvedValue([
+        {
+          chunkId: 'amending-clause',
+          documentId: 'law-2',
+          documentUpdatedAt: new Date('2025-06-15'),
+          effectiveFrom: '2025-07-01',
+          excerpt: 'Sửa đổi khoản 2 Điều 3.',
+          hierarchyPath: ['Luật sửa đổi', 'Điều 1', 'Khoản 1'],
+          identity: '2/2025/QH15',
+          relationLabel: 'Sửa đổi',
+          sourceUrl: 'https://vbpl.vn/van-ban/chi-tiet/2',
+          targetDocumentId: 'law-1',
+          targetIdentity: '1/2025/QH15',
+          targetProvisionTitle: 'Khoản 2, Điều 3',
+          title: 'Luật sửa đổi',
+        },
+      ]);
+
+      const result = await resolvePublicLawChatContext(input);
+
+      expect(mocks.retrieve).toHaveBeenCalledWith(
+        input.db,
+        input.userId,
+        expect.any(String),
+        expect.any(AbortSignal),
+        { mode, topK: 5 },
+      );
+      expect(mocks.findAmendments).toHaveBeenCalledExactlyOnceWith(input.db, [
+        { chunkId: 'affected-clause', documentId: 'law-1' },
+      ]);
+      const parsed = PublicLawSearchSchema.parse(result?.search);
+      expect(result?.search.amendmentLookup).toMatchObject({
+        changes: [
+          {
+            affectedIdentity: '1/2025/QH15',
+            affectedProvision: 'Khoản 2, Điều 3',
+            amendingDocument: {
+              documentId: 'law-2',
+              sourceUrl: 'https://vbpl.vn/van-ban/chi-tiet/2',
+            },
+            effectiveFrom: '2025-07-01',
+            referenceNumber: 2,
+          },
+        ],
+        status: 'found',
+      });
+      expect(result?.search.references).toMatchObject([
+        { chunkId: 'affected-clause', number: 1 },
+        { articlePath: ['Điều 1'], chunkId: 'amending-clause', number: 2 },
+      ]);
+      expect(parsed.amendmentLookup).toEqual(result?.search.amendmentLookup);
+      expect(result?.context).toContain('[2](/public-documents/law-2)');
+      expect(result?.context).toContain('Sửa đổi khoản 2 Điều 3.');
+    },
+  );
+
+  it('keeps retrieved sources if the amendment lookup fails', async () => {
+    mocks.decide.mockResolvedValue(decision(0.95));
+    mocks.retrieve.mockResolvedValue([
+      {
+        chunkId: 'clause',
+        documentId: 'law',
+        excerpt: 'Nội dung gốc.',
+        identity: '1/2025',
+        score: 1,
+        title: 'Luật gốc',
+      },
+    ]);
+    mocks.findAmendments.mockRejectedValue(new Error('Graph offline'));
+
+    await expect(resolvePublicLawChatContext(input)).resolves.toMatchObject({
+      search: {
+        amendmentLookup: { changes: [], status: 'unavailable' },
+        references: [{ chunkId: 'clause', number: 1 }],
+        status: 'found',
+      },
+    });
   });
 
   it('uses the saved cosine preference and Top K and keeps finite excerpts with low scores', async () => {
