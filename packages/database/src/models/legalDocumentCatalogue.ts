@@ -3,6 +3,7 @@ import { and, asc, count, eq, isNull, or, sql, type SQLWrapper } from 'drizzle-o
 
 import { legalDocuments } from '../schemas/legalDocument';
 import type { LobeChatDatabase } from '../types';
+import { canonicalLegalSource } from '../utils/legalDocumentSource';
 
 type CatalogueDB = Pick<LobeChatDatabase, 'select' | 'selectDistinctOn'>;
 
@@ -49,15 +50,6 @@ export const legalDocumentSummaryFields = {
   issueDate: legalDocuments.issueDate,
   title: legalDocuments.title,
 };
-
-// VBPL uses both /12345 and /document-title--12345 for the same source.
-export const canonicalLegalSource = (sourceUrl: SQLWrapper, id: SQLWrapper) =>
-  sql<string>`coalesce(
-    case when ${sourceUrl} ~* '^https?://(www\\.)?vbpl\\.vn/van-ban/chi-tiet/'
-      then 'vbpl:' || substring(split_part(split_part(${sourceUrl}, '?', 1), '#', 1) from '(?:/|--)([0-9]+)/*$')
-    end,
-    ${id}
-  )`;
 
 const selectCanonicalLegalDocuments = (db: CatalogueDB) => {
   const source = canonicalLegalSource(legalDocuments.sourceUrl, legalDocuments.id);

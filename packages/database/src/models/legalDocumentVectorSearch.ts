@@ -2,11 +2,8 @@ import type { FilesConfigItem } from '@lobechat/types';
 import { sql } from 'drizzle-orm';
 
 import type { LobeChatDatabase } from '../types';
-import {
-  canonicalLegalSource,
-  type LegalDocumentReference,
-  legalDocumentReferenceIds,
-} from './legalDocumentCatalogue';
+import { canonicalLegalSource } from '../utils/legalDocumentSource';
+import { type LegalDocumentReference, legalDocumentReferenceIds } from './legalDocumentCatalogue';
 import { isPublishedLegalChunk } from './legalDocumentIndex';
 
 export interface LegalDocumentSearchHit {
