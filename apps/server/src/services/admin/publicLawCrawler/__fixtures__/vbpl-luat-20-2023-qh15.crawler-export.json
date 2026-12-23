@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "vbvppl-crawler.export.v1",
+  "crawler": {
+    "name": "vbvppl-crawler",
+    "version": "1.0.0",
+    "mode": "html_fixture"
+  },
+  "batchId": "fixture-luat-20-2023-qh15",
+  "completed": true,
+  "exportedAt": "2026-12-23T09:59:46Z",
+  "summary": {
+    "requested": 1,
+    "exported": 1,
+    "failed": 0
+  },
+  "errors": [],
+  "documents": [
+    {
+      "sourceGuid": "165913",
+      "vbplUrl": "https://vbpl.vn/van-ban/chi-tiet/luat-giao-dich-dien-tu-so-20-2023-qh15--165913",
+      "docName": "Luật Giao dịch điện tử",
+      "docIdentity": "20/2023/QH15",
+      "docTypeName": "Luật",
+      "issueDate": "2023-06-22",
+      "effectDate": "2024-07-01",
+      "expireDate": null,
+      "effectStatusName": "Chưa xác định",
+      "organNames": [
+        "Quốc hội"
+      ],
+      "majorNames": [],
+      "fieldNames": [],
+      "signerTitleNames": [],
+      "signerNames": [],
+      "jurisdiction": "central",
+      "sitemapGroup": "trung-uong",
+      "sitemapIndex": "1",
+      "downloadStatus": "html",
+      "fileSource": null,
+      "docContent": "<div class=\"vbpl-body\"><script>window.__xss = 1;</script><style>.noise{display:none}</style><button type=\"button\" onclick=\"alert(1)\">Xem lịch sử</button><p>QUỐC HỘI</p><h2>Chương I</h2><h3>QUY ĐỊNH CHUNG</h3><p><strong>Điều 1. Phạm vi điều chỉnh</strong></p><p>1. Luật này quy định việc thực hiện giao dịch bằng phương tiện điện tử.</p><p>a) Cơ quan, tổ chức, cá nhân thực hiện giao dịch điện tử.</p><iframe src=\"https://evil.example\"></iframe></div>",
+      "contentFormat": "html",
+      "relatedDocs": [],
+      "validityHistory": [],
+      "provisionVersions": [],
+      "warnings": [],
+      "scrapedDate": "2026-12-23T08:00:00Z"
+    }
+  ]
+}

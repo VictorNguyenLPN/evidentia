@@ -75,3 +75,90 @@ export interface SharedLegalEmbeddingStats {
 export interface SharedLegalEmbeddingSummary extends SharedLegalEmbeddingStats {
   recommendedModel: FilesConfigItem;
 }
+
+export type LegalDocumentImportSourceKind = 'vbvppl_crawler_v1' | 'evidentia_json';
+
+export type LegalDocumentImportBatchStatus = 'staged' | 'applied' | 'failed' | 'discarded';
+
+export type LegalDocumentImportAction = 'new' | 'changed' | 'unchanged' | 'invalid';
+
+export interface LegalImportIssue {
+  code: string;
+  field?: string;
+  message: string;
+  severity: 'warning' | 'error';
+}
+
+export interface LegalImportCrawlerError {
+  code: string;
+  message: string;
+  sourceGuid?: string | null;
+  url?: string | null;
+}
+
+export interface LegalImportBatchSummary {
+  changedCount: number;
+  crawlerErrorCount: number;
+  invalidCount: number;
+  newCount: number;
+  total: number;
+  unchangedCount: number;
+}
+
+export interface NormalizedLegalDocumentPayload {
+  body: LegalDocumentBody;
+  effectDate: string | null;
+  effectStatus: string | null;
+  id: string;
+  identity: string;
+  issueDate: string | null;
+  metadata: Record<string, unknown>;
+  sourceSha256: string;
+  sourceUrl: string;
+  title: string;
+  warningCount: number;
+}
+
+export interface LegalDocumentImportCandidateSummary {
+  action: LegalDocumentImportAction;
+  changedFields: string[];
+  errors: LegalImportIssue[];
+  expectedPreviousSha256: string | null;
+  identity: string;
+  position: number;
+  semanticSha256: string | null;
+  sourceKey: string | null;
+  sourceUrl: string | null;
+  targetDocumentId: string | null;
+  title: string;
+  warnings: LegalImportIssue[];
+}
+
+export interface LegalDocumentImportBatchPreview {
+  candidates: LegalDocumentImportCandidateSummary[];
+  crawlerErrors: LegalImportCrawlerError[];
+  payloadSha256: string;
+  sourceKind: LegalDocumentImportSourceKind;
+  sourceRef: string | null;
+  summary: LegalImportBatchSummary;
+}
+
+export interface LegalDocumentImportBatchRecord extends LegalDocumentImportBatchPreview {
+  actorId: string;
+  appliedAt: Date | null;
+  createdAt: Date;
+  errorMessage: string | null;
+  id: string;
+  status: LegalDocumentImportBatchStatus;
+  updatedAt: Date;
+}
+
+export interface LegalDocumentRevisionSyncStatus {
+  eligibleDocuments: number;
+  indexedCurrentDocuments: number;
+  indexRevision: number;
+  metadataOnlyDocuments: number;
+  pendingDocumentIds: string[];
+  pendingIndexDocuments: number;
+  totalDocuments: number;
+}
