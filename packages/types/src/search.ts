@@ -62,6 +62,21 @@ const WebSearchActivitySchema = z.object({
 
 export type WebSearchActivity = z.infer<typeof WebSearchActivitySchema>;
 
+const PublicLawProcessingCandidateSchema = PublicLawSourceSchema.extend({
+  chunkId: z.string(),
+  hierarchyPath: z.array(z.string()).optional(),
+});
+
+export type PublicLawProcessingCandidate = z.infer<typeof PublicLawProcessingCandidateSchema>;
+
+const PublicLawProcessingStepSchema = z.object({
+  candidates: z.array(z.object({ chunkId: z.string() })).optional(),
+  kind: z.enum(['dense', 'bm25', 'hybrid', 'exact', 'graph', 'selected']),
+  status: z.enum(['found', 'empty', 'unavailable', 'failed']),
+});
+
+export type PublicLawProcessingStep = z.infer<typeof PublicLawProcessingStepSchema>;
+
 export const PublicLawSearchSchema = z.object({
   amendmentLookup: z
     .object({
@@ -80,6 +95,8 @@ export const PublicLawSearchSchema = z.object({
     })
     .optional(),
   decisionExplanation: z.string().min(1).max(PUBLIC_LAW_DECISION_EXPLANATION_MAX_LENGTH).optional(),
+  processingCandidates: z.array(PublicLawProcessingCandidateSchema).optional(),
+  processingSteps: z.array(PublicLawProcessingStepSchema).optional(),
   references: z.array(PublicLawReferenceSchema).optional(),
   sources: z.array(PublicLawSourceSchema).optional(),
   status: z.enum(['skipped', 'unavailable', 'failed', 'empty', 'found']),

@@ -136,6 +136,11 @@ describe('public document chat context', () => {
     });
     expect(result).toMatchObject({
       search: {
+        processingSteps: [
+          { kind: 'exact', status: 'found' },
+          { kind: 'graph', status: 'empty' },
+          { kind: 'selected', status: 'found' },
+        ],
         references: [{ articlePath: [chapter, article], documentId: 'law-1', number: 1 }],
         status: 'found',
       },
@@ -175,6 +180,7 @@ describe('public document chat context', () => {
         expect.any(AbortSignal),
         {
           mode: 'hybrid',
+          reportStep: expect.any(Function),
           topK: 5,
         },
       );
@@ -350,7 +356,7 @@ describe('public document chat context', () => {
       'reader',
       'Điều 123 quy định gì?',
       expect.any(AbortSignal),
-      { mode: 'hybrid', topK: 5 },
+      { mode: 'hybrid', reportStep: expect.any(Function), topK: 5 },
     );
     expect(context).toContain('[1](/public-documents/vb%20123)');
     expect(context).toContain('Đoạn văn bản nguồn');
@@ -358,6 +364,7 @@ describe('public document chat context', () => {
     expect(context).not.toContain('Không liên quan');
     expect(result?.search).toEqual({
       amendmentLookup: { changes: [], status: 'unverified' },
+      processingSteps: [{ kind: 'selected', status: 'found' }],
       references: [
         {
           documentId: 'vb 123',
@@ -394,7 +401,17 @@ describe('public document chat context', () => {
         score: 0.8,
         title: 'Luật gốc',
       };
-      mocks.retrieve.mockResolvedValue([candidate]);
+      const discarded = {
+        ...candidate,
+        chunkId: 'discarded',
+        excerpt: 'Ngoài phạm vi.',
+        score: 0.2,
+      };
+      const kind = mode === 'keyword' ? 'bm25' : mode;
+      mocks.retrieve.mockImplementation(async (_db, _user, _query, _signal, { reportStep }) => {
+        reportStep({ kind, status: 'found' }, [candidate, discarded]);
+        return [candidate];
+      });
       mocks.findAmendments.mockResolvedValue([
         {
           chunkId: 'amending-clause',
@@ -420,12 +437,24 @@ describe('public document chat context', () => {
         input.userId,
         expect.any(String),
         expect.any(AbortSignal),
-        { mode, topK: 5 },
+        { mode, reportStep: expect.any(Function), topK: 5 },
       );
       expect(mocks.findAmendments).toHaveBeenCalledExactlyOnceWith(input.db, [
         { chunkId: 'affected-clause', documentId: 'law-1' },
       ]);
       const parsed = PublicLawSearchSchema.parse(result?.search);
+      expect(parsed.processingCandidates).toEqual([
+        { chunkId: 'discarded', documentId: 'law-1', identity: '1/2025/QH15', title: 'Luật gốc' },
+      ]);
+      expect(parsed.processingSteps).toEqual([
+        {
+          candidates: [{ chunkId: 'affected-clause' }, { chunkId: 'discarded' }],
+          kind,
+          status: 'found',
+        },
+        { kind: 'graph', status: 'found' },
+        { kind: 'selected', status: 'found' },
+      ]);
       expect(result?.search.amendmentLookup).toMatchObject({
         changes: [
           {
@@ -448,6 +477,7 @@ describe('public document chat context', () => {
       expect(parsed.amendmentLookup).toEqual(result?.search.amendmentLookup);
       expect(result?.context).toContain('[2](/public-documents/law-2)');
       expect(result?.context).toContain('Sửa đổi khoản 2 Điều 3.');
+      expect(result?.context).not.toContain('Ngoài phạm vi.');
     },
   );
 
@@ -501,7 +531,7 @@ describe('public document chat context', () => {
       input.userId,
       'Điều 123 quy định gì?',
       expect.any(AbortSignal),
-      { mode: 'dense', topK: 12 },
+      { mode: 'dense', reportStep: expect.any(Function), topK: 12 },
     );
     expect(result?.search.references).toMatchObject([{ chunkId: 'low-score', number: 1 }]);
   });
@@ -582,7 +612,7 @@ describe('public document chat context', () => {
       'reader',
       'Bộ luật Hình sự\nĐiều đó áp dụng khi nào?',
       expect.any(AbortSignal),
-      { mode: 'hybrid', topK: 5 },
+      { mode: 'hybrid', reportStep: expect.any(Function), topK: 5 },
     );
   });
 

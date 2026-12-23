@@ -2,6 +2,7 @@ import { BUILTIN_AGENT_SLUGS } from '@lobechat/builtin-agents';
 import type { DecisionQuestions, OpenAIChatMessage } from '@lobechat/model-runtime';
 import {
   PUBLIC_LAW_DECISION_EXPLANATION_MAX_LENGTH,
+  type PublicLawProcessingStep,
   type PublicLawReference,
   type PublicLawSearch,
   RequestTrigger,
@@ -17,6 +18,7 @@ import {
   findLegalDocumentAmendments,
   type LegalAmendmentSeed,
 } from '@/database/models/legalDocumentAmendments';
+import type { LegalDocumentSearchHit } from '@/database/models/legalDocumentVectorSearch';
 import { userSettings } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
 import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
@@ -136,7 +138,35 @@ export const resolvePublicLawChatContext = async ({
   const latest = conversation.at(-1);
   if (latest?.role !== 'user') return;
 
-  const decision: Pick<PublicLawSearch, 'decisionExplanation' | 'webActivity' | 'webDecision'> = {};
+  const decision: Pick<
+    PublicLawSearch,
+    | 'decisionExplanation'
+    | 'processingCandidates'
+    | 'processingSteps'
+    | 'webActivity'
+    | 'webDecision'
+  > = {};
+  const loggedCandidates = new Set<string>();
+  const reportStep = (step: PublicLawProcessingStep, hits?: LegalDocumentSearchHit[]) => {
+    if (hits?.length) {
+      const candidates: NonNullable<PublicLawProcessingStep['candidates']> = [];
+      for (const { chunkId, documentId, hierarchyPath, identity, title } of hits) {
+        if (!chunkId) continue;
+        candidates.push({ chunkId });
+        if (loggedCandidates.has(chunkId)) continue;
+        loggedCandidates.add(chunkId);
+        (decision.processingCandidates ??= []).push({
+          chunkId,
+          documentId,
+          hierarchyPath: hierarchySchema.safeParse(hierarchyPath).data,
+          identity,
+          title,
+        });
+      }
+      if (candidates.length) step = { ...step, candidates };
+    }
+    (decision.processingSteps ??= []).push(step);
+  };
   let webGuidance: string | undefined;
   const withWebGuidance = (context?: string) =>
     [context, webGuidance].filter(Boolean).join('\n\n') || undefined;
@@ -195,6 +225,22 @@ export const resolvePublicLawChatContext = async ({
       });
     }
     if (amendmentLookup.changes.length) amendmentLookup.status = 'found';
+    if (seeds.length)
+      reportStep({
+        kind: 'graph',
+        status: amendmentLookup.status === 'unverified' ? 'empty' : amendmentLookup.status,
+      });
+    reportStep({ kind: 'selected', status: 'found' });
+
+    // Selected candidates already have a full excerpt and a citation in references.
+    if (decision.processingCandidates) {
+      const selected = new Set(references.map(({ chunkId }) => chunkId));
+      const unselected = decision.processingCandidates.filter(
+        ({ chunkId }) => !selected.has(chunkId),
+      );
+      decision.processingCandidates = unselected.length ? unselected : undefined;
+    }
+
     return {
       context: withWebGuidance(buildEvidenceContext(evidence, amendmentLookup)),
       search: { ...decision, amendmentLookup, references, sources, status: 'found' },
@@ -232,6 +278,7 @@ export const resolvePublicLawChatContext = async ({
 
     const article = await resolvePublicLawArticleEvidence(db, latest.content, signal);
     if (article) {
+      reportStep({ kind: 'exact', status: 'found' });
       const { articlePath, documentId } = article.reference;
       return await foundWithAmendments(
         [article.evidence],
@@ -319,7 +366,7 @@ export const resolvePublicLawChatContext = async ({
     const retrievalTimeout = mode === 'dense' ? RETRIEVAL_TIMEOUT_MS : KEYWORD_RETRIEVAL_TIMEOUT_MS;
     const sources =
       mode === 'hybrid'
-        ? await retrievePublicLaw(db, userId, query, callerSignal, { mode, topK })
+        ? await retrievePublicLaw(db, userId, query, callerSignal, { mode, reportStep, topK })
         : await withTimeout(
             () =>
               retrievePublicLaw(
@@ -327,7 +374,7 @@ export const resolvePublicLawChatContext = async ({
                 userId,
                 query,
                 AbortSignal.any([callerSignal, AbortSignal.timeout(retrievalTimeout)]),
-                { mode, topK },
+                { mode, reportStep, topK },
               ),
             retrievalTimeout,
           );
@@ -393,8 +440,10 @@ export const resolvePublicLawChatContext = async ({
           ];
         },
       );
-    if (!evidence.length)
+    if (!evidence.length) {
+      reportStep({ kind: 'selected', status: 'empty' });
       return { context: withWebGuidance(NO_EVIDENCE), search: { ...decision, status: 'empty' } };
+    }
 
     const legalReferences = [...references.values()];
     return await foundWithAmendments(

@@ -42,9 +42,11 @@ it('returns an exact article without asking the embedding provider for supplemen
 
   const db = {} as LobeChatDatabase;
   const signal = new AbortController().signal;
-  await expect(retrievePublicLaw(db, 'reader', 'Điều 1 của 100/2015/QH13', signal)).resolves.toBe(
-    hits,
-  );
+  const reportStep = vi.fn();
+  await expect(
+    retrievePublicLaw(db, 'reader', 'Điều 1 của 100/2015/QH13', signal, { reportStep }),
+  ).resolves.toBe(hits);
+  expect(reportStep.mock.calls).toEqual([[{ kind: 'exact', status: 'found' }, hits]]);
   expect(mocks.exact).toHaveBeenCalledWith(
     db,
     { article: '1', identity: '100/2015/QH13', clause: undefined },
@@ -103,13 +105,16 @@ it('uses the BM25S branch exclusively in keyword mode, even when a number is giv
   mocks.keyword.mockResolvedValue(hits);
   const db = {} as LobeChatDatabase;
   const query = 'Điều 120 của 100/2015/QH13';
+  const reportStep = vi.fn();
 
   await expect(
     retrievePublicLaw(db, 'reader', query, new AbortController().signal, {
       mode: 'keyword',
+      reportStep,
       topK: 12,
     }),
   ).resolves.toBe(hits);
+  expect(reportStep.mock.calls).toEqual([[{ kind: 'bm25', status: 'found' }, hits]]);
   expect(mocks.keyword).toHaveBeenLastCalledWith(db, query, 12, 1100, expect.any(AbortSignal));
   expect(mocks.exact).not.toHaveBeenCalled();
   expect(mocks.inventory).not.toHaveBeenCalled();
@@ -139,10 +144,10 @@ it('fuses candidate ranks regardless of the incompatible input score scales', ()
 });
 
 it('returns keyword evidence when the dense branch fails in hybrid mode', async () => {
+  const reportStep = vi.fn();
   mocks.inventory.mockRejectedValueOnce(new Error('Embedding index unavailable'));
-  mocks.keyword.mockResolvedValueOnce([
-    { chunkId: 'keyword-only', excerpt: 'Keyword evidence', score: 8 },
-  ]);
+  const keyword = [{ chunkId: 'keyword-only', excerpt: 'Keyword evidence', score: 8 }];
+  mocks.keyword.mockResolvedValueOnce(keyword);
 
   await expect(
     retrievePublicLaw(
@@ -150,9 +155,14 @@ it('returns keyword evidence when the dense branch fails in hybrid mode', async 
       'reader',
       'Tội trộm cắp tài sản',
       new AbortController().signal,
-      { mode: 'hybrid' },
+      { mode: 'hybrid', reportStep },
     ),
   ).resolves.toMatchObject([{ chunkId: 'keyword-only', excerpt: 'Keyword evidence' }]);
+  expect(reportStep.mock.calls).toEqual([
+    [{ kind: 'dense', status: 'failed' }, undefined],
+    [{ kind: 'bm25', status: 'found' }, keyword],
+    [{ kind: 'hybrid', status: 'found' }, [{ ...keyword[0], score: 1 / 61 }]],
+  ]);
 });
 
 it.each(['dense', 'keyword'] as const)(
