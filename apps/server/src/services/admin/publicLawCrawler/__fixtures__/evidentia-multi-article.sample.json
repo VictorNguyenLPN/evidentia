@@ -1,0 +1,75 @@
+[
+  {
+    "id": "tt_09bf0d6943643b19cca52321246dc5a3",
+    "title": "Thông tư quy định về phân cấp cho các đơn vị thuộc Bộ Ngoại giao thực hiện nhiệm vụ, quyền hạn trong một số lĩnh vực",
+    "identity": "02/2026/TT-BNG",
+    "issueDate": "2026-05-05",
+    "effectDate": "2026-05-05",
+    "effectStatus": "Còn hiệu lực",
+    "sourceUrl": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-quy-dinh-ve-phan-cap-cho-cac-don-vi-thuoc-bo-ngoai-giao-thuc-hien-nhiem-vu-quyen-han-trong-mot-so-linh-vuc--4e98a1e0-4b62-11f1-a234-316d34b18975",
+    "sourceSha256": "ab227515488daa5ec310c8d121a11b6dacd3950e52b5e4e59c72948cbf216558",
+    "body": {
+      "preamble": [],
+      "sections": [
+        {
+          "heading": "Chương I. QUY ĐỊNH CHUNG",
+          "paragraphs": [],
+          "children": [
+            {
+              "heading": "Điều 1. Phạm vi điều chỉnh",
+              "paragraphs": [
+                "Thông tư này quy định về phân cấp cho các đơn vị thuộc Bộ Ngoại giao thực hiện nhiệm vụ, quyền hạn trong một số lĩnh vực."
+              ],
+              "children": []
+            },
+            {
+              "heading": "Điều 2. Nguyên tắc phân cấp",
+              "paragraphs": [],
+              "children": [
+                {
+                  "heading": "Khoản 1",
+                  "paragraphs": [
+                    "Bảo đảm sự lãnh đạo thống nhất của Đảng và sự quản lý tập trung của Nhà nước đối với các hoạt động đối ngoại."
+                  ],
+                  "children": []
+                },
+                {
+                  "heading": "Khoản 2",
+                  "paragraphs": [
+                    "Bảo đảm phù hợp với quy định của Hiến pháp và Luật Tổ chức Chính phủ."
+                  ],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Chương II. QUY ĐỊNH CỤ THỂ",
+          "paragraphs": [],
+          "children": [
+            {
+              "heading": "Điều 3. Phân cấp thẩm quyền",
+              "paragraphs": [
+                "Đơn vị được phân cấp thực hiện nhiệm vụ, quyền hạn theo đúng quy định của pháp luật."
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "fixture": {
+        "isExcerpt": true,
+        "scope": "Compact multi-chapter excerpt of 02/2026/TT-BNG for CI tests"
+      },
+      "legal": {
+        "sourceMetadata": {
+          "document_type": "Thông tư"
+        }
+      }
+    },
+    "warningCount": 0
+  }
+]

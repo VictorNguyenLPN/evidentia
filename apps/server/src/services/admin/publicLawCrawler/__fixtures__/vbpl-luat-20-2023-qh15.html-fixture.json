@@ -1,0 +1,14 @@
+[
+  {
+    "url": "https://vbpl.vn/van-ban/chi-tiet/luat-giao-dich-dien-tu-so-20-2023-qh15--165913",
+    "sitemapGroup": "trung-uong",
+    "sitemapIndex": "1",
+    "scrapedDate": "2026-12-23T08:00:00Z",
+    "panels": {
+      "meta_html": "<div class=\"ant-descriptions\"><div class=\"ant-descriptions-title\">Luật Giao dịch điện tử</div><div class=\"ant-descriptions-item\"><span class=\"ant-descriptions-item-label\">Số hiệu</span><span class=\"ant-descriptions-item-content\">20/2023/QH15</span></div><div class=\"ant-descriptions-item\"><span class=\"ant-descriptions-item-label\">Loại văn bản</span><span class=\"ant-descriptions-item-content\">Luật</span></div><div class=\"ant-descriptions-item\"><span class=\"ant-descriptions-item-label\">Cơ quan ban hành</span><span class=\"ant-descriptions-item-content\">Quốc hội</span></div><div class=\"ant-descriptions-item\"><span class=\"ant-descriptions-item-label\">Ngày ban hành</span><span class=\"ant-descriptions-item-content\">22/06/2023</span></div><div class=\"ant-descriptions-item\"><span class=\"ant-descriptions-item-label\">Ngày có hiệu lực</span><span class=\"ant-descriptions-item-content\">01/07/2024</span></div><div class=\"ant-descriptions-item\"><span class=\"ant-descriptions-item-label\">Tình trạng hiệu lực</span><span class=\"ant-descriptions-item-content\">Chưa xác định</span></div></div>",
+      "content_html": "<div class=\"vbpl-body\"><script>window.__xss = 1;</script><style>.noise{display:none}</style><button type=\"button\" onclick=\"alert(1)\">Xem lịch sử</button><p>QUỐC HỘI</p><h2>Chương I</h2><h3>QUY ĐỊNH CHUNG</h3><p><strong>Điều 1. Phạm vi điều chỉnh</strong></p><p>1. Luật này quy định việc thực hiện giao dịch bằng phương tiện điện tử.</p><p>a) Cơ quan, tổ chức, cá nhân thực hiện giao dịch điện tử.</p><iframe src=\"https://evil.example\"></iframe></div>",
+      "luoc_do_html": "",
+      "page_title": "Luật Giao dịch điện tử số 20/2023/QH15 - Cơ sở dữ liệu quốc gia về văn bản pháp luật"
+    }
+  }
+]

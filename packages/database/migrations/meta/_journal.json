@@ -1722,6 +1722,13 @@
       "when": 1797773258091,
       "tag": "0245_glamorous_maggott",
       "breakpoints": true
+    },
+    {
+      "idx": 246,
+      "version": "7",
+      "when": 1798021033284,
+      "tag": "0246_funny_colossus",
+      "breakpoints": true
     }
   ],
   "version": "6"

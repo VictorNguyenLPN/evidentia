@@ -1,4 +1,5 @@
 import { EVIDENTIA_SERVICE_MODEL_ROLES, serviceModelRefSchema } from '@lobechat/types';
+import { TRPCError } from '@trpc/server';
 import { sql } from 'drizzle-orm';
 import { z } from 'zod';
 
@@ -27,6 +28,16 @@ import {
   listAdminOperations,
   queuePublicLawIngest,
 } from '@/server/services/admin/operations';
+import {
+  applyPublicLawImportBatch,
+  discardPublicLawImportBatch,
+  getPublicLawImportBatch,
+  getPublicLawRevisionSyncStatus,
+  listPublicLawImportBatches,
+  previewPublicLawImport,
+  PublicLawImportError,
+  stagePublicLawImport,
+} from '@/server/services/admin/publicLawCrawler';
 import { previewPublicLawSearch } from '@/server/services/admin/publicLawIngest';
 import {
   getAdminUserDetails,
@@ -53,6 +64,26 @@ const systemAdminProcedure = authedProcedure.use(serverDatabase).use(async ({ ct
 const reason = z.string().trim().min(1).max(300);
 const offset = z.number().int().nonnegative().max(100_000);
 const userId = z.string().min(1).max(255);
+
+const mapImportError = (error: unknown): never => {
+  if (error instanceof PublicLawImportError) {
+    const code =
+      error.code === 'BATCH_NOT_FOUND'
+        ? 'NOT_FOUND'
+        : error.code === 'BATCH_CONFLICT' || error.code === 'REVISION_CONFLICT'
+          ? 'CONFLICT'
+          : error.code === 'PAYLOAD_TOO_LARGE'
+            ? 'PAYLOAD_TOO_LARGE'
+            : error.code === 'PUBLISH_FAILED'
+              ? 'BAD_GATEWAY'
+              : error.code === 'BATCH_HAS_INVALID_ITEMS' ||
+                  error.code === 'INCOMPLETE_CRAWLER_BATCH'
+                ? 'PRECONDITION_FAILED'
+                : 'BAD_REQUEST';
+    throw new TRPCError({ cause: error, code, message: error.message });
+  }
+  throw error;
+};
 
 export const adminRouter = router({
   analyzeTable: systemAdminProcedure
@@ -142,6 +173,100 @@ export const adminRouter = router({
         input.query,
       ),
     ),
+  previewPublicLawImport: systemAdminProcedure
+    .input(
+      z.object({
+        payload: z.unknown(),
+        sourceRef: z.string().trim().max(300).optional(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      try {
+        return await previewPublicLawImport(ctx.serverDB, input.payload, {
+          sourceRef: input.sourceRef,
+        });
+      } catch (error) {
+        return mapImportError(error);
+      }
+    }),
+  stagePublicLawImport: systemAdminProcedure
+    .input(
+      z.object({
+        payload: z.unknown(),
+        sourceRef: z.string().trim().max(300).optional(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      try {
+        return await stagePublicLawImport(ctx.serverDB, ctx.userId, input.payload, {
+          sourceRef: input.sourceRef,
+        });
+      } catch (error) {
+        return mapImportError(error);
+      }
+    }),
+  listPublicLawImportBatches: systemAdminProcedure
+    .input(
+      z.object({
+        limit: z.number().int().min(1).max(50).default(20),
+        offset,
+        status: z.enum(['staged', 'applied', 'failed', 'discarded']).optional(),
+      }),
+    )
+    .query(({ ctx, input }) => listPublicLawImportBatches(ctx.serverDB, input)),
+  getPublicLawImportBatch: systemAdminProcedure
+    .input(z.object({ batchId: z.string().min(1).max(128) }))
+    .query(async ({ ctx, input }) => {
+      try {
+        return await getPublicLawImportBatch(ctx.serverDB, input.batchId);
+      } catch (error) {
+        return mapImportError(error);
+      }
+    }),
+  applyPublicLawImportBatch: systemAdminProcedure
+    .input(
+      z.object({
+        allowPartial: z.boolean().optional(),
+        batchId: z.string().min(1).max(128),
+        prepareChunks: z.boolean().optional(),
+        publishEmbeddings: z.boolean().optional(),
+        selection: serviceModelRefSchema.optional(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      try {
+        return await applyPublicLawImportBatch(ctx.serverDB, ctx.userId, input.batchId, {
+          allowPartial: input.allowPartial,
+          prepareChunks: input.prepareChunks,
+          publishEmbeddings: input.publishEmbeddings,
+          selection: input.selection,
+        });
+      } catch (error) {
+        return mapImportError(error);
+      }
+    }),
+  discardPublicLawImportBatch: systemAdminProcedure
+    .input(
+      z.object({
+        batchId: z.string().min(1).max(128),
+        reason: reason.optional(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      try {
+        return await discardPublicLawImportBatch(
+          ctx.serverDB,
+          ctx.userId,
+          input.batchId,
+          input.reason,
+        );
+      } catch (error) {
+        return mapImportError(error);
+      }
+    }),
+  publicLawRevisionSyncStatus: systemAdminProcedure.query(({ ctx }) =>
+    getPublicLawRevisionSyncStatus(ctx.serverDB),
+  ),
   providerImpact: systemAdminProcedure
     .input(
       z.object({

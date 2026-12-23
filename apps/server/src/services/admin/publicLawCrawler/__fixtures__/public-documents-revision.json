@@ -1,0 +1,43 @@
+[
+  {
+    "id": "evidentia-crawler-fixture-full",
+    "identity": "FIXTURE-01",
+    "title": "Văn bản mẫu Evidentia có toàn văn (bản cập nhật)",
+    "issueDate": "2025-01-01",
+    "effectDate": "2025-02-01",
+    "effectStatus": "Còn hiệu lực",
+    "sourceUrl": "https://vbpl.vn/evidentia-fixture/full",
+    "body": {
+      "preamble": [
+        "Dữ liệu giả lập để kiểm thử trên máy local."
+      ],
+      "sections": [
+        {
+          "heading": "Điều 1. Phạm vi của dữ liệu mẫu",
+          "paragraphs": [
+            "Điều này dùng để kiểm tra hiển thị toàn văn."
+          ],
+          "children": [
+            {
+              "heading": "Khoản 1",
+              "paragraphs": [
+                "Nội dung khoản 1 đã cập nhật trong fixture giả lập."
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "fixture": true,
+      "legal": {
+        "sourceMetadata": {
+          "document_type": "Luật"
+        }
+      }
+    },
+    "warningCount": 0,
+    "sourceSha256": "82e3bd8c5132b0ac64b21d0cd31c7be543e79f31ac22fd9d313a76c3cf4f53b5"
+  }
+]

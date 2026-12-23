@@ -135,6 +135,44 @@ table acceptance_reviews {
   }
 }
 
+table admin_audit_events {
+  action text [not null]
+  actor_id text [not null]
+  created_at "timestamp with time zone" [not null, default: `now()`]
+  details jsonb
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  reason text
+  target text [not null]
+
+  indexes {
+    (created_at, id) [name: 'admin_audit_events_created_at_idx']
+    (target, created_at) [name: 'admin_audit_events_target_idx']
+  }
+}
+
+table admin_operations {
+  actor_id text [not null]
+  created_at "timestamp with time zone" [not null, default: `now()`]
+  dimensions integer
+  embedded integer [not null, default: 0]
+  error_code text
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  kind text [not null]
+  lease_until "timestamp with time zone"
+  model text
+  prepared integer [not null, default: 0]
+  provider text
+  state text [not null, default: 'queued']
+  target text [not null]
+  total integer [not null, default: 0]
+  updated_at "timestamp with time zone" [not null, default: `now()`]
+
+  indexes {
+    (state, created_at) [name: 'admin_operations_state_created_at_idx']
+    (kind, target) [name: 'admin_operations_active_target_idx', unique]
+  }
+}
+
 table agents {
   id text [pk, not null]
   slug varchar(100)
@@ -1251,55 +1289,6 @@ table agent_skills {
   }
 }
 
-table admin_audit_events {
-  action text [not null]
-  actor_id text [not null]
-  created_at "timestamp with time zone" [not null, default: `now()`]
-  details jsonb
-  id uuid [pk, not null, default: `gen_random_uuid()`]
-  reason text
-  target text [not null]
-
-  indexes {
-    (created_at, id) [name: 'admin_audit_events_created_at_idx']
-    (target, created_at) [name: 'admin_audit_events_target_idx']
-  }
-}
-
-table admin_operations {
-  actor_id text [not null]
-  created_at "timestamp with time zone" [not null, default: `now()`]
-  dimensions integer
-  embedded integer [not null, default: 0]
-  error_code text
-  id uuid [pk, not null, default: `gen_random_uuid()`]
-  kind text [not null]
-  lease_until "timestamp with time zone"
-  model text
-  prepared integer [not null, default: 0]
-  provider text
-  state text [not null, default: 'queued']
-  target text [not null]
-  total integer [not null, default: 0]
-  updated_at "timestamp with time zone" [not null, default: `now()`]
-
-  indexes {
-    (state, created_at) [name: 'admin_operations_state_created_at_idx']
-    (kind, target) [name: 'admin_operations_active_target_idx', unique]
-  }
-}
-
-table managed_ai_settings {
-  id integer [pk, not null]
-  provider_routing_enabled boolean [not null, default: false]
-}
-
-table service_model_recommendations {
-  model text [not null]
-  provider text
-  role text [pk, not null]
-}
-
 table ai_models {
   id varchar(150) [not null]
   "_id" uuid [pk, not null, default: `gen_random_uuid()`]
@@ -1310,7 +1299,7 @@ table ai_models {
   provider_id varchar(64) [not null]
   type varchar(20) [not null, default: 'chat']
   sort integer
-  user_id text [not null]
+  user_id text
   pricing jsonb
   parameters jsonb [default: `{}`]
   config jsonb
@@ -1325,6 +1314,8 @@ table ai_models {
   updated_at "timestamp with time zone" [not null, default: `now()`]
 
   indexes {
+    
+    (id, provider_id) [name: 'ai_models_managed_id_provider_id_unique', unique]
     (id, provider_id, user_id) [name: 'ai_models_id_provider_id_user_id_unique', unique]
     (id, provider_id, user_id, workspace_id) [name: 'ai_models_id_provider_id_user_id_workspace_id_unique', unique]
     user_id [name: 'ai_models_user_id_idx']
@@ -1336,7 +1327,7 @@ table ai_providers {
   id varchar(64) [not null]
   name text
   "_id" uuid [pk, not null, default: `gen_random_uuid()`]
-  user_id text [not null]
+  user_id text
   sort integer
   enabled boolean
   fetch_on_client boolean
@@ -1353,11 +1344,24 @@ table ai_providers {
   updated_at "timestamp with time zone" [not null, default: `now()`]
 
   indexes {
+    
+    id [name: 'ai_providers_managed_id_unique', unique]
     (id, user_id) [name: 'ai_providers_id_user_id_unique', unique]
     (id, user_id, workspace_id) [name: 'ai_providers_id_user_id_workspace_id_unique', unique]
     user_id [name: 'ai_providers_user_id_idx']
     workspace_id [name: 'ai_providers_workspace_id_idx']
   }
+}
+
+table managed_ai_settings {
+  id integer [pk, not null]
+  provider_routing_enabled boolean [not null, default: false]
+}
+
+table service_model_recommendations {
+  model text [not null]
+  provider text
+  role text [pk, not null]
 }
 
 table api_keys {
@@ -2164,6 +2168,22 @@ table user_contacts {
   }
 }
 
+table conversation_shares {
+  answer_id text
+  content text [not null]
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  title text
+  topic_id text [not null]
+  visibility text [not null, default: 'private']
+  accessed_at "timestamp with time zone" [not null, default: `now()`]
+  created_at "timestamp with time zone" [not null, default: `now()`]
+  updated_at "timestamp with time zone" [not null, default: `now()`]
+
+  indexes {
+    (topic_id, answer_id) [name: 'conversation_shares_target_unique', unique]
+  }
+}
+
 table dashboard_items {
   id uuid [pk, not null, default: `gen_random_uuid()`]
   dashboard_id uuid [not null]
@@ -2335,6 +2355,16 @@ table document_shares {
     document_id [name: 'document_shares_document_id_unique', unique]
     user_id [name: 'document_shares_user_id_idx']
     workspace_id [name: 'document_shares_workspace_id_idx']
+  }
+}
+
+table document_share_viewers {
+  share_id uuid [not null]
+  user_id text [not null]
+
+  indexes {
+    (user_id, share_id) [pk]
+    share_id [name: 'document_share_viewers_share_id_idx']
   }
 }
 
@@ -2893,41 +2923,6 @@ table knowledge_bases {
   }
 }
 
-table personal_resource_viewers {
-  access_level text [not null, default: 'view']
-  document_id varchar(255) [ref: > documents.id]
-  file_id text [ref: > files.id]
-  owner_id text [not null, ref: > users.id]
-  viewer_id text [not null, ref: > users.id]
-
-  indexes {
-    (document_id, viewer_id, owner_id) [unique]
-    (file_id, viewer_id, owner_id) [unique]
-    viewer_id [name: 'personal_resource_viewers_viewer_idx']
-    owner_id [name: 'personal_resource_viewers_owner_idx']
-  }
-}
-
-table document_share_viewers {
-  share_id uuid [not null, ref: > document_shares.id]
-  user_id text [not null, ref: > users.id]
-
-  indexes {
-    (user_id, share_id) [pk]
-    share_id [name: 'document_share_viewers_share_id_idx']
-  }
-}
-
-table file_share_viewers {
-  user_id text [not null]
-  share_id text [not null]
-
-  indexes {
-    (user_id, share_id) [pk]
-    share_id [name: 'file_share_viewers_share_id_idx']
-  }
-}
-
 table file_shares {
   id text [pk, not null]
   file_id text [not null]
@@ -2945,6 +2940,16 @@ table file_shares {
     file_id [name: 'file_shares_file_id_unique', unique]
     user_id [name: 'file_shares_user_id_idx']
     workspace_id [name: 'file_shares_workspace_id_idx']
+  }
+}
+
+table file_share_viewers {
+  user_id text [not null]
+  share_id text [not null]
+
+  indexes {
+    (user_id, share_id) [pk]
+    share_id [name: 'file_share_viewers_share_id_idx']
   }
 }
 
@@ -3300,6 +3305,99 @@ table inbound_webhooks {
     agent_id [name: 'inbound_webhooks_agent_idx']
     connector_id [name: 'inbound_webhooks_connector_idx']
   }
+}
+
+table legal_document_chunks {
+  id text [pk, not null]
+  document_id text [not null]
+  index integer [not null]
+  text text [not null]
+  metadata jsonb [not null]
+
+  indexes {
+    document_id [name: 'legal_document_chunks_document_id_idx']
+  }
+}
+
+table legal_document_embeddings {
+  chunk_id text [not null]
+  provider text [not null]
+  model text [not null]
+  embedding vector [not null]
+  dimensions integer [not null]
+
+  indexes {
+    (chunk_id, provider, model, dimensions) [pk]
+  }
+}
+
+table legal_document_import_batches {
+  actor_id text [not null]
+  applied_at "timestamp with time zone"
+  crawler_errors jsonb [not null, default: `[]`]
+  error_message text
+  id text [pk, not null]
+  payload_sha256 text [not null]
+  source_kind text [not null]
+  source_ref text
+  status text [not null, default: 'staged']
+  summary jsonb [not null]
+  accessed_at "timestamp with time zone" [not null, default: `now()`]
+  created_at "timestamp with time zone" [not null, default: `now()`]
+  updated_at "timestamp with time zone" [not null, default: `now()`]
+
+  indexes {
+    (status, created_at) [name: 'legal_doc_import_batches_status_created_idx']
+    payload_sha256 [name: 'legal_doc_import_batches_open_payload_idx', unique]
+  }
+}
+
+table legal_document_import_candidates {
+  action text [not null]
+  batch_id text [not null]
+  changed_fields jsonb [not null, default: `[]`]
+  errors jsonb [not null, default: `[]`]
+  expected_previous_sha256 text
+  id text [pk, not null]
+  identity text [not null, default: '']
+  normalized_document jsonb
+  position integer [not null]
+  semantic_sha256 text
+  source_key text
+  source_url text
+  target_document_id text
+  title text [not null, default: '']
+  warnings jsonb [not null, default: `[]`]
+  accessed_at "timestamp with time zone" [not null, default: `now()`]
+  created_at "timestamp with time zone" [not null, default: `now()`]
+  updated_at "timestamp with time zone" [not null, default: `now()`]
+
+  indexes {
+    (batch_id, position) [name: 'legal_doc_import_candidates_batch_pos_idx']
+    target_document_id [name: 'legal_doc_import_candidates_target_idx']
+  }
+}
+
+table legal_document_index_state {
+  id text [pk, not null]
+  revision integer [not null]
+}
+
+table legal_documents {
+  id text [pk, not null]
+  title text [not null]
+  identity text [not null]
+  issue_date text
+  effect_date text
+  effect_status text
+  source_url text [not null]
+  source_sha256 text [not null]
+  body jsonb [not null]
+  metadata jsonb [not null]
+  warning_count integer [not null]
+  accessed_at "timestamp with time zone" [not null, default: `now()`]
+  created_at "timestamp with time zone" [not null, default: `now()`]
+  updated_at "timestamp with time zone" [not null, default: `now()`]
 }
 
 table linear_connections {
@@ -4040,6 +4138,25 @@ table oidc_sessions {
   }
 }
 
+table personal_resource_viewers {
+  access_level text [not null, default: 'view']
+  conversation_share_id uuid
+  document_id varchar(255)
+  file_id text
+  owner_id text [not null]
+  viewer_id text [not null]
+
+  indexes {
+    
+    
+    (document_id, viewer_id, owner_id) [name: 'personal_resource_viewers_document_viewer_unique', unique]
+    (file_id, viewer_id, owner_id) [name: 'personal_resource_viewers_file_viewer_unique', unique]
+    (conversation_share_id, viewer_id, owner_id) [name: 'personal_resource_viewers_conversation_viewer_unique', unique]
+    viewer_id [name: 'personal_resource_viewers_viewer_idx']
+    owner_id [name: 'personal_resource_viewers_owner_idx']
+  }
+}
+
 table project_agents {
   id uuid [pk, not null, default: `gen_random_uuid()`]
   project_id text [not null]
@@ -4160,6 +4277,7 @@ table projects {
   avatar text
   coordinator_agent_id text
   status text [not null, default: 'backlog']
+  pinned_at "timestamp with time zone"
   sort_order integer
   user_id text [not null]
   workspace_id text
@@ -4395,52 +4513,6 @@ table unstructured_chunks {
     file_id [name: 'unstructured_chunks_file_id_idx']
     workspace_id [name: 'unstructured_chunks_workspace_id_idx']
   }
-}
-
-table legal_document_chunks {
-  id text [pk, not null]
-  document_id text [not null]
-  index integer [not null]
-  text text [not null]
-  metadata jsonb [not null]
-
-  indexes {
-    document_id [name: 'legal_document_chunks_document_id_idx']
-  }
-}
-
-table legal_document_embeddings {
-  chunk_id text [not null]
-  provider text [not null]
-  model text [not null]
-  embedding vector [not null]
-  dimensions integer [not null]
-
-  indexes {
-    (chunk_id, provider, model, dimensions) [pk]
-  }
-}
-
-table legal_document_index_state {
-  id text [pk, not null]
-  revision integer [not null]
-}
-
-table legal_documents {
-  id text [pk, not null]
-  title text [not null]
-  identity text [not null]
-  issue_date text
-  effect_date text
-  effect_status text
-  source_url text [not null]
-  source_sha256 text [not null]
-  body jsonb [not null]
-  metadata jsonb [not null]
-  warning_count integer [not null]
-  accessed_at "timestamp with time zone" [not null, default: `now()`]
-  created_at "timestamp with time zone" [not null, default: `now()`]
-  updated_at "timestamp with time zone" [not null, default: `now()`]
 }
 
 table rag_eval_dataset_records {
@@ -5295,6 +5367,7 @@ table topics {
   id text [pk, not null]
   title text
   favorite boolean [default: false]
+  pinned_at "timestamp with time zone"
   session_id text
   content text
   editor_data jsonb
