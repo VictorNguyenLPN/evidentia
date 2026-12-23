@@ -1,0 +1,61 @@
+[
+  {
+    "id": "evidentia-crawler-fixture-full",
+    "identity": "FIXTURE-01",
+    "title": "Văn bản mẫu Evidentia có toàn văn",
+    "issueDate": "2025-01-01",
+    "effectDate": "2025-02-01",
+    "effectStatus": "Còn hiệu lực",
+    "sourceUrl": "https://vbpl.vn/evidentia-fixture/full",
+    "body": {
+      "preamble": [
+        "Dữ liệu giả lập để kiểm thử trên máy local."
+      ],
+      "sections": [
+        {
+          "heading": "Điều 1. Phạm vi của dữ liệu mẫu",
+          "paragraphs": [
+            "Điều này dùng để kiểm tra hiển thị toàn văn."
+          ],
+          "children": [
+            {
+              "heading": "Khoản 1",
+              "paragraphs": [
+                "Dòng mẫu để kiểm tra cấu trúc phân cấp."
+              ],
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "fixture": true,
+      "legal": {
+        "sourceMetadata": {
+          "document_type": "Luật"
+        }
+      }
+    },
+    "warningCount": 0,
+    "sourceSha256": "d23c10a669408d11d3b0e203e0fa5d743b8c8f40d0deb75ba069e58ca40a42e7"
+  },
+  {
+    "id": "evidentia-crawler-fixture-metadata",
+    "identity": "FIXTURE-02",
+    "title": "Văn bản mẫu Evidentia chỉ có metadata",
+    "issueDate": null,
+    "effectDate": null,
+    "effectStatus": null,
+    "sourceUrl": "https://vbpl.vn/evidentia-fixture/metadata",
+    "body": {
+      "preamble": [],
+      "sections": []
+    },
+    "metadata": {
+      "fixture": true
+    },
+    "warningCount": 0,
+    "sourceSha256": "0c60900a90e5216214a9e8736d04386953ceaefb62629229bdf462ce6dab4bc8"
+  }
+]

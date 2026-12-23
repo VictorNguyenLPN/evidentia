@@ -21,12 +21,7 @@ describe('publicLawCrawler normalize', () => {
       path.join(__dirname, '__fixtures__', 'vbpl-luat-20-2023-qh15.crawler-export.json'),
     );
     const handoffSample = readJson(
-      path.join(
-        process.cwd(),
-        'public-document-crawler-handoff',
-        'fixtures',
-        'luat-giao-dich-dien-tu-20-2023-qh15.sample.json',
-      ),
+      path.join(__dirname, '__fixtures__', 'luat-giao-dich-dien-tu-20-2023-qh15.sample.json'),
     ) as Array<{ effectDate: string; identity: string; issueDate: string }>;
 
     const parsed = parseImportInput(crawlerExport);
@@ -72,15 +67,8 @@ describe('publicLawCrawler normalize', () => {
     expect(classified[0].changedFields).toEqual([]);
   });
 
-  it('accepts full Evidentia fixture thong-tu-02-2026-tt-bng.full.json', () => {
-    const raw = readJson(
-      path.join(
-        process.cwd(),
-        'public-document-crawler-handoff',
-        'fixtures',
-        'thong-tu-02-2026-tt-bng.full.json',
-      ),
-    );
+  it('accepts multi-chapter Evidentia JSON fixture for 02/2026/TT-BNG', () => {
+    const raw = readJson(path.join(__dirname, '__fixtures__', 'evidentia-multi-article.sample.json'));
     const parsed = parseImportInput(raw);
     expect(parsed.sourceKind).toBe('evidentia_json');
     expect(parsed.candidates).toHaveLength(1);

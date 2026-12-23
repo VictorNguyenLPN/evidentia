@@ -30,12 +30,7 @@ import {
 
 const db = await getTestDB();
 const readFixture = (name: string) =>
-  JSON.parse(
-    readFileSync(
-      path.join(process.cwd(), 'public-document-crawler-handoff', 'fixtures', name),
-      'utf8',
-    ),
-  ) as unknown;
+  JSON.parse(readFileSync(path.join(__dirname, '__fixtures__', name), 'utf8')) as unknown;
 
 const smokeFixture = readFixture('public-documents-smoke.json');
 const revisionFixture = readFixture('public-documents-revision.json');

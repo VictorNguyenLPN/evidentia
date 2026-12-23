@@ -1,0 +1,51 @@
+[
+  {
+    "id": "evidentia-sample-vbpl-165913",
+    "identity": "20/2023/QH15",
+    "title": "Luật Giao dịch điện tử (trích đoạn kiểm thử)",
+    "issueDate": "2023-06-22",
+    "effectDate": "2024-07-01",
+    "effectStatus": null,
+    "sourceUrl": "https://vbpl.vn/FileData/TW/Lists/vbpq/Attachments/165913/VanBanGoc_luat20-2023-qh15..pdf",
+    "sourceSha256": "2458d01d6453cd11ab7aaddbae36e988110754bcb53a59eda729987a63882914",
+    "warningCount": 1,
+    "metadata": {
+      "fixture": {
+        "scope": "Khoản 1 Điều 1 của văn bản ban hành",
+        "isExcerpt": true,
+        "rawInputUrl": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2023/8/luat20-2023-qh15..pdf",
+        "notice": "Mẫu chuẩn hóa thủ công để đối chiếu mapping và chạy dry-run. sourceSha256 tính từ PDF tại rawInputUrl."
+      },
+      "legal": {
+        "sourceMetadata": {
+          "document_type": "Luật",
+          "issuer": "Quốc hội",
+          "source_document_id": "165913",
+          "metadata_url": "https://vanban.chinhphu.vn/?classid=1&docid=208421&pageid=27160"
+        }
+      }
+    },
+    "body": {
+      "preamble": [],
+      "sections": [
+        {
+          "heading": "Chương I",
+          "paragraphs": [],
+          "children": [
+            {
+              "heading": "Điều 1. Phạm vi điều chỉnh",
+              "paragraphs": [],
+              "children": [
+                {
+                  "heading": "Khoản 1",
+                  "paragraphs": ["Luật này quy định việc thực hiện giao dịch bằng phương tiện điện tử."],
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
