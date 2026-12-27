@@ -18,7 +18,6 @@ import {
   findLegalDocumentAmendments,
   type LegalAmendmentSeed,
 } from '@/database/models/legalDocumentAmendments';
-import type { LegalDocumentSearchHit } from '@/database/models/legalDocumentVectorSearch';
 import { userSettings } from '@/database/schemas';
 import type { LobeChatDatabase } from '@/database/types';
 import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
@@ -140,31 +139,9 @@ export const resolvePublicLawChatContext = async ({
 
   const decision: Pick<
     PublicLawSearch,
-    | 'decisionExplanation'
-    | 'processingCandidates'
-    | 'processingSteps'
-    | 'webActivity'
-    | 'webDecision'
+    'decisionExplanation' | 'processingSteps' | 'webActivity' | 'webDecision'
   > = {};
-  const loggedCandidates = new Set<string>();
-  const reportStep = (step: PublicLawProcessingStep, hits?: LegalDocumentSearchHit[]) => {
-    if (hits?.length) {
-      const candidates: NonNullable<PublicLawProcessingStep['candidates']> = [];
-      for (const { chunkId, documentId, hierarchyPath, identity, title } of hits) {
-        if (!chunkId) continue;
-        candidates.push({ chunkId });
-        if (loggedCandidates.has(chunkId)) continue;
-        loggedCandidates.add(chunkId);
-        (decision.processingCandidates ??= []).push({
-          chunkId,
-          documentId,
-          hierarchyPath: hierarchySchema.safeParse(hierarchyPath).data,
-          identity,
-          title,
-        });
-      }
-      if (candidates.length) step = { ...step, candidates };
-    }
+  const reportStep = (step: PublicLawProcessingStep) => {
     (decision.processingSteps ??= []).push(step);
   };
   let webGuidance: string | undefined;
@@ -232,15 +209,6 @@ export const resolvePublicLawChatContext = async ({
       });
     reportStep({ kind: 'selected', status: 'found' });
 
-    // Selected candidates already have a full excerpt and a citation in references.
-    if (decision.processingCandidates) {
-      const selected = new Set(references.map(({ chunkId }) => chunkId));
-      const unselected = decision.processingCandidates.filter(
-        ({ chunkId }) => !selected.has(chunkId),
-      );
-      decision.processingCandidates = unselected.length ? unselected : undefined;
-    }
-
     return {
       context: withWebGuidance(buildEvidenceContext(evidence, amendmentLookup)),
       search: { ...decision, amendmentLookup, references, sources, status: 'found' },
@@ -278,8 +246,8 @@ export const resolvePublicLawChatContext = async ({
 
     const article = await resolvePublicLawArticleEvidence(db, latest.content, signal);
     if (article) {
-      reportStep({ kind: 'exact', status: 'found' });
-      const { articlePath, documentId } = article.reference;
+      const { articlePath, documentId, title } = article.reference;
+      reportStep({ documents: [{ documentId, title }], kind: 'exact', status: 'found' });
       return await foundWithAmendments(
         [article.evidence],
         [article.reference],
@@ -328,11 +296,14 @@ export const resolvePublicLawChatContext = async ({
         ? WEB_SEARCH_GUIDANCE
         : 'The Decision model found no need for web verification. Answer from the available evidence without calling web search.';
     }
-    if (needsPublicLaw?.type !== 'boolean' || !Number.isFinite(needsPublicLaw.probability))
+    if (needsPublicLaw?.type !== 'boolean' || !Number.isFinite(needsPublicLaw.probability)) {
+      reportStep({ kind: 'decision', status: 'unavailable' });
       return {
         context: withWebGuidance(NO_EVIDENCE),
         search: { ...decision, status: 'unavailable' },
       };
+    }
+    reportStep({ kind: 'decision', status: 'found' });
     const lawExplanation = explanation('needsPublicLaw');
     if (lawExplanation) decision.decisionExplanation = lawExplanation;
     if (needsPublicLaw.probability < 0.5)
@@ -347,6 +318,7 @@ export const resolvePublicLawChatContext = async ({
   } catch (error) {
     signal?.throwIfAborted();
     logPublicLawFailure('decision', error);
+    reportStep({ kind: 'decision', status: 'failed' });
     return {
       context: withWebGuidance(NO_EVIDENCE),
       search: { ...decision, status: 'unavailable' },

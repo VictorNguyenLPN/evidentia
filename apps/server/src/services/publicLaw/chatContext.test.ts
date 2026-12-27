@@ -90,7 +90,11 @@ describe('public document chat context', () => {
     );
     expect(result?.context).toContain(evidence.excerpt);
     expect(result?.context).toContain(evidence.url);
-    expect(result?.search).toEqual({ status: 'skipped', webActivity: activity });
+    expect(result?.search).toEqual({
+      processingSteps: [{ kind: 'decision', status: 'found' }],
+      status: 'skipped',
+      webActivity: activity,
+    });
     expect(mocks.decide).toHaveBeenCalledWith(
       expect.objectContaining({ state: { conversation: [{ content, role: 'user' }] } }),
       expect.anything(),
@@ -137,7 +141,7 @@ describe('public document chat context', () => {
     expect(result).toMatchObject({
       search: {
         processingSteps: [
-          { kind: 'exact', status: 'found' },
+          { documents: [{ documentId: 'law-1', title }], kind: 'exact', status: 'found' },
           { kind: 'graph', status: 'empty' },
           { kind: 'selected', status: 'found' },
         ],
@@ -211,7 +215,7 @@ describe('public document chat context', () => {
         messages: [{ content: 'Chào bạn', role: 'user' }],
       }),
     ).resolves.toEqual({
-      search: { status: 'skipped' },
+      search: { processingSteps: [{ kind: 'decision', status: 'found' }], status: 'skipped' },
     });
 
     expect(mocks.decide).toHaveBeenCalledWith(
@@ -246,6 +250,7 @@ describe('public document chat context', () => {
     expect(mocks.retrieve).not.toHaveBeenCalled();
     expect(result?.context).toContain('Use the available web search before answering');
     expect(result?.search).toEqual({
+      processingSteps: [{ kind: 'decision', status: 'found' }],
       status: 'skipped',
       webDecision: {
         explanation: 'Verify the person and their university affiliation.',
@@ -307,7 +312,7 @@ describe('public document chat context', () => {
     mocks.decide.mockRejectedValue(new Error('Decision unavailable'));
     await expect(resolvePublicLawChatContext(input)).resolves.toMatchObject({
       context: expect.stringContaining('the public library could not verify the answer'),
-      search: { status: 'unavailable' },
+      search: { processingSteps: [{ kind: 'decision', status: 'failed' }], status: 'unavailable' },
     });
     expect(mocks.retrieve).not.toHaveBeenCalled();
   });
@@ -364,7 +369,10 @@ describe('public document chat context', () => {
     expect(context).not.toContain('Không liên quan');
     expect(result?.search).toEqual({
       amendmentLookup: { changes: [], status: 'unverified' },
-      processingSteps: [{ kind: 'selected', status: 'found' }],
+      processingSteps: [
+        { kind: 'decision', status: 'found' },
+        { kind: 'selected', status: 'found' },
+      ],
       references: [
         {
           documentId: 'vb 123',
@@ -401,15 +409,13 @@ describe('public document chat context', () => {
         score: 0.8,
         title: 'Luật gốc',
       };
-      const discarded = {
-        ...candidate,
-        chunkId: 'discarded',
-        excerpt: 'Ngoài phạm vi.',
-        score: 0.2,
-      };
       const kind = mode === 'keyword' ? 'bm25' : mode;
       mocks.retrieve.mockImplementation(async (_db, _user, _query, _signal, { reportStep }) => {
-        reportStep({ kind, status: 'found' }, [candidate, discarded]);
+        reportStep({
+          documents: [{ documentId: 'law-1', title: 'Luật gốc' }],
+          kind,
+          status: 'found',
+        });
         return [candidate];
       });
       mocks.findAmendments.mockResolvedValue([
@@ -443,15 +449,10 @@ describe('public document chat context', () => {
         { chunkId: 'affected-clause', documentId: 'law-1' },
       ]);
       const parsed = PublicLawSearchSchema.parse(result?.search);
-      expect(parsed.processingCandidates).toEqual([
-        { chunkId: 'discarded', documentId: 'law-1', identity: '1/2025/QH15', title: 'Luật gốc' },
-      ]);
+      expect(parsed.processingCandidates).toBeUndefined();
       expect(parsed.processingSteps).toEqual([
-        {
-          candidates: [{ chunkId: 'affected-clause' }, { chunkId: 'discarded' }],
-          kind,
-          status: 'found',
-        },
+        { kind: 'decision', status: 'found' },
+        { documents: [{ documentId: 'law-1', title: 'Luật gốc' }], kind, status: 'found' },
         { kind: 'graph', status: 'found' },
         { kind: 'selected', status: 'found' },
       ]);
@@ -477,7 +478,6 @@ describe('public document chat context', () => {
       expect(parsed.amendmentLookup).toEqual(result?.search.amendmentLookup);
       expect(result?.context).toContain('[2](/public-documents/law-2)');
       expect(result?.context).toContain('Sửa đổi khoản 2 Điều 3.');
-      expect(result?.context).not.toContain('Ngoài phạm vi.');
     },
   );
 

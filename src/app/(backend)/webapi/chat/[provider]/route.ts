@@ -148,10 +148,7 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
     } = e as ChatCompletionErrorPayload;
 
     const error = errorContent || e;
-    const publicLaw =
-      publicLawSearch?.status === 'found' || publicLawSearch?.webActivity
-        ? publicLawSearch
-        : undefined;
+    const publicLaw = publicLawSearch;
     const cause = toRecord(toRecord(error)?.cause);
     const display = toRecord(cause?.body) ?? toRecord(res.body) ?? res;
     if (

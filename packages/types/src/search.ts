@@ -71,7 +71,9 @@ export type PublicLawProcessingCandidate = z.infer<typeof PublicLawProcessingCan
 
 const PublicLawProcessingStepSchema = z.object({
   candidates: z.array(z.object({ chunkId: z.string() })).optional(),
-  kind: z.enum(['dense', 'bm25', 'hybrid', 'exact', 'graph', 'selected']),
+  count: z.number().int().nonnegative().optional(),
+  documents: z.array(PublicLawSourceSchema.pick({ documentId: true, title: true })).optional(),
+  kind: z.enum(['decision', 'dense', 'bm25', 'hybrid', 'exact', 'graph', 'selected']),
   status: z.enum(['found', 'empty', 'unavailable', 'failed']),
 });
 

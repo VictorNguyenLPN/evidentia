@@ -277,10 +277,30 @@ export const fusePublicLawRanks = (rankings: LegalDocumentSearchHit[][], limit: 
   return [...fused.values()].sort((a, b) => b.score - a.score).slice(0, limit);
 };
 
-type ReportStep = (step: PublicLawProcessingStep, hits?: LegalDocumentSearchHit[]) => void;
+type ReportStep = (step: PublicLawProcessingStep) => void;
 
 const retrievalStatus = (hits: LegalDocumentSearchHit[] | undefined) =>
   hits === undefined ? 'unavailable' : hits.length ? 'found' : 'empty';
+
+const reportRetrieval = (
+  reportStep: ReportStep | undefined,
+  kind: PublicLawProcessingStep['kind'],
+  hits: LegalDocumentSearchHit[] | undefined,
+) => {
+  if (!reportStep) return;
+  const documents = new Map<string, string>();
+  for (const { documentId, title } of hits ?? []) {
+    if (!documents.has(documentId)) documents.set(documentId, title);
+  }
+  reportStep({
+    count: hits?.length,
+    documents: documents.size
+      ? Array.from(documents, ([documentId, title]) => ({ documentId, title }))
+      : undefined,
+    kind,
+    status: retrievalStatus(hits),
+  });
+};
 
 const runRetrievalStep = async (
   kind: PublicLawProcessingStep['kind'],
@@ -289,7 +309,7 @@ const runRetrievalStep = async (
 ) => {
   try {
     const hits = await retrieve();
-    reportStep?.({ kind, status: retrievalStatus(hits) }, hits);
+    reportRetrieval(reportStep, kind, hits);
     return hits;
   } catch (error) {
     reportStep?.({ kind, status: 'failed' });
@@ -320,16 +340,17 @@ const retrievePublicLawHybrid = async (
   );
   for (const [index, result] of results.entries()) {
     const kind = index === 0 ? 'dense' : 'bm25';
-    const status = result.status === 'rejected' ? 'failed' : retrievalStatus(result.value);
-    reportStep?.({ kind, status }, result.status === 'fulfilled' ? result.value : undefined);
-    if (result.status === 'rejected')
+    if (result.status === 'fulfilled') reportRetrieval(reportStep, kind, result.value);
+    else {
+      reportStep?.({ kind, status: 'failed' });
       logPublicLawFailure(index === 0 ? 'dense' : 'keyword', result.reason);
+    }
   }
   const failure = results.find(({ status }) => status === 'rejected');
   if (failure?.status === 'rejected' && !rankings.some((ranking) => ranking.length))
     throw failure.reason;
   const hits = fusePublicLawRanks(rankings, topK);
-  reportStep?.({ kind: 'hybrid', status: retrievalStatus(hits) }, hits);
+  reportRetrieval(reportStep, 'hybrid', hits);
   return hits;
 };
 
@@ -399,16 +420,13 @@ export const retrievePublicLaw = async (
     ),
   ]);
   signal.throwIfAborted();
-  reportStep?.(
-    {
-      kind: 'exact',
-      status: exact.status === 'rejected' ? 'failed' : retrievalStatus(exact.value),
-    },
-    exact.status === 'fulfilled' ? exact.value : undefined,
-  );
-  if (exact.status === 'fulfilled' && exact.value.length) return exact.value;
-  if (exact.status === 'rejected') logPublicLawFailure('exact article', exact.reason);
-
+  if (exact.status === 'fulfilled') {
+    reportRetrieval(reportStep, 'exact', exact.value);
+    if (exact.value.length) return exact.value;
+  } else {
+    reportStep?.({ kind: 'exact', status: 'failed' });
+    logPublicLawFailure('exact article', exact.reason);
+  }
   const related = await hybrid();
   if (exact.status === 'rejected' && !related?.length) throw exact.reason;
   return related;

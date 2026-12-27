@@ -7,7 +7,7 @@ import {
 } from '@lobechat/const';
 import { type LobeRuntimeAI } from '@lobechat/model-runtime';
 import { AgentRuntimeErrorType, ModelEmptyError, ModelRuntime } from '@lobechat/model-runtime';
-import { ChatErrorType, RequestTrigger } from '@lobechat/types';
+import { ChatErrorType, PublicLawSearchSchema, RequestTrigger } from '@lobechat/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { auth } from '@/auth';
@@ -107,40 +107,44 @@ describe('POST handler', () => {
   });
 
   describe('chat', () => {
-    it('returns retrieved law sources when Gemini stops before the first response chunk', async () => {
-      const messages = [{ content: 'Điều 123 quy định gì?', role: 'user' }];
-      request = new Request('https://test.com', {
-        body: JSON.stringify({ messages, model: 'test-model', publicLawDialogue: messages }),
-        headers: { [REQUEST_AGENT_ID_HEADER]: 'inbox-agent' },
-        method: 'POST',
-      });
-      const publicLaw = {
-        sources: [{ documentId: 'law-1', identity: '1/2025', title: 'Law 1' }],
-        status: 'found' as const,
-      };
-      vi.mocked(resolvePublicLawChatContext).mockResolvedValueOnce({ search: publicLaw });
-      const context = { finishReason: 'RECITATION' };
-      const errorType = AgentRuntimeErrorType.ProviderContentPolicyViolation;
-      const stop = {
-        error: { cause: { body: { context, provider: 'google' }, type: errorType } },
-        errorType,
-        provider: 'google',
-      };
-      const chat = vi.fn().mockResolvedValue(
-        new Response(new ReadableStream({ start: (controller) => controller.error(stop) }), {
-          headers: { 'content-type': 'text/event-stream' },
-        }),
-      );
-      vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime({ chat }));
+    it.each([
+      { sources: [{ documentId: 'law-1', identity: '1/2025', title: 'Law 1' }], status: 'found' },
+      { processingSteps: [{ kind: 'decision', status: 'found' }], status: 'skipped' },
+      { processingSteps: [{ kind: 'dense', status: 'failed' }], status: 'failed' },
+    ] as const)(
+      'returns $status processing when Gemini stops before the first response chunk',
+      async (trace) => {
+        const messages = [{ content: 'Điều 123 quy định gì?', role: 'user' }];
+        request = new Request('https://test.com', {
+          body: JSON.stringify({ messages, model: 'test-model', publicLawDialogue: messages }),
+          headers: { [REQUEST_AGENT_ID_HEADER]: 'inbox-agent' },
+          method: 'POST',
+        });
+        const publicLaw = PublicLawSearchSchema.parse(trace);
+        vi.mocked(resolvePublicLawChatContext).mockResolvedValueOnce({ search: publicLaw });
+        const context = { finishReason: 'RECITATION' };
+        const errorType = AgentRuntimeErrorType.ProviderContentPolicyViolation;
+        const stop = {
+          error: { cause: { body: { context, provider: 'google' }, type: errorType } },
+          errorType,
+          provider: 'google',
+        };
+        const chat = vi.fn().mockResolvedValue(
+          new Response(new ReadableStream({ start: (controller) => controller.error(stop) }), {
+            headers: { 'content-type': 'text/event-stream' },
+          }),
+        );
+        vi.mocked(initModelRuntimeFromDB).mockResolvedValue(new ModelRuntime({ chat }));
 
-      const response = await POST(request, { params: Promise.resolve({ provider: 'google' }) });
+        const response = await POST(request, { params: Promise.resolve({ provider: 'google' }) });
 
-      expect(response.status).toBe(471);
-      await expect(response.json()).resolves.toMatchObject({
-        body: { context, provider: 'google', publicLaw },
-        errorType,
-      });
-    });
+        expect(response.status).toBe(471);
+        await expect(response.json()).resolves.toMatchObject({
+          body: { context, provider: 'google', publicLaw },
+          errorType,
+        });
+      },
+    );
 
     it('turns off provider search when the Decision model skips web verification', async () => {
       const messages = [{ content: 'Translate this sentence.', role: 'user' }];
