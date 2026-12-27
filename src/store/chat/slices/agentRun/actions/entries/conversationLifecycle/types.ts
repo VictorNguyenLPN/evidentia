@@ -178,6 +178,12 @@ export interface OptimisticTurnState {
   optimisticTopic: OptimisticTopicPlaceholder | undefined;
   optimisticTopicMetadata: ChatTopicMetadata | undefined;
   optimisticTopicScope: { agentId?: string; groupId?: string };
+  optimisticUserMessage: Pick<
+    UIChatMessage,
+    'audioList' | 'fileList' | 'imageList' | 'videoList'
+  > & {
+    metadata?: SendPreflightData['userMessageMetadata'];
+  };
   parentId: string | undefined;
   resolveOptimisticTopic: (topicId: string, title?: string) => void;
   restoreComposerAfterFailedSend: (error: unknown) => void;

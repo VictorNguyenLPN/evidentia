@@ -15,9 +15,15 @@ import {
 import { SearchService } from '@/server/services/search';
 import { getUserChannelPreferences } from '@/server/services/search/userChannels';
 import { resolveConfiguredServiceModel } from '@/server/services/systemAgent/serviceModels';
+import type { PublicLawDialogueMessage } from '@/utils/publicLawDialogue';
 
+import { resolveAttachmentEvidence } from './attachmentEvidence';
 import { logPublicLawFailure } from './diagnostics';
-import { DECISION_TIMEOUT_MS, needsWebSearchQuestion } from './webSearchDecision';
+import {
+  attachmentSufficientQuestion,
+  DECISION_TIMEOUT_MS,
+  needsWebSearchQuestion,
+} from './webSearchDecision';
 
 const SEARCH_TIMEOUT_MS = 12_000;
 
@@ -36,7 +42,17 @@ async function isInboxSearchOff(db: LobeChatDatabase, owner: WebSearchOwner, age
 export async function assessWebSearch(
   db: LobeChatDatabase,
   owner: WebSearchOwner,
-  { agentId, question, scope }: { agentId: string; question: string; scope: string },
+  {
+    agentId,
+    fileIds,
+    question,
+    scope,
+    selections,
+  }: {
+    agentId: string;
+    question: string;
+    scope: string;
+  } & Pick<PublicLawDialogueMessage, 'fileIds' | 'selections'>,
   signal?: AbortSignal,
 ) {
   const query = question.trim();
@@ -45,6 +61,16 @@ export async function assessWebSearch(
   const store = await getWebSearchConsentStore(owner);
   if (!store) return;
 
+  const attachments =
+    fileIds?.length || selections?.length
+      ? await resolveAttachmentEvidence({
+          db,
+          latest: { content: query, role: 'user', fileIds, selections },
+          signal,
+          userId: owner.userId,
+          workspaceId: owner.workspaceId,
+        })
+      : undefined;
   const decisionSignal = AbortSignal.any([
     AbortSignal.timeout(DECISION_TIMEOUT_MS),
     ...(signal ? [signal] : []),
@@ -63,13 +89,30 @@ export async function assessWebSearch(
     return runtime.decide(
       {
         model,
-        questions: { needsWebSearch: needsWebSearchQuestion },
-        state: { conversation: [{ content: query, role: 'user' }] },
+        questions: {
+          needsWebSearch: needsWebSearchQuestion,
+          ...(attachments && { attachmentSufficient: attachmentSufficientQuestion }),
+        },
+        state: {
+          conversation: [{ content: query, role: 'user' }],
+          ...(attachments && {
+            attachments: attachments.excerpts,
+            incomplete: attachments.incomplete,
+          }),
+        },
       },
       { metadata: { trigger: RequestTrigger.Api }, signal: decisionSignal, user: owner.userId },
     );
   }, DECISION_TIMEOUT_MS);
   signal?.throwIfAborted();
+  const sufficient = result?.answers?.attachmentSufficient;
+  if (
+    attachments &&
+    (sufficient?.type !== 'boolean' ||
+      !Number.isFinite(sufficient.probability) ||
+      (!attachments.incomplete && sufficient.probability >= 0.5))
+  )
+    return;
   const decision = result?.answers?.needsWebSearch;
   if (
     decision?.type !== 'boolean' ||

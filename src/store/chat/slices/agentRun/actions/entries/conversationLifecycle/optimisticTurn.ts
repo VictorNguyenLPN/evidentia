@@ -451,6 +451,7 @@ export const setupOptimisticTurn = async (
     optimisticTopic,
     optimisticTopicMetadata,
     optimisticTopicScope,
+    optimisticUserMessage,
     parentId,
     resolveOptimisticTopic,
     restoreComposerAfterFailedSend,

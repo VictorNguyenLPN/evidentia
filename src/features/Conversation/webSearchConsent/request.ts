@@ -4,6 +4,7 @@ import { create } from 'zustand';
 import { lambdaClient } from '@/libs/trpc/client';
 import { getAgentStoreState } from '@/store/agent';
 import { builtinAgentSelectors, chatConfigByIdSelectors } from '@/store/agent/selectors';
+import { getPublicLawDialogue } from '@/utils/publicLawDialogue';
 
 export type WebSearchChoice = Exclude<WebSearchActivity['choice'], 'remembered'>;
 
@@ -71,12 +72,14 @@ export const canAskForWebSearch = (agentId: string, question: string) => {
 
 export async function requestWebSearchConsent({
   agentId,
+  attachments,
   messageId,
   question,
   scope,
   signal,
 }: {
   agentId: string;
+  attachments?: { fileList?: unknown; metadata?: unknown };
   messageId: string;
   question: string;
   scope: string;
@@ -86,8 +89,15 @@ export async function requestWebSearchConsent({
   let ticket: string | undefined;
   try {
     const api = lambdaClient.aiAgent;
+    const [latest] = getPublicLawDialogue([{ ...attachments, content: question, role: 'user' }]);
     const assessment = await api.assessWebSearch.mutate(
-      { agentId, question: question.trim(), scope },
+      {
+        agentId,
+        fileIds: latest?.fileIds,
+        question: question.trim(),
+        scope,
+        selections: latest?.selections,
+      },
       { signal },
     );
     if (!assessment || signal.aborted) return;
