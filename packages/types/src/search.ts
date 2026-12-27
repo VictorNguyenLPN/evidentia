@@ -40,6 +40,13 @@ const PublicLawSourceSchema = z.object({
 
 const PublicLawReferenceSchema = PublicLawSourceSchema.extend({
   articlePath: z.array(z.string()).min(1).optional(),
+  attachment: z
+    .object({
+      index: z.number().int().positive(),
+      startLine: z.number().int().positive(),
+      endLine: z.number().int().positive(),
+    })
+    .optional(),
   chunkId: z.string().optional(),
   documentUpdatedAt: z.string().optional(),
   excerpts: z.array(z.string()).min(1),
@@ -73,7 +80,7 @@ const PublicLawProcessingStepSchema = z.object({
   candidates: z.array(z.object({ chunkId: z.string() })).optional(),
   count: z.number().int().nonnegative().optional(),
   documents: z.array(PublicLawSourceSchema.pick({ documentId: true, title: true })).optional(),
-  kind: z.enum(['decision', 'dense', 'bm25', 'hybrid', 'exact', 'graph', 'selected']),
+  kind: z.enum(['attachment', 'decision', 'dense', 'bm25', 'hybrid', 'exact', 'graph', 'selected']),
   status: z.enum(['found', 'empty', 'unavailable', 'failed']),
 });
 
@@ -96,6 +103,7 @@ export const PublicLawSearchSchema = z.object({
       status: z.enum(['found', 'unavailable', 'unverified']),
     })
     .optional(),
+  attachmentAssessment: z.enum(['sufficient', 'insufficient', 'unknown']).optional(),
   decisionExplanation: z.string().min(1).max(PUBLIC_LAW_DECISION_EXPLANATION_MAX_LENGTH).optional(),
   processingCandidates: z.array(PublicLawProcessingCandidateSchema).optional(),
   processingSteps: z.array(PublicLawProcessingStepSchema).optional(),

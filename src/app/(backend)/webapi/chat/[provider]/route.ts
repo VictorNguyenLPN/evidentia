@@ -120,6 +120,10 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
         ...(publicLaw?.context && {
           messages: addPublicLawChatContext(data.messages, publicLaw.context),
         }),
+        ...(publicLaw?.search.attachmentAssessment &&
+          !publicLaw.search.webDecision?.selected && {
+            tools: data.tools?.filter((tool) => tool.function?.name !== webSearchTool),
+          }),
         ...(data.enabledSearch &&
           (publicLaw?.search.webActivity || publicLaw?.search.webDecision?.selected === false) && {
             enabledSearch: false,

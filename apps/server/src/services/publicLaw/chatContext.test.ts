@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
   findAmendments: vi.fn(),
   findDocument: vi.fn(),
   findSettings: vi.fn(),
+  getFileContents: vi.fn(),
   readWebSearchReceipt: vi.fn(),
   retrieve: vi.fn(),
 }));
@@ -36,6 +37,11 @@ vi.mock('@/server/services/systemAgent/serviceModels', () => ({
 vi.mock('@/server/modules/ModelRuntime', () => ({
   initModelRuntimeFromDB: async () => ({ decide: mocks.decide }),
 }));
+vi.mock('@/server/services/knowledgeBase', () => ({
+  KnowledgeBaseSearchService: class {
+    getFileContents = mocks.getFileContents;
+  },
+}));
 vi.mock('./search', () => ({ retrievePublicLaw: mocks.retrieve }));
 vi.mock('./webSearchConsent', () => ({
   readWebSearchReceipt: mocks.readWebSearchReceipt,
@@ -60,6 +66,109 @@ describe('public document chat context', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     mocks.findAmendments.mockResolvedValue([]);
+  });
+
+  const selection = {
+    content: 'Thời hạn thanh toán là 30 ngày.',
+    id: 'spaces:contract',
+    source: 'text',
+    title: 'Hợp đồng',
+  };
+  const attached = {
+    ...input,
+    messages: [{ ...input.messages[0], metadata: { contextSelections: [selection] } }],
+    webSearchAvailable: true,
+  };
+  const assess = (sufficient: number, library: number, web: number) => ({
+    answers: {
+      ...decision(library).answers,
+      attachmentSufficient: { probability: sufficient, type: 'boolean' },
+      needsWebSearch: { probability: web, type: 'boolean' },
+    },
+  });
+
+  it('reads the current file, chunks it and cites each passage without external lookup', async () => {
+    const content = 'Hạn trả tiền là 30 ngày.\n'.repeat(60);
+    mocks.getFileContents.mockResolvedValue([
+      { content, fileId: 'file-1', filename: 'Hợp đồng.txt' },
+    ]);
+    mocks.decide.mockResolvedValue(assess(1, 1, 1));
+    const result = await resolvePublicLawChatContext({
+      ...attached,
+      messages: [
+        { ...attached.messages[0], fileList: [{ id: 'old' }] },
+        { ...input.messages[0], fileList: [{ id: 'file-1' }, { id: 'file-1' }] },
+      ],
+    });
+    expect(mocks.getFileContents).toHaveBeenCalledWith(['file-1']);
+    const refs = result?.search.references ?? [];
+    expect(refs.length).toBeGreaterThan(1);
+    expect(refs[0]).toMatchObject({ attachment: { index: 1, startLine: 1 }, number: 1 });
+    expect(refs[1].attachment?.index).toBe(2);
+    expect(result?.context).toContain('[2](#attachment-2)');
+    expect(mocks.decide.mock.calls[0][0].state.attachments[0].excerpt).toBe(refs[0].excerpts[0]);
+    expect(result?.search).toMatchObject({
+      attachmentAssessment: 'sufficient',
+      status: 'skipped',
+      webDecision: { selected: false },
+    });
+    expect(mocks.findDocument).not.toHaveBeenCalled();
+    expect(mocks.retrieve).not.toHaveBeenCalled();
+  });
+
+  it('keeps distinct attachment and legal citations when checking a contract against the library', async () => {
+    mocks.decide.mockResolvedValue(assess(0, 1, 0));
+    mocks.retrieve.mockResolvedValue([
+      {
+        documentId: 'law',
+        excerpt: 'Quy định bổ sung',
+        identity: '1/2025',
+        score: 1,
+        title: 'Luật',
+      },
+    ]);
+    const result = await resolvePublicLawChatContext(attached);
+    expect(result?.search).toMatchObject({
+      attachmentAssessment: 'insufficient',
+      references: [
+        { documentId: selection.id, excerpts: [selection.content], number: 1 },
+        { documentId: 'law', number: 2 },
+      ],
+      status: 'found',
+      webDecision: { selected: false },
+    });
+    expect(result?.context).toContain('[1](#attachment-1)');
+    expect(result?.context).toContain('[2](/public-documents/law)');
+    expect(PublicLawSearchSchema.parse(result?.search)).toEqual(result?.search);
+  });
+
+  it('allows web verification alone when the missing information is outside the library', async () => {
+    mocks.decide.mockResolvedValue(assess(0, 0, 1));
+    const result = await resolvePublicLawChatContext(attached);
+    expect(result?.search).toMatchObject({
+      attachmentAssessment: 'insufficient',
+      references: [{ number: 1 }],
+      status: 'skipped',
+      webDecision: { selected: true },
+    });
+    expect(mocks.retrieve).not.toHaveBeenCalled();
+  });
+
+  it('does not claim completeness for a truncated attachment or a failed assessment', async () => {
+    mocks.decide.mockResolvedValueOnce(assess(1, 0, 0)).mockRejectedValueOnce(new Error('offline'));
+    const truncated = { ...selection, truncated: true };
+    const result = await resolvePublicLawChatContext({
+      ...attached,
+      messages: [{ ...input.messages[0], metadata: { contextSelections: [truncated] } }],
+    });
+    expect(result?.search.attachmentAssessment).toBe('insufficient');
+    expect(result?.context).toContain('missing or truncated');
+    expect((await resolvePublicLawChatContext(attached))?.search).toMatchObject({
+      attachmentAssessment: 'unknown',
+      references: [{ number: 1 }],
+      status: 'unavailable',
+      webDecision: { selected: false },
+    });
   });
 
   it('uses the approved web excerpts as input and retains activity even when legal lookup is skipped', async () => {

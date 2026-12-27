@@ -178,6 +178,41 @@ describe('ClientLLMTransport.runAttempt · empty-completion grounding guard', ()
     finishGrounding = grounding;
   });
 
+  it('preserves attachment citations after a web tool call on the same turn', async () => {
+    const { transport } = createTransport();
+    const publicLaw = {
+      attachmentAssessment: 'insufficient',
+      references: [
+        {
+          attachment: { endLine: 1, index: 1, startLine: 1 },
+          documentId: 'file',
+          excerpts: ['Contract term'],
+          identity: '',
+          number: 1,
+          title: 'Contract',
+        },
+      ],
+      status: 'skipped',
+      webDecision: { selected: true },
+    };
+    finishGrounding = { publicLaw };
+    await transport.runAttempt(input);
+    finishGrounding = grounding;
+    const state = {
+      messages: [{ id: 'user-1', role: 'user' }],
+      metadata: { webOnlyDecisionMessageId: 'user-1' },
+    };
+    const result = await transport.runAttempt({ ...input, state });
+    expect(result.output.grounding).toEqual({ ...grounding, publicLaw });
+    const request = vi.mocked(chatService.getChatCompletion).mock.calls.at(-1)?.[0];
+    expect(JSON.stringify(request?.messages)).toContain('[1](#attachment-1)');
+    const next = await transport.runAttempt({
+      ...input,
+      state: { ...state, messages: [{ id: 'user-2', role: 'user' }] },
+    });
+    expect(next.output.grounding).toEqual(grounding);
+  });
+
   it('keeps a grounding-only completion (empty content, positive output tokens) as a success', async () => {
     finishGrounding = grounding;
     const result = await createTransport().transport.runAttempt(input);
