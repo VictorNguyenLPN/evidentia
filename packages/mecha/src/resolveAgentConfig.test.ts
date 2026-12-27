@@ -198,7 +198,7 @@ describe('resolveAgentConfig without a host', () => {
     expect(resolved.agentConfig.provider).toBe('anthropic');
   });
 
-  it('keeps a user-customized system role on a builtin row over the runtime one', () => {
+  it('keeps the customized inbox role and applies the chat greeting rule', () => {
     const customized = resolveAgentConfig(
       { agentId: 'agt_inbox' },
       snapshot({
@@ -207,7 +207,8 @@ describe('resolveAgentConfig without a host', () => {
       }),
     );
     expect(customized.isBuiltinAgent).toBe(true);
-    expect(customized.agentConfig.systemRole).toBe('Mine.');
+    expect(customized.agentConfig.systemRole).toMatch(/^Mine\.\n\n/);
+    expect(customized.agentConfig.systemRole).toContain('at most once per chat');
 
     const empty = resolveAgentConfig(
       { agentId: 'agt_inbox' },
