@@ -32,7 +32,7 @@ interface WebReference extends WebSource {
 export const webReferenceId = (messageId: string, number: number, url: string) =>
   `web-reference-${encodeURIComponent(messageId)}-${number}-${encodeURIComponent(url)}`;
 
-const parseWebUrl = (value: unknown) => {
+export const parseWebUrl = (value: unknown) => {
   if (typeof value !== 'string' || !/^https?:\/\//i.test(value)) return;
   try {
     const url = new URL(value);
@@ -62,6 +62,7 @@ const collectSources = (
     return url.href;
   };
   for (const citation of search?.citations ?? []) add(citation.url, citation.title);
+  for (const source of search?.publicLaw?.webActivity?.sources ?? []) add(source.url, source.title);
   let searchCount = 0;
   for (const block of blocks ?? []) {
     if (block.id === messageId) break;
