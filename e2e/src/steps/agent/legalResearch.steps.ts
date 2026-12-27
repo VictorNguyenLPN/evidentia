@@ -105,26 +105,42 @@ Given(
         );
         const questionId = `${fixture.messageId}_question`;
         await client.query(
-          `INSERT INTO messages (id, role, content, user_id, agent_id, topic_id, created_at)
-           VALUES ($1, 'user', $2, $3, $4, $5, now() - interval '1 second')`,
+          `INSERT INTO messages (id, role, content, user_id, agent_id, topic_id, metadata, created_at)
+           VALUES ($1, 'user', $2, $3, $4, $5, $6, now() - interval '1 second')`,
           [
             questionId,
-            'Please cite Article 1 of the current edition.',
-            TEST_USER.id,
-            agentId,
-            fixture.topicId,
-          ],
-        );
-        await client.query(
-          `INSERT INTO messages (id, role, content, user_id, agent_id, topic_id, search, parent_id)
-         VALUES ($1, 'assistant', $2, $3, $4, $5, $6, $7)`,
-          [
-            fixture.messageId,
-            `${answer} [1](/public-documents/${fixture.currentId})`,
+            'Compare my contract with Article 1 of the current edition.',
             TEST_USER.id,
             agentId,
             fixture.topicId,
             {
+              contextSelections: [
+                {
+                  content: 'Payment is due within 30 days.',
+                  id: 'spaces:contract',
+                  source: 'text',
+                  title: 'Contract',
+                },
+              ],
+            },
+          ],
+        );
+        await client.query(
+          `INSERT INTO messages (id, role, content, user_id, agent_id, topic_id, search, parent_id, reasoning)
+         VALUES ($1, 'assistant', $2, $3, $4, $5, $6, $7, $8)`,
+          [
+            fixture.messageId,
+            `${answer} [1](#attachment-1) [2](/public-documents/${fixture.currentId})`,
+            TEST_USER.id,
+            agentId,
+            fixture.topicId,
+            {
+              citations: [
+                {
+                  title: 'Official publication record',
+                  url: 'https://example.invalid/publication',
+                },
+              ],
               publicLaw: {
                 amendmentLookup: {
                   changes: [
@@ -134,7 +150,7 @@ Given(
                       affectedProvision: 'Khoản 2, Điều 1',
                       amendingDocument: { ...source, sourceUrl: 'https://example.invalid/current' },
                       effectiveFrom: '2026-07-01',
-                      referenceNumber: 1,
+                      referenceNumber: 2,
                       relationLabel: 'Sửa đổi, bổ sung',
                     },
                     {
@@ -143,14 +159,22 @@ Given(
                       affectedProvision: 'Khoản 3, Điều 1',
                       amendingDocument: { ...source, sourceUrl: 'https://example.invalid/current' },
                       effectiveFrom: '2026-07-01',
-                      referenceNumber: 1,
+                      referenceNumber: 2,
                       relationLabel: 'Bổ sung',
                     },
                   ],
                   status: 'found',
                 },
+                attachmentAssessment: 'insufficient',
                 processingCandidates: keywordCandidates,
                 processingSteps: [
+                  {
+                    kind: 'attachment',
+                    status: 'found',
+                    count: 1,
+                    documents: [{ documentId: 'spaces:contract', title: 'Contract' }],
+                  },
+                  { kind: 'decision', status: 'found' },
                   {
                     candidates: [{ chunkId: 'selected-chunk', score: 0.82 }],
                     kind: 'dense',
@@ -174,19 +198,40 @@ Given(
                 ],
                 references: [
                   {
+                    attachment: { endLine: 1, index: 1, startLine: 1 },
+                    documentId: 'spaces:contract',
+                    excerpts: ['Payment is due within 30 days.'],
+                    identity: '',
+                    number: 1,
+                    title: 'Contract',
+                  },
+                  {
                     ...source,
                     articlePath: [article],
                     chunkId: 'selected-chunk',
                     documentUpdatedAt: now,
                     excerpts: [excerpt],
-                    number: 1,
+                    number: 2,
                   },
                 ],
                 sources: [source],
                 status: 'found',
+                webActivity: {
+                  choice: 'once',
+                  query: 'Publication record',
+                  sources: [
+                    {
+                      title: 'Official publication record',
+                      url: 'https://example.invalid/publication',
+                    },
+                    { title: 'Amendment history', url: 'https://example.invalid/history' },
+                  ],
+                  status: 'found',
+                },
               },
             },
             questionId,
+            { content: 'Comparing the cited provision with the publication record.' },
           ],
         );
         await client.query('COMMIT');
@@ -208,13 +253,15 @@ Given(
       search: {
         publicLaw: {
           processingSteps: [
+            { kind: 'attachment' },
+            { kind: 'decision' },
             { kind: 'dense' },
             { kind: 'bm25' },
             { kind: 'hybrid' },
             { kind: 'graph' },
             { kind: 'selected' },
           ],
-          references: [{ documentId: fixture.currentId }],
+          references: [{ documentId: 'spaces:contract' }, { documentId: fixture.currentId }],
         },
       },
     });
@@ -223,13 +270,13 @@ Given(
 
 When(
   'the researcher opens that saved answer and reloads the page',
-  { timeout: 120_000 },
+  { timeout: 190_000 },
   async function (this: CustomWorld) {
     const { topicId } = fixtureFor(this);
     const reply = this.page.getByText(answer, { exact: false }).first();
     const renderError = this.page.getByRole('alert').filter({ hasText: 'Render Error' }).first();
     const expectReply = async () => {
-      await expect(reply.or(renderError).first()).toBeVisible({ timeout: 50_000 });
+      await expect(reply.or(renderError).first()).toBeVisible({ timeout: 85_000 });
       if (await renderError.isVisible()) {
         throw new Error(
           [
@@ -247,30 +294,64 @@ When(
 );
 
 Then('the processing details show each legal lookup step', async function (this: CustomWorld) {
-  const fold = this.page.getByRole('button', { name: /^Processed(?: in .+)?$/ });
+  const fold = this.page.getByRole('button', {
+    name: /^Searched legal documents and the web/,
+  });
   await expect(fold).toHaveAttribute('aria-expanded', 'false');
   await fold.click();
-  const trace = this.page.getByRole('status').filter({ hasText: 'Selected sources' });
-  await expect(trace).toContainText(/Dense.*BM25.*Hybrid.*Graph.*Selected sources/s);
-  const sixth = trace.getByRole('link', { name: 'Khoản 6 Điều 1 · 1/2025/E2E' });
-  await expect(sixth).toHaveCount(0);
-  await trace.getByRole('button', { name: 'Show 1 more' }).click();
-  await expect(sixth).toBeVisible();
-  const { currentId, priorId } = fixtureFor(this);
-  const edge = trace.getByRole('listitem').filter({
-    has: this.page.getByRole('img', { name: 'Sửa đổi, bổ sung · Bổ sung' }),
-  });
-  await expect(edge.getByRole('link')).toHaveText(['2/2026/E2E', '1/2025/E2E']);
-  await expect(edge.getByRole('link').first()).toHaveAttribute(
-    'href',
-    `/public-documents/${currentId}`,
+  const trace = this.page.getByRole('status').filter({ hasText: 'Selected legal excerpts' });
+  await expect(trace).toContainText(/Decision.*Dense.*BM25.*Hybrid.*Graph.*Evidence/s);
+  const attachment = trace.locator('summary').filter({ hasText: 'Attachments' });
+  await expect(attachment).toContainText('Passages (1)');
+  await attachment.click();
+  await expect(trace.getByText('Contract', { exact: true })).toBeVisible();
+  await attachment.click();
+  const decision = trace.getByText('Decision', { exact: true });
+  await expect(decision).toBeVisible();
+  await expect(trace.locator('summary').filter({ hasText: 'Decision' })).toHaveCount(0);
+  const bm25 = trace.locator('summary').filter({ hasText: 'BM25' });
+  await expect(bm25).toContainText('Documents found (1)');
+  const title = trace.getByText('Văn bản ứng viên 1', { exact: true });
+  await expect(title).toBeHidden();
+  await bm25.click();
+  await expect(title).toBeVisible();
+  await expect(trace.getByRole('listitem')).toHaveCount(1);
+  await bm25.click();
+  await expect(title).toBeHidden();
+  await bm25.focus();
+  await this.page.keyboard.press('Enter');
+  await expect(title).toBeVisible();
+  const graph = trace.locator('summary').filter({ hasText: 'Graph' });
+  await expect(graph).toContainText('Direct amendment links found (2)');
+  await graph.click();
+  const relations = graph.locator('..');
+  await expect(relations.getByText('2/2026/E2E', { exact: true })).toHaveCount(1);
+  await expect(relations.getByText('1/2025/E2E', { exact: true })).toHaveCount(1);
+  await expect(relations).toContainText(
+    /2\/2026\/E2E.*1\/2025\/E2E.*Sửa đổi, bổ sung.*Khoản 2, Điều 1.*Bổ sung.*Khoản 3, Điều 1/s,
   );
-  await expect(edge.getByRole('link').last()).toHaveAttribute(
-    'href',
-    `/public-documents/${priorId}`,
-  );
-  const selected = trace.getByRole('link', { name: 'Điều 1 · 2/2026/E2E' }).last();
-  await expect(selected).toBeVisible();
+  await expect(relations.getByText('Khoản 2, Điều 1')).toBeVisible();
+  await bm25.click();
+  await expect(trace).toContainText('Selected legal excerpts (1)');
+  await expect(trace.getByText('More evidence needed · Legal library and web')).toBeVisible();
+  const web = trace.locator('summary').filter({ hasText: 'Web search' });
+  await expect(web).toHaveCount(1);
+  await expect(web).toContainText('Publication record');
+  await web.click();
+  await expect(trace.getByText('Official publication record')).toBeVisible();
+  await expect(trace.getByText('Amendment history')).toBeVisible();
+  await expect(web.locator('..').locator('ul > li')).toHaveCount(2);
+  await expect(web.locator('..')).not.toContainText('example.invalid');
+  await expect(trace).not.toContainText('Web search was allowed');
+  await expect(trace.getByRole('link')).toHaveCount(2);
+  await expect(this.page.getByText('Web search', { exact: true })).toHaveCount(1);
+  const reasoning = this.page.getByRole('button', { name: /^Reasoning/ });
+  await expect(reasoning).toBeVisible();
+  await reasoning.click();
+  await expect(
+    this.page.getByText('Comparing the cited provision with the publication record.'),
+  ).toBeVisible();
+  await reasoning.click();
   await expect(trace).not.toContainText(/publicLawSearch\.|Effective 2026-07-01|Score/);
   await expect(trace.getByText(candidatePreview)).toHaveCount(0);
   await expect(trace.getByText(excerpt, { exact: true })).toHaveCount(0);
@@ -278,38 +359,72 @@ Then('the processing details show each legal lookup step', async function (this:
 
   const capture = process.env.E2E_PROCESSING_CAPTURE;
   if (capture) {
-    await trace.getByRole('button', { name: 'Show fewer' }).click();
-    await trace.screenshot({ path: path.join(capture, 'processing-desktop.png') });
+    const captureActivity = async (name: string) => {
+      await trace.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+      const header = await fold.boundingBox();
+      const body = await trace.boundingBox();
+      if (!header || !body) throw new Error('Missing activity panel');
+      await this.page.screenshot({
+        clip: {
+          x: header.x,
+          y: header.y,
+          width: body.x + body.width - header.x,
+          height: body.y + body.height - header.y,
+        },
+        path: path.join(capture, name),
+      });
+    };
+    await graph.click();
+    await bm25.click();
+    await captureActivity('processing-desktop.png');
     const viewport = this.page.viewportSize();
     await this.page.setViewportSize({ height: 850, width: 420 });
     await this.page.emulateMedia({ colorScheme: 'dark' });
     await expect(this.page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await expect(selected).toBeVisible();
+    await expect(trace.getByText('Amendment history')).toBeVisible();
+    await expect(web.locator('..').locator('ul > li')).toHaveCount(2);
+    await expect(web.locator('..')).not.toContainText('example.invalid');
     expect(await trace.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(
       true,
     );
-    await trace.screenshot({ path: path.join(capture, 'processing-narrow-dark.png') });
+    await captureActivity('processing-narrow-dark.png');
     if (viewport) await this.page.setViewportSize(viewport);
     await this.page.emulateMedia({ colorScheme: null });
   }
+  await fold.click();
+  await expect(fold).toHaveAttribute('aria-expanded', 'false');
 });
 
-Then('its citation opens the matching provision in the reader', async function (this: CustomWorld) {
-  const { currentId, messageId } = fixtureFor(this);
-  const reference = this.page.locator(`#law-reference-${messageId}-1`);
-  await expect(reference).toBeAttached();
-  await this.page
-    .getByRole('link')
-    .filter({ hasText: /^\[1\]$/ })
-    .click();
-  await expect(reference).toHaveJSProperty('open', true);
-  const href = `/public-documents/${currentId}#legal-section-0`;
-  const link = reference.locator(`a[href="${href}"]`);
-  await expect(link).toBeVisible();
-  await link.click();
-  await expect(this.page).toHaveURL(new RegExp(`/public-documents/${currentId}#legal-section-0$`));
-  await expect(this.page.locator('#legal-section-0')).toContainText(excerpt, { timeout: 20_000 });
-});
+Then(
+  'its citation opens the matching provision in the reader',
+  { timeout: 90_000 },
+  async function (this: CustomWorld) {
+    const { currentId, messageId } = fixtureFor(this);
+    const attachment = this.page.locator(`#law-reference-${messageId}-1`);
+    await this.page
+      .getByRole('link')
+      .filter({ hasText: /^\[1\]$/ })
+      .click();
+    await expect(attachment).toHaveJSProperty('open', true);
+    await expect(attachment).toContainText('Payment is due within 30 days.');
+    await expect(attachment.getByRole('link')).toHaveCount(0);
+    const reference = this.page.locator(`#law-reference-${messageId}-2`);
+    await expect(reference).toBeAttached();
+    await this.page
+      .getByRole('link')
+      .filter({ hasText: /^\[2\]$/ })
+      .click();
+    await expect(reference).toHaveJSProperty('open', true);
+    const href = `/public-documents/${currentId}#legal-section-0`;
+    const link = reference.locator(`a[href="${href}"]`);
+    await expect(link).toBeVisible();
+    await link.click();
+    await expect(this.page).toHaveURL(
+      new RegExp(`/public-documents/${currentId}#legal-section-0$`),
+    );
+    await expect(this.page.locator('#legal-section-0')).toContainText(excerpt, { timeout: 20_000 });
+  },
+);
 
 Given('a revoked file link in the legal research fixture', async function (this: CustomWorld) {
   const suffix = randomBytes(6).toString('hex');
