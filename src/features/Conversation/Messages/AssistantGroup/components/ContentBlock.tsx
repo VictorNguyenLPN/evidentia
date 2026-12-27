@@ -9,7 +9,10 @@ import { ErrorMessageExtra, useErrorContent } from '@/features/Conversation/Erro
 import { useDensity } from '@/styles/density';
 
 import { ErrorContent } from '../../../ChatItem/components/ErrorContent';
-import { ConversationStepDetailsContext } from '../../../components/ConversationStepDetailsContext';
+import {
+  ConversationStepDetailsContext,
+  PublicLawProcessingInGroupContext,
+} from '../../../components/ConversationStepDetailsContext';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../../store';
 import { ImageFileListViewer } from '../../components/ImageFileListViewer';
 import { AnswerSources, PublicLawSearchStatus } from '../../components/PublicLawSources';
@@ -45,6 +48,7 @@ const ContentBlock = memo<ContentBlockProps>(
   }) => {
     const errorContent = useErrorContent(error);
     const showStepDetails = use(ConversationStepDetailsContext);
+    const publicLawProcessingInGroup = use(PublicLawProcessingInGroupContext);
     const { compact } = useDensity();
     const showImageItems = !!imageList && imageList.length > 0;
     const [isReasoning, retryFailedAssistantStep] = useConversationStore((s) => [
@@ -149,16 +153,10 @@ const ContentBlock = memo<ContentBlockProps>(
     return (
       <Flexbox gap={compact ? 4 : 8} id={domId ?? id}>
         {taskCompletionNotice}
-        {publicLawSearch && <PublicLawSearchStatus search={publicLawSearch} />}
-        {showSearchGrounding && (
-          <SearchGrounding
-            citations={search?.citations}
-            imageResults={search?.imageResults}
-            imageSearchQueries={search?.imageSearchQueries}
-            searchQueries={search?.searchQueries}
-          />
+        {publicLawSearch && !publicLawProcessingInGroup && (
+          <PublicLawSearchStatus search={publicLawSearch} />
         )}
-
+        {showSearchGrounding && <SearchGrounding {...search} />}
         {showReasoning && (
           <SafeBoundary>
             <Reasoning {...reasoning} id={id} />
@@ -197,15 +195,18 @@ const ContentBlock = memo<ContentBlockProps>(
             already streamed content + a successful tool call. Surface it below
             the content instead of silently dropping it. */}
         {errorBlock && <SafeBoundary>{errorBlock}</SafeBoundary>}
-        {error && !hasContent && publicLawSearch?.status === 'found' && (
-          <AnswerSources
-            retrievedOnly
-            content=""
-            hasWebCitations={false}
-            messageId={id}
-            publicLaw={publicLawSearch}
-          />
-        )}
+        {error &&
+          !hasContent &&
+          publicLawSearch &&
+          (publicLawSearch.status === 'found' || !!publicLawSearch.references?.length) && (
+            <AnswerSources
+              retrievedOnly
+              content=""
+              hasWebCitations={false}
+              messageId={id}
+              publicLaw={publicLawSearch}
+            />
+          )}
       </Flexbox>
     );
   },

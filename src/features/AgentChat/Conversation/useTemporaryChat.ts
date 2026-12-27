@@ -123,15 +123,15 @@ export const useTemporaryChat = (agentId: string, active: boolean) => {
         const scope = webSearchScope.current;
         if (
           scope &&
-          !params?.files?.length &&
+          (!params?.files?.length || !!user.fileList?.length) &&
           !user.audioList?.length &&
-          !user.fileList?.length &&
           !user.imageList?.length &&
           !user.videoList?.length &&
-          !user.metadata?.contextSelections?.length &&
+          !user.metadata?.contextSelections?.some(({ source }) => source !== 'text') &&
           !user.metadata?.pageSelections?.length
         ) {
           const receipt = await requestWebSearchConsent({
+            attachments: user,
             agentId,
             messageId: user.id,
             question: user.content,

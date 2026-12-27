@@ -1,3 +1,4 @@
+import { BoundedContextSelectionsSchema, MAX_TEXT_CONTEXT_ITEMS } from '@lobechat/types';
 import { z } from 'zod';
 
 import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPermission';
@@ -23,7 +24,17 @@ const owner = (ctx: { userId: string; workspaceId?: string | null }) => ({
 
 export const webSearchConsentRouter = router({
   assessWebSearch: procedure
-    .input(z.object({ agentId: z.string(), question: z.string().max(500), scope: scopeSchema }))
+    .input(
+      z.object({
+        agentId: z.string(),
+        fileIds: z.array(z.string().max(256)).max(MAX_TEXT_CONTEXT_ITEMS).optional(),
+        question: z.string().max(500),
+        scope: scopeSchema,
+        selections: BoundedContextSelectionsSchema.transform((items) =>
+          items.filter((item) => item.source === 'text'),
+        ).optional(),
+      }),
+    )
     .mutation(({ ctx, input, signal }) => assessWebSearch(ctx.serverDB, owner(ctx), input, signal)),
   resolveWebSearch: procedure
     .input(

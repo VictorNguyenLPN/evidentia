@@ -1,6 +1,4 @@
 import { Accordion, Button, Flexbox, Text } from '@lobehub/ui';
-import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
-import * as stylex from '@stylexjs/stylex';
 import type { CSSProperties, ReactNode } from 'react';
 import { memo, use, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,24 +8,10 @@ import { MarkdownMessage } from '@/features/Conversation/Markdown';
 import { useDensity } from '@/styles/density';
 import { type ChatCitationItem } from '@/types/index';
 
+import { ActivityPanel } from '../ActivityStep';
 import { ConversationResponseActiveContext } from '../ConversationStepDetailsContext';
 import { STEP_TRIGGER_STYLES } from '../stepTriggerStyles';
 import { ThinkingTitle as Title } from './Title';
-
-const styles = stylex.create({
-  content: {
-    borderInlineStartColor: cssVar.colorBorderSecondary,
-    borderInlineStartStyle: 'solid',
-    borderInlineStartWidth: 1,
-    color: cssVar.colorTextSecondary,
-    marginInlineStart: 16,
-    minWidth: 0,
-    overflowWrap: 'anywhere',
-    paddingBlock: 4,
-    paddingInlineStart: 17,
-  },
-  compact: { marginInlineStart: 8, paddingInlineStart: 13 },
-});
 
 interface ThinkingProps {
   citations?: ChatCitationItem[];
@@ -62,7 +46,7 @@ const Thinking = memo<ThinkingProps>((props) => {
   if (state.autoExpand !== autoExpand) {
     setState({ autoExpand, showDetail: autoExpand ?? state.showDetail });
   }
-  const { compact, density } = useDensity();
+  const { density } = useDensity();
 
   return (
     <Accordion
@@ -73,35 +57,34 @@ const Thinking = memo<ThinkingProps>((props) => {
       items={[
         {
           children: (
-            <div
-              aria-busy={(loading && !content) || undefined}
-              {...stylex.props(styles.content, compact && styles.compact)}
-            >
-              {loading && !content ? (
-                <ConversationTextLines widths={['94%', '82%', '62%']} />
-              ) : error && !content && onRetry ? (
-                <Flexbox horizontal align={'center'} gap={4} paddingBlock={4}>
-                  <Text type={'secondary'}>{t('reasoningLoadFailed')}</Text>
-                  <Button size={'small'} type={'link'} onClick={onRetry}>
-                    {t('retry')}
-                  </Button>
-                </Flexbox>
-              ) : typeof content === 'string' ? (
-                <MarkdownMessage
-                  animated={thinkingAnimated}
-                  citations={citations}
-                  enableStream={thinking}
-                  variant={'chat'}
-                  style={{
-                    color: 'inherit',
-                  }}
-                >
-                  {content}
-                </MarkdownMessage>
-              ) : (
-                content
-              )}
-            </div>
+            <ActivityPanel>
+              <div aria-busy={(loading && !content) || undefined}>
+                {loading && !content ? (
+                  <ConversationTextLines widths={['94%', '82%', '62%']} />
+                ) : error && !content && onRetry ? (
+                  <Flexbox horizontal align={'center'} gap={4} paddingBlock={4}>
+                    <Text type={'secondary'}>{t('reasoningLoadFailed')}</Text>
+                    <Button size={'small'} type={'link'} onClick={onRetry}>
+                      {t('retry')}
+                    </Button>
+                  </Flexbox>
+                ) : typeof content === 'string' ? (
+                  <MarkdownMessage
+                    animated={thinkingAnimated}
+                    citations={citations}
+                    enableStream={thinking}
+                    variant={'chat'}
+                    style={{
+                      color: 'inherit',
+                    }}
+                  >
+                    {content}
+                  </MarkdownMessage>
+                ) : (
+                  content
+                )}
+              </div>
+            </ActivityPanel>
           ),
           key: 'thinking',
           title: <Title duration={duration} thinking={thinking} />,

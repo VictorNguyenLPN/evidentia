@@ -1,5 +1,5 @@
 import { getBuiltinRender } from '@lobechat/builtin-tools/renders';
-import { Accordion, Flexbox, Skeleton } from '@lobehub/ui';
+import { Accordion, Skeleton } from '@lobehub/ui';
 import { type CSSProperties } from 'react';
 import { memo, useState } from 'react';
 
@@ -7,6 +7,7 @@ import { Actions } from '@/features/Conversation/Messages/AssistantGroup/Tool/Ac
 import { dynamic } from '@/libs/next/dynamic';
 import { useDensity } from '@/styles/density';
 
+import { ActivityPanel } from '../../../components/ActivityStep';
 import { STEP_TRIGGER_STYLES } from '../../../components/stepTriggerStyles';
 import { dataSelectors, messageStateSelectors, useConversationStore } from '../../../store';
 import { Inspectors } from '../../AssistantGroup/Tool/Inspector';
@@ -102,7 +103,7 @@ const Tool = memo<InspectorProps>(
               />
             ),
             children: (
-              <Flexbox gap={8} paddingBlock={8}>
+              <ActivityPanel>
                 {showDebug && !disableEditing && (
                   <Debug
                     apiName={apiName}
@@ -128,7 +129,7 @@ const Tool = memo<InspectorProps>(
                   toolMessageId={toolMessage?.id}
                   type={type}
                 />
-              </Flexbox>
+              </ActivityPanel>
             ),
             key: 'tool',
             title: (

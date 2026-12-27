@@ -1,10 +1,11 @@
 import type { RuntimeStreamEvent, StreamErrorInput, StreamSink } from '@lobechat/agent-runtime';
-import { ChatErrorType, type ChatMessageError } from '@lobechat/types';
+import { ChatErrorType, type ChatMessageError, type PublicLawSearch } from '@lobechat/types';
 
 import type { ChatStore } from '@/store/chat/store';
 
 export interface ClientRuntimeSession {
   assistantMessageId?: string;
+  attachmentSearch?: PublicLawSearch;
 }
 
 const toChatMessageError = (error: unknown): ChatMessageError => {

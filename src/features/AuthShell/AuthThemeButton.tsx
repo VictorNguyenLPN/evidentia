@@ -12,7 +12,7 @@ const themeIcons = {
   system: Monitor,
 } as const;
 
-const AuthThemeButton = memo<{ size?: number }>((props) => {
+const AuthThemeButton = memo<{ className?: string; size?: number }>((props) => {
   const { t } = useTranslation('auth');
   const { setTheme, theme } = useNextThemesTheme();
 
@@ -44,6 +44,7 @@ const AuthThemeButton = memo<{ size?: number }>((props) => {
     <DropdownMenu items={items}>
       <ActionIcon
         aria-label={t('appearance.label')}
+        className={props.className}
         icon={themeIcons[(theme as 'dark' | 'light' | 'system') || 'system']}
         size={{ blockSize: 32, size: props.size ?? 16 }}
       />

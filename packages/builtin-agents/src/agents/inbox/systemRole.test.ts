@@ -1,11 +1,14 @@
+import { promptAssistantName } from '@lobechat/const';
 import { describe, expect, it } from 'vitest';
 
 import { getAgentRuntimeConfig } from '../../index';
 import { createSystemRole } from './systemRole';
 
 describe('inbox createSystemRole', () => {
-  it('defaults to Lobe when the assistant has no custom name', () => {
-    expect(createSystemRole()).toContain('You are Lobe, an AI Agent');
+  const defaultName = promptAssistantName('Lobe');
+
+  it('uses the branded default when the assistant has no custom name', () => {
+    expect(createSystemRole()).toContain(`You are ${defaultName}, an AI Agent`);
     expect(createSystemRole()).not.toMatch(/language/i);
   });
 
@@ -13,7 +16,7 @@ describe('inbox createSystemRole', () => {
     const result = createSystemRole({ name: '芙莉莲' });
 
     expect(result).toContain('You are 芙莉莲, an AI Agent');
-    expect(result).not.toContain('You are Lobe');
+    expect(result).not.toContain(`You are ${defaultName}`);
   });
 
   it('carries the role title alongside the name', () => {
@@ -24,13 +27,24 @@ describe('inbox createSystemRole', () => {
 
   it('uses the title as identity when there is no name', () => {
     expect(createSystemRole({ title: 'Health Assistant' })).toContain(
-      'You are Lobe (Health Assistant), an AI Agent',
+      `You are ${defaultName} (Health Assistant), an AI Agent`,
     );
   });
 
   it('treats blank identity values as absent', () => {
-    expect(createSystemRole({ name: '  ', title: '' })).toContain('You are Lobe, an AI Agent');
+    expect(createSystemRole({ name: '  ', title: '' })).toContain(
+      `You are ${defaultName}, an AI Agent`,
+    );
   });
+
+  it.each([undefined, 'Explain legal provisions in plain language.'])(
+    'limits greetings to the first reply with stored role %s',
+    (storedSystemRole) => {
+      const result = getAgentRuntimeConfig('inbox', { storedSystemRole })?.systemRole;
+      expect(result).toContain(storedSystemRole ?? createSystemRole());
+      expect(result).toMatch(/at most once per chat, only in your first reply/);
+    },
+  );
 
   it('uses the explicitly selected reply language', () => {
     const result = getAgentRuntimeConfig('inbox', { userLocale: 'zh-CN' })?.systemRole;

@@ -1,5 +1,15 @@
+import {
+  BoundedContextSelectionsSchema,
+  type ChatFileItem,
+  MAX_TEXT_CONTEXT_ITEMS,
+  type PublicLawReference,
+  type TextContextSelection,
+} from '@lobechat/types';
+
 export type PublicLawDialogueMessage = {
   content: string;
+  fileIds?: string[];
+  selections?: TextContextSelection[];
   role: 'user' | 'assistant';
   webSearchReceipt?: string;
 };
@@ -10,6 +20,22 @@ export const getPublicLawDialogue = (messages: unknown): PublicLawDialogueMessag
   const lastUserIndex = messages.findLastIndex((message) => message?.role === 'user');
   const current = messages[lastUserIndex]?.content;
   if (typeof current !== 'string' || !current.trim()) return [];
+  const latest = messages[lastUserIndex];
+  const selections = BoundedContextSelectionsSchema.safeParse(
+    latest.metadata?.contextSelections ?? latest.selections,
+  ).data?.filter((selection) => selection.source === 'text');
+  const fileIds = Array.isArray(latest.fileList)
+    ? (latest.fileList as ChatFileItem[])
+        .filter((file) => !file?.inaccessible)
+        .map((file) => file?.id)
+    : latest.fileIds;
+  const ids = Array.isArray(fileIds)
+    ? [
+        ...new Set(
+          fileIds.filter((id): id is string => typeof id === 'string' && !!id && id.length <= 256),
+        ),
+      ].slice(0, MAX_TEXT_CONTEXT_ITEMS)
+    : [];
 
   return messages.slice(Math.max(0, lastUserIndex - 3), lastUserIndex + 1).flatMap((message) => {
     if (message?.role !== 'user' && message?.role !== 'assistant') return [];
@@ -21,6 +47,8 @@ export const getPublicLawDialogue = (messages: unknown): PublicLawDialogueMessag
           {
             content,
             role: message.role,
+            ...(message === latest && selections?.length && { selections }),
+            ...(message === latest && ids.length && { fileIds: ids }),
             ...(message === messages[lastUserIndex] &&
               typeof receipt === 'string' && {
                 webSearchReceipt: receipt,
@@ -30,3 +58,9 @@ export const getPublicLawDialogue = (messages: unknown): PublicLawDialogueMessag
       : [];
   });
 };
+
+export const attachmentPassage = ({ number, title, excerpts }: PublicLawReference) => ({
+  citation: `[${number}](#attachment-${number})`,
+  excerpt: excerpts[0],
+  title,
+});

@@ -1,6 +1,6 @@
 import { getBuiltinRender } from '@lobechat/builtin-tools/renders';
 import { getBuiltinStreaming } from '@lobechat/builtin-tools/streamings';
-import { Accordion, Divider, Flexbox, Skeleton } from '@lobehub/ui';
+import { Accordion, Flexbox, Skeleton } from '@lobehub/ui';
 import { memo, use, useState } from 'react';
 
 import { SafeBoundary } from '@/components/ErrorBoundary';
@@ -15,6 +15,7 @@ import { useUserStore } from '@/store/user';
 import { userGeneralSettingsSelectors } from '@/store/user/selectors';
 import { useDensity } from '@/styles/density';
 
+import { ActivityPanel } from '../../../components/ActivityStep';
 import { ConversationResponseActiveContext } from '../../../components/ConversationStepDetailsContext';
 import { STEP_TRIGGER_STYLES } from '../../../components/stepTriggerStyles';
 import { dataSelectors, useConversationStore } from '../../../store';
@@ -140,6 +141,7 @@ const Tool = memo<GroupToolProps>(({ assistantMessageId, disableEditing, id }) =
 
   if (!tool) return null;
 
+  const Panel = isMcpApp || isDeliverableTool(tool) || isPending ? Flexbox : ActivityPanel;
   const isToolDetailExpand = forceShowStreamingRender || showToolRender || showDebug;
   const mountActions = !disableEditing && (actionsArmed || isToolDetailExpand);
 
@@ -164,7 +166,7 @@ const Tool = memo<GroupToolProps>(({ assistantMessageId, disableEditing, id }) =
               />
             ),
             children: (
-              <Flexbox gap={8} paddingBlock={8}>
+              <Panel>
                 {showDebug && (
                   <Debug
                     apiName={apiName}
@@ -194,8 +196,7 @@ const Tool = memo<GroupToolProps>(({ assistantMessageId, disableEditing, id }) =
                     type={type}
                   />
                 </SafeBoundary>
-                <Divider dashed style={{ marginBottom: 0, marginTop: 8 }} />
-              </Flexbox>
+              </Panel>
             ),
             key: id,
             title: (

@@ -77,6 +77,25 @@ describe('Inbox web search consent', () => {
     });
   });
 
+  it('checks attachment passages before requesting permission and only sends the question to search', async () => {
+    const selections = [{ content: 'Private notes', id: 'notes', source: 'text' as const }];
+    const input = { agentId: 'inbox', question, scope, selections };
+    const assessment = (probability: number) => ({
+      answers: {
+        attachmentSufficient: { probability, type: 'boolean' },
+        needsWebSearch: { probability: 1, type: 'boolean' },
+      },
+    });
+    mocks.decide.mockResolvedValueOnce(assessment(1)).mockResolvedValueOnce(assessment(0));
+    expect(await assessWebSearch(db, owner, input)).toBeUndefined();
+    expect(mocks.decide.mock.calls[0][0].state.attachments[0].excerpt).toBe('Private notes');
+    const ticket = await assessWebSearch(db, owner, input);
+    expect(ticket?.query).toBe(question);
+    expect(mocks.webSearch).not.toHaveBeenCalled();
+    await resolveWebSearch(db, owner, ticket!.ticket, 'once');
+    expect(mocks.webSearch).toHaveBeenCalledWith({ query: question });
+  });
+
   it('assesses before searching and records a decline without invoking the provider', async () => {
     const assessment = (await assess())!;
     expect(assessment).toMatchObject({ query: question, remembered: false });

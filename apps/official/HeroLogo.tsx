@@ -1,8 +1,9 @@
 import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 
+const desktopMotionQuery =
+  '(min-width: 768px) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)';
 const turnDuration = 16_000;
 
 const styles = stylex.create({
@@ -43,95 +44,149 @@ const styles = stylex.create({
   },
 });
 
+const startLogoAnimation = (
+  canvas: HTMLCanvasElement,
+  poster: HTMLImageElement,
+  setHasScene: (ready: boolean) => void,
+) => {
+  let disposed = false;
+  let paintFrame = 0;
+  let requested = false;
+  let visible = false;
+  let updatePlayback: (() => void) | undefined;
+  let disposeScene: (() => void) | undefined;
+
+  const dispose = () => {
+    disposed = true;
+    cancelAnimationFrame(paintFrame);
+    visibility.disconnect();
+    disposeScene?.();
+    disposeScene = undefined;
+  };
+
+  const loadScene = async () => {
+    try {
+      const { createLogoScene, logoRotation } = await import('./logoScene');
+      if (disposed) return;
+      const scene = createLogoScene(canvas);
+      let frame = 0;
+      let lastFrame: number | undefined;
+      let turn = 0;
+
+      const draw = (now: number) => {
+        turn = (turn + (now - (lastFrame ?? now)) / turnDuration) % 1;
+        lastFrame = now;
+        scene.draw(logoRotation(turn));
+        frame = requestAnimationFrame(draw);
+      };
+
+      const stop = () => {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        lastFrame = undefined;
+      };
+
+      const syncPlayback = () => {
+        if (!visible || document.hidden) stop();
+        else if (!frame) frame = requestAnimationFrame(draw);
+      };
+
+      const resizeScene = () => {
+        const { height, width } = canvas.getBoundingClientRect();
+        if (!height || !width) return;
+        scene.resize(width, height);
+        scene.draw(logoRotation(turn));
+      };
+
+      const loseContext = () => {
+        setHasScene(false);
+        dispose();
+      };
+
+      const resize = new ResizeObserver(resizeScene);
+      disposeScene = () => {
+        canvas.removeEventListener('webglcontextlost', loseContext);
+        document.removeEventListener('visibilitychange', syncPlayback);
+        resize.disconnect();
+        stop();
+        scene.dispose();
+      };
+      updatePlayback = syncPlayback;
+      canvas.addEventListener('webglcontextlost', loseContext);
+      document.addEventListener('visibilitychange', syncPlayback);
+      resize.observe(canvas);
+      resizeScene();
+      syncPlayback();
+      setHasScene(true);
+    } catch {
+      if (!disposed) dispose();
+    }
+  };
+
+  const visibility = new IntersectionObserver(([entry]) => {
+    if (disposed) return;
+    visible = entry?.isIntersecting ?? false;
+    if (visible && !requested) {
+      requested = true;
+      void loadScene();
+    }
+    updatePlayback?.();
+  });
+
+  // Give the decoded poster a frame on screen before requesting Three.js.
+  const afterPoster = () => {
+    if (disposed) return;
+    paintFrame = requestAnimationFrame(() => {
+      paintFrame = requestAnimationFrame(() => visibility.observe(canvas));
+    });
+  };
+  void poster.decode().then(afterPoster, afterPoster);
+
+  return dispose;
+};
+
 export const HeroLogo = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const reducedMotion = useReducedMotion();
+  const posterRef = useRef<HTMLImageElement>(null);
   const [hasScene, setHasScene] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || reducedMotion) return;
+    const poster = posterRef.current;
+    if (!canvas || !poster) return;
 
-    let disposed = false;
-    let cleanUp: (() => void) | undefined;
-    let resizeScene: (() => void) | undefined;
-    const resize = new ResizeObserver(() => resizeScene?.());
-    resize.observe(canvas);
-
-    void import('./logoScene')
-      .then(({ createLogoScene, logoRotation }) => {
-        if (disposed) return;
-        const scene = createLogoScene(canvas);
-        let frame = 0;
-        let started: number | undefined;
-        let turn = 0;
-
-        const draw = (now: number) => {
-          started ??= now;
-          turn = ((now - started) % turnDuration) / turnDuration;
-          scene.draw(logoRotation(turn));
-          frame = requestAnimationFrame(draw);
-        };
-
-        const stop = () => {
-          cancelAnimationFrame(frame);
-          frame = 0;
-        };
-
-        const visibility = new IntersectionObserver(([entry]) => {
-          if (!entry?.isIntersecting) stop();
-          else if (!frame) frame = requestAnimationFrame(draw);
-        });
-
-        resizeScene = () => {
-          const { height, width } = canvas.getBoundingClientRect();
-          if (!height || !width) return;
-          scene.resize(width, height);
-          scene.draw(logoRotation(turn));
-        };
-
-        const loseContext = () => {
-          setHasScene(false);
-          resize.disconnect();
-          visibility.disconnect();
-          stop();
-        };
-
-        canvas.addEventListener('webglcontextlost', loseContext);
-        resizeScene();
-        visibility.observe(canvas);
-        setHasScene(true);
-        cleanUp = () => {
-          canvas.removeEventListener('webglcontextlost', loseContext);
-          visibility.disconnect();
-          stop();
-          scene.dispose();
-        };
-      })
-      .catch(() => {
-        if (!disposed) setHasScene(false);
-      });
-
-    return () => {
-      disposed = true;
-      resize.disconnect();
-      cleanUp?.();
+    const motion = matchMedia(desktopMotionQuery);
+    let stopAnimation: (() => void) | undefined;
+    const updateMotion = () => {
+      if (motion.matches) {
+        stopAnimation ??= startLogoAnimation(canvas, poster, setHasScene);
+      } else {
+        stopAnimation?.();
+        stopAnimation = undefined;
+        setHasScene(false);
+      }
     };
-  }, [reducedMotion]);
-
-  const showScene = hasScene && !reducedMotion;
+    updateMotion();
+    motion.addEventListener('change', updateMotion);
+    return () => {
+      motion.removeEventListener('change', updateMotion);
+      stopAnimation?.();
+    };
+  }, []);
 
   return (
     <div {...stylex.props(styles.stage)} aria-hidden>
       <div {...stylex.props(styles.shadow)} />
       <img
-        {...stylex.props(styles.asset, showScene && styles.hidden)}
+        {...stylex.props(styles.asset, hasScene && styles.hidden)}
         alt=""
+        fetchPriority="high"
         height={2048}
+        ref={posterRef}
         src="/evidentia-logo-3d.webp"
         width={2048}
       />
-      <canvas {...stylex.props(styles.asset, !showScene && styles.hidden)} ref={canvasRef} />
+      <canvas {...stylex.props(styles.asset, !hasScene && styles.hidden)} ref={canvasRef} />
     </div>
   );
 };

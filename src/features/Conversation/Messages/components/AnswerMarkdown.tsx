@@ -106,6 +106,9 @@ export const AnswerMarkdown = ({
         data-assistant-markdown=""
         ref={markdown}
         rehypePlugins={markdownPlugins}
+        citations={
+          publicLaw?.webActivity || publicLaw?.attachmentAssessment ? undefined : props.citations
+        }
       >
         {children}
       </MarkdownMessage>

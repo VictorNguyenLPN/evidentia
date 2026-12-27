@@ -178,6 +178,41 @@ describe('ClientLLMTransport.runAttempt · empty-completion grounding guard', ()
     finishGrounding = grounding;
   });
 
+  it('preserves attachment citations after a web tool call on the same turn', async () => {
+    const { transport } = createTransport();
+    const publicLaw = {
+      attachmentAssessment: 'insufficient',
+      references: [
+        {
+          attachment: { endLine: 1, index: 1, startLine: 1 },
+          documentId: 'file',
+          excerpts: ['Contract term'],
+          identity: '',
+          number: 1,
+          title: 'Contract',
+        },
+      ],
+      status: 'skipped',
+      webDecision: { selected: true },
+    };
+    finishGrounding = { publicLaw };
+    await transport.runAttempt(input);
+    finishGrounding = grounding;
+    const state = {
+      messages: [{ id: 'user-1', role: 'user' }],
+      metadata: { webOnlyDecisionMessageId: 'user-1' },
+    };
+    const result = await transport.runAttempt({ ...input, state });
+    expect(result.output.grounding).toEqual({ ...grounding, publicLaw });
+    const request = vi.mocked(chatService.getChatCompletion).mock.calls.at(-1)?.[0];
+    expect(JSON.stringify(request?.messages)).toContain('[1](#attachment-1)');
+    const next = await transport.runAttempt({
+      ...input,
+      state: { ...state, messages: [{ id: 'user-2', role: 'user' }] },
+    });
+    expect(next.output.grounding).toEqual(grounding);
+  });
+
   it('keeps a grounding-only completion (empty content, positive output tokens) as a success', async () => {
     finishGrounding = grounding;
     const result = await createTransport().transport.runAttempt(input);
@@ -186,32 +221,35 @@ describe('ClientLLMTransport.runAttempt · empty-completion grounding guard', ()
     expect(result.output.grounding).toEqual(grounding);
   });
 
-  it('stores retrieved references separately from a Gemini error arriving before the stream', async () => {
-    const publicLaw = {
-      sources: [{ documentId: 'law-1', identity: '1/2025', title: 'Law 1' }],
-      status: 'found',
-    };
-    const body = { context: { finishReason: 'RECITATION' }, provider: 'google' };
-    vi.mocked(chatService.getChatCompletion).mockImplementationOnce(async (_params, options) => {
-      options?.onErrorHandle?.({
-        body: { ...body, publicLaw },
-        type: 'ProviderContentPolicyViolation',
+  it.each([
+    { sources: [{ documentId: 'law-1', identity: '1/2025', title: 'Law 1' }], status: 'found' },
+    { processingSteps: [{ kind: 'decision', status: 'found' }], status: 'skipped' },
+    { processingSteps: [{ kind: 'dense', status: 'failed' }], status: 'failed' },
+  ])(
+    'stores $status processing separately from a Gemini error arriving before the stream',
+    async (publicLaw) => {
+      const body = { context: { finishReason: 'RECITATION' }, provider: 'google' };
+      vi.mocked(chatService.getChatCompletion).mockImplementationOnce(async (_params, options) => {
+        options?.onErrorHandle?.({
+          body: { ...body, publicLaw },
+          type: 'ProviderContentPolicyViolation',
+        });
       });
-    });
 
-    const { store, transport } = createTransport();
-    const result = await transport.runAttempt(input);
+      const { store, transport } = createTransport();
+      const result = await transport.runAttempt(input);
 
-    expect(messageService.batchMutateOrThrow).toHaveBeenCalledWith([
-      { id: 'msg-1', type: 'updateMessage', value: { search: { publicLaw } } },
-    ]);
-    expect(store.internal_dispatchMessage).toHaveBeenCalledWith(
-      { id: 'msg-1', type: 'updateMessage', value: { search: { publicLaw } } },
-      { operationId: 'op-1' },
-    );
-    expect(result).toMatchObject({ error: { body }, ok: false });
-    expect(result.ok === false && result.error).not.toHaveProperty('body.publicLaw');
-  });
+      expect(messageService.batchMutateOrThrow).toHaveBeenCalledWith([
+        { id: 'msg-1', type: 'updateMessage', value: { search: { publicLaw } } },
+      ]);
+      expect(store.internal_dispatchMessage).toHaveBeenCalledWith(
+        { id: 'msg-1', type: 'updateMessage', value: { search: { publicLaw } } },
+        { operationId: 'op-1' },
+      );
+      expect(result).toMatchObject({ error: { body }, ok: false });
+      expect(result.ok === false && result.error).not.toHaveProperty('body.publicLaw');
+    },
+  );
 
   it('still flags a truly empty completion (no content, no grounding) as ModelEmptyError', async () => {
     finishGrounding = null;

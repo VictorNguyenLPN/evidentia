@@ -1,12 +1,15 @@
+import type { PublicLawSearch } from '@lobechat/types';
 import { formatDuration } from '@lobechat/utils';
 import { Accordion, Flexbox, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Wrench } from 'lucide-react';
 import { memo, type ReactNode, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useDensity } from '@/styles/density';
+
+import { getPublicLawActivityKey } from '../../components/publicLawProcessing';
 
 const PROCESS_KEY = 'process';
 
@@ -14,7 +17,7 @@ const styles = stylex.create({
   title: {
     minWidth: '0',
     color: { 'default': cssVar.colorTextTertiary, ':hover': cssVar.colorText },
-    whiteSpace: 'nowrap',
+    whiteSpace: 'normal',
     transition: `color 150ms ${cssVar.motionEaseOut}`,
   },
 });
@@ -41,6 +44,7 @@ interface ProcessFoldProps {
   children: ReactNode;
   /** Formatted turn duration, e.g. "3m 37s". Hidden when absent. */
   durationText?: string;
+  legalActivity?: PublicLawSearch;
   /** Start of the active response, in epoch milliseconds. */
   runningSince?: number;
   /** Number of steps in the turn = count of assistant (call_llm) messages. */
@@ -68,7 +72,7 @@ const ProcessingLabel = ({ startedAt }: { startedAt: number }) => {
  * visible regardless of this state. Purely a view affordance — never persisted.
  */
 const ProcessFold = memo<ProcessFoldProps>(
-  ({ children, durationText, runningSince, stepCount }) => {
+  ({ children, durationText, legalActivity, runningSince, stepCount }) => {
     const { t } = useTranslation('chat');
     const isRunning = runningSince !== undefined;
     const [state, setState] = useState({ expanded: isRunning, isRunning });
@@ -78,7 +82,10 @@ const ProcessFold = memo<ProcessFoldProps>(
     const value = useMemo(() => (expanded ? [PROCESS_KEY] : []), [expanded]);
 
     let label: ReactNode;
-    if (stepCount !== undefined) {
+    if (legalActivity && !isRunning) {
+      const activity = t(getPublicLawActivityKey(legalActivity));
+      label = durationText ? `${activity} · ${durationText}` : activity;
+    } else if (stepCount !== undefined) {
       label = durationText
         ? t('turnProcess.ranFor', { count: stepCount, duration: durationText })
         : t('turnProcess.done', { count: stepCount });
@@ -92,6 +99,7 @@ const ProcessFold = memo<ProcessFoldProps>(
 
     const title = (
       <Flexbox horizontal align={'center'} className={stylex.props(styles.title).className} gap={6}>
+        {legalActivity && <Icon icon={Wrench} size={15} style={{ flexShrink: 0 }} />}
         <Text style={{ color: 'inherit', fontSize: compact ? 13 : undefined, minWidth: 0 }}>
           {label}
         </Text>

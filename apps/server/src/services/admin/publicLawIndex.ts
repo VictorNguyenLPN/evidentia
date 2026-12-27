@@ -8,6 +8,7 @@ import {
   PUBLIC_LAW_INDEX_ID,
 } from '@/database/models/legalDocumentIndex';
 import { legalDocumentChunks, legalDocumentIndexState, legalDocuments } from '@/database/schemas';
+import { legalDocumentRelations } from '@/database/schemas/legalDocumentRelations';
 import type { LobeChatDatabase, Transaction } from '@/database/types';
 import { insertInBatches } from '@/database/utils/batchInsert';
 
@@ -144,6 +145,7 @@ export const publishPublicLawIndex = (
       FROM legal_documents WHERE legal_documents.id = legal_document_chunks.document_id
         AND ${isCurrentPublicLawChunk} AND ${isPendingLegalChunk(legalDocumentChunks.metadata)}
     `);
+    await tx.refreshMaterializedView(legalDocumentRelations).concurrently();
     await tx
       .insert(legalDocumentIndexState)
       .values({ id: PUBLIC_LAW_INDEX_ID, revision: 1 })

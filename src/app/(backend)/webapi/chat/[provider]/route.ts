@@ -120,6 +120,10 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
         ...(publicLaw?.context && {
           messages: addPublicLawChatContext(data.messages, publicLaw.context),
         }),
+        ...(publicLaw?.search.attachmentAssessment &&
+          !publicLaw.search.webDecision?.selected && {
+            tools: data.tools?.filter((tool) => tool.function?.name !== webSearchTool),
+          }),
         ...(data.enabledSearch &&
           (publicLaw?.search.webActivity || publicLaw?.search.webDecision?.selected === false) && {
             enabledSearch: false,
@@ -148,10 +152,7 @@ export const POST = checkAuth(async (req: Request, { userId, serverDB }) => {
     } = e as ChatCompletionErrorPayload;
 
     const error = errorContent || e;
-    const publicLaw =
-      publicLawSearch?.status === 'found' || publicLawSearch?.webActivity
-        ? publicLawSearch
-        : undefined;
+    const publicLaw = publicLawSearch;
     const cause = toRecord(toRecord(error)?.cause);
     const display = toRecord(cause?.body) ?? toRecord(res.body) ?? res;
     if (

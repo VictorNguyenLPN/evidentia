@@ -14,9 +14,10 @@ export const INBOX: BuiltinAgentDefinition = {
   avatar: DEFAULT_INBOX_AVATAR,
   runtime: (ctx) => ({
     plugins: [UserInteractionIdentifier, ...(ctx.plugins || [])],
-    // A user-customized prompt wins; the runtime one is only the default.
-    systemRole:
+    systemRole: [
       ctx.storedSystemRole || createSystemRole({ name: ctx.agentName, title: ctx.agentTitle }),
+      'Greet the user at most once per chat, only in your first reply when appropriate. Answer later messages directly, even if the user greets you again. A change of topic or a tool call does not start a new chat.',
+    ].join('\n\n'),
   }),
 
   slug: BUILTIN_AGENT_SLUGS.inbox,

@@ -1,22 +1,21 @@
 import type { PublicLawReference, PublicLawSearch, WebSearchActivity } from '@lobechat/types';
-import { Button, Flexbox, Icon, Text } from '@lobehub/ui';
+import { Button, Icon, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import * as stylex from '@stylexjs/stylex';
-import { ListChecks, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { ArrowRight, GitFork, Layers2, ListChecks, Search } from 'lucide-react';
+import { type ReactNode, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { revokeWebSearchConsent } from '@/features/Conversation/webSearchConsent/request';
 import { publicDocumentPath } from '@/features/ResourceLibraries/paths';
 import { legalSectionId } from '@/features/SharedLegal/toc';
+import defaultChat from '@/locales/default/chat';
 import { legalDocumentActions } from '@/store/legalDocument/action';
 import { legalDocumentSelectors } from '@/store/legalDocument/selectors';
 import { useLegalDocumentStore } from '@/store/legalDocument/store';
-import { useDensity } from '@/styles/density';
 
-import { StepStatusBox } from '../../components/StepStatusBox';
-import { STEP_TRIGGER_STYLES } from '../../components/stepTriggerStyles';
+import { ActivityStep } from '../../components/ActivityStep';
 import {
   AnswerReference,
   AnswerReferenceExcerpt,
@@ -25,17 +24,78 @@ import {
 } from './AnswerReference';
 import { selectCitedPublicLawSources } from './publicLawCitation';
 import {
+  getPublicLawDecisionKey,
+  getPublicLawProcessingSteps,
+  getRetrievalDocuments,
+} from './publicLawProcessing';
+import {
   publicLawReferenceId,
   publicLawReferenceLabel,
   resolveReferenceArticle,
 } from './publicLawReference';
-import { webReferenceId, type WebReferenceResult, WebReferenceRow } from './WebReferences';
+import {
+  parseWebUrl,
+  webReferenceId,
+  type WebReferenceResult,
+  WebReferenceRow,
+} from './WebReferences';
 
 const styles = stylex.create({
   list: { margin: 0, paddingInlineStart: 22 },
   entry: { marginBlockStart: 4 },
   detail: { color: cssVar.colorTextSecondary },
-  decisionExplanation: { color: cssVar.colorTextSecondary, overflowWrap: 'anywhere' },
+  stepDetail: {
+    color: cssVar.colorTextSecondary,
+    fontSize: '0.875em',
+    overflowWrap: 'anywhere',
+    paddingInlineStart: 23,
+  },
+  timeline: {
+    borderInlineStartColor: cssVar.colorBorderSecondary,
+    borderInlineStartStyle: 'solid',
+    borderInlineStartWidth: 1,
+    marginInlineStart: 7,
+    paddingInlineStart: 14,
+    minWidth: 0,
+  },
+  results: {
+    listStyle: 'none',
+    margin: 0,
+    maxHeight: 320,
+    overflowY: 'auto',
+    padding: 0,
+  },
+  result: {
+    borderBlockStartColor: cssVar.colorBorderSecondary,
+    borderBlockStartStyle: 'solid',
+    borderBlockStartWidth: { 'default': 0, ':not(:first-child)': 1 },
+    marginBlockStart: { 'default': 0, ':not(:first-child)': 12 },
+    paddingBlockStart: { 'default': 0, ':not(:first-child)': 12 },
+  },
+  documentPair: {
+    alignItems: 'center',
+    color: cssVar.colorText,
+    display: 'flex',
+    flexWrap: 'wrap',
+    fontWeight: 500,
+    gap: 6,
+    lineHeight: 1.5,
+  },
+  resultLink: {
+    color: 'inherit',
+    textDecoration: { 'default': 'none', ':hover': 'underline', ':focus-visible': 'underline' },
+  },
+  resultSubtitle: { fontSize: '0.9em', marginBlockStart: 4 },
+  resultList: {
+    lineHeight: 1.65,
+    margin: 0,
+    maxHeight: 320,
+    overflowY: 'auto',
+    paddingInlineStart: 20,
+  },
+  resultTitle: { color: cssVar.colorText, fontWeight: 400, listStyleType: 'disc' },
+  relationLabel: { color: cssVar.colorText, fontWeight: 500, marginBlockStart: 10 },
+  provisions: { marginBlock: 4, paddingInlineStart: 20, lineHeight: 1.65 },
   sourceLink: {
     color: {
       'default': cssVar.colorTextSecondary,
@@ -50,145 +110,245 @@ const styles = stylex.create({
   },
 });
 
-export const PublicLawSearchStatus = ({
-  search: { decisionExplanation, references, sources, status, webActivity, webDecision },
-}: {
-  search: PublicLawSearch;
-}) => {
+type Amendment = NonNullable<PublicLawSearch['amendmentLookup']>['changes'][number];
+
+const AmendmentRelations = ({ changes }: { changes: Amendment[] }) => {
   const { t } = useTranslation('chat');
-  const { density } = useDensity();
-  const steps = [
-    {
-      explanation: status === 'skipped' ? decisionExplanation : undefined,
-      icon: status === 'skipped' ? ListChecks : Search,
-      label: t(`publicLawSearch.${status}`),
-    },
-  ];
-  // Unavailable can also mean the decision failed before a lookup was selected.
-  if (
-    status === 'found' ||
-    status === 'empty' ||
-    status === 'failed' ||
-    (status === 'unavailable' && decisionExplanation)
-  ) {
-    steps.unshift({
-      explanation: decisionExplanation,
-      icon: ListChecks,
-      label: t('publicLawSearch.decision'),
-    });
+  const pairs = new Map<string, { change: Amendment; provisions: Map<string, string[]> }>();
+  for (const change of changes) {
+    const key = JSON.stringify([change.amendingDocument.documentId, change.affectedDocumentId]);
+    const pair = pairs.get(key) ?? { change, provisions: new Map<string, string[]>() };
+    const items = pair.provisions.get(change.relationLabel) ?? [];
+    items.push(change.affectedProvision);
+    pair.provisions.set(change.relationLabel, items);
+    pairs.set(key, pair);
   }
-  if (webDecision) {
-    steps.push({
-      explanation: webDecision.explanation,
-      icon: ListChecks,
-      label: t(webDecision.selected ? 'publicLawSearch.webSelected' : 'publicLawSearch.webSkipped'),
-    });
-  }
-  const uniqueArticles = new Map<string, PublicLawReference>();
-  for (const reference of references ?? []) {
-    const key = JSON.stringify([reference.documentId, reference.articlePath]);
-    if (!uniqueArticles.has(key)) {
-      uniqueArticles.set(key, { ...reference, hierarchyPath: undefined });
-    }
-  }
-  const articles = [...uniqueArticles.values()].slice(0, 3);
 
   return (
-    <Flexbox gap={4} role="status">
-      {steps.map(({ explanation, icon, label }) => (
-        <Flexbox
-          horizontal
-          align={explanation ? 'flex-start' : 'flex-start'}
-          gap={6}
-          key={label}
-          style={STEP_TRIGGER_STYLES[density].trigger}
-        >
-          <StepStatusBox>
-            <Icon color={cssVar.colorTextSecondary} icon={icon} />
-          </StepStatusBox>
-          <Flexbox gap={2}>
-            <Text type="secondary">{label}</Text>
-            {explanation && (
-              <span {...stylex.props(styles.decisionExplanation)}>{explanation}</span>
+    <ul {...stylex.props(styles.results)}>
+      {Array.from(pairs, ([key, { change, provisions }]) => {
+        const { amendingDocument, affectedIdentity } = change;
+        return (
+          <li key={key} {...stylex.props(styles.result)}>
+            <div {...stylex.props(styles.documentPair)}>
+              <span>{amendingDocument.identity || amendingDocument.title}</span>
+              <Icon
+                icon={ArrowRight}
+                size={16}
+                aria-label={t('publicLawSearch.amends', {
+                  defaultValue: defaultChat['publicLawSearch.amends'],
+                })}
+              />
+              <span>{affectedIdentity || change.affectedDocumentId}</span>
+            </div>
+            {amendingDocument.identity && (
+              <div {...stylex.props(styles.resultSubtitle)}>{amendingDocument.title}</div>
             )}
-            {status === 'found' &&
-              icon === Search &&
-              (articles.length
-                ? articles.map((reference) => (
-                    <PublicLawDocumentLink key={reference.number} reference={reference}>
-                      {publicLawReferenceLabel(reference)}
-                    </PublicLawDocumentLink>
-                  ))
-                : sources?.slice(0, 3).map(({ documentId, title }) => (
-                    <Link
-                      key={documentId}
-                      {...stylex.props(styles.sourceLink)}
-                      to={publicDocumentPath(documentId)}
-                    >
-                      {title}
-                    </Link>
-                  )))}
-          </Flexbox>
-        </Flexbox>
-      ))}
-      {webActivity && <WebConsentStep activity={webActivity} />}
-    </Flexbox>
+            {Array.from(provisions, ([label, items]) => (
+              <div key={label}>
+                <div {...stylex.props(styles.relationLabel)}>{label}</div>
+                <ul {...stylex.props(styles.provisions)}>
+                  {items.map((provision) => (
+                    <li key={provision}>{provision}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </li>
+        );
+      })}
+    </ul>
   );
 };
 
-const WebConsentStep = ({ activity }: { activity: WebSearchActivity }) => {
+export const PublicLawSearchStatus = ({ search }: { search: PublicLawSearch }) => {
   const { t } = useTranslation('chat');
-  const { density } = useDensity();
-  const [revocation, setRevocation] = useState<'idle' | 'pending' | 'revoked' | 'failed'>('idle');
-  const scope = activity.scope;
+  const { webActivity } = search;
+  const steps = getPublicLawProcessingSteps(search).map((step) => {
+    const { kind, status } = step;
+    const failed = status === 'failed' || status === 'unavailable';
+    if (kind === 'decision') {
+      const detail = getPublicLawDecisionKey(search);
+      return {
+        detail:
+          status === 'found'
+            ? t(detail, { defaultValue: defaultChat[detail] })
+            : t(`publicLawSearch.stepStatus.${status}`),
+        explanation: [...new Set([search.decisionExplanation, search.webDecision?.explanation])]
+          .filter(Boolean)
+          .join(' '),
+        failed,
+        icon: ListChecks,
+        label: t('publicLawSearch.decision'),
+      };
+    }
+    if (kind === 'result') {
+      return {
+        detail: t(`publicLawSearch.${status}`),
+        failed,
+        icon: Search,
+        label: t('publicLawSearch.result', { defaultValue: defaultChat['publicLawSearch.result'] }),
+      };
+    }
 
+    const stepKey = `publicLawSearch.step.${kind}` as const;
+    const icon = {
+      attachment: ListChecks,
+      bm25: Search,
+      dense: Search,
+      exact: Search,
+      graph: GitFork,
+      hybrid: Layers2,
+      selected: ListChecks,
+    }[kind];
+    let detail: string;
+    let content: ReactNode;
+    if (kind === 'graph' && status === 'empty') {
+      detail = t('publicLawSearch.noRelations', {
+        defaultValue: defaultChat['publicLawSearch.noRelations'],
+      });
+    } else if (status !== 'found') {
+      const key = `publicLawSearch.stepStatus.${status}` as const;
+      detail = t(key, { defaultValue: defaultChat[key] });
+    } else if (kind === 'graph' && search.amendmentLookup?.changes.length) {
+      content = <AmendmentRelations changes={search.amendmentLookup.changes} />;
+      detail = t('publicLawSearch.relations', {
+        count: search.amendmentLookup.changes.length,
+        defaultValue: defaultChat['publicLawSearch.relations'],
+      });
+    } else if (kind === 'selected' && search.references?.length) {
+      detail = t('publicLawSearch.selectedCount', {
+        count: search.references.filter((reference) => !reference.attachment).length,
+        defaultValue: defaultChat['publicLawSearch.selectedCount'],
+      });
+    } else {
+      const documents = getRetrievalDocuments(step, search);
+      const count = step.count ?? step.candidates?.length;
+      if (documents.length) {
+        detail =
+          kind === 'attachment'
+            ? t('publicLawSearch.attachmentChunks', {
+                count,
+                defaultValue: defaultChat['publicLawSearch.attachmentChunks'],
+              })
+            : t('publicLawSearch.documentCount', {
+                count: documents.length,
+                defaultValue: defaultChat['publicLawSearch.documentCount'],
+              });
+        content = (
+          <ul {...stylex.props(styles.resultList)}>
+            {documents.map(({ documentId, title }) => (
+              <li key={documentId} {...stylex.props(styles.resultTitle)}>
+                {title}
+              </li>
+            ))}
+          </ul>
+        );
+      } else if (count) {
+        detail = t('publicLawSearch.matchCount', {
+          count,
+          defaultValue: defaultChat['publicLawSearch.matchCount'],
+        });
+      } else {
+        detail = t('publicLawSearch.found');
+      }
+    }
+    return {
+      content,
+      detail,
+      failed,
+      icon,
+      label: t(stepKey, { defaultValue: defaultChat[stepKey] }),
+    };
+  });
   return (
-    <Flexbox horizontal align="flex-start" gap={6} style={STEP_TRIGGER_STYLES[density].trigger}>
-      <StepStatusBox>
-        <Icon color={cssVar.colorTextSecondary} icon={Search} />
-      </StepStatusBox>
-      <Flexbox gap={2}>
-        <Text type="secondary">{t(`webSearchConsent.activity.${activity.status}`)}</Text>
-        <Text type="secondary">{t(`webSearchConsent.choice.${activity.choice}`)}</Text>
-        <span {...stylex.props(styles.decisionExplanation)}>
-          {activity.reason || t('webSearchConsent.reason')}
-        </span>
-        {activity.status !== 'declined' && (
-          <span {...stylex.props(styles.decisionExplanation)}>
-            {t('webSearchConsent.query', { query: activity.query })}
-          </span>
-        )}
-        {activity.sources.map(({ title, url }) => (
+    <div {...stylex.props(styles.timeline)} role="status">
+      {steps.map(({ content, detail, explanation, failed, icon, label }) => (
+        <div key={label}>
+          <ActivityStep detail={detail} failed={failed} icon={icon} label={label}>
+            {content}
+          </ActivityStep>
+          {explanation && <div {...stylex.props(styles.stepDetail)}>{explanation}</div>}
+        </div>
+      ))}
+      {webActivity && <WebSearchStep activity={webActivity} />}
+    </div>
+  );
+};
+
+export const WebActivityResults = ({ sources }: { sources: WebSearchActivity['sources'] }) => (
+  <ul {...stylex.props(styles.resultList)}>
+    {sources.map(({ title, url }) => (
+      <li key={url} {...stylex.props(styles.resultTitle)}>
+        {parseWebUrl(url) ? (
           <a
-            key={url}
-            {...stylex.props(styles.sourceLink)}
+            {...stylex.props(styles.resultLink)}
             href={url}
-            rel="noreferrer"
+            rel="noopener noreferrer"
             target="_blank"
           >
             {title}
           </a>
-        ))}
-        {scope && revocation !== 'revoked' && (
-          <Button
-            loading={revocation === 'pending'}
-            size="small"
-            style={{ alignSelf: 'flex-start' }}
-            type="text"
-            onClick={async () => {
-              setRevocation('pending');
-              const revoked = await revokeWebSearchConsent(scope).catch(() => false);
-              setRevocation(revoked ? 'revoked' : 'failed');
-            }}
-          >
-            {t('webSearchConsent.revoke')}
-          </Button>
+        ) : (
+          title
         )}
-        {(revocation === 'revoked' || revocation === 'failed') && (
-          <Text type="secondary">{t(`webSearchConsent.${revocation}`)}</Text>
-        )}
-      </Flexbox>
-    </Flexbox>
+      </li>
+    ))}
+  </ul>
+);
+
+const WebSearchStep = ({ activity }: { activity: WebSearchActivity }) => {
+  const { t } = useTranslation('chat');
+  const [revocation, setRevocation] = useState<'idle' | 'pending' | 'revoked' | 'failed'>('idle');
+  const scope = activity.scope;
+  const query = activity.status !== 'declined' ? activity.query.trim() : '';
+
+  const detail =
+    activity.status === 'found' && activity.sources.length
+      ? t('publicLawSearch.webSources', {
+          count: activity.sources.length,
+          defaultValue: defaultChat['publicLawSearch.webSources'],
+        })
+      : t(`webSearchConsent.activity.${activity.status}`);
+  if (!scope && !activity.sources.length) {
+    return (
+      <ActivityStep
+        detail={detail}
+        failed={activity.status === 'failed'}
+        icon={Search}
+        label={t('webSearchConsent.toolLabel')}
+        query={query}
+      />
+    );
+  }
+  return (
+    <ActivityStep
+      detail={detail}
+      failed={activity.status === 'failed'}
+      icon={Search}
+      label={t('webSearchConsent.toolLabel')}
+      query={query}
+    >
+      {activity.sources.length > 0 && <WebActivityResults sources={activity.sources} />}
+      {scope && revocation !== 'revoked' && (
+        <Button
+          loading={revocation === 'pending'}
+          size="small"
+          style={{ alignSelf: 'flex-start' }}
+          type="text"
+          onClick={async () => {
+            setRevocation('pending');
+            const revoked = await revokeWebSearchConsent(scope).catch(() => false);
+            setRevocation(revoked ? 'revoked' : 'failed');
+          }}
+        >
+          {t('webSearchConsent.revoke')}
+        </Button>
+      )}
+      {(revocation === 'revoked' || revocation === 'failed') && (
+        <Text type="secondary">{t(`webSearchConsent.${revocation}`)}</Text>
+      )}
+    </ActivityStep>
   );
 };
 
@@ -222,9 +382,11 @@ const PublicLawExcerpt = ({ reference }: { reference: PublicLawReference }) => {
       {reference.excerpts.map((excerpt) => (
         <AnswerReferenceExcerpt key={excerpt}>{excerpt}</AnswerReferenceExcerpt>
       ))}
-      <PublicLawDocumentLink reference={reference}>
-        {t('publicLawSearch.openDocument')}
-      </PublicLawDocumentLink>
+      {!reference.attachment && (
+        <PublicLawDocumentLink reference={reference}>
+          {t('publicLawSearch.openDocument')}
+        </PublicLawDocumentLink>
+      )}
     </>
   );
 };
@@ -238,6 +400,7 @@ const PublicLawReferenceList = ({
   messageId: string;
   references: PublicLawReference[];
 }) => {
+  const { t } = useTranslation('chat');
   return (
     <AnswerReferenceList>
       {references.map((reference) => {
@@ -247,7 +410,15 @@ const PublicLawReferenceList = ({
             id={isCited ? publicLawReferenceId(messageId, reference.number) : undefined}
             key={reference.number}
             number={isCited ? reference.number : undefined}
-            title={publicLawReferenceLabel(reference)}
+            title={
+              reference.attachment
+                ? t('publicLawSearch.attachmentReference', {
+                    title: reference.title,
+                    index: reference.attachment.index,
+                    defaultValue: defaultChat['publicLawSearch.attachmentReference'],
+                  })
+                : publicLawReferenceLabel(reference)
+            }
           >
             <PublicLawExcerpt reference={reference} />
           </AnswerReference>

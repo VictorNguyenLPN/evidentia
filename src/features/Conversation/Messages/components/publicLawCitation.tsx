@@ -18,6 +18,7 @@ const citationNode = (reference: PublicLawReference): CitationElement => ({
   children: [{ type: 'text', value: `[${reference.number}]` }],
   properties: {
     documentId: reference.documentId,
+    ...(reference.attachment && { attachment: true }),
     referenceNumber: reference.number,
     referenceTitle: publicLawReferenceLabel(reference),
   },
@@ -39,8 +40,11 @@ export const rehypePublicLawCitations = (
       tree,
       (number, href) => {
         const reference = byNumber.get(number);
-        if (reference && href === publicDocumentPath(reference.documentId))
-          return citationNode(reference);
+        if (!reference) return;
+        const expected = reference.attachment
+          ? `#attachment-${number}`
+          : publicDocumentPath(reference.documentId);
+        if (href === expected) return citationNode(reference);
       },
       allowBareNumbers ? fromBare : undefined,
     );
@@ -83,10 +87,14 @@ export const PublicLawCitation = ({ messageId, node }: PublicLawCitationProps) =
   if (typeof documentId !== 'string' || typeof referenceNumber !== 'number') return null;
   return (
     <AnswerReferenceCitation
-      href={publicDocumentPath(documentId)}
       number={referenceNumber}
       target={publicLawReferenceId(messageId, referenceNumber)}
       title={typeof referenceTitle === 'string' ? referenceTitle : undefined}
+      href={
+        node?.properties?.attachment
+          ? `#${publicLawReferenceId(messageId, referenceNumber)}`
+          : publicDocumentPath(documentId)
+      }
     />
   );
 };

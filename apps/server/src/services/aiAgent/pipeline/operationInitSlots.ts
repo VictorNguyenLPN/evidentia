@@ -1,3 +1,6 @@
+import { WebBrowsingManifest } from '@lobechat/builtin-tool-web-browsing';
+import { ToolNameResolver } from '@lobechat/context-engine';
+
 import type { OperationInitSlots } from '@/server/services/agentRuntime/AgentRuntimeService/operationInitSlots';
 
 import type { OperationPrepResult } from './operationPrep';
@@ -23,6 +26,11 @@ export const resolveOperationInitSlots = async ({
   const { audio, video, vision } = discovery.modelMediaCapabilities;
 
   const { executionPlan } = discovery;
+  const { publicLawSearch } = prep;
+  const omitWeb = publicLawSearch?.attachmentAssessment && !publicLawSearch.webDecision?.selected;
+  const webId = WebBrowsingManifest.identifier;
+  const webSearch = new ToolNameResolver().generate(webId, 'search');
+  const keepTool = (id: string) => id !== webId;
 
   return {
     // A waking managed device is bound to the operation but not to the prep
@@ -61,17 +69,23 @@ export const resolveOperationInitSlots = async ({
     publicLawContext: prep.publicLawContext,
     publicLawSearch: prep.publicLawSearch,
     searchDecision:
-      prep.publicLawSearch?.webDecision?.selected === false
+      omitWeb || publicLawSearch?.webDecision?.selected === false
         ? { ...discovery.searchDecision, useModelSearch: false }
         : discovery.searchDecision,
     toolSet: {
-      activatableToolIds: prep.activatableToolIds,
+      activatableToolIds: omitWeb
+        ? prep.activatableToolIds.filter(keepTool)
+        : prep.activatableToolIds,
       deferredManifestMap: prep.deferredManifestMap,
-      enabledToolIds: discovery.toolsResult.enabledToolIds,
+      enabledToolIds: omitWeb
+        ? discovery.toolsResult.enabledToolIds.filter(keepTool)
+        : discovery.toolsResult.enabledToolIds,
       executorMap: discovery.toolExecutorMap,
       manifestMap: discovery.toolManifestMap,
       sourceMap: discovery.toolSourceMap,
-      tools: discovery.tools,
+      tools: omitWeb
+        ? discovery.tools?.filter((tool) => tool.function.name !== webSearch)
+        : discovery.tools,
     },
     userMemory: prep.userMemory,
   };

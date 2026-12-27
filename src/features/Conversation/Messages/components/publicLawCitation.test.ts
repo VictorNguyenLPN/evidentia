@@ -79,6 +79,25 @@ describe('References in a public legal answer', () => {
     },
   );
 
+  it('resolves only the matching attachment passage alongside web and public citations', () => {
+    const attachment = {
+      ...references[0],
+      attachment: { endLine: 2, index: 1, startLine: 1 },
+      documentId: 'private',
+    };
+    const search = { references: [attachment, references[1]], status: 'found' as const };
+    expect(
+      selectCitedPublicLawSources('[1](#attachment-1) [2](/public-documents/blhs)', search, false),
+    ).toEqual({ references: search.references });
+    expect(
+      selectCitedPublicLawSources(
+        '[1](#attachment-2) [1](/public-documents/private)',
+        search,
+        false,
+      ),
+    ).toEqual({ references: [] });
+  });
+
   it('does not show uncited document sources as a fallback for article references', () => {
     const [source] = references;
     const search = { references, sources: [source], status: 'found' as const };

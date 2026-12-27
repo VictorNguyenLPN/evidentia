@@ -1,22 +1,21 @@
-import { BRANDING_EMAIL, BRANDING_NAME, COPYRIGHT } from '@lobechat/business-const';
-import { Button, Divider, Flexbox, Icon } from '@lobehub/ui';
+import { BRANDING_EMAIL, BRANDING_NAME, COPYRIGHT, SOCIAL_URL } from '@lobechat/business-const';
+import { ActionIcon, Button, Divider, Flexbox, Icon } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
 import { media } from '@lobehub/ui/stylex/media.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { parseCookie } from 'cookie';
 import {
   ArrowRight,
-  BookOpen,
-  FileDown,
-  FilePenLine,
-  FileUp,
-  FolderKanban,
+  Bot,
+  Database,
   FolderOpen,
-  MessageCircle,
-  Settings2,
-  Share2,
+  Menu,
+  Search,
+  SlidersHorizontal,
+  Workflow,
+  X,
 } from 'lucide-react';
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useTranslation } from 'react-i18next';
 
@@ -26,15 +25,10 @@ import { AuthLangButton } from '@/features/AuthShell/AuthLangButton';
 import { AuthLocale } from '@/features/AuthShell/AuthLocale';
 import { AuthThemeButton } from '@/features/AuthShell/AuthThemeButton';
 import { AuthThemeLite } from '@/features/AuthShell/AuthThemeLite';
-import {
-  driveCategoryPath,
-  PRIVATE_RESOURCE_PATH,
-  SHARED_LEGAL_PATH,
-} from '@/features/ResourceLibraries/paths';
+import { PRIVATE_RESOURCE_PATH, SHARED_LEGAL_PATH } from '@/features/ResourceLibraries/paths';
 import { useIsDark } from '@/hooks/useIsDark';
 import { NextThemeProvider } from '@/layout/GlobalProvider/NextThemeProvider';
 import { normalizeLocale } from '@/locales/resources';
-import { FilesTabs } from '@/types/files';
 
 import { HeroLogo } from './HeroLogo';
 import { TechnologyStack } from './TechnologyStack';
@@ -51,63 +45,47 @@ const navigation = [
 ] as const;
 
 const productLinks = [
+  { href: chatUrl, title: 'navigation.chat' },
+  { href: publicDocumentsUrl, title: 'navigation.sharedLegal' },
+  { href: spacesUrl, title: 'navigation.privateLibrary' },
+] as const;
+
+const tools = [
   {
-    description: 'official.toolChat',
+    description: 'official.toolAgent',
     href: chatUrl,
-    icon: MessageCircle,
-    title: 'navigation.chat',
+    icon: Bot,
+    title: 'official.toolAgentTitle',
   },
   {
-    description: 'official.toolDocuments',
+    description: 'official.toolHarness',
+    href: null,
+    icon: Workflow,
+    title: 'official.toolHarnessTitle',
+  },
+  {
+    description: 'official.toolLegalDatabase',
     href: publicDocumentsUrl,
-    icon: BookOpen,
-    title: 'navigation.sharedLegal',
+    icon: Database,
+    title: 'official.toolLegalDatabaseTitle',
+  },
+  {
+    description: 'official.toolServiceModels',
+    href: `${appOrigin}/settings/service-model`,
+    icon: SlidersHorizontal,
+    title: 'official.toolServiceModelsTitle',
   },
   {
     description: 'official.toolSpaces',
     href: spacesUrl,
     icon: FolderOpen,
-    title: 'navigation.privateLibrary',
+    title: 'official.toolSpacesTitle',
   },
-] as const;
-
-const tools = [
-  ...productLinks,
   {
-    description: 'official.toolProjects',
+    description: 'official.toolSearchCore',
     href: chatUrl,
-    icon: FolderKanban,
-    title: 'official.toolProjectsTitle',
-  },
-  {
-    description: 'official.toolExport',
-    href: `${publicDocumentsUrl}?view=list`,
-    icon: FileDown,
-    title: 'official.toolExportTitle',
-  },
-  {
-    description: 'official.toolNotes',
-    href: appOrigin + driveCategoryPath(FilesTabs.Pages),
-    icon: FilePenLine,
-    title: 'official.toolNotesTitle',
-  },
-  {
-    description: 'official.toolUploads',
-    href: appOrigin + driveCategoryPath(FilesTabs.Documents),
-    icon: FileUp,
-    title: 'official.toolUploadsTitle',
-  },
-  {
-    description: 'official.toolShared',
-    href: `${spacesUrl}?view=shared`,
-    icon: Share2,
-    title: 'official.toolSharedTitle',
-  },
-  {
-    description: 'official.toolModels',
-    href: `${appOrigin}/settings/service-model`,
-    icon: Settings2,
-    title: 'official.toolModelsTitle',
+    icon: Search,
+    title: 'official.toolSearchCoreTitle',
   },
 ] as const;
 
@@ -115,9 +93,30 @@ const supportLinks = (
   [
     { href: mailTo(BRANDING_EMAIL.support), title: 'contact' },
     { href: TERMS_URL, title: 'terms' },
-    { href: PRIVACY_URL, title: 'privacy' },
   ] as const
 ).filter(({ href }) => href);
+
+const footerGroups = [
+  { id: 'footer-product', links: productLinks, title: 'official.footerProduct' },
+  {
+    id: 'footer-support',
+    links: [
+      ...supportLinks,
+      { href: PRIVACY_URL, title: 'official.footerPolicy' },
+      { href: null, title: 'userGuide.title' },
+    ],
+    title: 'official.footerSupport',
+  },
+  {
+    id: 'footer-others',
+    links: [
+      { href: null, title: 'official.footerPaper' },
+      { href: 'https://huggingface.co/', title: 'official.footerHuggingFace' },
+      { href: SOCIAL_URL.github, title: 'official.footerGitHub' },
+    ],
+    title: 'official.footerOthers',
+  },
+] as const;
 
 const focusRing = stylex.create({
   link: {
@@ -127,6 +126,13 @@ const focusRing = stylex.create({
     outlineWidth: { ':focus-visible': 2 },
   },
 });
+
+const reducedMotion = '@media (prefers-reduced-motion: reduce)';
+const showMobileMenu = stylex.keyframes({
+  from: { clipPath: 'inset(0 0 100% 100%)', opacity: 0 },
+  to: { clipPath: 'inset(0)', opacity: 1 },
+});
+const contentWidth = 'calc(100% - clamp(2.25rem, 10vw, 9rem))';
 
 const styles = stylex.create({
   brand: {
@@ -141,11 +147,12 @@ const styles = stylex.create({
     marginInline: 'auto',
     maxWidth: '78rem',
     scrollMarginBlockStart: '1.5rem',
-    width: 'calc(100% - clamp(2.25rem, 10vw, 9rem))',
+    width: contentWidth,
   },
   description: {
     color: cssVar.colorTextSecondary,
-    fontSize: { default: 'clamp(1rem, 1vw, 1.1875rem)', [media.mobile]: '1rem' },
+    display: { [media.tablet]: 'none' },
+    fontSize: 'clamp(1rem, 1vw, 1.1875rem)',
     lineHeight: 1.65,
     marginBlockStart: '1rem',
     marginBlockEnd: '1.5rem',
@@ -185,17 +192,23 @@ const styles = stylex.create({
   footerGroups: {
     display: 'grid',
     gap: '1rem',
-    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+    gridTemplateColumns: {
+      default: 'repeat(3, minmax(0, 1fr))',
+      [media.mobile]: 'repeat(2, minmax(0, 1fr))',
+    },
   },
   footerLink: {
     alignItems: 'center',
-    color: { 'default': cssVar.colorTextSecondary, ':hover': cssVar.colorText },
     display: 'inline-flex',
     fontSize: '0.875rem',
     minHeight: '1.875rem',
+  },
+  footerLinkActive: {
+    color: { 'default': cssVar.colorTextSecondary, ':hover': cssVar.colorText },
     textDecorationLine: { 'default': 'none', ':hover': 'underline' },
     textUnderlineOffset: '0.25em',
   },
+  footerLinkPlaceholder: { color: cssVar.colorTextTertiary },
   footerList: {
     display: 'grid',
     gap: '0.125rem',
@@ -206,7 +219,7 @@ const styles = stylex.create({
   footerMain: {
     display: 'grid',
     gap: 'clamp(1.5rem, 4vw, 3rem)',
-    gridTemplateColumns: { default: '1.2fr 1fr', [media.tablet]: '1fr' },
+    gridTemplateColumns: { default: '1fr 1.3fr', [media.tablet]: '1fr' },
   },
   footerTitle: {
     color: cssVar.colorText,
@@ -221,13 +234,16 @@ const styles = stylex.create({
     // borderBlockEndStyle: 'solid',
     // borderBlockEndWidth: 1,
   },
-  headerAction: { justifySelf: 'end' },
+  headerAction: {
+    display: { [media.tablet]: 'none' },
+    justifySelf: 'end',
+  },
   headerContent: {
     alignItems: 'center',
     display: 'grid',
     gap: { default: '1rem', [media.tablet]: '0.625rem' },
     gridTemplateColumns: { default: '1fr auto 1fr', [media.tablet]: '1fr auto' },
-    minHeight: '4.5rem',
+    minHeight: { default: '4.5rem', [media.tablet]: '4.25rem' },
     paddingBlock: { default: '0.875rem', [media.tablet]: '0.75rem' },
   },
   headerDark: {
@@ -240,7 +256,12 @@ const styles = stylex.create({
       'linear-gradient(to top, transparent, rgb(255 255 255 / 76%) 67%, #fff 100%), radial-gradient(ellipse at 64% 100%, rgb(168 85 247 / 34%), transparent 59%), radial-gradient(ellipse at 100% 100%, rgb(249 115 22 / 34%), transparent 57%), radial-gradient(ellipse at 6% 100%, rgb(6 182 212 / 28%), transparent 59%)',
     scrollMarginBlockStart: 'var(--official-header-height, 0px)',
   },
+  heroButtonIcon: {
+    insetInlineEnd: { [media.tablet]: 'max(1.125rem, env(safe-area-inset-right, 0px))' },
+    position: { [media.tablet]: 'absolute' },
+  },
   heroContent: {
+    alignContent: { [media.tablet]: 'center' },
     alignItems: 'center',
     display: 'grid',
     gap: { default: 'clamp(1rem, 3.5vw, 3rem)', [media.tablet]: 0 },
@@ -248,12 +269,12 @@ const styles = stylex.create({
       default: 'minmax(0, 0.88fr) minmax(0, 1.12fr)',
       [media.tablet]: 'minmax(0, 1fr)',
     },
-    gridTemplateRows: { [media.tablet]: '1fr auto' },
     minHeight: 'calc(100dvh - var(--official-header-height, 0px))',
     paddingBlock: {
       default: 'clamp(1rem, 3dvh, 2.5rem)',
       [media.tablet]: '1rem clamp(1.25rem, 4dvh, 2.5rem)',
     },
+    width: { default: contentWidth, [media.tablet]: '100%' },
   },
   heroCopy: {
     alignSelf: 'end',
@@ -272,16 +293,89 @@ const styles = stylex.create({
     letterSpacing: '0.01em',
     lineHeight: 1.06,
     margin: 0,
+    paddingInline: { [media.tablet]: 'clamp(1.125rem, 5vw, 4.5rem)' },
+    textAlign: { [media.tablet]: 'center' },
     textWrap: 'balance',
+  },
+  menuClose: { alignSelf: 'flex-end', padding: 0 },
+  menuDialog: {
+    animationDuration: '220ms',
+    animationName: { default: showMobileMenu, [reducedMotion]: 'none' },
+    animationTimingFunction: 'cubic-bezier(0.23, 1, 0.32, 1)',
+    backgroundColor: { 'default': 'transparent', '::backdrop': 'transparent' },
+    backgroundImage: `linear-gradient(to bottom left, ${cssVar.colorBgContainer} 42%, color-mix(in srgb, ${cssVar.colorBgContainer} 90%, transparent) 65%, color-mix(in srgb, ${cssVar.colorBgContainer} 52%, transparent) 84%, transparent 100%)`,
+    borderWidth: 0,
+    boxSizing: 'border-box',
+    color: cssVar.colorText,
+    height: '100dvh',
+    inset: 0,
+    margin: 0,
+    maxHeight: 'none',
+    maxWidth: 'none',
+    overflowY: 'auto',
+    overscrollBehavior: 'contain',
+    paddingBlockEnd: 'max(1rem, env(safe-area-inset-bottom, 0px))',
+    paddingBlockStart: 'calc(0.75rem + env(safe-area-inset-top, 0px))',
+    paddingInlineEnd: 'max(1.125rem, env(safe-area-inset-right, 0px))',
+    paddingInlineStart: 'max(1.125rem, env(safe-area-inset-left, 0px))',
+    width: '100%',
+  },
+  menuLink: {
+    alignItems: 'center',
+    color: { 'default': cssVar.colorTextSecondary, ':hover': cssVar.colorText },
+    display: 'flex',
+    fontSize: 'clamp(1.25rem, 6vw, 1.875rem)',
+    fontWeight: 600,
+    justifyContent: 'flex-end',
+    lineHeight: 1.3,
+    minHeight: 44,
+    textAlign: 'end',
+    textDecoration: 'none',
+    textWrap: 'balance',
+  },
+  menuNav: {
+    alignSelf: 'flex-end',
+    display: 'grid',
+    marginBlockStart: 'clamp(0.75rem, 5dvh, 2.5rem)',
+    width: 'min(100%, 19rem)',
+  },
+  menuTrigger: {
+    display: { default: 'none', [media.tablet]: 'flex' },
+    justifySelf: 'end',
+    padding: 0,
+  },
+  mobilePlainButton: {
+    backgroundColor: { ':hover': { [media.tablet]: 'transparent' } },
+    backgroundImage: { ':hover': { [media.tablet]: 'none' } },
+    color: {
+      'default': { [media.tablet]: cssVar.colorTextSecondary },
+      ':hover': { [media.tablet]: cssVar.colorText },
+    },
+  },
+  mobilePrimaryButton: {
+    backgroundColor: { ':hover': { [media.tablet]: cssVar.colorPrimary } },
+    borderColor: { ':hover': { [media.tablet]: cssVar.colorPrimary } },
+    color: {
+      'default': {
+        [media.tablet]: `color-mix(in srgb, ${cssVar.colorBgLayout} 90%, ${cssVar.colorPrimary})`,
+      },
+      ':hover': { [media.tablet]: cssVar.colorBgLayout },
+    },
+    display: { [media.tablet]: 'flex' },
+    justifyContent: { [media.tablet]: 'center' },
+    marginBlockStart: { [media.tablet]: '1.25rem' },
+    marginInline: { [media.tablet]: 'auto' },
+    paddingInline: { [media.tablet]: '3rem' },
+    position: { [media.tablet]: 'relative' },
+    textAlign: { [media.tablet]: 'center' },
+    width: { [media.tablet]: contentWidth },
   },
   nav: {
     alignItems: 'center',
-    display: 'flex',
+    display: { default: 'flex', [media.tablet]: 'none' },
     flexWrap: 'wrap',
-    gap: { default: 'clamp(1.125rem, 3.3vw, 2.75rem)', [media.tablet]: '0.875rem' },
-    gridColumn: { default: 'auto', [media.tablet]: '1 / -1' },
-    gridRow: { default: 'auto', [media.tablet]: '2' },
-    justifyContent: { default: 'center', [media.tablet]: 'flex-start' },
+    gap: 'clamp(1.125rem, 3.3vw, 2.75rem)',
+    justifyContent: 'center',
   },
   navLink: {
     alignItems: 'center',
@@ -289,7 +383,7 @@ const styles = stylex.create({
     display: 'flex',
     fontSize: '0.875rem',
     fontWeight: 550,
-    minHeight: { default: '2.5rem', [media.tablet]: '2.25rem' },
+    minHeight: '2.5rem',
     textDecoration: 'none',
     textUnderlineOffset: '0.25em',
     textDecorationLine: { ':hover': 'underline' },
@@ -309,19 +403,22 @@ const styles = stylex.create({
     textWrap: 'balance',
   },
   tool: {
-    backgroundColor: { 'default': cssVar.colorBgContainer, ':hover': cssVar.colorBgElevated },
-    borderColor: { 'default': cssVar.colorBorderSecondary, ':hover': cssVar.colorBorder },
+    alignContent: { [media.tablet]: 'start' },
+    alignItems: { [media.tablet]: 'center' },
     borderRadius: 16,
     borderStyle: 'solid',
     borderWidth: 1,
     color: cssVar.colorText,
-    display: 'block',
+    columnGap: { [media.tablet]: '0.625rem' },
+    display: { default: 'block', [media.tablet]: 'grid' },
+    gridTemplateColumns: { [media.tablet]: 'auto minmax(0, 1fr)' },
     padding: 'clamp(1rem,3vw,1.5rem)',
-    textDecoration: 'none',
+    rowGap: { [media.tablet]: '0.5rem' },
   },
   toolDescription: {
     color: cssVar.colorTextSecondary,
     fontSize: '0.9375rem',
+    gridColumn: { [media.tablet]: '1 / -1' },
     lineHeight: 1.55,
     margin: 0,
   },
@@ -334,14 +431,121 @@ const styles = stylex.create({
       [media.mobile]: '1fr',
     },
   },
+  toolLink: {
+    backgroundColor: { 'default': cssVar.colorBgContainer, ':hover': cssVar.colorBgElevated },
+    borderColor: { 'default': cssVar.colorBorderSecondary, ':hover': cssVar.colorBorder },
+    textDecoration: 'none',
+  },
+  toolStatic: {
+    backgroundColor: cssVar.colorBgContainer,
+    borderColor: cssVar.colorBorderSecondary,
+  },
   toolTitle: {
     fontSize: '1.0625rem',
     fontWeight: 650,
-    marginBlockStart: '0.75rem',
-    marginBlockEnd: '0.375rem',
+    marginBlockStart: { default: '0.75rem', [media.tablet]: 0 },
+    marginBlockEnd: { default: '0.375rem', [media.tablet]: 0 },
   },
   tools: { marginBlockStart: 'clamp(3rem, 8vw, 6.5rem)' },
 });
+
+const MobileNavigation = () => {
+  const { t } = useTranslation('common');
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const unlockScroll = useRef<() => void>(undefined);
+  const [open, setOpen] = useState(false);
+
+  const closeMenu = () => {
+    // Restore scrolling before the link's native fragment navigation.
+    unlockScroll.current?.();
+    dialogRef.current?.close();
+  };
+  const dismissMenu = () => {
+    closeMenu();
+    triggerRef.current?.focus({ preventScroll: true });
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = 'hidden';
+    unlockScroll.current = () => {
+      root.style.overflow = previousOverflow;
+      unlockScroll.current = undefined;
+    };
+
+    const desktop = matchMedia('(min-width: 768px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) dialogRef.current?.close();
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+    closeOnDesktop();
+
+    return () => {
+      unlockScroll.current?.();
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
+  }, [open]);
+
+  return (
+    <>
+      <ActionIcon
+        aria-controls="official-mobile-nav"
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        aria-label={t('official.openMenu')}
+        icon={Menu}
+        ref={triggerRef}
+        size={{ blockSize: 24, size: 24 }}
+        className={
+          stylex.props(styles.menuTrigger, styles.mobilePlainButton, focusRing.link).className
+        }
+        onClick={() => {
+          dialogRef.current?.showModal();
+          setOpen(true);
+        }}
+      />
+      <dialog
+        aria-label={t('official.navigation')}
+        id="official-mobile-nav"
+        ref={dialogRef}
+        onClose={() => setOpen(false)}
+        onCancel={(event) => {
+          event.preventDefault();
+          dismissMenu();
+        }}
+        {...stylex.props(styles.menuDialog)}
+      >
+        <Flexbox>
+          <ActionIcon
+            aria-label={t('close')}
+            icon={X}
+            outdent="end"
+            size={{ blockSize: 44, size: 24 }}
+            className={
+              stylex.props(styles.menuClose, styles.mobilePlainButton, focusRing.link).className
+            }
+            onClick={dismissMenu}
+          />
+          <nav aria-label={t('official.navigation')} {...stylex.props(styles.menuNav)}>
+            {navigation.map(({ href, title }) => (
+              <a
+                href={href}
+                key={href}
+                onClick={closeMenu}
+                {...stylex.props(styles.menuLink, focusRing.link)}
+              >
+                {t(title)}
+              </a>
+            ))}
+          </nav>
+        </Flexbox>
+      </dialog>
+    </>
+  );
+};
 
 const Official = () => {
   const { t } = useTranslation('common');
@@ -387,6 +591,7 @@ const Official = () => {
           >
             {t('official.chatNow')}
           </Button>
+          <MobileNavigation />
         </div>
       </header>
 
@@ -403,6 +608,8 @@ const Official = () => {
               </h1>
               <p {...stylex.props(styles.description)}>{t('official.description')}</p>
               <Button
+                className={stylex.props(styles.mobilePrimaryButton).className}
+                classNames={{ icon: stylex.props(styles.heroButtonIcon).className }}
                 href={chatUrl}
                 icon={ArrowRight}
                 iconPosition="end"
@@ -425,13 +632,29 @@ const Official = () => {
             {t('official.toolsTitle')}
           </h2>
           <div {...stylex.props(styles.toolGrid)}>
-            {tools.map(({ description, href, icon, title }) => (
-              <a href={href} key={title} {...stylex.props(focusRing.link, styles.tool)}>
-                <Icon aria-hidden icon={icon} size={22} />
-                <h3 {...stylex.props(styles.toolTitle)}>{t(title)}</h3>
-                <p {...stylex.props(styles.toolDescription)}>{t(description)}</p>
-              </a>
-            ))}
+            {tools.map(({ description, href, icon, title }) => {
+              const content = (
+                <>
+                  <Icon aria-hidden icon={icon} size={22} />
+                  <h3 {...stylex.props(styles.toolTitle)}>{t(title)}</h3>
+                  <p {...stylex.props(styles.toolDescription)}>{t(description)}</p>
+                </>
+              );
+
+              return href ? (
+                <a
+                  href={href}
+                  key={title}
+                  {...stylex.props(styles.tool, styles.toolLink, focusRing.link)}
+                >
+                  {content}
+                </a>
+              ) : (
+                <article key={title} {...stylex.props(styles.tool, styles.toolStatic)}>
+                  {content}
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -451,41 +674,49 @@ const Official = () => {
               <p {...stylex.props(styles.footerCopy)}>{t('official.footerDescription')}</p>
             </div>
             <div {...stylex.props(styles.footerGroups)}>
-              <nav aria-labelledby="footer-product">
-                <h2 id="footer-product" {...stylex.props(styles.footerTitle)}>
-                  {t('official.footerProduct')}
-                </h2>
-                <ul {...stylex.props(styles.footerList)}>
-                  {productLinks.map(({ href, title }) => (
-                    <li key={href}>
-                      <a href={href} {...stylex.props(focusRing.link, styles.footerLink)}>
-                        {t(title)}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              <nav aria-labelledby="footer-support">
-                <h2 id="footer-support" {...stylex.props(styles.footerTitle)}>
-                  {t('official.footerSupport')}
-                </h2>
-                <ul {...stylex.props(styles.footerList)}>
-                  {supportLinks.map(({ href, title }) => (
-                    <li key={title}>
-                      <a href={href} {...stylex.props(focusRing.link, styles.footerLink)}>
-                        {t(title)}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+              {footerGroups.map(({ id, links, title }) => (
+                <nav aria-labelledby={id} key={id}>
+                  <h2 id={id} {...stylex.props(styles.footerTitle)}>
+                    {t(title)}
+                  </h2>
+                  <ul {...stylex.props(styles.footerList)}>
+                    {links.map(({ href, title }) => (
+                      <li key={title}>
+                        {href ? (
+                          <a
+                            href={href}
+                            {...stylex.props(
+                              focusRing.link,
+                              styles.footerLink,
+                              styles.footerLinkActive,
+                            )}
+                          >
+                            {t(title)}
+                          </a>
+                        ) : (
+                          <span
+                            aria-disabled="true"
+                            role="link"
+                            {...stylex.props(styles.footerLink, styles.footerLinkPlaceholder)}
+                          >
+                            {t(title)}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
             </div>
           </div>
           <div {...stylex.props(styles.footerBottom)}>
             <Flexbox horizontal align="center" gap={8}>
-              <AuthLangButton />
+              <AuthLangButton className={stylex.props(styles.mobilePlainButton).className} />
               <Divider orientation="vertical" style={{ height: 24 }} />
-              <AuthThemeButton size={18} />
+              <AuthThemeButton
+                className={stylex.props(styles.mobilePlainButton).className}
+                size={18}
+              />
             </Flexbox>
             <span>{COPYRIGHT}</span>
           </div>

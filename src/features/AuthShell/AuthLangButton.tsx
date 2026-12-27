@@ -13,7 +13,7 @@ const setCookieSimple = (key: string, value: string, days: number) => {
   document.cookie = `${key}=${value};expires=${expires};path=/;`;
 };
 
-const AuthLangButton = memo(() => {
+const AuthLangButton = memo<{ className?: string }>(({ className }) => {
   const { i18n } = useTranslation();
   const browserLanguage = typeof navigator !== 'undefined' ? navigator.language : 'en-US';
   const current = normalizeLocale(i18n.language || i18n.resolvedLanguage || browserLanguage);
@@ -53,6 +53,7 @@ const AuthLangButton = memo(() => {
       }}
     >
       <Button
+        className={className}
         icon={GlobeIcon}
         iconPosition="end"
         size="small"

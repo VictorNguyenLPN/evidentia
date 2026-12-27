@@ -67,6 +67,7 @@ const MessageContent = memo<UIChatMessage>(
           {showStepDetails
             ? (publicLaw || showReasoning) && (
                 <ProcessFold
+                  legalActivity={publicLaw}
                   runningSince={responseActive ? createdAt : undefined}
                   durationText={
                     duration !== undefined && Number.isFinite(duration)
@@ -81,14 +82,7 @@ const MessageContent = memo<UIChatMessage>(
                 </ProcessFold>
               )
             : publicLawStep}
-          {showSearch && (
-            <SearchGrounding
-              citations={search?.citations}
-              imageResults={search?.imageResults}
-              imageSearchQueries={search?.imageSearchQueries}
-              searchQueries={search?.searchQueries}
-            />
-          )}
+          {showSearch && <SearchGrounding {...search} />}
           {showFileChunks && <FileChunks data={chunksList} />}
           {!showStepDetails && reasoning}
           {!isReasoning &&

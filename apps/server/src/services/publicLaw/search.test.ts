@@ -37,14 +37,27 @@ vi.mock('@/database/models/legalDocument', () => ({
 vi.mock('./keywordSearch', () => ({ retrievePublicLawByKeyword: mocks.keyword }));
 
 it('returns an exact article without asking the embedding provider for supplemental results', async () => {
-  const hits = [{ chunkId: 'provision', excerpt: 'Example provision' }];
+  const hits = [
+    { chunkId: 'provision', documentId: 'law-1', title: 'Law 1', excerpt: 'Example provision' },
+  ];
   mocks.exact.mockResolvedValue(hits);
 
   const db = {} as LobeChatDatabase;
   const signal = new AbortController().signal;
-  await expect(retrievePublicLaw(db, 'reader', 'Điều 1 của 100/2015/QH13', signal)).resolves.toBe(
-    hits,
-  );
+  const reportStep = vi.fn();
+  await expect(
+    retrievePublicLaw(db, 'reader', 'Điều 1 của 100/2015/QH13', signal, { reportStep }),
+  ).resolves.toBe(hits);
+  expect(reportStep.mock.calls).toEqual([
+    [
+      {
+        count: hits.length,
+        documents: [{ documentId: 'law-1', title: 'Law 1' }],
+        kind: 'exact',
+        status: 'found',
+      },
+    ],
+  ]);
   expect(mocks.exact).toHaveBeenCalledWith(
     db,
     { article: '1', identity: '100/2015/QH13', clause: undefined },
@@ -99,17 +112,36 @@ it('looks up only the points named in a single article and clause', async () => 
 it('uses the BM25S branch exclusively in keyword mode, even when a number is given', async () => {
   mocks.exact.mockClear();
   mocks.inventory.mockClear();
-  const hits = [{ chunkId: 'bm25-hit', excerpt: 'Keyword hit', score: 8 }];
+  const hits = [
+    { chunkId: 'bm25-hit', documentId: 'law-1', excerpt: 'Keyword hit', score: 8, title: 'Law 1' },
+    { chunkId: 'bm25-hit-2', documentId: 'law-1', excerpt: 'Second hit', score: 7, title: 'Law 1' },
+    { chunkId: 'bm25-hit-3', documentId: 'law-2', excerpt: 'Third hit', score: 6, title: 'Law 2' },
+  ];
   mocks.keyword.mockResolvedValue(hits);
   const db = {} as LobeChatDatabase;
   const query = 'Điều 120 của 100/2015/QH13';
+  const reportStep = vi.fn();
 
   await expect(
     retrievePublicLaw(db, 'reader', query, new AbortController().signal, {
       mode: 'keyword',
+      reportStep,
       topK: 12,
     }),
   ).resolves.toBe(hits);
+  expect(reportStep.mock.calls).toEqual([
+    [
+      {
+        count: hits.length,
+        documents: [
+          { documentId: 'law-1', title: 'Law 1' },
+          { documentId: 'law-2', title: 'Law 2' },
+        ],
+        kind: 'bm25',
+        status: 'found',
+      },
+    ],
+  ]);
   expect(mocks.keyword).toHaveBeenLastCalledWith(db, query, 12, 1100, expect.any(AbortSignal));
   expect(mocks.exact).not.toHaveBeenCalled();
   expect(mocks.inventory).not.toHaveBeenCalled();
@@ -139,10 +171,18 @@ it('fuses candidate ranks regardless of the incompatible input score scales', ()
 });
 
 it('returns keyword evidence when the dense branch fails in hybrid mode', async () => {
+  const reportStep = vi.fn();
   mocks.inventory.mockRejectedValueOnce(new Error('Embedding index unavailable'));
-  mocks.keyword.mockResolvedValueOnce([
-    { chunkId: 'keyword-only', excerpt: 'Keyword evidence', score: 8 },
-  ]);
+  const keyword = [
+    {
+      chunkId: 'keyword-only',
+      documentId: 'law-1',
+      excerpt: 'Keyword evidence',
+      score: 8,
+      title: 'Law 1',
+    },
+  ];
+  mocks.keyword.mockResolvedValueOnce(keyword);
 
   await expect(
     retrievePublicLaw(
@@ -150,9 +190,28 @@ it('returns keyword evidence when the dense branch fails in hybrid mode', async 
       'reader',
       'Tội trộm cắp tài sản',
       new AbortController().signal,
-      { mode: 'hybrid' },
+      { mode: 'hybrid', reportStep },
     ),
   ).resolves.toMatchObject([{ chunkId: 'keyword-only', excerpt: 'Keyword evidence' }]);
+  expect(reportStep.mock.calls).toEqual([
+    [{ kind: 'dense', status: 'failed' }],
+    [
+      {
+        count: 1,
+        documents: [{ documentId: 'law-1', title: 'Law 1' }],
+        kind: 'bm25',
+        status: 'found',
+      },
+    ],
+    [
+      {
+        count: 1,
+        documents: [{ documentId: 'law-1', title: 'Law 1' }],
+        kind: 'hybrid',
+        status: 'found',
+      },
+    ],
+  ]);
 });
 
 it.each(['dense', 'keyword'] as const)(

@@ -66,8 +66,7 @@ export class ConversationLifecycleActionImpl {
       !preflight.hasMentionedAgents &&
       !preflight.heterogeneousProvider &&
       !preflight.operationContext.documentId &&
-      !preflight.files?.length &&
-      !preflight.contextSelections?.length &&
+      !preflight.contextSelections?.some(({ source }) => source !== 'text') &&
       !preflight.pageSelections?.length &&
       !preflight.localFileReferences.length &&
       !preflight.selectedSkillIds.length &&
@@ -82,13 +81,22 @@ export class ConversationLifecycleActionImpl {
 
     if (requiresWebAssessment) {
       const signal = optimistic.abortController.signal;
-      const receipt = await requestWebSearchConsent({
-        agentId: preflight.agentId,
-        messageId: optimistic.tempId,
-        question: preflight.message,
-        scope: `topic:${topicId}`,
-        signal,
-      });
+      const { audioList, imageList, videoList, fileList } = optimistic.optimisticUserMessage;
+      const hasOtherMedia =
+        audioList?.length ||
+        imageList?.length ||
+        videoList?.length ||
+        (preflight.files?.length && !fileList?.length);
+      const receipt = hasOtherMedia
+        ? undefined
+        : await requestWebSearchConsent({
+            attachments: optimistic.optimisticUserMessage,
+            agentId: preflight.agentId,
+            messageId: optimistic.tempId,
+            question: preflight.message,
+            scope: `topic:${topicId}`,
+            signal,
+          });
       if (signal.aborted) {
         optimistic.cleanupTempMessages({
           preserveOptimisticUser: Boolean(preflight.optimisticUserMessageId),

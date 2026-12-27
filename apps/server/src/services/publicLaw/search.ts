@@ -1,6 +1,7 @@
 import {
   type FilesConfigItem,
   PUBLIC_LAW_TOP_K,
+  type PublicLawProcessingStep,
   type PublicLawSearchMode,
   type SharedLegalEmbeddingConfigurationStats,
 } from '@lobechat/types';
@@ -276,12 +277,53 @@ export const fusePublicLawRanks = (rankings: LegalDocumentSearchHit[][], limit: 
   return [...fused.values()].sort((a, b) => b.score - a.score).slice(0, limit);
 };
 
+type ReportStep = (step: PublicLawProcessingStep) => void;
+
+const retrievalStatus = (hits: LegalDocumentSearchHit[] | undefined) =>
+  hits === undefined ? 'unavailable' : hits.length ? 'found' : 'empty';
+
+const reportRetrieval = (
+  reportStep: ReportStep | undefined,
+  kind: PublicLawProcessingStep['kind'],
+  hits: LegalDocumentSearchHit[] | undefined,
+) => {
+  if (!reportStep) return;
+  const documents = new Map<string, string>();
+  for (const { documentId, title } of hits ?? []) {
+    if (!documents.has(documentId)) documents.set(documentId, title);
+  }
+  reportStep({
+    count: hits?.length,
+    documents: documents.size
+      ? Array.from(documents, ([documentId, title]) => ({ documentId, title }))
+      : undefined,
+    kind,
+    status: retrievalStatus(hits),
+  });
+};
+
+const runRetrievalStep = async (
+  kind: PublicLawProcessingStep['kind'],
+  retrieve: () => Promise<LegalDocumentSearchHit[] | undefined>,
+  reportStep?: ReportStep,
+) => {
+  try {
+    const hits = await retrieve();
+    reportRetrieval(reportStep, kind, hits);
+    return hits;
+  } catch (error) {
+    reportStep?.({ kind, status: 'failed' });
+    throw error;
+  }
+};
+
 const retrievePublicLawHybrid = async (
   db: LobeChatDatabase,
   userId: string,
   query: string,
   signal: AbortSignal,
   topK: number,
+  reportStep?: ReportStep,
 ) => {
   const candidateLimit = Math.max(HYBRID_MIN_CANDIDATES, topK);
   const results = await Promise.allSettled([
@@ -296,13 +338,20 @@ const retrievePublicLawHybrid = async (
   const rankings = results.flatMap((result) =>
     result.status === 'fulfilled' && result.value ? [result.value] : [],
   );
-  for (const [index, result] of results.entries())
-    if (result.status === 'rejected')
+  for (const [index, result] of results.entries()) {
+    const kind = index === 0 ? 'dense' : 'bm25';
+    if (result.status === 'fulfilled') reportRetrieval(reportStep, kind, result.value);
+    else {
+      reportStep?.({ kind, status: 'failed' });
       logPublicLawFailure(index === 0 ? 'dense' : 'keyword', result.reason);
+    }
+  }
   const failure = results.find(({ status }) => status === 'rejected');
   if (failure?.status === 'rejected' && !rankings.some((ranking) => ranking.length))
     throw failure.reason;
-  return fusePublicLawRanks(rankings, topK);
+  const hits = fusePublicLawRanks(rankings, topK);
+  reportRetrieval(reportStep, 'hybrid', hits);
+  return hits;
 };
 
 export const retrievePublicLaw = async (
@@ -312,13 +361,23 @@ export const retrievePublicLaw = async (
   signal: AbortSignal,
   {
     mode = 'hybrid',
+    reportStep,
     topK = PUBLIC_LAW_TOP_K.default,
-  }: { mode?: PublicLawSearchMode; topK?: number } = {},
+  }: { mode?: PublicLawSearchMode; reportStep?: ReportStep; topK?: number } = {},
 ) => {
   signal.throwIfAborted();
-  if (mode === 'dense') return retrievePublicLawByVector(db, userId, query, signal, topK);
+  if (mode === 'dense')
+    return runRetrievalStep(
+      'dense',
+      () => retrievePublicLawByVector(db, userId, query, signal, topK),
+      reportStep,
+    );
   if (mode === 'keyword')
-    return retrievePublicLawByKeyword(db, query, topK, CHAT_EXCERPT_LENGTH, signal);
+    return runRetrievalStep(
+      'bm25',
+      () => retrievePublicLawByKeyword(db, query, topK, CHAT_EXCERPT_LENGTH, signal),
+      reportStep,
+    );
 
   const identities = new Set(query.toUpperCase().match(/\b\d+\/(?:\d{4}\/)?\p{L}[\p{L}\d-]*/gu));
   const articles = new Set(
@@ -327,8 +386,8 @@ export const retrievePublicLaw = async (
       (match) => match[1],
     ),
   );
-  if (identities.size > 1 || articles.size !== 1)
-    return retrievePublicLawHybrid(db, userId, query, signal, topK);
+  const hybrid = () => retrievePublicLawHybrid(db, userId, query, signal, topK, reportStep);
+  if (identities.size > 1 || articles.size !== 1) return hybrid();
 
   const identity = [...identities][0];
   const [named, alternate] = identity ? [] : query.matchAll(namedArticle);
@@ -337,11 +396,11 @@ export const retrievePublicLaw = async (
     : named && !alternate
       ? { title: named[1], year: named[2] }
       : undefined;
-  if (!reference) return retrievePublicLawHybrid(db, userId, query, signal, topK);
+  if (!reference) return hybrid();
 
   const article = [...articles][0];
   const clauses = new Set(Array.from(query.matchAll(/khoản\s+(\d+)\b/giu), (match) => match[1]));
-  if (clauses.size > 1) return retrievePublicLawHybrid(db, userId, query, signal, topK);
+  if (clauses.size > 1) return hybrid();
   const clause = clauses.size === 1 ? [...clauses][0] : undefined;
   const points = [
     ...new Set(
@@ -361,10 +420,14 @@ export const retrievePublicLaw = async (
     ),
   ]);
   signal.throwIfAborted();
-  if (exact.status === 'fulfilled' && exact.value.length) return exact.value;
-  if (exact.status === 'rejected') logPublicLawFailure('exact article', exact.reason);
-
-  const related = await retrievePublicLawHybrid(db, userId, query, signal, topK);
+  if (exact.status === 'fulfilled') {
+    reportRetrieval(reportStep, 'exact', exact.value);
+    if (exact.value.length) return exact.value;
+  } else {
+    reportStep?.({ kind: 'exact', status: 'failed' });
+    logPublicLawFailure('exact article', exact.reason);
+  }
+  const related = await hybrid();
   if (exact.status === 'rejected' && !related?.length) throw exact.reason;
   return related;
 };
