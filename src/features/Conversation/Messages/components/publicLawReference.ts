@@ -21,14 +21,6 @@ export const publicLawReferenceLabel = (
   return provision ? `${provision}, ${title}` : title;
 };
 
-export const publicLawProcessingLabel = (
-  source: Pick<PublicLawReference, 'articlePath' | 'hierarchyPath' | 'identity' | 'title'>,
-) => {
-  const label = source.identity.trim() || source.title;
-  const provision = provisionOf(source);
-  return provision ? `${provision} · ${label}` : label;
-};
-
 export const publicLawReferenceId = (messageId: string, number: number) =>
   `law-reference-${encodeURIComponent(messageId)}-${number}`;
 

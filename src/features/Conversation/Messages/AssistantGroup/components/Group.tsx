@@ -4,6 +4,7 @@ import isEqual from 'fast-deep-equal';
 import { Fragment, memo, use, useMemo } from 'react';
 
 import { ContentLoading } from '@/features/Conversation/Messages/components/ContentLoading';
+import { getPublicLawProcessingSteps } from '@/features/Conversation/Messages/components/publicLawProcessing';
 import { PublicLawSearchStatus } from '@/features/Conversation/Messages/components/PublicLawSources';
 import { useChatStore } from '@/store/chat';
 import { operationSelectors } from '@/store/chat/slices/operation/selectors';
@@ -141,7 +142,7 @@ const Group = memo<GroupChildrenProps>(
           ? chains.map(({ blocks }) => {
               for (const { id } of blocks) {
                 const search = dataSelectors.getDbMessageById(id)(s)?.search?.publicLaw;
-                if (search?.processingSteps?.length) return search;
+                if (search) return search;
               }
             })
           : undefined,
@@ -264,11 +265,15 @@ const Group = memo<GroupChildrenProps>(
         return renderChain(view, segments, 'folded', false);
       }
       const durationMs = chainDurations[index] ?? 0;
+      const legalStepCount = search
+        ? getPublicLawProcessingSteps(search).length + Number(!!search.webActivity)
+        : 0;
       return (
         <ProcessFold
           durationText={durationMs >= 1000 ? formatReasoningDuration(durationMs) : undefined}
           key={view.id}
-          stepCount={countAssistantLlmCalls(view.segments) + (search?.processingSteps?.length ?? 0)}
+          legalActivity={search}
+          stepCount={countAssistantLlmCalls(view.segments) + legalStepCount}
         >
           <Flexbox gap={8}>
             {search && <PublicLawSearchStatus search={search} />}

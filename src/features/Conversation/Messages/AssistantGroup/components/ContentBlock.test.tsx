@@ -3,7 +3,7 @@
  */
 import { HeterogeneousAgentSessionErrorCode } from '@lobechat/electron-client-ipc';
 import type { PublicLawSearch } from '@lobechat/types';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -137,6 +137,7 @@ vi.mock('../../../store', () => ({
       continueHeteroAfterError: continueHeteroAfterErrorMock,
       deleteDBMessage: deleteDBMessageMock,
       retryFailedAssistantStep: retryFailedAssistantStepMock,
+      setScrollState: vi.fn(),
       dbMessages: [
         {
           id: 'block-1',
@@ -180,8 +181,21 @@ describe('AssistantGroup ContentBlock', () => {
     const decisionExplanation = 'The request asks for a relevant public provision.';
     publicLawSearchMock = {
       decisionExplanation,
+      processingCandidates: [
+        { chunkId: 'candidate', documentId: 'law-1', identity: '1/2025', title: 'Candidate title' },
+      ],
+      references: [
+        {
+          chunkId: 'selected',
+          documentId: 'law-2',
+          excerpts: ['Evidence'],
+          identity: '2/2025',
+          number: 1,
+          title: 'Selected title',
+        },
+      ],
       processingSteps: [
-        { kind: 'dense', status: 'found' },
+        { candidates: [{ chunkId: 'candidate' }], kind: 'dense', status: 'found' },
         { kind: 'bm25', status: 'found' },
         { kind: 'hybrid', status: 'found' },
         { kind: 'graph', status: 'empty' },
@@ -207,14 +221,28 @@ describe('AssistantGroup ContentBlock', () => {
       />,
     );
 
-    expect(screen.queryByText(decisionExplanation)).not.toBeInTheDocument();
+    const decision = screen.getByText('publicLawSearch.decision');
+    expect(decision.closest('summary')).toBeNull();
+    expect(screen.getByText(decisionExplanation)).toBeVisible();
+    expect(screen.getByText('publicLawSearch.noRelations')).toBeVisible();
+    const dense = screen.getByText('publicLawSearch.step.dense');
+    expect(dense.closest('summary')).toBeInTheDocument();
+    expect(screen.getByText('Candidate title')).not.toBeVisible();
+    fireEvent.click(dense);
+    expect(screen.getByText('Candidate title')).toBeVisible();
+    fireEvent.click(dense);
+    expect(screen.getByText('Candidate title')).not.toBeVisible();
+    expect(screen.queryByText('Selected title')).not.toBeInTheDocument();
+    expect(screen.getByRole('status').querySelector('a')).toBeNull();
     const ordered = [
+      screen.getByText('publicLawSearch.decision'),
+      screen.getByText('publicLawSearch.searchLibrary'),
       screen.getByText('publicLawSearch.step.dense'),
       screen.getByText('publicLawSearch.step.bm25'),
       screen.getByText('publicLawSearch.step.hybrid'),
       screen.getByText('publicLawSearch.step.graph'),
-      screen.getByText('publicLawSearch.stepStatus.empty'),
-      screen.getByText('publicLawSearch.found'),
+      screen.getByText('publicLawSearch.noRelations'),
+      screen.getByText('publicLawSearch.result'),
       screen.getByText('reasoning'),
       screen.getByText('tools'),
     ];
@@ -225,7 +253,73 @@ describe('AssistantGroup ContentBlock', () => {
     }
   });
 
-  it('shows retrieved law references under an empty Gemini recitation error', () => {
+  it('opens all retrieved titles, including documents outside the selected evidence', () => {
+    const documents = Array.from({ length: 50 }, (_, index) => ({
+      documentId: `law-${index}`,
+      title: `Document ${index}`,
+    }));
+    publicLawSearchMock = {
+      processingSteps: [
+        { kind: 'decision', status: 'found' },
+        { count: 70, documents, kind: 'dense', status: 'found' },
+        { kind: 'selected', status: 'found' },
+      ],
+      status: 'found',
+    };
+    render(<ContentBlock assistantId="assistant-1" content="Answer" id="block-1" />);
+    const heading = screen.getByText('publicLawSearch.documentCount');
+    expect(screen.getByText('Document 49')).not.toBeVisible();
+    fireEvent.click(heading);
+    expect(screen.getAllByRole('listitem')).toHaveLength(50);
+    expect(screen.getByText('Document 49')).toBeVisible();
+    expect(screen.getByText('publicLawSearch.step.selected').closest('summary')).toBeNull();
+  });
+
+  it('shows a direct lookup and opens amendment details without inventing a decision', () => {
+    publicLawSearchMock = {
+      status: 'found',
+      processingSteps: [
+        { kind: 'exact', status: 'found' },
+        { kind: 'graph', status: 'found' },
+        { kind: 'selected', status: 'found' },
+      ],
+      references: [
+        { documentId: 'law', excerpts: ['Evidence'], identity: '1/2025', number: 1, title: 'Law' },
+      ],
+      amendmentLookup: {
+        status: 'found',
+        changes: [
+          {
+            affectedDocumentId: 'law',
+            affectedIdentity: '1/2025',
+            affectedProvision: 'Article 1',
+            amendingDocument: {
+              documentId: 'other',
+              identity: '2/2025',
+              title: 'Amendment',
+              sourceUrl: 'https://example.org',
+            },
+            effectiveFrom: '2025-01-01',
+            referenceNumber: 1,
+            relationLabel: 'Amendment',
+          },
+        ],
+      },
+    };
+    render(<ContentBlock assistantId="assistant-1" content="Answer" id="block-1" />);
+    const trace = screen.getByRole('status');
+    expect(trace).not.toHaveTextContent('publicLawSearch.decision');
+    expect(screen.getByText(/Article 1/)).not.toBeVisible();
+    fireEvent.click(screen.getByText('publicLawSearch.step.graph'));
+    expect(screen.getByText(/Article 1/)).toBeVisible();
+    expect(screen.getByText('2/2025')).toBeVisible();
+    expect(screen.getByText('1/2025')).toBeVisible();
+    expect(screen.getByRole('img', { name: 'publicLawSearch.amends' })).toBeVisible();
+    expect(trace).toHaveTextContent('publicLawSearch.relations');
+    expect(trace).toHaveTextContent('publicLawSearch.selectedCount');
+  });
+
+  it('shows retrieved law references under an empty Gemini recitation error', async () => {
     publicLawSearchMock = {
       references: [
         {
@@ -254,11 +348,12 @@ describe('AssistantGroup ContentBlock', () => {
     );
 
     expect(screen.getByRole('region', { name: 'publicLawSearch.retrievedSources' })).toBeVisible();
-    expect(screen.getByText(/Điều 123/)).toBeVisible();
-    expect(screen.getByRole('link', { name: 'Law 1' })).toHaveAttribute(
-      'href',
-      '/public-documents/law-1',
-    );
+    const reference = screen.getByText(/Điều 123/);
+    expect(reference).toBeVisible();
+    fireEvent.click(reference);
+    expect(
+      await screen.findByRole('link', { name: 'publicLawSearch.openDocument' }),
+    ).toHaveAttribute('href', '/public-documents/law-1');
     expect(screen.queryByRole('switch')).not.toBeInTheDocument();
   });
 
@@ -270,7 +365,82 @@ describe('AssistantGroup ContentBlock', () => {
       render(<ContentBlock assistantId="assistant-1" content="Answer" id="block-1" />);
 
       expect(screen.getByRole('status')).toHaveTextContent(`publicLawSearch.${status}`);
-      expect(screen.queryByText('publicLawSearch.decision')).not.toBeInTheDocument();
+      expect(screen.queryByText('publicLawSearch.decision') !== null).toBe(status === 'skipped');
+    },
+  );
+
+  it('shows the failure only once and preserves later web activity', () => {
+    publicLawSearchMock = {
+      processingSteps: [
+        { kind: 'decision', status: 'found' },
+        { kind: 'dense', status: 'failed' },
+      ],
+      status: 'failed',
+      webActivity: {
+        choice: 'once',
+        query: 'Profile',
+        sources: [{ title: 'Web source', url: 'https://example.org' }],
+        status: 'found',
+      },
+    };
+    render(<ContentBlock assistantId="assistant-1" content="Answer" id="block-1" />);
+    const trace = screen.getByRole('status');
+    expect(trace).toHaveTextContent('publicLawSearch.stepStatus.failed');
+    expect(trace).not.toHaveTextContent('publicLawSearch.failed');
+    expect(trace).toHaveTextContent('webSearchConsent.toolLabel');
+    expect(trace).toHaveTextContent('publicLawSearch.webSources');
+    fireEvent.click(screen.getByText('webSearchConsent.toolLabel'));
+    expect(screen.getByText('publicLawSearch.webSources')).toBeVisible();
+    expect(screen.getByText('publicLawSearch.stepStatus.failed')).toBeVisible();
+    expect(screen.getByText('publicLawSearch.step.dense').closest('summary')).toBeNull();
+    expect(screen.getByText('Web source')).toBeVisible();
+    expect(trace).not.toHaveTextContent('webSearchConsent.choice');
+    expect(screen.queryByText('example.org')).not.toBeInTheDocument();
+    expect(screen.getByText('Profile').closest('summary')).toBeInTheDocument();
+    expect(screen.getByText('Web source').closest('ul')).toBeInTheDocument();
+  });
+
+  it('combines corpus and web decisions and shows each search once', () => {
+    publicLawSearchMock = {
+      processingSteps: [
+        { kind: 'decision', status: 'found' },
+        { kind: 'dense', status: 'found', documents: [{ documentId: 'law', title: 'Document' }] },
+        { kind: 'selected', status: 'found' },
+      ],
+      status: 'found',
+      webDecision: { selected: true },
+      webActivity: {
+        choice: 'once',
+        query: 'Profile',
+        sources: [{ title: 'Web source', url: 'https://example.org' }],
+        status: 'found',
+      },
+    };
+    render(<ContentBlock assistantId="assistant-1" content="Answer" id="block-1" />);
+    expect(screen.getByText('publicLawSearch.searchBoth')).toBeVisible();
+    expect(screen.getByText('publicLawSearch.decision')).toBeVisible();
+    expect(screen.getByText('webSearchConsent.toolLabel')).toBeVisible();
+    expect(screen.getByText('Web source')).not.toBeVisible();
+    fireEvent.click(screen.getByText('webSearchConsent.toolLabel'));
+    expect(screen.getByText('Web source')).toBeVisible();
+    expect(screen.getByText('Document')).not.toBeVisible();
+    expect(screen.getByRole('status')).not.toHaveTextContent('webSearchConsent.choice');
+  });
+
+  it.each(['declined', 'failed', 'empty'] as const)(
+    'shows an inline web status for %s without sources',
+    (status) => {
+      publicLawSearchMock = {
+        status: 'skipped',
+        webActivity: {
+          choice: status === 'declined' ? 'declined' : 'once',
+          query: 'Profile',
+          sources: [],
+          status,
+        },
+      };
+      render(<ContentBlock assistantId="assistant-1" content="Answer" id="block-1" />);
+      expect(screen.getByText(`webSearchConsent.activity.${status}`).closest('summary')).toBeNull();
     },
   );
 
@@ -281,17 +451,19 @@ describe('AssistantGroup ContentBlock', () => {
     render(<ContentBlock assistantId="assistant-1" content="Hello" id="block-1" />);
 
     expect(screen.getByRole('status')).toHaveTextContent('publicLawSearch.skipped');
+    expect(screen.getByText('publicLawSearch.decision').closest('summary')).toBeNull();
     expect(screen.getByText(decisionExplanation)).toBeVisible();
   });
 
-  it('shows the web decision separately when the legal library was skipped', () => {
+  it('shows one decision when only web verification is selected', () => {
     const explanation = 'Verify the current university affiliation.';
     publicLawSearchMock = { status: 'skipped', webDecision: { explanation, selected: true } };
 
     render(<ContentBlock assistantId="assistant-1" content="Public profile" id="block-1" />);
 
-    expect(screen.getByRole('status')).toHaveTextContent('publicLawSearch.skipped');
     expect(screen.getByRole('status')).toHaveTextContent('publicLawSearch.webSelected');
+    expect(screen.getByText('publicLawSearch.decision').closest('summary')).toBeNull();
+    expect(screen.queryByText('webSearchConsent.toolLabel')).not.toBeInTheDocument();
     expect(screen.getByText(explanation)).toBeVisible();
   });
 

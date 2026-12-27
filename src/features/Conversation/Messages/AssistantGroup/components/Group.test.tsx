@@ -574,7 +574,33 @@ describe('Group', () => {
     const fold = screen.getByTestId('process-fold');
     expect(fold).toContainElement(screen.getByTestId('public-law-processing'));
     expect(fold).not.toContainElement(screen.getAllByTestId('answer-segment').at(-1)!);
-    expect(fold).toHaveAttribute('data-step-count', '4');
+    expect(fold).toHaveAttribute('data-step-count', '6');
+  });
+
+  it('folds saved web-only processing with no lookup steps', () => {
+    mockDbMessages = [
+      {
+        id: 'block-1',
+        search: {
+          publicLaw: {
+            status: 'skipped',
+            webActivity: { choice: 'once', query: 'Profile', sources: [], status: 'found' },
+          },
+        },
+      },
+    ];
+    render(
+      <Group
+        enableProcessFold
+        isLatestItem
+        blocks={[blk({ content: 'Profile answer.', id: 'block-1' })]}
+        id="assistant-1"
+        messageIndex={0}
+      />,
+    );
+    const fold = screen.getByTestId('process-fold');
+    expect(fold).toContainElement(screen.getByTestId('public-law-processing'));
+    expect(fold).toHaveAttribute('data-step-count', '3');
   });
 
   it('keeps nested steps active until the response finishes in detailed chat', () => {

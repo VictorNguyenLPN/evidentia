@@ -153,19 +153,10 @@ const ContentBlock = memo<ContentBlockProps>(
     return (
       <Flexbox gap={compact ? 4 : 8} id={domId ?? id}>
         {taskCompletionNotice}
-        {publicLawSearch &&
-          !(publicLawProcessingInGroup && publicLawSearch.processingSteps?.length) && (
-            <PublicLawSearchStatus search={publicLawSearch} />
-          )}
-        {showSearchGrounding && (
-          <SearchGrounding
-            citations={search?.citations}
-            imageResults={search?.imageResults}
-            imageSearchQueries={search?.imageSearchQueries}
-            searchQueries={search?.searchQueries}
-          />
+        {publicLawSearch && !publicLawProcessingInGroup && (
+          <PublicLawSearchStatus search={publicLawSearch} />
         )}
-
+        {showSearchGrounding && <SearchGrounding {...search} />}
         {showReasoning && (
           <SafeBoundary>
             <Reasoning {...reasoning} id={id} />
@@ -204,15 +195,18 @@ const ContentBlock = memo<ContentBlockProps>(
             already streamed content + a successful tool call. Surface it below
             the content instead of silently dropping it. */}
         {errorBlock && <SafeBoundary>{errorBlock}</SafeBoundary>}
-        {error && !hasContent && publicLawSearch?.status === 'found' && (
-          <AnswerSources
-            retrievedOnly
-            content=""
-            hasWebCitations={false}
-            messageId={id}
-            publicLaw={publicLawSearch}
-          />
-        )}
+        {error &&
+          !hasContent &&
+          publicLawSearch &&
+          (publicLawSearch.status === 'found' || !!publicLawSearch.references?.length) && (
+            <AnswerSources
+              retrievedOnly
+              content=""
+              hasWebCitations={false}
+              messageId={id}
+              publicLaw={publicLawSearch}
+            />
+          )}
       </Flexbox>
     );
   },
